@@ -1,0 +1,34 @@
+namespace Stats
+{
+    /// <summary>스탯 종류. StatContainer의 딕셔너리 키로 쓴다.</summary>
+    public enum EStatType
+    {
+        None = 0,
+
+        // 마나
+        Mana,                   // 현재 마나 (ResourceStat)
+        MaxMana,                // 최대 마나량
+        ManaPerClick,           // 클릭(터치) 1회에 채우는 마나
+        ManaRegen,              // 초당 자동 마나 회복량
+        ManaCostMultiplier,     // 스킬 마나 소모 배율 (하한 0.2)
+
+        // 공격
+        SpellPower,             // 주문력: 모든 스킬 피해의 기준값
+        Damage,                 // 모든 피해 증가 (배율)
+        CritChance,             // 크리티컬 확률 (0~1)
+        CritDamage,             // 크리티컬 데미지 배율
+        CooldownAcceleration,   // 쿨타임 가속 (쿨타임 = 기본 / 값)
+
+        // 속성
+        FireDamage,
+        WaterDamage,
+        EarthDamage,
+        LightDamage,
+        DarkDamage,
+        AllElementDamage,       // 전 속성: 각 속성 데미지에 더해진다
+
+        // 보상
+        GoldGain,
+        EssenceGain,
+    }
+}
