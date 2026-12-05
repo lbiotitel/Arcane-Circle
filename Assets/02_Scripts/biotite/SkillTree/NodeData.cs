@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+
+namespace SkillTree
+{
+    public enum StatModType
+    {
+        Flat,       // +10
+        Increased,  // 10% 증가 (합연산)
+        More,       // 10% 더 (곱연산)
+    }
+
+    [Serializable]
+    public class StatModifier
+    {
+        public string stat = "Strength";
+        public StatModType modType = StatModType.Flat;
+        public float value = 10f;
+
+        public override string ToString() => modType switch
+        {
+            StatModType.Increased => $"{value:0.##}% increased {stat}",
+            StatModType.More => $"{value:0.##}% more {stat}",
+            _ => $"{(value >= 0 ? "+" : "")}{value:0.##} {stat}",
+        };
+    }
+
+    /// <summary>
+    /// 스킬 노드의 게임플레이 데이터. 트리(SkillTreeAsset)는 배치/연결만 갖고 이 에셋을 참조한다.
+    /// 여러 노드가 같은 NodeData를 공유할 수 있다 (예: "+10 Strength" 마이너 노드들).
+    ///
+    /// 확장: 이 클래스를 상속해 필드를 추가하면 에디터의 NodeData 생성 메뉴에 자동으로 나타나고,
+    ///       런타임에서는 SkillTreeRuntime.GetData&lt;T&gt;()로 꺼내 쓴다.
+    ///   public class ActiveSkillNodeData : NodeData { public string skillId; public float cooldown; }
+    /// </summary>
+    [CreateAssetMenu(fileName = "NewNodeData", menuName = "Skill Tree/Node Data")]
+    public class NodeData : ScriptableObject
+    {
+        [Tooltip("이 데이터를 식별하는 고유 키 (세이브/조회용)")]
+        public string id;
+        [TextArea(2, 5)] public string description = "";
+        [Min(0)] public int cost = 1;
+        [Min(1)] public int maxRank = 1;
+        public List<StatModifier> stats = new List<StatModifier>();
+        public List<string> tags = new List<string>();
+
+        /// <summary>툴팁 본문. 하위 클래스에서 override해 추가 정보를 붙일 수 있다.</summary>
+        public virtual void BuildTooltip(StringBuilder sb)
+        {
+            foreach (var s in stats) sb.Append(s).Append('\n');
+            if (!string.IsNullOrEmpty(description)) sb.Append(description).Append('\n');
+            if (tags.Count > 0) sb.Append('[').Append(string.Join(", ", tags)).Append("]\n");
+        }
+
+        public string GetTooltip()
+        {
+            var sb = new StringBuilder();
+            BuildTooltip(sb);
+            return sb.ToString().TrimEnd();
+        }
+
+#if UNITY_EDITOR
+        protected virtual void OnValidate()
+        {
+            if (string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(name)) id = name;
+        }
+#endif
+    }
+}
