@@ -29,6 +29,13 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 6f5b5d47ddd76ac4786511e4820e546b
+    m_Address: UI/SkillTreeUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8aa992ebac989a54ba7a8403896a7698
     m_Address: UI/SkillLine
     m_ReadOnly: 0

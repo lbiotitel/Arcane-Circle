@@ -1,0 +1,67 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace UISystem
+{
+    // 팝업은 여러 개 쌓이고 마지막에 연 것이 맨 위에 온다
+    public class PopupContainer : IUIContainer
+    {
+        private readonly UIPool pool;
+        private readonly List<UIBase> opened = new List<UIBase>();
+
+        /// <summary>팝업을 붙일 부모를 받아 만든다.</summary>
+        /// <param name="root">팝업 부모</param>
+        public PopupContainer(Transform root)
+        {
+            pool = new UIPool(root);
+        }
+
+        /// <summary>T 타입 팝업을 맨 위에 연다. 이미 열려 있으면 맨 위로 올리고 반환한다.</summary>
+        /// <param name="onInit">새로 생성했을 때만 호출되는 초기화</param>
+        /// <returns>열린 팝업</returns>
+        public T Open<T>(Action<T> onInit = null) where T : UIBase
+        {
+            T ui = opened.Find(popup => popup is T) as T;
+            if (ui != null)
+            {
+                opened.Remove(ui);
+            }
+            else
+            {
+                ui = pool.Get(onInit);
+                ui.Open();
+            }
+            ui.transform.SetAsLastSibling();
+            opened.Add(ui);
+            return ui;
+        }
+
+        /// <summary>열린 팝업이면 닫고 풀에 넣는다.</summary>
+        /// <param name="ui">닫을 팝업</param>
+        public void Close(UIBase ui)
+        {
+            if (!opened.Remove(ui))
+            {
+                return;
+            }
+            ui.Close();
+            pool.Return(ui);
+        }
+
+        /// <summary>열린 팝업과 풀의 팝업을 모두 파괴한다.</summary>
+        public void Clear()
+        {
+            foreach (UIBase ui in opened)
+            {
+                if (ui != null)
+                {
+                    Object.Destroy(ui.gameObject);
+                }
+            }
+            opened.Clear();
+            pool.Clear();
+        }
+    }
+}
