@@ -16,7 +16,8 @@ namespace SkillTree
 
         public SkillTreeAsset Asset { get; }
 
-        public event Action<int> OnNodeChanged;   // 활성화·환불된 노드 id
+        public event Action<int> OnNodeChanged;                 // 활성화된 노드 id
+        public event Action<IReadOnlyList<int>> OnRefunded;     // 전체 환불된 노드 id 목록
 
         /// <summary>에셋의 노드와 연결로 런타임 트리를 만든다.</summary>
         /// <param name="asset">트리 레이아웃 에셋</param>
@@ -113,10 +114,7 @@ namespace SkillTree
             }
             allocated.Clear();
             currency.Add(ECurrencyType.Essence, total);
-            foreach (int id in refunded)
-            {
-                OnNodeChanged?.Invoke(id);
-            }
+            OnRefunded?.Invoke(refunded);
         }
 
         /// <summary>노드 비용을 반환한다.</summary>

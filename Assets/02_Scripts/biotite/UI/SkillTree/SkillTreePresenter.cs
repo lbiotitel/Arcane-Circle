@@ -1,9 +1,10 @@
 using System;
+using System.Collections.Generic;
 using Currencies;
 
 namespace SkillTree.UI
 {
-    // 스킬 트리 런타임과 뷰를 잇는다: 노드 클릭 → 활성화, 환불 버튼 → 전체 환불, 노드·정수 변경 → 화면 갱신
+    // 스킬 트리 런타임과 뷰를 잇는다: 노드 클릭 → 활성화, 환불 버튼 → 전체 환불, 활성화·환불·정수 변경 → 화면 갱신
     public class SkillTreePresenter : IDisposable
     {
         private readonly SkillTreeRuntime runtime;
@@ -22,6 +23,7 @@ namespace SkillTree.UI
             view.OnNodeClicked += HandleNodeClicked;
             view.OnRefundClicked += HandleRefundClicked;
             runtime.OnNodeChanged += HandleNodeChanged;
+            runtime.OnRefunded += HandleRefunded;
             currency.OnCurrencyChanged += HandleCurrencyChanged;
             Refresh();
         }
@@ -32,6 +34,7 @@ namespace SkillTree.UI
             view.OnNodeClicked -= HandleNodeClicked;
             view.OnRefundClicked -= HandleRefundClicked;
             runtime.OnNodeChanged -= HandleNodeChanged;
+            runtime.OnRefunded -= HandleRefunded;
             currency.OnCurrencyChanged -= HandleCurrencyChanged;
         }
 
@@ -57,9 +60,16 @@ namespace SkillTree.UI
             runtime.RefundAll();
         }
 
-        /// <summary>노드가 바뀌면 이웃 상태도 바뀌므로 전체를 다시 넣는다.</summary>
-        /// <param name="nodeId">바뀐 노드 id</param>
+        /// <summary>노드가 활성화되면 이웃 상태도 바뀌므로 전체를 다시 넣는다.</summary>
+        /// <param name="nodeId">활성화된 노드 id</param>
         private void HandleNodeChanged(int nodeId)
+        {
+            Refresh();
+        }
+
+        /// <summary>전체 환불되면 모든 노드 상태를 다시 넣는다.</summary>
+        /// <param name="nodeIds">환불된 노드 id 목록</param>
+        private void HandleRefunded(IReadOnlyList<int> nodeIds)
         {
             Refresh();
         }
