@@ -1,13 +1,15 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SkillTree.UI
 {
-    // 트리 레이아웃으로 노드·라인을 생성하고, 받은 상태만 그리며 노드 클릭은 이벤트로 내보낸다
+    // 트리 레이아웃으로 노드·라인을 생성하고, 받은 상태만 그리며 노드·환불 버튼 클릭은 이벤트로 내보낸다
     public class SkillTreeView : MonoBehaviour
     {
         [SerializeField] private RectTransform lineRoot;
+        [SerializeField] private Button refundButton;
         [SerializeField] private RectTransform nodeRoot;
         [SerializeField] private float positionScale = 1f;
         [SerializeField] private RectTransform content;       // Lines·Nodes의 부모, 확대·이동 대상
@@ -23,11 +25,13 @@ namespace SkillTree.UI
         private float zoom = 1f;
 
         public event Action<int> OnNodeClicked;
+        public event Action OnRefundClicked;
 
-        /// <summary>화면 좌표 변환에 쓸 루트 캔버스를 찾는다.</summary>
+        /// <summary>화면 좌표 변환에 쓸 루트 캔버스를 찾고 환불 버튼 클릭을 연결한다.</summary>
         private void Awake()
         {
             canvas = GetComponentInParent<Canvas>().rootCanvas;
+            refundButton.onClick.AddListener(HandleRefundClicked);
         }
 
         /// <summary>기존 노드·라인을 지우고 레이아웃으로 새로 생성한다.</summary>
@@ -224,6 +228,12 @@ namespace SkillTree.UI
         private void HandleNodeClicked(int nodeId)
         {
             OnNodeClicked?.Invoke(nodeId);
+        }
+
+        /// <summary>환불 버튼 클릭을 OnRefundClicked 이벤트로 내보낸다.</summary>
+        private void HandleRefundClicked()
+        {
+            OnRefundClicked?.Invoke();
         }
     }
 }

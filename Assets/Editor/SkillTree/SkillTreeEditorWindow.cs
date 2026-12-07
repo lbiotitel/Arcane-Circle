@@ -798,7 +798,7 @@ namespace SkillTree.Editor
             var d = n.data;
             if (d != null)
             {
-                sb.Append("  <color=#999>cost ").Append(d.cost).Append(d.maxRank > 1 ? $" / rank {d.maxRank}" : "").Append("</color>");
+                sb.Append("  <color=#999>cost ").Append(d.cost).Append("</color>");
                 sb.Append("\n<color=#777>").Append(d.GetType().Name).Append(" : ").Append(d.id).Append("</color>");
                 var body = d.GetTooltip();
                 if (body.Length > 0) sb.Append("\n<color=#8ab4ff>").Append(body).Append("</color>");
@@ -1012,7 +1012,7 @@ namespace SkillTree.Editor
                 EditorGUILayout.LabelField(t.ToString(), asset.nodes.Count(n => n.type == t).ToString());
             EditorGUILayout.LabelField("Connections", asset.connections.Count.ToString());
             EditorGUILayout.LabelField("Node Data", asset.nodes.Where(n => n.data != null).Select(n => n.data).Distinct().Count().ToString());
-            EditorGUILayout.LabelField("Total Cost", asset.nodes.Sum(n => n.data ? n.data.cost * n.data.maxRank : 0).ToString());
+            EditorGUILayout.LabelField("Total Cost", asset.nodes.Sum(n => n.data ? n.data.cost : 0).ToString());
 
             EditorGUILayout.Space(6);
             EditorGUILayout.LabelField("Validation", EditorStyles.boldLabel);

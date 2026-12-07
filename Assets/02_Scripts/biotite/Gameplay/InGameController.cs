@@ -4,7 +4,7 @@ using SkillTree.UI;
 using UISystem;
 using UnityEngine;
 
-// 인게임 씬 진입점, 모델과 Presenter를 만들어 연결하고 스킬 포인트와 정수를 맞춘다
+// 인게임 씬 진입점, 모델과 Presenter를 만들어 연결한다
 public class InGameController : MonoBehaviour
 {
     [SerializeField] private InputController inputController;
@@ -27,16 +27,14 @@ public class InGameController : MonoBehaviour
         currency = Managers.Currency;
         ui = Managers.UI;
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
-        skillTree = new SkillTreeRuntime(asset) { AvailablePoints = (int)currency.Get(ECurrencyType.Essence) };
+        skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
         statPresenter = new StatPresenter(player.Stats, statGUI);
         currencyPresenter = new CurrencyPresenter(currency, currencyGUI);
-        skillTree.OnNodeChanged += OnSkillNodeChanged;
-        currency.OnCurrencyChanged += OnCurrencyChanged;
         inputController.OnSkillTreeToggle += OnSkillTreeToggle;
     }
 
-    /// <summary>Presenter·반영기를 정리하고 이벤트 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
+    /// <summary>Presenter·반영기를 정리하고 입력 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
     private void OnDestroy()
     {
         skillTreePresenter?.Dispose();
@@ -47,14 +45,6 @@ public class InGameController : MonoBehaviour
         if (inputController != null)
         {
             inputController.OnSkillTreeToggle -= OnSkillTreeToggle;
-        }
-        if (skillTree != null)
-        {
-            skillTree.OnNodeChanged -= OnSkillNodeChanged;
-        }
-        if (currency != null)
-        {
-            currency.OnCurrencyChanged -= OnCurrencyChanged;
         }
     }
 
@@ -69,36 +59,7 @@ public class InGameController : MonoBehaviour
         skillTreeUI = ui.Sheet.Open<SkillTreeUI>(created =>
         {
             created.Init(skillTree.Asset, inputController);
-            skillTreePresenter = new SkillTreePresenter(skillTree, created.View);
+            skillTreePresenter = new SkillTreePresenter(skillTree, currency, created.View);
         });
-    }
-
-    /// <summary>런타임이 쓰거나 돌려받은 포인트만큼 정수를 차감하거나 더한다.</summary>
-    /// <param name="nodeId">바뀐 노드 id</param>
-    private void OnSkillNodeChanged(int nodeId)
-    {
-        int delta = (int)currency.Get(ECurrencyType.Essence) - skillTree.AvailablePoints;
-        if (delta > 0)
-        {
-            currency.TrySpend(ECurrencyType.Essence, delta);
-        }
-        else if (delta < 0)
-        {
-            currency.Add(ECurrencyType.Essence, -delta);
-        }
-    }
-
-    /// <summary>정수가 바뀌면 스킬 포인트를 맞추고, 트리 Presenter가 있으면 화면을 갱신한다.</summary>
-    /// <param name="type">바뀐 재화 종류</param>
-    /// <param name="oldValue">이전 보유량</param>
-    /// <param name="newValue">새 보유량</param>
-    private void OnCurrencyChanged(ECurrencyType type, double oldValue, double newValue)
-    {
-        if (type != ECurrencyType.Essence)
-        {
-            return;
-        }
-        skillTree.AvailablePoints = (int)newValue;
-        skillTreePresenter?.Refresh();
     }
 }

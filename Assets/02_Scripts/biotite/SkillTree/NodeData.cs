@@ -34,7 +34,7 @@ namespace SkillTree
     /// 여러 노드가 같은 NodeData를 공유할 수 있다 (예: "+10 Strength" 마이너 노드들).
     ///
     /// 확장: 이 클래스를 상속해 필드를 추가하면 에디터의 NodeData 생성 메뉴에 자동으로 나타나고,
-    ///       런타임에서는 SkillTreeRuntime.GetData&lt;T&gt;()로 꺼내 쓴다.
+    ///       런타임에서는 SkillTreeNode.data를 하위 타입으로 캐스팅해 쓴다.
     ///   public class ActiveSkillNodeData : NodeData { public string skillId; public float cooldown; }
     /// </summary>
     [CreateAssetMenu(fileName = "NewNodeData", menuName = "Skill Tree/Node Data")]
@@ -44,7 +44,6 @@ namespace SkillTree
         public string id;
         [TextArea(2, 5)] public string description = "";
         [Min(0)] public int cost = 1;
-        [Min(1)] public int maxRank = 1;
         public List<StatModifier> stats = new List<StatModifier>();
         public List<string> tags = new List<string>();
 
