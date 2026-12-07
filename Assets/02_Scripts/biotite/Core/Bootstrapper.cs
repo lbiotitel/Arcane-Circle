@@ -12,6 +12,7 @@ public class Bootstrapper : MonoBehaviour
     {
         Managers.Scene.NewTransition()
             .LoadResources(Defines.Resource.Label.DATA)
+            .LoadResources(Defines.Resource.Label.UI)
             .LoadScene(firstScene)
             .RunAsync()
             .Forget();

@@ -7,6 +7,7 @@ using UnityEngine;
 public class InGameController : MonoBehaviour
 {
     [SerializeField] private SkillTreeView skillTreeView;
+    [SerializeField] private InputController inputController;
 
     private CurrencyContainer currency;   // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
     private SkillTreeRuntime skillTree;
@@ -20,11 +21,18 @@ public class InGameController : MonoBehaviour
         skillTree.OnNodeChanged += OnSkillNodeChanged;
         currency.OnCurrencyChanged += OnCurrencyChanged;
         skillTreeView.Init(skillTree);
+        inputController.OnZoom += skillTreeView.Zoom;
+        inputController.OnPan += skillTreeView.Pan;
     }
 
-    /// <summary>스킬 트리와 재화 이벤트 구독을 해제한다.</summary>
+    /// <summary>스킬 트리, 재화, 입력 이벤트 구독을 해제한다.</summary>
     private void OnDestroy()
     {
+        if (inputController != null)
+        {
+            inputController.OnZoom -= skillTreeView.Zoom;
+            inputController.OnPan -= skillTreeView.Pan;
+        }
         if (skillTree != null)
         {
             skillTree.OnNodeChanged -= OnSkillNodeChanged;

@@ -15,11 +15,46 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: b9aa13a5514f1a84b917f0f17b6ff313
   m_SerializeEntries:
-  - m_GUID: 44a025e699fac404c90404a8b8a6d249
+  - m_GUID: 3ff5b218152db764693b4ab3f279faf9
     m_Address: Data/SkillTreeAsset
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 42610e2ad4c5c6a429a497095a7f1020
+    m_Address: UI/SkillNode_Keystone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8aa992ebac989a54ba7a8403896a7698
+    m_Address: UI/SkillLine
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8dfef4065b4623841bbc12fdaf6870cb
+    m_Address: UI/SkillNode_Notable
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af3fb71af7e1b514f94718141caffe68
+    m_Address: UI/SkillNode_Start
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d5b9d99229c1eb54e95c537cdc566e2d
+    m_Address: UI/SkillNode_Minor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

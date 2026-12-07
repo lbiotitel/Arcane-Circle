@@ -7,20 +7,21 @@ namespace SkillTree.UI
     // 스킬 노드 하나의 표시와 클릭 전달만 담당한다
     public class SkillNodeView : MonoBehaviour
     {
-        [SerializeField] private int nodeId;
         [SerializeField] private Button button;
         [SerializeField] private Image image;
         [SerializeField] private Color lockedColor = Color.gray;
         [SerializeField] private Color availableColor = Color.white;
         [SerializeField] private Color allocatedColor = Color.yellow;
 
-        public int NodeId => nodeId;
+        public int NodeId { get; private set; }
 
-        /// <summary>클릭 시 노드 id를 넘길 콜백을 연결한다.</summary>
+        /// <summary>노드 id를 정하고 클릭 시 그 id를 넘길 콜백을 연결한다.</summary>
+        /// <param name="nodeId">표시할 노드 id</param>
         /// <param name="onClick">노드 id를 받는 클릭 콜백</param>
-        public void Init(Action<int> onClick)
+        public void Init(int nodeId, Action<int> onClick)
         {
-            button.onClick.AddListener(() => onClick(nodeId));
+            NodeId = nodeId;
+            button.onClick.AddListener(() => onClick(NodeId));
         }
 
         /// <summary>할당 상태에 맞는 색으로 바꾼다.</summary>
