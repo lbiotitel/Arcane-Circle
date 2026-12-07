@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6ae9476bac12cd499164bd0fbf9a67c, type: 3}
+  m_Name: DummySkillTree
+  m_EditorClassIdentifier: Biotite::SkillTree.SkillTreeAsset
+  treeName: Dummy Skill Tree
+  nextId: 6
+  nodes:
+  - id: 1
+    name: Start 1
+    type: 0
+    position: {x: 0, y: 0}
+    icon: {fileID: 0}
+    data: {fileID: 0}
+  - id: 2
+    name: Minor 2
+    type: 1
+    position: {x: 150, y: 0}
+    icon: {fileID: 0}
+    data: {fileID: 0}
+  - id: 3
+    name: Notable 3
+    type: 2
+    position: {x: 300, y: 0}
+    icon: {fileID: 0}
+    data: {fileID: 0}
+  - id: 4
+    name: Minor 4
+    type: 1
+    position: {x: 0, y: 150}
+    icon: {fileID: 0}
+    data: {fileID: 0}
+  - id: 5
+    name: Keystone 5
+    type: 3
+    position: {x: 0, y: 300}
+    icon: {fileID: 0}
+    data: {fileID: 0}
+  connections:
+  - a: 1
+    b: 2
+  - a: 2
+    b: 3
+  - a: 1
+    b: 4
+  - a: 4
+    b: 5

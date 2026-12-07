@@ -10,11 +10,16 @@ namespace Stats
 
         public event Action<Stat, float, float> OnValueChanged;
 
+        /// <summary>스탯 종류를 지정해 생성한다.</summary>
+        /// <param name="statType">이 스탯의 종류</param>
         protected Stat(EStatType statType)
         {
             StatType = statType;
         }
 
+        /// <summary>값이 실제로 바뀌었을 때만 OnValueChanged를 발생시킨다.</summary>
+        /// <param name="oldValue">변경 전 값</param>
+        /// <param name="newValue">변경 후 값</param>
         protected void RaiseValueChanged(float oldValue, float newValue)
         {
             if (oldValue.Equals(newValue))
@@ -24,7 +29,7 @@ namespace Stats
             OnValueChanged?.Invoke(this, oldValue, newValue);
         }
 
-        // 다른 스탯에 건 이벤트 구독 해제
+        /// <summary>다른 스탯에 건 이벤트 구독을 해제한다.</summary>
         public virtual void Dispose()
         {
         }

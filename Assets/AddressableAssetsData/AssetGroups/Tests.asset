@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Tests
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Tests
+  m_GUID: d2b06dc7e75858a4fae51ea253ef2361
+  m_SerializeEntries:
+  - m_GUID: 2fa1c8930b10e7644ada2d9e3b960627
+    m_Address: Tests/ResourceLoaderTestAssetB
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - TestLabel
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 56f1565995c7fce459ccad6403a4c0b9
+    m_Address: Tests/ResourceLoaderTestAsset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - TestLabel
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7e1bf19564d98d741910774f6ac5f897
+    m_Address: Tests/ResourceLoaderTestSprite
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - TestLabel
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b016bcd2d1a86234c90348f51636c1d9, type: 2}
+    - {fileID: 11400000, guid: 9b3fd44f4ee1bab4ebd47c89351c5256, type: 2}
+    m_SchemaDisplayOrder:
+    - Tests_BundledAssetGroupSchema
+    - Tests_ContentUpdateGroupSchema
+  m_IncludeInBuild: 0
+  m_IncludeInBuildMigrated: 1

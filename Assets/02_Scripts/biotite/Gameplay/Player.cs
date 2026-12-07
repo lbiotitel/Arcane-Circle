@@ -6,19 +6,21 @@ public class Player : MonoBehaviour
 {
     public StatContainer Stats { get; private set; }
 
+    /// <summary>스탯 컨테이너를 만들고 기본 스탯을 등록한다.</summary>
     private void Awake()
     {
         Stats = new StatContainer();
         InitializeStats();
     }
 
+    /// <summary>스탯 구독을 해제하고 컨테이너 참조를 비운다.</summary>
     private void OnDestroy()
     {
         Stats?.Dispose();
         Stats = null;
     }
 
-    // 기본 스탯 등록 (배율 스탯은 기본값 1.0)
+    /// <summary>기본 스탯을 등록한다 (배율 스탯은 기본값 1.0).</summary>
     private void InitializeStats()
     {
         // 마나

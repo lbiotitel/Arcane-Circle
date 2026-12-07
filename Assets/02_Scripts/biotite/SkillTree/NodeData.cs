@@ -19,6 +19,8 @@ namespace SkillTree
         public StatModType modType = StatModType.Flat;
         public float value = 10f;
 
+        /// <summary>수정치를 툴팁용 문자열로 만든다.</summary>
+        /// <returns>예: "+10 Strength", "10% increased Strength"</returns>
         public override string ToString() => modType switch
         {
             StatModType.Increased => $"{value:0.##}% increased {stat}",
@@ -46,7 +48,8 @@ namespace SkillTree
         public List<StatModifier> stats = new List<StatModifier>();
         public List<string> tags = new List<string>();
 
-        /// <summary>툴팁 본문. 하위 클래스에서 override해 추가 정보를 붙일 수 있다.</summary>
+        /// <summary>툴팁 본문을 붙인다. 하위 클래스에서 override해 정보를 더할 수 있다.</summary>
+        /// <param name="sb">본문을 붙일 StringBuilder</param>
         public virtual void BuildTooltip(StringBuilder sb)
         {
             foreach (var s in stats) sb.Append(s).Append('\n');
@@ -54,6 +57,8 @@ namespace SkillTree
             if (tags.Count > 0) sb.Append('[').Append(string.Join(", ", tags)).Append("]\n");
         }
 
+        /// <summary>완성된 툴팁 문자열을 반환한다.</summary>
+        /// <returns>툴팁 문자열</returns>
         public string GetTooltip()
         {
             var sb = new StringBuilder();
@@ -62,6 +67,7 @@ namespace SkillTree
         }
 
 #if UNITY_EDITOR
+        /// <summary>id가 비어 있으면 에셋 이름으로 채운다.</summary>
         protected virtual void OnValidate()
         {
             if (string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(name)) id = name;

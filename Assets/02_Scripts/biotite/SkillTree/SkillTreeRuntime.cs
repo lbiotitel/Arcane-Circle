@@ -29,6 +29,8 @@ namespace SkillTree
 
         public event Action<int> OnNodeChanged;
 
+        /// <summary>에셋의 노드와 연결로 런타임 트리를 만든다 (에셋은 수정하지 않음).</summary>
+        /// <param name="asset">트리 레이아웃 에셋</param>
         public SkillTreeRuntime(SkillTreeAsset asset)
         {
             Asset = asset;
@@ -45,13 +47,31 @@ namespace SkillTree
             }
         }
 
+        /// <summary>id로 노드를 찾는다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>노드, 없으면 null</returns>
         public SkillTreeNode GetNode(int id) => nodes.TryGetValue(id, out var n) ? n : null;
+        /// <summary>노드의 게임 데이터를 반환한다.</summary>
+        /// <param name="nodeId">노드 id</param>
+        /// <returns>NodeData, 없으면 null</returns>
         public NodeData GetData(int nodeId) => GetNode(nodeId)?.data;
+        /// <summary>노드의 게임 데이터를 지정 타입으로 반환한다.</summary>
+        /// <param name="nodeId">노드 id</param>
+        /// <returns>지정 타입 데이터, 아니면 null</returns>
         public T GetData<T>(int nodeId) where T : NodeData => GetData(nodeId) as T;
 
+        /// <summary>인접 노드 id 목록을 반환한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>인접 노드 id 목록</returns>
         public IReadOnlyList<int> GetNeighbors(int id) => adjacency.TryGetValue(id, out var l) ? l : (IReadOnlyList<int>)Array.Empty<int>();
         public IEnumerable<int> AllocatedNodes => ranks.Keys;
+        /// <summary>노드의 현재 랭크를 반환한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>랭크, 할당 안 됐으면 0</returns>
         public int GetRank(int id) => ranks.TryGetValue(id, out var r) ? r : 0;
+        /// <summary>노드가 할당돼 있는지 검사한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>할당됐는지</returns>
         public bool IsAllocated(int id) => ranks.ContainsKey(id);
 
         // ───── 비용 규칙 ─────
@@ -68,11 +88,22 @@ namespace SkillTree
         /// <summary>지금까지 구매한 횟수 (무료 Start 노드 제외, 랭크마다 1회).</summary>
         public int Purchases { get; private set; }
 
+        /// <summary>baseCost × growth^n 비용 공식을 만든다.</summary>
+        /// <param name="baseCost">첫 구매 비용</param>
+        /// <param name="growth">구매마다 곱해지는 배율</param>
+        /// <returns>구매 횟수 → 비용 함수</returns>
         public static Func<int, int> Exponential(float baseCost, float growth) =>
             n => Mathf.RoundToInt(baseCost * Mathf.Pow(growth, n));
 
+        /// <summary>이 노드 할당이 구매 횟수에 포함되는지 검사한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>포함되는지</returns>
         private bool CountsAsPurchase(int id) => !(FreeStartNodes && IsStart(id));
 
+        /// <summary>구매 횟수가 purchases일 때 이 노드의 비용을 계산한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <param name="purchases">지금까지 구매 횟수</param>
+        /// <returns>비용</returns>
         private int CostAt(int id, int purchases)
         {
             if (!CountsAsPurchase(id)) return 0;
@@ -80,18 +111,25 @@ namespace SkillTree
             return GetData(id) is NodeData d ? d.cost : 1; // NodeData가 없으면 비용 1
         }
 
-        /// <summary>지금 이 노드를 할당할 때 드는 비용.</summary>
+        /// <summary>지금 이 노드를 할당할 때 드는 비용을 반환한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>비용</returns>
         public int GetCost(int id) => CostAt(id, Purchases);
+        /// <summary>노드의 최대 랭크를 반환한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>최대 랭크 (최소 1)</returns>
         public int GetMaxRank(int id) => GetData(id) is NodeData d ? Mathf.Max(1, d.maxRank) : 1;
 
+        /// <summary>시작 노드인지 검사한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>시작 노드인지</returns>
         private bool IsStart(int id) => nodes.TryGetValue(id, out var n) && n.type == SkillNodeType.Start;
 
         // ───── 최단 경로 ─────
 
-        /// <summary>
-        /// 이미 할당된 노드들(없으면 Start 노드)에서 target까지의 최단 경로 중 아직 할당 안 된 노드를 순서대로 반환.
-        /// 도달 불가거나 이미 할당돼 있으면 빈 리스트.
-        /// </summary>
+        /// <summary>할당된 노드(없으면 시작 노드)에서 target까지 최단 경로의 미할당 노드를 순서대로 반환한다.</summary>
+        /// <param name="target">목표 노드 id</param>
+        /// <returns>경로, 도달 불가거나 이미 할당됐으면 빈 리스트</returns>
         public List<int> FindPathTo(int target)
         {
             var path = new List<int>();
@@ -120,7 +158,9 @@ namespace SkillTree
             return path;
         }
 
-        /// <summary>경로를 앞에서부터 차례로 살 때의 총 비용 (비용 상승 반영).</summary>
+        /// <summary>경로를 앞에서부터 살 때의 총 비용을 계산한다 (비용 상승 반영).</summary>
+        /// <param name="path">할당할 노드 id 순서</param>
+        /// <returns>총 비용</returns>
         public int GetPathCost(IList<int> path)
         {
             int total = 0, purchases = Purchases;
@@ -132,7 +172,9 @@ namespace SkillTree
             return total;
         }
 
-        /// <summary>target까지 최단 경로를 한 번에 할당. 전체 비용을 낼 수 없으면 아무것도 하지 않는다.</summary>
+        /// <summary>target까지 최단 경로를 한 번에 할당한다. 전체 비용을 낼 수 없으면 아무것도 하지 않는다.</summary>
+        /// <param name="target">목표 노드 id</param>
+        /// <returns>할당했는지</returns>
         public bool AllocatePath(int target)
         {
             var path = FindPathTo(target);
@@ -143,7 +185,9 @@ namespace SkillTree
             return true;
         }
 
-        /// <summary>시작 노드이거나, 이미 할당된 노드와 인접해 있으면 할당 가능.</summary>
+        /// <summary>시작 노드이거나 할당된 노드와 인접하고, 포인트와 랭크 여유가 있으면 할당 가능하다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>할당 가능한지</returns>
         public bool CanAllocate(int id)
         {
             if (!nodes.ContainsKey(id)) return false;
@@ -155,6 +199,9 @@ namespace SkillTree
             return false;
         }
 
+        /// <summary>포인트를 내고 노드 랭크를 1 올린다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>할당했는지</returns>
         public bool Allocate(int id)
         {
             if (!CanAllocate(id)) return false;
@@ -165,7 +212,9 @@ namespace SkillTree
             return true;
         }
 
-        /// <summary>해제해도 나머지 할당 노드가 모두 시작 노드와 연결되어 있을 때만 해제 가능.</summary>
+        /// <summary>해제해도 나머지 할당 노드가 모두 시작 노드와 연결돼 있을 때만 해제 가능하다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>해제 가능한지</returns>
         public bool CanRefund(int id)
         {
             if (!IsAllocated(id)) return false;
@@ -184,6 +233,9 @@ namespace SkillTree
             return visited.Count == ranks.Count - 1;
         }
 
+        /// <summary>노드 랭크를 1 내리고 마지막으로 낸 비용을 돌려준다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>해제했는지</returns>
         public bool Refund(int id)
         {
             if (!CanRefund(id)) return false;
@@ -195,7 +247,10 @@ namespace SkillTree
             return true;
         }
 
-        /// <summary>최종 스탯 = (base + Flat합) * (1 + Increased합/100) * Π(1 + More/100)</summary>
+        /// <summary>할당된 노드로 최종 스탯을 계산한다: (base + Flat합) × (1 + Increased합/100) × Π(1 + More/100)</summary>
+        /// <param name="stat">스탯 이름</param>
+        /// <param name="baseValue">기본값</param>
+        /// <returns>최종 스탯</returns>
         public float GetStat(string stat, float baseValue = 0f)
         {
             float flat = 0f, inc = 0f, more = 1f;
@@ -220,7 +275,8 @@ namespace SkillTree
             return (baseValue + flat) * (1f + inc / 100f) * more;
         }
 
-        // 세이브용: 할당 상태 저장/복원 (노드 id 목록, 랭크 수만큼 반복)
+        /// <summary>세이브용으로 할당 상태를 노드 id 목록으로 만든다 (랭크 수만큼 반복).</summary>
+        /// <returns>노드 id 목록</returns>
         public List<int> SaveAllocation()
         {
             var list = new List<int>();
@@ -228,6 +284,8 @@ namespace SkillTree
             return list;
         }
 
+        /// <summary>세이브된 노드 id 목록으로 할당 상태를 복원한다. 없는 id는 무시한다.</summary>
+        /// <param name="ids">SaveAllocation으로 만든 노드 id 목록</param>
         public void LoadAllocation(IEnumerable<int> ids)
         {
             ranks.Clear();

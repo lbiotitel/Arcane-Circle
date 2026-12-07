@@ -16,6 +16,12 @@ namespace Stats
 
         public override float Value => cachedValue;
 
+        /// <summary>모디파이어를 합산하는 스탯을 생성한다.</summary>
+        /// <param name="statType">이 스탯의 종류</param>
+        /// <param name="baseValue">모디파이어 적용 전 기본값</param>
+        /// <param name="min">최종값 하한</param>
+        /// <param name="max">최종값 상한</param>
+        /// <param name="parent">모디파이어를 함께 합산할 상위 스탯 (없으면 null)</param>
         public ModifierStat(EStatType statType, float baseValue,
             float min = float.MinValue, float max = float.MaxValue, ModifierStat parent = null)
             : base(statType)
@@ -37,12 +43,17 @@ namespace Stats
             cachedValue = Calculate();
         }
 
+        /// <summary>모디파이어를 추가하고 값을 다시 계산한다.</summary>
+        /// <param name="modifier">추가할 모디파이어</param>
         public void AddModifier(StatModifier modifier)
         {
             modifiers.Add(modifier);
             Refresh();
         }
 
+        /// <summary>모디파이어 하나를 제거하고 값을 다시 계산한다.</summary>
+        /// <param name="modifier">제거할 모디파이어</param>
+        /// <returns>제거했는지</returns>
         public bool RemoveModifier(StatModifier modifier)
         {
             if (!modifiers.Remove(modifier))
@@ -53,7 +64,9 @@ namespace Stats
             return true;
         }
 
-        // source가 건 모디파이어 전부 제거, 제거한 개수 반환
+        /// <summary>source가 건 모디파이어를 전부 제거한다.</summary>
+        /// <param name="source">모디파이어를 건 주체</param>
+        /// <returns>제거한 개수</returns>
         public int RemoveModifier(object source)
         {
             int removed = modifiers.RemoveAll(m => m.Source != null && m.Source == source);
@@ -64,6 +77,7 @@ namespace Stats
             return removed;
         }
 
+        /// <summary>상위 스탯 구독을 해제한다.</summary>
         public override void Dispose()
         {
             if (parent != null)
@@ -72,11 +86,16 @@ namespace Stats
             }
         }
 
+        /// <summary>상위 스탯이 바뀌면 값을 다시 계산한다.</summary>
+        /// <param name="stat">바뀐 상위 스탯</param>
+        /// <param name="oldValue">변경 전 값</param>
+        /// <param name="newValue">변경 후 값</param>
         private void HandleParentChanged(Stat stat, float oldValue, float newValue)
         {
             Refresh();
         }
 
+        /// <summary>값을 다시 계산하고 바뀌었으면 알린다.</summary>
         private void Refresh()
         {
             float oldValue = cachedValue;
@@ -84,6 +103,8 @@ namespace Stats
             RaiseValueChanged(oldValue, cachedValue);
         }
 
+        /// <summary>자신과 상위 스탯의 모디파이어로 최종값을 계산한다.</summary>
+        /// <returns>clamp된 최종값</returns>
         private float Calculate()
         {
             float flat = 0f;
@@ -100,6 +121,11 @@ namespace Stats
             return Mathf.Clamp(result, minValue, maxValue);
         }
 
+        /// <summary>모디파이어 목록을 종류별로 누적한다.</summary>
+        /// <param name="source">누적할 모디파이어 목록</param>
+        /// <param name="flat">고정값 합</param>
+        /// <param name="percentAdd">증가(%) 합</param>
+        /// <param name="percentMult">배율 곱</param>
         private static void Accumulate(List<StatModifier> source, ref float flat, ref float percentAdd, ref float percentMult)
         {
             foreach (StatModifier modifier in source)
