@@ -1,9 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace SkillTree.UI
 {
-    // 런타임의 트리 에셋으로 노드·라인을 생성해 그리고, 노드 클릭은 런타임에 위임한다
+    // 트리 레이아웃으로 노드·라인을 생성하고, 받은 상태만 그리며 노드 클릭은 이벤트로 내보낸다
     public class SkillTreeView : MonoBehaviour
     {
         [SerializeField] private RectTransform lineRoot;
@@ -14,12 +15,14 @@ namespace SkillTree.UI
         [SerializeField] private float maxZoom = 2.5f;
         [SerializeField] private float zoomStep = 0.1f;       // 휠 한 칸당 배율 변화
 
-        private readonly List<SkillNodeView> nodeViews = new List<SkillNodeView>();
+        private readonly Dictionary<int, SkillNodeView> nodeViews = new Dictionary<int, SkillNodeView>();
         private readonly List<SkillLineView> lineViews = new List<SkillLineView>();
-        private SkillTreeRuntime runtime;
+        private readonly HashSet<int> allocatedIds = new HashSet<int>();   // 라인 활성 판정용
         private Canvas canvas;
         private Vector2 treeSize;   // 여백을 포함한 트리 크기 (UI 단위)
         private float zoom = 1f;
+
+        public event Action<int> OnNodeClicked;
 
         /// <summary>화면 좌표 변환에 쓸 루트 캔버스를 찾는다.</summary>
         private void Awake()
@@ -27,40 +30,39 @@ namespace SkillTree.UI
             canvas = GetComponentInParent<Canvas>().rootCanvas;
         }
 
-        /// <summary>런타임 이벤트 구독을 해제한다.</summary>
-        private void OnDestroy()
+        /// <summary>기존 노드·라인을 지우고 레이아웃으로 새로 생성한다.</summary>
+        /// <param name="layout">그릴 트리 레이아웃</param>
+        public void Build(SkillTreeAsset layout)
         {
-            if (runtime != null)
-            {
-                runtime.OnNodeChanged -= OnNodeChanged;
-            }
-        }
-
-        /// <summary>바깥에서 만든 런타임을 연결하고 트리를 새로 생성해 그린다.</summary>
-        /// <param name="runtime">표시할 스킬 트리 런타임</param>
-        public void Init(SkillTreeRuntime runtime)
-        {
-            if (this.runtime != null)
-            {
-                this.runtime.OnNodeChanged -= OnNodeChanged;
-            }
-            this.runtime = runtime;
             Clear();
-            Build(runtime.Asset);
-            runtime.OnNodeChanged += OnNodeChanged;
-            Refresh();
+            CreateViews(layout);
         }
 
-        /// <summary>모든 노드·라인 뷰를 런타임 상태로 갱신한다.</summary>
-        public void Refresh()
+        /// <summary>노드 색을 바꾸고 그 노드에 이어진 라인의 활성 여부를 갱신한다.</summary>
+        /// <param name="nodeId">노드 id</param>
+        /// <param name="allocated">할당됐는지</param>
+        /// <param name="canAllocate">지금 할당 가능한지</param>
+        public void SetNodeState(int nodeId, bool allocated, bool canAllocate)
         {
-            foreach (SkillNodeView nodeView in nodeViews)
+            if (!nodeViews.TryGetValue(nodeId, out SkillNodeView nodeView))
             {
-                nodeView.Refresh(runtime.IsAllocated(nodeView.NodeId), runtime.CanAllocate(nodeView.NodeId));
+                return;
+            }
+            nodeView.Refresh(allocated, canAllocate);
+            if (allocated)
+            {
+                allocatedIds.Add(nodeId);
+            }
+            else
+            {
+                allocatedIds.Remove(nodeId);
             }
             foreach (SkillLineView lineView in lineViews)
             {
-                lineView.Refresh(runtime.IsAllocated(lineView.FromId) && runtime.IsAllocated(lineView.ToId));
+                if (lineView.FromId == nodeId || lineView.ToId == nodeId)
+                {
+                    lineView.Refresh(allocatedIds.Contains(lineView.FromId) && allocatedIds.Contains(lineView.ToId));
+                }
             }
         }
 
@@ -109,7 +111,7 @@ namespace SkillTree.UI
 
         /// <summary>에셋의 연결과 노드마다 프리팹을 생성해 배치하고, 트리 크기와 화면 위치를 초기화한다.</summary>
         /// <param name="asset">그릴 트리 에셋</param>
-        private void Build(SkillTreeAsset asset)
+        private void CreateViews(SkillTreeAsset asset)
         {
             Vector2 center = GetCenter(asset);
             treeSize = GetSize(asset) * positionScale * (1f + 2f * marginRatio);
@@ -133,15 +135,15 @@ namespace SkillTree.UI
             {
                 SkillNodeView nodeView = Instantiate(GetNodePrefab(node.type), nodeRoot);
                 ((RectTransform)nodeView.transform).anchoredPosition = ToUIPosition(node.position, center);
-                nodeView.Init(node.id, OnNodeClicked);
-                nodeViews.Add(nodeView);
+                nodeView.Init(node.id, HandleNodeClicked);
+                nodeViews.Add(node.id, nodeView);
             }
         }
 
         /// <summary>이전에 생성한 노드·라인 뷰를 모두 파괴한다.</summary>
         private void Clear()
         {
-            foreach (SkillNodeView nodeView in nodeViews)
+            foreach (SkillNodeView nodeView in nodeViews.Values)
             {
                 Destroy(nodeView.gameObject);
             }
@@ -151,6 +153,7 @@ namespace SkillTree.UI
             }
             nodeViews.Clear();
             lineViews.Clear();
+            allocatedIds.Clear();
         }
 
         /// <summary>노드 좌표 범위의 중심을 구한다.</summary>
@@ -216,18 +219,11 @@ namespace SkillTree.UI
             return Managers.Resource.Get<GameObject>(address).GetComponent<SkillNodeView>();
         }
 
-        /// <summary>클릭된 노드 할당을 런타임에 맡긴다. Init 전 클릭은 무시한다.</summary>
+        /// <summary>노드 클릭을 OnNodeClicked 이벤트로 내보낸다.</summary>
         /// <param name="nodeId">클릭된 노드 id</param>
-        private void OnNodeClicked(int nodeId)
+        private void HandleNodeClicked(int nodeId)
         {
-            runtime?.Allocate(nodeId);
-        }
-
-        /// <summary>노드가 바뀌면 이웃·포인트 상태도 바뀌므로 전체를 다시 그린다.</summary>
-        /// <param name="nodeId">바뀐 노드 id</param>
-        private void OnNodeChanged(int nodeId)
-        {
-            Refresh();
+            OnNodeClicked?.Invoke(nodeId);
         }
     }
 }
