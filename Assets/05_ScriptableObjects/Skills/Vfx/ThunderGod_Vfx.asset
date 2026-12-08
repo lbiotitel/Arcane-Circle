@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: ThunderGod_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 8268266142834945695, guid: f47b26fb11b3a5d4a85d0376f8455a4f, type: 3}
+  spawnOrigin: 1
+  motionType: 0
+  duration: 0.3
+  lifetime: 1.3
+  spawnOffset: {x: 0, y: 25, z: 3}
+  curveHeight: 0
+  spawnSpread: 4
+  hitCount: 1
+  impactPrefab: {fileID: 6379868982313640418, guid: 8942d64866182b6449a44cdc77f615c2, type: 3}
+  impactLifetime: 3.5

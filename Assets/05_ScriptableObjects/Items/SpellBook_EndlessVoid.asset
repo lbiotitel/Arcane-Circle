@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbdf33f251d2e8247af1950750659a23, type: 3}
+  m_Name: SpellBook_EndlessVoid
+  m_EditorClassIdentifier: Biotite::Items.SpellBookData
+  id: spellbook_endless_void
+  displayName: "\uBB34\uD55C \uACF5\uD5C8 \uB9C8\uBC95\uC11C"
+  grade: 4
+  description: "\uACF5\uD5C8\uC758 \uAD11\uC120 \uB450 \uC904\uB85C \uB05D\uC5C6\uC774
+    \uCC22\uB294\uB2E4."
+  price: 1500
+  prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
+  holdPosition: {x: -0.05, y: 0.05, z: 0}
+  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  skill: {fileID: 11400000, guid: 85178b8ba1f63314fb2e7a5b3acb54d4, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: ThornStorm_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 8942007433945495719, guid: 59c363ae5d6c9d84c80b7917aa243802, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.6
+  lifetime: 1.6
+  spawnOffset: {x: 0, y: 2.5, z: 0}
+  curveHeight: 3
+  spawnSpread: 2
+  hitCount: 1
+  impactPrefab: {fileID: 7227745318514458680, guid: 3b68d2a8e3c615d4b8e7379dbc0e728c, type: 3}
+  impactLifetime: 2.5

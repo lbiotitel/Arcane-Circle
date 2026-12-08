@@ -2,10 +2,11 @@ using Combat;
 using UnityEngine;
 using UnityEngine.Pool;
 
-// 데미지 숫자를 풀에서 꺼내 띄우고 연출이 끝나면 돌려받는다
+// 맞은 월드 위치를 화면 좌표로 바꿔 데미지 숫자를 풀에서 꺼내 띄우고 연출이 끝나면 돌려받는다
 public class DamageTextSpawner : MonoBehaviour
 {
     [SerializeField] private DamageText prefab;
+    [SerializeField] private RectTransform root;   // 숫자를 붙일 화면 공간 부모 (HUD 캔버스 아래)
 
     private ObjectPool<DamageText> pool;
 
@@ -13,7 +14,7 @@ public class DamageTextSpawner : MonoBehaviour
     private void Awake()
     {
         pool = new ObjectPool<DamageText>(
-            () => Instantiate(prefab, transform),
+            () => Instantiate(prefab, root, false),
             text => text.gameObject.SetActive(true),
             text => text.gameObject.SetActive(false),
             text =>
@@ -31,12 +32,17 @@ public class DamageTextSpawner : MonoBehaviour
         pool?.Dispose();
     }
 
-    /// <summary>위치에 피해 숫자를 띄운다.</summary>
-    /// <param name="position">띄울 월드 위치</param>
+    /// <summary>맞은 월드 위치의 화면 좌표에 피해 숫자를 띄운다. 카메라 뒤면 띄우지 않는다.</summary>
+    /// <param name="worldPosition">맞은 월드 위치</param>
     /// <param name="result">표시할 피해 결과</param>
-    public void Show(Vector3 position, DamageResult result)
+    public void Show(Vector3 worldPosition, DamageResult result)
     {
-        pool.Get().Play(position, result, Release);
+        Vector3 screen = Camera.main.WorldToScreenPoint(worldPosition);
+        if (screen.z <= 0f)
+        {
+            return;
+        }
+        pool.Get().Play(screen, result, Release);
     }
 
     /// <summary>연출이 끝난 숫자를 풀에 돌려준다.</summary>

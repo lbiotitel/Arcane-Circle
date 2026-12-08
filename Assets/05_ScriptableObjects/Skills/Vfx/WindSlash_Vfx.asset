@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: WindSlash_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 7104392180074540825, guid: ae4573f935766bb42bfe049d8d76da52, type: 3}
+  spawnOrigin: 1
+  motionType: 2
+  duration: 0.3
+  lifetime: 0.90000004
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 5293017395203828472, guid: 2c6241e2a97e98c4189aa7247f54eafc, type: 3}
+  impactLifetime: 2.5

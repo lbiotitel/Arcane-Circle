@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: AbsoluteZero_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 2497067415425919965, guid: a04eb0595e3c55742b22d9ab94684e8d, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 1
+  lifetime: 2
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 3
+  impactPrefab: {fileID: 1262855179439408522, guid: e183a6d93c9ce2a41a7eb37334752daf, type: 3}
+  impactLifetime: 3

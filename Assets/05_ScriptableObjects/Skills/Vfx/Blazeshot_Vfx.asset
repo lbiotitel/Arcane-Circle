@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Blazeshot_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 6621227893557837343, guid: e3b2e76446fc7aa4e99d610891a121fc, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.7
+  lifetime: 1.8
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 1.5
+  impactPrefab: {fileID: 3369329209038199838, guid: d23247691f7bb584fbc12606a546a82f, type: 3}
+  impactLifetime: 2.5

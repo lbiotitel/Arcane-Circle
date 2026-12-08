@@ -15,6 +15,7 @@ MonoBehaviour:
   id: spellbook_fireball
   displayName: "\uD654\uC5FC\uAD6C \uB9C8\uBC95\uC11C"
   grade: 0
+  description: "\uC791\uC740 \uD654\uC5FC\uAD6C\uB97C \uACE1\uC120\uC73C\uB85C \uB358\uC9C4\uB2E4."
   price: 25
   prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
   holdPosition: {x: -0.05, y: 0.05, z: 0}

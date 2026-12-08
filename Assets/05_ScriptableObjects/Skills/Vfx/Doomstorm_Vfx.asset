@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Doomstorm_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 2112224958460610313, guid: 2fd5ef5b4fd0d564e8a4117d4a6f4529, type: 3}
+  spawnOrigin: 1
+  motionType: 3
+  duration: 3
+  lifetime: 3.6
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 16
+  impactPrefab: {fileID: 7026943233902019574, guid: 619ecb6801cc9934ca95c8c4245143c5, type: 3}
+  impactLifetime: 5

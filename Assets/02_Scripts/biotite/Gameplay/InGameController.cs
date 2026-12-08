@@ -1,5 +1,6 @@
 using Currencies;
 using GameEvents;
+using Items;
 using Skills.UI;
 using SkillTree;
 using SkillTree.UI;
@@ -9,7 +10,13 @@ using UnityEngine;
 // 인게임 씬 진입점, 모델과 Presenter를 만들어 연결한다
 public class InGameController : MonoBehaviour
 {
-    [SerializeField] private Player player;
+    [SerializeField] private Transform playerSpawnPoint;   // 플레이어를 만들 위치
+    private Player player;                // PlayerFactory가 만든 플레이어
+
+    [SerializeField] private HeldItemLabel heldItemLabel;
+    [SerializeField] private Breakables.BreakableSpawner breakableSpawner;
+    [SerializeField] private Breakables.RewardSpawner rewardSpawner;
+
     [SerializeField] private StatGUI statGUI;
     [SerializeField] private PlayerHUD playerHUD;
     [SerializeField] private InteractionPromptGUI interactionPromptGUI;
@@ -18,22 +25,29 @@ public class InGameController : MonoBehaviour
     private CurrencyContainer currency;   // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
     private UIContainer ui;               // 종료 시 Managers가 먼저 사라져도 UI를 정리할 수 있게 캐시
     private EventManager events;          // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
+
     private SkillTreeRuntime skillTree;
     private SkillTreeStatApplier skillTreeStatApplier;
+
     private StatPresenter statPresenter;
     private PlayerHUDPresenter playerHUDPresenter;
     private InteractionPromptPresenter interactionPromptPresenter;
     private CrosshairPresenter crosshairPresenter;
+
     private SkillTreeUI skillTreeUI;                 // 처음 열 때 생성된다
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
 
-    /// <summary>트리 런타임과 스탯 반영기, 스탯·HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
+    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 트리 런타임과 스탯 반영기, 스탯·HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
         currency = Managers.Player.Currency;
         ui = Managers.UI;
         events = Managers.Event;
+        player = PlayerFactory.Create(playerSpawnPoint.position, playerSpawnPoint.rotation, gameObject.scene);
+        player.GetComponent<InteractionController>().SetHeldLabel(heldItemLabel);
+        breakableSpawner.Init(player);
+        rewardSpawner.Init(player);
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
@@ -43,6 +57,12 @@ public class InGameController : MonoBehaviour
         crosshairPresenter = new CrosshairPresenter(events, crosshairGUI);
         player.Input.OnSkillTreeToggle += OnSkillTreeToggle;
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
+    }
+
+    /// <summary>HUD 스킬 칸의 쿨타임을 갱신한다.</summary>
+    private void Update()
+    {
+        playerHUDPresenter?.Tick();
     }
 
     /// <summary>Presenter·반영기를 정리하고 입력·이벤트 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
@@ -82,6 +102,7 @@ public class InGameController : MonoBehaviour
     /// <param name="evt">스킬 UI 열기 요청 이벤트</param>
     private void HandleSkillUIOpenRequested(SkillUIOpenRequestedEvent evt)
     {
-        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created));
+        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created,
+            Managers.Resource.GetAll<SpellBookData>(), ui.Popup));
     }
 }

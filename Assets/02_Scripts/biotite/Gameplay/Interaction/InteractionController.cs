@@ -19,6 +19,13 @@ public class InteractionController : MonoBehaviour
 
     public event Action<bool> OnTargetChanged;   // 상호작용할 대상을 보고 있는지
 
+    /// <summary>들고 있는 물건 이름을 보여줄 라벨을 받는다 (씬 UI라 생성 후 연결).</summary>
+    /// <param name="label">씬의 HUD 라벨</param>
+    public void SetHeldLabel(HeldItemLabel label)
+    {
+        heldLabel = label;
+    }
+
     /// <summary>플레이어·입력을 찾고 상호작용·사용 입력을 구독한다.</summary>
     private void Awake()
     {
@@ -112,12 +119,16 @@ public class InteractionController : MonoBehaviour
         }
     }
 
-    /// <summary>오두막(전투 모드 아님)에서 잠기지 않았고 든 물건이 IUsable이면 사용한다. 파괴의 방의 좌클릭은 마나 공급용이다.</summary>
+    /// <summary>오두막(전투 모드 아님)에서 잠기지 않았고 든 물건이 IUsable이면 사용하고, 없어졌으면 손을 비운다. 파괴의 방의 좌클릭은 마나 공급용이다.</summary>
     private void HandleUse()
     {
-        if (!player.IsLocked && !player.IsBattle && held is IUsable usable)
+        if (!player.IsLocked && !player.IsBattle && held is IUsable usable && usable.Use())
         {
-            usable.Use();
+            held = null;   // 사용해서 없어진 물건은 더 들고 있지 않는다
+            if (heldLabel != null)
+            {
+                heldLabel.Hide();
+            }
         }
     }
 }

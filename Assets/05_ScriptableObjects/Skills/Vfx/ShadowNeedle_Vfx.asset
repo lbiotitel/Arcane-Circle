@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: ShadowNeedle_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 485603222790836784, guid: 150ba9869012ae440b3cde396de2d996, type: 3}
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.35
+  lifetime: 1.35
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 0
+  spawnSpread: 0.3
+  hitCount: 1
+  impactPrefab: {fileID: 3901267173376054567, guid: 2cbc771b648f3b54688403a775df933f, type: 3}
+  impactLifetime: 2.5

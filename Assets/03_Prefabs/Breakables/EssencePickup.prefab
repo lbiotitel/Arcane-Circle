@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7941372733109013579
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3892060026345942441}
+  - component: {fileID: 6326349743912642292}
+  m_Layer: 0
+  m_Name: EssencePickup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3892060026345942441
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7941372733109013579}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6707073408956086828}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6326349743912642292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7941372733109013579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bce92f34c45f5540a4860800ac660ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Biotite::Breakables.RewardPickup
+  scatterRadius: 1.2
+  jumpPower: 1
+  scatterDuration: 0.45
+  startSpeed: 2
+  acceleration: 30
+  arriveDistance: 0.6
+  arriveScale: 0.3
+--- !u!1001 &2469855855571405184
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3892060026345942441}
+    m_Modifications:
+    - target: {fileID: 7585534241127229249, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_Name
+      value: Visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+--- !u!4 &6707073408956086828 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9174676222755156908, guid: bbfc0ee0feca1f24aa63b04c63bbbaaf, type: 3}
+  m_PrefabInstance: {fileID: 2469855855571405184}
+  m_PrefabAsset: {fileID: 0}

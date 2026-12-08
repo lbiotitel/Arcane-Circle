@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: IceSpear_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
-  prefab: {fileID: 2374901705010446669, guid: be15969a4d6e1c44bbe7a583269bf5e5, type: 3}
+  prefab: {fileID: 6984225389201645988, guid: 8ace9c3d96beb2846becdbf8dae58038, type: 3}
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
   lifetime: 1.2
   spawnOffset: {x: -0.6, y: 1.2, z: 1.8}
   curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 0}
+  impactLifetime: 2

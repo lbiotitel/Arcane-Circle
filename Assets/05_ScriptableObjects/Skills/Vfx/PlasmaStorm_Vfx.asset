@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: PlasmaStorm_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 1829818375160024677, guid: d177e4325db59114d92e644fa7e8108f, type: 3}
+  spawnOrigin: 1
+  motionType: 3
+  duration: 2.6
+  lifetime: 3.1999998
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 12
+  impactPrefab: {fileID: 7364773188151427050, guid: 3f2dd01b1f472774ebd5d923b12265ee, type: 3}
+  impactLifetime: 3.5

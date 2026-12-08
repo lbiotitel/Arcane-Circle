@@ -29,17 +29,24 @@ public class Player : MonoBehaviour
 
     public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
-    /// <summary>스탯·레이더·스킬 시전기를 만들고 입력·캐릭터 컨트롤러·시점을 가져와 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>입력·캐릭터 컨트롤러·시점 컴포넌트를 가져오고 입력을 구독한다. 스탯은 Init에서 만든다.</summary>
     private void Awake()
     {
-        Stats = new StatContainer();
-        InitializeStats();
         Input = GetComponent<InputController>();
         controller = GetComponent<CharacterController>();
         PlayerCamera = GetComponent<PlayerCamera>();
+        Input.OnMove += HandleMove;
+    }
+
+    /// <summary>데이터의 초기 스탯으로 스탯을 만들고 레이더·스킬 시전기와 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
+    public void Init(PlayerData data)
+    {
+        Stats = data.CreateStats();
+        Stats.OnStatChanged += HandleStatChanged;
+        ApplySlotCount();
         Radar = new TargetRadar(radarRadius, radarInterval);
         Caster = new SkillCaster(this, Managers.Player.Skills);
-        Input.OnMove += HandleMove;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
         stateMachine.AddState(new PlayerLockState());
@@ -63,10 +70,26 @@ public class Player : MonoBehaviour
         events = null;
     }
 
-    /// <summary>매 프레임 상태 머신을 돌린다.</summary>
+    /// <summary>매 프레임 상태 머신을 돌린다 (Init 전에는 아무것도 하지 않는다).</summary>
     private void Update()
     {
-        stateMachine.UpdateState(Time.deltaTime);
+        stateMachine?.UpdateState(Time.deltaTime);
+    }
+
+    /// <summary>스킬 슬롯 수 스탯이 바뀌면 슬롯 수에 반영한다.</summary>
+    /// <param name="type">바뀐 스탯</param>
+    /// <param name="oldValue">변경 전 값</param>
+    /// <param name="newValue">변경 후 값</param>
+    private void HandleStatChanged(EStatType type, float oldValue, float newValue)
+    {
+        if (type == EStatType.SkillSlotCount) ApplySlotCount();
+    }
+
+    /// <summary>스킬 슬롯 수 스탯을 반올림해 스킬 컨테이너에 적용한다. 스탯이 없으면 그대로 둔다.</summary>
+    private void ApplySlotCount()
+    {
+        float value = Stats.GetValue(EStatType.SkillSlotCount);
+        if (value > 0f) Managers.Player.Skills.SetSlotCount(Mathf.RoundToInt(value));
     }
 
     /// <summary>입력 구독, 스킬 시전기, 스탯 구독을 해제한다.</summary>
@@ -78,6 +101,7 @@ public class Player : MonoBehaviour
         }
         Caster?.Dispose();
         Caster = null;
+        if (Stats != null) Stats.OnStatChanged -= HandleStatChanged;
         Stats?.Dispose();
         Stats = null;
     }
@@ -170,40 +194,5 @@ public class Player : MonoBehaviour
     private void HandleMove(Vector2 direction)
     {
         MoveDirection = direction;
-    }
-
-    /// <summary>기본 스탯을 등록한다 (배율 스탯은 기본값 1.0).</summary>
-    private void InitializeStats()
-    {
-        // 마나
-        ModifierStat maxMana = new ModifierStat(EStatType.MaxMana, 50f, 0f);
-        Stats.AddStat(maxMana);
-        Stats.AddStat(new ResourceStat(EStatType.Mana, maxMana));
-        Stats.AddStat(new ModifierStat(EStatType.ManaPerClick, 4f, 0f));
-        Stats.AddStat(new ModifierStat(EStatType.ManaRegen, 1.5f, 0f));
-        Stats.AddStat(new ModifierStat(EStatType.ManaCostMultiplier, 1f, 0.2f));
-
-        // 공격
-        Stats.AddStat(new ModifierStat(EStatType.SpellPower, 2f, 0f));
-        Stats.AddStat(new ModifierStat(EStatType.Damage, 1f, 0f));
-        Stats.AddStat(new ModifierStat(EStatType.CritChance, 0f, 0f, 1f));
-        Stats.AddStat(new ModifierStat(EStatType.CritDamage, 2.5f, 0f));
-        Stats.AddStat(new ModifierStat(EStatType.CooldownAcceleration, 1f, 0f));
-
-        // 속성 (각 속성은 전 속성 모디파이어를 합산)
-        ModifierStat allElement = new ModifierStat(EStatType.AllElementDamage, 1f, 0f);
-        Stats.AddStat(allElement);
-        Stats.AddStat(new ModifierStat(EStatType.FireDamage, 1f, 0f, parent: allElement));
-        Stats.AddStat(new ModifierStat(EStatType.WaterDamage, 1f, 0f, parent: allElement));
-        Stats.AddStat(new ModifierStat(EStatType.EarthDamage, 1f, 0f, parent: allElement));
-        Stats.AddStat(new ModifierStat(EStatType.LightDamage, 1f, 0f, parent: allElement));
-        Stats.AddStat(new ModifierStat(EStatType.DarkDamage, 1f, 0f, parent: allElement));
-
-        // 보상
-        Stats.AddStat(new ModifierStat(EStatType.GoldGain, 1f, 0f));
-        Stats.AddStat(new ModifierStat(EStatType.EssenceGain, 1f, 0f));
-
-        // 이동
-        Stats.AddStat(new ModifierStat(EStatType.MoveSpeed, 5f, 0f));
     }
 }

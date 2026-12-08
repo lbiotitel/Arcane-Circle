@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Lightning_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
-  prefab: {fileID: 6275196997387888742, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+  prefab: {fileID: 7968887644354280322, guid: 5889c06055277e2498fac24f454b8a80, type: 3}
   spawnOrigin: 1
   motionType: 2
   duration: 0.15
   lifetime: 1.5
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 0}
+  impactLifetime: 2

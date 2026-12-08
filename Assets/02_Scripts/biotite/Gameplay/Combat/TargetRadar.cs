@@ -21,13 +21,17 @@ namespace Combat
             this.interval = interval;
         }
 
-        /// <summary>간격이 지나면 중심 주변을 훑어 가장 가까운 대상을 Current로 정한다.</summary>
+        /// <summary>잡은 대상이 사라졌으면 놓고, 간격이 지났거나 대상이 없으면 중심 주변을 훑어 가장 가까운 대상을 Current로 정한다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="center">탐색 중심</param>
         public void Tick(float deltaTime, Vector3 center)
         {
+            if (Current is Component component && (component == null || !component.gameObject.activeInHierarchy))
+            {
+                Current = null;   // 부서져 풀에 돌아간 대상에는 쏘지 않는다
+            }
             timer -= deltaTime;
-            if (timer > 0f)
+            if (timer > 0f && Current != null)   // 대상이 없으면 매 프레임 찾는다
             {
                 return;
             }

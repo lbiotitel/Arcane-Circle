@@ -7,15 +7,19 @@ using Object = UnityEngine.Object;
 
 namespace Skills
 {
-    // 슬롯 스킬을 만들어 돌리고 투사체를 풀링해 움직인다, 슬롯이 바뀌었을 때만 다시 만든다
+    // 슬롯 스킬을 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 슬롯이 바뀌었을 때만 다시 만든다
     public class SkillCaster : IDisposable
     {
         private readonly Player self;
         private readonly SkillContainer container;
         private readonly List<SkillBase> skills = new List<SkillBase>();
         private readonly List<Projectile> projectiles = new List<Projectile>();
+        private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
         private bool dirty = true;   // 슬롯이 바뀌어 다시 만들어야 하는지
+
+        public IReadOnlyList<SkillBase> Skills => skills;
+        public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
 
         /// <summary>시전자와 슬롯 컨테이너를 받아 슬롯 변경을 구독한다.</summary>
         /// <param name="self">시전자</param>
@@ -44,9 +48,10 @@ namespace Skills
                     skills.Add(skill);
                 }
             }
+            OnBuilt?.Invoke();
         }
 
-        /// <summary>스킬의 발동을 검사하고 투사체를 움직이며, 도착하면 맞히고 lifetime이 끝나면 풀에 돌려준다.</summary>
+        /// <summary>스킬의 발동을 검사하고 투사체를 움직이며, 도착하면 도착 VFX를 내고 맞히고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="target">현재 대상, 없으면 null</param>
         public void Tick(float deltaTime, ITargetable target)
@@ -58,10 +63,12 @@ namespace Skills
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 Projectile projectile = projectiles[i];
-                bool finished = projectile.Tick(deltaTime, out bool arrived);
-                if (arrived)
+                bool finished = projectile.Tick(deltaTime, out int hits);
+                for (int h = 0; h < hits; h++)
                 {
-                    Hit(projectile.Context);
+                    SkillContext context = projectile.Context;
+                    SpawnImpact(context.Data.Vfx, projectile.HitPosition);
+                    Hit(new SkillContext(context.Self, context.Target, context.Data, context.SkillDamage / context.Data.Vfx.HitsPerCast));
                 }
                 if (finished)
                 {
@@ -69,9 +76,21 @@ namespace Skills
                     pools[projectile.Prefab].Release(projectile.Instance);
                 }
             }
+            for (int i = impacts.Count - 1; i >= 0; i--)
+            {
+                (GameObject prefab, GameObject instance, float remaining) impact = impacts[i];
+                impact.remaining -= deltaTime;
+                if (impact.remaining > 0f)
+                {
+                    impacts[i] = impact;
+                    continue;
+                }
+                impacts.RemoveAt(i);
+                pools[impact.prefab].Release(impact.instance);
+            }
         }
 
-        /// <summary>시전 효과음을 내고, VFX가 있으면 풀에서 꺼내 투사체로 날리고 없으면 바로 맞힌다.</summary>
+        /// <summary>시전 효과음을 내고, VFX가 있으면 풀에서 꺼내 투사체로 날리고 없으면 대상 자리에 도착 VFX를 내고 바로 맞힌다.</summary>
         /// <param name="context">시전 정보</param>
         public void Launch(SkillContext context)
         {
@@ -79,13 +98,14 @@ namespace Skills
             GameObject prefab = context.Data.Vfx != null ? context.Data.Vfx.Prefab : null;
             if (prefab == null)
             {
+                SpawnImpact(context.Data.Vfx, context.Target.TargetPoint.position);
                 Hit(context);
                 return;
             }
             projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab));
         }
 
-        /// <summary>날아가던 투사체를 모두 풀에 돌려준다. 만든 스킬은 다음 입장 때 다시 쓴다.</summary>
+        /// <summary>날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 만든 스킬은 다음 입장 때 다시 쓴다.</summary>
         public void Stop()
         {
             foreach (Projectile projectile in projectiles)
@@ -93,6 +113,11 @@ namespace Skills
                 pools[projectile.Prefab].Release(projectile.Instance);
             }
             projectiles.Clear();
+            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
+            {
+                pools[impact.prefab].Release(impact.instance);
+            }
+            impacts.Clear();
         }
 
         /// <summary>슬롯 구독을 해제하고 풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
@@ -107,6 +132,14 @@ namespace Skills
                 }
             }
             projectiles.Clear();
+            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
+            {
+                if (impact.instance != null)
+                {
+                    Object.Destroy(impact.instance);
+                }
+            }
+            impacts.Clear();
             foreach (ObjectPool<GameObject> pool in pools.Values)
             {
                 pool.Dispose();
@@ -119,6 +152,26 @@ namespace Skills
         private void MarkDirty()
         {
             dirty = true;
+        }
+
+        /// <summary>도착 VFX가 있으면 풀에서 꺼내 그 자리에서 처음부터 재생한다.</summary>
+        /// <param name="vfx">스킬 VFX 데이터, 없으면 무시</param>
+        /// <param name="position">낼 위치</param>
+        private void SpawnImpact(SkillVfxData vfx, Vector3 position)
+        {
+            if (vfx == null || vfx.ImpactPrefab == null)
+            {
+                return;
+            }
+            GameObject instance = GetPool(vfx.ImpactPrefab).Get();
+            instance.transform.position = position;
+            ParticleSystem particle = instance.GetComponentInChildren<ParticleSystem>();
+            if (particle != null)
+            {
+                particle.Clear(true);
+                particle.Play(true);
+            }
+            impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
         }
 
         /// <summary>도착 효과음을 내고 스킬 데이터의 효과를 차례로 실행한다.</summary>

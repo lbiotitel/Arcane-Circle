@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Fireball_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
-  prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
+  prefab: {fileID: 4349867569923141808, guid: b469a17a254b8814eb1b69d3c3f3e44a, type: 3}
   spawnOrigin: 0
   motionType: 1
   duration: 0.7
   lifetime: 1.6
   spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
   curveHeight: 1.5
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 0}
+  impactLifetime: 2

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: GigaVolt_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 1042788728061173475, guid: 82301e343560fc4429901052e4ae5df8, type: 3}
+  spawnOrigin: 0
+  motionType: 3
+  duration: 2.4
+  lifetime: 3
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 14
+  impactPrefab: {fileID: 453467842098398505, guid: 4dfaa80ed812e784c84a2af1f7c047de, type: 3}
+  impactLifetime: 3.5

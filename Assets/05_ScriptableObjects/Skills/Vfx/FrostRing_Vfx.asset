@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: FrostRing_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 5290189429565147565, guid: 338d22a17ba57d844b5191a8737836ae, type: 3}
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.5
+  lifetime: 1.5
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 2776794032523046242, guid: 37449e42a278b284e9ac7ac266aeef8e, type: 3}
+  impactLifetime: 2.5

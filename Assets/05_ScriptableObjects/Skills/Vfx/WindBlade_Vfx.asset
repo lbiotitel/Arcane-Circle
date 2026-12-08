@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: WindBlade_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
-  prefab: {fileID: 2731090530962336524, guid: caa164b0e0851b448a1e5b30a1cc105a, type: 3}
+  prefab: {fileID: 83464587383433674, guid: 6ef7836a5d9506f46b35f698d63285e7, type: 3}
   spawnOrigin: 0
   motionType: 1
   duration: 0.5
   lifetime: 1.4
   spawnOffset: {x: 0, y: 1, z: 1.8}
   curveHeight: 0.6
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 0}
+  impactLifetime: 2

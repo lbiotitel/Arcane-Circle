@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: Volcano
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_volcano
+  displayName: "\uD654\uC0B0"
+  grade: 3
+  icon: {fileID: 21300000, guid: 920cd66b539ce38419714d13647c97eb, type: 3}
+  element: 1
+  manaCost: 22
+  vfx: {fileID: 11400000, guid: 81f6f46e51fe04f43ad2d297bfc89a79, type: 2}
+  castSfxKey: Audio/SFX/Skill/Fireball_Cast
+  hitSfxKey: Audio/SFX/Skill/Fireball_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 3.4
+  skillDamage: 5.12
+  shotCount: 1
+  shotInterval: 0.1

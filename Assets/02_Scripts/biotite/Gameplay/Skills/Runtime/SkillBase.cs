@@ -8,6 +8,9 @@ namespace Skills
         protected readonly SkillCaster caster;
 
         public SkillData Data { get; }
+        public virtual float CooldownRemaining => 0f;   // 다시 쓸 수 있을 때까지 남은 초
+        public virtual float CooldownRatio => 0f;       // 남은 쿨타임 비율 (1 = 방금 씀, 0 = 준비됨)
+        public virtual bool LacksMana => false;         // 마나가 모자라 시전을 못 하는지
 
         /// <summary>스킬 데이터와 투사체를 낼 시전기를 받아 만든다.</summary>
         /// <param name="data">스킬 데이터</param>

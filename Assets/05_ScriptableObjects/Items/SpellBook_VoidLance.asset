@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbdf33f251d2e8247af1950750659a23, type: 3}
+  m_Name: SpellBook_VoidLance
+  m_EditorClassIdentifier: Biotite::Items.SpellBookData
+  id: spellbook_void_lance
+  displayName: "\uACF5\uD5C8 \uCC3D \uB9C8\uBC95\uC11C"
+  grade: 2
+  description: "\uACF5\uD5C8\uB97C \uB450\uB978 \uCC3D\uC744 \uBC88\uAC1C\uCC98\uB7FC
+    \uAF42\uB294\uB2E4."
+  price: 150
+  prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
+  holdPosition: {x: -0.05, y: 0.05, z: 0}
+  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  skill: {fileID: 11400000, guid: 7aded6c6ad0511d49a03319b8063b23c, type: 2}
