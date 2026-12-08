@@ -11,7 +11,7 @@ public class InGameController : MonoBehaviour
 {
     [SerializeField] private Player player;
     [SerializeField] private StatGUI statGUI;
-    [SerializeField] private CurrencyGUI currencyGUI;
+    [SerializeField] private PlayerHUD playerHUD;
     [SerializeField] private InteractionPromptGUI interactionPromptGUI;
     [SerializeField] private CrosshairGUI crosshairGUI;
 
@@ -21,14 +21,14 @@ public class InGameController : MonoBehaviour
     private SkillTreeRuntime skillTree;
     private SkillTreeStatApplier skillTreeStatApplier;
     private StatPresenter statPresenter;
-    private CurrencyPresenter currencyPresenter;
+    private PlayerHUDPresenter playerHUDPresenter;
     private InteractionPromptPresenter interactionPromptPresenter;
     private CrosshairPresenter crosshairPresenter;
     private SkillTreeUI skillTreeUI;                 // 처음 열 때 생성된다
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
 
-    /// <summary>트리 런타임과 스탯 반영기, 스탯·재화·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
+    /// <summary>트리 런타임과 스탯 반영기, 스탯·HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
         currency = Managers.Player.Currency;
@@ -38,7 +38,7 @@ public class InGameController : MonoBehaviour
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
         statPresenter = new StatPresenter(player.Stats, statGUI);
-        currencyPresenter = new CurrencyPresenter(currency, currencyGUI);
+        playerHUDPresenter = new PlayerHUDPresenter(player.Stats, currency, playerHUD);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptGUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairGUI);
         player.Input.OnSkillTreeToggle += OnSkillTreeToggle;
@@ -50,7 +50,7 @@ public class InGameController : MonoBehaviour
     {
         skillPresenter?.Dispose();
         skillTreePresenter?.Dispose();
-        currencyPresenter?.Dispose();
+        playerHUDPresenter?.Dispose();
         interactionPromptPresenter?.Dispose();
         crosshairPresenter?.Dispose();
         statPresenter?.Dispose();

@@ -294,6 +294,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: PlayerHUD_ManaFill
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 133
+        width: 40
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 0, z: 3, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eebacf8994d26e4c91fed53d691b503
+      internalID: -1574411214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -309,6 +331,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       BattleZone_BarFrame: -1406899354
+      PlayerHUD_ManaFill: -1574411214
       SkillTree_Line: 1374165722
       SkillTree_NodeKeystone: 896789542
       SkillTree_NodeMinor: 2104683560

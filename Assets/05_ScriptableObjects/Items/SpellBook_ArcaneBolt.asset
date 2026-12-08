@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbdf33f251d2e8247af1950750659a23, type: 3}
+  m_Name: SpellBook_ArcaneBolt
+  m_EditorClassIdentifier: Biotite::Items.SpellBookData
+  id: spellbook_arcane_bolt
+  displayName: "\uB9C8\uB825\uD0C4 \uB9C8\uBC95\uC11C"
+  grade: 0
+  price: 15
+  prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
+  holdPosition: {x: -0.05, y: 0.05, z: 0}
+  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  skill: {fileID: 11400000, guid: b9a42dbe0485c214e80c3e1d248a2ae1, type: 2}

@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using Currencies;
 using Skills;
@@ -12,6 +13,7 @@ public static class ConsoleCommands
         console.Register("Add Gold", "Add Gold <수량>", AddGold);
         console.Register("Add Essence", "Add Essence <수량>", AddEssence);
         console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
+        console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill);
     }
 
     /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>
@@ -28,6 +30,27 @@ public static class ConsoleCommands
             }
         }
         return $"스킬 {count}개를 새로 익힘 (총 {Managers.Player.Skills.Learned.Count}개)";
+    }
+
+    /// <summary>id가 같은 스킬 데이터를 찾아 익힌다.</summary>
+    /// <param name="args">[스킬 id]</param>
+    /// <returns>결과 메시지</returns>
+    private static string LearnSkill(string[] args)
+    {
+        if (args.Length != 1)
+        {
+            return "사용법: Learn Skill <스킬 id>";
+        }
+        foreach (SkillData skill in Managers.Resource.GetAll<SkillData>())
+        {
+            if (string.Equals(skill.Id, args[0], StringComparison.OrdinalIgnoreCase))
+            {
+                return Managers.Player.Skills.TryLearn(skill)
+                    ? $"{skill.DisplayName}({skill.Id})을(를) 익힘"
+                    : $"{skill.DisplayName}({skill.Id})은(는) 이미 익힌 스킬";
+            }
+        }
+        return $"'{args[0]}' id의 스킬이 없음";
     }
 
     /// <summary>골드를 더한다.</summary>

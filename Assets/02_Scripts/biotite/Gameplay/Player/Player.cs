@@ -1,5 +1,7 @@
+using Combat;
 using GameEvents;
 using PlayerStates;
+using Skills;
 using StateMachineSystem;
 using Stats;
 using UnityEngine;
@@ -8,6 +10,9 @@ using UnityEngine;
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
 public class Player : MonoBehaviour
 {
+    [SerializeField] private float radarRadius = 20f;     // 전투 중 대상을 찾는 반경 (m)
+    [SerializeField] private float radarInterval = 0.25f;  // 대상 탐색 간격 (초)
+
     private CharacterController controller;
     private StateMachine stateMachine;
     private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
@@ -15,11 +20,13 @@ public class Player : MonoBehaviour
     public StatContainer Stats { get; private set; }
     public InputController Input { get; private set; }
     public PlayerCamera PlayerCamera { get; private set; }
+    public TargetRadar Radar { get; private set; }
+    public SkillCaster Caster { get; private set; }
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
 
-    /// <summary>스탯을 만들고 입력·캐릭터 컨트롤러·시점을 가져와 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>스탯·레이더·스킬 시전기를 만들고 입력·캐릭터 컨트롤러·시점을 가져와 프리·전투·잠금 상태를 등록한다.</summary>
     private void Awake()
     {
         Stats = new StatContainer();
@@ -27,6 +34,8 @@ public class Player : MonoBehaviour
         Input = GetComponent<InputController>();
         controller = GetComponent<CharacterController>();
         PlayerCamera = GetComponent<PlayerCamera>();
+        Radar = new TargetRadar(radarRadius, radarInterval);
+        Caster = new SkillCaster(this, Managers.Player.Skills);
         Input.OnMove += HandleMove;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
@@ -57,13 +66,15 @@ public class Player : MonoBehaviour
         stateMachine.UpdateState(Time.deltaTime);
     }
 
-    /// <summary>입력 구독과 스탯 구독을 해제한다.</summary>
+    /// <summary>입력 구독, 스킬 시전기, 스탯 구독을 해제한다.</summary>
     private void OnDestroy()
     {
         if (Input != null)
         {
             Input.OnMove -= HandleMove;
         }
+        Caster?.Dispose();
+        Caster = null;
         Stats?.Dispose();
         Stats = null;
     }

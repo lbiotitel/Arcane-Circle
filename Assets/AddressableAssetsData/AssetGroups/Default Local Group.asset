@@ -15,8 +15,22 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: b9aa13a5514f1a84b917f0f17b6ff313
   m_SerializeEntries:
+  - m_GUID: 0bff4270de80b6a46ac5ae0c305c6534
+    m_Address: Audio/SFX/Skill/Lightning_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 143d2edb2c8d3454ea6fc5fccf94d359
+    m_Address: Data/Item/SpellBook_Fireball
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1dbde3963626e6747b20045b89da060d
-    m_Address: Audio/SFX/Slash
+    m_Address: Audio/SFX/Skill/WindBlade_Hit
     m_ReadOnly: 0
     m_SerializedLabels:
     - Audio
@@ -27,6 +41,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 28d80fa2be0d0a44cb987c4794e18b77
+    m_Address: Data/Skill/WindBlade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 2e964292dca1b9f43b3b0d8bec4b2edf
@@ -43,11 +64,25 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 40e0bc3ffaee3e343aaecb6576365bee
+    m_Address: Audio/SFX/Skill/Lightning_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 42610e2ad4c5c6a429a497095a7f1020
     m_Address: UI/SkillNode_Keystone
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6097fbd2071ee274d8b373ef8d1c3595
+    m_Address: Data/Skill/Fireball
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 6f5b5d47ddd76ac4786511e4820e546b
@@ -57,11 +92,32 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 75ded4a0287866e4089bb322f0d93616
+    m_Address: Data/Skill/IceSpear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8aa992ebac989a54ba7a8403896a7698
     m_Address: UI/SkillLine
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e
+    m_Address: Audio/SFX/Skill/ArcaneBolt_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8d3f6f538a955e143853e31d8b1af71d
+    m_Address: Data/Item/SpellBook_ArcaneBolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 8dfef4065b4623841bbc12fdaf6870cb
@@ -71,8 +127,43 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 907b72ad986e6474c9929c862e3c6781
+    m_Address: Audio/SFX/Skill/ArcaneBolt_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 93fc0b243c8d39441a33d29e6146b688
+    m_Address: Audio/SFX/Skill/IceSpear_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a22396ac00b2e204fbcaab878bb41343
+    m_Address: Audio/SFX/Skill/IceSpear_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a6cdb573e9a3b5e4aab37b26446c3ceb
+    m_Address: Data/Item/SpellBook_WindBlade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a79ba38ddec512241974696aece1738b
     m_Address: Data/Skill/NewCooldownSkillData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac9d208eff1cafe4ca81d55e6757b096
+    m_Address: Data/Skill/Lightning
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -85,11 +176,53 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b9a42dbe0485c214e80c3e1d248a2ae1
+    m_Address: Data/Skill/ArcaneBolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bd785941682c3624da4d1a189ea57b15
+    m_Address: Audio/SFX/Skill/WindBlade_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c0826015b7669974bb66f7c8273b2eb5
+    m_Address: Audio/SFX/Skill/Fireball_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d5b9d99229c1eb54e95c537cdc566e2d
     m_Address: UI/SkillNode_Minor
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e5e872ba85c14e640a28d3582558a8db
+    m_Address: Data/Item/SpellBook_IceSpear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f79927e0e3adf6849883ae8e391e5221
+    m_Address: Data/Item/SpellBook_Lightning
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8ccc46043575b048a5894a602190c77
+    m_Address: Audio/SFX/Skill/Fireball_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

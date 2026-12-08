@@ -1,0 +1,70 @@
+using UnityEngine;
+
+namespace Combat
+{
+    // 일정 간격으로 주변을 훑어 가장 가까운 공격 대상을 잡아 두는 레이더
+    public class TargetRadar
+    {
+        private readonly float radius;
+        private readonly float interval;
+        private readonly Collider[] buffer = new Collider[32];   // 탐색마다 배열을 새로 만들지 않으려고 재사용
+        private float timer;   // 다음 탐색까지 남은 시간, 0이면 바로 탐색
+
+        public ITargetable Current { get; private set; }
+
+        /// <summary>탐색 반경과 간격을 받아 만든다.</summary>
+        /// <param name="radius">탐색 반경 (m)</param>
+        /// <param name="interval">탐색 간격 (초)</param>
+        public TargetRadar(float radius, float interval)
+        {
+            this.radius = radius;
+            this.interval = interval;
+        }
+
+        /// <summary>간격이 지나면 중심 주변을 훑어 가장 가까운 대상을 Current로 정한다.</summary>
+        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
+        /// <param name="center">탐색 중심</param>
+        public void Tick(float deltaTime, Vector3 center)
+        {
+            timer -= deltaTime;
+            if (timer > 0f)
+            {
+                return;
+            }
+            timer = interval;
+            Current = FindNearest(center);
+        }
+
+        /// <summary>잡아 둔 대상을 잊고 다음 Tick에 바로 탐색하게 한다.</summary>
+        public void Clear()
+        {
+            Current = null;
+            timer = 0f;
+        }
+
+        /// <summary>반경 안의 ITargetable 중 중심에서 가장 가까운 것을 찾는다.</summary>
+        /// <param name="center">탐색 중심</param>
+        /// <returns>가장 가까운 대상, 없으면 null</returns>
+        private ITargetable FindNearest(Vector3 center)
+        {
+            int count = Physics.OverlapSphereNonAlloc(center, radius, buffer, ~0, QueryTriggerInteraction.Ignore);
+            ITargetable nearest = null;
+            float nearestSqr = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                ITargetable target = buffer[i].GetComponentInParent<ITargetable>();
+                if (target == null)
+                {
+                    continue;
+                }
+                float sqr = (target.TargetPoint.position - center).sqrMagnitude;
+                if (sqr < nearestSqr)
+                {
+                    nearest = target;
+                    nearestSqr = sqr;
+                }
+            }
+            return nearest;
+        }
+    }
+}
