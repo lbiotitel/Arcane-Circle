@@ -7,7 +7,14 @@ namespace Skills
     public class CooldownSkill : SkillBase
     {
         private readonly CooldownSkillData data;
-        private float elapsed;   // 마지막 시전 후 지난 시간
+
+        private float elapsed;    // 마지막 시전 후 지난 시간
+        private float cooldown;   // 마지막 Tick에서 계산한 쿨타임 (쿨타임 가속 반영)
+        private bool lacksMana;
+
+        public override float CooldownRemaining => elapsed < cooldown ? cooldown - elapsed : 0f;
+        public override float CooldownRatio => cooldown > 0f ? CooldownRemaining / cooldown : 0f;
+        public override bool LacksMana => lacksMana;
 
         /// <summary>쿨타임 스킬 데이터로 만들고 바로 시전할 수 있게 둔다.</summary>
         /// <param name="data">쿨타임 스킬 데이터</param>
@@ -29,13 +36,10 @@ namespace Skills
                 elapsed += deltaTime;
             }
             StatContainer stats = self.Stats;
-            float cooldown = data.Cooldown / stats.GetValue(EStatType.CooldownAcceleration);
-            if (elapsed < cooldown || target == null)
-            {
-                return;
-            }
+            cooldown = data.Cooldown / stats.GetValue(EStatType.CooldownAcceleration);
             float cost = data.ManaCost * stats.GetValue(EStatType.ManaCostMultiplier);
-            if (stats.GetValue(EStatType.Mana) < cost)
+            lacksMana = stats.GetValue(EStatType.Mana) < cost;
+            if (elapsed < cooldown || target == null || lacksMana)
             {
                 return;
             }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f590651391203414ebbdf4c5a79a2443, type: 3}
+  m_Name: BreakableSequence
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableSequenceData
+  stages:
+  - {fileID: 11400000, guid: af661cfd6beba3a40b64187303cebe47, type: 2}
+  - {fileID: 11400000, guid: bde282187923acd4b9ec01280cd67e2c, type: 2}
+  - {fileID: 11400000, guid: 756e33381afb54e4ea88c744277d2792, type: 2}
+  - {fileID: 11400000, guid: a31d9f951b7c0a04ba5a8038bc5e52f7, type: 2}
+  - {fileID: 11400000, guid: 28c5c22a012f7c24b8934f802a6fda97, type: 2}

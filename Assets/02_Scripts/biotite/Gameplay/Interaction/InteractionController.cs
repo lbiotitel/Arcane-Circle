@@ -19,6 +19,13 @@ public class InteractionController : MonoBehaviour
 
     public event Action<bool> OnTargetChanged;   // 상호작용할 대상을 보고 있는지
 
+    /// <summary>들고 있는 물건 이름을 보여줄 라벨을 받는다 (씬 UI라 생성 후 연결).</summary>
+    /// <param name="label">씬의 HUD 라벨</param>
+    public void SetHeldLabel(HeldItemLabel label)
+    {
+        heldLabel = label;
+    }
+
     /// <summary>플레이어·입력을 찾고 상호작용·사용 입력을 구독한다.</summary>
     private void Awake()
     {

@@ -85,6 +85,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 6bdcb8cce4c689d4694dc21151d6cf2e
+    m_Address: Data/PlayerData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6f5b5d47ddd76ac4786511e4820e546b
     m_Address: UI/SkillTreeUI
     m_ReadOnly: 0
@@ -183,6 +190,13 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: af661cfd6beba3a40b64187303cebe47
+    m_Address: Data/Breakable/Pebble
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b9a42dbe0485c214e80c3e1d248a2ae1
     m_Address: Data/Skill/ArcaneBolt
     m_ReadOnly: 0
@@ -227,6 +241,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: f8ccc46043575b048a5894a602190c77
     m_Address: Audio/SFX/Skill/Fireball_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fce3a2a7e306aae438af00e9b7a35934
+    m_Address: Audio/SFX/ResourceGet
     m_ReadOnly: 0
     m_SerializedLabels:
     - Audio

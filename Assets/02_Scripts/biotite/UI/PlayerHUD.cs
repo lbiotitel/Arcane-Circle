@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using Currencies;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,8 +10,19 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private GameObject manaRoot;      // 전투 중에만 켜는 마나 막대 묶음
     [SerializeField] private RectTransform manaFill;   // 남은 비율만큼 가로로 줄어드는 막대
     [SerializeField] private Text manaLabel;
+
     [SerializeField] private Text goldLabel;
+    [SerializeField] private RectTransform goldIcon;      // 얻을 때 톡 튀는 아이콘
+    private double goldShown;      // 지금 화면에 보이는 값 (카운트업 시작점)
+
     [SerializeField] private Text essenceLabel;
+    [SerializeField] private RectTransform essenceIcon;
+    private double essenceShown;
+
+    [SerializeField] private float countUpDuration = 0.2f;   // 얻은 숫자가 굴러 올라가는 시간
+
+    [SerializeField] private GameObject skillRoot;           // 마나 막대 밑 스킬 칸 묶음 (전투 중에만)
+    [SerializeField] private SkillSlotView[] skillSlots;
 
     /// <summary>마나 막대와 숫자를 그린다.</summary>
     /// <param name="current">현재 마나</param>
@@ -26,6 +39,30 @@ public class PlayerHUD : MonoBehaviour
     public void SetManaVisible(bool visible)
     {
         manaRoot.SetActive(visible);
+        skillRoot.SetActive(visible);
+    }
+
+    /// <summary>등록 스킬 아이콘을 칸에 차례로 넣고 남는 칸은 숨긴다.</summary>
+    /// <param name="icons">스킬 순서대로의 아이콘</param>
+    public void SetSkills(IReadOnlyList<Sprite> icons)
+    {
+        for (int i = 0; i < skillSlots.Length; i++)
+        {
+            skillSlots[i].SetIcon(i < icons.Count ? icons[i] : null);
+        }
+    }
+
+    /// <summary>index 번째 스킬 칸의 쿨타임과 마나 부족 상태를 그린다.</summary>
+    /// <param name="index">칸 순번</param>
+    /// <param name="ratio">남은 쿨타임 비율 (0~1)</param>
+    /// <param name="remaining">남은 쿨타임 (초)</param>
+    /// <param name="lacksMana">마나가 모자란지</param>
+    public void SetSkillState(int index, float ratio, float remaining, bool lacksMana)
+    {
+        if (index < skillSlots.Length)
+        {
+            skillSlots[index].SetState(ratio, remaining, lacksMana);
+        }
     }
 
     /// <summary>재화 보유량을 그린다.</summary>
@@ -33,14 +70,65 @@ public class PlayerHUD : MonoBehaviour
     /// <param name="amount">보유량</param>
     public void SetCurrency(ECurrencyType type, double amount)
     {
+        Text label = GetLabel(type);
+        if (label == null)
+        {
+            return;
+        }
+        label.DOKill();
+        SetShown(type, amount);
+    }
+
+    /// <summary>재화를 얻은 연출: 아이콘이 톡 튀고 숫자가 보이던 값에서 amount까지 굴러 올라간다.</summary>
+    /// <param name="type">재화 종류</param>
+    /// <param name="amount">새 보유량</param>
+    public void PlayGain(ECurrencyType type, double amount)
+    {
+        Text label = GetLabel(type);
+        if (label == null)
+        {
+            return;
+        }
+        double from = type == ECurrencyType.Gold ? goldShown : essenceShown;
+        label.DOKill();
+        DOVirtual.Float(0f, 1f, countUpDuration, t => SetShown(type, from + (amount - from) * t)).SetTarget(label);
+        RectTransform icon = type == ECurrencyType.Gold ? goldIcon : essenceIcon;
+        if (icon != null)
+        {
+            icon.DOComplete();
+            icon.DOPunchScale(Vector3.one * 0.35f, 0.25f, 6, 0.8f);
+        }
+    }
+
+    /// <summary>보이는 값을 기억하고 숫자로 그린다.</summary>
+    /// <param name="type">재화 종류</param>
+    /// <param name="amount">그릴 값</param>
+    private void SetShown(ECurrencyType type, double amount)
+    {
+        if (type == ECurrencyType.Gold)
+        {
+            goldShown = amount;
+        }
+        else
+        {
+            essenceShown = amount;
+        }
+        GetLabel(type).text = amount.ToString("N0");
+    }
+
+    /// <summary>재화 종류의 숫자 라벨을 반환한다.</summary>
+    /// <param name="type">재화 종류</param>
+    /// <returns>라벨, 표시하지 않는 종류면 null</returns>
+    private Text GetLabel(ECurrencyType type)
+    {
         switch (type)
         {
             case ECurrencyType.Gold:
-                goldLabel.text = amount.ToString("N0");
-                break;
+                return goldLabel;
             case ECurrencyType.Essence:
-                essenceLabel.text = amount.ToString("N0");
-                break;
+                return essenceLabel;
+            default:
+                return null;
         }
     }
 }

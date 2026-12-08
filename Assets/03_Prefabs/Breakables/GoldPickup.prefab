@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7479633700103523372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1617878107136052031}
+  - component: {fileID: 688136013894875774}
+  m_Layer: 0
+  m_Name: GoldPickup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1617878107136052031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479633700103523372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6015482850900539256}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &688136013894875774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479633700103523372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bce92f34c45f5540a4860800ac660ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Biotite::Breakables.RewardPickup
+  scatterRadius: 1.2
+  jumpPower: 1
+  scatterDuration: 0.45
+  startSpeed: 2
+  acceleration: 30
+  arriveDistance: 0.6
+  arriveScale: 0.3
+--- !u!1001 &2800164648868217675
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1617878107136052031}
+    m_Modifications:
+    - target: {fileID: 8477858217530291250, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_Name
+      value: Visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+--- !u!4 &6015482850900539256 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8477858217530291251, guid: 9ac662dcc340ff24fb2e999a179086ed, type: 3}
+  m_PrefabInstance: {fileID: 2800164648868217675}
+  m_PrefabAsset: {fileID: 0}

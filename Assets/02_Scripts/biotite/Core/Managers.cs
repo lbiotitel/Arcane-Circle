@@ -12,14 +12,14 @@ public class Managers : MonoBehaviour
     private static Managers instance;
 
     private EventManager events;
-    private PlayerData player;
+    private PlayerProgress player;
     private ResourceTable resource;
     private SceneController scene;
     private UIContainer ui;
     private AudioManager audio;
 
     public static EventManager Event => Instance.events;
-    public static PlayerData Player => Instance.player;
+    public static PlayerProgress Player => Instance.player;
     public static ResourceTable Resource => Instance.resource;
     public static SceneController Scene => Instance.scene;
     public static UIContainer UI => Instance.ui;
@@ -48,7 +48,7 @@ public class Managers : MonoBehaviour
         instance = this;
 
         events = new EventManager();
-        player = new PlayerData();
+        player = new PlayerProgress();
         resource = new ResourceTable(new ResourceLoader());
         scene = new SceneController(resource, new SceneLoader());
         ui = new UIContainer();

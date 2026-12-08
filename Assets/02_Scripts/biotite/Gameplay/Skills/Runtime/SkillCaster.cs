@@ -17,6 +17,9 @@ namespace Skills
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
         private bool dirty = true;   // 슬롯이 바뀌어 다시 만들어야 하는지
 
+        public IReadOnlyList<SkillBase> Skills => skills;
+        public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
+
         /// <summary>시전자와 슬롯 컨테이너를 받아 슬롯 변경을 구독한다.</summary>
         /// <param name="self">시전자</param>
         /// <param name="container">슬롯을 가진 스킬 컨테이너</param>
@@ -44,6 +47,7 @@ namespace Skills
                     skills.Add(skill);
                 }
             }
+            OnBuilt?.Invoke();
         }
 
         /// <summary>스킬의 발동을 검사하고 투사체를 움직이며, 도착하면 맞히고 lifetime이 끝나면 풀에 돌려준다.</summary>
