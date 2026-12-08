@@ -4,37 +4,30 @@ using StateMachineSystem;
 using Stats;
 using UnityEngine;
 
-// 1인칭 플레이어, 스탯은 StatContainer를 합성으로 소유하고 입력·이동·회전은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
-[RequireComponent(typeof(InputController), typeof(CharacterController))]
+// 1인칭 플레이어, 스탯은 StatContainer를 합성으로 소유하고 입력·이동·시점은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
+[RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
 public class Player : MonoBehaviour
 {
-    [SerializeField] private float lookSensitivity = 0.1f;   // 마우스 1픽셀당 회전 각도
-    [SerializeField] private float minPitch = -80f;          // 최대로 올려다보는 각도
-    [SerializeField] private float maxPitch = 80f;           // 최대로 내려다보는 각도
-
     private CharacterController controller;
     private StateMachine stateMachine;
     private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
-    private Transform cameraTransform;   // 상하로만 도는 자식 카메라
-    private float pitch;                 // 카메라 상하 각도 (아래가 +)
-    private Vector2 lookDelta;           // 이번 프레임에 쌓인 마우스 이동량
 
     public StatContainer Stats { get; private set; }
     public InputController Input { get; private set; }
+    public PlayerCamera PlayerCamera { get; private set; }
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
 
-    /// <summary>스탯을 만들고 입력·캐릭터 컨트롤러를 가져와 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>스탯을 만들고 입력·캐릭터 컨트롤러·시점을 가져와 프리·전투·잠금 상태를 등록한다.</summary>
     private void Awake()
     {
         Stats = new StatContainer();
         InitializeStats();
         Input = GetComponent<InputController>();
         controller = GetComponent<CharacterController>();
-        cameraTransform = GetComponentInChildren<Camera>().transform;
+        PlayerCamera = GetComponent<PlayerCamera>();
         Input.OnMove += HandleMove;
-        Input.OnLook += HandleLook;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
         stateMachine.AddState(new PlayerLockState());
@@ -58,11 +51,10 @@ public class Player : MonoBehaviour
         events = null;
     }
 
-    /// <summary>매 프레임 상태 머신을 돌리고, 쓰지 않은 회전 입력은 버린다.</summary>
+    /// <summary>매 프레임 상태 머신을 돌린다.</summary>
     private void Update()
     {
         stateMachine.UpdateState(Time.deltaTime);
-        lookDelta = Vector2.zero;
     }
 
     /// <summary>입력 구독과 스탯 구독을 해제한다.</summary>
@@ -71,7 +63,6 @@ public class Player : MonoBehaviour
         if (Input != null)
         {
             Input.OnMove -= HandleMove;
-            Input.OnLook -= HandleLook;
         }
         Stats?.Dispose();
         Stats = null;
@@ -120,14 +111,6 @@ public class Player : MonoBehaviour
         controller.enabled = true;
     }
 
-    /// <summary>쌓인 마우스 이동량만큼 몸은 좌우로, 카메라는 각도 제한 안에서 상하로 돈다.</summary>
-    public void ApplyLook()
-    {
-        transform.Rotate(0f, lookDelta.x * lookSensitivity, 0f);
-        pitch = Mathf.Clamp(pitch - lookDelta.y * lookSensitivity, minPitch, maxPitch);
-        cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
-    }
-
     /// <summary>마우스 커서를 화면 중앙에 잠그고 숨기거나, 풀고 보이게 한다.</summary>
     /// <param name="locked">잠글지</param>
     private static void SetCursorLocked(bool locked)
@@ -168,13 +151,6 @@ public class Player : MonoBehaviour
     private void HandleMove(Vector2 direction)
     {
         MoveDirection = direction;
-    }
-
-    /// <summary>마우스 이동량을 쌓는다.</summary>
-    /// <param name="delta">마우스 이동량 (화면 픽셀)</param>
-    private void HandleLook(Vector2 delta)
-    {
-        lookDelta += delta;
     }
 
     /// <summary>기본 스탯을 등록한다 (배율 스탯은 기본값 1.0).</summary>

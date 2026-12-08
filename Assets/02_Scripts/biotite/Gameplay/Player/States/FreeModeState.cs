@@ -28,7 +28,7 @@ namespace PlayerStates
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public override void Update(float deltaTime)
         {
-            player.ApplyLook();
+            player.PlayerCamera.ApplyLook();
             if (player.MoveDirection == Vector2.zero)
             {
                 subMachine.ChangeState<IdleState>();

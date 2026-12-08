@@ -18,15 +18,20 @@ public class InteractionController : MonoBehaviour
 
     public event Action<bool> OnTargetChanged;   // 들 수 있는 물건을 보고 있는지
 
-    /// <summary>플레이어·입력·카메라와 들기 위치를 찾고 상호작용·사용 입력을 구독한다.</summary>
+    /// <summary>플레이어·입력을 찾고 상호작용·사용 입력을 구독한다.</summary>
     private void Awake()
     {
         player = GetComponent<Player>();
         input = GetComponent<InputController>();
-        cameraTransform = GetComponentInChildren<Camera>().transform;
-        holdPoint = cameraTransform.Find(HOLD_POINT_NAME);
         input.OnInteract += HandleInteract;
         input.OnUse += HandleUse;
+    }
+
+    /// <summary>PlayerCamera가 찾아 둔 카메라와 그 자식 들기 위치를 가져온다.</summary>
+    private void Start()
+    {
+        cameraTransform = GetComponent<PlayerCamera>().CameraTransform;
+        holdPoint = cameraTransform.Find(HOLD_POINT_NAME);
     }
 
     /// <summary>상호작용·사용 입력 구독을 해제한다.</summary>

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: NewCooldownSkillData_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
-  prefab: {fileID: 9173227933109681884, guid: 829ac7bc573b1cb44afa22e8a53d6589, type: 3}
+  prefab: {fileID: 3568998694051511006, guid: d0659f321e9ef174fb2720be9ecc348d, type: 3}
   spawnOrigin: 0
   motionType: 0
   duration: 0.5

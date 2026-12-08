@@ -312,6 +312,7 @@ GameObject:
   - component: {fileID: 122052846}
   - component: {fileID: 122052845}
   - component: {fileID: 122052847}
+  - component: {fileID: 122052848}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -331,9 +332,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64ef7be1dc319b4f9c23e0acff98ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::Player
-  lookSensitivity: 0.1
-  minPitch: -80
-  maxPitch: 80
 --- !u!4 &122052844
 Transform:
   m_ObjectHideFlags: 0
@@ -401,6 +399,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Biotite::InteractionController
   interactDistance: 3
+--- !u!114 &122052848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122052842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809255f492deb5478a06dc839682d77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Biotite::PlayerCamera
+  lookSensitivity: 0.1
+  minPitch: -80
+  maxPitch: 80
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
