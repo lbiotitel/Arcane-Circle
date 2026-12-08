@@ -1,0 +1,12 @@
+namespace GameEvents
+{
+    // 열린 UI가 0개에서 1개가 됐을 때
+    public struct UIOpenedEvent
+    {
+    }
+
+    // 열린 UI가 모두 닫혔을 때
+    public struct UIAllClosedEvent
+    {
+    }
+}

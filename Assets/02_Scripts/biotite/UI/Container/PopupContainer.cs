@@ -10,12 +10,17 @@ namespace UISystem
     {
         private readonly UIPool pool;
         private readonly List<UIBase> opened = new List<UIBase>();
+        private readonly Action onChanged;
 
-        /// <summary>팝업을 붙일 부모를 받아 만든다.</summary>
+        public bool IsOpen => opened.Count > 0;
+
+        /// <summary>팝업을 붙일 부모와 열림 상태 변경 알림을 받아 만든다.</summary>
         /// <param name="root">팝업 부모</param>
-        public PopupContainer(Transform root)
+        /// <param name="onChanged">공개 Open·Close가 끝난 뒤 호출할 알림</param>
+        public PopupContainer(Transform root, Action onChanged)
         {
             pool = new UIPool(root);
+            this.onChanged = onChanged;
         }
 
         /// <summary>T 타입 팝업을 맨 위에 연다. 이미 열려 있으면 맨 위로 올리고 반환한다.</summary>
@@ -35,6 +40,7 @@ namespace UISystem
             }
             ui.transform.SetAsLastSibling();
             opened.Add(ui);
+            onChanged?.Invoke();
             return ui;
         }
 
@@ -48,6 +54,7 @@ namespace UISystem
             }
             ui.Close();
             pool.Return(ui);
+            onChanged?.Invoke();
         }
 
         /// <summary>열린 팝업과 풀의 팝업을 모두 파괴한다.</summary>

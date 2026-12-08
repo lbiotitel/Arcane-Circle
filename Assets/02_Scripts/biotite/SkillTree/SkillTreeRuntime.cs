@@ -8,6 +8,7 @@ namespace SkillTree
     public class SkillTreeRuntime
     {
         private const int DEFAULT_COST = 1;   // NodeData가 없는 노드의 비용
+        private const double REFUND_RATE = 0.8;   // 전체 초기화 때 돌려주는 비율
 
         private readonly CurrencyContainer currency;
         private readonly Dictionary<int, SkillTreeNode> nodes = new Dictionary<int, SkillTreeNode>();
@@ -113,7 +114,7 @@ namespace SkillTree
                 total += GetCost(nodes[id]);
             }
             allocated.Clear();
-            currency.Add(ECurrencyType.Essence, total);
+            currency.Add(ECurrencyType.Essence, total * REFUND_RATE);
             OnRefunded?.Invoke(refunded);
         }
 

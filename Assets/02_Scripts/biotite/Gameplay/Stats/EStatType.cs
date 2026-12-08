@@ -30,5 +30,8 @@ namespace Stats
         // 보상
         GoldGain,
         EssenceGain,
+
+        // 이동
+        MoveSpeed,              // 이동 속도 (초당 거리)
     }
 }
