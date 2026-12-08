@@ -1,0 +1,23 @@
+using UnityEngine;
+
+namespace Skills
+{
+    // 스킬 VFX의 프리팹과 생성 위치, 움직임 데이터
+    [CreateAssetMenu(fileName = "NewSkillVfxData", menuName = "Skills/Skill Vfx Data")]
+    public class SkillVfxData : ScriptableObject
+    {
+        [SerializeField] private GameObject prefab;
+        [SerializeField] private ESpawnOrigin spawnOrigin;
+        [SerializeField] private ESkillMotionType motionType;
+        [SerializeField, Min(0.01f)] private float duration = 0.5f;   // 이동 또는 유지 시간 (초)
+        [SerializeField] private Vector3 spawnOffset;                  // 적을 바라보는 방향 기준 오프셋 (x 오른쪽, y 위, z 앞)
+        [SerializeField] private float curveHeight = 2f;              // Bezier 곡선 높이
+
+        public GameObject Prefab => prefab;
+        public ESpawnOrigin SpawnOrigin => spawnOrigin;
+        public ESkillMotionType MotionType => motionType;
+        public float Duration => duration;
+        public Vector3 SpawnOffset => spawnOffset;
+        public float CurveHeight => curveHeight;
+    }
+}

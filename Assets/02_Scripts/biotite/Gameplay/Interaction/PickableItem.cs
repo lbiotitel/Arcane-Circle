@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Items;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,7 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class PickableItem : MonoBehaviour, IPickable
 {
+    [SerializeField] private ItemData data;               // 든 모습(위치·회전)을 가진 데이터, 없으면 HoldPoint에 그대로 붙는다
     [SerializeField] private float moveDuration = 0.3f;   // 들기 위치까지 가는 시간(초)
 
     private Rigidbody body;
@@ -26,7 +28,7 @@ public class PickableItem : MonoBehaviour, IPickable
         transform.DOKill();
     }
 
-    /// <summary>물리와 충돌을 끄고 들기 위치의 자식으로 붙여 부드럽게 옮긴다.</summary>
+    /// <summary>물리와 충돌을 끄고 들기 위치의 자식으로 붙여 데이터의 든 모습까지 부드럽게 옮긴다.</summary>
     /// <param name="holdPoint">들고 있을 위치</param>
     public void PickUp(Transform holdPoint)
     {
@@ -34,8 +36,10 @@ public class PickableItem : MonoBehaviour, IPickable
         body.isKinematic = true;
         itemCollider.enabled = false;   // 들고 있는 동안 레이캐스트를 가리거나 플레이어를 밀지 않게
         transform.SetParent(holdPoint, true);
-        transform.DOLocalMove(Vector3.zero, moveDuration).SetEase(Ease.OutQuad);
-        transform.DOLocalRotateQuaternion(Quaternion.identity, moveDuration).SetEase(Ease.OutQuad);
+        Vector3 position = data != null ? data.HoldPosition : Vector3.zero;
+        Quaternion rotation = data != null ? data.HoldRotation : Quaternion.identity;
+        transform.DOLocalMove(position, moveDuration).SetEase(Ease.OutQuad);
+        transform.DOLocalRotateQuaternion(rotation, moveDuration).SetEase(Ease.OutQuad);
     }
 
     /// <summary>지금 자리에서 부모를 떼고 물리와 충돌을 다시 켠다.</summary>
