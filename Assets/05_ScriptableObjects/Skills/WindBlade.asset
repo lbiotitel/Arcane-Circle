@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_wind_blade
   displayName: "\uBC14\uB78C \uCE7C\uB0A0"
   grade: 0
-  icon: {fileID: 0}
+  icon: {fileID: 260029427, guid: 427209008f2da6144a9b930561250f2a, type: 3}
   element: 4
   manaCost: 4
   vfx: {fileID: 11400000, guid: e8b1461dac269e44b96ee5abb08ed20d, type: 2}

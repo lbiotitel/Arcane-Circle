@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_lightning
   displayName: "\uBC88\uAC1C"
   grade: 0
-  icon: {fileID: 0}
+  icon: {fileID: -592033873, guid: 427209008f2da6144a9b930561250f2a, type: 3}
   element: 3
   manaCost: 8
   vfx: {fileID: 11400000, guid: 75ee9b81477684341ba42ed8824a75f4, type: 2}

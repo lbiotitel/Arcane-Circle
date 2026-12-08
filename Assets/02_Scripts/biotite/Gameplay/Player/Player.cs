@@ -1,3 +1,4 @@
+using System;
 using Combat;
 using GameEvents;
 using PlayerStates;
@@ -25,6 +26,8 @@ public class Player : MonoBehaviour
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
+
+    public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
     /// <summary>스탯·레이더·스킬 시전기를 만들고 입력·캐릭터 컨트롤러·시점을 가져와 프리·전투·잠금 상태를 등록한다.</summary>
     private void Awake()
@@ -83,7 +86,12 @@ public class Player : MonoBehaviour
     /// <param name="battle">전투 모드인지</param>
     public void SetBattle(bool battle)
     {
+        bool changed = IsBattle != battle;
         IsBattle = battle;
+        if (changed)
+        {
+            OnBattleChanged?.Invoke(battle);
+        }
         if (!IsLocked)
         {
             ChangeToMode();

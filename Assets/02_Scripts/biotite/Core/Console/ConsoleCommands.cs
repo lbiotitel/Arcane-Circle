@@ -1,11 +1,17 @@
 using System;
 using System.Globalization;
 using Currencies;
+using Items;
 using Skills;
+using UnityEngine;
 
 // 콘솔 명령어 정의, 새 명령어는 Register에 한 줄 추가하고 실행 메서드를 만든다
 public static class ConsoleCommands
 {
+    private const int MAX_SPAWN_COUNT = 20;      // 한 번에 생성할 수 있는 최대 수량
+    private const float SPAWN_DISTANCE = 1.5f;   // 시점 앞 생성 거리 (m)
+    private const float SPAWN_SPACING = 0.4f;    // 여러 개를 옆으로 늘어놓는 간격 (m)
+
     /// <summary>모든 콘솔 명령어를 등록한다.</summary>
     /// <param name="console">명령어를 등록할 콘솔</param>
     public static void Register(ConsoleSystem console)
@@ -14,6 +20,7 @@ public static class ConsoleCommands
         console.Register("Add Essence", "Add Essence <수량>", AddEssence);
         console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
         console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill);
+        console.Register("Spawn Item", "Spawn Item <아이템 id> [수량]", SpawnItem);
     }
 
     /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>
@@ -51,6 +58,56 @@ public static class ConsoleCommands
             }
         }
         return $"'{args[0]}' id의 스킬이 없음";
+    }
+
+    /// <summary>id가 같은 아이템을 수량만큼 플레이어 앞에 옆으로 늘어놓아 생성한다.</summary>
+    /// <param name="args">[아이템 id, 수량(생략하면 1)]</param>
+    /// <returns>결과 메시지</returns>
+    private static string SpawnItem(string[] args)
+    {
+        int count = 1;
+        if (args.Length < 1 || args.Length > 2
+            || (args.Length == 2 && (!int.TryParse(args[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out count)
+                                     || count < 1 || count > MAX_SPAWN_COUNT)))
+        {
+            return $"사용법: Spawn Item <아이템 id> [수량 1~{MAX_SPAWN_COUNT}]";
+        }
+        ItemData item = null;
+        foreach (ItemData candidate in Managers.Resource.GetAll<ItemData>())
+        {
+            if (string.Equals(candidate.Id, args[0], StringComparison.OrdinalIgnoreCase))
+            {
+                item = candidate;
+                break;
+            }
+        }
+        if (item == null)
+        {
+            return $"'{args[0]}' id의 아이템이 없음";
+        }
+        if (item.Prefab == null)
+        {
+            return $"{item.DisplayName}({item.Id})에 프리팹이 없음";
+        }
+        Player player = UnityEngine.Object.FindFirstObjectByType<Player>();
+        if (player == null)
+        {
+            return "플레이어가 없음";
+        }
+        Transform view = player.PlayerCamera.CameraTransform;
+        Vector3 forward = Vector3.ProjectOnPlane(view.forward, Vector3.up).normalized;   // 위아래를 봐도 수평 앞에 둔다
+        Vector3 right = Vector3.Cross(Vector3.up, forward);
+        Vector3 center = view.position + forward * SPAWN_DISTANCE;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 position = center + right * ((i - (count - 1) * 0.5f) * SPAWN_SPACING);
+            GameObject spawned = UnityEngine.Object.Instantiate(item.Prefab, position, Quaternion.LookRotation(forward));
+            if (spawned.TryGetComponent(out PickableItem pickable))
+            {
+                pickable.Init(item);
+            }
+        }
+        return $"{item.DisplayName}({item.Id}) {count}개 생성";
     }
 
     /// <summary>골드를 더한다.</summary>
