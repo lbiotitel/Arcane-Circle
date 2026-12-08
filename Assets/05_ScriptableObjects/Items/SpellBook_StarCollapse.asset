@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbdf33f251d2e8247af1950750659a23, type: 3}
+  m_Name: SpellBook_StarCollapse
+  m_EditorClassIdentifier: Biotite::Items.SpellBookData
+  id: spellbook_star_collapse
+  displayName: "\uBCC4\uC758 \uBD95\uAD34 \uB9C8\uBC95\uC11C"
+  grade: 4
+  description: "\uBCC4 \uD558\uB098\uB97C \uC751\uCD95\uD574 \uB300\uC0C1 \uC704\uC5D0\uC11C
+    \uBD95\uAD34\uC2DC\uD0A8\uB2E4. \uACAC\uC2B5\uC0DD\uC774 \uB2E4\uB8F0 \uD798\uC774
+    \uC544\uB2C8\uB2E4."
+  price: 1500
+  prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
+  holdPosition: {x: -0.05, y: 0.05, z: 0}
+  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  skill: {fileID: 11400000, guid: 5cfc337df2bfd7a4b9d375c90e739db9, type: 2}

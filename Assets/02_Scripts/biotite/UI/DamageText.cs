@@ -4,13 +4,13 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 풀링되는 월드 데미지 숫자, 카메라를 보며 떠오르다 사라진 뒤 반납을 알린다
+// 풀링되는 화면 데미지 숫자, 맞은 곳의 화면 좌표에서 떠오르다 사라진 뒤 반납을 알린다
 public class DamageText : MonoBehaviour
 {
     [SerializeField] private Text label;
-    [SerializeField] private float riseHeight = 1f;
+    [SerializeField] private float riseHeight = 80f;    // 떠오르는 높이 (기준 해상도 px)
+    [SerializeField] private float jitterX = 30f;       // 겹치지 않게 좌우로 흔드는 폭 (기준 해상도 px)
     [SerializeField] private float duration = 0.8f;
-    [SerializeField] private float towardCamera = 0.8f;   // 대상에서 카메라 쪽으로 띄울 거리 (m)
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color critColor = new Color(1f, 0.85f, 0.2f);
 
@@ -22,24 +22,23 @@ public class DamageText : MonoBehaviour
         baseScale = transform.localScale;
     }
 
-    /// <summary>위치에 피해량을 띄우고, 연출이 끝나면 onFinished로 자신을 돌려준다.</summary>
-    /// <param name="position">띄울 월드 위치</param>
+    /// <summary>화면 좌표에 피해량을 띄우고, 연출이 끝나면 onFinished로 자신을 돌려준다.</summary>
+    /// <param name="screenPosition">띄울 화면 좌표 (px)</param>
     /// <param name="result">표시할 피해 결과</param>
     /// <param name="onFinished">연출이 끝났을 때 호출 (풀 반납)</param>
-    public void Play(Vector3 position, DamageResult result, Action<DamageText> onFinished)
+    public void Play(Vector2 screenPosition, DamageResult result, Action<DamageText> onFinished)
     {
         transform.DOKill();
         label.DOKill();
-        Transform cam = Camera.main.transform;
-        transform.position = position - cam.forward * towardCamera + cam.right * UnityEngine.Random.Range(-0.3f, 0.3f);   // 대상 속에 묻히지 않게 카메라 쪽으로 당긴다
-        transform.rotation = cam.rotation;
+        float canvasScale = transform.lossyScale.y / Mathf.Max(baseScale.y, 0.0001f);   // 기준 해상도 px → 실제 화면 px
+        transform.position = screenPosition + Vector2.right * UnityEngine.Random.Range(-jitterX, jitterX) * canvasScale;
         transform.localScale = baseScale * (result.IsCritical ? 1.5f : 1f);
         label.text = result.Amount.ToString("N0");
         label.color = result.IsCritical ? critColor : normalColor;
 
         Sequence sequence = DOTween.Sequence().SetTarget(transform);
-        sequence.Append(transform.DOMoveY(transform.position.y + riseHeight, duration).SetEase(Ease.OutCubic));
-        sequence.Insert(duration * 0.5f, DOTween.ToAlpha(() => label.color, color => label.color = color, 0f, duration * 0.5f).SetTarget(label));
+        sequence.Append(transform.DOMoveY(transform.position.y + riseHeight * canvasScale, duration).SetEase(Ease.OutQuad));   // 끝까지 천천히 올라간다
+        sequence.Insert(duration * 0.2f, DOTween.ToAlpha(() => label.color, color => label.color = color, 0f, duration * 0.8f).SetTarget(label));   // 올라가는 동안 흐려진다
         if (result.IsCritical)
         {
             sequence.Insert(0f, transform.DOPunchScale(baseScale * 0.5f, 0.25f, 6, 0.6f));

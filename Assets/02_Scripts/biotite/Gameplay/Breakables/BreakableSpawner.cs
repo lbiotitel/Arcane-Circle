@@ -16,7 +16,7 @@ namespace Breakables
         [SerializeField, Min(0)] private int currentStage;
 
         [SerializeField] private Transform spawnPoint;              // 비우면 자기 위치
-        [SerializeField, Min(0f)] private float respawnDelay = 0.7f;
+        [SerializeField, Min(0f)] private float respawnDelay = 0.3f;
         private readonly Dictionary<GameObject, ObjectPool<BreakableObject>> pools = new Dictionary<GameObject, ObjectPool<BreakableObject>>();
         private BreakableObject current;
 

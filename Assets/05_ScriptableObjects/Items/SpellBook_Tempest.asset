@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbdf33f251d2e8247af1950750659a23, type: 3}
+  m_Name: SpellBook_Tempest
+  m_EditorClassIdentifier: Biotite::Items.SpellBookData
+  id: spellbook_tempest
+  displayName: "\uB300\uD3ED\uD48D \uB9C8\uBC95\uC11C"
+  grade: 4
+  description: "\uBC88\uAC1C\uB97C \uD488\uC740 \uB300\uD3ED\uD48D\uC774 \uBAA8\uB4E0
+    \uAC83\uC744 \uC4F8\uC5B4 \uAC04\uB2E4."
+  price: 2500
+  prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
+  holdPosition: {x: -0.05, y: 0.05, z: 0}
+  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  skill: {fileID: 11400000, guid: d27536e4a8abd8c40a29ce7b4f698be9, type: 2}

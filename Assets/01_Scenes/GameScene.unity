@@ -18329,6 +18329,41 @@ Transform:
   - {fileID: 384588312}
   m_Father: {fileID: 463724396}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &581985061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 581985062}
+  m_Layer: 0
+  m_Name: DamageTextRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &581985062
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 581985061}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1153852402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &588840062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25880,7 +25915,7 @@ MonoBehaviour:
   sequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
   currentStage: 0
   spawnPoint: {fileID: 0}
-  respawnDelay: 0.7
+  respawnDelay: 0.3
   damageText: {fileID: 1652402341}
   hitSfxKey: Audio/SFX/Hit
   rewardSpawner: {fileID: 2144953968}
@@ -33461,6 +33496,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 581985062}
   - {fileID: 9461642}
   - {fileID: 384164891}
   - {fileID: 1329103025}
@@ -46552,6 +46588,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Biotite::DamageTextSpawner
   prefab: {fileID: 6497758360904666114, guid: 26c54ecbb17058d40967525a8959fe8e, type: 3}
+  root: {fileID: 581985062}
 --- !u!1 &1655577185
 GameObject:
   m_ObjectHideFlags: 0

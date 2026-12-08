@@ -1,5 +1,6 @@
 using Currencies;
 using GameEvents;
+using Items;
 using Skills.UI;
 using SkillTree;
 using SkillTree.UI;
@@ -101,6 +102,7 @@ public class InGameController : MonoBehaviour
     /// <param name="evt">스킬 UI 열기 요청 이벤트</param>
     private void HandleSkillUIOpenRequested(SkillUIOpenRequestedEvent evt)
     {
-        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created));
+        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created,
+            Managers.Resource.GetAll<SpellBookData>(), ui.Popup));
     }
 }

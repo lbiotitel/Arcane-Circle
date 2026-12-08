@@ -23,6 +23,7 @@ public class TitleController : MonoBehaviour
         }
         gameStartButton.interactable = false;
         Managers.Scene.NewTransition()
+            .WithOverlay()
             .LoadScene(EScene.GameScene)
             .UnloadScene(EScene.Title)
             .RunAsync()

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Skills.UI
 {
-    // 스킬 시트, 위는 익힌 스킬 목록·아래는 슬롯을 그리고 드래그는 장착 요청, 슬롯 우클릭은 해제 요청 이벤트로 내보낸다
+    // 스킬 시트, 위는 익힌 스킬 목록·아래는 슬롯을 그리고 드래그는 장착 요청, 슬롯 우클릭은 해제 요청, 마우스 올림은 툴팁 요청 이벤트로 내보낸다
     public class SkillUI : UIBase
     {
         [SerializeField] private SkillCellView cellPrefab;
@@ -21,6 +21,9 @@ namespace Skills.UI
         public event Action<int, int> OnListDroppedOnSlot;   // (목록 번호, 슬롯 번호)
         public event Action<int, int> OnSlotDroppedOnSlot;   // (원래 슬롯 번호, 놓은 슬롯 번호)
         public event Action<int> OnSlotRightClicked;         // 우클릭한 슬롯 번호 (스킬이 있을 때만)
+
+        public event Action<bool, int> OnCellHovered;        // (슬롯인지, 번호), 스킬이 있는 칸에 마우스가 올라옴
+        public event Action OnHoverEnded;                    // 툴팁을 닫아야 함 (칸에서 나감·드래그 시작·시트 닫힘)
 
         /// <summary>슬롯 칸 번호를 정하고 드래그·우클릭 입력과 닫기 버튼을 연결한다.</summary>
         private void Awake()
@@ -38,6 +41,12 @@ namespace Skills.UI
         private void OnDestroy()
         {
             closeButton.onClick.RemoveListener(CloseSelf);
+        }
+
+        /// <summary>시트가 닫히면 툴팁도 닫게 알린다.</summary>
+        protected override void OnClose()
+        {
+            OnHoverEnded?.Invoke();
         }
 
         /// <summary>익힌 스킬 목록을 그린다. 모자란 칸은 만들고 남는 칸은 끈다.</summary>
@@ -81,6 +90,25 @@ namespace Skills.UI
             cell.OnEndDragged += HandleEndDrag;
             cell.OnDropped += HandleDrop;
             cell.OnRightClicked += HandleRightClick;
+            cell.OnHoverEntered += HandleHoverEnter;
+            cell.OnHoverExited += HandleHoverExit;
+        }
+
+        /// <summary>드래그 중이 아니고 스킬이 있는 칸이면 툴팁 요청을 보낸다.</summary>
+        /// <param name="cell">마우스가 올라온 칸</param>
+        private void HandleHoverEnter(SkillCellView cell)
+        {
+            if (dragSource == null && cell.Data.HasValue)
+            {
+                OnCellHovered?.Invoke(cell.IsSlot, cell.Index);
+            }
+        }
+
+        /// <summary>칸에서 나가면 툴팁을 닫게 알린다.</summary>
+        /// <param name="cell">마우스가 나간 칸</param>
+        private void HandleHoverExit(SkillCellView cell)
+        {
+            OnHoverEnded?.Invoke();
         }
 
         /// <summary>스킬이 있는 슬롯 칸을 우클릭했으면 해제 요청을 보낸다.</summary>
@@ -101,6 +129,7 @@ namespace Skills.UI
             {
                 return;
             }
+            OnHoverEnded?.Invoke();
             dragSource = cell;
             dragGhost.Show(cell.Data);
             dragGhost.gameObject.SetActive(true);

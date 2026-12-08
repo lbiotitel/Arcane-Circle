@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: VoidOrb
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_void_orb
+  displayName: "\uACF5\uD5C8 \uAD6C\uCCB4"
+  grade: 3
+  icon: {fileID: 1161434458, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  element: 0
+  manaCost: 6
+  vfx: {fileID: 11400000, guid: 1bf10b4eeb8122c429157b757d5b3a67, type: 2}
+  castSfxKey: Audio/SFX/Skill/ArcaneBolt_Cast
+  hitSfxKey: Audio/SFX/Skill/ArcaneBolt_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 1.1
+  skillDamage: 1.68

@@ -5,8 +5,9 @@ using UnityEngine.UI;
 
 namespace Skills.UI
 {
-    // 스킬 목록·슬롯의 칸 하나, 받은 값을 그리고 드래그·우클릭 입력을 이벤트로 내보낸다
-    public class SkillCellView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler
+    // 스킬 목록·슬롯의 칸 하나, 받은 값을 그리고 드래그·우클릭·마우스 올림 입력을 이벤트로 내보낸다
+    public class SkillCellView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler,
+        IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Image background;
         [SerializeField] private Image icon;
@@ -23,6 +24,9 @@ namespace Skills.UI
         public event Action<SkillCellView> OnEndDragged;
         public event Action<SkillCellView> OnDropped;        // 이 칸 위에 드래그한 것이 놓임
         public event Action<SkillCellView> OnRightClicked;
+
+        public event Action<SkillCellView> OnHoverEntered;   // 마우스가 칸 위에 올라옴
+        public event Action<SkillCellView> OnHoverExited;    // 마우스가 칸에서 나감
 
         /// <summary>칸의 종류와 번호를 정한다.</summary>
         /// <param name="isSlot">슬롯 칸인지 (아니면 목록 칸)</param>
@@ -81,6 +85,20 @@ namespace Skills.UI
             {
                 OnRightClicked?.Invoke(this);
             }
+        }
+
+        /// <summary>마우스가 칸 위에 올라왔음을 알린다.</summary>
+        /// <param name="eventData">포인터 정보</param>
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            OnHoverEntered?.Invoke(this);
+        }
+
+        /// <summary>마우스가 칸에서 나갔음을 알린다.</summary>
+        /// <param name="eventData">포인터 정보</param>
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            OnHoverExited?.Invoke(this);
         }
     }
 }

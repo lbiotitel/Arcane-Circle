@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: GlacierComet_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 5361003412155819708, guid: f652459c39396014f8bdafd1d4cdca9f, type: 3}
+  spawnOrigin: 1
+  motionType: 0
+  duration: 0.8
+  lifetime: 1.8
+  spawnOffset: {x: 0, y: 10, z: 3}
+  curveHeight: 0
+  impactPrefab: {fileID: 8202554434709785393, guid: 6ed7a78e18d8afa4f9edc3d5be6ca499, type: 3}
+  impactLifetime: 3

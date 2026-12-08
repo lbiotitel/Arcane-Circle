@@ -14,6 +14,9 @@ namespace Skills
         [SerializeField] private Vector3 spawnOffset;                  // 적을 바라보는 방향 기준 오프셋 (x 오른쪽, y 위, z 앞)
         [SerializeField] private float curveHeight = 2f;              // Bezier 곡선 높이
 
+        [SerializeField] private GameObject impactPrefab;             // 도착할 때 그 자리에 낼 VFX, 비우면 없음
+        [SerializeField, Min(0.01f)] private float impactLifetime = 2f;   // 도착 VFX를 풀에 돌려줄 때까지의 시간 (초)
+
         public GameObject Prefab => prefab;
         public ESpawnOrigin SpawnOrigin => spawnOrigin;
         public ESkillMotionType MotionType => motionType;
@@ -21,5 +24,8 @@ namespace Skills
         public float Lifetime => Mathf.Max(lifetime, duration);
         public Vector3 SpawnOffset => spawnOffset;
         public float CurveHeight => curveHeight;
+
+        public GameObject ImpactPrefab => impactPrefab;
+        public float ImpactLifetime => impactLifetime;
     }
 }
