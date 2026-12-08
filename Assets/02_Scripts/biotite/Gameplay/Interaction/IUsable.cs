@@ -2,5 +2,6 @@
 public interface IUsable
 {
     /// <summary>물건을 사용한다.</summary>
-    void Use();
+    /// <returns>사용해서 물건이 없어졌는지</returns>
+    bool Use();
 }

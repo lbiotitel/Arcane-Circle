@@ -157,6 +157,8 @@ MonoBehaviour:
   data: {fileID: 0}
   moveDuration: 0.3
   coverIcon: {fileID: 4043107832706433364}
+  learnEffect: {fileID: 1932111870559364056, guid: 1880e536e40a9d44d93c7f5bb436a042, type: 3}
+  learnEffectLifetime: 2
 --- !u!1 &6182911827824236511
 GameObject:
   m_ObjectHideFlags: 0
