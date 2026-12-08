@@ -28,6 +28,7 @@ public static class Defines
         {
             public const string SFX_CRIT = "Audio/SFX/Crit";
             public const string SFX_SLASH = "Audio/SFX/Slash";
+            public const string SFX_HIT = "Audio/SFX/Hit";
         }
 
         // 데이터 에셋 주소

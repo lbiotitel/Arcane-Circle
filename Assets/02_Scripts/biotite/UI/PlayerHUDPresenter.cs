@@ -2,23 +2,26 @@ using System;
 using Currencies;
 using Stats;
 
-// 스탯·재화와 PlayerHUD를 잇는다: 마나·최대 마나·재화 변경 → 표시 갱신
+// 플레이어·재화와 PlayerHUD를 잇는다: 마나·최대 마나·재화 변경 → 표시 갱신, 전투 모드 → 마나 막대 표시
 public class PlayerHUDPresenter : IDisposable
 {
+    private readonly Player player;
     private readonly StatContainer stats;
     private readonly CurrencyContainer currency;
     private readonly PlayerHUD view;
 
-    /// <summary>현재 값을 그리고 스탯·재화 변경을 구독한다.</summary>
-    /// <param name="stats">플레이어 스탯</param>
+    /// <summary>현재 값을 그리고 스탯·재화·전투 모드 변경을 구독한다.</summary>
+    /// <param name="player">스탯과 전투 모드를 가진 플레이어</param>
     /// <param name="currency">재화 컨테이너</param>
     /// <param name="view">그릴 HUD</param>
-    public PlayerHUDPresenter(StatContainer stats, CurrencyContainer currency, PlayerHUD view)
+    public PlayerHUDPresenter(Player player, CurrencyContainer currency, PlayerHUD view)
     {
-        this.stats = stats;
+        this.player = player;
+        stats = player.Stats;
         this.currency = currency;
         this.view = view;
         RefreshMana();
+        view.SetManaVisible(player.IsBattle);
         foreach (ECurrencyType type in Enum.GetValues(typeof(ECurrencyType)))
         {
             if (type != ECurrencyType.None)
@@ -28,11 +31,16 @@ public class PlayerHUDPresenter : IDisposable
         }
         stats.OnStatChanged += HandleStatChanged;
         currency.OnCurrencyChanged += HandleCurrencyChanged;
+        player.OnBattleChanged += view.SetManaVisible;
     }
 
-    /// <summary>스탯·재화 구독을 해제한다.</summary>
+    /// <summary>스탯·재화·전투 모드 구독을 해제한다.</summary>
     public void Dispose()
     {
+        if (player != null)
+        {
+            player.OnBattleChanged -= view.SetManaVisible;
+        }
         stats.OnStatChanged -= HandleStatChanged;
         currency.OnCurrencyChanged -= HandleCurrencyChanged;
     }

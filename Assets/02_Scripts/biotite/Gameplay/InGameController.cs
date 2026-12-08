@@ -38,7 +38,7 @@ public class InGameController : MonoBehaviour
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
         statPresenter = new StatPresenter(player.Stats, statGUI);
-        playerHUDPresenter = new PlayerHUDPresenter(player.Stats, currency, playerHUD);
+        playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptGUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairGUI);
         player.Input.OnSkillTreeToggle += OnSkillTreeToggle;

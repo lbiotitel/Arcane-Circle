@@ -127,6 +127,13 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 8fe652bbcbb3ce4439be3ccae7dd6114
+    m_Address: Audio/SFX/Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 907b72ad986e6474c9929c862e3c6781
     m_Address: Audio/SFX/Skill/ArcaneBolt_Hit
     m_ReadOnly: 0

@@ -10,6 +10,7 @@ namespace Combat
         [SerializeField] private Transform targetPoint;   // 비우면 자기 위치를 노린다
         [SerializeField] private Transform model;         // 맞을 때 흔들 모델 (콜라이더가 있는 루트는 그대로)
         [SerializeField] private DamageTextSpawner damageText;
+        [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음 주소, 비우면 무음
 
         public double Hp { get; private set; }
         public Transform TargetPoint => targetPoint != null ? targetPoint : transform;
@@ -37,12 +38,16 @@ namespace Combat
             }
         }
 
-        /// <summary>모델을 움찔하게 한다. 연달아 맞으면 앞 연출을 끝내고 다시 시작한다.</summary>
+        /// <summary>피격음을 내고 모델을 움찔하게 한다. 연달아 맞으면 앞 연출을 끝내고 다시 시작한다.</summary>
         private void PlayHit()
         {
             if (model == null)
             {
                 return;
+            }
+            if (!string.IsNullOrEmpty(hitSfxKey))
+            {
+                Managers.Audio.PlaySfx(hitSfxKey);
             }
             model.DOComplete();
             model.DOPunchScale(new Vector3(0.12f, -0.08f, 0.12f), 0.25f, 8, 0.8f);

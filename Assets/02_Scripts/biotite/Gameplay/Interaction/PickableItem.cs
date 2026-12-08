@@ -14,12 +14,22 @@ public class PickableItem : MonoBehaviour, IPickable
     private Collider itemCollider;
     private Scene originScene;   // 내려놓을 때 돌아갈 씬
 
+    protected ItemData Data => data;
+    public string DisplayName => data != null ? data.DisplayName : name;
+
     /// <summary>물리 컴포넌트와 원래 씬을 기억한다.</summary>
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         itemCollider = GetComponent<Collider>();
         originScene = gameObject.scene;
+    }
+
+    /// <summary>생성 직후 아이템 데이터를 정한다.</summary>
+    /// <param name="itemData">이 물건의 아이템 데이터</param>
+    public void Init(ItemData itemData)
+    {
+        data = itemData;
     }
 
     /// <summary>파괴될 때 남은 트윈을 멈춘다.</summary>

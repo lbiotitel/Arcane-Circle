@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_ice_spear
   displayName: "\uC5BC\uC74C \uCC3D"
   grade: 0
-  icon: {fileID: 0}
+  icon: {fileID: 849612897, guid: 427209008f2da6144a9b930561250f2a, type: 3}
   element: 2
   manaCost: 6
   vfx: {fileID: 11400000, guid: 1ebbe7fcc10152947bff3863496f9771, type: 2}

@@ -8,6 +8,7 @@ public class InteractionController : MonoBehaviour
     private const string HOLD_POINT_NAME = "HoldPoint";
 
     [SerializeField] private float interactDistance = 3f;   // 상호작용할 수 있는 최대 거리
+    [SerializeField] private HeldItemLabel heldLabel;       // 들고 있는 물건 이름 표시
 
     private Player player;
     private InputController input;
@@ -78,7 +79,7 @@ public class InteractionController : MonoBehaviour
         }
     }
 
-    /// <summary>들고 있으면 내려놓고, 아니면 보고 있는 물건을 들거나 물체와 상호작용한다. 잠겨 있으면 무시한다.</summary>
+    /// <summary>들고 있으면 내려놓고, 아니면 보고 있는 물건을 들거나 물체와 상호작용한다. 든 물건 이름 표시도 맞춘다. 잠겨 있으면 무시한다.</summary>
     private void HandleInteract()
     {
         if (player.IsLocked)
@@ -89,6 +90,10 @@ public class InteractionController : MonoBehaviour
         {
             held.Drop();
             held = null;
+            if (heldLabel != null)
+            {
+                heldLabel.Hide();
+            }
             return;
         }
         if (target is IPickable pickable)
@@ -96,6 +101,10 @@ public class InteractionController : MonoBehaviour
             held = pickable;
             SetTarget(null);
             held.PickUp(holdPoint);
+            if (heldLabel != null)
+            {
+                heldLabel.Show(held.DisplayName);
+            }
         }
         else if (target is IInteractable interactable)
         {
