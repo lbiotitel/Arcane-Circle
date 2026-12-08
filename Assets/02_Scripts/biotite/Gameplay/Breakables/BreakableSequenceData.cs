@@ -12,7 +12,15 @@ namespace Breakables
 
         [SerializeField] private List<BreakableObjectData> stages = new List<BreakableObjectData>();
 
+        [SerializeField, Min(1f)] private float goldenHpMultiplier = 3f;       // 황금 대상 체력 배율
+        [SerializeField, Min(1f)] private float goldenRewardMultiplier = 15f;  // 황금 대상 보상 배율
+        [SerializeField, Min(0f)] private float goldenTimeLimit = 15f;         // 황금 대상이 사라지기까지의 시간 (초)
+
         public int Count => stages.Count;
+
+        public float GoldenHpMultiplier => goldenHpMultiplier;
+        public float GoldenRewardMultiplier => goldenRewardMultiplier;
+        public float GoldenTimeLimit => goldenTimeLimit;
 
         /// <summary>stage 번째 단계의 대상 데이터를 반환한다.</summary>
         /// <param name="stage">단계 순번 (0부터)</param>

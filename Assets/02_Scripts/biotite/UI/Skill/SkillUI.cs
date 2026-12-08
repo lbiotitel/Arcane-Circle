@@ -71,13 +71,15 @@ namespace Skills.UI
             }
         }
 
-        /// <summary>슬롯을 그린다.</summary>
+        /// <summary>슬롯 수만큼 칸을 켜서 그리고 남는 칸은 끈다.</summary>
         /// <param name="items">슬롯 순서대로 그릴 값, 빈 슬롯은 null</param>
         public void SetSlots(IReadOnlyList<SkillCellData?> items)
         {
             for (int i = 0; i < slotCells.Length; i++)
             {
-                slotCells[i].Show(i < items.Count ? items[i] : null);
+                bool used = i < items.Count;
+                slotCells[i].gameObject.SetActive(used);
+                if (used) slotCells[i].Show(items[i]);
             }
         }
 

@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1428572, y: 1.1428572, z: 1.1428572}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8448358528880535203}
@@ -9800,15 +9800,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6194184203055742199, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3
+      value: 1.4857143
       objectReference: {fileID: 0}
     - target: {fileID: 6194184203055742199, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3
+      value: 1.4857143
       objectReference: {fileID: 0}
     - target: {fileID: 6194184203055742199, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3
+      value: 1.4857143
       objectReference: {fileID: 0}
     - target: {fileID: 6194184203055742199, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
       propertyPath: m_LocalPosition.x

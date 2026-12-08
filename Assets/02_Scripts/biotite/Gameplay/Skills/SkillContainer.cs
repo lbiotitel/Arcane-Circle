@@ -6,10 +6,11 @@ namespace Skills
     // 플레이어가 익힌 스킬 목록과 장착 슬롯, 배우지 않은 스킬은 모두 배울 수 있다
     public class SkillContainer
     {
-        public const int SLOT_COUNT = 4;   // 기본 슬롯 수, 스탯 연동은 나중에
+        public const int DEFAULT_SLOT_COUNT = 4;   // 스탯을 적용하기 전 슬롯 수
+        public const int MAX_SLOT_COUNT = 8;
 
         private readonly List<SkillData> learned = new List<SkillData>();
-        private readonly SkillData[] slots = new SkillData[SLOT_COUNT];   // 빈 슬롯은 null
+        private readonly List<SkillData> slots = new List<SkillData>(new SkillData[DEFAULT_SLOT_COUNT]);   // 빈 슬롯은 null
 
         public IReadOnlyList<SkillData> Learned => learned;
         public IReadOnlyList<SkillData> Slots => slots;
@@ -31,6 +32,17 @@ namespace Skills
             return true;
         }
 
+        /// <summary>슬롯 수를 바꾼다. 줄어들면 넘친 슬롯의 스킬은 해제된다.</summary>
+        /// <param name="count">새 슬롯 수 (1~MAX_SLOT_COUNT로 맞춘다)</param>
+        public void SetSlotCount(int count)
+        {
+            count = Math.Clamp(count, 1, MAX_SLOT_COUNT);
+            if (count == slots.Count) return;
+            while (slots.Count > count) slots.RemoveAt(slots.Count - 1);
+            while (slots.Count < count) slots.Add(null);
+            OnSlotsChanged?.Invoke();
+        }
+
         /// <summary>익힌 스킬을 슬롯에 장착한다. 다른 슬롯에 있던 스킬이면 두 슬롯을 맞바꾼다.</summary>
         /// <param name="slotIndex">장착할 슬롯 번호</param>
         /// <param name="skill">장착할 스킬</param>
@@ -41,7 +53,7 @@ namespace Skills
             {
                 return false;
             }
-            int current = Array.IndexOf(slots, skill);
+            int current = slots.IndexOf(skill);
             if (current == slotIndex)
             {
                 return false;
@@ -72,9 +84,9 @@ namespace Skills
         /// <summary>슬롯 번호가 범위 안인지 검사한다.</summary>
         /// <param name="slotIndex">검사할 슬롯 번호</param>
         /// <returns>유효한지</returns>
-        private static bool IsValidSlot(int slotIndex)
+        private bool IsValidSlot(int slotIndex)
         {
-            return slotIndex >= 0 && slotIndex < SLOT_COUNT;
+            return slotIndex >= 0 && slotIndex < slots.Count;
         }
     }
 }

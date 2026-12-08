@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Currencies;
+using Stats;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -9,10 +11,12 @@ namespace Breakables
     public class RewardSpawner : MonoBehaviour
     {
         [SerializeField] private RewardPickup goldPrefab;
-        [SerializeField, Min(1)] private int goldCount = 5;       // 골드를 나눌 조각 수
+        [SerializeField] private Vector2Int goldCountRange = new Vector2Int(3, 30);   // 골드 조각 수 최소·최대
+        [SerializeField, Min(0f)] private float goldCountPerDigit = 6f;              // 총량이 10배가 될 때마다 늘어날 조각 수
 
         [SerializeField] private RewardPickup essencePrefab;
-        [SerializeField, Min(1)] private int essenceCount = 8;    // 정수를 나눌 조각 수
+        [SerializeField] private Vector2Int essenceCountRange = new Vector2Int(5, 60);   // 정수 조각 수 최소·최대
+        [SerializeField, Min(0f)] private float essenceCountPerDigit = 6f;                 // 총량이 10배가 될 때마다 늘어날 조각 수
 
         private readonly Dictionary<ECurrencyType, ObjectPool<RewardPickup>> pools = new Dictionary<ECurrencyType, ObjectPool<RewardPickup>>();
         private readonly List<RewardPickup> active = new List<RewardPickup>();
@@ -22,6 +26,8 @@ namespace Breakables
         private Player player;   // 쫓아갈 플레이어, Init으로 받는다
 
         [SerializeField] private string collectSfxKey = Defines.Resource.Audio.SFX_RESOURCE_GET;   // 조각이 닿을 때 효과음, 비우면 무음
+        [SerializeField, Min(0f)] private float collectSfxInterval = 0.06f;   // 획득음 최소 간격 (초), 조각이 몰려도 겹치지 않게
+        private float lastSfxTime = float.NegativeInfinity;
 
         /// <summary>재화별 풀을 만든다.</summary>
         private void Awake()
@@ -51,14 +57,27 @@ namespace Breakables
             }
         }
 
-        /// <summary>골드와 정수를 조각으로 나눠 position에서 뿌린다.</summary>
+        /// <summary>기본 보상에 획득량 스탯을 곱하고 골드와 정수를 조각으로 나눠 position에서 뿌린다.</summary>
         /// <param name="position">뿌릴 위치</param>
-        /// <param name="gold">줄 골드 총량</param>
-        /// <param name="essence">줄 정수 총량</param>
+        /// <param name="gold">획득량 스탯 적용 전 골드</param>
+        /// <param name="essence">획득량 스탯 적용 전 정수</param>
         public void Spawn(Vector3 position, double gold, double essence)
         {
-            Scatter(ECurrencyType.Gold, gold, goldCount, position);
-            Scatter(ECurrencyType.Essence, essence, essenceCount, position);
+            gold *= player.Stats.GetValue(EStatType.GoldGain);
+            essence *= player.Stats.GetValue(EStatType.EssenceGain);
+            Scatter(ECurrencyType.Gold, gold, PieceCount(gold, goldCountRange, goldCountPerDigit), position);
+            Scatter(ECurrencyType.Essence, essence, PieceCount(essence, essenceCountRange, essenceCountPerDigit), position);
+        }
+
+        /// <summary>총량의 자릿수에 비례해 조각 수를 정한다.</summary>
+        /// <param name="total">총량</param>
+        /// <param name="range">조각 수 최소·최대</param>
+        /// <param name="perDigit">10배마다 늘어날 조각 수</param>
+        /// <returns>조각 수</returns>
+        private static int PieceCount(double total, Vector2Int range, float perDigit)
+        {
+            int count = range.x + Mathf.RoundToInt(perDigit * (float)Math.Log10(Math.Max(total, 1d)));
+            return Mathf.Clamp(count, range.x, Mathf.Max(range.x, range.y));
         }
 
         /// <summary>total을 count 조각으로 나눠 뿌린다.</summary>
@@ -107,8 +126,9 @@ namespace Breakables
         private void Collect(RewardPickup pickup)
         {
             Managers.Player.Currency.Add(pickup.Type, pickup.Amount);
-            if (!string.IsNullOrEmpty(collectSfxKey))
+            if (!string.IsNullOrEmpty(collectSfxKey) && Time.time - lastSfxTime >= collectSfxInterval)
             {
+                lastSfxTime = Time.time;
                 Managers.Audio.PlaySfx(collectSfxKey);
             }
             active.Remove(pickup);

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: NukeFlame_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 6827336983432866083, guid: d203479792de52446bafbf926ad1fb65, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 1
+  lifetime: 2
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 5
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 54950527443355966, guid: 3f27b060009a4864daa2ee7b2063003d, type: 3}
+  impactLifetime: 3.5

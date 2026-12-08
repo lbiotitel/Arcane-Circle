@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: ShockBeam_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 964502167690639831, guid: 5218fbe2ad978eb458656811af732407, type: 3}
+  spawnOrigin: 0
+  motionType: 3
+  duration: 1
+  lifetime: 1.6
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 4
+  impactPrefab: {fileID: 8688128073356462104, guid: e19605979a1cb59468bbe6a2c1183ce4, type: 3}
+  impactLifetime: 2.5

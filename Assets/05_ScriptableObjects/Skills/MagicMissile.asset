@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: MagicMissile
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_magic_missile
+  displayName: "\uB9C8\uB825 \uD654\uC0B4"
+  grade: 0
+  icon: {fileID: 21300000, guid: ef52ea18cc684a641858f3cccc19f496, type: 3}
+  element: 0
+  manaCost: 2
+  vfx: {fileID: 11400000, guid: 9711b2e2cac05314f8171ec4588d0063, type: 2}
+  castSfxKey: Audio/SFX/Skill/ArcaneBolt_Cast
+  hitSfxKey: Audio/SFX/Skill/ArcaneBolt_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 0.7
+  skillDamage: 0.49
+  shotCount: 1
+  shotInterval: 0.1

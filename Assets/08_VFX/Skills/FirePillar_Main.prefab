@@ -4845,21 +4845,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5470699029925965283}
     m_Modifications:
+    - target: {fileID: 4507044104382393685, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5629602492193098048, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
       propertyPath: m_Name
       value: MagicPillarBlastRed
       objectReference: {fileID: 0}
     - target: {fileID: 8908553985741782894, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 1.7142859
       objectReference: {fileID: 0}
     - target: {fileID: 8908553985741782894, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 1.7142859
       objectReference: {fileID: 0}
     - target: {fileID: 8908553985741782894, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 1.7142859
       objectReference: {fileID: 0}
     - target: {fileID: 8908553985741782894, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
       propertyPath: m_LocalPosition.x

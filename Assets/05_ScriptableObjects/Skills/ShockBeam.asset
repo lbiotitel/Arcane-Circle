@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: ShockBeam
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_shock_beam
+  displayName: "\uC804\uACA9 \uAD11\uC120"
+  grade: 1
+  icon: {fileID: 21300000, guid: b97d14de1f60f0c4d8690c5968734634, type: 3}
+  element: 3
+  manaCost: 7.5
+  vfx: {fileID: 11400000, guid: d8aa793cc0001c047b1e2f3c762cfeb1, type: 2}
+  castSfxKey: Audio/SFX/Skill/Lightning_Cast
+  hitSfxKey: Audio/SFX/Skill/Lightning_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 2
+  skillDamage: 1.77
+  shotCount: 1
+  shotInterval: 0.1

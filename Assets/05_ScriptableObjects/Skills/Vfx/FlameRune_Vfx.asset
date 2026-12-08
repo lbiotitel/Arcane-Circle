@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: FlameRune_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 1863729949270950257, guid: 0281b49761a8aa54c88698f180922537, type: 3}
+  spawnOrigin: 1
+  motionType: 2
+  duration: 0.9
+  lifetime: 1.5
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 3397837960918325319, guid: 1549d931cd5a31248be42cb25ef35b4a, type: 3}
+  impactLifetime: 2.5

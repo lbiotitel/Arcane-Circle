@@ -4846,17 +4846,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7903355515041012396}
     m_Modifications:
+    - target: {fileID: 1284967701375198683, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6532884548890974700, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.9
+      value: 1.9285716
       objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.9
+      value: 1.9285716
       objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.9
+      value: 1.9285716
       objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4902,6 +4910,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TornadoBig
       objectReference: {fileID: 0}
+    - target: {fileID: 8150504328819657077, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4920,21 +4932,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7903355515041012396}
     m_Modifications:
+    - target: {fileID: 2455085569897726303, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3062144734418602937, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5333735256700091138, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5383943100531959575, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6990295651703846796, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
       propertyPath: m_Name
       value: TornadoLightning
       objectReference: {fileID: 0}
+    - target: {fileID: 6990295651703846798, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6990295651703846799, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3
+      value: 2.7857144
       objectReference: {fileID: 0}
     - target: {fileID: 6990295651703846799, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3
+      value: 2.7857144
       objectReference: {fileID: 0}
     - target: {fileID: 6990295651703846799, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3
+      value: 2.7857144
       objectReference: {fileID: 0}
     - target: {fileID: 6990295651703846799, guid: b0d0a56cf6a7ec94ca7bd1d2a04d0e54, type: 3}
       propertyPath: m_LocalPosition.x

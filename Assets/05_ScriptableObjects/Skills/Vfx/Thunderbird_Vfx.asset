@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Thunderbird_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 6814323682524373968, guid: 99dd0d70e1435fa40bb6d17f17eb09e1, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.9
+  lifetime: 1.9
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 5
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 8586487043612325979, guid: c09d590ee532c9b4f86568c02d26854c, type: 3}
+  impactLifetime: 3.5

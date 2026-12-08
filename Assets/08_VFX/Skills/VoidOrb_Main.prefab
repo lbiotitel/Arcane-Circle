@@ -4866,7 +4866,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7307389620220076621}
@@ -9647,7 +9647,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -9684,15 +9684,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1000324581857277766, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.8
+      value: 1.98
       objectReference: {fileID: 0}
     - target: {fileID: 1000324581857277766, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.8
+      value: 1.98
       objectReference: {fileID: 0}
     - target: {fileID: 1000324581857277766, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.8
+      value: 1.98
       objectReference: {fileID: 0}
     - target: {fileID: 1000324581857277766, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9734,9 +9734,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2479955259918391984, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920121634102127364, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4342055861898439711, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
       propertyPath: m_Name
       value: BlackHoleMissilePurple
+      objectReference: {fileID: 0}
+    - target: {fileID: 5565207206830105862, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

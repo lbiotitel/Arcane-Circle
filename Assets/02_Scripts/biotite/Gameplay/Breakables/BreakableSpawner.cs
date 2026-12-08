@@ -24,12 +24,14 @@ namespace Breakables
         [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음, 비우면 무음
 
         [SerializeField] private RewardSpawner rewardSpawner;
-        private Player player;   // 획득량 스탯을 읽을 플레이어, Init으로 받는다
+        private Player player;   // 황금 확률 스탯을 읽을 플레이어, Init으로 받는다
+
+        [SerializeField] private FeverTimerUI feverUI;   // 황금 대상 남은 시간 표시, 비우면 표시 안 함
 
         public int CurrentStage => currentStage;
         public BreakableObjectData CurrentData => sequence != null ? sequence.Get(currentStage) : null;
 
-        /// <summary>획득량 스탯을 읽을 플레이어를 받고 첫 대상을 세운다.</summary>
+        /// <summary>황금 확률 스탯을 읽을 플레이어를 받고 첫 대상을 세운다.</summary>
         /// <param name="target">생성된 플레이어</param>
         public void Init(Player target)
         {
@@ -56,6 +58,14 @@ namespace Breakables
             return true;
         }
 
+        /// <summary>지금 대상이 황금이면 남은 시간을 보여 주고 아니면 숨긴다.</summary>
+        private void Update()
+        {
+            if (feverUI == null) return;
+            if (current != null && current.IsGolden) feverUI.Show(current.EscapeRemaining, sequence.GoldenTimeLimit);
+            else feverUI.Hide();
+        }
+
         /// <summary>풀을 정리한다 (예약한 재생성은 destroyCancellationToken으로 취소된다).</summary>
         private void OnDestroy()
         {
@@ -78,7 +88,8 @@ namespace Breakables
             Transform point = spawnPoint != null ? spawnPoint : transform;
             current = GetPool(data.Prefab).Get();
             current.transform.SetPositionAndRotation(point.position, point.rotation);
-            current.Init(data);
+            bool golden = player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.GoldenChance);
+            current.Init(data, golden, golden ? sequence.GoldenHpMultiplier : 1f, sequence.GoldenTimeLimit);
         }
 
         /// <summary>프리팹의 풀을 반환한다. 없으면 만든다.</summary>
@@ -108,6 +119,7 @@ namespace Breakables
             BreakableObject obj = instance.GetComponent<BreakableObject>();
             obj.OnDamaged += HandleDamaged;
             obj.OnBroken += HandleBroken;
+            obj.OnEscaped += HandleEscaped;
             return obj;
         }
 
@@ -126,16 +138,29 @@ namespace Breakables
             }
         }
 
-        /// <summary>보상을 뿌리고 대상을 풀에 돌려보낸 뒤 재생성을 기다린다.</summary>
+        /// <summary>보상을 뿌리고 대상을 풀에 돌려보낸 뒤 재생성을 기다린다. 황금이면 보상에 배율을 곱한다.</summary>
         /// <param name="obj">부서진 대상</param>
         private void HandleBroken(BreakableObject obj)
         {
             if (rewardSpawner != null)
             {
-                double gold = obj.Data.GoldReward * player.Stats.GetValue(EStatType.GoldGain);
-                double essence = sequence.GetEssenceReward(currentStage) * player.Stats.GetValue(EStatType.EssenceGain);
-                rewardSpawner.Spawn(obj.TargetPoint.position, gold, essence);
+                double multiplier = obj.IsGolden ? sequence.GoldenRewardMultiplier : 1d;
+                rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * multiplier, sequence.GetEssenceReward(currentStage) * multiplier);
             }
+            ReleaseAndRespawn(obj);
+        }
+
+        /// <summary>제한 시간이 지난 황금 대상을 보상 없이 거두고 다시 세운다.</summary>
+        /// <param name="obj">사라질 대상</param>
+        private void HandleEscaped(BreakableObject obj)
+        {
+            ReleaseAndRespawn(obj);
+        }
+
+        /// <summary>대상을 풀에 돌려보내고 재생성을 기다린다.</summary>
+        /// <param name="obj">돌려보낼 대상</param>
+        private void ReleaseAndRespawn(BreakableObject obj)
+        {
             current = null;
             pools[obj.Data.Prefab].Release(obj);
             RespawnAsync(destroyCancellationToken).Forget();

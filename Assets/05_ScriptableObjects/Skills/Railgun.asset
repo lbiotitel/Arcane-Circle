@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: Railgun
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_railgun
+  displayName: "\uB808\uC77C\uAC74"
+  grade: 2
+  icon: {fileID: 21300000, guid: ec00eddd077e9a147a46b4c91a7921e7, type: 3}
+  element: 3
+  manaCost: 11.5
+  vfx: {fileID: 11400000, guid: d19a255a3a804854a9cee774fdc281c3, type: 2}
+  castSfxKey: Audio/SFX/Skill/Lightning_Cast
+  hitSfxKey: Audio/SFX/Skill/Lightning_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 2.2
+  skillDamage: 2.65
+  shotCount: 1
+  shotInterval: 0.1

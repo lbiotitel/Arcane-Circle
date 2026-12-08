@@ -43,6 +43,8 @@ public class Player : MonoBehaviour
     public void Init(PlayerData data)
     {
         Stats = data.CreateStats();
+        Stats.OnStatChanged += HandleStatChanged;
+        ApplySlotCount();
         Radar = new TargetRadar(radarRadius, radarInterval);
         Caster = new SkillCaster(this, Managers.Player.Skills);
         stateMachine = new StateMachine(new FreeModeState(this));
@@ -74,6 +76,22 @@ public class Player : MonoBehaviour
         stateMachine?.UpdateState(Time.deltaTime);
     }
 
+    /// <summary>스킬 슬롯 수 스탯이 바뀌면 슬롯 수에 반영한다.</summary>
+    /// <param name="type">바뀐 스탯</param>
+    /// <param name="oldValue">변경 전 값</param>
+    /// <param name="newValue">변경 후 값</param>
+    private void HandleStatChanged(EStatType type, float oldValue, float newValue)
+    {
+        if (type == EStatType.SkillSlotCount) ApplySlotCount();
+    }
+
+    /// <summary>스킬 슬롯 수 스탯을 반올림해 스킬 컨테이너에 적용한다. 스탯이 없으면 그대로 둔다.</summary>
+    private void ApplySlotCount()
+    {
+        float value = Stats.GetValue(EStatType.SkillSlotCount);
+        if (value > 0f) Managers.Player.Skills.SetSlotCount(Mathf.RoundToInt(value));
+    }
+
     /// <summary>입력 구독, 스킬 시전기, 스탯 구독을 해제한다.</summary>
     private void OnDestroy()
     {
@@ -83,6 +101,7 @@ public class Player : MonoBehaviour
         }
         Caster?.Dispose();
         Caster = null;
+        if (Stats != null) Stats.OnStatChanged -= HandleStatChanged;
         Stats?.Dispose();
         Stats = null;
     }

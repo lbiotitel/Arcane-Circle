@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbdf33f251d2e8247af1950750659a23, type: 3}
+  m_Name: SpellBook_Volcano
+  m_EditorClassIdentifier: Biotite::Items.SpellBookData
+  id: spellbook_volcano
+  displayName: "\uD654\uC0B0 \uB9C8\uBC95\uC11C"
+  grade: 3
+  description: "\uBC1C\uBC11\uC5D0 \uD654\uC0B0\uC744 \uC77C\uC73C\uCF1C \uC6A9\uC554\uC744
+    \uD37C\uBD93\uB294\uB2E4."
+  price: 750
+  prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
+  holdPosition: {x: -0.05, y: 0.05, z: 0}
+  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  skill: {fileID: 11400000, guid: bc0f1519c2c16814b9341e120d7ccc51, type: 2}

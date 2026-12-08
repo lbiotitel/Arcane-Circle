@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: GalaxyCollapse_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 4025966534149506843, guid: c373e88ae8c69fd43ba263f3ee693fee, type: 3}
+  spawnOrigin: 1
+  motionType: 3
+  duration: 2.8
+  lifetime: 3.4
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 14
+  impactPrefab: {fileID: 8104800046841616653, guid: 6e4418afaf3ddb8428d8d847688b7994, type: 3}
+  impactLifetime: 5

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: ZapChain_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 8180249055465096425, guid: 01758d4ed80c2c64f84d13d6b152125b, type: 3}
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.25
+  lifetime: 1.25
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 0
+  spawnSpread: 0.3
+  hitCount: 1
+  impactPrefab: {fileID: 3834199015527666403, guid: d08b223a45f44fa469bcaa876936c349, type: 3}
+  impactLifetime: 2.5

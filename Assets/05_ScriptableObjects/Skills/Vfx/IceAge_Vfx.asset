@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: IceAge_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 2923856469909878075, guid: 5806368911c2b634899da914f3b58923, type: 3}
+  spawnOrigin: 1
+  motionType: 0
+  duration: 0.8
+  lifetime: 1.8
+  spawnOffset: {x: 0, y: 22, z: 3}
+  curveHeight: 0
+  spawnSpread: 4
+  hitCount: 1
+  impactPrefab: {fileID: 1530527855994693348, guid: 53912ff79f4a32f49bd5640622bb9330, type: 3}
+  impactLifetime: 3.5

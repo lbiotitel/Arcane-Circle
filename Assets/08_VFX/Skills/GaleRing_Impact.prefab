@@ -4909,15 +4909,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624430472007638897, guid: 5244e87c5adb6994cb2c8e858189d02c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7624430472007638897, guid: 5244e87c5adb6994cb2c8e858189d02c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7624430472007638897, guid: 5244e87c5adb6994cb2c8e858189d02c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7624430472007638897, guid: 5244e87c5adb6994cb2c8e858189d02c, type: 3}
       propertyPath: m_LocalPosition.x

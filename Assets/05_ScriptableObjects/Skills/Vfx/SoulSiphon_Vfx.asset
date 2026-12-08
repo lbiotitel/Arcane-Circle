@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: SoulSiphon_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 6364584715922334870, guid: 6f4dd06c5194eae439e05d7d6b71dd4d, type: 3}
+  spawnOrigin: 0
+  motionType: 3
+  duration: 1.5
+  lifetime: 2.1
+  spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 6
+  impactPrefab: {fileID: 5397748178742047071, guid: 3c56c82cce31f9e4487dd27c783e24bc, type: 3}
+  impactLifetime: 2.5

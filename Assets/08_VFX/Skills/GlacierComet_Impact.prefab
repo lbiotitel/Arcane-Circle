@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.6249999, y: 1.6249999, z: 1.6249999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3945646520651558010}
@@ -4867,7 +4867,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0.04
   m_LengthScale: 2
@@ -4922,7 +4922,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.6249999, y: 1.6249999, z: 1.6249999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3945646520651558010}
@@ -9761,7 +9761,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -14694,17 +14694,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3945646520651558010}
     m_Modifications:
+    - target: {fileID: 2233485796066648156, guid: 011166512bd46c64ca8c123c04893048, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3075534513164724215, guid: 011166512bd46c64ca8c123c04893048, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 2.4374998
       objectReference: {fileID: 0}
     - target: {fileID: 3075534513164724215, guid: 011166512bd46c64ca8c123c04893048, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 2.4374998
       objectReference: {fileID: 0}
     - target: {fileID: 3075534513164724215, guid: 011166512bd46c64ca8c123c04893048, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 2.4374998
       objectReference: {fileID: 0}
     - target: {fileID: 3075534513164724215, guid: 011166512bd46c64ca8c123c04893048, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14750,6 +14754,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: FrostExplosion
       objectReference: {fileID: 0}
+    - target: {fileID: 6421279333145040630, guid: 011166512bd46c64ca8c123c04893048, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8449093013079030484, guid: 011166512bd46c64ca8c123c04893048, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8888325057148741759, guid: 011166512bd46c64ca8c123c04893048, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14770,15 +14786,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1231747830305157215, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.8
+      value: 2.9249997
       objectReference: {fileID: 0}
     - target: {fileID: 1231747830305157215, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.8
+      value: 2.9249997
       objectReference: {fileID: 0}
     - target: {fileID: 1231747830305157215, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.8
+      value: 2.9249997
       objectReference: {fileID: 0}
     - target: {fileID: 1231747830305157215, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14823,6 +14839,26 @@ PrefabInstance:
     - target: {fileID: 3098019602880445551, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
       propertyPath: m_Name
       value: PlasmaExplosionBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115104614754132820, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5851875079331660678, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6691209180881001570, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7542768070667530281, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8870997697429976132, guid: ed9250b382b87c54a94b6ba461475304, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

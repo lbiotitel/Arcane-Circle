@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.6249999, y: 1.6249999, z: 1.6249999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1246669159651910080}
@@ -4867,7 +4867,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -9820,7 +9820,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.6249999, y: 1.6249999, z: 1.6249999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1246669159651910080}
@@ -14659,7 +14659,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0.04
   m_LengthScale: 2
@@ -14694,21 +14694,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1246669159651910080}
     m_Modifications:
+    - target: {fileID: 807908781214741810, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3409591411425034268, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6275196995771530733, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6275196997041451196, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6275196997387888742, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
       propertyPath: m_Name
       value: LightningExplosionYellow
       objectReference: {fileID: 0}
+    - target: {fileID: 6275196997387888760, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6275196997387888761, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 2.4374998
       objectReference: {fileID: 0}
     - target: {fileID: 6275196997387888761, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 2.4374998
       objectReference: {fileID: 0}
     - target: {fileID: 6275196997387888761, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 2.4374998
       objectReference: {fileID: 0}
     - target: {fileID: 6275196997387888761, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14768,21 +14788,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1246669159651910080}
     m_Modifications:
+    - target: {fileID: 249948659506614317, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1045164165834187241, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2173928053778699509, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
       propertyPath: m_Name
       value: ProtonExplosionYellow
       objectReference: {fileID: 0}
+    - target: {fileID: 2215775396394049770, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4183409152021729391, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6858357289257089423, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7267826260748629715, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217038938153246315, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8423340848496233885, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.8
+      value: 2.9249997
       objectReference: {fileID: 0}
     - target: {fileID: 8423340848496233885, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.8
+      value: 2.9249997
       objectReference: {fileID: 0}
     - target: {fileID: 8423340848496233885, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.8
+      value: 2.9249997
       objectReference: {fileID: 0}
     - target: {fileID: 8423340848496233885, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
       propertyPath: m_LocalPosition.x

@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.6249999, y: 1.6249999, z: 1.6249999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6929708542119604135}
@@ -4809,7 +4809,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -9683,9 +9683,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6929708542119604135}
     m_Modifications:
+    - target: {fileID: 467198975941232432, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1422026783063337758, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1676694466625954307, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3194327494288512099, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5858066977584720510, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
       propertyPath: m_Name
       value: FireballMissileRed
+      objectReference: {fileID: 0}
+    - target: {fileID: 5901167694073997992, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7881546803099292944, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015307822091157977, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.6249999
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015307822091157977, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.6249999
+      objectReference: {fileID: 0}
+    - target: {fileID: 8015307822091157977, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6249999
       objectReference: {fileID: 0}
     - target: {fileID: 8015307822091157977, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9745,21 +9781,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6929708542119604135}
     m_Modifications:
+    - target: {fileID: 736960802662010277, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_Name
       value: FireballBigMissile
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4
+      value: 2.2749999
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4
+      value: 2.2749999
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4
+      value: 2.2749999
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9800,6 +9840,18 @@ PrefabInstance:
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4186568960392407421, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7370305125811070056, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8014156895636668242, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

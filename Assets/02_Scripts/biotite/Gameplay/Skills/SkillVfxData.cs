@@ -13,6 +13,8 @@ namespace Skills
         [SerializeField, Min(0.01f)] private float lifetime = 1.5f;   // 생성부터 풀 반납까지 총 시간 (초), 도착 뒤 꼬리가 사라질 여유
         [SerializeField] private Vector3 spawnOffset;                  // 적을 바라보는 방향 기준 오프셋 (x 오른쪽, y 위, z 앞)
         [SerializeField] private float curveHeight = 2f;              // Bezier 곡선 높이
+        [SerializeField, Min(0f)] private float spawnSpread;          // 발마다 시작 위치를 흔드는 반경
+        [SerializeField, Min(1)] private int hitCount = 1;            // Beam이 지속 시간 동안 때리는 횟수, 피해는 횟수로 나눈다
 
         [SerializeField] private GameObject impactPrefab;             // 도착할 때 그 자리에 낼 VFX, 비우면 없음
         [SerializeField, Min(0.01f)] private float impactLifetime = 2f;   // 도착 VFX를 풀에 돌려줄 때까지의 시간 (초)
@@ -24,6 +26,8 @@ namespace Skills
         public float Lifetime => Mathf.Max(lifetime, duration);
         public Vector3 SpawnOffset => spawnOffset;
         public float CurveHeight => curveHeight;
+        public float SpawnSpread => spawnSpread;
+        public int HitsPerCast => motionType == ESkillMotionType.Beam ? hitCount : 1;
 
         public GameObject ImpactPrefab => impactPrefab;
         public float ImpactLifetime => impactLifetime;

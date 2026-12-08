@@ -21,6 +21,8 @@ namespace UISystem
                     return new Color(0.75f, 0.33f, 0f);
                 case EItemGrade.Mythic:
                     return new Color(0.85f, 0.1f, 0.15f);
+                case EItemGrade.LostMagic:
+                    return new Color(0.1f, 0.85f, 0.9f);
                 default:
                     return new Color(0.25f, 0.15f, 0.05f);
             }
@@ -41,6 +43,8 @@ namespace UISystem
                     return "레전드";
                 case EItemGrade.Mythic:
                     return "신화";
+                case EItemGrade.LostMagic:
+                    return "로스트 매직";
                 default:
                     return "노말";
             }

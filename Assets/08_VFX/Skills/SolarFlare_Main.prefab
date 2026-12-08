@@ -4867,7 +4867,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.18, y: 1.18, z: 1.18}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7198141592322041550}
@@ -9648,7 +9648,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.5
+  m_MaxParticleSize: 3
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -9683,21 +9683,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7198141592322041550}
     m_Modifications:
+    - target: {fileID: 736960802662010277, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_Name
       value: FireballBigMissile
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 1.77
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 1.77
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 1.77
       objectReference: {fileID: 0}
     - target: {fileID: 3189867847959731181, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9739,6 +9743,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4186568960392407421, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7370305125811070056, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8014156895636668242, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9757,17 +9773,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7198141592322041550}
     m_Modifications:
+    - target: {fileID: 1364057318861215892, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1465000925106853147, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2573694128537339508, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621977404023015180, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8707029413638674812, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.2
+      value: 2.596
       objectReference: {fileID: 0}
     - target: {fileID: 8707029413638674812, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.2
+      value: 2.596
       objectReference: {fileID: 0}
     - target: {fileID: 8707029413638674812, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2.2
+      value: 2.596
       objectReference: {fileID: 0}
     - target: {fileID: 8707029413638674812, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
       propertyPath: m_LocalPosition.x

@@ -12,6 +12,7 @@ namespace Skills.UI
         private readonly SkillUI view;
         private readonly List<SkillCellData> listBuffer = new List<SkillCellData>();
         private readonly List<SkillCellData?> slotBuffer = new List<SkillCellData?>();
+        private readonly List<SkillData> sortedLearned = new List<SkillData>();   // 목록에 그린 순서 (등급 높은 순)
 
         private readonly IUIContainer popup;
         private readonly Dictionary<SkillData, SpellBookData> bookBySkill = new Dictionary<SkillData, SpellBookData>();   // 툴팁에 보일 스킬의 마법서
@@ -66,7 +67,7 @@ namespace Skills.UI
         /// <param name="index">목록 또는 슬롯 번호</param>
         private void HandleCellHovered(bool isSlot, int index)
         {
-            SkillData skill = isSlot ? skills.Slots[index] : skills.Learned[index];
+            SkillData skill = isSlot ? skills.Slots[index] : sortedLearned[index];
             if (skill == null || !bookBySkill.TryGetValue(skill, out SpellBookData book))
             {
                 HideTooltip();
@@ -93,15 +94,29 @@ namespace Skills.UI
             RefreshList();
         }
 
-        /// <summary>익힌 스킬 목록을 뷰에 넣는다.</summary>
+        /// <summary>익힌 스킬을 등급 높은 순, 원소, 이름 순으로 정렬해 뷰에 넣는다.</summary>
         private void RefreshList()
         {
+            sortedLearned.Clear();
+            sortedLearned.AddRange(skills.Learned);
+            sortedLearned.Sort(CompareForList);
             listBuffer.Clear();
-            foreach (SkillData skill in skills.Learned)
+            foreach (SkillData skill in sortedLearned)
             {
                 listBuffer.Add(ToCell(skill));
             }
             view.SetList(listBuffer);
+        }
+
+        /// <summary>목록 정렬 순서를 비교한다: 등급 높은 순, 같으면 원소 순, 같으면 이름 순.</summary>
+        /// <param name="a">비교할 스킬</param>
+        /// <param name="b">비교할 스킬</param>
+        /// <returns>a가 앞이면 음수</returns>
+        private static int CompareForList(SkillData a, SkillData b)
+        {
+            if (a.Grade != b.Grade) return b.Grade.CompareTo(a.Grade);
+            if (a.Element != b.Element) return a.Element.CompareTo(b.Element);
+            return string.CompareOrdinal(a.DisplayName, b.DisplayName);
         }
 
         /// <summary>슬롯 상태를 뷰에 넣는다.</summary>
@@ -120,7 +135,7 @@ namespace Skills.UI
         /// <param name="slotIndex">슬롯 번호</param>
         private void HandleListDroppedOnSlot(int listIndex, int slotIndex)
         {
-            skills.Equip(slotIndex, skills.Learned[listIndex]);
+            skills.Equip(slotIndex, sortedLearned[listIndex]);
         }
 
         /// <summary>슬롯의 스킬을 다른 슬롯으로 옮긴다 (있던 스킬과 맞바꾼다).</summary>

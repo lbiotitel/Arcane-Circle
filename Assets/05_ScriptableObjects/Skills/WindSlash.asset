@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: WindSlash
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_wind_slash
+  displayName: "\uBC14\uB78C \uBCA0\uAE30"
+  grade: 1
+  icon: {fileID: 21300000, guid: 69b1a0b9d65d2294cb845f063aae6562, type: 3}
+  element: 4
+  manaCost: 5.5
+  vfx: {fileID: 11400000, guid: 864e0b00086a74c4b86ad682ef1a9886, type: 2}
+  castSfxKey: Audio/SFX/Skill/WindBlade_Cast
+  hitSfxKey: Audio/SFX/Skill/WindBlade_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 1.4
+  skillDamage: 1.24
+  shotCount: 1
+  shotInterval: 0.1

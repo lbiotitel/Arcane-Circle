@@ -63,11 +63,12 @@ namespace Skills
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 Projectile projectile = projectiles[i];
-                bool finished = projectile.Tick(deltaTime, out bool arrived);
-                if (arrived)
+                bool finished = projectile.Tick(deltaTime, out int hits);
+                for (int h = 0; h < hits; h++)
                 {
-                    SpawnImpact(projectile.Context.Data.Vfx, projectile.Instance.transform.position);
-                    Hit(projectile.Context);
+                    SkillContext context = projectile.Context;
+                    SpawnImpact(context.Data.Vfx, projectile.HitPosition);
+                    Hit(new SkillContext(context.Self, context.Target, context.Data, context.SkillDamage / context.Data.Vfx.HitsPerCast));
                 }
                 if (finished)
                 {

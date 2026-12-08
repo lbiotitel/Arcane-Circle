@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Breakables;
 using Currencies;
 using Items;
 using Skills;
+using Stats;
 using UnityEngine;
 
 // 콘솔 명령어 정의, 새 명령어는 Register에 한 줄 추가하고 실행 메서드를 만든다
@@ -13,6 +15,8 @@ public static class ConsoleCommands
     private const float SPAWN_DISTANCE = 1.5f;   // 시점 앞 생성 거리 (m)
     private const float SPAWN_SPACING = 0.4f;    // 여러 개를 옆으로 늘어놓는 간격 (m)
 
+    private static readonly Dictionary<EStatType, StatModifier> consoleModifiers = new Dictionary<EStatType, StatModifier>();   // 스탯별로 콘솔이 건 보정 모디파이어
+
     /// <summary>모든 콘솔 명령어를 등록한다.</summary>
     /// <param name="console">명령어를 등록할 콘솔</param>
     public static void Register(ConsoleSystem console)
@@ -20,10 +24,83 @@ public static class ConsoleCommands
         console.Register("Add Gold", "Add Gold <수량>", AddGold);
         console.Register("Add Essence", "Add Essence <수량>", AddEssence);
         console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
-        console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill);
-        console.Register("Spawn Item", "Spawn Item <아이템 id> [수량]", SpawnItem);
+        console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill, SkillIds);
+        console.Register("Spawn Item", "Spawn Item <아이템 id> [수량]", SpawnItem, ItemIds);
         console.Register("Next", "Next", NextStage);
         console.Register("Prev", "Prev", PrevStage);
+        console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
+    }
+
+    /// <summary>자동완성용 스킬 id 목록을 만든다.</summary>
+    /// <returns>로드된 스킬 id</returns>
+    private static IEnumerable<string> SkillIds()
+    {
+        foreach (SkillData skill in Managers.Resource.GetAll<SkillData>())
+        {
+            yield return skill.Id;
+        }
+    }
+
+    /// <summary>자동완성용 아이템 id 목록을 만든다.</summary>
+    /// <returns>로드된 아이템 id</returns>
+    private static IEnumerable<string> ItemIds()
+    {
+        foreach (ItemData item in Managers.Resource.GetAll<ItemData>())
+        {
+            yield return item.Id;
+        }
+    }
+
+    /// <summary>자동완성용 스탯 이름 목록을 만든다.</summary>
+    /// <returns>None을 뺀 스탯 이름</returns>
+    private static IEnumerable<string> StatNames()
+    {
+        foreach (string name in Enum.GetNames(typeof(EStatType)))
+        {
+            if (name != nameof(EStatType.None)) yield return name;
+        }
+    }
+
+    /// <summary>플레이어 스탯의 최종값을 지정한 값으로 맞춘다. 마나는 현재값을, 그 외는 보정 모디파이어로 맞춘다.</summary>
+    /// <param name="args">[스탯 이름, 값]</param>
+    /// <returns>결과 메시지</returns>
+    private static string SetStat(string[] args)
+    {
+        if (args.Length != 2
+            || !Enum.TryParse(args[0], true, out EStatType type)
+            || type == EStatType.None
+            || !Enum.IsDefined(typeof(EStatType), type)
+            || !float.TryParse(args[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float value)
+            || float.IsNaN(value)
+            || float.IsInfinity(value))
+        {
+            string[] names = Enum.GetNames(typeof(EStatType));
+            return $"사용법: Set Stat <스탯 이름> <값>\n스탯: {string.Join(", ", names, 1, names.Length - 1)}";
+        }
+        Player player = UnityEngine.Object.FindFirstObjectByType<Player>();
+        if (player == null || player.Stats == null) return "플레이어가 없음";
+        StatContainer stats = player.Stats;
+        float before = stats.GetValue(type);
+        if (type == EStatType.Mana)
+        {
+            stats.Increase(type, value - before);
+            return $"{type}: {before} → {stats.GetValue(type)}";
+        }
+        if (consoleModifiers.TryGetValue(type, out StatModifier previous))
+        {
+            stats.RemoveModifier(type, previous);
+            consoleModifiers.Remove(type);
+        }
+        float baseline = stats.GetValue(type);
+        StatModifier probe = new StatModifier(1f, EStatModType.Flat);
+        stats.AddModifier(type, probe);
+        float slope = stats.GetValue(type) - baseline;   // Flat 1이 최종값을 바꾸는 양
+        stats.RemoveModifier(type, probe);
+        if (Mathf.Approximately(slope, 0f)) return $"{type}은(는) 값을 바꿀 수 없음 (상한·하한에 걸렸거나 등록되지 않은 스탯, 현재 {stats.GetValue(type)})";
+        StatModifier modifier = new StatModifier((value - baseline) / slope, EStatModType.Flat);
+        stats.AddModifier(type, modifier);
+        consoleModifiers[type] = modifier;
+        return $"{type}: {before} → {stats.GetValue(type)}";
     }
 
     /// <summary>부술 대상을 다음 단계로 바꾼다.</summary>

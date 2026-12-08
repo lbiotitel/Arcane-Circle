@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: FrozenPlanet_Vfx
+  m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
+  prefab: {fileID: 7465184301296661819, guid: 99de5c9bbae09234191c686afad3f14a, type: 3}
+  spawnOrigin: 1
+  motionType: 0
+  duration: 1.4
+  lifetime: 2.4
+  spawnOffset: {x: 0, y: 40, z: 3}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 7719854724681326484, guid: 828581b847e024249b2a6649c253b9f9, type: 3}
+  impactLifetime: 5

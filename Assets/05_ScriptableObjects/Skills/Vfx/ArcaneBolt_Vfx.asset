@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: ArcaneBolt_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
-  prefab: {fileID: 6760537038287467808, guid: 48cdbde9b606cbe498c3da5aae3546b0, type: 3}
+  prefab: {fileID: 3991955591703250452, guid: 5b7935ef7f2e80444a304c8b2adf4c82, type: 3}
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
   lifetime: 1
   spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
   curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  impactPrefab: {fileID: 0}
+  impactLifetime: 2

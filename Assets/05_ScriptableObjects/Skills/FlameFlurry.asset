@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
+  m_Name: FlameFlurry
+  m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
+  id: skill_flame_flurry
+  displayName: "\uD654\uC5FC \uC5F0\uD0C0"
+  grade: 0
+  icon: {fileID: 21300000, guid: 27e8d96d1905b514bade45559a25a3f1, type: 3}
+  element: 1
+  manaCost: 4.5
+  vfx: {fileID: 11400000, guid: a1816fa799eb8aa4a8bdf6f438b31b6b, type: 2}
+  castSfxKey: Audio/SFX/Skill/Fireball_Cast
+  hitSfxKey: Audio/SFX/Skill/Fireball_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  cooldown: 1.5
+  skillDamage: 1.09
+  shotCount: 3
+  shotInterval: 0.1

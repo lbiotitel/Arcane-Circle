@@ -4845,17 +4845,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5863786090384168862}
     m_Modifications:
+    - target: {fileID: 1284967701375198683, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6532884548890974700, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.1
+      value: 1.7874999
       objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.1
+      value: 1.7874999
       objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.1
+      value: 1.7874999
       objectReference: {fileID: 0}
     - target: {fileID: 6532884548890974701, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4900,6 +4908,10 @@ PrefabInstance:
     - target: {fileID: 6532884548890974702, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
       propertyPath: m_Name
       value: TornadoBig
+      objectReference: {fileID: 0}
+    - target: {fileID: 8150504328819657077, guid: f4acf1080e2974d429153f94c32c3cf5, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
