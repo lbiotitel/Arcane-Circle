@@ -2,6 +2,7 @@
     "name": "Biotite.Editor",
     "rootNamespace": "",
     "references": [
+        "Biotite",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

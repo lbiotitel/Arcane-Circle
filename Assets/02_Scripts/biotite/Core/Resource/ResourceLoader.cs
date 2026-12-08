@@ -53,7 +53,7 @@ namespace ResourceSystem
         {
             if (!labels.Remove(label, out LabelEntry entry))
             {
-                Debug.LogWarning($"[ResourceLoader] Label '{label}' is not loaded.");
+                Logger.LogWarning($"[ResourceLoader] Label '{label}' is not loaded.");
                 return;
             }
             ReleaseHandle(entry);
@@ -80,7 +80,7 @@ namespace ResourceSystem
         /// <summary>라벨의 위치를 조회한 뒤 에셋을 한 핸들로 로드해 주소와 짝지어 반환한다.</summary>
         /// <param name="label">Addressables 라벨</param>
         /// <param name="entry">핸들을 저장할 항목</param>
-        /// <returns>(주소, 에셋) 목록</returns>
+        /// <returns>(주소, 에셋) 목록, 라벨에 에셋이 없으면 경고를 남기고 빈 목록</returns>
         private static async UniTask<IReadOnlyList<(string address, Object asset)>> LoadLabel(string label, LabelEntry entry)
         {
             AsyncOperationHandle<IList<IResourceLocation>> locationHandle = Addressables.LoadResourceLocationsAsync(label);
@@ -89,7 +89,8 @@ namespace ResourceSystem
                 IList<IResourceLocation> locations = await locationHandle.ToUniTask();
                 if (locations == null || locations.Count == 0)
                 {
-                    throw new InvalidOperationException($"[ResourceLoader] No assets for label '{label}'.");
+                    Logger.LogWarning($"[ResourceLoader] No assets for label '{label}'.");
+                    return Array.Empty<(string address, Object asset)>();
                 }
 
                 entry.handle = Addressables.LoadAssetsAsync<Object>(locations, null);

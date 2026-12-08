@@ -1,4 +1,5 @@
 using System;
+using AudioSystem;
 using Currencies;
 using ResourceSystem;
 using SceneSystem;
@@ -14,11 +15,13 @@ public class Managers : MonoBehaviour
     private ResourceTable resource;
     private SceneController scene;
     private UIContainer ui;
+    private AudioManager audio;
 
     public static CurrencyContainer Currency => Instance.currency;
     public static ResourceTable Resource => Instance.resource;
     public static SceneController Scene => Instance.scene;
     public static UIContainer UI => Instance.ui;
+    public static AudioManager Audio => Instance.audio;
 
     private static Managers Instance
     {
@@ -47,6 +50,8 @@ public class Managers : MonoBehaviour
         scene = new SceneController(resource, new SceneLoader());
         ui = new UIContainer();
         ui.Init();
+        audio = new AudioManager(resource);
+        audio.Init(transform);
     }
 
     /// <summary>유일 인스턴스면 로드된 리소스를 모두 해제하고 등록을 푼다.</summary>

@@ -9,6 +9,7 @@ public static class Defines
         {
             public const string DATA = "Data";
             public const string UI = "UI";
+            public const string AUDIO = "Audio";
         }
 
         // UI 프리팹 주소
@@ -21,6 +22,13 @@ public static class Defines
             public const string SKILL_LINE = "UI/SkillLine";
         }
 
+
+        // 오디오 클립 주소
+        public static class Audio
+        {
+            public const string SFX_CRIT = "Audio/SFX/Crit";
+            public const string SFX_SLASH = "Audio/SFX/Slash";
+        }
 
         // 데이터 에셋 주소
         public static class Data

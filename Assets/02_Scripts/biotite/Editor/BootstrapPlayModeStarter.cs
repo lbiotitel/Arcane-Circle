@@ -54,7 +54,7 @@ public static class BootstrapPlayModeStarter
         SceneAsset bootstrap = AssetDatabase.LoadAssetAtPath<SceneAsset>(BootstrapScenePath);
         if (bootstrap == null)
         {
-            Debug.LogWarning($"[BootstrapPlayModeStarter] '{BootstrapScenePath}' not found. Play mode starts from the current scene.");
+            Logger.LogWarning($"[BootstrapPlayModeStarter] '{BootstrapScenePath}' not found. Play mode starts from the current scene.");
         }
         return bootstrap;
     }

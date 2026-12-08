@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Stats
 {
@@ -107,7 +106,7 @@ namespace Stats
             result = stat as T;
             if (result == null)
             {
-                Debug.LogWarning($"[StatContainer] {type} is not a registered {typeof(T).Name}.");
+                Logger.LogWarning($"[StatContainer] {type} is not a registered {typeof(T).Name}.");
             }
             return result != null;
         }

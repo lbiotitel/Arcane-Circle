@@ -15,6 +15,20 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: b9aa13a5514f1a84b917f0f17b6ff313
   m_SerializeEntries:
+  - m_GUID: 1dbde3963626e6747b20045b89da060d
+    m_Address: Audio/SFX/Slash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e964292dca1b9f43b3b0d8bec4b2edf
+    m_Address: Audio/SFX/Crit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3ff5b218152db764693b4ab3f279faf9
     m_Address: Data/SkillTreeAsset
     m_ReadOnly: 0

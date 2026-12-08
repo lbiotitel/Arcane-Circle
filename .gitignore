@@ -109,3 +109,6 @@ InitTestScene*.unity*
 # Personal Claude Code instructions
 CLAUDE.local.md
 
+
+# Rider / IntelliJ
+.idea/

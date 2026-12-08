@@ -90,23 +90,15 @@ namespace ResourceSystem.Tests
             Assert.IsNotNull(Find<TextAsset>(assets, TextAddressA));
         });
 
-        // 없는 라벨을 로드하면 예외를 던지고 등록되지 않는다
+        // 없는 라벨을 로드하면 예외 없이 경고를 남기고 빈 목록을 반환한다
         [UnityTest]
-        public IEnumerator LoadAsync_UnknownLabel_ThrowsAndNotLoaded() => UniTask.ToCoroutine(async () =>
+        public IEnumerator LoadAsync_UnknownLabel_WarnsAndReturnsEmpty() => UniTask.ToCoroutine(async () =>
         {
-            LogAssert.ignoreFailingMessages = true;
-            bool thrown = false;
-            try
-            {
-                await loader.LoadAsync("NoSuchLabel");
-            }
-            catch (Exception)
-            {
-                thrown = true;
-            }
+            LogAssert.Expect(LogType.Warning, "[ResourceLoader] No assets for label 'NoSuchLabel'.");
 
-            Assert.IsTrue(thrown);
-            Assert.IsFalse(loader.IsLoaded("NoSuchLabel"));
+            IReadOnlyList<(string address, Object asset)> assets = await loader.LoadAsync("NoSuchLabel");
+
+            Assert.AreEqual(0, assets.Count);
         });
 
         // ReleaseAll하면 로드된 라벨이 모두 해제된다

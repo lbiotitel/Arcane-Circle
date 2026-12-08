@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Stats;
-using UnityEngine;
 
 namespace SkillTree
 {
@@ -60,7 +59,7 @@ namespace SkillTree
             {
                 if (!Enum.TryParse(modifier.stat, out EStatType type))
                 {
-                    Debug.LogWarning($"[SkillTreeStatApplier] Unknown stat '{modifier.stat}' in {node.data.name}.");
+                    Logger.LogWarning($"[SkillTreeStatApplier] Unknown stat '{modifier.stat}' in {node.data.name}.");
                     continue;
                 }
                 stats.AddModifier(type, ToStatModifier(modifier, node));
