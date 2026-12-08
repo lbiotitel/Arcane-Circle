@@ -1,6 +1,5 @@
 using System;
 using AudioSystem;
-using Currencies;
 using GameEvents;
 using ResourceSystem;
 using SceneSystem;
@@ -13,14 +12,14 @@ public class Managers : MonoBehaviour
     private static Managers instance;
 
     private EventManager events;
-    private CurrencyContainer currency;
+    private PlayerData player;
     private ResourceTable resource;
     private SceneController scene;
     private UIContainer ui;
     private AudioManager audio;
 
     public static EventManager Event => Instance.events;
-    public static CurrencyContainer Currency => Instance.currency;
+    public static PlayerData Player => Instance.player;
     public static ResourceTable Resource => Instance.resource;
     public static SceneController Scene => Instance.scene;
     public static UIContainer UI => Instance.ui;
@@ -49,7 +48,7 @@ public class Managers : MonoBehaviour
         instance = this;
 
         events = new EventManager();
-        currency = new CurrencyContainer();
+        player = new PlayerData();
         resource = new ResourceTable(new ResourceLoader());
         scene = new SceneController(resource, new SceneLoader());
         ui = new UIContainer();

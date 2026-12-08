@@ -228,6 +228,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: SkillUI_Cell
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 416
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 10, y: 10, z: 10, w: 10}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 079c634faf487c6418e78213af51e5f6
+      internalID: -502646755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillUI_SlotEmpty
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 640
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 10, y: 10, z: 10, w: 10}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef46083dbc343745bb380ac6334f43c
+      internalID: 1134997656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -248,6 +292,8 @@ TextureImporter:
       SkillTree_NodeNotable: -2040307391
       SkillTree_NodeStart: 1997426696
       SkillTree_Panel: 331547406
+      SkillUI_Cell: -502646755
+      SkillUI_SlotEmpty: 1134997656
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

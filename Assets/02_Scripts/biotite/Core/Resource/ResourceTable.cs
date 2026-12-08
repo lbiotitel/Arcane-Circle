@@ -81,6 +81,25 @@ namespace ResourceSystem
             return asset != null;
         }
 
+        /// <summary>T이거나 T의 하위 타입으로 등록된 에셋을 모두 모은다.</summary>
+        /// <returns>찾은 에셋 목록</returns>
+        public List<T> GetAll<T>() where T : Object
+        {
+            List<T> result = new List<T>();
+            foreach (KeyValuePair<Type, Dictionary<string, Object>> pair in assets)
+            {
+                if (!typeof(T).IsAssignableFrom(pair.Key))
+                {
+                    continue;
+                }
+                foreach (Object asset in pair.Value.Values)
+                {
+                    result.Add((T)asset);
+                }
+            }
+            return result;
+        }
+
         /// <summary>라벨이 등록한 항목을 빼고 로더에 해제를 요청한다. 다른 라벨도 등록한 항목은 남긴다.</summary>
         /// <param name="label">Addressables 라벨</param>
         public void Unload(string label)

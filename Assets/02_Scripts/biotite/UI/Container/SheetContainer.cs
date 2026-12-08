@@ -36,7 +36,7 @@ namespace UISystem
                 CloseInternal(current);
             }
             T ui = pool.Get(onInit);
-            ui.Open();
+            ui.Open(this);
             current = ui;
             onChanged?.Invoke();
             return ui;

@@ -1,5 +1,6 @@
 using System.Globalization;
 using Currencies;
+using Skills;
 
 // 콘솔 명령어 정의, 새 명령어는 Register에 한 줄 추가하고 실행 메서드를 만든다
 public static class ConsoleCommands
@@ -10,6 +11,23 @@ public static class ConsoleCommands
     {
         console.Register("Add Gold", "Add Gold <수량>", AddGold);
         console.Register("Add Essence", "Add Essence <수량>", AddEssence);
+        console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
+    }
+
+    /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>
+    /// <param name="args">없음</param>
+    /// <returns>결과 메시지</returns>
+    private static string LearnAllSkills(string[] args)
+    {
+        int count = 0;
+        foreach (SkillData skill in Managers.Resource.GetAll<SkillData>())
+        {
+            if (Managers.Player.Skills.TryLearn(skill))
+            {
+                count++;
+            }
+        }
+        return $"스킬 {count}개를 새로 익힘 (총 {Managers.Player.Skills.Learned.Count}개)";
     }
 
     /// <summary>골드를 더한다.</summary>
@@ -41,7 +59,7 @@ public static class ConsoleCommands
         {
             return $"사용법: Add {type} <0보다 큰 수량>";
         }
-        Managers.Currency.Add(type, amount);
-        return $"{type} +{amount} → {Managers.Currency.Get(type)}";
+        Managers.Player.Currency.Add(type, amount);
+        return $"{type} +{amount} → {Managers.Player.Currency.Get(type)}";
     }
 }

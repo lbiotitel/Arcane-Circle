@@ -2,23 +2,33 @@ using UnityEngine;
 
 namespace UISystem
 {
-    // 컨테이너가 열고 닫는 UI의 기반 클래스
+    // 컨테이너가 열고 닫는 UI의 기반 클래스, 스스로 닫을 때도 연 컨테이너를 거친다
     public abstract class UIBase : MonoBehaviour
     {
+        private IUIContainer owner;   // 이 UI를 연 컨테이너
+
         public bool IsOpen => gameObject.activeSelf;
 
-        /// <summary>UI를 켜고 열림 훅을 호출한다.</summary>
-        public void Open()
+        /// <summary>연 컨테이너를 기억하고 UI를 켠 뒤 열림 훅을 호출한다 (컨테이너 전용).</summary>
+        /// <param name="owner">이 UI를 연 컨테이너</param>
+        internal void Open(IUIContainer owner)
         {
+            this.owner = owner;
             gameObject.SetActive(true);
             OnOpen();
         }
 
-        /// <summary>닫힘 훅을 호출하고 UI를 끈다.</summary>
-        public void Close()
+        /// <summary>닫힘 훅을 호출하고 UI를 끈다 (컨테이너 전용).</summary>
+        internal void Close()
         {
             OnClose();
             gameObject.SetActive(false);
+        }
+
+        /// <summary>연 컨테이너에 자신을 닫아 달라고 요청한다.</summary>
+        protected void CloseSelf()
+        {
+            owner?.Close(this);
         }
 
         /// <summary>열린 직후 호출되는 훅.</summary>

@@ -36,7 +36,7 @@ namespace UISystem
             else
             {
                 ui = pool.Get(onInit);
-                ui.Open();
+                ui.Open(this);
             }
             ui.transform.SetAsLastSibling();
             opened.Add(ui);

@@ -1,4 +1,6 @@
 using Currencies;
+using GameEvents;
+using Skills.UI;
 using SkillTree;
 using SkillTree.UI;
 using UISystem;
@@ -14,6 +16,7 @@ public class InGameController : MonoBehaviour
 
     private CurrencyContainer currency;   // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
     private UIContainer ui;               // 종료 시 Managers가 먼저 사라져도 UI를 정리할 수 있게 캐시
+    private EventManager events;          // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
     private SkillTreeRuntime skillTree;
     private SkillTreeStatApplier skillTreeStatApplier;
     private StatPresenter statPresenter;
@@ -21,12 +24,14 @@ public class InGameController : MonoBehaviour
     private InteractionPromptPresenter interactionPromptPresenter;
     private SkillTreeUI skillTreeUI;                 // 처음 열 때 생성된다
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
+    private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
 
     /// <summary>트리 런타임과 스탯 반영기, 스탯·재화·상호작용 안내 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
-        currency = Managers.Currency;
+        currency = Managers.Player.Currency;
         ui = Managers.UI;
+        events = Managers.Event;
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
@@ -34,16 +39,19 @@ public class InGameController : MonoBehaviour
         currencyPresenter = new CurrencyPresenter(currency, currencyGUI);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptGUI);
         player.Input.OnSkillTreeToggle += OnSkillTreeToggle;
+        events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
     }
 
-    /// <summary>Presenter·반영기를 정리하고 입력 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
+    /// <summary>Presenter·반영기를 정리하고 입력·이벤트 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
     private void OnDestroy()
     {
+        skillPresenter?.Dispose();
         skillTreePresenter?.Dispose();
         currencyPresenter?.Dispose();
         interactionPromptPresenter?.Dispose();
         statPresenter?.Dispose();
         skillTreeStatApplier?.Dispose();
+        events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         ui?.Clear();
         if (player != null)
         {
@@ -64,5 +72,12 @@ public class InGameController : MonoBehaviour
             created.Init(skillTree.Asset, player.Input);
             skillTreePresenter = new SkillTreePresenter(skillTree, currency, created.View);
         });
+    }
+
+    /// <summary>스킬 시트를 연다. 처음 열 때 Presenter를 만든다.</summary>
+    /// <param name="evt">스킬 UI 열기 요청 이벤트</param>
+    private void HandleSkillUIOpenRequested(SkillUIOpenRequestedEvent evt)
+    {
+        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created));
     }
 }

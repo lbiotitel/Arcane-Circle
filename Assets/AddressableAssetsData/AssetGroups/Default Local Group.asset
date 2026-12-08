@@ -22,6 +22,13 @@ MonoBehaviour:
     - Audio
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 24e1180dcf70b684585bddde94474ca4
+    m_Address: UI/SkillUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2e964292dca1b9f43b3b0d8bec4b2edf
     m_Address: Audio/SFX/Crit
     m_ReadOnly: 0
@@ -62,6 +69,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a79ba38ddec512241974696aece1738b
+    m_Address: Data/Skill/NewCooldownSkillData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: af3fb71af7e1b514f94718141caffe68

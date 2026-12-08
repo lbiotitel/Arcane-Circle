@@ -19,13 +19,14 @@ public class ManagersTests
         }
     }
 
-    // Managers를 만들면 Currency, Resource, Scene에 접근할 수 있다
+    // Managers를 만들면 Player(재화·스킬), Resource, Scene에 접근할 수 있다
     [Test]
     public void Create_ExposesSubsystems()
     {
         CreateManagers();
 
-        Assert.IsNotNull(Managers.Currency);
+        Assert.IsNotNull(Managers.Player.Currency);
+        Assert.IsNotNull(Managers.Player.Skills);
         Assert.IsNotNull(Managers.Resource);
         Assert.IsNotNull(Managers.Scene);
     }
@@ -44,7 +45,7 @@ public class ManagersTests
     public IEnumerator CreateSecond_DestroysItselfAndKeepsFirst()
     {
         GameObject first = CreateManagers();
-        CurrencyContainer currency = Managers.Currency;
+        CurrencyContainer currency = Managers.Player.Currency;
         currency.Add(ECurrencyType.Gold, 10d);
 
         GameObject second = CreateManagers();
@@ -52,15 +53,15 @@ public class ManagersTests
 
         Assert.IsTrue(second == null);
         Assert.IsTrue(first != null);
-        Assert.AreSame(currency, Managers.Currency);
-        Assert.AreEqual(10d, Managers.Currency.Get(ECurrencyType.Gold));
+        Assert.AreSame(currency, Managers.Player.Currency);
+        Assert.AreEqual(10d, Managers.Player.Currency.Get(ECurrencyType.Gold));
     }
 
     // Managers가 없을 때 접근하면 Bootstrap 씬 안내가 담긴 예외를 던진다
     [Test]
     public void Access_WithoutManagers_ThrowsBootstrapMessage()
     {
-        InvalidOperationException exception = Assert.Throws<InvalidOperationException>(() => _ = Managers.Currency);
+        InvalidOperationException exception = Assert.Throws<InvalidOperationException>(() => _ = Managers.Player.Currency);
 
         StringAssert.Contains("Bootstrap", exception.Message);
     }

@@ -1,3 +1,4 @@
+using Items;
 using UnityEngine;
 
 namespace Skills
@@ -7,11 +8,13 @@ namespace Skills
     {
         [SerializeField] private string id;   // 저장 데이터가 참조하는 고유 키
         [SerializeField] private string displayName;
+        [SerializeField] private EItemGrade grade;
         [SerializeField] private Sprite icon;
         [SerializeField] private EElementType element;
 
         public string Id => id;
         public string DisplayName => displayName;
+        public EItemGrade Grade => grade;
         public Sprite Icon => icon;
         public EElementType Element => element;
     }

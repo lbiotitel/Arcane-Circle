@@ -9,4 +9,9 @@ namespace GameEvents
     public struct UIAllClosedEvent
     {
     }
+
+    // 스킬 UI를 열어 달라는 요청 (스킬 책상 상호작용)
+    public struct SkillUIOpenRequestedEvent
+    {
+    }
 }
