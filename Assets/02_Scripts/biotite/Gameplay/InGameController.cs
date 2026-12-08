@@ -13,6 +13,7 @@ public class InGameController : MonoBehaviour
     [SerializeField] private StatGUI statGUI;
     [SerializeField] private CurrencyGUI currencyGUI;
     [SerializeField] private InteractionPromptGUI interactionPromptGUI;
+    [SerializeField] private CrosshairGUI crosshairGUI;
 
     private CurrencyContainer currency;   // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
     private UIContainer ui;               // 종료 시 Managers가 먼저 사라져도 UI를 정리할 수 있게 캐시
@@ -22,11 +23,12 @@ public class InGameController : MonoBehaviour
     private StatPresenter statPresenter;
     private CurrencyPresenter currencyPresenter;
     private InteractionPromptPresenter interactionPromptPresenter;
+    private CrosshairPresenter crosshairPresenter;
     private SkillTreeUI skillTreeUI;                 // 처음 열 때 생성된다
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
 
-    /// <summary>트리 런타임과 스탯 반영기, 스탯·재화·상호작용 안내 Presenter를 만들고 이벤트를 구독한다.</summary>
+    /// <summary>트리 런타임과 스탯 반영기, 스탯·재화·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
         currency = Managers.Player.Currency;
@@ -38,6 +40,7 @@ public class InGameController : MonoBehaviour
         statPresenter = new StatPresenter(player.Stats, statGUI);
         currencyPresenter = new CurrencyPresenter(currency, currencyGUI);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptGUI);
+        crosshairPresenter = new CrosshairPresenter(events, crosshairGUI);
         player.Input.OnSkillTreeToggle += OnSkillTreeToggle;
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
     }
@@ -49,6 +52,7 @@ public class InGameController : MonoBehaviour
         skillTreePresenter?.Dispose();
         currencyPresenter?.Dispose();
         interactionPromptPresenter?.Dispose();
+        crosshairPresenter?.Dispose();
         statPresenter?.Dispose();
         skillTreeStatApplier?.Dispose();
         events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);

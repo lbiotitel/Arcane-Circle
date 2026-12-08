@@ -1041,6 +1041,7 @@ GameObject:
   - component: {fileID: 753894498}
   - component: {fileID: 753894500}
   - component: {fileID: 753894501}
+  - component: {fileID: 753894502}
   m_Layer: 0
   m_Name: CurrencyGUI
   m_TagString: Untagged
@@ -1113,6 +1114,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::InteractionPromptGUI
   message: "[F] \uC90D\uAE30"
   size: {x: 160, y: 30}
+--- !u!114 &753894502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753894497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 070b06e8ff5fdf74fbf89f595afe92fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Biotite::CrosshairGUI
+  size: 4
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &804143346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,6 +1350,7 @@ MonoBehaviour:
   statGUI: {fileID: 753894500}
   currencyGUI: {fileID: 753894498}
   interactionPromptGUI: {fileID: 753894501}
+  crosshairGUI: {fileID: 753894502}
 --- !u!4 &1183428657
 Transform:
   m_ObjectHideFlags: 0
