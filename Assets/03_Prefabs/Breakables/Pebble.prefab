@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1328036581503443833}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TargetPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6533347650418299540}
   - component: {fileID: 394274074777555530}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pebble
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79,8 +79,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObject
   targetPoint: {fileID: 1328036581503443833}
   model: {fileID: 4519735459371653196}
-  hitPunchScale: {x: 0.3, y: 0.3, z: 0.3}
-  hitPunchRotation: {x: 0, y: 0, z: 6}
   crackMaterial: {fileID: 2100000, guid: 9d61913324785b84289a976fbc5f97df, type: 2}
 --- !u!1001 &4121895409828822951
 PrefabInstance:
@@ -145,6 +143,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
       propertyPath: m_Name
       value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

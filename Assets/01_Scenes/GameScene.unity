@@ -19053,6 +19053,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RA_Target
       objectReference: {fileID: 0}
+    - target: {fileID: 2797630735911639778, guid: 73f937f99d7e64641839f3717a33e363, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3285656271017607256, guid: 73f937f99d7e64641839f3717a33e363, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.5142844
@@ -50311,7 +50315,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 64
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -56708,7 +56712,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1935592310}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TargetPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60091,7 +60095,7 @@ GameObject:
   - component: {fileID: 2028327649}
   - component: {fileID: 2028327651}
   - component: {fileID: 2028327650}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TrainingDummy
   m_TagString: Untagged
   m_Icon: {fileID: 0}

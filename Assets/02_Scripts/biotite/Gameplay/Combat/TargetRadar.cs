@@ -7,18 +7,21 @@ namespace Combat
     {
         private readonly float radius;
         private readonly float interval;
+        private readonly LayerMask mask;   // 탐색할 레이어 (공격 대상만)
         private readonly Collider[] buffer = new Collider[32];   // 탐색마다 배열을 새로 만들지 않으려고 재사용
         private float timer;   // 다음 탐색까지 남은 시간, 0이면 바로 탐색
 
         public ITargetable Current { get; private set; }
 
-        /// <summary>탐색 반경과 간격을 받아 만든다.</summary>
+        /// <summary>탐색 반경·간격·레이어를 받아 만든다.</summary>
         /// <param name="radius">탐색 반경 (m)</param>
         /// <param name="interval">탐색 간격 (초)</param>
-        public TargetRadar(float radius, float interval)
+        /// <param name="mask">탐색할 레이어</param>
+        public TargetRadar(float radius, float interval, LayerMask mask)
         {
             this.radius = radius;
             this.interval = interval;
+            this.mask = mask;
         }
 
         /// <summary>잡은 대상이 사라졌으면 놓고, 간격이 지났거나 대상이 없으면 중심 주변을 훑어 가장 가까운 대상을 Current로 정한다.</summary>
@@ -51,7 +54,7 @@ namespace Combat
         /// <returns>가장 가까운 대상, 없으면 null</returns>
         private ITargetable FindNearest(Vector3 center)
         {
-            int count = Physics.OverlapSphereNonAlloc(center, radius, buffer, ~0, QueryTriggerInteraction.Ignore);
+            int count = Physics.OverlapSphereNonAlloc(center, radius, buffer, mask, QueryTriggerInteraction.Ignore);
             ITargetable nearest = null;
             float nearestSqr = float.MaxValue;
             for (int i = 0; i < count; i++)

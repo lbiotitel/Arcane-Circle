@@ -13,6 +13,27 @@ namespace BreakableEditor
 
         private GameObject Prefab => ((BreakableObjectData)target).Prefab;
 
+        /// <summary>기본 인스펙터를 그리고 프리팹이 바뀌면 레이어를 BreakableObject로 맞춘다.</summary>
+        public override void OnInspectorGUI()
+        {
+            GameObject before = Prefab;
+            DrawDefaultInspector();
+            if (Prefab != null && Prefab != before) ApplyLayer(Prefab);
+        }
+
+        /// <summary>프리팹과 자식 전부의 레이어를 BreakableObject로 바꿔 저장한다.</summary>
+        /// <param name="prefab">바꿀 프리팹 에셋</param>
+        private static void ApplyLayer(GameObject prefab)
+        {
+            int layer = LayerMask.NameToLayer(Defines.Layer.BREAKABLE_OBJECT);
+            if (layer < 0) return;
+            string path = AssetDatabase.GetAssetPath(prefab);
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
         /// <summary>프리팹이 있을 때만 미리보기 칸을 연다.</summary>
         /// <returns>미리보기를 그릴지</returns>
         public override bool HasPreviewGUI()
