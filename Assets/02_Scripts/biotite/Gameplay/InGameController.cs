@@ -48,7 +48,7 @@ public class InGameController : MonoBehaviour
         events = Managers.Event;
         player = PlayerFactory.Create(playerSpawnPoint.position, playerSpawnPoint.rotation, gameObject.scene);
         player.GetComponent<InteractionController>().SetHeldLabel(heldItemLabel);
-        breakableSpawner.Init(player);
+        breakableSpawner.Init(player, Managers.Player.Breaks);
         rewardSpawner.Init(player);
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);

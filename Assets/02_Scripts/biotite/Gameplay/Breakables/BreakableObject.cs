@@ -26,19 +26,20 @@ namespace Breakables
 
         private Vector3 modelBaseScale;   // 펀치가 돌아올 원래 크기
 
-        private float escapeRemaining;    // 황금 대상이 사라지기까지 남은 시간 (초)
+        private float escapeRemaining;    // 사라지기까지 남은 시간 (초)
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
         public bool IsGolden { get; private set; }
-        public float EscapeRemaining => escapeRemaining;   // 황금 대상이 사라지기까지 남은 시간 (초)
+        public float EscapeRemaining => escapeRemaining;   // 사라지기까지 남은 시간 (초)
+        public float TimeLimit { get; private set; }       // 제한 시간 (초), 0이면 없음
         public BreakableObjectData Data { get; private set; }
         public Transform TargetPoint => targetPoint != null ? targetPoint : transform;
         private Transform PunchTarget => model != null ? model : transform;
 
         public event Action<BreakableObject, DamageResult> OnDamaged;
         public event Action<BreakableObject> OnBroken;
-        public event Action<BreakableObject> OnEscaped;   // 황금 대상이 제한 시간 안에 부서지지 않음
+        public event Action<BreakableObject> OnEscaped;   // 제한 시간 안에 부서지지 않음
 
         /// <summary>모델 렌더러마다 균열 재질을 덧붙이고 펀치가 돌아올 크기를 기억한다.</summary>
         private void Awake()
@@ -54,17 +55,20 @@ namespace Breakables
             PunchTarget.localScale = modelBaseScale;
         }
 
-        /// <summary>데이터를 받고 체력을 채운 뒤 톡 커지며 나타난다. 황금이면 체력을 늘리고 금빛으로 칠한 뒤 제한 시간을 잰다.</summary>
+        /// <summary>데이터를 받고 체력·크기를 정한 뒤 톡 커지며 나타난다. 황금이면 금빛으로 칠하고, 제한 시간이 있으면 잰다.</summary>
         /// <param name="data">이번에 맡을 대상 데이터</param>
         /// <param name="golden">황금 대상인지</param>
         /// <param name="hpMultiplier">기본 체력에 곱할 배율</param>
-        /// <param name="timeLimit">황금일 때 사라지기까지의 시간 (초)</param>
-        public void Init(BreakableObjectData data, bool golden, float hpMultiplier, float timeLimit)
+        /// <param name="sizeMultiplier">크기 배율</param>
+        /// <param name="timeLimit">사라지기까지의 시간 (초), 0이면 제한 없음</param>
+        public void Init(BreakableObjectData data, bool golden, float hpMultiplier, float sizeMultiplier, float timeLimit)
         {
             Data = data;
             IsGolden = golden;
             MaxHp = data.BaseHp * hpMultiplier;
             Hp = MaxHp;
+            transform.localScale = Vector3.one * sizeMultiplier;
+            TimeLimit = timeLimit;
             escapeRemaining = timeLimit;
             if (crackBlock != null) crackBlock.SetFloat(GoldenId, golden ? 1f : 0f);
             SetCrack(0f);   // 같은 블록을 렌더러에 넣으므로 _Golden도 함께 적용된다
@@ -80,10 +84,10 @@ namespace Breakables
             target.DOScale(modelBaseScale, POP_IN_DURATION).SetEase(Ease.OutBack);
         }
 
-        /// <summary>황금 대상이면 제한 시간을 줄이고 다 되면 사라졌다고 알린다.</summary>
+        /// <summary>제한 시간이 있으면 줄이고 다 되면 사라졌다고 알린다.</summary>
         private void Update()
         {
-            if (!IsGolden || Hp <= 0) return;
+            if (TimeLimit <= 0f || Hp <= 0) return;
             escapeRemaining -= Time.deltaTime;
             if (escapeRemaining <= 0f) OnEscaped?.Invoke(this);
         }

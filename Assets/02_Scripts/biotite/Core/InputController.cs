@@ -12,6 +12,7 @@ public class InputController : MonoBehaviour
     public event Action OnSkillTreeToggle;        // Tab 키를 누름
     public event Action<Vector2> OnMove;          // WASD 방향 (정규화), 바뀔 때만
     public event Action OnInteract;               // F 키를 누름
+    public event Action OnBossChallenge;          // R 키를 누름
     public event Action OnUse;                    // 마우스 왼쪽 버튼을 누름
     public event Action<Vector2> OnLook;          // 마우스 이동량 (화면 픽셀), 움직일 때만
 
@@ -82,7 +83,7 @@ public class InputController : MonoBehaviour
         }
     }
 
-    /// <summary>WASD 방향이 바뀌었으면 OnMove를, Tab은 OnSkillTreeToggle을, F는 OnInteract를 발생시킨다.</summary>
+    /// <summary>WASD 방향이 바뀌었으면 OnMove를, Tab은 OnSkillTreeToggle을, F는 OnInteract를, R은 OnBossChallenge를 발생시킨다.</summary>
     /// <param name="keyboard">현재 키보드</param>
     private void ReadKeyboard(Keyboard keyboard)
     {
@@ -100,6 +101,7 @@ public class InputController : MonoBehaviour
         {
             OnInteract?.Invoke();
         }
+        if (keyboard.rKey.wasPressedThisFrame) OnBossChallenge?.Invoke();
     }
 
     /// <summary>눌린 WASD 키로 정규화된 방향을 만든다.</summary>

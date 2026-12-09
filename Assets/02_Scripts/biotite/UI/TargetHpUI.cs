@@ -15,6 +15,8 @@ public class TargetHpUI : MonoBehaviour
 
     [SerializeField] private TMP_Text label;
 
+    [SerializeField] private TMP_Text bossPromptLabel;   // 막대 밑 "보스 도전 [R]" 안내
+
     /// <summary>숨겨지면 따라가던 트윈을 멈춘다.</summary>
     private void OnDisable()
     {
@@ -47,6 +49,15 @@ public class TargetHpUI : MonoBehaviour
         DOTween.To(() => trailSlider.value, v => trailSlider.value = v, ratio, trailDuration)
             .SetTarget(trailSlider).SetDelay(trailDelay).SetEase(Ease.OutQuad);
         SetLabel(hp, maxHp);
+    }
+
+    /// <summary>막대 밑 보스 안내 글자를 쓴다. 비우면 숨긴다.</summary>
+    /// <param name="text">안내 글자, null이나 빈 문자열이면 숨김</param>
+    public void SetBossPrompt(string text)
+    {
+        bool visible = !string.IsNullOrEmpty(text);
+        if (bossPromptLabel.gameObject.activeSelf != visible) bossPromptLabel.gameObject.SetActive(visible);
+        if (visible && bossPromptLabel.text != text) bossPromptLabel.text = text;
     }
 
     /// <summary>표시를 숨긴다.</summary>
