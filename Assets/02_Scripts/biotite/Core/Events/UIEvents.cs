@@ -14,4 +14,10 @@ namespace GameEvents
     public struct SkillUIOpenRequestedEvent
     {
     }
+
+    // 디버그 콘솔이 열리거나 닫혔을 때
+    public struct ConsoleToggledEvent
+    {
+        public bool IsOpen;
+    }
 }
