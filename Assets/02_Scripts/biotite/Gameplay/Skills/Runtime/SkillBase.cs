@@ -21,19 +21,20 @@ namespace Skills
             this.caster = caster;
         }
 
-        /// <summary>매 프레임 발동 조건을 검사한다.</summary>
+        /// <summary>쿨타임 등 시간에 따른 상태를 갱신한다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
-        /// <param name="target">현재 대상, 없으면 null</param>
-        public virtual void Tick(float deltaTime, Player self, ITargetable target)
+        public virtual void Tick(float deltaTime, Player self)
         {
         }
 
-        /// <summary>스킬을 발동한다.</summary>
+        /// <summary>대상에게 시전을 시도한다. 시전하지 않는 스킬은 false를 반환한다.</summary>
         /// <param name="self">시전자</param>
-        /// <param name="target">대상</param>
-        protected virtual void DoSkill(Player self, ITargetable target)
+        /// <param name="target">클릭한 대상</param>
+        /// <returns>시전했는지</returns>
+        public virtual bool TryCast(Player self, ITargetable target)
         {
+            return false;
         }
     }
 }

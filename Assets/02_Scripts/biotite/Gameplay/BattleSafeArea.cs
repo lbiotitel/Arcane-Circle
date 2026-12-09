@@ -1,23 +1,11 @@
 using UnityEngine;
 
-// 파괴의 방 문 앞 안전 구역, 들어오면 전투 모드를 풀고 파괴의 방 안으로 나가면 전투 모드로 바꾼다
-[RequireComponent(typeof(Collider))]
+// 파괴의 방 배틀존 설정, 포털로 들어오면 전투가 시작되고 카메라 위치·Space로 나갈 때 돌아갈 위치를 알려 준다
 public class BattleSafeArea : MonoBehaviour
 {
-    [SerializeField] private Collider battleField;   // 파괴의 방 전체를 덮는 영역, 이 안으로 나갔을 때만 전투 모드
+    [SerializeField] private Transform cameraPoint;   // 전투 중 배틀존을 45도로 내려다보는 카메라 위치
+    [SerializeField] private Transform returnPoint;   // Space로 나갈 때 돌아갈 위치 (오두막 문 앞)
 
-    /// <summary>플레이어가 들어오면 전투 모드를 푼다.</summary>
-    /// <param name="other">구역에 들어온 콜라이더</param>
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.TryGetComponent(out Player player)) player.SetBattle(false);
-    }
-
-    /// <summary>플레이어가 파괴의 방 안으로 나가면 전투 모드로 바꾼다 (문으로 순간이동해 나간 경우는 무시).</summary>
-    /// <param name="other">구역에서 나간 콜라이더</param>
-    private void OnTriggerExit(Collider other)
-    {
-        if (!other.TryGetComponent(out Player player)) return;
-        if (battleField.bounds.Contains(player.transform.position)) player.SetBattle(true);
-    }
+    public Transform CameraPoint => cameraPoint;
+    public Transform ReturnPoint => returnPoint;
 }

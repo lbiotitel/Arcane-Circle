@@ -13,7 +13,7 @@ namespace SkillTree.UI
 
         private static readonly Dictionary<string, string> statNames = new Dictionary<string, string>
         {
-            { "MaxMana", "최대 마나" }, { "ManaPerClick", "클릭 마나" }, { "ManaRegen", "자동 마나" }, { "ManaCostMultiplier", "마나 소모" },
+            { "MaxMana", "최대 마나" }, { "ManaRegen", "자동 마나" }, { "ManaCostMultiplier", "마나 소모" },
             { "SpellPower", "주문력" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
             { "CooldownAcceleration", "쿨타임 가속" }, { "WaterDamage", "물 데미지" }, { "FireDamage", "불 데미지" },
             { "EarthDamage", "땅 데미지" }, { "LightDamage", "빛 데미지" }, { "DarkDamage", "어둠 데미지" },

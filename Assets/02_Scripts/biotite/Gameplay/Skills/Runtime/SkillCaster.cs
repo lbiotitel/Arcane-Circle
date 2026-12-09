@@ -21,6 +21,9 @@ namespace Skills
         public IReadOnlyList<SkillBase> Skills => skills;
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
 
+        public int SelectedIndex { get; private set; }   // 1~8로 고른 스킬 칸 (Skills 순번)
+        public event Action<int> OnSelected;             // 고른 칸이 바뀌었음
+
         /// <summary>시전자와 슬롯 컨테이너를 받아 슬롯 변경을 구독한다.</summary>
         /// <param name="self">시전자</param>
         /// <param name="container">슬롯을 가진 스킬 컨테이너</param>
@@ -48,17 +51,35 @@ namespace Skills
                     skills.Add(skill);
                 }
             }
+            if (SelectedIndex >= skills.Count) SelectedIndex = 0;
             OnBuilt?.Invoke();
+            OnSelected?.Invoke(SelectedIndex);
         }
 
-        /// <summary>스킬의 발동을 검사하고 투사체를 움직이며, 도착하면 도착 VFX를 내고 맞히고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
+        /// <summary>index 번째 스킬을 고른다. 그 칸에 스킬이 없으면 무시한다.</summary>
+        /// <param name="index">0부터 센 칸 번호</param>
+        public void Select(int index)
+        {
+            if (index < 0 || index >= skills.Count || index == SelectedIndex) return;
+            SelectedIndex = index;
+            OnSelected?.Invoke(index);
+        }
+
+        /// <summary>고른 스킬을 대상에게 시전한다.</summary>
+        /// <param name="target">클릭한 대상</param>
+        /// <returns>시전했는지 (쿨타임·마나 부족이면 false)</returns>
+        public bool TryCast(ITargetable target)
+        {
+            return SelectedIndex < skills.Count && skills[SelectedIndex].TryCast(self, target);
+        }
+
+        /// <summary>스킬 쿨타임을 돌리고 투사체를 움직이며, 도착하면 도착 VFX를 내고 맞히고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
-        /// <param name="target">현재 대상, 없으면 null</param>
-        public void Tick(float deltaTime, ITargetable target)
+        public void Tick(float deltaTime)
         {
             for (int i = 0; i < skills.Count; i++)
             {
-                skills[i].Tick(deltaTime, self, target);
+                skills[i].Tick(deltaTime, self);
             }
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {

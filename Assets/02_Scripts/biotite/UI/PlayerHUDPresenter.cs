@@ -5,7 +5,7 @@ using Skills;
 using Stats;
 using UnityEngine;
 
-// 플레이어·재화와 PlayerHUD를 잇는다: 마나·최대 마나·재화 변경 → 표시 갱신, 전투 모드 → 마나 막대 표시
+// 플레이어·재화와 PlayerHUD를 잇는다: 마나·최대 마나·재화 변경 → 표시 갱신, 전투 모드 → 마나 막대 표시, 고른 스킬 → 칸 강조
 public class PlayerHUDPresenter : IDisposable
 {
     private readonly Player player;
@@ -28,6 +28,7 @@ public class PlayerHUDPresenter : IDisposable
         caster = player.Caster;
         RefreshMana();
         RefreshSkills();
+        view.SetSelectedSkill(caster.SelectedIndex);
         view.SetManaVisible(player.IsBattle);
         foreach (ECurrencyType type in Enum.GetValues(typeof(ECurrencyType)))
         {
@@ -40,9 +41,10 @@ public class PlayerHUDPresenter : IDisposable
         currency.OnCurrencyChanged += HandleCurrencyChanged;
         player.OnBattleChanged += view.SetManaVisible;
         caster.OnBuilt += RefreshSkills;
+        caster.OnSelected += view.SetSelectedSkill;
     }
 
-    /// <summary>스탯·재화·전투 모드 구독을 해제한다.</summary>
+    /// <summary>스탯·재화·전투 모드·스킬 선택 구독을 해제한다.</summary>
     public void Dispose()
     {
         if (player != null)
@@ -52,6 +54,7 @@ public class PlayerHUDPresenter : IDisposable
         stats.OnStatChanged -= HandleStatChanged;
         currency.OnCurrencyChanged -= HandleCurrencyChanged;
         caster.OnBuilt -= RefreshSkills;
+        caster.OnSelected -= view.SetSelectedSkill;
     }
 
     /// <summary>매 프레임 스킬 칸의 쿨타임과 마나 부족 상태를 그린다.</summary>

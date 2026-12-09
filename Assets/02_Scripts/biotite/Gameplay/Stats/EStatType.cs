@@ -8,8 +8,7 @@ namespace Stats
         // 마나
         Mana,                   // 현재 마나 (ResourceStat)
         MaxMana,                // 최대 마나량
-        ManaPerClick,           // 클릭(터치) 1회에 채우는 마나
-        ManaRegen,              // 초당 자동 마나 회복량
+        ManaRegen = 4,          // 초당 자동 마나 회복량 (3번은 삭제된 클릭 마나, 저장된 번호 유지용)
         ManaCostMultiplier,     // 스킬 마나 소모 배율 (하한 0.2)
 
         // 공격

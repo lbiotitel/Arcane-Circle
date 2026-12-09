@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Combat;
 using GameEvents;
 using PlayerStates;
@@ -6,27 +7,29 @@ using Skills;
 using StateMachineSystem;
 using Stats;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // 1인칭 플레이어, 스탯은 StatContainer를 합성으로 소유하고 입력·이동·시점은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
 public class Player : MonoBehaviour
 {
-    [SerializeField] private float radarRadius = 20f;     // 전투 중 대상을 찾는 반경 (m)
-    [SerializeField] private float radarInterval = 0.25f;  // 대상 탐색 간격 (초)
-    [SerializeField] private LayerMask radarMask;          // 레이더가 찾을 대상 레이어 (BreakableObject)
+    [SerializeField, FormerlySerializedAs("radarMask")] private LayerMask targetMask;   // 클릭으로 고를 대상 레이어 (BreakableObject)
+    [SerializeField] private float pickDistance = 100f;                                // 클릭 레이캐스트 거리 (m)
 
     private CharacterController controller;
     private StateMachine stateMachine;
     private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
 
+    private readonly List<Renderer> hiddenRenderers = new List<Renderer>();   // 전투 중 꺼 둔 캐릭터 렌더러
+
     public StatContainer Stats { get; private set; }
     public InputController Input { get; private set; }
     public PlayerCamera PlayerCamera { get; private set; }
-    public TargetRadar Radar { get; private set; }
     public SkillCaster Caster { get; private set; }
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
+    public BattleSafeArea BattleArea { get; private set; }   // 들어와 있는 배틀존, 전투가 아니면 null
 
     public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
@@ -39,14 +42,13 @@ public class Player : MonoBehaviour
         Input.OnMove += HandleMove;
     }
 
-    /// <summary>데이터의 초기 스탯으로 스탯을 만들고 레이더·스킬 시전기와 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>데이터의 초기 스탯으로 스탯을 만들고 스킬 시전기와 프리·전투·잠금 상태를 등록한다.</summary>
     /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
     public void Init(PlayerData data)
     {
         Stats = data.CreateStats();
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
-        Radar = new TargetRadar(radarRadius, radarInterval, radarMask);
         Caster = new SkillCaster(this, Managers.Player.Skills);
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
@@ -107,14 +109,37 @@ public class Player : MonoBehaviour
         Stats = null;
     }
 
-    /// <summary>전투 모드를 켜거나 끄고 바뀌었으면 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
+    /// <summary>배틀존에 들어가 전투 모드로 바꾼다.</summary>
+    /// <param name="area">들어간 배틀존 (카메라 위치·복귀 위치를 가짐)</param>
+    public void EnterBattle(BattleSafeArea area)
+    {
+        BattleArea = area;
+        SetBattle(true);
+    }
+
+    /// <summary>전투를 끝내고 배틀존의 복귀 위치로 돌아간다.</summary>
+    public void ExitBattle()
+    {
+        if (!IsBattle) return;
+        Transform point = BattleArea.ReturnPoint;
+        SetBattle(false);
+        Teleport(point.position);
+        transform.rotation = point.rotation;
+        BattleArea = null;
+    }
+
+    /// <summary>전투 모드를 바꾸고, 바뀌었으면 캐릭터 표시·카메라·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
     /// <param name="battle">전투 모드인지</param>
-    public void SetBattle(bool battle)
+    private void SetBattle(bool battle)
     {
         bool changed = IsBattle != battle;
         IsBattle = battle;
         if (changed)
         {
+            SetRenderersVisible(!battle);
+            if (battle) PlayerCamera.MoveTo(BattleArea.CameraPoint);
+            else PlayerCamera.ResetToHead();
+            if (!IsLocked) SetCursorLocked(!battle);
             OnBattleChanged?.Invoke(battle);
             Managers.Event.Publish(new BattleModeChangedEvent { IsBattle = battle });
         }
@@ -124,11 +149,11 @@ public class Player : MonoBehaviour
         }
     }
 
-    /// <summary>잠그면 아무것도 하지 않는 잠금 상태로, 풀면 원래 모드로 돌아간다. 커서는 반대로 풀거나 잠근다.</summary>
+    /// <summary>잠그면 아무것도 하지 않는 잠금 상태로, 풀면 원래 모드로 돌아간다. 커서는 잠금 중이거나 전투 중이면 보인다.</summary>
     /// <param name="locked">잠글지</param>
     public void SetLocked(bool locked)
     {
-        SetCursorLocked(!locked);
+        SetCursorLocked(!locked && !IsBattle);   // 전투 중에는 UI를 닫아도 커서를 보이게 둔다
         if (locked)
         {
             stateMachine.ChangeState<PlayerLockState>();
@@ -147,6 +172,16 @@ public class Player : MonoBehaviour
         controller.SimpleMove(world * (float)Stats.GetValue(EStatType.MoveSpeed));
     }
 
+    /// <summary>화면 좌표에서 카메라 레이를 쏴 맞은 공격 대상을 찾는다.</summary>
+    /// <param name="screenPosition">마우스 화면 좌표</param>
+    /// <returns>맞은 대상, 없으면 null</returns>
+    public ITargetable PickTarget(Vector2 screenPosition)
+    {
+        Ray ray = PlayerCamera.Camera.ScreenPointToRay(screenPosition);
+        if (!Physics.Raycast(ray, out RaycastHit hit, pickDistance, targetMask, QueryTriggerInteraction.Ignore)) return null;
+        return hit.collider.GetComponentInParent<ITargetable>();
+    }
+
     /// <summary>캐릭터 컨트롤러를 잠시 끄고 위치를 옮긴다.</summary>
     /// <param name="position">옮길 월드 위치 (발 기준)</param>
     public void Teleport(Vector3 position)
@@ -162,6 +197,25 @@ public class Player : MonoBehaviour
     {
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;
+    }
+
+    /// <summary>캐릭터에 붙은 렌더러를 끄거나, 꺼 두었던 것만 다시 켠다.</summary>
+    /// <param name="visible">보일지</param>
+    private void SetRenderersVisible(bool visible)
+    {
+        if (visible)
+        {
+            foreach (Renderer hidden in hiddenRenderers)
+                if (hidden != null) hidden.enabled = true;
+            hiddenRenderers.Clear();
+            return;
+        }
+        foreach (Renderer shown in GetComponentsInChildren<Renderer>())
+        {
+            if (!shown.enabled) continue;
+            shown.enabled = false;
+            hiddenRenderers.Add(shown);
+        }
     }
 
     /// <summary>전투 여부에 맞는 모드 상태로 바꾼다.</summary>

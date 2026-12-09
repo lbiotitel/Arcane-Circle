@@ -16,9 +16,6 @@ MonoBehaviour:
   description: "\uACFC\uCDA9\uC804"
   cost: 70000000000000000
   stats:
-  - stat: ManaPerClick
-    modType: 2
-    value: 200
   - stat: MaxMana
     modType: 2
     value: -50

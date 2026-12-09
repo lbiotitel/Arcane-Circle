@@ -11,7 +11,7 @@ using UnityEngine.Pool;
 
 namespace Breakables
 {
-    // 전투 모드(안전 구역 밖)일 때만 현재 단계의 대상을 풀에서 꺼내 세우고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 세운다, R로 단계 보스에 도전한다
+    // 전투 모드일 때 현재 단계의 적을 정해진 수만큼 구역 안에 세워 돌아다니게 하고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 채운다, R로 단계 보스에 도전한다
     public class BreakableSpawner : MonoBehaviour
     {
         private const string FEVER_TITLE = "Fever!";
@@ -20,42 +20,41 @@ namespace Breakables
         [SerializeField] private BreakableSequenceData sequence;
         [SerializeField, Min(0)] private int currentStage;
 
-        [SerializeField] private Transform spawnPoint;              // 비우면 자기 위치
+        [SerializeField] private BreakableObject enemyPrefab;                      // 모든 단계가 함께 쓰는 스프라이트 적 (스프라이트만 바꿔 씀)
+        [SerializeField] private Vector2Int aliveRange = new Vector2Int(15, 20);   // 동시에 세워 둘 일반 적 수 최소·최대
+        [SerializeField] private Vector3 areaSize = new Vector3(24f, 0f, 20f);     // 적이 생기고 돌아다니는 구역 크기 (자기 위치 중심)
         [SerializeField, Min(0f)] private float respawnDelay = 0.3f;
-        private readonly Dictionary<GameObject, ObjectPool<BreakableObject>> pools = new Dictionary<GameObject, ObjectPool<BreakableObject>>();
-        private BreakableObject current;
+        private ObjectPool<BreakableObject> pool;
+        private readonly List<BreakableObject> alive = new List<BreakableObject>();
+        private int aliveTarget;   // 이번 전투에서 유지할 일반 적 수
 
         [SerializeField] private DamageTextSpawner damageText;
         [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음, 비우면 무음
-
         [SerializeField] private RewardSpawner rewardSpawner;
-        [SerializeField] private DebrisSpawner debrisSpawner;   // 부서질 때 조각 연출, 비우면 연출 없음
-
         [SerializeField] private FeverTimerUI feverUI;   // 황금·보스 남은 시간 표시, 비우면 표시 안 함
-        [SerializeField] private TargetHpUI hpUI;        // 현재 대상 체력·보스 안내 표시, 비우면 표시 안 함
+        [SerializeField] private TargetHpUI hpUI;        // 황금·보스 체력과 보스 안내 표시, 비우면 표시 안 함
 
         private Player player;         // 확률 스탯과 R 입력을 받을 플레이어, Init으로 받는다
         private BreakRecord record;    // 보스 도전 조건을 읽을 파괴 기록, Init으로 받는다
-
         private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
-        private bool active;           // 전투 모드라 대상을 세워 둘지
+        private bool active;           // 전투 모드라 적을 세워 둘지
 
-        private bool bossActive;       // 지금 대상이 보스인지
-        private int bossCooldown;      // 다시 도전하기까지 남은 초
+        private BreakableObject boss;     // 도전 중인 보스, 없으면 null
+        private BreakableObject golden;   // 살아 있는 황금 적 (한 번에 1마리), 없으면 null
+        private int bossCooldown;         // 다시 도전하기까지 남은 초
 
         public int CurrentStage => currentStage;
         public BreakableObjectData CurrentData => sequence != null ? sequence.Get(currentStage) : null;
 
         #region 공통
 
-        /// <summary>플레이어와 파괴 기록을 받아 R 입력·기록 변경을 구독하고, 이미 전투 모드면 첫 대상을 세운다.</summary>
+        /// <summary>플레이어와 파괴 기록을 받아 R 입력·기록 변경을 구독하고, 이미 전투 모드면 적을 세운다.</summary>
         /// <param name="target">생성된 플레이어</param>
         /// <param name="breakRecord">보스 도전 조건을 읽을 파괴 기록</param>
         public void Init(Player target, BreakRecord breakRecord)
         {
             player = target;
             record = breakRecord;
-            if (debrisSpawner != null) debrisSpawner.Init(player);
             if (player != null) player.Input.OnBossChallenge += HandleBossChallenge;
             if (record != null)
             {
@@ -88,43 +87,40 @@ namespace Breakables
                 record.OnChanged -= HandleRecordChanged;
                 record.OnBossDefeated -= HandleBossRecorded;
             }
-            foreach (ObjectPool<BreakableObject> pool in pools.Values)
-            {
-                pool.Dispose();
-            }
-            pools.Clear();
+            pool?.Dispose();
         }
 
-        /// <summary>제한 시간이 있는 대상(황금·보스)이면 남은 시간을 보여 주고 아니면 숨긴다.</summary>
+        /// <summary>보스가 있으면 보스, 없으면 황금의 남은 시간을 보여 주고 둘 다 없으면 숨긴다.</summary>
         private void Update()
         {
             if (feverUI == null) return;
-            if (current != null && current.TimeLimit > 0f) feverUI.Show(bossActive ? BOSS_TITLE : FEVER_TITLE, current.EscapeRemaining, current.TimeLimit);
+            BreakableObject timed = boss != null ? boss : golden;
+            if (timed != null && timed.TimeLimit > 0f) feverUI.Show(boss != null ? BOSS_TITLE : FEVER_TITLE, timed.EscapeRemaining, timed.TimeLimit);
             else feverUI.Hide();
         }
 
-        /// <summary>안전 구역을 나가면 세우고, 들어오면 거둔다.</summary>
+        /// <summary>안전 구역을 나가면 세우고, 전투가 끝나면 거둔다.</summary>
         /// <param name="e">전투 모드 변경 이벤트</param>
         private void HandleBattleModeChanged(BattleModeChangedEvent e)
         {
             SetActive(e.IsBattle);
         }
 
-        /// <summary>켜면 대상이 없을 때 세우고, 끄면 지금 대상을 보상 없이 거둔다 (보스전이면 실패).</summary>
+        /// <summary>켜면 이번 전투의 적 수를 정해 채우고, 끄면 모든 적을 보상 없이 거둔다 (보스전이면 실패).</summary>
         /// <param name="value">세워 둘지</param>
         private void SetActive(bool value)
         {
             active = value;
             if (active)
             {
-                if (current == null) SpawnNormal();
+                aliveTarget = UnityEngine.Random.Range(aliveRange.x, aliveRange.y + 1);
+                FillAlive();
                 return;
             }
-            ReleaseCurrent();
-            if (hpUI != null) hpUI.Hide();
+            ReleaseAll();
         }
 
-        /// <summary>단계를 바꾸고 지금 대상을 거둔다 (보스전이면 실패). 전투 모드면 새 단계 대상을 바로 세운다.</summary>
+        /// <summary>단계를 바꾸고 모든 적을 거둔다 (보스전이면 실패). 전투 모드면 새 단계 적을 바로 채운다.</summary>
         /// <param name="stage">바꿀 단계 순번</param>
         /// <returns>범위 안이라 바꿨는지</returns>
         public bool SetStage(int stage)
@@ -134,208 +130,233 @@ namespace Breakables
                 return false;
             }
             currentStage = stage;
-            ReleaseCurrent();
-            if (active) SpawnNormal();
+            ReleaseAll();
+            if (active) FillAlive();
             return true;
         }
 
-        /// <summary>지금 대상이 있으면 풀로 돌려보낸다. 보스였으면 실패로 처리한다.</summary>
-        private void ReleaseCurrent()
+        /// <summary>살아 있는 적을 모두 풀로 돌려보낸다. 보스였으면 실패로 처리한다.</summary>
+        private void ReleaseAll()
         {
-            if (current == null) return;
-            pools[current.Data.Prefab].Release(current);
-            current = null;
-            if (bossActive) FailBoss();
+            bool wasBoss = boss != null;
+            for (int i = alive.Count - 1; i >= 0; i--) Release(alive[i]);
+            if (wasBoss) FailBoss();
+            RefreshTopHp();
         }
 
-        /// <summary>데이터의 프리팹 풀에서 대상을 꺼내 생성 위치에 세우고 체력 막대를 맞춘다.</summary>
-        /// <param name="data">세울 대상 데이터</param>
-        /// <param name="golden">황금 대상인지</param>
+        /// <summary>적 하나를 목록에서 빼고 풀로 돌려보낸다.</summary>
+        /// <param name="obj">거둘 적</param>
+        private void Release(BreakableObject obj)
+        {
+            alive.Remove(obj);
+            if (obj == boss) boss = null;
+            if (obj == golden) golden = null;
+            pool.Release(obj);
+        }
+
+        /// <summary>일반 적이 목표 수보다 적으면 모자란 만큼 세운다.</summary>
+        private void FillAlive()
+        {
+            int normals = alive.Count - (boss != null ? 1 : 0);
+            for (int i = normals; i < aliveTarget; i++) SpawnNormal();
+        }
+
+        /// <summary>풀에서 적을 꺼내 구역 안 무작위 위치에 세우고 돌아다니게 한다.</summary>
+        /// <param name="data">세울 적 데이터</param>
+        /// <param name="isGolden">황금 적인지</param>
         /// <param name="hpMultiplier">체력 배율</param>
         /// <param name="sizeMultiplier">크기 배율</param>
         /// <param name="timeLimit">제한 시간 (초), 0이면 없음</param>
-        /// <param name="displayName">체력 막대 위에 쓸 이름</param>
-        private void SpawnTarget(BreakableObjectData data, bool golden, float hpMultiplier, float sizeMultiplier, float timeLimit, string displayName)
+        /// <param name="ownHpBar">머리 위 자기 체력 막대를 쓸지 (황금·보스는 위쪽 큰 막대)</param>
+        /// <returns>세운 적</returns>
+        private BreakableObject SpawnTarget(BreakableObjectData data, bool isGolden, float hpMultiplier, float sizeMultiplier, float timeLimit, bool ownHpBar)
         {
-            Transform point = spawnPoint != null ? spawnPoint : transform;
-            current = GetPool(data.Prefab).Get();
-            current.transform.SetPositionAndRotation(point.position, point.rotation);
-            if (debrisSpawner != null) debrisSpawner.Prepare(current);   // 팝인으로 크기가 0이 되기 전에 조각 수를 정한다
-            current.Init(data, golden, hpMultiplier, sizeMultiplier, timeLimit);
-            if (hpUI != null) hpUI.Show(displayName, current.Hp, current.MaxHp);
-            RefreshBossPrompt();
+            if (pool == null) pool = CreatePool();
+            BreakableObject obj = pool.Get();
+            obj.transform.SetPositionAndRotation(RandomPoint(), Quaternion.identity);
+            obj.Init(data, isGolden, hpMultiplier, sizeMultiplier, timeLimit, ownHpBar);
+            if (obj.TryGetComponent(out WanderMover mover)) mover.Init(transform.position, areaSize);
+            alive.Add(obj);
+            return obj;
         }
 
-        /// <summary>프리팹의 풀을 반환한다. 없으면 만든다.</summary>
-        /// <param name="prefab">대상 프리팹</param>
-        /// <returns>그 프리팹 전용 풀</returns>
-        private ObjectPool<BreakableObject> GetPool(GameObject prefab)
+        /// <summary>구역 안 바닥의 무작위 위치를 고른다.</summary>
+        /// <returns>월드 위치</returns>
+        private Vector3 RandomPoint()
         {
-            if (pools.TryGetValue(prefab, out ObjectPool<BreakableObject> pool))
-            {
-                return pool;
-            }
-            pool = new ObjectPool<BreakableObject>(
-                () => CreateObject(prefab),
+            return transform.position + new Vector3(UnityEngine.Random.Range(-0.5f, 0.5f) * areaSize.x, 0f, UnityEngine.Random.Range(-0.5f, 0.5f) * areaSize.z);
+        }
+
+        /// <summary>적 프리팹 풀을 만든다.</summary>
+        /// <returns>새 풀</returns>
+        private ObjectPool<BreakableObject> CreatePool()
+        {
+            return new ObjectPool<BreakableObject>(
+                CreateObject,
                 obj => obj.gameObject.SetActive(true),
                 obj => obj.gameObject.SetActive(false),
                 obj => { if (obj != null) Destroy(obj.gameObject); });
-            pools.Add(prefab, pool);
-            return pool;
         }
 
-        /// <summary>프리팹을 이 스포너 아래에 만들고 이벤트를 연결한다.</summary>
-        /// <param name="prefab">대상 프리팹 (BreakableObject 필요)</param>
-        /// <returns>만든 대상</returns>
-        private BreakableObject CreateObject(GameObject prefab)
+        /// <summary>적 프리팹을 이 스포너 아래에 만들고 이벤트를 연결한다.</summary>
+        /// <returns>만든 적</returns>
+        private BreakableObject CreateObject()
         {
-            GameObject instance = Instantiate(prefab, transform);
-            BreakableObject obj = instance.GetComponent<BreakableObject>();
+            BreakableObject obj = Instantiate(enemyPrefab, transform);
             obj.OnDamaged += HandleDamaged;
             obj.OnBroken += HandleBroken;
             obj.OnEscaped += HandleEscaped;
             return obj;
         }
 
-        /// <summary>체력 막대를 갱신하고 데미지 숫자와 피격음을 낸다.</summary>
-        /// <param name="obj">맞은 대상</param>
-        /// <param name="result">계산된 피해</param>
+        /// <summary>황금·보스면 위쪽 체력 막대를 갱신하고 데미지 숫자와 피격음을 낸다.</summary>
+        /// <param name="obj">맞은 적</param>
+        /// <param name="result">피해 결과</param>
         private void HandleDamaged(BreakableObject obj, DamageResult result)
         {
-            if (hpUI != null && obj == current) hpUI.SetHp(obj.Hp, obj.MaxHp);
-            if (damageText != null)
-            {
-                damageText.Show(obj.TargetPoint.position, result);
-            }
-            if (!string.IsNullOrEmpty(hitSfxKey))
-            {
-                Managers.Audio.PlaySfx(hitSfxKey);
-            }
+            if (hpUI != null && obj == TopHpTarget) hpUI.SetHp(obj.Hp, obj.MaxHp);
+            if (damageText != null) damageText.Show(obj.TargetPoint.position, result);
+            if (!string.IsNullOrEmpty(hitSfxKey)) Managers.Audio.PlaySfx(hitSfxKey);
         }
 
-        /// <summary>보스면 보스 처치, 아니면 일반 파괴로 처리한다.</summary>
-        /// <param name="obj">부서진 대상</param>
+        /// <summary>부서진 적을 보스·일반으로 나눠 처리한다.</summary>
+        /// <param name="obj">부서진 적</param>
         private void HandleBroken(BreakableObject obj)
         {
-            if (obj != current) return;   // 이미 거둔 대상이 늦게 알려 오면 무시
-            if (bossActive) HandleBossBroken(obj);
+            if (!alive.Contains(obj)) return;   // 이미 거둔 적이 늦게 알려 오면 무시
+            if (obj == boss) HandleBossBroken(obj);
             else HandleNormalBroken(obj);
         }
 
-        /// <summary>제한 시간이 지난 대상을 보상 없이 거둔다. 보스면 실패로 처리한다.</summary>
-        /// <param name="obj">사라질 대상</param>
+        /// <summary>제한 시간 안에 못 부순 적을 보상 없이 거두고 다시 채운다 (보스면 실패).</summary>
+        /// <param name="obj">사라질 적</param>
         private void HandleEscaped(BreakableObject obj)
         {
-            if (obj != current) return;
-            if (bossActive) FailBoss();
-            ReleaseAndRespawn(obj);
+            if (!alive.Contains(obj)) return;
+            bool wasBoss = obj == boss;
+            ReleaseAndRefill(obj);
+            if (wasBoss) FailBoss();
         }
 
-        /// <summary>조각을 터뜨리고 보상을 뿌린다.</summary>
-        /// <param name="obj">부서진 대상</param>
+        /// <summary>부서진 자리에서 보상을 뿌린다.</summary>
+        /// <param name="obj">부서진 적</param>
         /// <param name="rewardMultiplier">보상 배율</param>
         private void PlayBreak(BreakableObject obj, double rewardMultiplier)
         {
-            if (debrisSpawner != null) debrisSpawner.Play(obj);
             if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * rewardMultiplier, sequence.GetEssenceReward(currentStage) * rewardMultiplier);
         }
 
-        /// <summary>대상을 풀에 돌려보내고 재생성을 기다린다.</summary>
-        /// <param name="obj">돌려보낼 대상</param>
-        private void ReleaseAndRespawn(BreakableObject obj)
+        /// <summary>적을 거두고 위쪽 체력 막대를 맞춘 뒤 잠시 후 모자란 적을 채운다.</summary>
+        /// <param name="obj">거둘 적</param>
+        private void ReleaseAndRefill(BreakableObject obj)
         {
-            current = null;
-            pools[obj.Data.Prefab].Release(obj);
-            RespawnAsync(destroyCancellationToken).Forget();
+            Release(obj);
+            RefreshTopHp();
+            RefillAsync(destroyCancellationToken).Forget();
         }
 
-        /// <summary>respawnDelay만큼 기다렸다가 일반 대상을 세운다. 스포너가 파괴되면 취소된다.</summary>
-        /// <param name="token">스포너 파괴 시 취소되는 토큰</param>
-        private async UniTaskVoid RespawnAsync(CancellationToken token)
+        /// <summary>재생성 지연만큼 기다렸다가 전투 중이면 모자란 적을 채운다.</summary>
+        /// <param name="token">스포너가 사라지면 취소</param>
+        private async UniTaskVoid RefillAsync(CancellationToken token)
         {
             bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(respawnDelay), cancellationToken: token).SuppressCancellationThrow();
-            if (!canceled && active && current == null)   // 기다리는 사이 안전 구역에 들어왔거나 이미 세웠으면 건너뛴다
+            if (!canceled && active) FillAlive();   // 기다리는 사이 전투가 끝났으면 건너뛴다
+        }
+
+        /// <summary>위쪽 큰 체력 막대에 보일 적 (보스 > 황금), 없으면 null.</summary>
+        private BreakableObject TopHpTarget => boss != null ? boss : golden;
+
+        /// <summary>보스나 황금이 있으면 위쪽 체력 막대를 그 적으로 다시 그리고, 없으면 숨긴다.</summary>
+        private void RefreshTopHp()
+        {
+            if (hpUI == null) return;
+            BreakableObject target = TopHpTarget;
+            if (target == null)
             {
-                SpawnNormal();
+                hpUI.Hide();
+                return;
             }
+            string displayName = target == boss ? $"보스 {target.Data.DisplayName}" : target.Data.DisplayName;
+            hpUI.Show(displayName, target.Hp, target.MaxHp);
         }
 
         #endregion
 
-        #region 일반 대상
+        #region 일반 적
 
-        /// <summary>현재 단계 대상을 세운다. 황금 확률에 걸리면 황금으로 세운다.</summary>
+        /// <summary>현재 단계 적을 세운다. 살아 있는 황금이 없을 때만 확률로 황금이 된다.</summary>
         private void SpawnNormal()
         {
             BreakableObjectData data = CurrentData;
-            if (data == null || data.Prefab == null)
+            if (data == null || enemyPrefab == null)
             {
-                Logger.LogWarning($"[BreakableSpawner] stage {currentStage} has no data or prefab.");
+                Logger.LogWarning($"[BreakableSpawner] stage {currentStage} has no data or enemy prefab.");
                 return;
             }
-            bool golden = player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.GoldenChance);
-            SpawnTarget(data, golden, golden ? sequence.GoldenHpMultiplier : 1f, 1f, golden ? sequence.GoldenTimeLimit : 0f, data.DisplayName);
+            bool isGolden = golden == null && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.GoldenChance);
+            BreakableObject obj = SpawnTarget(data, isGolden, isGolden ? sequence.GoldenHpMultiplier : 1f, 1f, isGolden ? sequence.GoldenTimeLimit : 0f, !isGolden);
+            if (!isGolden) return;
+            golden = obj;
+            RefreshTopHp();
         }
 
-        /// <summary>파괴를 알리고 보상을 뿌린 뒤 다시 세운다. 황금이면 보상에 배율을 곱하고 확률로 티켓을 준다.</summary>
-        /// <param name="obj">부서진 대상</param>
+        /// <summary>파괴를 기록하고 보상(황금이면 배율·티켓)을 준 뒤 거두고 다시 채운다.</summary>
+        /// <param name="obj">부서진 적</param>
         private void HandleNormalBroken(BreakableObject obj)
         {
             events?.Publish(new BreakableBrokenEvent { Id = obj.Data.Id, IsGolden = obj.IsGolden });
             PlayBreak(obj, obj.IsGolden ? sequence.GoldenRewardMultiplier : 1d);
             if (obj.IsGolden && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.TicketChance)) Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
-            ReleaseAndRespawn(obj);
+            ReleaseAndRefill(obj);
         }
 
         #endregion
 
         #region 보스
 
-        /// <summary>R을 누르면 조건이 될 때 지금 대상을 거두고 보스를 세운다.</summary>
+        /// <summary>도전할 수 있으면 일반 적들 사이에 보스를 한 마리 더 세운다.</summary>
         private void HandleBossChallenge()
         {
             if (!CanStartBoss()) return;
-            BreakableObjectData data = CurrentData;
-            ReleaseCurrent();
-            bossActive = true;
-            SpawnTarget(data, false, sequence.BossHpMultiplier, sequence.BossSizeMultiplier, sequence.BossTimeLimit, $"보스 {data.DisplayName}");
+            boss = SpawnTarget(CurrentData, false, sequence.BossHpMultiplier, sequence.BossSizeMultiplier, sequence.BossTimeLimit, false);
+            RefreshTopHp();
+            RefreshBossPrompt();
         }
 
-        /// <summary>전투 중이고 보스전·쿨타임이 아니며 기록상 도전할 수 있는지 반환한다.</summary>
-        /// <returns>지금 보스를 시작할 수 있는지</returns>
+        /// <summary>전투 중이고 보스전이 아니며 쿨타임이 끝났고 조건을 채웠는지 확인한다.</summary>
+        /// <returns>도전할 수 있는지</returns>
         private bool CanStartBoss()
         {
-            return active && !bossActive && bossCooldown <= 0 && IsBossAvailable();
+            return active && boss == null && bossCooldown <= 0 && IsBossAvailable();
         }
 
-        /// <summary>현재 단계 보스가 기록상 도전 가능한지 반환한다 (쿨타임과 무관).</summary>
-        /// <returns>도전 가능한지</returns>
+        /// <summary>현재 단계 보스가 아직 처치되지 않았고 파괴 수 조건을 채웠는지 확인한다.</summary>
+        /// <returns>보스 도전 조건을 채웠는지</returns>
         private bool IsBossAvailable()
         {
             BreakableObjectData data = CurrentData;
             return data != null && record != null && record.CanChallengeBoss(data.Id, sequence.BossChallengeKills);
         }
 
-        /// <summary>보스 처치를 알리고 보상 배율·확정 티켓을 준 뒤 일반 대상으로 돌아간다.</summary>
+        /// <summary>보스 처치를 알리고 보상·티켓을 준 뒤 거둔다.</summary>
         /// <param name="obj">부서진 보스</param>
         private void HandleBossBroken(BreakableObject obj)
         {
-            bossActive = false;
             events?.Publish(new BossDefeatedEvent { Id = obj.Data.Id });
             PlayBreak(obj, sequence.BossRewardMultiplier);
             Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
-            ReleaseAndRespawn(obj);
+            ReleaseAndRefill(obj);
+            RefreshBossPrompt();
         }
 
-        /// <summary>보스전을 실패로 끝내고 재도전 쿨타임을 시작한다.</summary>
+        /// <summary>보스전을 실패로 끝내고 재도전 쿨타임을 센다.</summary>
         private void FailBoss()
         {
-            bossActive = false;
             BossCooldownAsync(destroyCancellationToken).Forget();
         }
 
-        /// <summary>1초마다 쿨타임을 줄이며 안내를 갱신한다. 스포너가 파괴되면 취소된다.</summary>
-        /// <param name="token">스포너 파괴 시 취소되는 토큰</param>
+        /// <summary>재도전 쿨타임을 1초씩 줄이며 안내를 갱신한다.</summary>
+        /// <param name="token">스포너가 사라지면 취소</param>
         private async UniTaskVoid BossCooldownAsync(CancellationToken token)
         {
             for (bossCooldown = sequence.BossRetryCooldown; bossCooldown > 0; bossCooldown--)
@@ -346,26 +367,26 @@ namespace Breakables
             RefreshBossPrompt();
         }
 
-        /// <summary>파괴 횟수가 바뀌면 보스 안내를 갱신한다.</summary>
-        /// <param name="id">대상 id</param>
-        /// <param name="count">새 횟수</param>
+        /// <summary>파괴 기록이 바뀌면 보스 안내를 갱신한다.</summary>
+        /// <param name="id">기록이 바뀐 대상 id</param>
+        /// <param name="count">새 파괴 횟수</param>
         private void HandleRecordChanged(string id, int count)
         {
             RefreshBossPrompt();
         }
 
         /// <summary>보스 처치가 기록되면 보스 안내를 갱신한다.</summary>
-        /// <param name="id">처치한 보스의 대상 id</param>
+        /// <param name="id">처치한 보스 id</param>
         private void HandleBossRecorded(string id)
         {
             RefreshBossPrompt();
         }
 
-        /// <summary>도전 가능하면 "보스 도전 [R]", 쿨타임 중이면 남은 초를 쓰고, 아니면 숨긴다.</summary>
+        /// <summary>보스 도전 가능 여부와 쿨타임에 맞게 안내 글자를 쓴다.</summary>
         private void RefreshBossPrompt()
         {
             if (hpUI == null) return;
-            if (bossActive || !IsBossAvailable()) hpUI.SetBossPrompt(null);
+            if (boss != null || !IsBossAvailable()) hpUI.SetBossPrompt(null);
             else if (bossCooldown > 0) hpUI.SetBossPrompt($"보스 재도전까지 {bossCooldown}초");
             else hpUI.SetBossPrompt("보스 도전 [R]");
         }

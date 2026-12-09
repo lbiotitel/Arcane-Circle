@@ -17,4 +17,5 @@ MonoBehaviour:
   prefab: {fileID: 1086825394563929001, guid: ac4ea02893a17104daa9152300df5509, type: 3}
   baseHp: 10
   goldReward: 1
+  sprite: {fileID: -261129948, guid: 95f068cd3d292a44aa51711152b4d4b9, type: 3}
   essenceMultiplier: 1

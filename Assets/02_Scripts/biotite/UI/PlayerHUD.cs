@@ -56,6 +56,14 @@ public class PlayerHUD : MonoBehaviour
         }
     }
 
+    /// <summary>index 번째 스킬 칸만 고른 칸으로 그린다.</summary>
+    /// <param name="index">고른 칸 순번</param>
+    public void SetSelectedSkill(int index)
+    {
+        for (int i = 0; i < skillSlots.Length; i++)
+            skillSlots[i].SetSelected(i == index);
+    }
+
     /// <summary>index 번째 스킬 칸의 쿨타임과 마나 부족 상태를 그린다.</summary>
     /// <param name="index">칸 순번</param>
     /// <param name="ratio">남은 쿨타임 비율 (0~1)</param>

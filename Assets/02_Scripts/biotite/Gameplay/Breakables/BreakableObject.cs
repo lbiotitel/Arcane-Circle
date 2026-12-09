@@ -15,11 +15,19 @@ namespace Breakables
         private const float PUNCH_SCALE = 1.2f;      // 맞을 때 튀는 최대 크기 배율
         private const float PUNCH_DURATION = 0.2f;   // 튀었다 돌아오는 시간 (초)
         private const float POP_IN_DURATION = 0.15f; // 생길 때 0에서 원래 크기로 커지는 시간 (초)
+        private const float HP_BAR_GAP = 0.3f;       // 스프라이트 머리 위로 체력 막대를 띄우는 높이 (m)
 
         [SerializeField] private Transform targetPoint;   // 비우면 자기 위치를 노린다
 
         [SerializeField] private Transform model;         // 균열 재질을 덧붙일 렌더러들의 루트
         [SerializeField] private Material crackMaterial;   // 모든 대상이 함께 쓰는 균열 덧칠 재질, 비우면 균열 없음
+
+        [SerializeField] private SpriteRenderer spriteRenderer;   // 스프라이트 적이면 데이터의 스프라이트를 그릴 렌더러, 비우면 3D 모델
+        [SerializeField] private BoxCollider hitBox;              // 스프라이트 크기에 맞출 클릭·피격 판정
+        [SerializeField] private Color goldenColor = new Color(1f, 0.85f, 0.3f);
+
+        [SerializeField] private EnemyHpBar hpBar;   // 머리 위 자기 체력 막대, 비우면 표시 안 함
+        private bool ownHpBar;                       // 이번에 자기 체력 막대를 쓰는지 (황금·보스는 위쪽 큰 막대)
         private Renderer[] crackRenderers;   // 균열 재질을 덧붙인 렌더러
         private int[] crackIndices;          // 렌더러별 균열 재질 슬롯 번호
         private MaterialPropertyBlock crackBlock;
@@ -61,7 +69,8 @@ namespace Breakables
         /// <param name="hpMultiplier">기본 체력에 곱할 배율</param>
         /// <param name="sizeMultiplier">크기 배율</param>
         /// <param name="timeLimit">사라지기까지의 시간 (초), 0이면 제한 없음</param>
-        public void Init(BreakableObjectData data, bool golden, float hpMultiplier, float sizeMultiplier, float timeLimit)
+        /// <param name="useOwnHpBar">머리 위 자기 체력 막대를 쓸지</param>
+        public void Init(BreakableObjectData data, bool golden, float hpMultiplier, float sizeMultiplier, float timeLimit, bool useOwnHpBar)
         {
             Data = data;
             IsGolden = golden;
@@ -72,6 +81,9 @@ namespace Breakables
             escapeRemaining = timeLimit;
             if (crackBlock != null) crackBlock.SetFloat(GoldenId, golden ? 1f : 0f);
             SetCrack(0f);   // 같은 블록을 렌더러에 넣으므로 _Golden도 함께 적용된다
+            ApplySprite(data, golden);
+            ownHpBar = useOwnHpBar;
+            if (hpBar != null) hpBar.Hide();
             PopIn();
         }
 
@@ -101,6 +113,7 @@ namespace Breakables
             Hp = Math.Max(0, Hp - result.Amount);
             SetCrack(MaxHp > 0 ? (float)(1 - Hp / MaxHp) : 1f);
             Punch();
+            if (ownHpBar && hpBar != null) hpBar.SetRatio(MaxHp > 0 ? (float)(Hp / MaxHp) : 0f);
             OnDamaged?.Invoke(this, result);
             if (Hp <= 0)
             {
@@ -138,6 +151,23 @@ namespace Breakables
                 bounds.Encapsulate(crackRenderers[i].bounds);
             }
             crackBlock.SetFloat(CrackSizeId, bounds.size.magnitude);
+        }
+
+        /// <summary>스프라이트 적이면 데이터의 스프라이트로 바꾸고 황금이면 금빛으로 칠한 뒤 판정 박스를 스프라이트 크기에 맞춘다.</summary>
+        /// <param name="data">대상 데이터</param>
+        /// <param name="golden">황금 대상인지</param>
+        private void ApplySprite(BreakableObjectData data, bool golden)
+        {
+            if (spriteRenderer == null) return;
+            if (data.Sprite != null) spriteRenderer.sprite = data.Sprite;
+            spriteRenderer.color = golden ? goldenColor : Color.white;
+            if (spriteRenderer.sprite == null) return;
+            Vector3 size = spriteRenderer.sprite.bounds.size;
+            spriteRenderer.transform.localPosition = Vector3.up * size.y * 0.5f;   // 발이 바닥에 닿게
+            if (hpBar != null) hpBar.transform.localPosition = Vector3.up * (size.y + HP_BAR_GAP);
+            if (hitBox == null) return;
+            hitBox.size = new Vector3(size.x, size.y, size.x);
+            hitBox.center = Vector3.up * size.y * 0.5f;
         }
 
         /// <summary>균열 정도를 바꾼다 (균열 재질 슬롯에만 적용).</summary>

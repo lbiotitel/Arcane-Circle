@@ -16,9 +16,6 @@ MonoBehaviour:
   description: 
   cost: 840000000000000
   stats:
-  - stat: ManaPerClick
-    modType: 1
-    value: 15
   - stat: MaxMana
     modType: 0
     value: 72

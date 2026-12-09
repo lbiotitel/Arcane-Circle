@@ -19,9 +19,6 @@ MonoBehaviour:
   - stat: ManaRegen
     modType: 2
     value: 30
-  - stat: ManaPerClick
-    modType: 2
-    value: 30
   - stat: MaxMana
     modType: 2
     value: 20
