@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private float radarRadius = 20f;     // 전투 중 대상을 찾는 반경 (m)
     [SerializeField] private float radarInterval = 0.25f;  // 대상 탐색 간격 (초)
+    [SerializeField] private LayerMask radarMask;          // 레이더가 찾을 대상 레이어 (BreakableObject)
 
     private CharacterController controller;
     private StateMachine stateMachine;
@@ -45,7 +46,7 @@ public class Player : MonoBehaviour
         Stats = data.CreateStats();
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
-        Radar = new TargetRadar(radarRadius, radarInterval);
+        Radar = new TargetRadar(radarRadius, radarInterval, radarMask);
         Caster = new SkillCaster(this, Managers.Player.Skills);
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));

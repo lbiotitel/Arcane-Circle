@@ -52,6 +52,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Player
   radarRadius: 20
   radarInterval: 0.25
+  radarMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &7535322900154879393
 MonoBehaviour:
   m_ObjectHideFlags: 0

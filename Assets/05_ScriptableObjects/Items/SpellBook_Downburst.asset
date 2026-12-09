@@ -20,5 +20,5 @@ MonoBehaviour:
   price: 250
   prefab: {fileID: 736011804607439062, guid: b6d90f5dc5206f54db8c4c1cfe691c20, type: 3}
   holdPosition: {x: -0.05, y: 0.05, z: 0}
-  holdRotation: {x: -74.32, y: -11.29, z: 8}
+  holdRotation: {x: 103.94, y: -5.77, z: -10.4}
   skill: {fileID: 11400000, guid: cc5139bbac60dbe46adee77225bb4662, type: 2}

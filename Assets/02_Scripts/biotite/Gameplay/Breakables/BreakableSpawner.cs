@@ -161,6 +161,7 @@ namespace Breakables
         /// <param name="obj">돌려보낼 대상</param>
         private void ReleaseAndRespawn(BreakableObject obj)
         {
+            if (obj != current) return;   // 이미 거둔 대상이 늦게 알려 오면 무시
             current = null;
             pools[obj.Data.Prefab].Release(obj);
             RespawnAsync(destroyCancellationToken).Forget();

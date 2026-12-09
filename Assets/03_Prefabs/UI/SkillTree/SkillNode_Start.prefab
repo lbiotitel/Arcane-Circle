@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1997426696, guid: 7d22899e1e02c5d40b2c9d478313e489, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8c5a455c87facae45ab31e80c46b9df7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -135,6 +135,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::SkillTree.UI.SkillNodeView
   button: {fileID: 4062511684358964400}
   image: {fileID: 1966373119927228958}
-  lockedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  availableColor: {r: 1, g: 1, b: 1, a: 1}
-  allocatedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  lockedColor: {r: 0.42, g: 0.45, b: 0.52, a: 0.85}
+  availableColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  allocatedColor: {r: 0.45, g: 0.88, b: 0.96, a: 1}

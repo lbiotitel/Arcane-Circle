@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5723662259586537242}
   - component: {fileID: 3631701811243567977}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,8 +48,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObject
   targetPoint: {fileID: 2741254563671214157}
   model: {fileID: 2848749872695299805}
-  hitPunchScale: {x: 0.12, y: -0.08, z: 0.12}
-  hitPunchRotation: {x: 0, y: 0, z: 6}
   crackMaterial: {fileID: 2100000, guid: 9d61913324785b84289a976fbc5f97df, type: 2}
 --- !u!1 &4909994715034675464
 GameObject:
@@ -60,7 +58,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2741254563671214157}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TargetPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,6 +143,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
       propertyPath: m_Name
       value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

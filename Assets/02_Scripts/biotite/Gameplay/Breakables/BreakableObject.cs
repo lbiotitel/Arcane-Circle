@@ -81,10 +81,7 @@ namespace Breakables
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
         public void TakeDamage(DamageContext context)
         {
-            if (Hp <= 0)
-            {
-                return;
-            }
+            if (Hp <= 0 || !gameObject.activeInHierarchy) return;   // 풀에 돌아간 대상은 늦게 온 투사체에 맞지 않는다
             DamageResult result = DamageCalculator.Calculate(context);
             Hp = Math.Max(0, Hp - result.Amount);
             SetCrack(MaxHp > 0 ? (float)(1 - Hp / MaxHp) : 1f);

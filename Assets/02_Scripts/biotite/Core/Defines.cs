@@ -1,6 +1,12 @@
 // 프로젝트 전역 상수 모음
 public static class Defines
 {
+    // 레이어 이름
+    public static class Layer
+    {
+        public const string BREAKABLE_OBJECT = "BreakableObject";
+    }
+
     // Addressables 주소
     public static class Resource
     {

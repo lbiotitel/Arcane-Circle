@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GameEvents;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,7 +11,7 @@ public class ConsoleSystem : MonoBehaviour
     private const string INPUT_CONTROL = "ConsoleInput";
     private const int MAX_SHOWN_SUGGESTIONS = 8;   // 입력칸 아래에 보여 줄 후보 수
 
-    [SerializeField] private Rect area = new Rect(10f, 100f, 600f, 300f);
+    [SerializeField] private float height = 320f;   // 화면 위에 가로로 꽉 차게 붙는 콘솔 높이
 
     private readonly Dictionary<string, (string usage, Func<string[], string> execute, Func<IEnumerable<string>> argCandidates)> commands =
         new Dictionary<string, (string usage, Func<string[], string> execute, Func<IEnumerable<string>> argCandidates)>(StringComparer.OrdinalIgnoreCase);
@@ -30,7 +31,7 @@ public class ConsoleSystem : MonoBehaviour
         ConsoleCommands.Register(this);
     }
 
-    /// <summary>F1을 누르면 콘솔을 여닫는다.</summary>
+    /// <summary>F1을 누르면 콘솔을 여닫고 열림 상태를 이벤트로 알린다.</summary>
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
@@ -38,6 +39,7 @@ public class ConsoleSystem : MonoBehaviour
         {
             isOpen = !isOpen;
             focusRequested = isOpen;
+            Managers.Event.Publish(new ConsoleToggledEvent { IsOpen = isOpen });
         }
     }
 
@@ -58,7 +60,7 @@ public class ConsoleSystem : MonoBehaviour
         }
         if (focused && current.type == EventType.KeyDown) HandleSuggestionKey(current);
 
-        GUILayout.BeginArea(area, GUI.skin.box);
+        GUILayout.BeginArea(new Rect(0f, 0f, Screen.width, height), GUI.skin.box);
         scroll = GUILayout.BeginScrollView(scroll);
         foreach (string log in logs)
         {
