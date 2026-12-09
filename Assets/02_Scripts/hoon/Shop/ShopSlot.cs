@@ -19,6 +19,7 @@ namespace Shop
         private GameObject display;   // 들 수 없게 만든 진열용 모델
 
         public Transform ItemPoint => itemPoint;
+        public string PromptText => "구매";
 
         public event Action<ShopSlot> OnInteracted;
 

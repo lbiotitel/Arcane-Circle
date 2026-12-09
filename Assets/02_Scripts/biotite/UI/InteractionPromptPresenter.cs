@@ -1,6 +1,6 @@
 using System;
 
-// InteractionController와 InteractionPromptGUI를 잇는다: 대상 변경 → 안내 표시 여부 갱신
+// InteractionController와 InteractionPromptGUI를 잇는다: 대상 변경 → 안내 문구 갱신
 public class InteractionPromptPresenter : IDisposable
 {
     private readonly InteractionController interaction;
@@ -13,8 +13,8 @@ public class InteractionPromptPresenter : IDisposable
     {
         this.interaction = interaction;
         this.view = view;
-        view.SetVisible(false);
-        interaction.OnTargetChanged += view.SetVisible;
+        view.SetText(null);
+        interaction.OnTargetChanged += view.SetText;
     }
 
     /// <summary>대상 변경 구독을 해제한다.</summary>
@@ -22,7 +22,7 @@ public class InteractionPromptPresenter : IDisposable
     {
         if (interaction != null)
         {
-            interaction.OnTargetChanged -= view.SetVisible;
+            interaction.OnTargetChanged -= view.SetText;
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GameEvents;
 using Items;
 using UnityEngine;
 
@@ -84,7 +85,7 @@ namespace Shop
             }
         }
 
-        /// <summary>산 물건을 놓을 위치에 만든다. (임시: biotite에 손에 들려 주는 API가 생기면 바로 들게 바꾼다)</summary>
+        /// <summary>산 물건을 놓을 위치에 만들고 플레이어 손에 들려 달라고 요청한다.</summary>
         /// <param name="item">산 아이템</param>
         /// <param name="point">놓을 위치</param>
         private void Deliver(ItemData item, Transform point)
@@ -93,6 +94,7 @@ namespace Shop
             if (bought.TryGetComponent(out PickableItem pickable))
             {
                 pickable.Init(item);
+                Managers.Event.Publish(new HoldItemRequestedEvent { Item = pickable });
             }
         }
     }

@@ -9,6 +9,8 @@ namespace Shop
     {
         [SerializeField] private Text priceLabel;   // 버튼 아래 가격
 
+        public string PromptText => "새로고침";
+
         public event Action OnInteracted;
 
         /// <summary>새로고침 요청을 알린다.</summary>
