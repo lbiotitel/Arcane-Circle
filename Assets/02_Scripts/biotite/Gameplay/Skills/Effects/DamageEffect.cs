@@ -17,14 +17,36 @@ namespace Skills
                 return;
             }
             StatContainer stats = context.Self.Stats;
+            double elementRate = stats.GetValue(EStatType.AllElementDamage) + stats.GetValue(ToElementStat(context.Data.Element)) - 1d;   // 1 + 전 속성% + 자기 속성%
+            double damageRate = stats.GetValue(EStatType.Damage) * elementRate;
             damageable.TakeDamage(new DamageContext(
                 stats.GetValue(EStatType.SpellPower),
                 context.SkillDamage,
                 context.Data.Grade,
-                stats.GetValue(EStatType.Damage),
+                damageRate,
                 1d,
                 stats.GetValue(EStatType.CritChance),
                 stats.GetValue(EStatType.CritDamage)));
+        }
+
+        /// <summary>스킬 원소에 맞는 속성 데미지 스탯을 고른다.</summary>
+        /// <param name="element">스킬 원소</param>
+        /// <returns>속성 데미지 스탯 종류</returns>
+        private static EStatType ToElementStat(EElementType element)
+        {
+            switch (element)
+            {
+                case EElementType.Water:
+                    return EStatType.WaterDamage;
+                case EElementType.Fire:
+                    return EStatType.FireDamage;
+                case EElementType.Earth:
+                    return EStatType.EarthDamage;
+                case EElementType.Light:
+                    return EStatType.LightDamage;
+                default:
+                    return EStatType.DarkDamage;
+            }
         }
     }
 }

@@ -29,6 +29,8 @@ public class InGameController : MonoBehaviour
     private SkillTreeRuntime skillTree;
     private SkillTreeStatApplier skillTreeStatApplier;
 
+    public SkillTreeRuntime SkillTree => skillTree;   // 콘솔 등 외부에서 읽기용
+
     private StatPresenter statPresenter;
     private PlayerHUDPresenter playerHUDPresenter;
     private InteractionPromptPresenter interactionPromptPresenter;
@@ -94,7 +96,7 @@ public class InGameController : MonoBehaviour
         skillTreeUI = ui.Sheet.Open<SkillTreeUI>(created =>
         {
             created.Init(skillTree.Asset, player.Input);
-            skillTreePresenter = new SkillTreePresenter(skillTree, currency, created.View);
+            skillTreePresenter = new SkillTreePresenter(skillTree, currency, created.View, ui.Popup);
         });
     }
 

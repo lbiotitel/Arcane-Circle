@@ -25,7 +25,7 @@ namespace Stats
         EarthDamage,
         LightDamage,
         DarkDamage,
-        AllElementDamage,       // 전 속성: 각 속성 데미지에 더해진다
+        AllElementDamage,       // 전 속성: 피해 계산에서 자기 속성 데미지와 더해진다
 
         // 보상
         GoldGain,
@@ -39,5 +39,6 @@ namespace Stats
 
         // 파괴 대상
         GoldenChance,           // 황금 대상 출현 확률 (0~1, 기본 0.04)
+        TicketChance,           // 황금 대상이 티켓을 줄 확률 (0~1, 기본 0.1)
     }
 }

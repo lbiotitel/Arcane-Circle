@@ -7,7 +7,7 @@ namespace SkillTree
     // 정수를 내고 노드를 활성화하거나 전체를 환불한다 (에셋은 수정하지 않음)
     public class SkillTreeRuntime
     {
-        private const int DEFAULT_COST = 1;   // NodeData가 없는 노드의 비용
+        private const double DEFAULT_COST = 1d;   // NodeData가 없는 노드의 비용
         private const double REFUND_RATE = 0.8;   // 전체 초기화 때 돌려주는 비율
 
         private readonly CurrencyContainer currency;
@@ -72,18 +72,29 @@ namespace SkillTree
             {
                 return false;
             }
-            if (node.type == SkillNodeType.Start)
-            {
-                return true;
-            }
+            return IsReachable(id);
+        }
+
+        /// <summary>시작 노드이거나 활성 노드와 연결돼 있는지 검사한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>할당할 수 있는 위치인지</returns>
+        public bool IsReachable(int id)
+        {
+            if (!nodes.TryGetValue(id, out SkillTreeNode node)) return false;
+            if (node.type == SkillNodeType.Start) return true;
             foreach (int neighbor in adjacency[id])
             {
-                if (allocated.Contains(neighbor))
-                {
-                    return true;
-                }
+                if (allocated.Contains(neighbor)) return true;
             }
             return false;
+        }
+
+        /// <summary>노드 비용을 반환한다.</summary>
+        /// <param name="id">노드 id</param>
+        /// <returns>비용, 없는 노드면 0</returns>
+        public double GetCost(int id)
+        {
+            return nodes.TryGetValue(id, out SkillTreeNode node) ? GetCost(node) : 0d;
         }
 
         /// <summary>활성화 가능하면 정수를 내고 노드를 활성화한다.</summary>
@@ -108,7 +119,7 @@ namespace SkillTree
                 return;
             }
             List<int> refunded = new List<int>(allocated);
-            int total = 0;
+            double total = 0d;
             foreach (int id in refunded)
             {
                 total += GetCost(nodes[id]);
@@ -121,7 +132,7 @@ namespace SkillTree
         /// <summary>노드 비용을 반환한다.</summary>
         /// <param name="node">노드</param>
         /// <returns>NodeData의 비용, 데이터가 없으면 기본 비용</returns>
-        private static int GetCost(SkillTreeNode node)
+        private static double GetCost(SkillTreeNode node)
         {
             return node.data != null ? node.data.cost : DEFAULT_COST;
         }

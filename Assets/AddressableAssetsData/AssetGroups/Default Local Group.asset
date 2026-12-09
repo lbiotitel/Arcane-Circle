@@ -1359,6 +1359,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: a6cc5392a5d5c39439804345bda142f4
+    m_Address: UI/SkillNodeTooltipUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a6cdb573e9a3b5e4aab37b26446c3ceb
     m_Address: Data/Item/SpellBook_WindBlade
     m_ReadOnly: 0

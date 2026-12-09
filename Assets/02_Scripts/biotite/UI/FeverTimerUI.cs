@@ -1,6 +1,6 @@
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 // 황금 대상이 사라지기까지 남은 시간을 "Fever!" 글자와 막대·숫자로 보여 준다
 public class FeverTimerUI : MonoBehaviour
@@ -11,7 +11,7 @@ public class FeverTimerUI : MonoBehaviour
     [SerializeField] private Transform title;      // "Fever!" 글자, 보이는 동안 두근거린다
 
     [SerializeField] private RectTransform fill;   // 남은 비율만큼 가로로 줄어드는 막대
-    [SerializeField] private Text label;
+    [SerializeField] private TMP_Text label;
 
     /// <summary>보이기 시작하면 "Fever!" 글자를 반복해서 두근거리게 한다.</summary>
     private void OnEnable()

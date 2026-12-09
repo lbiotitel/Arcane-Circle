@@ -1,23 +1,27 @@
 using System.Collections.Generic;
 using Currencies;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 // 플레이어 HUD, 왼쪽 위 재화 숫자와 조준점 아래 마나 막대를 받은 값대로 그린다
 public class PlayerHUD : MonoBehaviour
 {
     [SerializeField] private GameObject manaRoot;      // 전투 중에만 켜는 마나 막대 묶음
     [SerializeField] private RectTransform manaFill;   // 남은 비율만큼 가로로 줄어드는 막대
-    [SerializeField] private Text manaLabel;
+    [SerializeField] private TMP_Text manaLabel;
 
-    [SerializeField] private Text goldLabel;
+    [SerializeField] private TMP_Text goldLabel;
     [SerializeField] private RectTransform goldIcon;      // 얻을 때 톡 튀는 아이콘
     private double goldShown;      // 지금 화면에 보이는 값 (카운트업 시작점)
 
-    [SerializeField] private Text essenceLabel;
+    [SerializeField] private TMP_Text essenceLabel;
     [SerializeField] private RectTransform essenceIcon;
     private double essenceShown;
+
+    [SerializeField] private TMP_Text ticketLabel;
+    [SerializeField] private RectTransform ticketIcon;
+    private double ticketShown;
 
     [SerializeField] private float countUpDuration = 0.2f;   // 얻은 숫자가 굴러 올라가는 시간
 
@@ -70,7 +74,7 @@ public class PlayerHUD : MonoBehaviour
     /// <param name="amount">보유량</param>
     public void SetCurrency(ECurrencyType type, double amount)
     {
-        Text label = GetLabel(type);
+        TMP_Text label = GetLabel(type);
         if (label == null)
         {
             return;
@@ -84,15 +88,15 @@ public class PlayerHUD : MonoBehaviour
     /// <param name="amount">새 보유량</param>
     public void PlayGain(ECurrencyType type, double amount)
     {
-        Text label = GetLabel(type);
+        TMP_Text label = GetLabel(type);
         if (label == null)
         {
             return;
         }
-        double from = type == ECurrencyType.Gold ? goldShown : essenceShown;
+        double from = GetShown(type);
         label.DOKill();
         DOVirtual.Float(0f, 1f, countUpDuration, t => SetShown(type, from + (amount - from) * t)).SetTarget(label);
-        RectTransform icon = type == ECurrencyType.Gold ? goldIcon : essenceIcon;
+        RectTransform icon = GetIcon(type);
         if (icon != null)
         {
             icon.DOComplete();
@@ -105,13 +109,17 @@ public class PlayerHUD : MonoBehaviour
     /// <param name="amount">그릴 값</param>
     private void SetShown(ECurrencyType type, double amount)
     {
-        if (type == ECurrencyType.Gold)
+        switch (type)
         {
-            goldShown = amount;
-        }
-        else
-        {
-            essenceShown = amount;
+            case ECurrencyType.Gold:
+                goldShown = amount;
+                break;
+            case ECurrencyType.Essence:
+                essenceShown = amount;
+                break;
+            case ECurrencyType.Ticket:
+                ticketShown = amount;
+                break;
         }
         GetLabel(type).text = amount.ToString("N0");
     }
@@ -119,7 +127,7 @@ public class PlayerHUD : MonoBehaviour
     /// <summary>재화 종류의 숫자 라벨을 반환한다.</summary>
     /// <param name="type">재화 종류</param>
     /// <returns>라벨, 표시하지 않는 종류면 null</returns>
-    private Text GetLabel(ECurrencyType type)
+    private TMP_Text GetLabel(ECurrencyType type)
     {
         switch (type)
         {
@@ -127,8 +135,46 @@ public class PlayerHUD : MonoBehaviour
                 return goldLabel;
             case ECurrencyType.Essence:
                 return essenceLabel;
+            case ECurrencyType.Ticket:
+                return ticketLabel;
             default:
                 return null;
+        }
+    }
+
+    /// <summary>재화 종류의 아이콘을 반환한다.</summary>
+    /// <param name="type">재화 종류</param>
+    /// <returns>아이콘, 표시하지 않는 종류면 null</returns>
+    private RectTransform GetIcon(ECurrencyType type)
+    {
+        switch (type)
+        {
+            case ECurrencyType.Gold:
+                return goldIcon;
+            case ECurrencyType.Essence:
+                return essenceIcon;
+            case ECurrencyType.Ticket:
+                return ticketIcon;
+            default:
+                return null;
+        }
+    }
+
+    /// <summary>재화 종류의 지금 화면에 보이는 값을 반환한다.</summary>
+    /// <param name="type">재화 종류</param>
+    /// <returns>보이는 값</returns>
+    private double GetShown(ECurrencyType type)
+    {
+        switch (type)
+        {
+            case ECurrencyType.Gold:
+                return goldShown;
+            case ECurrencyType.Essence:
+                return essenceShown;
+            case ECurrencyType.Ticket:
+                return ticketShown;
+            default:
+                return 0d;
         }
     }
 }

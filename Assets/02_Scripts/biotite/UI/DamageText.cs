@@ -1,20 +1,18 @@
 using System;
 using Combat;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 // 풀링되는 화면 데미지 숫자, 맞은 곳의 화면 좌표에서 떠오르다 사라진 뒤 반납을 알린다
 public class DamageText : MonoBehaviour
 {
-    [SerializeField] private Text label;
+    [SerializeField] private TMP_Text label;
     [SerializeField] private float riseHeight = 80f;    // 떠오르는 높이 (기준 해상도 px)
     [SerializeField] private float jitterX = 30f;       // 겹치지 않게 좌우로 흔드는 폭 (기준 해상도 px)
     [SerializeField] private float duration = 0.8f;
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color critColor = new Color(1f, 0.85f, 0.2f);
-
-    private static readonly string[] units ={ "", "만", "억", "조", "경", "해", "자", "양", "구" };   // 4자리마다 붙는 한글 단위
 
     private Vector3 baseScale;
 
@@ -35,7 +33,7 @@ public class DamageText : MonoBehaviour
         float canvasScale = transform.lossyScale.y / Mathf.Max(baseScale.y, 0.0001f);   // 기준 해상도 px → 실제 화면 px
         transform.position = screenPosition + Vector2.right * UnityEngine.Random.Range(-jitterX, jitterX) * canvasScale;
         transform.localScale = baseScale * (result.IsCritical ? 1.5f : 1f);
-        label.text = FormatAmount(result.Amount);
+        label.text = NumberFormatter.ToKorean(result.Amount);
         label.color = result.IsCritical ? critColor : normalColor;
 
         Sequence sequence = DOTween.Sequence().SetTarget(transform);
@@ -46,22 +44,5 @@ public class DamageText : MonoBehaviour
             sequence.Insert(0f, transform.DOPunchScale(baseScale * 0.5f, 0.25f, 6, 0.6f));
         }
         sequence.OnComplete(() => onFinished(this));
-    }
-
-    /// <summary>1만 미만은 그대로, 이상은 가장 큰 한글 단위에 정수만 붙여 만든다 (예: 100만).</summary>
-    /// <param name="amount">표시할 피해량</param>
-    /// <returns>표시 문자열</returns>
-    private static string FormatAmount(double amount)
-    {
-        if (amount < 10000d) return amount.ToString("N0");
-        int unit = 0;
-        double scaled = amount;
-        while (scaled >= 10000d && unit < units.Length - 1)
-        {
-            scaled /= 10000d;
-            unit++;
-        }
-        if (scaled >= 10000d) return amount.ToString("0.0e0");
-        return $"{Math.Floor(scaled)}{units[unit]}";
     }
 }

@@ -29,6 +29,39 @@ public static class ConsoleCommands
         console.Register("Next", "Next", NextStage);
         console.Register("Prev", "Prev", PrevStage);
         console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
+        console.Register("Allocate All Nodes", "Allocate All Nodes", AllocateAllNodes);
+    }
+
+    /// <summary>남은 노드 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 할당한다.</summary>
+    /// <param name="args">없음</param>
+    /// <returns>결과 메시지</returns>
+    private static string AllocateAllNodes(string[] args)
+    {
+        if (args.Length != 0) return "사용법: Allocate All Nodes";
+        InGameController game = UnityEngine.Object.FindFirstObjectByType<InGameController>();
+        if (game == null || game.SkillTree == null) return "이 씬에 스킬 트리가 없음";
+        SkillTree.SkillTreeRuntime tree = game.SkillTree;
+        double cost = 0d;
+        foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
+        {
+            if (!tree.IsAllocated(node.id)) cost += tree.GetCost(node.id);
+        }
+        Managers.Player.Currency.Add(ECurrencyType.Essence, cost);
+        int count = 0;
+        bool progressed = true;
+        while (progressed)   // 새로 열린 노드가 없을 때까지 반복
+        {
+            progressed = false;
+            foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
+            {
+                if (tree.TryAllocate(node.id))
+                {
+                    count++;
+                    progressed = true;
+                }
+            }
+        }
+        return $"노드 {count}개 할당 (정수 {NumberFormatter.ToKorean(cost)} 지급)";
     }
 
     /// <summary>자동완성용 스킬 id 목록을 만든다.</summary>

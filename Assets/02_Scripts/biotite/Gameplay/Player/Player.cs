@@ -107,7 +107,7 @@ public class Player : MonoBehaviour
         Stats = null;
     }
 
-    /// <summary>전투 모드를 켜거나 끈다. 잠겨 있으면 잠금이 풀릴 때 반영된다.</summary>
+    /// <summary>전투 모드를 켜거나 끄고 바뀌었으면 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
     /// <param name="battle">전투 모드인지</param>
     public void SetBattle(bool battle)
     {
@@ -116,6 +116,7 @@ public class Player : MonoBehaviour
         if (changed)
         {
             OnBattleChanged?.Invoke(battle);
+            Managers.Event.Publish(new BattleModeChangedEvent { IsBattle = battle });
         }
         if (!IsLocked)
         {

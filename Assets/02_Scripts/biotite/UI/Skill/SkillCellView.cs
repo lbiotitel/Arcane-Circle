@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,7 +12,7 @@ namespace Skills.UI
     {
         [SerializeField] private Image background;
         [SerializeField] private Image icon;
-        [SerializeField] private Text nameText;
+        [SerializeField] private TMP_Text nameText;
         [SerializeField] private Sprite filledSprite;   // 스킬이 있을 때 배경
         [SerializeField] private Sprite emptySprite;    // 빈 칸 배경
 

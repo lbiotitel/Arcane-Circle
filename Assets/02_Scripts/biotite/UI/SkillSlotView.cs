@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +9,7 @@ public class SkillSlotView : MonoBehaviour
     [SerializeField] private Color lacksManaColor = new Color(0.3f, 0.4f, 0.9f);   // 마나 부족 시 아이콘 색
 
     [SerializeField] private Image cooldownMask;    // Filled·Radial360, 남은 비율만큼 덮는다
-    [SerializeField] private Text cooldownLabel;    // 남은 초
+    [SerializeField] private TMP_Text cooldownLabel;    // 남은 초
 
     /// <summary>아이콘을 넣는다. null이면 칸을 숨긴다.</summary>
     /// <param name="sprite">스킬 아이콘</param>

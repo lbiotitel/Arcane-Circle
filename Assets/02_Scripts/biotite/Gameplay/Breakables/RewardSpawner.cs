@@ -18,6 +18,9 @@ namespace Breakables
         [SerializeField] private Vector2Int essenceCountRange = new Vector2Int(5, 60);   // 정수 조각 수 최소·최대
         [SerializeField, Min(0f)] private float essenceCountPerDigit = 6f;                 // 총량이 10배가 될 때마다 늘어날 조각 수
 
+        [SerializeField, Min(0)] private int goldPrewarm = 60;       // 시작할 때 미리 만들어 둘 골드 조각 수
+        [SerializeField, Min(0)] private int essencePrewarm = 120;   // 시작할 때 미리 만들어 둘 정수 조각 수
+
         private readonly Dictionary<ECurrencyType, ObjectPool<RewardPickup>> pools = new Dictionary<ECurrencyType, ObjectPool<RewardPickup>>();
         private readonly List<RewardPickup> active = new List<RewardPickup>();
 
@@ -29,11 +32,29 @@ namespace Breakables
         [SerializeField, Min(0f)] private float collectSfxInterval = 0.06f;   // 획득음 최소 간격 (초), 조각이 몰려도 겹치지 않게
         private float lastSfxTime = float.NegativeInfinity;
 
-        /// <summary>재화별 풀을 만든다.</summary>
+        /// <summary>재화별 풀을 만들고 미리 채워 둔다.</summary>
         private void Awake()
         {
             pools.Add(ECurrencyType.Gold, CreatePool(goldPrefab));
             pools.Add(ECurrencyType.Essence, CreatePool(essencePrefab));
+            Prewarm(pools[ECurrencyType.Gold], goldPrewarm);
+            Prewarm(pools[ECurrencyType.Essence], essencePrewarm);
+        }
+
+        /// <summary>count개를 꺼냈다가 반납해 풀을 미리 채운다.</summary>
+        /// <param name="pool">채울 풀</param>
+        /// <param name="count">미리 만들 개수</param>
+        private static void Prewarm(ObjectPool<RewardPickup> pool, int count)
+        {
+            List<RewardPickup> temp = new List<RewardPickup>(count);
+            for (int i = 0; i < count; i++)
+            {
+                temp.Add(pool.Get());
+            }
+            foreach (RewardPickup pickup in temp)
+            {
+                pool.Release(pickup);
+            }
         }
 
         /// <summary>쫓아갈 플레이어를 받고 전투 모드 변경을 구독한다.</summary>

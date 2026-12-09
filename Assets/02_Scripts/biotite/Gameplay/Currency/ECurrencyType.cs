@@ -6,5 +6,6 @@ namespace Currencies
         None = 0,
         Essence,    // 정수
         Gold,       // 골드
+        Ticket,     // 슬롯머신 티켓
     }
 }

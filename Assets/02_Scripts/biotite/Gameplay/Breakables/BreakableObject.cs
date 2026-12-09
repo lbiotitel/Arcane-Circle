@@ -12,8 +12,9 @@ namespace Breakables
         private static readonly int CrackSizeId = Shader.PropertyToID("_CrackSize");
         private static readonly int GoldenId = Shader.PropertyToID("_Golden");
 
-        private const float PUNCH_SCALE = 1.6f;      // 맞을 때 튀는 최대 크기 배율
+        private const float PUNCH_SCALE = 1.2f;      // 맞을 때 튀는 최대 크기 배율
         private const float PUNCH_DURATION = 0.2f;   // 튀었다 돌아오는 시간 (초)
+        private const float POP_IN_DURATION = 0.15f; // 생길 때 0에서 원래 크기로 커지는 시간 (초)
 
         [SerializeField] private Transform targetPoint;   // 비우면 자기 위치를 노린다
 
@@ -53,7 +54,7 @@ namespace Breakables
             PunchTarget.localScale = modelBaseScale;
         }
 
-        /// <summary>데이터를 받고 체력을 채운다. 황금이면 체력을 늘리고 금빛으로 칠한 뒤 제한 시간을 잰다.</summary>
+        /// <summary>데이터를 받고 체력을 채운 뒤 톡 커지며 나타난다. 황금이면 체력을 늘리고 금빛으로 칠한 뒤 제한 시간을 잰다.</summary>
         /// <param name="data">이번에 맡을 대상 데이터</param>
         /// <param name="golden">황금 대상인지</param>
         /// <param name="hpMultiplier">기본 체력에 곱할 배율</param>
@@ -67,6 +68,16 @@ namespace Breakables
             escapeRemaining = timeLimit;
             if (crackBlock != null) crackBlock.SetFloat(GoldenId, golden ? 1f : 0f);
             SetCrack(0f);   // 같은 블록을 렌더러에 넣으므로 _Golden도 함께 적용된다
+            PopIn();
+        }
+
+        /// <summary>크기 0에서 원래 크기로 톡 커지며 나타난다.</summary>
+        private void PopIn()
+        {
+            Transform target = PunchTarget;
+            target.DOKill();
+            target.localScale = Vector3.zero;
+            target.DOScale(modelBaseScale, POP_IN_DURATION).SetEase(Ease.OutBack);
         }
 
         /// <summary>황금 대상이면 제한 시간을 줄이고 다 되면 사라졌다고 알린다.</summary>

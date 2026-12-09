@@ -2,14 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Combat;
+using Currencies;
 using Cysharp.Threading.Tasks;
+using GameEvents;
 using Stats;
 using UnityEngine;
 using UnityEngine.Pool;
 
 namespace Breakables
 {
-    // 현재 단계의 대상을 풀에서 꺼내 세우고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 세운다
+    // 전투 모드(안전 구역 밖)일 때만 현재 단계의 대상을 풀에서 꺼내 세우고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 세운다
     public class BreakableSpawner : MonoBehaviour
     {
         [SerializeField] private BreakableSequenceData sequence;
@@ -24,22 +26,73 @@ namespace Breakables
         [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음, 비우면 무음
 
         [SerializeField] private RewardSpawner rewardSpawner;
+        [SerializeField] private DebrisSpawner debrisSpawner;   // 부서질 때 조각 연출, 비우면 연출 없음
         private Player player;   // 황금 확률 스탯을 읽을 플레이어, Init으로 받는다
 
         [SerializeField] private FeverTimerUI feverUI;   // 황금 대상 남은 시간 표시, 비우면 표시 안 함
+        [SerializeField] private TargetHpUI hpUI;        // 현재 대상 체력 표시, 비우면 표시 안 함
+
+        private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
+        private bool active;           // 전투 모드라 대상을 세워 둘지
 
         public int CurrentStage => currentStage;
         public BreakableObjectData CurrentData => sequence != null ? sequence.Get(currentStage) : null;
 
-        /// <summary>황금 확률 스탯을 읽을 플레이어를 받고 첫 대상을 세운다.</summary>
+        /// <summary>황금 확률 스탯을 읽을 플레이어를 받고, 이미 전투 모드면 첫 대상을 세운다.</summary>
         /// <param name="target">생성된 플레이어</param>
         public void Init(Player target)
         {
             player = target;
-            Spawn();
+            if (debrisSpawner != null) debrisSpawner.Init(player);
+            SetActive(player != null && player.IsBattle);
         }
 
-        /// <summary>단계를 바꾸고 지금 대상을 거둬 새 단계 대상을 바로 세운다.</summary>
+        /// <summary>전투 모드 변경 이벤트를 구독한다.</summary>
+        private void OnEnable()
+        {
+            events = Managers.Event;
+            events.Subscribe<BattleModeChangedEvent>(HandleBattleModeChanged);
+        }
+
+        /// <summary>전투 모드 변경 이벤트 구독을 해제한다.</summary>
+        private void OnDisable()
+        {
+            events?.Unsubscribe<BattleModeChangedEvent>(HandleBattleModeChanged);
+            events = null;
+        }
+
+        /// <summary>안전 구역을 나가면 세우고, 들어오면 거둔다.</summary>
+        /// <param name="e">전투 모드 변경 이벤트</param>
+        private void HandleBattleModeChanged(BattleModeChangedEvent e)
+        {
+            SetActive(e.IsBattle);
+        }
+
+        /// <summary>켜면 대상이 없을 때 세우고, 끄면 지금 대상을 보상 없이 풀로 돌려보낸다.</summary>
+        /// <param name="value">세워 둘지</param>
+        private void SetActive(bool value)
+        {
+            active = value;
+            if (active)
+            {
+                if (current == null) Spawn();
+            }
+            else
+            {
+                ReleaseCurrent();
+                if (hpUI != null) hpUI.Hide();
+            }
+        }
+
+        /// <summary>지금 대상이 있으면 풀로 돌려보낸다.</summary>
+        private void ReleaseCurrent()
+        {
+            if (current == null) return;
+            pools[current.Data.Prefab].Release(current);
+            current = null;
+        }
+
+        /// <summary>단계를 바꾸고 지금 대상을 거둔다. 전투 모드면 새 단계 대상을 바로 세운다.</summary>
         /// <param name="stage">바꿀 단계 순번</param>
         /// <returns>범위 안이라 바꿨는지</returns>
         public bool SetStage(int stage)
@@ -49,12 +102,8 @@ namespace Breakables
                 return false;
             }
             currentStage = stage;
-            if (current != null)
-            {
-                pools[current.Data.Prefab].Release(current);
-                current = null;
-            }
-            Spawn();
+            ReleaseCurrent();
+            if (active) Spawn();
             return true;
         }
 
@@ -88,8 +137,10 @@ namespace Breakables
             Transform point = spawnPoint != null ? spawnPoint : transform;
             current = GetPool(data.Prefab).Get();
             current.transform.SetPositionAndRotation(point.position, point.rotation);
+            if (debrisSpawner != null) debrisSpawner.Prepare(current);   // 팝인으로 크기가 0이 되기 전에 조각 수를 정한다
             bool golden = player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.GoldenChance);
             current.Init(data, golden, golden ? sequence.GoldenHpMultiplier : 1f, sequence.GoldenTimeLimit);
+            if (hpUI != null) hpUI.Show(data.DisplayName, current.Hp, current.MaxHp);
         }
 
         /// <summary>프리팹의 풀을 반환한다. 없으면 만든다.</summary>
@@ -123,11 +174,12 @@ namespace Breakables
             return obj;
         }
 
-        /// <summary>데미지 숫자와 피격음을 낸다.</summary>
+        /// <summary>체력 막대를 갱신하고 데미지 숫자와 피격음을 낸다.</summary>
         /// <param name="obj">맞은 대상</param>
         /// <param name="result">계산된 피해</param>
         private void HandleDamaged(BreakableObject obj, DamageResult result)
         {
+            if (hpUI != null && obj == current) hpUI.SetHp(obj.Hp, obj.MaxHp);
             if (damageText != null)
             {
                 damageText.Show(obj.TargetPoint.position, result);
@@ -138,15 +190,17 @@ namespace Breakables
             }
         }
 
-        /// <summary>보상을 뿌리고 대상을 풀에 돌려보낸 뒤 재생성을 기다린다. 황금이면 보상에 배율을 곱한다.</summary>
+        /// <summary>조각을 터뜨리고 보상을 뿌린 뒤 대상을 풀에 돌려보내고 재생성을 기다린다. 황금이면 보상에 배율을 곱하고 확률로 티켓을 준다.</summary>
         /// <param name="obj">부서진 대상</param>
         private void HandleBroken(BreakableObject obj)
         {
+            if (debrisSpawner != null) debrisSpawner.Play(obj);
             if (rewardSpawner != null)
             {
                 double multiplier = obj.IsGolden ? sequence.GoldenRewardMultiplier : 1d;
                 rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * multiplier, sequence.GetEssenceReward(currentStage) * multiplier);
             }
+            if (obj.IsGolden && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.TicketChance)) Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
             ReleaseAndRespawn(obj);
         }
 
@@ -172,7 +226,7 @@ namespace Breakables
         private async UniTaskVoid RespawnAsync(CancellationToken token)
         {
             bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(respawnDelay), cancellationToken: token).SuppressCancellationThrow();
-            if (!canceled && current == null)   // 기다리는 사이 단계 변경으로 이미 세웠으면 건너뛴다
+            if (!canceled && active && current == null)   // 기다리는 사이 안전 구역에 들어왔거나 이미 세웠으면 건너뛴다
             {
                 Spawn();
             }

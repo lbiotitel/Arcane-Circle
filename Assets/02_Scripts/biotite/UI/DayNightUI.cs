@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,7 @@ public class DayNightUI : MonoBehaviour
     [SerializeField] private Sprite sunIcon;
     [SerializeField] private Sprite moonIcon;
 
-    [SerializeField] private Text dayLabel;
+    [SerializeField] private TMP_Text dayLabel;
     private int shownDays = -1;   // 날이 바뀔 때만 글자를 새로 만들려고 기억
 
     /// <summary>핸들 위치와 해·달 아이콘, 지난 날을 그린다.</summary>

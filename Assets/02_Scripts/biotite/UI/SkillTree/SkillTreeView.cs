@@ -17,21 +17,41 @@ namespace SkillTree.UI
         [SerializeField] private float maxZoom = 2.5f;
         [SerializeField] private float zoomStep = 0.1f;       // 휠 한 칸당 배율 변화
 
+        [SerializeField] private RectTransform background;   // 마법진 배경 이미지, 중심을 시작 노드에 맞춘다
+
+        [SerializeField] private float lightRadius = 250f;   // 할당 노드에서 이 거리까지는 완전히 보인다
+        [SerializeField] private float fadeRadius = 450f;    // 이 거리부터는 거의 안 보인다
+        [SerializeField, Range(0f, 1f)] private float hiddenAlpha = 0.08f;
+        private readonly Dictionary<int, Vector2> nodePositions = new Dictionary<int, Vector2>();   // 노드 UI 좌표
+        private int startId = -1;
+        private bool lightDirty;   // 할당이 바뀌어 밝기를 다시 계산해야 하는지
+
         private readonly Dictionary<int, SkillNodeView> nodeViews = new Dictionary<int, SkillNodeView>();
         private readonly List<SkillLineView> lineViews = new List<SkillLineView>();
-        private readonly HashSet<int> allocatedIds = new HashSet<int>();   // 라인 활성 판정용
+        private readonly HashSet<int> allocatedIds = new HashSet<int>();   // 라인 활성·밝기 판정용
         private Canvas canvas;
         private Vector2 treeSize;   // 여백을 포함한 트리 크기 (UI 단위)
         private float zoom = 1f;
 
         public event Action<int> OnNodeClicked;
+        public event Action<int> OnNodeHovered;     // 마우스를 올린 노드 id
+        public event Action OnNodeHoverEnded;
         public event Action OnRefundClicked;
+        public event Action OnShown;   // 시트가 열려 화면에 보이기 시작함
+
+        public bool IsShown => isActiveAndEnabled;
 
         /// <summary>화면 좌표 변환에 쓸 루트 캔버스를 찾고 환불 버튼 클릭을 연결한다.</summary>
         private void Awake()
         {
             canvas = GetComponentInParent<Canvas>().rootCanvas;
             refundButton.onClick.AddListener(HandleRefundClicked);
+        }
+
+        /// <summary>보이기 시작하면 알린다.</summary>
+        private void OnEnable()
+        {
+            OnShown?.Invoke();
         }
 
         /// <summary>기존 노드·라인을 지우고 레이아웃으로 새로 생성한다.</summary>
@@ -53,14 +73,8 @@ namespace SkillTree.UI
                 return;
             }
             nodeView.Refresh(allocated, canAllocate);
-            if (allocated)
-            {
-                allocatedIds.Add(nodeId);
-            }
-            else
-            {
-                allocatedIds.Remove(nodeId);
-            }
+            bool changed = allocated ? allocatedIds.Add(nodeId) : allocatedIds.Remove(nodeId);
+            if (changed) lightDirty = true;
             foreach (SkillLineView lineView in lineViews)
             {
                 if (lineView.FromId == nodeId || lineView.ToId == nodeId)
@@ -68,6 +82,45 @@ namespace SkillTree.UI
                     lineView.Refresh(allocatedIds.Contains(lineView.FromId) && allocatedIds.Contains(lineView.ToId));
                 }
             }
+        }
+
+        /// <summary>할당이 바뀐 프레임 끝에 한 번만 밝기를 다시 계산한다.</summary>
+        private void LateUpdate()
+        {
+            if (!lightDirty) return;
+            lightDirty = false;
+            RefreshLight();
+        }
+
+        /// <summary>할당 노드(없으면 시작 노드)에서 가까울수록 노드·라인을 밝게 한다.</summary>
+        private void RefreshLight()
+        {
+            List<Vector2> lights = new List<Vector2>();
+            foreach (int id in allocatedIds) lights.Add(nodePositions[id]);
+            if (nodePositions.TryGetValue(startId, out Vector2 startPosition)) lights.Add(startPosition);   // 시작 노드 주변은 항상 밝다
+            Dictionary<int, float> alphas = new Dictionary<int, float>();
+            foreach (KeyValuePair<int, SkillNodeView> pair in nodeViews)
+            {
+                float alpha = GetLightAlpha(nodePositions[pair.Key], lights);
+                alphas[pair.Key] = alpha;
+                pair.Value.SetVisibility(alpha);
+            }
+            foreach (SkillLineView lineView in lineViews)
+            {
+                lineView.SetVisibility(Mathf.Max(alphas[lineView.FromId], alphas[lineView.ToId]));   // 보이는 노드로 가는 길은 보인다
+            }
+        }
+
+        /// <summary>가장 가까운 빛까지의 거리로 투명도를 구한다.</summary>
+        /// <param name="position">노드 UI 좌표</param>
+        /// <param name="lights">빛을 내는 노드 UI 좌표 목록</param>
+        /// <returns>투명도 (hiddenAlpha~1)</returns>
+        private float GetLightAlpha(Vector2 position, List<Vector2> lights)
+        {
+            float nearest = float.MaxValue;
+            foreach (Vector2 light in lights) nearest = Mathf.Min(nearest, Vector2.Distance(position, light));
+            float t = Mathf.InverseLerp(fadeRadius * positionScale, lightRadius * positionScale, nearest);
+            return Mathf.Lerp(hiddenAlpha, 1f, t);
         }
 
         /// <summary>포인터 아래 지점을 고정한 채 배율을 바꾼다.</summary>
@@ -138,10 +191,18 @@ namespace SkillTree.UI
             foreach (SkillTreeNode node in asset.nodes)
             {
                 SkillNodeView nodeView = Instantiate(GetNodePrefab(node.type), nodeRoot);
-                ((RectTransform)nodeView.transform).anchoredPosition = ToUIPosition(node.position, center);
-                nodeView.Init(node.id, HandleNodeClicked);
+                Vector2 uiPosition = ToUIPosition(node.position, center);
+                ((RectTransform)nodeView.transform).anchoredPosition = uiPosition;
+                nodeView.Init(node.id, HandleNodeClicked, HandleNodeHoverEntered, HandleNodeHoverExited);
                 nodeViews.Add(node.id, nodeView);
+                nodePositions.Add(node.id, uiPosition);
+                if (node.type == SkillNodeType.Start)
+                {
+                    startId = node.id;
+                    if (background != null) background.anchoredPosition = uiPosition;
+                }
             }
+            lightDirty = true;
         }
 
         /// <summary>이전에 생성한 노드·라인 뷰를 모두 파괴한다.</summary>
@@ -158,6 +219,8 @@ namespace SkillTree.UI
             nodeViews.Clear();
             lineViews.Clear();
             allocatedIds.Clear();
+            nodePositions.Clear();
+            startId = -1;
         }
 
         /// <summary>노드 좌표 범위의 중심을 구한다.</summary>
@@ -228,6 +291,20 @@ namespace SkillTree.UI
         private void HandleNodeClicked(int nodeId)
         {
             OnNodeClicked?.Invoke(nodeId);
+        }
+
+        /// <summary>노드에 마우스가 올라오면 OnNodeHovered 이벤트로 내보낸다.</summary>
+        /// <param name="nodeId">마우스를 올린 노드 id</param>
+        private void HandleNodeHoverEntered(int nodeId)
+        {
+            OnNodeHovered?.Invoke(nodeId);
+        }
+
+        /// <summary>노드에서 마우스가 나가면 OnNodeHoverEnded 이벤트로 내보낸다.</summary>
+        /// <param name="nodeId">마우스가 나간 노드 id</param>
+        private void HandleNodeHoverExited(int nodeId)
+        {
+            OnNodeHoverEnded?.Invoke();
         }
 
         /// <summary>환불 버튼 클릭을 OnRefundClicked 이벤트로 내보낸다.</summary>

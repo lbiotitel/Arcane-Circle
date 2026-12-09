@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: Stage13
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: breakable_stage13
+  displayName: "\uC784\uC2DC 13\uB2E8\uACC4"
+  prefab: {fileID: 3104566287930762555, guid: 43b81657255699c4bb8a5aca654c1b58, type: 3}
+  baseHp: 1297463378906250
+  goldReward: 129.746337890625
+  essenceMultiplier: 1
