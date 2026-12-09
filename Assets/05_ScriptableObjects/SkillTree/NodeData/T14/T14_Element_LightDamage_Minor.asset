@@ -18,5 +18,5 @@ MonoBehaviour:
   stats:
   - stat: LightDamage
     modType: 1
-    value: 651100
+    value: 340000
   tags: []

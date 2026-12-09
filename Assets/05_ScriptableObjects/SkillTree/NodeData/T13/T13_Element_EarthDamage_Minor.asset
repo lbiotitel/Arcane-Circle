@@ -18,5 +18,5 @@ MonoBehaviour:
   stats:
   - stat: EarthDamage
     modType: 1
-    value: 609100
+    value: 180000
   tags: []
