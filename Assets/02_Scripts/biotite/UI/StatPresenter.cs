@@ -34,7 +34,7 @@ public class StatPresenter : IDisposable
     /// <param name="type">바뀐 스탯 종류</param>
     /// <param name="oldValue">이전 값</param>
     /// <param name="newValue">새 값</param>
-    private void HandleStatChanged(EStatType type, float oldValue, float newValue)
+    private void HandleStatChanged(EStatType type, double oldValue, double newValue)
     {
         view.SetStat(type, newValue);
     }

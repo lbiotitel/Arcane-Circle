@@ -6,9 +6,9 @@ namespace Stats
     public abstract class Stat : IDisposable
     {
         public EStatType StatType { get; }
-        public abstract float Value { get; }
+        public abstract double Value { get; }
 
-        public event Action<Stat, float, float> OnValueChanged;
+        public event Action<Stat, double, double> OnValueChanged;
 
         /// <summary>스탯 종류를 지정해 생성한다.</summary>
         /// <param name="statType">이 스탯의 종류</param>
@@ -20,7 +20,7 @@ namespace Stats
         /// <summary>값이 실제로 바뀌었을 때만 OnValueChanged를 발생시킨다.</summary>
         /// <param name="oldValue">변경 전 값</param>
         /// <param name="newValue">변경 후 값</param>
-        protected void RaiseValueChanged(float oldValue, float newValue)
+        protected void RaiseValueChanged(double oldValue, double newValue)
         {
             if (oldValue.Equals(newValue))
             {

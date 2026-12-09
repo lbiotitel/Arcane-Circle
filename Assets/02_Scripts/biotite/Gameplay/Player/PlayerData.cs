@@ -12,9 +12,9 @@ public class PlayerData : ScriptableObject
     public struct StatEntry
     {
         public EStatType type;
-        public float baseValue;
-        public float min;
-        public float max;
+        public double baseValue;
+        public double min;
+        public double max;
         public EStatType parent;   // 모디파이어를 합산할 부모 스탯, 없으면 None
     }
 

@@ -9,13 +9,13 @@ public class StatGUI : MonoBehaviour
 
     [SerializeField] private Rect area = new Rect(10f, 100f, 220f, 440f);
 
-    private readonly Dictionary<EStatType, float> values = new Dictionary<EStatType, float>();
+    private readonly Dictionary<EStatType, double> values = new Dictionary<EStatType, double>();
     private Vector2 scrollPosition;
 
     /// <summary>표시할 스탯 값을 저장한다.</summary>
     /// <param name="type">스탯 종류</param>
     /// <param name="value">스탯 값</param>
-    public void SetStat(EStatType type, float value)
+    public void SetStat(EStatType type, double value)
     {
         values[type] = value;
     }
@@ -27,7 +27,7 @@ public class StatGUI : MonoBehaviour
         fitted.height = Mathf.Min(area.height, Screen.height - area.y - SCREEN_MARGIN);
         GUILayout.BeginArea(fitted, GUI.skin.box);
         scrollPosition = GUILayout.BeginScrollView(scrollPosition);
-        foreach (KeyValuePair<EStatType, float> pair in values)
+        foreach (KeyValuePair<EStatType, double> pair in values)
         {
             GUILayout.Label($"{pair.Key}: {pair.Value:0.##}");
         }

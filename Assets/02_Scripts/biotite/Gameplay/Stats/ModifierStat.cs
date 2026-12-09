@@ -1,20 +1,19 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Stats
 {
     // clamp((Base + ΣFlat) × (1 + ΣPercentAdd) × Π(1 + PercentMult)), parent 모디파이어도 합산
     public class ModifierStat : Stat
     {
-        private readonly float baseValue;
-        private readonly float minValue;
-        private readonly float maxValue;
+        private readonly double baseValue;
+        private readonly double minValue;
+        private readonly double maxValue;
         private readonly ModifierStat parent;
         private readonly List<StatModifier> modifiers = new List<StatModifier>();
-        private float cachedValue;
+        private double cachedValue;
 
-        public override float Value => cachedValue;
+        public override double Value => cachedValue;
 
         /// <summary>모디파이어를 합산하는 스탯을 생성한다.</summary>
         /// <param name="statType">이 스탯의 종류</param>
@@ -22,8 +21,8 @@ namespace Stats
         /// <param name="min">최종값 하한</param>
         /// <param name="max">최종값 상한</param>
         /// <param name="parent">모디파이어를 함께 합산할 상위 스탯 (없으면 null)</param>
-        public ModifierStat(EStatType statType, float baseValue,
-            float min = float.MinValue, float max = float.MaxValue, ModifierStat parent = null)
+        public ModifierStat(EStatType statType, double baseValue,
+            double min = double.MinValue, double max = double.MaxValue, ModifierStat parent = null)
             : base(statType)
         {
             if (min > max)
@@ -90,7 +89,7 @@ namespace Stats
         /// <param name="stat">바뀐 상위 스탯</param>
         /// <param name="oldValue">변경 전 값</param>
         /// <param name="newValue">변경 후 값</param>
-        private void HandleParentChanged(Stat stat, float oldValue, float newValue)
+        private void HandleParentChanged(Stat stat, double oldValue, double newValue)
         {
             Refresh();
         }
@@ -98,18 +97,18 @@ namespace Stats
         /// <summary>값을 다시 계산하고 바뀌었으면 알린다.</summary>
         private void Refresh()
         {
-            float oldValue = cachedValue;
+            double oldValue = cachedValue;
             cachedValue = Calculate();
             RaiseValueChanged(oldValue, cachedValue);
         }
 
         /// <summary>자신과 상위 스탯의 모디파이어로 최종값을 계산한다.</summary>
         /// <returns>clamp된 최종값</returns>
-        private float Calculate()
+        private double Calculate()
         {
-            float flat = 0f;
-            float percentAdd = 0f;
-            float percentMult = 1f;
+            double flat = 0d;
+            double percentAdd = 0d;
+            double percentMult = 1d;
 
             Accumulate(modifiers, ref flat, ref percentAdd, ref percentMult);
             if (parent != null)
@@ -117,8 +116,8 @@ namespace Stats
                 Accumulate(parent.modifiers, ref flat, ref percentAdd, ref percentMult);
             }
 
-            float result = (baseValue + flat) * (1f + percentAdd) * percentMult;
-            return Mathf.Clamp(result, minValue, maxValue);
+            double result = (baseValue + flat) * (1d + percentAdd) * percentMult;
+            return Math.Clamp(result, minValue, maxValue);
         }
 
         /// <summary>모디파이어 목록을 종류별로 누적한다.</summary>
@@ -126,7 +125,7 @@ namespace Stats
         /// <param name="flat">고정값 합</param>
         /// <param name="percentAdd">증가(%) 합</param>
         /// <param name="percentMult">배율 곱</param>
-        private static void Accumulate(List<StatModifier> source, ref float flat, ref float percentAdd, ref float percentMult)
+        private static void Accumulate(List<StatModifier> source, ref double flat, ref double percentAdd, ref double percentMult)
         {
             foreach (StatModifier modifier in source)
             {
@@ -139,7 +138,7 @@ namespace Stats
                         percentAdd += modifier.Value;
                         break;
                     case EStatModType.PercentMult:
-                        percentMult *= 1f + modifier.Value;
+                        percentMult *= 1d + modifier.Value;
                         break;
                 }
             }

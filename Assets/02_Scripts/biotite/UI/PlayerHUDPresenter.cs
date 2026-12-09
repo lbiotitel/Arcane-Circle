@@ -80,7 +80,7 @@ public class PlayerHUDPresenter : IDisposable
     /// <param name="type">바뀐 스탯 종류</param>
     /// <param name="oldValue">변경 전 값</param>
     /// <param name="newValue">변경 후 값</param>
-    private void HandleStatChanged(EStatType type, float oldValue, float newValue)
+    private void HandleStatChanged(EStatType type, double oldValue, double newValue)
     {
         if (type == EStatType.Mana || type == EStatType.MaxMana)
         {

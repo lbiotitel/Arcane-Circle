@@ -9,7 +9,7 @@ namespace Stats
         private readonly Dictionary<EStatType, Stat> stats = new Dictionary<EStatType, Stat>();
 
         // 등록된 스탯 값 변경 (type, old, new)
-        public event Action<EStatType, float, float> OnStatChanged;
+        public event Action<EStatType, double, double> OnStatChanged;
 
         /// <summary>스탯을 등록하고 값 변경을 구독한다.</summary>
         /// <param name="stat">등록할 스탯 (종류당 하나)</param>
@@ -22,9 +22,9 @@ namespace Stats
         /// <summary>스탯의 현재 값을 반환한다.</summary>
         /// <param name="type">조회할 스탯 종류</param>
         /// <returns>스탯 값, 등록되지 않았으면 0</returns>
-        public float GetValue(EStatType type)
+        public double GetValue(EStatType type)
         {
-            return stats.TryGetValue(type, out Stat stat) ? stat.Value : 0f;
+            return stats.TryGetValue(type, out Stat stat) ? stat.Value : 0d;
         }
 
         /// <summary>ModifierStat에 모디파이어를 추가한다.</summary>
@@ -66,7 +66,7 @@ namespace Stats
         /// <summary>ResourceStat의 현재값을 늘린다.</summary>
         /// <param name="type">대상 자원 스탯 종류</param>
         /// <param name="amount">늘릴 양</param>
-        public void Increase(EStatType type, float amount)
+        public void Increase(EStatType type, double amount)
         {
             if (TryGet(type, out ResourceStat stat))
             {
@@ -77,7 +77,7 @@ namespace Stats
         /// <summary>ResourceStat의 현재값을 줄인다.</summary>
         /// <param name="type">대상 자원 스탯 종류</param>
         /// <param name="amount">줄일 양</param>
-        public void Decrease(EStatType type, float amount)
+        public void Decrease(EStatType type, double amount)
         {
             if (TryGet(type, out ResourceStat stat))
             {
@@ -115,7 +115,7 @@ namespace Stats
         /// <param name="stat">바뀐 스탯</param>
         /// <param name="oldValue">변경 전 값</param>
         /// <param name="newValue">변경 후 값</param>
-        private void HandleStatChanged(Stat stat, float oldValue, float newValue)
+        private void HandleStatChanged(Stat stat, double oldValue, double newValue)
         {
             OnStatChanged?.Invoke(stat.StatType, oldValue, newValue);
         }

@@ -70,9 +70,9 @@ public static class ConsoleCommands
             || !Enum.TryParse(args[0], true, out EStatType type)
             || type == EStatType.None
             || !Enum.IsDefined(typeof(EStatType), type)
-            || !float.TryParse(args[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float value)
-            || float.IsNaN(value)
-            || float.IsInfinity(value))
+            || !double.TryParse(args[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double value)
+            || double.IsNaN(value)
+            || double.IsInfinity(value))
         {
             string[] names = Enum.GetNames(typeof(EStatType));
             return $"사용법: Set Stat <스탯 이름> <값>\n스탯: {string.Join(", ", names, 1, names.Length - 1)}";
@@ -80,7 +80,7 @@ public static class ConsoleCommands
         Player player = UnityEngine.Object.FindFirstObjectByType<Player>();
         if (player == null || player.Stats == null) return "플레이어가 없음";
         StatContainer stats = player.Stats;
-        float before = stats.GetValue(type);
+        double before = stats.GetValue(type);
         if (type == EStatType.Mana)
         {
             stats.Increase(type, value - before);
@@ -91,12 +91,12 @@ public static class ConsoleCommands
             stats.RemoveModifier(type, previous);
             consoleModifiers.Remove(type);
         }
-        float baseline = stats.GetValue(type);
-        StatModifier probe = new StatModifier(1f, EStatModType.Flat);
+        double baseline = stats.GetValue(type);
+        StatModifier probe = new StatModifier(1d, EStatModType.Flat);
         stats.AddModifier(type, probe);
-        float slope = stats.GetValue(type) - baseline;   // Flat 1이 최종값을 바꾸는 양
+        double slope = stats.GetValue(type) - baseline;   // Flat 1이 최종값을 바꾸는 양
         stats.RemoveModifier(type, probe);
-        if (Mathf.Approximately(slope, 0f)) return $"{type}은(는) 값을 바꿀 수 없음 (상한·하한에 걸렸거나 등록되지 않은 스탯, 현재 {stats.GetValue(type)})";
+        if (slope == 0d) return $"{type}은(는) 값을 바꿀 수 없음 (상한·하한에 걸렸거나 등록되지 않은 스탯, 현재 {stats.GetValue(type)})";
         StatModifier modifier = new StatModifier((value - baseline) / slope, EStatModType.Flat);
         stats.AddModifier(type, modifier);
         consoleModifiers[type] = modifier;

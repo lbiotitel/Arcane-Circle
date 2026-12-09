@@ -17,7 +17,7 @@ namespace SkillTree
     {
         public string stat = "Strength";
         public StatModType modType = StatModType.Flat;
-        public float value = 10f;
+        public double value = 10d;
 
         /// <summary>수정치를 툴팁용 문자열로 만든다.</summary>
         /// <returns>예: "+10 Strength", "10% increased Strength"</returns>

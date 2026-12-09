@@ -40,8 +40,8 @@ namespace Skills
             }
             TickShots(deltaTime, self, target);
             StatContainer stats = self.Stats;
-            cooldown = data.Cooldown / stats.GetValue(EStatType.CooldownAcceleration);
-            float cost = data.ManaCost * stats.GetValue(EStatType.ManaCostMultiplier);
+            cooldown = (float)(data.Cooldown / stats.GetValue(EStatType.CooldownAcceleration));
+            double cost = data.ManaCost * stats.GetValue(EStatType.ManaCostMultiplier);
             lacksMana = stats.GetValue(EStatType.Mana) < cost;
             if (elapsed < cooldown || target == null || lacksMana)
             {

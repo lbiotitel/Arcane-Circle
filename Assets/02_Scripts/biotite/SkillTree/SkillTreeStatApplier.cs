@@ -7,7 +7,7 @@ namespace SkillTree
     // 노드가 활성화되면 NodeData 수정치를 StatContainer에 걸고, 전체 환불되면 뗀다 (source = 노드)
     public class SkillTreeStatApplier : IDisposable
     {
-        private const float PERCENT = 100f;   // NodeData의 % 값을 소수로 바꾸는 나눗수
+        private const double PERCENT = 100d;   // NodeData의 % 값을 소수로 바꾸는 나눗수
 
         private readonly SkillTreeRuntime runtime;
         private readonly StatContainer stats;

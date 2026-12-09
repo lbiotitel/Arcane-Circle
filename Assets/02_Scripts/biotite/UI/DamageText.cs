@@ -14,6 +14,8 @@ public class DamageText : MonoBehaviour
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color critColor = new Color(1f, 0.85f, 0.2f);
 
+    private static readonly string[] units ={ "", "만", "억", "조", "경", "해", "자", "양", "구" };   // 4자리마다 붙는 한글 단위
+
     private Vector3 baseScale;
 
     /// <summary>프리팹 크기를 기억한다.</summary>
@@ -33,7 +35,7 @@ public class DamageText : MonoBehaviour
         float canvasScale = transform.lossyScale.y / Mathf.Max(baseScale.y, 0.0001f);   // 기준 해상도 px → 실제 화면 px
         transform.position = screenPosition + Vector2.right * UnityEngine.Random.Range(-jitterX, jitterX) * canvasScale;
         transform.localScale = baseScale * (result.IsCritical ? 1.5f : 1f);
-        label.text = result.Amount.ToString("N0");
+        label.text = FormatAmount(result.Amount);
         label.color = result.IsCritical ? critColor : normalColor;
 
         Sequence sequence = DOTween.Sequence().SetTarget(transform);
@@ -44,5 +46,22 @@ public class DamageText : MonoBehaviour
             sequence.Insert(0f, transform.DOPunchScale(baseScale * 0.5f, 0.25f, 6, 0.6f));
         }
         sequence.OnComplete(() => onFinished(this));
+    }
+
+    /// <summary>1만 미만은 그대로, 이상은 가장 큰 한글 단위에 정수만 붙여 만든다 (예: 100만).</summary>
+    /// <param name="amount">표시할 피해량</param>
+    /// <returns>표시 문자열</returns>
+    private static string FormatAmount(double amount)
+    {
+        if (amount < 10000d) return amount.ToString("N0");
+        int unit = 0;
+        double scaled = amount;
+        while (scaled >= 10000d && unit < units.Length - 1)
+        {
+            scaled /= 10000d;
+            unit++;
+        }
+        if (scaled >= 10000d) return amount.ToString("0.0e0");
+        return $"{Math.Floor(scaled)}{units[unit]}";
     }
 }

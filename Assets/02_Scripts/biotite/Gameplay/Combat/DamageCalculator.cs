@@ -12,7 +12,7 @@ namespace Combat
         /// <returns>최종 피해량과 크리티컬 여부</returns>
         public static DamageResult Calculate(DamageContext context)
         {
-            double amount = (double)context.SpellPower * context.SkillMultiplier
+            double amount = context.SpellPower * context.SkillMultiplier
                 * System.Math.Pow(GRADE_STEP, (int)context.Grade)
                 * context.DamageRate * context.Multiplier;
             bool isCritical = Random.value < context.CritChance;

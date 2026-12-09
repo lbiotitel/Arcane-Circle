@@ -27,9 +27,9 @@ public class PlayerHUD : MonoBehaviour
     /// <summary>마나 막대와 숫자를 그린다.</summary>
     /// <param name="current">현재 마나</param>
     /// <param name="max">최대 마나</param>
-    public void SetMana(float current, float max)
+    public void SetMana(double current, double max)
     {
-        float ratio = max > 0f ? Mathf.Clamp01(current / max) : 0f;
+        float ratio = max > 0d ? Mathf.Clamp01((float)(current / max)) : 0f;
         manaFill.anchorMax = new Vector2(ratio, 1f);
         manaLabel.text = $"{current:0} / {max:0}";
     }

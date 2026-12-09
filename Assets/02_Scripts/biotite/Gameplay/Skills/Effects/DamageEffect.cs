@@ -22,7 +22,7 @@ namespace Skills
                 context.SkillDamage,
                 context.Data.Grade,
                 stats.GetValue(EStatType.Damage),
-                1f,
+                1d,
                 stats.GetValue(EStatType.CritChance),
                 stats.GetValue(EStatType.CritDamage)));
         }

@@ -81,7 +81,7 @@ public class Player : MonoBehaviour
     /// <param name="type">바뀐 스탯</param>
     /// <param name="oldValue">변경 전 값</param>
     /// <param name="newValue">변경 후 값</param>
-    private void HandleStatChanged(EStatType type, float oldValue, float newValue)
+    private void HandleStatChanged(EStatType type, double oldValue, double newValue)
     {
         if (type == EStatType.SkillSlotCount) ApplySlotCount();
     }
@@ -89,8 +89,8 @@ public class Player : MonoBehaviour
     /// <summary>스킬 슬롯 수 스탯을 반올림해 스킬 컨테이너에 적용한다. 스탯이 없으면 그대로 둔다.</summary>
     private void ApplySlotCount()
     {
-        float value = Stats.GetValue(EStatType.SkillSlotCount);
-        if (value > 0f) Managers.Player.Skills.SetSlotCount(Mathf.RoundToInt(value));
+        double value = Stats.GetValue(EStatType.SkillSlotCount);
+        if (value > 0d) Managers.Player.Skills.SetSlotCount((int)Math.Round(value));
     }
 
     /// <summary>입력 구독, 스킬 시전기, 스탯 구독을 해제한다.</summary>
@@ -143,7 +143,7 @@ public class Player : MonoBehaviour
     public void Move(Vector2 direction)
     {
         Vector3 world = transform.right * direction.x + transform.forward * direction.y;
-        controller.SimpleMove(world * Stats.GetValue(EStatType.MoveSpeed));
+        controller.SimpleMove(world * (float)Stats.GetValue(EStatType.MoveSpeed));
     }
 
     /// <summary>캐릭터 컨트롤러를 잠시 끄고 위치를 옮긴다.</summary>
