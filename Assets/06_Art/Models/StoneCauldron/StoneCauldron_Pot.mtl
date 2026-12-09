@@ -1,0 +1,56 @@
+newmtl Rune
+Kd 0.580 0.460 0.800
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Soot
+Kd 0.090 0.080 0.090
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Stone
+Kd 0.360 0.370 0.450
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl StoneCarve
+Kd 0.440 0.450 0.540
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl StoneDark
+Kd 0.270 0.270 0.340
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl StoneInner
+Kd 0.180 0.180 0.220
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl WoodDark
+Kd 0.320 0.200 0.120
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+

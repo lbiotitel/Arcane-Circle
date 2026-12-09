@@ -13,7 +13,6 @@ namespace Pot
     {
         private const string EMPTY_TEXT = "마법서 2권을 넣으세요";
 
-        [SerializeField] private List<SpellBookData> pool = new List<SpellBookData>();   // 결과로 나올 수 있는 마법서 (노말~로스트 매직)
         [SerializeField] private float[] baseSuccess = { 0.85f, 0.75f, 0.65f, 0.5f, 0.35f };   // 높은 쪽 등급별 기본 성공률 (노말~신화)
         [SerializeField, Range(0f, 1f)] private float gapDecay = 0.35f;     // 등급 차이 한 칸마다 곱하는 값
         [SerializeField, Range(0f, 1f)] private float keepShare = 0.7f;     // 성공 못 한 나머지 중 유지 비율
@@ -26,22 +25,31 @@ namespace Pot
         [SerializeField] private PotEffect effect;
         [SerializeField] private Transform spawnPoint;   // 결과 책이 나올 위치, 앞(z)으로 튀어나온다
 
+        private List<SpellBookData> pool;   // 스킬이 있는 마법서 전체 (데이터 라벨에서 받음), 준비 전엔 null
         private PotOdds odds;
         private System.Random random;
         private SpellBookData first;   // 먼저 넣은 책, 없으면 null
         private bool brewing;          // 둘째 책을 받은 뒤 결과가 나올 때까지
 
-        /// <summary>확률 계산기를 만들고 감지 구역을 구독한다.</summary>
-        private void Awake()
+        /// <summary>확률 계산기를 만들고 비동기 준비를 시작한다.</summary>
+        private void Start()
         {
             odds = new PotOdds(baseSuccess, gapDecay, keepShare, gaugeStep, gaugeMax);
             random = new System.Random();
-            catcher.OnItemEntered += HandleItemEntered;
+            SetupAsync().Forget();
         }
 
-        /// <summary>빈 항아리 안내를 띄운다.</summary>
-        private void Start()
+        /// <summary>데이터 라벨 로드를 기다려 마법서 목록을 받고, 감지 구역을 구독한 뒤 빈 항아리 안내를 띄운다.</summary>
+        /// <returns>준비가 끝나면 완료되는 작업</returns>
+        private async UniTaskVoid SetupAsync()
         {
+            await Managers.Resource.LoadAsync(Defines.Resource.Label.DATA);
+            if (this == null)
+            {
+                return;
+            }
+            pool = Managers.Resource.GetAll<SpellBookData>().FindAll(book => book.Skill != null);
+            catcher.OnItemEntered += HandleItemEntered;
             effect.ShowText(EMPTY_TEXT);
         }
 
@@ -107,7 +115,7 @@ namespace Pot
         /// <returns>마법서 데이터, 마법서가 아니면 null</returns>
         private SpellBookData FindBook(PickableItem item)
         {
-            return pool.Find(book => book != null && book.DisplayName == item.DisplayName);
+            return pool.Find(book => book.DisplayName == item.DisplayName);
         }
 
         /// <summary>그 등급 마법서 중 하나를 무작위로 고른다.</summary>
@@ -115,7 +123,7 @@ namespace Pot
         /// <returns>고른 마법서, 그 등급이 없으면 null</returns>
         private SpellBookData PickBook(EItemGrade grade)
         {
-            List<SpellBookData> candidates = pool.FindAll(book => book != null && book.Grade == grade);
+            List<SpellBookData> candidates = pool.FindAll(book => book.Grade == grade);
             return candidates.Count > 0 ? candidates[random.Next(candidates.Count)] : null;
         }
 

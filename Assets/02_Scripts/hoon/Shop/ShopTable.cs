@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using GameEvents;
 using Items;
 using UnityEngine;
@@ -9,7 +10,6 @@ namespace Shop
     // 등급 확률로 마법서를 진열하는 상점 테이블, 칸·새로고침 버튼의 요청을 받아 ShopStock으로 구매·새로고침한다
     public class ShopTable : MonoBehaviour
     {
-        [SerializeField] private List<ItemData> pool = new List<ItemData>();   // 진열될 수 있는 마법서 (노말~레전드)
         [SerializeField] private float[] gradeWeights = { 70f, 22f, 6.5f, 1.5f };   // 칸마다 등급 확률 (노말·레어·유니크·레전드)
         [SerializeField] private ShopSlot[] slots;
         [SerializeField] private ShopRefreshButton refreshButton;
@@ -18,9 +18,22 @@ namespace Shop
 
         private ShopStock stock;
 
-        /// <summary>진열 목록을 만들고 칸·버튼 요청을 구독한 뒤 전부 진열한다.</summary>
+        /// <summary>비동기 준비를 시작한다.</summary>
         private void Start()
         {
+            SetupAsync().Forget();
+        }
+
+        /// <summary>데이터 라벨 로드를 기다려 스킬이 있는 마법서 전체로 진열 목록을 만들고, 칸·버튼 요청을 구독한 뒤 전부 진열한다.</summary>
+        /// <returns>진열이 끝나면 완료되는 작업</returns>
+        private async UniTaskVoid SetupAsync()
+        {
+            await Managers.Resource.LoadAsync(Defines.Resource.Label.DATA);
+            if (this == null)
+            {
+                return;
+            }
+            List<ItemData> pool = Managers.Resource.GetAll<SpellBookData>().FindAll(book => book.Skill != null).ConvertAll<ItemData>(book => book);
             stock = new ShopStock(pool, gradeWeights, slots.Length, refreshPrice, priceScale, new System.Random());
             foreach (ShopSlot slot in slots)
             {
