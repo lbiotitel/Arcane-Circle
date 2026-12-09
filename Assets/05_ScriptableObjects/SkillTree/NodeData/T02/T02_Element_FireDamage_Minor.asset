@@ -18,5 +18,5 @@ MonoBehaviour:
   stats:
   - stat: FireDamage
     modType: 1
-    value: 1061
+    value: 150
   tags: []

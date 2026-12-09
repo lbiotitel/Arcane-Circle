@@ -19,8 +19,8 @@ public class InGameController : MonoBehaviour
 
     [SerializeField] private StatGUI statGUI;
     [SerializeField] private PlayerHUD playerHUD;
-    [SerializeField] private InteractionPromptGUI interactionPromptGUI;
-    [SerializeField] private CrosshairGUI crosshairGUI;
+    [SerializeField] private InteractionPromptUI interactionPromptUI;
+    [SerializeField] private CrosshairUI crosshairUI;
 
     private CurrencyContainer currency;   // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
     private UIContainer ui;               // 종료 시 Managers가 먼저 사라져도 UI를 정리할 수 있게 캐시
@@ -55,8 +55,8 @@ public class InGameController : MonoBehaviour
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
         statPresenter = new StatPresenter(player.Stats, statGUI);
         playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD);
-        interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptGUI);
-        crosshairPresenter = new CrosshairPresenter(events, crosshairGUI);
+        interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
+        crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
         player.Input.OnSkillTreeToggle += OnSkillTreeToggle;
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
     }

@@ -68,7 +68,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: acf5842211b3ce140b2c20412c6bf6c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -163,7 +163,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: acf5842211b3ce140b2c20412c6bf6c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -340,7 +340,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -819,7 +819,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: acf5842211b3ce140b2c20412c6bf6c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1133,7 +1133,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  m_fontColor: {r: 0.23, g: 0.16, b: 0.1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1342,7 +1342,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: aba47cbbf300ed443a4154c72933e539, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e3f018a0bcf30214382a07f0b3b8c68c, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1556,7 +1556,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 747a0d3fa3312714dbdcbdefe1e9844a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: db4ee22d3c92bca4c8091364321a3090, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1753,7 +1753,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: acf5842211b3ce140b2c20412c6bf6c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1915,7 +1915,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ad33040bcd4c9044bbf237e0e094d5fd, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ee45228e6c845b946b56e9843da80890, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2070,7 +2070,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  m_fontColor: {r: 0.23, g: 0.16, b: 0.1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2294,6 +2294,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Slot1
       objectReference: {fileID: 0}
+    - target: {fileID: 1912002414091934824, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
     - target: {fileID: 3403923619333763062, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2407,6 +2411,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Slot3
       objectReference: {fileID: 0}
+    - target: {fileID: 1912002414091934824, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
     - target: {fileID: 3403923619333763062, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2520,6 +2528,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Slot0
       objectReference: {fileID: 0}
+    - target: {fileID: 1912002414091934824, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
     - target: {fileID: 3403923619333763062, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2633,6 +2645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Slot2
       objectReference: {fileID: 0}
+    - target: {fileID: 1912002414091934824, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
     - target: {fileID: 3403923619333763062, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2746,6 +2762,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DragGhost
       objectReference: {fileID: 0}
+    - target: {fileID: 1912002414091934824, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 37f71e2c6b8dfe6439c18963ccdac2e3, type: 3}
     - target: {fileID: 3403923619333763062, guid: 0b3f99abdb5c5ce4aa3959ba616693e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

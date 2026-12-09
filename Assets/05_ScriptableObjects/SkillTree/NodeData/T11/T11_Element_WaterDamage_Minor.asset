@@ -18,5 +18,5 @@ MonoBehaviour:
   stats:
   - stat: WaterDamage
     modType: 1
-    value: 651100
+    value: 48000
   tags: []

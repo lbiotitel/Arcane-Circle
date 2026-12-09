@@ -18,5 +18,5 @@ MonoBehaviour:
   stats:
   - stat: DarkDamage
     modType: 1
-    value: 373900000
+    value: 400000000
   tags: []
