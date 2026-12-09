@@ -1,7 +1,7 @@
 using Currencies;
 using Cysharp.Threading.Tasks;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Shop
 {
@@ -10,7 +10,7 @@ namespace Shop
     {
         [SerializeField] private Transform playerSpawnPoint;
         [SerializeField, Min(0)] private double startGold = 200d;   // 시작할 때 주는 골드
-        [SerializeField] private Text goldLabel;                     // 화면 좌상단 보유 골드
+        [SerializeField] private TMP_Text goldLabel;                     // 화면 좌상단 보유 골드
 
         private CurrencyContainer currency;   // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
 

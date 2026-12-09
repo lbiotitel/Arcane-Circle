@@ -1,7 +1,7 @@
 using System;
 using Items;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Shop
 {
@@ -11,8 +11,8 @@ namespace Shop
         private const string SOLD_TEXT = "품절";
 
         [SerializeField] private Transform itemPoint;    // 진열 모델과 산 물건이 놓일 위치
-        [SerializeField] private Text nameLabel;         // 모델 위 이름
-        [SerializeField] private Text priceLabel;        // 모델 아래 가격
+        [SerializeField] private TMP_Text nameLabel;         // 모델 위 이름
+        [SerializeField] private TMP_Text priceLabel;        // 모델 아래 가격
         [SerializeField] private Collider slotCollider;  // 바라보기 판정, 품절이면 끈다
         [SerializeField] private ShopLootEffect lootEffect;   // 등급 연출 (바닥 오라·빛기둥·부유)
 
