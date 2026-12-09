@@ -64,11 +64,11 @@ public class TargetHpUI : MonoBehaviour
         return maxHp > 0d ? Mathf.Clamp01((float)(hp / maxHp)) : 0f;
     }
 
-    /// <summary>체력을 쉼표 넣은 숫자 그대로 쓴다.</summary>
+    /// <summary>체력을 한글 단위로 줄여 쓴다 (예: 1억 2345만 / 3억).</summary>
     /// <param name="hp">현재 체력</param>
     /// <param name="maxHp">최대 체력</param>
     private void SetLabel(double hp, double maxHp)
     {
-        label.text = $"{hp:N0} / {maxHp:N0}";
+        label.text = $"{NumberFormatter.ToKorean(hp)} / {NumberFormatter.ToKorean(maxHp)}";
     }
 }
