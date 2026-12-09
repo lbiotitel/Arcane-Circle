@@ -1,0 +1,7 @@
+# Asset catalogs for Witch's Potion Shop Pack
+VERSION 1
+ce0a6731-916b-544e-a787-635dc9a3e45f:Witch's Potion Shop Pack:Witch'sPotionShopPack
+331081bc-5712-5abe-b14a-ca701099d639:Witch's Potion Shop Pack/Architecture:Witch'sPotionShopPack-Architecture
+c0c83eb0-8068-58aa-9cfb-cf0a597c500d:Witch's Potion Shop Pack/Furniture:Witch'sPotionShopPack-Furniture
+ff3454d1-e487-5d44-bb4f-d02fa2e48663:Witch's Potion Shop Pack/Alchemy:Witch'sPotionShopPack-Alchemy
+6c1293c6-ef46-54eb-884e-e5a5f7bc695c:Witch's Potion Shop Pack/Props:Witch'sPotionShopPack-Props
