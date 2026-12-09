@@ -3,7 +3,7 @@ using Stats;
 
 namespace PlayerStates
 {
-    // 전투 모드, 이동·회전하면서 레이더로 대상을 찾고 슬롯 스킬을 시전하며 클릭으로 마나를 채운다
+    // 전투 모드, 이동·회전하면서 레이더로 대상을 찾고 슬롯 스킬을 시전하며 마나를 자동 회복하고 클릭으로도 채운다
     public class BattleModeState : State
     {
         private readonly Player player;
@@ -30,10 +30,11 @@ namespace PlayerStates
             player.Radar.Clear();
         }
 
-        /// <summary>시점·이동을 처리하고 레이더로 찾은 대상에게 스킬을 시전한다.</summary>
+        /// <summary>시점·이동을 처리하고 마나를 자동 회복한 뒤 레이더로 찾은 대상에게 스킬을 시전한다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public override void Update(float deltaTime)
         {
+            player.Stats.Increase(EStatType.Mana, player.Stats.GetValue(EStatType.ManaRegen) * deltaTime);   // 전투 중에만 자동 회복
             player.PlayerCamera.ApplyLook();
             player.Move(player.MoveDirection);
             player.Radar.Tick(deltaTime, player.transform.position);
