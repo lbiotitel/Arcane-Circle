@@ -45,6 +45,7 @@ Unity 6 (6000.3.18f1) / URP 17.3 / Input System 1.19 프로젝트.
 - **`Editor`, `Resources`, `Plugins`는 Unity 특수 폴더라 이름을 바꾸지 않는다** (번호 붙이기 금지). 하위 폴더로 쓸 때도 이름 그대로 쓴다 (예: `02_Scripts/Editor`).
 - 각 MonoBehaviour는 클래스명과 같은 이름의 `.cs` 파일에 하나씩 둔다.
 - `TutorialInfo`는 템플릿 기본 폴더로 삭제해도 된다.
+- 스크립트를 작성할때는 사용자에게 방식을 설명한 뒤 허락을 받고 만든다.
 
 ## 주석
 

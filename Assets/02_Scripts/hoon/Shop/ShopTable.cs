@@ -5,10 +5,11 @@ using UnityEngine;
 
 namespace Shop
 {
-    // 마법서를 늘어놓은 상점 테이블, 칸·새로고침 버튼의 요청을 받아 ShopStock으로 구매·새로고침한다
+    // 등급 확률로 마법서를 진열하는 상점 테이블, 칸·새로고침 버튼의 요청을 받아 ShopStock으로 구매·새로고침한다
     public class ShopTable : MonoBehaviour
     {
-        [SerializeField] private List<ItemData> items = new List<ItemData>();   // 칸 순서대로 진열할 아이템
+        [SerializeField] private List<ItemData> pool = new List<ItemData>();   // 진열될 수 있는 마법서 (노말~레전드)
+        [SerializeField] private float[] gradeWeights = { 70f, 22f, 6.5f, 1.5f };   // 칸마다 등급 확률 (노말·레어·유니크·레전드)
         [SerializeField] private ShopSlot[] slots;
         [SerializeField] private ShopRefreshButton refreshButton;
         [SerializeField, Min(0)] private double refreshPrice = 10d;   // 배율 적용 전 새로고침 가격 (고정, 나중에 교체 예정)
@@ -19,11 +20,7 @@ namespace Shop
         /// <summary>진열 목록을 만들고 칸·버튼 요청을 구독한 뒤 전부 진열한다.</summary>
         private void Start()
         {
-            if (items.Count != slots.Length)
-            {
-                Logger.LogWarning($"[ShopTable] items({items.Count}) and slots({slots.Length}) count differ.");
-            }
-            stock = new ShopStock(items, refreshPrice, priceScale);
+            stock = new ShopStock(pool, gradeWeights, slots.Length, refreshPrice, priceScale, new System.Random());
             foreach (ShopSlot slot in slots)
             {
                 slot.OnInteracted += HandleSlotInteracted;
@@ -62,7 +59,7 @@ namespace Shop
             Deliver(stock.GetItem(index), slot.ItemPoint);
         }
 
-        /// <summary>골드가 충분하면 팔린 칸을 다시 채운다.</summary>
+        /// <summary>골드가 충분하면 모든 칸을 다시 뽑는다.</summary>
         private void HandleRefreshInteracted()
         {
             if (stock.TryRefresh(Managers.Player.Currency))
@@ -71,13 +68,12 @@ namespace Shop
             }
         }
 
-        /// <summary>칸마다 팔렸으면 품절, 아니면 아이템과 가격을 보여 준다.</summary>
+        /// <summary>칸마다 팔렸거나 비었으면 품절, 아니면 아이템과 가격을 보여 준다.</summary>
         private void ShowStock()
         {
-            int count = Mathf.Min(stock.Count, slots.Length);
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < slots.Length; i++)
             {
-                if (stock.IsSold(i))
+                if (i >= stock.Count || stock.IsSold(i))
                 {
                     slots[i].ShowSold();
                 }

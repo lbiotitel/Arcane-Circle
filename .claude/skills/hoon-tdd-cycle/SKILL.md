@@ -50,10 +50,10 @@ argument-hint: <대상 클래스/기능> : <테스트 케이스 목록> [mode=ed
 - 바뀐 파일 목록, 사용자가 정해야 할 동작이 있으면 짧게.
 
 ## Unity CLI 명령
-모든 명령에 `--project-path "C:\Users\hoon3\OneDrive\문서\Arcane-Circle"`을 붙이고 Bash로 실행한다.
+모든 명령에 `--project-path "D:\unity\Arcane-Circle"`을 붙이고 Bash로 실행한다.
 
 ```bash
-P="C:\Users\hoon3\OneDrive\문서\Arcane-Circle"
+P="D:\unity\Arcane-Circle"
 # 재컴파일 + 완료 대기
 unity command script recompile --project-path "$P" >/dev/null
 for i in $(seq 1 30); do s=$(unity command script recompile_status --project-path "$P" 2>&1); echo "$s" | grep -qiE "completed|up_to_date" && break; sleep 3; done; echo "$s"

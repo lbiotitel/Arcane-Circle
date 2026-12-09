@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Shop
 {
-    // 상점 테이블의 한 칸, 진열 모델과 이름·가격 3D 텍스트를 보여 주고 F로 구매를 요청한다
+    // 상점 테이블의 한 칸, 진열 모델과 이름·가격 3D 텍스트, 등급 연출을 보여 주고 F로 구매를 요청한다
     public class ShopSlot : MonoBehaviour, IInteractable
     {
         private const string SOLD_TEXT = "품절";
@@ -14,6 +14,7 @@ namespace Shop
         [SerializeField] private Text nameLabel;         // 모델 위 이름
         [SerializeField] private Text priceLabel;        // 모델 아래 가격
         [SerializeField] private Collider slotCollider;  // 바라보기 판정, 품절이면 끈다
+        [SerializeField] private ShopLootEffect lootEffect;   // 등급 연출 (바닥 오라·빛기둥·부유)
 
         private GameObject display;   // 들 수 없게 만든 진열용 모델
 
@@ -35,8 +36,10 @@ namespace Shop
             ClearDisplay();
             display = CreateDisplay(item);
             nameLabel.text = item.DisplayName;
+            nameLabel.color = ShopFormat.GradeColor(item.Grade);
             priceLabel.text = ShopFormat.Price(price);
             slotCollider.enabled = true;
+            lootEffect.Play(item.Grade, display.transform);
         }
 
         /// <summary>진열 모델을 치우고 품절로 표시한다.</summary>
@@ -46,7 +49,9 @@ namespace Shop
             nameLabel.text = string.Empty;
             priceLabel.text = SOLD_TEXT;
             slotCollider.enabled = false;
+            lootEffect.Stop();
         }
+
 
         /// <summary>진열 모델이 있으면 없앤다.</summary>
         private void ClearDisplay()
