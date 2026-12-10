@@ -23,6 +23,6 @@ MonoBehaviour:
   hitCount: 6
   range: 20
   radius: 1.5
-  lineHalfWidth: 0.5
+  lineHalfWidth: 0.3
   impactPrefab: {fileID: 8663987536893464740, guid: 608879f2fd595f44eba2b2d9e1099472, type: 3}
   impactLifetime: 2.5

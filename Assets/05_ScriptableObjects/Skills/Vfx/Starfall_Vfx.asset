@@ -22,7 +22,7 @@ MonoBehaviour:
   spawnSpread: 2
   hitCount: 1
   range: 20
-  radius: 1.5
+  radius: 1.6
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 965511320371301829, guid: bb83460cd20e7394bb7b901415542db0, type: 3}
   impactLifetime: 2.5
