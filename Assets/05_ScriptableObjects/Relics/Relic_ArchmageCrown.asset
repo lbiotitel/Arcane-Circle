@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76f4008629f52764383ffc439b715a81, type: 3}
+  m_Name: Relic_ArchmageCrown
+  m_EditorClassIdentifier: Hoon::Relics.RelicData
+  id: relic_archmage_crown
+  displayName: "\uB300\uB9C8\uBC95\uC0AC\uC758 \uC655\uAD00"
+  grade: 3
+  description: "10\uB2E8\uACC4\uC758 \uC218\uD638\uC790\uAC00 \uC9C0\uD0A4\uB358
+    \uC655\uAD00."
+  price: 0
+  prefab: {fileID: 3710091957732209137, guid: ec1154d1b1160594bb36bd7e402a00ea, type: 3}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  effects:
+  - rid: 6104011610056556989
+  sources:
+  - rid: 6104011610056556990
+  references:
+    version: 2
+    RefIds:
+    - rid: 6104011610056556989
+      type: {class: StatEffect, ns: Relics, asm: Hoon}
+      data:
+        stat: 7
+        modType: 2
+        value: 0.5
+    - rid: 6104011610056556990
+      type: {class: BossSource, ns: Relics, asm: Hoon}
+      data:
+        bossId: breakable_stage10

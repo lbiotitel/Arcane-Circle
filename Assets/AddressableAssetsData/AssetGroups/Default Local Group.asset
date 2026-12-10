@@ -344,6 +344,13 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 28b3e0a9b9411e349b5bc16d8a772690
+    m_Address: UI/RelicAcquirePopup
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 28d80fa2be0d0a44cb987c4794e18b77
     m_Address: Data/Skill/WindBlade
     m_ReadOnly: 0
@@ -615,6 +622,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4737558aa08eefe429f6047a7ede6f10
+    m_Address: UI/RelicInspectUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 478af10dce0551340803d6f5b0a59fe0
@@ -1655,6 +1669,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: d1b0ee489dfeda74586db126fba73c21
     m_Address: Data/Item/SpellBook_IceTomb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d21736eee966cbd4eb0ac97b9b4c009f
+    m_Address: Data/RelicDatabase
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
