@@ -18,9 +18,9 @@ namespace SkillTree.UI
             { "CooldownAcceleration", "쿨타임 가속" }, { "WaterDamage", "물 데미지" }, { "FireDamage", "불 데미지" },
             { "EarthDamage", "땅 데미지" }, { "LightDamage", "빛 데미지" }, { "DarkDamage", "어둠 데미지" },
             { "AllElementDamage", "전 속성 데미지" }, { "GoldGain", "골드 획득" }, { "EssenceGain", "정수 획득" },
-            { "MoveSpeed", "이동 속도" }, { "SkillSlotCount", "스킬 슬롯" }, { "GoldenChance", "황금 대상 확률" },
+            { "MoveSpeed", "이동 속도" }, { "SkillSlotCount", "스킬 슬롯" }, { "PrismChance", "프리즘 대상 확률" },
         };   // 노드 툴팁에 쓰는 스탯 한글 이름
-        private static readonly HashSet<string> chanceStats = new HashSet<string> { "CritChance", "GoldenChance" };   // 0~1 값이라 %로 보여 줄 스탯
+        private static readonly HashSet<string> chanceStats = new HashSet<string> { "CritChance", "PrismChance" };   // 0~1 값이라 %로 보여 줄 스탯
 
         private readonly SkillTreeRuntime runtime;
         private readonly CurrencyContainer currency;

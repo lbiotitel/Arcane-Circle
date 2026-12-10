@@ -37,7 +37,7 @@ namespace Stats
         SkillSlotCount,         // 스킬 등록 슬롯 수 (기본 4, 최대 8)
 
         // 파괴 대상
-        GoldenChance,           // 황금 대상 출현 확률 (0~1, 기본 0.04)
-        TicketChance,           // 황금 대상이 티켓을 줄 확률 (0~1, 기본 0.1)
+        PrismChance,            // 프리즘 대상 출현 확률 (0~1, 기본 0.04)
+        TicketChance,           // 프리즘 대상이 티켓을 줄 확률 (0~1, 기본 0.1)
     }
 }

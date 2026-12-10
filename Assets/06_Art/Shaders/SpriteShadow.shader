@@ -1,4 +1,4 @@
-// SpriteRenderer용, 스프라이트를 조명 없이 그리고 알파 컷 실루엣으로 바닥에 그림자를 드리운다 (좌우 뒤집기·색 틴트·피격 흰색 지원)
+// SpriteRenderer용, 스프라이트를 조명 없이 그리고 알파 컷 실루엣으로 바닥에 그림자를 드리운다 (좌우 뒤집기·색 틴트·피격 흰색·프리즘 무지개 지원)
 Shader "Arcane/SpriteShadow"
 {
     Properties
@@ -6,6 +6,11 @@ Shader "Arcane/SpriteShadow"
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _Cutoff ("Alpha Cutoff", Range(0, 1)) = 0.5
         [PerRendererData] _FlashAmount ("Flash Amount", Range(0, 1)) = 0
+        [PerRendererData] _Prism ("Prism", Range(0, 1)) = 0
+        _PrismSpeed ("Prism Speed", Float) = 0.5
+        _PrismScale ("Prism Scale", Float) = 1.5
+        _PrismStrength ("Prism Strength", Range(0, 1)) = 0.7
+        _PrismGlint ("Prism Glint", Range(0, 1)) = 0.5
     }
 
     SubShader
@@ -22,6 +27,11 @@ Shader "Arcane/SpriteShadow"
         CBUFFER_START(UnityPerMaterial)
             half _Cutoff;
             half _FlashAmount;
+            half _Prism;
+            float _PrismSpeed;
+            float _PrismScale;
+            half _PrismStrength;
+            half _PrismGlint;
         CBUFFER_END
         ENDHLSL
 
@@ -62,12 +72,29 @@ Shader "Arcane/SpriteShadow"
                 return o;
             }
 
-            // 스프라이트 색에 틴트를 곱하고 반투명한 부분은 잘라 낸 뒤 피격 정도만큼 흰색으로 덮는다
+            // 색상(0~1)을 채도·명도 최대인 무지개 색으로 바꾼다
+            half3 HueToRgb(float hue)
+            {
+                return saturate(abs(frac(hue + float3(0, 2.0 / 3.0, 1.0 / 3.0)) * 6 - 3) - 1);
+            }
+
+            // 프리즘이면 대각선으로 흐르는 무지개를 원래 밝기에 입히고 지나가는 반짝임 띠를 더한다
+            half3 ApplyPrism(half3 rgb, float2 uv)
+            {
+                float flow = (uv.x + uv.y) * _PrismScale - _Time.y * _PrismSpeed;
+                half luma = dot(rgb, half3(0.299, 0.587, 0.114));
+                half3 rainbow = HueToRgb(frac(flow)) * (0.5 + luma);
+                half glint = smoothstep(0.9, 1.0, frac(flow * 0.5)) * _PrismGlint;
+                return lerp(rgb, rainbow, _PrismStrength * _Prism) + glint * _Prism;
+            }
+
+            // 스프라이트 색에 틴트를 곱하고 반투명한 부분은 잘라 낸 뒤 프리즘을 입히고 피격 정도만큼 흰색으로 덮는다
             half4 Frag(Varyings input) : SV_Target
             {
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
                 clip(c.a - _Cutoff);
-                return half4(lerp(c.rgb, 1, _FlashAmount), 1);
+                half3 rgb = ApplyPrism(c.rgb, input.uv);
+                return half4(lerp(rgb, 1, _FlashAmount), 1);
             }
             ENDHLSL
         }

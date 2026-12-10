@@ -5,13 +5,11 @@ using UnityEngine;
 
 namespace Enemies
 {
-    // 파괴의 방에 생성되는 부술 대상, 맞을수록 금이 가고 튀어 오르며 Hp가 0이 되면 알린다, 황금이면 금빛으로 칠하고 제한 시간이 지나면 사라진다
+    // 파괴의 방에 생성되는 부술 대상, 맞으면 튀어 오르며 Hp가 0이 되면 알린다, 프리즘이면 셰이더로 무지개를 입히고 제한 시간이 지나면 사라진다
     public class Enemy : MonoBehaviour, IDamageable
     {
-        private static readonly int CrackAmountId = Shader.PropertyToID("_CrackAmount");
-        private static readonly int CrackSizeId = Shader.PropertyToID("_CrackSize");
-        private static readonly int GoldenId = Shader.PropertyToID("_Golden");
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+        private static readonly int PrismId = Shader.PropertyToID("_Prism");
 
         private const float PUNCH_SCALE = 1.2f;      // 맞을 때 튀는 최대 크기 배율
         private const float PUNCH_DURATION = 0.2f;   // 튀었다 돌아오는 시간 (초)
@@ -21,30 +19,24 @@ namespace Enemies
 
         [SerializeField] private Transform targetPoint;   // 피해 숫자·보상을 낼 위치, 비우면 자기 위치
 
-        [SerializeField] private Transform model;         // 균열 재질을 덧붙일 렌더러들의 루트
-        [SerializeField] private Material crackMaterial;   // 모든 대상이 함께 쓰는 균열 덧칠 재질, 비우면 균열 없음
+        [SerializeField] private Transform model;         // 펀치·팝인으로 크기를 바꿀 루트, 비우면 자기 자신
+        private Vector3 modelBaseScale;                   // 펀치가 돌아올 원래 크기
 
         [SerializeField] private SpriteRenderer spriteRenderer;   // 스프라이트 적이면 애니메이션을 그릴 렌더러, 비우면 3D 모델
         [SerializeField] private Animator animator;               // 데이터의 컨트롤러를 끼울 애니메이터
         private RuntimeAnimatorController defaultController;      // 데이터에 컨트롤러가 없을 때 쓸 프리팹 기본값
         [SerializeField] private BoxCollider hitBox;              // 스프라이트 크기에 맞출 클릭·피격 판정
-        [SerializeField] private Color goldenColor = new Color(1f, 0.85f, 0.3f);
 
         [SerializeField] private EnemyHpBar hpBar;   // 머리 위 자기 체력 막대, 비우면 표시 안 함
-        private bool ownHpBar;                       // 이번에 자기 체력 막대를 쓰는지 (황금·보스는 위쪽 큰 막대)
-        private Renderer[] crackRenderers;   // 균열 재질을 덧붙인 렌더러
-        private int[] crackIndices;          // 렌더러별 균열 재질 슬롯 번호
-        private MaterialPropertyBlock crackBlock;
+        private bool ownHpBar;                       // 이번에 자기 체력 막대를 쓰는지 (보스는 위쪽 큰 막대)
 
-        private Vector3 modelBaseScale;   // 펀치가 돌아올 원래 크기
-
-        private MaterialPropertyBlock flashBlock;   // 스프라이트에 피격 흰색 정도를 넣을 블록
+        private MaterialPropertyBlock flashBlock;   // 스프라이트에 피격 흰색 정도·프리즘 여부를 넣을 블록
 
         private float escapeRemaining;    // 사라지기까지 남은 시간 (초)
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
-        public bool IsGolden { get; private set; }
+        public bool IsPrism { get; private set; }
         public float EscapeRemaining => escapeRemaining;   // 사라지기까지 남은 시간 (초)
         public float TimeLimit { get; private set; }       // 제한 시간 (초), 0이면 없음
         public EnemyData Data { get; private set; }
@@ -55,10 +47,9 @@ namespace Enemies
         public event Action<Enemy> OnBroken;
         public event Action<Enemy> OnEscaped;   // 제한 시간 안에 부서지지 않음
 
-        /// <summary>모델 렌더러마다 균열 재질을 덧붙이고 펀치가 돌아올 크기와 기본 컨트롤러를 기억한다.</summary>
+        /// <summary>펀치가 돌아올 크기와 기본 컨트롤러를 기억한다.</summary>
         private void Awake()
         {
-            AttachCrack();
             modelBaseScale = PunchTarget.localScale;
             if (animator != null) defaultController = animator.runtimeAnimatorController;
             flashBlock = new MaterialPropertyBlock();
@@ -73,25 +64,24 @@ namespace Enemies
             SetFlash(0f);
         }
 
-        /// <summary>데이터를 받고 체력·크기를 정한 뒤 톡 커지며 나타난다. 황금이면 금빛으로 칠하고, 제한 시간이 있으면 잰다.</summary>
+        /// <summary>데이터를 받고 체력·크기를 정한 뒤 톡 커지며 나타난다. 프리즘이면 무지개를 켜고, 제한 시간이 있으면 잰다.</summary>
         /// <param name="data">이번에 맡을 대상 데이터</param>
-        /// <param name="golden">황금 대상인지</param>
+        /// <param name="prism">프리즘 대상인지</param>
         /// <param name="hpMultiplier">기본 체력에 곱할 배율</param>
         /// <param name="sizeMultiplier">크기 배율</param>
         /// <param name="timeLimit">사라지기까지의 시간 (초), 0이면 제한 없음</param>
         /// <param name="useOwnHpBar">머리 위 자기 체력 막대를 쓸지</param>
-        public void Init(EnemyData data, bool golden, float hpMultiplier, float sizeMultiplier, float timeLimit, bool useOwnHpBar)
+        public void Init(EnemyData data, bool prism, float hpMultiplier, float sizeMultiplier, float timeLimit, bool useOwnHpBar)
         {
             Data = data;
-            IsGolden = golden;
+            IsPrism = prism;
             MaxHp = data.BaseHp * hpMultiplier;
             Hp = MaxHp;
             transform.localScale = Vector3.one * sizeMultiplier;
             TimeLimit = timeLimit;
             escapeRemaining = timeLimit;
-            if (crackBlock != null) crackBlock.SetFloat(GoldenId, golden ? 1f : 0f);
-            SetCrack(0f);   // 같은 블록을 렌더러에 넣으므로 _Golden도 함께 적용된다
-            ApplyAnimation(data, golden);
+            SetPrism(prism);
+            ApplyAnimation(data);
             ownHpBar = useOwnHpBar;
             if (hpBar != null) hpBar.Hide();
             PopIn();
@@ -121,7 +111,6 @@ namespace Enemies
             if (Hp <= 0 || !gameObject.activeInHierarchy) return;   // 풀에 돌아간 대상은 늦게 온 투사체에 맞지 않는다
             DamageResult result = DamageCalculator.Calculate(context);
             Hp = Math.Max(0, Hp - result.Amount);
-            SetCrack(MaxHp > 0 ? (float)(1 - Hp / MaxHp) : 1f);
             Punch();
             Flash();
             if (ownHpBar && hpBar != null) hpBar.SetRatio(MaxHp > 0 ? (float)(Hp / MaxHp) : 0f);
@@ -159,33 +148,19 @@ namespace Enemies
             spriteRenderer.SetPropertyBlock(flashBlock);
         }
 
-        /// <summary>모델 렌더러마다 재질 슬롯 끝에 균열 재질을 붙이고 무늬 크기를 모델 크기에 맞춘다.</summary>
-        private void AttachCrack()
+        /// <summary>셰이더의 프리즘 무지개를 켜거나 끈다.</summary>
+        /// <param name="prism">켤지</param>
+        private void SetPrism(bool prism)
         {
-            if (crackMaterial == null || model == null)
-            {
-                return;
-            }
-            crackRenderers = model.GetComponentsInChildren<Renderer>();
-            crackIndices = new int[crackRenderers.Length];
-            crackBlock = new MaterialPropertyBlock();
-            Bounds bounds = new Bounds(model.position, Vector3.zero);
-            for (int i = 0; i < crackRenderers.Length; i++)
-            {
-                Material[] materials = crackRenderers[i].sharedMaterials;
-                Array.Resize(ref materials, materials.Length + 1);
-                materials[materials.Length - 1] = crackMaterial;
-                crackRenderers[i].sharedMaterials = materials;
-                crackIndices[i] = materials.Length - 1;
-                bounds.Encapsulate(crackRenderers[i].bounds);
-            }
-            crackBlock.SetFloat(CrackSizeId, bounds.size.magnitude);
+            if (spriteRenderer == null) return;
+            spriteRenderer.GetPropertyBlock(flashBlock);
+            flashBlock.SetFloat(PrismId, prism ? 1f : 0f);
+            spriteRenderer.SetPropertyBlock(flashBlock);
         }
 
-        /// <summary>데이터의 컨트롤러를 끼워 첫 프레임을 그리고 황금이면 금빛으로 칠한 뒤 판정 박스를 스프라이트 크기에 맞춘다.</summary>
+        /// <summary>데이터의 컨트롤러를 끼워 첫 프레임을 그린 뒤 판정 박스를 스프라이트 크기에 맞춘다.</summary>
         /// <param name="data">대상 데이터</param>
-        /// <param name="golden">황금 대상인지</param>
-        private void ApplyAnimation(EnemyData data, bool golden)
+        private void ApplyAnimation(EnemyData data)
         {
             if (spriteRenderer == null) return;
             if (animator != null)
@@ -193,7 +168,6 @@ namespace Enemies
                 animator.runtimeAnimatorController = data.Animator != null ? data.Animator : defaultController;
                 animator.Update(0f);   // 크기를 재기 전에 첫 Idle 프레임을 그려 둔다
             }
-            spriteRenderer.color = golden ? goldenColor : Color.white;
             if (spriteRenderer.sprite == null) return;
             spriteRenderer.transform.localPosition = Vector3.zero;   // 피벗이 발이라 그대로 바닥에 선다
             Vector2 size = MeasureBody(spriteRenderer.sprite);
@@ -217,21 +191,6 @@ namespace Enemies
                 maxY = Mathf.Max(maxY, v.y);
             }
             return vertices.Length > 0 ? new Vector2(maxX - minX, maxY) : (Vector2)sprite.bounds.size;
-        }
-
-        /// <summary>균열 정도를 바꾼다 (균열 재질 슬롯에만 적용).</summary>
-        /// <param name="amount">0 = 멀쩡함, 1 = 최대 균열</param>
-        private void SetCrack(float amount)
-        {
-            if (crackRenderers == null)
-            {
-                return;
-            }
-            crackBlock.SetFloat(CrackAmountId, amount);
-            for (int i = 0; i < crackRenderers.Length; i++)
-            {
-                crackRenderers[i].SetPropertyBlock(crackBlock, crackIndices[i]);
-            }
         }
     }
 }

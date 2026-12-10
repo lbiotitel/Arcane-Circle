@@ -2,7 +2,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// 황금·보스 대상이 사라지기까지 남은 시간을 제목 글자와 막대·숫자로 보여 준다
+// 보스 대상이 사라지기까지 남은 시간을 제목 글자와 막대·숫자로 보여 준다
 public class FeverTimerUI : MonoBehaviour
 {
     private const float PULSE_SCALE = 1.15f;     // "Fever!" 글자가 커지는 배율

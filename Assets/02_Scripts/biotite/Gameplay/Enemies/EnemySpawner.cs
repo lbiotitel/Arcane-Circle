@@ -14,7 +14,6 @@ namespace Enemies
     // 전투 모드일 때 현재 단계의 적을 정해진 수만큼 구역 안에 세워 돌아다니게 하고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 채운다, R로 단계 보스에 도전한다
     public class EnemySpawner : MonoBehaviour
     {
-        private const string FEVER_TITLE = "Fever!";
         private const string BOSS_TITLE = "BOSS";
         private const float BLOOD_HEIGHT = 0.5f;   // 처치 피를 터뜨릴 발 위 높이 (m)
 
@@ -37,8 +36,8 @@ namespace Enemies
         private ObjectPool<ParticleSystem> bloodPool;
         private readonly List<(ParticleSystem fx, float remaining)> bloods = new List<(ParticleSystem fx, float remaining)>();   // 재생 중인 피와 반납까지 남은 시간
 
-        [SerializeField] private FeverTimerUI feverUI;   // 황금·보스 남은 시간 표시, 비우면 표시 안 함
-        [SerializeField] private TargetHpUI hpUI;        // 황금·보스 체력과 보스 안내 표시, 비우면 표시 안 함
+        [SerializeField] private FeverTimerUI feverUI;   // 보스 남은 시간 표시, 비우면 표시 안 함
+        [SerializeField] private TargetHpUI hpUI;        // 보스 체력과 보스 안내 표시, 비우면 표시 안 함
 
         private Player player;         // 확률 스탯과 R 입력을 받을 플레이어, Init으로 받는다
         private KillRecord record;     // 보스 도전 조건을 읽을 처치 기록, Init으로 받는다
@@ -46,7 +45,7 @@ namespace Enemies
         private bool active;           // 전투 모드라 적을 세워 둘지
 
         private Enemy boss;     // 도전 중인 보스, 없으면 null
-        private Enemy golden;   // 살아 있는 황금 적 (한 번에 1마리), 없으면 null
+        private Enemy prism;    // 살아 있는 프리즘 적 (한 번에 1마리), 없으면 null
         private int bossCooldown;         // 다시 도전하기까지 남은 초
 
         public int CurrentStage => currentStage;
@@ -97,13 +96,12 @@ namespace Enemies
             bloodPool?.Dispose();
         }
 
-        /// <summary>다 터진 피를 풀에 돌려주고, 보스가 있으면 보스, 없으면 황금의 남은 시간을 보여 주며 둘 다 없으면 숨긴다.</summary>
+        /// <summary>다 터진 피를 풀에 돌려주고, 보스가 있으면 남은 시간을 보여 주며 없으면 숨긴다.</summary>
         private void Update()
         {
             TickBlood(Time.deltaTime);
             if (feverUI == null) return;
-            Enemy timed = boss != null ? boss : golden;
-            if (timed != null && timed.TimeLimit > 0f) feverUI.Show(boss != null ? BOSS_TITLE : FEVER_TITLE, timed.EscapeRemaining, timed.TimeLimit);
+            if (boss != null && boss.TimeLimit > 0f) feverUI.Show(BOSS_TITLE, boss.EscapeRemaining, boss.TimeLimit);
             else feverUI.Hide();
         }
 
@@ -158,7 +156,7 @@ namespace Enemies
         {
             alive.Remove(obj);
             if (obj == boss) boss = null;
-            if (obj == golden) golden = null;
+            if (obj == prism) prism = null;
             pool.Release(obj);
         }
 
@@ -171,18 +169,18 @@ namespace Enemies
 
         /// <summary>풀에서 적을 꺼내 구역 안 무작위 위치에 세우고 돌아다니게 한다.</summary>
         /// <param name="data">세울 적 데이터</param>
-        /// <param name="isGolden">황금 적인지</param>
+        /// <param name="isPrism">프리즘 적인지</param>
         /// <param name="hpMultiplier">체력 배율</param>
         /// <param name="sizeMultiplier">크기 배율</param>
         /// <param name="timeLimit">제한 시간 (초), 0이면 없음</param>
-        /// <param name="ownHpBar">머리 위 자기 체력 막대를 쓸지 (황금·보스는 위쪽 큰 막대)</param>
+        /// <param name="ownHpBar">머리 위 자기 체력 막대를 쓸지 (보스는 위쪽 큰 막대)</param>
         /// <returns>세운 적</returns>
-        private Enemy SpawnTarget(EnemyData data, bool isGolden, float hpMultiplier, float sizeMultiplier, float timeLimit, bool ownHpBar)
+        private Enemy SpawnTarget(EnemyData data, bool isPrism, float hpMultiplier, float sizeMultiplier, float timeLimit, bool ownHpBar)
         {
             if (pool == null) pool = CreatePool();
             Enemy obj = pool.Get();
             obj.transform.SetPositionAndRotation(RandomPoint(), Quaternion.identity);
-            obj.Init(data, isGolden, hpMultiplier, sizeMultiplier, timeLimit, ownHpBar);
+            obj.Init(data, isPrism, hpMultiplier, sizeMultiplier, timeLimit, ownHpBar);
             if (obj.TryGetComponent(out WanderMover mover)) mover.Init(transform.position, areaSize);
             alive.Add(obj);
             return obj;
@@ -218,12 +216,12 @@ namespace Enemies
             return obj;
         }
 
-        /// <summary>황금·보스면 위쪽 체력 막대를 갱신하고 데미지 숫자와 피격음을 낸다.</summary>
+        /// <summary>보스면 위쪽 체력 막대를 갱신하고 데미지 숫자와 피격음을 낸다.</summary>
         /// <param name="obj">맞은 적</param>
         /// <param name="result">피해 결과</param>
         private void HandleDamaged(Enemy obj, DamageResult result)
         {
-            if (hpUI != null && obj == TopHpTarget) hpUI.SetHp(obj.Hp, obj.MaxHp);
+            if (hpUI != null && obj == boss) hpUI.SetHp(obj.Hp, obj.MaxHp);
             if (damageText != null) damageText.Show(obj.TargetPoint.position, result);
             if (!string.IsNullOrEmpty(hitSfxKey)) Managers.Audio.PlaySfx(hitSfxKey);
         }
@@ -316,28 +314,23 @@ namespace Enemies
             if (!canceled && active) FillAlive();   // 기다리는 사이 전투가 끝났으면 건너뛴다
         }
 
-        /// <summary>위쪽 큰 체력 막대에 보일 적 (보스 > 황금), 없으면 null.</summary>
-        private Enemy TopHpTarget => boss != null ? boss : golden;
-
-        /// <summary>보스나 황금이 있으면 위쪽 체력 막대를 그 적으로 다시 그리고, 없으면 숨긴다.</summary>
+        /// <summary>보스가 있으면 위쪽 체력 막대를 보스로 다시 그리고, 없으면 숨긴다.</summary>
         private void RefreshTopHp()
         {
             if (hpUI == null) return;
-            Enemy target = TopHpTarget;
-            if (target == null)
+            if (boss == null)
             {
                 hpUI.Hide();
                 return;
             }
-            string displayName = target == boss ? $"보스 {target.Data.DisplayName}" : target.Data.DisplayName;
-            hpUI.Show(displayName, target.Hp, target.MaxHp);
+            hpUI.Show($"보스 {boss.Data.DisplayName}", boss.Hp, boss.MaxHp);
         }
 
         #endregion
 
         #region 일반 적
 
-        /// <summary>현재 단계 적을 세운다. 살아 있는 황금이 없을 때만 확률로 황금이 된다.</summary>
+        /// <summary>현재 단계 적을 세운다. 살아 있는 프리즘이 없을 때만 확률로 프리즘이 된다.</summary>
         private void SpawnNormal()
         {
             EnemyData data = CurrentData;
@@ -346,20 +339,18 @@ namespace Enemies
                 Logger.LogWarning($"[EnemySpawner] stage {currentStage} has no data.");
                 return;
             }
-            bool isGolden = golden == null && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.GoldenChance);
-            Enemy obj = SpawnTarget(data, isGolden, isGolden ? sequence.GoldenHpMultiplier : 1f, 1f, isGolden ? sequence.GoldenTimeLimit : 0f, !isGolden);
-            if (!isGolden) return;
-            golden = obj;
-            RefreshTopHp();
+            bool isPrism = prism == null && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.PrismChance);
+            Enemy obj = SpawnTarget(data, isPrism, isPrism ? sequence.PrismHpMultiplier : 1f, 1f, isPrism ? sequence.PrismTimeLimit : 0f, true);
+            if (isPrism) prism = obj;
         }
 
-        /// <summary>파괴를 기록하고 보상(황금이면 배율·티켓)을 준 뒤 거두고 다시 채운다.</summary>
+        /// <summary>파괴를 기록하고 보상(프리즘이면 배율·티켓)을 준 뒤 거두고 다시 채운다.</summary>
         /// <param name="obj">부서진 적</param>
         private void HandleNormalBroken(Enemy obj)
         {
-            events?.Publish(new EnemyKilledEvent { Id = obj.Data.Id, IsGolden = obj.IsGolden });
-            PlayBreak(obj, obj.IsGolden ? sequence.GoldenRewardMultiplier : 1d);
-            if (obj.IsGolden && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.TicketChance)) Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
+            events?.Publish(new EnemyKilledEvent { Id = obj.Data.Id, IsPrism = obj.IsPrism });
+            PlayBreak(obj, obj.IsPrism ? sequence.PrismRewardMultiplier : 1d);
+            if (obj.IsPrism && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.TicketChance)) Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
             ReleaseAndRefill(obj);
         }
 

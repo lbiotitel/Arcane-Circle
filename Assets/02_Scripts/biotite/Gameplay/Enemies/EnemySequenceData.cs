@@ -12,9 +12,9 @@ namespace Enemies
 
         [SerializeField] private List<EnemyData> stages = new List<EnemyData>();
 
-        [SerializeField, Min(1f)] private float goldenHpMultiplier = 3f;       // 황금 대상 체력 배율
-        [SerializeField, Min(1f)] private float goldenRewardMultiplier = 15f;  // 황금 대상 보상 배율
-        [SerializeField, Min(0f)] private float goldenTimeLimit = 15f;         // 황금 대상이 사라지기까지의 시간 (초)
+        [SerializeField, Min(1f)] private float prismHpMultiplier = 3f;       // 프리즘 대상 체력 배율
+        [SerializeField, Min(1f)] private float prismRewardMultiplier = 15f;  // 프리즘 대상 보상 배율
+        [SerializeField, Min(0f)] private float prismTimeLimit = 15f;         // 프리즘 대상이 사라지기까지의 시간 (초)
 
         [SerializeField, Min(1)] private int bossChallengeKills = 30;          // 그 단계를 이만큼 부수면 보스에 도전할 수 있다
         [SerializeField, Min(1f)] private float bossHpMultiplier = 12f;
@@ -25,9 +25,9 @@ namespace Enemies
 
         public int Count => stages.Count;
 
-        public float GoldenHpMultiplier => goldenHpMultiplier;
-        public float GoldenRewardMultiplier => goldenRewardMultiplier;
-        public float GoldenTimeLimit => goldenTimeLimit;
+        public float PrismHpMultiplier => prismHpMultiplier;
+        public float PrismRewardMultiplier => prismRewardMultiplier;
+        public float PrismTimeLimit => prismTimeLimit;
 
         public int BossChallengeKills => bossChallengeKills;
         public float BossHpMultiplier => bossHpMultiplier;

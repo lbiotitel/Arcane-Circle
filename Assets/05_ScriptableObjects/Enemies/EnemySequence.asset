@@ -23,9 +23,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 74ec9e0d71e812048b94629352ee4eab, type: 2}
   - {fileID: 11400000, guid: 06039de795ad1db4eafd9eb4c80cb3f5, type: 2}
   - {fileID: 11400000, guid: 404d489e588188741b221d0efb95d017, type: 2}
-  goldenHpMultiplier: 3
-  goldenRewardMultiplier: 15
-  goldenTimeLimit: 15
+  prismHpMultiplier: 3
+  prismRewardMultiplier: 15
+  prismTimeLimit: 15
   bossChallengeKills: 30
   bossHpMultiplier: 12
   bossSizeMultiplier: 1.5

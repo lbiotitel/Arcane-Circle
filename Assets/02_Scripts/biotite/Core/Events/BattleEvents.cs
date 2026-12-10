@@ -10,7 +10,7 @@ namespace GameEvents
     public struct EnemyKilledEvent
     {
         public string Id;        // EnemyData.Id
-        public bool IsGolden;
+        public bool IsPrism;
     }
 
     // 단계 보스를 처치했을 때

@@ -131,11 +131,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObject
   targetPoint: {fileID: 7195548541526524188}
   model: {fileID: 7195548541526524188}
-  crackMaterial: {fileID: 0}
   spriteRenderer: {fileID: 3256345844452706160}
   animator: {fileID: 7329913133597854779}
   hitBox: {fileID: 402465573499665012}
-  goldenColor: {r: 1, g: 0.85, b: 0.3, a: 1}
   hpBar: {fileID: 6748871194654409696}
 --- !u!114 &7220719139043599844
 MonoBehaviour:

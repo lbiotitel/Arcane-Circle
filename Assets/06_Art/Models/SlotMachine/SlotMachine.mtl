@@ -1,0 +1,64 @@
+newmtl SlotCabinet
+Kd 0.170 0.160 0.190
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl SlotScreen
+Kd 0.040 0.040 0.070
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Iron
+Kd 0.320 0.330 0.370
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl Brass
+Kd 0.780 0.580 0.280
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl ManaBlue
+Kd 0.300 0.600 1.000
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl SlotRed
+Kd 0.800 0.150 0.150
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl SlotAmber
+Kd 1.000 0.600 0.150
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
+newmtl SlotReelStrip
+Kd 1.000 1.000 1.000
+Ka 0 0 0
+Ks 0 0 0
+Ns 0
+d 1
+illum 1
+
