@@ -17,11 +17,11 @@ namespace Relics
             { EStatType.WaterDamage, "물 데미지" }, { EStatType.FireDamage, "불 데미지" }, { EStatType.EarthDamage, "땅 데미지" },
             { EStatType.LightDamage, "빛 데미지" }, { EStatType.DarkDamage, "어둠 데미지" }, { EStatType.AllElementDamage, "전 속성 데미지" },
             { EStatType.GoldGain, "골드 획득" }, { EStatType.EssenceGain, "정수 획득" }, { EStatType.MoveSpeed, "이동 속도" },
-            { EStatType.SkillSlotCount, "스킬 슬롯" }, { EStatType.GoldenChance, "황금 대상 확률" }, { EStatType.TicketChance, "티켓 확률" },
+            { EStatType.SkillSlotCount, "스킬 슬롯" }, { EStatType.PrismChance, "프리즘 대상 확률" }, { EStatType.TicketChance, "티켓 확률" },
         };   // 효과 문구에 쓰는 스탯 한글 이름
         private static readonly HashSet<EStatType> chanceStats = new HashSet<EStatType>
         {
-            EStatType.CritChance, EStatType.GoldenChance, EStatType.TicketChance,
+            EStatType.CritChance, EStatType.PrismChance, EStatType.TicketChance,
         };   // 0~1 값이라 고정값을 %p로 보여 줄 스탯
 
         [SerializeField] private EStatType stat;
