@@ -38,6 +38,7 @@ namespace Shop
             await Managers.Resource.LoadAsync(Defines.Resource.Label.DATA);
             await Managers.Resource.LoadAsync(Defines.Resource.Label.UI);
             await Managers.Resource.LoadAsync(Defines.Resource.Label.AUDIO);
+            await Managers.Resource.LoadAsync(Defines.Resource.Label.PREFAB);
             foreach (Behaviour behaviour in enableWhenReady)
             {
                 behaviour.enabled = true;
