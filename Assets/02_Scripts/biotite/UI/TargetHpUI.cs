@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 현재 대상의 이름과 체력을 앞·뒤 슬라이더 두 개와 "현재 / 최대" 숫자로 보여 준다
+// 현재 대상의 이름과 체력을 앞·뒤 슬라이더 두 개와 "현재 / 최대" 숫자로 보여 주고, 막대 밑에 남은 시간을 쓴다
 public class TargetHpUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text nameLabel;   // 막대 위 대상 이름
@@ -14,6 +14,8 @@ public class TargetHpUI : MonoBehaviour
     [SerializeField, Min(0f)] private float trailDuration = 0.4f;  // 따라 내려오는 시간 (초)
 
     [SerializeField] private TMP_Text label;
+
+    [SerializeField] private TMP_Text timeLabel;   // 막대 밑 남은 시간
 
     [SerializeField] private TMP_Text bossPromptLabel;   // 막대 밑 "보스 도전 [R]" 안내
 
@@ -49,6 +51,15 @@ public class TargetHpUI : MonoBehaviour
         DOTween.To(() => trailSlider.value, v => trailSlider.value = v, ratio, trailDuration)
             .SetTarget(trailSlider).SetDelay(trailDelay).SetEase(Ease.OutQuad);
         SetLabel(hp, maxHp);
+    }
+
+    /// <summary>막대 밑에 남은 시간을 쓴다. 0 이하면 숨긴다.</summary>
+    /// <param name="remaining">남은 시간 (초), 제한이 없으면 0</param>
+    public void SetTime(float remaining)
+    {
+        bool visible = remaining > 0f;
+        if (timeLabel.gameObject.activeSelf != visible) timeLabel.gameObject.SetActive(visible);
+        if (visible) timeLabel.text = $"남은 시간 {remaining:0.0}초";
     }
 
     /// <summary>막대 밑 보스 안내 글자를 쓴다. 비우면 숨긴다.</summary>
