@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Cysharp.Threading.Tasks;
 using Items;
+using Relics;
 using Shop;
 using UISystem;
 using UnityEngine;
@@ -108,6 +109,7 @@ namespace Pot
             }
             brewing = false;
             effect.ShowText(EMPTY_TEXT);
+            HoonManagers.Relics.Acquire(HoonManagers.Relics.TryRoll(ERelicSource.Pot, (float)random.NextDouble()));
         }
 
         /// <summary>물건의 마법서 데이터를 찾는다. (임시: PickableItem.Data가 protected라 표시 이름으로 찾는다, 이름은 모두 다름)</summary>
