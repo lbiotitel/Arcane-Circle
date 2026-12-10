@@ -89,5 +89,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Biotite::SkillTree.UI.SkillLineView
   image: {fileID: 8657978032247039725}
-  inactiveColor: {r: 0.62, g: 0.5, b: 0.34, a: 0.35}
+  inactiveColor: {r: 0.62, g: 0.5, b: 0.34, a: 1}
   activeColor: {r: 1, g: 0.78, b: 0.38, a: 1}
