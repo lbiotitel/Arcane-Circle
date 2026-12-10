@@ -11,6 +11,7 @@ namespace Slots
         [SerializeField] private string displayName;
         [SerializeField, Min(0)] private int stripIndex;          // 릴 띠 텍스처에서 위에서부터 몇 번째 칸인지
         [SerializeField, Min(0f)] private float weight = 1f;      // 릴마다 이 심볼이 나올 가중치
+        [SerializeField] private bool isRare;                     // 앞 릴들이 이 심볼로 맞으면 리치 연출을 할지
 
         [SerializeField] private ECurrencyType rewardType;        // 일치하면 줄 재화, None이면 꽝
         [SerializeField, Min(0)] private double pairAmount;       // 2개 일치 보상
@@ -20,6 +21,7 @@ namespace Slots
         public string DisplayName => displayName;
         public int StripIndex => stripIndex;
         public float Weight => weight;
+        public bool IsRare => isRare;
 
         public ECurrencyType RewardType => rewardType;
         public double PairAmount => pairAmount;

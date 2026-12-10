@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: "\uC0C1\uC790"
   stripIndex: 4
   weight: 1.5
+  isRare: 1
   rewardType: 2
   pairAmount: 20
   tripleAmount: 150

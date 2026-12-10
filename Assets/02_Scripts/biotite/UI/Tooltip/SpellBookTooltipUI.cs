@@ -8,6 +8,8 @@ namespace UISystem
     // 마법서 툴팁, 공통 정보 아래에 담긴 스킬의 원소·피해 배율·마나·쿨타임을 그린다
     public class SpellBookTooltipUI : ItemTooltipUI
     {
+        private const string DAMAGE_COLOR = "#FF4D4D";   // 피해 배율 글자색
+
         [SerializeField] private TMP_Text skillText;
 
         /// <summary>공통 정보를 그린 뒤 마법서 스킬 정보를 그린다.</summary>
@@ -24,7 +26,7 @@ namespace UISystem
             string text = $"스킬 {skill.DisplayName}\n원소 {GetElementName(skill.Element)}";
             if (skill is CooldownSkillData cooldownSkill)
             {
-                text += $"\n피해 배율 ×{cooldownSkill.SkillDamage:0.##}\n쿨타임 {cooldownSkill.Cooldown:0.##}초";
+                text += $"\n<color={DAMAGE_COLOR}>피해 배율 ×{cooldownSkill.SkillDamage:0.##}</color>\n쿨타임 {cooldownSkill.Cooldown:0.##}초";
             }
             if (skill is ActiveSkillData activeSkill)
             {

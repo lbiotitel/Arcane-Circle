@@ -14,17 +14,17 @@ namespace UISystem
             switch (grade)
             {
                 case EItemGrade.Rare:
-                    return new Color(0.15f, 0.35f, 0.85f);
+                    return new Color(0.25f, 0.55f, 1f);     // 파란색
                 case EItemGrade.Unique:
-                    return new Color(0.55f, 0.2f, 0.75f);
+                    return new Color(1f, 0.4f, 0.75f);      // 핑크색
                 case EItemGrade.Legend:
-                    return new Color(0.75f, 0.33f, 0f);
+                    return new Color(1f, 0.6f, 0.1f);       // 주황색
                 case EItemGrade.Mythic:
-                    return new Color(0.85f, 0.1f, 0.15f);
+                    return new Color(0.95f, 0.15f, 0.15f);  // 빨간색
                 case EItemGrade.LostMagic:
                     return new Color(0.1f, 0.85f, 0.9f);
                 default:
-                    return new Color(0.25f, 0.15f, 0.05f);
+                    return Color.white;                     // 노말: 흰색
             }
         }
 

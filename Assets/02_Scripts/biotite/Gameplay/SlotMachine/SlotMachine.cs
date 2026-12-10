@@ -22,6 +22,9 @@ namespace Slots
         [SerializeField] private Vector3 pullPong = new Vector3(0f, 0.12f, 0f);              // 레버가 당겨질 때 위로 한 번 퐁 늘었다 돌아오는 크기
         private Vector3 bodyScale;   // 본체 원래 크기
 
+        [SerializeField] private SlotJackpotEffect jackpotEffect;   // 리치 연출, 비우면 하지 않는다
+        [SerializeField, Min(0f)] private float hypeDuration = 2.5f;   // 리치일 때 마지막 릴을 더 늦추는 시간 (초)
+
         private bool hasTicket;   // 티켓이 들어 있어 레버를 당길 수 있는지
         private bool spinning;    // 릴이 도는 중인지
 
@@ -61,24 +64,44 @@ namespace Slots
             SpinAsync().Forget();
         }
 
-        /// <summary>결과를 미리 뽑고 본체를 한 번 퐁 튕긴 뒤 릴이 차례로 멈추면 보상을 준다.</summary>
+        /// <summary>결과를 미리 뽑고 본체를 한 번 퐁 튕긴 뒤 릴이 차례로 멈추면 보상을 준다. 리치면 마지막 릴 전에 기대 연출을 한다.</summary>
         /// <returns>보상까지 끝나면 완료되는 작업</returns>
         private async UniTaskVoid SpinAsync()
         {
             spinning = true;
             SlotSymbolData[] result = new SlotSymbolData[reels.Length];
             UniTask[] stops = new UniTask[reels.Length];
+            for (int i = 0; i < reels.Length; i++) result[i] = PickSymbol();
+            bool hype = IsHype(result);
+            int last = reels.Length - 1;
             for (int i = 0; i < reels.Length; i++)
             {
-                result[i] = PickSymbol();
-                stops[i] = reels[i].Spin(result[i].StripIndex, firstStopTime + stopInterval * i);
+                float duration = firstStopTime + stopInterval * i + (hype && i == last ? hypeDuration : 0f);
+                stops[i] = reels[i].Spin(result[i].StripIndex, duration).Preserve();   // 리치 대기와 전체 대기에서 두 번 기다린다
             }
             PunchBody(pullPong, 0.35f, 1);
+            if (hype)
+            {
+                await stops[last - 1];
+                if (this == null) return;
+                jackpotEffect.PlayBuildUp(stopInterval + hypeDuration);
+            }
             await UniTask.WhenAll(stops);
             if (this == null) return;   // 기다리는 사이 사라졌으면 끝낸다
             (SlotSymbolData symbol, int count) match = FindMatch(result);
+            if (hype) jackpotEffect.PlayReveal(match.count == reels.Length);
             if (match.symbol != null && match.symbol.RewardType != ECurrencyType.None) Managers.Player.Currency.Add(match.symbol.RewardType, match.count >= 3 ? match.symbol.TripleAmount : match.symbol.PairAmount);
             spinning = false;
+        }
+
+        /// <summary>마지막 릴을 뺀 앞 릴들이 모두 같은 희귀 심볼인지 확인한다.</summary>
+        /// <param name="result">릴마다 멈출 심볼</param>
+        /// <returns>리치 연출을 할지</returns>
+        private bool IsHype(SlotSymbolData[] result)
+        {
+            if (jackpotEffect == null || result.Length < 2 || !result[0].IsRare) return false;
+            for (int i = 1; i < result.Length - 1; i++) if (result[i] != result[0]) return false;
+            return true;
         }
 
         /// <summary>가중치에 따라 심볼 하나를 뽑는다.</summary>

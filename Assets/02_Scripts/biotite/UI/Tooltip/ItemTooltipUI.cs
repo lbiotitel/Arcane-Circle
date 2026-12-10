@@ -20,15 +20,13 @@ namespace UISystem
             Place();
         }
 
-        /// <summary>모든 아이템에 공통인 이름·등급·설명·가격을 그린다.</summary>
+        /// <summary>모든 아이템에 공통인 이름·등급·설명·가격을 그린다. 등급 글자만 등급 색으로 칠한다.</summary>
         /// <param name="data">보여 줄 아이템</param>
         protected virtual void Draw(ItemData data)
         {
-            Color gradeColor = GradeStyle.GetColor(data.Grade);
             nameText.text = string.IsNullOrEmpty(data.DisplayName) ? data.name : data.DisplayName;
-            nameText.color = gradeColor;
             gradeText.text = GradeStyle.GetName(data.Grade);
-            gradeText.color = gradeColor;
+            gradeText.color = GradeStyle.GetColor(data.Grade);
             descriptionText.text = data.Description;
             descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(data.Description));
             priceText.text = $"가격 {data.Price} G";
