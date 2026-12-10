@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_frost_burst
   displayName: "\uC11C\uB9AC \uD3ED\uBC1C"
   grade: 1
-  icon: {fileID: 1519359079, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: de065c4ae4582a94a86d74ed53cb3286, type: 3}
   element: 2
   manaCost: 9
   vfx: {fileID: 11400000, guid: a9e46a2f287bd374f8f73961c7fe608f, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 2.2
   skillDamage: 1.96
+  shotCount: 1
+  shotInterval: 0.1

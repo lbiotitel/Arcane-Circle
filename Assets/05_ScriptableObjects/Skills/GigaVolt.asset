@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_giga_volt
   displayName: "\uAE30\uAC00\uBCFC\uD2B8"
   grade: 4
-  icon: {fileID: 21300000, guid: 656d687032d45114197fc9dc65a0c12d, type: 3}
+  icon: {fileID: 21300000, guid: 4409646a5d92cb24090a1f2908152a91, type: 3}
   element: 3
   manaCost: 32
   vfx: {fileID: 11400000, guid: 94ca8d767bb39574bba29929c01d82bb, type: 2}

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_lava_geyser
   displayName: "\uC6A9\uC554 \uBD84\uCD9C"
   grade: 1
-  icon: {fileID: 21300000, guid: 8ffcf49f0ad7f6b44b3c621da55e5cc8, type: 3}
+  icon: {fileID: 21300000, guid: aa017396a83df3347a6a0ddc4a1ec837, type: 3}
   element: 1
   manaCost: 8
   vfx: {fileID: 11400000, guid: 4d7dff364aded8744aaee70deb77e4b7, type: 2}

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_plasma_field
   displayName: "\uD50C\uB77C\uC988\uB9C8\uC7A5"
   grade: 2
-  icon: {fileID: 21300000, guid: 58208217f7b3213419e72eb24507d87e, type: 3}
+  icon: {fileID: 21300000, guid: 66b19d43466315e4caff1240bfe0da43, type: 3}
   element: 3
   manaCost: 14
   vfx: {fileID: 11400000, guid: 840c798a239bb444d8dd838ead6b0b7f, type: 2}

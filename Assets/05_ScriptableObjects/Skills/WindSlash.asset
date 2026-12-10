@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_wind_slash
   displayName: "\uBC14\uB78C \uBCA0\uAE30"
   grade: 1
-  icon: {fileID: 21300000, guid: 69b1a0b9d65d2294cb845f063aae6562, type: 3}
+  icon: {fileID: 21300000, guid: 1d9401fdc0e1e1b4e91decddc9ba030b, type: 3}
   element: 4
   manaCost: 5.5
   vfx: {fileID: 11400000, guid: 864e0b00086a74c4b86ad682ef1a9886, type: 2}

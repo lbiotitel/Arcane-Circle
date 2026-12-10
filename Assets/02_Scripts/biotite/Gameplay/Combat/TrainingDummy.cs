@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Combat
 {
     // 배틀필드에 세워 두는 연습용 더미, Hp가 매우 높고 0이 되면 더는 줄지 않는다
-    public class TrainingDummy : MonoBehaviour, IDamageable, ITargetable
+    public class TrainingDummy : MonoBehaviour, IDamageable
     {
         [SerializeField] private double maxHp = 1e15;
-        [SerializeField] private Transform targetPoint;   // 비우면 자기 위치를 노린다
+        [SerializeField] private Transform targetPoint;   // 피해 숫자를 낼 위치, 비우면 자기 위치
         [SerializeField] private Transform model;         // 맞을 때 흔들 모델 (콜라이더가 있는 루트는 그대로)
         [SerializeField] private DamageTextSpawner damageText;
         [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음 주소, 비우면 무음

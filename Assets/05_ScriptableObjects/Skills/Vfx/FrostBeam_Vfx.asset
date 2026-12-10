@@ -21,5 +21,8 @@ MonoBehaviour:
   curveHeight: 0
   spawnSpread: 0
   hitCount: 6
+  range: 20
+  radius: 1.5
+  lineHalfWidth: 0.5
   impactPrefab: {fileID: 6994113282972027658, guid: 1bd59071364e101409e3ed65325b5482, type: 3}
   impactLifetime: 2.5

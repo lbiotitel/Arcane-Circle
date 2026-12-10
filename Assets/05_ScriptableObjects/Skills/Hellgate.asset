@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_hellgate
   displayName: "\uC9C0\uC625\uBB38"
   grade: 3
-  icon: {fileID: 21300000, guid: 439f6dbcfcdb0c34d8f82fd5a9f661d5, type: 3}
+  icon: {fileID: 21300000, guid: 1de21660958eafb4bb3187d622ed4bfc, type: 3}
   element: 1
   manaCost: 20
   vfx: {fileID: 11400000, guid: 9d480ba4997c56445a85741c1088d7b7, type: 2}

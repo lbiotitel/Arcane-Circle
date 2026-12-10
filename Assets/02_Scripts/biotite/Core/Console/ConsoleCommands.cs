@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Breakables;
+using Enemies;
 using Currencies;
 using Items;
 using Skills;
@@ -157,10 +157,10 @@ public static class ConsoleCommands
     /// <returns>결과 메시지</returns>
     private static string ChangeStage(int delta)
     {
-        BreakableSpawner spawner = UnityEngine.Object.FindFirstObjectByType<BreakableSpawner>();
+        EnemySpawner spawner = UnityEngine.Object.FindFirstObjectByType<EnemySpawner>();
         if (spawner == null)
         {
-            return "이 씬에 BreakableSpawner가 없습니다";
+            return "이 씬에 EnemySpawner가 없습니다";
         }
         int stage = spawner.CurrentStage + delta;
         if (!spawner.SetStage(stage))

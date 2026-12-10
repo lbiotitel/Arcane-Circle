@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_arcane_bolt
   displayName: "\uB9C8\uB825\uD0C4"
   grade: 0
-  icon: {fileID: -926801383, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: 8e5a3df2309599d42a812baca6503547, type: 3}
   element: 0
   manaCost: 2
   vfx: {fileID: 11400000, guid: af5dc6540f6c7f747994ed49e06399d6, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 0.8
   skillDamage: 0.6
+  shotCount: 1
+  shotInterval: 0.1

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_dragon_breath
   displayName: "\uC6A9\uC758 \uC228\uACB0"
   grade: 3
-  icon: {fileID: 21300000, guid: 18257db765baa6d41baf1b8385a20c32, type: 3}
+  icon: {fileID: 21300000, guid: 68703c8b6c24ca0448d6df3e5e171649, type: 3}
   element: 1
   manaCost: 18
   vfx: {fileID: 11400000, guid: e2f42df574fe0db4aac504325d57e9f1, type: 2}

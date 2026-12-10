@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_firecracker
   displayName: "\uBD88\uAF43\uB180\uC774"
   grade: 1
-  icon: {fileID: 21300000, guid: 43dbed60d91c364499b77052b8941006, type: 3}
+  icon: {fileID: 21300000, guid: 086f37d5144e31749b37fbdf61bdc9c6, type: 3}
   element: 1
   manaCost: 7
   vfx: {fileID: 11400000, guid: 43b76d43b624d6f4386dd0b2acdcfb55, type: 2}

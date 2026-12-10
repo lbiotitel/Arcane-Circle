@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_whirl
   displayName: "\uC18C\uC6A9\uB3CC\uC774 \uBC14\uB78C"
   grade: 0
-  icon: {fileID: 21300000, guid: 48dc1c9285b42f64aaf65160fbd109ea, type: 3}
+  icon: {fileID: 21300000, guid: cdba1506788764c4d81ac7b4d8b585b1, type: 3}
   element: 4
   manaCost: 3
   vfx: {fileID: 11400000, guid: 83f1259fd93e5b446ac2cb698825bf40, type: 2}

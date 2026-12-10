@@ -10,18 +10,18 @@ using UnityEngine.TestTools;
 [InitializeOnLoad]
 public static class BootstrapPlayModeStarter
 {
-    private const string MenuPath = "Tools/Start From Bootstrap";
-    private const string PrefKey = "ArcaneCircle.StartFromBootstrap";
-    private const string TestRunKey = "ArcaneCircle.StartFromBootstrap.TestRun";
-    private const string BootstrapScenePath = "Assets/01_Scenes/Bootstrap.unity";
+    private const string MENU_PATH = "Tools/Start From Bootstrap";
+    private const string PREF_KEY = "ArcaneCircle.StartFromBootstrap";
+    private const string TEST_RUN_KEY = "ArcaneCircle.StartFromBootstrap.TestRun";
+    private const string BOOTSTRAP_SCENE_PATH = "Assets/01_Scenes/Bootstrap.unity";
 
-    public static bool IsEnabled => EditorPrefs.GetBool(PrefKey, true);
+    public static bool IsEnabled => EditorPrefs.GetBool(PREF_KEY, true);
 
     // 테스트 실행 중인지, 도메인 리로드에도 유지되도록 SessionState에 둔다
     private static bool IsTestRunning
     {
-        get => SessionState.GetBool(TestRunKey, false);
-        set => SessionState.SetBool(TestRunKey, value);
+        get => SessionState.GetBool(TEST_RUN_KEY, false);
+        set => SessionState.SetBool(TEST_RUN_KEY, value);
     }
 
     /// <summary>테스트 종료 콜백과 Play 종료 이벤트를 구독하고 현재 설정을 적용한다.</summary>
@@ -36,7 +36,7 @@ public static class BootstrapPlayModeStarter
     /// <param name="enabled">true면 Bootstrap부터, false면 현재 씬부터 시작</param>
     public static void SetEnabled(bool enabled)
     {
-        EditorPrefs.SetBool(PrefKey, enabled);
+        EditorPrefs.SetBool(PREF_KEY, enabled);
         Apply();
     }
 
@@ -51,16 +51,16 @@ public static class BootstrapPlayModeStarter
             return null;
         }
 
-        SceneAsset bootstrap = AssetDatabase.LoadAssetAtPath<SceneAsset>(BootstrapScenePath);
+        SceneAsset bootstrap = AssetDatabase.LoadAssetAtPath<SceneAsset>(BOOTSTRAP_SCENE_PATH);
         if (bootstrap == null)
         {
-            Logger.LogWarning($"[BootstrapPlayModeStarter] '{BootstrapScenePath}' not found. Play mode starts from the current scene.");
+            Logger.LogWarning($"[BootstrapPlayModeStarter] '{BOOTSTRAP_SCENE_PATH}' not found. Play mode starts from the current scene.");
         }
         return bootstrap;
     }
 
     /// <summary>메뉴를 누르면 켜짐/꺼짐을 바꾼다.</summary>
-    [MenuItem(MenuPath, false)]
+    [MenuItem(MENU_PATH, false)]
     private static void Toggle()
     {
         SetEnabled(!IsEnabled);
@@ -68,10 +68,10 @@ public static class BootstrapPlayModeStarter
 
     /// <summary>메뉴에 현재 켜짐 상태를 체크 표시한다.</summary>
     /// <returns>메뉴를 누를 수 있는지 (항상 true)</returns>
-    [MenuItem(MenuPath, true)]
+    [MenuItem(MENU_PATH, true)]
     private static bool ToggleValidate()
     {
-        Menu.SetChecked(MenuPath, IsEnabled);
+        Menu.SetChecked(MENU_PATH, IsEnabled);
         return true;
     }
 

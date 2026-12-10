@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_spirit_burst
   displayName: "\uC601\uD63C \uD3ED\uBC1C"
   grade: 1
-  icon: {fileID: 21300000, guid: c9bca53c763ba1c409760cfa8fb4db72, type: 3}
+  icon: {fileID: 21300000, guid: dbff2fdea1155ce40840f937864dcdde, type: 3}
   element: 0
   manaCost: 6
   vfx: {fileID: 11400000, guid: ecb900aaf72fe7b49867bdc77f70c786, type: 2}

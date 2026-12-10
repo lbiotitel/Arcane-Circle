@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_nuke_flame
   displayName: "\uC5F4\uD575\uD0C4"
   grade: 3
-  icon: {fileID: 21300000, guid: 94ba5ce9c8c5a494c8b55501f3a248d3, type: 3}
+  icon: {fileID: 21300000, guid: 7241a8635d5e1fb438bdfa78f5ac7cf4, type: 3}
   element: 1
   manaCost: 19.5
   vfx: {fileID: 11400000, guid: 92ba44bca6dea184da66819c98e5e99d, type: 2}

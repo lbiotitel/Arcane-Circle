@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_geyser
   displayName: "\uAC04\uD5D0\uCC9C"
   grade: 1
-  icon: {fileID: 21300000, guid: 02aa1b3a67050464eaf93d6a90fb9857, type: 3}
+  icon: {fileID: 21300000, guid: ae2a72439316c2848b28cd3af4c774c4, type: 3}
   element: 2
   manaCost: 8
   vfx: {fileID: 11400000, guid: b76fe43d525b18b4482eecc68713daed, type: 2}

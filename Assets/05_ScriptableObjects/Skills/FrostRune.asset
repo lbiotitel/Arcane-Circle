@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_frost_rune
   displayName: "\uBE59\uACB0 \uB8EC"
   grade: 2
-  icon: {fileID: 1147113061, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: 91bf174d5ed4a5a4ab40b4d8541bef7d, type: 3}
   element: 2
   manaCost: 13
   vfx: {fileID: 11400000, guid: 00b7c43593954fb4c80629e387a2088a, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 2.5
   skillDamage: 2.8
+  shotCount: 1
+  shotInterval: 0.1

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_phantom_blades
   displayName: "\uD658\uC601\uAC80"
   grade: 1
-  icon: {fileID: 21300000, guid: 400ccfed2c4b44545af32416b664e596, type: 3}
+  icon: {fileID: 21300000, guid: ce68b4b261f88d1478659b02db9ecb68, type: 3}
   element: 0
   manaCost: 7.5
   vfx: {fileID: 11400000, guid: 05380385fea18104b9987c79db6d34d8, type: 2}

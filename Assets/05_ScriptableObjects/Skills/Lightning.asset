@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_lightning
   displayName: "\uBC88\uAC1C"
   grade: 0
-  icon: {fileID: -592033873, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: ca1e93f15829ff54c84f41da0ce5b62a, type: 3}
   element: 3
   manaCost: 8
   vfx: {fileID: 11400000, guid: 75ee9b81477684341ba42ed8824a75f4, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 3
   skillDamage: 2.2
+  shotCount: 1
+  shotInterval: 0.1

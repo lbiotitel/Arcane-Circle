@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_galaxy_collapse
   displayName: "\uC740\uD558 \uBD95\uAD34"
   grade: 5
-  icon: {fileID: 21300000, guid: b22603afe7512844f9cb0c1f73778920, type: 3}
+  icon: {fileID: 21300000, guid: 3a71b148b3aeddc46a11b5b528ed0acc, type: 3}
   element: 0
   manaCost: 74
   vfx: {fileID: 11400000, guid: 5cea26ad2f89d904eabd72d0c4cde694, type: 2}

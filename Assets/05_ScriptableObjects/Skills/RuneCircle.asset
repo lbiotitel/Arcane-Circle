@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_rune_circle
   displayName: "\uB8EC \uBC95\uC9C4"
   grade: 3
-  icon: {fileID: 21300000, guid: fc644662c4a37664a8eb624dce5265bd, type: 3}
+  icon: {fileID: 21300000, guid: 5bbca44050388b340b33b3e6003ad454, type: 3}
   element: 0
   manaCost: 20.5
   vfx: {fileID: 11400000, guid: d9084e1caf5a9c64baad7519cd2df526, type: 2}

@@ -1,10 +1,11 @@
-// SpriteRenderer용, 스프라이트를 조명 없이 그리고 알파 컷 실루엣으로 바닥에 그림자를 드리운다 (좌우 뒤집기·색 틴트 지원)
+// SpriteRenderer용, 스프라이트를 조명 없이 그리고 알파 컷 실루엣으로 바닥에 그림자를 드리운다 (좌우 뒤집기·색 틴트·피격 흰색 지원)
 Shader "Arcane/SpriteShadow"
 {
     Properties
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _Cutoff ("Alpha Cutoff", Range(0, 1)) = 0.5
+        [PerRendererData] _FlashAmount ("Flash Amount", Range(0, 1)) = 0
     }
 
     SubShader
@@ -20,6 +21,7 @@ Shader "Arcane/SpriteShadow"
 
         CBUFFER_START(UnityPerMaterial)
             half _Cutoff;
+            half _FlashAmount;
         CBUFFER_END
         ENDHLSL
 
@@ -60,12 +62,12 @@ Shader "Arcane/SpriteShadow"
                 return o;
             }
 
-            // 스프라이트 색에 틴트를 곱하고 반투명한 부분은 잘라 낸다
+            // 스프라이트 색에 틴트를 곱하고 반투명한 부분은 잘라 낸 뒤 피격 정도만큼 흰색으로 덮는다
             half4 Frag(Varyings input) : SV_Target
             {
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
                 clip(c.a - _Cutoff);
-                return half4(c.rgb, 1);
+                return half4(lerp(c.rgb, 1, _FlashAmount), 1);
             }
             ENDHLSL
         }

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_ignite
   displayName: "\uBC1C\uD654"
   grade: 0
-  icon: {fileID: 21300000, guid: e8c41ca395d65c24492c9c056ea59491, type: 3}
+  icon: {fileID: 21300000, guid: 85f6db0efa996b342ac40bb7aa6eb2f9, type: 3}
   element: 1
   manaCost: 3
   vfx: {fileID: 11400000, guid: 2b3532a7398dacd4f9100c19754ffda2, type: 2}

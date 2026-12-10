@@ -20,6 +20,7 @@ public class InputController : MonoBehaviour
 
     public Vector2 PointerPosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;   // 마우스 화면 좌표
     public event Action OnUse;                    // 마우스 왼쪽 버튼을 누름
+    public bool IsUseHeld => !blocked && Mouse.current != null && Mouse.current.leftButton.isPressed;   // 마우스 왼쪽 버튼을 누르고 있는지 (콘솔이 열려 있으면 false)
     public event Action<Vector2> OnLook;          // 마우스 이동량 (화면 픽셀), 움직일 때만
 
     private Vector2 moveDirection;

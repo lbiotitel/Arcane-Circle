@@ -1,4 +1,4 @@
-using Combat;
+using UnityEngine;
 
 namespace Skills
 {
@@ -28,11 +28,11 @@ namespace Skills
         {
         }
 
-        /// <summary>대상에게 시전을 시도한다. 시전하지 않는 스킬은 false를 반환한다.</summary>
+        /// <summary>조준점으로 시전을 시도한다. 시전하지 않는 스킬은 false를 반환한다.</summary>
         /// <param name="self">시전자</param>
-        /// <param name="target">클릭한 대상</param>
+        /// <param name="aimPoint">조준한 바닥 지점</param>
         /// <returns>시전했는지</returns>
-        public virtual bool TryCast(Player self, ITargetable target)
+        public virtual bool TryCast(Player self, Vector3 aimPoint)
         {
             return false;
         }

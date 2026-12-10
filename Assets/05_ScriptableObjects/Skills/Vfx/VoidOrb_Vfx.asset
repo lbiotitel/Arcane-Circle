@@ -19,5 +19,10 @@ MonoBehaviour:
   lifetime: 1.8
   spawnOffset: {x: 0.6, y: 1.2, z: 1.8}
   curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  range: 20
+  radius: 1.5
+  lineHalfWidth: 0.5
   impactPrefab: {fileID: 4278039865315385887, guid: 3c6066e09ab82204ea624ec1840b86b9, type: 3}
   impactLifetime: 3

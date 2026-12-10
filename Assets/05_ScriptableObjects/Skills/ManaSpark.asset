@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_mana_spark
   displayName: "\uB9C8\uB098 \uBD88\uAF43"
   grade: 0
-  icon: {fileID: 21300000, guid: 1291fe8bb64dddd49ac3607e34b1a630, type: 3}
+  icon: {fileID: 21300000, guid: 6348209305c4dba498966d660910399b, type: 3}
   element: 0
   manaCost: 3
   vfx: {fileID: 11400000, guid: c97851cf2c6e1e2478bd2918b579aef6, type: 2}

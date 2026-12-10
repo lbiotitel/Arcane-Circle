@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_phoenix
   displayName: "\uBD88\uC0AC\uC870"
   grade: 4
-  icon: {fileID: 21300000, guid: fce5700f7e03aa64b98658e4f0a87705, type: 3}
+  icon: {fileID: 21300000, guid: d8c469ffa7234a840a620d0be2bb29f5, type: 3}
   element: 1
   manaCost: 32
   vfx: {fileID: 11400000, guid: 041f7f20f508aa84fbd74729807c8b70, type: 2}

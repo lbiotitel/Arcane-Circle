@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_endless_void
   displayName: "\uBB34\uD55C \uACF5\uD5C8"
   grade: 4
-  icon: {fileID: 21300000, guid: 9cb010b6a067c674caac2dcf4462e94a, type: 3}
+  icon: {fileID: 21300000, guid: 307cda7e77c621247a6e5dd40e8fbbec, type: 3}
   element: 0
   manaCost: 32
   vfx: {fileID: 11400000, guid: d130ddd3f3d547a4fab772752ea27d1b, type: 2}

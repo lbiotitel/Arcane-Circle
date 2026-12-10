@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_static_shock
   displayName: "\uC815\uC804\uAE30"
   grade: 0
-  icon: {fileID: 21300000, guid: c59886dd89b3f324a8b4bd49690274f5, type: 3}
+  icon: {fileID: 21300000, guid: dcff17c3a903b0e4481bb9cdb14367db, type: 3}
   element: 3
   manaCost: 3
   vfx: {fileID: 11400000, guid: 4298e7f3a0e2a3c40b95024e20455ff4, type: 2}

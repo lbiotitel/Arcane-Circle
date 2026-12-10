@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_maelstrom
   displayName: "\uB300\uC18C\uC6A9\uB3CC\uC774"
   grade: 4
-  icon: {fileID: 21300000, guid: c8468d9785e0cbd4b82be9f2b4b7a95b, type: 3}
+  icon: {fileID: 21300000, guid: eb16c3cde1c506a4ab2126b917a71d96, type: 3}
   element: 2
   manaCost: 33
   vfx: {fileID: 11400000, guid: f26e43d1de651e94fbb1eb978d42a94f, type: 2}

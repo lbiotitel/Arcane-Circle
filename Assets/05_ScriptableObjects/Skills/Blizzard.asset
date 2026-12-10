@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_blizzard
   displayName: "\uB208\uBCF4\uB77C"
   grade: 3
-  icon: {fileID: 21300000, guid: 13d6f354e4639734ab8d4a2c5c462c6e, type: 3}
+  icon: {fileID: 21300000, guid: 2bf67b30afa6a6b4681094ea0cba6239, type: 3}
   element: 2
   manaCost: 20
   vfx: {fileID: 11400000, guid: 0c49a3a945b7f0e44b0f16924ec6a773, type: 2}

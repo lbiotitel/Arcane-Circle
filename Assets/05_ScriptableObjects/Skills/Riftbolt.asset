@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_riftbolt
   displayName: "\uADE0\uC5F4\uD0C4"
   grade: 1
-  icon: {fileID: 21300000, guid: 3ddbf43d810a60042abd33c65e912676, type: 3}
+  icon: {fileID: 21300000, guid: 1633bc76df4b8c34ea66934dac9963d6, type: 3}
   element: 0
   manaCost: 5
   vfx: {fileID: 11400000, guid: 9d034c48c8812e34ead72860fe9643f8, type: 2}

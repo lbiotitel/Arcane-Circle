@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_fireball
   displayName: "\uD654\uC5FC\uAD6C"
   grade: 0
-  icon: {fileID: -1742022010, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: 962ffb9c1ed43ba4991a80987a80ef9a, type: 3}
   element: 1
   manaCost: 5
   vfx: {fileID: 11400000, guid: db2c8a4da3a21f442b9965247d1cdf87, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 1.5
   skillDamage: 1
+  shotCount: 1
+  shotInterval: 0.1

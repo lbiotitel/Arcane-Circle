@@ -16,6 +16,8 @@ namespace Skills
         private readonly List<Projectile> projectiles = new List<Projectile>();
         private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
+        private readonly List<IDamageable> hitBuffer = new List<IDamageable>();   // 한 번 판정에서 맞은 적
+        private readonly List<Vector3> impactBuffer = new List<Vector3>();        // 한 번 판정에서 도착 VFX를 낼 위치
         private bool dirty = true;   // 슬롯이 바뀌어 다시 만들어야 하는지
 
         public IReadOnlyList<SkillBase> Skills => skills;
@@ -23,6 +25,7 @@ namespace Skills
 
         public int SelectedIndex { get; private set; }   // 1~8로 고른 스킬 칸 (Skills 순번)
         public event Action<int> OnSelected;             // 고른 칸이 바뀌었음
+        public SkillVfxData SelectedVfx => SelectedIndex < skills.Count && skills[SelectedIndex].Data is ActiveSkillData active ? active.Vfx : null;   // 고른 스킬의 범위 데이터, 없으면 null
 
         /// <summary>시전자와 슬롯 컨테이너를 받아 슬롯 변경을 구독한다.</summary>
         /// <param name="self">시전자</param>
@@ -65,15 +68,15 @@ namespace Skills
             OnSelected?.Invoke(index);
         }
 
-        /// <summary>고른 스킬을 대상에게 시전한다.</summary>
-        /// <param name="target">클릭한 대상</param>
+        /// <summary>고른 스킬을 조준점으로 시전한다.</summary>
+        /// <param name="aimPoint">조준한 바닥 지점</param>
         /// <returns>시전했는지 (쿨타임·마나 부족이면 false)</returns>
-        public bool TryCast(ITargetable target)
+        public bool TryCast(Vector3 aimPoint)
         {
-            return SelectedIndex < skills.Count && skills[SelectedIndex].TryCast(self, target);
+            return SelectedIndex < skills.Count && skills[SelectedIndex].TryCast(self, aimPoint);
         }
 
-        /// <summary>스킬 쿨타임을 돌리고 투사체를 움직이며, 도착하면 도착 VFX를 내고 맞히고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
+        /// <summary>스킬 쿨타임을 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public void Tick(float deltaTime)
         {
@@ -84,13 +87,10 @@ namespace Skills
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 Projectile projectile = projectiles[i];
-                bool finished = projectile.Tick(deltaTime, out int hits);
-                for (int h = 0; h < hits; h++)
-                {
-                    SkillContext context = projectile.Context;
-                    SpawnImpact(context.Data.Vfx, projectile.HitPosition);
-                    Hit(new SkillContext(context.Self, context.Target, context.Data, context.SkillDamage / context.Data.Vfx.HitsPerCast));
-                }
+                hitBuffer.Clear();
+                impactBuffer.Clear();
+                bool finished = projectile.Tick(deltaTime, hitBuffer, impactBuffer);
+                ApplyStrike(projectile.Context);
                 if (finished)
                 {
                     projectiles.RemoveAt(i);
@@ -111,19 +111,21 @@ namespace Skills
             }
         }
 
-        /// <summary>시전 효과음을 내고, VFX가 있으면 풀에서 꺼내 투사체로 날리고 없으면 대상 자리에 도착 VFX를 내고 바로 맞힌다.</summary>
+        /// <summary>시전 효과음을 내고, VFX 프리팹이 있으면 풀에서 꺼내 투사체로 날리고 없으면 바로 판정한다.</summary>
         /// <param name="context">시전 정보</param>
         public void Launch(SkillContext context)
         {
             PlaySfx(context.Data.CastSfxKey);
-            GameObject prefab = context.Data.Vfx != null ? context.Data.Vfx.Prefab : null;
-            if (prefab == null)
+            GameObject prefab = context.Data.Vfx.Prefab;
+            if (prefab != null)
             {
-                SpawnImpact(context.Data.Vfx, context.Target.TargetPoint.position);
-                Hit(context);
+                projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab, self.EnemyMask));
                 return;
             }
-            projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab));
+            hitBuffer.Clear();
+            impactBuffer.Clear();
+            Projectile.StrikeInstant(context, self.EnemyMask, hitBuffer, impactBuffer);
+            ApplyStrike(context);
         }
 
         /// <summary>날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 만든 스킬은 다음 입장 때 다시 쓴다.</summary>
@@ -195,17 +197,19 @@ namespace Skills
             impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
         }
 
-        /// <summary>도착 효과음을 내고 스킬 데이터의 효과를 차례로 실행한다.</summary>
+        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
         /// <param name="context">시전 정보</param>
-        private static void Hit(SkillContext context)
+        private void ApplyStrike(SkillContext context)
         {
+            if (impactBuffer.Count == 0 && hitBuffer.Count == 0) return;
+            foreach (Vector3 position in impactBuffer) SpawnImpact(context.Data.Vfx, position);
             PlaySfx(context.Data.HitSfxKey);
-            foreach (SkillEffect effect in context.Data.Effects)
+            double perHit = context.SkillDamage / context.Data.Vfx.HitsPerCast;
+            foreach (IDamageable target in hitBuffer)
             {
-                if (effect != null)
-                {
-                    effect.Apply(context);
-                }
+                SkillContext hit = context.WithHit(target, perHit);
+                foreach (SkillEffect effect in context.Data.Effects)
+                    if (effect != null) effect.Apply(hit);
             }
         }
 

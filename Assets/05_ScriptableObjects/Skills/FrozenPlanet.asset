@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_frozen_planet
   displayName: "\uC5BC\uC5B4\uBD99\uC740 \uD589\uC131"
   grade: 5
-  icon: {fileID: 21300000, guid: a3f02f2239aa86d40b589ad1d3967278, type: 3}
+  icon: {fileID: 21300000, guid: 8124fde2ebe01954895333c53b755f61, type: 3}
   element: 2
   manaCost: 69
   vfx: {fileID: 11400000, guid: 5c2219810641c54419abfd17127c93fc, type: 2}

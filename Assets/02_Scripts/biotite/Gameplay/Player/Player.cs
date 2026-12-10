@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Combat;
 using GameEvents;
 using PlayerStates;
 using Skills;
@@ -13,8 +12,8 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
 public class Player : MonoBehaviour
 {
-    [SerializeField, FormerlySerializedAs("radarMask")] private LayerMask targetMask;   // 클릭으로 고를 대상 레이어 (BreakableObject)
-    [SerializeField] private float pickDistance = 100f;                                // 클릭 레이캐스트 거리 (m)
+    [SerializeField, FormerlySerializedAs("targetMask"), FormerlySerializedAs("radarMask")] private LayerMask enemyMask;   // 스킬이 판정할 적 레이어 (Enemy)
+    [SerializeField] private SkillIndicator skillIndicator;   // 전투 중 고른 스킬의 범위 표시
 
     private CharacterController controller;
     private StateMachine stateMachine;
@@ -30,6 +29,8 @@ public class Player : MonoBehaviour
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
     public BattleSafeArea BattleArea { get; private set; }   // 들어와 있는 배틀존, 전투가 아니면 null
+    public LayerMask EnemyMask => enemyMask;
+    public SkillIndicator SkillIndicator => skillIndicator;
 
     public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
@@ -172,14 +173,17 @@ public class Player : MonoBehaviour
         controller.SimpleMove(world * (float)Stats.GetValue(EStatType.MoveSpeed));
     }
 
-    /// <summary>화면 좌표에서 카메라 레이를 쏴 맞은 공격 대상을 찾는다.</summary>
+    /// <summary>화면 좌표의 카메라 레이가 발 높이 바닥 평면과 만나는 지점을 구한다.</summary>
     /// <param name="screenPosition">마우스 화면 좌표</param>
-    /// <returns>맞은 대상, 없으면 null</returns>
-    public ITargetable PickTarget(Vector2 screenPosition)
+    /// <param name="point">바닥 지점</param>
+    /// <returns>바닥과 만났는지</returns>
+    public bool TryGetAimPoint(Vector2 screenPosition, out Vector3 point)
     {
         Ray ray = PlayerCamera.Camera.ScreenPointToRay(screenPosition);
-        if (!Physics.Raycast(ray, out RaycastHit hit, pickDistance, targetMask, QueryTriggerInteraction.Ignore)) return null;
-        return hit.collider.GetComponentInParent<ITargetable>();
+        Plane ground = new Plane(Vector3.up, transform.position);
+        bool hit = ground.Raycast(ray, out float distance);
+        point = hit ? ray.GetPoint(distance) : Vector3.zero;
+        return hit;
     }
 
     /// <summary>캐릭터 컨트롤러를 잠시 끄고 위치를 옮긴다.</summary>

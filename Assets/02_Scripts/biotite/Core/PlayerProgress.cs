@@ -1,4 +1,4 @@
-using Breakables;
+using Enemies;
 using Currencies;
 using GameEvents;
 using Skills;
@@ -8,12 +8,12 @@ public class PlayerProgress
 {
     public CurrencyContainer Currency { get; } = new CurrencyContainer();
     public SkillContainer Skills { get; } = new SkillContainer();
-    public BreakRecord Breaks { get; }
+    public KillRecord Kills { get; }
 
     /// <summary>파괴 기록이 구독할 이벤트 매니저를 받아 만든다.</summary>
     /// <param name="events">전역 이벤트 매니저</param>
     public PlayerProgress(EventManager events)
     {
-        Breaks = new BreakRecord(events);
+        Kills = new KillRecord(events);
     }
 }

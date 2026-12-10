@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_thunder_orb
   displayName: "\uB1CC\uC804 \uAD6C\uCCB4"
   grade: 1
-  icon: {fileID: 1111791099, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: 3e791fa22f77bd14ba233ca4cd231b55, type: 3}
   element: 3
   manaCost: 12
   vfx: {fileID: 11400000, guid: e09cbf376629d584fa8abdaf9567497d, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 3.3
   skillDamage: 3.08
+  shotCount: 1
+  shotInterval: 0.1

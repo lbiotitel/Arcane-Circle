@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_ice_spear
   displayName: "\uC5BC\uC74C \uCC3D"
   grade: 0
-  icon: {fileID: 849612897, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: ae1de6ae38f897544a368855b6df51ec, type: 3}
   element: 2
   manaCost: 6
   vfx: {fileID: 11400000, guid: 1ebbe7fcc10152947bff3863496f9771, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 2
   skillDamage: 1.4
+  shotCount: 1
+  shotInterval: 0.1

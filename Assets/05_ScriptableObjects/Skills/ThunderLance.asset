@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_thunder_lance
   displayName: "\uB1CC\uC2E0\uC758 \uCC3D"
   grade: 3
-  icon: {fileID: 338605542, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: aca93a24d1a79d54aac3aa2f2be1baf9, type: 3}
   element: 3
   manaCost: 24
   vfx: {fileID: 11400000, guid: cc43c7250a6619e449e765dda3415ea9, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 4.2
   skillDamage: 6.16
+  shotCount: 1
+  shotInterval: 0.1

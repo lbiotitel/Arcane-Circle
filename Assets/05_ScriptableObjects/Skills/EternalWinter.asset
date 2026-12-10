@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_eternal_winter
   displayName: "\uC601\uC6D0\uD55C \uACA8\uC6B8"
   grade: 4
-  icon: {fileID: 21300000, guid: 4afb8dea406b302459e096de3d87f66d, type: 3}
+  icon: {fileID: 21300000, guid: e30d9b061a327664bb50a3754c68c392, type: 3}
   element: 2
   manaCost: 36
   vfx: {fileID: 11400000, guid: 291efa5b16d24374cbf1e23553003925, type: 2}

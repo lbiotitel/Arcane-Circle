@@ -1,10 +1,9 @@
-using Combat;
 using Stats;
 using UnityEngine;
 
 namespace Skills
 {
-    // 쿨타임이 찼을 때 클릭한 대상에게 마나를 쓰고 투사체를 날리는 스킬, 여러 발이면 간격을 두고 나눠 쏜다
+    // 쿨타임이 찼을 때 조준점으로 마나를 쓰고 투사체를 날리는 스킬, 여러 발이면 간격을 두고 나눠 쏜다
     public class CooldownSkill : SkillBase
     {
         private readonly CooldownSkillData data;
@@ -15,7 +14,7 @@ namespace Skills
 
         private int pendingShots;         // 이번 시전에서 아직 안 쏜 발 수
         private float shotTimer;          // 다음 발까지 남은 시간
-        private ITargetable shotTarget;   // 이번 시전에서 남은 발을 쏠 대상
+        private Vector3 shotAim;          // 이번 시전에서 남은 발을 쏠 조준점
 
         public override float CooldownRemaining => elapsed < cooldown ? cooldown - elapsed : 0f;
         public override float CooldownRatio => cooldown > 0f ? CooldownRemaining / cooldown : 0f;
@@ -42,16 +41,16 @@ namespace Skills
             TickShots(deltaTime, self);
         }
 
-        /// <summary>쿨타임이 찼고 마나가 있으면 마나를 쓰고 대상에게 첫 발을 쏜다.</summary>
+        /// <summary>쿨타임이 찼고 마나가 있으면 마나를 쓰고 조준점으로 첫 발을 쏜다.</summary>
         /// <param name="self">시전자</param>
-        /// <param name="target">클릭한 대상</param>
+        /// <param name="aimPoint">조준한 바닥 지점</param>
         /// <returns>시전했는지</returns>
-        public override bool TryCast(Player self, ITargetable target)
+        public override bool TryCast(Player self, Vector3 aimPoint)
         {
-            if (elapsed < cooldown || lacksMana || target == null) return false;
+            if (elapsed < cooldown || lacksMana || data.Vfx == null) return false;
             self.Stats.Decrease(EStatType.Mana, GetCost(self.Stats));
             elapsed = 0f;
-            shotTarget = target;
+            shotAim = aimPoint;
             pendingShots = data.ShotCount;
             shotTimer = 0f;
             TickShots(0f, self);
@@ -66,21 +65,16 @@ namespace Skills
             return data.ManaCost * stats.GetValue(EStatType.ManaCostMultiplier);
         }
 
-        /// <summary>남은 발을 간격마다 발 수로 나눈 피해로 쏜다. 대상이 부서져 사라졌으면 남은 발을 버린다.</summary>
+        /// <summary>남은 발을 간격마다 발 수로 나눈 피해로 조준점에 쏜다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
         private void TickShots(float deltaTime, Player self)
         {
             if (pendingShots <= 0) return;
-            if (shotTarget is Component component && (component == null || !component.gameObject.activeInHierarchy))
-            {
-                pendingShots = 0;
-                return;
-            }
             shotTimer -= deltaTime;
             while (pendingShots > 0 && shotTimer <= 0f)
             {
-                caster.Launch(new SkillContext(self, shotTarget, data, data.SkillDamage / data.ShotCount));
+                caster.Launch(new SkillContext(self, data, data.SkillDamage / data.ShotCount, shotAim));
                 pendingShots--;
                 shotTimer += data.ShotInterval;
             }

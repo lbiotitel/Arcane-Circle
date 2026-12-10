@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_frost_beam
   displayName: "\uB0C9\uAE30 \uAD11\uC120"
   grade: 2
-  icon: {fileID: 21300000, guid: 9165289a043312647bafed87224145c0, type: 3}
+  icon: {fileID: 21300000, guid: ee4840b181f6f8a40aa169bc6a6d3c5d, type: 3}
   element: 2
   manaCost: 12.5
   vfx: {fileID: 11400000, guid: efd18564710a41d44841ca323ae15275, type: 2}

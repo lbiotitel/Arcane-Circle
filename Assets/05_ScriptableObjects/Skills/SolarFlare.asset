@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_solar_flare
   displayName: "\uD0DC\uC591 \uD3ED\uBC1C"
   grade: 4
-  icon: {fileID: -821699269, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: 213232a13a18d944383332f9e4cc3528, type: 3}
   element: 1
   manaCost: 20
   vfx: {fileID: 11400000, guid: 2c6fdeb9d13d3dc4fb01aaf640beccbb, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 2.4
   skillDamage: 4
+  shotCount: 1
+  shotInterval: 0.1

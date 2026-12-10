@@ -6,6 +6,7 @@ using SkillTree;
 using SkillTree.UI;
 using UISystem;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // 인게임 씬 진입점, 모델과 Presenter를 만들어 연결한다
 public class InGameController : MonoBehaviour
@@ -14,8 +15,8 @@ public class InGameController : MonoBehaviour
     private Player player;                // PlayerFactory가 만든 플레이어
 
     [SerializeField] private HeldItemLabel heldItemLabel;
-    [SerializeField] private Breakables.BreakableSpawner breakableSpawner;
-    [SerializeField] private Breakables.RewardSpawner rewardSpawner;
+    [SerializeField, FormerlySerializedAs("breakableSpawner")] private Enemies.EnemySpawner enemySpawner;
+    [SerializeField] private Enemies.RewardSpawner rewardSpawner;
 
     [SerializeField] private StatGUI statGUI;
     [SerializeField] private PlayerHUD playerHUD;
@@ -48,7 +49,7 @@ public class InGameController : MonoBehaviour
         events = Managers.Event;
         player = PlayerFactory.Create(playerSpawnPoint.position, playerSpawnPoint.rotation, gameObject.scene);
         player.GetComponent<InteractionController>().SetHeldLabel(heldItemLabel);
-        breakableSpawner.Init(player, Managers.Player.Breaks);
+        enemySpawner.Init(player, Managers.Player.Kills);
         rewardSpawner.Init(player);
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);

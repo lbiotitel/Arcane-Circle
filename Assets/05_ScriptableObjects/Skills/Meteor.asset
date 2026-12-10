@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_meteor
   displayName: "\uC720\uC131 \uB099\uD558"
   grade: 3
-  icon: {fileID: -174260392, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: d96217c38f85a6f4a9f62698f41a9822, type: 3}
   element: 1
   manaCost: 15
   vfx: {fileID: 11400000, guid: ac96ab900a71be34bab7ccddda664d0b, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 2.1
   skillDamage: 2.8
+  shotCount: 1
+  shotInterval: 0.1

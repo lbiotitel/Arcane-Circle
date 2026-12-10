@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_leviathan
   displayName: "\uB9AC\uBC14\uC774\uC5B4\uB358"
   grade: 3
-  icon: {fileID: 21300000, guid: de414fea98ca05045896b510397e847b, type: 3}
+  icon: {fileID: 21300000, guid: d59ce47b22d721a4d9ae6256b153ce7d, type: 3}
   element: 2
   manaCost: 18.5
   vfx: {fileID: 11400000, guid: f392c3ca3f29d2046bd09cc9f4c858d3, type: 2}

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_star_collapse
   displayName: "\uBCC4\uC758 \uBD95\uAD34"
   grade: 4
-  icon: {fileID: -1554898560, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: 458adb709701e1546849e38d339c662a, type: 3}
   element: 0
   manaCost: 8
   vfx: {fileID: 11400000, guid: c64d5c8c98c62c34092d41f186bcf980, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 1.3
   skillDamage: 2.4
+  shotCount: 1
+  shotInterval: 0.1

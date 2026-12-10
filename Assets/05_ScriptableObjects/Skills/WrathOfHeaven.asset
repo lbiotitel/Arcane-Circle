@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_wrath_of_heaven
   displayName: "\uD558\uB298\uC758 \uBD84\uB178"
   grade: 4
-  icon: {fileID: 21300000, guid: 41cec8085233de343b91b80cdf70d53e, type: 3}
+  icon: {fileID: 21300000, guid: 84cc5c307fe727745a4c5493a9d0e38b, type: 3}
   element: 3
   manaCost: 35
   vfx: {fileID: 11400000, guid: 13847be1d57688646a17439a5bf9d6dd, type: 2}

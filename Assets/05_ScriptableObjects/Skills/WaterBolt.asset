@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_water_bolt
   displayName: "\uBB3C\uD0C4"
   grade: 0
-  icon: {fileID: 21300000, guid: c8c12158d11875447908c336b97b6c87, type: 3}
+  icon: {fileID: 21300000, guid: a658ec0d4c286ed489843b72ebb7a3a0, type: 3}
   element: 2
   manaCost: 3
   vfx: {fileID: 11400000, guid: f7c74632ee34ae2439f1324ee8a432c6, type: 2}

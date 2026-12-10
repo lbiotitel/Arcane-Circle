@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_flame_flurry
   displayName: "\uD654\uC5FC \uC5F0\uD0C0"
   grade: 0
-  icon: {fileID: 21300000, guid: 27e8d96d1905b514bade45559a25a3f1, type: 3}
+  icon: {fileID: 21300000, guid: 8962318f92ed8cd4d994e32f33e9f098, type: 3}
   element: 1
   manaCost: 4.5
   vfx: {fileID: 11400000, guid: a1816fa799eb8aa4a8bdf6f438b31b6b, type: 2}

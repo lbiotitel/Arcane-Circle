@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_overload
   displayName: "\uACFC\uBD80\uD558"
   grade: 3
-  icon: {fileID: 21300000, guid: 2561923b190b00249a284147e8fc2d5f, type: 3}
+  icon: {fileID: 21300000, guid: fe349fe9659c6864b90be29027706e80, type: 3}
   element: 3
   manaCost: 20.5
   vfx: {fileID: 11400000, guid: 96e4fa14c12015e4f8395e9b369242ac, type: 2}

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_dimension_gate
   displayName: "\uCC28\uC6D0\uBB38"
   grade: 3
-  icon: {fileID: 21300000, guid: eb42ffc7142a8e945a0acad1fe0df235, type: 3}
+  icon: {fileID: 21300000, guid: bd450c4b5ed35264b9902dde31bdcc8f, type: 3}
   element: 0
   manaCost: 19.5
   vfx: {fileID: 11400000, guid: 03ba53d0a04c3144ab87f93bdb431e49, type: 2}

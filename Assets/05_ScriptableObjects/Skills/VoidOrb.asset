@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_void_orb
   displayName: "\uACF5\uD5C8 \uAD6C\uCCB4"
   grade: 3
-  icon: {fileID: 1161434458, guid: 427209008f2da6144a9b930561250f2a, type: 3}
+  icon: {fileID: 21300000, guid: 1985b1e01973d504c8339c792cba7673, type: 3}
   element: 0
   manaCost: 6
   vfx: {fileID: 11400000, guid: 1bf10b4eeb8122c429157b757d5b3a67, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 1.1
   skillDamage: 1.68
+  shotCount: 1
+  shotInterval: 0.1

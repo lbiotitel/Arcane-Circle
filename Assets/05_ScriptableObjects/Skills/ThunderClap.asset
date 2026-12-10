@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_thunder_clap
   displayName: "\uCC9C\uB465 \uBC15\uC218"
   grade: 1
-  icon: {fileID: 21300000, guid: 03ad80e6eae65e243b60b786df760927, type: 3}
+  icon: {fileID: 21300000, guid: 8b3a4dabc5be92e479b69c1eaf0ea9df, type: 3}
   element: 3
   manaCost: 6
   vfx: {fileID: 11400000, guid: 1eb6a9fb434fa9144b6b890d8a5d6509, type: 2}

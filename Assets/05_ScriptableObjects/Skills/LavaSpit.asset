@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_lava_spit
   displayName: "\uC6A9\uC554 \uCE68"
   grade: 0
-  icon: {fileID: 21300000, guid: 081e7535956e1e14db4ee72af15c7284, type: 3}
+  icon: {fileID: 21300000, guid: 4257e97330ae5bf468560bf1012e8c2a, type: 3}
   element: 1
   manaCost: 3.5
   vfx: {fileID: 11400000, guid: 80ce08425b6847246bf3f81352ecfa1b, type: 2}

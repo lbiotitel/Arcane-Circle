@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MiniDemonLord
+  m_Controller: {fileID: 9100000, guid: 6a414ed2a727525458cf47bd33b6d9ec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f2de29f024527384fbaf770d631bfeb9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0f2c71edde0a55c43a464c2cab8e15ff, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1752492efffa81d44b941e0f6e27e4f4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e86564291cc7ccb48a4467f1f3aa337a, type: 2}

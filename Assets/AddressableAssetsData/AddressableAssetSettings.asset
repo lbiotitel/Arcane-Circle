@@ -110,6 +110,7 @@ MonoBehaviour:
     - GameScene
     - UI
     - Audio
+    - Prefab
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 05adfa233222b164babf9095dfdb8d91, type: 2}

@@ -1,12 +1,6 @@
 // 프로젝트 전역 상수 모음
 public static class Defines
 {
-    // 레이어 이름
-    public static class Layer
-    {
-        public const string BREAKABLE_OBJECT = "BreakableObject";
-    }
-
     // Addressables 주소
     public static class Resource
     {
@@ -16,6 +10,14 @@ public static class Defines
             public const string DATA = "Data";
             public const string UI = "UI";
             public const string AUDIO = "Audio";
+            public const string PREFAB = "Prefab";
+        }
+
+        // 게임플레이 프리팹 주소
+        public static class Prefab
+        {
+            public const string SPRITE_ENEMY = "Prefab/SpriteEnemy";
+            public const string ENEMY_DEATH_BLOOD = "Prefab/EnemyDeathBlood";
         }
 
         // UI 프리팹 주소

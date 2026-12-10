@@ -8,14 +8,12 @@ namespace Skills
     [CreateAssetMenu(fileName = "DamageEffect", menuName = "Skills/Effects/Damage Effect")]
     public class DamageEffect : SkillEffect
     {
-        /// <summary>대상이 피해를 받을 수 있으면 피해 정보를 넘긴다.</summary>
-        /// <param name="context">시전자·대상·스킬 정보</param>
+        /// <summary>맞은 적이 살아 있으면 피해 정보를 넘긴다.</summary>
+        /// <param name="context">시전자·맞은 적·스킬 정보</param>
         public override void Apply(SkillContext context)
         {
-            if (!(context.Target is IDamageable damageable) || (context.Target as Object) == null)
-            {
-                return;
-            }
+            IDamageable damageable = context.Target;
+            if (damageable == null || (damageable as Object) == null) return;
             StatContainer stats = context.Self.Stats;
             double elementRate = stats.GetValue(EStatType.AllElementDamage) + stats.GetValue(ToElementStat(context.Data.Element)) - 1d;   // 1 + 전 속성% + 자기 속성%
             double damageRate = stats.GetValue(EStatType.Damage) * elementRate;

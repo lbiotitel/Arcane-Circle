@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_judgement
   displayName: "\uCC9C\uBC8C"
   grade: 4
-  icon: {fileID: -398582865, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: 57fddcef572254749ad949b7a07b3e07, type: 3}
   element: 3
   manaCost: 32
   vfx: {fileID: 11400000, guid: 854d0022dd9d55e48b5f2e330d827717, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 4.8
   skillDamage: 8.8
+  shotCount: 1
+  shotInterval: 0.1

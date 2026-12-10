@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_rune_burst
   displayName: "\uB8EC \uD3ED\uBC1C"
   grade: 2
-  icon: {fileID: -2139261568, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 21300000, guid: 5787a696cbd3006408ddb5f733920f49, type: 3}
   element: 0
   manaCost: 4.5
   vfx: {fileID: 11400000, guid: 67180b4cec1b8084c9d73da6b59022ea, type: 2}
@@ -25,3 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   cooldown: 1
   skillDamage: 1.2
+  shotCount: 1
+  shotInterval: 0.1

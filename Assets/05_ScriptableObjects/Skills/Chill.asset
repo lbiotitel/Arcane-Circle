@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_chill
   displayName: "\uB0C9\uAE30"
   grade: 0
-  icon: {fileID: 21300000, guid: 6810944f230774144b432399b9e1368e, type: 3}
+  icon: {fileID: 21300000, guid: 3c6c6bdf1890c4b44842f1a6fdbb580c, type: 3}
   element: 2
   manaCost: 2.5
   vfx: {fileID: 11400000, guid: 63cbbb71a67487d4e9423876ca503aa0, type: 2}

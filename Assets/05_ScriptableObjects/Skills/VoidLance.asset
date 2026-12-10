@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_void_lance
   displayName: "\uACF5\uD5C8 \uCC3D"
   grade: 2
-  icon: {fileID: 21300000, guid: 1af78a4a1e482ad4a885c6d002bf3cbb, type: 3}
+  icon: {fileID: 21300000, guid: 0b46af7ed3d786c4cb3ba2893e3a1392, type: 3}
   element: 0
   manaCost: 10.5
   vfx: {fileID: 11400000, guid: c6b205283bdc8b74aba084e2b43860f9, type: 2}

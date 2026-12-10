@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_gust
   displayName: "\uB3CC\uD48D"
   grade: 0
-  icon: {fileID: 21300000, guid: 6eaa8aeae76b6754999c20c5d8808f0a, type: 3}
+  icon: {fileID: 21300000, guid: efb03305780ba724a936f758e29c7fdd, type: 3}
   element: 4
   manaCost: 2
   vfx: {fileID: 11400000, guid: b605c21b129f9054dba86daa15c1265d, type: 2}

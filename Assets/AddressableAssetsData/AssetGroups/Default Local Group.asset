@@ -512,6 +512,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 3ed3db726b28c774880f81c6e6b2f91a
+    m_Address: Prefab/EnemyDeathBlood
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3f5f2ebfa22572e4fb347b58d71ed89e
     m_Address: Data/Item/SpellBook_DimensionGate
     m_ReadOnly: 0
@@ -1402,7 +1409,7 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: af661cfd6beba3a40b64187303cebe47
-    m_Address: Data/Breakable/Pebble
+    m_Address: Data/Enemy/GoblinThief
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -2008,6 +2015,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ffb7c75e53e53bd4cb89a0cd60ca136d
+    m_Address: Prefab/SpriteEnemy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

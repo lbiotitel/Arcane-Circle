@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_hurricane
   displayName: "\uD5C8\uB9AC\uCF00\uC778"
   grade: 3
-  icon: {fileID: 21300000, guid: 3bce2fff1eeec314a8c721780f35ca35, type: 3}
+  icon: {fileID: 21300000, guid: 580c9de825302f04fb5ff43b27d59daa, type: 3}
   element: 4
   manaCost: 20
   vfx: {fileID: 11400000, guid: 5d290eab72e68974889962ad1a5189af, type: 2}

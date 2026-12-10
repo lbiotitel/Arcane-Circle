@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_fire_slash
   displayName: "\uD654\uC5FC \uBCA0\uAE30"
   grade: 1
-  icon: {fileID: 21300000, guid: d69639b61f558ec45976a8c7ed340193, type: 3}
+  icon: {fileID: 21300000, guid: 58be3832980e0b34db72a081633cded0, type: 3}
   element: 1
   manaCost: 5
   vfx: {fileID: 11400000, guid: 7e8fe51f63a76524fbead5db1722a5ef, type: 2}

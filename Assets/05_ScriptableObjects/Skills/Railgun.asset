@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_railgun
   displayName: "\uB808\uC77C\uAC74"
   grade: 2
-  icon: {fileID: 21300000, guid: ec00eddd077e9a147a46b4c91a7921e7, type: 3}
+  icon: {fileID: 21300000, guid: da1e967e5e1af4a469f01e4980ed57a7, type: 3}
   element: 3
   manaCost: 11.5
   vfx: {fileID: 11400000, guid: d19a255a3a804854a9cee774fdc281c3, type: 2}

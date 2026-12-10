@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_tidal_wave
   displayName: "\uD574\uC77C"
   grade: 2
-  icon: {fileID: 21300000, guid: 20efaa049209fe344bc1afe4702b54c7, type: 3}
+  icon: {fileID: 21300000, guid: 1666fb24b220d2242b4e75e7057d249a, type: 3}
   element: 2
   manaCost: 14
   vfx: {fileID: 11400000, guid: 8ed761ad9387c9940b51b6ca0ce41593, type: 2}

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_ice_age
   displayName: "\uBE59\uD558\uAE30"
   grade: 4
-  icon: {fileID: 21300000, guid: cf39e69565452d0498c016e67c25612d, type: 3}
+  icon: {fileID: 21300000, guid: 4ca665255adc0204585931b317f67500, type: 3}
   element: 2
   manaCost: 34
   vfx: {fileID: 11400000, guid: 37e7c4ca08762e04fbb9f50cf6c6410a, type: 2}

@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 // Bootstrap 씬 경유 흐름 검증
 public class BootstrapTests
 {
-    private const float TimeoutSeconds = 5f;
+    private const float TIMEOUT_SECONDS = 5f;
 
     [TearDown]
     public void TearDown()
@@ -26,7 +26,7 @@ public class BootstrapTests
         SceneManager.LoadScene("Bootstrap");
 
         float elapsed = 0f;
-        while (SceneManager.GetActiveScene().name != "Title" && elapsed < TimeoutSeconds)
+        while (SceneManager.GetActiveScene().name != "Title" && elapsed < TIMEOUT_SECONDS)
         {
             elapsed += Time.unscaledDeltaTime;
             yield return null;

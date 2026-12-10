@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_volcano
   displayName: "\uD654\uC0B0"
   grade: 3
-  icon: {fileID: 21300000, guid: 920cd66b539ce38419714d13647c97eb, type: 3}
+  icon: {fileID: 21300000, guid: 9586e44ba92e1144bb60af74d0ff717c, type: 3}
   element: 1
   manaCost: 22
   vfx: {fileID: 11400000, guid: 81f6f46e51fe04f43ad2d297bfc89a79, type: 2}

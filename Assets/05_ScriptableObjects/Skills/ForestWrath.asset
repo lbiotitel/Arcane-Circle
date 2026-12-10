@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_forest_wrath
   displayName: "\uC232\uC758 \uBD84\uB178"
   grade: 3
-  icon: {fileID: 21300000, guid: dae250101f1ee554aae480627a0ec63d, type: 3}
+  icon: {fileID: 21300000, guid: 9fb2db68e05e4bd4f822bfe3cbab9373, type: 3}
   element: 4
   manaCost: 18
   vfx: {fileID: 11400000, guid: a504a5fa40be95c4cab3c1ad6eaa29a2, type: 2}

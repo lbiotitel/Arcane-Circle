@@ -15,7 +15,7 @@ MonoBehaviour:
   id: skill_ice_needles
   displayName: "\uC5BC\uC74C \uBC14\uB298"
   grade: 0
-  icon: {fileID: 21300000, guid: ae3a47b8b03b7824c96c59d962376cf0, type: 3}
+  icon: {fileID: 21300000, guid: 806f0f2ed8739e647be3316342077d44, type: 3}
   element: 2
   manaCost: 5
   vfx: {fileID: 11400000, guid: 6efde1a3393641c4dad431b849a38539, type: 2}

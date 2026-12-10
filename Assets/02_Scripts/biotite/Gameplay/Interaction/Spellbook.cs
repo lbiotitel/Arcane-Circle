@@ -1,10 +1,11 @@
 using Items;
 using UnityEngine;
+using UnityEngine.UI;
 
 // 들고 왼쪽 클릭으로 사용하는 마법서, 표지에 담긴 스킬의 아이콘을 보여 준다
 public class Spellbook : PickableItem, IUsable
 {
-    [SerializeField] private SpriteRenderer coverIcon;   // 표지 윗면 중앙의 아이콘
+    [SerializeField] private Image coverIcon;   // 표지 윗면 중앙의 아이콘 (World Space Canvas)
     [SerializeField] private GameObject learnEffect;     // 익힐 때 책 자리에서 낼 파티클
     [SerializeField] private float learnEffectLifetime = 2f;   // 파티클을 지울 때까지의 시간 (초)
 
