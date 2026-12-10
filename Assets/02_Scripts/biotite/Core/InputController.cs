@@ -13,6 +13,7 @@ public class InputController : MonoBehaviour
     public event Action<Vector2> OnMove;          // WASD 방향 (정규화), 바뀔 때만
     public event Action OnInteract;               // F 키를 누름
     public event Action OnBossChallenge;          // R 키를 누름
+    public event Action<int> OnStageChange;       // Q는 -1(이전 단계), E는 +1(다음 단계)
     public event Action OnBattleExit;             // Space 키를 누름
     public event Action<int> OnSkillSelect;       // 숫자 1~8 키를 누름 (0부터 센 칸 번호)
 
@@ -90,7 +91,7 @@ public class InputController : MonoBehaviour
         }
     }
 
-    /// <summary>WASD 방향이 바뀌었으면 OnMove를, Tab은 OnSkillTreeToggle을, F는 OnInteract를, R은 OnBossChallenge를 발생시킨다.</summary>
+    /// <summary>WASD 방향이 바뀌었으면 OnMove를, Tab은 OnSkillTreeToggle을, F는 OnInteract를, R은 OnBossChallenge를, Q/E는 OnStageChange를 발생시킨다.</summary>
     /// <param name="keyboard">현재 키보드</param>
     private void ReadKeyboard(Keyboard keyboard)
     {
@@ -109,6 +110,8 @@ public class InputController : MonoBehaviour
             OnInteract?.Invoke();
         }
         if (keyboard.rKey.wasPressedThisFrame) OnBossChallenge?.Invoke();
+        if (keyboard.qKey.wasPressedThisFrame) OnStageChange?.Invoke(-1);
+        if (keyboard.eKey.wasPressedThisFrame) OnStageChange?.Invoke(1);
         if (keyboard.spaceKey.wasPressedThisFrame) OnBattleExit?.Invoke();
         for (int i = 0; i < SKILL_KEY_COUNT; i++)
             if (keyboard[Key.Digit1 + i].wasPressedThisFrame) OnSkillSelect?.Invoke(i);

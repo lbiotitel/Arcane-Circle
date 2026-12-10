@@ -10804,8 +10804,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb2e1e6ce533b04581b1ebcfad59334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::Breakables.BreakableSpawner
-  sequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
-  currentStage: 0
   aliveRange: {x: 15, y: 20}
   areaSize: {x: 10, y: 0, z: 12}
   respawnDelay: 0.3
@@ -14247,6 +14245,7 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.5
       objectReference: {fileID: 0}
+  stageSequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
     - target: {fileID: -8679921383154817045, guid: 23134bcd85abfeb468e6b6b1bb0e5e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.96

@@ -153,22 +153,16 @@ public static class ConsoleCommands
         return ChangeStage(-1);
     }
 
-    /// <summary>스포너의 단계를 delta만큼 옮긴다.</summary>
+    /// <summary>단계를 해금과 상관없이 delta만큼 옮긴다.</summary>
     /// <param name="delta">옮길 칸 수 (+1 다음, -1 이전)</param>
     /// <returns>결과 메시지</returns>
     private static string ChangeStage(int delta)
     {
-        EnemySpawner spawner = UnityEngine.Object.FindFirstObjectByType<EnemySpawner>();
-        if (spawner == null)
-        {
-            return "이 씬에 EnemySpawner가 없습니다";
-        }
-        int stage = spawner.CurrentStage + delta;
-        if (!spawner.SetStage(stage))
-        {
-            return delta > 0 ? "마지막 단계입니다" : "첫 단계입니다";
-        }
-        return $"{stage}단계: {spawner.CurrentData.DisplayName}";
+        InGameController game = UnityEngine.Object.FindFirstObjectByType<InGameController>();
+        if (game == null || game.Stage == null) return "이 씬에 단계 컨트롤러가 없습니다";
+        int stage = game.Stage.CurrentStage + delta;
+        if (!game.Stage.SetStage(stage)) return delta > 0 ? "마지막 단계입니다" : "첫 단계입니다";
+        return $"{stage}단계: {game.Stage.CurrentData.DisplayName}";
     }
 
     /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>

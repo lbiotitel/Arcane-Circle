@@ -11,14 +11,15 @@ using UnityEngine.Pool;
 
 namespace Enemies
 {
-    // 전투 모드일 때 현재 단계의 적을 정해진 수만큼 구역 안에 세워 돌아다니게 하고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 채운다, R로 단계 보스에 도전한다
+    // 전투 모드일 때 받은 단계 적을 정해진 수만큼 구역 안에 세워 돌아다니게 하고, 부서지면 보상을 뿌린 뒤 잠시 후 다시 채운다, 요청을 받으면 일반 적을 거두고 제자리 보스만 세운다
     public class EnemySpawner : MonoBehaviour
     {
         private const string BOSS_TITLE = "BOSS";
         private const float BLOOD_HEIGHT = 0.5f;   // 처치 피를 터뜨릴 발 위 높이 (m)
 
-        [SerializeField] private EnemySequenceData sequence;
-        [SerializeField, Min(0)] private int currentStage;
+        private EnemySequenceData sequence;   // 프리즘·보스 배율을 읽을 단계 목록, Init으로 받는다
+        private EnemyData stageData;          // 지금 세울 적, ApplyStage로 받는다
+        private double stageEssence;          // 지금 단계 적의 기본 정수 보상
 
         private Enemy enemyPrefab;                                       // 모든 단계가 함께 쓰는 스프라이트 적, 풀을 만들 때 어드레서블에서 받는다
         [SerializeField] private Vector2Int aliveRange = new Vector2Int(15, 20);   // 동시에 세워 둘 일반 적 수 최소·최대
@@ -39,7 +40,7 @@ namespace Enemies
         [SerializeField] private FeverTimerUI feverUI;   // 보스 남은 시간 표시, 비우면 표시 안 함
         [SerializeField] private TargetHpUI hpUI;        // 보스 체력과 보스 안내 표시, 비우면 표시 안 함
 
-        private Player player;         // 확률 스탯과 R 입력을 받을 플레이어, Init으로 받는다
+        private Player player;         // 확률 스탯을 읽을 플레이어, Init으로 받는다
         private KillRecord record;     // 보스 도전 조건을 읽을 처치 기록, Init으로 받는다
         private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
         private bool active;           // 전투 모드라 적을 세워 둘지
@@ -48,19 +49,20 @@ namespace Enemies
         private Enemy prism;    // 살아 있는 프리즘 적 (한 번에 1마리), 없으면 null
         private int bossCooldown;         // 다시 도전하기까지 남은 초
 
-        public int CurrentStage => currentStage;
-        public EnemyData CurrentData => sequence != null ? sequence.Get(currentStage) : null;
+        public bool IsActive => active;
+        public bool IsBossFight => boss != null;
 
         #region 공통
 
-        /// <summary>플레이어와 처치 기록을 받아 R 입력·기록 변경을 구독하고, 이미 전투 모드면 적을 세운다.</summary>
+        /// <summary>플레이어·처치 기록·단계 목록을 받아 기록 변경을 구독하고, 이미 전투 모드면 적을 세운다.</summary>
         /// <param name="target">생성된 플레이어</param>
         /// <param name="killRecord">보스 도전 조건을 읽을 처치 기록</param>
-        public void Init(Player target, KillRecord killRecord)
+        /// <param name="stageSequence">프리즘·보스 배율을 읽을 단계 목록</param>
+        public void Init(Player target, KillRecord killRecord, EnemySequenceData stageSequence)
         {
             player = target;
             record = killRecord;
-            if (player != null) player.Input.OnBossChallenge += HandleBossChallenge;
+            sequence = stageSequence;
             if (record != null)
             {
                 record.OnChanged += HandleRecordChanged;
@@ -86,7 +88,6 @@ namespace Enemies
         /// <summary>입력·기록 구독을 풀고 풀을 정리한다 (예약한 재생성·쿨타임은 destroyCancellationToken으로 취소된다).</summary>
         private void OnDestroy()
         {
-            if (player != null) player.Input.OnBossChallenge -= HandleBossChallenge;
             if (record != null)
             {
                 record.OnChanged -= HandleRecordChanged;
@@ -126,19 +127,16 @@ namespace Enemies
             ReleaseAll();
         }
 
-        /// <summary>단계를 바꾸고 모든 적을 거둔다 (보스전이면 실패). 전투 모드면 새 단계 적을 바로 채운다.</summary>
-        /// <param name="stage">바꿀 단계 순번</param>
-        /// <returns>범위 안이라 바꿨는지</returns>
-        public bool SetStage(int stage)
+        /// <summary>세울 적을 바꾸고 모든 적을 거둔다 (보스전이면 실패). 전투 중이면 새 적을 바로 채운다.</summary>
+        /// <param name="data">세울 적 데이터</param>
+        /// <param name="essenceReward">그 적의 기본 정수 보상</param>
+        public void ApplyStage(EnemyData data, double essenceReward)
         {
-            if (sequence == null || stage < 0 || stage >= sequence.Count)
-            {
-                return false;
-            }
-            currentStage = stage;
+            stageData = data;
+            stageEssence = essenceReward;
             ReleaseAll();
             if (active) FillAlive();
-            return true;
+            RefreshBossPrompt();
         }
 
         /// <summary>살아 있는 적을 모두 풀로 돌려보낸다. 보스였으면 실패로 처리한다.</summary>
@@ -160,28 +158,33 @@ namespace Enemies
             pool.Release(obj);
         }
 
-        /// <summary>일반 적이 목표 수보다 적으면 모자란 만큼 세운다.</summary>
+        /// <summary>보스전이 아니면 일반 적이 목표 수가 될 때까지 세운다.</summary>
         private void FillAlive()
         {
-            int normals = alive.Count - (boss != null ? 1 : 0);
-            for (int i = normals; i < aliveTarget; i++) SpawnNormal();
+            if (boss != null) return;   // 보스전 중에는 보스만 남긴다
+            for (int i = alive.Count; i < aliveTarget; i++) SpawnNormal();
         }
 
-        /// <summary>풀에서 적을 꺼내 구역 안 무작위 위치에 세우고 돌아다니게 한다.</summary>
+        /// <summary>풀에서 적을 꺼내 세운다. 제자리 적은 구역 가운데에 멈춰 두고, 아니면 무작위 위치에서 돌아다니게 한다.</summary>
         /// <param name="data">세울 적 데이터</param>
         /// <param name="isPrism">프리즘 적인지</param>
+        /// <param name="stationary">움직이지 않는 허수아비로 세울지</param>
         /// <param name="hpMultiplier">체력 배율</param>
         /// <param name="sizeMultiplier">크기 배율</param>
         /// <param name="timeLimit">제한 시간 (초), 0이면 없음</param>
         /// <param name="ownHpBar">머리 위 자기 체력 막대를 쓸지 (보스는 위쪽 큰 막대)</param>
         /// <returns>세운 적</returns>
-        private Enemy SpawnTarget(EnemyData data, bool isPrism, float hpMultiplier, float sizeMultiplier, float timeLimit, bool ownHpBar)
+        private Enemy SpawnTarget(EnemyData data, bool isPrism, float hpMultiplier, float sizeMultiplier, float timeLimit, bool ownHpBar, bool stationary)
         {
             if (pool == null) pool = CreatePool();
             Enemy obj = pool.Get();
-            obj.transform.SetPositionAndRotation(RandomPoint(), Quaternion.identity);
+            obj.transform.SetPositionAndRotation(stationary ? transform.position : RandomPoint(), Quaternion.identity);
             obj.Init(data, isPrism, hpMultiplier, sizeMultiplier, timeLimit, ownHpBar);
-            if (obj.TryGetComponent(out WanderMover mover)) mover.Init(transform.position, areaSize);
+            if (obj.TryGetComponent(out WanderMover mover))
+            {
+                mover.enabled = !stationary;   // 풀에서 다시 쓰므로 일반 적은 매번 다시 켠다
+                if (!stationary) mover.Init(transform.position, areaSize);
+            }
             alive.Add(obj);
             return obj;
         }
@@ -251,7 +254,7 @@ namespace Enemies
         private void PlayBreak(Enemy obj, double rewardMultiplier)
         {
             PlayBlood(obj.transform.position + Vector3.up * BLOOD_HEIGHT);
-            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * rewardMultiplier, sequence.GetEssenceReward(currentStage) * rewardMultiplier);
+            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * rewardMultiplier, stageEssence * rewardMultiplier);
         }
 
         /// <summary>풀에서 피 파티클을 꺼내 그 자리에서 처음부터 터뜨린다.</summary>
@@ -330,17 +333,16 @@ namespace Enemies
 
         #region 일반 적
 
-        /// <summary>현재 단계 적을 세운다. 살아 있는 프리즘이 없을 때만 확률로 프리즘이 된다.</summary>
+        /// <summary>받은 단계 적을 세운다. 살아 있는 프리즘이 없을 때만 확률로 프리즘이 된다.</summary>
         private void SpawnNormal()
         {
-            EnemyData data = CurrentData;
-            if (data == null)
+            if (stageData == null)
             {
-                Logger.LogWarning($"[EnemySpawner] stage {currentStage} has no data.");
+                Logger.LogWarning("[EnemySpawner] no stage data.");
                 return;
             }
             bool isPrism = prism == null && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.PrismChance);
-            Enemy obj = SpawnTarget(data, isPrism, isPrism ? sequence.PrismHpMultiplier : 1f, 1f, isPrism ? sequence.PrismTimeLimit : 0f, true);
+            Enemy obj = SpawnTarget(stageData, isPrism, isPrism ? sequence.PrismHpMultiplier : 1f, 1f, isPrism ? sequence.PrismTimeLimit : 0f, true, false);
             if (isPrism) prism = obj;
         }
 
@@ -358,11 +360,14 @@ namespace Enemies
 
         #region 보스
 
-        /// <summary>도전할 수 있으면 일반 적들 사이에 보스를 한 마리 더 세운다.</summary>
-        private void HandleBossChallenge()
+        /// <summary>도전할 수 있으면 일반 적을 보상 없이 모두 거두고, 구역 가운데에 움직이지 않는 보스만 세운다.</summary>
+        /// <returns>보스를 세웠는지</returns>
+        public bool TryStartBoss()
         {
-            if (!CanStartBoss()) return;
-            boss = SpawnTarget(CurrentData, false, sequence.BossHpMultiplier, sequence.BossSizeMultiplier, sequence.BossTimeLimit, false);
+            if (!CanStartBoss()) return false;
+            return true;
+            for (int i = alive.Count - 1; i >= 0; i--) Release(alive[i]);
+            boss = SpawnTarget(stageData, false, sequence.BossHpMultiplier, sequence.BossSizeMultiplier, sequence.BossTimeLimit, false, true);
             RefreshTopHp();
             RefreshBossPrompt();
         }
@@ -378,15 +383,15 @@ namespace Enemies
         /// <returns>보스 도전 조건을 채웠는지</returns>
         private bool IsBossAvailable()
         {
-            EnemyData data = CurrentData;
-            return data != null && record != null && record.CanChallengeBoss(data.Id, sequence.BossChallengeKills);
+            return stageData != null && sequence != null && record != null && record.CanChallengeBoss(stageData.Id, sequence.BossChallengeKills);
         }
 
-        /// <summary>보스 처치를 알리고 보상·티켓을 준 뒤 거둔다.</summary>
+        /// <summary>보상·티켓을 주고 거둔 뒤 보스 처치를 알린다 (알림을 받아 단계가 바뀔 수 있어 마지막에 보낸다).</summary>
         /// <param name="obj">부서진 보스</param>
         private void HandleBossBroken(Enemy obj)
         {
-            events?.Publish(new BossDefeatedEvent { Id = obj.Data.Id });
+            string id = obj.Data.Id;
+            events?.Publish(new BossDefeatedEvent { Id = id });
             PlayBreak(obj, sequence.BossRewardMultiplier);
             Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
             ReleaseAndRefill(obj);

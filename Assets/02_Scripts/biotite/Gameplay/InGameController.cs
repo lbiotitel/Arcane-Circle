@@ -15,8 +15,12 @@ public class InGameController : MonoBehaviour
     private Player player;                // PlayerFactory가 만든 플레이어
 
     [SerializeField] private HeldItemLabel heldItemLabel;
+    [SerializeField] private Enemies.EnemySequenceData stageSequence;   // 단계 순서대로 담은 적 목록
     [SerializeField, FormerlySerializedAs("breakableSpawner")] private Enemies.EnemySpawner enemySpawner;
     [SerializeField] private Enemies.RewardSpawner rewardSpawner;
+    private Enemies.StageController stage;
+
+    public Enemies.StageController Stage => stage;   // 콘솔 등 외부에서 읽기용
 
     [SerializeField] private StatGUI statGUI;
     [SerializeField] private PlayerHUD playerHUD;
@@ -41,7 +45,7 @@ public class InGameController : MonoBehaviour
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
 
-    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 트리 런타임과 스탯 반영기, 스탯·HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
+    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 단계 컨트롤러와 트리 런타임과 스탯 반영기, 스탯·HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
         currency = Managers.Player.Currency;
@@ -49,7 +53,8 @@ public class InGameController : MonoBehaviour
         events = Managers.Event;
         player = PlayerFactory.Create(playerSpawnPoint.position, playerSpawnPoint.rotation, gameObject.scene);
         player.GetComponent<InteractionController>().SetHeldLabel(heldItemLabel);
-        enemySpawner.Init(player, Managers.Player.Kills);
+        stage = new Enemies.StageController(stageSequence, Managers.Player.Kills, player.Input, enemySpawner);   // 스포너가 적을 세우기 전에 첫 단계를 넘긴다
+        enemySpawner.Init(player, Managers.Player.Kills, stageSequence);
         rewardSpawner.Init(player);
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);
@@ -78,6 +83,7 @@ public class InGameController : MonoBehaviour
         crosshairPresenter?.Dispose();
         statPresenter?.Dispose();
         skillTreeStatApplier?.Dispose();
+        stage?.Dispose();
         events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         ui?.Clear();
         if (player != null)

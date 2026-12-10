@@ -44225,6 +44225,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
+  stageSequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea7185d289b94ec4eb34c5ae194edb53, type: 3}
 --- !u!4 &1177602099 stripped
@@ -55224,8 +55225,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb2e1e6ce533b04581b1ebcfad59334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::Breakables.BreakableSpawner
-  sequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
-  currentStage: 0
   aliveRange: {x: 15, y: 20}
   areaSize: {x: 10, y: 0, z: 12}
   respawnDelay: 0.3
