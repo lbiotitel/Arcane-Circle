@@ -10,9 +10,6 @@ namespace SkillTree.UI
         [SerializeField] private Color inactiveColor = Color.gray;
         [SerializeField] private Color activeColor = Color.yellow;
 
-        private Color stateColor = Color.gray;   // 활성 여부 색
-        private float visibility = 1f;           // 거리 기반 밝기 (0~1)
-
         public int FromId { get; private set; }
         public int ToId { get; private set; }
 
@@ -36,24 +33,7 @@ namespace SkillTree.UI
         /// <param name="active">양쪽 노드가 모두 할당됐는지</param>
         public void Refresh(bool active)
         {
-            stateColor = active ? activeColor : inactiveColor;
-            ApplyColor();
-        }
-
-        /// <summary>거리 기반 밝기를 정한다.</summary>
-        /// <param name="alpha">밝기 (0 안 보임 ~ 1 완전히 보임)</param>
-        public void SetVisibility(float alpha)
-        {
-            visibility = alpha;
-            ApplyColor();
-        }
-
-        /// <summary>상태 색에 밝기를 곱해 이미지에 넣는다.</summary>
-        private void ApplyColor()
-        {
-            Color color = stateColor;
-            color.a *= visibility;
-            image.color = color;
+            image.color = active ? activeColor : inactiveColor;
         }
     }
 }

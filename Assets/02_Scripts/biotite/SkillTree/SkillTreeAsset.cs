@@ -21,7 +21,6 @@ namespace SkillTree
         public string name = "New Node";
         public SkillNodeType type = SkillNodeType.Minor;
         public Vector2 position;
-        public Sprite icon;
         public NodeData data;
 
         /// <summary>노드를 얕은 복사한다 (data는 공유 참조).</summary>

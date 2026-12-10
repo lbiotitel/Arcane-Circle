@@ -42,6 +42,7 @@ namespace SkillTree
     {
         [Tooltip("이 데이터를 식별하는 고유 키 (세이브/조회용)")]
         public string id;
+        public Sprite icon;   // 트리 노드에 그릴 아이콘
         [TextArea(2, 5)] public string description = "";
         [Min(0)] public double cost = 1d;
         public List<StatModifier> stats = new List<StatModifier>();

@@ -17,14 +17,9 @@ namespace SkillTree.UI
         [SerializeField] private float maxZoom = 2.5f;
         [SerializeField] private float zoomStep = 0.1f;       // 휠 한 칸당 배율 변화
 
-        [SerializeField] private RectTransform background;   // 마법진 배경 이미지, 중심을 시작 노드에 맞춘다
-
-        [SerializeField] private float lightRadius = 250f;   // 할당 노드에서 이 거리까지는 완전히 보인다
-        [SerializeField] private float fadeRadius = 450f;    // 이 거리부터는 거의 안 보인다
-        [SerializeField, Range(0f, 1f)] private float hiddenAlpha = 0.08f;
-        private readonly Dictionary<int, Vector2> nodePositions = new Dictionary<int, Vector2>();   // 노드 UI 좌표
+        private readonly Dictionary<int, List<int>> neighbors = new Dictionary<int, List<int>>();   // 노드별 연결된 노드 id
         private int startId = -1;
-        private bool lightDirty;   // 할당이 바뀌어 밝기를 다시 계산해야 하는지
+        private bool revealDirty;   // 할당이 바뀌어 보일 노드를 다시 정해야 하는지
 
         private readonly Dictionary<int, SkillNodeView> nodeViews = new Dictionary<int, SkillNodeView>();
         private readonly List<SkillLineView> lineViews = new List<SkillLineView>();
@@ -74,7 +69,7 @@ namespace SkillTree.UI
             }
             nodeView.Refresh(allocated, canAllocate);
             bool changed = allocated ? allocatedIds.Add(nodeId) : allocatedIds.Remove(nodeId);
-            if (changed) lightDirty = true;
+            if (changed) revealDirty = true;
             foreach (SkillLineView lineView in lineViews)
             {
                 if (lineView.FromId == nodeId || lineView.ToId == nodeId)
@@ -84,43 +79,22 @@ namespace SkillTree.UI
             }
         }
 
-        /// <summary>할당이 바뀐 프레임 끝에 한 번만 밝기를 다시 계산한다.</summary>
+        /// <summary>할당이 바뀐 프레임 끝에 한 번만 보일 노드를 다시 정한다.</summary>
         private void LateUpdate()
         {
-            if (!lightDirty) return;
-            lightDirty = false;
-            RefreshLight();
+            if (!revealDirty) return;
+            revealDirty = false;
+            RefreshReveal();
         }
 
-        /// <summary>할당 노드(없으면 시작 노드)에서 가까울수록 노드·라인을 밝게 한다.</summary>
-        private void RefreshLight()
+        /// <summary>시작·할당 노드와 그 이웃만 보이게 하고, 한쪽 끝이 할당된 라인만 보이게 한다.</summary>
+        private void RefreshReveal()
         {
-            List<Vector2> lights = new List<Vector2>();
-            foreach (int id in allocatedIds) lights.Add(nodePositions[id]);
-            if (nodePositions.TryGetValue(startId, out Vector2 startPosition)) lights.Add(startPosition);   // 시작 노드 주변은 항상 밝다
-            Dictionary<int, float> alphas = new Dictionary<int, float>();
-            foreach (KeyValuePair<int, SkillNodeView> pair in nodeViews)
-            {
-                float alpha = GetLightAlpha(nodePositions[pair.Key], lights);
-                alphas[pair.Key] = alpha;
-                pair.Value.SetVisibility(alpha);
-            }
-            foreach (SkillLineView lineView in lineViews)
-            {
-                lineView.SetVisibility(Mathf.Max(alphas[lineView.FromId], alphas[lineView.ToId]));   // 보이는 노드로 가는 길은 보인다
-            }
-        }
-
-        /// <summary>가장 가까운 빛까지의 거리로 투명도를 구한다.</summary>
-        /// <param name="position">노드 UI 좌표</param>
-        /// <param name="lights">빛을 내는 노드 UI 좌표 목록</param>
-        /// <returns>투명도 (hiddenAlpha~1)</returns>
-        private float GetLightAlpha(Vector2 position, List<Vector2> lights)
-        {
-            float nearest = float.MaxValue;
-            foreach (Vector2 light in lights) nearest = Mathf.Min(nearest, Vector2.Distance(position, light));
-            float t = Mathf.InverseLerp(fadeRadius * positionScale, lightRadius * positionScale, nearest);
-            return Mathf.Lerp(hiddenAlpha, 1f, t);
+            HashSet<int> lit = new HashSet<int>(allocatedIds) { startId };
+            HashSet<int> shown = new HashSet<int>(lit);
+            foreach (int id in lit) if (neighbors.TryGetValue(id, out List<int> list)) shown.UnionWith(list);
+            foreach (KeyValuePair<int, SkillNodeView> pair in nodeViews) pair.Value.gameObject.SetActive(shown.Contains(pair.Key));
+            foreach (SkillLineView lineView in lineViews) lineView.gameObject.SetActive(lit.Contains(lineView.FromId) || lit.Contains(lineView.ToId));
         }
 
         /// <summary>포인터 아래 지점을 고정한 채 배율을 바꾼다.</summary>
@@ -187,22 +161,28 @@ namespace SkillTree.UI
                 SkillLineView lineView = Instantiate(linePrefab, lineRoot);
                 lineView.Init(a.id, b.id, ToUIPosition(a.position, center), ToUIPosition(b.position, center));
                 lineViews.Add(lineView);
+                AddNeighbor(a.id, b.id);
+                AddNeighbor(b.id, a.id);
             }
             foreach (SkillTreeNode node in asset.nodes)
             {
                 SkillNodeView nodeView = Instantiate(GetNodePrefab(node.type), nodeRoot);
                 Vector2 uiPosition = ToUIPosition(node.position, center);
                 ((RectTransform)nodeView.transform).anchoredPosition = uiPosition;
-                nodeView.Init(node.id, HandleNodeClicked, HandleNodeHoverEntered, HandleNodeHoverExited);
+                nodeView.Init(node.id, node.data != null ? node.data.icon : null, HandleNodeClicked, HandleNodeHoverEntered, HandleNodeHoverExited);
                 nodeViews.Add(node.id, nodeView);
-                nodePositions.Add(node.id, uiPosition);
-                if (node.type == SkillNodeType.Start)
-                {
-                    startId = node.id;
-                    if (background != null) background.anchoredPosition = uiPosition;
-                }
+                if (node.type == SkillNodeType.Start) startId = node.id;
             }
-            lightDirty = true;
+            revealDirty = true;
+        }
+
+        /// <summary>from 노드의 이웃 목록에 to를 넣는다.</summary>
+        /// <param name="from">기준 노드 id</param>
+        /// <param name="to">이어진 노드 id</param>
+        private void AddNeighbor(int from, int to)
+        {
+            if (!neighbors.TryGetValue(from, out List<int> list)) neighbors[from] = list = new List<int>();
+            list.Add(to);
         }
 
         /// <summary>이전에 생성한 노드·라인 뷰를 모두 파괴한다.</summary>
@@ -219,7 +199,7 @@ namespace SkillTree.UI
             nodeViews.Clear();
             lineViews.Clear();
             allocatedIds.Clear();
-            nodePositions.Clear();
+            neighbors.Clear();
             startId = -1;
         }
 

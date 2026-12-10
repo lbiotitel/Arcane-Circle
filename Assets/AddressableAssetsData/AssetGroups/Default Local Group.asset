@@ -527,7 +527,7 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 3ff5b218152db764693b4ab3f279faf9
-    m_Address: Data/SkillTreeAsset
+    m_Address: Data/StarSkillTree
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -794,6 +794,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 5edc0565b1f52d641b2a9032d588d263
     m_Address: Data/Item/SpellBook_PlasmaField
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5f3018c5d30c4ae4da62065578e3e2ed
+    m_Address: Data/SkillTreeAsset
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data

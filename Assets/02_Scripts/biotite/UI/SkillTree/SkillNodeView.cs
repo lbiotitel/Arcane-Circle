@@ -10,6 +10,7 @@ namespace SkillTree.UI
     {
         [SerializeField] private Button button;
         [SerializeField] private Image image;
+        [SerializeField] private Image icon;   // 노드 데이터 아이콘, 없으면 숨긴다
         [SerializeField] private Color lockedColor = Color.gray;
         [SerializeField] private Color availableColor = Color.white;
         [SerializeField] private Color allocatedColor = Color.yellow;
@@ -18,19 +19,19 @@ namespace SkillTree.UI
         private Action<int> onHoverExited;
         private bool hovered;
 
-        private Color stateColor = Color.white;   // 할당 상태 색
-        private float visibility = 1f;             // 거리 기반 밝기 (0~1)
-
         public int NodeId { get; private set; }
 
-        /// <summary>노드 id를 정하고 클릭·마우스 올림 시 그 id를 넘길 콜백을 연결한다.</summary>
+        /// <summary>노드 id와 아이콘을 정하고 클릭·마우스 올림 시 그 id를 넘길 콜백을 연결한다.</summary>
         /// <param name="nodeId">표시할 노드 id</param>
+        /// <param name="iconSprite">노드 데이터 아이콘, null이면 아이콘을 숨긴다</param>
         /// <param name="onClick">노드 id를 받는 클릭 콜백</param>
         /// <param name="onHoverEnter">마우스가 올라왔을 때 콜백</param>
         /// <param name="onHoverExit">마우스가 나갔을 때 콜백</param>
-        public void Init(int nodeId, Action<int> onClick, Action<int> onHoverEnter, Action<int> onHoverExit)
+        public void Init(int nodeId, Sprite iconSprite, Action<int> onClick, Action<int> onHoverEnter, Action<int> onHoverExit)
         {
             NodeId = nodeId;
+            icon.sprite = iconSprite;
+            icon.enabled = iconSprite != null;
             button.onClick.AddListener(() => onClick(NodeId));
             onHoverEntered = onHoverEnter;
             onHoverExited = onHoverExit;
@@ -41,24 +42,7 @@ namespace SkillTree.UI
         /// <param name="canAllocate">지금 할당 가능한지</param>
         public void Refresh(bool allocated, bool canAllocate)
         {
-            stateColor = allocated ? allocatedColor : canAllocate ? availableColor : lockedColor;
-            ApplyColor();
-        }
-
-        /// <summary>거리 기반 밝기를 정한다.</summary>
-        /// <param name="alpha">밝기 (0 안 보임 ~ 1 완전히 보임)</param>
-        public void SetVisibility(float alpha)
-        {
-            visibility = alpha;
-            ApplyColor();
-        }
-
-        /// <summary>상태 색에 밝기를 곱해 이미지에 넣는다.</summary>
-        private void ApplyColor()
-        {
-            Color color = stateColor;
-            color.a *= visibility;
-            image.color = color;
+            image.color = allocated ? allocatedColor : canAllocate ? availableColor : lockedColor;
         }
 
         /// <summary>마우스가 노드 위에 올라왔음을 알린다.</summary>

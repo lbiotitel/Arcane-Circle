@@ -19,31 +19,26 @@ MonoBehaviour:
     name: Start 1
     type: 0
     position: {x: 0, y: 0}
-    icon: {fileID: 0}
     data: {fileID: 0}
   - id: 2
     name: Minor 2
     type: 1
     position: {x: 150, y: 0}
-    icon: {fileID: 0}
     data: {fileID: 0}
   - id: 3
     name: Notable 3
     type: 2
     position: {x: 300, y: 0}
-    icon: {fileID: 0}
     data: {fileID: 0}
   - id: 4
     name: Minor 4
     type: 1
     position: {x: 0, y: 150}
-    icon: {fileID: 0}
     data: {fileID: 0}
   - id: 5
     name: Keystone 5
     type: 3
     position: {x: 0, y: 300}
-    icon: {fileID: 0}
     data: {fileID: 0}
   connections:
   - a: 1

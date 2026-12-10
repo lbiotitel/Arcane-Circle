@@ -747,10 +747,11 @@ namespace SkillTree.Editor
             if (sel) FillCircle(c, r + 5f * Mathf.Max(zoom, 0.5f), new Color(1f, 0.8f, 0.2f, 0.9f));
             FillCircle(c, r, new Color(0.06f, 0.06f, 0.07f));
 
-            if (n.icon != null && n.icon.texture != null)
+            var icon = n.data != null ? n.data.icon : null;
+            if (icon != null && icon.texture != null)
             {
-                var tex = n.icon.texture;
-                var tr = n.icon.textureRect;
+                var tex = icon.texture;
+                var tr = icon.textureRect;
                 var uv = new Rect(tr.x / tex.width, tr.y / tex.height, tr.width / tex.width, tr.height / tex.height);
                 float s = r * 1.4f;
                 GUI.DrawTextureWithTexCoords(new Rect(c.x - s / 2, c.y - s / 2, s, s), tex, uv);
@@ -841,7 +842,7 @@ namespace SkillTree.Editor
             EditorGUILayout.LabelField("Skill Node", EditorStyles.boldLabel);
             using (new EditorGUI.DisabledScope(true))
                 EditorGUILayout.PropertyField(p.FindPropertyRelative("id"));
-            foreach (var name in new[] { "name", "type", "position", "icon", "data" })
+            foreach (var name in new[] { "name", "type", "position", "data" })
                 EditorGUILayout.PropertyField(p.FindPropertyRelative(name), true);
 
             EditorGUILayout.Space(8);
