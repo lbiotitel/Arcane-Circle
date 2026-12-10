@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    // 전투 모드, 제자리에서 1~8로 고른 스킬의 범위를 마우스 위치에 표시하고 좌클릭을 누르고 있는 동안 그곳으로 쏘며 마나를 자동 회복하고 Space로 나간다
+    // 전투 모드, 제자리에서 1~8 또는 휠로 고른 스킬의 범위를 마우스 위치에 표시하고 좌클릭을 누르고 있는 동안 그곳으로 쏘며 마나를 자동 회복하고 Space로 나간다
     public class BattleModeState : State
     {
         private readonly Player player;
@@ -20,11 +20,12 @@ namespace PlayerStates
             this.player = player;
         }
 
-        /// <summary>슬롯이 바뀌었으면 스킬을 다시 만들고 스킬 선택·나가기 입력을 구독한다.</summary>
+        /// <summary>슬롯이 바뀌었으면 스킬을 다시 만들고 스킬 선택·휠·나가기 입력을 구독한다.</summary>
         public override void Enter()
         {
             player.Caster.BuildIfDirty();
             player.Input.OnSkillSelect += player.Caster.Select;
+            player.Input.OnScroll += HandleScroll;
             player.Input.OnBattleExit += player.ExitBattle;
         }
 
@@ -32,6 +33,7 @@ namespace PlayerStates
         public override void Exit()
         {
             player.Input.OnSkillSelect -= player.Caster.Select;
+            player.Input.OnScroll -= HandleScroll;
             player.Input.OnBattleExit -= player.ExitBattle;
             hasAim = false;
             if (player.SkillIndicator != null) player.SkillIndicator.Hide();
@@ -46,6 +48,14 @@ namespace PlayerStates
             player.Caster.Tick(deltaTime);
             UpdateAim();
             if (hasAim && player.Input.IsUseHeld) player.Caster.TryCast(aimPoint);   // 쿨타임·마나가 모자라면 TryCast가 거절한다
+        }
+
+        /// <summary>휠을 내리면 다음 칸, 올리면 이전 칸 스킬을 고른다. 첫 칸·마지막 칸에서는 더 넘어가지 않는다.</summary>
+        /// <param name="direction">휠 방향 (+1 위, -1 아래)</param>
+        /// <param name="pointer">포인터 화면 좌표 (쓰지 않음)</param>
+        private void HandleScroll(float direction, Vector2 pointer)
+        {
+            player.Caster.Select(player.Caster.SelectedIndex + (direction > 0f ? -1 : 1));   // 범위 밖 칸은 Select가 무시한다
         }
 
         /// <summary>마우스 아래 바닥을 고른 스킬의 사거리로 제한해 조준점을 정하고 범위를 표시한다.</summary>

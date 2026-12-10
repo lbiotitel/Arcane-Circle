@@ -24,14 +24,14 @@ namespace SkillTree.UI
         /// <summary>줌·팬 입력을 구독한다.</summary>
         protected override void OnOpen()
         {
-            input.OnZoom += view.Zoom;
+            input.OnScroll += view.Zoom;
             input.OnPan += view.Pan;
         }
 
         /// <summary>줌·팬 입력 구독을 해제한다.</summary>
         protected override void OnClose()
         {
-            input.OnZoom -= view.Zoom;
+            input.OnScroll -= view.Zoom;
             input.OnPan -= view.Pan;
         }
     }

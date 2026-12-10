@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-100)]
 public class InputController : MonoBehaviour
 {
-    public event Action<float, Vector2> OnZoom;   // (휠 방향 +1/-1, 포인터 화면 좌표)
+    public event Action<float, Vector2> OnScroll;   // 휠을 굴림 (방향 +1 위/-1 아래, 포인터 화면 좌표)
     public event Action<Vector2> OnPan;           // 중간 버튼을 누른 채 움직인 양 (화면 픽셀)
     public event Action OnSkillTreeToggle;        // Tab 키를 누름
     public event Action<Vector2> OnMove;          // WASD 방향 (정규화), 바뀔 때만
@@ -78,7 +78,7 @@ public class InputController : MonoBehaviour
         float scroll = mouse.scroll.ReadValue().y;
         if (scroll != 0f)
         {
-            OnZoom?.Invoke(Mathf.Sign(scroll), mouse.position.ReadValue());
+            OnScroll?.Invoke(Mathf.Sign(scroll), mouse.position.ReadValue());
         }
         if (mouse.middleButton.isPressed)
         {
