@@ -18,6 +18,7 @@ public class InGameController : MonoBehaviour
     [SerializeField] private Enemies.EnemySequenceData stageSequence;   // 단계 순서대로 담은 적 목록
     [SerializeField, FormerlySerializedAs("breakableSpawner")] private Enemies.EnemySpawner enemySpawner;
     [SerializeField] private Enemies.RewardSpawner rewardSpawner;
+    [SerializeField] private StageUI stageUI;   // 현재 단계 표시
     private Enemies.StageController stage;
 
     public Enemies.StageController Stage => stage;   // 콘솔 등 외부에서 읽기용
@@ -53,7 +54,7 @@ public class InGameController : MonoBehaviour
         events = Managers.Event;
         player = PlayerFactory.Create(playerSpawnPoint.position, playerSpawnPoint.rotation, gameObject.scene);
         player.GetComponent<InteractionController>().SetHeldLabel(heldItemLabel);
-        stage = new Enemies.StageController(stageSequence, Managers.Player.Kills, player.Input, enemySpawner);   // 스포너가 적을 세우기 전에 첫 단계를 넘긴다
+        stage = new Enemies.StageController(stageSequence, Managers.Player.Kills, player.Input, enemySpawner, stageUI);   // 스포너가 적을 세우기 전에 첫 단계를 넘긴다
         enemySpawner.Init(player, Managers.Player.Kills, stageSequence);
         rewardSpawner.Init(player);
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
