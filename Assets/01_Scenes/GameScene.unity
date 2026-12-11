@@ -4636,6 +4636,7 @@ Transform:
   - {fileID: 857372858}
   - {fileID: 1347883682}
   - {fileID: 1529081876}
+  - {fileID: 2053889214}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
@@ -10005,11 +10006,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72c22dfc31755f54385b1a7ae21ff62e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::BattleAtmosphere
-  fogColor: {r: 0.05, g: 0.12, b: 0.07, a: 1}
-  fogDensity: 0.08
-  ambientColor: {r: 0.12, g: 0.2, b: 0.14, a: 1}
+  fogColor: {r: 0.12, g: 0.22, b: 0.15, a: 1}
+  fogDensity: 0.035
+  ambientColor: {r: 0.5, g: 0.6, b: 0.5, a: 1}
   sun: {fileID: 410087040}
-  sunIntensity: 0.1
+  sunIntensity: 0.5
 --- !u!4 &790320943
 Transform:
   m_ObjectHideFlags: 0
@@ -14817,20 +14818,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::InGameController
   playerSpawnPoint: {fileID: 1333862774}
   heldItemLabel: {fileID: 1329103026}
-  stageSequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
   enemySpawner: {fileID: 893544497}
   rewardSpawner: {fileID: 2144953968}
-  stageUI: {fileID: 1797571136}
+  stage: {fileID: 2053889215}
   statGUI: {fileID: 508444253}
   playerHUD: {fileID: 384164892}
   interactionPromptUI: {fileID: 2068587893}
   crosshairUI: {fileID: 964099353}
-  mapData: {fileID: 11400000, guid: 194eab5e01eb5784dbf7d8919eb2258a, type: 2}
-  mapLayout: {fileID: 857372859}
-  corridorBuilder: {fileID: 1347883683}
-  signBoard: {fileID: 1529081877}
-  roomBanner: {fileID: 463260332}
-  signDelay: 2.5
 --- !u!4 &1183428657
 Transform:
   m_ObjectHideFlags: 0
@@ -26172,6 +26166,59 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5b705f897d5a57342a7a64d1ff0a4413, type: 3}
   m_PrefabInstance: {fileID: 2050769858}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2053889213
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2053889214}
+  - component: {fileID: 2053889215}
+  m_Layer: 0
+  m_Name: StageController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2053889214
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053889213}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 404638047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2053889215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053889213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d91755a0f7338994c8fbe4c5f14a01f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Enemies.StageController
+  sequence: {fileID: 11400000, guid: 082396a039ecdc04ba00b303da657fda, type: 2}
+  spawner: {fileID: 893544497}
+  stageUI: {fileID: 1797571136}
+  mapData: {fileID: 11400000, guid: 194eab5e01eb5784dbf7d8919eb2258a, type: 2}
+  layout: {fileID: 857372859}
+  corridorBuilder: {fileID: 1347883683}
+  signBoard: {fileID: 1529081877}
+  roomBanner: {fileID: 463260332}
+  signDelay: 2.5
 --- !u!1001 &2055366876
 PrefabInstance:
   m_ObjectHideFlags: 0
