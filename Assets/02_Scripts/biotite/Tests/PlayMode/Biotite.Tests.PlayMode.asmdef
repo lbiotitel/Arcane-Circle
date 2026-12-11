@@ -2,7 +2,7 @@
     "name": "Biotite.Tests.PlayMode",
     "rootNamespace": "",
     "references": [
-        "Biotite",
+        "Game",
         "UniTask",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

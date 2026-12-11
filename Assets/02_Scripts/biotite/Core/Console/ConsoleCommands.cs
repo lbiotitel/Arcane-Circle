@@ -4,6 +4,7 @@ using System.Globalization;
 using Enemies;
 using Currencies;
 using Items;
+using Relics;
 using Skills;
 using Stats;
 using UnityEngine;
@@ -27,6 +28,9 @@ public static class ConsoleCommands
         console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
         console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill, SkillIds);
         console.Register("Spawn Item", "Spawn Item <아이템 id> [수량]", SpawnItem, ItemIds);
+        console.Register("Add All Relics", "Add All Relics", AddAllRelics);
+        console.Register("Remove Relic", "Remove Relic <유물 id>", RemoveRelic, OwnedRelicIds);
+        console.Register("Remove All Relics", "Remove All Relics", RemoveAllRelics);
         console.Register("Next", "Next", NextStage);
         console.Register("Prev", "Prev", PrevStage);
         console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
@@ -76,13 +80,81 @@ public static class ConsoleCommands
     }
 
     /// <summary>자동완성용 아이템 id 목록을 만든다.</summary>
-    /// <returns>로드된 아이템 id</returns>
+    /// <returns>로드된 아이템 id와 전체 유물 id</returns>
     private static IEnumerable<string> ItemIds()
     {
         foreach (ItemData item in Managers.Resource.GetAll<ItemData>())
         {
             yield return item.Id;
         }
+        foreach (RelicData relic in HoonManagers.Relics.All)
+        {
+            yield return relic.Id;
+        }
+    }
+
+    /// <summary>자동완성용 가진 유물 id 목록을 만든다.</summary>
+    /// <returns>가진 유물 id</returns>
+    private static IEnumerable<string> OwnedRelicIds()
+    {
+        foreach (RelicData relic in HoonManagers.Relics.Owned)
+        {
+            yield return relic.Id;
+        }
+    }
+
+    /// <summary>로드된 아이템과 유물에서 id가 같은 아이템을 찾는다.</summary>
+    /// <param name="id">아이템 id (대소문자 무시)</param>
+    /// <returns>찾은 아이템, 없으면 null</returns>
+    private static ItemData FindItem(string id)
+    {
+        foreach (ItemData item in Managers.Resource.GetAll<ItemData>())
+        {
+            if (string.Equals(item.Id, id, StringComparison.OrdinalIgnoreCase)) return item;
+        }
+        foreach (RelicData relic in HoonManagers.Relics.All)   // 유물은 데이터베이스로만 로드된다
+        {
+            if (string.Equals(relic.Id, id, StringComparison.OrdinalIgnoreCase)) return relic;
+        }
+        return null;
+    }
+
+    /// <summary>아직 없는 유물을 모두 얻는다.</summary>
+    /// <param name="args">없음</param>
+    /// <returns>결과 메시지</returns>
+    private static string AddAllRelics(string[] args)
+    {
+        int count = 0;
+        foreach (RelicData relic in HoonManagers.Relics.All)
+        {
+            if (HoonManagers.Relics.Acquire(relic)) count++;
+        }
+        return $"유물 {count}개를 새로 얻음 (총 {HoonManagers.Relics.Owned.Count}개)";
+    }
+
+    /// <summary>id가 같은 가진 유물을 지운다 (효과 해제·진열장에서 치움).</summary>
+    /// <param name="args">[유물 id]</param>
+    /// <returns>결과 메시지</returns>
+    private static string RemoveRelic(string[] args)
+    {
+        if (args.Length != 1) return "사용법: Remove Relic <유물 id>";
+        if (!(FindItem(args[0]) is RelicData relic)) return $"'{args[0]}' id의 유물이 없음";
+        return HoonManagers.Relics.Remove(relic)
+            ? $"{relic.DisplayName}({relic.Id})을(를) 지움"
+            : $"{relic.DisplayName}({relic.Id})은(는) 가지고 있지 않은 유물";
+    }
+
+    /// <summary>가진 유물을 모두 지운다.</summary>
+    /// <param name="args">없음</param>
+    /// <returns>결과 메시지</returns>
+    private static string RemoveAllRelics(string[] args)
+    {
+        List<RelicData> owned = new List<RelicData>(HoonManagers.Relics.Owned);
+        foreach (RelicData relic in owned)
+        {
+            HoonManagers.Relics.Remove(relic);
+        }
+        return $"유물 {owned.Count}개를 지움";
     }
 
     /// <summary>자동완성용 스탯 이름 목록을 만든다.</summary>
@@ -202,7 +274,7 @@ public static class ConsoleCommands
         return $"'{args[0]}' id의 스킬이 없음";
     }
 
-    /// <summary>id가 같은 아이템을 수량만큼 플레이어 앞에 옆으로 늘어놓아 생성한다.</summary>
+    /// <summary>id가 같은 아이템을 수량만큼 플레이어 앞에 옆으로 늘어놓아 생성한다. 유물은 생성하지 않고 바로 얻는다.</summary>
     /// <param name="args">[아이템 id, 수량(생략하면 1)]</param>
     /// <returns>결과 메시지</returns>
     private static string SpawnItem(string[] args)
@@ -214,18 +286,16 @@ public static class ConsoleCommands
         {
             return $"사용법: Spawn Item <아이템 id> [수량 1~{MAX_SPAWN_COUNT}]";
         }
-        ItemData item = null;
-        foreach (ItemData candidate in Managers.Resource.GetAll<ItemData>())
-        {
-            if (string.Equals(candidate.Id, args[0], StringComparison.OrdinalIgnoreCase))
-            {
-                item = candidate;
-                break;
-            }
-        }
+        ItemData item = FindItem(args[0]);
         if (item == null)
         {
             return $"'{args[0]}' id의 아이템이 없음";
+        }
+        if (item is RelicData relic)   // 유물은 월드 물건이 아니라 보유로 얻는다
+        {
+            return HoonManagers.Relics.Acquire(relic)
+                ? $"{relic.DisplayName}({relic.Id}) 획득"
+                : $"{relic.DisplayName}({relic.Id})은(는) 이미 가진 유물";
         }
         if (item.Prefab == null)
         {
