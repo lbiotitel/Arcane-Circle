@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Combat
 {
-    // 피해 공식: 주문력 × 마법서 배율 × 1.6^등급 × 데미지 배율 × 추가 배율, 크리티컬이면 × 크리티컬 데미지
+    // 피해 공식: 공격력 × 마법서 배율 × 1.6^등급 × 데미지 배율 × 추가 배율, 크리티컬이면 × 크리티컬 데미지
     public static class DamageCalculator
     {
         private const double GRADE_STEP = 1.6;
@@ -12,7 +12,7 @@ namespace Combat
         /// <returns>최종 피해량과 크리티컬 여부</returns>
         public static DamageResult Calculate(DamageContext context)
         {
-            double amount = context.SpellPower * context.SkillMultiplier
+            double amount = context.Attack * context.SkillMultiplier
                 * System.Math.Pow(GRADE_STEP, (int)context.Grade)
                 * context.DamageRate * context.Multiplier;
             bool isCritical = Random.value < context.CritChance;

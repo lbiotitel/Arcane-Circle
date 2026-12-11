@@ -37,15 +37,6 @@ namespace Enemies
             return defeatedBosses.Contains(id);
         }
 
-        /// <summary>보스를 아직 처치하지 않았고 requiredKills번 이상 처치했으면 도전할 수 있다.</summary>
-        /// <param name="id">대상 id</param>
-        /// <param name="requiredKills">도전에 필요한 처치 횟수</param>
-        /// <returns>도전할 수 있는지</returns>
-        public bool CanChallengeBoss(string id, int requiredKills)
-        {
-            return !IsBossDefeated(id) && Get(id) >= requiredKills;
-        }
-
         /// <summary>처치한 적의 횟수를 1 늘리고 알린다.</summary>
         /// <param name="e">처치 이벤트</param>
         private void HandleKilled(EnemyKilledEvent e)

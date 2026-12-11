@@ -17,7 +17,7 @@ MonoBehaviour:
   description: 
   cost: 5.6e+19
   stats:
-  - stat: SpellPower
+  - stat: Attack
     modType: 2
     value: 73
   tags: []

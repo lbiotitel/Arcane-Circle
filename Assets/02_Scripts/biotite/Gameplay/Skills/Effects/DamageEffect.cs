@@ -18,7 +18,7 @@ namespace Skills
             double elementRate = stats.GetValue(EStatType.AllElementDamage) + stats.GetValue(ToElementStat(context.Data.Element)) - 1d;   // 1 + 전 속성% + 자기 속성%
             double damageRate = stats.GetValue(EStatType.Damage) * elementRate;
             damageable.TakeDamage(new DamageContext(
-                stats.GetValue(EStatType.SpellPower),
+                stats.GetValue(EStatType.Attack),
                 context.SkillDamage,
                 context.Data.Grade,
                 damageRate,

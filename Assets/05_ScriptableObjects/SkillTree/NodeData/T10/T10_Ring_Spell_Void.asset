@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: T10_Ring_Spell_Void
   m_EditorClassIdentifier: Biotite::SkillTree.NodeData
   id: T10_Ring_Spell_Void
+  icon: {fileID: 0}
   description: 
   cost: 3200000000000
   stats:
-  - stat: SpellPower
+  - stat: Attack
     modType: 1
     value: 3
   - stat: CritDamage

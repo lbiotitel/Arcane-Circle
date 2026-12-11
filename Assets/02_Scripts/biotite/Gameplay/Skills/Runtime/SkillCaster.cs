@@ -7,46 +7,50 @@ using Object = UnityEngine.Object;
 
 namespace Skills
 {
-    // 슬롯 스킬을 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 슬롯이 바뀌었을 때만 다시 만든다
+    // 받은 스킬 목록으로 스킬을 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 목록이 바뀌었을 때만 다시 만든다
     public class SkillCaster : IDisposable
     {
-        private readonly Player self;
-        private readonly SkillContainer container;
+        private readonly Entity self;
+        private IReadOnlyList<SkillData> source;   // 스킬을 만들 데이터 목록 (빈 칸은 null)
         private readonly List<SkillBase> skills = new List<SkillBase>();
         private readonly List<Projectile> projectiles = new List<Projectile>();
         private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
         private readonly List<IDamageable> hitBuffer = new List<IDamageable>();   // 한 번 판정에서 맞은 적
         private readonly List<Vector3> impactBuffer = new List<Vector3>();        // 한 번 판정에서 도착 VFX를 낼 위치
-        private bool dirty = true;   // 슬롯이 바뀌어 다시 만들어야 하는지
+        private bool dirty = true;   // 목록이 바뀌어 다시 만들어야 하는지
 
         public IReadOnlyList<SkillBase> Skills => skills;
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
 
         public int SelectedIndex { get; private set; }   // 1~8로 고른 스킬 칸 (Skills 순번)
         public event Action<int> OnSelected;             // 고른 칸이 바뀌었음
-        public SkillVfxData SelectedVfx => SelectedIndex < skills.Count && skills[SelectedIndex].Data is ActiveSkillData active ? active.Vfx : null;   // 고른 스킬의 범위 데이터, 없으면 null
 
-        /// <summary>시전자와 슬롯 컨테이너를 받아 슬롯 변경을 구독한다.</summary>
+        /// <summary>시전자를 받아 만든다. 스킬 목록은 SetSkills로 받는다.</summary>
         /// <param name="self">시전자</param>
-        /// <param name="container">슬롯을 가진 스킬 컨테이너</param>
-        public SkillCaster(Player self, SkillContainer container)
+        public SkillCaster(Entity self)
         {
             this.self = self;
-            this.container = container;
-            container.OnSlotsChanged += MarkDirty;
         }
 
-        /// <summary>슬롯이 바뀌었을 때만 슬롯 데이터로 스킬을 다시 만든다.</summary>
+        /// <summary>스킬을 만들 데이터 목록을 받고, 다음 BuildIfDirty에서 다시 만들게 표시한다.</summary>
+        /// <param name="skillData">스킬 데이터 목록 (빈 칸은 null)</param>
+        public void SetSkills(IReadOnlyList<SkillData> skillData)
+        {
+            source = skillData;
+            dirty = true;
+        }
+
+        /// <summary>목록이 바뀌었을 때만 받은 데이터로 스킬을 다시 만든다.</summary>
         public void BuildIfDirty()
         {
-            if (!dirty)
+            if (!dirty || source == null)
             {
                 return;
             }
             dirty = false;
             skills.Clear();
-            foreach (SkillData data in container.Slots)
+            foreach (SkillData data in source)
             {
                 SkillBase skill = SkillFactory.Create(data, this);
                 if (skill != null)
@@ -76,6 +80,17 @@ namespace Skills
             return SelectedIndex < skills.Count && skills[SelectedIndex].TryCast(self, aimPoint);
         }
 
+        /// <summary>쓸 수 있는 스킬을 모두 조준점으로 시전한다.</summary>
+        /// <param name="aimPoint">조준한 지점</param>
+        /// <returns>하나라도 시전했는지</returns>
+        public bool TryCastAll(Vector3 aimPoint)
+        {
+            bool cast = false;
+            foreach (SkillBase skill in skills)
+                if (skill.TryCast(self, aimPoint)) cast = true;
+            return cast;
+        }
+
         /// <summary>스킬 쿨타임을 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public void Tick(float deltaTime)
@@ -91,6 +106,7 @@ namespace Skills
                 impactBuffer.Clear();
                 bool finished = projectile.Tick(deltaTime, hitBuffer, impactBuffer);
                 ApplyStrike(projectile.Context);
+                if (i >= projectiles.Count || projectiles[i] != projectile) continue;   // 맞힌 결과로 Stop이 불려 이미 정리됨
                 if (finished)
                 {
                     projectiles.RemoveAt(i);
@@ -119,12 +135,12 @@ namespace Skills
             GameObject prefab = context.Data.Vfx.Prefab;
             if (prefab != null)
             {
-                projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab, self.EnemyMask));
+                projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab, self.TargetMask));
                 return;
             }
             hitBuffer.Clear();
             impactBuffer.Clear();
-            Projectile.StrikeInstant(context, self.EnemyMask, hitBuffer, impactBuffer);
+            Projectile.StrikeInstant(context, self.TargetMask, hitBuffer, impactBuffer);
             ApplyStrike(context);
         }
 
@@ -143,10 +159,9 @@ namespace Skills
             impacts.Clear();
         }
 
-        /// <summary>슬롯 구독을 해제하고 풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
+        /// <summary>풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
         public void Dispose()
         {
-            container.OnSlotsChanged -= MarkDirty;
             foreach (Projectile projectile in projectiles)
             {
                 if (projectile.Instance != null)
@@ -169,12 +184,6 @@ namespace Skills
             }
             pools.Clear();
             skills.Clear();
-        }
-
-        /// <summary>슬롯이 바뀌었음을 표시한다.</summary>
-        private void MarkDirty()
-        {
-            dirty = true;
         }
 
         /// <summary>도착 VFX가 있으면 풀에서 꺼내 그 자리에서 처음부터 재생한다.</summary>

@@ -1,12 +1,12 @@
-using System;
 using Combat;
 using DG.Tweening;
+using Stats;
 using UnityEngine;
 
 namespace Enemies
 {
-    // 파괴의 방에 생성되는 부술 대상, 맞으면 튀어 오르며 Hp가 0이 되면 알린다, 프리즘이면 셰이더로 무지개를 입히고 제한 시간이 지나면 사라진다
-    public class Enemy : MonoBehaviour, IDamageable
+    // 전투에 세우는 일반 스프라이트 적, 데이터 스탯으로 체력·공격력을 갖고 쿨타임마다 대상에게 스킬을 쓰며 뒤로 뺐다 찌르는 연출을 낸다, 종류별 배율은 자식이 정한다
+    public class Enemy : Entity
     {
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
         private static readonly int PrismId = Shader.PropertyToID("_Prism");
@@ -19,8 +19,9 @@ namespace Enemies
 
         [SerializeField] private Transform targetPoint;   // 피해 숫자·보상을 낼 위치, 비우면 자기 위치
 
-        [SerializeField] private Transform model;         // 펀치·팝인으로 크기를 바꿀 루트, 비우면 자기 자신
+        [SerializeField] private Transform model;         // 펀치·팝인·공격 연출로 움직일 루트, 비우면 자기 자신
         private Vector3 modelBaseScale;                   // 펀치가 돌아올 원래 크기
+        private Tween scaleTween;                         // 팝인·펀치 크기 연출 (공격 연출과 따로 멈추려고 보관)
 
         [SerializeField] private SpriteRenderer spriteRenderer;   // 스프라이트 적이면 애니메이션을 그릴 렌더러, 비우면 3D 모델
         [SerializeField] private Animator animator;               // 데이터의 컨트롤러를 끼울 애니메이터
@@ -28,24 +29,27 @@ namespace Enemies
         [SerializeField] private BoxCollider hitBox;              // 스프라이트 크기에 맞출 클릭·피격 판정
 
         [SerializeField] private EnemyHpBar hpBar;   // 머리 위 자기 체력 막대, 비우면 표시 안 함
-        private bool ownHpBar;                       // 이번에 자기 체력 막대를 쓰는지 (보스는 위쪽 큰 막대)
 
         private MaterialPropertyBlock flashBlock;   // 스프라이트에 피격 흰색 정도·프리즘 여부를 넣을 블록
 
-        private float escapeRemaining;    // 사라지기까지 남은 시간 (초)
+        [SerializeField] private Vector2 firstAttackDelay = new Vector2(0.5f, 1.5f);   // 생긴 뒤 첫 공격까지 기다리는 시간 최소·최대 (초), 다 같이 쏘지 않게
+        [SerializeField, Min(0f)] private float windUpDistance = 0.3f;     // 공격 전에 뒤로 빼는 거리 (m)
+        [SerializeField, Min(0f)] private float windUpDuration = 0.12f;
+        [SerializeField, Min(0f)] private float lungeDistance = 0.6f;      // 앞으로 찌르는 거리 (m)
+        [SerializeField, Min(0f)] private float lungeDuration = 0.08f;
+        [SerializeField, Min(0f)] private float recoverDuration = 0.15f;   // 제자리로 돌아오는 시간 (초)
+        private Entity target;           // 공격할 대상, Init으로 받는다
+        private float attackWait;        // 첫 공격까지 남은 시간 (초)
+        private Sequence attackSequence;
 
-        public double Hp { get; private set; }
-        public double MaxHp { get; private set; }
-        public bool IsPrism { get; private set; }
-        public float EscapeRemaining => escapeRemaining;   // 사라지기까지 남은 시간 (초)
-        public float TimeLimit { get; private set; }       // 제한 시간 (초), 0이면 없음
+        public virtual bool IsPrism => false;
+        public virtual double RewardMultiplier => 1d;        // 처치 보상 배율
+        protected virtual float HpMultiplier => 1f;          // 데이터 최대 체력에 곱할 배율
+        protected virtual float SizeMultiplier => 1f;
+        protected virtual bool UsesOwnHpBar => true;         // 머리 위 자기 체력 막대를 쓸지 (보스는 위쪽 큰 막대)
         public EnemyData Data { get; private set; }
         public Transform TargetPoint => targetPoint != null ? targetPoint : transform;
         private Transform PunchTarget => model != null ? model : transform;
-
-        public event Action<Enemy, DamageResult> OnDamaged;
-        public event Action<Enemy> OnBroken;
-        public event Action<Enemy> OnEscaped;   // 제한 시간 안에 부서지지 않음
 
         /// <summary>펀치가 돌아올 크기와 기본 컨트롤러를 기억한다.</summary>
         private void Awake()
@@ -55,79 +59,112 @@ namespace Enemies
             flashBlock = new MaterialPropertyBlock();
         }
 
-        /// <summary>풀에 돌아갈 때 펀치·피격 흰색을 멈추고 원래대로 되돌린다.</summary>
+        /// <summary>풀에 돌아갈 때 연출을 멈춰 원래대로 되돌리고 날아가던 투사체를 거둔다.</summary>
         private void OnDisable()
         {
-            PunchTarget.DOKill();
+            scaleTween?.Kill();
             PunchTarget.localScale = modelBaseScale;
+            StopAttackMotion();
             DOTween.Kill(flashBlock);
             SetFlash(0f);
+            Caster?.Stop();
         }
 
-        /// <summary>데이터를 받고 체력·크기를 정한 뒤 톡 커지며 나타난다. 프리즘이면 무지개를 켜고, 제한 시간이 있으면 잰다.</summary>
-        /// <param name="data">이번에 맡을 대상 데이터</param>
-        /// <param name="prism">프리즘 대상인지</param>
-        /// <param name="hpMultiplier">기본 체력에 곱할 배율</param>
-        /// <param name="sizeMultiplier">크기 배율</param>
-        /// <param name="timeLimit">사라지기까지의 시간 (초), 0이면 제한 없음</param>
-        /// <param name="useOwnHpBar">머리 위 자기 체력 막대를 쓸지</param>
-        public void Init(EnemyData data, bool prism, float hpMultiplier, float sizeMultiplier, float timeLimit, bool useOwnHpBar)
+        /// <summary>데이터 스탯에 종류별 체력 배율을 걸고 스킬을 준비한 뒤 톡 커지며 나타난다.</summary>
+        /// <param name="data">이번에 맡을 적 데이터</param>
+        /// <param name="attackTarget">공격할 대상, 없으면 공격하지 않음</param>
+        public void Init(EnemyData data, Entity attackTarget)
         {
             Data = data;
-            IsPrism = prism;
-            MaxHp = data.BaseHp * hpMultiplier;
-            Hp = MaxHp;
-            transform.localScale = Vector3.one * sizeMultiplier;
-            TimeLimit = timeLimit;
-            escapeRemaining = timeLimit;
-            SetPrism(prism);
+            InitStats(data.Stats);
+            if (!Mathf.Approximately(HpMultiplier, 1f)) Stats.AddModifier(EStatType.MaxHp, new StatModifier(HpMultiplier - 1d, EStatModType.PercentMult, this));   // 최대치가 늘면 체력도 같이 찬다
+            Caster.SetSkills(data.Skills);
+            Caster.BuildIfDirty();
+            target = attackTarget;
+            attackWait = Random.Range(firstAttackDelay.x, firstAttackDelay.y);
+            transform.localScale = Vector3.one * SizeMultiplier;
             ApplyAnimation(data);
-            ownHpBar = useOwnHpBar;
             if (hpBar != null) hpBar.Hide();
+            OnInit();
             PopIn();
+        }
+
+        /// <summary>Init 끝에 종류별로 덧붙일 준비, 자식이 필요하면 바꾼다.</summary>
+        protected virtual void OnInit()
+        {
         }
 
         /// <summary>크기 0에서 원래 크기로 톡 커지며 나타난다.</summary>
         private void PopIn()
         {
-            Transform target = PunchTarget;
-            target.DOKill();
-            target.localScale = Vector3.zero;
-            target.DOScale(modelBaseScale, POP_IN_DURATION).SetEase(Ease.OutBack);
+            scaleTween?.Kill();
+            PunchTarget.localScale = Vector3.zero;
+            scaleTween = PunchTarget.DOScale(modelBaseScale, POP_IN_DURATION).SetEase(Ease.OutBack);
         }
 
-        /// <summary>제한 시간이 있으면 줄이고 다 되면 사라졌다고 알린다.</summary>
+        /// <summary>스킬 쿨타임·투사체를 돌리며 쓸 수 있는 스킬을 대상에게 쓴다.</summary>
         private void Update()
         {
-            if (TimeLimit <= 0f || Hp <= 0) return;
-            escapeRemaining -= Time.deltaTime;
-            if (escapeRemaining <= 0f) OnEscaped?.Invoke(this);
+            if (IsDead) return;
+            float deltaTime = Time.deltaTime;
+            TickAttack(deltaTime);
         }
 
-        /// <summary>계산기에 피해를 맡기고 결과만큼 Hp를 줄이고 튀어 오른다. 0이 되면 부서졌다고 알린다.</summary>
-        /// <param name="context">피해 계산에 필요한 공격 정보</param>
-        public void TakeDamage(DamageContext context)
+        /// <summary>첫 공격 대기가 끝났고 대상이 살아 있으면 쓸 수 있는 스킬을 모두 쓰고, 썼으면 공격 연출을 낸다.</summary>
+        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
+        private void TickAttack(float deltaTime)
         {
-            if (Hp <= 0 || !gameObject.activeInHierarchy) return;   // 풀에 돌아간 대상은 늦게 온 투사체에 맞지 않는다
-            DamageResult result = DamageCalculator.Calculate(context);
-            Hp = Math.Max(0, Hp - result.Amount);
+            Caster.Tick(deltaTime);
+            if (target == null || target.IsDead) return;
+            if (attackWait > 0f)
+            {
+                attackWait -= deltaTime;
+                return;
+            }
+            Vector3 aim = target.transform.position;
+            if (Caster.TryCastAll(aim)) PlayAttack(aim);
+        }
+
+        /// <summary>공격 애니메이션을 틀고 모델을 대상 반대쪽으로 뺐다가 대상 쪽으로 찌른 뒤 제자리로 돌린다.</summary>
+        /// <param name="aim">공격한 대상 위치</param>
+        private void PlayAttack(Vector3 aim)
+        {
+            if (animator != null) animator.SetTrigger(Defines.AnimatorParam.AttackId);
+            Vector3 direction = aim - transform.position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) return;
+            Vector3 local = transform.InverseTransformVector(direction.normalized);   // 크기 배율을 빼고 모델 기준 방향으로
+            Transform motionTarget = PunchTarget;
+            StopAttackMotion();
+            attackSequence = DOTween.Sequence()
+                .Append(motionTarget.DOLocalMove(-local * windUpDistance, windUpDuration).SetEase(Ease.OutQuad))
+                .Append(motionTarget.DOLocalMove(local * lungeDistance, lungeDuration).SetEase(Ease.InQuad))
+                .Append(motionTarget.DOLocalMove(Vector3.zero, recoverDuration).SetEase(Ease.OutQuad));
+        }
+
+        /// <summary>진행 중인 공격 연출을 멈추고 모델을 제자리에 둔다.</summary>
+        private void StopAttackMotion()
+        {
+            attackSequence?.Kill();
+            attackSequence = null;
+            if (model != null) model.localPosition = Vector3.zero;
+        }
+
+        /// <summary>튀어 오르고 하얗게 번쩍이며 머리 위 체력 막대를 갱신한다.</summary>
+        /// <param name="result">받은 피해</param>
+        protected override void PlayHitFeedback(DamageResult result)
+        {
             Punch();
             Flash();
-            if (ownHpBar && hpBar != null) hpBar.SetRatio(MaxHp > 0 ? (float)(Hp / MaxHp) : 0f);
-            OnDamaged?.Invoke(this, result);
-            if (Hp <= 0)
-            {
-                OnBroken?.Invoke(this);
-            }
+            if (UsesOwnHpBar && hpBar != null) hpBar.SetRatio(MaxHp > 0 ? (float)(Hp / MaxHp) : 0f);
         }
 
         /// <summary>이전 펀치를 원래 크기로 되돌리고 PUNCH_SCALE배까지 튀었다 돌아오게 한다.</summary>
         private void Punch()
         {
-            Transform target = PunchTarget;
-            target.DOKill();
-            target.localScale = modelBaseScale;
-            target.DOPunchScale(modelBaseScale * (PUNCH_SCALE - 1f), PUNCH_DURATION, 6, 0.6f);
+            scaleTween?.Kill();
+            PunchTarget.localScale = modelBaseScale;
+            scaleTween = PunchTarget.DOPunchScale(modelBaseScale * (PUNCH_SCALE - 1f), PUNCH_DURATION, 6, 0.6f);
         }
 
         /// <summary>스프라이트를 하얗게 칠했다가 FLASH_DURATION 동안 원래 색으로 돌린다. 연달아 맞으면 처음부터 다시 한다.</summary>
@@ -150,7 +187,7 @@ namespace Enemies
 
         /// <summary>셰이더의 프리즘 무지개를 켜거나 끈다.</summary>
         /// <param name="prism">켤지</param>
-        private void SetPrism(bool prism)
+        protected void SetPrism(bool prism)
         {
             if (spriteRenderer == null) return;
             spriteRenderer.GetPropertyBlock(flashBlock);
@@ -159,7 +196,7 @@ namespace Enemies
         }
 
         /// <summary>데이터의 컨트롤러를 끼워 첫 프레임을 그린 뒤 판정 박스를 스프라이트 크기에 맞춘다.</summary>
-        /// <param name="data">대상 데이터</param>
+        /// <param name="data">적 데이터</param>
         private void ApplyAnimation(EnemyData data)
         {
             if (spriteRenderer == null) return;

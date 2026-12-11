@@ -129,12 +129,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75f2e6c7f9e656d4dbb2a2e60029fbbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObject
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 1
   targetPoint: {fileID: 7195548541526524188}
   model: {fileID: 7195548541526524188}
   spriteRenderer: {fileID: 3256345844452706160}
   animator: {fileID: 7329913133597854779}
   hitBox: {fileID: 402465573499665012}
   hpBar: {fileID: 6748871194654409696}
+  firstAttackDelay: {x: 0.5, y: 1.5}
+  windUpDistance: 0.3
+  windUpDuration: 0.12
+  lungeDistance: 0.6
+  lungeDuration: 0.08
+  recoverDuration: 0.15
 --- !u!114 &7220719139043599844
 MonoBehaviour:
   m_ObjectHideFlags: 0

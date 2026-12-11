@@ -1,3 +1,4 @@
+using Combat;
 using Stats;
 using UnityEngine;
 
@@ -29,26 +30,26 @@ namespace Skills
             elapsed = float.MaxValue;
         }
 
-        /// <summary>쿨타임과 마나 부족 여부를 갱신하고 남은 발을 쏜다.</summary>
+        /// <summary>쿨타임과 마나 부족 여부를 갱신하고 남은 발을 쏜다. 마나가 없는 시전자는 마나를 따지지 않는다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
-        public override void Tick(float deltaTime, Player self)
+        public override void Tick(float deltaTime, Entity self)
         {
             if (elapsed < float.MaxValue) elapsed += deltaTime;
             StatContainer stats = self.Stats;
             cooldown = (float)(data.Cooldown / stats.GetValue(EStatType.CooldownAcceleration));
-            lacksMana = stats.GetValue(EStatType.Mana) < GetCost(stats);
+            lacksMana = stats.Contains(EStatType.Mana) && stats.GetValue(EStatType.Mana) < GetCost(stats);
             TickShots(deltaTime, self);
         }
 
-        /// <summary>쿨타임이 찼고 마나가 있으면 마나를 쓰고 조준점으로 첫 발을 쏜다.</summary>
+        /// <summary>쿨타임이 찼고 마나가 있으면 마나를 쓰고 조준점으로 첫 발을 쏜다 (마나가 없는 시전자는 쓰지 않음).</summary>
         /// <param name="self">시전자</param>
         /// <param name="aimPoint">조준한 바닥 지점</param>
         /// <returns>시전했는지</returns>
-        public override bool TryCast(Player self, Vector3 aimPoint)
+        public override bool TryCast(Entity self, Vector3 aimPoint)
         {
             if (elapsed < cooldown || lacksMana || data.Vfx == null) return false;
-            self.Stats.Decrease(EStatType.Mana, GetCost(self.Stats));
+            if (self.Stats.Contains(EStatType.Mana)) self.Stats.Decrease(EStatType.Mana, GetCost(self.Stats));
             elapsed = 0f;
             shotAim = aimPoint;
             pendingShots = data.ShotCount;
@@ -68,7 +69,7 @@ namespace Skills
         /// <summary>남은 발을 간격마다 발 수로 나눈 피해로 조준점에 쏜다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
-        private void TickShots(float deltaTime, Player self)
+        private void TickShots(float deltaTime, Entity self)
         {
             if (pendingShots <= 0) return;
             shotTimer -= deltaTime;

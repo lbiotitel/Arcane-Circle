@@ -1,14 +1,14 @@
 using System;
 using GameEvents;
 
-// UI 열림·닫힘, 전투 모드 이벤트와 CrosshairUI를 잇는다: UI가 열려 있거나 전투 중이면 숨긴다
+// UI 열림·닫힘, 전투 모드 이벤트와 CrosshairUI를 잇는다: UI가 열려 있거나 전투 중이면 중앙 점을 숨기고, 전투 중 UI가 닫혀 있으면 마우스 커서를 크로스헤어로 바꾼다
 public class CrosshairPresenter : IDisposable
 {
     private readonly EventManager events;
     private readonly CrosshairUI view;
 
     private bool uiOpen;   // UI가 하나라도 열려 있는지
-    private bool battle;   // 전투 중인지 (커서로 조준하므로 점이 필요 없음)
+    private bool battle;   // 전투 중인지 (크로스헤어 커서로 적을 클릭하므로 중앙 점이 필요 없음)
 
     /// <summary>UI·전투 이벤트를 구독하고 점을 보이게 한다.</summary>
     /// <param name="events">UI 열림·닫힘, 전투 모드 이벤트를 받을 이벤트 매니저</param>
@@ -55,9 +55,10 @@ public class CrosshairPresenter : IDisposable
         Refresh();
     }
 
-    /// <summary>UI가 닫혀 있고 전투 중이 아닐 때만 점을 보인다.</summary>
+    /// <summary>UI가 닫혀 있고 전투 중이 아닐 때만 점을 보이고, 전투 중이고 UI가 닫혀 있으면 커서를 크로스헤어로 바꾼다.</summary>
     private void Refresh()
     {
         view.SetVisible(!uiOpen && !battle);
+        view.SetCursorCrosshair(battle && !uiOpen);
     }
 }
