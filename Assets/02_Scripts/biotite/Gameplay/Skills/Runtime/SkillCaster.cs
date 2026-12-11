@@ -7,12 +7,14 @@ using Object = UnityEngine.Object;
 
 namespace Skills
 {
-    // 받은 스킬 목록으로 스킬을 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 목록이 바뀌었을 때만 다시 만든다
+    // 받은 평타·스킬 목록으로 스킬을 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 목록이 바뀌었을 때만 다시 만든다
     public class SkillCaster : IDisposable
     {
         private readonly Entity self;
         private IReadOnlyList<SkillData> source;   // 스킬을 만들 데이터 목록 (빈 칸은 null)
         private readonly List<SkillBase> skills = new List<SkillBase>();
+        private BasicAttackSkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
+        private BasicAttackSkill basicAttack;
         private readonly List<Projectile> projectiles = new List<Projectile>();
         private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
@@ -21,6 +23,7 @@ namespace Skills
         private bool dirty = true;   // 목록이 바뀌어 다시 만들어야 하는지
 
         public IReadOnlyList<SkillBase> Skills => skills;
+        public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
 
         /// <summary>시전자를 받아 만든다. 스킬 목록은 SetSkills로 받는다.</summary>
@@ -38,7 +41,15 @@ namespace Skills
             dirty = true;
         }
 
-        /// <summary>목록이 바뀌었을 때만 받은 데이터로 스킬을 다시 만든다.</summary>
+        /// <summary>평타 데이터를 받고, 다음 BuildIfDirty에서 다시 만들게 표시한다.</summary>
+        /// <param name="data">평타 데이터 (null이면 평타 없음)</param>
+        public void SetBasicAttack(BasicAttackSkillData data)
+        {
+            basicAttackSource = data;
+            dirty = true;
+        }
+
+        /// <summary>목록이 바뀌었을 때만 받은 데이터로 평타와 스킬을 다시 만든다.</summary>
         public void BuildIfDirty()
         {
             if (!dirty || source == null)
@@ -46,6 +57,7 @@ namespace Skills
                 return;
             }
             dirty = false;
+            basicAttack = basicAttackSource != null ? new BasicAttackSkill(basicAttackSource, this) : null;
             skills.Clear();
             foreach (SkillData data in source)
             {
@@ -58,21 +70,25 @@ namespace Skills
             OnBuilt?.Invoke();
         }
 
-        /// <summary>쓸 수 있는 스킬을 모두 조준점으로 시전한다.</summary>
-        /// <param name="aimPoint">조준한 지점</param>
-        /// <returns>하나라도 시전했는지</returns>
-        public bool TryCastAll(Vector3 aimPoint)
+        /// <summary>평타 간격이 지났으면 평타를 치고, 모든 스킬을 충전한 뒤 다 찬 스킬을 대상에게 시전한다.</summary>
+        /// <param name="aimPoint">평타를 노린 대상이 없을 때 쏠 조준점</param>
+        /// <param name="attackTarget">평타가 노릴 대상, 없으면 null</param>
+        /// <param name="skillTarget">충전된 스킬을 쓸 대상, null이면 충전만 한다</param>
+        /// <returns>평타를 쳤는지</returns>
+        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget)
         {
-            bool cast = false;
-            foreach (SkillBase skill in skills)
-                if (skill.TryCast(self, aimPoint)) cast = true;
-            return cast;
+            if (basicAttack == null || !basicAttack.TryCast(self, attackTarget, aimPoint)) return false;
+            foreach (SkillBase skill in skills) skill.OnBasicAttack(self);
+            if (skillTarget == null || !skillTarget.IsTargetable) return true;
+            foreach (SkillBase skill in skills) skill.TryCast(self, skillTarget, skillTarget.Position);
+            return true;
         }
 
-        /// <summary>스킬 쿨타임을 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
+        /// <summary>평타 간격과 스킬 상태를 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public void Tick(float deltaTime)
         {
+            basicAttack?.Tick(deltaTime, self);
             for (int i = 0; i < skills.Count; i++)
             {
                 skills[i].Tick(deltaTime, self);
@@ -162,6 +178,7 @@ namespace Skills
             }
             pools.Clear();
             skills.Clear();
+            basicAttack = null;
         }
 
         /// <summary>도착 VFX가 있으면 풀에서 꺼내 그 자리에서 처음부터 재생한다.</summary>

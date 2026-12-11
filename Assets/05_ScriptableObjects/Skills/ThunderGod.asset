@@ -17,13 +17,12 @@ MonoBehaviour:
   grade: 4
   icon: {fileID: 21300000, guid: e429059f9aef8e34cac4cc51768ddf12, type: 3}
   element: 3
-  manaCost: 29.5
   vfx: {fileID: 11400000, guid: 5356ff93526970644b1f8115ae05208b, type: 2}
   castSfxKey: Audio/SFX/Skill/Lightning_Cast
   hitSfxKey: Audio/SFX/Skill/Lightning_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  cooldown: 4
+  hitsRequired: 10
   skillDamage: 6.91
   shotCount: 14
   shotInterval: 0.07

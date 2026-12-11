@@ -18,17 +18,16 @@ MonoBehaviour:
   statBlock:
     stats:
     - type: 23
-      baseValue: 7593750
+      baseValue: 30
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 6
-      baseValue: 1
+      baseValue: 0.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  skills:
-  - {fileID: 11400000, guid: 6097fbd2071ee274d8b373ef8d1c3595, type: 2}
-  goldReward: 7.59375
+  basicAttack: {fileID: 11400000, guid: 633922a6ad0bc8f4d9f3674dd73f506f, type: 2}
+  skills: []
   essenceMultiplier: 1

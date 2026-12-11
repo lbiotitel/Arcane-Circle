@@ -17,13 +17,12 @@ MonoBehaviour:
   grade: 0
   icon: {fileID: 21300000, guid: 8962318f92ed8cd4d994e32f33e9f098, type: 3}
   element: 1
-  manaCost: 4.5
   vfx: {fileID: 11400000, guid: a1816fa799eb8aa4a8bdf6f438b31b6b, type: 2}
   castSfxKey: Audio/SFX/Skill/Fireball_Cast
   hitSfxKey: Audio/SFX/Skill/Fireball_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  cooldown: 1.5
+  hitsRequired: 4
   skillDamage: 1.09
   shotCount: 3
   shotInterval: 0.1

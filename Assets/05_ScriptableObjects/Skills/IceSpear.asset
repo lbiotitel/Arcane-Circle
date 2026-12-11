@@ -17,13 +17,12 @@ MonoBehaviour:
   grade: 0
   icon: {fileID: 21300000, guid: ae1de6ae38f897544a368855b6df51ec, type: 3}
   element: 2
-  manaCost: 6
   vfx: {fileID: 11400000, guid: 1ebbe7fcc10152947bff3863496f9771, type: 2}
   castSfxKey: Audio/SFX/Skill/IceSpear_Cast
   hitSfxKey: Audio/SFX/Skill/IceSpear_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  cooldown: 2
+  hitsRequired: 5
   skillDamage: 1.4
   shotCount: 1
   shotInterval: 0.1

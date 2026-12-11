@@ -185,11 +185,6 @@ public static class ConsoleCommands
         if (player == null || player.Stats == null) return "플레이어가 없음";
         StatContainer stats = player.Stats;
         double before = stats.GetValue(type);
-        if (type == EStatType.Mana)
-        {
-            stats.Increase(type, value - before);
-            return $"{type}: {before} → {stats.GetValue(type)}";
-        }
         if (consoleModifiers.TryGetValue(type, out StatModifier previous))
         {
             stats.RemoveModifier(type, previous);

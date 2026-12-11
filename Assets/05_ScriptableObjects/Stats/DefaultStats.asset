@@ -44,11 +44,6 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
-    - type: 5
-      baseValue: 1
-      min: 0.2
-      max: 3.4028234663852886e+38
-      parent: 0
     - type: 16
       baseValue: 1
       min: 0
@@ -76,6 +71,16 @@ MonoBehaviour:
       parent: 0
     - type: 15
       baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 26
+      baseValue: 0
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

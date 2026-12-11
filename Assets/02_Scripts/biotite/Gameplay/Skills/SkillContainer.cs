@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Skills
 {
-    // 플레이어가 익힌 스킬 목록과 장착 슬롯, 배우지 않은 스킬은 모두 배울 수 있다
+    // 플레이어가 익힌 스킬 목록과 장착 슬롯·평타 슬롯, 배우지 않은 스킬은 모두 배울 수 있다
     public class SkillContainer
     {
         public const int DEFAULT_SLOT_COUNT = 4;   // 스탯을 적용하기 전 슬롯 수
@@ -14,9 +14,10 @@ namespace Skills
 
         public IReadOnlyList<SkillData> Learned => learned;
         public IReadOnlyList<SkillData> Slots => slots;
+        public BasicAttackSkillData BasicAttack { get; private set; }   // 평타 슬롯, 비었으면 null
 
         public event Action<SkillData> OnLearned;   // 새로 익힌 스킬
-        public event Action OnSlotsChanged;         // 슬롯 장착·해제
+        public event Action OnSlotsChanged;         // 슬롯·평타 장착·해제
 
         /// <summary>아직 배우지 않은 스킬이면 익힌다.</summary>
         /// <param name="skill">배울 스킬</param>
@@ -77,6 +78,17 @@ namespace Skills
                 return false;
             }
             slots[slotIndex] = null;
+            OnSlotsChanged?.Invoke();
+            return true;
+        }
+
+        /// <summary>평타 슬롯에 평타를 끼운다.</summary>
+        /// <param name="basicAttack">끼울 평타</param>
+        /// <returns>바뀌었는지 (같은 평타거나 null이면 false)</returns>
+        public bool EquipBasicAttack(BasicAttackSkillData basicAttack)
+        {
+            if (basicAttack == null || basicAttack == BasicAttack) return false;
+            BasicAttack = basicAttack;
             OnSlotsChanged?.Invoke();
             return true;
         }

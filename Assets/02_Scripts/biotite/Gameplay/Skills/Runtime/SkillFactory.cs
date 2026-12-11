@@ -9,8 +9,6 @@ namespace Skills
         private static readonly Dictionary<Type, Func<SkillData, SkillCaster, SkillBase>> creators = new Dictionary<Type, Func<SkillData, SkillCaster, SkillBase>>
         {
             { typeof(CooldownSkillData), (data, caster) => new CooldownSkill((CooldownSkillData)data, caster) },
-            { typeof(ClickSkillData), (data, caster) => new ProcSkill((ClickSkillData)data, caster) },
-            { typeof(PassiveSkillData), (data, caster) => new PassiveSkill((PassiveSkillData)data, caster) },
         };
 
         /// <summary>데이터 타입에 등록된 생성 함수로 스킬을 만든다.</summary>

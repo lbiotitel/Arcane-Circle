@@ -5,11 +5,11 @@ namespace Stats
     {
         None = 0,
 
-        // 마나
-        Mana,                   // 현재 마나 (ResourceStat)
-        MaxMana,                // 최대 마나량
-        ManaRegen = 4,          // 초당 자동 마나 회복량 (3번은 삭제된 클릭 마나, 저장된 번호 유지용)
-        ManaCostMultiplier,     // 스킬 마나 소모 배율 (하한 0.2)
+        // 마나 (폐지, hoon 코드가 참조를 지우면 삭제)
+        [System.Obsolete("마나 폐지")] Mana = 1,
+        [System.Obsolete("마나 폐지")] MaxMana = 2,
+        [System.Obsolete("마나 폐지")] ManaRegen = 4,           // 3번은 삭제된 클릭 마나, 저장된 번호 유지용
+        [System.Obsolete("마나 폐지")] ManaCostMultiplier = 5,
 
         // 공격
         Attack,                 // 공격력: 모든 스킬 피해의 기준값
@@ -17,7 +17,7 @@ namespace Stats
         Damage = 7,                // 모든 피해 증가 (배율)
         CritChance,             // 크리티컬 확률 (0~1)
         CritDamage,             // 크리티컬 데미지 배율
-        CooldownAcceleration,   // 쿨타임 가속 (쿨타임 = 기본 / 값)
+        CooldownAcceleration = 10,   // 쿨타임 가속: 평타 1회당 쌓이는 스킬 충전량 (기본 1)
 
         // 속성
         FireDamage,
@@ -44,5 +44,11 @@ namespace Stats
         // 체력
         MaxHp = 23,             // 최대 체력
         Hp = 24,                // 현재 체력 (ResourceStat)
+
+        // 평타
+        AttackSpeed = 25,       // 공격 속도: 평타 간격 = 평타 공격 간격 / 값 (기본 1)
+
+        // 회복
+        HpRegen = 26,           // 전투 중 초당 체력 회복량
     }
 }

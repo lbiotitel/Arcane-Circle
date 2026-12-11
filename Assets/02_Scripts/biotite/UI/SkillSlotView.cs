@@ -2,14 +2,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// HUD 스킬 칸 하나, 아이콘 위로 쿨타임 덮개가 시계 방향으로 걷히고 마나가 모자라면 파랗게 어두워진다
+// HUD 스킬 칸 하나, 평타를 칠수록 아이콘 위 충전 덮개가 시계 방향으로 걷히고 남은 평타 수를 보이며 다 차면 준비 테두리를 켠다
 public class SkillSlotView : MonoBehaviour
 {
     [SerializeField] private Image icon;
-    [SerializeField] private Color lacksManaColor = new Color(0.3f, 0.4f, 0.9f);   // 마나 부족 시 아이콘 색
 
     [SerializeField] private Image cooldownMask;    // Filled·Radial360, 남은 비율만큼 덮는다
-    [SerializeField] private TMP_Text cooldownLabel;    // 남은 초
+    [SerializeField] private TMP_Text cooldownLabel;    // 남은 평타 수
+    [SerializeField] private GameObject readyFrame;     // 다 찼을 때 켜는 금색 테두리, 비우면 표시 안 함
 
     /// <summary>아이콘을 넣는다. null이면 칸을 숨긴다.</summary>
     /// <param name="sprite">스킬 아이콘</param>
@@ -18,22 +18,18 @@ public class SkillSlotView : MonoBehaviour
         gameObject.SetActive(sprite != null);
         icon.sprite = sprite;
         cooldownMask.sprite = sprite;   // 덮개가 아이콘 모양 그대로 덮도록
-        SetState(0f, 0f, false);
+        SetState(0f, 0);
     }
 
-    /// <summary>쿨타임 덮개, 남은 초, 마나 부족 색을 그린다.</summary>
-    /// <param name="ratio">남은 쿨타임 비율 (0~1)</param>
-    /// <param name="remaining">남은 쿨타임 (초)</param>
-    /// <param name="lacksMana">마나가 모자란지</param>
-    public void SetState(float ratio, float remaining, bool lacksMana)
+    /// <summary>충전 덮개와 남은 평타 수를 그린다.</summary>
+    /// <param name="ratio">남은 충전 비율 (0~1)</param>
+    /// <param name="hitsRemaining">시전까지 남은 평타 수</param>
+    public void SetState(float ratio, int hitsRemaining)
     {
         cooldownMask.fillAmount = ratio;
-        bool cooling = ratio > 0f;
-        cooldownLabel.enabled = cooling;
-        if (cooling)
-        {
-            cooldownLabel.text = remaining >= 1f ? Mathf.CeilToInt(remaining).ToString() : remaining.ToString("0.0");
-        }
-        icon.color = lacksMana ? lacksManaColor : Color.white;
+        bool charging = hitsRemaining > 0;
+        cooldownLabel.enabled = charging;
+        if (charging) cooldownLabel.text = hitsRemaining.ToString();
+        if (readyFrame != null && readyFrame.activeSelf != (ratio <= 0f)) readyFrame.SetActive(ratio <= 0f);
     }
 }

@@ -54,6 +54,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 74ec9e0d71e812048b94629352ee4eab, type: 2}
   - {fileID: 11400000, guid: 06039de795ad1db4eafd9eb4c80cb3f5, type: 2}
   boss: {fileID: 11400000, guid: 404d489e588188741b221d0efb95d017, type: 2}
+  floorScale: 1.15
   templateCount: 20
   enemyCount: {x: 5, y: 10}
   area: {x: 4, y: 3}

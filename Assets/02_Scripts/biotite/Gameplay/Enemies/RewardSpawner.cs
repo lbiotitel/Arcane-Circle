@@ -10,15 +10,10 @@ namespace Enemies
     // 보상을 여러 조각으로 나눠 풀에서 뿌리고, 조각이 플레이어에 닿을 때마다 몫을 지급한다
     public class RewardSpawner : MonoBehaviour
     {
-        [SerializeField] private RewardPickup goldPrefab;
-        [SerializeField] private Vector2Int goldCountRange = new Vector2Int(3, 30);   // 골드 조각 수 최소·최대
-        [SerializeField, Min(0f)] private float goldCountPerDigit = 6f;              // 총량이 10배가 될 때마다 늘어날 조각 수
-
         [SerializeField] private RewardPickup essencePrefab;
         [SerializeField] private Vector2Int essenceCountRange = new Vector2Int(5, 60);   // 정수 조각 수 최소·최대
         [SerializeField, Min(0f)] private float essenceCountPerDigit = 6f;                 // 총량이 10배가 될 때마다 늘어날 조각 수
 
-        [SerializeField, Min(0)] private int goldPrewarm = 60;       // 시작할 때 미리 만들어 둘 골드 조각 수
         [SerializeField, Min(0)] private int essencePrewarm = 120;   // 시작할 때 미리 만들어 둘 정수 조각 수
 
         private readonly Dictionary<ECurrencyType, ObjectPool<RewardPickup>> pools = new Dictionary<ECurrencyType, ObjectPool<RewardPickup>>();
@@ -35,9 +30,7 @@ namespace Enemies
         /// <summary>재화별 풀을 만들고 미리 채워 둔다.</summary>
         private void Awake()
         {
-            pools.Add(ECurrencyType.Gold, CreatePool(goldPrefab));
             pools.Add(ECurrencyType.Essence, CreatePool(essencePrefab));
-            Prewarm(pools[ECurrencyType.Gold], goldPrewarm);
             Prewarm(pools[ECurrencyType.Essence], essencePrewarm);
         }
 
@@ -78,15 +71,12 @@ namespace Enemies
             }
         }
 
-        /// <summary>기본 보상에 획득량 스탯을 곱하고 골드와 정수를 조각으로 나눠 position에서 뿌린다.</summary>
+        /// <summary>기본 보상에 획득량 스탯을 곱하고 정수를 조각으로 나눠 position에서 뿌린다.</summary>
         /// <param name="position">뿌릴 위치</param>
-        /// <param name="gold">획득량 스탯 적용 전 골드</param>
         /// <param name="essence">획득량 스탯 적용 전 정수</param>
-        public void Spawn(Vector3 position, double gold, double essence)
+        public void Spawn(Vector3 position, double essence)
         {
-            gold *= player.Stats.GetValue(EStatType.GoldGain);
             essence *= player.Stats.GetValue(EStatType.EssenceGain);
-            Scatter(ECurrencyType.Gold, gold, PieceCount(gold, goldCountRange, goldCountPerDigit), position);
             Scatter(ECurrencyType.Essence, essence, PieceCount(essence, essenceCountRange, essenceCountPerDigit), position);
         }
 

@@ -48,7 +48,7 @@ public class Managers : MonoBehaviour
         instance = this;
 
         events = new EventManager();
-        player = new PlayerProgress(events);
+        player = new PlayerProgress();
         resource = new ResourceTable(new ResourceLoader());
         scene = new SceneController(resource, new SceneLoader());
         ui = new UIContainer();

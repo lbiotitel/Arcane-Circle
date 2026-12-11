@@ -9,9 +9,8 @@ namespace Skills
         protected readonly SkillCaster caster;
 
         public SkillData Data { get; }
-        public virtual float CooldownRemaining => 0f;   // 다시 쓸 수 있을 때까지 남은 초
-        public virtual float CooldownRatio => 0f;       // 남은 쿨타임 비율 (1 = 방금 씀, 0 = 준비됨)
-        public virtual bool LacksMana => false;         // 마나가 모자라 시전을 못 하는지
+        public virtual int HitsRemaining => 0;          // 시전까지 남은 평타 수
+        public virtual float CooldownRatio => 0f;       // 남은 충전 비율 (1 = 방금 씀, 0 = 준비됨)
 
         /// <summary>스킬 데이터와 투사체를 낼 시전기를 받아 만든다.</summary>
         /// <param name="data">스킬 데이터</param>
@@ -22,18 +21,25 @@ namespace Skills
             this.caster = caster;
         }
 
-        /// <summary>쿨타임 등 시간에 따른 상태를 갱신한다.</summary>
+        /// <summary>시간에 따른 상태(평타 간격, 여러 발 간격)를 갱신한다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
         public virtual void Tick(float deltaTime, Entity self)
         {
         }
 
-        /// <summary>조준점으로 시전을 시도한다. 시전하지 않는 스킬은 false를 반환한다.</summary>
+        /// <summary>평타가 한 번 나갔을 때 충전을 쌓는다.</summary>
         /// <param name="self">시전자</param>
-        /// <param name="aimPoint">조준한 바닥 지점</param>
+        public virtual void OnBasicAttack(Entity self)
+        {
+        }
+
+        /// <summary>대상(없으면 조준점)으로 시전을 시도한다. 시전하지 않는 스킬은 false를 반환한다.</summary>
+        /// <param name="self">시전자</param>
+        /// <param name="target">노린 대상, 없으면 null</param>
+        /// <param name="aimPoint">대상이 없을 때 쏠 조준점</param>
         /// <returns>시전했는지</returns>
-        public virtual bool TryCast(Entity self, Vector3 aimPoint)
+        public virtual bool TryCast(Entity self, ITargetable target, Vector3 aimPoint)
         {
             return false;
         }

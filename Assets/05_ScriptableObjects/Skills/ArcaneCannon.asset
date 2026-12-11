@@ -17,13 +17,12 @@ MonoBehaviour:
   grade: 3
   icon: {fileID: 21300000, guid: 4c79d075f66c8af4196cc6e11bc54127, type: 3}
   element: 0
-  manaCost: 15.5
   vfx: {fileID: 11400000, guid: f779487d0e428964f9fb37235d192ecd, type: 2}
   castSfxKey: Audio/SFX/Skill/ArcaneBolt_Cast
   hitSfxKey: Audio/SFX/Skill/ArcaneBolt_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  cooldown: 2.6
+  hitsRequired: 7
   skillDamage: 3.58
   shotCount: 1
   shotInterval: 0.1

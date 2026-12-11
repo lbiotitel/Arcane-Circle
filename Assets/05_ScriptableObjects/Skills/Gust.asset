@@ -17,13 +17,12 @@ MonoBehaviour:
   grade: 0
   icon: {fileID: 21300000, guid: efb03305780ba724a936f758e29c7fdd, type: 3}
   element: 4
-  manaCost: 2
   vfx: {fileID: 11400000, guid: b605c21b129f9054dba86daa15c1265d, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
   hitSfxKey: Audio/SFX/Skill/WindBlade_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  cooldown: 0.7
+  hitsRequired: 2
   skillDamage: 0.51
   shotCount: 1
   shotInterval: 0.1

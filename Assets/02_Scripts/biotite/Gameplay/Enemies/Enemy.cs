@@ -5,11 +5,12 @@ using UnityEngine;
 
 namespace Enemies
 {
-    // 전투에 세우는 일반 스프라이트 적, 데이터 스탯으로 체력·공격력을 갖고 쿨타임마다 대상에게 스킬을 쓰며 뒤로 뺐다 찌르는 연출을 낸다, 종류별 배율은 자식이 정한다
+    // 전투에 세우는 일반 스프라이트 적, 데이터 스탯으로 체력·공격력을 갖고 공격 간격마다 대상에게 평타를 치며(스킬은 평타 횟수로 충전) 뒤로 뺐다 찌르는 연출을 낸다, 종류별 배율은 자식이 정한다
     public class Enemy : Entity
     {
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
         private static readonly int PrismId = Shader.PropertyToID("_Prism");
+        private static readonly int OutlineId = Shader.PropertyToID("_Outline");
 
         private const float PUNCH_SCALE = 1.2f;      // 맞을 때 튀는 최대 크기 배율
         private const float PUNCH_DURATION = 0.2f;   // 튀었다 돌아오는 시간 (초)
@@ -17,7 +18,7 @@ namespace Enemies
         private const float HP_BAR_GAP = 0.3f;       // 스프라이트 머리 위로 체력 막대를 띄우는 높이 (m)
         private const float FLASH_DURATION = 0.12f;  // 맞았을 때 흰색에서 원래 색으로 돌아오는 시간 (초)
 
-        [SerializeField] private Transform targetPoint;   // 피해 숫자·보상을 낼 위치, 비우면 자기 위치
+        [SerializeField] private Transform targetPoint;   // 스킬이 맞힐·피해 숫자·보상을 낼 위치 (몸 가운데로 맞춘다), 비우면 자기 위치
 
         [SerializeField] private Transform model;         // 펀치·팝인·공격 연출로 움직일 루트, 비우면 자기 자신
         private Vector3 modelBaseScale;                   // 펀치가 돌아올 원래 크기
@@ -48,7 +49,8 @@ namespace Enemies
         protected virtual float SizeMultiplier => 1f;
         protected virtual bool UsesOwnHpBar => true;         // 머리 위 자기 체력 막대를 쓸지 (보스는 위쪽 큰 막대)
         public EnemyData Data { get; private set; }
-        public Transform TargetPoint => targetPoint != null ? targetPoint : transform;
+        public float FloorScale { get; private set; } = 1f;   // 층 배율, 체력과 정수 보상에 곱한다
+        public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
         private Transform PunchTarget => model != null ? model : transform;
 
         /// <summary>펀치가 돌아올 크기와 기본 컨트롤러를 기억한다.</summary>
@@ -67,18 +69,23 @@ namespace Enemies
             StopAttackMotion();
             DOTween.Kill(flashBlock);
             SetFlash(0f);
+            SetHighlighted(false);
             Caster?.Stop();
         }
 
-        /// <summary>데이터 스탯에 종류별 체력 배율을 걸고 스킬을 준비한 뒤 톡 커지며 나타난다.</summary>
+        /// <summary>데이터 스탯에 종류별·층 체력 배율을 걸고 스킬을 준비한 뒤 톡 커지며 나타난다.</summary>
         /// <param name="data">이번에 맡을 적 데이터</param>
         /// <param name="attackTarget">공격할 대상, 없으면 공격하지 않음</param>
-        public void Init(EnemyData data, Entity attackTarget)
+        /// <param name="floorScale">층 배율 (체력·정수에 곱함)</param>
+        public void Init(EnemyData data, Entity attackTarget, float floorScale)
         {
             Data = data;
+            FloorScale = floorScale;
             InitStats(data.Stats);
-            if (!Mathf.Approximately(HpMultiplier, 1f)) Stats.AddModifier(EStatType.MaxHp, new StatModifier(HpMultiplier - 1d, EStatModType.PercentMult, this));   // 최대치가 늘면 체력도 같이 찬다
+            float hpScale = HpMultiplier * floorScale;
+            if (!Mathf.Approximately(hpScale, 1f)) Stats.AddModifier(EStatType.MaxHp, new StatModifier(hpScale - 1d, EStatModType.PercentMult, this));   // 최대치가 늘면 체력도 같이 찬다
             Caster.SetSkills(data.Skills);
+            Caster.SetBasicAttack(data.BasicAttack);
             Caster.BuildIfDirty();
             target = attackTarget;
             attackWait = Random.Range(firstAttackDelay.x, firstAttackDelay.y);
@@ -110,7 +117,7 @@ namespace Enemies
             TickAttack(deltaTime);
         }
 
-        /// <summary>첫 공격 대기가 끝났고 대상이 살아 있으면 쓸 수 있는 스킬을 모두 쓰고, 썼으면 공격 연출을 낸다.</summary>
+        /// <summary>첫 공격 대기가 끝났고 대상이 살아 있으면 평타(와 충전된 스킬)를 치고, 쳤으면 공격 연출을 낸다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         private void TickAttack(float deltaTime)
         {
@@ -122,7 +129,7 @@ namespace Enemies
                 return;
             }
             Vector3 aim = target.transform.position;
-            if (Caster.TryCastAll(aim)) PlayAttack(aim);
+            if (Caster.TryBasicAttack(aim, target, target)) PlayAttack(aim);
         }
 
         /// <summary>공격 애니메이션을 틀고 모델을 대상 반대쪽으로 뺐다가 대상 쪽으로 찌른 뒤 제자리로 돌린다.</summary>
@@ -185,6 +192,16 @@ namespace Enemies
             spriteRenderer.SetPropertyBlock(flashBlock);
         }
 
+        /// <summary>조준 중이면 스프라이트에 빨간 아웃라인을 켠다.</summary>
+        /// <param name="highlighted">조준 중인지</param>
+        public override void SetHighlighted(bool highlighted)
+        {
+            if (spriteRenderer == null) return;
+            spriteRenderer.GetPropertyBlock(flashBlock);
+            flashBlock.SetFloat(OutlineId, highlighted ? 1f : 0f);
+            spriteRenderer.SetPropertyBlock(flashBlock);
+        }
+
         /// <summary>셰이더의 프리즘 무지개를 켜거나 끈다.</summary>
         /// <param name="prism">켤지</param>
         protected void SetPrism(bool prism)
@@ -209,6 +226,7 @@ namespace Enemies
             spriteRenderer.transform.localPosition = Vector3.zero;   // 피벗이 발이라 그대로 바닥에 선다
             Vector2 size = MeasureBody(spriteRenderer.sprite);
             if (hpBar != null) hpBar.SetAnchor(transform, size.y + HP_BAR_GAP);
+            if (targetPoint != null) targetPoint.localPosition = Vector3.up * size.y * 0.5f;   // 발밑이 아니라 몸 가운데를 맞힌다
             if (hitBox == null) return;
             hitBox.size = new Vector3(size.x, size.y, size.x);
             hitBox.center = Vector3.up * size.y * 0.5f;
