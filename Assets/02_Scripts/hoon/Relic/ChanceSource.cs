@@ -5,6 +5,7 @@ namespace Relics
 {
     // 시설이 동작할 때 정한 확률로 나오는 획득처
     [Serializable]
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, sourceAssembly: "Hoon")]   // asmdef 통합 전 데이터(asm: Hoon) 호환
     public class ChanceSource : RelicSource
     {
         [SerializeField] private ERelicSource source;

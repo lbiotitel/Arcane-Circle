@@ -40,7 +40,7 @@ HoonManagers (hoon/Core, 전역 루트) ─ Relics: RelicCollection (순수, TDD
  RelicPreviewStage: y -5000 전용 카메라 → RenderTexture (cameraType = Preview: RetroFilter가 알파를 덮지 않게)
  MagicPot → Relics.Acquire(Relics.TryRoll(Pot, roll)) 한 줄. 상점·슬롯머신은 아직
  RelicTestAltar: 테스트용, F로 아직 없는 유물 순서대로 지급
- RelicConsoleCommands (F1 콘솔, RelicController가 등록): Add Relic <id> · Add All Relics · Remove Relic <id> · Remove All Relics
+ F1 콘솔 (biotite ConsoleCommands): Spawn Item <유물 id>로 획득 · Add All Relics · Remove Relic <id> · Remove All Relics
    지우기는 RelicCollection.Remove → OnRemoved → 효과 해제·받침대 비움 (디버그용)
 ```
 

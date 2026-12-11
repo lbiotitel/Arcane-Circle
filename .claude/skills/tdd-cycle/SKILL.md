@@ -18,7 +18,7 @@ argument-hint: <대상 클래스/기능> : <테스트 케이스 목록> [mode=ed
 - `CLAUDE.md`, `CLAUDE.local.md` 규칙을 따른다 (접근 제한자 명시, 이름 규칙, 주석 1줄, 과한 추상화 금지).
 - 대상 클래스와 관련 코드를 읽는다. 대상이 없으면 새로 만들 위치를 biotite 폴더 구조에 맞게 정한다.
 - 테스트 인프라 확인:
-  - 런타임 asmdef: `Assets/02_Scripts/biotite/Biotite.asmdef`
+  - 런타임 asmdef: `Assets/02_Scripts/Game.asmdef` (biotite·hoon 공용, 테스트 asmdef는 `Game` 참조)
   - EditMode 테스트: `Assets/02_Scripts/biotite/Tests/EditMode/Biotite.Tests.EditMode.asmdef`
   - PlayMode 테스트: `Assets/02_Scripts/biotite/Tests/PlayMode/Biotite.Tests.PlayMode.asmdef` (없으면 EditMode와 같은 형식으로 만들되 `includePlatforms`는 비운다)
   - 대상이 UniTask·Addressables 등을 쓰면 런타임/테스트 asmdef 양쪽에 참조가 있는지 확인한다.

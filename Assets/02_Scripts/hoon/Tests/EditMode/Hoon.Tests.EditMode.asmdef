@@ -2,8 +2,7 @@
     "name": "Hoon.Tests.EditMode",
     "rootNamespace": "",
     "references": [
-        "Hoon",
-        "Biotite",
+        "Game",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
