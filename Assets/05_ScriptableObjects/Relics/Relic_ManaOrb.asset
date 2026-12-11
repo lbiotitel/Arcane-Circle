@@ -29,19 +29,19 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 6104011610056556986
-      type: {class: StatEffect, ns: Relics, asm: Hoon}
+      type: {class: StatEffect, ns: Relics, asm: Game}
       data:
         stat: 16
         modType: 1
         value: 0.4
     - rid: 6104011610056556987
-      type: {class: StatEffect, ns: Relics, asm: Hoon}
+      type: {class: StatEffect, ns: Relics, asm: Game}
       data:
         stat: 8
         modType: 0
         value: 0.05
     - rid: 6104011610056556988
-      type: {class: ChanceSource, ns: Relics, asm: Hoon}
+      type: {class: ChanceSource, ns: Relics, asm: Game}
       data:
         source: 0
         chance: 0.01

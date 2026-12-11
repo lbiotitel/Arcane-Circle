@@ -7,6 +7,7 @@ namespace Relics
 {
     // 플레이어 스탯에 수정치 하나를 거는 효과 (값은 소수, 20% = 0.2)
     [Serializable]
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, sourceAssembly: "Hoon")]   // asmdef 통합 전 데이터(asm: Hoon) 호환
     public class StatEffect : RelicEffect
     {
         private static readonly Dictionary<EStatType, string> statNames = new Dictionary<EStatType, string>

@@ -6,6 +6,7 @@ namespace Relics
 {
     // 특정 보스를 처치하면 지급되는 획득처
     [Serializable]
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, sourceAssembly: "Hoon")]   // asmdef 통합 전 데이터(asm: Hoon) 호환
     public class BossSource : EventSource
     {
         [SerializeField] private string bossId;   // 보스가 된 대상의 EnemyData.Id
