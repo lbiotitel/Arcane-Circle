@@ -12,29 +12,7 @@ namespace Enemies
 
         [SerializeField] private List<EnemyData> stages = new List<EnemyData>();
 
-        [SerializeField, Min(1f)] private float prismHpMultiplier = 3f;       // 프리즘 대상 체력 배율
-        [SerializeField, Min(1f)] private float prismRewardMultiplier = 15f;  // 프리즘 대상 보상 배율
-        [SerializeField, Min(0f)] private float prismTimeLimit = 15f;         // 프리즘 대상이 사라지기까지의 시간 (초)
-
-        [SerializeField, Min(1)] private int bossChallengeKills = 30;          // 그 단계를 이만큼 부수면 보스에 도전할 수 있다
-        [SerializeField, Min(1f)] private float bossHpMultiplier = 12f;
-        [SerializeField, Min(1f)] private float bossSizeMultiplier = 1.5f;
-        [SerializeField, Min(1f)] private float bossRewardMultiplier = 20f;
-        [SerializeField, Min(1f)] private float bossTimeLimit = 30f;           // 이 안에 못 부수면 실패 (초)
-        [SerializeField, Min(0)] private int bossRetryCooldown = 60;           // 실패 후 다시 도전하기까지 (초)
-
         public int Count => stages.Count;
-
-        public float PrismHpMultiplier => prismHpMultiplier;
-        public float PrismRewardMultiplier => prismRewardMultiplier;
-        public float PrismTimeLimit => prismTimeLimit;
-
-        public int BossChallengeKills => bossChallengeKills;
-        public float BossHpMultiplier => bossHpMultiplier;
-        public float BossSizeMultiplier => bossSizeMultiplier;
-        public float BossRewardMultiplier => bossRewardMultiplier;
-        public float BossTimeLimit => bossTimeLimit;
-        public int BossRetryCooldown => bossRetryCooldown;
 
         /// <summary>stage 번째 단계의 대상 데이터를 반환한다.</summary>
         /// <param name="stage">단계 순번 (0부터)</param>

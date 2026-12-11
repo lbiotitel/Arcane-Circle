@@ -5,7 +5,7 @@ namespace Combat
     // 피해 계산에 필요한 공격 정보
     public readonly struct DamageContext
     {
-        public readonly double SpellPower;        // 주문력
+        public readonly double Attack;            // 공격력
         public readonly double SkillMultiplier;   // 마법서 배율
         public readonly EItemGrade Grade;        // 마법서 등급, 한 단계마다 ×1.6
         public readonly double DamageRate;        // 데미지 배율, 기본 1에 데미지·속성·전 속성 증가를 더한 값 (예: 1.1)
@@ -14,16 +14,16 @@ namespace Combat
         public readonly double CritDamage;        // 크리티컬 데미지 배율
 
         /// <summary>공격 정보를 담아 만든다.</summary>
-        /// <param name="spellPower">주문력</param>
+        /// <param name="attack">공격력</param>
         /// <param name="skillMultiplier">마법서 배율</param>
         /// <param name="grade">마법서 등급</param>
         /// <param name="damageRate">데미지 배율 (기본 1)</param>
         /// <param name="multiplier">추가 곱 배율</param>
         /// <param name="critChance">크리티컬 확률 (0~1)</param>
         /// <param name="critDamage">크리티컬 데미지 배율</param>
-        public DamageContext(double spellPower, double skillMultiplier, EItemGrade grade, double damageRate, double multiplier, double critChance, double critDamage)
+        public DamageContext(double attack, double skillMultiplier, EItemGrade grade, double damageRate, double multiplier, double critChance, double critDamage)
         {
-            SpellPower = spellPower;
+            Attack = attack;
             SkillMultiplier = skillMultiplier;
             Grade = grade;
             DamageRate = damageRate;

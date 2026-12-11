@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: T25_Spell_Notable
   m_EditorClassIdentifier: Biotite::SkillTree.NodeData
   id: T25_Spell_Notable
+  icon: {fileID: 0}
   description: 
   cost: 6.599999999999999e+30
   stats:
-  - stat: SpellPower
+  - stat: Attack
     modType: 2
     value: 60
   tags: []

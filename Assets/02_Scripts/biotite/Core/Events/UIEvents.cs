@@ -15,6 +15,12 @@ namespace GameEvents
     {
     }
 
+    // 지도를 열어 달라는 요청 (전투로 가는 문)
+    public struct MapOpenRequestedEvent
+    {
+        public TeleportDoor Door;   // 노드를 고르면 이 문으로 이동한다
+    }
+
     // 디버그 콘솔이 열리거나 닫혔을 때
     public struct ConsoleToggledEvent
     {

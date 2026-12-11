@@ -1,23 +1,30 @@
+using System.Collections.Generic;
+using Skills;
+using Stats;
 using UnityEngine;
 
 namespace Enemies
 {
-    // 파괴의 방에서 부술 대상 하나의 데이터 (모습, 기본 체력, 보상)
+    // 전투에 세울 적 하나의 데이터 (모습, 스탯, 공격 스킬, 보상)
     [CreateAssetMenu(fileName = "NewEnemyData", menuName = "Enemies/Enemy Data")]
     public class EnemyData : ScriptableObject
     {
         [SerializeField] private string id;                         // 저장 데이터가 참조하는 고유 키
         [SerializeField] private string displayName;
-        [SerializeField] private RuntimeAnimatorController animator;   // Idle·Walk 애니메이션, 비우면 적 프리팹의 기본 컨트롤러
+        [SerializeField] private RuntimeAnimatorController animator;   // Idle·Walk·Attack 애니메이션, 비우면 적 프리팹의 기본 컨트롤러
 
-        [SerializeField, Min(1)] private double baseHp = 10;        // 처치 수 보정 전 기본 체력
+        [SerializeField] private StatBlock statBlock = new StatBlock();             // 체력·공격력 등, 빠진 스탯은 공용 기본값
+        [SerializeField] private List<SkillData> skills = new List<SkillData>();    // 쿨타임마다 플레이어에게 쓰는 스킬
+
         [SerializeField, Min(0)] private double goldReward = 1;     // 처치당 골드
         [SerializeField, Min(0)] private float essenceMultiplier = 1f;   // 정수 공식에 곱하는 배율
 
         public string Id => id;
         public string DisplayName => displayName;
         public RuntimeAnimatorController Animator => animator;
-        public double BaseHp => baseHp;
+        public StatBlock Stats => statBlock;
+        public IReadOnlyList<SkillData> Skills => skills;
+        public double BaseHp => statBlock.GetBaseValue(EStatType.MaxHp);   // 처치 수·배율 보정 전 최대 체력
         public double GoldReward => goldReward;
         public float EssenceMultiplier => essenceMultiplier;
     }

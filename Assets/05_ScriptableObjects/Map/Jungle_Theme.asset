@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4865ec66cf4c2de45b88e8cfffadbc23, type: 3}
+  m_Name: Jungle_Theme
+  m_EditorClassIdentifier: Game::Maps.MapThemeData
+  roomWidth: 8
+  wallHeight: 4.5
+  archSize: 1.5
+  hedgeMaterial: {fileID: 2100000, guid: 4cad85c6defa15c44b1a0cf4bf3f2904, type: 2}
+  canopyMaterial: {fileID: 2100000, guid: 60fc1d7c14b23bb4fab4e6faa30b4789, type: 2}
+  tileSize: 1
+  pathMaterial: {fileID: 2100000, guid: 7fc7dbdca89d8a04fa6ef8503e97f325, type: 2}
+  pathWidth: 2.5
+  waterMaterial: {fileID: 2100000, guid: 745b0cb676b245f4a9064abcd9cc0c02, type: 2}
+  waterWidth: {x: 0.6, y: 1.5}
+  waterStep: 0.6
+  spriteMaterial: {fileID: 2100000, guid: 611c9d1009a69fd438f25a46b967f802, type: 2}
+  wallSprites:
+  - {fileID: 1117138943, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1117138943, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1117138943, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1117138943, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -109255600, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -109255600, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -109255600, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -1394920224, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -1394920224, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 47489838, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -315909632, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -551942478, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -1706005719, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1529305767, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  wallScale: {x: 1.2, y: 2}
+  wallSpriteStep: 1.4
+  floorSprites:
+  - {fileID: -1071290975, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1505207882, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -2062507572, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -927714129, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -535110184, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1871083607, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 55071160, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -1706005719, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1529305767, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1707833951, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1423904190, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -2003197850, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -1138551906, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 2058305730, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1237756630, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: -1654959608, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  - {fileID: 1987334903, guid: 4a467739122414d4b9da0306df992d24, type: 3}
+  floorScale: {x: 0.5, y: 0.8}
+  floorDecorPerRoom: 8
+  gateMaterial: {fileID: 2100000, guid: 4cad85c6defa15c44b1a0cf4bf3f2904, type: 2}
+  gateBlockSize: 0.8
+  fireflyMaterial: {fileID: 2100000, guid: b7e8360a46bcb284c8773e935467325d, type: 2}
+  fireflyColor: {r: 1.6, g: 2, b: 0.6, a: 1}
+  firefliesPerRoom: 40
+  roomLightColor: {r: 0.6, g: 1, b: 0.6, a: 1}
+  roomLightIntensity: 2
+  roomLightRange: 10

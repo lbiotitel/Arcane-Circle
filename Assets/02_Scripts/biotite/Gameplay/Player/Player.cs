@@ -1,36 +1,35 @@
 using System;
 using System.Collections.Generic;
+using Combat;
 using GameEvents;
 using PlayerStates;
 using Skills;
 using StateMachineSystem;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-// 1인칭 플레이어, 스탯은 StatContainer를 합성으로 소유하고 입력·이동·시점은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
+// 1인칭 플레이어, 스탯·시전기·피해는 Entity가 맡고 입력·이동·시점은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
-public class Player : MonoBehaviour
+public class Player : Entity
 {
-    [SerializeField, FormerlySerializedAs("targetMask"), FormerlySerializedAs("radarMask")] private LayerMask enemyMask;   // 스킬이 판정할 적 레이어 (Enemy)
-    [SerializeField] private SkillIndicator skillIndicator;   // 전투 중 고른 스킬의 범위 표시
+    private const float CLICK_DISTANCE = 100f;   // 클릭으로 상대를 찾는 최대 거리 (m)
 
     private CharacterController controller;
     private StateMachine stateMachine;
     private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
+    private SkillContainer skillSlots;   // 장착 슬롯을 읽을 스킬 컨테이너, Init에서 받는다
+
+    private AutoWalkState autoWalk;   // 노드까지 자동으로 걷는 상태
+    private bool walking;             // 걷는 중인지 (잠금이 풀리면 걷기로 돌아간다)
 
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();   // 전투 중 꺼 둔 캐릭터 렌더러
 
-    public StatContainer Stats { get; private set; }
     public InputController Input { get; private set; }
     public PlayerCamera PlayerCamera { get; private set; }
-    public SkillCaster Caster { get; private set; }
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
     public BattleSafeArea BattleArea { get; private set; }   // 들어와 있는 배틀존, 전투가 아니면 null
-    public LayerMask EnemyMask => enemyMask;
-    public SkillIndicator SkillIndicator => skillIndicator;
 
     public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
@@ -43,17 +42,21 @@ public class Player : MonoBehaviour
         Input.OnMove += HandleMove;
     }
 
-    /// <summary>데이터의 초기 스탯으로 스탯을 만들고 스킬 시전기와 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>데이터의 초기 스탯으로 스탯·시전기를 만들고 장착 슬롯을 시전기에 넘긴 뒤 프리·전투·잠금 상태를 등록한다.</summary>
     /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
     public void Init(PlayerData data)
     {
-        Stats = data.CreateStats();
+        InitStats(data.Stats);
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
-        Caster = new SkillCaster(this, Managers.Player.Skills);
+        skillSlots = Managers.Player.Skills;
+        Caster.SetSkills(skillSlots.Slots);
+        skillSlots.OnSlotsChanged += HandleSlotsChanged;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
         stateMachine.AddState(new PlayerLockState());
+        autoWalk = new AutoWalkState(this);
+        stateMachine.AddState(autoWalk);
     }
 
     /// <summary>UI 열림·모두 닫힘 이벤트를 구독하고 마우스 커서를 잠근다.</summary>
@@ -96,18 +99,22 @@ public class Player : MonoBehaviour
         if (value > 0d) Managers.Player.Skills.SetSlotCount((int)Math.Round(value));
     }
 
-    /// <summary>입력 구독, 스킬 시전기, 스탯 구독을 해제한다.</summary>
-    private void OnDestroy()
+    /// <summary>슬롯이 바뀌면 시전기가 다음 입장 때 스킬을 다시 만들게 한다.</summary>
+    private void HandleSlotsChanged()
+    {
+        Caster.SetSkills(skillSlots.Slots);
+    }
+
+    /// <summary>입력·슬롯·스탯 구독을 해제하고 시전기와 스탯을 정리한다.</summary>
+    protected override void OnDestroy()
     {
         if (Input != null)
         {
             Input.OnMove -= HandleMove;
         }
-        Caster?.Dispose();
-        Caster = null;
+        if (skillSlots != null) skillSlots.OnSlotsChanged -= HandleSlotsChanged;
         if (Stats != null) Stats.OnStatChanged -= HandleStatChanged;
-        Stats?.Dispose();
-        Stats = null;
+        base.OnDestroy();
     }
 
     /// <summary>배틀존에 들어가 전투 모드로 바꾼다.</summary>
@@ -129,7 +136,7 @@ public class Player : MonoBehaviour
         BattleArea = null;
     }
 
-    /// <summary>전투 모드를 바꾸고, 바뀌었으면 캐릭터 표시·카메라·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
+    /// <summary>전투 모드를 바꾸고, 바뀌었으면 체력(들어갈 때 가득)·캐릭터 표시·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
     /// <param name="battle">전투 모드인지</param>
     private void SetBattle(bool battle)
     {
@@ -137,9 +144,8 @@ public class Player : MonoBehaviour
         IsBattle = battle;
         if (changed)
         {
+            if (battle) Stats.Increase(EStatType.Hp, MaxHp);
             SetRenderersVisible(!battle);
-            if (battle) PlayerCamera.MoveTo(BattleArea.CameraPoint);
-            else PlayerCamera.ResetToHead();
             if (!IsLocked) SetCursorLocked(!battle);
             OnBattleChanged?.Invoke(battle);
             Managers.Event.Publish(new BattleModeChangedEvent { IsBattle = battle });
@@ -165,25 +171,48 @@ public class Player : MonoBehaviour
         }
     }
 
+    /// <summary>입력 없이 목표 지점까지 걸어가 facing 방향으로 돌아서게 한다. 도착하면 PlayerArrivedEvent를 보내고 원래 모드로 돌아간다.</summary>
+    /// <param name="target">걸어갈 월드 위치 (발 기준)</param>
+    /// <param name="facing">도착 후 바라볼 방향</param>
+    public void WalkTo(Vector3 target, Quaternion facing)
+    {
+        autoWalk.SetTarget(target, facing);
+        walking = true;
+        if (!IsLocked) ChangeToMode();
+    }
+
+    /// <summary>걷기가 끝나면 원래 모드로 돌아가고 도착을 알린다 (AutoWalkState 전용).</summary>
+    internal void FinishWalk()
+    {
+        walking = false;
+        ChangeToMode();
+        Managers.Event.Publish(new PlayerArrivedEvent { Position = transform.position, Rotation = transform.rotation });
+    }
+
+    /// <summary>월드 방향으로 이동 속도 스탯 × 배율만큼 움직인다 (중력은 SimpleMove가 처리).</summary>
+    /// <param name="direction">월드 이동 방향 (정규화)</param>
+    /// <param name="speedScale">이동 속도에 곱할 배율</param>
+    public void MoveWorld(Vector3 direction, float speedScale)
+    {
+        controller.SimpleMove(direction * ((float)Stats.GetValue(EStatType.MoveSpeed) * speedScale));
+    }
+
     /// <summary>바라보는 방향 기준으로 이동 속도 스탯만큼 움직인다 (중력은 SimpleMove가 처리).</summary>
     /// <param name="direction">입력 방향 (x → 오른쪽, y → 앞)</param>
     public void Move(Vector2 direction)
     {
-        Vector3 world = transform.right * direction.x + transform.forward * direction.y;
-        controller.SimpleMove(world * (float)Stats.GetValue(EStatType.MoveSpeed));
+        MoveWorld(transform.right * direction.x + transform.forward * direction.y, 1f);
     }
 
-    /// <summary>화면 좌표의 카메라 레이가 발 높이 바닥 평면과 만나는 지점을 구한다.</summary>
+    /// <summary>화면 좌표의 카메라 레이로 맞힐 상대 레이어만 검사해 클릭한 살아 있는 상대를 찾는다.</summary>
     /// <param name="screenPosition">마우스 화면 좌표</param>
-    /// <param name="point">바닥 지점</param>
-    /// <returns>바닥과 만났는지</returns>
-    public bool TryGetAimPoint(Vector2 screenPosition, out Vector3 point)
+    /// <param name="target">클릭한 상대</param>
+    /// <returns>상대를 클릭했는지</returns>
+    public bool TryGetClickedTarget(Vector2 screenPosition, out Entity target)
     {
         Ray ray = PlayerCamera.Camera.ScreenPointToRay(screenPosition);
-        Plane ground = new Plane(Vector3.up, transform.position);
-        bool hit = ground.Raycast(ray, out float distance);
-        point = hit ? ray.GetPoint(distance) : Vector3.zero;
-        return hit;
+        target = Physics.Raycast(ray, out RaycastHit hit, CLICK_DISTANCE, TargetMask, QueryTriggerInteraction.Ignore) ? hit.collider.GetComponentInParent<Entity>() : null;
+        return target != null && !target.IsDead;
     }
 
     /// <summary>캐릭터 컨트롤러를 잠시 끄고 위치를 옮긴다.</summary>
@@ -222,10 +251,14 @@ public class Player : MonoBehaviour
         }
     }
 
-    /// <summary>전투 여부에 맞는 모드 상태로 바꾼다.</summary>
+    /// <summary>걷는 중이면 걷기, 아니면 전투 여부에 맞는 모드 상태로 바꾼다.</summary>
     private void ChangeToMode()
     {
-        if (IsBattle)
+        if (walking)
+        {
+            stateMachine.ChangeState<AutoWalkState>();
+        }
+        else if (IsBattle)
         {
             stateMachine.ChangeState<BattleModeState>();
         }

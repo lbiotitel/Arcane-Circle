@@ -5,8 +5,6 @@ namespace Enemies
     // 정해진 구역 안에서 무작위 지점으로 걸어가 잠시 쉬기를 반복하고, 걷는 방향에 맞춰 스프라이트를 좌우로 뒤집는다
     public class WanderMover : MonoBehaviour
     {
-        private static readonly int IsWalkingId = Animator.StringToHash("IsWalking");
-
         [SerializeField, Min(0f)] private float speed = 2f;                     // 걷는 속도 (m/초)
         [SerializeField] private Vector2 idleRange = new Vector2(0.3f, 1.5f);   // 도착 후 쉬는 시간 최소·최대 (초)
 
@@ -56,7 +54,7 @@ namespace Enemies
         /// <param name="walking">걷는 중인지</param>
         private void SetWalking(bool walking)
         {
-            if (animator != null && animator.runtimeAnimatorController != null) animator.SetBool(IsWalkingId, walking);
+            if (animator != null && animator.runtimeAnimatorController != null) animator.SetBool(Defines.AnimatorParam.IsWalkingId, walking);
         }
 
         /// <summary>구역 안 바닥의 무작위 지점을 고른다.</summary>

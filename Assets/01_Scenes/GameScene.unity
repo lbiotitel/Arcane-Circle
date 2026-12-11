@@ -183,6 +183,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_18
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ae148a16398765f4c9cc04520640755f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -256,6 +260,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5c1b7aace58c3704199dbc2ec7481048, type: 3}
       propertyPath: m_Name
       value: Rock_24
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c1b7aace58c3704199dbc2ec7481048, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -536,6 +544,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_11
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 522279be131ffd94b988a1d097960198, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -793,6 +805,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -944,6 +960,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c53a1d16aa58164681a07cfda6d35fa, type: 3}
       propertyPath: m_Name
       value: Rock_15
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c53a1d16aa58164681a07cfda6d35fa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1127,6 +1147,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cc49e1fbd5eaa7a43bca513f9630a13c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1309,6 +1333,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock5
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1457,6 +1485,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
       propertyPath: m_Name
       value: DeadSpruce2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1726,6 +1758,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f47b73fa50c40c54a9ef37fd9ff9fef7, type: 3}
       propertyPath: m_Name
       value: OakTree3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f47b73fa50c40c54a9ef37fd9ff9fef7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2016,6 +2052,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
       propertyPath: m_Name
       value: Rock7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2388,6 +2428,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b2d95d9400fc4294497280f37e164cb1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2461,6 +2505,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
       propertyPath: m_Name
       value: DeadSpruce1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3096,6 +3144,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OakTree3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f47b73fa50c40c54a9ef37fd9ff9fef7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3261,6 +3313,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
       propertyPath: m_Name
       value: OakTree2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3443,6 +3499,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ea5c8c9969208544ebd4921261dd9e7a, type: 3}
       propertyPath: m_Name
       value: OakTree1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea5c8c9969208544ebd4921261dd9e7a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3703,6 +3763,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
       propertyPath: m_Name
       value: Rock5
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3978,6 +4042,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5c1b7aace58c3704199dbc2ec7481048, type: 3}
       propertyPath: m_Name
       value: Rock_24
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c1b7aace58c3704199dbc2ec7481048, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4277,6 +4345,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BigRock2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fed397a7b42e4cb4f9be18fbcbbe5f42, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4350,6 +4422,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
       propertyPath: m_Name
       value: DeadOak2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4425,6 +4501,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadSpruce2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4499,6 +4579,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_15
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c53a1d16aa58164681a07cfda6d35fa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4534,7 +4618,7 @@ Transform:
   m_GameObject: {fileID: 404638046}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -90}
+  m_LocalPosition: {x: 0, y: 0, z: -110}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4547,9 +4631,11 @@ Transform:
   - {fileID: 1844496530}
   - {fileID: 1515262448}
   - {fileID: 1434650819}
-  - {fileID: 642401265}
   - {fileID: 528902531}
   - {fileID: 373065598}
+  - {fileID: 857372858}
+  - {fileID: 1347883682}
+  - {fileID: 1529081876}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
@@ -4893,6 +4979,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OakTree2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4966,6 +5056,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
       propertyPath: m_Name
       value: Rock7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5149,6 +5243,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 938790703cff286478b4cc7e0574e86f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5223,6 +5321,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cc49e1fbd5eaa7a43bca513f9630a13c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5296,6 +5398,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
       propertyPath: m_Name
       value: DeadSpruce2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5443,6 +5549,75 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -12, y: -12}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &463260330
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 463260331}
+  - component: {fileID: 463260333}
+  - component: {fileID: 463260332}
+  m_Layer: 5
+  m_Name: RoomBanner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &463260331
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463260330}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1525771965}
+  m_Father: {fileID: 1153852402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -200}
+  m_SizeDelta: {x: 470, y: 100}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &463260332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463260330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79ad93ee8ae0e9b4e811113dd2b4ea5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::RoomBannerUI
+  group: {fileID: 463260333}
+  panel: {fileID: 1525771965}
+  label: {fileID: 1062824477}
+  dropDistance: 40
+  fadeIn: 0.3
+  hold: 2.5
+  fadeOut: 0.5
+--- !u!225 &463260333
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463260330}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1001 &466123863
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5506,6 +5681,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 938790703cff286478b4cc7e0574e86f, type: 3}
       propertyPath: m_Name
       value: Rock2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 938790703cff286478b4cc7e0574e86f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5694,6 +5873,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BigRock1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c7f656ee8397ba94aa7081f6b6fe4bb1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5732,8 +5915,8 @@ Transform:
   m_GameObject: {fileID: 507729849}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 22.5, z: 3}
-  m_LocalScale: {x: 38, y: 1, z: 27}
+  m_LocalPosition: {x: 0, y: 22.5, z: 9}
+  m_LocalScale: {x: 38, y: 1, z: 163}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1434650819}
@@ -6259,6 +6442,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock7
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6294,7 +6481,7 @@ Transform:
   m_GameObject: {fileID: 528902530}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.08, z: 88}
+  m_LocalPosition: {x: 0, y: 0.08, z: 108}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6363,6 +6550,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e09711ad062a9de4ebc27a64aaa1b836, type: 3}
       propertyPath: m_Name
       value: Rock8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e09711ad062a9de4ebc27a64aaa1b836, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6489,8 +6680,6 @@ MonoBehaviour:
   trailDelay: 0.5
   trailDuration: 0.4
   label: {fileID: 1757310814}
-  timeLabel: {fileID: 842252410}
-  bossPromptLabel: {fileID: 2064502330}
 --- !u!224 &553476403
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6508,7 +6697,6 @@ RectTransform:
   - {fileID: 1591525777}
   - {fileID: 1757310816}
   - {fileID: 1156227785}
-  - {fileID: 842252408}
   m_Father: {fileID: 1153852402}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -7035,6 +7223,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 938790703cff286478b4cc7e0574e86f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7354,6 +7546,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e2268d73532b40242ae5b21356b3a6a6, type: 3}
       propertyPath: m_Name
       value: DeadOak3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e2268d73532b40242ae5b21356b3a6a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7752,6 +7948,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock4
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7762,37 +7962,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
   m_PrefabInstance: {fileID: 641643675}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &642401264
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 642401265}
-  m_Layer: 0
-  m_Name: BattleCameraPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &642401265
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 642401264}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.000000001906664, y: 0.99904823, z: -0.043619387, w: -0.000000043669786}
-  m_LocalPosition: {x: 0, y: 1.6, z: 12}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 404638047}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &643894127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7965,6 +8134,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8017,11 +8190,10 @@ Transform:
   m_GameObject: {fileID: 649032608}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 0, z: 14.75}
+  m_LocalPosition: {x: -0, y: 0, z: 85.13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1348774090}
   - {fileID: 1428379288}
   - {fileID: 1448299295}
   m_Father: {fileID: 404638047}
@@ -8188,6 +8360,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
       propertyPath: m_Name
       value: DeadOak1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8650,6 +8826,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadSpruce1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8817,7 +8997,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1011117874372671121, guid: 86b01621912a2694da507b321ecadb7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1226819350}
   m_SourcePrefab: {fileID: 100100000, guid: 86b01621912a2694da507b321ecadb7a, type: 3}
 --- !u!4 &725184570 stripped
 Transform:
@@ -8887,6 +9070,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
       propertyPath: m_Name
       value: DeadOak2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9114,6 +9301,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f47b73fa50c40c54a9ef37fd9ff9fef7, type: 3}
       propertyPath: m_Name
       value: OakTree3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f47b73fa50c40c54a9ef37fd9ff9fef7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9695,6 +9886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_23
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4f5547ca22e212447991ea4a6c36d82b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9781,6 +9976,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788434834}
   m_CullTransparentMesh: 1
+--- !u!1 &790320941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 790320943}
+  - component: {fileID: 790320942}
+  m_Layer: 0
+  m_Name: BattleAtmosphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &790320942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790320941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72c22dfc31755f54385b1a7ae21ff62e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::BattleAtmosphere
+  fogColor: {r: 0.05, g: 0.12, b: 0.07, a: 1}
+  fogDensity: 0.08
+  ambientColor: {r: 0.12, g: 0.2, b: 0.14, a: 1}
+  sun: {fileID: 410087040}
+  sunIntensity: 0.1
+--- !u!4 &790320943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790320941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &798342004
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9844,6 +10088,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
       propertyPath: m_Name
       value: DeadOak1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10007,6 +10255,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock4
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10141,143 +10393,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 838684404}
   m_CullTransparentMesh: 1
---- !u!1 &842252407
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 842252408}
-  - component: {fileID: 842252409}
-  - component: {fileID: 842252410}
-  m_Layer: 0
-  m_Name: TimeLabel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &842252408
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 842252407}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 553476403}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: -4}
-  m_SizeDelta: {x: 0, y: 28}
-  m_Pivot: {x: 0.5, y: 1}
---- !u!222 &842252409
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 842252407}
-  m_CullTransparentMesh: 1
---- !u!114 &842252410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 842252407}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: "\uB0A8\uC740 \uC2DC\uAC04 30.0\uCD08"
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62d19e01b1f4fd34ab0398e5680b3b16, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 8c27a601c22fe8c46955f399ed4634d9, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 1677264380}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.97, g: 0.92, b: 0.8, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1001 &850178520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10541,6 +10656,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock9
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 996588e2433b1fc48acc0cc11c96a82b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10551,6 +10670,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 996588e2433b1fc48acc0cc11c96a82b, type: 3}
   m_PrefabInstance: {fileID: 857056107}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &857372857
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 857372858}
+  - component: {fileID: 857372859}
+  m_Layer: 0
+  m_Name: MapLayout
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &857372858
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857372857}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 0, z: 85.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 404638047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &857372859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857372857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6905c7b40988f084e8d2414eac7b1429, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Maps.MapWorldLayout
+  roomLength: 14
+  standInset: 3.4
+  signGap: 3
 --- !u!1 &860061583
 GameObject:
   m_ObjectHideFlags: 0
@@ -10752,6 +10918,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock8
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e09711ad062a9de4ebc27a64aaa1b836, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10825,6 +10995,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 330fc80427054954d97c956150c5c9a0, type: 3}
       propertyPath: m_Name
       value: SpruceTree1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 330fc80427054954d97c956150c5c9a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10936,6 +11110,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c37d2216931c5146a1ab72201f72481, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11010,6 +11188,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadSpruce1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11064,9 +11246,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb2e1e6ce533b04581b1ebcfad59334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::Breakables.BreakableSpawner
-  aliveRange: {x: 5, y: 5}
-  areaSize: {x: 12, y: 0, z: 4}
-  respawnDelay: 0.3
+  formation:
+  - {x: 0, y: 0, z: 0}
+  - {x: -1.6, y: 0, z: 1.2}
+  - {x: 1.6, y: 0, z: 1.2}
+  - {x: -0.8, y: 0, z: 2.6}
+  - {x: 0.8, y: 0, z: 2.6}
+  enemyDistance: 7
   damageText: {fileID: 1652402341}
   hitSfxKey: Audio/SFX/Hit
   rewardSpawner: {fileID: 2144953968}
@@ -11391,6 +11577,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
       propertyPath: m_Name
       value: Rock4
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11913,6 +12103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47f0236b24274864c88f95e60b411d39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::CrosshairUI
+  cursorTexture: {fileID: 2800000, guid: ad96c2591e53b8f4eba0f87c3d608930, type: 3}
 --- !u!114 &964099354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12329,6 +12520,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock5
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12402,6 +12597,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
       propertyPath: m_Name
       value: DeadSpruce2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12780,6 +12979,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cc49e1fbd5eaa7a43bca513f9630a13c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12853,6 +13056,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c37d2216931c5146a1ab72201f72481, type: 3}
       propertyPath: m_Name
       value: Rock6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c37d2216931c5146a1ab72201f72481, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13006,6 +13213,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_23
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4f5547ca22e212447991ea4a6c36d82b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13080,6 +13291,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13090,6 +13305,143 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 862130e0ba48274439cfebc134756e28, type: 3}
   m_PrefabInstance: {fileID: 1062701615}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1062824475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1062824476}
+  - component: {fileID: 1062824478}
+  - component: {fileID: 1062824477}
+  m_Layer: 5
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1062824476
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062824475}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1525771965}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -120, y: -16}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1062824477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062824475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\uBC29 1 / 10 \xB7 \uC804\uD22C"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 2fd5d1f8222b16a44ad4a8b45c3a298e, type: 2}
+  m_sharedMaterial: {fileID: -2344186557019929851, guid: 2fd5d1f8222b16a44ad4a8b45c3a298e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4292142316
+  m_fontColor: {r: 0.9254902, g: 0.89411765, b: 0.83137256, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 30
+  m_fontSizeBase: 30
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1062824478
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062824475}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1068292532
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13153,6 +13505,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
       propertyPath: m_Name
       value: DeadSpruce1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13302,6 +13658,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: a8d181f160dfe044b8483d22523920c1, type: 3}
       propertyPath: m_Name
       value: Rock_17
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8d181f160dfe044b8483d22523920c1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13613,6 +13973,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadSpruce1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13686,6 +14050,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ea5c8c9969208544ebd4921261dd9e7a, type: 3}
       propertyPath: m_Name
       value: OakTree1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea5c8c9969208544ebd4921261dd9e7a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14053,7 +14421,7 @@ RectTransform:
   - {fileID: 519850505}
   - {fileID: 1797571135}
   - {fileID: 553476403}
-  - {fileID: 2064502332}
+  - {fileID: 463260331}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -14262,6 +14630,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e2268d73532b40242ae5b21356b3a6a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14453,6 +14825,12 @@ MonoBehaviour:
   playerHUD: {fileID: 384164892}
   interactionPromptUI: {fileID: 2068587893}
   crosshairUI: {fileID: 964099353}
+  mapData: {fileID: 11400000, guid: 194eab5e01eb5784dbf7d8919eb2258a, type: 2}
+  mapLayout: {fileID: 857372859}
+  corridorBuilder: {fileID: 1347883683}
+  signBoard: {fileID: 1529081877}
+  roomBanner: {fileID: 463260332}
+  signDelay: 2.5
 --- !u!4 &1183428657
 Transform:
   m_ObjectHideFlags: 0
@@ -14532,6 +14910,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_19
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8f5f185fe4be630418c589d8daa1d4a8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14606,6 +14988,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 938790703cff286478b4cc7e0574e86f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14644,8 +15030,8 @@ Transform:
   m_GameObject: {fileID: 1202711901}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.5, y: 11, z: 3}
-  m_LocalScale: {x: 1, y: 22, z: 25}
+  m_LocalPosition: {x: -18.5, y: 11, z: 9}
+  m_LocalScale: {x: 1, y: 22, z: 162}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1434650819}
@@ -14791,6 +15177,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e2268d73532b40242ae5b21356b3a6a6, type: 3}
       propertyPath: m_Name
       value: DeadOak3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e2268d73532b40242ae5b21356b3a6a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14939,6 +15329,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1206999056}
   m_CullTransparentMesh: 1
+--- !u!1 &1226819347 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1011117874372671121, guid: 86b01621912a2694da507b321ecadb7a, type: 3}
+  m_PrefabInstance: {fileID: 725184569}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1226819350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226819347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1240270069
 GameObject:
   m_ObjectHideFlags: 0
@@ -15145,8 +15569,8 @@ Transform:
   m_GameObject: {fileID: 1259558554}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.5, y: 11, z: 3}
-  m_LocalScale: {x: 1, y: 22, z: 25}
+  m_LocalPosition: {x: 18.5, y: 11, z: 9}
+  m_LocalScale: {x: 1, y: 22, z: 162}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1434650819}
@@ -15438,6 +15862,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e09711ad062a9de4ebc27a64aaa1b836, type: 3}
       propertyPath: m_Name
       value: Rock8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e09711ad062a9de4ebc27a64aaa1b836, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16190,6 +16618,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c37d2216931c5146a1ab72201f72481, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16200,6 +16632,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2c37d2216931c5146a1ab72201f72481, type: 3}
   m_PrefabInstance: {fileID: 1345468339}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1347883681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1347883682}
+  - component: {fileID: 1347883683}
+  m_Layer: 0
+  m_Name: MapCorridor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1347883682
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1347883681}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 404638047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1347883683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1347883681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2439c753d6b5f14683e16ae7102764b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Maps.MapCorridorBuilder
+  layout: {fileID: 857372859}
+  theme: {fileID: 11400000, guid: 0f9318efd6f0d084583a65c14c836413, type: 2}
 --- !u!1001 &1348126854
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16326,80 +16804,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1472879228360417650, guid: 7425807d54c03c3419c22229a95a0bcb, type: 3}
   m_PrefabInstance: {fileID: 1348126854}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1348774089
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 649032610}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.2
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.2
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.2
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.044000134
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.8598099
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-      propertyPath: m_Name
-      value: Model
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
---- !u!4 &1348774090 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1ed3715e689dbd04fa1f53d1ec495db2, type: 3}
-  m_PrefabInstance: {fileID: 1348774089}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1348882245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16463,6 +16867,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c7f656ee8397ba94aa7081f6b6fe4bb1, type: 3}
       propertyPath: m_Name
       value: BigRock1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c7f656ee8397ba94aa7081f6b6fe4bb1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16730,6 +17138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadSpruce1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16803,6 +17215,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: cc49e1fbd5eaa7a43bca513f9630a13c, type: 3}
       propertyPath: m_Name
       value: Rock1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cc49e1fbd5eaa7a43bca513f9630a13c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17245,6 +17661,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OakTree1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea5c8c9969208544ebd4921261dd9e7a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17318,6 +17738,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 996588e2433b1fc48acc0cc11c96a82b, type: 3}
       propertyPath: m_Name
       value: Rock9
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 996588e2433b1fc48acc0cc11c96a82b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17535,6 +17959,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17608,6 +18036,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
       propertyPath: m_Name
       value: Rock5
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18028,7 +18460,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1490835689
 Transform:
   m_ObjectHideFlags: 0
@@ -18186,6 +18618,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_19
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8f5f185fe4be630418c589d8daa1d4a8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18328,6 +18764,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_11
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 522279be131ffd94b988a1d097960198, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18383,7 +18823,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0c337a848f429444b6f942434aa52ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Biotite::BattleSafeArea
-  cameraPoint: {fileID: 642401265}
   returnPoint: {fileID: 528902531}
 --- !u!65 &1515262450
 BoxCollider:
@@ -18618,6 +19057,82 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1525771964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1525771965}
+  - component: {fileID: 1525771967}
+  - component: {fileID: 1525771966}
+  m_Layer: 5
+  m_Name: Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1525771965
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525771964}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1062824476}
+  m_Father: {fileID: 463260331}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 460, y: 96}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1525771966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525771964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 6caf52d23ae04fa4a9897b0740842393, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1525771967
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525771964}
+  m_CullTransparentMesh: 1
 --- !u!1 &1526112110
 GameObject:
   m_ObjectHideFlags: 0
@@ -18721,6 +19236,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OakTree2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18731,6 +19250,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
   m_PrefabInstance: {fileID: 1528294367}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1529081875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1529081876}
+  - component: {fileID: 1529081877}
+  m_Layer: 0
+  m_Name: RouteSigns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1529081876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529081875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 404638047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1529081877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529081875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f1161ab678ed4449c1e073d5f7685f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Maps.RouteSignBoard
+  icons:
+  - type: 0
+    sprite: {fileID: 21300000, guid: fa80cd9896b12ed45b724f4171c3df1c, type: 3}
+  - type: 1
+    sprite: {fileID: 21300000, guid: 860511e8b249ac64482f411372afa974, type: 3}
+  - type: 2
+    sprite: {fileID: 21300000, guid: 501dc5b7b1583ea48832c29cdd939b7d, type: 3}
+  - type: 3
+    sprite: {fileID: 21300000, guid: 570fa8b52aebd9e47812e3790ee7f919, type: 3}
+  - type: 4
+    sprite: {fileID: 21300000, guid: b3f8a514d3a9fd3469d35585ba68a23e, type: 3}
+  - type: 5
+    sprite: {fileID: 21300000, guid: 36b58049f954bc34d8d941e1863b6b0b, type: 3}
+  woodMaterial: {fileID: 2100000, guid: ab1de7857cfa1164ea518a0ab63d6fb4, type: 2}
+  outlineMaterial: {fileID: 2100000, guid: 828801bfaa697624abda77b8860c3c96, type: 2}
+  spacing: 2
 --- !u!1001 &1549549165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18794,6 +19373,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 318b3ab9db29e3b46875061a03339adc, type: 3}
       propertyPath: m_Name
       value: BigRock3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 318b3ab9db29e3b46875061a03339adc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18869,6 +19452,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock7
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18942,6 +19529,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 781c5bb94e74bfc4b846483ad84d8ffa, type: 3}
       propertyPath: m_Name
       value: Rock_21
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 781c5bb94e74bfc4b846483ad84d8ffa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19092,6 +19683,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_18
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ae148a16398765f4c9cc04520640755f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19166,6 +19761,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_11
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 522279be131ffd94b988a1d097960198, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19194,7 +19793,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1624324495
 Transform:
   m_ObjectHideFlags: 0
@@ -19703,6 +20302,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BigRock3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 318b3ab9db29e3b46875061a03339adc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19812,6 +20415,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5c1b7aace58c3704199dbc2ec7481048, type: 3}
       propertyPath: m_Name
       value: Rock_24
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c1b7aace58c3704199dbc2ec7481048, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19932,6 +20539,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7c0ca9c38d57764478ae8e6345f5f029, type: 3}
       propertyPath: m_Name
       value: Rock_13
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7c0ca9c38d57764478ae8e6345f5f029, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20115,6 +20726,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock5
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20189,6 +20804,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20262,6 +20881,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
       propertyPath: m_Name
       value: DeadOak2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21097,6 +21720,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_15
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c53a1d16aa58164681a07cfda6d35fa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21350,7 +21977,7 @@ Transform:
   m_GameObject: {fileID: 1761913123}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 11, z: -9.5}
+  m_LocalPosition: {x: 0, y: 11, z: -72}
   m_LocalScale: {x: 38, y: 22, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21498,6 +22125,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b2d95d9400fc4294497280f37e164cb1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21571,6 +22202,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
       propertyPath: m_Name
       value: Rock4
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21646,6 +22281,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_12
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6b8c8a8e7f774bf439dc28571c2280f3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21684,8 +22323,8 @@ Transform:
   m_GameObject: {fileID: 1781076872}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.51, z: 3}
-  m_LocalScale: {x: 38, y: 1, z: 27}
+  m_LocalPosition: {x: 0, y: -0.51, z: 9}
+  m_LocalScale: {x: 38, y: 1, z: 163}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1434650819}
@@ -22098,6 +22737,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_12
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6b8c8a8e7f774bf439dc28571c2280f3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22171,6 +22814,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
       propertyPath: m_Name
       value: OakTree2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22461,6 +23108,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
       propertyPath: m_Name
       value: Rock4
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ea184d48241559143a4aee27c18d53d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22956,8 +23607,8 @@ Transform:
   m_GameObject: {fileID: 1844496528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5, z: 3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 5, z: 9}
+  m_LocalScale: {x: 1, y: 1, z: 6.48}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 404638047}
@@ -23002,7 +23653,7 @@ Transform:
   m_GameObject: {fileID: 1845413157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 11, z: 15.5}
+  m_LocalPosition: {x: 0, y: 11, z: 90}
   m_LocalScale: {x: 38, y: 22, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23625,6 +24276,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_21
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 781c5bb94e74bfc4b846483ad84d8ffa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23807,6 +24462,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock5
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23880,6 +24539,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
       propertyPath: m_Name
       value: Rock5
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e671904f73a9f24bb63665e07d6d24c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23985,6 +24648,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
       propertyPath: m_Name
       value: DeadOak1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24523,6 +25190,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OakTree2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93c4eafd679ddcd4a9c46aa62ba78913, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24640,8 +25311,8 @@ Transform:
   m_GameObject: {fileID: 1982795586}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3}
-  m_LocalScale: {x: 1.2, y: 1, z: 2.5}
+  m_LocalPosition: {x: 0, y: 0, z: 9}
+  m_LocalScale: {x: 1.2, y: 1, z: 16.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 404638047}
@@ -24709,6 +25380,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
       propertyPath: m_Name
       value: DeadSpruce2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 81208713be71d624980e6a405630c545, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24821,6 +25496,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e9dee02a00a84e4ca2e7cee6eec269b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24895,6 +25574,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BigRock1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c7f656ee8397ba94aa7081f6b6fe4bb1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24968,6 +25651,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 330fc80427054954d97c956150c5c9a0, type: 3}
       propertyPath: m_Name
       value: SpruceTree1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 330fc80427054954d97c956150c5c9a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25318,6 +26005,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpruceTree1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 330fc80427054954d97c956150c5c9a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25545,6 +26236,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadOak1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 862130e0ba48274439cfebc134756e28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25732,143 +26427,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6858477638698324841, guid: 5b705f897d5a57342a7a64d1ff0a4413, type: 3}
---- !u!1 &2064502329
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2064502332}
-  - component: {fileID: 2064502331}
-  - component: {fileID: 2064502330}
-  m_Layer: 0
-  m_Name: BossPrompt
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &2064502330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064502329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: "\uBCF4\uC2A4 \uB3C4\uC804 [R]"
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62d19e01b1f4fd34ab0398e5680b3b16, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 8c27a601c22fe8c46955f399ed4634d9, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.7, b: 0.4, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 00000000
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 0
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &2064502331
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064502329}
-  m_CullTransparentMesh: 1
---- !u!224 &2064502332
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064502329}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1153852402}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 886}
-  m_SizeDelta: {x: -1500, y: 28}
-  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &2068587891
 GameObject:
   m_ObjectHideFlags: 0
@@ -26066,6 +26624,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_16
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fffbfb9dfbc652b478a076c05c53a1a4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26184,6 +26746,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeadSpruce1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26257,6 +26823,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
       propertyPath: m_Name
       value: Rock7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0234c75e92e5b74d88782fafd1f193f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26332,6 +26902,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cc49e1fbd5eaa7a43bca513f9630a13c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26406,6 +26980,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OakTree3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f47b73fa50c40c54a9ef37fd9ff9fef7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26479,6 +27057,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
       propertyPath: m_Name
       value: DeadSpruce1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f00d59c59c7ae02418a66fa4fbd09df9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26566,3 +27148,4 @@ SceneRoots:
   - {fileID: 1387083449}
   - {fileID: 853255659}
   - {fileID: 2063377951}
+  - {fileID: 790320943}

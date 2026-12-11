@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace GameEvents
 {
     // 플레이어 전투 모드가 켜지거나 꺼졌을 때 (안전 구역을 나가면 켜짐)
@@ -17,6 +19,19 @@ namespace GameEvents
     public struct BossDefeatedEvent
     {
         public string Id;        // 보스가 된 대상의 EnemyData.Id
+    }
+
+    // 배틀의 적이 모두 사라졌을 때 (일반 무리 전멸 또는 보스 처치)
+    public struct BattleClearedEvent
+    {
+        public bool IsBoss;
+    }
+
+    // 플레이어가 자동 걷기로 목표 지점에 도착했을 때
+    public struct PlayerArrivedEvent
+    {
+        public Vector3 Position;
+        public Quaternion Rotation;
     }
 
     // 플레이어가 파괴의 방에 들어오거나 나갔을 때

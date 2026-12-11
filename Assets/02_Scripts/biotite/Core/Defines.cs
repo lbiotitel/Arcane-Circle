@@ -1,6 +1,15 @@
+using UnityEngine;
+
 // 프로젝트 전역 상수 모음
 public static class Defines
 {
+    // 여러 클래스가 함께 쓰는 애니메이터 파라미터 해시 (EnemyBase.controller)
+    public static class AnimatorParam
+    {
+        public static readonly int IsWalkingId = Animator.StringToHash("IsWalking");   // 걷는 중 (Bool)
+        public static readonly int AttackId = Animator.StringToHash("Attack");         // 공격 (Trigger)
+    }
+
     // Addressables 주소
     public static class Resource
     {
@@ -17,6 +26,8 @@ public static class Defines
         public static class Prefab
         {
             public const string SPRITE_ENEMY = "Prefab/SpriteEnemy";
+            public const string SPRITE_PRISM_ENEMY = "Prefab/SpritePrismEnemy";
+            public const string SPRITE_BOSS_ENEMY = "Prefab/SpriteBossEnemy";
             public const string ENEMY_DEATH_BLOOD = "Prefab/EnemyDeathBlood";
         }
 
@@ -45,6 +56,7 @@ public static class Defines
         {
             public const string SKILL_TREE_ASSET = "Data/SkillTreeAsset";
             public const string PLAYER_DATA = "Data/PlayerData";
+            public const string DEFAULT_STATS = "Data/DefaultStats";
         }
     }
 }

@@ -15,6 +15,20 @@ MonoBehaviour:
   id: breakable_stage07
   displayName: "\uC624\uD06C \uBCA0\uD14C\uB791"
   animator: {fileID: 22100000, guid: 180fcf2fe1108db408645cd6487e10c5, type: 2}
-  baseHp: 113906250
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 113906250
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  skills:
+  - {fileID: 11400000, guid: 6097fbd2071ee274d8b373ef8d1c3595, type: 2}
   goldReward: 11.390625
   essenceMultiplier: 1

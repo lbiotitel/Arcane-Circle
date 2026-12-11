@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: T15_Ring_Supply_Spell
   m_EditorClassIdentifier: Biotite::SkillTree.NodeData
   id: T15_Ring_Supply_Spell
+  icon: {fileID: 0}
   description: 
   cost: 3.5e+18
   stats:
   - stat: ManaRegen
     modType: 1
     value: 8
-  - stat: SpellPower
+  - stat: Attack
     modType: 1
     value: 3
   - stat: MaxMana

@@ -14,7 +14,7 @@ namespace SkillTree.UI
         private static readonly Dictionary<string, string> statNames = new Dictionary<string, string>
         {
             { "MaxMana", "최대 마나" }, { "ManaRegen", "자동 마나" }, { "ManaCostMultiplier", "마나 소모" },
-            { "SpellPower", "주문력" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
+            { "Attack", "공격력" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
             { "CooldownAcceleration", "쿨타임 가속" }, { "WaterDamage", "물 데미지" }, { "FireDamage", "불 데미지" },
             { "EarthDamage", "땅 데미지" }, { "LightDamage", "빛 데미지" }, { "DarkDamage", "어둠 데미지" },
             { "AllElementDamage", "전 속성 데미지" }, { "GoldGain", "골드 획득" }, { "EssenceGain", "정수 획득" },
@@ -127,7 +127,7 @@ namespace SkillTree.UI
             return sb.ToString();
         }
 
-        /// <summary>수정치 하나를 "주문력 ×1.2", "자동 마나 +15%", "주문력 +3" 형식으로 만든다.</summary>
+        /// <summary>수정치 하나를 "공격력 ×1.2", "자동 마나 +15%", "공격력 +3" 형식으로 만든다.</summary>
         /// <param name="modifier">노드 수정치</param>
         /// <returns>한글 문구</returns>
         private static string FormatModifier(StatModifier modifier)

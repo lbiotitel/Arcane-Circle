@@ -15,6 +15,20 @@ MonoBehaviour:
   id: breakable_rock
   displayName: "\uC624\uD06C"
   animator: {fileID: 22100000, guid: 2233338257e6f6948afb1ede95276665, type: 2}
-  baseHp: 2250
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 2250
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  skills:
+  - {fileID: 11400000, guid: 6097fbd2071ee274d8b373ef8d1c3595, type: 2}
   goldReward: 2.25
   essenceMultiplier: 1

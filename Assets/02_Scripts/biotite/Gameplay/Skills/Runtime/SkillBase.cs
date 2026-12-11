@@ -1,3 +1,4 @@
+using Combat;
 using UnityEngine;
 
 namespace Skills
@@ -24,7 +25,7 @@ namespace Skills
         /// <summary>쿨타임 등 시간에 따른 상태를 갱신한다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
-        public virtual void Tick(float deltaTime, Player self)
+        public virtual void Tick(float deltaTime, Entity self)
         {
         }
 
@@ -32,7 +33,7 @@ namespace Skills
         /// <param name="self">시전자</param>
         /// <param name="aimPoint">조준한 바닥 지점</param>
         /// <returns>시전했는지</returns>
-        public virtual bool TryCast(Player self, Vector3 aimPoint)
+        public virtual bool TryCast(Entity self, Vector3 aimPoint)
         {
             return false;
         }

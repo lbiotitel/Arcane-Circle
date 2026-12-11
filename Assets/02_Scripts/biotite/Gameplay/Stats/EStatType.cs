@@ -12,8 +12,9 @@ namespace Stats
         ManaCostMultiplier,     // 스킬 마나 소모 배율 (하한 0.2)
 
         // 공격
-        SpellPower,             // 주문력: 모든 스킬 피해의 기준값
-        Damage,                 // 모든 피해 증가 (배율)
+        Attack,                 // 공격력: 모든 스킬 피해의 기준값
+        [System.Obsolete("Attack으로 바뀜")] SpellPower = Attack,   // hoon 코드가 Attack으로 옮기면 삭제
+        Damage = 7,                // 모든 피해 증가 (배율)
         CritChance,             // 크리티컬 확률 (0~1)
         CritDamage,             // 크리티컬 데미지 배율
         CooldownAcceleration,   // 쿨타임 가속 (쿨타임 = 기본 / 값)
@@ -39,5 +40,9 @@ namespace Stats
         // 파괴 대상
         PrismChance,            // 프리즘 대상 출현 확률 (0~1, 기본 0.04)
         TicketChance,           // 프리즘 대상이 티켓을 줄 확률 (0~1, 기본 0.1)
+
+        // 체력
+        MaxHp = 23,             // 최대 체력
+        Hp = 24,                // 현재 체력 (ResourceStat)
     }
 }

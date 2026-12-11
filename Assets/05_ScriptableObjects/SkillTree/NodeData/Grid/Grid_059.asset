@@ -20,7 +20,7 @@ MonoBehaviour:
   - stat: AllElementDamage
     modType: 2
     value: 100
-  - stat: SpellPower
+  - stat: Attack
     modType: 2
     value: -30
   tags: []

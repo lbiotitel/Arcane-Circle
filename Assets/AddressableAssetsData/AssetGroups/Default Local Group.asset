@@ -99,6 +99,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 0e82fa5549960544d9db088be5ca266f
+    m_Address: UI/MapUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0f0de0c5e2975fd44bf47ea2953d701e
     m_Address: Data/Item/SpellBook_FireBarrage
     m_ReadOnly: 0
@@ -1184,6 +1191,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 8fd734b2ff4d39a44be069b17582453d
+    m_Address: Data/DefaultStats
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8fe652bbcbb3ce4439be3ccae7dd6114
     m_Address: Audio/SFX/Hit
     m_ReadOnly: 0
@@ -1534,6 +1548,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: bd44e065e064afe4485ded5272b4da47
+    m_Address: Prefab/SpriteBossEnemy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: bd785941682c3624da4d1a189ea57b15
     m_Address: Audio/SFX/Skill/WindBlade_Cast
     m_ReadOnly: 0
@@ -1861,6 +1882,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ea6f34919d012d145ab920fe38259395
+    m_Address: Prefab/SpritePrismEnemy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: ebaeda897a3e72b4b97afea0e7917b65

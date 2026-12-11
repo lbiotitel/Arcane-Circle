@@ -27,6 +27,14 @@ namespace Stats
             return stats.TryGetValue(type, out Stat stat) ? stat.Value : 0d;
         }
 
+        /// <summary>스탯이 등록되어 있는지 확인한다.</summary>
+        /// <param name="type">확인할 스탯 종류</param>
+        /// <returns>등록되어 있는지</returns>
+        public bool Contains(EStatType type)
+        {
+            return stats.ContainsKey(type);
+        }
+
         /// <summary>ModifierStat에 모디파이어를 추가한다.</summary>
         /// <param name="type">대상 스탯 종류</param>
         /// <param name="modifier">추가할 모디파이어</param>
