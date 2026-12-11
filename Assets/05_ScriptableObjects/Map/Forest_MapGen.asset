@@ -43,3 +43,295 @@ MonoBehaviour:
     type: 4
   - floor: 8
     type: 2
+  enemies:
+  - {fileID: 11400000, guid: af661cfd6beba3a40b64187303cebe47, type: 2}
+  - {fileID: 11400000, guid: bde282187923acd4b9ec01280cd67e2c, type: 2}
+  - {fileID: 11400000, guid: 756e33381afb54e4ea88c744277d2792, type: 2}
+  - {fileID: 11400000, guid: a31d9f951b7c0a04ba5a8038bc5e52f7, type: 2}
+  - {fileID: 11400000, guid: 28c5c22a012f7c24b8934f802a6fda97, type: 2}
+  - {fileID: 11400000, guid: 3b20e84d44bd2514b9b02bdd0850d76c, type: 2}
+  - {fileID: 11400000, guid: 80f8364a21232ba4c904f34d5486260e, type: 2}
+  - {fileID: 11400000, guid: 74ec9e0d71e812048b94629352ee4eab, type: 2}
+  - {fileID: 11400000, guid: 06039de795ad1db4eafd9eb4c80cb3f5, type: 2}
+  boss: {fileID: 11400000, guid: 404d489e588188741b221d0efb95d017, type: 2}
+  templateCount: 20
+  enemyCount: {x: 5, y: 10}
+  area: {x: 4, y: 3}
+  minSpacing: 1.2
+  templates:
+  - slots:
+    - enemyId: breakable_stone
+      position: {x: -0.112881064, y: 0, z: 2.8522062}
+    - enemyId: breakable_pebble
+      position: {x: -0.10189545, y: 0, z: 1.4466997}
+    - enemyId: breakable_stage06
+      position: {x: 0.78367424, y: 0, z: 0.02361432}
+    - enemyId: breakable_stage08
+      position: {x: -0.62754047, y: 0, z: 0.07260891}
+    - enemyId: breakable_stage09
+      position: {x: 1.8439913, y: 0, z: 1.5981266}
+    - enemyId: breakable_stage09
+      position: {x: -1.5063759, y: 0, z: 1.9819677}
+    - enemyId: breakable_stage06
+      position: {x: -1.7255594, y: 0, z: 0.6693776}
+  - slots:
+    - enemyId: breakable_stage06
+      position: {x: 1.6520562, y: 0, z: 0.6394177}
+    - enemyId: breakable_rock
+      position: {x: -1.2035291, y: 0, z: 0.44163656}
+    - enemyId: breakable_stage06
+      position: {x: -0.43369734, y: 0, z: 2.9138618}
+    - enemyId: breakable_stage07
+      position: {x: 0.22853422, y: 0, z: 1.3237584}
+    - enemyId: breakable_stage09
+      position: {x: 1.4782255, y: 0, z: 2.435711}
+    - enemyId: breakable_monolith
+      position: {x: 0.33526087, y: 0, z: 0.04897212}
+    - enemyId: breakable_pebble
+      position: {x: -1.6475239, y: 0, z: 2.3278117}
+  - slots:
+    - enemyId: breakable_rock
+      position: {x: 1.1492808, y: 0, z: 2.07683}
+    - enemyId: breakable_boulder
+      position: {x: -0.17966783, y: 0, z: 1.7684759}
+    - enemyId: breakable_boulder
+      position: {x: 0.19008708, y: 0, z: 0.54597694}
+    - enemyId: breakable_monolith
+      position: {x: 1.3260212, y: 0, z: 0.1157541}
+    - enemyId: breakable_stone
+      position: {x: -1.2547882, y: 0, z: 0.47152174}
+  - slots:
+    - enemyId: breakable_stage08
+      position: {x: 0.24735904, y: 0, z: 0.586551}
+    - enemyId: breakable_boulder
+      position: {x: -1.4193466, y: 0, z: 0.31850454}
+    - enemyId: breakable_stage08
+      position: {x: 1.8951411, y: 0, z: 1.45222}
+    - enemyId: breakable_boulder
+      position: {x: -1.7756485, y: 0, z: 1.5903008}
+    - enemyId: breakable_monolith
+      position: {x: -0.07356799, y: 0, z: 2.5106888}
+    - enemyId: breakable_monolith
+      position: {x: -1.8923118, y: 0, z: 2.8102705}
+  - slots:
+    - enemyId: breakable_monolith
+      position: {x: 0.2774272, y: 0, z: 2.387785}
+    - enemyId: breakable_stage09
+      position: {x: 0.5632093, y: 0, z: 0.66328573}
+    - enemyId: breakable_rock
+      position: {x: -1.9067972, y: 0, z: 1.9450996}
+    - enemyId: breakable_stone
+      position: {x: 1.7657266, y: 0, z: 1.4664298}
+    - enemyId: breakable_pebble
+      position: {x: 1.8195746, y: 0, z: 2.8592436}
+    - enemyId: breakable_boulder
+      position: {x: -1.8205996, y: 0, z: 0.23616283}
+  - slots:
+    - enemyId: breakable_rock
+      position: {x: 1.1028781, y: 0, z: 2.217525}
+    - enemyId: breakable_rock
+      position: {x: -0.26735222, y: 0, z: 1.2742459}
+    - enemyId: breakable_monolith
+      position: {x: -1.4499621, y: 0, z: 1.6817834}
+    - enemyId: breakable_stage07
+      position: {x: 1.2502432, y: 0, z: 0.22565591}
+    - enemyId: breakable_stage08
+      position: {x: -1.6219829, y: 0, z: 0.010452923}
+    - enemyId: breakable_stage06
+      position: {x: 1.962219, y: 0, z: 1.3587798}
+    - enemyId: breakable_rock
+      position: {x: -0.71607625, y: 0, z: 2.7509124}
+  - slots:
+    - enemyId: breakable_stage08
+      position: {x: -1.6531328, y: 0, z: 0.53767586}
+    - enemyId: breakable_rock
+      position: {x: 1.9956765, y: 0, z: 2.6499228}
+    - enemyId: breakable_monolith
+      position: {x: -0.7902994, y: 0, z: 2.6105742}
+    - enemyId: breakable_monolith
+      position: {x: 0.16130018, y: 0, z: 0.89285517}
+    - enemyId: breakable_rock
+      position: {x: 1.3397081, y: 0, z: 0.60252345}
+    - enemyId: breakable_stage08
+      position: {x: 0.65750146, y: 0, z: 2.2748268}
+    - enemyId: breakable_stage07
+      position: {x: -1.9193645, y: 0, z: 1.994487}
+  - slots:
+    - enemyId: breakable_stone
+      position: {x: -1.1180722, y: 0, z: 1.2468791}
+    - enemyId: breakable_stage07
+      position: {x: 1.467041, y: 0, z: 0.6763436}
+    - enemyId: breakable_stage09
+      position: {x: 0.23065233, y: 0, z: 2.4157743}
+    - enemyId: breakable_boulder
+      position: {x: 1.4674797, y: 0, z: 2.1445644}
+    - enemyId: breakable_stage09
+      position: {x: -1.6339825, y: 0, z: 2.828612}
+    - enemyId: breakable_stage08
+      position: {x: 0.31022263, y: 0, z: 1.0047537}
+  - slots:
+    - enemyId: breakable_rock
+      position: {x: -0.5791526, y: 0, z: 1.0937591}
+    - enemyId: breakable_rock
+      position: {x: 1.2776408, y: 0, z: 1.9067836}
+    - enemyId: breakable_stone
+      position: {x: -0.77878356, y: 0, z: 2.5067656}
+    - enemyId: breakable_stage06
+      position: {x: 0.1273694, y: 0, z: 0.033680234}
+    - enemyId: breakable_pebble
+      position: {x: -1.9339908, y: 0, z: 0.42269313}
+    - enemyId: breakable_stage06
+      position: {x: -1.9448856, y: 0, z: 1.6974674}
+    - enemyId: breakable_stone
+      position: {x: 1.5473354, y: 0, z: 0.093099974}
+  - slots:
+    - enemyId: breakable_rock
+      position: {x: 1.3126843, y: 0, z: 0.5080915}
+    - enemyId: breakable_stage08
+      position: {x: -1.2306037, y: 0, z: 1.0652742}
+    - enemyId: breakable_stone
+      position: {x: 0.72426367, y: 0, z: 2.2577841}
+    - enemyId: breakable_rock
+      position: {x: -0.008577943, y: 0, z: 0.4615206}
+    - enemyId: breakable_rock
+      position: {x: -0.706877, y: 0, z: 2.9605098}
+    - enemyId: breakable_stage09
+      position: {x: 1.8988001, y: 0, z: 2.6794844}
+    - enemyId: breakable_stage06
+      position: {x: -1.9338392, y: 0, z: 2.7066753}
+  - slots:
+    - enemyId: breakable_monolith
+      position: {x: 1.928442, y: 0, z: 0.041832797}
+    - enemyId: breakable_stone
+      position: {x: 0.21890306, y: 0, z: 2.2759695}
+    - enemyId: breakable_stage08
+      position: {x: -1.4993672, y: 0, z: 2.1956043}
+    - enemyId: breakable_rock
+      position: {x: 0.63249874, y: 0, z: 0.91200256}
+    - enemyId: breakable_stage06
+      position: {x: -0.75486207, y: 0, z: 0.9279454}
+    - enemyId: breakable_stage06
+      position: {x: -1.7982891, y: 0, z: 0.20233446}
+    - enemyId: breakable_stone
+      position: {x: 1.5951655, y: 0, z: 1.97649}
+  - slots:
+    - enemyId: breakable_boulder
+      position: {x: 1.2603848, y: 0, z: 0.48148358}
+    - enemyId: breakable_boulder
+      position: {x: -1.9724466, y: 0, z: 0.23654379}
+    - enemyId: breakable_stage08
+      position: {x: 0.28458643, y: 0, z: 2.2787209}
+    - enemyId: breakable_stage06
+      position: {x: -1.0508945, y: 0, z: 2.045672}
+    - enemyId: breakable_stage07
+      position: {x: 1.6532786, y: 0, z: 2.1160645}
+    - enemyId: breakable_stage08
+      position: {x: -0.6348771, y: 0, z: 0.61374044}
+  - slots:
+    - enemyId: breakable_rock
+      position: {x: -0.37141824, y: 0, z: 1.9613435}
+    - enemyId: breakable_stage07
+      position: {x: 1.746391, y: 0, z: 2.9483516}
+    - enemyId: breakable_stage06
+      position: {x: 1.8749661, y: 0, z: 1.0575639}
+    - enemyId: breakable_monolith
+      position: {x: -0.50545514, y: 0, z: 0.5419979}
+    - enemyId: breakable_stage09
+      position: {x: -1.9347304, y: 0, z: 0.44202828}
+    - enemyId: breakable_stage06
+      position: {x: -1.4056764, y: 0, z: 2.697965}
+    - enemyId: breakable_stone
+      position: {x: 0.8189645, y: 0, z: 0.41459805}
+    - enemyId: breakable_rock
+      position: {x: 0.9106798, y: 0, z: 2.0517676}
+  - slots:
+    - enemyId: breakable_stage06
+      position: {x: -0.6923915, y: 0, z: 2.8391542}
+    - enemyId: breakable_stage09
+      position: {x: -0.41578865, y: 0, z: 1.1117314}
+    - enemyId: breakable_stage09
+      position: {x: 1.193553, y: 0, z: 2.9837615}
+    - enemyId: breakable_stage06
+      position: {x: 0.8362143, y: 0, z: 0.7565733}
+    - enemyId: breakable_stage06
+      position: {x: -1.7920587, y: 0, z: 2.2795446}
+  - slots:
+    - enemyId: breakable_stage08
+      position: {x: 0.43196034, y: 0, z: 1.4420272}
+    - enemyId: breakable_stone
+      position: {x: -1.551244, y: 0, z: 1.919416}
+    - enemyId: breakable_rock
+      position: {x: 0.89870024, y: 0, z: 2.991482}
+    - enemyId: breakable_monolith
+      position: {x: 0.99468327, y: 0, z: 0.02481396}
+    - enemyId: breakable_stone
+      position: {x: -1.3919197, y: 0, z: 0.25341737}
+    - enemyId: breakable_monolith
+      position: {x: 1.9885647, y: 0, z: 1.0779903}
+    - enemyId: breakable_stage07
+      position: {x: -0.52895296, y: 0, z: 2.9025385}
+  - slots:
+    - enemyId: breakable_boulder
+      position: {x: -0.111632705, y: 0, z: 1.7710898}
+    - enemyId: breakable_stage07
+      position: {x: -1.2440392, y: 0, z: 0.72040033}
+    - enemyId: breakable_stage06
+      position: {x: -0.9698485, y: 0, z: 2.6582587}
+    - enemyId: breakable_stone
+      position: {x: 0.4761815, y: 0, z: 0.48575163}
+    - enemyId: breakable_stage06
+      position: {x: 1.8934667, y: 0, z: 0.73443663}
+    - enemyId: breakable_stage08
+      position: {x: 0.6018741, y: 0, z: 2.984848}
+    - enemyId: breakable_pebble
+      position: {x: 1.1470971, y: 0, z: 1.7582356}
+  - slots:
+    - enemyId: breakable_stage08
+      position: {x: 1.5280311, y: 0, z: 2.4122026}
+    - enemyId: breakable_monolith
+      position: {x: 0.18831944, y: 0, z: 1.8844314}
+    - enemyId: breakable_stage07
+      position: {x: -1.2700918, y: 0, z: 1.0965205}
+    - enemyId: breakable_stage06
+      position: {x: -1.2152352, y: 0, z: 2.709713}
+    - enemyId: breakable_stage07
+      position: {x: 1.413501, y: 0, z: 1.1646649}
+  - slots:
+    - enemyId: breakable_monolith
+      position: {x: 0.66379213, y: 0, z: 0.9978989}
+    - enemyId: breakable_stone
+      position: {x: -1.238627, y: 0, z: 1.8800867}
+    - enemyId: breakable_boulder
+      position: {x: 1.4897451, y: 0, z: 2.4553216}
+    - enemyId: breakable_pebble
+      position: {x: -1.1997044, y: 0, z: 0.3661886}
+    - enemyId: breakable_rock
+      position: {x: 1.5942802, y: 0, z: 0.07520294}
+    - enemyId: breakable_stage09
+      position: {x: -0.058867812, y: 0, z: 2.503311}
+  - slots:
+    - enemyId: breakable_stage06
+      position: {x: -1.2617526, y: 0, z: 1.5527935}
+    - enemyId: breakable_pebble
+      position: {x: 0.64781046, y: 0, z: 2.0249445}
+    - enemyId: breakable_stone
+      position: {x: -1.4729857, y: 0, z: 2.8336504}
+    - enemyId: breakable_stage09
+      position: {x: 1.4359674, y: 0, z: 0.9101467}
+    - enemyId: breakable_stage06
+      position: {x: 0.10398102, y: 0, z: 0.55845886}
+  - slots:
+    - enemyId: breakable_pebble
+      position: {x: 0.17788196, y: 0, z: 2.7994728}
+    - enemyId: breakable_rock
+      position: {x: -0.21351802, y: 0, z: 1.5445535}
+    - enemyId: breakable_monolith
+      position: {x: -1.2034144, y: 0, z: 2.9566135}
+    - enemyId: breakable_stone
+      position: {x: 1.9970181, y: 0, z: 1.6106433}
+    - enemyId: breakable_stage09
+      position: {x: 0.906482, y: 0, z: 0.015971832}
+    - enemyId: breakable_rock
+      position: {x: -1.8109325, y: 0, z: 1.0914148}
+    - enemyId: breakable_rock
+      position: {x: -0.28892446, y: 0, z: 0.25323}

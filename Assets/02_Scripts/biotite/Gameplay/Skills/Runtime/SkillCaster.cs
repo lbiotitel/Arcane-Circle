@@ -23,9 +23,6 @@ namespace Skills
         public IReadOnlyList<SkillBase> Skills => skills;
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
 
-        public int SelectedIndex { get; private set; }   // 1~8로 고른 스킬 칸 (Skills 순번)
-        public event Action<int> OnSelected;             // 고른 칸이 바뀌었음
-
         /// <summary>시전자를 받아 만든다. 스킬 목록은 SetSkills로 받는다.</summary>
         /// <param name="self">시전자</param>
         public SkillCaster(Entity self)
@@ -58,26 +55,7 @@ namespace Skills
                     skills.Add(skill);
                 }
             }
-            if (SelectedIndex >= skills.Count) SelectedIndex = 0;
             OnBuilt?.Invoke();
-            OnSelected?.Invoke(SelectedIndex);
-        }
-
-        /// <summary>index 번째 스킬을 고른다. 그 칸에 스킬이 없으면 무시한다.</summary>
-        /// <param name="index">0부터 센 칸 번호</param>
-        public void Select(int index)
-        {
-            if (index < 0 || index >= skills.Count || index == SelectedIndex) return;
-            SelectedIndex = index;
-            OnSelected?.Invoke(index);
-        }
-
-        /// <summary>고른 스킬을 조준점으로 시전한다.</summary>
-        /// <param name="aimPoint">조준한 바닥 지점</param>
-        /// <returns>시전했는지 (쿨타임·마나 부족이면 false)</returns>
-        public bool TryCast(Vector3 aimPoint)
-        {
-            return SelectedIndex < skills.Count && skills[SelectedIndex].TryCast(self, aimPoint);
         }
 
         /// <summary>쓸 수 있는 스킬을 모두 조준점으로 시전한다.</summary>

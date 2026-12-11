@@ -5,7 +5,7 @@ using Skills;
 using Stats;
 using UnityEngine;
 
-// 플레이어·재화와 PlayerHUD를 잇는다: 마나·최대 마나·재화 변경 → 표시 갱신, 전투 모드 → 마나 막대 표시, 고른 스킬 → 칸 강조·이름 표시
+// 플레이어·재화와 PlayerHUD를 잇는다: 마나·최대 마나·재화 변경 → 표시 갱신, 전투 모드 → 마나 막대 표시, 스킬 → 칸 아이콘·쿨타임
 public class PlayerHUDPresenter : IDisposable
 {
     private readonly Player player;
@@ -28,7 +28,6 @@ public class PlayerHUDPresenter : IDisposable
         caster = player.Caster;
         RefreshMana();
         RefreshSkills();
-        HandleSelected(caster.SelectedIndex);
         view.SetManaVisible(player.IsBattle);
         foreach (ECurrencyType type in Enum.GetValues(typeof(ECurrencyType)))
         {
@@ -41,10 +40,9 @@ public class PlayerHUDPresenter : IDisposable
         currency.OnCurrencyChanged += HandleCurrencyChanged;
         player.OnBattleChanged += view.SetManaVisible;
         caster.OnBuilt += RefreshSkills;
-        caster.OnSelected += HandleSelected;
     }
 
-    /// <summary>스탯·재화·전투 모드·스킬 선택 구독을 해제한다.</summary>
+    /// <summary>스탯·재화·전투 모드·스킬 구독을 해제한다.</summary>
     public void Dispose()
     {
         if (player != null)
@@ -54,7 +52,6 @@ public class PlayerHUDPresenter : IDisposable
         stats.OnStatChanged -= HandleStatChanged;
         currency.OnCurrencyChanged -= HandleCurrencyChanged;
         caster.OnBuilt -= RefreshSkills;
-        caster.OnSelected -= HandleSelected;
     }
 
     /// <summary>매 프레임 스킬 칸의 쿨타임과 마나 부족 상태를 그린다.</summary>
@@ -66,14 +63,6 @@ public class PlayerHUDPresenter : IDisposable
             SkillBase skill = skills[i];
             view.SetSkillState(i, skill.CooldownRatio, skill.CooldownRemaining, skill.LacksMana);
         }
-    }
-
-    /// <summary>고른 칸을 강조하고 그 스킬 이름을 그린다.</summary>
-    /// <param name="index">고른 칸 순번</param>
-    private void HandleSelected(int index)
-    {
-        IReadOnlyList<SkillBase> skills = caster.Skills;
-        view.SetSelectedSkill(index, index < skills.Count ? skills[index].Data.DisplayName : string.Empty);
     }
 
     /// <summary>스킬을 다시 만들었으면 아이콘을 새로 그린다.</summary>

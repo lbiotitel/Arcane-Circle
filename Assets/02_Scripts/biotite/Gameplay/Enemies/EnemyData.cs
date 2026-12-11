@@ -9,6 +9,8 @@ namespace Enemies
     [CreateAssetMenu(fileName = "NewEnemyData", menuName = "Enemies/Enemy Data")]
     public class EnemyData : ScriptableObject
     {
+        private const double ESSENCE_HP_RATE = 0.5;   // 정수 = 최대 체력 × 이 값 × 정수 배율
+
         [SerializeField] private string id;                         // 저장 데이터가 참조하는 고유 키
         [SerializeField] private string displayName;
         [SerializeField] private RuntimeAnimatorController animator;   // Idle·Walk·Attack 애니메이션, 비우면 적 프리팹의 기본 컨트롤러
@@ -27,5 +29,6 @@ namespace Enemies
         public double BaseHp => statBlock.GetBaseValue(EStatType.MaxHp);   // 처치 수·배율 보정 전 최대 체력
         public double GoldReward => goldReward;
         public float EssenceMultiplier => essenceMultiplier;
+        public double EssenceReward => BaseHp * ESSENCE_HP_RATE * essenceMultiplier;   // 처치당 기본 정수 (획득량 스탯 적용 전)
     }
 }

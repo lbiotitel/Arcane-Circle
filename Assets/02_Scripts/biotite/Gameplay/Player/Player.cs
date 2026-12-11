@@ -12,7 +12,7 @@ using UnityEngine;
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
 public class Player : Entity
 {
-    private const float CLICK_DISTANCE = 100f;   // 클릭으로 상대를 찾는 최대 거리 (m)
+    [SerializeField, Min(1f)] private float targetRadius = 20f;   // 자동 시전할 적을 찾는 반경 (m)
 
     private CharacterController controller;
     private StateMachine stateMachine;
@@ -26,6 +26,7 @@ public class Player : Entity
 
     public InputController Input { get; private set; }
     public PlayerCamera PlayerCamera { get; private set; }
+    public TargetRadar Radar { get; private set; }       // 자동 시전 대상 (가장 가까운 적)
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
@@ -42,11 +43,12 @@ public class Player : Entity
         Input.OnMove += HandleMove;
     }
 
-    /// <summary>데이터의 초기 스탯으로 스탯·시전기를 만들고 장착 슬롯을 시전기에 넘긴 뒤 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>데이터의 초기 스탯으로 스탯·시전기·레이더를 만들고 장착 슬롯을 시전기에 넘긴 뒤 프리·전투·잠금 상태를 등록한다.</summary>
     /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
     public void Init(PlayerData data)
     {
         InitStats(data.Stats);
+        Radar = new TargetRadar(targetRadius, TargetMask);
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
         skillSlots = Managers.Player.Skills;
@@ -202,17 +204,6 @@ public class Player : Entity
     public void Move(Vector2 direction)
     {
         MoveWorld(transform.right * direction.x + transform.forward * direction.y, 1f);
-    }
-
-    /// <summary>화면 좌표의 카메라 레이로 맞힐 상대 레이어만 검사해 클릭한 살아 있는 상대를 찾는다.</summary>
-    /// <param name="screenPosition">마우스 화면 좌표</param>
-    /// <param name="target">클릭한 상대</param>
-    /// <returns>상대를 클릭했는지</returns>
-    public bool TryGetClickedTarget(Vector2 screenPosition, out Entity target)
-    {
-        Ray ray = PlayerCamera.Camera.ScreenPointToRay(screenPosition);
-        target = Physics.Raycast(ray, out RaycastHit hit, CLICK_DISTANCE, TargetMask, QueryTriggerInteraction.Ignore) ? hit.collider.GetComponentInParent<Entity>() : null;
-        return target != null && !target.IsDead;
     }
 
     /// <summary>캐릭터 컨트롤러를 잠시 끄고 위치를 옮긴다.</summary>

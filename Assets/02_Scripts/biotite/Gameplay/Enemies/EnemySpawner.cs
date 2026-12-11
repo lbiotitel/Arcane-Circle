@@ -8,21 +8,15 @@ using UnityEngine.Pool;
 
 namespace Enemies
 {
-    // 전투 중 플레이어가 지도 노드에 도착하면 그 앞에 단계 적 무리(배틀마다 확률로 프리즘 1마리) 또는 보스를 세우고, 모두 사라지면 전투 종료를 알린다
+    // 전투 중 플레이어가 지도 노드에 도착하면 그 앞에 받아 둔 적 무리(배틀마다 확률로 프리즘 1마리) 또는 보스를 세우고, 모두 사라지면 전투 종료를 알린다
     public class EnemySpawner : MonoBehaviour
     {
         private const float BLOOD_HEIGHT = 0.5f;   // 처치 피를 터뜨릴 발 위 높이 (m)
 
-        private EnemyData stageData;          // 지금 세울 적, ApplyStage로 받는다
-        private double stageEssence;          // 지금 단계 적의 기본 정수 보상
+        private readonly List<(EnemyData data, Vector3 position)> nextWave = new List<(EnemyData, Vector3)>();   // 다음 도착 때 세울 적과 자기 기준 위치
+        private EnemyData nextBoss;   // 다음 도착 때 세울 보스, 없으면 일반 무리
 
-        [SerializeField] private Vector3[] formation =
-        {
-            new Vector3(0f, 0f, 0f),
-            new Vector3(-1.6f, 0f, 1.2f), new Vector3(1.6f, 0f, 1.2f),
-            new Vector3(-0.8f, 0f, 2.6f), new Vector3(0.8f, 0f, 2.6f),
-        };   // 적을 세울 자리 (자기 기준, +z가 카메라에서 먼 쪽), 자리 수가 곧 적 수
-        [SerializeField, Min(0f)] private float enemyDistance = 7.5f;   // 도착한 플레이어 앞으로 무리 중심까지 거리 (m)
+        [SerializeField, Min(0f)] private float enemyDistance = 6f;   // 도착한 플레이어 앞으로 무리 맨 앞줄까지 거리 (m)
         private readonly Dictionary<string, ObjectPool<Enemy>> pools = new Dictionary<string, ObjectPool<Enemy>>();   // 프리팹 주소 → 풀 (일반·프리즘·보스)
         private readonly Dictionary<Enemy, ObjectPool<Enemy>> owners = new Dictionary<Enemy, ObjectPool<Enemy>>();    // 적 → 돌려보낼 풀
         private readonly List<Enemy> alive = new List<Enemy>();
@@ -42,7 +36,6 @@ namespace Enemies
         private bool active;           // 전투 모드라 적을 세워 둘지
 
         private Enemy boss;       // 싸우는 중인 보스, 없으면 null
-        private bool nextBoss;    // 다음 도착 때 보스를 세울지
 
         public bool IsActive => active;
         public bool IsBossFight => boss != null;
@@ -101,11 +94,20 @@ namespace Enemies
             if (!active) ReleaseAll();
         }
 
-        /// <summary>다음 도착 때 일반 무리 대신 보스를 세울지 정한다.</summary>
-        /// <param name="value">보스를 세울지</param>
-        public void SetNextBoss(bool value)
+        /// <summary>다음 도착 때 세울 일반 무리를 받는다 (보스 예약은 지운다).</summary>
+        /// <param name="wave">적과 자기 기준 위치 목록</param>
+        public void SetNextWave(IReadOnlyList<(EnemyData data, Vector3 position)> wave)
         {
-            nextBoss = value;
+            nextWave.Clear();
+            nextWave.AddRange(wave);
+            nextBoss = null;
+        }
+
+        /// <summary>다음 도착 때 일반 무리 대신 세울 보스를 받는다.</summary>
+        /// <param name="data">보스 적 데이터</param>
+        public void SetNextBoss(EnemyData data)
+        {
+            nextBoss = data;
         }
 
         /// <summary>전투 중이면 도착한 플레이어 앞으로 옮겨 가 보스나 일반 무리를 세운다.</summary>
@@ -115,19 +117,10 @@ namespace Enemies
             if (!active) return;
             transform.SetPositionAndRotation(e.Position + e.Rotation * Vector3.forward * enemyDistance, e.Rotation);
             ReleaseAll();
-            if (nextBoss) StartBoss();
-            else FillFormation();
-            nextBoss = false;
-        }
-
-        /// <summary>다음에 세울 적을 바꾸고 모든 적을 거둔다.</summary>
-        /// <param name="data">세울 적 데이터</param>
-        /// <param name="essenceReward">그 적의 기본 정수 보상</param>
-        public void ApplyStage(EnemyData data, double essenceReward)
-        {
-            stageData = data;
-            stageEssence = essenceReward;
-            ReleaseAll();
+            if (nextBoss != null) StartBoss(nextBoss);
+            else FillWave();
+            nextBoss = null;
+            nextWave.Clear();
         }
 
         /// <summary>살아 있는 적을 모두 보상 없이 풀로 돌려보낸다.</summary>
@@ -146,36 +139,29 @@ namespace Enemies
             owners[obj].Release(obj);
         }
 
-        /// <summary>보스전이 아니고 남은 적이 없으면 대형 자리마다 적을 세운다. 프리즘 확률은 배틀마다 한 번만 굴려 맞으면 무작위 한 자리만 프리즘이 된다.</summary>
-        private void FillFormation()
+        /// <summary>보스전이 아니고 남은 적이 없으면 받아 둔 무리의 자리마다 그 적을 세운다. 프리즘 확률은 배틀마다 한 번만 굴려 맞으면 무작위 한 자리만 프리즘이 된다.</summary>
+        private void FillWave()
         {
-            if (boss != null || alive.Count > 0 || stageData == null) return;   // 보스전 중에는 보스만, 남은 적이 있으면 그대로 둔다
+            if (boss != null || alive.Count > 0 || nextWave.Count == 0) return;   // 보스전 중에는 보스만, 남은 적이 있으면 그대로 둔다
             bool hasPrism = player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.PrismChance);
-            int prismSlot = hasPrism ? UnityEngine.Random.Range(0, formation.Length) : -1;
-            for (int i = 0; i < formation.Length; i++)
+            int prismSlot = hasPrism ? UnityEngine.Random.Range(0, nextWave.Count) : -1;
+            for (int i = 0; i < nextWave.Count; i++)
             {
                 string key = i == prismSlot ? Defines.Resource.Prefab.SPRITE_PRISM_ENEMY : Defines.Resource.Prefab.SPRITE_ENEMY;
-                Spawn(key, FormationPoint(i));
+                Spawn(key, nextWave[i].data, transform.position + transform.rotation * nextWave[i].position);
             }
         }
 
-        /// <summary>대형의 i번째 자리를 자기 방향 기준으로 월드 위치로 바꾼다.</summary>
-        /// <param name="index">자리 번호</param>
-        /// <returns>월드 위치</returns>
-        private Vector3 FormationPoint(int index)
-        {
-            return transform.position + transform.rotation * formation[index];
-        }
-
-        /// <summary>그 종류의 풀에서 지금 단계 적을 꺼내 그 자리에 멈춰 세우고 플레이어를 공격 대상으로 준다.</summary>
+        /// <summary>그 종류의 풀에서 적을 꺼내 데이터를 입혀 그 자리에 멈춰 세우고 플레이어를 공격 대상으로 준다.</summary>
         /// <param name="prefabKey">적 종류의 프리팹 주소</param>
+        /// <param name="data">세울 적 데이터</param>
         /// <param name="position">세울 월드 위치</param>
         /// <returns>세운 적</returns>
-        private Enemy Spawn(string prefabKey, Vector3 position)
+        private Enemy Spawn(string prefabKey, EnemyData data, Vector3 position)
         {
             Enemy obj = GetPool(prefabKey).Get();
             obj.transform.SetPositionAndRotation(position, Quaternion.identity);
-            obj.Init(stageData, player);
+            obj.Init(data, player);
             if (obj.TryGetComponent(out WanderMover mover)) mover.enabled = false;   // 제자리에 선 채로 움직이지 않는다
             alive.Add(obj);
             return obj;
@@ -238,7 +224,7 @@ namespace Enemies
         private void PlayBreak(Enemy obj, double rewardMultiplier)
         {
             PlayBlood(obj.transform.position + Vector3.up * BLOOD_HEIGHT);
-            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * rewardMultiplier, stageEssence * rewardMultiplier);
+            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.GoldReward * rewardMultiplier, obj.Data.EssenceReward * rewardMultiplier);
         }
 
         /// <summary>풀에서 피 파티클을 꺼내 그 자리에서 처음부터 터뜨린다.</summary>
@@ -324,14 +310,15 @@ namespace Enemies
         #region 보스
 
         /// <summary>남은 적을 보상 없이 거두고 자기 위치에 움직이지 않는 보스만 세운다.</summary>
-        private void StartBoss()
+        /// <param name="data">보스 적 데이터</param>
+        private void StartBoss(EnemyData data)
         {
             ReleaseAll();
-            boss = Spawn(Defines.Resource.Prefab.SPRITE_BOSS_ENEMY, transform.position);
+            boss = Spawn(Defines.Resource.Prefab.SPRITE_BOSS_ENEMY, data, transform.position);
             RefreshTopHp();
         }
 
-        /// <summary>보상·티켓을 주고 거둔 뒤 보스 처치와 전투 종료를 알린다 (보스 처치 알림을 받아 단계가 바뀔 수 있어 마지막에 보낸다).</summary>
+        /// <summary>보상·티켓을 주고 거둔 뒤 보스 처치와 전투 종료를 알린다.</summary>
         /// <param name="obj">부서진 보스</param>
         private void HandleBossBroken(Enemy obj)
         {

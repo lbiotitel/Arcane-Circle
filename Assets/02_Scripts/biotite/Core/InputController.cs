@@ -13,10 +13,7 @@ public class InputController : MonoBehaviour
     public event Action<Vector2> OnMove;          // WASD 방향 (정규화), 바뀔 때만
     public event Action OnInteract;               // F 키를 누름
     public event Action OnBattleExit;             // Space 키를 누름
-    public event Action<int> OnSkillSelect;       // 숫자 1~8 키를 누름 (0부터 센 칸 번호)
     public event Action OnMapToggle;              // M 키를 누름
-
-    private const int SKILL_KEY_COUNT = 8;   // 스킬 선택 숫자 키 개수 (1~8)
 
     public Vector2 PointerPosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;   // 마우스 화면 좌표
     public event Action OnUse;                    // 마우스 왼쪽 버튼을 누름
@@ -110,8 +107,6 @@ public class InputController : MonoBehaviour
         }
         if (keyboard.spaceKey.wasPressedThisFrame) OnBattleExit?.Invoke();
         if (keyboard.mKey.wasPressedThisFrame) OnMapToggle?.Invoke();
-        for (int i = 0; i < SKILL_KEY_COUNT; i++)
-            if (keyboard[Key.Digit1 + i].wasPressedThisFrame) OnSkillSelect?.Invoke(i);
     }
 
     /// <summary>눌린 WASD 키로 정규화된 방향을 만든다.</summary>

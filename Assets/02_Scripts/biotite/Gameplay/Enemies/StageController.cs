@@ -8,12 +8,10 @@ using UnityEngine;
 
 namespace Enemies
 {
-    // 전투 지도 진행을 맡는다: 문을 타면 지도와 방을 만들고, 표지판으로 고른 노드의 층을 단계로 정해 스포너에 넘기고 다음 방까지 걷게 한다
+    // 전투 지도 진행을 맡는다: 문을 타면 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스)를 스포너에 넘기고 다음 방까지 걷게 한다
     public class StageController : MonoBehaviour
     {
-        [SerializeField] private EnemySequenceData sequence;   // 단계(층) 순서대로 담은 적 목록
         [SerializeField] private EnemySpawner spawner;
-        [SerializeField] private StageUI stageUI;              // 현재 단계 표시, 없으면 표시 안 함
 
         [SerializeField] private MapGenerationData mapData;    // 문을 탈 때 만들 지도 규칙 (나중에 문이 지역을 정함)
         [SerializeField] private MapWorldLayout layout;
@@ -25,11 +23,11 @@ namespace Enemies
         private Player player;         // Init으로 받는다
         private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
 
-        public int CurrentStage { get; private set; }
-        public EnemyData CurrentData => sequence.Get(CurrentStage);
+        private readonly List<(EnemyData data, Vector3 position)> wave = new List<(EnemyData, Vector3)>();   // 템플릿을 적 데이터로 바꿔 담는 재사용 목록
+
         public MapProgress Map { get; private set; }   // 문을 탈 때마다 새 지도, 타기 전이면 null
 
-        /// <summary>플레이어를 받아 표지판·전투 모드 이벤트를 구독하고 첫 단계를 스포너에 넘긴다.</summary>
+        /// <summary>플레이어를 받아 표지판·전투 모드·지도·전투 종료 이벤트를 구독한다.</summary>
         /// <param name="target">생성된 플레이어</param>
         public void Init(Player target)
         {
@@ -40,7 +38,6 @@ namespace Enemies
             events = Managers.Event;
             events.Subscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events.Subscribe<BattleClearedEvent>(HandleBattleCleared);
-            SetStage(0);
         }
 
         /// <summary>구독을 해제한다.</summary>
@@ -51,18 +48,6 @@ namespace Enemies
             if (signBoard != null) signBoard.OnSelected -= HandleSignSelected;
             if (player != null) player.OnBattleChanged -= HandleBattleChanged;
             if (Map != null) Map.OnMoved -= HandleMoved;
-        }
-
-        /// <summary>단계를 바꾸고 그 단계 적을 스포너에 넘긴 뒤 UI를 갱신한다 (콘솔도 쓴다).</summary>
-        /// <param name="stage">바꿀 단계 순번</param>
-        /// <returns>범위 안이라 바꿨는지</returns>
-        public bool SetStage(int stage)
-        {
-            if (stage < 0 || stage >= sequence.Count) return false;
-            CurrentStage = stage;
-            spawner.ApplyStage(CurrentData, sequence.GetEssenceReward(stage));
-            if (stageUI != null) stageUI.SetStage(CurrentStage, CurrentData.DisplayName);
-            return true;
         }
 
         /// <summary>무작위 시드로 새 지도를 만들어 방을 일직선으로 깔고, 문으로 들어가 출발 구간에 1층 표지판을 세운다.</summary>
@@ -116,16 +101,31 @@ namespace Enemies
             if (!battle) signBoard.Hide();
         }
 
-        /// <summary>노드로 이동하면 그 층을 단계로 정하고 표지판을 치운 뒤 방 표지판을 띄우고, 보스 여부를 스포너에 알리며 끝 벽을 부수고 다음 방 입구까지 걷게 한다.</summary>
+        /// <summary>노드로 이동하면 표지판을 치우고 방 표지판을 띄운 뒤 스포너에 세울 적을 넘기고, 끝 벽을 부수며 다음 방 입구까지 걷게 한다.</summary>
         /// <param name="node">이동한 노드</param>
         private void HandleMoved(MapNode node)
         {
-            SetStage(Mathf.Min(node.Floor, sequence.Count - 1));
             signBoard.Hide();
             roomBanner.Show($"방 {node.Floor + 1} / {Map.Graph.FloorCount} · {GetNodeName(node.Type)}");
-            spawner.SetNextBoss(node.Type == EMapNodeType.Boss);
+            if (node.Type == EMapNodeType.Boss) spawner.SetNextBoss(mapData.Boss);
+            else spawner.SetNextWave(PickWave());
             corridorBuilder.OpenGate(node.Floor);   // 층 n을 고를 때 서 있는 방은 n번
             player.WalkTo(layout.GetStandPosition(node.Floor + 1), layout.Facing);
+        }
+
+        /// <summary>지도 데이터의 템플릿 하나를 무작위로 골라 자리마다 id를 적 데이터로 바꾼다 (목록에 없는 id는 건너뛴다).</summary>
+        /// <returns>적과 스포너 기준 위치 목록, 템플릿이 없으면 빈 목록</returns>
+        private List<(EnemyData data, Vector3 position)> PickWave()
+        {
+            wave.Clear();
+            IReadOnlyList<EnemyTemplate> templates = mapData.Templates;
+            if (templates.Count == 0) return wave;
+            foreach (EnemyTemplate.Slot slot in templates[UnityEngine.Random.Range(0, templates.Count)].Slots)
+            {
+                EnemyData data = mapData.FindEnemy(slot.EnemyId);
+                if (data != null) wave.Add((data, slot.Position));
+            }
+            return wave;
         }
 
         /// <summary>노드 종류의 표시 이름을 돌려준다.</summary>

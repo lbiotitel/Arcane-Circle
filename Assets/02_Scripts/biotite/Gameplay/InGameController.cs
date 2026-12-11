@@ -20,8 +20,6 @@ public class InGameController : MonoBehaviour
     [SerializeField] private Enemies.RewardSpawner rewardSpawner;
     [SerializeField] private Enemies.StageController stage;   // 지도 진행과 단계
 
-    public Enemies.StageController Stage => stage;   // 콘솔 등 외부에서 읽기용
-
     [SerializeField] private StatGUI statGUI;
     [SerializeField] private PlayerHUD playerHUD;
     [SerializeField] private InteractionPromptUI interactionPromptUI;

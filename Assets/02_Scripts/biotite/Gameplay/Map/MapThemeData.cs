@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Maps
 {
-    // 일직선 방 테마: 방 크기, 벽·아치·천장, 흙길, 빛나는 늪물 띠, 소품, 갈라지는 블록 벽, 반딧불, 방 조명
+    // 일직선 방 테마: 방 크기, 벽·아치·천장, 흙길, 소품, 갈라지는 블록 벽, 반딧불, 방 조명
     [CreateAssetMenu(fileName = "NewMapThemeData", menuName = "Map/Map Theme Data")]
     public class MapThemeData : ScriptableObject
     {
@@ -16,15 +16,11 @@ namespace Maps
         [SerializeField] private Material pathMaterial;
         [SerializeField, Min(0.1f)] private float pathWidth = 2.5f;
 
-        [SerializeField] private Material waterMaterial;               // 길 양옆 늪물 띠 재질 (발광)
-        [SerializeField] private Vector2 waterWidth = new Vector2(0.6f, 1.5f);   // 늪물 띠 한 칸 폭 최소·최대 (m)
-        [SerializeField, Min(0.1f)] private float waterStep = 0.6f;    // 늪물 띠 한 칸 길이, 가장자리 계단 크기 (m)
-
         [SerializeField] private Material spriteMaterial;              // 소품 빌보드 재질
         [SerializeField] private Sprite[] wallSprites;                 // 벽 밑에 세울 나무·덤불
         [SerializeField] private Vector2 wallScale = new Vector2(1.2f, 2f);   // 벽 소품 크기 배율 최소·최대
         [SerializeField, Min(0.3f)] private float wallSpriteStep = 1.4f;      // 벽 소품 간격 (m)
-        [SerializeField] private Sprite[] floorSprites;                // 늪물과 벽 사이에 흩을 꽃·고사리
+        [SerializeField] private Sprite[] floorSprites;                // 길과 벽 사이에 흩을 꽃·고사리
         [SerializeField] private Vector2 floorScale = new Vector2(0.5f, 0.8f);
         [SerializeField, Min(0)] private int floorDecorPerRoom = 8;
 
@@ -48,10 +44,6 @@ namespace Maps
 
         public Material PathMaterial => pathMaterial;
         public float PathWidth => pathWidth;
-
-        public Material WaterMaterial => waterMaterial;
-        public Vector2 WaterWidth => waterWidth;
-        public float WaterStep => waterStep;
 
         public Material SpriteMaterial => spriteMaterial;
         public Sprite[] WallSprites => wallSprites;
