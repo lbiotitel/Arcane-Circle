@@ -39,7 +39,5 @@ namespace Stats
         // 파괴 대상
         PrismChance,            // 프리즘 대상 출현 확률 (0~1, 기본 0.04)
         TicketChance,           // 프리즘 대상이 티켓을 줄 확률 (0~1, 기본 0.1)
-
-        [System.Obsolete("PrismChance를 쓴다")] GoldenChance = PrismChance,   // 옛 이름, hoon 유물 코드 호환용 (hoon이 바꾸면 삭제)
     }
 }
