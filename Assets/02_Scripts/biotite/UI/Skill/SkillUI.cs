@@ -116,15 +116,15 @@ namespace Skills.UI
             }
         }
 
-        /// <summary>슬롯 수만큼 칸을 켜서 그리고 남는 칸은 끈다.</summary>
-        /// <param name="items">슬롯 순서대로 그릴 값, 빈 슬롯은 null</param>
+        /// <summary>열린 슬롯을 그리고 슬롯 수를 넘는 칸은 자물쇠로 잠근다.</summary>
+        /// <param name="items">열린 슬롯 순서대로 그릴 값, 빈 슬롯은 null</param>
         public void SetSlots(IReadOnlyList<SkillCellData?> items)
         {
             for (int i = 0; i < slotCells.Length; i++)
             {
-                bool used = i < items.Count;
-                slotCells[i].gameObject.SetActive(used);
-                if (used) slotCells[i].Show(items[i]);
+                bool unlocked = i < items.Count;
+                slotCells[i].Show(unlocked ? items[i] : null);
+                slotCells[i].SetLocked(!unlocked);
             }
         }
 
@@ -203,7 +203,7 @@ namespace Skills.UI
         /// <param name="target">놓인 칸</param>
         private void HandleDrop(SkillCellView target)
         {
-            if (dragSource == null || !target.IsSlot)
+            if (dragSource == null || !target.IsSlot || target.IsLocked)
             {
                 return;
             }
