@@ -320,8 +320,9 @@ namespace UISystem
             Canvas canvas = gridRoot.GetComponentInParent<Canvas>().rootCanvas;
             Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(gridRoot, screenPosition, cam, out Vector2 local)) return false;
-            float x = local.x / cellSize;
-            float y = -local.y / cellSize;
+            Rect area = gridRoot.rect;
+            float x = (local.x - area.xMin) / cellSize;   // 피벗과 상관없이 격자 왼쪽 위에서 잰다
+            float y = (area.yMax - local.y) / cellSize;
             if (x < 0f || y < 0f || x >= run.Backpack.Width || y >= run.Backpack.Height) return false;
             cell = new Vector2Int(Mathf.FloorToInt(x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(y - size.y * 0.5f + 0.5f));
             return true;
