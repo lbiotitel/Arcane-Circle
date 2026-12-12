@@ -44,9 +44,20 @@ namespace SkillTree
         public string id;
         public Sprite icon;   // 트리 노드에 그릴 아이콘
         [TextArea(2, 5)] public string description = "";
-        [Min(0)] public double cost = 1d;
-        public List<StatModifier> stats = new List<StatModifier>();
+        [Min(0)] public double cost = 1d;   // 1랭크 비용
+        [Min(1)] public int maxRank = 1;
+        [Min(1)] public double costGrowth = 2d;   // 랭크가 하나 오를 때마다 곱하는 비용 배수
+
+        public List<StatModifier> stats = new List<StatModifier>();   // 1랭크마다 한 번씩 거는 수정치
         public List<string> tags = new List<string>();
+
+        /// <summary>해당 랭크로 올리는 비용을 반환한다.</summary>
+        /// <param name="rank">올릴 랭크 (1부터)</param>
+        /// <returns>1랭크 비용 × 배수^(랭크 - 1)</returns>
+        public double GetCost(int rank)
+        {
+            return cost * Math.Pow(costGrowth, rank - 1);
+        }
 
         /// <summary>툴팁 본문을 붙인다. 하위 클래스에서 override해 정보를 더할 수 있다.</summary>
         /// <param name="sb">본문을 붙일 StringBuilder</param>

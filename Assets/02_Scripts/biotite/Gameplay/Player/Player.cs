@@ -58,6 +58,7 @@ public class Player : Entity
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
         skillSlots = Managers.Player.Skills;
+        skillSlots.TryLearn(data.BasicAttack);   // 다른 평타로 바꿨다가 다시 낄 수 있게 기본 평타도 익혀 둔다
         if (skillSlots.BasicAttack == null) skillSlots.EquipBasicAttack(data.BasicAttack);
         Caster.SetSkills(skillSlots.Slots);
         Caster.SetBasicAttack(skillSlots.BasicAttack);

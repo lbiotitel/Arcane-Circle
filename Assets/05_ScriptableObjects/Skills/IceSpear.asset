@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_ice_spear
   displayName: "\uC5BC\uC74C \uCC3D"
+  description: "\uB0A0\uCE74\uB85C\uC6B4 \uC5BC\uC74C \uCC3D\uC744 \uB0A0\uB824 \uB300\uC0C1\uC744
+    \uAFF0\uB6AB\uB294\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: ae1de6ae38f897544a368855b6df51ec, type: 3}
   element: 2

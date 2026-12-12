@@ -130,7 +130,7 @@ namespace Enemies.UI
             if (data.BasicAttack != null)
             {
                 double speed = data.Stats.GetBaseValue(EStatType.AttackSpeed);
-                float interval = data.BasicAttack.AttackInterval / (float)(speed > 0d ? speed : 1d);
+                double interval = speed > 0d ? 1d / speed : 1d;   // 공격 속도 = 초당 평타 횟수
                 builder.Append($"{data.BasicAttack.DisplayName}  {interval:0.##}초마다  <color={DAMAGE_COLOR}>×{data.BasicAttack.SkillDamage:0.##}</color>\n");
             }
             else builder.Append("없음\n");

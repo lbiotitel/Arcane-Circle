@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_galaxy_collapse
   displayName: "\uC740\uD558 \uBD95\uAD34"
+  description: "\uC740\uD558 \uD558\uB098\uB97C \uBB34\uB108\uB728\uB824 \uADF8 \uC911\uC2EC\uC73C\uB85C
+    \uBAA8\uB4E0 \uAC83\uC744 \uC0BC\uD0A8\uB2E4."
   grade: 5
   icon: {fileID: 21300000, guid: 3a71b148b3aeddc46a11b5b528ed0acc, type: 3}
   element: 0

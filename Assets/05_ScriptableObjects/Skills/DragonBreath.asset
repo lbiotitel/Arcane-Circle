@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_dragon_breath
   displayName: "\uC6A9\uC758 \uC228\uACB0"
+  description: "\uC6A9\uC758 \uBD88\uAE38\uC744 \uAE38\uAC8C \uBFDC\uB294\uB2E4."
   grade: 3
   icon: {fileID: 21300000, guid: 68703c8b6c24ca0448d6df3e5e171649, type: 3}
   element: 1

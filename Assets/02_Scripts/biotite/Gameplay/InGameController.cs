@@ -2,7 +2,6 @@ using Currencies;
 using Enemies;
 using Enemies.UI;
 using GameEvents;
-using Items;
 using Maps.UI;
 using Skills.UI;
 using SkillTree;
@@ -61,7 +60,7 @@ public class InGameController : MonoBehaviour
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
-        playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD, Managers.Resource.GetAll<SpellBookData>(), Managers.UI.Popup);
+        playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD, Managers.UI.Popup);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
         player.Input.OnMapToggle += OnMapToggle;
@@ -112,8 +111,7 @@ public class InGameController : MonoBehaviour
     /// <param name="evt">스킬 UI 열기 요청 이벤트</param>
     private void HandleSkillUIOpenRequested(SkillUIOpenRequestedEvent evt)
     {
-        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created,
-            Managers.Resource.GetAll<SpellBookData>(), ui.Popup));
+        ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created, ui.Popup));
     }
 
     /// <summary>몬스터 도감 시트를 연다 (다른 책상 시트가 열려 있으면 바뀐다). 처음 열 때 적 데이터와 발견 기록을 넘긴다.</summary>

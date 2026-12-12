@@ -19,494 +19,495 @@ MonoBehaviour:
     name: "\uC2DC\uC791"
     type: 0
     position: {x: 0, y: 0}
-    data: {fileID: 0}
+    data: {fileID: 11400000, guid: a853005db6e2d57459f10ef9d6a48848, type: 2}
   - id: 2
-    name: "\uC8FC\uBB38 1"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: -120}
     data: {fileID: 11400000, guid: ecf5fc467c0175545b37f514a7cd24dc, type: 2}
   - id: 3
-    name: "\uC8FC\uBB38 3"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: -240}
     data: {fileID: 11400000, guid: b9980f9ab9c6a6c478c29f7c99ca4935, type: 2}
   - id: 4
-    name: "\uC8FC\uBB38 \uAC01\uC131 5"
+    name: "\uC2A4\uD0AC \uC2AC\uB86F +1"
     type: 4
     position: {x: 0, y: -360}
     data: {fileID: 11400000, guid: d1485c99eb5a28b4cbfd2a5dfb8efa6f, type: 2}
   - id: 5
-    name: "\uC8FC\uBB38 8"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 120, y: -360}
     data: {fileID: 11400000, guid: 9f9f0d84caae6c64094bd4c63b5403c1, type: 2}
   - id: 6
-    name: "\uC8FC\uBB38 10"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 240, y: -360}
     data: {fileID: 11400000, guid: 38455627e1bce5e45af713069cb0e4bb, type: 2}
   - id: 7
-    name: "\uC8FC\uBB38\xB7\uC6D0\uC18C \uB2E4\uB9AC 12"
+    name: "\uACF5\uACA9\uB825\xB7\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 2
     position: {x: 360, y: -360}
     data: {fileID: 11400000, guid: c6ceeb78ed5129a499e0f1283fe776b0, type: 2}
   - id: 8
-    name: "\uC8FC\uBB38 8"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -120, y: -360}
     data: {fileID: 11400000, guid: 657a0eefcf5861e4fb2a12d071a50d77, type: 2}
   - id: 9
-    name: "\uC8FC\uBB38 10"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -240, y: -360}
     data: {fileID: 11400000, guid: 2f8efdab623b9714e80c8c30cd63cc85, type: 2}
   - id: 10
-    name: "\uC8FC\uBB38\xB7\uACF5\uD5C8 \uB2E4\uB9AC 12"
+    name: "\uACF5\uACA9\uB825\xB7\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 2
     position: {x: -360, y: -360}
     data: {fileID: 11400000, guid: dd8bf0b96ce487948af9fda39517593c, type: 2}
   - id: 11
-    name: "\uC8FC\uBB38 8"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: -480}
     data: {fileID: 11400000, guid: b02ac07cdedb7274c93ad4446c4945ae, type: 2}
   - id: 12
-    name: "\uC8FC\uBB38 10"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: -600}
     data: {fileID: 11400000, guid: 45dc5ef9d5d9bf64db21ebebb620f041, type: 2}
   - id: 13
-    name: "\uC8FC\uBB38 \uAC01\uC131 12"
+    name: "\uC2A4\uD0AC \uC2AC\uB86F +1"
     type: 4
     position: {x: 0, y: -720}
     data: {fileID: 11400000, guid: 63abaf7fbed1e5243945cb002e1a4d3e, type: 2}
   - id: 14
-    name: "\uC8FC\uBB38 14"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 120, y: -720}
     data: {fileID: 11400000, guid: 0ce5cb4809b289a4480e0e38fcc714d9, type: 2}
   - id: 15
-    name: "\uC8FC\uBB38 16"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 240, y: -720}
     data: {fileID: 11400000, guid: e404d55a03097604085a22063a7dadae, type: 2}
   - id: 16
-    name: "\uC8FC\uBB38 \uAC01\uC131 18"
+    name: "\uC2A4\uD0AC \uC2AC\uB86F +1"
     type: 2
     position: {x: 360, y: -720}
     data: {fileID: 11400000, guid: 5e56d36389235db448b2007f3bb80499, type: 2}
   - id: 17
-    name: "\uC8FC\uBB38 14"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -120, y: -720}
     data: {fileID: 11400000, guid: 11d143e7fa5ba894fbe484100c0ba937, type: 2}
   - id: 18
-    name: "\uC8FC\uBB38 16"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -240, y: -720}
     data: {fileID: 11400000, guid: 70fca9d95d7fca547ba38075f7240c87, type: 2}
   - id: 19
-    name: "\uC8FC\uBB38 \uAC01\uC131 18"
+    name: "\uC2A4\uD0AC \uC2AC\uB86F +1"
     type: 2
     position: {x: -360, y: -720}
     data: {fileID: 11400000, guid: 9ddc4688a3d355f4eb976bf61cb19fb1, type: 2}
   - id: 20
-    name: "\uC8FC\uBB38 14"
+    name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: -840}
     data: {fileID: 11400000, guid: 9ed1085f0589f144285ffde6a9066529, type: 2}
   - id: 21
-    name: "\uC8FC\uBB38 \uACFC\uBD80\uD558 16"
+    name: "\uC804\uB825 \uACF5\uACA9"
     type: 3
     position: {x: 0, y: -960}
     data: {fileID: 11400000, guid: 199dff7fede2f914fbfd60660d4dd2a9, type: 2}
   - id: 22
-    name: "\uACF5\uD5C8 1"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960 \uC99D\uAC00"
     type: 1
     position: {x: -120, y: 0}
     data: {fileID: 11400000, guid: db164296836dc884f8ea93a16c1d2958, type: 2}
   - id: 23
-    name: "\uACF5\uD5C8 3"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960 \uC99D\uAC00"
     type: 1
     position: {x: -240, y: 0}
     data: {fileID: 11400000, guid: 410b4887289fc774eba184793e267028, type: 2}
   - id: 24
-    name: "\uACF5\uD5C8 \uAC08\uB9BC\uAE38 5"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960 \uC99D\uAC00"
     type: 4
     position: {x: -360, y: 0}
     data: {fileID: 11400000, guid: fef2f8b05cbe2c7459aebced0fc06994, type: 2}
   - id: 25
-    name: "\uACF5\uD5C8 8"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -360, y: 120}
     data: {fileID: 11400000, guid: c8d16b71bb8d7c04d870d3e6200b6d6e, type: 2}
   - id: 26
-    name: "\uACF5\uD5C8 10"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -360, y: 240}
     data: {fileID: 11400000, guid: 6b7f1d78a0390fd469c6de53e3510ec8, type: 2}
   - id: 27
-    name: "\uACF5\uD5C8 \uD2B9\uD654 12"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: -360, y: 360}
     data: {fileID: 11400000, guid: 1462cf4744130ab49b1e87a465e1f4bb, type: 2}
   - id: 28
-    name: "\uACF5\uD5C8 8"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -360, y: -120}
     data: {fileID: 11400000, guid: f6bbc8212e656db4db38976ba574e770, type: 2}
   - id: 29
-    name: "\uACF5\uD5C8 10"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -360, y: -240}
     data: {fileID: 11400000, guid: 5cf61b4603a866d4a8d775682f896c4c, type: 2}
   - id: 30
-    name: "\uACF5\uD5C8 8"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -480, y: 0}
     data: {fileID: 11400000, guid: a79d266f8478607498a9d36e472773d7, type: 2}
   - id: 31
-    name: "\uACF5\uD5C8 10"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -600, y: 0}
     data: {fileID: 11400000, guid: 68dfff91346872f4b880c27cd9916033, type: 2}
   - id: 32
-    name: "\uACF5\uD5C8 \uAC08\uB9BC\uAE38 12"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 4
     position: {x: -720, y: 0}
     data: {fileID: 11400000, guid: 9fb06e8dda8f8ae4d8928c84241a450a, type: 2}
   - id: 33
-    name: "\uACF5\uD5C8 14"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -720, y: 120}
     data: {fileID: 11400000, guid: 3b4def7391b860f4b884caf5435d0cd8, type: 2}
   - id: 34
-    name: "\uACF5\uD5C8 16"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -720, y: 240}
     data: {fileID: 11400000, guid: 3e65d253ab986234ea20852a41001e80, type: 2}
   - id: 35
-    name: "\uACF5\uD5C8\xB7\uACF5\uAE09 \uB2E4\uB9AC 18"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0\xB7\uCD5C\uB300 \uCCB4\uB825
+      \uC99D\uAC00"
     type: 2
     position: {x: -720, y: 360}
     data: {fileID: 11400000, guid: 94b761eb841401f4ba7bc93ec7b5ed77, type: 2}
   - id: 36
-    name: "\uACF5\uD5C8 14"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -720, y: -120}
     data: {fileID: 11400000, guid: 188fa5fc84dae9344b9230073adec4a1, type: 2}
   - id: 37
-    name: "\uACF5\uD5C8 16"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -720, y: -240}
     data: {fileID: 11400000, guid: fa8d6d5f1a6ebf649b3bd81be13f9ef7, type: 2}
   - id: 38
-    name: "\uACF5\uD5C8 \uD2B9\uD654 18"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: -720, y: -360}
     data: {fileID: 11400000, guid: 96607cb0e1ee9b14daadff3de3f0c04b, type: 2}
   - id: 39
-    name: "\uACF5\uD5C8 14"
+    name: "\uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: -840, y: 0}
     data: {fileID: 11400000, guid: b18895ed9c9ed194ea6b618319bc8788, type: 2}
   - id: 40
-    name: "\uACF5\uD5C8\uC758 \uB208 16"
+    name: "\uD655\uC815 \uD06C\uB9AC\uD2F0\uCEEC"
     type: 3
     position: {x: -960, y: 0}
     data: {fileID: 11400000, guid: b6a5460e996d7544785a9f94b7439270, type: 2}
   - id: 41
-    name: "\uC6D0\uC18C 1"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 120, y: 0}
     data: {fileID: 11400000, guid: aead9d5e89b457646b6083ed4b53e6a8, type: 2}
   - id: 42
-    name: "\uC6D0\uC18C 3"
+    name: "\uBD88 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 240, y: 0}
     data: {fileID: 11400000, guid: 92c963ff3b4f2b548851fc70082f7bfc, type: 2}
   - id: 43
-    name: "\uC6D0\uC18C \uAC08\uB9BC\uAE38 5"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 4
     position: {x: 360, y: 0}
     data: {fileID: 11400000, guid: efb422043c76dc7409cd548c95d634af, type: 2}
   - id: 44
-    name: "\uC6D0\uC18C 8"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 360, y: 120}
     data: {fileID: 11400000, guid: eb7d367be57b4a440835ef452a31deed, type: 2}
   - id: 45
-    name: "\uC6D0\uC18C 10"
+    name: "\uBD88 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 360, y: 240}
     data: {fileID: 11400000, guid: ebb31140798a92f4c83cf98220881737, type: 2}
   - id: 46
-    name: "\uC6D0\uC18C \uD2B9\uD654 12"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: 360, y: 360}
     data: {fileID: 11400000, guid: d5659f14faa957245a1a0d1662a441a5, type: 2}
   - id: 47
-    name: "\uC6D0\uC18C 8"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 360, y: -120}
     data: {fileID: 11400000, guid: 583de4034a09d194883a9c18768314cb, type: 2}
   - id: 48
-    name: "\uC6D0\uC18C 10"
+    name: "\uBD88 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 360, y: -240}
     data: {fileID: 11400000, guid: d91c3aaff23c52d4890dcc31d9997659, type: 2}
   - id: 49
-    name: "\uC6D0\uC18C 8"
+    name: "\uB545 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 480, y: 0}
     data: {fileID: 11400000, guid: d5639455a7c51e44aa2c34592db5098f, type: 2}
   - id: 50
-    name: "\uC6D0\uC18C 10"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 600, y: 0}
     data: {fileID: 11400000, guid: e87ad8366affba94090bd0817585451d, type: 2}
   - id: 51
-    name: "\uC6D0\uC18C \uAC08\uB9BC\uAE38 12"
+    name: "\uBE5B \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 4
     position: {x: 720, y: 0}
     data: {fileID: 11400000, guid: e750250b1eea99048996901c9dd54cc7, type: 2}
   - id: 52
-    name: "\uC6D0\uC18C 14"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 720, y: 120}
     data: {fileID: 11400000, guid: 76f45e0d45996b446862936654b5bdb8, type: 2}
   - id: 53
-    name: "\uC6D0\uC18C 16"
+    name: "\uBD88 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 720, y: 240}
     data: {fileID: 11400000, guid: 93ca8f5ec1eeae3479be44d8e1acca42, type: 2}
   - id: 54
-    name: "\uC6D0\uC18C\xB7\uC218\uD655 \uB2E4\uB9AC 18"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0\xB7\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 2
     position: {x: 720, y: 360}
     data: {fileID: 11400000, guid: 0f67d7b54690b9c41a6bed08e8d5443a, type: 2}
   - id: 55
-    name: "\uC6D0\uC18C 14"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 720, y: -120}
     data: {fileID: 11400000, guid: 1f7282b5cd511b24d8030afda2f1bd97, type: 2}
   - id: 56
-    name: "\uC6D0\uC18C 16"
+    name: "\uBD88 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 720, y: -240}
     data: {fileID: 11400000, guid: 65837bf8333d9ef48936e4900ae95911, type: 2}
   - id: 57
-    name: "\uC6D0\uC18C \uD2B9\uD654 18"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: 720, y: -360}
     data: {fileID: 11400000, guid: 0d6c0cf945844e44e9d9e517a6f3d243, type: 2}
   - id: 58
-    name: "\uC6D0\uC18C 14"
+    name: "\uC804 \uC18D\uC131 \uB370\uBBF8\uC9C0 \uC99D\uAC00"
     type: 1
     position: {x: 840, y: 0}
     data: {fileID: 11400000, guid: dc6d74504d9a11b4583b62cc93252230, type: 2}
   - id: 59
-    name: "\uC6D0\uC18C \uC735\uD569 16"
+    name: "\uC6D0\uC18C \uC9D1\uC911"
     type: 3
     position: {x: 960, y: 0}
     data: {fileID: 11400000, guid: e336a36ad231aec49b2090082f2a7db8, type: 2}
   - id: 60
-    name: "\uC790\uC6D0 1"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: 120}
     data: {fileID: 11400000, guid: 62adb14afb5460e4283ec0c4b7b8ce5b, type: 2}
   - id: 61
-    name: "\uC790\uC6D0 3"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: 0, y: 240}
     data: {fileID: 11400000, guid: 7164afd9081a08542b9ca1c73f338fdd, type: 2}
   - id: 62
-    name: "\uC790\uC6D0 \uAC08\uB9BC\uAE38 5"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 4
     position: {x: 0, y: 360}
     data: {fileID: 11400000, guid: 5f1a93ae749a09440af79e8d486df9d3, type: 2}
   - id: 63
-    name: "\uACF5\uAE09 8"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 1
     position: {x: -120, y: 480}
     data: {fileID: 11400000, guid: 61780149ce2b1ed4a9466ccba97e41ba, type: 2}
   - id: 64
-    name: "\uACF5\uAE09 10"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -240, y: 600}
     data: {fileID: 11400000, guid: 5cd465416afe7e5439efd0f10ea3973f, type: 2}
   - id: 65
-    name: "\uACF5\uAE09 \uAC08\uB9BC\uAE38 12"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 4
     position: {x: -360, y: 720}
     data: {fileID: 11400000, guid: e14a97abb533cb04893b23007a746cb2, type: 2}
   - id: 66
-    name: "\uACF5\uAE09 14"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 1
     position: {x: -240, y: 840}
     data: {fileID: 11400000, guid: 684d9217602f90b429df06364359df92, type: 2}
   - id: 67
-    name: "\uACF5\uAE09 16"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -120, y: 960}
     data: {fileID: 11400000, guid: f81fca269074bf04f9a25c2ab7e46fc0, type: 2}
   - id: 68
-    name: "\uACF5\uAE09\xB7\uC218\uD655 \uB2E4\uB9AC 18"
+    name: "\uCD5C\uB300 \uCCB4\uB825\xB7\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 2
     position: {x: 0, y: 1080}
     data: {fileID: 11400000, guid: 798730bc7655e414f8f087863a57c818, type: 2}
   - id: 69
-    name: "\uACF5\uAE09 14"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 1
     position: {x: -480, y: 600}
     data: {fileID: 11400000, guid: bfc0cf0f38ecb0842854c954deceda66, type: 2}
   - id: 70
-    name: "\uACF5\uAE09 16"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -600, y: 480}
     data: {fileID: 11400000, guid: f9ed9dc0f6339894999adc55cc43cb65, type: 2}
   - id: 71
-    name: "\uACF5\uAE09 14"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 1
     position: {x: -480, y: 840}
     data: {fileID: 11400000, guid: 8f6379a3216ff514ca53fa86d94a2868, type: 2}
   - id: 72
-    name: "\uACF5\uAE09 16"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -600, y: 960}
     data: {fileID: 11400000, guid: 40a19806b3a7f3f4a8896af54f1feb07, type: 2}
   - id: 73
-    name: "\uACF5\uAE09 \uAC08\uB9BC\uAE38 18"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 4
     position: {x: -720, y: 1080}
     data: {fileID: 11400000, guid: c7a860d5fee0c0d49bf6aac099954378, type: 2}
   - id: 74
-    name: "\uACF5\uAE09 21"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -600, y: 1200}
     data: {fileID: 11400000, guid: e9c95c65ea9a7be41aaac45334dcb817, type: 2}
   - id: 75
-    name: "\uACF5\uAE09 23"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 1
     position: {x: -480, y: 1320}
     data: {fileID: 11400000, guid: 3fcf5974ed43dfa439781384927ef76f, type: 2}
   - id: 76
-    name: "\uACF5\uAE09 \uD2B9\uD654 25"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: -360, y: 1440}
     data: {fileID: 11400000, guid: c9a8cc997db61ea4694bae1662e8e7ff, type: 2}
   - id: 77
-    name: "\uACF5\uAE09 21"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -840, y: 960}
     data: {fileID: 11400000, guid: 8c4307503b59f824692e2cf1fc08b752, type: 2}
   - id: 78
-    name: "\uACF5\uAE09 23"
+    name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
     type: 1
     position: {x: -960, y: 840}
     data: {fileID: 11400000, guid: cbbf7e41e25134144bbbeacae1c2f628, type: 2}
   - id: 79
-    name: "\uACF5\uAE09 \uD2B9\uD654 25"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: -1080, y: 720}
     data: {fileID: 11400000, guid: fab0678e18cd3e442b704edd20d26cfb, type: 2}
   - id: 80
-    name: "\uACF5\uAE09 21"
+    name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
     type: 1
     position: {x: -840, y: 1200}
     data: {fileID: 11400000, guid: 18087a145bb58974db3b00f43b68032e, type: 2}
   - id: 81
-    name: "\uACFC\uCDA9\uC804 23"
+    name: "\uC0DD\uBA85 \uD76C\uC0DD"
     type: 3
     position: {x: -960, y: 1320}
     data: {fileID: 11400000, guid: 2094d0f47cf8dd249afb2c66f9144af7, type: 2}
   - id: 82
-    name: "\uC218\uD655 8"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 120, y: 480}
     data: {fileID: 11400000, guid: 9bdee4fc424c9194ba5d9967d9609d91, type: 2}
   - id: 83
-    name: "\uC218\uD655 10"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 240, y: 600}
     data: {fileID: 11400000, guid: 94335ca8d850ac3459c9c244534a9cd4, type: 2}
   - id: 84
-    name: "\uC218\uD655 \uAC08\uB9BC\uAE38 12"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 4
     position: {x: 360, y: 720}
     data: {fileID: 11400000, guid: a2aa2b3fac97fe04aa3cedc9659703bd, type: 2}
   - id: 85
-    name: "\uC218\uD655 14"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 480, y: 600}
     data: {fileID: 11400000, guid: bcd5e78e2b22383478c0d48f6d46aa25, type: 2}
   - id: 86
-    name: "\uC218\uD655 16"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 600, y: 480}
     data: {fileID: 11400000, guid: fd69248915252554084eac2625adc1a4, type: 2}
   - id: 87
-    name: "\uC218\uD655 14"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 240, y: 840}
     data: {fileID: 11400000, guid: a0f030f130a32c44489c90e3700d50b0, type: 2}
   - id: 88
-    name: "\uC218\uD655 16"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 120, y: 960}
     data: {fileID: 11400000, guid: 2af8a00d1d2ea274b86dd02de23faa2a, type: 2}
   - id: 89
-    name: "\uC218\uD655 14"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 480, y: 840}
     data: {fileID: 11400000, guid: 6d4b7f6570b5f074fa7264fb9a210695, type: 2}
   - id: 90
-    name: "\uC218\uD655 16"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 600, y: 960}
     data: {fileID: 11400000, guid: 4a3b0e6245b6d0d47a6b2340548ba9b6, type: 2}
   - id: 91
-    name: "\uC218\uD655 \uAC08\uB9BC\uAE38 18"
+    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
     type: 4
     position: {x: 720, y: 1080}
     data: {fileID: 11400000, guid: 919397b11abc4884bb82f05f58854f36, type: 2}
   - id: 92
-    name: "\uC218\uD655 21"
+    name: "\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 840, y: 960}
     data: {fileID: 11400000, guid: b807ef5bb4691a94dbac7741ac775424, type: 2}
   - id: 93
-    name: "\uC218\uD655 23"
+    name: "\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 960, y: 840}
     data: {fileID: 11400000, guid: 15a92f755c3bcbe41b24306fc93622be, type: 2}
   - id: 94
-    name: "\uC218\uD655 \uD2B9\uD654 25"
+    name: "\uC815\uC218 \uD68D\uB4DD \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: 1080, y: 720}
     data: {fileID: 11400000, guid: fbe87057a25745947a8c79f5cf70903e, type: 2}
   - id: 95
-    name: "\uC218\uD655 21"
+    name: "\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 600, y: 1200}
     data: {fileID: 11400000, guid: 27b6bb8640d7b4a4d9a392c1c6297c7f, type: 2}
   - id: 96
-    name: "\uC218\uD655 23"
+    name: "\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 480, y: 1320}
     data: {fileID: 11400000, guid: b2d3c76fb953dcb42b2ff83f1168a99e, type: 2}
   - id: 97
-    name: "\uC218\uD655 \uD2B9\uD654 25"
+    name: "\uC815\uC218 \uD68D\uB4DD \uB300\uD3ED \uC99D\uAC00"
     type: 2
     position: {x: 360, y: 1440}
     data: {fileID: 11400000, guid: be21c089605ec874884c9ca146f3dc06, type: 2}
   - id: 98
-    name: "\uC218\uD655 21"
+    name: "\uC815\uC218 \uD68D\uB4DD \uC99D\uAC00"
     type: 1
     position: {x: 840, y: 1200}
     data: {fileID: 11400000, guid: 4f41888f482b34f4a81ec515317871c1, type: 2}
   - id: 99
-    name: "\uC5F0\uAE08\uC220\uC0AC\uC758 \uACC4\uC57D 23"
+    name: "\uD0D0\uC695"
     type: 3
     position: {x: 960, y: 1320}
     data: {fileID: 11400000, guid: a6e73d6db9e283e4faecc1fd3a235f5b, type: 2}

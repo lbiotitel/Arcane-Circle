@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_ice_needles
   displayName: "\uC5BC\uC74C \uBC14\uB298"
+  description: "\uC5BC\uC74C \uBC14\uB298 \uC138 \uAC1C\uB97C \uC5F0\uB2EC\uC544
+    \uC3DC\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: 806f0f2ed8739e647be3316342077d44, type: 3}
   element: 2

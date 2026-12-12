@@ -6,15 +6,15 @@ using UISystem;
 
 namespace SkillTree.UI
 {
-    // 스킬 트리 런타임과 뷰를 잇는다: 노드 클릭 → 활성화, 환불 버튼 → 전체 환불, 활성화·환불·정수 변경 → 화면 갱신, 노드 마우스 올림 → 툴팁
+    // 스킬 트리 런타임과 뷰를 잇는다: 노드 클릭 → 랭크 상승, 환불 버튼 → 전체 환불, 활성화·환불·정수 변경 → 화면 갱신, 노드 마우스 올림 → 툴팁
     public class SkillTreePresenter : IDisposable
     {
         private const int NO_NODE = -1;
 
         private static readonly Dictionary<string, string> statNames = new Dictionary<string, string>
         {
-            { "MaxMana", "최대 마나" }, { "ManaRegen", "자동 마나" }, { "ManaCostMultiplier", "마나 소모" },
-            { "Attack", "공격력" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
+            { "MaxHp", "최대 체력" }, { "HpRegen", "체력 재생" },
+            { "Attack", "공격력" }, { "AttackSpeed", "공격 속도" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
             { "CooldownAcceleration", "쿨타임 가속" }, { "WaterDamage", "물 데미지" }, { "FireDamage", "불 데미지" },
             { "EarthDamage", "땅 데미지" }, { "LightDamage", "빛 데미지" }, { "DarkDamage", "어둠 데미지" },
             { "AllElementDamage", "전 속성 데미지" }, { "GoldGain", "골드 획득" }, { "EssenceGain", "정수 획득" },
@@ -73,12 +73,12 @@ namespace SkillTree.UI
         {
             foreach (SkillTreeNode node in runtime.Asset.nodes)
             {
-                view.SetNodeState(node.id, runtime.IsAllocated(node.id), runtime.CanAllocate(node.id));
+                view.SetNodeState(node.id, runtime.IsAllocated(node.id), runtime.CanAllocate(node.id), runtime.GetRank(node.id), runtime.GetMaxRank(node.id));
             }
             if (hoveredId != NO_NODE) ShowTooltip(hoveredId);
         }
 
-        /// <summary>클릭된 노드 활성화를 런타임에 요청한다.</summary>
+        /// <summary>클릭된 노드의 랭크 상승을 런타임에 요청한다.</summary>
         /// <param name="nodeId">클릭된 노드 id</param>
         private void HandleNodeClicked(int nodeId)
         {
@@ -93,15 +93,19 @@ namespace SkillTree.UI
             ShowTooltip(nodeId);
         }
 
-        /// <summary>노드의 이름·종류·효과·비용·상태를 툴팁에 그린다.</summary>
+        /// <summary>노드의 이름·종류·랭크·효과·비용·상태를 툴팁에 그린다.</summary>
         /// <param name="nodeId">보여 줄 노드 id</param>
         private void ShowTooltip(int nodeId)
         {
             SkillTreeNode node = runtime.GetNode(nodeId);
             if (node == null) return;
             if (tooltip == null || !tooltip.IsOpen) tooltip = popup.Open<SkillNodeTooltipUI>();
+            int maxRank = runtime.GetMaxRank(nodeId);
+            string type = maxRank > 1 ? $"{GetTypeName(node.type)} · 랭크 {runtime.GetRank(nodeId)}/{maxRank}" : GetTypeName(node.type);
+            string stats = maxRank > 1 ? $"랭크당\n{BuildStats(node.data)}" : BuildStats(node.data);
             double cost = runtime.GetCost(nodeId);
-            tooltip.SetContent(node.name, GetTypeName(node.type), BuildStats(node.data), $"비용 {NumberFormatter.ToKorean(cost)} 정수", GetState(nodeId, cost));
+            string costText = runtime.IsMaxed(nodeId) ? string.Empty : $"{(runtime.IsAllocated(nodeId) ? "다음 랭크 " : "비용 ")}{NumberFormatter.ToKorean(cost)} 정수";
+            tooltip.SetContent(node.name, type, stats, costText, GetState(nodeId, cost));
         }
 
         /// <summary>열린 툴팁이 있으면 닫는다.</summary>
@@ -159,15 +163,15 @@ namespace SkillTree.UI
 
         /// <summary>할당 상태 문구를 고른다.</summary>
         /// <param name="nodeId">노드 id</param>
-        /// <param name="cost">노드 비용</param>
+        /// <param name="cost">다음 랭크 비용</param>
         /// <returns>상태 문구</returns>
         private string GetState(int nodeId, double cost)
         {
-            if (runtime.IsAllocated(nodeId)) return "할당됨";
+            if (runtime.IsMaxed(nodeId)) return runtime.GetMaxRank(nodeId) > 1 ? "최대 랭크" : "할당됨";
             if (!runtime.IsReachable(nodeId)) return "연결된 노드를 먼저 할당";
             double essence = currency.Get(ECurrencyType.Essence);
             if (essence < cost) return $"정수 부족 (보유 {NumberFormatter.ToKorean(essence)})";
-            return "클릭해서 할당";
+            return runtime.IsAllocated(nodeId) ? "클릭해서 랭크 올리기" : "클릭해서 할당";
         }
 
         /// <summary>전체 환불을 런타임에 요청한다.</summary>
@@ -176,8 +180,8 @@ namespace SkillTree.UI
             runtime.RefundAll();
         }
 
-        /// <summary>노드가 활성화되면 이웃 상태도 바뀌므로 전체를 다시 넣는다.</summary>
-        /// <param name="nodeId">활성화된 노드 id</param>
+        /// <summary>노드 랭크가 오르면 이웃 상태도 바뀌므로 전체를 다시 넣는다.</summary>
+        /// <param name="nodeId">랭크가 오른 노드 id</param>
         private void HandleNodeChanged(int nodeId)
         {
             Refresh();

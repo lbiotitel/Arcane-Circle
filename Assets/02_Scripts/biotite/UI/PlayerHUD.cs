@@ -29,11 +29,14 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private SkillSlotView[] skillSlots;
 
     public event Action<int> OnSkillHovered;   // 마우스를 올린 스킬 칸 번호
-    public event Action OnSkillHoverEnded;
+    public event Action OnBasicAttackHovered;
+    public event Action OnSkillHoverEnded;     // 스킬 칸·평타 칸에서 나감
 
-    /// <summary>스킬 칸의 마우스 올림·나감을 구독한다.</summary>
+    /// <summary>평타 칸·스킬 칸의 마우스 올림·나감을 구독한다.</summary>
     private void Awake()
     {
+        basicAttackSlot.OnHoverEntered += HandleBasicAttackHoverEntered;
+        basicAttackSlot.OnHoverExited += HandleSlotHoverExited;
         foreach (SkillSlotView slot in skillSlots)
         {
             slot.OnHoverEntered += HandleSlotHoverEntered;
@@ -41,9 +44,14 @@ public class PlayerHUD : MonoBehaviour
         }
     }
 
-    /// <summary>스킬 칸 구독을 해제한다.</summary>
+    /// <summary>평타 칸·스킬 칸 구독을 해제한다.</summary>
     private void OnDestroy()
     {
+        if (basicAttackSlot != null)
+        {
+            basicAttackSlot.OnHoverEntered -= HandleBasicAttackHoverEntered;
+            basicAttackSlot.OnHoverExited -= HandleSlotHoverExited;
+        }
         foreach (SkillSlotView slot in skillSlots)
         {
             if (slot == null) continue;
@@ -57,6 +65,13 @@ public class PlayerHUD : MonoBehaviour
     private void HandleSlotHoverEntered(SkillSlotView slot)
     {
         OnSkillHovered?.Invoke(Array.IndexOf(skillSlots, slot));
+    }
+
+    /// <summary>평타 칸에 마우스가 올라왔음을 알린다.</summary>
+    /// <param name="slot">평타 칸</param>
+    private void HandleBasicAttackHoverEntered(SkillSlotView slot)
+    {
+        OnBasicAttackHovered?.Invoke();
     }
 
     /// <summary>칸에서 나갔음을 알린다.</summary>

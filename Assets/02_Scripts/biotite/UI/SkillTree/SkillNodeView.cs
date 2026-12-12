@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -15,6 +16,8 @@ namespace SkillTree.UI
         [SerializeField] private Color lockedColor = Color.gray;
         [SerializeField] private Color availableColor = Color.white;
         [SerializeField] private Color allocatedColor = Color.yellow;
+
+        [SerializeField] private TMP_Text rankLabel;   // "2/5", 최대 랭크가 1이면 숨긴다
 
         [SerializeField] private float dropHeight = 200f;                              // 떨어지기 시작하는 높이 (제자리 위)
         [SerializeField] private float dropDuration = 0.3f;
@@ -49,12 +52,16 @@ namespace SkillTree.UI
             onHoverExited = onHoverExit;
         }
 
-        /// <summary>할당 상태에 맞는 색으로 바꾼다.</summary>
-        /// <param name="allocated">할당됐는지</param>
-        /// <param name="canAllocate">지금 할당 가능한지</param>
-        public void Refresh(bool allocated, bool canAllocate)
+        /// <summary>할당 상태에 맞는 색과 랭크 글자로 바꾼다.</summary>
+        /// <param name="allocated">1랭크 이상 찍었는지</param>
+        /// <param name="canAllocate">지금 랭크를 올릴 수 있는지</param>
+        /// <param name="rank">현재 랭크</param>
+        /// <param name="maxRank">최대 랭크</param>
+        public void Refresh(bool allocated, bool canAllocate, int rank, int maxRank)
         {
             image.color = allocated ? allocatedColor : canAllocate ? availableColor : lockedColor;
+            rankLabel.gameObject.SetActive(maxRank > 1);
+            rankLabel.text = $"{rank}/{maxRank}";
         }
 
         /// <summary>기다렸다가 위에서 떨어져 착지하며 찌그러졌다 출렁이며 원래 모양으로 돌아온다.</summary>

@@ -60,17 +60,19 @@ namespace SkillTree.UI
             CreateViews(layout);
         }
 
-        /// <summary>노드 색을 바꾸고 그 노드에 이어진 라인의 활성 여부를 갱신한다.</summary>
+        /// <summary>노드 색·랭크를 바꾸고 그 노드에 이어진 라인의 활성 여부를 갱신한다.</summary>
         /// <param name="nodeId">노드 id</param>
-        /// <param name="allocated">할당됐는지</param>
-        /// <param name="canAllocate">지금 할당 가능한지</param>
-        public void SetNodeState(int nodeId, bool allocated, bool canAllocate)
+        /// <param name="allocated">1랭크 이상 찍었는지</param>
+        /// <param name="canAllocate">지금 랭크를 올릴 수 있는지</param>
+        /// <param name="rank">현재 랭크</param>
+        /// <param name="maxRank">최대 랭크</param>
+        public void SetNodeState(int nodeId, bool allocated, bool canAllocate, int rank, int maxRank)
         {
             if (!nodeViews.TryGetValue(nodeId, out SkillNodeView nodeView))
             {
                 return;
             }
-            nodeView.Refresh(allocated, canAllocate);
+            nodeView.Refresh(allocated, canAllocate, rank, maxRank);
             bool changed = allocated ? allocatedIds.Add(nodeId) : allocatedIds.Remove(nodeId);
             if (changed) revealDirty = true;
             foreach (SkillLineView lineView in lineViews)

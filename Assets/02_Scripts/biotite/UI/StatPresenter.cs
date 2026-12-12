@@ -40,7 +40,7 @@ public class StatPresenter : IDisposable
         {
             new Row(EStatType.Attack, "공격력", Plain),
             new Row(EStatType.Damage, "피해", Multiplier),
-            new Row(EStatType.AttackSpeed, "공격 속도", Multiplier),
+            new Row(EStatType.AttackSpeed, "공격 속도", value => $"{value:0.##}회/초"),
             new Row(EStatType.CooldownAcceleration, "평타당 스킬 충전", Multiplier),
             new Row(EStatType.CritChance, "치명타 확률", Percent),
             new Row(EStatType.CritDamage, "치명타 피해", Multiplier),

@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
-  m_Name: FrostShard
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Basic_FrostShard
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_frost_shard
   displayName: "\uC11C\uB9AC \uC870\uAC01"
+  description: "\uC791\uC740 \uC11C\uB9AC \uC870\uAC01\uC744 \uACE7\uAC8C \uC3DC\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: 1e28fea69828b3e40a2859de96dd3328, type: 3}
   element: 2
@@ -22,7 +23,5 @@ MonoBehaviour:
   hitSfxKey: Audio/SFX/Skill/IceSpear_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  hitsRequired: 2
-  skillDamage: 0.56
-  shotCount: 1
-  shotInterval: 0.1
+  skillDamage: 1
+  attackInterval: 0.4

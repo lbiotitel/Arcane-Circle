@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Grid_059
   m_EditorClassIdentifier: Biotite::SkillTree.NodeData
   id: Grid_059
-  icon: {fileID: 21300000, guid: c2022b298e63c33459e4f912e3dea09a, type: 3}
-  description: "\uC6D0\uC18C \uC735\uD569"
+  icon: {fileID: -231468339, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  description: "\uC6D0\uC18C \uC9D1\uC911"
   cost: 2.8e+20
+  maxRank: 1
+  costGrowth: 2
   stats:
   - stat: AllElementDamage
     modType: 2

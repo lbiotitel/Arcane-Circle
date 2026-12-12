@@ -4,7 +4,7 @@ using Stats;
 
 namespace SkillTree
 {
-    // 노드가 활성화되면 NodeData 수정치를 StatContainer에 걸고, 전체 환불되면 뗀다 (source = 노드)
+    // 노드 랭크가 오를 때마다 NodeData 수정치를 한 번 더 걸고, 전체 환불되면 뗀다 (source = 노드)
     public class SkillTreeStatApplier : IDisposable
     {
         private const double PERCENT = 100d;   // NodeData의 % 값을 소수로 바꾸는 나눗수
@@ -12,7 +12,7 @@ namespace SkillTree
         private readonly SkillTreeRuntime runtime;
         private readonly StatContainer stats;
 
-        /// <summary>런타임의 활성화·전체 환불을 구독해 스탯에 반영한다.</summary>
+        /// <summary>런타임의 랭크 상승·전체 환불을 구독해 스탯에 반영한다.</summary>
         /// <param name="runtime">스킬 트리 런타임</param>
         /// <param name="stats">수정치를 걸 스탯 컨테이너</param>
         public SkillTreeStatApplier(SkillTreeRuntime runtime, StatContainer stats)
@@ -30,8 +30,8 @@ namespace SkillTree
             runtime.OnRefunded -= HandleRefunded;
         }
 
-        /// <summary>활성화된 노드의 수정치를 건다.</summary>
-        /// <param name="nodeId">활성화된 노드 id</param>
+        /// <summary>랭크가 오른 노드의 수정치를 1랭크분 더 건다.</summary>
+        /// <param name="nodeId">랭크가 오른 노드 id</param>
         private void HandleNodeChanged(int nodeId)
         {
             AddModifiers(runtime.GetNode(nodeId));

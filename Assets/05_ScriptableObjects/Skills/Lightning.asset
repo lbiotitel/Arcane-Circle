@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_lightning
   displayName: "\uBC88\uAC1C"
+  description: "\uB300\uC0C1 \uC704\uB85C \uBC88\uAC1C\uB97C \uB5A8\uC5B4\uB728\uB9B0\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: ca1e93f15829ff54c84f41da0ce5b62a, type: 3}
   element: 3

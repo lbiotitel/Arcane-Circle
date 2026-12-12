@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_mana_spark
   displayName: "\uB9C8\uB098 \uBD88\uAF43"
+  description: "\uB300\uC0C1 \uC790\uB9AC\uC5D0\uC11C \uB9C8\uB098\uAC00 \uD280\uC5B4
+    \uC624\uB978\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: 6348209305c4dba498966d660910399b, type: 3}
   element: 0

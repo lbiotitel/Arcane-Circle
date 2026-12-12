@@ -127,7 +127,7 @@ public static class ConsoleCommands
         return $"전리품 {kinds}종을 {count}개씩 넣음";
     }
 
-    /// <summary>남은 노드 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 할당한다.</summary>
+    /// <summary>남은 랭크 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 최대 랭크까지 찍는다.</summary>
     /// <param name="args">없음</param>
     /// <returns>결과 메시지</returns>
     private static string AllocateAllNodes(string[] args)
@@ -139,12 +139,12 @@ public static class ConsoleCommands
         double cost = 0d;
         foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
         {
-            if (!tree.IsAllocated(node.id)) cost += tree.GetCost(node.id);
+            cost += tree.GetCostToMax(node.id);
         }
         Managers.Player.Currency.Add(ECurrencyType.Essence, cost);
         int count = 0;
         bool progressed = true;
-        while (progressed)   // 새로 열린 노드가 없을 때까지 반복
+        while (progressed)   // 더 올릴 랭크가 없을 때까지 반복
         {
             progressed = false;
             foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
@@ -156,7 +156,7 @@ public static class ConsoleCommands
                 }
             }
         }
-        return $"노드 {count}개 할당 (정수 {NumberFormatter.ToKorean(cost)} 지급)";
+        return $"랭크 {count}번 올림 (정수 {NumberFormatter.ToKorean(cost)} 지급)";
     }
 
     /// <summary>자동완성용 스킬 id 목록을 만든다.</summary>
@@ -294,15 +294,15 @@ public static class ConsoleCommands
         return $"{type}: {before} → {stats.GetValue(type)}";
     }
 
-    /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>
+    /// <summary>마법서에 연결된 모든 스킬을 익힌다 (적 전용 스킬은 제외).</summary>
     /// <param name="args">없음</param>
     /// <returns>결과 메시지</returns>
     private static string LearnAllSkills(string[] args)
     {
         int count = 0;
-        foreach (SkillData skill in Managers.Resource.GetAll<SkillData>())
+        foreach (Items.SpellBookData book in Managers.Resource.GetAll<Items.SpellBookData>())
         {
-            if (Managers.Player.Skills.TryLearn(skill))
+            if (Managers.Player.Skills.TryLearn(book.Skill))
             {
                 count++;
             }

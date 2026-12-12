@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_thunder_nebula
   displayName: "\uCC9C\uB8B0 \uC131\uC6B4"
+  description: "\uC131\uC6B4\uC5D0\uC11C \uBCBC\uB77D \uC2A4\uBB3C\uB124 \uC904\uAE30\uB97C
+    \uC274 \uC0C8 \uC5C6\uC774 \uC3DF\uC544 \uBD93\uB294\uB2E4."
   grade: 5
   icon: {fileID: 21300000, guid: 52deb2e6fc64dbc44bccd48b8f6f8541, type: 3}
   element: 3

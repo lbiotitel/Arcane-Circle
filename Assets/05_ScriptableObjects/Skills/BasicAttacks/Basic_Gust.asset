@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdc603718b6714940abe08b0f680a714, type: 3}
-  m_Name: Gust
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Basic_Gust
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_gust
   displayName: "\uB3CC\uD48D"
+  description: "\uC791\uC740 \uBC14\uB78C \uB369\uC5B4\uB9AC\uB97C \uC3DC\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: efb03305780ba724a936f758e29c7fdd, type: 3}
   element: 4
@@ -22,7 +23,5 @@ MonoBehaviour:
   hitSfxKey: Audio/SFX/Skill/WindBlade_Hit
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  hitsRequired: 2
-  skillDamage: 0.51
-  shotCount: 1
-  shotInterval: 0.1
+  skillDamage: 1
+  attackInterval: 0.4

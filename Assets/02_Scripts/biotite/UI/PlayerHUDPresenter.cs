@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Currencies;
-using Items;
 using Skills;
 using Stats;
 using UISystem;
 using UnityEngine;
 
-// 플레이어·재화와 PlayerHUD를 잇는다: 체력·재화 변경 → 표시 갱신, 전투 모드 → 전투 HUD 표시, 평타·스킬 → 칸 아이콘·충전, 스킬 칸 마우스 올림 → 마법서 툴팁
+// 플레이어·재화와 PlayerHUD를 잇는다: 체력·재화 변경 → 표시 갱신, 전투 모드 → 전투 HUD 표시, 평타·스킬 → 칸 아이콘·충전, 평타·스킬 칸 마우스 올림 → 스킬 툴팁
 public class PlayerHUDPresenter : IDisposable
 {
     private readonly Player player;
@@ -18,22 +17,16 @@ public class PlayerHUDPresenter : IDisposable
     private readonly List<Sprite> icons = new List<Sprite>();
 
     private readonly IUIContainer popup;
-    private readonly Dictionary<SkillData, SpellBookData> bookBySkill = new Dictionary<SkillData, SpellBookData>();   // 툴팁에 보일 스킬의 마법서
-    private SpellBookTooltipUI tooltip;   // 열려 있는 툴팁, 없으면 null
+    private SkillTooltipUI tooltip;   // 열려 있는 툴팁, 없으면 null
 
-    /// <summary>현재 값을 그리고 체력·재화·전투 모드·스킬 변경과 스킬 칸 마우스 올림을 구독한다.</summary>
+    /// <summary>현재 값을 그리고 체력·재화·전투 모드·스킬 변경과 평타·스킬 칸 마우스 올림을 구독한다.</summary>
     /// <param name="player">스탯·시전기·전투 모드를 가진 플레이어</param>
     /// <param name="currency">재화 컨테이너</param>
     /// <param name="view">그릴 HUD</param>
-    /// <param name="books">스킬별 마법서를 찾을 마법서 목록</param>
     /// <param name="popup">툴팁을 열 팝업 컨테이너</param>
-    public PlayerHUDPresenter(Player player, CurrencyContainer currency, PlayerHUD view, IReadOnlyList<SpellBookData> books, IUIContainer popup)
+    public PlayerHUDPresenter(Player player, CurrencyContainer currency, PlayerHUD view, IUIContainer popup)
     {
         this.popup = popup;
-        foreach (SpellBookData book in books)
-        {
-            if (book.Skill != null) bookBySkill[book.Skill] = book;
-        }
         this.player = player;
         stats = player.Stats;
         this.currency = currency;
@@ -54,6 +47,7 @@ public class PlayerHUDPresenter : IDisposable
         player.OnBattleChanged += view.SetBattleVisible;
         caster.OnBuilt += RefreshSkills;
         view.OnSkillHovered += HandleSkillHovered;
+        view.OnBasicAttackHovered += HandleBasicAttackHovered;
         view.OnSkillHoverEnded += HideTooltip;
     }
 
@@ -64,6 +58,7 @@ public class PlayerHUDPresenter : IDisposable
         if (view != null)
         {
             view.OnSkillHovered -= HandleSkillHovered;
+            view.OnBasicAttackHovered -= HandleBasicAttackHovered;
             view.OnSkillHoverEnded -= HideTooltip;
         }
         if (player != null)
@@ -87,18 +82,31 @@ public class PlayerHUDPresenter : IDisposable
         }
     }
 
-    /// <summary>마우스를 올린 칸의 스킬에 마법서가 있으면 마법서 툴팁을 연다.</summary>
+    /// <summary>마우스를 올린 칸에 스킬이 있으면 스킬 툴팁을 연다.</summary>
     /// <param name="index">스킬 칸 번호</param>
     private void HandleSkillHovered(int index)
     {
         IReadOnlyList<SkillBase> skills = caster.Skills;
-        if (index < 0 || index >= skills.Count || !bookBySkill.TryGetValue(skills[index].Data, out SpellBookData book))
+        ShowTooltip(index >= 0 && index < skills.Count ? skills[index].Data : null);
+    }
+
+    /// <summary>평타가 있으면 평타 툴팁을 연다.</summary>
+    private void HandleBasicAttackHovered()
+    {
+        ShowTooltip(caster.BasicAttack != null ? caster.BasicAttack.Data : null);
+    }
+
+    /// <summary>스킬 툴팁을 연다. 스킬이 없으면 닫는다.</summary>
+    /// <param name="skill">보여 줄 스킬</param>
+    private void ShowTooltip(SkillData skill)
+    {
+        if (skill == null)
         {
             HideTooltip();
             return;
         }
-        tooltip = popup.Open<SpellBookTooltipUI>();
-        tooltip.OpenUI(book);
+        if (tooltip == null || !tooltip.IsOpen) tooltip = popup.Open<SkillTooltipUI>();
+        tooltip.OpenUI(skill);
     }
 
     /// <summary>열린 툴팁이 있으면 닫는다.</summary>
