@@ -12,18 +12,6 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
-### [hoon → biotite] PickableItem.Data를 public으로 (2026-12-11)
-- 내용: 지금 `protected`라 항아리가 넣은 책의 `SpellBookData`를 못 읽어서 임시로 표시 이름으로 찾고 있음. 판매 구역(깔개 위 책의 `ItemData`·가격 읽기)도 이것 때문에 못 만들고 있음.
-- 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Interaction/PickableItem.cs`, `Assets/02_Scripts/hoon/Pot/MagicPot.cs`
-
-### [hoon → biotite] 플레이어 생성 이벤트 PlayerSpawnedEvent 추가 (2026-12-11)
-- 내용: 유물 효과를 새로 생긴 플레이어에 다시 걸어야 함. 지금은 임시로 `FindFirstObjectByType<Player>()`로 찾고 있음.
-- 관련 파일: `Assets/02_Scripts/hoon/Relic/RelicEffectApplier.cs`
-
-### [hoon → biotite] EStatType에 보스 추가 시간·합성 성공 확률 보너스 추가 (2026-12-11)
-- 내용: 유물 효과용 스탯 2개 (`docs/hoon/Relic.md` 5장). 보스 추가 시간은 `EnemySpawner`가 보스 제한 시간(`BossTimeLimit`)에 더해 줘야 함. 합성 성공 확률은 hoon 항아리가 읽음.
-- 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Stats/EStatType.cs`, `Assets/02_Scripts/biotite/Gameplay/Enemies/EnemySpawner.cs`
-
 ### [biotite → hoon] EStatType.SpellPower → Attack 이름 변경 (2026-12-11)
 - 내용: 주문력(`SpellPower`)을 공격력(`Attack`)으로 바꿨다 (번호 6 그대로라 에셋 값은 유지). 지금은 `[Obsolete] SpellPower = Attack` 별칭을 남겨 hoon 코드가 컴파일되지만 경고가 난다. `EStatType.SpellPower`를 `EStatType.Attack`으로, 표시 이름 "주문력"을 "공격력"으로 바꿔 주면 별칭을 지운다. 참고로 적 데이터(`EnemyData`)의 `baseHp`는 `statBlock`의 `MaxHp`로 옮겼다 (`BaseHp` 프로퍼티는 그대로 쓸 수 있음)
 - 관련 파일: `hoon/Relic/RelicData.cs`, `hoon/Relic/StatEffect.cs`, `hoon/Tests/EditMode/StatEffectTests.cs`
@@ -32,19 +20,36 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 전투 개편으로 마나를 없앴다 (기획서 14장 "마나 폐지"). `EStatType`의 `Mana`·`MaxMana`·`ManaRegen`·`ManaCostMultiplier`에 `[Obsolete]`를 붙여 두어 hoon 코드는 컴파일되지만 경고가 난다. `StatEffect`의 표시 이름에서 마나 3종을 빼고, 마나 스탯을 쓰는 유물이 있으면 다른 스탯으로 바꿔 주면 enum에서 지운다. 또 `CooldownAcceleration`(쿨타임 가속)은 이름은 그대로지만 의미가 "평타 1회당 스킬 충전량"으로 바뀌었고, 새 스탯 `AttackSpeed`(공격 속도, 25번)가 생겼다. 필요하면 표시 이름에 "공격 속도"를 추가해 달라
 - 관련 파일: `hoon/Relic/StatEffect.cs`, 유물 데이터 에셋
 
+### [biotite → hoon] 전리품을 손님 판매에 연결 (2026-12-12)
+- 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, `TrySpend(loot, amount)`(손님 판매용 빼기), 변경 이벤트 `OnLootChanged(loot, old, new)`. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
+- 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`
+
+## 완료
+
+### [hoon → biotite] PickableItem.Data를 public으로 (2026-12-11)
+- 내용: 지금 `protected`라 항아리가 넣은 책의 `SpellBookData`를 못 읽어서 임시로 표시 이름으로 찾고 있음. 판매 구역(깔개 위 책의 `ItemData`·가격 읽기)도 이것 때문에 못 만들고 있음.
+- 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Interaction/PickableItem.cs`, `Assets/02_Scripts/hoon/Pot/MagicPot.cs`
+- 처리: `public ItemData Data`로 바꿈. `item.Data as SpellBookData`로 읽으면 된다
+
+### [hoon → biotite] 플레이어 생성 이벤트 PlayerSpawnedEvent 추가 (2026-12-11)
+- 내용: 유물 효과를 새로 생긴 플레이어에 다시 걸어야 함. 지금은 임시로 `FindFirstObjectByType<Player>()`로 찾고 있음.
+- 관련 파일: `Assets/02_Scripts/hoon/Relic/RelicEffectApplier.cs`
+- 처리: `GameEvents.PlayerSpawnedEvent { Player }` 추가 (`biotite/Core/Events/PlayerEvents.cs`). `PlayerFactory.Create`가 `Init` 뒤에 `Managers.Event`로 발행한다
+
+### [hoon → biotite] EStatType에 보스 추가 시간·합성 성공 확률 보너스 추가 (2026-12-11)
+- 내용: 유물 효과용 스탯 2개 (`docs/hoon/Relic.md` 5장). 보스 추가 시간은 `EnemySpawner`가 보스 제한 시간(`BossTimeLimit`)에 더해 줘야 함. 합성 성공 확률은 hoon 항아리가 읽음.
+- 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Stats/EStatType.cs`, `Assets/02_Scripts/biotite/Gameplay/Enemies/EnemySpawner.cs`
+- 처리: `PotSuccessChance = 27` (합성 성공 확률 보너스, 0~1, 더해짐) 추가. **보스 추가 시간은 보류**: 기획서 14장 "제한시간 폐지(2026-12-11)"로 보스 제한 시간이 없어져 더할 곳이 없다. 유물 효과에서 빼 달라
+
 ### [hoon → biotite] (급함) RewardPickup.cs 변경 누락으로 main 컴파일 에러 (2026-12-12)
 - 내용: 213dc03에서 `RewardSpawner.cs`만 바뀌고 `RewardPickup.cs` 변경이 커밋되지 않아 main이 컴파일되지 않는다. `RewardSpawner.cs` 108줄 CS1501 (`Launch`에 인자 6개 오버로드 없음), 139·146줄 CS1061 (`RewardPickup`에 `Type`·`Amount` 없음). `RewardPickup.cs`를 커밋·push해 달라
 - 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Enemies/RewardPickup.cs`, `Assets/02_Scripts/biotite/Gameplay/Enemies/RewardSpawner.cs`
+- 처리: 이후 커밋에서 `RewardSpawner`·`RewardPickup`이 함께 바뀌어 main(3548a80)이 에러 없이 컴파일됨을 확인
 
 ### [hoon → biotite] LootContainer에 전리품 빼는 메서드 추가 (2026-12-12)
 - 내용: 손님에게 전리품을 팔 때 가진 전리품을 빼야 하는데 `LootContainer`에 `Get`·`Add`만 있다. 개수가 충분할 때만 빼고 성공 여부를 돌려주는 메서드(예: `TrySpend(LootData loot, int amount)`, `OnLootChanged`도 발생)를 추가해 달라
 - 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Items/LootContainer.cs`, `Assets/02_Scripts/hoon/Customer/`
-
-### [biotite → hoon] 전리품을 손님 판매에 연결 (2026-12-12)
-- 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, 변경 이벤트 `OnLootChanged(loot, old, new)`. 손님에게 팔 때 개수를 줄일 `TrySpend` 같은 메서드가 필요하면 원하는 형태를 알려 주면 biotite가 추가한다. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
-- 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`
-
-## 완료
+- 처리: `bool TrySpend(LootData loot, int amount)` 추가. 개수가 모자라거나 amount ≤ 0이면 false, 빼면 `OnLootChanged` 발생, 0개가 되면 `Counts`에서 지움
 
 ### [hoon → biotite] hoon이 콘솔 명령을 넣을 확장 지점 (2026-12-11)
 - 내용: 콘솔 명령은 `ConsoleCommands`에 모으기로 했는데 biotite 어셈블리가 Hoon을 참조할 수 없어서, 유물 명령(`Add Relic <id>`·`Add All Relics`·`Remove Relic <id>`·`Remove All Relics`)을 hoon `RelicController`에서 따로 등록하고 있음. 등록 이벤트 같은 확장 지점이 있으면 그쪽으로 옮기고 hoon 쪽 등록 코드는 지움.
