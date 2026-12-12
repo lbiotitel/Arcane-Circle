@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Basic_EnemyGoblinSlash_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 81518004230754956, guid: 6014c8e1e38c5ff47b96097e29621b83, type: 3}
+  spawnOrigin: 0
+  motionType: 2
+  duration: 0.2
+  lifetime: 1
+  spawnOffset: {x: 0, y: 1, z: 0.8}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  range: 20
+  radius: 1
+  lineHalfWidth: 0.5
+  impactPrefab: {fileID: 0}
+  impactLifetime: 2

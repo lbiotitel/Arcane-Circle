@@ -14,6 +14,7 @@ namespace Skills.UI
         [SerializeField] private SkillCellView[] slotCells;
         [SerializeField] private SkillCellView dragGhost;     // 드래그 중 포인터를 따라다니는 칸 (레이캐스트 막지 않음)
         [SerializeField] private Button closeButton;
+        [SerializeField] private Button treeTabButton;        // 패시브 트리 탭으로 바꾸는 버튼
 
         private readonly List<SkillCellView> listCells = new List<SkillCellView>();
         private SkillCellView dragSource;   // 지금 끌고 있는 칸
@@ -25,7 +26,7 @@ namespace Skills.UI
         public event Action<bool, int> OnCellHovered;        // (슬롯인지, 번호), 스킬이 있는 칸에 마우스가 올라옴
         public event Action OnHoverEnded;                    // 툴팁을 닫아야 함 (칸에서 나감·드래그 시작·시트 닫힘)
 
-        /// <summary>슬롯 칸 번호를 정하고 드래그·우클릭 입력과 닫기 버튼을 연결한다.</summary>
+        /// <summary>슬롯 칸 번호를 정하고 드래그·우클릭 입력과 닫기·탭 버튼을 연결한다.</summary>
         private void Awake()
         {
             for (int i = 0; i < slotCells.Length; i++)
@@ -35,12 +36,20 @@ namespace Skills.UI
             }
             dragGhost.gameObject.SetActive(false);
             closeButton.onClick.AddListener(CloseSelf);
+            treeTabButton.onClick.AddListener(HandleTreeTabClicked);
         }
 
-        /// <summary>닫기 버튼 연결을 해제한다.</summary>
+        /// <summary>닫기·탭 버튼 연결을 해제한다.</summary>
         private void OnDestroy()
         {
             closeButton.onClick.RemoveListener(CloseSelf);
+            treeTabButton.onClick.RemoveListener(HandleTreeTabClicked);
+        }
+
+        /// <summary>패시브 트리 탭으로 바꿔 달라고 요청한다.</summary>
+        private void HandleTreeTabClicked()
+        {
+            Managers.Event.Publish(new GameEvents.SkillTreeOpenRequestedEvent());
         }
 
         /// <summary>시트가 닫히면 툴팁도 닫게 알린다.</summary>

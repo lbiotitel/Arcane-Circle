@@ -225,13 +225,15 @@ namespace Enemies
             else HandleNormalBroken(obj);
         }
 
-        /// <summary>부서진 자리에서 보상을 뿌린다.</summary>
+        /// <summary>부서진 자리에서 정수와 전리품을 뿌린다.</summary>
         /// <param name="obj">부서진 적</param>
-        /// <param name="rewardMultiplier">보상 배율</param>
+        /// <param name="rewardMultiplier">정수 배율</param>
         private void PlayBreak(Enemy obj, double rewardMultiplier)
         {
             PlayBlood(obj.transform.position + Vector3.up * BLOOD_HEIGHT);
-            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.EssenceReward * obj.FloorScale.Essence * rewardMultiplier);
+            if (rewardSpawner == null) return;
+            rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.EssenceReward * obj.FloorScale.Essence * rewardMultiplier);
+            rewardSpawner.SpawnLoot(obj.TargetPoint.position, obj.Data.LootTable);
         }
 
         /// <summary>풀에서 피 파티클을 꺼내 그 자리에서 처음부터 터뜨린다.</summary>

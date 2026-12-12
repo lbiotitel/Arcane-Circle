@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Combat;
 using Cysharp.Threading.Tasks;
 using GameEvents;
+using Items;
 using Maps;
+using UISystem;
 using UnityEngine;
 
 namespace Enemies
@@ -12,6 +15,7 @@ namespace Enemies
     public class StageController : MonoBehaviour
     {
         [SerializeField] private EnemySpawner spawner;
+        [SerializeField] private RewardSpawner rewardSpawner;   // 정산 직전에 날아오던 보상을 모두 지급하려고 참조
 
         [SerializeField] private MapGenerationData mapData;    // 문을 탈 때 만들 지도 규칙 (나중에 문이 지역을 정함)
         [SerializeField] private MapWorldLayout layout;
@@ -22,12 +26,13 @@ namespace Enemies
 
         private Player player;         // Init으로 받는다
         private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
+        private bool settled;          // 이번 판을 이미 정산했는지 (죽어서 정산한 뒤 돌아갈 때 다시 하지 않게)
 
         private readonly List<(EnemyData data, Vector3 position)> wave = new List<(EnemyData, Vector3)>();   // 템플릿을 적 데이터로 바꿔 담는 재사용 목록
 
         public MapProgress Map { get; private set; }   // 문을 탈 때마다 새 지도, 타기 전이면 null
 
-        /// <summary>플레이어를 받아 표지판·전투 모드·지도·전투 종료 이벤트를 구독한다.</summary>
+        /// <summary>플레이어를 받아 표지판·전투 모드·사망·지도·전투 종료 이벤트를 구독한다.</summary>
         /// <param name="target">생성된 플레이어</param>
         public void Init(Player target)
         {
@@ -35,6 +40,7 @@ namespace Enemies
             signBoard.Init(player);
             signBoard.OnSelected += HandleSignSelected;
             player.OnBattleChanged += HandleBattleChanged;
+            player.OnDied += HandlePlayerDied;
             events = Managers.Event;
             events.Subscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events.Subscribe<BattleClearedEvent>(HandleBattleCleared);
@@ -46,7 +52,11 @@ namespace Enemies
             events?.Unsubscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events?.Unsubscribe<BattleClearedEvent>(HandleBattleCleared);
             if (signBoard != null) signBoard.OnSelected -= HandleSignSelected;
-            if (player != null) player.OnBattleChanged -= HandleBattleChanged;
+            if (player != null)
+            {
+                player.OnBattleChanged -= HandleBattleChanged;
+                player.OnDied -= HandlePlayerDied;
+            }
             if (Map != null) Map.OnMoved -= HandleMoved;
         }
 
@@ -94,11 +104,35 @@ namespace Enemies
             Map.MoveTo(node);
         }
 
-        /// <summary>전투에서 나가면 세워 둔 표지판을 치운다.</summary>
+        /// <summary>전투에 들어가면 이번 판 기록을 시작하고, 나가면 표지판을 치운 뒤 아직 안 했으면 정산한다.</summary>
         /// <param name="battle">전투 모드인지</param>
         private void HandleBattleChanged(bool battle)
         {
-            if (!battle) signBoard.Hide();
+            if (battle)
+            {
+                settled = false;
+                Managers.Player.Run.Begin(Time.time);
+                return;
+            }
+            signBoard.Hide();
+            if (!settled) Settle();
+        }
+
+        /// <summary>전투 중에 플레이어가 쓰러지면 바로 정산한다.</summary>
+        /// <param name="entity">쓰러진 플레이어</param>
+        private void HandlePlayerDied(Entity entity)
+        {
+            if (player.IsBattle && !settled) Settle();
+        }
+
+        /// <summary>날아오던 보상을 지급하고 이번 판 전리품을 보관함으로 옮긴 뒤 결과를 정산 화면에 띄운다. 닫으면 오두막으로 돌아간다.</summary>
+        private void Settle()
+        {
+            settled = true;
+            if (rewardSpawner != null) rewardSpawner.CollectAll();
+            PlayerProgress progress = Managers.Player;
+            SettlementResult result = progress.Run.Settle(progress.Loot, Time.time, player.IsDead);
+            Managers.UI.Popup.Open<SettlementUI>().Show(result, player.ExitBattle);
         }
 
         /// <summary>노드로 이동하면 표지판을 치우고 방 표지판을 띄운 뒤 스포너에 세울 적을 넘기고, 끝 벽을 부수며 다음 방 입구까지 걷게 한다.</summary>

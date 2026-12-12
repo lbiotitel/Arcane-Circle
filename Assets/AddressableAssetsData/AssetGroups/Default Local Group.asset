@@ -1793,6 +1793,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: dbb696363ad65e5489eb230b3b91c12e
+    m_Address: UI/ItemTooltipUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e02da286f1798884a9211b5f5e76fa69
     m_Address: Data/Item/SpellBook_SkyFall
     m_ReadOnly: 0
@@ -1861,6 +1868,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e6da45132cc146547986d891c8762270
+    m_Address: UI/SettlementUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: e7d6cfa1fa27bf245a835251b852f6e4

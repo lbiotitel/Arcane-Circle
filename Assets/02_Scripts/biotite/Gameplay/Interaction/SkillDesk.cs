@@ -1,14 +1,14 @@
 using GameEvents;
 using UnityEngine;
 
-// 스킬 UI를 여는 책상, F로 상호작용하면 열기 요청 이벤트를 보낸다
+// 패시브 트리·스킬 등록 시트를 여는 책상, F로 상호작용하면 패시브 트리 탭부터 열어 달라고 요청한다
 public class SkillDesk : MonoBehaviour, IInteractable
 {
-    public string PromptText => "스킬 등록";
+    public string PromptText => "스킬 · 패시브 트리";
 
-    /// <summary>스킬 UI 열기 요청을 보낸다.</summary>
+    /// <summary>패시브 트리 탭 열기 요청을 보낸다.</summary>
     public void Interact()
     {
-        Managers.Event.Publish(new SkillUIOpenRequestedEvent());
+        Managers.Event.Publish(new SkillTreeOpenRequestedEvent());
     }
 }
