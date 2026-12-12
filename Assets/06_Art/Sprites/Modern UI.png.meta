@@ -338,6 +338,138 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MUI_IconBattle
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 339
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef58f1f3e5bc7dd4db534c7024b09955
+      internalID: 916192611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_IconElite
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 323
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5984df92305b6264ebff4c70bd4bd5c1
+      internalID: -343836513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_IconBoss
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 323
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1263d3b9905e7c44b82d94fed29a8b4
+      internalID: -1027315615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_IconEvent
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 674
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfe8f8979d123e041ae04542bfe25500
+      internalID: 1282759563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_IconRest
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 56
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58807387806cb424793c97ecdd1682d4
+      internalID: -1423272729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_IconTreasure
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 56
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec6a0abfccba00b47aa75b9cb94fc443
+      internalID: 1024572106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -356,6 +488,12 @@ TextureImporter:
       MUI_CloseButton: 714262141
       MUI_FillCyan: 91604013
       MUI_FillLight: -1599353435
+      MUI_IconBattle: 916192611
+      MUI_IconBoss: -1027315615
+      MUI_IconElite: -343836513
+      MUI_IconEvent: 1282759563
+      MUI_IconRest: -1423272729
+      MUI_IconTreasure: 1024572106
       MUI_LineThin: 1831102667
       MUI_NodeKeystone: -212386091
       MUI_NodeMinor: -712747624

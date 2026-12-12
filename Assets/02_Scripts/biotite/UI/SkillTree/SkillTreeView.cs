@@ -18,8 +18,7 @@ namespace SkillTree.UI
         [SerializeField] private float zoomStep = 0.1f;       // 휠 한 칸당 배율 변화
 
         [SerializeField] private float lineGrowDuration = 0.25f;
-        [SerializeField] private float nodeAppearDelay = 0.2f;     // 선이 뻗기 시작한 뒤 새 노드가 나오기까지
-        [SerializeField] private float nodeAppearStagger = 0.06f;  // 새 노드가 여럿일 때 하나씩 나오는 간격
+        [SerializeField] private float nodeDropStagger = 0.06f;    // 새 노드가 여럿일 때 하나씩 떨어지는 간격
 
         private readonly Dictionary<int, List<int>> neighbors = new Dictionary<int, List<int>>();   // 노드별 연결된 노드 id
         private int startId = -1;
@@ -91,19 +90,19 @@ namespace SkillTree.UI
             RefreshReveal();
         }
 
-        /// <summary>시작·할당 노드와 그 이웃만 보이게 하고, 한쪽 끝이 할당된 라인만 보이게 한다. 새로 켜진 것은 연출을 넣는다.</summary>
+        /// <summary>시작·할당 노드와 그 이웃만 보이게 하고, 한쪽 끝이 할당된 라인만 보이게 한다. 새 노드는 떨어뜨리고 선은 착지 뒤 잇는다.</summary>
         private void RefreshReveal()
         {
             HashSet<int> lit = new HashSet<int>(allocatedIds) { startId };
             HashSet<int> shown = new HashSet<int>(lit);
             foreach (int id in lit) if (neighbors.TryGetValue(id, out List<int> list)) shown.UnionWith(list);
-            int appearOrder = 0;
+            Dictionary<int, float> landTimes = new Dictionary<int, float>();   // 새로 떨어지는 노드의 착지까지 남은 시간
             foreach (KeyValuePair<int, SkillNodeView> pair in nodeViews)
             {
                 bool show = shown.Contains(pair.Key);
                 bool appeared = show && !pair.Value.gameObject.activeSelf;
                 pair.Value.gameObject.SetActive(show);
-                if (appeared) pair.Value.PlayAppear(nodeAppearDelay + nodeAppearStagger * appearOrder++);
+                if (appeared) landTimes[pair.Key] = pair.Value.PlayDrop(nodeDropStagger * landTimes.Count);
             }
             foreach (SkillLineView lineView in lineViews)
             {
@@ -111,7 +110,9 @@ namespace SkillTree.UI
                 bool show = fromLit || lit.Contains(lineView.ToId);
                 bool appeared = show && !lineView.gameObject.activeSelf;
                 lineView.gameObject.SetActive(show);
-                if (appeared) lineView.PlayGrow(fromLit, lineGrowDuration);
+                if (!appeared) continue;
+                landTimes.TryGetValue(fromLit ? lineView.ToId : lineView.FromId, out float delay);
+                lineView.PlayGrow(fromLit, lineGrowDuration, delay);
             }
         }
 

@@ -3,13 +3,12 @@ using GameEvents;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 키보드·마우스 입력을 읽어 이동, 시점, 스킬 트리 토글, 상호작용, 사용, 휠, 중간 버튼 드래그를 이벤트로 알린다, 콘솔이 열려 있으면 막는다 (Player보다 먼저 실행)
+// 키보드·마우스 입력을 읽어 이동, 시점, 상호작용, 사용, 휠, 중간 버튼 드래그를 이벤트로 알린다, 콘솔이 열려 있으면 막는다 (Player보다 먼저 실행)
 [DefaultExecutionOrder(-100)]
 public class InputController : MonoBehaviour
 {
     public event Action<float, Vector2> OnScroll;   // 휠을 굴림 (방향 +1 위/-1 아래, 포인터 화면 좌표)
     public event Action<Vector2> OnPan;           // 중간 버튼을 누른 채 움직인 양 (화면 픽셀)
-    public event Action OnSkillTreeToggle;        // Tab 키를 누름
     public event Action<Vector2> OnMove;          // WASD 방향 (정규화), 바뀔 때만
     public event Action OnInteract;               // F 키를 누름
     public event Action OnBattleExit;             // Space 키를 누름
@@ -49,7 +48,7 @@ public class InputController : MonoBehaviour
         OnMove?.Invoke(moveDirection);
     }
 
-    /// <summary>콘솔이 열려 있지 않으면 매 프레임 WASD, Tab 키, 마우스 이동, 휠, 중간 버튼 드래그를 읽어 이벤트를 발생시킨다.</summary>
+    /// <summary>콘솔이 열려 있지 않으면 매 프레임 키보드, 마우스 이동, 휠, 중간 버튼 드래그를 읽어 이벤트를 발생시킨다.</summary>
     private void Update()
     {
         if (blocked) return;
@@ -87,7 +86,7 @@ public class InputController : MonoBehaviour
         }
     }
 
-    /// <summary>WASD 방향이 바뀌었으면 OnMove를, Tab은 OnSkillTreeToggle을, F는 OnInteract를, Space·M·숫자 키는 각 이벤트를 발생시킨다.</summary>
+    /// <summary>WASD 방향이 바뀌었으면 OnMove를, F는 OnInteract를, Space·M·숫자 키는 각 이벤트를 발생시킨다.</summary>
     /// <param name="keyboard">현재 키보드</param>
     private void ReadKeyboard(Keyboard keyboard)
     {
@@ -96,10 +95,6 @@ public class InputController : MonoBehaviour
         {
             moveDirection = direction;
             OnMove?.Invoke(direction);
-        }
-        if (keyboard.tabKey.wasPressedThisFrame)
-        {
-            OnSkillTreeToggle?.Invoke();
         }
         if (keyboard.fKey.wasPressedThisFrame)
         {

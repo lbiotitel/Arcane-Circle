@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+
+namespace Items
+{
+    // 가진 전리품의 종류별 개수, 외부는 이 클래스 메서드로만 전리품을 다룬다
+    public class LootContainer
+    {
+        private readonly Dictionary<LootData, int> counts = new Dictionary<LootData, int>();
+
+        // 전리품 개수 변경 (loot, old, new)
+        public event Action<LootData, int, int> OnLootChanged;
+
+        /// <summary>가진 개수를 반환한다.</summary>
+        /// <param name="loot">조회할 전리품</param>
+        /// <returns>가진 개수, 없으면 0</returns>
+        public int Get(LootData loot)
+        {
+            return loot != null && counts.TryGetValue(loot, out int count) ? count : 0;
+        }
+
+        /// <summary>전리품을 더한다. null이거나 0 이하면 무시한다.</summary>
+        /// <param name="loot">더할 전리품</param>
+        /// <param name="amount">더할 개수</param>
+        public void Add(LootData loot, int amount)
+        {
+            if (loot == null || amount <= 0) return;
+            int oldCount = Get(loot);
+            counts[loot] = oldCount + amount;
+            OnLootChanged?.Invoke(loot, oldCount, oldCount + amount);
+        }
+    }
+}

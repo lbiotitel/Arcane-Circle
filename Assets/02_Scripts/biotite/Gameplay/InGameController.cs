@@ -64,9 +64,9 @@ public class InGameController : MonoBehaviour
         playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
-        player.Input.OnSkillTreeToggle += OnSkillTreeToggle;
         player.Input.OnMapToggle += OnMapToggle;
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
+        events.Subscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
     }
 
     /// <summary>HUD 스킬 칸의 쿨타임을 갱신한다.</summary>
@@ -87,22 +87,16 @@ public class InGameController : MonoBehaviour
         statPresenter?.Dispose();
         skillTreeStatApplier?.Dispose();
         events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
+        events?.Unsubscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
         ui?.Clear();
-        if (player != null)
-        {
-            player.Input.OnSkillTreeToggle -= OnSkillTreeToggle;
-            player.Input.OnMapToggle -= OnMapToggle;
-        }
+        if (player != null) player.Input.OnMapToggle -= OnMapToggle;
     }
 
-    /// <summary>스킬 트리 시트가 열려 있으면 닫고 아니면 연다. 처음 열 때 뷰와 Presenter를 만든다.</summary>
-    private void OnSkillTreeToggle()
+    /// <summary>스킬 트리 시트가 닫혀 있으면 연다. 처음 열 때 뷰와 Presenter를 만든다.</summary>
+    /// <param name="evt">패시브 트리 열기 요청 이벤트</param>
+    private void HandleSkillTreeOpenRequested(SkillTreeOpenRequestedEvent evt)
     {
-        if (skillTreeUI != null && skillTreeUI.IsOpen)
-        {
-            ui.Sheet.Close(skillTreeUI);
-            return;
-        }
+        if (skillTreeUI != null && skillTreeUI.IsOpen) return;
         skillTreeUI = ui.Sheet.Open<SkillTreeUI>(created =>
         {
             created.Init(skillTree.Asset, player.Input);

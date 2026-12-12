@@ -36,11 +36,12 @@ namespace SkillTree.UI
         /// <summary>한쪽 끝에서 다른 끝으로 길이 0부터 뻗어 나가게 한다.</summary>
         /// <param name="fromStart">시작 노드 쪽에서 뻗는지 (false면 끝 노드 쪽에서)</param>
         /// <param name="duration">다 뻗기까지 걸리는 시간 (초)</param>
-        public void PlayGrow(bool fromStart, float duration)
+        /// <param name="delay">뻗기 시작할 때까지 기다릴 시간 (초, 그동안 길이 0)</param>
+        public void PlayGrow(bool fromStart, float duration, float delay)
         {
             transform.DOKill(true);
             SetGrowth(0f, fromStart);
-            DOTween.To(t => SetGrowth(t, fromStart), 0f, 1f, duration).SetEase(Ease.OutQuad).SetTarget(transform).SetUpdate(true).SetLink(gameObject);
+            DOTween.To(t => SetGrowth(t, fromStart), 0f, 1f, duration).SetDelay(delay).SetEase(Ease.OutQuad).SetTarget(transform).SetUpdate(true).SetLink(gameObject);
         }
 
         /// <summary>뻗은 비율만큼 위치와 길이를 맞춘다.</summary>
