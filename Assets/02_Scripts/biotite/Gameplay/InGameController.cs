@@ -1,4 +1,6 @@
 using Currencies;
+using Enemies;
+using Enemies.UI;
 using GameEvents;
 using Items;
 using Maps.UI;
@@ -65,6 +67,7 @@ public class InGameController : MonoBehaviour
         player.Input.OnMapToggle += OnMapToggle;
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         events.Subscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
+        events.Subscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
     }
 
     /// <summary>HUD 스킬 칸의 쿨타임을 갱신한다.</summary>
@@ -86,6 +89,7 @@ public class InGameController : MonoBehaviour
         skillTreeStatApplier?.Dispose();
         events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         events?.Unsubscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
+        events?.Unsubscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
         ui?.Clear();
         if (player != null) player.Input.OnMapToggle -= OnMapToggle;
     }
@@ -110,6 +114,13 @@ public class InGameController : MonoBehaviour
     {
         ui.Sheet.Open<SkillUI>(created => skillPresenter = new SkillPresenter(Managers.Player.Skills, created,
             Managers.Resource.GetAll<SpellBookData>(), ui.Popup));
+    }
+
+    /// <summary>몬스터 도감 시트를 연다 (다른 책상 시트가 열려 있으면 바뀐다). 처음 열 때 적 데이터와 발견 기록을 넘긴다.</summary>
+    /// <param name="evt">몬스터 도감 열기 요청 이벤트</param>
+    private void HandleBestiaryOpenRequested(BestiaryOpenRequestedEvent evt)
+    {
+        ui.Sheet.Open<BestiaryUI>(created => created.Init(Managers.Resource.GetAll<EnemyData>(), Managers.Player.Bestiary));
     }
 
     /// <summary>전투 중이고 지도가 있으면 지도 시트를 보기 전용으로 열고, 열려 있으면 닫는다.</summary>

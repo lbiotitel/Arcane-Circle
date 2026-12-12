@@ -171,7 +171,7 @@ namespace Enemies
             }
         }
 
-        /// <summary>그 종류의 풀에서 적을 꺼내 데이터를 입혀 그 자리에 멈춰 세우고 플레이어를 공격 대상으로 준다.</summary>
+        /// <summary>그 종류의 풀에서 적을 꺼내 데이터를 입혀 그 자리에 멈춰 세우고 플레이어를 공격 대상으로 준 뒤 세웠다고 알린다.</summary>
         /// <param name="prefabKey">적 종류의 프리팹 주소</param>
         /// <param name="data">세울 적 데이터</param>
         /// <param name="position">세울 월드 위치</param>
@@ -183,6 +183,7 @@ namespace Enemies
             obj.Init(data, player, waveScale);
             if (obj.TryGetComponent(out WanderMover mover)) mover.enabled = false;   // 제자리에 선 채로 움직이지 않는다
             alive.Add(obj);
+            events?.Publish(new EnemySpawnedEvent { Id = data.Id });
             return obj;
         }
 

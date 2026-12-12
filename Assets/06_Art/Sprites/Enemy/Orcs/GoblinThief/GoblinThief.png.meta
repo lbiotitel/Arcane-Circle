@@ -417,6 +417,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: GoblinThief_Portrait
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 107
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 537c05ad1c2eb7f4186930fc569cb5a4
+      internalID: -239840605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -439,6 +461,7 @@ TextureImporter:
       GoblinThief_Idle_1: 91340191
       GoblinThief_Idle_2: 1206971611
       GoblinThief_Idle_3: -1999375777
+      GoblinThief_Portrait: -239840605
       GoblinThief_Walk_0: -1244053685
       GoblinThief_Walk_1: -1045568099
       GoblinThief_Walk_2: 1249332121

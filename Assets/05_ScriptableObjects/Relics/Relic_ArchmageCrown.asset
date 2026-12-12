@@ -37,4 +37,4 @@ MonoBehaviour:
     - rid: 6104011610056556990
       type: {class: BossSource, ns: Relics, asm: Game}
       data:
-        bossId: breakable_stage10
+        bossId: orc_warchief

@@ -15,6 +15,12 @@ namespace GameEvents
         public bool IsPrism;
     }
 
+    // 적을 전투에 세웠을 때 (도감 발견 기록용)
+    public struct EnemySpawnedEvent
+    {
+        public string Id;        // EnemyData.Id
+    }
+
     // 단계 보스를 처치했을 때
     public struct BossDefeatedEvent
     {

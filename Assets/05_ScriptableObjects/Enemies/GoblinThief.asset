@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
   m_Name: GoblinThief
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
-  id: breakable_pebble
+  id: goblin_thief
   displayName: "\uACE0\uBE14\uB9B0 \uB3C4\uB451"
+  description: "\uBC18\uC9DD\uC774\uB294 \uAC83\uB9CC \uBCF4\uBA74 \uC190\uC774 \uBA3C\uC800
+    \uB098\uAC00\uB294 \uACE0\uBE14\uB9B0 \uB3C4\uB451. \uBA40\uB9AC\uC11C \uB2E8\uAC80\uC744
+    \uB358\uC9C0\uACE0, \uB3C5\uC744 \uBC14\uB978 \uCE7C\uB0A0\uC744 \uC228\uACA8
+    \uB2E4\uB2CC\uB2E4."
+  portrait: {fileID: -239840605, guid: ea7bba497d0ecea43a020f861fed00af, type: 3}
   animator: {fileID: 22100000, guid: 4448d39fab2fc9a40aa7a9e25101e639, type: 2}
   statBlock:
     stats:

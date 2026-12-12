@@ -53,7 +53,7 @@ public class Managers : MonoBehaviour
         DOTween.SetTweensCapacity(TWEEN_CAPACITY, SEQUENCE_CAPACITY);
 
         events = new EventManager();
-        player = new PlayerProgress();
+        player = new PlayerProgress(events);
         resource = new ResourceTable(new ResourceLoader());
         scene = new SceneController(resource, new SceneLoader());
         ui = new UIContainer();

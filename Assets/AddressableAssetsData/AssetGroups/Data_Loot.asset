@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Data_Loot
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Data_Loot
+  m_GUID: 6317c1390ddc0b143b961692c0413b47
+  m_SerializeEntries:
+  - m_GUID: 00ca5262a035496459551af64a9485f0
+    m_Address: Data/Loot/Loot_OrcBone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 115a7c14b713dc64681bd63d0f0e1c3b
+    m_Address: Data/Loot/Loot_BrokenAxe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 145b81635f7851647aeb6bfe428c31f9
+    m_Address: Data/Loot/Loot_WolfPelt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 33ff7c2eb20648f47adc341cfa529128
+    m_Address: Data/Loot/Loot_BeastSkull
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5426149b27c768c4d9631bcaba707fec
+    m_Address: Data/Loot/Loot_RawMeat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 615dd9e2c7f4f7a4f9af43922cfdeb34
+    m_Address: Data/Loot/Loot_ThrowingAxe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9781aaff6bcf8a04c85c82518974377d
+    m_Address: Data/Loot/Loot_GoblinEar
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 994be297c2e9f7b41ab8765434e43dda
+    m_Address: Data/Loot/Loot_StolenPouch
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a08b0a343c2702a4f9d7c0b6ae203fa7
+    m_Address: Data/Loot/Loot_OrcTusk
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a12bba3492860714fa28fa0234bad806
+    m_Address: Data/Loot/Loot_BerserkerFang
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ae566ca4c4b60c8439ba4d400f48db96
+    m_Address: Data/Loot/Loot_WarBanner
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b3a2774e31b65144a9ce1f189fcc084e
+    m_Address: Data/Loot/Loot_ChiefSkull
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5d39ecd35f705148abe9a573b0bf6dc
+    m_Address: Data/Loot/Loot_WargHide
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b92686cfe1109a5469ca8ef64c08988b
+    m_Address: Data/Loot/Loot_OldShield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ba291520e89acda4ba073cbadd1710b2
+    m_Address: Data/Loot/Loot_RustyDagger
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 82ddb22c925274d4a9361103bab549b7, type: 2}
+    - {fileID: 11400000, guid: bcd5f78b8c7290946b068c273aba87e0, type: 2}
+    m_SchemaDisplayOrder:
+    - Data_Loot_BundledAssetGroupSchema
+    - Data_Loot_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

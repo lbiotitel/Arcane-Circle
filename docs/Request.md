@@ -16,6 +16,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, `TrySpend(loot, amount)`(손님 판매용 빼기), 변경 이벤트 `OnLootChanged(loot, old, new)`. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
 - 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`
 
+### [biotite → hoon] 적 id 정리와 어드레서블 그룹 분리 (2026-12-12)
+- 내용: 적 데이터 id를 옛 파괴 대상 이름(`breakable_*`)에서 몬스터 이름으로 바꿨다: `goblin`, `goblin_thief`, `orc`, `wolf_rider`, `orc_axe_thrower`, `orc_warrior`, `orc_veteran`, `orc_berserker`, `warg_rider`, `orc_warchief`(보스). 유물 `Relic_ArchmageCrown`의 `bossId`도 `breakable_stage10` → `orc_warchief`로 함께 고쳤다. `docs/hoon/Relic.md`에 옛 id가 남아 있으면 바꿔 달라. 또 어드레서블을 `UI`·`Audio`·`Prefab`·`Data`·`Data_Enemy`·`Data_Loot`·`Data_Item`·`Data_Skill` 그룹으로 나눴다 (주소·라벨은 그대로, 전리품만 주소가 `Data/Loot/<이름>`). 새 에셋을 등록할 때 맞는 그룹에 넣어 달라
+- 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
+
 ## 완료
 
 ### [hoon → biotite] 전리품 에셋에 Addressables DATA 라벨 붙이기 (2026-12-12)

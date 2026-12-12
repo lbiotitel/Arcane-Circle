@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
   m_Name: MiniOrcAxeThrower
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
-  id: breakable_monolith
+  id: orc_axe_thrower
   displayName: "\uC624\uD06C \uB3C4\uB07C\uD22C\uCC99\uBCD1"
+  description: "\uD5C8\uB9AC\uCDA4\uC5D0 \uC190\uB3C4\uB07C\uB97C \uC794\uB729 \uCC2C
+    \uC624\uD06C. \uACE1\uC120\uC744 \uADF8\uB9AC\uBA70 \uB0A0\uC544\uC624\uB294
+    \uB3C4\uB07C\uB97C \uC870\uC2EC\uD574\uC57C \uD55C\uB2E4."
+  portrait: {fileID: -168566686, guid: 374f3b28624b4574b9858899d7bdb166, type: 3}
   animator: {fileID: 22100000, guid: af345b9a235f59743938d34ceae1a236, type: 2}
   statBlock:
     stats:

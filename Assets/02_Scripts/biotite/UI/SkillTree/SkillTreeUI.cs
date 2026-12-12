@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace SkillTree.UI
 {
-    // 패시브 트리 시트, 열려 있는 동안만 줌·팬 입력을 뷰에 연결하고 오른쪽 위에 스탯 패널을 두며 닫기·스킬 등록 탭 버튼을 가진다
+    // 패시브 트리 시트, 열려 있는 동안만 줌·팬 입력을 뷰에 연결하고 오른쪽 위에 스탯 패널을 두며 닫기·스킬 등록·몬스터 도감 탭 버튼을 가진다
     public class SkillTreeUI : UIBase
     {
         [SerializeField] private SkillTreeView view;
@@ -14,6 +14,7 @@ namespace SkillTree.UI
 
         [SerializeField] private Button closeButton;
         [SerializeField] private Button skillTabButton;   // 스킬 등록 탭으로 바꾸는 버튼
+        [SerializeField] private Button bestiaryTabButton;   // 몬스터 도감 탭으로 바꾸는 버튼
 
         private InputController input;
 
@@ -25,6 +26,7 @@ namespace SkillTree.UI
         {
             closeButton.onClick.AddListener(CloseSelf);
             skillTabButton.onClick.AddListener(HandleSkillTabClicked);
+            bestiaryTabButton.onClick.AddListener(HandleBestiaryTabClicked);
         }
 
         /// <summary>닫기·탭 버튼 연결을 해제한다.</summary>
@@ -32,6 +34,7 @@ namespace SkillTree.UI
         {
             closeButton.onClick.RemoveListener(CloseSelf);
             skillTabButton.onClick.RemoveListener(HandleSkillTabClicked);
+            bestiaryTabButton.onClick.RemoveListener(HandleBestiaryTabClicked);
         }
 
         /// <summary>레이아웃으로 트리를 생성하고 입력 소스를 저장한다.</summary>
@@ -61,6 +64,12 @@ namespace SkillTree.UI
         private void HandleSkillTabClicked()
         {
             Managers.Event.Publish(new SkillUIOpenRequestedEvent());
+        }
+
+        /// <summary>몬스터 도감 탭으로 바꿔 달라고 요청한다.</summary>
+        private void HandleBestiaryTabClicked()
+        {
+            Managers.Event.Publish(new BestiaryOpenRequestedEvent());
         }
     }
 }

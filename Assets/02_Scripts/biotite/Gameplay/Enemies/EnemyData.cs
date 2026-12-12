@@ -13,6 +13,8 @@ namespace Enemies
 
         [SerializeField] private string id;                         // 저장 데이터가 참조하는 고유 키
         [SerializeField] private string displayName;
+        [SerializeField, TextArea(2, 4)] private string description;   // 도감에 보일 설명
+        [SerializeField] private Sprite portrait;                       // 도감에 보일 대표 그림
         [SerializeField] private RuntimeAnimatorController animator;   // Idle·Walk·Attack 애니메이션, 비우면 적 프리팹의 기본 컨트롤러
 
         [SerializeField] private StatBlock statBlock = new StatBlock();             // 체력·공격력 등, 빠진 스탯은 공용 기본값
@@ -24,6 +26,8 @@ namespace Enemies
 
         public string Id => id;
         public string DisplayName => displayName;
+        public string Description => description;
+        public Sprite Portrait => portrait;
         public RuntimeAnimatorController Animator => animator;
         public StatBlock Stats => statBlock;
         public BasicAttackSkillData BasicAttack => basicAttack;

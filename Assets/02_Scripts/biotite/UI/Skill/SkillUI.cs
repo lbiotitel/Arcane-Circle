@@ -15,6 +15,7 @@ namespace Skills.UI
         [SerializeField] private SkillCellView dragGhost;     // 드래그 중 포인터를 따라다니는 칸 (레이캐스트 막지 않음)
         [SerializeField] private Button closeButton;
         [SerializeField] private Button treeTabButton;        // 패시브 트리 탭으로 바꾸는 버튼
+        [SerializeField] private Button bestiaryTabButton;    // 몬스터 도감 탭으로 바꾸는 버튼
 
         private readonly List<SkillCellView> listCells = new List<SkillCellView>();
         private SkillCellView dragSource;   // 지금 끌고 있는 칸
@@ -37,6 +38,7 @@ namespace Skills.UI
             dragGhost.gameObject.SetActive(false);
             closeButton.onClick.AddListener(CloseSelf);
             treeTabButton.onClick.AddListener(HandleTreeTabClicked);
+            bestiaryTabButton.onClick.AddListener(HandleBestiaryTabClicked);
         }
 
         /// <summary>닫기·탭 버튼 연결을 해제한다.</summary>
@@ -44,12 +46,19 @@ namespace Skills.UI
         {
             closeButton.onClick.RemoveListener(CloseSelf);
             treeTabButton.onClick.RemoveListener(HandleTreeTabClicked);
+            bestiaryTabButton.onClick.RemoveListener(HandleBestiaryTabClicked);
         }
 
         /// <summary>패시브 트리 탭으로 바꿔 달라고 요청한다.</summary>
         private void HandleTreeTabClicked()
         {
             Managers.Event.Publish(new GameEvents.SkillTreeOpenRequestedEvent());
+        }
+
+        /// <summary>몬스터 도감 탭으로 바꿔 달라고 요청한다.</summary>
+        private void HandleBestiaryTabClicked()
+        {
+            Managers.Event.Publish(new GameEvents.BestiaryOpenRequestedEvent());
         }
 
         /// <summary>시트가 닫히면 툴팁도 닫게 알린다.</summary>
