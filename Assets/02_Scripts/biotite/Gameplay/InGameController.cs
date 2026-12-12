@@ -20,7 +20,6 @@ public class InGameController : MonoBehaviour
     [SerializeField] private Enemies.RewardSpawner rewardSpawner;
     [SerializeField] private Enemies.StageController stage;   // 지도 진행과 단계
 
-    [SerializeField] private StatGUI statGUI;
     [SerializeField] private PlayerHUD playerHUD;
     [SerializeField] private InteractionPromptUI interactionPromptUI;
     [SerializeField] private CrosshairUI crosshairUI;
@@ -34,19 +33,19 @@ public class InGameController : MonoBehaviour
 
     public SkillTreeRuntime SkillTree => skillTree;   // 콘솔 등 외부에서 읽기용
 
-    private StatPresenter statPresenter;
     private PlayerHUDPresenter playerHUDPresenter;
     private InteractionPromptPresenter interactionPromptPresenter;
     private CrosshairPresenter crosshairPresenter;
 
     private SkillTreeUI skillTreeUI;                 // 처음 열 때 생성된다
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
+    private StatPresenter statPresenter;             // 패시브 트리 시트를 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
 
     private MapPresenter mapPresenter;   // M키로 열 때마다 새로 만든다
     private MapUI mapUI;
 
-    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 단계 컨트롤러와 트리 런타임과 스탯 반영기, 스탯·HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
+    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 단계 컨트롤러와 트리 런타임과 스탯 반영기, HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
         currency = Managers.Player.Currency;
@@ -60,7 +59,6 @@ public class InGameController : MonoBehaviour
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
-        statPresenter = new StatPresenter(player.Stats, statGUI);
         playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
@@ -92,7 +90,7 @@ public class InGameController : MonoBehaviour
         if (player != null) player.Input.OnMapToggle -= OnMapToggle;
     }
 
-    /// <summary>스킬 트리 시트가 닫혀 있으면 연다. 처음 열 때 뷰와 Presenter를 만든다.</summary>
+    /// <summary>패시브 트리 시트가 닫혀 있으면 연다 (스킬 등록 시트가 열려 있으면 바뀐다). 처음 열 때 뷰와 트리·스탯 Presenter를 만든다.</summary>
     /// <param name="evt">패시브 트리 열기 요청 이벤트</param>
     private void HandleSkillTreeOpenRequested(SkillTreeOpenRequestedEvent evt)
     {
@@ -101,10 +99,12 @@ public class InGameController : MonoBehaviour
         {
             created.Init(skillTree.Asset, player.Input);
             skillTreePresenter = new SkillTreePresenter(skillTree, currency, created.View, ui.Popup);
+            PlayerData playerData = Managers.Resource.Get<PlayerData>(Defines.Resource.Data.PLAYER_DATA);
+            statPresenter = new StatPresenter(player.Stats, playerData.ClassName, playerData.ClassIcon, created.StatPanel);
         });
     }
 
-    /// <summary>스킬 시트를 연다. 처음 열 때 Presenter를 만든다.</summary>
+    /// <summary>스킬 등록 시트를 연다 (패시브 트리 시트가 열려 있으면 바뀐다). 처음 열 때 Presenter를 만든다.</summary>
     /// <param name="evt">스킬 UI 열기 요청 이벤트</param>
     private void HandleSkillUIOpenRequested(SkillUIOpenRequestedEvent evt)
     {

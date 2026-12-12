@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0f646d9cbf54c644ad8d255ba790585, type: 3}
+  m_Name: Loot_RawMeat
+  m_EditorClassIdentifier: Game::Items.LootData
+  id: raw_meat
+  displayName: "\uB0A0\uACE0\uAE30"
+  grade: 0
+  description: "\uB291\uB300\uC5D0\uAC8C\uC11C \uC5BB\uC740 \uC2E0\uC120\uD55C \uACE0\uAE30."
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  icon: {fileID: -1348852581, guid: da1332c523ea3b3418351bde9dae7064, type: 3}

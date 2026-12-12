@@ -40,6 +40,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 손님에게 전리품을 팔 때 가진 전리품을 빼야 하는데 `LootContainer`에 `Get`·`Add`만 있다. 개수가 충분할 때만 빼고 성공 여부를 돌려주는 메서드(예: `TrySpend(LootData loot, int amount)`, `OnLootChanged`도 발생)를 추가해 달라
 - 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Items/LootContainer.cs`, `Assets/02_Scripts/hoon/Customer/`
 
+### [biotite → hoon] 전리품을 손님 판매에 연결 (2026-12-12)
+- 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, 변경 이벤트 `OnLootChanged(loot, old, new)`. 손님에게 팔 때 개수를 줄일 `TrySpend` 같은 메서드가 필요하면 원하는 형태를 알려 주면 biotite가 추가한다. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
+- 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`
+
 ## 완료
 
 ### [hoon → biotite] hoon이 콘솔 명령을 넣을 확장 지점 (2026-12-11)

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Enemy_ChiefFireBarrage_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 4079424525502581209, guid: c65e8f227e8d0e14e94a74bc19dcb4c0, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.8
+  lifetime: 1.8
+  spawnOffset: {x: 0, y: 1.8, z: 0.5}
+  curveHeight: 2.5
+  spawnSpread: 0
+  hitCount: 1
+  range: 20
+  radius: 1.5
+  lineHalfWidth: 0.5
+  impactPrefab: {fileID: 6885766525796233788, guid: 88343e986f936cc459f7bc0421f35811, type: 3}
+  impactLifetime: 2

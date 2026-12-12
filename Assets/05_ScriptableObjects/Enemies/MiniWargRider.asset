@@ -27,7 +27,24 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
-  basicAttack: {fileID: 11400000, guid: 633922a6ad0bc8f4d9f3674dd73f506f, type: 2}
-  skills: []
+  basicAttack: {fileID: 11400000, guid: 062450d24c72c2f488ad46d7751dc3fb, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 8fec6386a6b50c6479c0e85e5e44610e, type: 2}
   essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: b5d39ecd35f705148abe9a573b0bf6dc, type: 2}
+      chance: 0.35
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 33ff7c2eb20648f47adc341cfa529128, type: 2}
+      chance: 0.15
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: a08b0a343c2702a4f9d7c0b6ae203fa7, type: 2}
+      chance: 0.2
+      countRange: {x: 1, y: 1}
