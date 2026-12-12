@@ -44,7 +44,7 @@ namespace Maps
 
         [SerializeField] private List<EnemyData> enemies = new List<EnemyData>();   // 이 지역에 나오는 적
         [SerializeField] private EnemyData boss;                                     // 보스 노드에서 나올 적
-        [SerializeField, Min(1f)] private float floorScale = 1.15f;                  // 층이 하나 깊어질 때마다 적 체력·정수에 곱하는 배율
+        [SerializeField] private FloorScalingData floorScaling;                      // 층마다 적 체력·정수·공격력 배율 표, 비우면 배율 없음
 
         [SerializeField, Min(1)] private int templateCount = 20;                     // 템플릿 생성 버튼으로 만들 개수
         [SerializeField] private Vector2Int enemyCount = new Vector2Int(5, 10);      // 템플릿 하나의 적 수 최소·최대
@@ -67,12 +67,12 @@ namespace Maps
         public float MinSpacing => minSpacing;
         public IReadOnlyList<EnemyTemplate> Templates => templates;
 
-        /// <summary>floor 층의 적 체력·정수 배율을 구한다 (0층 = 1).</summary>
+        /// <summary>floor 층의 적 배율을 구한다. 표가 없으면 배율 없음.</summary>
         /// <param name="floor">층 (0부터)</param>
-        /// <returns>floorScale^floor</returns>
-        public float GetFloorScale(int floor)
+        /// <returns>그 층의 배율</returns>
+        public FloorScale GetFloorScale(int floor)
         {
-            return Mathf.Pow(floorScale, floor);
+            return floorScaling != null ? floorScaling.Get(floor) : FloorScale.One;
         }
 
         /// <summary>floor 층에 고정 종류가 있으면 꺼낸다.</summary>

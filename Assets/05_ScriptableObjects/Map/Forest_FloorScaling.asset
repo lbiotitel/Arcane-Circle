@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5472c65bcd926b14b8c3c46d2d026f89, type: 3}
+  m_Name: Forest_FloorScaling
+  m_EditorClassIdentifier: Game::Maps.FloorScalingData
+  floors:
+  - hp: 1
+    essence: 1
+    attack: 1
+  - hp: 1.15
+    essence: 1.15
+    attack: 1
+  - hp: 1.32
+    essence: 1.32
+    attack: 1
+  - hp: 1.52
+    essence: 1.52
+    attack: 1
+  - hp: 1.75
+    essence: 1.75
+    attack: 1
+  - hp: 2.01
+    essence: 2.01
+    attack: 1
+  - hp: 2.31
+    essence: 2.31
+    attack: 1
+  - hp: 2.66
+    essence: 2.66
+    attack: 1
+  - hp: 3.06
+    essence: 3.06
+    attack: 1
+  - hp: 3.52
+    essence: 3.52
+    attack: 1

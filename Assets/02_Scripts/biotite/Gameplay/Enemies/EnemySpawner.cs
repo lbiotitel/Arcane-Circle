@@ -15,8 +15,8 @@ namespace Enemies
 
         private readonly List<(EnemyData data, Vector3 position)> nextWave = new List<(EnemyData, Vector3)>();   // 다음 도착 때 세울 적과 자기 기준 위치
         private EnemyData nextBoss;   // 다음 도착 때 세울 보스, 없으면 일반 무리
-        private float nextScale = 1f;  // 다음 도착 때 세울 적의 층 배율
-        private float waveScale = 1f;  // 지금 세우는 적의 층 배율
+        private FloorScale nextScale = FloorScale.One;  // 다음 도착 때 세울 적의 층 배율
+        private FloorScale waveScale = FloorScale.One;  // 지금 세우는 적의 층 배율
 
         [SerializeField, Min(0f)] private float enemyDistance = 6f;   // 도착한 플레이어 앞으로 무리 맨 앞줄까지 거리 (m)
         private readonly Dictionary<string, ObjectPool<Enemy>> pools = new Dictionary<string, ObjectPool<Enemy>>();   // 프리팹 주소 → 풀 (일반·프리즘·보스)
@@ -99,7 +99,7 @@ namespace Enemies
         /// <summary>다음 도착 때 세울 일반 무리를 받는다 (보스 예약은 지운다).</summary>
         /// <param name="wave">적과 자기 기준 위치 목록</param>
         /// <param name="floorScale">층 배율</param>
-        public void SetNextWave(IReadOnlyList<(EnemyData data, Vector3 position)> wave, float floorScale)
+        public void SetNextWave(IReadOnlyList<(EnemyData data, Vector3 position)> wave, FloorScale floorScale)
         {
             nextWave.Clear();
             nextWave.AddRange(wave);
@@ -110,7 +110,7 @@ namespace Enemies
         /// <summary>다음 도착 때 일반 무리 대신 세울 보스를 받는다.</summary>
         /// <param name="data">보스 적 데이터</param>
         /// <param name="floorScale">층 배율</param>
-        public void SetNextBoss(EnemyData data, float floorScale)
+        public void SetNextBoss(EnemyData data, FloorScale floorScale)
         {
             nextBoss = data;
             nextScale = floorScale;
@@ -231,7 +231,7 @@ namespace Enemies
         private void PlayBreak(Enemy obj, double rewardMultiplier)
         {
             PlayBlood(obj.transform.position + Vector3.up * BLOOD_HEIGHT);
-            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.EssenceReward * obj.FloorScale * rewardMultiplier);
+            if (rewardSpawner != null) rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.EssenceReward * obj.FloorScale.Essence * rewardMultiplier);
         }
 
         /// <summary>풀에서 피 파티클을 꺼내 그 자리에서 처음부터 터뜨린다.</summary>

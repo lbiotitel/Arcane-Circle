@@ -49,7 +49,7 @@ namespace Enemies
         protected virtual float SizeMultiplier => 1f;
         protected virtual bool UsesOwnHpBar => true;         // 머리 위 자기 체력 막대를 쓸지 (보스는 위쪽 큰 막대)
         public EnemyData Data { get; private set; }
-        public float FloorScale { get; private set; } = 1f;   // 층 배율, 체력과 정수 보상에 곱한다
+        public FloorScale FloorScale { get; private set; } = FloorScale.One;   // 층 배율, 체력·정수 보상·공격력에 곱한다
         public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
         private Transform PunchTarget => model != null ? model : transform;
 
@@ -73,17 +73,18 @@ namespace Enemies
             Caster?.Stop();
         }
 
-        /// <summary>데이터 스탯에 종류별·층 체력 배율을 걸고 스킬을 준비한 뒤 톡 커지며 나타난다.</summary>
+        /// <summary>데이터 스탯에 종류별·층 체력 배율과 층 공격력 배율을 걸고 스킬을 준비한 뒤 톡 커지며 나타난다.</summary>
         /// <param name="data">이번에 맡을 적 데이터</param>
         /// <param name="attackTarget">공격할 대상, 없으면 공격하지 않음</param>
-        /// <param name="floorScale">층 배율 (체력·정수에 곱함)</param>
-        public void Init(EnemyData data, Entity attackTarget, float floorScale)
+        /// <param name="floorScale">층 배율 (체력·정수·공격력)</param>
+        public void Init(EnemyData data, Entity attackTarget, FloorScale floorScale)
         {
             Data = data;
             FloorScale = floorScale;
             InitStats(data.Stats);
-            float hpScale = HpMultiplier * floorScale;
+            float hpScale = HpMultiplier * floorScale.Hp;
             if (!Mathf.Approximately(hpScale, 1f)) Stats.AddModifier(EStatType.MaxHp, new StatModifier(hpScale - 1d, EStatModType.PercentMult, this));   // 최대치가 늘면 체력도 같이 찬다
+            if (!Mathf.Approximately(floorScale.Attack, 1f)) Stats.AddModifier(EStatType.Attack, new StatModifier(floorScale.Attack - 1d, EStatModType.PercentMult, this));
             Caster.SetSkills(data.Skills);
             Caster.SetBasicAttack(data.BasicAttack);
             Caster.BuildIfDirty();

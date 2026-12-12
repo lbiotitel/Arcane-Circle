@@ -1,22 +1,23 @@
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 픽셀 체력 막대 하나, 맞으면 앞 막대가 바로 줄고 흰 잔상 막대가 잠시 뒤 따라 내려오며 "현재 / 최대"를 보인다
+// 픽셀 체력 막대 하나, 맞으면 앞 막대가 바로 줄고 흰 잔상이 잠시 뒤 따라 줄어들며(회복은 잔상 대기에 영향 없음) "현재 / 최대"를 보인다
 public class HpBarView : MonoBehaviour
 {
     [SerializeField] private Image front;   // Filled·Horizontal, 바로 줄어드는 막대
-    [SerializeField] private Image trail;   // Filled·Horizontal, 따라 내려오는 잔상 막대
-    [SerializeField, Min(0f)] private float trailDelay = 0.5f;     // 마지막 피격 후 따라가기 시작할 때까지 (초)
-    [SerializeField, Min(0f)] private float trailDuration = 0.4f;  // 따라 내려오는 시간 (초)
+    [SerializeField] private Image trail;   // Filled·Horizontal, 따라 줄어드는 잔상 막대
+    [SerializeField, Min(0f)] private float trailDelay = 0.5f;   // 마지막 피격 후 잔상이 줄기 시작할 때까지 (초)
+    [SerializeField, Min(0.01f)] private float trailSpeed = 1f;  // 잔상이 줄어드는 속도 (초당 막대 비율)
+    private float trailWaitUntil;   // 이 시각이 지나야 잔상이 줄어든다
 
     [SerializeField] private TMP_Text label;   // "현재 / 최대", 비우면 표시 안 함
 
-    /// <summary>꺼질 때 잔상 연출을 멈춘다.</summary>
-    private void OnDisable()
+    /// <summary>대기가 끝났으면 잔상을 앞 막대까지 일정한 속도로 줄인다.</summary>
+    private void Update()
     {
-        trail.DOKill();
+        if (trail.fillAmount <= front.fillAmount || Time.time < trailWaitUntil) return;
+        trail.fillAmount = Mathf.MoveTowards(trail.fillAmount, front.fillAmount, trailSpeed * Time.deltaTime);
     }
 
     /// <summary>연출 없이 바로 그린다.</summary>
@@ -25,22 +26,20 @@ public class HpBarView : MonoBehaviour
     public void Snap(double hp, double maxHp)
     {
         float ratio = GetRatio(hp, maxHp);
-        trail.DOKill();
         front.fillAmount = ratio;
         trail.fillAmount = ratio;
         SetLabel(hp, maxHp);
     }
 
-    /// <summary>앞 막대는 바로, 잔상은 잠시 뒤 따라가게 그린다. 늘어나면 잔상도 바로 맞춘다.</summary>
+    /// <summary>앞 막대는 바로 그린다. 줄었으면 잔상 대기를 다시 세고, 앞 막대가 잔상을 넘으면 잔상도 맞춘다.</summary>
     /// <param name="hp">현재 체력</param>
     /// <param name="maxHp">최대 체력</param>
     public void SetHp(double hp, double maxHp)
     {
         float ratio = GetRatio(hp, maxHp);
+        if (ratio < front.fillAmount) trailWaitUntil = Time.time + trailDelay;   // 맞을 때만 대기를 다시 잰다 (회복은 그대로)
         front.fillAmount = ratio;
-        trail.DOKill();   // 맞을 때마다 대기 시간을 다시 잰다
-        if (ratio >= trail.fillAmount) trail.fillAmount = ratio;
-        else DOTween.To(() => trail.fillAmount, v => trail.fillAmount = v, ratio, trailDuration).SetTarget(trail).SetDelay(trailDelay).SetEase(Ease.OutQuad);
+        if (trail.fillAmount < ratio) trail.fillAmount = ratio;
         SetLabel(hp, maxHp);
     }
 

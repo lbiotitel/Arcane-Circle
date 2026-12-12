@@ -107,7 +107,7 @@ namespace Enemies
         {
             signBoard.Hide();
             roomBanner.Show($"방 {node.Floor + 1} / {Map.Graph.FloorCount} · {GetNodeName(node.Type)}");
-            float floorScale = mapData.GetFloorScale(node.Floor);
+            FloorScale floorScale = mapData.GetFloorScale(node.Floor);
             if (node.Type == EMapNodeType.Boss) spawner.SetNextBoss(mapData.Boss, floorScale);
             else spawner.SetNextWave(PickWave(), floorScale);
             corridorBuilder.OpenGate(node.Floor);   // 층 n을 고를 때 서 있는 방은 n번
