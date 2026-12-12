@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 121584840173859600}
   - component: {fileID: 2711285489593162922}
   m_Layer: 0
-  m_Name: ConfirmButton
+  m_Name: ReturnButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -751,7 +751,7 @@ MonoBehaviour:
   lootHeaderText: {fileID: 5852615305171147576}
   emptyText: {fileID: 6616510729163652536}
   cellTemplate: {fileID: 3926753614904544378}
-  confirmButton: {fileID: 2711285489593162922}
+  returnButton: {fileID: 2711285489593162922}
 --- !u!1 &1240687146052783460
 GameObject:
   m_ObjectHideFlags: 0
@@ -1913,7 +1913,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uD655\uC778"
+  m_text: "\uB3CC\uC544\uAC00\uAE30"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b4570d9696bdc3244abb565abc831e93, type: 2}
   m_sharedMaterial: {fileID: 7019877253034312823, guid: b4570d9696bdc3244abb565abc831e93, type: 2}

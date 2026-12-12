@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Items;
@@ -29,18 +30,21 @@ namespace UISystem
         private readonly List<LootRowView> cells = new List<LootRowView>();
         private readonly ItemTooltipOpener tooltip = new ItemTooltipOpener();
 
-        [SerializeField] private Button confirmButton;
+        [SerializeField] private Button returnButton;   // 돌아가기, 닫으면 onClosed를 부른다
+        private Action onClosed;
 
-        /// <summary>확인 버튼을 연결한다.</summary>
+        /// <summary>돌아가기 버튼을 연결한다.</summary>
         private void Awake()
         {
-            confirmButton.onClick.AddListener(CloseSelf);
+            returnButton.onClick.AddListener(CloseSelf);
         }
 
         /// <summary>정산 결과를 그리고 나타나는 연출을 시작한다.</summary>
         /// <param name="result">정산 결과</param>
-        public void Show(SettlementResult result)
+        /// <param name="closed">닫힐 때 부를 동작 (오두막으로 돌아가기)</param>
+        public void Show(SettlementResult result, Action closed)
         {
+            onClosed = closed;
             titleText.text = result.Defeated ? "쓰러짐" : "탐험 완료";
             titleText.color = result.Defeated ? defeatColor : clearColor;
             timeText.text = FormatTime(result.Duration);
@@ -48,7 +52,7 @@ namespace UISystem
             PlayAppear(result.Essence);
         }
 
-        /// <summary>툴팁을 닫고 칸과 연출을 정리한다.</summary>
+        /// <summary>툴팁을 닫고 칸과 연출을 정리한 뒤 닫힘 동작을 한 번 부른다.</summary>
         protected override void OnClose()
         {
             tooltip.Hide();
@@ -56,6 +60,9 @@ namespace UISystem
             panel.DOKill();
             essenceText.DOKill();
             ClearCells();
+            Action closed = onClosed;
+            onClosed = null;
+            closed?.Invoke();
         }
 
         /// <summary>전리품 칸을 얻은 순서대로 만들고 개수 제목과 빈 안내를 맞춘다.</summary>

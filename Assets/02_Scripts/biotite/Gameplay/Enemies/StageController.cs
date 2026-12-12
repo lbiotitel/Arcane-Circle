@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Combat;
 using Cysharp.Threading.Tasks;
 using GameEvents;
 using Items;
@@ -103,26 +104,35 @@ namespace Enemies
             Map.MoveTo(node);
         }
 
-        /// <summary>전투에 들어가면 이번 판 기록을 시작하고, 나가면 표지판을 치운 뒤 정산 화면을 띄운다.</summary>
+        /// <summary>전투에 들어가면 이번 판 기록을 시작하고, 나가면 표지판을 치운 뒤 아직 안 했으면 정산한다.</summary>
         /// <param name="battle">전투 모드인지</param>
         private void HandleBattleChanged(bool battle)
         {
             if (battle)
             {
+                settled = false;
                 Managers.Player.Run.Begin(Time.time);
                 return;
             }
             signBoard.Hide();
-            Settle();
+            if (!settled) Settle();
         }
 
-        /// <summary>날아오던 보상을 지급하고 이번 판 전리품을 보관함으로 옮긴 뒤 결과를 정산 화면에 띄운다.</summary>
+        /// <summary>전투 중에 플레이어가 쓰러지면 바로 정산한다.</summary>
+        /// <param name="entity">쓰러진 플레이어</param>
+        private void HandlePlayerDied(Entity entity)
+        {
+            if (player.IsBattle && !settled) Settle();
+        }
+
+        /// <summary>날아오던 보상을 지급하고 이번 판 전리품을 보관함으로 옮긴 뒤 결과를 정산 화면에 띄운다. 닫으면 오두막으로 돌아간다.</summary>
         private void Settle()
         {
+            settled = true;
             if (rewardSpawner != null) rewardSpawner.CollectAll();
             PlayerProgress progress = Managers.Player;
             SettlementResult result = progress.Run.Settle(progress.Loot, Time.time, player.IsDead);
-            Managers.UI.Popup.Open<SettlementUI>().Show(result);
+            Managers.UI.Popup.Open<SettlementUI>().Show(result, player.ExitBattle);
         }
 
         /// <summary>노드로 이동하면 표지판을 치우고 방 표지판을 띄운 뒤 스포너에 세울 적을 넘기고, 끝 벽을 부수며 다음 방 입구까지 걷게 한다.</summary>
