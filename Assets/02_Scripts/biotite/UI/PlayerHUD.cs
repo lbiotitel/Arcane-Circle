@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Currencies;
 using DG.Tweening;
@@ -26,6 +27,44 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private HpBarView hpBar;
     [SerializeField] private SkillSlotView basicAttackSlot;
     [SerializeField] private SkillSlotView[] skillSlots;
+
+    public event Action<int> OnSkillHovered;   // 마우스를 올린 스킬 칸 번호
+    public event Action OnSkillHoverEnded;
+
+    /// <summary>스킬 칸의 마우스 올림·나감을 구독한다.</summary>
+    private void Awake()
+    {
+        foreach (SkillSlotView slot in skillSlots)
+        {
+            slot.OnHoverEntered += HandleSlotHoverEntered;
+            slot.OnHoverExited += HandleSlotHoverExited;
+        }
+    }
+
+    /// <summary>스킬 칸 구독을 해제한다.</summary>
+    private void OnDestroy()
+    {
+        foreach (SkillSlotView slot in skillSlots)
+        {
+            if (slot == null) continue;
+            slot.OnHoverEntered -= HandleSlotHoverEntered;
+            slot.OnHoverExited -= HandleSlotHoverExited;
+        }
+    }
+
+    /// <summary>마우스를 올린 칸 번호를 알린다.</summary>
+    /// <param name="slot">마우스를 올린 칸</param>
+    private void HandleSlotHoverEntered(SkillSlotView slot)
+    {
+        OnSkillHovered?.Invoke(Array.IndexOf(skillSlots, slot));
+    }
+
+    /// <summary>칸에서 나갔음을 알린다.</summary>
+    /// <param name="slot">마우스가 나간 칸</param>
+    private void HandleSlotHoverExited(SkillSlotView slot)
+    {
+        OnSkillHoverEnded?.Invoke();
+    }
 
     /// <summary>전투 중에만 쓰는 체력 막대·평타 칸·스킬 칸을 보이거나 숨긴다.</summary>
     /// <param name="visible">보일지</param>

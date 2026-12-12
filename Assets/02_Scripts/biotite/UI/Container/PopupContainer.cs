@@ -12,7 +12,7 @@ namespace UISystem
         private readonly List<UIBase> opened = new List<UIBase>();
         private readonly Action onChanged;
 
-        public bool IsOpen => opened.Count > 0;
+        public bool IsOpen => opened.Exists(ui => ui.LocksPlayer);   // 플레이어를 잠그는 팝업이 열려 있는지 (툴팁 제외)
 
         /// <summary>팝업을 붙일 부모와 열림 상태 변경 알림을 받아 만든다.</summary>
         /// <param name="root">팝업 부모</param>

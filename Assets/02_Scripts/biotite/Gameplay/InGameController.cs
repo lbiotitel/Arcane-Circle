@@ -59,7 +59,7 @@ public class InGameController : MonoBehaviour
         SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
         skillTree = new SkillTreeRuntime(asset, currency);
         skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
-        playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD);
+        playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD, Managers.Resource.GetAll<SpellBookData>(), Managers.UI.Popup);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
         player.Input.OnMapToggle += OnMapToggle;

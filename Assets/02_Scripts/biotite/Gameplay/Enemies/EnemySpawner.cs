@@ -22,6 +22,7 @@ namespace Enemies
         private readonly Dictionary<string, ObjectPool<Enemy>> pools = new Dictionary<string, ObjectPool<Enemy>>();   // 프리팹 주소 → 풀 (일반·프리즘·보스)
         private readonly Dictionary<Enemy, ObjectPool<Enemy>> owners = new Dictionary<Enemy, ObjectPool<Enemy>>();    // 적 → 돌려보낼 풀
         private readonly List<Enemy> alive = new List<Enemy>();
+        private bool fighting;   // 살아 있는 적이 있다고 마지막으로 알렸는지
 
         [SerializeField] private DamageTextSpawner damageText;
         [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음, 비우면 무음
@@ -116,7 +117,7 @@ namespace Enemies
             nextScale = floorScale;
         }
 
-        /// <summary>전투 중이면 도착한 플레이어 앞으로 옮겨 가 보스나 일반 무리를 세운다.</summary>
+        /// <summary>전투 중이면 도착한 플레이어 앞으로 옮겨 가 보스나 일반 무리를 세우고 싸움 상태를 알린다.</summary>
         /// <param name="e">플레이어 도착 이벤트</param>
         private void HandlePlayerArrived(PlayerArrivedEvent e)
         {
@@ -128,13 +129,24 @@ namespace Enemies
             else FillWave();
             nextBoss = null;
             nextWave.Clear();
+            RefreshFighting();
         }
 
-        /// <summary>살아 있는 적을 모두 보상 없이 풀로 돌려보낸다.</summary>
+        /// <summary>살아 있는 적을 모두 보상 없이 풀로 돌려보내고 싸움 상태를 맞춘다.</summary>
         private void ReleaseAll()
         {
             for (int i = alive.Count - 1; i >= 0; i--) Release(alive[i]);
             RefreshTopHp();
+            RefreshFighting();
+        }
+
+        /// <summary>살아 있는 적 유무가 바뀌었으면 FightChangedEvent를 보낸다.</summary>
+        private void RefreshFighting()
+        {
+            bool now = alive.Count > 0;
+            if (now == fighting) return;
+            fighting = now;
+            events?.Publish(new FightChangedEvent { IsFighting = now });
         }
 
         /// <summary>적 하나를 목록에서 빼고 풀로 돌려보낸다.</summary>
@@ -279,12 +291,13 @@ namespace Enemies
                 fx => { if (fx != null) Destroy(fx.gameObject); });
         }
 
-        /// <summary>적을 거두고 위쪽 체력 막대를 맞춘다.</summary>
+        /// <summary>적을 거두고 위쪽 체력 막대와 싸움 상태를 맞춘다.</summary>
         /// <param name="obj">거둘 적</param>
         private void ReleaseAndRefresh(Enemy obj)
         {
             Release(obj);
             RefreshTopHp();
+            RefreshFighting();
         }
 
         /// <summary>보스가 있으면 위쪽 체력 막대를 보스로 다시 그리고, 없으면 숨긴다.</summary>

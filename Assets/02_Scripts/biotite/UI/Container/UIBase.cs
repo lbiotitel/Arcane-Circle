@@ -8,6 +8,7 @@ namespace UISystem
         private IUIContainer owner;   // 이 UI를 연 컨테이너
 
         public bool IsOpen => gameObject.activeSelf;
+        public virtual bool LocksPlayer => true;   // 열려 있는 동안 플레이어를 잠글지
 
         /// <summary>연 컨테이너를 기억하고 UI를 켠 뒤 열림 훅을 호출한다 (컨테이너 전용).</summary>
         /// <param name="owner">이 UI를 연 컨테이너</param>
