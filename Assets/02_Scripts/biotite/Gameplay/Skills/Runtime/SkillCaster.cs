@@ -94,6 +94,7 @@ namespace Skills
             }
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
+                if (i >= projectiles.Count) continue;   // 앞선 판정에서 Stop이 불려 목록이 줄었으면 건너뛴다
                 Projectile projectile = projectiles[i];
                 hitBuffer.Clear();
                 impactBuffer.Clear();

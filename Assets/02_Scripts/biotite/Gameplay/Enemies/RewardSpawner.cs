@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using Currencies;
-using Items;
 using Stats;
 using UnityEngine;
 using UnityEngine.Pool;
 
 namespace Enemies
 {
-    // 정수와 전리품을 조각으로 풀에서 뿌리고, 조각이 플레이어에 닿을 때마다 그 몫을 지급한다
+    // 정수를 조각으로 풀에서 뿌리고, 조각이 플레이어에 닿을 때마다 그 몫을 지급한다
     public class RewardSpawner : MonoBehaviour
     {
         [SerializeField] private RewardPickup essencePrefab;
@@ -16,12 +15,6 @@ namespace Enemies
         [SerializeField, Min(0f)] private float essenceCountPerDigit = 6f;                 // 총량이 10배가 될 때마다 늘어날 조각 수
         [SerializeField, Min(0)] private int essencePrewarm = 120;   // 시작할 때 미리 만들어 둘 정수 조각 수
         private ObjectPool<RewardPickup> essencePool;
-
-        [SerializeField] private RewardPickup lootPrefab;            // 아이콘 빌보드 조각, 전리품 하나에 한 조각
-        [SerializeField, Min(0)] private int lootPrewarm = 10;
-        private ObjectPool<RewardPickup> lootPool;
-        private readonly System.Random lootRandom = new System.Random();
-        private readonly List<(LootData loot, int count)> rolledLoot = new List<(LootData loot, int count)>();
 
         private readonly Dictionary<RewardPickup, PendingReward> active = new Dictionary<RewardPickup, PendingReward>();   // 날고 있는 조각과 도착하면 줄 몫
 
@@ -49,14 +42,11 @@ namespace Enemies
             }
         }
 
-        /// <summary>정수·전리품 풀을 만들고 미리 채워 둔다.</summary>
+        /// <summary>정수 풀을 만들고 미리 채워 둔다.</summary>
         private void Awake()
         {
             essencePool = CreatePool(essencePrefab);
             Prewarm(essencePool, essencePrewarm);
-            if (lootPrefab == null) return;
-            lootPool = CreatePool(lootPrefab);
-            Prewarm(lootPool, lootPrewarm);
         }
 
         /// <summary>count개를 꺼냈다가 반납해 풀을 미리 채운다.</summary>
@@ -86,7 +76,6 @@ namespace Enemies
         private void OnDestroy()
         {
             essencePool?.Dispose();
-            lootPool?.Dispose();
         }
 
         /// <summary>기본 보상에 획득량 스탯을 곱하고 정수를 조각으로 나눠 position에서 뿌린다.</summary>
@@ -101,23 +90,6 @@ namespace Enemies
             for (int i = 0; i < count; i++)
             {
                 Launch(essencePool, position, () => GrantEssence(share));
-            }
-        }
-
-        /// <summary>드롭 테이블을 굴려 나온 전리품을 하나씩 아이콘 조각으로 position에서 뿌린다.</summary>
-        /// <param name="position">뿌릴 위치</param>
-        /// <param name="table">굴릴 드롭 테이블</param>
-        public void SpawnLoot(Vector3 position, LootTable table)
-        {
-            if (lootPool == null || table == null) return;
-            table.Roll(lootRandom, rolledLoot);
-            foreach ((LootData loot, int count) in rolledLoot)
-            {
-                for (int i = 0; i < count; i++)
-                {
-                    RewardPickup pickup = Launch(lootPool, position, () => Managers.Player.Run.Loot.Add(loot, 1));
-                    pickup.SetIcon(loot.Icon);
-                }
             }
         }
 

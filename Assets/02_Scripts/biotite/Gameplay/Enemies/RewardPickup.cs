@@ -7,8 +7,6 @@ namespace Enemies
     // 부서진 자리에 흩뿌려졌다가 lifetime 뒤 플레이어 쪽으로 빨려 들어와 닿으면 알리는 보상 조각 (무엇을 주는지는 스포너가 정한다)
     public class RewardPickup : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer iconRenderer;   // 전리품 아이콘을 그릴 빌보드, 정수 조각은 비워 둔다
-
         [SerializeField] private float scatterRadius = 1.2f;    // 흩어지는 반경
         [SerializeField] private float jumpPower = 1f;          // 흩어질 때 튀는 높이
         [SerializeField] private float scatterDuration = 0.45f;
@@ -32,13 +30,6 @@ namespace Enemies
         private void Awake()
         {
             baseScale = transform.localScale;
-        }
-
-        /// <summary>아이콘 빌보드의 스프라이트를 바꾼다.</summary>
-        /// <param name="icon">그릴 아이콘</param>
-        public void SetIcon(Sprite icon)
-        {
-            if (iconRenderer != null) iconRenderer.sprite = icon;
         }
 
         /// <summary>from에서 주변으로 흩뿌리고, lifetime 뒤 target을 쫓게 한다.</summary>

@@ -27,6 +27,8 @@ namespace Enemies
         [SerializeField] private DamageTextSpawner damageText;
         [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음, 비우면 무음
         [SerializeField] private RewardSpawner rewardSpawner;
+        private readonly System.Random lootRandom = new System.Random();
+        private readonly List<(Items.LootData loot, int count)> rolledLoot = new List<(Items.LootData loot, int count)>();
 
         private ParticleSystem bloodPrefab;   // 처치 때 터뜨릴 피 파티클, 처음 쓸 때 어드레서블에서 받는다
         private ObjectPool<ParticleSystem> bloodPool;
@@ -238,15 +240,24 @@ namespace Enemies
             else HandleNormalBroken(obj);
         }
 
-        /// <summary>부서진 자리에서 정수와 전리품을 뿌린다.</summary>
+        /// <summary>부서진 자리에서 정수를 뿌리고, 드롭 테이블을 굴려 전리품을 이번 방 획득 목록에 쌓는다.</summary>
         /// <param name="obj">부서진 적</param>
         /// <param name="rewardMultiplier">정수 배율</param>
         private void PlayBreak(Enemy obj, double rewardMultiplier)
         {
             PlayBlood(obj.transform.position + Vector3.up * BLOOD_HEIGHT);
+            RollLoot(obj.Data.LootTable);
             if (rewardSpawner == null) return;
             rewardSpawner.Spawn(obj.TargetPoint.position, obj.Data.EssenceReward * obj.FloorScale.Essence * rewardMultiplier);
-            rewardSpawner.SpawnLoot(obj.TargetPoint.position, obj.Data.LootTable);
+        }
+
+        /// <summary>드롭 테이블을 굴려 나온 전리품을 이번 방 획득 목록에 더한다 (방이 끝나면 정리 화면에서 고른다).</summary>
+        /// <param name="table">굴릴 드롭 테이블, 없으면 무시</param>
+        private void RollLoot(LootTable table)
+        {
+            if (table == null) return;
+            table.Roll(lootRandom, rolledLoot);
+            foreach ((Items.LootData loot, int count) in rolledLoot) Managers.Player.Run.RoomLoot.Add(loot, count);
         }
 
         /// <summary>풀에서 피 파티클을 꺼내 그 자리에서 처음부터 터뜨린다.</summary>

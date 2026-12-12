@@ -23,6 +23,7 @@ namespace Enemies
         [SerializeField] private RouteSignBoard signBoard;
         [SerializeField] private RoomBannerUI roomBanner;      // 노드를 고르면 띄울 "방 n / 전체" 표지판
         [SerializeField, Min(0f)] private float signDelay = 2.5f;   // 전투가 끝나고 표지판을 세우기까지 (초)
+        [SerializeField, Min(0f)] private float sortDelay = 1f;     // 전투가 끝나고 전리품 정리 화면을 열기까지 (초)
 
         [SerializeField] private RestCampfire restCampfire;         // 휴식 방에 세울 회복 모닥불, 비우면 회복 없이 넘어간다
         [SerializeField, Min(0f)] private float restDistance = 4f;  // 도착한 플레이어 앞으로 모닥불까지 거리 (m)
@@ -85,11 +86,32 @@ namespace Enemies
             ShowSigns(0, Map.Graph.GetFloor(0));
         }
 
-        /// <summary>일반 전투가 끝나면 잠시 뒤 다음 방 표지판을 세운다 (보스전이 끝나면 세우지 않음).</summary>
+        /// <summary>방 전투가 끝나면 얻은 전리품이 있을 때 정리 화면을 열고, 닫히면(없으면 바로) 다음 방 표지판을 세운다 (보스전이 끝나면 세우지 않음).</summary>
         /// <param name="evt">전투 종료 이벤트</param>
         private void HandleBattleCleared(BattleClearedEvent evt)
         {
-            if (evt.IsBoss || Map == null) return;
+            if (Managers.Player.Run.RoomLoot.Counts.Count == 0)
+            {
+                HandleSorted(evt.IsBoss);
+                return;
+            }
+            OpenLootSortAsync(evt.IsBoss).Forget();
+        }
+
+        /// <summary>처치 연출을 볼 수 있게 기다린 뒤, 아직 전투 중이면 전리품 정리 화면을 연다.</summary>
+        /// <param name="boss">보스전이었는지</param>
+        private async UniTaskVoid OpenLootSortAsync(bool boss)
+        {
+            if (await UniTask.Delay(TimeSpan.FromSeconds(sortDelay), cancellationToken: destroyCancellationToken).SuppressCancellationThrow()) return;
+            if (!player.IsBattle || settled) return;
+            Managers.UI.Popup.Open<LootSortUI>().Show(Managers.Player.Run, () => HandleSorted(boss));
+        }
+
+        /// <summary>전리품 정리가 끝나면 보스전이 아니고 아직 전투 중일 때 다음 방 표지판을 세운다.</summary>
+        /// <param name="boss">보스전이었는지</param>
+        private void HandleSorted(bool boss)
+        {
+            if (boss || Map == null || settled) return;
             ShowNextSignsAsync().Forget();
         }
 

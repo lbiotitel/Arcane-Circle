@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: UI
   m_GUID: d1592027d670bb94a99d0aead19a537b
   m_SerializeEntries:
+  - m_GUID: 072f668c9bbd786419a26dcae717bc2f
+    m_Address: UI/LootSortUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0e82fa5549960544d9db088be5ca266f
     m_Address: UI/MapUI
     m_ReadOnly: 0
