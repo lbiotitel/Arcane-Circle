@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 namespace Combat
 {
     // 스탯과 스킬 시전기를 가진 전투 개체, 피해 계산·체력 감소·죽음 알림은 여기서 하고 맞았을 때의 연출만 자식이 정한다
-    public abstract class Entity : MonoBehaviour, IDamageable
+    public abstract class Entity : MonoBehaviour, IDamageable, ITargetable
     {
         [SerializeField, FormerlySerializedAs("enemyMask"), FormerlySerializedAs("radarMask")] private LayerMask targetMask;   // 스킬로 맞힐 상대 레이어
 
@@ -17,16 +17,21 @@ namespace Combat
         public double Hp => Stats != null ? Stats.GetValue(EStatType.Hp) : 0d;
         public double MaxHp => Stats != null ? Stats.GetValue(EStatType.MaxHp) : 0d;
         public bool IsDead => Hp <= 0d;
+        public virtual Transform TargetPoint => transform;   // 단일 투사체가 날아가 맞힐 지점
+        public virtual Transform CastPoint => null;          // 스킬이 나가는 손, null이면 발밑 + 스킬 데이터의 시작 오프셋
+        public Vector3 Position => transform.position;
+        public bool IsTargetable => !IsDead && gameObject.activeInHierarchy;
+        protected virtual string DefaultStatsKey => Defines.Resource.Data.DEFAULT_STATS;   // 빠진 스탯을 채울 기본 스탯 에셋 주소
 
         public event Action<Entity, DamageResult> OnDamaged;   // 피해를 받음
         public event Action<Entity> OnDied;                    // 체력이 0이 됨
 
-        /// <summary>받은 스탯 묶음과 공용 기본값으로 스탯을 새로 만들고, 시전기가 없으면 만든다.</summary>
+        /// <summary>받은 스탯 묶음과 자기 종류의 기본값으로 스탯을 새로 만들고, 시전기가 없으면 만든다.</summary>
         /// <param name="block">이 개체의 스탯 초기값</param>
         protected void InitStats(StatBlock block)
         {
             DisposeStats();
-            DefaultStats defaults = Managers.Resource.Get<DefaultStats>(Defines.Resource.Data.DEFAULT_STATS);
+            DefaultStats defaults = Managers.Resource.Get<DefaultStats>(DefaultStatsKey);
             Stats = block.CreateStats(defaults != null ? defaults.Stats : null);
             Caster ??= new SkillCaster(this);
         }
@@ -46,6 +51,12 @@ namespace Combat
         /// <summary>맞았을 때의 연출, 자식이 필요하면 바꾼다.</summary>
         /// <param name="result">받은 피해</param>
         protected virtual void PlayHitFeedback(DamageResult result)
+        {
+        }
+
+        /// <summary>플레이어가 조준하고 있는지 표시를 켜거나 끈다. 표시할 게 없는 개체는 아무것도 하지 않는다.</summary>
+        /// <param name="highlighted">조준 중인지</param>
+        public virtual void SetHighlighted(bool highlighted)
         {
         }
 

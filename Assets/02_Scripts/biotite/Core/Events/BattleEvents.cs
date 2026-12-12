@@ -33,10 +33,4 @@ namespace GameEvents
         public Vector3 Position;
         public Quaternion Rotation;
     }
-
-    // 플레이어가 파괴의 방에 들어오거나 나갔을 때
-    public struct DestructionRoomChangedEvent
-    {
-        public bool IsInside;
-    }
 }

@@ -4,11 +4,10 @@ using UnityEngine;
 
 namespace Maps
 {
-    // 방을 정면으로 일직선으로 잇는다: 방마다 아치형 숲 벽·천장, 흙길, 빛나는 늪물 띠, 소품, 반딧불, 조명, 끝을 막는 블록 벽
+    // 방을 정면으로 일직선으로 잇는다: 방마다 아치형 숲 벽·천장, 흙길, 소품, 반딧불, 조명, 끝을 막는 블록 벽
     public class MapCorridorBuilder : MonoBehaviour
     {
         private const float PATH_HEIGHT = 0.015f;    // 바닥 위로 띄우는 높이, 깜빡임 방지 (m)
-        private const float WATER_HEIGHT = 0.02f;
         private const float WALL_SPRITE_INSET = 0.5f;   // 벽 소품을 벽에서 띄우는 거리 (m)
         private const float DECOR_MARGIN = 1f;          // 바닥 소품을 방 앞뒤 끝에서 띄우는 거리 (m)
         private const float BACK_WALL_GAP = 1f;         // 출발 구간 뒤 벽을 시작점에서 뒤로 띄우는 거리 (m)
@@ -83,25 +82,15 @@ namespace Maps
             CreateQuad("Ceiling", theme.CanopyMaterial, new Vector2(theme.RoomWidth - arch * 2f, length), Point(room, 0f, length * 0.5f, height), Local(Vector3.down), Local(Vector3.forward));
         }
 
-        /// <summary>가운데 흙길과 양옆에 가장자리가 계단처럼 들쭉날쭉한 늪물 띠를 깐다.</summary>
+        /// <summary>가운데에 흙길을 깐다.</summary>
         /// <param name="room">방 번호</param>
         /// <param name="length">방 길이 (m)</param>
         private void BuildFloor(int room, float length)
         {
-            float halfPath = theme.PathWidth * 0.5f;
             CreateQuad("Path", theme.PathMaterial, new Vector2(theme.PathWidth, length), Point(room, 0f, length * 0.5f, PATH_HEIGHT), Local(Vector3.up), Local(Vector3.forward));
-            float step = theme.WaterStep;
-            for (float z = 0f; z < length; z += step)
-            {
-                for (int side = -1; side <= 1; side += 2)
-                {
-                    float width = Range(theme.WaterWidth);
-                    CreateQuad("Water", theme.WaterMaterial, new Vector2(width, step), Point(room, side * (halfPath + width * 0.5f), z + step * 0.5f, WATER_HEIGHT), Local(Vector3.up), Local(Vector3.forward));
-                }
-            }
         }
 
-        /// <summary>벽 밑에 나무·덤불을 줄지어 세우고, 늪물과 벽 사이에 꽃·고사리를 흩는다.</summary>
+        /// <summary>벽 밑에 나무·덤불을 줄지어 세우고, 길과 벽 사이에 꽃·고사리를 흩는다.</summary>
         /// <param name="room">방 번호</param>
         /// <param name="length">방 길이 (m)</param>
         private void BuildDecor(int room, float length)
@@ -111,7 +100,7 @@ namespace Maps
             {
                 for (int side = -1; side <= 1; side += 2) CreateBillboard(Pick(theme.WallSprites), Point(room, side * (half - WALL_SPRITE_INSET), z + Jitter(theme.WallSpriteStep * 0.3f), 0f), Range(theme.WallScale));
             }
-            float inner = theme.PathWidth * 0.5f + theme.WaterWidth.y;
+            float inner = theme.PathWidth * 0.5f + DECOR_MARGIN;
             float outer = half - WALL_SPRITE_INSET * 2f;
             for (int i = 0; i < theme.FloorDecorPerRoom && outer > inner; i++)
             {

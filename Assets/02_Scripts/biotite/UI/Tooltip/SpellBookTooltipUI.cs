@@ -26,11 +26,7 @@ namespace UISystem
             string text = $"스킬 {skill.DisplayName}\n원소 {GetElementName(skill.Element)}";
             if (skill is CooldownSkillData cooldownSkill)
             {
-                text += $"\n<color={DAMAGE_COLOR}>피해 배율 ×{cooldownSkill.SkillDamage:0.##}</color>\n쿨타임 {cooldownSkill.Cooldown:0.##}초";
-            }
-            if (skill is ActiveSkillData activeSkill)
-            {
-                text += $"\n마나 {activeSkill.ManaCost:0.#}";
+                text += $"\n<color={DAMAGE_COLOR}>피해 배율 ×{cooldownSkill.SkillDamage:0.##}</color>\n쿨타임 평타 {cooldownSkill.HitsRequired}회";
             }
             skillText.text = text;
         }

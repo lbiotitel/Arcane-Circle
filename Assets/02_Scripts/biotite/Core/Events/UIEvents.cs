@@ -15,6 +15,11 @@ namespace GameEvents
     {
     }
 
+    // 패시브 트리를 열어 달라는 요청 (마나 구슬 받침대 상호작용)
+    public struct SkillTreeOpenRequestedEvent
+    {
+    }
+
     // 지도를 열어 달라는 요청 (전투로 가는 문)
     public struct MapOpenRequestedEvent
     {

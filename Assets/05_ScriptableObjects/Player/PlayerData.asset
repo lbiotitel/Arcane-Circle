@@ -15,21 +15,6 @@ MonoBehaviour:
   prefab: {fileID: 4625655229950033253, guid: ab70d39948ac6194ca0d8be8ec6fc620, type: 3}
   statBlock:
     stats:
-    - type: 2
-      baseValue: 5
-      min: 0
-      max: 9999
-      parent: 0
-    - type: 4
-      baseValue: 1.5
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
-    - type: 5
-      baseValue: 1
-      min: 0.2
-      max: 3.4028235e+38
-      parent: 0
     - type: 6
       baseValue: 2
       min: 0
@@ -120,6 +105,10 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
-    resources:
-    - type: 1
-      maxType: 2
+    - type: 26
+      baseValue: 0.3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}

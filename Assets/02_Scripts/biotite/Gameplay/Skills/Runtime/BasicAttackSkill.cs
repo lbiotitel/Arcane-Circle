@@ -1,0 +1,57 @@
+using Combat;
+using Stats;
+using UnityEngine;
+
+namespace Skills
+{
+    // 공격 간격(공격 속도 반영)마다 노린 대상(없으면 조준점)으로 한 발 쏘는 평타
+    public class BasicAttackSkill : SkillBase
+    {
+        private const float MIN_INTERVAL = 0.1f;   // 공격 속도가 아무리 높아도 이보다 짧아지지 않는 간격 (초)
+
+        private readonly BasicAttackSkillData data;
+        private float wait;       // 다음 평타까지 남은 시간 (초)
+        private float interval;   // 마지막 평타에 쓴 간격 (초)
+
+        public override float CooldownRatio => interval > 0f ? Mathf.Clamp01(wait / interval) : 0f;
+
+        /// <summary>평타 데이터로 만들고 바로 칠 수 있게 둔다.</summary>
+        /// <param name="data">평타 데이터</param>
+        /// <param name="caster">투사체를 만들어 줄 시전기</param>
+        public BasicAttackSkill(BasicAttackSkillData data, SkillCaster caster) : base(data, caster)
+        {
+            this.data = data;
+        }
+
+        /// <summary>다음 평타까지 남은 시간을 줄인다.</summary>
+        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
+        /// <param name="self">시전자</param>
+        public override void Tick(float deltaTime, Entity self)
+        {
+            if (wait > 0f) wait -= deltaTime;
+        }
+
+        /// <summary>간격이 지났으면 대상(없으면 조준점)으로 평타를 쏘고 공격 속도로 나눈 간격을 다시 센다.</summary>
+        /// <param name="self">시전자</param>
+        /// <param name="target">노린 대상, 없으면 null</param>
+        /// <param name="aimPoint">대상이 없을 때 쏠 조준점</param>
+        /// <returns>쳤는지</returns>
+        public override bool TryCast(Entity self, ITargetable target, Vector3 aimPoint)
+        {
+            if (wait > 0f || data.Vfx == null) return false;
+            interval = GetInterval(self.Stats);
+            wait = interval;
+            caster.Launch(new SkillContext(self, data, data.SkillDamage, aimPoint, target));
+            return true;
+        }
+
+        /// <summary>공격 속도 스탯을 반영한 평타 간격을 구한다. 스탯이 없으면 기본 간격이다.</summary>
+        /// <param name="stats">시전자 스탯</param>
+        /// <returns>평타 간격 (초)</returns>
+        private float GetInterval(StatContainer stats)
+        {
+            double speed = stats.Contains(EStatType.AttackSpeed) ? stats.GetValue(EStatType.AttackSpeed) : 1d;
+            return speed > 0d ? Mathf.Max(MIN_INTERVAL, (float)(data.AttackInterval / speed)) : data.AttackInterval;
+        }
+    }
+}

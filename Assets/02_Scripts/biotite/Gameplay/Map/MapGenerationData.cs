@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using Enemies;
 using UnityEngine;
 
 namespace Maps
 {
-    // 지도 한 장의 생성 규칙: 격자 크기, 경로 수, 노드 종류 가중치, 고정 층
+    // 지도 한 장의 생성 규칙: 격자 크기, 경로 수, 노드 종류 가중치, 고정 층, 이 지역의 적과 미리 만든 적 배치 템플릿
     [CreateAssetMenu(fileName = "NewMapGenerationData", menuName = "Map/Map Generation Data")]
     public class MapGenerationData : ScriptableObject
     {
@@ -41,11 +42,38 @@ namespace Maps
         [SerializeField] private List<NodeTypeWeight> weights = new List<NodeTypeWeight>();
         [SerializeField] private List<FixedFloor> fixedFloors = new List<FixedFloor>();
 
+        [SerializeField] private List<EnemyData> enemies = new List<EnemyData>();   // 이 지역에 나오는 적
+        [SerializeField] private EnemyData boss;                                     // 보스 노드에서 나올 적
+        [SerializeField] private FloorScalingData floorScaling;                      // 층마다 적 체력·정수·공격력 배율 표, 비우면 배율 없음
+
+        [SerializeField, Min(1)] private int templateCount = 20;                     // 템플릿 생성 버튼으로 만들 개수
+        [SerializeField] private Vector2Int enemyCount = new Vector2Int(5, 10);      // 템플릿 하나의 적 수 최소·최대
+        [SerializeField] private Vector2 area = new Vector2(6f, 3.5f);               // 적을 흩을 폭·깊이 (m, 스포너 기준 앞쪽)
+        [SerializeField, Min(0.1f)] private float minSpacing = 1.2f;                 // 적 사이 최소 거리 (m)
+        [SerializeField] private List<EnemyTemplate> templates = new List<EnemyTemplate>();
+
         public int FloorCount => floorCount;
         public int ColumnCount => columnCount;
         public int PathCount => pathCount;
 
         public IReadOnlyList<NodeTypeWeight> Weights => weights;
+
+        public IReadOnlyList<EnemyData> Enemies => enemies;
+        public EnemyData Boss => boss;
+
+        public int TemplateCount => templateCount;
+        public Vector2Int EnemyCount => enemyCount;
+        public Vector2 Area => area;
+        public float MinSpacing => minSpacing;
+        public IReadOnlyList<EnemyTemplate> Templates => templates;
+
+        /// <summary>floor 층의 적 배율을 구한다. 표가 없으면 배율 없음.</summary>
+        /// <param name="floor">층 (0부터)</param>
+        /// <returns>그 층의 배율</returns>
+        public FloorScale GetFloorScale(int floor)
+        {
+            return floorScaling != null ? floorScaling.Get(floor) : FloorScale.One;
+        }
 
         /// <summary>floor 층에 고정 종류가 있으면 꺼낸다.</summary>
         /// <param name="floor">층 (0부터)</param>
@@ -62,5 +90,26 @@ namespace Maps
             type = EMapNodeType.Battle;
             return false;
         }
+
+        /// <summary>이 지역 적 목록에서 id로 적 데이터를 찾는다.</summary>
+        /// <param name="id">적 id</param>
+        /// <returns>적 데이터, 없으면 null</returns>
+        public EnemyData FindEnemy(string id)
+        {
+            foreach (EnemyData enemy in enemies)
+            {
+                if (enemy != null && enemy.Id == id) return enemy;
+            }
+            return null;
+        }
+
+#if UNITY_EDITOR
+        /// <summary>템플릿 목록을 바꾼다 (에디터의 템플릿 생성 버튼 전용).</summary>
+        /// <param name="created">새 템플릿 목록</param>
+        public void SetTemplates(List<EnemyTemplate> created)
+        {
+            templates = created;
+        }
+#endif
     }
 }

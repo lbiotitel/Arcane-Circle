@@ -57,6 +57,7 @@ public static class Defines
             public const string SKILL_TREE_ASSET = "Data/SkillTreeAsset";
             public const string PLAYER_DATA = "Data/PlayerData";
             public const string DEFAULT_STATS = "Data/DefaultStats";
+            public const string DEFAULT_ENEMY_STATS = "Data/DefaultEnemyStats";   // 적 전용 기본 스탯
         }
     }
 }

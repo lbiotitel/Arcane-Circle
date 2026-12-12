@@ -17,6 +17,9 @@ namespace SkillTree.UI
         [SerializeField] private float maxZoom = 2.5f;
         [SerializeField] private float zoomStep = 0.1f;       // 휠 한 칸당 배율 변화
 
+        [SerializeField] private float lineGrowDuration = 0.25f;
+        [SerializeField] private float nodeDropStagger = 0.06f;    // 새 노드가 여럿일 때 하나씩 떨어지는 간격
+
         private readonly Dictionary<int, List<int>> neighbors = new Dictionary<int, List<int>>();   // 노드별 연결된 노드 id
         private int startId = -1;
         private bool revealDirty;   // 할당이 바뀌어 보일 노드를 다시 정해야 하는지
@@ -87,14 +90,30 @@ namespace SkillTree.UI
             RefreshReveal();
         }
 
-        /// <summary>시작·할당 노드와 그 이웃만 보이게 하고, 한쪽 끝이 할당된 라인만 보이게 한다.</summary>
+        /// <summary>시작·할당 노드와 그 이웃만 보이게 하고, 한쪽 끝이 할당된 라인만 보이게 한다. 새 노드는 떨어뜨리고 선은 착지 뒤 잇는다.</summary>
         private void RefreshReveal()
         {
             HashSet<int> lit = new HashSet<int>(allocatedIds) { startId };
             HashSet<int> shown = new HashSet<int>(lit);
             foreach (int id in lit) if (neighbors.TryGetValue(id, out List<int> list)) shown.UnionWith(list);
-            foreach (KeyValuePair<int, SkillNodeView> pair in nodeViews) pair.Value.gameObject.SetActive(shown.Contains(pair.Key));
-            foreach (SkillLineView lineView in lineViews) lineView.gameObject.SetActive(lit.Contains(lineView.FromId) || lit.Contains(lineView.ToId));
+            Dictionary<int, float> landTimes = new Dictionary<int, float>();   // 새로 떨어지는 노드의 착지까지 남은 시간
+            foreach (KeyValuePair<int, SkillNodeView> pair in nodeViews)
+            {
+                bool show = shown.Contains(pair.Key);
+                bool appeared = show && !pair.Value.gameObject.activeSelf;
+                pair.Value.gameObject.SetActive(show);
+                if (appeared) landTimes[pair.Key] = pair.Value.PlayDrop(nodeDropStagger * landTimes.Count);
+            }
+            foreach (SkillLineView lineView in lineViews)
+            {
+                bool fromLit = lit.Contains(lineView.FromId);
+                bool show = fromLit || lit.Contains(lineView.ToId);
+                bool appeared = show && !lineView.gameObject.activeSelf;
+                lineView.gameObject.SetActive(show);
+                if (!appeared) continue;
+                landTimes.TryGetValue(fromLit ? lineView.ToId : lineView.FromId, out float delay);
+                lineView.PlayGrow(fromLit, lineGrowDuration, delay);
+            }
         }
 
         /// <summary>포인터 아래 지점을 고정한 채 배율을 바꾼다.</summary>

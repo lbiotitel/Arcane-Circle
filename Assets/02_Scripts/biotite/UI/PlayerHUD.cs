@@ -3,14 +3,11 @@ using Currencies;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-// 플레이어 HUD, 왼쪽 위 재화 숫자와 화면 아래 마나 막대·스킬 칸·고른 스킬 이름을 받은 값대로 그린다
+// 플레이어 HUD, 맨 위 체력 막대·왼쪽 위 재화 숫자·왼쪽 아래 평타 칸·아래 가운데 스킬 칸을 받은 값대로 그린다
 public class PlayerHUD : MonoBehaviour
 {
-    [SerializeField] private GameObject manaRoot;      // 전투 중에만 켜는 마나 막대 묶음
-    [SerializeField] private RectTransform manaFill;   // 남은 비율만큼 가로로 줄어드는 막대
-    [SerializeField] private TMP_Text manaLabel;
-
     [SerializeField] private TMP_Text goldLabel;
     [SerializeField] private RectTransform goldIcon;      // 얻을 때 톡 튀는 아이콘
     private double goldShown;      // 지금 화면에 보이는 값 (카운트업 시작점)
@@ -25,27 +22,38 @@ public class PlayerHUD : MonoBehaviour
 
     [SerializeField] private float countUpDuration = 0.2f;   // 얻은 숫자가 굴러 올라가는 시간
 
-    [SerializeField] private GameObject skillRoot;           // 마나 막대 밑 스킬 칸 묶음 (전투 중에만)
+    [SerializeField, FormerlySerializedAs("skillRoot")] private GameObject battleRoot;   // 체력 막대·평타 칸·스킬 칸 묶음 (전투 중에만)
+    [SerializeField] private HpBarView hpBar;
+    [SerializeField] private SkillSlotView basicAttackSlot;
     [SerializeField] private SkillSlotView[] skillSlots;
-    [SerializeField] private TMP_Text selectedSkillLabel;    // 마나 막대 위 고른 스킬 이름 (전투 중에만)
 
-    /// <summary>마나 막대와 숫자를 그린다.</summary>
-    /// <param name="current">현재 마나</param>
-    /// <param name="max">최대 마나</param>
-    public void SetMana(double current, double max)
+    /// <summary>전투 중에만 쓰는 체력 막대·평타 칸·스킬 칸을 보이거나 숨긴다.</summary>
+    /// <param name="visible">보일지</param>
+    public void SetBattleVisible(bool visible)
     {
-        float ratio = max > 0d ? Mathf.Clamp01((float)(current / max)) : 0f;
-        manaFill.anchorMax = new Vector2(ratio, 1f);
-        manaLabel.text = $"{current:0} / {max:0}";
+        battleRoot.SetActive(visible);
     }
 
-    /// <summary>마나 막대를 보이거나 숨긴다.</summary>
-    /// <param name="visible">보일지</param>
-    public void SetManaVisible(bool visible)
+    /// <summary>플레이어 체력 막대를 그린다.</summary>
+    /// <param name="hp">현재 체력</param>
+    /// <param name="maxHp">최대 체력</param>
+    public void SetHp(double hp, double maxHp)
     {
-        manaRoot.SetActive(visible);
-        skillRoot.SetActive(visible);
-        selectedSkillLabel.gameObject.SetActive(visible);
+        hpBar.SetHp(hp, maxHp);
+    }
+
+    /// <summary>평타 칸에 아이콘을 넣는다. null이면 칸을 숨긴다.</summary>
+    /// <param name="icon">평타 아이콘</param>
+    public void SetBasicAttack(Sprite icon)
+    {
+        basicAttackSlot.SetIcon(icon);
+    }
+
+    /// <summary>평타 칸의 남은 공격 간격을 그린다.</summary>
+    /// <param name="ratio">남은 간격 비율 (0~1)</param>
+    public void SetBasicAttackState(float ratio)
+    {
+        basicAttackSlot.SetState(ratio, 0);
     }
 
     /// <summary>등록 스킬 아이콘을 칸에 차례로 넣고 남는 칸은 숨긴다.</summary>
@@ -58,26 +66,15 @@ public class PlayerHUD : MonoBehaviour
         }
     }
 
-    /// <summary>index 번째 스킬 칸만 고른 칸으로 그리고 마나 막대 위에 그 스킬 이름을 쓴다.</summary>
-    /// <param name="index">고른 칸 순번</param>
-    /// <param name="skillName">고른 스킬 이름, 없으면 빈 문자열</param>
-    public void SetSelectedSkill(int index, string skillName)
-    {
-        for (int i = 0; i < skillSlots.Length; i++)
-            skillSlots[i].SetSelected(i == index);
-        selectedSkillLabel.text = skillName;
-    }
-
-    /// <summary>index 번째 스킬 칸의 쿨타임과 마나 부족 상태를 그린다.</summary>
+    /// <summary>index 번째 스킬 칸의 남은 충전을 그린다.</summary>
     /// <param name="index">칸 순번</param>
-    /// <param name="ratio">남은 쿨타임 비율 (0~1)</param>
-    /// <param name="remaining">남은 쿨타임 (초)</param>
-    /// <param name="lacksMana">마나가 모자란지</param>
-    public void SetSkillState(int index, float ratio, float remaining, bool lacksMana)
+    /// <param name="ratio">남은 충전 비율 (0~1)</param>
+    /// <param name="hitsRemaining">시전까지 남은 평타 수</param>
+    public void SetSkillState(int index, float ratio, int hitsRemaining)
     {
         if (index < skillSlots.Length)
         {
-            skillSlots[index].SetState(ratio, remaining, lacksMana);
+            skillSlots[index].SetState(ratio, hitsRemaining);
         }
     }
 

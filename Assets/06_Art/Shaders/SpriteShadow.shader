@@ -1,4 +1,4 @@
-// SpriteRenderer용, 스프라이트를 조명 없이 그리고 알파 컷 실루엣으로 바닥에 그림자를 드리운다 (좌우 뒤집기·색 틴트·피격 흰색·프리즘 무지개 지원)
+// SpriteRenderer용, 스프라이트를 조명 없이 그리고 알파 컷 실루엣으로 바닥에 그림자를 드리운다 (좌우 뒤집기·색 틴트·피격 흰색·프리즘 무지개·조준 아웃라인 지원)
 Shader "Arcane/SpriteShadow"
 {
     Properties
@@ -11,6 +11,9 @@ Shader "Arcane/SpriteShadow"
         _PrismScale ("Prism Scale", Float) = 1.5
         _PrismStrength ("Prism Strength", Range(0, 1)) = 0.7
         _PrismGlint ("Prism Glint", Range(0, 1)) = 0.5
+        [PerRendererData] _Outline ("Outline", Range(0, 1)) = 0
+        _OutlineColor ("Outline Color", Color) = (1, 0.15, 0.15, 1)
+        _OutlineWidth ("Outline Width (texel)", Float) = 1
     }
 
     SubShader
@@ -32,7 +35,12 @@ Shader "Arcane/SpriteShadow"
             float _PrismScale;
             half _PrismStrength;
             half _PrismGlint;
+            half _Outline;
+            half4 _OutlineColor;
+            float _OutlineWidth;
         CBUFFER_END
+
+        float4 _MainTex_TexelSize;   // 텍스처마다 Unity가 채운다
         ENDHLSL
 
         Pass
@@ -88,10 +96,22 @@ Shader "Arcane/SpriteShadow"
                 return lerp(rgb, rainbow, _PrismStrength * _Prism) + glint * _Prism;
             }
 
-            // 스프라이트 색에 틴트를 곱하고 반투명한 부분은 잘라 낸 뒤 프리즘을 입히고 피격 정도만큼 흰색으로 덮는다
+            // 투명한 칸 둘레 네 방향에 불투명한 칸이 있으면 아웃라인 자리다
+            half NeighborAlpha(float2 uv)
+            {
+                float2 d = _MainTex_TexelSize.xy * _OutlineWidth;
+                half a = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + float2(d.x, 0)).a;
+                a = max(a, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - float2(d.x, 0)).a);
+                a = max(a, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + float2(0, d.y)).a);
+                a = max(a, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - float2(0, d.y)).a);
+                return a;
+            }
+
+            // 스프라이트 색에 틴트를 곱하고 반투명한 부분은 잘라 낸 뒤 프리즘을 입히고 피격 정도만큼 흰색으로 덮는다, 조준 중이면 바깥 둘레를 아웃라인 색으로 칠한다
             half4 Frag(Varyings input) : SV_Target
             {
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
+                if (_Outline > 0.5 && c.a < _Cutoff && NeighborAlpha(input.uv) >= _Cutoff) return half4(_OutlineColor.rgb, 1);
                 clip(c.a - _Cutoff);
                 half3 rgb = ApplyPrism(c.rgb, input.uv);
                 return half4(lerp(rgb, 1, _FlashAmount), 1);

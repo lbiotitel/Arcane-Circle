@@ -12,7 +12,9 @@ using UnityEngine;
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
 public class Player : Entity
 {
-    private const float CLICK_DISTANCE = 100f;   // 클릭으로 상대를 찾는 최대 거리 (m)
+    [SerializeField] private Transform targetPoint;   // 적 스킬이 맞힐 몸 가운데, 비우면 발밑
+    [SerializeField] private Transform castPoint;     // 스킬이 나가는 손 (1인칭 화면 앞), 비우면 발밑
+    [SerializeField, Min(1f)] private float targetRadius = 20f;   // 조준한 적이 없을 때 스킬을 쓸 가장 가까운 적을 찾는 반경 (m)
 
     private CharacterController controller;
     private StateMachine stateMachine;
@@ -25,7 +27,10 @@ public class Player : Entity
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();   // 전투 중 꺼 둔 캐릭터 렌더러
 
     public InputController Input { get; private set; }
+    public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
+    public override Transform CastPoint => castPoint;
     public PlayerCamera PlayerCamera { get; private set; }
+    public TargetRadar Radar { get; private set; }       // 조준한 적이 없을 때 스킬 대상 (가장 가까운 적)
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
@@ -42,15 +47,18 @@ public class Player : Entity
         Input.OnMove += HandleMove;
     }
 
-    /// <summary>데이터의 초기 스탯으로 스탯·시전기를 만들고 장착 슬롯을 시전기에 넘긴 뒤 프리·전투·잠금 상태를 등록한다.</summary>
+    /// <summary>데이터의 초기 스탯으로 스탯·시전기·레이더를 만들고 평타(비었으면 기본 평타)와 장착 슬롯을 시전기에 넘긴 뒤 상태를 등록한다.</summary>
     /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
     public void Init(PlayerData data)
     {
         InitStats(data.Stats);
+        Radar = new TargetRadar(targetRadius, TargetMask);
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
         skillSlots = Managers.Player.Skills;
+        if (skillSlots.BasicAttack == null) skillSlots.EquipBasicAttack(data.BasicAttack);
         Caster.SetSkills(skillSlots.Slots);
+        Caster.SetBasicAttack(skillSlots.BasicAttack);
         skillSlots.OnSlotsChanged += HandleSlotsChanged;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
@@ -77,10 +85,12 @@ public class Player : Entity
         events = null;
     }
 
-    /// <summary>매 프레임 상태 머신을 돌린다 (Init 전에는 아무것도 하지 않는다).</summary>
+    /// <summary>매 프레임 상태 머신을 돌리고 전투 중이면 체력을 재생한다 (Init 전에는 아무것도 하지 않는다).</summary>
     private void Update()
     {
-        stateMachine?.UpdateState(Time.deltaTime);
+        if (stateMachine == null) return;
+        if (IsBattle && !IsDead) Stats.Increase(EStatType.Hp, Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
+        stateMachine.UpdateState(Time.deltaTime);
     }
 
     /// <summary>스킬 슬롯 수 스탯이 바뀌면 슬롯 수에 반영한다.</summary>
@@ -99,10 +109,11 @@ public class Player : Entity
         if (value > 0d) Managers.Player.Skills.SetSlotCount((int)Math.Round(value));
     }
 
-    /// <summary>슬롯이 바뀌면 시전기가 다음 입장 때 스킬을 다시 만들게 한다.</summary>
+    /// <summary>슬롯·평타가 바뀌면 시전기가 다음 입장 때 다시 만들게 한다.</summary>
     private void HandleSlotsChanged()
     {
         Caster.SetSkills(skillSlots.Slots);
+        Caster.SetBasicAttack(skillSlots.BasicAttack);
     }
 
     /// <summary>입력·슬롯·스탯 구독을 해제하고 시전기와 스탯을 정리한다.</summary>
@@ -202,17 +213,6 @@ public class Player : Entity
     public void Move(Vector2 direction)
     {
         MoveWorld(transform.right * direction.x + transform.forward * direction.y, 1f);
-    }
-
-    /// <summary>화면 좌표의 카메라 레이로 맞힐 상대 레이어만 검사해 클릭한 살아 있는 상대를 찾는다.</summary>
-    /// <param name="screenPosition">마우스 화면 좌표</param>
-    /// <param name="target">클릭한 상대</param>
-    /// <returns>상대를 클릭했는지</returns>
-    public bool TryGetClickedTarget(Vector2 screenPosition, out Entity target)
-    {
-        Ray ray = PlayerCamera.Camera.ScreenPointToRay(screenPosition);
-        target = Physics.Raycast(ray, out RaycastHit hit, CLICK_DISTANCE, TargetMask, QueryTriggerInteraction.Ignore) ? hit.collider.GetComponentInParent<Entity>() : null;
-        return target != null && !target.IsDead;
     }
 
     /// <summary>캐릭터 컨트롤러를 잠시 끄고 위치를 옮긴다.</summary>

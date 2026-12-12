@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -15,6 +16,15 @@ namespace SkillTree.UI
         [SerializeField] private Color availableColor = Color.white;
         [SerializeField] private Color allocatedColor = Color.yellow;
 
+        [SerializeField] private float dropHeight = 200f;                              // 떨어지기 시작하는 높이 (제자리 위)
+        [SerializeField] private float dropDuration = 0.3f;
+        [SerializeField] private Vector2 stretchScale = new Vector2(0.85f, 1.15f);     // 떨어지는 동안 모양
+        [SerializeField] private Vector2 squashScale = new Vector2(1.3f, 0.7f);        // 착지 순간 모양
+        [SerializeField] private float squashDuration = 0.08f;
+        [SerializeField] private float settleDuration = 0.45f;                         // 출렁이다 원래 크기로 돌아오는 시간
+        private Vector3 baseScale;
+        private Vector2 baseAnchoredPosition;
+
         private Action<int> onHoverEntered;
         private Action<int> onHoverExited;
         private bool hovered;
@@ -30,6 +40,8 @@ namespace SkillTree.UI
         public void Init(int nodeId, Sprite iconSprite, Action<int> onClick, Action<int> onHoverEnter, Action<int> onHoverExit)
         {
             NodeId = nodeId;
+            baseScale = transform.localScale;
+            baseAnchoredPosition = ((RectTransform)transform).anchoredPosition;
             icon.sprite = iconSprite;
             icon.enabled = iconSprite != null;
             button.onClick.AddListener(() => onClick(NodeId));
@@ -43,6 +55,25 @@ namespace SkillTree.UI
         public void Refresh(bool allocated, bool canAllocate)
         {
             image.color = allocated ? allocatedColor : canAllocate ? availableColor : lockedColor;
+        }
+
+        /// <summary>기다렸다가 위에서 떨어져 착지하며 찌그러졌다 출렁이며 원래 모양으로 돌아온다.</summary>
+        /// <param name="delay">떨어지기 시작할 때까지 기다릴 시간 (초, 그동안 안 보임)</param>
+        /// <returns>지금부터 착지까지 걸리는 시간 (초)</returns>
+        public float PlayDrop(float delay)
+        {
+            RectTransform rectTransform = (RectTransform)transform;
+            rectTransform.DOKill(true);
+            rectTransform.localScale = Vector3.zero;
+            rectTransform.anchoredPosition = baseAnchoredPosition + Vector2.up * dropHeight;
+            DOTween.Sequence()
+                .AppendInterval(delay)
+                .AppendCallback(() => rectTransform.localScale = Vector3.Scale(baseScale, new Vector3(stretchScale.x, stretchScale.y, 1f)))
+                .Append(DOTween.To(() => rectTransform.anchoredPosition, value => rectTransform.anchoredPosition = value, baseAnchoredPosition, dropDuration).SetEase(Ease.InQuad))
+                .Append(rectTransform.DOScale(Vector3.Scale(baseScale, new Vector3(squashScale.x, squashScale.y, 1f)), squashDuration).SetEase(Ease.OutQuad))
+                .Append(rectTransform.DOScale(baseScale, settleDuration).SetEase(Ease.OutElastic))
+                .SetTarget(rectTransform).SetUpdate(true).SetLink(gameObject);
+            return delay + dropDuration;
         }
 
         /// <summary>마우스가 노드 위에 올라왔음을 알린다.</summary>
@@ -60,9 +91,10 @@ namespace SkillTree.UI
             ExitHover();
         }
 
-        /// <summary>올라와 있던 중에 꺼지면(트리 닫힘) 나간 것으로 알린다.</summary>
+        /// <summary>꺼지면 나타나는 연출을 끝 상태로 마치고, 올라와 있었으면 나간 것으로 알린다.</summary>
         private void OnDisable()
         {
+            transform.DOKill(true);
             ExitHover();
         }
 

@@ -31,8 +31,6 @@ public static class ConsoleCommands
         console.Register("Add All Relics", "Add All Relics", AddAllRelics);
         console.Register("Remove Relic", "Remove Relic <유물 id>", RemoveRelic, OwnedRelicIds);
         console.Register("Remove All Relics", "Remove All Relics", RemoveAllRelics);
-        console.Register("Next", "Next", NextStage);
-        console.Register("Prev", "Prev", PrevStage);
         console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
         console.Register("Allocate All Nodes", "Allocate All Nodes", AllocateAllNodes);
     }
@@ -187,11 +185,6 @@ public static class ConsoleCommands
         if (player == null || player.Stats == null) return "플레이어가 없음";
         StatContainer stats = player.Stats;
         double before = stats.GetValue(type);
-        if (type == EStatType.Mana)
-        {
-            stats.Increase(type, value - before);
-            return $"{type}: {before} → {stats.GetValue(type)}";
-        }
         if (consoleModifiers.TryGetValue(type, out StatModifier previous))
         {
             stats.RemoveModifier(type, previous);
@@ -207,34 +200,6 @@ public static class ConsoleCommands
         stats.AddModifier(type, modifier);
         consoleModifiers[type] = modifier;
         return $"{type}: {before} → {stats.GetValue(type)}";
-    }
-
-    /// <summary>부술 대상을 다음 단계로 바꾼다.</summary>
-    /// <param name="args">없음</param>
-    /// <returns>결과 메시지</returns>
-    private static string NextStage(string[] args)
-    {
-        return ChangeStage(1);
-    }
-
-    /// <summary>부술 대상을 이전 단계로 바꾼다.</summary>
-    /// <param name="args">없음</param>
-    /// <returns>결과 메시지</returns>
-    private static string PrevStage(string[] args)
-    {
-        return ChangeStage(-1);
-    }
-
-    /// <summary>단계를 해금과 상관없이 delta만큼 옮긴다.</summary>
-    /// <param name="delta">옮길 칸 수 (+1 다음, -1 이전)</param>
-    /// <returns>결과 메시지</returns>
-    private static string ChangeStage(int delta)
-    {
-        InGameController game = UnityEngine.Object.FindFirstObjectByType<InGameController>();
-        if (game == null || game.Stage == null) return "이 씬에 단계 컨트롤러가 없습니다";
-        int stage = game.Stage.CurrentStage + delta;
-        if (!game.Stage.SetStage(stage)) return delta > 0 ? "마지막 단계입니다" : "첫 단계입니다";
-        return $"{stage}단계: {game.Stage.CurrentData.DisplayName}";
     }
 
     /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>
