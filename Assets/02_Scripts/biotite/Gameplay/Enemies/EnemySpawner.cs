@@ -119,6 +119,23 @@ namespace Enemies
             nextScale = floorScale;
         }
 
+        /// <summary>도착을 기다리지 않고 서 있는 플레이어 앞에 무리를 바로 세우고 싸움 상태를 알린다 (보물 상자 매복).</summary>
+        /// <param name="wave">적과 자기 기준 위치 목록</param>
+        /// <param name="position">플레이어 위치</param>
+        /// <param name="rotation">플레이어 방향</param>
+        /// <param name="floorScale">층 배율</param>
+        public void SpawnWaveNow(IReadOnlyList<(EnemyData data, Vector3 position)> wave, Vector3 position, Quaternion rotation, FloorScale floorScale)
+        {
+            if (!active) return;
+            transform.SetPositionAndRotation(position + rotation * Vector3.forward * enemyDistance, rotation);
+            waveScale = floorScale;
+            nextWave.Clear();
+            nextWave.AddRange(wave);
+            FillWave();
+            nextWave.Clear();
+            RefreshFighting();
+        }
+
         /// <summary>전투 중이면 도착한 플레이어 앞으로 옮겨 가 보스나 일반 무리를 세우고 싸움 상태를 알린다.</summary>
         /// <param name="e">플레이어 도착 이벤트</param>
         private void HandlePlayerArrived(PlayerArrivedEvent e)

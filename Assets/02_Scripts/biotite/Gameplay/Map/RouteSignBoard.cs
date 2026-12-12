@@ -24,8 +24,6 @@ namespace Maps
         }
 
         [SerializeField] private List<NodeTypeIcon> icons = new List<NodeTypeIcon>();
-        [SerializeField] private Material woodMaterial;
-        [SerializeField] private Material outlineMaterial;
         [SerializeField, Min(0.5f)] private float spacing = 2f;   // 표지판 사이 좌우 간격 (m)
 
         private readonly List<RouteSign> signs = new List<RouteSign>();
@@ -71,7 +69,7 @@ namespace Maps
                 RouteSign sign = new GameObject("RouteSign").AddComponent<RouteSign>();
                 sign.transform.SetParent(transform, false);
                 sign.transform.SetPositionAndRotation(center + right * ((i - (nodes.Count - 1) * 0.5f) * spacing), facing);   // 판자 앞면(-z)이 플레이어 쪽
-                sign.Init(nodes[i], GetIcon(nodes[i].Type), woodMaterial, outlineMaterial);
+                sign.Init(nodes[i], GetIcon(nodes[i].Type));
                 sign.transform.localScale = Vector3.zero;
                 sign.transform.DOScale(1f, POP_DURATION).SetDelay(i * POP_STAGGER).SetEase(Ease.OutBack).SetLink(sign.gameObject);
                 signs.Add(sign);

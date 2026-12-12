@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Combat;
+using Currencies;
 using Cysharp.Threading.Tasks;
 using GameEvents;
 using Items;
@@ -11,7 +12,7 @@ using UnityEngine;
 
 namespace Enemies
 {
-    // 전투 지도 진행을 맡는다 (배틀씬): StartRun으로 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스, 휴식 노드면 회복 모닥불)를 세우고 다음 방까지 걷게 한다
+    // 전투 지도 진행을 맡는다 (배틀씬): StartRun으로 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스, 휴식 노드면 회복 모닥불, 보물 노드면 보물 상자·확률로 매복)를 세우고 다음 방까지 걷게 한다
     public class StageController : MonoBehaviour
     {
         [SerializeField] private EnemySpawner spawner;
@@ -28,11 +29,20 @@ namespace Enemies
         [SerializeField] private RouteSignBoard signBoard;
         [SerializeField] private RoomBannerUI roomBanner;      // 노드를 고르면 띄울 "방 n / 전체" 표지판
         [SerializeField, Min(0f)] private float signDelay = 2.5f;   // 전투가 끝나고 표지판을 세우기까지 (초)
+        [SerializeField, Min(0f)] private float sortedSignDelay = 0.3f;   // 전리품 정리를 마치고 표지판을 세우기까지 (초)
         [SerializeField, Min(0f)] private float sortDelay = 1f;     // 전투가 끝나고 전리품 정리 화면을 열기까지 (초)
 
         [SerializeField] private RestCampfire restCampfire;         // 휴식 방에 세울 회복 모닥불, 비우면 회복 없이 넘어간다
         [SerializeField, Min(0f)] private float restDistance = 4f;  // 도착한 플레이어 앞으로 모닥불까지 거리 (m)
         private bool restPending;                                   // 휴식 방으로 걷는 중이라 도착하면 모닥불을 세울지
+
+        [SerializeField] private TreasureChest treasureChest;       // 보물 방에 세울 상자 (열 때 확률로 매복)
+        private bool treasurePending;                               // 보물 방으로 걷는 중이라 도착하면 상자를 세울지
+        private bool ambushPending;                                 // 상자 매복과 싸우는 중이라 전멸하면 상자 보상을 줄지
+        private int roomFloor;                                      // 지금 방의 층 (매복 템플릿에 쓴다)
+        private FloorScale roomScale;                               // 지금 방의 층 배율 (매복에 쓴다)
+        private readonly System.Random treasureRandom = new System.Random();
+        private readonly List<(LootData loot, int count)> treasureLoot = new List<(LootData, int)>();   // 상자에서 굴린 전리품 재사용 목록
 
         private Player player;         // Init으로 받는다
         private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
@@ -54,6 +64,8 @@ namespace Enemies
                 restCampfire.Init(player);
                 restCampfire.OnUsed += HandleRested;
             }
+            treasureChest.Init(player);
+            treasureChest.OnOpened += HandleChestOpened;
             player.OnBattleChanged += HandleBattleChanged;
             player.OnDied += HandlePlayerDied;
             events = Managers.Event;
@@ -68,6 +80,7 @@ namespace Enemies
             events?.Unsubscribe<PlayerArrivedEvent>(HandlePlayerArrived);
             if (signBoard != null) signBoard.OnSelected -= HandleSignSelected;
             if (restCampfire != null) restCampfire.OnUsed -= HandleRested;
+            if (treasureChest != null) treasureChest.OnOpened -= HandleChestOpened;
             if (player != null)
             {
                 player.OnBattleChanged -= HandleBattleChanged;
@@ -88,6 +101,7 @@ namespace Enemies
             player.EnterBattle();   // 복귀 위치(지도 책상 앞)를 기억한 뒤 옮긴다
             player.Teleport(entryPoint.position);
             player.transform.rotation = layout.Facing;
+            player.PlayerCamera.ResetPitch();   // 오두막에서 보던 위아래 각도를 버리고 정면을 본다
             ShowSigns(0, Map.Graph.GetFloor(0));
         }
 
@@ -96,12 +110,51 @@ namespace Enemies
         private void HandleBattleCleared(BattleClearedEvent evt)
         {
             if (evt.IsBoss) Managers.Player.Dungeons.MarkCleared(dungeon);
+            if (ambushPending)
+            {
+                ambushPending = false;
+                GrantTreasure();   // 매복을 이겨 내면 상자 보상도 준다
+            }
+            FinishRoom(evt.IsBoss);
+        }
+
+        /// <summary>방이 끝나면(전투 종료·상자 열기) 얻은 전리품이 있을 때 정리 화면을 열고, 닫히면(없으면 바로) 다음 방 표지판을 세운다.</summary>
+        /// <param name="boss">보스전이었는지</param>
+        private void FinishRoom(bool boss)
+        {
             if (Managers.Player.Run.RoomLoot.Counts.Count == 0)
             {
-                HandleSorted(evt.IsBoss);
+                HandleSorted(boss, signDelay);   // 정리할 게 없으면 처치 연출을 볼 시간을 준다
                 return;
             }
-            BeginSortingAsync(evt.IsBoss).Forget();
+            BeginSortingAsync(boss).Forget();
+        }
+
+        /// <summary>상자를 열면 확률로 그 층 템플릿 무리가 매복해 나오고(전멸하면 상자 보상과 함께 방 끝), 아니면 상자 보상을 주고 방을 끝낸다.</summary>
+        private void HandleChestOpened()
+        {
+            if (UnityEngine.Random.value < dungeon.MapData.AmbushChance)
+            {
+                List<(EnemyData data, Vector3 position)> ambush = PickWave(roomFloor);
+                if (ambush.Count > 0)
+                {
+                    ambushPending = true;
+                    spawner.SpawnWaveNow(ambush, player.transform.position, player.transform.rotation, roomScale);
+                    return;
+                }
+            }
+            GrantTreasure();
+            FinishRoom(false);
+        }
+
+        /// <summary>상자 전리품 표를 굴려 이번 방 전리품에 넣고 골드를 준다.</summary>
+        private void GrantTreasure()
+        {
+            MapGenerationData data = dungeon.MapData;
+            data.TreasureLoot.Roll(treasureRandom, treasureLoot);
+            foreach ((LootData loot, int count) in treasureLoot) Managers.Player.Run.RoomLoot.Add(loot, count);
+            int gold = UnityEngine.Random.Range(data.TreasureGold.x, data.TreasureGold.y + 1);
+            if (gold > 0) Managers.Player.EarnInBattle(ECurrencyType.Gold, gold);
         }
 
         /// <summary>처치 연출을 볼 수 있게 기다린 뒤, 아직 전투 중이면 가방 창에서 전리품 정리를 시작한다.</summary>
@@ -110,21 +163,28 @@ namespace Enemies
         {
             if (await UniTask.Delay(TimeSpan.FromSeconds(sortDelay), cancellationToken: destroyCancellationToken).SuppressCancellationThrow()) return;
             if (!player.IsBattle || settled) return;
-            backpack.BeginSorting(() => HandleSorted(boss));
+            backpack.BeginSorting(() => HandleSorted(boss, sortedSignDelay));
         }
 
-        /// <summary>전리품 정리가 끝나면 보스전이 아니고 아직 전투 중일 때 다음 방 표지판을 세운다.</summary>
+        /// <summary>전리품 정리가 끝나면 보스전이 아니고 아직 전투 중일 때 기다린 뒤 다음 방 표지판을 세운다.</summary>
         /// <param name="boss">보스전이었는지</param>
-        private void HandleSorted(bool boss)
+        /// <param name="delay">표지판을 세우기까지 (초)</param>
+        private void HandleSorted(bool boss, float delay)
         {
             if (boss || Map == null || settled) return;
-            ShowNextSignsAsync().Forget();
+            ShowNextSignsAsync(delay).Forget();
         }
 
-        /// <summary>휴식 방에 도착하면 플레이어 앞에 회복 모닥불을 세운다.</summary>
+        /// <summary>보물 방에 도착하면 플레이어 앞에 상자를, 휴식 방이면 회복 모닥불을 세운다.</summary>
         /// <param name="evt">도착 이벤트</param>
         private void HandlePlayerArrived(PlayerArrivedEvent evt)
         {
+            if (treasurePending)
+            {
+                treasurePending = false;
+                treasureChest.Show(evt.Position + evt.Rotation * Vector3.forward * restDistance, evt.Rotation);
+                return;
+            }
             if (!restPending) return;
             restPending = false;
             if (restCampfire == null)
@@ -138,13 +198,14 @@ namespace Enemies
         /// <summary>모닥불로 회복하면 잠시 뒤 다음 방 표지판을 세운다.</summary>
         private void HandleRested()
         {
-            ShowNextSignsAsync().Forget();
+            ShowNextSignsAsync(signDelay).Forget();
         }
 
-        /// <summary>처치 연출을 볼 수 있게 기다린 뒤, 아직 전투 중이면 지금 방 끝에 이어진 노드 표지판을 세운다.</summary>
-        private async UniTaskVoid ShowNextSignsAsync()
+        /// <summary>기다린 뒤, 아직 전투 중이면 지금 방 끝에 이어진 노드 표지판을 세운다.</summary>
+        /// <param name="delay">기다릴 시간 (초)</param>
+        private async UniTaskVoid ShowNextSignsAsync(float delay)
         {
-            if (await UniTask.Delay(TimeSpan.FromSeconds(signDelay), cancellationToken: destroyCancellationToken).SuppressCancellationThrow()) return;
+            if (await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: destroyCancellationToken).SuppressCancellationThrow()) return;
             if (!player.IsBattle || Map.Current == null) return;
             ShowSigns(Map.Current.Floor + 1, Map.Current.Next);
         }
@@ -181,6 +242,9 @@ namespace Enemies
             signBoard.Hide();
             if (restCampfire != null) restCampfire.Hide();
             restPending = false;
+            treasureChest.Hide();
+            treasurePending = false;
+            ambushPending = false;
             if (!settled) Settle();
         }
 
@@ -208,10 +272,15 @@ namespace Enemies
             signBoard.Hide();
             roomBanner.Show($"방 {node.Floor + 1} / {Map.Graph.FloorCount} · {GetNodeName(node.Type)}");
             FloorScale floorScale = dungeon.MapData.GetFloorScale(node.Floor);
+            roomScale = floorScale;
+            roomFloor = node.Floor;
+            ambushPending = false;
             if (restCampfire != null) restCampfire.Hide();
+            treasureChest.Hide();
             restPending = node.Type == EMapNodeType.Rest;
+            treasurePending = node.Type == EMapNodeType.Treasure;
             if (node.Type == EMapNodeType.Boss) spawner.SetNextBoss(dungeon.MapData.Boss, floorScale);
-            else if (restPending) spawner.SetNextWave(Array.Empty<(EnemyData, Vector3)>(), floorScale);   // 휴식 방에는 적을 세우지 않는다
+            else if (restPending || treasurePending) spawner.SetNextWave(Array.Empty<(EnemyData, Vector3)>(), floorScale);   // 휴식·보물 방에는 적을 세우지 않는다
             else spawner.SetNextWave(PickWave(node.Floor), floorScale);
             corridorBuilder.OpenGate(node.Floor);   // 층 n을 고를 때 서 있는 방은 n번
             player.WalkTo(layout.GetStandPosition(node.Floor + 1), layout.Facing);

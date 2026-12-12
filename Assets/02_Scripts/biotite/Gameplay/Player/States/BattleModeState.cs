@@ -36,7 +36,7 @@ namespace PlayerStates
             Highlight(null);
         }
 
-        /// <summary>평타 간격·투사체를 돌리고 조준한 적에 아웃라인을 켜며, 좌클릭을 누르고 있으면 크로스헤어 쪽으로 평타를 친다.</summary>
+        /// <summary>평타 간격·투사체를 돌리고 조준한 적에 아웃라인을 켜며, 적이 나와 있을 때 좌클릭을 누르고 있으면 크로스헤어 쪽으로 평타를 친다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public override void Update(float deltaTime)
         {
@@ -44,7 +44,7 @@ namespace PlayerStates
             player.Caster.Tick(deltaTime);
             Entity aimed = Aim(out Vector3 aimPoint);
             Highlight(aimed);
-            if (!player.Input.IsUseHeld || IsPointerOverUI()) return;   // 가방 창 등 UI 위에서는 평타를 치지 않는다
+            if (!player.Input.IsUseHeld || !player.IsFighting || IsPointerOverUI()) return;   // 적이 나와 있을 때만, 가방 창 등 UI 위가 아닐 때만 평타를 친다
             player.Caster.TryBasicAttack(aimPoint, aimed, aimed != null ? aimed : player.Radar.Current);
         }
 

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MapEditor
 {
-    // 던전을 골라 던전 정보(이름·아이콘·지도 위치·선행 던전·지도 규칙)와 그 지도 규칙의 생성 규칙·적 목록·보스·층 배율을 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
+    // 던전을 골라 던전 정보(이름·아이콘·지도 위치·선행 던전·지도 규칙)와 그 지도 규칙의 생성 규칙·적 목록·보스·층 배율·보물 상자를 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
     public class MapEditorWindow : EditorWindow
     {
         private const string MAP_FOLDER = "Assets/05_ScriptableObjects/Map";
@@ -107,6 +107,9 @@ namespace MapEditor
             EditorGUILayout.LabelField("적", EditorStyles.boldLabel);
             DrawProperties("enemies", "boss");
             DrawEnemyDetails();
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("보물 상자", EditorStyles.boldLabel);
+            DrawProperties("treasureLoot", "treasureGold", "ambushChance");
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("층 배율", EditorStyles.boldLabel);
             DrawProperties("floorScaling");

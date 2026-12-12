@@ -530,3 +530,16 @@ MonoBehaviour:
       position: {x: 0.12505913, y: 0, z: 2.982006}
     - enemyId: orc_berserker
       position: {x: 1.4712822, y: 0, z: 2.4677963}
+  treasureLoot:
+    drops:
+    - loot: {fileID: 11400000, guid: 994be297c2e9f7b41ab8765434e43dda, type: 2}
+      chance: 0.8
+      countRange: {x: 1, y: 2}
+    - loot: {fileID: 11400000, guid: 9781aaff6bcf8a04c85c82518974377d, type: 2}
+      chance: 0.6
+      countRange: {x: 1, y: 3}
+    - loot: {fileID: 11400000, guid: ba291520e89acda4ba073cbadd1710b2, type: 2}
+      chance: 0.4
+      countRange: {x: 1, y: 1}
+  treasureGold: {x: 10, y: 30}
+  ambushChance: 0.2

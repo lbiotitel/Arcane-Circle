@@ -64,6 +64,14 @@ public class PlayerCamera : MonoBehaviour
         CameraTransform.localRotation = Quaternion.Euler(pitch, 0f, Mathf.Sin(phase) * bobRoll * weight);
     }
 
+    /// <summary>쌓인 마우스 이동량을 버리고 위아래 시선을 바로 수평으로 맞춘다.</summary>
+    public void ResetPitch()
+    {
+        lookDelta = Vector2.zero;
+        pitch = 0f;
+        CameraTransform.localRotation = Quaternion.identity;
+    }
+
     /// <summary>위아래 시선을 수평 쪽으로 조금씩 되돌린다.</summary>
     /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
     public void LevelPitch(float deltaTime)

@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using Enemies;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Maps
 {
-    // 지도 한 장의 생성 규칙: 격자 크기, 경로 수, 노드 종류 가중치, 고정 층, 이 지역의 적과 미리 만든 적 배치 템플릿
+    // 지도 한 장의 생성 규칙: 격자 크기, 경로 수, 노드 종류 가중치, 고정 층, 이 지역의 적과 미리 만든 적 배치 템플릿, 보물 상자 보상·매복
     [CreateAssetMenu(fileName = "NewMapGenerationData", menuName = "Map/Map Generation Data")]
     public class MapGenerationData : ScriptableObject
     {
@@ -68,6 +69,10 @@ namespace Maps
         [SerializeField, Min(0.1f)] private float minSpacing = 1.2f;                 // 적 사이 최소 거리 (m)
         [SerializeField] private List<EnemyTemplate> templates = new List<EnemyTemplate>();
 
+        [SerializeField] private LootTable treasureLoot = new LootTable();               // 보물 상자에서 나올 전리품
+        [SerializeField] private Vector2Int treasureGold = new Vector2Int(10, 30);         // 보물 상자 골드 최소·최대
+        [SerializeField, Range(0f, 1f), FormerlySerializedAs("mimicChance")] private float ambushChance = 0.2f;   // 상자를 열 때 그 층 템플릿 무리가 매복해 나올 확률
+
         public int FloorCount => floorCount;
         public int ColumnCount => columnCount;
         public int PathCount => pathCount;
@@ -81,6 +86,10 @@ namespace Maps
         public Vector2 Area => area;
         public float MinSpacing => minSpacing;
         public IReadOnlyList<EnemyTemplate> Templates => templates;
+
+        public LootTable TreasureLoot => treasureLoot;
+        public Vector2Int TreasureGold => treasureGold;
+        public float AmbushChance => ambushChance;
 
         /// <summary>floor 층의 적 배율을 구한다. 표가 없으면 배율 없음.</summary>
         /// <param name="floor">층 (0부터)</param>

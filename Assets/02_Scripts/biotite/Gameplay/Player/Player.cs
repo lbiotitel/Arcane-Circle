@@ -24,7 +24,8 @@ public class Player : Entity
     private AutoWalkState autoWalk;   // 노드까지 자동으로 걷는 상태
     private bool walking;             // 걷는 중인지 (잠금이 풀리면 걷기로 돌아간다)
 
-    private bool fighting;            // 살아 있는 적이 나와 싸우는 중인지 (체력 재생 조건)
+    private bool fighting;            // 살아 있는 적이 나와 싸우는 중인지 (체력 재생·평타 조건)
+    public bool IsFighting => fighting;
 
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();   // 전투 중 꺼 둔 캐릭터 렌더러
 
