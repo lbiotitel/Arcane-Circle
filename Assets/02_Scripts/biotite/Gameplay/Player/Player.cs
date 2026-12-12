@@ -10,10 +10,10 @@ using UnityEngine;
 
 // 1인칭 플레이어, 스탯·시전기·피해는 Entity가 맡고 입력·이동·시점은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
+[RequireComponent(typeof(WeaponController))]
 public class Player : Entity
 {
     [SerializeField] private Transform targetPoint;   // 적 스킬이 맞힐 몸 가운데, 비우면 발밑
-    [SerializeField] private Transform castPoint;     // 스킬이 나가는 손 (1인칭 화면 앞), 비우면 발밑
     [SerializeField, Min(1f)] private float targetRadius = 20f;   // 조준한 적이 없을 때 스킬을 쓸 가장 가까운 적을 찾는 반경 (m)
 
     private CharacterController controller;
@@ -31,8 +31,9 @@ public class Player : Entity
 
     public InputController Input { get; private set; }
     public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
-    public override Transform CastPoint => castPoint;
+    public override Transform CastPoint => Weapons.CastPoint;   // 든 무기의 끝, 맨손이면 발밑
     public PlayerCamera PlayerCamera { get; private set; }
+    public WeaponController Weapons { get; private set; }
     public TargetRadar Radar { get; private set; }       // 조준한 적이 없을 때 스킬 대상 (가장 가까운 적)
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
@@ -48,10 +49,11 @@ public class Player : Entity
         Input = GetComponent<InputController>();
         controller = GetComponent<CharacterController>();
         PlayerCamera = GetComponent<PlayerCamera>();
+        Weapons = GetComponent<WeaponController>();
         Input.OnMove += HandleMove;
     }
 
-    /// <summary>데이터의 초기 스탯으로 스탯·시전기·레이더를 만들고 평타(비었으면 기본 평타)와 장착 슬롯을 시전기에 넘긴 뒤 상태를 등록한다.</summary>
+    /// <summary>데이터의 초기 스탯으로 스탯·시전기·레이더를 만들고 평타(비었으면 기본 평타)와 장착 슬롯을 시전기에 넘기고 시작 무기를 든 뒤 상태를 등록한다.</summary>
     /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
     public void Init(PlayerData data)
     {
@@ -64,6 +66,7 @@ public class Player : Entity
         if (skillSlots.BasicAttack == null) skillSlots.EquipBasicAttack(data.BasicAttack);
         Caster.SetSkills(skillSlots.Slots);
         Caster.SetBasicAttack(skillSlots.BasicAttack);
+        Weapons.Equip(data.StartWeapon);
         skillSlots.OnSlotsChanged += HandleSlotsChanged;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));

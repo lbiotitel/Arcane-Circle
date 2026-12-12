@@ -21,5 +21,7 @@ MonoBehaviour:
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   icon: {fileID: -180294692, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
-  size: {x: 2, y: 1}
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
   maxStack: 1

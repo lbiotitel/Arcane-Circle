@@ -11,7 +11,7 @@ public class HpBarView : MonoBehaviour
     [SerializeField, Min(0.01f)] private float trailSpeed = 1f;  // 잔상이 줄어드는 속도 (초당 막대 비율)
     private float trailWaitUntil;   // 이 시각이 지나야 잔상이 줄어든다
 
-    [SerializeField] private TMP_Text label;   // "현재 / 최대", 비우면 표시 안 함
+    [SerializeField] private TMP_Text label;   // "현재 / 최대", 현재는 올려서 0이면 죽은 것만 보인다, 비우면 표시 안 함
 
     /// <summary>대기가 끝났으면 잔상을 앞 막대까지 일정한 속도로 줄인다.</summary>
     private void Update()
@@ -57,6 +57,6 @@ public class HpBarView : MonoBehaviour
     /// <param name="maxHp">최대 체력</param>
     private void SetLabel(double hp, double maxHp)
     {
-        if (label != null) label.text = $"{NumberFormatter.ToKorean(hp)} / {NumberFormatter.ToKorean(maxHp)}";
+        if (label != null) label.text = $"{NumberFormatter.ToKorean(System.Math.Ceiling(hp))} / {NumberFormatter.ToKorean(maxHp)}";
     }
 }

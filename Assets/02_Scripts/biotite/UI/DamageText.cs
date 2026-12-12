@@ -33,7 +33,7 @@ public class DamageText : MonoBehaviour
         float canvasScale = transform.lossyScale.y / Mathf.Max(baseScale.y, 0.0001f);   // 기준 해상도 px → 실제 화면 px
         transform.position = screenPosition + Vector2.right * UnityEngine.Random.Range(-jitterX, jitterX) * canvasScale;
         transform.localScale = baseScale * (result.IsCritical ? 1.5f : 1f);
-        label.text = NumberFormatter.ToKorean(result.Amount);
+        label.text = NumberFormatter.ToKorean(Math.Ceiling(result.Amount));   // 소수 피해가 0으로 보이지 않게 올린다
         label.color = result.IsCritical ? critColor : normalColor;
 
         Sequence sequence = DOTween.Sequence().SetTarget(transform);

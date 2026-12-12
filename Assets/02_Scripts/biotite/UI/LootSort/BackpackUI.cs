@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 전투 화면 오른쪽의 상시 가방 창, 열린 칸·잠긴 칸과 든 전리품을 그리고, 방이 끝나 정리 중일 때만 왼쪽 획득 목록에서 끌어 넣기·옮기기·회전·꺼내기를 받는다
+    // 전투 화면 오른쪽의 상시 가방 창, 열린 칸·잠긴 칸과 든 전리품(모양대로)을 그리고, 방이 끝나 정리 중일 때만 왼쪽 획득 목록에서 끌어 넣기·옮기기·회전(90°씩)·꺼내기를 받는다
     public class BackpackUI : MonoBehaviour
     {
         [SerializeField] private GameObject panel;                     // 오른쪽 가방 창, 전투 중에만 켠다
@@ -25,24 +25,23 @@ namespace UISystem
         [SerializeField] private float sortPopDuration = 0.25f;
         [SerializeField] private RectTransform listContent;            // 획득 목록 칸 부모
         [SerializeField] private LootDragCell listTemplate;            // 꺼 둔 획득 목록 칸 템플릿
-        [SerializeField] private GameObject emptyText;                 // 획득 목록이 비었을 때 안내
         private readonly List<LootDragCell> listCells = new List<LootDragCell>();
 
         [SerializeField] private LootDragCell dragGhost;               // 드래그 중 포인터를 따라다니는 칸 (레이캐스트 막지 않음)
         [SerializeField] private Color validColor = Color.white;
         [SerializeField] private Color invalidColor = new Color(1f, 0.4f, 0.4f, 0.8f);
         private LootDragCell dragSource;
-        private bool dragRotated;
+        private int dragRotation;   // 드래그 중 회전 단계 (우클릭마다 시계 방향 90°)
         private Vector2 pointer;
 
-        [SerializeField] private Button takeButton;   // 가져가기, 닫으면 남은 획득 목록은 버려진다
+        [SerializeField] private Button takeButton;   // 진행하기, 닫으면 남은 획득 목록은 버려진다
 
         private readonly ItemTooltipOpener tooltip = new ItemTooltipOpener();
         private BattleRun run;          // 그리는 판, 전투 중에만 있다
         private Action onSorted;        // 정리 중이면 끝났을 때 부를 콜백, 아니면 null
         private bool Sorting => onSorted != null;
 
-        /// <summary>가져가기 버튼을 연결하고 템플릿·창·고스트를 끈다.</summary>
+        /// <summary>진행하기 버튼을 연결하고 템플릿·창·고스트를 끈다.</summary>
         private void Awake()
         {
             takeButton.onClick.AddListener(FinishSorting);
@@ -54,7 +53,7 @@ namespace UISystem
             panel.SetActive(false);
         }
 
-        /// <summary>가져가기 버튼 연결과 판 구독을 해제한다.</summary>
+        /// <summary>진행하기 버튼 연결과 판 구독을 해제한다.</summary>
         private void OnDestroy()
         {
             takeButton.onClick.RemoveListener(FinishSorting);
@@ -84,7 +83,7 @@ namespace UISystem
         }
 
         /// <summary>방이 끝나면 가운데 획득 목록을 띄우고 가방 조작을 받는다.</summary>
-        /// <param name="sorted">"가져가기"를 눌러 정리가 끝나면 부를 콜백</param>
+        /// <param name="sorted">"진행하기"를 눌러 정리가 끝나면 부를 콜백</param>
         public void BeginSorting(Action sorted)
         {
             if (run == null) return;
@@ -126,13 +125,13 @@ namespace UISystem
             run = null;
         }
 
-        /// <summary>드래그 중 우클릭이면 회전하고, 고스트 색을 놓기 가능 여부로 바꾼다.</summary>
+        /// <summary>드래그 중 우클릭이면 시계 방향으로 90° 돌리고, 고스트 색을 놓기 가능 여부로 바꾼다.</summary>
         private void Update()
         {
             if (dragSource == null) return;
             if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
             {
-                dragRotated = !dragRotated;
+                dragRotation = (dragRotation + 1) % 4;
                 ShapeGhost();
             }
             UpdateGhostTint();
@@ -186,7 +185,6 @@ namespace UISystem
                 cell.Show(pair.Key, pair.Value, null);
             }
             for (int i = index; i < listCells.Count; i++) listCells[i].gameObject.SetActive(false);
-            emptyText.SetActive(index == 0);
         }
 
         /// <summary>열린 칸과 가방 자리를 칸 위치와 크기에 맞춰 그린다.</summary>
@@ -199,6 +197,7 @@ namespace UISystem
                 LootDragCell cell = GetCell(itemCells, itemTemplate, gridRoot, i);
                 cell.transform.SetAsLastSibling();
                 cell.Show(items[i].Loot, items[i].Count, items[i]);
+                cell.SetShape(items[i].Cells, cellSize);
                 Place(cell.Rect, items[i].Position, items[i].Size);
             }
             for (int i = items.Count; i < itemCells.Count; i++) itemCells[i].gameObject.SetActive(false);
@@ -244,7 +243,7 @@ namespace UISystem
             if (!Sorting) return;
             tooltip.Hide();
             dragSource = cell;
-            dragRotated = cell.Item != null && cell.Item.Rotated;
+            dragRotation = cell.Item != null ? cell.Item.Rotation : 0;
             dragGhost.Show(cell.Loot, cell.Item != null ? cell.Item.Count : run.RoomLoot.Get(cell.Loot), null);
             dragGhost.gameObject.SetActive(true);
             dragGhost.transform.SetAsLastSibling();
@@ -268,12 +267,12 @@ namespace UISystem
             if (dragSource != cell) return;
             LootData loot = cell.Loot;
             BackpackItem item = cell.Item;
-            bool rotated = dragRotated;
+            int rotation = dragRotation;
             EndDrag();
-            if (TryGetCell(screenPosition, GetSize(loot, rotated), out Vector2Int target))
+            if (TryGetCell(screenPosition, loot.GetSize(rotation), out Vector2Int target))
             {
-                if (item == null) run.Pack(loot, target, rotated);
-                else run.MoveInBackpack(item, target, rotated);
+                if (item == null) run.Pack(loot, target, rotation);
+                else run.MoveInBackpack(item, target, rotation);
             }
             else if (item != null) run.Unpack(item);
         }
@@ -285,27 +284,27 @@ namespace UISystem
             dragGhost.gameObject.SetActive(false);
         }
 
-        /// <summary>고스트 크기를 전리품 모양과 회전에 맞춘다.</summary>
+        /// <summary>고스트를 전리품 모양과 회전에 맞춰 칸마다 그린다 (가운데가 포인터).</summary>
         private void ShapeGhost()
         {
-            Vector2Int size = GetSize(dragSource.Loot, dragRotated);
+            Vector2Int size = dragSource.Loot.GetSize(dragRotation);
             RectTransform rect = dragGhost.Rect;
             rect.pivot = new Vector2(0.5f, 0.5f);
             rect.sizeDelta = new Vector2(size.x, size.y) * cellSize;
+            dragGhost.SetShape(dragSource.Loot.GetCells(dragRotation), cellSize);
         }
 
         /// <summary>지금 위치에 놓을 수 있으면 기본색, 아니면 붉게 칠한다 (가방 밖은 기본색).</summary>
         private void UpdateGhostTint()
         {
-            Vector2Int size = GetSize(dragSource.Loot, dragRotated);
-            if (!TryGetCell(pointer, size, out Vector2Int cell))
+            if (!TryGetCell(pointer, dragSource.Loot.GetSize(dragRotation), out Vector2Int cell))
             {
                 dragGhost.SetTint(validColor);
                 return;
             }
-            BackpackItem target = run.Backpack.GetAt(cell);
-            bool stackable = target != null && target.Loot == dragSource.Loot && target != dragSource.Item && target.Count < target.Loot.MaxStack;
-            bool valid = stackable || run.Backpack.CanPlace(dragSource.Loot, cell, dragRotated, dragSource.Item);
+            BackpackGrid backpack = run.Backpack;
+            bool valid = backpack.CanPlace(dragSource.Loot, cell, dragRotation, dragSource.Item)
+                || backpack.FindStackTarget(dragSource.Loot, cell, dragRotation, dragSource.Item) != null;
             dragGhost.SetTint(valid ? validColor : invalidColor);
         }
 
@@ -326,15 +325,6 @@ namespace UISystem
             if (x < 0f || y < 0f || x >= run.Backpack.Width || y >= run.Backpack.Height) return false;
             cell = new Vector2Int(Mathf.FloorToInt(x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(y - size.y * 0.5f + 0.5f));
             return true;
-        }
-
-        /// <summary>회전을 반영한 전리품 칸 크기를 구한다.</summary>
-        /// <param name="loot">전리품</param>
-        /// <param name="rotated">회전했는지</param>
-        /// <returns>칸 크기</returns>
-        private static Vector2Int GetSize(LootData loot, bool rotated)
-        {
-            return rotated ? new Vector2Int(loot.Size.y, loot.Size.x) : loot.Size;
         }
 
         /// <summary>드래그 중이 아니면 전리품 툴팁을 연다.</summary>

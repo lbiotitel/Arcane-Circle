@@ -32,7 +32,7 @@ namespace Items.Tests
         {
             LootData ear = CreateLoot(1, 1, 3);
             run.RoomLoot.Add(ear, 5);
-            Assert.AreEqual(3, run.Pack(ear, Vector2Int.zero, false));
+            Assert.AreEqual(3, run.Pack(ear, Vector2Int.zero, 0));
             Assert.AreEqual(2, run.RoomLoot.Get(ear));
             Assert.AreEqual(3, run.Backpack.GetAt(Vector2Int.zero).Count);
         }
@@ -43,11 +43,11 @@ namespace Items.Tests
         {
             LootData ear = CreateLoot(1, 1, 5);
             run.RoomLoot.Add(ear, 2);
-            run.Pack(ear, Vector2Int.zero, false);
+            run.Pack(ear, Vector2Int.zero, 0);
             run.RoomLoot.Add(ear, 2);
-            run.Pack(ear, new Vector2Int(1, 0), false);
+            run.Pack(ear, new Vector2Int(1, 0), 0);
             BackpackItem moving = run.Backpack.GetAt(new Vector2Int(1, 0));
-            Assert.IsTrue(run.MoveInBackpack(moving, Vector2Int.zero, false));
+            Assert.IsTrue(run.MoveInBackpack(moving, Vector2Int.zero, 0));
             Assert.AreEqual(4, run.Backpack.GetAt(Vector2Int.zero).Count);
             Assert.AreEqual(1, run.Backpack.Items.Count);
         }
@@ -58,7 +58,7 @@ namespace Items.Tests
         {
             LootData ear = CreateLoot(1, 1, 5);
             run.RoomLoot.Add(ear, 2);
-            run.Pack(ear, Vector2Int.zero, false);
+            run.Pack(ear, Vector2Int.zero, 0);
             run.Unpack(run.Backpack.GetAt(Vector2Int.zero));
             Assert.AreEqual(2, run.RoomLoot.Get(ear));
             Assert.AreEqual(0, run.Backpack.Items.Count);
@@ -73,7 +73,7 @@ namespace Items.Tests
             LootData ear = CreateLoot(1, 1, 5);
             LootData tusk = CreateLoot(1, 2, 1);
             run.RoomLoot.Add(ear, 2);
-            run.Pack(ear, Vector2Int.zero, false);
+            run.Pack(ear, Vector2Int.zero, 0);
             run.RoomLoot.Add(tusk, 1);   // 정리하지 못한 채 끝남
             LootContainer storage = new LootContainer();
             SettlementResult result = run.Settle(storage, 10f, false);
@@ -136,16 +136,32 @@ namespace Items.Tests
             Assert.AreEqual(0d, run.GetEarned(ECurrencyType.Gold));
         }
 
-        /// <summary>크기와 최대 스택을 정한 테스트용 전리품을 만든다.</summary>
+        /// <summary>직사각형 모양과 최대 스택을 정한 테스트용 전리품을 만든다.</summary>
         /// <param name="width">가로 칸</param>
         /// <param name="height">세로 칸</param>
         /// <param name="maxStack">최대 스택</param>
         /// <returns>전리품</returns>
         private LootData CreateLoot(int width, int height, int maxStack)
         {
+            List<Vector2Int> cells = new List<Vector2Int>();
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++) cells.Add(new Vector2Int(x, y));
+            }
+            return CreateShapedLoot(maxStack, cells.ToArray());
+        }
+
+        /// <summary>칸 목록 모양과 최대 스택을 정한 테스트용 전리품을 만든다.</summary>
+        /// <param name="maxStack">최대 스택</param>
+        /// <param name="cells">차지하는 칸 (왼쪽 위 기준, y는 아래로)</param>
+        /// <returns>전리품</returns>
+        private LootData CreateShapedLoot(int maxStack, params Vector2Int[] cells)
+        {
             LootData loot = ScriptableObject.CreateInstance<LootData>();
             SerializedObject so = new SerializedObject(loot);
-            so.FindProperty("size").vector2IntValue = new Vector2Int(width, height);
+            SerializedProperty shape = so.FindProperty("shape");
+            shape.arraySize = cells.Length;
+            for (int i = 0; i < cells.Length; i++) shape.GetArrayElementAtIndex(i).vector2IntValue = cells[i];
             so.FindProperty("maxStack").intValue = maxStack;
             so.ApplyModifiedPropertiesWithoutUndo();
             created.Add(loot);

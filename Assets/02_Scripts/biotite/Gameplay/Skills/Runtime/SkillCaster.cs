@@ -25,6 +25,7 @@ namespace Skills
         public IReadOnlyList<SkillBase> Skills => skills;
         public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
+        public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
         /// <summary>시전자를 받아 만든다. 스킬 목록은 SetSkills로 받는다.</summary>
         /// <param name="self">시전자</param>
@@ -78,6 +79,7 @@ namespace Skills
         public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget)
         {
             if (basicAttack == null || !basicAttack.TryCast(self, attackTarget, aimPoint)) return false;
+            OnBasicAttacked?.Invoke();
             if (skillTarget == null || !skillTarget.IsTargetable) return true;
             foreach (SkillBase skill in skills) skill.TryCast(self, skillTarget, skillTarget.Position);
             return true;

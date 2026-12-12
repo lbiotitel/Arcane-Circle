@@ -52,30 +52,31 @@ namespace Items
 
         /// <summary>방 전리품을 가방 칸에 넣는다 (같은 전리품 위면 쌓는다). 넣은 만큼 방 전리품에서 뺀다.</summary>
         /// <param name="loot">넣을 전리품</param>
-        /// <param name="cell">놓을 칸</param>
-        /// <param name="rotated">새 자리일 때 회전할지</param>
+        /// <param name="cell">모양의 왼쪽 위 칸</param>
+        /// <param name="rotation">새 자리일 때 회전 단계</param>
         /// <returns>넣은 개수</returns>
-        public int Pack(LootData loot, Vector2Int cell, bool rotated)
+        public int Pack(LootData loot, Vector2Int cell, int rotation)
         {
             int count = RoomLoot.Get(loot);
-            int placed = count - Backpack.TryPlace(loot, count, cell, rotated);
+            int placed = count - Backpack.TryPlace(loot, count, cell, rotation);
             if (placed > 0) RoomLoot.TrySpend(loot, placed);
             return placed;
         }
 
-        /// <summary>가방 자리를 옮긴다. 옮길 수 없고 그 칸에 같은 전리품이 있으면 쌓을 수 있는 만큼 합친다.</summary>
+        /// <summary>가방 자리를 옮긴다. 옮길 수 없고 놓일 칸이 같은 전리품 한 자리에 걸치면 쌓을 수 있는 만큼 합친다.</summary>
         /// <param name="item">옮길 자리</param>
-        /// <param name="cell">새 칸</param>
-        /// <param name="rotated">회전할지</param>
+        /// <param name="cell">모양의 새 왼쪽 위 칸</param>
+        /// <param name="rotation">새 회전 단계</param>
         /// <returns>옮기거나 합쳤는지</returns>
-        public bool MoveInBackpack(BackpackItem item, Vector2Int cell, bool rotated)
+        public bool MoveInBackpack(BackpackItem item, Vector2Int cell, int rotation)
         {
-            if (Backpack.TryMove(item, cell, rotated)) return true;
-            BackpackItem target = Backpack.GetAt(cell);
-            if (target == null || target == item || target.Loot != item.Loot) return false;
-            int merged = item.Count - Backpack.TryPlace(item.Loot, item.Count, cell, false);
-            if (merged > 0) Backpack.Remove(item, merged);
-            return merged > 0;
+            if (Backpack.TryMove(item, cell, rotation)) return true;
+            BackpackItem target = Backpack.FindStackTarget(item.Loot, cell, rotation, item);
+            if (target == null) return false;
+            int merged = Mathf.Min(item.Count, item.Loot.MaxStack - target.Count);
+            target.Count += merged;
+            Backpack.Remove(item, merged);
+            return true;
         }
 
         /// <summary>가방 자리를 꺼내 방 전리품으로 되돌린다 (정리를 끝낼 때 남은 방 전리품은 버려진다).</summary>
