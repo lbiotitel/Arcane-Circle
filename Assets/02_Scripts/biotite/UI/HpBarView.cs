@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 픽셀 체력 막대 하나, 맞으면 앞 막대가 바로 줄고 흰 잔상이 잠시 뒤 따라 줄어들며(회복은 잔상 대기에 영향 없음) "현재 / 최대"를 보인다
+// 픽셀 체력 막대 하나 (플레이어·보스·적 공통), 맞으면 앞 막대가 바로 줄고 흰 잔상이 잠시 뒤 따라 줄어들며 "현재 / 최대"를 보인다
 public class HpBarView : MonoBehaviour
 {
     [SerializeField] private Image front;   // Filled·Horizontal, 바로 줄어드는 막대
@@ -31,13 +31,13 @@ public class HpBarView : MonoBehaviour
         SetLabel(hp, maxHp);
     }
 
-    /// <summary>앞 막대는 바로 그린다. 줄었으면 잔상 대기를 다시 세고, 앞 막대가 잔상을 넘으면 잔상도 맞춘다.</summary>
+    /// <summary>앞 막대는 바로 그린다. 잔상이 따라잡은 상태에서 줄었을 때만 대기를 세고, 앞 막대가 잔상을 넘으면 잔상도 맞춘다.</summary>
     /// <param name="hp">현재 체력</param>
     /// <param name="maxHp">최대 체력</param>
     public void SetHp(double hp, double maxHp)
     {
         float ratio = GetRatio(hp, maxHp);
-        if (ratio < front.fillAmount) trailWaitUntil = Time.time + trailDelay;   // 맞을 때만 대기를 다시 잰다 (회복은 그대로)
+        if (ratio < front.fillAmount && trail.fillAmount <= front.fillAmount) trailWaitUntil = Time.time + trailDelay;   // 이미 기다리거나 줄어드는 중이면 대기를 다시 세지 않는다 (연타에도 잔상이 내려간다)
         front.fillAmount = ratio;
         if (trail.fillAmount < ratio) trail.fillAmount = ratio;
         SetLabel(hp, maxHp);

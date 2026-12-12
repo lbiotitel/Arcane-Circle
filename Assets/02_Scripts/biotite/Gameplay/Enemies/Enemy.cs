@@ -165,7 +165,7 @@ namespace Enemies
         {
             Punch();
             Flash();
-            if (UsesOwnHpBar && hpBar != null) hpBar.SetRatio(MaxHp > 0 ? (float)(Hp / MaxHp) : 0f);
+            if (UsesOwnHpBar && hpBar != null) hpBar.SetHp(Hp, MaxHp);
         }
 
         /// <summary>이전 펀치를 원래 크기로 되돌리고 PUNCH_SCALE배까지 튀었다 돌아오게 한다.</summary>
