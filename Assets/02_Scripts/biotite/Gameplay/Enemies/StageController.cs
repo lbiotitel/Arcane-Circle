@@ -166,11 +166,12 @@ namespace Enemies
             backpack.BeginSorting(() => HandleSorted(boss, sortedSignDelay));
         }
 
-        /// <summary>전리품 정리가 끝나면 보스전이 아니고 아직 전투 중일 때 기다린 뒤 다음 방 표지판을 세운다.</summary>
+        /// <summary>전리품 정리가 끝나면 열린 보물 상자를 치우고, 보스전이 아니고 아직 전투 중일 때 기다린 뒤 다음 방 표지판을 세운다.</summary>
         /// <param name="boss">보스전이었는지</param>
         /// <param name="delay">표지판을 세우기까지 (초)</param>
         private void HandleSorted(bool boss, float delay)
         {
+            treasureChest.Hide();
             if (boss || Map == null || settled) return;
             ShowNextSignsAsync(delay).Forget();
         }
