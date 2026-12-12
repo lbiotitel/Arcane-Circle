@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MapEditor
 {
-    // 지도 데이터를 골라 생성 규칙·적 목록·보스를 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
+    // 지도 데이터를 골라 생성 규칙·적 목록·보스(적 데이터 포함)·층 배율을 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
     public class MapEditorWindow : EditorWindow
     {
         private const string MAP_FOLDER = "Assets/05_ScriptableObjects/Map";
@@ -16,10 +16,16 @@ namespace MapEditor
         private const float PREVIEW_MARGIN = 1f;   // 배치 범위 둘레 여백 (m)
         private const float DOT_SIZE = 14f;        // 적 점 크기 (px)
 
+        private const float TABLE_FLOOR_WIDTH = 70f;   // 층 배율 표의 층 칸 너비 (px)
+
         private readonly List<MapGenerationData> maps = new List<MapGenerationData>();
         private MapGenerationData selected;
         private SerializedObject serialized;
         private int templateIndex;
+
+        private readonly Dictionary<Object, SerializedObject> assetSerialized = new Dictionary<Object, SerializedObject>();   // 펼쳐 고치는 참조 에셋(적, 층 배율 표)의 직렬화 객체
+        private readonly HashSet<EnemyData> expandedEnemies = new HashSet<EnemyData>();
+        private bool showFloorTable = true;
         private Vector2 listScroll;
         private Vector2 settingsScroll;
         private Vector2 templateScroll;
@@ -40,6 +46,7 @@ namespace MapEditor
         /// <summary>프로젝트 에셋이 바뀌면 목록을 다시 읽는다.</summary>
         private void OnProjectChange()
         {
+            assetSerialized.Clear();
             RefreshMaps();
             Repaint();
         }
@@ -76,7 +83,7 @@ namespace MapEditor
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>생성 규칙, 적 목록·보스, 템플릿 생성 설정과 생성 버튼을 그린다.</summary>
+        /// <summary>생성 규칙, 적 목록·보스와 적 상세, 층 배율, 템플릿 생성 설정과 생성 버튼을 그린다.</summary>
         private void DrawSettings()
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(SETTINGS_WIDTH));
@@ -86,6 +93,11 @@ namespace MapEditor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("적", EditorStyles.boldLabel);
             DrawProperties("enemies", "boss");
+            DrawEnemyDetails();
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("층 배율", EditorStyles.boldLabel);
+            DrawProperties("floorScaling");
+            DrawFloorScaling();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("템플릿 생성 설정", EditorStyles.boldLabel);
             DrawProperties("templateCount", "enemyCount", "area", "minSpacing");
@@ -93,6 +105,101 @@ namespace MapEditor
             if (GUILayout.Button($"템플릿 생성 ({selected.TemplateCount}개, 기존 템플릿을 덮어씀)")) GenerateTemplates();
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>적 목록과 보스의 적 데이터를 접었다 펴서 바로 고치게 그린다.</summary>
+        private void DrawEnemyDetails()
+        {
+            List<EnemyData> shown = new List<EnemyData>();
+            foreach (EnemyData enemy in selected.Enemies)
+            {
+                if (enemy != null && !shown.Contains(enemy)) shown.Add(enemy);
+            }
+            if (selected.Boss != null && !shown.Contains(selected.Boss)) shown.Add(selected.Boss);
+            if (shown.Count == 0) return;
+            EditorGUILayout.LabelField("적 데이터 (다른 지도와 함께 쓰는 에셋)", EditorStyles.miniLabel);
+            foreach (EnemyData enemy in shown)
+            {
+                bool expanded = expandedEnemies.Contains(enemy);
+                string title = $"{(enemy == selected.Boss ? "[보스] " : "")}{enemy.DisplayName} ({enemy.Id})  체력 {enemy.BaseHp:0.#}";
+                bool next = EditorGUILayout.Foldout(expanded, title, true);
+                if (next && !expanded) expandedEnemies.Add(enemy);
+                else if (!next && expanded) expandedEnemies.Remove(enemy);
+                if (!next) continue;
+                EditorGUI.indentLevel++;
+                DrawAssetFields(enemy);
+                EditorGUI.indentLevel--;
+            }
+        }
+
+        /// <summary>고른 층 배율 표의 줄을 바로 고치게 그리고, 지도 층마다 실제로 쓰이는 배율 표를 보인다.</summary>
+        private void DrawFloorScaling()
+        {
+            FloorScalingData scaling = serialized.FindProperty("floorScaling").objectReferenceValue as FloorScalingData;
+            if (scaling == null)
+            {
+                EditorGUILayout.HelpBox("층 배율 표가 없어 모든 층이 배율 ×1입니다.", MessageType.Info);
+                return;
+            }
+            EditorGUI.indentLevel++;
+            DrawAssetFields(scaling);
+            EditorGUI.indentLevel--;
+            showFloorTable = EditorGUILayout.Foldout(showFloorTable, $"층별 적용 배율 ({selected.FloorCount}층)", true);
+            if (showFloorTable) DrawFloorTable(scaling);
+        }
+
+        /// <summary>지도 층마다 체력·정수·공격력 배율과 일반 적 체력 범위(배율 적용)를 표로 그린다.</summary>
+        /// <param name="scaling">층 배율 표</param>
+        private void DrawFloorTable(FloorScalingData scaling)
+        {
+            double minHp = double.MaxValue;
+            double maxHp = 0d;
+            foreach (EnemyData enemy in selected.Enemies)
+            {
+                if (enemy == null) continue;
+                minHp = System.Math.Min(minHp, enemy.BaseHp);
+                maxHp = System.Math.Max(maxHp, enemy.BaseHp);
+            }
+            DrawTableRow(EditorStyles.miniBoldLabel, "층", "체력 ×", "정수 ×", "공격력 ×", "일반 적 체력");
+            for (int floor = 0; floor < selected.FloorCount; floor++)
+            {
+                FloorScale scale = scaling.Get(floor);
+                string floorLabel = floor == selected.FloorCount - 1 ? $"{floor} 보스" : floor.ToString();
+                if (floor >= scaling.Floors.Count) floorLabel += " *";
+                string hp = maxHp > 0d ? $"{minHp * scale.Hp:0.#} ~ {maxHp * scale.Hp:0.#}" : "-";
+                DrawTableRow(EditorStyles.miniLabel, floorLabel, $"{scale.Hp:0.00}", $"{scale.Essence:0.00}", $"{scale.Attack:0.00}", hp);
+            }
+            if (scaling.Floors.Count < selected.FloorCount) EditorGUILayout.LabelField("* 표보다 깊은 층이라 마지막 줄을 씀", EditorStyles.miniLabel);
+        }
+
+        /// <summary>층 칸 하나와 나머지 칸을 같은 너비로 나눠 표 한 줄을 그린다.</summary>
+        /// <param name="style">글자 모양</param>
+        /// <param name="floor">층 칸 글자</param>
+        /// <param name="cells">나머지 칸 글자</param>
+        private void DrawTableRow(GUIStyle style, string floor, params string[] cells)
+        {
+            Rect line = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight - 2f);
+            GUI.Label(new Rect(line.x, line.y, TABLE_FLOOR_WIDTH, line.height), floor, style);
+            float cellWidth = (line.width - TABLE_FLOOR_WIDTH) / cells.Length;
+            for (int i = 0; i < cells.Length; i++) GUI.Label(new Rect(line.x + TABLE_FLOOR_WIDTH + cellWidth * i, line.y, cellWidth, line.height), cells[i], style);
+        }
+
+        /// <summary>참조 에셋의 보이는 필드를 모두 그리고 고친 값을 그 에셋에 반영한다.</summary>
+        /// <param name="asset">그릴 에셋</param>
+        private void DrawAssetFields(Object asset)
+        {
+            if (!assetSerialized.TryGetValue(asset, out SerializedObject assetObject) || assetObject.targetObject == null)
+            {
+                assetObject = new SerializedObject(asset);
+                assetSerialized[asset] = assetObject;
+            }
+            assetObject.Update();
+            SerializedProperty property = assetObject.GetIterator();
+            for (bool enterChildren = true; property.NextVisible(enterChildren); enterChildren = false)
+            {
+                if (property.propertyPath != "m_Script") EditorGUILayout.PropertyField(property, true);
+            }
+            assetObject.ApplyModifiedProperties();
         }
 
         /// <summary>템플릿 고르기, 위에서 본 배치 그림, 색 범례, 고른 템플릿의 자리 편집을 그린다.</summary>
@@ -205,6 +312,8 @@ namespace MapEditor
         {
             selected = map;
             serialized = new SerializedObject(map);
+            assetSerialized.Clear();
+            expandedEnemies.Clear();
             templateIndex = 0;
             GUI.FocusControl(null);
         }

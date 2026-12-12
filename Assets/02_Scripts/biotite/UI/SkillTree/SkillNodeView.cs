@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -15,6 +16,11 @@ namespace SkillTree.UI
         [SerializeField] private Color availableColor = Color.white;
         [SerializeField] private Color allocatedColor = Color.yellow;
 
+        [SerializeField] private float appearDuration = 0.35f;
+        [SerializeField] private float appearAngle = 45f;   // 나타날 때 돌아오기 시작하는 각도
+        private Vector3 baseScale;
+        private Quaternion baseRotation;
+
         private Action<int> onHoverEntered;
         private Action<int> onHoverExited;
         private bool hovered;
@@ -30,6 +36,8 @@ namespace SkillTree.UI
         public void Init(int nodeId, Sprite iconSprite, Action<int> onClick, Action<int> onHoverEnter, Action<int> onHoverExit)
         {
             NodeId = nodeId;
+            baseScale = transform.localScale;
+            baseRotation = transform.localRotation;
             icon.sprite = iconSprite;
             icon.enabled = iconSprite != null;
             button.onClick.AddListener(() => onClick(NodeId));
@@ -43,6 +51,17 @@ namespace SkillTree.UI
         public void Refresh(bool allocated, bool canAllocate)
         {
             image.color = allocated ? allocatedColor : canAllocate ? availableColor : lockedColor;
+        }
+
+        /// <summary>크기 0에서 튀어나오며 돌아 자리를 잡는다.</summary>
+        /// <param name="delay">시작까지 기다릴 시간 (초)</param>
+        public void PlayAppear(float delay)
+        {
+            transform.DOKill(true);
+            transform.localScale = Vector3.zero;
+            transform.localRotation = baseRotation * Quaternion.Euler(0f, 0f, appearAngle);
+            transform.DOScale(baseScale, appearDuration).SetDelay(delay).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject);
+            transform.DOLocalRotateQuaternion(baseRotation, appearDuration).SetDelay(delay).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject);
         }
 
         /// <summary>마우스가 노드 위에 올라왔음을 알린다.</summary>
@@ -60,9 +79,10 @@ namespace SkillTree.UI
             ExitHover();
         }
 
-        /// <summary>올라와 있던 중에 꺼지면(트리 닫힘) 나간 것으로 알린다.</summary>
+        /// <summary>꺼지면 나타나는 연출을 끝 상태로 마치고, 올라와 있었으면 나간 것으로 알린다.</summary>
         private void OnDisable()
         {
+            transform.DOKill(true);
             ExitHover();
         }
 

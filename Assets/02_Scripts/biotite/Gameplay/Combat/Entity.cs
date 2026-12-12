@@ -21,16 +21,17 @@ namespace Combat
         public virtual Transform CastPoint => null;          // 스킬이 나가는 손, null이면 발밑 + 스킬 데이터의 시작 오프셋
         public Vector3 Position => transform.position;
         public bool IsTargetable => !IsDead && gameObject.activeInHierarchy;
+        protected virtual string DefaultStatsKey => Defines.Resource.Data.DEFAULT_STATS;   // 빠진 스탯을 채울 기본 스탯 에셋 주소
 
         public event Action<Entity, DamageResult> OnDamaged;   // 피해를 받음
         public event Action<Entity> OnDied;                    // 체력이 0이 됨
 
-        /// <summary>받은 스탯 묶음과 공용 기본값으로 스탯을 새로 만들고, 시전기가 없으면 만든다.</summary>
+        /// <summary>받은 스탯 묶음과 자기 종류의 기본값으로 스탯을 새로 만들고, 시전기가 없으면 만든다.</summary>
         /// <param name="block">이 개체의 스탯 초기값</param>
         protected void InitStats(StatBlock block)
         {
             DisposeStats();
-            DefaultStats defaults = Managers.Resource.Get<DefaultStats>(Defines.Resource.Data.DEFAULT_STATS);
+            DefaultStats defaults = Managers.Resource.Get<DefaultStats>(DefaultStatsKey);
             Stats = block.CreateStats(defaults != null ? defaults.Stats : null);
             Caster ??= new SkillCaster(this);
         }
