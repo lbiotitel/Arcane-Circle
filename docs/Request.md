@@ -32,6 +32,14 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 전투 개편으로 마나를 없앴다 (기획서 14장 "마나 폐지"). `EStatType`의 `Mana`·`MaxMana`·`ManaRegen`·`ManaCostMultiplier`에 `[Obsolete]`를 붙여 두어 hoon 코드는 컴파일되지만 경고가 난다. `StatEffect`의 표시 이름에서 마나 3종을 빼고, 마나 스탯을 쓰는 유물이 있으면 다른 스탯으로 바꿔 주면 enum에서 지운다. 또 `CooldownAcceleration`(쿨타임 가속)은 이름은 그대로지만 의미가 "평타 1회당 스킬 충전량"으로 바뀌었고, 새 스탯 `AttackSpeed`(공격 속도, 25번)가 생겼다. 필요하면 표시 이름에 "공격 속도"를 추가해 달라
 - 관련 파일: `hoon/Relic/StatEffect.cs`, 유물 데이터 에셋
 
+### [hoon → biotite] (급함) RewardPickup.cs 변경 누락으로 main 컴파일 에러 (2026-12-12)
+- 내용: 213dc03에서 `RewardSpawner.cs`만 바뀌고 `RewardPickup.cs` 변경이 커밋되지 않아 main이 컴파일되지 않는다. `RewardSpawner.cs` 108줄 CS1501 (`Launch`에 인자 6개 오버로드 없음), 139·146줄 CS1061 (`RewardPickup`에 `Type`·`Amount` 없음). `RewardPickup.cs`를 커밋·push해 달라
+- 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Enemies/RewardPickup.cs`, `Assets/02_Scripts/biotite/Gameplay/Enemies/RewardSpawner.cs`
+
+### [hoon → biotite] LootContainer에 전리품 빼는 메서드 추가 (2026-12-12)
+- 내용: 손님에게 전리품을 팔 때 가진 전리품을 빼야 하는데 `LootContainer`에 `Get`·`Add`만 있다. 개수가 충분할 때만 빼고 성공 여부를 돌려주는 메서드(예: `TrySpend(LootData loot, int amount)`, `OnLootChanged`도 발생)를 추가해 달라
+- 관련 파일: `Assets/02_Scripts/biotite/Gameplay/Items/LootContainer.cs`, `Assets/02_Scripts/hoon/Customer/`
+
 ## 완료
 
 ### [hoon → biotite] hoon이 콘솔 명령을 넣을 확장 지점 (2026-12-11)
