@@ -67,5 +67,5 @@ MonoBehaviour:
   fireflyColor: {r: 1.6, g: 2, b: 0.6, a: 1}
   firefliesPerRoom: 40
   roomLightColor: {r: 0.6, g: 1, b: 0.6, a: 1}
-  roomLightIntensity: 2
-  roomLightRange: 10
+  roomLightIntensity: 5
+  roomLightRange: 14
