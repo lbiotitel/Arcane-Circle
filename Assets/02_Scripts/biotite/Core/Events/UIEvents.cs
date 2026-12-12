@@ -25,8 +25,8 @@ namespace GameEvents
     {
     }
 
-    // 전투로 가는 문에 들어가 배틀씬을 올려 달라는 요청
-    public struct BattleEnterRequestedEvent
+    // 지도 책상에서 던전 지도를 열어 달라는 요청
+    public struct DungeonMapOpenRequestedEvent
     {
     }
 

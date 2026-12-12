@@ -1431,7 +1431,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 70}
+  m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &226083593
 MonoBehaviour:
@@ -1524,7 +1524,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 70}
+  m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!225 &252078550
 CanvasGroup:
@@ -5781,8 +5781,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -207}
-  m_SizeDelta: {x: 420, y: 40}
+  m_AnchoredPosition: {x: 0, y: -183}
+  m_SizeDelta: {x: 432, y: 40}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &786972829
 MonoBehaviour:
@@ -9115,8 +9115,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -849}
-  m_SizeDelta: {x: 420, y: 80}
+  m_AnchoredPosition: {x: 0, y: -963}
+  m_SizeDelta: {x: 432, y: 56}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1330037670
 MonoBehaviour:
@@ -9256,7 +9256,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 70}
+  m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1336315455
 MonoBehaviour:
@@ -10496,7 +10496,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1515262448}
   - component: {fileID: 1515262450}
-  - component: {fileID: 1515262449}
   m_Layer: 0
   m_Name: BattleSafeArea
   m_TagString: Untagged
@@ -10519,19 +10518,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 404638047}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1515262449
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1515262447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0c337a848f429444b6f942434aa52ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Biotite::BattleSafeArea
-  returnPoint: {fileID: 528902531}
 --- !u!65 &1515262450
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12922,8 +12908,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -269}
-  m_SizeDelta: {x: 420, y: 560}
+  m_AnchoredPosition: {x: 0, y: -233}
+  m_SizeDelta: {x: 432, y: 720}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1845413157
 GameObject:
@@ -14480,7 +14466,7 @@ MonoBehaviour:
   panel: {fileID: 30104491}
   gridRoot: {fileID: 1833621455}
   tileTemplate: {fileID: 1336315455}
-  cellSize: 70
+  cellSize: 72
   itemTemplate: {fileID: 226083593}
   sortPanel: {fileID: 2001819108}
   sortPopDuration: 0.25
@@ -14540,8 +14526,6 @@ MonoBehaviour:
   backpack: {fileID: 2053634763}
   runCurrency: {fileID: 1872538296}
   entryPoint: {fileID: 1448299295}
-  battleArea: {fileID: 1515262449}
-  mapData: {fileID: 11400000, guid: 194eab5e01eb5784dbf7d8919eb2258a, type: 2}
   layout: {fileID: 857372859}
   corridorBuilder: {fileID: 1347883683}
   signBoard: {fileID: 1529081877}

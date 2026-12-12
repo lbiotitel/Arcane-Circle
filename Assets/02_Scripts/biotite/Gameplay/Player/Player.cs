@@ -36,7 +36,8 @@ public class Player : Entity
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
-    public BattleSafeArea BattleArea { get; private set; }   // 들어와 있는 배틀존, 전투가 아니면 null
+    private Vector3 returnPosition;      // 전투에 들어가기 전 서 있던 곳, 나오면 여기로 돌아간다
+    private Quaternion returnRotation;
 
     public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
@@ -133,23 +134,21 @@ public class Player : Entity
         base.OnDestroy();
     }
 
-    /// <summary>배틀존에 들어가 전투 모드로 바꾼다.</summary>
-    /// <param name="area">들어간 배틀존 (카메라 위치·복귀 위치를 가짐)</param>
-    public void EnterBattle(BattleSafeArea area)
+    /// <summary>지금 서 있는 곳을 복귀 위치로 기억하고 전투 모드로 바꾼다.</summary>
+    public void EnterBattle()
     {
-        BattleArea = area;
+        returnPosition = transform.position;
+        returnRotation = transform.rotation;
         SetBattle(true);
     }
 
-    /// <summary>전투를 끝내고 배틀존의 복귀 위치로 돌아간다.</summary>
+    /// <summary>전투를 끝내고 들어가기 전 서 있던 곳으로 돌아간다.</summary>
     public void ExitBattle()
     {
         if (!IsBattle) return;
-        Transform point = BattleArea.ReturnPoint;
         SetBattle(false);
-        Teleport(point.position);
-        transform.rotation = point.rotation;
-        BattleArea = null;
+        Teleport(returnPosition);
+        transform.rotation = returnRotation;
     }
 
     /// <summary>전투 모드를 바꾸고, 바뀌었으면 체력(들어갈 때·돌아올 때 가득)·캐릭터 표시·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>

@@ -120,6 +120,13 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: f661e4f2e3e03d14786b054f5c5ffed8
+    m_Address: UI/DungeonMapUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
   m_SchemaSet:

@@ -8802,7 +8802,6 @@ GameObject:
   m_Component:
   - component: {fileID: 649032610}
   - component: {fileID: 649032611}
-  - component: {fileID: 649032609}
   m_Layer: 0
   m_Name: BattleFieldDoor
   m_TagString: Untagged
@@ -8810,21 +8809,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &649032609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 649032608}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae03014e520ae8e4d83e43085dff20e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Biotite::TeleportDoor
-  linkedDoor: {fileID: 1387083447}
-  exitPoint: {fileID: 1448299295}
-  battleArea: {fileID: 1515262449}
 --- !u!4 &649032610
 Transform:
   m_ObjectHideFlags: 0
@@ -15623,9 +15607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::InGameController
   playerSpawnPoint: {fileID: 1333862774}
   heldItemLabel: {fileID: 1329103026}
-  enemySpawner: {fileID: 893544497}
-  rewardSpawner: {fileID: 2144953968}
-  stage: {fileID: 2053889215}
+  screenLayout: {fileID: 0}
   playerHUD: {fileID: 384164892}
   interactionPromptUI: {fileID: 2068587893}
   crosshairUI: {fileID: 964099353}
@@ -18485,7 +18467,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1387083449}
   - component: {fileID: 1387083448}
-  - component: {fileID: 1387083447}
   m_Layer: 0
   m_Name: CottageDoor
   m_TagString: Untagged
@@ -18493,21 +18474,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1387083447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1387083446}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae03014e520ae8e4d83e43085dff20e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Biotite::TeleportDoor
-  linkedDoor: {fileID: 649032609}
-  exitPoint: {fileID: 670756555}
-  battleArea: {fileID: 0}
 --- !u!65 &1387083448
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20513,7 +20479,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1515262448}
   - component: {fileID: 1515262450}
-  - component: {fileID: 1515262449}
   m_Layer: 0
   m_Name: BattleSafeArea
   m_TagString: Untagged
@@ -20536,19 +20501,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 404638047}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1515262449
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1515262447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0c337a848f429444b6f942434aa52ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Biotite::BattleSafeArea
-  returnPoint: {fileID: 528902531}
 --- !u!65 &1515262450
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27491,12 +27443,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Enemies.StageController
   spawner: {fileID: 893544497}
   rewardSpawner: {fileID: 2144953968}
-  mapData: {fileID: 11400000, guid: 194eab5e01eb5784dbf7d8919eb2258a, type: 2}
+  backpack: {fileID: 0}
+  runCurrency: {fileID: 0}
+  entryPoint: {fileID: 0}
   layout: {fileID: 857372859}
   corridorBuilder: {fileID: 1347883683}
   signBoard: {fileID: 1529081877}
   roomBanner: {fileID: 463260332}
   signDelay: 2.5
+  sortDelay: 1
   restCampfire: {fileID: 0}
   restDistance: 4
 --- !u!1001 &2055366876
@@ -28668,8 +28623,6 @@ MonoBehaviour:
   essenceCountRange: {x: 5, y: 60}
   essenceCountPerDigit: 6
   essencePrewarm: 120
-  lootPrefab: {fileID: 0}
-  lootPrewarm: 10
   lifetime: 0.8
   chaseHeight: 1.2
   collectSfxKey: Audio/SFX/ResourceGet

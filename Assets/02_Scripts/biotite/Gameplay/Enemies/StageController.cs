@@ -21,9 +21,8 @@ namespace Enemies
         [SerializeField] private RunCurrencyUI runCurrency;         // 가방 위 이번 판 재화               // 오른쪽 가방 창, 방이 끝나면 전리품 정리를 받는다
 
         [SerializeField] private Transform entryPoint;         // 판을 시작할 때 플레이어가 서는 곳 (출발 구간)
-        [SerializeField] private BattleSafeArea battleArea;    // 판을 시작할 때 들어갈 배틀존 (복귀 위치를 가짐)
+        private DungeonData dungeon;                           // 이번 판 던전, 보스를 잡으면 클리어로 기록
 
-        [SerializeField] private MapGenerationData mapData;    // 판을 시작할 때 만들 지도 규칙 (나중에 포탈이 지역을 정함)
         [SerializeField] private MapWorldLayout layout;
         [SerializeField] private MapCorridorBuilder corridorBuilder;
         [SerializeField] private RouteSignBoard signBoard;
@@ -77,23 +76,26 @@ namespace Enemies
             if (Map != null) Map.OnMoved -= HandleMoved;
         }
 
-        /// <summary>무작위 시드로 새 지도를 만들어 방을 일직선으로 깔고, 플레이어를 출발 구간에 세워 전투를 시작한 뒤 1층 표지판을 세운다.</summary>
-        public void StartRun()
+        /// <summary>던전의 지도 규칙과 무작위 시드로 새 지도를 만들어 방을 일직선으로 깔고, 전투를 시작해 플레이어를 출발 구간에 세운 뒤 1층 표지판을 세운다.</summary>
+        /// <param name="target">고른 던전</param>
+        public void StartRun(DungeonData target)
         {
+            dungeon = target;
             if (Map != null) Map.OnMoved -= HandleMoved;
-            Map = new MapProgress(MapGenerator.Generate(mapData, UnityEngine.Random.Range(int.MinValue, int.MaxValue)));
+            Map = new MapProgress(MapGenerator.Generate(dungeon.MapData, UnityEngine.Random.Range(int.MinValue, int.MaxValue)));
             Map.OnMoved += HandleMoved;
             corridorBuilder.Build(Map.Graph.Seed, Map.Graph.FloorCount + 1);
+            player.EnterBattle();   // 복귀 위치(지도 책상 앞)를 기억한 뒤 옮긴다
             player.Teleport(entryPoint.position);
-            player.EnterBattle(battleArea);
             player.transform.rotation = layout.Facing;
             ShowSigns(0, Map.Graph.GetFloor(0));
         }
 
-        /// <summary>방 전투가 끝나면 얻은 전리품이 있을 때 정리 화면을 열고, 닫히면(없으면 바로) 다음 방 표지판을 세운다 (보스전이 끝나면 세우지 않음).</summary>
+        /// <summary>방 전투가 끝나면(보스면 던전 클리어를 기록) 얻은 전리품이 있을 때 정리 화면을 열고, 닫히면(없으면 바로) 다음 방 표지판을 세운다 (보스전이 끝나면 세우지 않음).</summary>
         /// <param name="evt">전투 종료 이벤트</param>
         private void HandleBattleCleared(BattleClearedEvent evt)
         {
+            if (evt.IsBoss) Managers.Player.Dungeons.MarkCleared(dungeon);
             if (Managers.Player.Run.RoomLoot.Counts.Count == 0)
             {
                 HandleSorted(evt.IsBoss);
@@ -205,10 +207,10 @@ namespace Enemies
         {
             signBoard.Hide();
             roomBanner.Show($"방 {node.Floor + 1} / {Map.Graph.FloorCount} · {GetNodeName(node.Type)}");
-            FloorScale floorScale = mapData.GetFloorScale(node.Floor);
+            FloorScale floorScale = dungeon.MapData.GetFloorScale(node.Floor);
             if (restCampfire != null) restCampfire.Hide();
             restPending = node.Type == EMapNodeType.Rest;
-            if (node.Type == EMapNodeType.Boss) spawner.SetNextBoss(mapData.Boss, floorScale);
+            if (node.Type == EMapNodeType.Boss) spawner.SetNextBoss(dungeon.MapData.Boss, floorScale);
             else if (restPending) spawner.SetNextWave(Array.Empty<(EnemyData, Vector3)>(), floorScale);   // 휴식 방에는 적을 세우지 않는다
             else spawner.SetNextWave(PickWave(node.Floor), floorScale);
             corridorBuilder.OpenGate(node.Floor);   // 층 n을 고를 때 서 있는 방은 n번
@@ -221,12 +223,12 @@ namespace Enemies
         private List<(EnemyData data, Vector3 position)> PickWave(int floor)
         {
             wave.Clear();
-            List<EnemyTemplate> candidates = mapData.Templates.Where(template => template.Covers(floor)).ToList();
-            if (candidates.Count == 0) candidates = mapData.Templates.ToList();
+            List<EnemyTemplate> candidates = dungeon.MapData.Templates.Where(template => template.Covers(floor)).ToList();
+            if (candidates.Count == 0) candidates = dungeon.MapData.Templates.ToList();
             if (candidates.Count == 0) return wave;
             foreach (EnemyTemplate.Slot slot in candidates[UnityEngine.Random.Range(0, candidates.Count)].Slots)
             {
-                EnemyData data = mapData.FindEnemy(slot.EnemyId);
+                EnemyData data = dungeon.MapData.FindEnemy(slot.EnemyId);
                 if (data != null) wave.Add((data, slot.Position));
             }
             return wave;

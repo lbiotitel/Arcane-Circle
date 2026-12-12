@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MapEditor
 {
-    // 지도 데이터를 골라 생성 규칙·적 목록·보스(적 데이터 포함)·층 배율을 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
+    // 던전을 골라 던전 정보(이름·아이콘·지도 위치·선행 던전·지도 규칙)와 그 지도 규칙의 생성 규칙·적 목록·보스·층 배율을 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
     public class MapEditorWindow : EditorWindow
     {
         private const string MAP_FOLDER = "Assets/05_ScriptableObjects/Map";
@@ -18,8 +18,11 @@ namespace MapEditor
 
         private const float TABLE_FLOOR_WIDTH = 70f;   // 층 배율 표의 층 칸 너비 (px)
 
-        private readonly List<MapGenerationData> maps = new List<MapGenerationData>();
-        private MapGenerationData selected;
+        private readonly List<DungeonData> dungeons = new List<DungeonData>();
+        private DungeonData selectedDungeon;
+        private SerializedObject dungeonSerialized;
+
+        private MapGenerationData selected;      // 고른 던전의 지도 규칙, 없으면 null
         private SerializedObject serialized;
         private int templateIndex;
 
@@ -37,17 +40,17 @@ namespace MapEditor
             GetWindow<MapEditorWindow>("Map Editor");
         }
 
-        /// <summary>지도 데이터 목록을 읽는다.</summary>
+        /// <summary>던전 목록을 읽는다.</summary>
         private void OnEnable()
         {
-            RefreshMaps();
+            RefreshDungeons();
         }
 
         /// <summary>프로젝트 에셋이 바뀌면 목록을 다시 읽는다.</summary>
         private void OnProjectChange()
         {
             assetSerialized.Clear();
-            RefreshMaps();
+            RefreshDungeons();
             Repaint();
         }
 
@@ -56,39 +59,49 @@ namespace MapEditor
         {
             EditorGUILayout.BeginHorizontal();
             DrawList();
-            if (selected == null) EditorGUILayout.HelpBox("왼쪽에서 지도 데이터를 고르세요.", MessageType.Info);
+            if (selectedDungeon == null) EditorGUILayout.HelpBox("왼쪽에서 던전을 고르세요.", MessageType.Info);
             else
             {
-                serialized.Update();
+                serialized?.Update();
                 DrawSettings();
-                DrawTemplates();
-                serialized.ApplyModifiedProperties();
+                if (selected != null) DrawTemplates();
+                serialized?.ApplyModifiedProperties();
             }
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>지도 데이터 에셋 목록을 그린다.</summary>
+        /// <summary>던전 에셋 목록을 이름(없으면 파일명)으로 그린다.</summary>
         private void DrawList()
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(LIST_WIDTH));
-            EditorGUILayout.LabelField("지도 데이터", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("던전", EditorStyles.boldLabel);
             listScroll = EditorGUILayout.BeginScrollView(listScroll, EditorStyles.helpBox);
-            foreach (MapGenerationData map in maps)
+            foreach (DungeonData dungeon in dungeons)
             {
-                if (map == null) continue;
-                bool isSelected = map == selected;
-                if (GUILayout.Toggle(isSelected, map.name, EditorStyles.toolbarButton) && !isSelected) Select(map);
+                if (dungeon == null) continue;
+                bool isSelected = dungeon == selectedDungeon;
+                string label = string.IsNullOrEmpty(dungeon.DisplayName) ? dungeon.name : $"{dungeon.DisplayName} ({dungeon.name})";
+                if (GUILayout.Toggle(isSelected, label, EditorStyles.toolbarButton) && !isSelected) Select(dungeon);
             }
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>생성 규칙, 적 목록·보스와 적 상세, 층 배율, 템플릿 생성 설정과 생성 버튼을 그린다.</summary>
+        /// <summary>던전 정보를 그리고 지도 규칙이 바뀌면 다시 고른다. 지도 규칙이 있으면 생성 규칙·적·층 배율·템플릿 생성 설정을 이어 그린다.</summary>
         private void DrawSettings()
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(SETTINGS_WIDTH));
             settingsScroll = EditorGUILayout.BeginScrollView(settingsScroll);
-            EditorGUILayout.LabelField("지도 생성 규칙", EditorStyles.boldLabel);
+            DrawDungeon();
+            if (selected == null)
+            {
+                EditorGUILayout.HelpBox("지도 규칙(Map Data)을 연결하면 아래 설정과 템플릿을 편집할 수 있습니다.", MessageType.Info);
+                EditorGUILayout.EndScrollView();
+                EditorGUILayout.EndVertical();
+                return;
+            }
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField($"지도 생성 규칙 ({selected.name})", EditorStyles.boldLabel);
             DrawProperties("floorCount", "columnCount", "pathCount", "weights", "fixedFloors");
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("적", EditorStyles.boldLabel);
@@ -105,6 +118,18 @@ namespace MapEditor
             if (GUILayout.Button("템플릿 생성 (층 구간별, 기존 템플릿을 덮어씀)")) GenerateTemplates();
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>던전 정보 필드를 그리고, 지도 규칙이 바뀌었으면 편집 대상을 바꾼다.</summary>
+        private void DrawDungeon()
+        {
+            EditorGUILayout.LabelField("던전", EditorStyles.boldLabel);
+            dungeonSerialized.Update();
+            foreach (string propertyName in new[] { "id", "displayName", "icon", "mapPosition", "requiredDungeon", "mapData" })
+            {
+                EditorGUILayout.PropertyField(dungeonSerialized.FindProperty(propertyName), true);
+            }
+            if (dungeonSerialized.ApplyModifiedProperties() && selectedDungeon.MapData != selected) SelectMap(selectedDungeon.MapData);
         }
 
         /// <summary>적 목록과 보스의 적 데이터를 접었다 펴서 바로 고치게 그린다.</summary>
@@ -306,28 +331,43 @@ namespace MapEditor
             templateIndex = 0;
         }
 
-        /// <summary>지도 데이터를 고르고 편집용 직렬화 객체를 만든다.</summary>
-        /// <param name="map">고를 지도 데이터</param>
-        private void Select(MapGenerationData map)
+        /// <summary>던전을 고르고 편집용 직렬화 객체를 만든 뒤 그 던전의 지도 규칙을 고른다.</summary>
+        /// <param name="dungeon">고를 던전</param>
+        private void Select(DungeonData dungeon)
+        {
+            selectedDungeon = dungeon;
+            dungeonSerialized = new SerializedObject(dungeon);
+            SelectMap(dungeon.MapData);
+        }
+
+        /// <summary>지도 규칙을 편집 대상으로 정하고 편집용 직렬화 객체를 만든다 (없으면 비운다).</summary>
+        /// <param name="map">고를 지도 규칙, 없으면 null</param>
+        private void SelectMap(MapGenerationData map)
         {
             selected = map;
-            serialized = new SerializedObject(map);
+            serialized = map != null ? new SerializedObject(map) : null;
             assetSerialized.Clear();
             expandedEnemies.Clear();
             templateIndex = 0;
             GUI.FocusControl(null);
         }
 
-        /// <summary>지도 폴더의 지도 데이터를 다시 읽고, 고른 에셋이 사라졌으면 선택을 푼다.</summary>
-        private void RefreshMaps()
+        /// <summary>지도 폴더의 던전을 다시 읽고, 고른 던전이 사라졌으면 선택을 풀며 지도 규칙 연결이 바뀌었으면 다시 고른다.</summary>
+        private void RefreshDungeons()
         {
-            maps.Clear();
-            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(MapGenerationData), new[] { MAP_FOLDER }))
+            dungeons.Clear();
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(DungeonData), new[] { MAP_FOLDER }))
             {
-                maps.Add(AssetDatabase.LoadAssetAtPath<MapGenerationData>(AssetDatabase.GUIDToAssetPath(guid)));
+                dungeons.Add(AssetDatabase.LoadAssetAtPath<DungeonData>(AssetDatabase.GUIDToAssetPath(guid)));
             }
-            if (selected != null && !maps.Contains(selected)) selected = null;
-            if (selected == null && maps.Count > 0) Select(maps[0]);
+            if (selectedDungeon != null && !dungeons.Contains(selectedDungeon)) selectedDungeon = null;
+            if (selectedDungeon == null)
+            {
+                if (dungeons.Count > 0) Select(dungeons[0]);
+                else SelectMap(null);
+                return;
+            }
+            if (selectedDungeon.MapData != selected) SelectMap(selectedDungeon.MapData);
         }
     }
 }

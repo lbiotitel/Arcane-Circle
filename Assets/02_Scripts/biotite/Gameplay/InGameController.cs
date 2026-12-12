@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using Currencies;
 using Cysharp.Threading.Tasks;
 using Enemies;
 using Enemies.UI;
 using GameEvents;
+using Maps;
+using Maps.UI;
 using SceneSystem;
 using Skills.UI;
 using SkillTree;
@@ -10,7 +13,7 @@ using SkillTree.UI;
 using UISystem;
 using UnityEngine;
 
-// 인게임(오두막) 씬 진입점, 모델과 Presenter를 만들어 연결하고 전투 포탈에 들어가면 배틀씬을 올린다 (전투 진행은 배틀씬의 BattleController)
+// 인게임(오두막) 씬 진입점, 모델과 Presenter를 만들어 연결하고 던전 지도에서 던전을 고르면 배틀씬을 올린다 (전투 진행은 배틀씬의 BattleController)
 public class InGameController : MonoBehaviour
 {
     [SerializeField] private Transform playerSpawnPoint;   // 플레이어를 만들 위치
@@ -40,6 +43,7 @@ public class InGameController : MonoBehaviour
     private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
     private StatPresenter statPresenter;             // 패시브 트리 시트를 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
+    private DungeonMapUI dungeonMapUI;               // 처음 열 때 생성된다
 
     /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 트리 런타임과 스탯 반영기, HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
@@ -56,7 +60,7 @@ public class InGameController : MonoBehaviour
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
         player.OnBattleChanged += HandleBattleChanged;
-        events.Subscribe<BattleEnterRequestedEvent>(HandleBattleEnterRequested);
+        events.Subscribe<DungeonMapOpenRequestedEvent>(HandleDungeonMapOpenRequested);
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         events.Subscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
         events.Subscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
@@ -78,19 +82,33 @@ public class InGameController : MonoBehaviour
         crosshairPresenter?.Dispose();
         statPresenter?.Dispose();
         skillTreeStatApplier?.Dispose();
-        events?.Unsubscribe<BattleEnterRequestedEvent>(HandleBattleEnterRequested);
+        events?.Unsubscribe<DungeonMapOpenRequestedEvent>(HandleDungeonMapOpenRequested);
         events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         events?.Unsubscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
         events?.Unsubscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
         ui?.Clear();
+        if (dungeonMapUI != null) dungeonMapUI.OnDungeonSelected -= HandleDungeonSelected;
         if (player != null) player.OnBattleChanged -= HandleBattleChanged;
     }
 
-    /// <summary>전환 중이 아니면 오두막은 둔 채 배틀씬을 위에 올린다 (배틀씬의 BattleController가 판을 시작한다).</summary>
-    /// <param name="evt">전투 진입 요청 이벤트</param>
-    private void HandleBattleEnterRequested(BattleEnterRequestedEvent evt)
+    /// <summary>던전 지도 시트를 열고(처음이면 선택 이벤트를 구독) 던전마다 열렸는지 넘긴다.</summary>
+    /// <param name="evt">던전 지도 열기 요청 이벤트</param>
+    private void HandleDungeonMapOpenRequested(DungeonMapOpenRequestedEvent evt)
+    {
+        dungeonMapUI = ui.Sheet.Open<DungeonMapUI>(created => created.OnDungeonSelected += HandleDungeonSelected);
+        DungeonRecord record = Managers.Player.Dungeons;
+        List<(DungeonData, bool)> entries = new List<(DungeonData, bool)>();
+        foreach (DungeonData dungeon in Managers.Resource.GetAll<DungeonData>()) entries.Add((dungeon, record.IsOpen(dungeon)));
+        dungeonMapUI.Show(entries);
+    }
+
+    /// <summary>전환 중이 아니면 고른 던전을 기억하고 지도를 닫은 뒤, 오두막은 둔 채 배틀씬을 위에 올린다 (배틀씬의 BattleController가 판을 시작한다).</summary>
+    /// <param name="dungeon">고른 던전</param>
+    private void HandleDungeonSelected(DungeonData dungeon)
     {
         if (Managers.Scene.IsTransitioning) return;
+        Managers.Player.SelectedDungeon = dungeon;
+        ui.Sheet.Close(dungeonMapUI);
         Managers.Scene.NewTransition().WithOverlay().LoadScene(EScene.BattleScene).KeepActiveScene().RunAsync().Forget();
     }
 

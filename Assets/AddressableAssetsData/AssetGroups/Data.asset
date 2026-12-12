@@ -29,6 +29,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 5a4b5588aeccdf14bb9f37a1ffb6c13a
+    m_Address: Data/Dungeon/Forest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5f3018c5d30c4ae4da62065578e3e2ed
     m_Address: Data/SkillTreeAsset
     m_ReadOnly: 0

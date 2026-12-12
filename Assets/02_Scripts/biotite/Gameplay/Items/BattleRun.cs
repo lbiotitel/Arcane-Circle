@@ -9,7 +9,7 @@ namespace Items
     public class BattleRun
     {
         private const int BACKPACK_WIDTH = 6;
-        private const int BACKPACK_HEIGHT = 8;   // 최대 크기, 열린 칸은 가방 칸 스탯으로 정한다
+        private const int BACKPACK_HEIGHT = 10;  // 최대 크기, 열린 칸은 가방 칸 스탯으로 정한다
 
         private float startTime;
 
