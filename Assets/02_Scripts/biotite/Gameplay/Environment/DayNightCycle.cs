@@ -49,6 +49,22 @@ public class DayNightCycle : MonoBehaviour
         Apply();
     }
 
+    /// <summary>시각을 바로 바꾸고 적용한다 (날짜는 그대로).</summary>
+    /// <param name="hour">바꿀 시각 (0~24)</param>
+    public void SetHour(float hour)
+    {
+        TimeOfDay = Mathf.Repeat(hour / 24f, 1f);
+        Apply();
+    }
+
+    /// <summary>시각은 두고 하루를 넘겨 하루가 끝났다고 알린다.</summary>
+    public void SkipDay()
+    {
+        DaysPassed++;
+        OnOneDayFinished?.Invoke();
+        Apply();
+    }
+
     /// <summary>지금 시각에 맞춰 해·주변광·등불을 바꾸고 UI에 알린다.</summary>
     private void Apply()
     {

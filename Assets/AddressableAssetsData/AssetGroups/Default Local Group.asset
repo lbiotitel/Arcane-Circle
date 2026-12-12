@@ -22,6 +22,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 00ca5262a035496459551af64a9485f0
+    m_Address: Data/Loot_OrcBone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 02afd7a585d194d419c33ed7c1e8bfce
     m_Address: Data/Skill/Thunderstrike
     m_ReadOnly: 0
@@ -113,6 +120,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 115a7c14b713dc64681bd63d0f0e1c3b
+    m_Address: Data/Loot_BrokenAxe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 12fa4bfb14523ad41a788bb4c7ec15e4
     m_Address: Data/Item/SpellBook_Riftbolt
     m_ReadOnly: 0
@@ -129,6 +143,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 143d2edb2c8d3454ea6fc5fccf94d359
     m_Address: Data/Item/SpellBook_Fireball
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 145b81635f7851647aeb6bfe428c31f9
+    m_Address: Data/Loot_WolfPelt
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -470,6 +491,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 33ff7c2eb20648f47adc341cfa529128
+    m_Address: Data/Loot_BeastSkull
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 371fa6cb03643034ca66a7f24f3aaa2d
     m_Address: Data/Skill/Thunderbird
     m_ReadOnly: 0
@@ -736,6 +764,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 5426149b27c768c4d9631bcaba707fec
+    m_Address: Data/Loot_RawMeat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 548753a2ea69db145bf12f81f054f27e
     m_Address: Data/Skill/ArcaneOrb
     m_ReadOnly: 0
@@ -850,6 +885,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 6109c88c1350ef24dae038f47fd28990
     m_Address: Data/Item/SpellBook_BubbleBurst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 615dd9e2c7f4f7a4f9af43922cfdeb34
+    m_Address: Data/Loot_ThrowingAxe
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -1317,8 +1359,22 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 9781aaff6bcf8a04c85c82518974377d
+    m_Address: Data/Loot_GoblinEar
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 98fcd3f86244c7d4193844aed3bbd13c
     m_Address: Data/Item/SpellBook_Overload
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 994be297c2e9f7b41ab8765434e43dda
+    m_Address: Data/Loot_StolenPouch
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -1387,6 +1443,20 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: a08b0a343c2702a4f9d7c0b6ae203fa7
+    m_Address: Data/Loot_OrcTusk
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a12bba3492860714fa28fa0234bad806
+    m_Address: Data/Loot_BerserkerFang
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a17e91ef873ec694d8b939bc92b6d22b
     m_Address: Data/Item/SpellBook_IceNeedles
     m_ReadOnly: 0
@@ -1431,6 +1501,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: adff17eb9ee770f499a5cb75b31c9e20
     m_Address: Data/Item/SpellBook_ManaPrison
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ae566ca4c4b60c8439ba4d400f48db96
+    m_Address: Data/Loot_WarBanner
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -1499,8 +1576,22 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b3a2774e31b65144a9ce1f189fcc084e
+    m_Address: Data/Loot_ChiefSkull
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b49c06767ada4434cad4def0c30a69e5
     m_Address: Data/Item/SpellBook_Starfall
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5d39ecd35f705148abe9a573b0bf6dc
+    m_Address: Data/Loot_WargHide
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -1534,8 +1625,22 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b92686cfe1109a5469ca8ef64c08988b
+    m_Address: Data/Loot_OldShield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b9a42dbe0485c214e80c3e1d248a2ae1
     m_Address: Data/Skill/ArcaneBolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ba291520e89acda4ba073cbadd1710b2
+    m_Address: Data/Loot_RustyDagger
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data

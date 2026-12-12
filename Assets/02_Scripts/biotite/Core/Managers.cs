@@ -1,5 +1,6 @@
 using System;
 using AudioSystem;
+using DG.Tweening;
 using GameEvents;
 using ResourceSystem;
 using SceneSystem;
@@ -9,6 +10,9 @@ using UnityEngine;
 // 앱 전체 유일 싱글톤, 항상 로드돼 있는 Bootstrap 씬에 두고 하위 시스템은 순수 클래스로 합성한다
 public class Managers : MonoBehaviour
 {
+    private const int TWEEN_CAPACITY = 1500;      // 동시에 돌 수 있는 트윈 수 (보상 DOJump가 몰릴 때 500까지 늘어난 적 있음)
+    private const int SEQUENCE_CAPACITY = 300;    // 동시에 돌 수 있는 시퀀스 수
+
     private static Managers instance;
 
     private EventManager events;
@@ -37,7 +41,7 @@ public class Managers : MonoBehaviour
         }
     }
 
-    /// <summary>유일 인스턴스로 등록하고 하위 시스템을 만든다. 이미 있으면 자신을 파괴한다.</summary>
+    /// <summary>유일 인스턴스로 등록하고 DOTween 용량을 잡은 뒤 하위 시스템을 만든다. 이미 있으면 자신을 파괴한다.</summary>
     private void Awake()
     {
         if (instance != null)
@@ -46,6 +50,7 @@ public class Managers : MonoBehaviour
             return;
         }
         instance = this;
+        DOTween.SetTweensCapacity(TWEEN_CAPACITY, SEQUENCE_CAPACITY);
 
         events = new EventManager();
         player = new PlayerProgress();

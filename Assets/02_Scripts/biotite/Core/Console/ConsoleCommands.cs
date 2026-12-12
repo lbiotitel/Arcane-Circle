@@ -15,6 +15,7 @@ public static class ConsoleCommands
     private const int MAX_SPAWN_COUNT = 20;      // 한 번에 생성할 수 있는 최대 수량
     private const float SPAWN_DISTANCE = 1.5f;   // 시점 앞 생성 거리 (m)
     private const float SPAWN_SPACING = 0.4f;    // 여러 개를 옆으로 늘어놓는 간격 (m)
+    private const int MAX_LOOT_COUNT = 999;      // 한 번에 넣을 수 있는 최대 전리품 수량
 
     private static readonly Dictionary<EStatType, StatModifier> consoleModifiers = new Dictionary<EStatType, StatModifier>();   // 스탯별로 콘솔이 건 보정 모디파이어
 
@@ -33,6 +34,97 @@ public static class ConsoleCommands
         console.Register("Remove All Relics", "Remove All Relics", RemoveAllRelics);
         console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
         console.Register("Allocate All Nodes", "Allocate All Nodes", AllocateAllNodes);
+        console.Register("Set Time", "Set Time <시각 0~24>", SetTime);
+        console.Register("Skip Day", "Skip Day", SkipDay);
+        console.Register("Add Loot", "Add Loot <전리품 id> [수량]", AddLoot, LootIds);
+        console.Register("Add All Loot", "Add All Loot [수량]", AddAllLoot);
+    }
+
+    /// <summary>하루 시각을 바꾼다.</summary>
+    /// <param name="args">[시각 0~24]</param>
+    /// <returns>결과 메시지</returns>
+    private static string SetTime(string[] args)
+    {
+        if (args.Length != 1
+            || !float.TryParse(args[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float hour)
+            || hour < 0f || hour > 24f)
+        {
+            return "사용법: Set Time <시각 0~24>";
+        }
+        DayNightCycle cycle = UnityEngine.Object.FindFirstObjectByType<DayNightCycle>();
+        if (cycle == null) return "이 씬에 낮밤 주기가 없음";
+        cycle.SetHour(hour);
+        return $"시각 {hour:0.##}시로 바꿈";
+    }
+
+    /// <summary>하루를 넘긴다 (지난 날 수 +1, 하루 끝 이벤트 발생).</summary>
+    /// <param name="args">없음</param>
+    /// <returns>결과 메시지</returns>
+    private static string SkipDay(string[] args)
+    {
+        if (args.Length != 0) return "사용법: Skip Day";
+        DayNightCycle cycle = UnityEngine.Object.FindFirstObjectByType<DayNightCycle>();
+        if (cycle == null) return "이 씬에 낮밤 주기가 없음";
+        cycle.SkipDay();
+        return $"하루를 넘김 (지난 날 {cycle.DaysPassed}일)";
+    }
+
+    /// <summary>자동완성용 전리품 id 목록을 만든다.</summary>
+    /// <returns>로드된 전리품 id</returns>
+    private static IEnumerable<string> LootIds()
+    {
+        foreach (LootData loot in Managers.Resource.GetAll<LootData>())
+        {
+            yield return loot.Id;
+        }
+    }
+
+    /// <summary>수량 인자를 읽는다. 없으면 1이다.</summary>
+    /// <param name="args">인자 목록</param>
+    /// <param name="index">수량 인자 위치</param>
+    /// <param name="count">읽은 수량</param>
+    /// <returns>올바른 수량인지</returns>
+    private static bool TryParseLootCount(string[] args, int index, out int count)
+    {
+        count = 1;
+        if (args.Length <= index) return true;
+        return int.TryParse(args[index], NumberStyles.Integer, CultureInfo.InvariantCulture, out count) && count >= 1 && count <= MAX_LOOT_COUNT;
+    }
+
+    /// <summary>id가 같은 전리품을 정산된 보관함에 바로 넣는다.</summary>
+    /// <param name="args">[전리품 id, 수량(생략하면 1)]</param>
+    /// <returns>결과 메시지</returns>
+    private static string AddLoot(string[] args)
+    {
+        if (args.Length < 1 || args.Length > 2 || !TryParseLootCount(args, 1, out int count))
+        {
+            return $"사용법: Add Loot <전리품 id> [수량 1~{MAX_LOOT_COUNT}]";
+        }
+        foreach (LootData loot in Managers.Resource.GetAll<LootData>())
+        {
+            if (!string.Equals(loot.Id, args[0], StringComparison.OrdinalIgnoreCase)) continue;
+            Managers.Player.Loot.Add(loot, count);
+            return $"{loot.DisplayName}({loot.Id}) +{count} → {Managers.Player.Loot.Get(loot)}개";
+        }
+        return $"'{args[0]}' id의 전리품이 없음";
+    }
+
+    /// <summary>모든 전리품을 정산된 보관함에 수량만큼 넣는다.</summary>
+    /// <param name="args">[수량(생략하면 1)]</param>
+    /// <returns>결과 메시지</returns>
+    private static string AddAllLoot(string[] args)
+    {
+        if (args.Length > 1 || !TryParseLootCount(args, 0, out int count))
+        {
+            return $"사용법: Add All Loot [수량 1~{MAX_LOOT_COUNT}]";
+        }
+        int kinds = 0;
+        foreach (LootData loot in Managers.Resource.GetAll<LootData>())
+        {
+            Managers.Player.Loot.Add(loot, count);
+            kinds++;
+        }
+        return $"전리품 {kinds}종을 {count}개씩 넣음";
     }
 
     /// <summary>남은 노드 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 할당한다.</summary>

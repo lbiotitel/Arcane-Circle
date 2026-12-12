@@ -16,19 +16,22 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, `TrySpend(loot, amount)`(손님 판매용 빼기), 변경 이벤트 `OnLootChanged(loot, old, new)`. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
 - 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`
 
+## 완료
+
 ### [hoon → biotite] 전리품 에셋에 Addressables DATA 라벨 붙이기 (2026-12-12)
 - 내용: `05_ScriptableObjects/Loot`의 전리품 15종이 Addressables `DATA` 라벨에 없어서 `Managers.Resource.GetAll<LootData>()`가 0개다. 손님 창구는 전체 전리품 중에서 요청을 고르는데, 지금은 임시로 `CustomerWindow` 프리팹에 15개를 직접 넣어 둠. 라벨을 붙여 주면 hoon이 `GetAll<LootData>()`로 바꾸고 임시 목록을 지운다 (아래 `Add Loot` 자동완성에도 필요)
 - 관련 파일: `05_ScriptableObjects/Loot/`, `hoon/Customer/CustomerWindow.cs`
+- 처리: 15종을 Default Local Group에 주소 `Data/<에셋 이름>`, 라벨 `Data`로 등록함. `GetAll<LootData>()`로 15개를 얻을 수 있다
 
 ### [hoon → biotite] 콘솔 명령: 시각 바꾸기·날 넘기기 (2026-12-12)
 - 내용: 손님 창구(6~18시 영업, 날짜에 따라 요구량 증가)를 시험하려고 F1 콘솔에 `Set Time <시각 0~24>`(예: `Set Time 18`)와 `Skip Day`(지난 날 수 +1, `OnOneDayFinished`도 발생)를 추가해 달라. 지금 `DayNightCycle.TimeOfDay`·`DaysPassed`는 바깥에서 바꿀 수 없어서 설정 메서드가 필요하다
 - 관련 파일: `biotite/Core/Console/ConsoleCommands.cs`, `biotite/Gameplay/Environment/DayNightCycle.cs`
+- 처리: `DayNightCycle.SetHour(float)`·`SkipDay()` 추가. 콘솔 `Set Time <0~24>`, `Skip Day`(지난 날 +1, `OnOneDayFinished` 발생)
 
 ### [hoon → biotite] 콘솔 명령: 보관 전리품 얻기 (2026-12-12)
 - 내용: 손님 판매·도매상(30개 이상 쌓인 종류를 사 감) 시험용으로 `Add Loot <전리품 id> [수량]`(자동완성 전체 전리품 id)과 `Add All Loot [수량]`을 추가해 달라. 월드에 떨어뜨리는 `Spawn Item`과 달리 정산된 보관함 `Managers.Player.Loot.Add`에 바로 넣는다. 전리품 목록은 위 DATA 라벨 요청이 처리되면 `GetAll<LootData>()`로 얻을 수 있다
 - 관련 파일: `biotite/Core/Console/ConsoleCommands.cs`, `biotite/Gameplay/Items/LootContainer.cs`
-
-## 완료
+- 처리: 콘솔 `Add Loot <전리품 id> [수량]`(자동완성 전체 전리품 id), `Add All Loot [수량]` 추가. 수량 생략 1, 최대 999. `Managers.Player.Loot.Add`로 보관함에 바로 넣는다
 
 ### [biotite → hoon] EStatType.SpellPower → Attack 이름 변경 (2026-12-11)
 - 내용: 주문력(`SpellPower`)을 공격력(`Attack`)으로 바꿨다 (번호 6 그대로라 에셋 값은 유지). 지금은 `[Obsolete] SpellPower = Attack` 별칭을 남겨 hoon 코드가 컴파일되지만 경고가 난다. `EStatType.SpellPower`를 `EStatType.Attack`으로, 표시 이름 "주문력"을 "공격력"으로 바꿔 주면 별칭을 지운다. 참고로 적 데이터(`EnemyData`)의 `baseHp`는 `statBlock`의 `MaxHp`로 옮겼다 (`BaseHp` 프로퍼티는 그대로 쓸 수 있음)
