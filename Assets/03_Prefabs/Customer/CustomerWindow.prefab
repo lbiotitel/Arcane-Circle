@@ -2205,15 +2205,20 @@ MonoBehaviour:
   startOffset: {x: 0, y: -0.4, z: 0.5}
   targetHeight: 1.1
   labelHeight: 2
-  startInterval: 0.12
-  minInterval: 0.04
-  intervalDecay: 0.85
+  minDuration: 1
+  maxDuration: 5
+  minDurationCount: 10
+  maxDurationCount: 100000
+  iconsPerSecond: 40
+  prewarmCount: 40
+  throwEase: 4
   flightDuration: 0.35
   jumpPower: 0.5
   totalHoldTime: 0.6
   throwSfxKey: 
   coinSfxKey: 
   totalSfxKey: 
+  sfxMinGap: 0.05
 --- !u!1 &5692623865770036033
 GameObject:
   m_ObjectHideFlags: 0

@@ -112,12 +112,13 @@ namespace Pot
             HoonManagers.Relics.Acquire(HoonManagers.Relics.TryRoll(ERelicSource.Pot, (float)random.NextDouble()));
         }
 
-        /// <summary>물건의 마법서 데이터를 찾는다. (임시: PickableItem.Data가 protected라 표시 이름으로 찾는다, 이름은 모두 다름)</summary>
+        /// <summary>물건의 마법서 데이터를 반환한다.</summary>
         /// <param name="item">찾을 물건</param>
-        /// <returns>마법서 데이터, 마법서가 아니면 null</returns>
+        /// <returns>합성할 수 있는 마법서 데이터, 마법서가 아니거나 스킬이 없으면 null</returns>
         private SpellBookData FindBook(PickableItem item)
         {
-            return pool.Find(book => book.DisplayName == item.DisplayName);
+            SpellBookData book = item.Data as SpellBookData;
+            return book != null && pool.Contains(book) ? book : null;
         }
 
         /// <summary>그 등급 마법서 중 하나를 무작위로 고른다.</summary>

@@ -33,7 +33,7 @@ namespace Relics
         [ContextMenu("효과 추가/스탯")]
         private void AddStatEffect()
         {
-            effects.Add(new StatEffect(Stats.EStatType.SpellPower, Stats.EStatModType.PercentAdd, 0.1d));
+            effects.Add(new StatEffect(Stats.EStatType.Attack, Stats.EStatModType.PercentAdd, 0.1d));
         }
 
         /// <summary>인스펙터 메뉴: 확률형 획득처를 하나 추가한다.</summary>

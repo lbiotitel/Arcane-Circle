@@ -12,8 +12,7 @@ namespace Relics
     {
         private static readonly Dictionary<EStatType, string> statNames = new Dictionary<EStatType, string>
         {
-            { EStatType.MaxMana, "최대 마나" }, { EStatType.ManaRegen, "자동 마나" }, { EStatType.ManaCostMultiplier, "마나 소모" },
-            { EStatType.SpellPower, "주문력" }, { EStatType.Damage, "피해" }, { EStatType.CritChance, "크리티컬 확률" },
+            { EStatType.Attack, "공격력" }, { EStatType.AttackSpeed, "공격 속도" }, { EStatType.Damage, "피해" }, { EStatType.CritChance, "크리티컬 확률" },
             { EStatType.CritDamage, "크리티컬 데미지" }, { EStatType.CooldownAcceleration, "쿨타임 가속" },
             { EStatType.WaterDamage, "물 데미지" }, { EStatType.FireDamage, "불 데미지" }, { EStatType.EarthDamage, "땅 데미지" },
             { EStatType.LightDamage, "빛 데미지" }, { EStatType.DarkDamage, "어둠 데미지" }, { EStatType.AllElementDamage, "전 속성 데미지" },
@@ -48,7 +47,7 @@ namespace Relics
             stats.AddModifier(stat, new StatModifier(value, modType, source));
         }
 
-        /// <summary>합산 방식에 맞춰 "주문력 +20%" 같은 문구를 만든다.</summary>
+        /// <summary>합산 방식에 맞춰 "공격력 +20%" 같은 문구를 만든다.</summary>
         /// <returns>한 줄 효과 설명</returns>
         public override string Describe()
         {

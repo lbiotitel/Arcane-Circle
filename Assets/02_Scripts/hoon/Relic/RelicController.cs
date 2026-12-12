@@ -25,14 +25,8 @@ namespace Relics
             {
                 return;
             }
-            applier = new RelicEffectApplier(HoonManagers.Relics);
+            applier = new RelicEffectApplier(HoonManagers.Relics, Managers.Event, FindFirstObjectByType<Player>());   // 데이터를 기다리는 동안 이미 생성된 플레이어 포함
             acquirePresenter = new RelicAcquirePresenter(HoonManagers.Relics, Managers.UI.Popup);
-        }
-
-        /// <summary>플레이어가 새로 생겼으면 유물 효과를 다시 건다.</summary>
-        private void Update()
-        {
-            applier?.Tick();
         }
 
         /// <summary>적용기와 Presenter 구독을 해제한다.</summary>

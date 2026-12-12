@@ -118,7 +118,7 @@ classDiagram
 - 손님 비율 (12-12): 전리품 5 : 마법서 5 : 도매상 1 (만들 수 있는 손님끼리 비율).
   - 전리품 손님: 가졌는지 상관없이 전체 전리품 중 1종을 `1~5개 × 1.15^지난 날 수`개 요구 (부족하면 [팔기] 막힘, 대화 중 바뀌면 다시 갱신).
   - 도매상: 30개 이상 쌓인 종류가 있을 때만, 그 종류의 20~50%를 기본가 ×0.8로 사 감 (`BulkLootRequestSource` → `BulkLootRequest`).
-  - 던지기 연출: 개수와 상관없이 `throwDuration`(1.5초) 안에 모두 던짐 (`throwEase` OutQuad로 처음엔 띄엄띄엄), 효과음은 `sfxMinGap` 0.05초 간격 제한. 500개도 약 2.5초·fps 110 이상.
+  - 던지기 연출: 던지는 시간 = 1초(10개 이하)~5초(10만 개 이상), 개수 10배마다 +1초. 아이콘 수 = min(개수, 시간 × 초당 40), 많으면 아이콘 하나가 여러 개분 골드를 실음. 풀 40개 미리 생성, `throwEase` InOutSine, 효과음 `sfxMinGap` 0.05초. 30만 개도 동시 비행 35개·평균 160fps.
   - 진행도는 날짜(`DayNightCycle.DaysPassed`) 기준 — biotite에 저장되는 최고 단계가 없어서.
   - 임시: 전리품 목록은 `CustomerWindow.loots`(프리팹에 15개). Loot 에셋이 Addressables `DATA` 라벨에 들어가면 `GetAll<LootData>()`로 교체.
 - 남은 것: 효과음 키, 진짜 에셋, 조사(을/를) 처리, GameScene 배치(biotite와 조율).

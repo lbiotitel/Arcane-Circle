@@ -15,8 +15,13 @@ namespace Customer
         [SerializeField] private Vector3 startOffset = new Vector3(0f, -0.4f, 0.5f);   // 카메라 기준 던지기 시작점
         [SerializeField] private float targetHeight = 1.1f;          // 손님 위치에서 아이콘이 닿을 높이
         [SerializeField] private float labelHeight = 2.0f;           // 손님 위치에서 골드 숫자 높이
-        [SerializeField] private float throwDuration = 1.5f;         // 개수와 상관없이 모두 던지는 데 걸리는 시간 (초)
-        [SerializeField] private Ease throwEase = Ease.OutQuad;      // 던지는 시각 분포, OutQuad면 처음엔 띄엄띄엄 갈수록 빠르게
+        [SerializeField] private float minDuration = 1f;             // 가장 짧은 던지기 시간 (초)
+        [SerializeField] private float maxDuration = 5f;             // 가장 긴 던지기 시간 (초)
+        [SerializeField, Min(1)] private int minDurationCount = 10;  // 이 개수까지는 가장 짧은 시간, 10배마다 시간이 늘어난다
+        [SerializeField, Min(1)] private int maxDurationCount = 100000;   // 이 개수부터 가장 긴 시간
+        [SerializeField, Min(1f)] private float iconsPerSecond = 40f;     // 초당 던지는 아이콘 수 상한, 넘으면 아이콘 하나가 여러 개분을 싣는다
+        [SerializeField, Min(0)] private int prewarmCount = 40;      // 시작할 때 풀에 미리 만들어 둘 아이콘 수
+        [SerializeField] private Ease throwEase = Ease.InOutSine;    // 던지는 시각 분포
         [SerializeField] private float flightDuration = 0.35f;
         [SerializeField] private float jumpPower = 0.5f;
         [SerializeField] private float totalHoldTime = 0.6f;         // 마지막에 합계를 보여 주는 시간
@@ -30,9 +35,18 @@ namespace Customer
         private float lastThrowSfxTime = float.MinValue;
         private float lastCoinSfxTime = float.MinValue;
 
-        /// <summary>아이콘을 개수만큼 정해진 시간 안에 모두 던지고 닿을 때마다 몫을 알린 뒤, 합계를 보여 주고 끝낸다.</summary>
+        /// <summary>거래 중 생성으로 끊기지 않게 아이콘을 풀에 미리 만들어 둔다.</summary>
+        private void Awake()
+        {
+            for (int i = 0; i < prewarmCount; i++)
+            {
+                pool.Push(Instantiate(iconTemplate, transform));
+            }
+        }
+
+        /// <summary>개수에 따라 늘어나는 시간 동안 아이콘을 던지고(많으면 아이콘 하나가 여러 개분), 닿을 때마다 골드 몫을 알린 뒤 합계를 보여 주고 끝낸다.</summary>
         /// <param name="icon">전리품 아이콘</param>
-        /// <param name="count">던질 개수</param>
+        /// <param name="count">판매 개수</param>
         /// <param name="gold">받을 골드 합계</param>
         /// <param name="target">손님</param>
         /// <param name="onGold">아이콘 하나가 닿을 때 받을 골드 몫</param>
@@ -44,16 +58,18 @@ namespace Customer
             goldLabel.text = "+0G";
             goldLabel.transform.localScale = Vector3.one;
             goldLabel.gameObject.SetActive(true);
-            double share = Math.Floor(gold / count);
-            List<UniTask> flights = new List<UniTask>(count);
+            float duration = GetDuration(count);
+            int icons = Mathf.Min(count, Mathf.CeilToInt(duration * iconsPerSecond));
+            double share = Math.Floor(gold / icons);
+            List<UniTask> flights = new List<UniTask>(icons);
             float elapsed = 0f;
             int thrown = 0;
-            while (thrown < count)
+            while (thrown < icons)
             {
-                // i번째 아이콘은 throwDuration × ease(i / count) 시각에 던진다, 한 프레임에 여러 개가 될 수 있다
-                while (thrown < count && throwDuration * DOVirtual.EasedValue(0f, 1f, (float)thrown / count, throwEase) <= elapsed)
+                // i번째 아이콘은 duration × ease(i / icons) 시각에 던진다, 한 프레임에 여러 개가 될 수 있다
+                while (thrown < icons && duration * DOVirtual.EasedValue(0f, 1f, (float)thrown / icons, throwEase) <= elapsed)
                 {
-                    double amount = thrown < count - 1 ? share : gold - share * (count - 1);   // 마지막 개가 남은 몫까지 받아 합계를 맞춘다
+                    double amount = thrown < icons - 1 ? share : gold - share * (icons - 1);   // 마지막 아이콘이 남은 몫까지 받아 합계를 맞춘다
                     flights.Add(FlyAsync(icon, target, amount, onGold));
                     thrown++;
                 }
@@ -68,6 +84,15 @@ namespace Customer
             goldLabel.transform.DOPunchScale(Vector3.one * 0.6f, 0.35f, 5);
             await UniTask.Delay(TimeSpan.FromSeconds(totalHoldTime), cancellationToken: destroyCancellationToken);
             goldLabel.gameObject.SetActive(false);
+        }
+
+        /// <summary>판매 개수가 10배 늘 때마다 같은 만큼 늘어나는 던지기 시간을 반환한다.</summary>
+        /// <param name="count">판매 개수</param>
+        /// <returns>던지기 시간 (초)</returns>
+        private float GetDuration(int count)
+        {
+            float t = Mathf.Log10((float)count / minDurationCount) / Mathf.Log10((float)maxDurationCount / minDurationCount);
+            return Mathf.Lerp(minDuration, maxDuration, Mathf.Clamp01(t));
         }
 
         /// <summary>아이콘 하나를 플레이어 몸쪽에서 손님에게 포물선으로 던지고, 닿으면 몫을 알리고 숫자를 올린다.</summary>
