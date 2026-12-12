@@ -100,9 +100,9 @@ namespace MapEditor
             DrawFloorScaling();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("템플릿 생성 설정", EditorStyles.boldLabel);
-            DrawProperties("templateCount", "enemyCount", "area", "minSpacing");
-            if (selected.Enemies.Count == 0) EditorGUILayout.HelpBox("적 목록을 채워야 템플릿을 만들 수 있습니다.", MessageType.Info);
-            if (GUILayout.Button($"템플릿 생성 ({selected.TemplateCount}개, 기존 템플릿을 덮어씀)")) GenerateTemplates();
+            DrawProperties("waveTiers", "area", "minSpacing");
+            if (selected.WaveTiers.Count == 0) EditorGUILayout.HelpBox("층 구간을 채워야 템플릿을 만들 수 있습니다.", MessageType.Info);
+            if (GUILayout.Button("템플릿 생성 (층 구간별, 기존 템플릿을 덮어씀)")) GenerateTemplates();
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
         }
@@ -224,7 +224,7 @@ namespace MapEditor
             DrawPreview(GUILayoutUtility.GetRect(10f, PREVIEW_HEIGHT, GUILayout.ExpandWidth(true)), template);
             DrawLegend(template);
             templateScroll = EditorGUILayout.BeginScrollView(templateScroll);
-            EditorGUILayout.PropertyField(templates.GetArrayElementAtIndex(templateIndex).FindPropertyRelative("slots"), new GUIContent($"템플릿 {templateIndex} 자리 ({template.Slots.Count}마리)"), true);
+            EditorGUILayout.PropertyField(templates.GetArrayElementAtIndex(templateIndex).FindPropertyRelative("slots"), new GUIContent($"템플릿 {templateIndex} · 층 {template.MinFloor + 1}~{template.MaxFloor + 1} 자리 ({template.Slots.Count}마리)"), true);
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
         }

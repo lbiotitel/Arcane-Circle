@@ -17,21 +17,24 @@ namespace MapEditor
         public static List<EnemyTemplate> Generate(MapGenerationData data, System.Random random)
         {
             List<EnemyTemplate> templates = new List<EnemyTemplate>();
-            List<EnemyData> pool = new List<EnemyData>();
-            foreach (EnemyData enemy in data.Enemies)
+            foreach (MapGenerationData.WaveTier tier in data.WaveTiers)
             {
-                if (enemy != null) pool.Add(enemy);
-            }
-            if (pool.Count == 0) return templates;
-            for (int i = 0; i < data.TemplateCount; i++)
-            {
-                int count = random.Next(data.EnemyCount.x, data.EnemyCount.y + 1);
-                List<EnemyTemplate.Slot> slots = new List<EnemyTemplate.Slot>();
-                foreach (Vector3 position in PickPositions(count, data.Area, data.MinSpacing, random))
+                List<EnemyData> pool = new List<EnemyData>();
+                foreach (EnemyData enemy in tier.Enemies)
                 {
-                    slots.Add(new EnemyTemplate.Slot(pool[random.Next(pool.Count)].Id, position));
+                    if (enemy != null) pool.Add(enemy);
                 }
-                templates.Add(new EnemyTemplate(slots));
+                if (pool.Count == 0) continue;
+                for (int i = 0; i < tier.TemplateCount; i++)
+                {
+                    int count = random.Next(tier.EnemyCount.x, tier.EnemyCount.y + 1);
+                    List<EnemyTemplate.Slot> slots = new List<EnemyTemplate.Slot>();
+                    foreach (Vector3 position in PickPositions(count, data.Area, data.MinSpacing, random))
+                    {
+                        slots.Add(new EnemyTemplate.Slot(pool[random.Next(pool.Count)].Id, position));
+                    }
+                    templates.Add(new EnemyTemplate(tier.MinFloor, tier.MaxFloor, slots));
+                }
             }
             return templates;
         }

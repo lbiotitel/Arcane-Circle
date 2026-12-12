@@ -490,7 +490,7 @@ MonoBehaviour:
   lungeDistance: 0.6
   lungeDuration: 0.08
   recoverDuration: 0.15
-  hpMultiplier: 12
+  hpMultiplier: 3
   sizeMultiplier: 1.5
   rewardMultiplier: 20
 --- !u!212 &1975153814236396006 stripped

@@ -28,15 +28,31 @@ namespace Maps
             }
         }
 
+        [SerializeField, Min(0)] private int minFloor;              // 이 템플릿이 나올 첫 층 (0부터)
+        [SerializeField, Min(0)] private int maxFloor = 99;         // 이 템플릿이 나올 마지막 층
         [SerializeField] private List<Slot> slots = new List<Slot>();
 
+        public int MinFloor => minFloor;
+        public int MaxFloor => maxFloor;
         public IReadOnlyList<Slot> Slots => slots;
 
-        /// <summary>자리 목록으로 템플릿을 만든다.</summary>
+        /// <summary>층 구간과 자리 목록으로 템플릿을 만든다.</summary>
+        /// <param name="minFloor">나올 첫 층</param>
+        /// <param name="maxFloor">나올 마지막 층</param>
         /// <param name="slots">적 자리 목록</param>
-        public EnemyTemplate(List<Slot> slots)
+        public EnemyTemplate(int minFloor, int maxFloor, List<Slot> slots)
         {
+            this.minFloor = minFloor;
+            this.maxFloor = maxFloor;
             this.slots = slots;
+        }
+
+        /// <summary>이 층에 나올 수 있는 템플릿인지 확인한다.</summary>
+        /// <param name="floor">층 (0부터)</param>
+        /// <returns>층 구간 안이면 true</returns>
+        public bool Covers(int floor)
+        {
+            return floor >= minFloor && floor <= maxFloor;
         }
     }
 }

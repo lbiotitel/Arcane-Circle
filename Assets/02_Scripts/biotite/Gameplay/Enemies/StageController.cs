@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Enemies
 {
-    // 전투 지도 진행을 맡는다: 문을 타면 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스)를 스포너에 넘기고 다음 방까지 걷게 한다
+    // 전투 지도 진행을 맡는다: 문을 타면 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스, 휴식 노드면 회복 모닥불)를 세우고 다음 방까지 걷게 한다
     public class StageController : MonoBehaviour
     {
         [SerializeField] private EnemySpawner spawner;
@@ -21,8 +21,12 @@ namespace Enemies
         [SerializeField] private MapWorldLayout layout;
         [SerializeField] private MapCorridorBuilder corridorBuilder;
         [SerializeField] private RouteSignBoard signBoard;
-        [SerializeField] private RoomBannerUI roomBanner;      // 노드를 고르면 띄울 "방 n / 10" 표지판
+        [SerializeField] private RoomBannerUI roomBanner;      // 노드를 고르면 띄울 "방 n / 전체" 표지판
         [SerializeField, Min(0f)] private float signDelay = 2.5f;   // 전투가 끝나고 표지판을 세우기까지 (초)
+
+        [SerializeField] private RestCampfire restCampfire;         // 휴식 방에 세울 회복 모닥불, 비우면 회복 없이 넘어간다
+        [SerializeField, Min(0f)] private float restDistance = 4f;  // 도착한 플레이어 앞으로 모닥불까지 거리 (m)
+        private bool restPending;                                   // 휴식 방으로 걷는 중이라 도착하면 모닥불을 세울지
 
         private Player player;         // Init으로 받는다
         private EventManager events;   // 구독한 이벤트 매니저 (해제할 때 Managers 없이도 쓰려고 보관)
@@ -39,11 +43,17 @@ namespace Enemies
             player = target;
             signBoard.Init(player);
             signBoard.OnSelected += HandleSignSelected;
+            if (restCampfire != null)
+            {
+                restCampfire.Init(player);
+                restCampfire.OnUsed += HandleRested;
+            }
             player.OnBattleChanged += HandleBattleChanged;
             player.OnDied += HandlePlayerDied;
             events = Managers.Event;
             events.Subscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events.Subscribe<BattleClearedEvent>(HandleBattleCleared);
+            events.Subscribe<PlayerArrivedEvent>(HandlePlayerArrived);
         }
 
         /// <summary>구독을 해제한다.</summary>
@@ -51,7 +61,9 @@ namespace Enemies
         {
             events?.Unsubscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events?.Unsubscribe<BattleClearedEvent>(HandleBattleCleared);
+            events?.Unsubscribe<PlayerArrivedEvent>(HandlePlayerArrived);
             if (signBoard != null) signBoard.OnSelected -= HandleSignSelected;
+            if (restCampfire != null) restCampfire.OnUsed -= HandleRested;
             if (player != null)
             {
                 player.OnBattleChanged -= HandleBattleChanged;
@@ -78,6 +90,26 @@ namespace Enemies
         private void HandleBattleCleared(BattleClearedEvent evt)
         {
             if (evt.IsBoss || Map == null) return;
+            ShowNextSignsAsync().Forget();
+        }
+
+        /// <summary>휴식 방에 도착하면 플레이어 앞에 회복 모닥불을 세운다.</summary>
+        /// <param name="evt">도착 이벤트</param>
+        private void HandlePlayerArrived(PlayerArrivedEvent evt)
+        {
+            if (!restPending) return;
+            restPending = false;
+            if (restCampfire == null)
+            {
+                HandleRested();   // 모닥불이 없는 씬이면 회복 없이 넘어간다
+                return;
+            }
+            restCampfire.Show(evt.Position + evt.Rotation * Vector3.forward * restDistance, evt.Rotation);
+        }
+
+        /// <summary>모닥불로 회복하면 잠시 뒤 다음 방 표지판을 세운다.</summary>
+        private void HandleRested()
+        {
             ShowNextSignsAsync().Forget();
         }
 
@@ -115,6 +147,8 @@ namespace Enemies
                 return;
             }
             signBoard.Hide();
+            if (restCampfire != null) restCampfire.Hide();
+            restPending = false;
             if (!settled) Settle();
         }
 
@@ -142,20 +176,25 @@ namespace Enemies
             signBoard.Hide();
             roomBanner.Show($"방 {node.Floor + 1} / {Map.Graph.FloorCount} · {GetNodeName(node.Type)}");
             FloorScale floorScale = mapData.GetFloorScale(node.Floor);
+            if (restCampfire != null) restCampfire.Hide();
+            restPending = node.Type == EMapNodeType.Rest;
             if (node.Type == EMapNodeType.Boss) spawner.SetNextBoss(mapData.Boss, floorScale);
-            else spawner.SetNextWave(PickWave(), floorScale);
+            else if (restPending) spawner.SetNextWave(Array.Empty<(EnemyData, Vector3)>(), floorScale);   // 휴식 방에는 적을 세우지 않는다
+            else spawner.SetNextWave(PickWave(node.Floor), floorScale);
             corridorBuilder.OpenGate(node.Floor);   // 층 n을 고를 때 서 있는 방은 n번
             player.WalkTo(layout.GetStandPosition(node.Floor + 1), layout.Facing);
         }
 
-        /// <summary>지도 데이터의 템플릿 하나를 무작위로 골라 자리마다 id를 적 데이터로 바꾼다 (목록에 없는 id는 건너뛴다).</summary>
+        /// <summary>그 층에 맞는 템플릿 하나를 무작위로 골라(없으면 전체에서) 자리마다 id를 적 데이터로 바꾼다.</summary>
+        /// <param name="floor">고른 노드의 층 (0부터)</param>
         /// <returns>적과 스포너 기준 위치 목록, 템플릿이 없으면 빈 목록</returns>
-        private List<(EnemyData data, Vector3 position)> PickWave()
+        private List<(EnemyData data, Vector3 position)> PickWave(int floor)
         {
             wave.Clear();
-            IReadOnlyList<EnemyTemplate> templates = mapData.Templates;
-            if (templates.Count == 0) return wave;
-            foreach (EnemyTemplate.Slot slot in templates[UnityEngine.Random.Range(0, templates.Count)].Slots)
+            List<EnemyTemplate> candidates = mapData.Templates.Where(template => template.Covers(floor)).ToList();
+            if (candidates.Count == 0) candidates = mapData.Templates.ToList();
+            if (candidates.Count == 0) return wave;
+            foreach (EnemyTemplate.Slot slot in candidates[UnityEngine.Random.Range(0, candidates.Count)].Slots)
             {
                 EnemyData data = mapData.FindEnemy(slot.EnemyId);
                 if (data != null) wave.Add((data, slot.Position));

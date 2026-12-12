@@ -35,6 +35,23 @@ namespace Maps
             public EMapNodeType Type => type;
         }
 
+        // 층 구간 하나에서 나올 템플릿의 적 수와 적 종류
+        [Serializable]
+        public class WaveTier
+        {
+            [SerializeField, Min(0)] private int minFloor;                               // 이 구간의 첫 층 (0부터)
+            [SerializeField, Min(0)] private int maxFloor;                               // 이 구간의 마지막 층
+            [SerializeField, Min(1)] private int templateCount = 8;                      // 템플릿 생성 버튼으로 만들 개수
+            [SerializeField] private Vector2Int enemyCount = new Vector2Int(3, 4);       // 템플릿 하나의 적 수 최소·최대
+            [SerializeField] private List<EnemyData> enemies = new List<EnemyData>();   // 이 구간에 나올 적
+
+            public int MinFloor => minFloor;
+            public int MaxFloor => maxFloor;
+            public int TemplateCount => templateCount;
+            public Vector2Int EnemyCount => enemyCount;
+            public IReadOnlyList<EnemyData> Enemies => enemies;
+        }
+
         [SerializeField, Min(2)] private int floorCount = 10;   // 마지막 층이 보스
         [SerializeField, Min(1)] private int columnCount = 7;
         [SerializeField, Min(1)] private int pathCount = 6;
@@ -46,8 +63,7 @@ namespace Maps
         [SerializeField] private EnemyData boss;                                     // 보스 노드에서 나올 적
         [SerializeField] private FloorScalingData floorScaling;                      // 층마다 적 체력·정수·공격력 배율 표, 비우면 배율 없음
 
-        [SerializeField, Min(1)] private int templateCount = 20;                     // 템플릿 생성 버튼으로 만들 개수
-        [SerializeField] private Vector2Int enemyCount = new Vector2Int(5, 10);      // 템플릿 하나의 적 수 최소·최대
+        [SerializeField] private List<WaveTier> waveTiers = new List<WaveTier>();   // 층 구간별 템플릿 생성 규칙 (초반은 적고 약하게)
         [SerializeField] private Vector2 area = new Vector2(6f, 3.5f);               // 적을 흩을 폭·깊이 (m, 스포너 기준 앞쪽)
         [SerializeField, Min(0.1f)] private float minSpacing = 1.2f;                 // 적 사이 최소 거리 (m)
         [SerializeField] private List<EnemyTemplate> templates = new List<EnemyTemplate>();
@@ -61,8 +77,7 @@ namespace Maps
         public IReadOnlyList<EnemyData> Enemies => enemies;
         public EnemyData Boss => boss;
 
-        public int TemplateCount => templateCount;
-        public Vector2Int EnemyCount => enemyCount;
+        public IReadOnlyList<WaveTier> WaveTiers => waveTiers;
         public Vector2 Area => area;
         public float MinSpacing => minSpacing;
         public IReadOnlyList<EnemyTemplate> Templates => templates;
