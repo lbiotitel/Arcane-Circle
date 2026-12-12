@@ -94,6 +94,7 @@ Transform:
   m_Children:
   - {fileID: 7195548541526524188}
   - {fileID: 4630534614611705328}
+  - {fileID: 2873257230222428046}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &402465573499665012
@@ -132,7 +133,7 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 1
-  targetPoint: {fileID: 7195548541526524188}
+  targetPoint: {fileID: 2873257230222428046}
   model: {fileID: 7195548541526524188}
   spriteRenderer: {fileID: 3256345844452706160}
   animator: {fileID: 7329913133597854779}
@@ -287,6 +288,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &7140830479331131230
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2873257230222428046}
+  m_Layer: 0
+  m_Name: TargetPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2873257230222428046
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7140830479331131230}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1889266667499102492}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8504929741434586234
 GameObject:
   m_ObjectHideFlags: 0

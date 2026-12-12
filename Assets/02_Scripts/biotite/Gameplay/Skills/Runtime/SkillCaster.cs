@@ -138,17 +138,17 @@ namespace Skills
             ApplyStrike(context);
         }
 
-        /// <summary>날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 만든 스킬은 다음 입장 때 다시 쓴다.</summary>
+        /// <summary>날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
         public void Stop()
         {
             foreach (Projectile projectile in projectiles)
             {
-                pools[projectile.Prefab].Release(projectile.Instance);
+                if (projectile.Instance != null) pools[projectile.Prefab].Release(projectile.Instance);
             }
             projectiles.Clear();
             foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
             {
-                pools[impact.prefab].Release(impact.instance);
+                if (impact.instance != null) pools[impact.prefab].Release(impact.instance);
             }
             impacts.Clear();
         }

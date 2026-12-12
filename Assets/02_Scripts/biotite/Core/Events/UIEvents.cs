@@ -10,12 +10,12 @@ namespace GameEvents
     {
     }
 
-    // 스킬 UI를 열어 달라는 요청 (스킬 책상 상호작용)
+    // 스킬 등록 시트를 열어 달라는 요청 (패시브 트리 시트의 스킬 등록 탭)
     public struct SkillUIOpenRequestedEvent
     {
     }
 
-    // 패시브 트리를 열어 달라는 요청 (마나 구슬 받침대 상호작용)
+    // 패시브 트리 시트를 열어 달라는 요청 (스킬 책상 상호작용, 스킬 등록 시트의 패시브 트리 탭)
     public struct SkillTreeOpenRequestedEvent
     {
     }

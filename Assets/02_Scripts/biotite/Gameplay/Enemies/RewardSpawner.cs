@@ -1,23 +1,29 @@
 using System;
 using System.Collections.Generic;
 using Currencies;
+using Items;
 using Stats;
 using UnityEngine;
 using UnityEngine.Pool;
 
 namespace Enemies
 {
-    // 보상을 여러 조각으로 나눠 풀에서 뿌리고, 조각이 플레이어에 닿을 때마다 몫을 지급한다
+    // 정수와 전리품을 조각으로 풀에서 뿌리고, 조각이 플레이어에 닿을 때마다 그 몫을 지급한다
     public class RewardSpawner : MonoBehaviour
     {
         [SerializeField] private RewardPickup essencePrefab;
         [SerializeField] private Vector2Int essenceCountRange = new Vector2Int(5, 60);   // 정수 조각 수 최소·최대
         [SerializeField, Min(0f)] private float essenceCountPerDigit = 6f;                 // 총량이 10배가 될 때마다 늘어날 조각 수
-
         [SerializeField, Min(0)] private int essencePrewarm = 120;   // 시작할 때 미리 만들어 둘 정수 조각 수
+        private ObjectPool<RewardPickup> essencePool;
 
-        private readonly Dictionary<ECurrencyType, ObjectPool<RewardPickup>> pools = new Dictionary<ECurrencyType, ObjectPool<RewardPickup>>();
-        private readonly List<RewardPickup> active = new List<RewardPickup>();
+        [SerializeField] private RewardPickup lootPrefab;            // 아이콘 빌보드 조각, 전리품 하나에 한 조각
+        [SerializeField, Min(0)] private int lootPrewarm = 10;
+        private ObjectPool<RewardPickup> lootPool;
+        private readonly System.Random lootRandom = new System.Random();
+        private readonly List<(LootData loot, int count)> rolledLoot = new List<(LootData loot, int count)>();
+
+        private readonly Dictionary<RewardPickup, PendingReward> active = new Dictionary<RewardPickup, PendingReward>();   // 날고 있는 조각과 도착하면 줄 몫
 
         [SerializeField, Min(0f)] private float lifetime = 0.8f;  // 흩어진 뒤 쫓기 전까지 머무는 시간
         [SerializeField] private float chaseHeight = 1.2f;   // 플레이어 발밑에서 쫓을 지점까지의 높이
@@ -27,11 +33,30 @@ namespace Enemies
         [SerializeField, Min(0f)] private float collectSfxInterval = 0.06f;   // 획득음 최소 간격 (초), 조각이 몰려도 겹치지 않게
         private float lastSfxTime = float.NegativeInfinity;
 
-        /// <summary>재화별 풀을 만들고 미리 채워 둔다.</summary>
+        // 날고 있는 조각이 돌아갈 풀과 도착하면 지급할 몫
+        private readonly struct PendingReward
+        {
+            public readonly ObjectPool<RewardPickup> Pool;
+            public readonly Action Grant;
+
+            /// <summary>돌아갈 풀과 지급 동작을 묶는다.</summary>
+            /// <param name="pool">조각이 돌아갈 풀</param>
+            /// <param name="grant">도착하면 실행할 지급</param>
+            public PendingReward(ObjectPool<RewardPickup> pool, Action grant)
+            {
+                Pool = pool;
+                Grant = grant;
+            }
+        }
+
+        /// <summary>정수·전리품 풀을 만들고 미리 채워 둔다.</summary>
         private void Awake()
         {
-            pools.Add(ECurrencyType.Essence, CreatePool(essencePrefab));
-            Prewarm(pools[ECurrencyType.Essence], essencePrewarm);
+            essencePool = CreatePool(essencePrefab);
+            Prewarm(essencePool, essencePrewarm);
+            if (lootPrefab == null) return;
+            lootPool = CreatePool(lootPrefab);
+            Prewarm(lootPool, lootPrewarm);
         }
 
         /// <summary>count개를 꺼냈다가 반납해 풀을 미리 채운다.</summary>
@@ -50,25 +75,18 @@ namespace Enemies
             }
         }
 
-        /// <summary>쫓아갈 플레이어를 받고 전투 모드 변경을 구독한다.</summary>
+        /// <summary>쫓아갈 플레이어를 받는다.</summary>
         /// <param name="target">생성된 플레이어</param>
         public void Init(Player target)
         {
             player = target;
-            player.OnBattleChanged += HandleBattleChanged;
         }
 
-        /// <summary>전투 모드 구독을 풀고 풀을 정리한다.</summary>
+        /// <summary>풀을 정리한다.</summary>
         private void OnDestroy()
         {
-            if (player != null)
-            {
-                player.OnBattleChanged -= HandleBattleChanged;
-            }
-            foreach (ObjectPool<RewardPickup> pool in pools.Values)
-            {
-                pool.Dispose();
-            }
+            essencePool?.Dispose();
+            lootPool?.Dispose();
         }
 
         /// <summary>기본 보상에 획득량 스탯을 곱하고 정수를 조각으로 나눠 position에서 뿌린다.</summary>
@@ -77,7 +95,30 @@ namespace Enemies
         public void Spawn(Vector3 position, double essence)
         {
             essence *= player.Stats.GetValue(EStatType.EssenceGain);
-            Scatter(ECurrencyType.Essence, essence, PieceCount(essence, essenceCountRange, essenceCountPerDigit), position);
+            if (essence <= 0) return;
+            int count = PieceCount(essence, essenceCountRange, essenceCountPerDigit);
+            double share = essence / count;
+            for (int i = 0; i < count; i++)
+            {
+                Launch(essencePool, position, () => GrantEssence(share));
+            }
+        }
+
+        /// <summary>드롭 테이블을 굴려 나온 전리품을 하나씩 아이콘 조각으로 position에서 뿌린다.</summary>
+        /// <param name="position">뿌릴 위치</param>
+        /// <param name="table">굴릴 드롭 테이블</param>
+        public void SpawnLoot(Vector3 position, LootTable table)
+        {
+            if (lootPool == null || table == null) return;
+            table.Roll(lootRandom, rolledLoot);
+            foreach ((LootData loot, int count) in rolledLoot)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    RewardPickup pickup = Launch(lootPool, position, () => Managers.Player.Run.Loot.Add(loot, 1));
+                    pickup.SetIcon(loot.Icon);
+                }
+            }
         }
 
         /// <summary>총량의 자릿수에 비례해 조각 수를 정한다.</summary>
@@ -88,26 +129,20 @@ namespace Enemies
         private static int PieceCount(double total, Vector2Int range, float perDigit)
         {
             int count = range.x + Mathf.RoundToInt(perDigit * (float)Math.Log10(Math.Max(total, 1d)));
-            return Mathf.Clamp(count, range.x, Mathf.Max(range.x, range.y));
+            return Mathf.Clamp(count, Mathf.Max(1, range.x), Mathf.Max(1, range.x, range.y));
         }
 
-        /// <summary>total을 count 조각으로 나눠 뿌린다.</summary>
-        /// <param name="type">재화 종류</param>
-        /// <param name="total">총량</param>
-        /// <param name="count">조각 수</param>
+        /// <summary>풀에서 조각을 꺼내 뿌리고 도착하면 줄 몫을 기억한다.</summary>
+        /// <param name="pool">꺼낼 풀</param>
         /// <param name="position">뿌릴 위치</param>
-        private void Scatter(ECurrencyType type, double total, int count, Vector3 position)
+        /// <param name="grant">도착하면 실행할 지급</param>
+        /// <returns>뿌린 조각</returns>
+        private RewardPickup Launch(ObjectPool<RewardPickup> pool, Vector3 position, Action grant)
         {
-            if (total <= 0)
-            {
-                return;
-            }
-            for (int i = 0; i < count; i++)
-            {
-                RewardPickup pickup = pools[type].Get();
-                pickup.Launch(type, total / count, position, player.transform, chaseHeight, lifetime);
-                active.Add(pickup);
-            }
+            RewardPickup pickup = pool.Get();
+            pickup.Launch(position, player.transform, chaseHeight, lifetime);
+            active[pickup] = new PendingReward(pool, grant);
+            return pickup;
         }
 
         /// <summary>prefab 조각 풀을 만든다.</summary>
@@ -136,28 +171,31 @@ namespace Enemies
         /// <param name="pickup">도착한 조각</param>
         private void Collect(RewardPickup pickup)
         {
-            Managers.Player.Currency.Add(pickup.Type, pickup.Amount);
+            if (!active.Remove(pickup, out PendingReward reward)) return;
+            reward.Grant();
             if (!string.IsNullOrEmpty(collectSfxKey) && Time.time - lastSfxTime >= collectSfxInterval)
             {
                 lastSfxTime = Time.time;
                 Managers.Audio.PlaySfx(collectSfxKey);
             }
-            active.Remove(pickup);
-            pools[pickup.Type].Release(pickup);
+            reward.Pool.Release(pickup);
         }
 
-        /// <summary>파괴의 방을 나가면 날아오던 조각을 모두 즉시 지급한다.</summary>
-        /// <param name="battle">전투 모드인지</param>
-        private void HandleBattleChanged(bool battle)
+        /// <summary>날아오던 조각을 모두 즉시 지급한다 (정산 직전에 부른다).</summary>
+        public void CollectAll()
         {
-            if (battle)
+            foreach (RewardPickup pickup in new List<RewardPickup>(active.Keys))
             {
-                return;
+                Collect(pickup);
             }
-            for (int i = active.Count - 1; i >= 0; i--)
-            {
-                Collect(active[i]);
-            }
+        }
+
+        /// <summary>정수를 지급하고 이번 판 기록에도 더한다.</summary>
+        /// <param name="amount">지급할 정수</param>
+        private static void GrantEssence(double amount)
+        {
+            Managers.Player.Currency.Add(ECurrencyType.Essence, amount);
+            Managers.Player.Run.AddEssence(amount);
         }
     }
 }
