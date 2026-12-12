@@ -15,7 +15,7 @@ namespace Items.Tests
         public void SetUp()
         {
             run = new BattleRun();
-            run.Begin(0f);
+            run.Begin(0f, 48);
         }
 
         [TearDown]

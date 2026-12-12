@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Items
 {
-    // 전리품 격자 가방: 직사각형 전리품을 겹치지 않게 놓고, 회전하고, 같은 전리품은 최대 스택까지 한 자리에 쌓는다
+    // 전리품 격자 가방: 열린 칸에만 직사각형 전리품을 겹치지 않게 놓고, 회전하고, 같은 전리품은 최대 스택까지 한 자리에 쌓는다 (칸은 윗줄부터 열린다)
     public class BackpackGrid
     {
         private readonly List<BackpackItem> items = new List<BackpackItem>();
@@ -12,6 +12,7 @@ namespace Items
         public int Width { get; }
         public int Height { get; }
         public IReadOnlyList<BackpackItem> Items => items;
+        public int UnlockedCount { get; private set; }   // 윗줄부터 왼→오 순서로 열린 칸 수
 
         public event Action OnChanged;   // 놓기·옮기기·빼기로 내용이 바뀜
 
@@ -22,6 +23,25 @@ namespace Items
         {
             Width = width;
             Height = height;
+            UnlockedCount = width * height;
+        }
+
+        /// <summary>열린 칸 수를 정한다 (윗줄부터 왼→오 순서). 0~전체 칸 수로 맞춘다.</summary>
+        /// <param name="count">열 칸 수</param>
+        public void SetUnlockedCount(int count)
+        {
+            count = Mathf.Clamp(count, 0, Width * Height);
+            if (count == UnlockedCount) return;
+            UnlockedCount = count;
+            OnChanged?.Invoke();
+        }
+
+        /// <summary>칸이 열려 있는지 검사한다.</summary>
+        /// <param name="cell">칸</param>
+        /// <returns>가방 안이고 열린 칸인지</returns>
+        public bool IsUnlocked(Vector2Int cell)
+        {
+            return cell.x >= 0 && cell.x < Width && cell.y >= 0 && cell.y < Height && cell.y * Width + cell.x < UnlockedCount;
         }
 
         /// <summary>칸에 놓인 자리를 찾는다.</summary>
@@ -46,6 +66,7 @@ namespace Items
         {
             Vector2Int size = rotated ? new Vector2Int(loot.Size.y, loot.Size.x) : loot.Size;
             if (position.x < 0 || position.y < 0 || position.x + size.x > Width || position.y + size.y > Height) return false;
+            if (!IsUnlocked(new Vector2Int(position.x + size.x - 1, position.y + size.y - 1))) return false;   // 윗줄부터 열리므로 오른쪽 아래 칸만 보면 된다
             foreach (BackpackItem item in items)
             {
                 if (item != ignore && Overlaps(position, size, item.Position, item.Size)) return false;

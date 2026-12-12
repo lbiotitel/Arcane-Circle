@@ -7,7 +7,7 @@ namespace Items
     public class BattleRun
     {
         private const int BACKPACK_WIDTH = 6;
-        private const int BACKPACK_HEIGHT = 4;
+        private const int BACKPACK_HEIGHT = 8;   // 최대 크기, 열린 칸은 가방 칸 스탯으로 정한다
 
         private float startTime;
 
@@ -15,14 +15,16 @@ namespace Items
         public BackpackGrid Backpack { get; } = new BackpackGrid(BACKPACK_WIDTH, BACKPACK_HEIGHT);   // 판 동안 유지되는 가방
         public double Essence { get; private set; }
 
-        /// <summary>새 판을 시작한다. 가방과 방 전리품을 비운다.</summary>
+        /// <summary>새 판을 시작한다. 가방과 방 전리품을 비우고 열린 칸 수를 정한다.</summary>
         /// <param name="time">시작 시각 (초)</param>
-        public void Begin(float time)
+        /// <param name="backpackSlots">가방의 열린 칸 수</param>
+        public void Begin(float time, int backpackSlots)
         {
             startTime = time;
             Essence = 0d;
             RoomLoot.Clear();
             Backpack.Clear();
+            Backpack.SetUnlockedCount(backpackSlots);
         }
 
         /// <summary>얻은 정수를 기록한다.</summary>

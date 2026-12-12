@@ -1,6 +1,7 @@
 using Combat;
 using StateMachineSystem;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace PlayerStates
 {
@@ -43,8 +44,15 @@ namespace PlayerStates
             player.Caster.Tick(deltaTime);
             Entity aimed = Aim(out Vector3 aimPoint);
             Highlight(aimed);
-            if (!player.Input.IsUseHeld) return;
+            if (!player.Input.IsUseHeld || IsPointerOverUI()) return;   // 가방 창 등 UI 위에서는 평타를 치지 않는다
             player.Caster.TryBasicAttack(aimPoint, aimed, aimed != null ? aimed : player.Radar.Current);
+        }
+
+        /// <summary>포인터가 UI 위에 있는지 검사한다.</summary>
+        /// <returns>UI 위인지</returns>
+        private static bool IsPointerOverUI()
+        {
+            return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
 
         /// <summary>아웃라인 대상을 바꾼다. 같은 대상이면 그대로 둔다.</summary>

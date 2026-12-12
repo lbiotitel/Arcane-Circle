@@ -14,7 +14,7 @@ namespace SkillTree.UI
         private static readonly Dictionary<string, string> statNames = new Dictionary<string, string>
         {
             { "MaxHp", "최대 체력" }, { "HpRegen", "체력 재생" },
-            { "Attack", "공격력" }, { "AttackSpeed", "공격 속도" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
+            { "Attack", "공격력" }, { "AttackSpeed", "공격 속도" }, { "BackpackSlots", "가방 칸" }, { "Damage", "피해" }, { "CritChance", "크리티컬 확률" }, { "CritDamage", "크리티컬 데미지" },
             { "CooldownAcceleration", "쿨타임 가속" }, { "WaterDamage", "물 데미지" }, { "FireDamage", "불 데미지" },
             { "EarthDamage", "땅 데미지" }, { "LightDamage", "빛 데미지" }, { "DarkDamage", "어둠 데미지" },
             { "AllElementDamage", "전 속성 데미지" }, { "GoldGain", "골드 획득" }, { "EssenceGain", "정수 획득" },

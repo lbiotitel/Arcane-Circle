@@ -166,6 +166,36 @@ namespace Items.Tests
             Assert.AreEqual(1, counts[tusk]);
         }
 
+        // 열린 칸 수를 정하면 윗줄부터 왼→오 순서로 열린다
+        [Test]
+        public void SetUnlockedCount_OpensFromTopRow()
+        {
+            grid.SetUnlockedCount(6);
+            Assert.IsTrue(grid.IsUnlocked(new Vector2Int(3, 0)));
+            Assert.IsTrue(grid.IsUnlocked(new Vector2Int(1, 1)));
+            Assert.IsFalse(grid.IsUnlocked(new Vector2Int(2, 1)));
+            Assert.AreEqual(6, grid.UnlockedCount);
+        }
+
+        // 잠긴 칸에 한 칸이라도 걸치면 놓을 수 없다
+        [Test]
+        public void CanPlace_OverLockedCell_ReturnsFalse()
+        {
+            grid.SetUnlockedCount(6);   // 4칸 너비: 윗줄 4칸 + 둘째 줄 2칸
+            LootData axe = CreateLoot(2, 2, 1);
+            Assert.IsTrue(grid.CanPlace(axe, Vector2Int.zero, false));
+            Assert.IsFalse(grid.CanPlace(axe, new Vector2Int(1, 0), false));
+        }
+
+        // 열린 칸 수는 0~전체 칸 수로 맞춘다
+        [TestCase(-3, 0)]
+        [TestCase(99, 12)]
+        public void SetUnlockedCount_ClampsToGrid(int count, int expected)
+        {
+            grid.SetUnlockedCount(count);
+            Assert.AreEqual(expected, grid.UnlockedCount);
+        }
+
         /// <summary>크기와 최대 스택을 정한 테스트용 전리품을 만든다.</summary>
         /// <param name="width">가로 칸</param>
         /// <param name="height">세로 칸</param>

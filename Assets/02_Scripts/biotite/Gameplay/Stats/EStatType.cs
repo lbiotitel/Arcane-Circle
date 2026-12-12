@@ -46,5 +46,8 @@ namespace Stats
 
         // 합성
         PotSuccessChance = 27,  // 항아리 합성 성공 확률 보너스 (0~1, 더해짐)
+
+        // 가방
+        BackpackSlots = 28,     // 전투 가방의 열린 칸 수 (윗줄부터 열림)
     }
 }

@@ -115,6 +115,11 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 28
+      baseValue: 8
+      min: 0
+      max: 48
+      parent: 0
     resources: []
   basicAttack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}
   className: "\uB9C8\uBC95\uC0AC"

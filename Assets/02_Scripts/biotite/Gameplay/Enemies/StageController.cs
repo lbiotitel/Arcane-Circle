@@ -17,6 +17,9 @@ namespace Enemies
         [SerializeField] private EnemySpawner spawner;
         [SerializeField] private RewardSpawner rewardSpawner;   // 정산 직전에 날아오던 보상을 모두 지급하려고 참조
 
+        [SerializeField] private BattleScreenLayout screenLayout;   // 전투 중 화면을 전투(왼쪽)·가방(오른쪽)으로 나눈다
+        [SerializeField] private BackpackUI backpack;               // 오른쪽 가방 창, 방이 끝나면 전리품 정리를 받는다
+
         [SerializeField] private MapGenerationData mapData;    // 문을 탈 때 만들 지도 규칙 (나중에 문이 지역을 정함)
         [SerializeField] private MapWorldLayout layout;
         [SerializeField] private MapCorridorBuilder corridorBuilder;
@@ -95,16 +98,16 @@ namespace Enemies
                 HandleSorted(evt.IsBoss);
                 return;
             }
-            OpenLootSortAsync(evt.IsBoss).Forget();
+            BeginSortingAsync(evt.IsBoss).Forget();
         }
 
-        /// <summary>처치 연출을 볼 수 있게 기다린 뒤, 아직 전투 중이면 전리품 정리 화면을 연다.</summary>
+        /// <summary>처치 연출을 볼 수 있게 기다린 뒤, 아직 전투 중이면 가방 창에서 전리품 정리를 시작한다.</summary>
         /// <param name="boss">보스전이었는지</param>
-        private async UniTaskVoid OpenLootSortAsync(bool boss)
+        private async UniTaskVoid BeginSortingAsync(bool boss)
         {
             if (await UniTask.Delay(TimeSpan.FromSeconds(sortDelay), cancellationToken: destroyCancellationToken).SuppressCancellationThrow()) return;
             if (!player.IsBattle || settled) return;
-            Managers.UI.Popup.Open<LootSortUI>().Show(Managers.Player.Run, () => HandleSorted(boss));
+            backpack.BeginSorting(() => HandleSorted(boss));
         }
 
         /// <summary>전리품 정리가 끝나면 보스전이 아니고 아직 전투 중일 때 다음 방 표지판을 세운다.</summary>
@@ -158,16 +161,19 @@ namespace Enemies
             Map.MoveTo(node);
         }
 
-        /// <summary>전투에 들어가면 이번 판 기록을 시작하고, 나가면 표지판을 치운 뒤 아직 안 했으면 정산한다.</summary>
+        /// <summary>전투에 들어가면 이번 판 기록을 시작하고 화면을 나눠 가방 창을 켜며, 나가면 되돌리고 표지판을 치운 뒤 아직 안 했으면 정산한다.</summary>
         /// <param name="battle">전투 모드인지</param>
         private void HandleBattleChanged(bool battle)
         {
+            screenLayout.SetBattle(battle, player.PlayerCamera.Camera);
             if (battle)
             {
                 settled = false;
-                Managers.Player.Run.Begin(Time.time);
+                Managers.Player.Run.Begin(Time.time, (int)Math.Round(player.Stats.GetValue(Stats.EStatType.BackpackSlots)));
+                backpack.Show(Managers.Player.Run);
                 return;
             }
+            backpack.Hide();
             signBoard.Hide();
             if (restCampfire != null) restCampfire.Hide();
             restPending = false;

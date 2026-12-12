@@ -8,21 +8,21 @@ using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 방이 끝나면 여는 전리품 정리 화면, 가운데 획득 목록을 오른쪽에서 밀려 나온 격자 가방으로 끌어 넣고(우클릭 회전) "가져가기"로 닫는다
-    public class LootSortUI : UIBase
+    // 전투 화면 오른쪽의 상시 가방 창, 열린 칸·잠긴 칸과 든 전리품을 그리고, 방이 끝나 정리 중일 때만 왼쪽 획득 목록에서 끌어 넣기·옮기기·회전·꺼내기를 받는다
+    public class BackpackUI : MonoBehaviour
     {
-        [SerializeField] private RectTransform backpackPanel;          // 오른쪽에서 밀려 나오는 가방 패널
-        [SerializeField] private float slideDistance = 600f;           // 밀려 나오기 시작할 때 오른쪽으로 비켜 있는 거리
-        [SerializeField] private float slideDuration = 0.35f;
-        private Vector2 panelPosition;
+        [SerializeField] private GameObject panel;                     // 오른쪽 가방 창, 전투 중에만 켠다
 
         [SerializeField] private RectTransform gridRoot;               // 가방 칸 부모, 피벗 왼쪽 위
-        [SerializeField] private Image tileTemplate;                   // 꺼 둔 빈 칸 템플릿
+        [SerializeField] private Image tileTemplate;                   // 꺼 둔 빈 칸 템플릿, 자식 "Lock"은 잠긴 칸에 켠다
+        private readonly List<Image> tiles = new List<Image>();
         [SerializeField] private float cellSize = 64f;
         [SerializeField] private LootDragCell itemTemplate;            // 꺼 둔 가방 자리 템플릿
         private readonly List<LootDragCell> itemCells = new List<LootDragCell>();
         private bool gridBuilt;
 
+        [SerializeField] private GameObject sortPanel;                 // 전투 화면 가운데 획득 목록 창, 정리 중에만 켠다
+        [SerializeField] private float sortPopDuration = 0.25f;
         [SerializeField] private RectTransform listContent;            // 획득 목록 칸 부모
         [SerializeField] private LootDragCell listTemplate;            // 꺼 둔 획득 목록 칸 템플릿
         [SerializeField] private GameObject emptyText;                 // 획득 목록이 비었을 때 안내
@@ -38,60 +38,92 @@ namespace UISystem
         [SerializeField] private Button takeButton;   // 가져가기, 닫으면 남은 획득 목록은 버려진다
 
         private readonly ItemTooltipOpener tooltip = new ItemTooltipOpener();
-        private BattleRun run;
-        private Action onClosed;
+        private BattleRun run;          // 그리는 판, 전투 중에만 있다
+        private Action onSorted;        // 정리 중이면 끝났을 때 부를 콜백, 아니면 null
+        private bool Sorting => onSorted != null;
 
-        /// <summary>가져가기 버튼을 연결하고 템플릿·고스트를 끈다.</summary>
+        /// <summary>가져가기 버튼을 연결하고 템플릿·창·고스트를 끈다.</summary>
         private void Awake()
         {
-            takeButton.onClick.AddListener(CloseSelf);
-            panelPosition = backpackPanel.anchoredPosition;
+            takeButton.onClick.AddListener(FinishSorting);
             tileTemplate.gameObject.SetActive(false);
             itemTemplate.gameObject.SetActive(false);
             listTemplate.gameObject.SetActive(false);
             dragGhost.gameObject.SetActive(false);
+            sortPanel.SetActive(false);
+            panel.SetActive(false);
         }
 
-        /// <summary>가져가기 버튼 연결을 해제한다.</summary>
+        /// <summary>가져가기 버튼 연결과 판 구독을 해제한다.</summary>
         private void OnDestroy()
         {
-            takeButton.onClick.RemoveListener(CloseSelf);
+            takeButton.onClick.RemoveListener(FinishSorting);
+            Unbind();
         }
 
-        /// <summary>이번 판의 획득 목록과 가방을 그리고 가방을 밀어 넣는다.</summary>
-        /// <param name="target">획득 목록과 가방을 가진 이번 판</param>
-        /// <param name="closed">닫힐 때 한 번 부를 콜백</param>
-        public void Show(BattleRun target, Action closed)
+        /// <summary>전투에 들어가면 그 판의 가방을 그리며 창을 켠다.</summary>
+        /// <param name="target">가방을 가진 이번 판</param>
+        public void Show(BattleRun target)
         {
+            Unbind();
             run = target;
-            onClosed = closed;
-            run.RoomLoot.OnLootChanged += HandleLootChanged;
             run.Backpack.OnChanged += RefreshBackpack;
+            run.RoomLoot.OnLootChanged += HandleLootChanged;
             BuildGrid();
-            RefreshList();
             RefreshBackpack();
-            backpackPanel.DOKill();
-            backpackPanel.anchoredPosition = panelPosition + Vector2.right * slideDistance;
-            DOTween.To(() => backpackPanel.anchoredPosition, value => backpackPanel.anchoredPosition = value, panelPosition, slideDuration)
-                .SetEase(Ease.OutCubic).SetTarget(backpackPanel).SetUpdate(true).SetLink(gameObject);
+            panel.SetActive(true);
         }
 
-        /// <summary>구독·툴팁·드래그를 정리하고 남은 획득 목록을 버린 뒤 콜백을 부른다.</summary>
-        protected override void OnClose()
+        /// <summary>전투에서 나가면 정리를 콜백 없이 그만두고 창을 끈다.</summary>
+        public void Hide()
+        {
+            onSorted = null;
+            StopSortingView();
+            Unbind();
+            panel.SetActive(false);
+        }
+
+        /// <summary>방이 끝나면 가운데 획득 목록을 띄우고 가방 조작을 받는다.</summary>
+        /// <param name="sorted">"가져가기"를 눌러 정리가 끝나면 부를 콜백</param>
+        public void BeginSorting(Action sorted)
+        {
+            if (run == null) return;
+            onSorted = sorted;
+            RefreshList();
+            sortPanel.SetActive(true);
+            Transform sortTransform = sortPanel.transform;
+            sortTransform.DOKill();
+            sortTransform.localScale = Vector3.one * 0.9f;
+            sortTransform.DOScale(1f, sortPopDuration).SetEase(Ease.OutBack).SetUpdate(true).SetLink(sortPanel);
+        }
+
+        /// <summary>남은 획득 목록을 버리고 목록 창을 닫은 뒤 콜백을 한 번 부른다.</summary>
+        private void FinishSorting()
+        {
+            if (!Sorting) return;
+            Action sorted = onSorted;
+            onSorted = null;
+            StopSortingView();
+            run.FinishSorting();
+            sorted();
+        }
+
+        /// <summary>툴팁·드래그·목록 창을 정리한다.</summary>
+        private void StopSortingView()
         {
             tooltip.Hide();
             EndDrag();
-            backpackPanel.DOKill(true);
-            if (run != null)
-            {
-                run.RoomLoot.OnLootChanged -= HandleLootChanged;
-                run.Backpack.OnChanged -= RefreshBackpack;
-                run.FinishSorting();
-                run = null;
-            }
-            Action closed = onClosed;
-            onClosed = null;
-            closed?.Invoke();
+            sortPanel.transform.DOKill(true);
+            sortPanel.SetActive(false);
+        }
+
+        /// <summary>판 구독을 해제한다.</summary>
+        private void Unbind()
+        {
+            if (run == null) return;
+            run.Backpack.OnChanged -= RefreshBackpack;
+            run.RoomLoot.OnLootChanged -= HandleLootChanged;
+            run = null;
         }
 
         /// <summary>드래그 중 우클릭이면 회전하고, 고스트 색을 놓기 가능 여부로 바꾼다.</summary>
@@ -106,7 +138,7 @@ namespace UISystem
             UpdateGhostTint();
         }
 
-        /// <summary>가방 크기만큼 빈 칸을 한 번 깐다.</summary>
+        /// <summary>가방 최대 크기만큼 빈 칸을 한 번 깐다.</summary>
         private void BuildGrid()
         {
             if (gridBuilt) return;
@@ -119,17 +151,29 @@ namespace UISystem
                     Image tile = Instantiate(tileTemplate, gridRoot);
                     tile.gameObject.SetActive(true);
                     Place(tile.rectTransform, new Vector2Int(x, y), Vector2Int.one);
+                    tiles.Add(tile);
                 }
             }
         }
 
-        /// <summary>획득 목록이 바뀌면 다시 그린다.</summary>
+        /// <summary>칸마다 열림·잠김을 그린다 (잠긴 칸은 자물쇠).</summary>
+        private void RefreshTiles()
+        {
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                bool locked = !run.Backpack.IsUnlocked(new Vector2Int(i % run.Backpack.Width, i / run.Backpack.Width));
+                Transform lockIcon = tiles[i].transform.Find("Lock");
+                if (lockIcon != null) lockIcon.gameObject.SetActive(locked);
+            }
+        }
+
+        /// <summary>정리 중에 획득 목록이 바뀌면 다시 그린다.</summary>
         /// <param name="loot">바뀐 전리품</param>
         /// <param name="oldCount">이전 개수</param>
         /// <param name="newCount">새 개수</param>
         private void HandleLootChanged(LootData loot, int oldCount, int newCount)
         {
-            RefreshList();
+            if (Sorting) RefreshList();
         }
 
         /// <summary>획득 목록 칸을 개수와 함께 그린다.</summary>
@@ -145,9 +189,10 @@ namespace UISystem
             emptyText.SetActive(index == 0);
         }
 
-        /// <summary>가방 자리를 칸 위치와 크기에 맞춰 그린다.</summary>
+        /// <summary>열린 칸과 가방 자리를 칸 위치와 크기에 맞춰 그린다.</summary>
         private void RefreshBackpack()
         {
+            RefreshTiles();
             IReadOnlyList<BackpackItem> items = run.Backpack.Items;
             for (int i = 0; i < items.Count; i++)
             {
@@ -192,10 +237,11 @@ namespace UISystem
             rect.sizeDelta = new Vector2(size.x, size.y) * cellSize;
         }
 
-        /// <summary>드래그를 시작해 고스트를 띄우고 툴팁을 닫는다.</summary>
+        /// <summary>정리 중이면 드래그를 시작해 고스트를 띄우고 툴팁을 닫는다 (전투 중에는 가방을 만질 수 없다).</summary>
         /// <param name="cell">끌기 시작한 칸</param>
         private void BeginDrag(LootDragCell cell)
         {
+            if (!Sorting) return;
             tooltip.Hide();
             dragSource = cell;
             dragRotated = cell.Item != null && cell.Item.Rotated;
