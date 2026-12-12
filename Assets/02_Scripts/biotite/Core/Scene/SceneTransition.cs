@@ -6,6 +6,7 @@ namespace SceneSystem
     internal class SceneTransition
     {
         public bool UseOverlay { get; }
+        public bool KeepActiveScene { get; }
         public IReadOnlyList<string> ResourcesToLoad { get; }
         public IReadOnlyList<string> ResourcesToRelease { get; }
         public IReadOnlyList<EScene> ScenesToLoad { get; }
@@ -17,10 +18,12 @@ namespace SceneSystem
         /// <param name="resourcesToRelease">해제할 리소스 라벨</param>
         /// <param name="scenesToLoad">additive로 로드할 씬</param>
         /// <param name="scenesToUnload">언로드할 씬</param>
+        /// <param name="keepActiveScene">씬을 로드해도 활성 씬을 그대로 둘지</param>
         internal SceneTransition(bool useOverlay, IReadOnlyList<string> resourcesToLoad, IReadOnlyList<string> resourcesToRelease,
-            IReadOnlyList<EScene> scenesToLoad, IReadOnlyList<EScene> scenesToUnload)
+            IReadOnlyList<EScene> scenesToLoad, IReadOnlyList<EScene> scenesToUnload, bool keepActiveScene)
         {
             UseOverlay = useOverlay;
+            KeepActiveScene = keepActiveScene;
             ResourcesToLoad = resourcesToLoad;
             ResourcesToRelease = resourcesToRelease;
             ScenesToLoad = scenesToLoad;

@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
+using Currencies;
 using UnityEngine;
 
 namespace Items
 {
-    // 이번 판의 기록: 방에서 얻은 전리품, 가방, 얻은 정수, 시작 시각. 방이 끝나면 전리품을 가방으로 정리하고, 정산하면 가방을 보관함으로 옮긴다
+    // 이번 판의 기록: 방에서 얻은 전리품, 가방, 종류별로 번 재화, 시작 시각. 방이 끝나면 전리품을 가방으로 정리하고, 정산하면 가방을 보관함으로 옮긴다
     public class BattleRun
     {
         private const int BACKPACK_WIDTH = 6;
@@ -13,7 +15,9 @@ namespace Items
 
         public LootContainer RoomLoot { get; } = new LootContainer();   // 이번 방에서 얻어 아직 가방에 넣지 않은 전리품
         public BackpackGrid Backpack { get; } = new BackpackGrid(BACKPACK_WIDTH, BACKPACK_HEIGHT);   // 판 동안 유지되는 가방
-        public double Essence { get; private set; }
+        private readonly Dictionary<ECurrencyType, double> earned = new Dictionary<ECurrencyType, double>();   // 이번 판에 번 재화 (지갑과 따로 셈)
+        public double Essence => GetEarned(ECurrencyType.Essence);
+        public event Action OnEarnedChanged;
 
         /// <summary>새 판을 시작한다. 가방과 방 전리품을 비우고 열린 칸 수를 정한다.</summary>
         /// <param name="time">시작 시각 (초)</param>
@@ -21,17 +25,29 @@ namespace Items
         public void Begin(float time, int backpackSlots)
         {
             startTime = time;
-            Essence = 0d;
+            earned.Clear();
+            OnEarnedChanged?.Invoke();
             RoomLoot.Clear();
             Backpack.Clear();
             Backpack.SetUnlockedCount(backpackSlots);
         }
 
-        /// <summary>얻은 정수를 기록한다.</summary>
-        /// <param name="amount">얻은 정수</param>
-        public void AddEssence(double amount)
+        /// <summary>이번 판에 번 재화를 기록한다 (0 이하·무한대는 무시).</summary>
+        /// <param name="type">재화 종류</param>
+        /// <param name="amount">번 양</param>
+        public void Earn(ECurrencyType type, double amount)
         {
-            if (amount > 0d && !double.IsInfinity(amount)) Essence += amount;
+            if (amount <= 0d || double.IsInfinity(amount) || double.IsNaN(amount)) return;
+            earned[type] = GetEarned(type) + amount;
+            OnEarnedChanged?.Invoke();
+        }
+
+        /// <summary>이번 판에 번 재화를 돌려준다.</summary>
+        /// <param name="type">재화 종류</param>
+        /// <returns>번 양 (없으면 0)</returns>
+        public double GetEarned(ECurrencyType type)
+        {
+            return earned.TryGetValue(type, out double amount) ? amount : 0d;
         }
 
         /// <summary>방 전리품을 가방 칸에 넣는다 (같은 전리품 위면 쌓는다). 넣은 만큼 방 전리품에서 뺀다.</summary>

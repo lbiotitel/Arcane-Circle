@@ -88,6 +88,17 @@ namespace SceneSystem.Tests
             Assert.AreEqual(EScene.Cottage, sceneLoader.activeScene);
         });
 
+        // 활성 씬 유지를 고르면 씬을 로드해도 활성 씬을 바꾸지 않는다
+        [UnityTest]
+        public IEnumerator RunAsync_KeepActiveScene_DoesNotChangeActive() => UniTask.ToCoroutine(async () =>
+        {
+            sceneLoader.activeScene = EScene.GameScene;
+
+            await controller.NewTransition().LoadScene(EScene.BattleScene).KeepActiveScene().RunAsync();
+
+            Assert.AreEqual(EScene.GameScene, sceneLoader.activeScene);
+        });
+
         // 진행 중에 다른 트랜지션을 실행하면 예외를 던지고 끝나면 IsTransitioning이 false가 된다
         [UnityTest]
         public IEnumerator RunAsync_WhileRunning_ThrowsAndResetsAfter() => UniTask.ToCoroutine(async () =>

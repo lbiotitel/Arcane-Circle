@@ -25,10 +25,9 @@ namespace GameEvents
     {
     }
 
-    // 지도를 열어 달라는 요청 (전투로 가는 문)
-    public struct MapOpenRequestedEvent
+    // 전투로 가는 문에 들어가 배틀씬을 올려 달라는 요청
+    public struct BattleEnterRequestedEvent
     {
-        public TeleportDoor Door;   // 노드를 고르면 이 문으로 이동한다
     }
 
     // 디버그 콘솔이 열리거나 닫혔을 때

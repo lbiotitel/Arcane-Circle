@@ -13,6 +13,7 @@ namespace SceneSystem
         private readonly List<EScene> scenesToLoad = new List<EScene>();
         private readonly List<EScene> scenesToUnload = new List<EScene>();
         private bool useOverlay;
+        private bool keepActiveScene;
 
         /// <summary>트랜지션을 실행할 컨트롤러를 받아 생성한다.</summary>
         /// <param name="owner">RunAsync 때 트랜지션을 실행할 컨트롤러</param>
@@ -26,6 +27,14 @@ namespace SceneSystem
         public SceneTransitionBuilder WithOverlay()
         {
             useOverlay = true;
+            return this;
+        }
+
+        /// <summary>씬을 로드해도 활성 씬을 바꾸지 않는다 (위에 올리는 씬용).</summary>
+        /// <returns>이 빌더</returns>
+        public SceneTransitionBuilder KeepActiveScene()
+        {
+            keepActiveScene = true;
             return this;
         }
 
@@ -77,7 +86,7 @@ namespace SceneSystem
         private SceneTransition Build()
         {
             return new SceneTransition(useOverlay, resourcesToLoad.ToArray(), resourcesToRelease.ToArray(),
-                scenesToLoad.ToArray(), scenesToUnload.ToArray());
+                scenesToLoad.ToArray(), scenesToUnload.ToArray(), keepActiveScene);
         }
 
         /// <summary>라벨이 비어 있지 않은지 검사한다.</summary>

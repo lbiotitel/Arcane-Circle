@@ -334,7 +334,7 @@ namespace Enemies
         {
             events?.Publish(new EnemyKilledEvent { Id = obj.Data.Id, IsPrism = obj.IsPrism });
             PlayBreak(obj, obj.RewardMultiplier);
-            if (obj.IsPrism && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.TicketChance)) Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
+            if (obj.IsPrism && player != null && UnityEngine.Random.value < player.Stats.GetValue(EStatType.TicketChance)) Managers.Player.EarnInBattle(ECurrencyType.Ticket, 1d);
             ReleaseAndRefresh(obj);
             if (alive.Count == 0) events?.Publish(new BattleClearedEvent { IsBoss = false });
         }
@@ -358,7 +358,7 @@ namespace Enemies
         {
             string id = obj.Data.Id;
             PlayBreak(obj, obj.RewardMultiplier);
-            Managers.Player.Currency.Add(ECurrencyType.Ticket, 1d);
+            Managers.Player.EarnInBattle(ECurrencyType.Ticket, 1d);
             ReleaseAndRefresh(obj);
             events?.Publish(new BossDefeatedEvent { Id = id });
             events?.Publish(new BattleClearedEvent { IsBoss = true });

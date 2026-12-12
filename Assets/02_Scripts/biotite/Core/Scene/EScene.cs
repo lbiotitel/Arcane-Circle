@@ -8,6 +8,7 @@ namespace SceneSystem
         Title,              // 타이틀
         Cottage,            // 오두막 (허브)
         DestructionRoom,    // 파괴의 방
-        GameScene,          // 인게임
+        GameScene,          // 인게임 (오두막, 항상 로드)
+        BattleScene,        // 전장, 전투 때만 GameScene 위에 올린다
     }
 }

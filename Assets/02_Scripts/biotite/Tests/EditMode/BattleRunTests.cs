@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Currencies;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -81,6 +82,58 @@ namespace Items.Tests
             Assert.AreEqual(1, result.Loot.Count);
             Assert.AreEqual(0, run.Backpack.Items.Count);
             Assert.AreEqual(0, run.RoomLoot.Counts.Count);
+        }
+
+        // 이번 판에 번 재화는 종류별로 따로 쌓인다
+        [Test]
+        public void Earn_AccumulatesPerType()
+        {
+            run.Earn(ECurrencyType.Essence, 5d);
+            run.Earn(ECurrencyType.Essence, 3d);
+            run.Earn(ECurrencyType.Gold, 2d);
+
+            Assert.AreEqual(8d, run.GetEarned(ECurrencyType.Essence));
+            Assert.AreEqual(2d, run.GetEarned(ECurrencyType.Gold));
+            Assert.AreEqual(0d, run.GetEarned(ECurrencyType.Ticket));
+            Assert.AreEqual(8d, run.Essence);
+        }
+
+        // 0 이하나 무한대는 기록하지 않고 이벤트도 내지 않는다
+        [TestCase(0d)]
+        [TestCase(-1d)]
+        [TestCase(double.PositiveInfinity)]
+        public void Earn_InvalidAmount_Ignored(double amount)
+        {
+            int raised = 0;
+            run.OnEarnedChanged += () => raised++;
+
+            run.Earn(ECurrencyType.Gold, amount);
+
+            Assert.AreEqual(0d, run.GetEarned(ECurrencyType.Gold));
+            Assert.AreEqual(0, raised);
+        }
+
+        // 재화를 벌면 바뀜 이벤트가 난다
+        [Test]
+        public void Earn_RaisesOnEarnedChanged()
+        {
+            int raised = 0;
+            run.OnEarnedChanged += () => raised++;
+
+            run.Earn(ECurrencyType.Ticket, 1d);
+
+            Assert.AreEqual(1, raised);
+        }
+
+        // 새 판을 시작하면 번 재화가 0으로 돌아간다
+        [Test]
+        public void Begin_ResetsEarned()
+        {
+            run.Earn(ECurrencyType.Gold, 10d);
+
+            run.Begin(0f, 48);
+
+            Assert.AreEqual(0d, run.GetEarned(ECurrencyType.Gold));
         }
 
         /// <summary>크기와 최대 스택을 정한 테스트용 전리품을 만든다.</summary>

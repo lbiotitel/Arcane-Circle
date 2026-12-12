@@ -11,16 +11,19 @@ using UnityEngine;
 
 namespace Enemies
 {
-    // 전투 지도 진행을 맡는다: 문을 타면 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스, 휴식 노드면 회복 모닥불)를 세우고 다음 방까지 걷게 한다
+    // 전투 지도 진행을 맡는다 (배틀씬): StartRun으로 지도와 방을 만들고, 표지판으로 노드를 고르면 지도 데이터의 적 배치 템플릿 하나(보스 노드면 보스, 휴식 노드면 회복 모닥불)를 세우고 다음 방까지 걷게 한다
     public class StageController : MonoBehaviour
     {
         [SerializeField] private EnemySpawner spawner;
         [SerializeField] private RewardSpawner rewardSpawner;   // 정산 직전에 날아오던 보상을 모두 지급하려고 참조
 
-        [SerializeField] private BattleScreenLayout screenLayout;   // 전투 중 화면을 전투(왼쪽)·가방(오른쪽)으로 나눈다
-        [SerializeField] private BackpackUI backpack;               // 오른쪽 가방 창, 방이 끝나면 전리품 정리를 받는다
+        [SerializeField] private BackpackUI backpack;
+        [SerializeField] private RunCurrencyUI runCurrency;         // 가방 위 이번 판 재화               // 오른쪽 가방 창, 방이 끝나면 전리품 정리를 받는다
 
-        [SerializeField] private MapGenerationData mapData;    // 문을 탈 때 만들 지도 규칙 (나중에 문이 지역을 정함)
+        [SerializeField] private Transform entryPoint;         // 판을 시작할 때 플레이어가 서는 곳 (출발 구간)
+        [SerializeField] private BattleSafeArea battleArea;    // 판을 시작할 때 들어갈 배틀존 (복귀 위치를 가짐)
+
+        [SerializeField] private MapGenerationData mapData;    // 판을 시작할 때 만들 지도 규칙 (나중에 포탈이 지역을 정함)
         [SerializeField] private MapWorldLayout layout;
         [SerializeField] private MapCorridorBuilder corridorBuilder;
         [SerializeField] private RouteSignBoard signBoard;
@@ -40,7 +43,7 @@ namespace Enemies
 
         public MapProgress Map { get; private set; }   // 문을 탈 때마다 새 지도, 타기 전이면 null
 
-        /// <summary>플레이어를 받아 표지판·전투 모드·사망·지도·전투 종료 이벤트를 구독한다.</summary>
+        /// <summary>플레이어를 받아 표지판·전투 모드·사망·전투 종료·도착 이벤트를 구독한다.</summary>
         /// <param name="target">생성된 플레이어</param>
         public void Init(Player target)
         {
@@ -55,7 +58,6 @@ namespace Enemies
             player.OnBattleChanged += HandleBattleChanged;
             player.OnDied += HandlePlayerDied;
             events = Managers.Event;
-            events.Subscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events.Subscribe<BattleClearedEvent>(HandleBattleCleared);
             events.Subscribe<PlayerArrivedEvent>(HandlePlayerArrived);
         }
@@ -63,7 +65,6 @@ namespace Enemies
         /// <summary>구독을 해제한다.</summary>
         private void OnDestroy()
         {
-            events?.Unsubscribe<MapOpenRequestedEvent>(HandleMapOpenRequested);
             events?.Unsubscribe<BattleClearedEvent>(HandleBattleCleared);
             events?.Unsubscribe<PlayerArrivedEvent>(HandlePlayerArrived);
             if (signBoard != null) signBoard.OnSelected -= HandleSignSelected;
@@ -76,15 +77,15 @@ namespace Enemies
             if (Map != null) Map.OnMoved -= HandleMoved;
         }
 
-        /// <summary>무작위 시드로 새 지도를 만들어 방을 일직선으로 깔고, 문으로 들어가 출발 구간에 1층 표지판을 세운다.</summary>
-        /// <param name="evt">지도 열기 요청 이벤트</param>
-        private void HandleMapOpenRequested(MapOpenRequestedEvent evt)
+        /// <summary>무작위 시드로 새 지도를 만들어 방을 일직선으로 깔고, 플레이어를 출발 구간에 세워 전투를 시작한 뒤 1층 표지판을 세운다.</summary>
+        public void StartRun()
         {
             if (Map != null) Map.OnMoved -= HandleMoved;
             Map = new MapProgress(MapGenerator.Generate(mapData, UnityEngine.Random.Range(int.MinValue, int.MaxValue)));
             Map.OnMoved += HandleMoved;
             corridorBuilder.Build(Map.Graph.Seed, Map.Graph.FloorCount + 1);
-            evt.Door.Travel(player);
+            player.Teleport(entryPoint.position);
+            player.EnterBattle(battleArea);
             player.transform.rotation = layout.Facing;
             ShowSigns(0, Map.Graph.GetFloor(0));
         }
@@ -161,19 +162,20 @@ namespace Enemies
             Map.MoveTo(node);
         }
 
-        /// <summary>전투에 들어가면 이번 판 기록을 시작하고 화면을 나눠 가방 창을 켜며, 나가면 되돌리고 표지판을 치운 뒤 아직 안 했으면 정산한다.</summary>
+        /// <summary>전투에 들어가면 이번 판 기록을 시작하고 가방 창을 켜며, 나가면 끄고 표지판을 치운 뒤 아직 안 했으면 정산한다.</summary>
         /// <param name="battle">전투 모드인지</param>
         private void HandleBattleChanged(bool battle)
         {
-            screenLayout.SetBattle(battle, player.PlayerCamera.Camera);
             if (battle)
             {
                 settled = false;
                 Managers.Player.Run.Begin(Time.time, (int)Math.Round(player.Stats.GetValue(Stats.EStatType.BackpackSlots)));
                 backpack.Show(Managers.Player.Run);
+                runCurrency.Show(Managers.Player.Run);
                 return;
             }
             backpack.Hide();
+            runCurrency.Hide();
             signBoard.Hide();
             if (restCampfire != null) restCampfire.Hide();
             restPending = false;

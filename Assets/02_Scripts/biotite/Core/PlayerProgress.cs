@@ -19,4 +19,13 @@ public class PlayerProgress
     {
         Bestiary = new BestiaryRecord(events);
     }
+
+    /// <summary>전투에서 번 재화를 지갑에 넣고 이번 판 기록에도 더한다.</summary>
+    /// <param name="type">재화 종류</param>
+    /// <param name="amount">번 양</param>
+    public void EarnInBattle(ECurrencyType type, double amount)
+    {
+        Currency.Add(type, amount);
+        Run.Earn(type, amount);
+    }
 }

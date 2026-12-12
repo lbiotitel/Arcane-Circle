@@ -166,8 +166,7 @@ namespace Enemies
         /// <param name="amount">지급할 정수</param>
         private static void GrantEssence(double amount)
         {
-            Managers.Player.Currency.Add(ECurrencyType.Essence, amount);
-            Managers.Player.Run.AddEssence(amount);
+            Managers.Player.EarnInBattle(ECurrencyType.Essence, amount);
         }
     }
 }
