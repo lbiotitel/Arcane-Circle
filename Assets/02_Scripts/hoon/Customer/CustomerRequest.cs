@@ -8,6 +8,7 @@ namespace Customer
         public abstract string Text { get; }
         public virtual string AcceptLabel => "수락";
         public virtual string DeclineLabel => "거절";
+        public virtual string BlockedReason => "조건 부족";   // 수락할 수 없을 때 수락 칸에 띄울 문구
 
         /// <summary>지금 진행 데이터로 수락할 수 있는지 반환한다.</summary>
         /// <param name="progress">플레이어 진행 데이터</param>

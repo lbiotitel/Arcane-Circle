@@ -7,12 +7,15 @@ namespace Customer
     public class CustomerCatalog
     {
         public IReadOnlyList<SpellBookData> Books { get; }
+        public IReadOnlyList<LootData> Loots { get; }
 
-        /// <summary>손님이 팔 수 있는 마법서 목록으로 만든다.</summary>
+        /// <summary>손님이 팔 마법서 목록과 사 갈 전리품 목록으로 만든다.</summary>
         /// <param name="books">마법서 목록</param>
-        public CustomerCatalog(IReadOnlyList<SpellBookData> books)
+        /// <param name="loots">전리품 목록</param>
+        public CustomerCatalog(IReadOnlyList<SpellBookData> books, IReadOnlyList<LootData> loots)
         {
             Books = books;
+            Loots = loots;
         }
     }
 }

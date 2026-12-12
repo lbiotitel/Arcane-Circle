@@ -12,7 +12,9 @@ namespace Customer
         public SpellBookData Book { get; }
         public double Price { get; }
 
-        public override string Text => $"{Book.DisplayName}을(를) 팔고 싶어요.\n{Price:N0}G에 사실래요?";
+        public override string Text => $"{Book.DisplayName}을(를) 팔고 싶어요.\n<color=#FFD54A>{Price:N0}G</color>에 사실래요?";
+        public override string AcceptLabel => "사기";
+        public override string BlockedReason => "골드 부족";
 
         /// <summary>마법서와 가격 배율로 판매 요청을 만든다.</summary>
         /// <param name="book">팔 마법서</param>

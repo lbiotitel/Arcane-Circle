@@ -26,8 +26,9 @@ namespace Customer
         /// <summary>지금 상태로 요청을 하나 만든다.</summary>
         /// <param name="progress">플레이어 진행 데이터</param>
         /// <param name="catalog">아이템 목록</param>
+        /// <param name="day">지난 날 수 (진행도)</param>
         /// <param name="random">난수 생성기</param>
         /// <returns>요청, 만들 수 없으면 null</returns>
-        public abstract CustomerRequest TryCreate(PlayerProgress progress, CustomerCatalog catalog, System.Random random);
+        public abstract CustomerRequest TryCreate(PlayerProgress progress, CustomerCatalog catalog, int day, System.Random random);
     }
 }

@@ -15,13 +15,15 @@ namespace Customer.Tests
         private readonly List<Object> created = new List<Object>();
         private PlayerProgress progress;
         private CustomerCatalog catalog;
+        private LootData catalogLoot;
 
-        /// <summary>빈 진행 데이터와 가격 100인 마법서 1권 목록을 만든다.</summary>
+        /// <summary>빈 진행 데이터와 가격 100인 마법서 1권·가격 10인 전리품 1종 목록을 만든다.</summary>
         [SetUp]
         public void SetUp()
         {
             progress = new PlayerProgress();
-            catalog = new CustomerCatalog(new List<SpellBookData> { CreateBook(100) });
+            catalogLoot = CreateLoot(10);
+            catalog = new CustomerCatalog(new List<SpellBookData> { CreateBook(100) }, new List<LootData> { catalogLoot });
         }
 
         /// <summary>테스트용 데이터를 정리한다.</summary>
@@ -159,60 +161,117 @@ namespace Customer.Tests
             Assert.AreEqual(expected, new SpellBookOffer(CreateBook(100), 0.8d).CanAccept(progress));
         }
 
-        // 기본 버튼 문구는 수락·거절이다
+        // 선택 문구와 막힘 문구는 요청 종류에 맞게 나온다
         [Test]
-        public void Labels_Default_AreAcceptAndDecline()
+        public void Labels_MatchRequestType()
         {
-            LootRequest request = new LootRequest(CreateLoot(10), 1);
+            LootRequest loot = new LootRequest(CreateLoot(10), 1);
+            SpellBookOffer offer = new SpellBookOffer(CreateBook(100), 0.8d);
 
-            Assert.AreEqual("수락", request.AcceptLabel);
-            Assert.AreEqual("거절", request.DeclineLabel);
+            Assert.AreEqual(("팔기", "거절", "전리품 부족"), (loot.AcceptLabel, loot.DeclineLabel, loot.BlockedReason));
+            Assert.AreEqual(("사기", "거절", "골드 부족"), (offer.AcceptLabel, offer.DeclineLabel, offer.BlockedReason));
         }
 
-        // 전리품 출처는 가진 전리품 중에서 가진 개수와 최대 개수 이하로 요청한다
+        // 전리품 출처는 가진 게 없어도 목록의 전리품을 1~최대 개수 사이로 요청한다
         [Test]
-        public void LootSource_TryCreate_RequestsOwnedLootWithinCount()
+        public void LootSource_TryCreate_RequestsCatalogLootWithoutOwning()
         {
-            LootData owned = CreateLoot(10);
-            progress.Loot.Add(owned, 2);
-            LootRequestSource source = new LootRequestSource(1f, 5);
+            LootRequestSource source = new LootRequestSource(1f, 5, 1.15f);
             System.Random random = new System.Random(SEED);
+            HashSet<int> counts = new HashSet<int>();
 
-            for (int i = 0; i < 50; i++)
+            for (int i = 0; i < 200; i++)
             {
-                LootRequest request = source.TryCreate(progress, catalog, random) as LootRequest;
+                LootRequest request = source.TryCreate(progress, catalog, 0, random) as LootRequest;
                 Assert.IsNotNull(request);
-                Assert.AreSame(owned, request.Loot);
-                Assert.That(request.Count, Is.InRange(1, 2));
+                Assert.AreSame(catalogLoot, request.Loot);
+                counts.Add(request.Count);
             }
+
+            CollectionAssert.AreEquivalent(new[] { 1, 2, 3, 4, 5 }, counts);
         }
 
         // 전리품 출처는 최대 개수보다 많이 요청하지 않는다
         [Test]
         public void LootSource_TryCreate_RespectsMaxCount()
         {
-            progress.Loot.Add(CreateLoot(10), 20);
-            LootRequestSource source = new LootRequestSource(1f, 3);
+            LootRequestSource source = new LootRequestSource(1f, 3, 1.15f);
             System.Random random = new System.Random(SEED);
 
             for (int i = 0; i < 50; i++)
             {
-                Assert.That(((LootRequest)source.TryCreate(progress, catalog, random)).Count, Is.InRange(1, 3));
+                Assert.That(((LootRequest)source.TryCreate(progress, catalog, 0, random)).Count, Is.InRange(1, 3));
             }
         }
 
-        // 가진 전리품이 없으면 전리품 출처는 요청을 만들지 않는다
+        // 전리품 목록이 비면 전리품 출처는 요청을 만들지 않는다
         [Test]
-        public void LootSource_NoOwnedLoot_ReturnsNull()
+        public void LootSource_NoLoots_ReturnsNull()
         {
-            Assert.IsNull(new LootRequestSource(1f, 5).TryCreate(progress, catalog, new System.Random(SEED)));
+            CustomerCatalog empty = new CustomerCatalog(new List<SpellBookData>(), new List<LootData>());
+
+            Assert.IsNull(new LootRequestSource(1f, 5, 1.15f).TryCreate(progress, empty, 0, new System.Random(SEED)));
+        }
+
+        // 일반 전리품 손님은 0일이면 1~5개, 10일이면 4~20개를 요청한다
+        [TestCase(0, 1, 5)]
+        [TestCase(10, 4, 20)]
+        public void LootSource_TryCreate_CountGrowsWithDay(int day, int min, int max)
+        {
+            LootRequestSource source = new LootRequestSource(1f, 5, 1.15f);
+            System.Random random = new System.Random(SEED);
+            HashSet<int> counts = new HashSet<int>();
+
+            for (int i = 0; i < 500; i++)
+            {
+                counts.Add(((LootRequest)source.TryCreate(progress, catalog, day, random)).Count);
+            }
+
+            Assert.AreEqual((min, max), (Min(counts), Max(counts)));
+        }
+
+        // 도매상은 최소 보유량 미만만 가졌으면 요청을 만들지 않는다
+        [Test]
+        public void BulkSource_BelowMinOwned_ReturnsNull()
+        {
+            progress.Loot.Add(CreateLoot(10), 29);
+
+            Assert.IsNull(new BulkLootRequestSource(1f, 30, 0.2f, 0.5f, 0.8d).TryCreate(progress, catalog, 0, new System.Random(SEED)));
+        }
+
+        // 도매상은 최소 보유량 이상인 종류만 골라 보유량의 20~50%를 요청한다
+        [Test]
+        public void BulkSource_TryCreate_RequestsRatioOfEligibleLoot()
+        {
+            LootData many = CreateLoot(10);
+            progress.Loot.Add(many, 100);
+            progress.Loot.Add(CreateLoot(10), 10);
+            BulkLootRequestSource source = new BulkLootRequestSource(1f, 30, 0.2f, 0.5f, 0.8d);
+            System.Random random = new System.Random(SEED);
+
+            for (int i = 0; i < 100; i++)
+            {
+                BulkLootRequest request = source.TryCreate(progress, catalog, 0, random) as BulkLootRequest;
+                Assert.IsNotNull(request);
+                Assert.AreSame(many, request.Loot);
+                Assert.That(request.Count, Is.InRange(20, 50));
+            }
+        }
+
+        // 도매 요청 골드는 기본가 × 개수 × 가격 배율이고 소수점은 버린다
+        [TestCase(10, 3, 1d, 30d)]
+        [TestCase(10, 120, 0.8d, 960d)]
+        [TestCase(7, 3, 0.8d, 16d)]
+        public void LootRequest_Gold_AppliesPriceScale(int price, int count, double scale, double expected)
+        {
+            Assert.AreEqual(expected, new LootRequest(CreateLoot(price), count, scale).Gold, 1e-9);
         }
 
         // 마법서 출처는 목록의 마법서를 가격 배율을 적용해 판다
         [Test]
         public void BookSource_TryCreate_OffersBookWithScale()
         {
-            SpellBookOffer offer = new SpellBookOfferSource(1f, 0.8d).TryCreate(progress, catalog, new System.Random(SEED)) as SpellBookOffer;
+            SpellBookOffer offer = new SpellBookOfferSource(1f, 0.8d).TryCreate(progress, catalog, 0, new System.Random(SEED)) as SpellBookOffer;
 
             Assert.IsNotNull(offer);
             Assert.AreEqual(80d, offer.Price, 1e-9);
@@ -222,31 +281,31 @@ namespace Customer.Tests
         [Test]
         public void BookSource_NoBooks_ReturnsNull()
         {
-            CustomerCatalog empty = new CustomerCatalog(new List<SpellBookData>());
+            CustomerCatalog empty = new CustomerCatalog(new List<SpellBookData>(), new List<LootData> { catalogLoot });
 
-            Assert.IsNull(new SpellBookOfferSource(1f, 0.8d).TryCreate(progress, empty, new System.Random(SEED)));
+            Assert.IsNull(new SpellBookOfferSource(1f, 0.8d).TryCreate(progress, empty, 0, new System.Random(SEED)));
         }
 
         // 만들 수 없는 출처는 후보에서 빠진다
         [Test]
         public void Create_SourceCannotCreate_IsSkipped()
         {
-            CustomerRequestGenerator generator = CreateGenerator(new LootRequestSource(10f, 5), new SpellBookOfferSource(1f, 0.8d));
+            CustomerCatalog noLoots = new CustomerCatalog(catalog.Books, new List<LootData>());
+            CustomerRequestGenerator generator = new CustomerRequestGenerator(new List<CustomerRequestSource> { new LootRequestSource(10f, 5, 1.15f), new SpellBookOfferSource(1f, 0.8d) }, noLoots);
 
-            Assert.IsInstanceOf<SpellBookOffer>(generator.Create(progress, new System.Random(SEED)));
+            Assert.IsInstanceOf<SpellBookOffer>(generator.Create(progress, 0, new System.Random(SEED)));
         }
 
         // 가중치가 0인 출처는 뽑히지 않는다
         [Test]
         public void Create_ZeroWeight_NeverChosen()
         {
-            progress.Loot.Add(CreateLoot(10), 3);
-            CustomerRequestGenerator generator = CreateGenerator(new LootRequestSource(0f, 5), new SpellBookOfferSource(1f, 0.8d));
+            CustomerRequestGenerator generator = CreateGenerator(new LootRequestSource(0f, 5, 1.15f), new SpellBookOfferSource(1f, 0.8d));
             System.Random random = new System.Random(SEED);
 
             for (int i = 0; i < 50; i++)
             {
-                Assert.IsInstanceOf<SpellBookOffer>(generator.Create(progress, random));
+                Assert.IsInstanceOf<SpellBookOffer>(generator.Create(progress, 0, random));
             }
         }
 
@@ -254,14 +313,13 @@ namespace Customer.Tests
         [Test]
         public void Create_FollowsWeights()
         {
-            progress.Loot.Add(CreateLoot(10), 3);
-            CustomerRequestGenerator generator = CreateGenerator(new LootRequestSource(3f, 5), new SpellBookOfferSource(1f, 0.8d));
+            CustomerRequestGenerator generator = CreateGenerator(new LootRequestSource(3f, 5, 1.15f), new SpellBookOfferSource(1f, 0.8d));
             System.Random random = new System.Random(SEED);
             int loots = 0;
 
             for (int i = 0; i < 4000; i++)
             {
-                if (generator.Create(progress, random) is LootRequest)
+                if (generator.Create(progress, 0, random) is LootRequest)
                 {
                     loots++;
                 }
@@ -270,13 +328,59 @@ namespace Customer.Tests
             Assert.AreEqual(0.75d, loots / 4000d, 0.03d);
         }
 
+        // 전리품 없이도 전리품·마법서 손님은 5:5 가중치면 반반씩 온다
+        [Test]
+        public void Create_EqualWeightsWithoutLoot_HalfEach()
+        {
+            CustomerRequestGenerator generator = CreateGenerator(new LootRequestSource(5f, 5, 1.15f), new SpellBookOfferSource(5f, 0.8d));
+            System.Random random = new System.Random(SEED);
+            int loots = 0;
+
+            for (int i = 0; i < 4000; i++)
+            {
+                if (generator.Create(progress, 0, random) is LootRequest)
+                {
+                    loots++;
+                }
+            }
+
+            Assert.AreEqual(0.5d, loots / 4000d, 0.03d);
+        }
+
         // 만들 수 있는 출처가 하나도 없으면 요청을 만들지 않는다
         [Test]
         public void Create_NothingCreatable_ReturnsNull()
         {
-            CustomerRequestGenerator generator = new CustomerRequestGenerator(new List<CustomerRequestSource> { new LootRequestSource(1f, 5) }, catalog);
+            CustomerCatalog empty = new CustomerCatalog(new List<SpellBookData>(), new List<LootData>());
+            CustomerRequestGenerator generator = new CustomerRequestGenerator(new List<CustomerRequestSource> { new LootRequestSource(1f, 5, 1.15f), new SpellBookOfferSource(1f, 0.8d) }, empty);
 
-            Assert.IsNull(generator.Create(progress, new System.Random(SEED)));
+            Assert.IsNull(generator.Create(progress, 0, new System.Random(SEED)));
+        }
+
+        /// <summary>집합의 가장 작은 값을 반환한다.</summary>
+        /// <param name="values">값 집합</param>
+        /// <returns>가장 작은 값</returns>
+        private static int Min(HashSet<int> values)
+        {
+            int min = int.MaxValue;
+            foreach (int v in values)
+            {
+                min = System.Math.Min(min, v);
+            }
+            return min;
+        }
+
+        /// <summary>집합의 가장 큰 값을 반환한다.</summary>
+        /// <param name="values">값 집합</param>
+        /// <returns>가장 큰 값</returns>
+        private static int Max(HashSet<int> values)
+        {
+            int max = int.MinValue;
+            foreach (int v in values)
+            {
+                max = System.Math.Max(max, v);
+            }
+            return max;
         }
 
         /// <summary>테스트 마법서 목록과 주어진 출처들로 요청 생성기를 만든다.</summary>

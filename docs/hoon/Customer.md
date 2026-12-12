@@ -114,7 +114,14 @@ classDiagram
 - **완료 (EditMode 테스트 `CustomerTests` 24개 통과)**: `CustomerRequest`·`LootRequest`·`SpellBookOffer`(문구·수락 조건·`Accept`), `CustomerContext`, `CustomerCatalog`, `CustomerRequestSource`·`LootRequestSource`·`SpellBookOfferSource`, `CustomerRequestGenerator`(만들 수 있는 출처만 후보, 가중치 비율로 추첨), `CustomerQueue`.
   - `Accept`는 연출이 섞여 EditMode 테스트 대상이 아님. `LootRequest.Accept`는 지금 전리품을 빼고 골드를 한 번에 줌 (`// 임시`, 던지기 연출 붙일 때 바꿈).
   - 가진 전리품은 `PlayerProgress.Loot.Counts`(정산된 보관함)에서 읽는다.
-- **남은 것 (MonoBehaviour)**: `CustomerWindow`, `CustomerView`, `CustomerDialog`, `CustomerChoiceButton`, `CustomerBell`, `CustomerSign`, `CustomerShutter`, `LootThrowEffect` (2장 연출).
+- **창구 MonoBehaviour (12-12 완료, CottageShopTest Play 확인)**: `CustomerWindow`(흐름·영업 시간·셔터), `CustomerWindowView`+`CustomerWindowPresenter`(MVP: 대화창 문구·[팔기/사기]·[거절] 칸·표지판), `CustomerChoice`(대화창 UI 칸 + BoxCollider, 조준점으로 겨누고 F, 못 고르면 흐림·`BlockedReason` 안내), `CustomerBell`(탁상 벨 F), `CustomerActor`(무작위 외형 8종, `IsWalking`으로 걸어옴·떠남), `LootThrowEffect`(아이콘 촤라락 + 손님 머리 위 골드 숫자, 닿을 때마다 골드 몫 지급). 3D 도장은 삭제, 대화창은 손님 머리 위 말풍선.
+- 손님 비율 (12-12): 전리품 5 : 마법서 5 : 도매상 1 (만들 수 있는 손님끼리 비율).
+  - 전리품 손님: 가졌는지 상관없이 전체 전리품 중 1종을 `1~5개 × 1.15^지난 날 수`개 요구 (부족하면 [팔기] 막힘, 대화 중 바뀌면 다시 갱신).
+  - 도매상: 30개 이상 쌓인 종류가 있을 때만, 그 종류의 20~50%를 기본가 ×0.8로 사 감 (`BulkLootRequestSource` → `BulkLootRequest`).
+  - 던지기 연출: 개수와 상관없이 `throwDuration`(1.5초) 안에 모두 던짐 (`throwEase` OutQuad로 처음엔 띄엄띄엄), 효과음은 `sfxMinGap` 0.05초 간격 제한. 500개도 약 2.5초·fps 110 이상.
+  - 진행도는 날짜(`DayNightCycle.DaysPassed`) 기준 — biotite에 저장되는 최고 단계가 없어서.
+  - 임시: 전리품 목록은 `CustomerWindow.loots`(프리팹에 15개). Loot 에셋이 Addressables `DATA` 라벨에 들어가면 `GetAll<LootData>()`로 교체.
+- 남은 것: 효과음 키, 진짜 에셋, 조사(을/를) 처리, GameScene 배치(biotite와 조율).
 - **`CustomerWindow`** 상태: `Closed` → (낮) `Empty` → (벨) `Arriving` → `Talking` → (수락) `await request.Accept(context)` / (거절) → `Leaving` → `Empty`. `Empty`·`Leaving` 중 밤이 되면 `Closed`.
   - 준비는 상점처럼 `Managers.Resource.LoadAsync(DATA)`를 기다린 뒤 마법서 목록으로 `CustomerCatalog`·생성기를 만든다.
   - 매 프레임 `TimeOfDay × 24`가 `[openHour, closeHour)` 안인지 보고 바뀌면 `CustomerQueue.SetOpen`, 셔터·표지판 갱신.
@@ -124,8 +131,8 @@ classDiagram
 - 프리팹 `03_Prefabs/Customer/CustomerWindow.prefab`: 손님 서는 자리, 입장·퇴장 지점, 대화창, 벨, 표지판, 셔터, 던지기 시작점은 런타임에 카메라 기준.
 - 임시 에셋: 손님은 `MiniPrinceMan` 스프라이트(×1.9, 키 약 1.6m), 셔터는 `Wall_Prop_Door_Simple`, 벨은 기본 도형 탁상 벨(상점 Gold·Brass 재질), 도장 재질 `06_Art/Materials/Customer/`.
 - 12-12 겉모습 완성 (스크립트 없음): 프리팹 원점 = 벽 안쪽 면·구멍 가운데 바닥, +Z가 바깥. 구멍 기준 1.7×2m(창턱 0.63m, GameScene과 같음).
-  - 안쪽: `Counter`(상판 0.95m), `AcceptButton`·`DeclineButton`(도장 + 콜라이더 + 이름표), `Bell`(콜라이더), `Sign`(창구 왼쪽 벽 "오늘 손님 5 / 5"), `Dialog`(창구 위 월드 캔버스, `UI_Px_Panel` + Galmuri11).
-  - `Outside`(z = 벽 두께, 프리팹 0.62): `Shutter`(경첩이 구멍 위, 열림 = X -80° 차양, 닫힘 = 0°), `CustomerSpot`(밖 0.35m), `EnterPoint`·`ExitPoint`(옆 ±3m), `Customer`(미리보기용).
+  - 안쪽: `Counter`(상판 0.75m), `Bell`(콜라이더), `Sign`(창구 위 벽 "오늘 손님 5 / 5"), `Dialog`(손님 머리 위 말풍선 월드 캔버스, 꼬리 + 문구 + 수락·거절 칸, `UI_Px_Panel` + Galmuri11), `CounterPoint`, `ThrowEffect`.
+  - `Outside`(z = 벽 두께, 프리팹 0.62): `Shutter`(구멍을 막는 판, 열림 = 위로 2.1m 올라감, 닫힘 = 위에서 내려옴), `CustomerSpot`(밖 0.35m), `EnterPoint`(-3m)·`ExitPoint`(+3m), `Customer`(미리보기용).
   - CottageShopTest (12-12 GameScene으로 새로 복사): GameScene 동쪽 벽 창구 구멍(안쪽 면 x 5.33, 가운데 z 0)에 배치, Y 90°, `Outside` z 0.62(프리팹 기본). biotite 시험용 `CustomerTest`·`MiniSkeleton_0`은 이 씬에서만 끔.
 
 ## 5. 결정 기록

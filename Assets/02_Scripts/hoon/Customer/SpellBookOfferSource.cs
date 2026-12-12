@@ -25,9 +25,10 @@ namespace Customer
         /// <summary>마법서 하나를 골라 판매 요청을 만든다.</summary>
         /// <param name="progress">플레이어 진행 데이터 (쓰지 않음)</param>
         /// <param name="catalog">아이템 목록</param>
+        /// <param name="day">지난 날 수 (쓰지 않음)</param>
         /// <param name="random">난수 생성기</param>
         /// <returns>요청, 마법서가 없으면 null</returns>
-        public override CustomerRequest TryCreate(PlayerProgress progress, CustomerCatalog catalog, System.Random random)
+        public override CustomerRequest TryCreate(PlayerProgress progress, CustomerCatalog catalog, int day, System.Random random)
         {
             if (catalog.Books.Count == 0)
             {

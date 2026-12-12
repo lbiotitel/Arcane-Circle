@@ -20,9 +20,10 @@ namespace Customer
 
         /// <summary>손님 요청 하나를 만든다.</summary>
         /// <param name="progress">플레이어 진행 데이터</param>
+        /// <param name="day">지난 날 수 (진행도)</param>
         /// <param name="random">난수 생성기</param>
         /// <returns>요청, 만들 수 있는 출처가 없으면 null</returns>
-        public CustomerRequest Create(PlayerProgress progress, System.Random random)
+        public CustomerRequest Create(PlayerProgress progress, int day, System.Random random)
         {
             candidates.Clear();
             float total = 0f;
@@ -32,7 +33,7 @@ namespace Customer
                 {
                     continue;
                 }
-                CustomerRequest request = source.TryCreate(progress, catalog, random);
+                CustomerRequest request = source.TryCreate(progress, catalog, day, random);
                 if (request != null)
                 {
                     candidates.Add((request, source.Weight));
