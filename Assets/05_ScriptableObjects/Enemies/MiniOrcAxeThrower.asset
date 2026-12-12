@@ -40,8 +40,8 @@ MonoBehaviour:
   lootTable:
     drops:
     - loot: {fileID: 11400000, guid: a08b0a343c2702a4f9d7c0b6ae203fa7, type: 2}
-      chance: 0.3
+      chance: 0.25
       countRange: {x: 1, y: 1}
     - loot: {fileID: 11400000, guid: 615dd9e2c7f4f7a4f9af43922cfdeb34, type: 2}
-      chance: 0.25
+      chance: 0.24
       countRange: {x: 1, y: 2}

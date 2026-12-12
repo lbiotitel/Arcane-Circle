@@ -10,6 +10,8 @@ namespace UISystem
         [SerializeField] private RectTransform panel;   // 마우스를 따라가는 툴팁 본체
         [SerializeField] private Vector2 cursorOffset = new Vector2(20f, -20f);
 
+        public override bool LocksPlayer => false;   // 툴팁은 떠 있어도 조작을 막지 않는다
+
         /// <summary>내용 크기를 다시 계산하고 마우스 옆에 놓는다.</summary>
         protected void Place()
         {

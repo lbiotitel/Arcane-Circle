@@ -27,6 +27,12 @@ namespace GameEvents
         public bool IsBoss;
     }
 
+    // 살아 있는 적이 생기거나 모두 사라졌을 때
+    public struct FightChangedEvent
+    {
+        public bool IsFighting;
+    }
+
     // 플레이어가 자동 걷기로 목표 지점에 도착했을 때
     public struct PlayerArrivedEvent
     {
