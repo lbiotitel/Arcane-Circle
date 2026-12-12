@@ -61,6 +61,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6110312952939698510}
   m_SourcePrefab: {fileID: 100100000, guid: ffb7c75e53e53bd4cb89a0cd60ca136d, type: 3}
+--- !u!4 &1262739202442148120 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2873257230222428046, guid: ffb7c75e53e53bd4cb89a0cd60ca136d, type: 3}
+  m_PrefabInstance: {fileID: 3916436946380734102}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1691720877460527103 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2387973829597636969, guid: ffb7c75e53e53bd4cb89a0cd60ca136d, type: 3}
@@ -81,7 +86,7 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 1
-  targetPoint: {fileID: 6161561875251855242}
+  targetPoint: {fileID: 1262739202442148120}
   model: {fileID: 6161561875251855242}
   spriteRenderer: {fileID: 1975153814236396006}
   animator: {fileID: 6044094101093036717}
@@ -96,7 +101,6 @@ MonoBehaviour:
   hpMultiplier: 12
   sizeMultiplier: 1.5
   rewardMultiplier: 20
-  timeLimit: 30
 --- !u!212 &1975153814236396006 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 3256345844452706160, guid: ffb7c75e53e53bd4cb89a0cd60ca136d, type: 3}

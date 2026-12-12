@@ -107,7 +107,7 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 1
-  targetPoint: {fileID: 1816552087879644502}
+  targetPoint: {fileID: 6715382731677676484}
   model: {fileID: 1816552087879644502}
   spriteRenderer: {fileID: 6331731718321992506}
   animator: {fileID: 2258304598921558129}
@@ -121,7 +121,11 @@ MonoBehaviour:
   recoverDuration: 0.15
   hpMultiplier: 3
   rewardMultiplier: 15
-  timeLimit: 15
+--- !u!4 &6715382731677676484 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2873257230222428046, guid: ffb7c75e53e53bd4cb89a0cd60ca136d, type: 3}
+  m_PrefabInstance: {fileID: 8858027659780404298}
+  m_PrefabAsset: {fileID: 0}
 --- !u!65 &9186166174001319486 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 402465573499665012, guid: ffb7c75e53e53bd4cb89a0cd60ca136d, type: 3}

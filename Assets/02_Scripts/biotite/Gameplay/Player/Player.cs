@@ -147,7 +147,7 @@ public class Player : Entity
         BattleArea = null;
     }
 
-    /// <summary>전투 모드를 바꾸고, 바뀌었으면 체력(들어갈 때 가득)·캐릭터 표시·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
+    /// <summary>전투 모드를 바꾸고, 바뀌었으면 체력(들어갈 때·돌아올 때 가득)·캐릭터 표시·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
     /// <param name="battle">전투 모드인지</param>
     private void SetBattle(bool battle)
     {
@@ -155,7 +155,7 @@ public class Player : Entity
         IsBattle = battle;
         if (changed)
         {
-            if (battle) Stats.Increase(EStatType.Hp, MaxHp);
+            Stats.Increase(EStatType.Hp, MaxHp);
             SetRenderersVisible(!battle);
             if (!IsLocked) SetCursorLocked(!battle);
             OnBattleChanged?.Invoke(battle);

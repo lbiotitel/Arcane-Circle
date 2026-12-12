@@ -50,5 +50,8 @@ namespace Stats
 
         // 회복
         HpRegen = 26,           // 전투 중 초당 체력 회복량
+
+        // 합성
+        PotSuccessChance = 27,  // 항아리 합성 성공 확률 보너스 (0~1, 더해짐)
     }
 }

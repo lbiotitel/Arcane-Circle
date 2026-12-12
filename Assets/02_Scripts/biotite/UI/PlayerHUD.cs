@@ -130,7 +130,7 @@ public class PlayerHUD : MonoBehaviour
                 ticketShown = amount;
                 break;
         }
-        GetLabel(type).text = amount.ToString("N0");
+        GetLabel(type).text = NumberFormatter.ToKorean(amount);
     }
 
     /// <summary>재화 종류의 숫자 라벨을 반환한다.</summary>

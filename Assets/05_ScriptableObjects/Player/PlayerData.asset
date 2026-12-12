@@ -112,3 +112,5 @@ MonoBehaviour:
       parent: 0
     resources: []
   basicAttack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}
+  className: "\uB9C8\uBC95\uC0AC"
+  classIcon: {fileID: -2028590178, guid: da1332c523ea3b3418351bde9dae7064, type: 3}

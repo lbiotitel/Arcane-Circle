@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Enemy_AxeThrow_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 8529612624963913003, guid: 06e7421962747964799ea51218d077fa, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.7
+  lifetime: 1.6
+  spawnOffset: {x: 0.4, y: 1.2, z: 0.6}
+  curveHeight: 1.5
+  spawnSpread: 0
+  hitCount: 1
+  range: 20
+  radius: 1.5
+  lineHalfWidth: 0.5
+  impactPrefab: {fileID: 2255632572835796183, guid: c6bf8669eccd14d45b71134406481bf8, type: 3}
+  impactLifetime: 2

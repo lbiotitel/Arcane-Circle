@@ -14,7 +14,7 @@ public class PickableItem : MonoBehaviour, IPickable
     private Collider itemCollider;
     private Scene originScene;   // 내려놓을 때 돌아갈 씬
 
-    protected ItemData Data => data;
+    public ItemData Data => data;
     public string DisplayName => data != null ? data.DisplayName : name;
 
     /// <summary>물리 컴포넌트와 원래 씬을 기억한다.</summary>
