@@ -118,7 +118,7 @@ MonoBehaviour:
     - type: 28
       baseValue: 8
       min: 0
-      max: 60
+      max: 66
       parent: 0
     resources: []
   basicAttack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}
