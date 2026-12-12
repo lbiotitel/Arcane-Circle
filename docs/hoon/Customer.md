@@ -11,7 +11,7 @@
 - **요청 종류** (나중에 늘어남)
   - **전리품 사기**: 손님이 가진 전리품 중 한 종류를 1~5개(가진 개수 이하) 사 간다. 골드 = 전리품 기본가 × 개수.
   - **마법서 팔기**: 손님이 플레이어에게 마법서를 판다. 판매가 = 마법서 기본가 × **0.8**. 산 책은 손에 들린다.
-  - 전리품이 있으면 `lootChance`(기본 0.7) 확률로 전리품 사기, 아니면 마법서 팔기. 전리품이 없으면 항상 마법서 팔기.
+  - 종류마다 **가중치**(기본 전리품 7 : 마법서 3)로 뽑는다. 지금 만들 수 없는 종류(예: 가진 전리품 없음)는 후보에서 빠진다.
   - 마법서 목록은 상점과 같이 스킬이 있는 마법서 전체 (`Managers.Resource.GetAll<SpellBookData>()`).
 - **수락 조건**: 전리품은 요청 개수 이상 가졌을 때, 마법서는 골드가 판매가 이상일 때. 안 되면 수락 버튼이 흐려지고 거절만 가능.
 - **거절**하면 손님이 떠나고 남은 손님 수는 그대로 한 명 줄어든 상태다.
@@ -40,12 +40,17 @@
 
 ## 3. 구조 (`Assets/02_Scripts/hoon/Customer/`, namespace `Customer`)
 
+**다형성 방식** (2026-12-12 결정): 요청이 자기 수락 행동을 갖고, 종류별 등장 규칙은 창구 인스펙터의 `SerializeReference` 목록(`CustomerRequestSource`)으로 둔다. 새 종류 = `XxxRequest` + `XxxRequestSource` 두 클래스를 추가하고 목록에 넣으면 끝, 기존 코드는 고치지 않는다.
+
 ```mermaid
 classDiagram
     class CustomerRequest {
         <<abstract>>
         +string Text*
+        +string AcceptLabel
+        +string DeclineLabel
         +bool CanAccept(PlayerProgress progress)*
+        +UniTask Accept(CustomerContext context)*
     }
     class LootRequest {
         +LootData Loot
@@ -56,6 +61,28 @@ classDiagram
         +SpellBookData Book
         +double Price
     }
+    class CustomerContext {
+        +PlayerProgress Progress
+        +Transform Customer
+        +Transform Counter
+    }
+    class CustomerCatalog {
+        +IReadOnlyList~SpellBookData~ Books
+    }
+    class CustomerRequestSource {
+        <<abstract, Serializable>>
+        -float weight
+        +CustomerRequest TryCreate(PlayerProgress, CustomerCatalog, Random)*
+    }
+    class LootRequestSource {
+        -int maxCount
+    }
+    class SpellBookOfferSource {
+        -double priceScale
+    }
+    class CustomerRequestGenerator {
+        +CustomerRequest Create(PlayerProgress progress, Random random)
+    }
     class CustomerQueue {
         +int Total
         +int Remaining
@@ -63,71 +90,34 @@ classDiagram
         +void SetOpen(bool open)
         +bool TryTakeNext()
     }
-    class CustomerRequestGenerator {
-        +CustomerRequest Create(LootContainer owned, Random random)
-    }
     class CustomerWindow {
+        -List~CustomerRequestSource~ sources
         -DayNightCycle dayNight
         -float openHour
         -float closeHour
         -int customersPerDay
-        -float lootChance
-        -double bookPriceScale
-        -void HandleBellRung()
-        -void HandleAccepted()
-        -void HandleDeclined()
-    }
-    class CustomerView {
-        +Tween WalkIn()
-        +Tween WalkOut()
-    }
-    class CustomerDialog {
-        +event Action OnAccepted
-        +event Action OnDeclined
-        +void Show(CustomerRequest request, bool canAccept)
-        +void ShowTotal(double gold)
-        +void Hide()
-    }
-    class CustomerChoiceButton {
-        +event Action OnInteracted
-        +void Interact()
-    }
-    class CustomerBell {
-        +event Action OnInteracted
-        +void Interact()
-    }
-    class CustomerSign {
-        +void ShowRemaining(int remaining, int total)
-        +void ShowClosed()
-    }
-    class CustomerShutter {
-        +Tween Open()
-        +Tween Close()
-    }
-    class LootThrowEffect {
-        +void Play(Sprite icon, int count, double gold, Transform to, Action~double~ onEachGold, Action onComplete)
     }
     CustomerRequest <|-- LootRequest
     CustomerRequest <|-- SpellBookOffer
-    CustomerWindow --> CustomerQueue
+    CustomerRequestSource <|-- LootRequestSource
+    CustomerRequestSource <|-- SpellBookOfferSource
+    LootRequestSource ..> LootRequest : 만듦
+    SpellBookOfferSource ..> SpellBookOffer : 만듦
+    CustomerRequestGenerator --> CustomerRequestSource : 가중치 추첨
+    CustomerRequestGenerator --> CustomerCatalog
+    CustomerRequest ..> CustomerContext
     CustomerWindow --> CustomerRequestGenerator
-    CustomerWindow --> CustomerView
-    CustomerWindow --> CustomerDialog
-    CustomerWindow --> CustomerBell : OnInteracted
-    CustomerWindow --> CustomerSign
-    CustomerWindow --> CustomerShutter
-    CustomerWindow --> LootThrowEffect
-    CustomerWindow ..> DayNightCycle : TimeOfDay
-    CustomerDialog --> CustomerChoiceButton : 수락·거절
-    CustomerBell ..|> IInteractable
-    CustomerChoiceButton ..|> IInteractable
+    CustomerWindow --> CustomerQueue
+    CustomerWindow ..> CustomerRequest : await Accept
 ```
 
-- **순수 로직** (EditMode 테스트 `CustomerTests`): `CustomerRequest`, `LootRequest`, `SpellBookOffer`, `CustomerQueue`, `CustomerRequestGenerator`. 작성 완료, 테스트 실행 대기 (main 컴파일 에러).
-- **`CustomerWindow`** 상태: `Closed` → (낮) `Empty` → (벨) `Arriving` → `Talking` → (수락) `Trading` / (거절) → `Leaving` → `Empty`. `Empty`·`Leaving` 중 밤이 되면 `Closed`.
-  - 준비는 상점처럼 `Managers.Resource.LoadAsync(DATA)`를 기다린 뒤 전리품(`GetAll<LootData>()`)·마법서 목록으로 생성기를 만든다.
+- **완료 (EditMode 테스트 `CustomerTests` 24개 통과)**: `CustomerRequest`·`LootRequest`·`SpellBookOffer`(문구·수락 조건·`Accept`), `CustomerContext`, `CustomerCatalog`, `CustomerRequestSource`·`LootRequestSource`·`SpellBookOfferSource`, `CustomerRequestGenerator`(만들 수 있는 출처만 후보, 가중치 비율로 추첨), `CustomerQueue`.
+  - `Accept`는 연출이 섞여 EditMode 테스트 대상이 아님. `LootRequest.Accept`는 지금 전리품을 빼고 골드를 한 번에 줌 (`// 임시`, 던지기 연출 붙일 때 바꿈).
+  - 가진 전리품은 `PlayerProgress.Loot.Counts`(정산된 보관함)에서 읽는다.
+- **남은 것 (MonoBehaviour)**: `CustomerWindow`, `CustomerView`, `CustomerDialog`, `CustomerChoiceButton`, `CustomerBell`, `CustomerSign`, `CustomerShutter`, `LootThrowEffect` (2장 연출).
+- **`CustomerWindow`** 상태: `Closed` → (낮) `Empty` → (벨) `Arriving` → `Talking` → (수락) `await request.Accept(context)` / (거절) → `Leaving` → `Empty`. `Empty`·`Leaving` 중 밤이 되면 `Closed`.
+  - 준비는 상점처럼 `Managers.Resource.LoadAsync(DATA)`를 기다린 뒤 마법서 목록으로 `CustomerCatalog`·생성기를 만든다.
   - 매 프레임 `TimeOfDay × 24`가 `[openHour, closeHour)` 안인지 보고 바뀌면 `CustomerQueue.SetOpen`, 셔터·표지판 갱신.
-- **`CustomerSign`·`CustomerShutter`**: 표시·셔터 연출만 하는 작은 컴포넌트 (UML 승인 때 없던 것, 영업 시간 추가로 생김).
 
 ## 4. 씬 배치 (먼저 `CottageShopTest`에서)
 - GameScene 동쪽 벽(x 5.7)의 창구 구멍과 `CustomerTest` 스프라이트는 **biotite가 넣은 것**이라 GameScene은 건드리지 않는다. 테스트 씬에서 완성한 뒤 GameScene 배치는 biotite와 조율.
@@ -136,11 +126,12 @@ classDiagram
 - 12-12 겉모습 완성 (스크립트 없음): 프리팹 원점 = 벽 안쪽 면·구멍 가운데 바닥, +Z가 바깥. 구멍 기준 1.7×2m(창턱 0.63m, GameScene과 같음).
   - 안쪽: `Counter`(상판 0.95m), `AcceptButton`·`DeclineButton`(도장 + 콜라이더 + 이름표), `Bell`(콜라이더), `Sign`(창구 왼쪽 벽 "오늘 손님 5 / 5"), `Dialog`(창구 위 월드 캔버스, `UI_Px_Panel` + Galmuri11).
   - `Outside`(z = 벽 두께, 프리팹 0.62): `Shutter`(경첩이 구멍 위, 열림 = X -80° 차양, 닫힘 = 0°), `CustomerSpot`(밖 0.35m), `EnterPoint`·`ExitPoint`(옆 ±3m), `Customer`(미리보기용).
-  - CottageShopTest: 동쪽 벽(x 8~10, 두께 2m) z 2~4 칸 블록 2개를 끄고 `CustomerHole_*` 4개로 구멍, 바깥 보 1개 끔, 사다리를 z -2.9로 옮김. 창구 위치 (8, 0.03, 3), Y 90°, `Outside` z 2.
+  - CottageShopTest (12-12 GameScene으로 새로 복사): GameScene 동쪽 벽 창구 구멍(안쪽 면 x 5.33, 가운데 z 0)에 배치, Y 90°, `Outside` z 0.62(프리팹 기본). biotite 시험용 `CustomerTest`·`MiniSkeleton_0`은 이 씬에서만 끔.
 
 ## 5. 결정 기록
 - 2026-12-12: 마법서 판매가 기본가 × 0.8. 손님은 낮에만, 밤엔 창구 닫힘. 다음 손님은 벨로 부름. 수락·거절은 월드 대화창.
-- 하루 손님 5명, `lootChance` 0.7, 전리품 최대 5개는 임시값.
+- 하루 손님 5명, 가중치 7:3, 전리품 최대 5개는 임시값.
+- 2026-12-12: 요청 구조는 다형성 방식 (분기·데이터 주도와 비교 후 결정).
 
 ## 6. biotite 요청 (`docs/Request.md`)
 - `LootContainer.TrySpend(LootData, int)` — 전리품 판매에 필요.
