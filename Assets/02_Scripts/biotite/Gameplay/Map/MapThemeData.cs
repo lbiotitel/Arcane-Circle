@@ -13,6 +13,7 @@ namespace Maps
         [SerializeField] private Material canopyMaterial;              // 천장 재질 (반복 무늬)
         [SerializeField, Min(0.1f)] private float tileSize = 1f;       // 벽·천장 무늬 한 장의 크기 (m)
 
+        [SerializeField] private Material groundMaterial;              // 방 바닥 전체 재질 (반복 무늬)
         [SerializeField] private Material pathMaterial;
         [SerializeField, Min(0.1f)] private float pathWidth = 2.5f;
 
@@ -42,6 +43,7 @@ namespace Maps
         public Material CanopyMaterial => canopyMaterial;
         public float TileSize => tileSize;
 
+        public Material GroundMaterial => groundMaterial;
         public Material PathMaterial => pathMaterial;
         public float PathWidth => pathWidth;
 

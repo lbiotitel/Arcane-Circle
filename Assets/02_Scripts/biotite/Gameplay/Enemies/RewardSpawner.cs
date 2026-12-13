@@ -22,7 +22,6 @@ namespace Enemies
         [SerializeField] private float chaseHeight = 1.2f;   // 플레이어 발밑에서 쫓을 지점까지의 높이
         private Player player;   // 쫓아갈 플레이어, Init으로 받는다
 
-        [SerializeField] private string collectSfxKey = Defines.Resource.Audio.SFX_RESOURCE_GET;   // 조각이 닿을 때 효과음, 비우면 무음
         [SerializeField, Min(0f)] private float collectSfxInterval = 0.06f;   // 획득음 최소 간격 (초), 조각이 몰려도 겹치지 않게
         private float lastSfxTime = float.NegativeInfinity;
 
@@ -145,10 +144,10 @@ namespace Enemies
         {
             if (!active.Remove(pickup, out PendingReward reward)) return;
             reward.Grant();
-            if (!string.IsNullOrEmpty(collectSfxKey) && Time.time - lastSfxTime >= collectSfxInterval)
+            if (Time.time - lastSfxTime >= collectSfxInterval)
             {
                 lastSfxTime = Time.time;
-                Managers.Audio.PlaySfx(collectSfxKey);
+                Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
             }
             reward.Pool.Release(pickup);
         }

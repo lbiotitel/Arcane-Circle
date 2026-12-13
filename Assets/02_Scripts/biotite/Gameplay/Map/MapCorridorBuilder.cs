@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Maps
 {
-    // 방을 정면으로 일직선으로 잇는다: 방마다 아치형 숲 벽·천장, 흙길, 소품, 반딧불, 조명, 끝을 막는 블록 벽
+    // 방을 정면으로 일직선으로 잇는다: 방마다 아치형 숲 벽·천장, 밟는 바닥과 흙길, 소품, 반딧불, 조명, 끝을 막는 블록 벽
     public class MapCorridorBuilder : MonoBehaviour
     {
         private const float PATH_HEIGHT = 0.015f;    // 바닥 위로 띄우는 높이, 깜빡임 방지 (m)
@@ -13,6 +13,7 @@ namespace Maps
         private const float BACK_WALL_GAP = 1f;         // 출발 구간 뒤 벽을 시작점에서 뒤로 띄우는 거리 (m)
         private const float LIGHT_DROP = 0.5f;          // 조명을 천장 아래로 내리는 거리 (m)
         private const float FIREFLY_LIFETIME = 6f;
+        private const float GROUND_THICKNESS = 1f;      // 바닥 충돌체 두께, 윗면이 바닥 높이 (m)
 
         [SerializeField] private MapWorldLayout layout;
         [SerializeField] private MapThemeData theme;
@@ -82,11 +83,16 @@ namespace Maps
             CreateQuad("Ceiling", theme.CanopyMaterial, new Vector2(theme.RoomWidth - arch * 2f, length), Point(room, 0f, length * 0.5f, height), Local(Vector3.down), Local(Vector3.forward));
         }
 
-        /// <summary>가운데에 흙길을 깐다.</summary>
+        /// <summary>방 폭만큼 바닥을 깔고 밟을 충돌체를 둔 뒤 가운데에 흙길을 깐다.</summary>
         /// <param name="room">방 번호</param>
         /// <param name="length">방 길이 (m)</param>
         private void BuildFloor(int room, float length)
         {
+            CreateQuad("Ground", theme.GroundMaterial, new Vector2(theme.RoomWidth, length), Point(room, 0f, length * 0.5f, 0f), Local(Vector3.up), Local(Vector3.forward));
+            BoxCollider ground = new GameObject("GroundCollider").AddComponent<BoxCollider>();
+            ground.transform.SetParent(root, false);
+            ground.transform.SetPositionAndRotation(Point(room, 0f, length * 0.5f, -GROUND_THICKNESS * 0.5f), layout.Facing);
+            ground.size = new Vector3(theme.RoomWidth, GROUND_THICKNESS, length);
             CreateQuad("Path", theme.PathMaterial, new Vector2(theme.PathWidth, length), Point(room, 0f, length * 0.5f, PATH_HEIGHT), Local(Vector3.up), Local(Vector3.forward));
         }
 

@@ -155,6 +155,13 @@ public class Player : Entity
         transform.rotation = returnRotation;
     }
 
+    /// <summary>맞으면 피격음, 이 피해로 죽었으면 사망음을 낸다.</summary>
+    /// <param name="result">받은 피해</param>
+    protected override void PlayHitFeedback(DamageResult result)
+    {
+        Managers.Audio.PlaySfx(IsDead ? Defines.Resource.Audio.SFX_DEAD : Defines.Resource.Audio.SFX_HIT);
+    }
+
     /// <summary>전투 모드를 바꾸고, 바뀌었으면 체력(들어갈 때·돌아올 때 가득)·캐릭터 표시·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>
     /// <param name="battle">전투 모드인지</param>
     private void SetBattle(bool battle)

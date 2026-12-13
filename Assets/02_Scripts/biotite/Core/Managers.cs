@@ -4,6 +4,7 @@ using DG.Tweening;
 using GameEvents;
 using ResourceSystem;
 using SceneSystem;
+using SettingsSystem;
 using UISystem;
 using UnityEngine;
 
@@ -21,6 +22,7 @@ public class Managers : MonoBehaviour
     private SceneController scene;
     private UIContainer ui;
     private AudioManager audio;
+    private GameSettings settings;
 
     public static EventManager Event => Instance.events;
     public static PlayerProgress Player => Instance.player;
@@ -28,6 +30,7 @@ public class Managers : MonoBehaviour
     public static SceneController Scene => Instance.scene;
     public static UIContainer UI => Instance.ui;
     public static AudioManager Audio => Instance.audio;
+    public static GameSettings Settings => Instance.settings;
 
     private static Managers Instance
     {
@@ -41,7 +44,7 @@ public class Managers : MonoBehaviour
         }
     }
 
-    /// <summary>유일 인스턴스로 등록하고 DOTween 용량을 잡은 뒤 하위 시스템을 만든다. 이미 있으면 자신을 파괴한다.</summary>
+    /// <summary>유일 인스턴스로 등록하고 DOTween 용량을 잡은 뒤 하위 시스템을 만들고 저장된 설정을 적용한다. 이미 있으면 자신을 파괴한다.</summary>
     private void Awake()
     {
         if (instance != null)
@@ -60,6 +63,8 @@ public class Managers : MonoBehaviour
         ui.Init(events);
         audio = new AudioManager(resource);
         audio.Init(transform);
+        settings = new GameSettings(audio);
+        settings.Load();
     }
 
     /// <summary>유일 인스턴스면 로드된 리소스를 모두 해제하고 등록을 푼다.</summary>

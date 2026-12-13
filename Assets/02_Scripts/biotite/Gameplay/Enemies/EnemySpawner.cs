@@ -25,7 +25,6 @@ namespace Enemies
         private bool fighting;   // 살아 있는 적이 있다고 마지막으로 알렸는지
 
         [SerializeField] private DamageTextSpawner damageText;
-        [SerializeField] private string hitSfxKey = Defines.Resource.Audio.SFX_HIT;   // 맞을 때 효과음, 비우면 무음
         [SerializeField] private RewardSpawner rewardSpawner;
         private readonly System.Random lootRandom = new System.Random();
         private readonly List<(Items.LootData loot, int count)> rolledLoot = new List<(Items.LootData loot, int count)>();
@@ -244,15 +243,16 @@ namespace Enemies
             Enemy obj = (Enemy)entity;
             if (hpUI != null && obj == boss) hpUI.SetHp(obj.Hp, obj.MaxHp);
             if (damageText != null) damageText.Show(obj.TargetPoint.position, result);
-            if (!string.IsNullOrEmpty(hitSfxKey)) Managers.Audio.PlaySfx(hitSfxKey);
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
         }
 
-        /// <summary>부서진 적을 보스·일반으로 나눠 처리한다.</summary>
+        /// <summary>죽는 소리를 내고 부서진 적을 보스·일반으로 나눠 처리한다.</summary>
         /// <param name="entity">부서진 적</param>
         private void HandleBroken(Entity entity)
         {
             Enemy obj = (Enemy)entity;
             if (!alive.Contains(obj)) return;   // 이미 거둔 적이 늦게 알려 오면 무시
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_DEAD);
             if (obj == boss) HandleBossBroken(obj);
             else HandleNormalBroken(obj);
         }

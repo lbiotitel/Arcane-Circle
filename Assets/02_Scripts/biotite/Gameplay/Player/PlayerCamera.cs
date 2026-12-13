@@ -9,8 +9,7 @@ public class PlayerCamera : MonoBehaviour
     [SerializeField] private float maxPitch = 80f;           // 최대로 내려다보는 각도
 
     [SerializeField, Min(0.01f)] private float bobStepLength = 0.8f;   // 걸음 한 번에 걷는 거리 (m)
-    [SerializeField] private float bobHeight = 0.04f;                  // 걸음마다 오르내리는 높이 (m)
-    [SerializeField] private float bobRoll = 1.2f;                     // 걸음마다 좌우로 기우는 각도 (도)
+    [SerializeField] private float bobHeight = 0.04f;                  // 걸음마다 내려가는 깊이 (m)
     [SerializeField] private float levelSpeed = 60f;                   // 걸을 때 시선을 수평으로 되돌리는 속도 (도/초)
     private Vector3 headLocalPosition;   // 흔들림 없는 1인칭 기본 위치 (부모 기준)
 
@@ -54,14 +53,20 @@ public class PlayerCamera : MonoBehaviour
         CameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 
-    /// <summary>걸은 거리에 맞춰 카메라를 위아래로 출렁이고 좌우로 기울인다. weight가 0이면 원래 자리로 돌아온다.</summary>
-    /// <param name="weight">흔들림 세기 (0~1)</param>
+    /// <summary>걸은 거리에 맞춰 걸음마다 카메라를 아래로 내렸다가 올린다.</summary>
     /// <param name="distance">지금까지 걸은 거리 (m)</param>
-    public void SetBob(float weight, float distance)
+    public void SetBob(float distance)
     {
         float phase = distance / bobStepLength * Mathf.PI;
-        CameraTransform.localPosition = headLocalPosition + Vector3.up * (Mathf.Abs(Mathf.Sin(phase)) * bobHeight * weight);
-        CameraTransform.localRotation = Quaternion.Euler(pitch, 0f, Mathf.Sin(phase) * bobRoll * weight);
+        CameraTransform.localPosition = headLocalPosition + Vector3.down * (Mathf.Abs(Mathf.Sin(phase)) * bobHeight);
+        CameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+    }
+
+    /// <summary>카메라를 출렁임 없는 기본 위치로 돌린다.</summary>
+    public void ClearBob()
+    {
+        CameraTransform.localPosition = headLocalPosition;
+        CameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 
     /// <summary>쌓인 마우스 이동량을 버리고 위아래 시선을 바로 수평으로 맞춘다.</summary>

@@ -43,6 +43,13 @@ MonoBehaviour:
     - Audio
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 511d584ae9509fd429129e18116ac511
+    m_Address: Audio/SFX/LootMove
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e
     m_Address: Audio/SFX/Skill/ArcaneBolt_Cast
     m_ReadOnly: 0
@@ -87,6 +94,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: c0826015b7669974bb66f7c8273b2eb5
     m_Address: Audio/SFX/Skill/Fireball_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e09ae85b4522e1944b438f35c9831a51
+    m_Address: Audio/SFX/Dead
     m_ReadOnly: 0
     m_SerializedLabels:
     - Audio

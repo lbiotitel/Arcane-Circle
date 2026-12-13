@@ -44,6 +44,7 @@ public class InGameController : MonoBehaviour
     private StatPresenter statPresenter;             // 패시브 트리 시트를 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
     private DungeonMapUI dungeonMapUI;               // 처음 열 때 생성된다
+    private OptionUI optionUI;                       // 처음 열 때 생성된다
 
     /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 트리 런타임과 스탯 반영기, HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
@@ -60,6 +61,7 @@ public class InGameController : MonoBehaviour
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
         player.OnBattleChanged += HandleBattleChanged;
+        player.Input.OnOptionToggle += HandleOptionToggle;
         events.Subscribe<DungeonMapOpenRequestedEvent>(HandleDungeonMapOpenRequested);
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
         events.Subscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
@@ -88,7 +90,11 @@ public class InGameController : MonoBehaviour
         events?.Unsubscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
         ui?.Clear();
         if (dungeonMapUI != null) dungeonMapUI.OnDungeonSelected -= HandleDungeonSelected;
-        if (player != null) player.OnBattleChanged -= HandleBattleChanged;
+        if (player != null)
+        {
+            player.OnBattleChanged -= HandleBattleChanged;
+            player.Input.OnOptionToggle -= HandleOptionToggle;
+        }
     }
 
     /// <summary>던전 지도 시트를 열고(처음이면 선택 이벤트를 구독) 던전마다 열렸는지 넘긴다.</summary>
@@ -110,6 +116,17 @@ public class InGameController : MonoBehaviour
         Managers.Player.SelectedDungeon = dungeon;
         ui.Sheet.Close(dungeonMapUI);
         Managers.Scene.NewTransition().WithOverlay().LoadScene(EScene.BattleScene).KeepActiveScene().RunAsync().Forget();
+    }
+
+    /// <summary>옵션 창이 열려 있으면 닫고, 아니면 연다.</summary>
+    private void HandleOptionToggle()
+    {
+        if (optionUI != null && optionUI.IsOpen)
+        {
+            ui.Popup.Close(optionUI);
+            return;
+        }
+        optionUI = ui.Popup.Open<OptionUI>();
     }
 
     /// <summary>전투 여부에 맞게 화면을 나누거나 되돌린다.</summary>

@@ -64,6 +64,20 @@ namespace AudioSystem
             bgmSource.Stop();
         }
 
+        /// <summary>배경음 볼륨을 바꾼다.</summary>
+        /// <param name="volume">볼륨 (0~1)</param>
+        public void SetBgmVolume(float volume)
+        {
+            bgmSource.volume = volume;
+        }
+
+        /// <summary>모든 효과음 소스의 볼륨을 바꾼다.</summary>
+        /// <param name="volume">볼륨 (0~1)</param>
+        public void SetSfxVolume(float volume)
+        {
+            foreach (AudioSource source in sfxSources) source.volume = volume;
+        }
+
         /// <summary>효과음을 쉬는 소스에서 랜덤 피치로 한 번 재생한다. 여러 효과음이 겹쳐 재생될 수 있다.</summary>
         /// <param name="key">효과음 클립 주소</param>
         public void PlaySfx(string key)

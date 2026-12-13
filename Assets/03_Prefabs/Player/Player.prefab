@@ -123,9 +123,8 @@ MonoBehaviour:
   lookSensitivity: 0.1
   minPitch: -80
   maxPitch: 80
-  bobStepLength: 0.8
+  bobStepLength: 1.4
   bobHeight: 0.04
-  bobRoll: 1.2
   levelSpeed: 60
 --- !u!114 &7127382513038609349
 MonoBehaviour:

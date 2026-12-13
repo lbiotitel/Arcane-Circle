@@ -13,6 +13,7 @@ public class InputController : MonoBehaviour
     public event Action OnInteract;               // F 키를 누름
     public event Action OnBattleExit;             // Space 키를 누름
     public event Action OnMapToggle;              // M 키를 누름
+    public event Action OnOptionToggle;           // ESC 키를 누름
 
     public Vector2 PointerPosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;   // 마우스 화면 좌표
     public event Action OnUse;                    // 마우스 왼쪽 버튼을 누름
@@ -86,7 +87,7 @@ public class InputController : MonoBehaviour
         }
     }
 
-    /// <summary>WASD 방향이 바뀌었으면 OnMove를, F는 OnInteract를, Space·M·숫자 키는 각 이벤트를 발생시킨다.</summary>
+    /// <summary>WASD 방향이 바뀌었으면 OnMove를, F는 OnInteract를, Space·M·ESC 키는 각 이벤트를 발생시킨다.</summary>
     /// <param name="keyboard">현재 키보드</param>
     private void ReadKeyboard(Keyboard keyboard)
     {
@@ -102,6 +103,7 @@ public class InputController : MonoBehaviour
         }
         if (keyboard.spaceKey.wasPressedThisFrame) OnBattleExit?.Invoke();
         if (keyboard.mKey.wasPressedThisFrame) OnMapToggle?.Invoke();
+        if (keyboard.escapeKey.wasPressedThisFrame) OnOptionToggle?.Invoke();
     }
 
     /// <summary>눌린 WASD 키로 정규화된 방향을 만든다.</summary>

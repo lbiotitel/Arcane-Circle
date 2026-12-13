@@ -18,11 +18,9 @@ MonoBehaviour:
   hedgeMaterial: {fileID: 2100000, guid: 4cad85c6defa15c44b1a0cf4bf3f2904, type: 2}
   canopyMaterial: {fileID: 2100000, guid: 60fc1d7c14b23bb4fab4e6faa30b4789, type: 2}
   tileSize: 1
+  groundMaterial: {fileID: 2100000, guid: a87a4f8b64f822943a9781a6848d5158, type: 2}
   pathMaterial: {fileID: 2100000, guid: 7fc7dbdca89d8a04fa6ef8503e97f325, type: 2}
   pathWidth: 2.5
-  waterMaterial: {fileID: 2100000, guid: 745b0cb676b245f4a9064abcd9cc0c02, type: 2}
-  waterWidth: {x: 0.6, y: 1.5}
-  waterStep: 0.6
   spriteMaterial: {fileID: 2100000, guid: 611c9d1009a69fd438f25a46b967f802, type: 2}
   wallSprites:
   - {fileID: 1117138943, guid: 4a467739122414d4b9da0306df992d24, type: 3}

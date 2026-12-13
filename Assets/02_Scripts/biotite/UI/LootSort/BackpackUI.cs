@@ -259,7 +259,7 @@ namespace UISystem
             dragGhost.transform.position = screenPosition;
         }
 
-        /// <summary>가방 위에 놓았으면 넣거나 옮기고, 가방 자리를 밖에 놓았으면 획득 목록으로 꺼낸다.</summary>
+        /// <summary>가방 위에 놓았으면 넣거나 옮기고, 가방 자리를 밖에 놓았으면 획득 목록으로 꺼낸다 (성공하면 전리품 이동음).</summary>
         /// <param name="cell">끌던 칸</param>
         /// <param name="screenPosition">놓은 화면 좌표</param>
         private void HandleEndDrag(LootDragCell cell, Vector2 screenPosition)
@@ -271,10 +271,14 @@ namespace UISystem
             EndDrag();
             if (TryGetCell(screenPosition, loot.GetSize(rotation), out Vector2Int target))
             {
-                if (item == null) run.Pack(loot, target, rotation);
-                else run.MoveInBackpack(item, target, rotation);
+                bool placed = item == null ? run.Pack(loot, target, rotation) > 0 : run.MoveInBackpack(item, target, rotation);
+                if (placed) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_LOOT_MOVE);
             }
-            else if (item != null) run.Unpack(item);
+            else if (item != null)
+            {
+                run.Unpack(item);
+                Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_LOOT_MOVE);
+            }
         }
 
         /// <summary>드래그 상태와 고스트를 끈다.</summary>
