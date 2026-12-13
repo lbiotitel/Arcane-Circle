@@ -36,8 +36,71 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 194c85fbd527fe845b46147232a20929
+    m_Address: Data/Loot/Loot_KingRuneStone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1edd8a48b609bd145bf2c3aba2c48f3a
+    m_Address: Data/Loot/Loot_WraithEye
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f66c8c307bfcd14aaad82f9d719b485
+    m_Address: Data/Loot/Loot_DemonWing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 24eccc3e31c8bde46a94af88e9659692
+    m_Address: Data/Loot/Loot_QueenCrown
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 33ff7c2eb20648f47adc341cfa529128
     m_Address: Data/Loot/Loot_BeastSkull
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3af8cfabc78ac8647b835358fe8e5bff
+    m_Address: Data/Loot/Loot_HellfireCore
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3fd74756af659024e9f9526a88d42f38
+    m_Address: Data/Loot/Loot_ElvenBow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4592e1a2cf55e24459c5af3f4df60b2e
+    m_Address: Data/Loot/Loot_LichObsidian
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 46eaffbe3943fd84a8264f866d233b5b
+    m_Address: Data/Loot/Loot_OldPickaxe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 46ff1b22afb4dd04380c4e2ec99d07f1
+    m_Address: Data/Loot/Loot_RustyPitchfork
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -52,6 +115,41 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 615dd9e2c7f4f7a4f9af43922cfdeb34
     m_Address: Data/Loot/Loot_ThrowingAxe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 63bb8e919e85ef546b2646b1c7cb0b9f
+    m_Address: Data/Loot/Loot_GoldIngot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 756a4c7864c4c8e4f854c696aa0b7839
+    m_Address: Data/Loot/Loot_ShroudScrap
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7e874c330a031ab46b5c8c2432c800a3
+    m_Address: Data/Loot/Loot_Moonstone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 86bbe7a851e526a45aa99834a6fbbc2b
+    m_Address: Data/Loot/Loot_PowderBomb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 92a254e6a39029849a318772d4734efb
+    m_Address: Data/Loot/Loot_SoulEssence
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data
@@ -99,6 +197,13 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b5b4b0804e7e88a44b72a2a9b219492f
+    m_Address: Data/Loot/Loot_ElfArrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b5d39ecd35f705148abe9a573b0bf6dc
     m_Address: Data/Loot/Loot_WargHide
     m_ReadOnly: 0
@@ -115,6 +220,41 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: ba291520e89acda4ba073cbadd1710b2
     m_Address: Data/Loot/Loot_RustyDagger
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c1f26419111d06542813a1ae5794ce19
+    m_Address: Data/Loot/Loot_DemonHorn
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c3301956a9f59234786567ad600603ab
+    m_Address: Data/Loot/Loot_IronOre
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d65b57a8d3227db42afb139e9aec4f83
+    m_Address: Data/Loot/Loot_RustedScythe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f5ec777e006cd054d8fe846e2018fda4
+    m_Address: Data/Loot/Loot_WhiteFeather
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fbbfc2ef1ba518c4b9f5b071c518b75a
+    m_Address: Data/Loot/Loot_LordCrown
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data

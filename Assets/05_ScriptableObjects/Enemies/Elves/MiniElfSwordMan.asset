@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniElfSwordMan
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: elf_swordman
+  displayName: "\uC5D8\uD504 \uAC80\uC0AC"
+  description: "\uAC00\uBCBC\uC6B4 \uAC80\uC73C\uB85C \uBE60\uB974\uAC8C \uBCA0\uB294
+    \uC232\uC758 \uACBD\uBE44\uBCD1."
+  portrait: {fileID: 596411670, guid: b4326d96abcd04b4e8ac733c248a80f5, type: 3}
+  animator: {fileID: 22100000, guid: e3bf1ef4a03164349b43877c501cdce1, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 12
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 0.18
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: 6a23a5862ca28784aa90079d920c2767, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 9a0e88b254872bc45b7cda2a3d5b1521, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: b5b4b0804e7e88a44b72a2a9b219492f, type: 2}
+      chance: 0.35
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 3fd74756af659024e9f9526a88d42f38, type: 2}
+      chance: 0.1
+      countRange: {x: 1, y: 1}

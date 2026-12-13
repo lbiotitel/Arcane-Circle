@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MapEditor
 {
-    // 던전을 골라 던전 정보(이름·아이콘·지도 위치·선행 던전·지도 규칙)와 그 지도 규칙의 생성 규칙·적 목록·보스·층 배율·보물 상자를 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
+    // 던전을 골라 던전 정보(이름·아이콘·지도 위치·선행 던전·지도 규칙)와 그 지도 규칙의 테마(1인칭 미리보기)·생성 규칙·적 목록·보스·층 배율·보물 상자를 편집하고, 적 배치 템플릿을 만들어 위에서 본 배치 그림으로 확인하는 창
     public class MapEditorWindow : EditorWindow
     {
         private const string MAP_FOLDER = "Assets/05_ScriptableObjects/Map";
@@ -17,6 +17,8 @@ namespace MapEditor
         private const float DOT_SIZE = 14f;        // 적 점 크기 (px)
 
         private const float TABLE_FLOOR_WIDTH = 70f;   // 층 배율 표의 층 칸 너비 (px)
+
+        private const int THEME_PREVIEW_ROOMS = 3;     // 테마 미리보기로 지을 방 수
 
         private readonly List<DungeonData> dungeons = new List<DungeonData>();
         private DungeonData selectedDungeon;
@@ -33,6 +35,10 @@ namespace MapEditor
         private Vector2 settingsScroll;
         private Vector2 templateScroll;
 
+        private MapThemePreview themePreview;   // 창이 켜져 있는 동안 쓰는 테마 미리보기 장면
+        private float viewDistance = 3f;        // 미리보기 시점이 출발점에서 앞으로 간 거리 (m)
+        private bool showThemeFields;           // 테마 데이터를 펼쳐 보이는지
+
         /// <summary>지도 에디터 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Map Editor")]
         private static void Open()
@@ -40,10 +46,18 @@ namespace MapEditor
             GetWindow<MapEditorWindow>("Map Editor");
         }
 
-        /// <summary>던전 목록을 읽는다.</summary>
+        /// <summary>던전 목록을 읽고 테마 미리보기 장면을 만든다.</summary>
         private void OnEnable()
         {
+            themePreview = new MapThemePreview();
             RefreshDungeons();
+        }
+
+        /// <summary>테마 미리보기 장면을 정리한다.</summary>
+        private void OnDisable()
+        {
+            themePreview?.Dispose();
+            themePreview = null;
         }
 
         /// <summary>프로젝트 에셋이 바뀌면 목록을 다시 읽는다.</summary>
@@ -64,7 +78,13 @@ namespace MapEditor
             {
                 serialized?.Update();
                 DrawSettings();
-                if (selected != null) DrawTemplates();
+                if (selected != null)
+                {
+                    EditorGUILayout.BeginVertical();
+                    DrawThemePreview();
+                    DrawTemplates();
+                    EditorGUILayout.EndVertical();
+                }
                 serialized?.ApplyModifiedProperties();
             }
             EditorGUILayout.EndHorizontal();
@@ -100,6 +120,10 @@ namespace MapEditor
                 EditorGUILayout.EndVertical();
                 return;
             }
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("테마", EditorStyles.boldLabel);
+            DrawProperties("theme");
+            DrawThemeFields();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField($"지도 생성 규칙 ({selected.name})", EditorStyles.boldLabel);
             DrawProperties("floorCount", "columnCount", "pathCount", "weights", "fixedFloors");
@@ -212,9 +236,39 @@ namespace MapEditor
             for (int i = 0; i < cells.Length; i++) GUI.Label(new Rect(line.x + TABLE_FLOOR_WIDTH + cellWidth * i, line.y, cellWidth, line.height), cells[i], style);
         }
 
+        /// <summary>테마가 없으면 이 지도용 테마를 만드는 버튼을, 있으면 펼쳐 고치는 칸을 그린다. 고치면 미리보기를 다시 짓는다.</summary>
+        private void DrawThemeFields()
+        {
+            if (selected.Theme == null)
+            {
+                EditorGUILayout.HelpBox("테마가 없으면 전투에 들어가도 방을 짓지 않습니다.", MessageType.Warning);
+                if (GUILayout.Button("이 지도용 테마 새로 만들기")) CreateTheme();
+                return;
+            }
+            showThemeFields = EditorGUILayout.Foldout(showThemeFields, $"테마 데이터 ({selected.Theme.name})", true);
+            if (!showThemeFields) return;
+            EditorGUI.indentLevel++;
+            if (DrawAssetFields(selected.Theme)) themePreview.Rebuild(selected.Theme, THEME_PREVIEW_ROOMS);
+            EditorGUI.indentLevel--;
+        }
+
+        /// <summary>지도 이름으로 테마 에셋을 만들어(다른 테마가 있으면 그 값을 복사해 시작) 이 지도에 연결한다.</summary>
+        private void CreateTheme()
+        {
+            string path = AssetDatabase.GenerateUniqueAssetPath($"{MAP_FOLDER}/{selected.name.Replace("_MapGen", string.Empty)}_Theme.asset");
+            string[] existing = AssetDatabase.FindAssets("t:" + nameof(MapThemeData), new[] { MAP_FOLDER });
+            if (existing.Length > 0) AssetDatabase.CopyAsset(AssetDatabase.GUIDToAssetPath(existing[0]), path);
+            else AssetDatabase.CreateAsset(CreateInstance<MapThemeData>(), path);
+            serialized.FindProperty("theme").objectReferenceValue = AssetDatabase.LoadAssetAtPath<MapThemeData>(path);
+            serialized.ApplyModifiedProperties();
+            AssetDatabase.SaveAssets();
+            showThemeFields = true;
+        }
+
         /// <summary>참조 에셋의 보이는 필드를 모두 그리고 고친 값을 그 에셋에 반영한다.</summary>
         /// <param name="asset">그릴 에셋</param>
-        private void DrawAssetFields(Object asset)
+        /// <returns>값이 바뀌었는지</returns>
+        private bool DrawAssetFields(Object asset)
         {
             if (!assetSerialized.TryGetValue(asset, out SerializedObject assetObject) || assetObject.targetObject == null)
             {
@@ -227,7 +281,25 @@ namespace MapEditor
             {
                 if (property.propertyPath != "m_Script") EditorGUILayout.PropertyField(property, true);
             }
-            assetObject.ApplyModifiedProperties();
+            return assetObject.ApplyModifiedProperties();
+        }
+
+        /// <summary>지도의 테마로 지은 방을 길 위 1인칭 시점으로 그린다. 테마가 바뀌면 다시 짓고, 버튼으로 고친 값을 반영한다.</summary>
+        private void DrawThemePreview()
+        {
+            EditorGUILayout.LabelField("테마 미리보기", EditorStyles.boldLabel);
+            if (selected.Theme == null)
+            {
+                EditorGUILayout.HelpBox("테마를 연결하면 방 모습을 볼 수 있습니다.", MessageType.Info);
+                return;
+            }
+            if (themePreview.Theme != selected.Theme) themePreview.Rebuild(selected.Theme, THEME_PREVIEW_ROOMS);
+            EditorGUILayout.BeginHorizontal();
+            viewDistance = EditorGUILayout.Slider("시점 위치 (m)", viewDistance, 0f, Mathf.Max(0f, themePreview.Length - 1f));
+            if (GUILayout.Button("다시 짓기", GUILayout.Width(80f))) themePreview.Rebuild(selected.Theme, THEME_PREVIEW_ROOMS);
+            EditorGUILayout.EndHorizontal();
+            themePreview.Draw(GUILayoutUtility.GetRect(10f, PREVIEW_HEIGHT, GUILayout.ExpandWidth(true)), viewDistance);
+            EditorGUILayout.Space();
         }
 
         /// <summary>템플릿 고르기, 위에서 본 배치 그림, 색 범례, 고른 템플릿의 자리 편집을 그린다.</summary>

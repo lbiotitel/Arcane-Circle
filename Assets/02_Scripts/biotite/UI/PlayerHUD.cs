@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Combat;
 using Currencies;
 using DG.Tweening;
 using TMPro;
@@ -27,6 +28,9 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private HpBarView hpBar;
     [SerializeField] private SkillSlotView basicAttackSlot;
     [SerializeField] private SkillSlotView[] skillSlots;
+
+    [SerializeField] private DamageTextSpawner damageText;   // 체력 막대 위에 띄울 받은 피해 숫자
+    private readonly Vector3[] hpBarCorners = new Vector3[4];
 
     public event Action<int> OnSkillHovered;   // 마우스를 올린 스킬 칸 번호
     public event Action OnBasicAttackHovered;
@@ -94,6 +98,15 @@ public class PlayerHUD : MonoBehaviour
     public void SetHp(double hp, double maxHp)
     {
         hpBar.SetHp(hp, maxHp);
+    }
+
+    /// <summary>체력 막대 아래 가운데에 받은 피해 숫자를 띄운다 (막대가 화면 맨 위라 아래로 떨어뜨림).</summary>
+    /// <param name="result">받은 피해</param>
+    public void ShowDamage(DamageResult result)
+    {
+        ((RectTransform)hpBar.transform).GetWorldCorners(hpBarCorners);   // 0: 왼쪽 아래, 3: 오른쪽 아래
+        Vector3 bottom = (hpBarCorners[0] + hpBarCorners[3]) * 0.5f;
+        damageText.ShowOnScreen(RectTransformUtility.WorldToScreenPoint(null, bottom), result, true);
     }
 
     /// <summary>평타 칸에 아이콘을 넣는다. null이면 칸을 숨긴다.</summary>

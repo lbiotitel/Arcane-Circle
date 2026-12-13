@@ -97,7 +97,7 @@ namespace Enemies
             if (Map != null) Map.OnMoved -= HandleMoved;
             Map = new MapProgress(MapGenerator.Generate(dungeon.MapData, UnityEngine.Random.Range(int.MinValue, int.MaxValue)));
             Map.OnMoved += HandleMoved;
-            corridorBuilder.Build(Map.Graph.Seed, Map.Graph.FloorCount + 1);
+            corridorBuilder.Build(Map.Graph.Seed, Map.Graph.FloorCount + 1, dungeon.MapData.Theme);
             player.EnterBattle();   // 복귀 위치(지도 책상 앞)를 기억한 뒤 옮긴다
             player.Teleport(entryPoint.position);
             player.transform.rotation = layout.Facing;

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniDwarfGrenadier
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: dwarf_grenadier
+  displayName: "\uB4DC\uC6CC\uD504 \uCC99\uD0C4\uBCD1"
+  description: "\uD654\uC57D \uD3ED\uD0C4\uC744 \uB358\uC9C0\uB294 \uBCD1\uC0AC."
+  portrait: {fileID: -709981271, guid: 4b46b2f6ccdd704488940c7827a3cf56, type: 3}
+  animator: {fileID: 22100000, guid: b2e87758efece2747b3c9a0e42a7c932, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 20
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 0.24
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.556
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: 40904d499d4c15444a75824989b6f68e, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 05bdec79b7e0853498cecb9a577d2542, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: c3301956a9f59234786567ad600603ab, type: 2}
+      chance: 0.4
+      countRange: {x: 1, y: 2}
+    - loot: {fileID: 11400000, guid: 86bbe7a851e526a45aa99834a6fbbc2b, type: 2}
+      chance: 0.2
+      countRange: {x: 1, y: 1}

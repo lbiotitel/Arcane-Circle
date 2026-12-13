@@ -3058,6 +3058,7 @@ GameObject:
   m_Component:
   - component: {fileID: 384164891}
   - component: {fileID: 384164892}
+  - component: {fileID: 384164893}
   m_Layer: 0
   m_Name: PlayerHUD
   m_TagString: Untagged
@@ -3119,6 +3120,21 @@ MonoBehaviour:
   - {fileID: 1275006546}
   - {fileID: 1505002679}
   - {fileID: 444809201}
+  damageText: {fileID: 384164893}
+--- !u!114 &384164893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384164890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 685b41433f70b834a90f68d524dc70d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::DamageTextSpawner
+  prefab: {fileID: 6497758360904666114, guid: 26c54ecbb17058d40967525a8959fe8e, type: 3}
+  root: {fileID: 384164891}
 --- !u!1 &398440978
 GameObject:
   m_ObjectHideFlags: 0

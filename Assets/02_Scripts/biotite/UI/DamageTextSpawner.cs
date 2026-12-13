@@ -42,7 +42,16 @@ public class DamageTextSpawner : MonoBehaviour
         {
             return;
         }
-        pool.Get().Play(screen, result, Release);
+        ShowOnScreen(screen, result, false);
+    }
+
+    /// <summary>화면 좌표에 바로 피해 숫자를 띄운다.</summary>
+    /// <param name="screenPosition">띄울 화면 좌표 (px)</param>
+    /// <param name="result">표시할 피해 결과</param>
+    /// <param name="playerHit">플레이어가 맞은 피해인지</param>
+    public void ShowOnScreen(Vector2 screenPosition, DamageResult result, bool playerHit)
+    {
+        pool.Get().Play(screenPosition, result, playerHit, Release);
     }
 
     /// <summary>연출이 끝난 숫자를 풀에 돌려준다.</summary>

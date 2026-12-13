@@ -53,6 +53,8 @@ namespace Maps
             public IReadOnlyList<EnemyData> Enemies => enemies;
         }
 
+        [SerializeField] private MapThemeData theme;             // 방 겉모습 (벽·바닥·소품·조명)
+
         [SerializeField, Min(2)] private int floorCount = 10;   // 마지막 층이 보스
         [SerializeField, Min(1)] private int columnCount = 7;
         [SerializeField, Min(1)] private int pathCount = 6;
@@ -72,6 +74,8 @@ namespace Maps
         [SerializeField] private LootTable treasureLoot = new LootTable();               // 보물 상자에서 나올 전리품
         [SerializeField] private Vector2Int treasureGold = new Vector2Int(10, 30);         // 보물 상자 골드 최소·최대
         [SerializeField, Range(0f, 1f), FormerlySerializedAs("mimicChance")] private float ambushChance = 0.2f;   // 상자를 열 때 그 층 템플릿 무리가 매복해 나올 확률
+
+        public MapThemeData Theme => theme;
 
         public int FloorCount => floorCount;
         public int ColumnCount => columnCount;

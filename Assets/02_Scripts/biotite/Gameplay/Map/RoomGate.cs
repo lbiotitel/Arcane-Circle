@@ -38,7 +38,7 @@ namespace Maps
                 {
                     GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
                     cube.name = "GateBlock";
-                    Destroy(cube.GetComponent<Collider>());
+                    ObjectUtility.DestroySafe(cube.GetComponent<Collider>());
                     cube.transform.SetParent(transform, false);
                     cube.transform.localPosition = new Vector3(-halfWidth + (x + 0.5f) * size, (y + 0.5f) * size, 0f);
                     cube.transform.localScale = Vector3.one * size;

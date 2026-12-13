@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using Combat;
 using Currencies;
 using Skills;
 using Stats;
 using UISystem;
 using UnityEngine;
 
-// 플레이어·재화와 PlayerHUD를 잇는다: 체력·재화 변경 → 표시 갱신, 전투 모드 → 전투 HUD 표시, 평타·스킬 → 칸 아이콘·충전, 평타·스킬 칸 마우스 올림 → 스킬 툴팁
+// 플레이어·재화와 PlayerHUD를 잇는다: 체력·재화 변경 → 표시 갱신, 전투 모드 → 전투 HUD 표시, 전투 중 피격 → 받은 피해 숫자, 평타·스킬 → 칸 아이콘·충전, 평타·스킬 칸 마우스 올림 → 스킬 툴팁
 public class PlayerHUDPresenter : IDisposable
 {
     private readonly Player player;
@@ -45,6 +46,7 @@ public class PlayerHUDPresenter : IDisposable
         stats.OnStatChanged += HandleStatChanged;
         currency.OnCurrencyChanged += HandleCurrencyChanged;
         player.OnBattleChanged += view.SetBattleVisible;
+        player.OnDamaged += HandleDamaged;
         caster.OnBuilt += RefreshSkills;
         view.OnSkillHovered += HandleSkillHovered;
         view.OnBasicAttackHovered += HandleBasicAttackHovered;
@@ -64,10 +66,19 @@ public class PlayerHUDPresenter : IDisposable
         if (player != null)
         {
             player.OnBattleChanged -= view.SetBattleVisible;
+            player.OnDamaged -= HandleDamaged;
         }
         stats.OnStatChanged -= HandleStatChanged;
         currency.OnCurrencyChanged -= HandleCurrencyChanged;
         caster.OnBuilt -= RefreshSkills;
+    }
+
+    /// <summary>전투 중에 맞으면 체력 막대 위에 받은 피해를 띄운다.</summary>
+    /// <param name="entity">맞은 개체 (플레이어)</param>
+    /// <param name="result">받은 피해</param>
+    private void HandleDamaged(Entity entity, DamageResult result)
+    {
+        if (player.IsBattle) view.ShowDamage(result);
     }
 
     /// <summary>매 프레임 평타 칸의 남은 간격과 스킬 칸의 남은 충전을 그린다.</summary>

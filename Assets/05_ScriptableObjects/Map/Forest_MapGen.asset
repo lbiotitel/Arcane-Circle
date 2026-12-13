@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f670706764ede01448f493447fd9b83d, type: 3}
   m_Name: Forest_MapGen
   m_EditorClassIdentifier: Game::Maps.MapGenerationData
+  theme: {fileID: 11400000, guid: 0f9318efd6f0d084583a65c14c836413, type: 2}
   floorCount: 20
   columnCount: 3
   pathCount: 3
