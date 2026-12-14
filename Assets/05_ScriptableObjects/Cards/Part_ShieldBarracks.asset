@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShieldBarracks
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: shieldbarracks
+  displayName: "\uBC29\uD328\uBCD1 \uB9C9\uC0AC"
+  grade: 0
+  description: 
+  price: 60
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 43085520, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  color: {r: 0.6, g: 0.55, b: 0.4, a: 1}
+  kind: 8
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses: []
+  branches: []
+  modelPrefab: {fileID: 0}
+  unitAttack: {fileID: 11400000, guid: 698cf89d920b4bf4fa428fe7780cb290, type: 2}
+  unitCooldown: 12
+  unitLifetime: 24
+  unitRange: 2

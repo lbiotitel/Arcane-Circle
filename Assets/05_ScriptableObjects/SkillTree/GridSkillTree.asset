@@ -422,52 +422,52 @@ MonoBehaviour:
     position: {x: -960, y: 1320}
     data: {fileID: 11400000, guid: 2094d0f47cf8dd249afb2c66f9144af7, type: 2}
   - id: 82
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 120, y: 480}
     data: {fileID: 11400000, guid: 9bdee4fc424c9194ba5d9967d9609d91, type: 2}
   - id: 83
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 240, y: 600}
     data: {fileID: 11400000, guid: 94335ca8d850ac3459c9c244534a9cd4, type: 2}
   - id: 84
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 4
     position: {x: 360, y: 720}
     data: {fileID: 11400000, guid: a2aa2b3fac97fe04aa3cedc9659703bd, type: 2}
   - id: 85
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 480, y: 600}
     data: {fileID: 11400000, guid: bcd5e78e2b22383478c0d48f6d46aa25, type: 2}
   - id: 86
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 600, y: 480}
     data: {fileID: 11400000, guid: fd69248915252554084eac2625adc1a4, type: 2}
   - id: 87
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 240, y: 840}
     data: {fileID: 11400000, guid: a0f030f130a32c44489c90e3700d50b0, type: 2}
   - id: 88
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 120, y: 960}
     data: {fileID: 11400000, guid: 2af8a00d1d2ea274b86dd02de23faa2a, type: 2}
   - id: 89
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 480, y: 840}
     data: {fileID: 11400000, guid: 6d4b7f6570b5f074fa7264fb9a210695, type: 2}
   - id: 90
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 1
     position: {x: 600, y: 960}
     data: {fileID: 11400000, guid: 4a3b0e6245b6d0d47a6b2340548ba9b6, type: 2}
   - id: 91
-    name: "\uACE8\uB4DC \uD68D\uB4DD \uC99D\uAC00"
+    name: "\uAC00\uBC29 \uCE78 \uC99D\uAC00"
     type: 4
     position: {x: 720, y: 1080}
     data: {fileID: 11400000, guid: 919397b11abc4884bb82f05f58854f36, type: 2}

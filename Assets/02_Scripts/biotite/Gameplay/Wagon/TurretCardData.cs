@@ -1,0 +1,18 @@
+using Skills;
+using Stats;
+using UnityEngine;
+using UnityEngine.Serialization;
+
+namespace WagonSystem
+{
+    // 포탑·성 카드, 포탑이 쏠 평타와 자기 스탯으로 쓸 기본값(공격력·공속·사거리·치명타)을 가진다
+    [CreateAssetMenu(fileName = "NewTurretCard", menuName = "Wagon/Turret Card")]
+    public class TurretCardData : WagonPartData
+    {
+        [SerializeField, FormerlySerializedAs("turretAttack")] private BasicAttackSkillData attack;   // 쏘는 투사체
+        [SerializeField] private StatBlock turretStats = new StatBlock();   // 포탑 기본 스탯, 빠진 스탯은 공용 기본값
+
+        public BasicAttackSkillData Attack => attack;
+        public StatBlock TurretStats => turretStats;
+    }
+}

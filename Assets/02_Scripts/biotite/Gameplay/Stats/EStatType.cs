@@ -49,5 +49,8 @@ namespace Stats
 
         // 가방
         BackpackSlots = 28,     // 전투 가방의 열린 칸 수 (윗줄부터 열림)
+
+        // 포탑
+        AttackRange = 29,       // 사거리: 포탑이 적을 노리는 거리 (m)
     }
 }

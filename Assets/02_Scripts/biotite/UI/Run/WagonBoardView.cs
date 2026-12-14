@@ -1,0 +1,148 @@
+using System.Collections.Generic;
+using UnityEngine;
+using WagonSystem;
+
+namespace UISystem
+{
+    // 3D 마차 조립판, 화면 좌표를 격자 칸으로 바꾸고 바닥 높이에 격자 타일과 끄는 부품의 유령 상자를 그린다
+    public class WagonBoardView : MonoBehaviour
+    {
+        private const float TILE_HEIGHT = 0.02f;   // 타일 두께 (m)
+        private const float GHOST_HEIGHT = 0.5f;   // 유령 상자 높이 (m)
+
+        [SerializeField] private RunnerWagon wagon;
+        [SerializeField] private Camera viewCamera;
+        [SerializeField] private Material boardMaterial;   // 반투명 무광 재질, 색은 칸마다 입힌다
+
+        [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.12f);
+        [SerializeField] private Color deckColor = new Color(1f, 1f, 1f, 0.05f);
+        [SerializeField] private Color driverColor = new Color(1f, 0.82f, 0.3f, 0.45f);
+        private readonly List<Renderer> tiles = new List<Renderer>();
+        private Transform tileRoot;
+
+        [SerializeField] private Color validColor = new Color(0.4f, 1f, 0.45f, 0.45f);
+        [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.45f);
+        private readonly List<Renderer> ghostCells = new List<Renderer>();
+        private Transform ghostRoot;
+
+        private WagonLayout layout;
+        private MaterialPropertyBlock block;
+
+        /// <summary>그릴 조립 모델을 받아 차체 아래에 타일·유령 부모와 격자 타일을 만든다.</summary>
+        /// <param name="target">마차 조립 모델</param>
+        public void Bind(WagonLayout target)
+        {
+            layout = target;
+            block = new MaterialPropertyBlock();
+            tileRoot = CreateRoot("BoardTiles");
+            ghostRoot = CreateRoot("BoardGhost");
+            for (int y = 0; y < layout.GridSize.y; y++)
+            {
+                for (int x = 0; x < layout.GridSize.x; x++)
+                {
+                    Vector3 position = RunnerWagon.CellToLocal(layout, new Vector2(x, y), wagon.DeckTop + TILE_HEIGHT);
+                    tiles.Add(CreateBox(tileRoot, position, new Vector3(RunnerWagon.CELL_SIZE * 0.9f, TILE_HEIGHT, RunnerWagon.CELL_SIZE * 0.9f)));
+                }
+            }
+            SetVisible(false);
+        }
+
+        /// <summary>타일 색을 마부 자리·바닥·빈 칸에 맞춰 다시 칠한다.</summary>
+        public void Refresh()
+        {
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
+                Paint(tiles[i], cell == layout.DriverCell ? driverColor : layout.IsDeck(cell) ? deckColor : emptyColor);
+            }
+        }
+
+        /// <summary>격자 타일을 보이거나 숨기고, 숨길 때는 유령도 지운다.</summary>
+        /// <param name="visible">보일지</param>
+        public void SetVisible(bool visible)
+        {
+            if (tileRoot == null) return;
+            tileRoot.gameObject.SetActive(visible);
+            if (!visible) HideGhost();
+        }
+
+        /// <summary>화면 좌표를 바닥 평면에 비춰, 감싸는 크기 가운데 기준 왼쪽 위 칸을 구한다.</summary>
+        /// <param name="screenPosition">화면 좌표</param>
+        /// <param name="size">부품 감싸는 크기</param>
+        /// <param name="cell">왼쪽 위 칸</param>
+        /// <returns>격자 위인지</returns>
+        public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
+        {
+            cell = default;
+            Transform body = wagon.Body;
+            Plane deck = new Plane(body.up, body.TransformPoint(new Vector3(0f, wagon.DeckTop, 0f)));
+            Ray ray = viewCamera.ScreenPointToRay(screenPosition);
+            if (!deck.Raycast(ray, out float enter)) return false;
+            Vector2 point = RunnerWagon.LocalToCell(layout, body.InverseTransformPoint(ray.GetPoint(enter))) + Vector2.one * 0.5f;
+            if (point.x < 0f || point.y < 0f || point.x >= layout.GridSize.x || point.y >= layout.GridSize.y) return false;
+            cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
+            return true;
+        }
+
+        /// <summary>부품 모양대로 유령 상자를 그 자리에 띄우고 놓을 수 있는지에 따라 칠한다.</summary>
+        /// <param name="cells">차지 칸 (왼쪽 위 기준)</param>
+        /// <param name="position">왼쪽 위 칸</param>
+        /// <param name="valid">놓을 수 있는지</param>
+        public void ShowGhost(IReadOnlyList<Vector2Int> cells, Vector2Int position, bool valid)
+        {
+            Vector3 size = new Vector3(RunnerWagon.CELL_SIZE * 0.92f, GHOST_HEIGHT, RunnerWagon.CELL_SIZE * 0.92f);
+            for (int i = 0; i < cells.Count; i++)
+            {
+                if (ghostCells.Count <= i) ghostCells.Add(CreateBox(ghostRoot, Vector3.zero, size));
+                ghostCells[i].gameObject.SetActive(true);
+                ghostCells[i].transform.localPosition = RunnerWagon.CellToLocal(layout, position + cells[i], wagon.DeckTop + GHOST_HEIGHT * 0.5f);
+                Paint(ghostCells[i], valid ? validColor : invalidColor);
+            }
+            for (int i = cells.Count; i < ghostCells.Count; i++) ghostCells[i].gameObject.SetActive(false);
+        }
+
+        /// <summary>유령 상자를 모두 숨긴다.</summary>
+        public void HideGhost()
+        {
+            foreach (Renderer cell in ghostCells) cell.gameObject.SetActive(false);
+        }
+
+        /// <summary>차체 아래에 빈 부모를 만든다 (차체와 함께 흔들린다).</summary>
+        /// <param name="name">이름</param>
+        /// <returns>만든 부모</returns>
+        private Transform CreateRoot(string name)
+        {
+            Transform root = new GameObject(name).transform;
+            root.SetParent(wagon.Body, false);
+            return root;
+        }
+
+        /// <summary>충돌체 없는 반투명 상자를 만든다.</summary>
+        /// <param name="parent">부모</param>
+        /// <param name="position">차체 로컬 위치</param>
+        /// <param name="scale">크기</param>
+        /// <returns>상자 렌더러</returns>
+        private Renderer CreateBox(Transform parent, Vector3 position, Vector3 scale)
+        {
+            GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            Destroy(box.GetComponent<Collider>());
+            box.transform.SetParent(parent, false);
+            box.transform.localPosition = position;
+            box.transform.localScale = scale;
+            Renderer renderer = box.GetComponent<Renderer>();
+            renderer.sharedMaterial = boardMaterial;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return renderer;
+        }
+
+        /// <summary>렌더러에 색을 입힌다.</summary>
+        /// <param name="renderer">칠할 렌더러</param>
+        /// <param name="color">색</param>
+        private void Paint(Renderer renderer, Color color)
+        {
+            renderer.GetPropertyBlock(block);
+            block.SetColor("_BaseColor", color);
+            renderer.SetPropertyBlock(block);
+        }
+    }
+}

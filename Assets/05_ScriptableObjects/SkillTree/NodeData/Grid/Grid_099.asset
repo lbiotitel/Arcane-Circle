@@ -15,9 +15,9 @@ MonoBehaviour:
   id: Grid_099
   icon: {fileID: -1683391824, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
   description: "\uD0D0\uC695"
-  cost: 6.5e+28
+  cost: 3600
   maxRank: 1
-  costGrowth: 2
+  costGrowth: 1.5
   stats:
   - stat: EssenceGain
     modType: 2

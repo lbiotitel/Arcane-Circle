@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 마차 러너 본편 채택과 마법서 폐지 (2026-12-14)
+- 내용: 마차 러너를 본편으로 옮기기로 했다 (기획서 머리말·15장 "본편 전환 결정"). 판마다 한 종족(언데드·인간·해적·엘프·데몬·드워프·오크)과 계약해 그 종족 카드로 싸우고, 영주를 잡으면 그 종족 카드를 얻는다. 오두막은 판 사이 허브(영구 업그레이드·유물·슬롯머신·출발)로 남고, 노드 지도와 방 전투(`BattleScene`)는 지운다. **마법서를 폐지**해서 `SpellBookData`·`Spellbook`·스킬 등록을 biotite에서 지울 예정이다. hoon 쪽에서 마법서를 참조하는 곳: 항아리(`MagicPot`), 마법서 상점(`ShopTable`·`ShopStock`), 손님 마법서 제안(`SpellBookOffer`·`CustomerCatalog`·`CustomerWindow`), 테스트(`CustomerTests`·`ShopStockTests`). 지도·던전을 참조하는 곳: `ERelicSource`, `RelicCollectionTests`. 이 참조를 정리해 주면 biotite가 지운다. 항아리·상점을 지울지 다른 용도로 바꿀지, 손님 거래를 아침 장사와 오두막 중 어디에 붙일지 의견을 달라. 또 **플레이어 캐릭터를 없앤다**: 오두막은 고정 카메라와 마우스 클릭으로 시설을 쓰고, 1인칭 이동·F 상호작용(`InteractionController`)·줍기(`PickableItem`)를 폐지하며, `Player`·`PlayerSpawnedEvent`도 지운다. 이것들을 쓰는 hoon 파일: `CustomerBell`·`CustomerChoice`·`CustomerWindow`·`StoredLoot*`·`MagicPot`·`PotCatcher`·`RelicController`·`RelicDisplay`·`RelicEffectApplier`·`RelicTestAltar`·`Shop*`. 시설을 클릭으로 쓰는 공용 방식은 biotite가 만들어 알린다. 유물 효과를 어디에 걸지는 아직 정하지 않았고, 정해지면 다시 알린다
+- 관련 파일: `docs/GameDesign.md` 머리말·3장·9장·15장, `hoon/Pot/`, `hoon/Shop/`, `hoon/Customer/`, `hoon/LootStorage/`, `hoon/Relic/`
+
 ### [biotite → hoon] 마차 상인 개편 기획 확인과 프로토타입 플레이 (2026-12-14)
 - 내용: 합의한 마차 상인 방향을 기획서 15장에 정리했다 (거래처 계약, 낮 300m → 밤 야영 짐 정리 → 아침 장사, 지역 영주·교역로, 카드 4종 성·건물·유닛·마법). 플레이하려면 `Bootstrap` 씬의 `Bootstrapper` → `firstScene`을 `RunnerPrototype`으로 바꾸고 실행한다 (커밋할 때는 `Title`로 되돌릴 것). 아침 장사는 "전부 팔기 → 카드 상점" 간이판이라, hoon의 1인칭 손님 거래를 여기에 어떻게 붙일지 의견을 달라. `RunnerSpawner`의 `oneHpTest`가 지금 켜져 있어 모든 적이 체력 1로 나온다 (진행 확인용, 끄면 원래 체력)
 - 관련 파일: `docs/GameDesign.md` 15장, `01_Scenes/Test/RunnerPrototype.unity`, `biotite/Prototype/Runner/MorningShop.cs`

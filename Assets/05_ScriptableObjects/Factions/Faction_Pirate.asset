@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5831e0ae3db1e540a29fd23ac4617b7, type: 3}
+  m_Name: Faction_Pirate
+  m_EditorClassIdentifier: Game::RunSystem.FactionData
+  faction: 6
+  displayName: "\uD574\uC801"
+  summary: "\uD654\uC57D\uD1B5 \uC606 \uD3EC\uD0D1\uC774 \uAC15\uD574\uC9C4\uB2E4"
+  description: "\uD654\uC57D\uD1B5 \uC606\uC5D0 \uD3EC\uD0D1\uC744 \uBD99\uC5EC \uD654\uB825\uC744
+    \uBAA8\uC73C\uACE0 \uC120\uC6D0\uB4E4\uC774 \uB9C8\uCC28\uB97C \uC9C0\uD0A8\uB2E4."
+  emblem: {fileID: 0}
+  cards:
+  - {fileID: 11400000, guid: 51072f216f5e5bf46b94ebcca59034bf, type: 2}
+  - {fileID: 11400000, guid: fa8b691567191a64f89b4767d5f4a6ec, type: 2}
+  - {fileID: 11400000, guid: ca43c08e1934ed64f913c65fbf10935a, type: 2}
+  - {fileID: 11400000, guid: 8c3346eed0f66ac4b9963a0379230b92, type: 2}

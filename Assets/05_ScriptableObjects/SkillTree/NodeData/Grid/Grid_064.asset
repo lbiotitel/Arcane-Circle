@@ -15,14 +15,11 @@ MonoBehaviour:
   id: Grid_064
   icon: {fileID: 2142723008, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
   description: 
-  cost: 103000000000
+  cost: 96
   maxRank: 5
-  costGrowth: 2
+  costGrowth: 1.5
   stats:
   - stat: MaxHp
     modType: 1
-    value: 9
-  - stat: MaxHp
-    modType: 0
-    value: 36
+    value: 1
   tags: []

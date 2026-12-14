@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_Turret
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: turret
+  displayName: "\uB9C8\uB825 \uD3EC\uD0D1"
+  grade: 0
+  description: 
+  price: 50
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 1251170507, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  color: {r: 0.55, g: 0.6, b: 1, a: 1}
+  kind: 1
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses: []
+  branches:
+  - displayName: "\uC5F0\uC0AC"
+    statPerLevel:
+      type: 25
+      modType: 1
+      value: 0.15
+    maxLevel: 5
+  - displayName: "\uC704\uB825"
+    statPerLevel:
+      type: 6
+      modType: 1
+      value: 0.2
+    maxLevel: 5
+  - displayName: "\uC9D1\uC911"
+    statPerLevel:
+      type: 8
+      modType: 0
+      value: 0.05
+    maxLevel: 5
+  modelPrefab: {fileID: 0}
+  attack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 16
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []

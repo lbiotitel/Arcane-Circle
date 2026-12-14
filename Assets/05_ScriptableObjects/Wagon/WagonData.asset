@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0c6ad66c2e48d44af851fcd21a636a, type: 3}
+  m_Name: WagonData
+  m_EditorClassIdentifier: Game::WagonSystem.WagonData
+  statBlock:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 7
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 10
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 16
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 11
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 12
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 13
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 14
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 15
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 17
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 18
+      baseValue: 1
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 19
+      baseValue: 5
+      min: 0
+      max: 3.4028235e+38
+      parent: 0
+    - type: 20
+      baseValue: 4
+      min: 1
+      max: 8
+      parent: 0
+    - type: 21
+      baseValue: 0.04
+      min: 0
+      max: 1
+      parent: 0
+    - type: 22
+      baseValue: 0.1
+      min: 0
+      max: 1
+      parent: 0
+    - type: 23
+      baseValue: 50
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 26
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 28
+      baseValue: 12
+      min: 0
+      max: 66
+      parent: 0
+    resources: []

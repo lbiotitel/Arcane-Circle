@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Grid_087
   m_EditorClassIdentifier: Biotite::SkillTree.NodeData
   id: Grid_087
-  icon: {fileID: 566819623, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
+  icon: {fileID: 1618448797, guid: 41734ecf9b0ce534485429cf050a73f1, type: 3}
   description: 
-  cost: 7100000000000000
+  cost: 190
   maxRank: 5
-  costGrowth: 2
+  costGrowth: 1.5
   stats:
-  - stat: GoldGain
-    modType: 1
-    value: 9
+  - stat: BackpackSlots
+    modType: 0
+    value: 1
   tags: []

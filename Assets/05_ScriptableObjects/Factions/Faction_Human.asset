@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5831e0ae3db1e540a29fd23ac4617b7, type: 3}
+  m_Name: Faction_Human
+  m_EditorClassIdentifier: Game::RunSystem.FactionData
+  faction: 5
+  displayName: "\uC778\uAC04"
+  summary: "\uAE30\uC0AC\uB2E8\uACFC \uC655\uC758 \uCD95\uBCF5"
+  description: "\uAE43\uBC1C \uC544\uB798 \uAE30\uC0AC\uB2E8 \uB9C9\uC0AC\uB97C \uBAA8\uC73C\uACE0
+    \uC655\uC758 \uCD95\uBCF5\uC73C\uB85C \uC131\uACFC \uB9C9\uC0AC\uB97C \uAC15\uD558\uAC8C
+    \uD55C\uB2E4."
+  emblem: {fileID: 0}
+  cards:
+  - {fileID: 11400000, guid: 7e614a11e278a044e8d5985bac1abe84, type: 2}
+  - {fileID: 11400000, guid: b852070ffcfd9614799d695acb7cfa2c, type: 2}
+  - {fileID: 11400000, guid: f4db4f0124a065c4ea690608d2df0b9a, type: 2}
+  - {fileID: 11400000, guid: b3f8f0f66542fa741941fe68efd96a0e, type: 2}
