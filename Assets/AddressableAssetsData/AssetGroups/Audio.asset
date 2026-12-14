@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Audio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Audio
+  m_GUID: f51071332a53c3e46834db89559cae32
+  m_SerializeEntries:
+  - m_GUID: 0bff4270de80b6a46ac5ae0c305c6534
+    m_Address: Audio/SFX/Skill/Lightning_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1dbde3963626e6747b20045b89da060d
+    m_Address: Audio/SFX/Skill/WindBlade_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e964292dca1b9f43b3b0d8bec4b2edf
+    m_Address: Audio/SFX/Crit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 40e0bc3ffaee3e343aaecb6576365bee
+    m_Address: Audio/SFX/Skill/Lightning_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e
+    m_Address: Audio/SFX/Skill/ArcaneBolt_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8fe652bbcbb3ce4439be3ccae7dd6114
+    m_Address: Audio/SFX/Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 907b72ad986e6474c9929c862e3c6781
+    m_Address: Audio/SFX/Skill/ArcaneBolt_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 93fc0b243c8d39441a33d29e6146b688
+    m_Address: Audio/SFX/Skill/IceSpear_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a22396ac00b2e204fbcaab878bb41343
+    m_Address: Audio/SFX/Skill/IceSpear_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bd785941682c3624da4d1a189ea57b15
+    m_Address: Audio/SFX/Skill/WindBlade_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c0826015b7669974bb66f7c8273b2eb5
+    m_Address: Audio/SFX/Skill/Fireball_Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8ccc46043575b048a5894a602190c77
+    m_Address: Audio/SFX/Skill/Fireball_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fce3a2a7e306aae438af00e9b7a35934
+    m_Address: Audio/SFX/ResourceGet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d81d359b43ce028439fd6836e3e08ede, type: 2}
+    - {fileID: 11400000, guid: 42d4dfef04b2f4c4884f3cc74b700813, type: 2}
+    m_SchemaDisplayOrder:
+    - Audio_BundledAssetGroupSchema
+    - Audio_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

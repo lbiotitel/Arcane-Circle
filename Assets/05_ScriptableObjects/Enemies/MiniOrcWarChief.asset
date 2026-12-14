@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
   m_Name: MiniOrcWarChief
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
-  id: breakable_stage10
+  id: orc_warchief
   displayName: "\uC624\uD06C \uC871\uC7A5"
+  description: "\uC232\uC758 \uC624\uD06C\uB4E4\uC744 \uC774\uB044\uB294 \uC871\uC7A5.
+    \uB300\uAC80\uACFC \uB300\uC9C0 \uAC15\uD0C0, \uD654\uC5FC \uC77C\uC81C \uC0AC\uACA9\uC73C\uB85C
+    \uCE68\uC785\uC790\uB97C \uBAB0\uC544\uB0B8\uB2E4."
+  portrait: {fileID: -1891680694, guid: dae8a417f704ff849b4cc2724238c99b, type: 3}
   animator: {fileID: 22100000, guid: c39b78023a4fb154bb64288bb6cd8d89, type: 2}
   statBlock:
     stats:

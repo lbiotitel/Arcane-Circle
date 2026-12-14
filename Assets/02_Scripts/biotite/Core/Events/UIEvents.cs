@@ -20,6 +20,11 @@ namespace GameEvents
     {
     }
 
+    // 몬스터 도감 시트를 열어 달라는 요청 (패시브 트리·스킬 등록 시트의 몬스터 도감 탭)
+    public struct BestiaryOpenRequestedEvent
+    {
+    }
+
     // 지도를 열어 달라는 요청 (전투로 가는 문)
     public struct MapOpenRequestedEvent
     {

@@ -7,8 +7,8 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class PickableItem : MonoBehaviour, IPickable
 {
-    [SerializeField] private ItemData data;               // 든 모습(위치·회전)을 가진 데이터, 없으면 HoldPoint에 그대로 붙는다
     [SerializeField] private float moveDuration = 0.3f;   // 들기 위치까지 가는 시간(초)
+    private ItemData data;               // 든 모습(위치·회전)을 가진 데이터, 없으면 HoldPoint에 그대로 붙는다
 
     private Rigidbody body;
     private Collider itemCollider;

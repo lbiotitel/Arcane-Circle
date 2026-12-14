@@ -70,15 +70,14 @@ namespace Skills
             OnBuilt?.Invoke();
         }
 
-        /// <summary>평타 간격이 지났으면 평타를 치고, 모든 스킬을 충전한 뒤 다 찬 스킬을 대상에게 시전한다.</summary>
+        /// <summary>평타 간격이 지났으면 평타를 치고 다 찬 스킬을 대상에게 시전한다 (충전은 평타가 맞을 때 ApplyStrike에서 한다).</summary>
         /// <param name="aimPoint">평타를 노린 대상이 없을 때 쏠 조준점</param>
         /// <param name="attackTarget">평타가 노릴 대상, 없으면 null</param>
-        /// <param name="skillTarget">충전된 스킬을 쓸 대상, null이면 충전만 한다</param>
+        /// <param name="skillTarget">충전된 스킬을 쓸 대상, null이면 시전하지 않는다</param>
         /// <returns>평타를 쳤는지</returns>
         public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget)
         {
             if (basicAttack == null || !basicAttack.TryCast(self, attackTarget, aimPoint)) return false;
-            foreach (SkillBase skill in skills) skill.OnBasicAttack(self);
             if (skillTarget == null || !skillTarget.IsTargetable) return true;
             foreach (SkillBase skill in skills) skill.TryCast(self, skillTarget, skillTarget.Position);
             return true;
@@ -201,11 +200,13 @@ namespace Skills
             impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
         }
 
-        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
+        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다. 평타가 적을 맞혔으면 모든 스킬을 1회분 충전한다.</summary>
         /// <param name="context">시전 정보</param>
         private void ApplyStrike(SkillContext context)
         {
             if (impactBuffer.Count == 0 && hitBuffer.Count == 0) return;
+            if (hitBuffer.Count > 0 && context.Data is BasicAttackSkillData)
+                foreach (SkillBase skill in skills) skill.OnBasicAttack(self);   // 여러 명을 맞혀도 1회분
             foreach (Vector3 position in impactBuffer) SpawnImpact(context.Data.Vfx, position);
             PlaySfx(context.Data.HitSfxKey);
             double perHit = context.SkillDamage / context.Data.Vfx.HitsPerCast;

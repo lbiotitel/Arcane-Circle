@@ -470,6 +470,116 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MUI_BtnCancelPressed
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 419
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a37dec8976dd734e927136d432ac269
+      internalID: 608519660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_BtnConfirm
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 403
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c0e5206c1195f34dbbe98ae361403f8
+      internalID: 417350162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_BtnConfirmPressed
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 403
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b11b8e807dbb044fa0c9786510c88da
+      internalID: 1574250230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_BtnReturn
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 387
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a20eaffd0a6361249892d19b55b487b9
+      internalID: 1348640034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MUI_BtnReturnPressed
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 387
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88e9487383c748d4c9627539044cf736
+      internalID: -925120804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -485,6 +595,11 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       MUI_BarFrame: -1541437749
+      MUI_BtnCancelPressed: 608519660
+      MUI_BtnConfirm: 417350162
+      MUI_BtnConfirmPressed: 1574250230
+      MUI_BtnReturn: 1348640034
+      MUI_BtnReturnPressed: -925120804
       MUI_CloseButton: 714262141
       MUI_FillCyan: 91604013
       MUI_FillLight: -1599353435

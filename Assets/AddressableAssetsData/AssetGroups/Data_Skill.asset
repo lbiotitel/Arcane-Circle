@@ -1,0 +1,938 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Data_Skill
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Data_Skill
+  m_GUID: 8ab9887471060c54da9737e3776e1582
+  m_SerializeEntries:
+  - m_GUID: 02afd7a585d194d419c33ed7c1e8bfce
+    m_Address: Data/Skill/Thunderstrike
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 04a6a7a6ba60f2a41b3778f83398df32
+    m_Address: Data/Skill/BubbleBurst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 07bc2935162856b48a1604c7cdc15a64
+    m_Address: Data/Skill/ThornStorm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 089a5c11944f2034ba1f9eccf49a24fc
+    m_Address: Data/Skill/GaleBarrage
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 08d744abb096e8944b97977d84c42326
+    m_Address: Data/Skill/JadeDragon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0db096def739e8e4eb33c063333b0cdd
+    m_Address: Data/Skill/ThunderGod
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 14f186deb0ed48e44b4c973b081d209a
+    m_Address: Data/Skill/ForestWrath
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 17700fb28c23ab949a0e595daeef6683
+    m_Address: Data/Skill/JadeComet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a06853392e8a554e95629bf45b2f659
+    m_Address: Data/Skill/Whirl
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a60152d1c2d2dc48b1666f2b677a410
+    m_Address: Data/Skill/Railgun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ce521d2e062c7c4897beee90923d4f8
+    m_Address: Data/Skill/SunsEnd
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1d7d2259c6cef4945bec34c2ed5b0322
+    m_Address: Data/Skill/DragonBreath
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1fd4ea092a1770642bb8cf393b61de73
+    m_Address: Data/Skill/EternalWinter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2056dad207be8d14b8c70992532348ad
+    m_Address: Data/Skill/ArcaneCannon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 205daa2e28dd90e43bb01ae861d6c30b
+    m_Address: Data/Skill/PlasmaField
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2286dea4047d5134a9a391ccd5e82690
+    m_Address: Data/Skill/ManaPrison
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2446374dd8dc321469f3489e5507ca27
+    m_Address: Data/Skill/WaterBolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 24d75fd2ff4eba74dae561ec54051964
+    m_Address: Data/Skill/SpiritBurst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2595910111b580040a07cc40578da4f2
+    m_Address: Data/Skill/Skybreaker
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 28d80fa2be0d0a44cb987c4794e18b77
+    m_Address: Data/Skill/WindBlade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2bf0c1e4c08dff14289f85f1cf7f2a59
+    m_Address: Data/Skill/VoidOrb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2c64e90d0e7ffcb439c7dd2450e2e110
+    m_Address: Data/Skill/Typhoon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2dddcfd14edcf244aa6ef0c14f3c87d4
+    m_Address: Data/Skill/Inferno
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e0c28b3ed11e5b4296220b7b2a5d957
+    m_Address: Data/Skill/StormCloud
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 31072eb7a32ca7145b64934f14ba973c
+    m_Address: Data/Skill/IceNeedles
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 33d5909849800a14290c182c7c63f585
+    m_Address: Data/Skill/FrostRune
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 371fa6cb03643034ca66a7f24f3aaa2d
+    m_Address: Data/Skill/Thunderbird
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 394e797bf3e0c094d85ebfc71dbd19e8
+    m_Address: Data/Skill/ThunderBlade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e3ae4efb5e84124fbac16371093425b
+    m_Address: Data/Skill/FlameFlurry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e93f5895e7d178479cf567ada8d8d66
+    m_Address: Data/Skill/SpectralStorm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4119df7af5afc09408dc261171f49e26
+    m_Address: Data/Skill/ThunderNebula
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 443b2e817ba14534183fc3d7894e91ab
+    m_Address: Data/Skill/FrostDragon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 44a9e9d4a51c68e4ca93a5520d7d62d7
+    m_Address: Data/Skill/VoltRing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 470a50959c97a0c4e877aaac22ded5a1
+    m_Address: Data/Skill/Overload
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 478af10dce0551340803d6f5b0a59fe0
+    m_Address: Data/Skill/AstralRain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 483a92efe0c907c43b540034c94a1116
+    m_Address: Data/Skill/ThunderClap
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 493b108982f47f84cbff97bae8cae965
+    m_Address: Data/Skill/IceAge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 499b1e449062d714a8557773bb5cc23d
+    m_Address: Data/Skill/Blizzard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4a9910bd7d0e11942b5af256dcfc216f
+    m_Address: Data/Skill/FireBarrage
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4d42a7368bdd2a64487d4fd93e3f774f
+    m_Address: Data/Skill/Geyser
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 50639c5d2caecc042a0163843755be63
+    m_Address: Data/Skill/CrystalSpikes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 548753a2ea69db145bf12f81f054f27e
+    m_Address: Data/Skill/ArcaneOrb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5731501a42204fb45abe081c3fa04974
+    m_Address: Data/Skill/RuneBurst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 588839d6512f2ec4a84ffe72156fe473
+    m_Address: Data/Skill/IceSlash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 59cac6bd1fbf0d74c9a148b624c664f0
+    m_Address: Data/Skill/FrostShard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5cfc337df2bfd7a4b9d375c90e739db9
+    m_Address: Data/Skill/StarCollapse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5dfea55046b8eb64ea6645968aba7739
+    m_Address: Data/Skill/Gust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5f741c54db17ca742b57fe677eb927e6
+    m_Address: Data/Skill/ThunderLance
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6097fbd2071ee274d8b373ef8d1c3595
+    m_Address: Data/Skill/Fireball
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 61690849acb93dc4e821a8a228d0a8c7
+    m_Address: Data/Skill/LavaSpit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 618ab20eb93ab6f44a0191a85749ceae
+    m_Address: Data/Skill/ShadowNeedle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 618fb2fc6aa8c5246b7cc608ce3a0025
+    m_Address: Data/Skill/Leviathan
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67b898eb09cc03f42a0c6ef1003c124a
+    m_Address: Data/Skill/Spark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6891cb5044aa35445a6720977356e647
+    m_Address: Data/Skill/ZapChain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 69396bed60dcc3349b49218e7cd89874
+    m_Address: Data/Skill/GalaxyCollapse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 697c4f7a2e5d31f4c93163a3c3ee21a9
+    m_Address: Data/Skill/Genesis
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c07afca4b07eb04fb01620afa81a165
+    m_Address: Data/Skill/FrostBurst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6ddb631c2af7da540b27fde2974ec215
+    m_Address: Data/Skill/MagicMissile
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e2a62636f0782448b8ece94aae31c7d
+    m_Address: Data/Skill/Firecracker
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e2bacd1db9a71743813513b989991a8
+    m_Address: Data/Skill/WorldTree
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 706db8e262a431446b9997af29614797
+    m_Address: Data/Skill/Starfall
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 70863144210659047ac848492f89f57f
+    m_Address: Data/Skill/Hellgate
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 739a3a13f2b0c0744a0abbb31d8d23e7
+    m_Address: Data/Skill/Doomstorm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 75ded4a0287866e4089bb322f0d93616
+    m_Address: Data/Skill/IceSpear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 78e0758a4b13a2d4b993e686cf75b45a
+    m_Address: Data/Skill/Cyclone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7a7bd21af818d044a82ad9a8981c8c9c
+    m_Address: Data/Skill/Supernova
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7aded6c6ad0511d49a03319b8063b23c
+    m_Address: Data/Skill/VoidLance
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7c61d11852a356645b2121156da56fa3
+    m_Address: Data/Skill/FlameBeam
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7cfc8629961237445ad3f8f98b96c9cb
+    m_Address: Data/Skill/ArcaneBarrage
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7f32f8273500d7348bda4e802548468c
+    m_Address: Data/Skill/IceTomb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7fddae12b62839f49917d33024b34c7a
+    m_Address: Data/Skill/PlasmaStorm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8045b44b89e5bb7419fe7c2eb948b627
+    m_Address: Data/Skill/FireSlash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 830b48c5e2cfa594c9061de1988bb486
+    m_Address: Data/Skill/Hailstorm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 83a0599a1f2a13e479db033079524d42
+    m_Address: Data/Skill/LavaGeyser
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 85178b8ba1f63314fb2e7a5b3acb54d4
+    m_Address: Data/Skill/EndlessVoid
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 85657cd5c5cc62147a1c8985cb088f9f
+    m_Address: Data/Skill/Blazeshot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f65e02cd66e2a1438f852d13211f3db
+    m_Address: Data/Skill/SkyLance
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9090ec805366bff45a39d6f6501d188b
+    m_Address: Data/Skill/ManaSpark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 92f09f00e77043744ac1a8f3a34765d4
+    m_Address: Data/Skill/FrozenOrbital
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 940bdd270356dde4c8aa559c0c0e8ab6
+    m_Address: Data/Skill/Tornado
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 955eb7211dda2384097cf8741d005cc4
+    m_Address: Data/Skill/ShockBeam
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96a8ff2b5030290449a300b3ce835174
+    m_Address: Data/Skill/ManaBeam
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 99f3b6a7b9d047d41be078694f77f173
+    m_Address: Data/Skill/ThunderOrb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9b9a7d3acd25eac418251b1acf754fa7
+    m_Address: Data/Skill/SolarFlare
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9bcfc5c3a228647479d12d1bc1424bf6
+    m_Address: Data/Skill/GigaVolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9cc053b75ddf9ac44b57df7e4afc4c58
+    m_Address: Data/Skill/FirePillar
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9cddc30035e4fb744be64d4d4ebf8a28
+    m_Address: Data/Skill/PhantomBlades
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9d6167c22f393db42894f49b1180433a
+    m_Address: Data/Skill/TeslaCoil
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a693742edec24db439d098d291402ac0
+    m_Address: Data/Skill/SkyFall
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac9d208eff1cafe4ca81d55e6757b096
+    m_Address: Data/Skill/Lightning
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: afe3c5f5f33b66145b9c57870673e662
+    m_Address: Data/Skill/Vacuum
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aff266429b1dd2c48a534dd20164f2b9
+    m_Address: Data/Skill/Meteor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b2c524a9d391c584dad83bee4d7de780
+    m_Address: Data/Skill/SoulSiphon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b38e24257d8ae344c90f2c6d1fe11c23
+    m_Address: Data/Skill/WindCannon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b7c7bdeb25733db4ba09dae6efb1ff06
+    m_Address: Data/Skill/WrathOfHeaven
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b901781a9c4eb524eb714a5845d33ce9
+    m_Address: Data/Skill/Chill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b9264229f1916f34aae703ce4424bed5
+    m_Address: Data/Skill/RuneCircle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b9a42dbe0485c214e80c3e1d248a2ae1
+    m_Address: Data/Skill/ArcaneBolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc0f1519c2c16814b9341e120d7ccc51
+    m_Address: Data/Skill/Volcano
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc94a090358afc143b5f6653fed9ff38
+    m_Address: Data/Skill/StormEye
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c68b582b3cc1eb747a157c5988715a28
+    m_Address: Data/Skill/Ragnarok
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cb7bdc6e82aa70a41a2d1ecc71ea2f33
+    m_Address: Data/Skill/Ignite
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cbe97530316ff8449923940f24fd03b4
+    m_Address: Data/Skill/Hurricane
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cc5139bbac60dbe46adee77225bb4662
+    m_Address: Data/Skill/Downburst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cc8b9abdada48c74dab646b85a4ce097
+    m_Address: Data/Skill/FrostBeam
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cda2214304b150e478f311cb24f7acb5
+    m_Address: Data/Skill/EmberShot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cf4c7c99f77bb2949b6af88dea810c7f
+    m_Address: Data/Skill/Singularity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d07b4798c03aa9b4b96308fd6317a7dd
+    m_Address: Data/Skill/FrozenPlanet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d27536e4a8abd8c40a29ce7b4f698be9
+    m_Address: Data/Skill/Tempest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3c29ab39de3fe64e9be5c71511089d4
+    m_Address: Data/Skill/LeafBlade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d545c5eda6f4c1749b0f120b6f7bb663
+    m_Address: Data/Skill/VoltBall
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d5b36cf1ddfde494eb423232ce8a3f87
+    m_Address: Data/Skill/StaticField
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d89e60a9db07d124787040dfa8b07e06
+    m_Address: Data/Skill/NukeFlame
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d9c91c3890b15b34a851b9ae195db953
+    m_Address: Data/Skill/FlameRune
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e28dd9cf719145e45902700f59fd6fdc
+    m_Address: Data/Skill/TidalWave
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e3dd38dc371f0fe4aacee4ca78027471
+    m_Address: Data/Skill/WindSlash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e53bb46f3f38c77438007fff60b90f57
+    m_Address: Data/Skill/DimensionGate
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e5ac5d10c443fee418f3019f893d45d9
+    m_Address: Data/Skill/FrostRing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e8f2f2c6226112942b4cc2c86dc8a197
+    m_Address: Data/Skill/GaleRing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ea59004b7f1124145a34e805228d03f2
+    m_Address: Data/Skill/Phoenix
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f062d5bdf033b4a4e97cef797057fec6
+    m_Address: Data/Skill/AirPuff
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f2f71f29fc8241342b976cdd8bc26bdb
+    m_Address: Data/Skill/FireRing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f6383dc744608f249ba58d95d7bac8fa
+    m_Address: Data/Skill/Riftbolt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f67d32e0c5b0e4f448673409be68821e
+    m_Address: Data/Skill/FireTornado
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f72917fbdea51a04794f58ef2f5bd9c0
+    m_Address: Data/Skill/Maelstrom
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f86882b04fffc0c4592dc071af66f45a
+    m_Address: Data/Skill/AbsoluteZero
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f88e0b7fbf209f14e9764b0033385369
+    m_Address: Data/Skill/ThunderHammer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8bbea1d61aa91a429324aaec116dffd
+    m_Address: Data/Skill/Judgement
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fd13f39451c341d4596d5483c9e509ca
+    m_Address: Data/Skill/GlacierComet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fd8a90863ee9e6643955540bed19d435
+    m_Address: Data/Skill/StaticShock
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Data
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b68473aa8aa101e4fbd8cc4a19fc6f69, type: 2}
+    - {fileID: 11400000, guid: 58d5e6647ce430d49a23e0c56639b614, type: 2}
+    m_SchemaDisplayOrder:
+    - Data_Skill_BundledAssetGroupSchema
+    - Data_Skill_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

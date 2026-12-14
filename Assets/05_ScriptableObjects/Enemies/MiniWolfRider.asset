@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
   m_Name: MiniWolfRider
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
-  id: breakable_boulder
+  id: wolf_rider
   displayName: "\uB291\uB300 \uAE30\uC218"
+  description: "\uB291\uB300\uB97C \uAE38\uB4E4\uC5EC \uD0C0\uACE0 \uB2E4\uB2C8\uB294
+    \uAE30\uC218. \uB291\uB300\uC758 \uC774\uBE68\uC774 \uAE30\uC218\uBCF4\uB2E4
+    \uBA3C\uC800 \uB2EC\uB824\uB4E0\uB2E4."
+  portrait: {fileID: 9543099, guid: 4f7ac8d50b407a748bfa53a216a795d3, type: 3}
   animator: {fileID: 22100000, guid: a5f129636311ef945b178eb21aad82d3, type: 2}
   statBlock:
     stats:

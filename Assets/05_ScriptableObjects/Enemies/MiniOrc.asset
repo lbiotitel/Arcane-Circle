@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
   m_Name: MiniOrc
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
-  id: breakable_rock
+  id: orc
   displayName: "\uC624\uD06C"
+  description: "\uBABD\uB465\uC774 \uD558\uB098\uB85C \uBAA8\uB4E0 \uBB38\uC81C\uB97C
+    \uD574\uACB0\uD558\uB294 \uC80A\uC740 \uC624\uD06C. \uB290\uB9AC\uC9C0\uB9CC
+    \uD55C \uBC29\uC774 \uBB35\uC9C1\uD558\uB2E4."
+  portrait: {fileID: 19308735, guid: 766278b53ced5954684da1a34bc06bc6, type: 3}
   animator: {fileID: 22100000, guid: 2233338257e6f6948afb1ede95276665, type: 2}
   statBlock:
     stats:

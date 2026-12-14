@@ -15,6 +15,12 @@ namespace GameEvents
         public bool IsPrism;
     }
 
+    // 적을 전투에 세웠을 때 (도감 발견 기록용)
+    public struct EnemySpawnedEvent
+    {
+        public string Id;        // EnemyData.Id
+    }
+
     // 단계 보스를 처치했을 때
     public struct BossDefeatedEvent
     {
@@ -25,6 +31,12 @@ namespace GameEvents
     public struct BattleClearedEvent
     {
         public bool IsBoss;
+    }
+
+    // 살아 있는 적이 생기거나 모두 사라졌을 때
+    public struct FightChangedEvent
+    {
+        public bool IsFighting;
     }
 
     // 플레이어가 자동 걷기로 목표 지점에 도착했을 때

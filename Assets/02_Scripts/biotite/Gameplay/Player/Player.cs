@@ -24,6 +24,8 @@ public class Player : Entity
     private AutoWalkState autoWalk;   // 노드까지 자동으로 걷는 상태
     private bool walking;             // 걷는 중인지 (잠금이 풀리면 걷기로 돌아간다)
 
+    private bool fighting;            // 살아 있는 적이 나와 싸우는 중인지 (체력 재생 조건)
+
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();   // 전투 중 꺼 둔 캐릭터 렌더러
 
     public InputController Input { get; private set; }
@@ -67,13 +69,14 @@ public class Player : Entity
         stateMachine.AddState(autoWalk);
     }
 
-    /// <summary>UI 열림·모두 닫힘 이벤트를 구독하고 마우스 커서를 잠근다.</summary>
+    /// <summary>UI 열림·모두 닫힘·싸움 상태 이벤트를 구독하고 마우스 커서를 잠근다.</summary>
     private void OnEnable()
     {
         SetCursorLocked(true);
         events = Managers.Event;
         events.Subscribe<UIOpenedEvent>(HandleUIOpened);
         events.Subscribe<UIAllClosedEvent>(HandleUIAllClosed);
+        events.Subscribe<FightChangedEvent>(HandleFightChanged);
     }
 
     /// <summary>UI 이벤트 구독을 해제하고 마우스 커서를 푼다.</summary>
@@ -82,14 +85,15 @@ public class Player : Entity
         SetCursorLocked(false);
         events?.Unsubscribe<UIOpenedEvent>(HandleUIOpened);
         events?.Unsubscribe<UIAllClosedEvent>(HandleUIAllClosed);
+        events?.Unsubscribe<FightChangedEvent>(HandleFightChanged);
         events = null;
     }
 
-    /// <summary>매 프레임 상태 머신을 돌리고 전투 중이면 체력을 재생한다 (Init 전에는 아무것도 하지 않는다).</summary>
+    /// <summary>매 프레임 상태 머신을 돌리고 적과 싸우는 중이면 체력을 재생한다 (Init 전에는 아무것도 하지 않는다).</summary>
     private void Update()
     {
         if (stateMachine == null) return;
-        if (IsBattle && !IsDead) Stats.Increase(EStatType.Hp, Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
+        if (IsBattle && fighting && !IsDead) Stats.Increase(EStatType.Hp, Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
         stateMachine.UpdateState(Time.deltaTime);
     }
 
@@ -153,6 +157,7 @@ public class Player : Entity
     {
         bool changed = IsBattle != battle;
         IsBattle = battle;
+        if (!battle) fighting = false;
         if (changed)
         {
             Stats.Increase(EStatType.Hp, MaxHp);
@@ -280,6 +285,13 @@ public class Player : Entity
     private void HandleUIAllClosed(UIAllClosedEvent evt)
     {
         SetLocked(false);
+    }
+
+    /// <summary>살아 있는 적이 있는지 기억한다.</summary>
+    /// <param name="evt">싸움 상태 변경 이벤트</param>
+    private void HandleFightChanged(FightChangedEvent evt)
+    {
+        fighting = evt.IsFighting;
     }
 
     /// <summary>입력 방향을 저장한다.</summary>

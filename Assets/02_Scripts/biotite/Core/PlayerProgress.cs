@@ -1,12 +1,22 @@
 using Currencies;
+using Enemies;
+using GameEvents;
 using Items;
 using Skills;
 
-// 씬이 바뀌어도 유지되는 플레이어 진행 데이터 (재화, 익힌 스킬, 전리품 보관함, 이번 판 기록)
+// 씬이 바뀌어도 유지되는 플레이어 진행 데이터 (재화, 익힌 스킬, 전리품 보관함, 이번 판 기록, 몬스터 도감)
 public class PlayerProgress
 {
     public CurrencyContainer Currency { get; } = new CurrencyContainer();
     public SkillContainer Skills { get; } = new SkillContainer();
     public LootContainer Loot { get; } = new LootContainer();   // 정산된 전리품 보관함
     public BattleRun Run { get; } = new BattleRun();            // 이번 판에서 모은 것, 정산하면 Loot로 옮긴다
+    public BestiaryRecord Bestiary { get; }                     // 스폰되어 본 몬스터 기록
+
+    /// <summary>이벤트를 구독하는 하위 기록까지 만든다.</summary>
+    /// <param name="events">도감 기록이 구독할 이벤트 매니저, 테스트처럼 없으면 null</param>
+    public PlayerProgress(EventManager events = null)
+    {
+        Bestiary = new BestiaryRecord(events);
+    }
 }

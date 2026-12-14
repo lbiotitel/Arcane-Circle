@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
   m_Name: MiniWargRider
   m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
-  id: breakable_stage09
+  id: warg_rider
   displayName: "\uC640\uADF8 \uAE30\uC218"
+  description: "\uAC70\uB300\uD55C \uC640\uB974\uADF8\uB97C \uBAA8\uB294 \uAE30\uC218.
+    \uC640\uB974\uADF8\uC758 \uBC1C\uD1B1\uC774 \uC5F0\uB2EC\uC544 \uD560\uD034\uC5B4
+    \uC628\uB2E4."
+  portrait: {fileID: 1657718755, guid: 40db7cd34f93da5449b4f1c4b468702e, type: 3}
   animator: {fileID: 22100000, guid: ef564c47b7c3cac4d8b922e2ff9fe4f8, type: 2}
   statBlock:
     stats:

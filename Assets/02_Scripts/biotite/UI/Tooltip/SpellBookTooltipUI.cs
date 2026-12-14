@@ -23,32 +23,12 @@ namespace UISystem
             {
                 return;
             }
-            string text = $"스킬 {skill.DisplayName}\n원소 {GetElementName(skill.Element)}";
+            string text = $"스킬 {skill.DisplayName}\n원소 {ElementStyle.GetName(skill.Element)}";
             if (skill is CooldownSkillData cooldownSkill)
             {
                 text += $"\n<color={DAMAGE_COLOR}>피해 배율 ×{cooldownSkill.SkillDamage:0.##}</color>\n쿨타임 평타 {cooldownSkill.HitsRequired}회";
             }
             skillText.text = text;
-        }
-
-        /// <summary>원소의 한글 이름을 반환한다.</summary>
-        /// <param name="element">스킬 원소</param>
-        /// <returns>표시 이름</returns>
-        private static string GetElementName(EElementType element)
-        {
-            switch (element)
-            {
-                case EElementType.Water:
-                    return "물";
-                case EElementType.Fire:
-                    return "불";
-                case EElementType.Earth:
-                    return "땅";
-                case EElementType.Light:
-                    return "빛";
-                default:
-                    return "어둠";
-            }
         }
     }
 }
