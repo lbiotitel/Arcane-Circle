@@ -13,63 +13,63 @@ MonoBehaviour:
   m_Name: Undead_FloorScaling
   m_EditorClassIdentifier: Game::Maps.FloorScalingData
   floors:
-  - hp: 1
-    essence: 1
-    attack: 1
-  - hp: 1.05
-    essence: 1.21
-    attack: 1
-  - hp: 1.11
-    essence: 1.42
-    attack: 1
-  - hp: 1.16
-    essence: 1.63
-    attack: 1
-  - hp: 1.21
-    essence: 1.84
-    attack: 1
-  - hp: 1.26
-    essence: 2.05
-    attack: 1
-  - hp: 1.32
-    essence: 2.26
-    attack: 1
-  - hp: 1.37
-    essence: 2.47
-    attack: 1
-  - hp: 1.42
-    essence: 2.68
-    attack: 1
-  - hp: 1.47
-    essence: 2.89
-    attack: 1
-  - hp: 1.53
-    essence: 3.11
-    attack: 1
-  - hp: 1.58
-    essence: 3.32
-    attack: 1
-  - hp: 1.63
-    essence: 3.53
-    attack: 1
-  - hp: 1.68
-    essence: 3.74
-    attack: 1
-  - hp: 1.74
-    essence: 3.95
-    attack: 1
-  - hp: 1.79
-    essence: 4.16
-    attack: 1
-  - hp: 1.84
-    essence: 4.37
-    attack: 1
-  - hp: 1.89
-    essence: 4.58
-    attack: 1
-  - hp: 1.95
-    essence: 4.79
-    attack: 1
   - hp: 2
-    essence: 5
-    attack: 1
+    essence: 2
+    attack: 1.5
+  - hp: 2.1
+    essence: 2.42
+    attack: 1.5
+  - hp: 2.22
+    essence: 2.84
+    attack: 1.5
+  - hp: 2.32
+    essence: 3.26
+    attack: 1.5
+  - hp: 2.42
+    essence: 3.68
+    attack: 1.5
+  - hp: 2.52
+    essence: 4.1
+    attack: 1.5
+  - hp: 2.64
+    essence: 4.52
+    attack: 1.5
+  - hp: 2.74
+    essence: 4.94
+    attack: 1.5
+  - hp: 2.84
+    essence: 5.36
+    attack: 1.5
+  - hp: 2.94
+    essence: 5.78
+    attack: 1.5
+  - hp: 3.06
+    essence: 6.22
+    attack: 1.5
+  - hp: 3.16
+    essence: 6.64
+    attack: 1.5
+  - hp: 3.26
+    essence: 7.06
+    attack: 1.5
+  - hp: 3.36
+    essence: 7.48
+    attack: 1.5
+  - hp: 3.48
+    essence: 7.9
+    attack: 1.5
+  - hp: 3.58
+    essence: 8.32
+    attack: 1.5
+  - hp: 3.68
+    essence: 8.74
+    attack: 1.5
+  - hp: 3.78
+    essence: 9.16
+    attack: 1.5
+  - hp: 3.9
+    essence: 9.58
+    attack: 1.5
+  - hp: 4
+    essence: 10
+    attack: 1.5

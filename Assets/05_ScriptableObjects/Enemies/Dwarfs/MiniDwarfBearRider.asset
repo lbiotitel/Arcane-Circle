@@ -25,7 +25,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 6
-      baseValue: 0.24
+      baseValue: 1.1
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -35,7 +35,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  basicAttack: {fileID: 11400000, guid: 59949c0d7fe24a34198b7726eec8176b, type: 2}
+  basicAttack: {fileID: 11400000, guid: 4f083b9ad09d1404f8e898520c7ba1cf, type: 2}
   skills:
   - {fileID: 11400000, guid: 4eb9910d4a0e3cd4b9eb6ae4a68b0592, type: 2}
   essenceMultiplier: 1

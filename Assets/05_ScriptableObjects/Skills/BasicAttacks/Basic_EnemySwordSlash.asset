@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_sword_slash
   displayName: "\uAC80 \uBCA0\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 4
   vfx: {fileID: 11400000, guid: 8837c52452b3767489aa3013b8d45b9e, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   skillDamage: 1
-  attackInterval: 1.5

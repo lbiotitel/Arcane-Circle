@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_goblin_slash
   displayName: "\uB2E8\uAC80 \uBCA0\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 0
   vfx: {fileID: 11400000, guid: ae9c45b6556bd1a4fb904bf0ada2be6b, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  skillDamage: 0.7
-  attackInterval: 1.2
+  skillDamage: 1

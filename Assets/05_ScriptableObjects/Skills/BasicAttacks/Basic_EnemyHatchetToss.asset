@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_hatchet_toss
   displayName: "\uC190\uB3C4\uB07C \uB358\uC9C0\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 4
   vfx: {fileID: 11400000, guid: 5480c880e30e47841aac08d005183e27, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  skillDamage: 1.1
-  attackInterval: 1.6
+  skillDamage: 1

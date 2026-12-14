@@ -14,7 +14,7 @@ namespace Skills
         private readonly Vector3 selfPosition;     // 시전 순간의 시전 위치 (손이 있으면 손, 없으면 발밑)
         private readonly bool fromHand;            // 손에서 쏘는지 (시작 오프셋을 더하지 않음)
         private Vector3 endPosition;               // 대상 직선이면 대상 지점, 빔·조준점 직선이면 사거리 끝, 원이면 중심 (대상을 따라 갱신)
-        private readonly ITargetable target;       // 노린 대상, 없으면 null
+        private ITargetable target;                // 노린 대상, 없거나 도중에 잃으면 null
         private readonly LayerMask hitMask;        // 판정할 적 레이어
         private readonly ParticleSystem particle;  // 도착 때 방출을 멈출 파티클 (자식 포함)
         private readonly Vector3 jitter;           // 발마다 다른 시작 위치 흔들림
@@ -65,7 +65,8 @@ namespace Skills
             elapsed += deltaTime;
             if (arrived) return elapsed >= vfx.Lifetime;
             Vector3 previous = Instance.transform.position;
-            if (target != null && target.IsTargetable) endPosition = GetEndPosition(vfx, selfPosition, target.Position, target);   // 죽으면 마지막 위치로
+            if (target != null && !target.IsTargetable) target = null;   // 죽거나 풀에 돌아가면 대상을 버리고 마지막 위치까지 날며 닿은 적을 맞힌다
+            if (target != null) endPosition = GetEndPosition(vfx, selfPosition, target.Position, target);
             Move(vfx);
             if (vfx.MotionType == ESkillMotionType.Beam)
             {

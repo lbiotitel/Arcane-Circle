@@ -10,5 +10,6 @@ namespace SceneSystem
         DestructionRoom,    // 파괴의 방
         GameScene,          // 인게임 (오두막, 항상 로드)
         BattleScene,        // 전장, 전투 때만 GameScene 위에 올린다
+        RunnerPrototype,    // 러너 프로토타입 (테스트할 때만 Bootstrap의 firstScene으로)
     }
 }

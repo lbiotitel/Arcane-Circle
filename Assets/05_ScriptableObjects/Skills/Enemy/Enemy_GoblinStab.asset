@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.CooldownSkillData
   id: enemy_goblin_stab
   displayName: "\uB2E8\uAC80 \uCC0C\uB974\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 0
   vfx: {fileID: 11400000, guid: 0ce27794e527e0544ab0d1abdce6a972, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   hitsRequired: 3

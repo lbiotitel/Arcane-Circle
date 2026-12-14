@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 마차 상인 개편 기획 확인과 프로토타입 플레이 (2026-12-14)
+- 내용: 합의한 마차 상인 방향을 기획서 15장에 정리했다 (거래처 계약, 낮 300m → 밤 야영 짐 정리 → 아침 장사, 지역 영주·교역로, 카드 4종 성·건물·유닛·마법). 플레이하려면 `Bootstrap` 씬의 `Bootstrapper` → `firstScene`을 `RunnerPrototype`으로 바꾸고 실행한다 (커밋할 때는 `Title`로 되돌릴 것). 아침 장사는 "전부 팔기 → 카드 상점" 간이판이라, hoon의 1인칭 손님 거래를 여기에 어떻게 붙일지 의견을 달라. `RunnerSpawner`의 `oneHpTest`가 지금 켜져 있어 모든 적이 체력 1로 나온다 (진행 확인용, 끄면 원래 체력)
+- 관련 파일: `docs/GameDesign.md` 15장, `01_Scenes/Test/RunnerPrototype.unity`, `biotite/Prototype/Runner/MorningShop.cs`
+
 ### [biotite → hoon] 전리품을 손님 판매에 연결 (2026-12-12)
 - 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, `TrySpend(loot, amount)`(손님 판매용 빼기), 변경 이벤트 `OnLootChanged(loot, old, new)`. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
 - 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`

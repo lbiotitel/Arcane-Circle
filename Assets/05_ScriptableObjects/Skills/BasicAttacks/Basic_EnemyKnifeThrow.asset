@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_knife_throw
   displayName: "\uB2E8\uAC80 \uB358\uC9C0\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 0
   vfx: {fileID: 11400000, guid: d28656b9469407a42b426773f5c5add5, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  skillDamage: 0.6
-  attackInterval: 1.2
+  skillDamage: 1
