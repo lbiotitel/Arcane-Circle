@@ -45,6 +45,7 @@ namespace RunSystem
         [SerializeField] private PlayerHUD playerHUD;
         [SerializeField] private RunnerHUD runnerHUD;
         [SerializeField] private RunnerSidePanel sidePanel;
+        [SerializeField] private RunScreenLayout screenLayout;   // 옆 패널 밀어 넣기·빼기
         [SerializeField] private RunnerPrepPanel prepPanel;
         [SerializeField] private WagonWorkshopUI workshop;
         [SerializeField] private PartUpgradeUI upgradeUI;
@@ -119,6 +120,7 @@ namespace RunSystem
             context.Camera = viewCamera;
             context.HUD = runnerHUD;
             context.PrepPanel = prepPanel;
+            context.ScreenLayout = screenLayout;
             context.UpgradeUI = upgradeUI;
             context.CardUI = cardUI;
             context.BackpackUI = backpackUI;

@@ -25,9 +25,6 @@ public static class Defines
         // 게임플레이 프리팹 주소
         public static class Prefab
         {
-            public const string SPRITE_ENEMY = "Prefab/SpriteEnemy";
-            public const string SPRITE_PRISM_ENEMY = "Prefab/SpritePrismEnemy";
-            public const string SPRITE_BOSS_ENEMY = "Prefab/SpriteBossEnemy";
             public const string ENEMY_DEATH_BLOOD = "Prefab/EnemyDeathBlood";
         }
 

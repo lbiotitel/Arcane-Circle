@@ -25,11 +25,6 @@ namespace GameEvents
     {
     }
 
-    // 지도 책상에서 던전 지도를 열어 달라는 요청
-    public struct DungeonMapOpenRequestedEvent
-    {
-    }
-
     // 디버그 콘솔이 열리거나 닫혔을 때
     public struct ConsoleToggledEvent
     {

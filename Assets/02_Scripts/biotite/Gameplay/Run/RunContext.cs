@@ -35,6 +35,7 @@ namespace RunSystem
 
         public RunnerHUD HUD { get; set; }
         public RunnerPrepPanel PrepPanel { get; set; }
+        public RunScreenLayout ScreenLayout { get; set; }   // 준비 중엔 옆 패널을 빼고 화면을 넓힌다
         public PartUpgradeUI UpgradeUI { get; set; }
         public PartCardUI CardUI { get; set; }
         public BackpackUI BackpackUI { get; set; }

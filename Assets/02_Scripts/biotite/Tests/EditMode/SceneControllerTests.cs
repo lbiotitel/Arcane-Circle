@@ -50,7 +50,7 @@ namespace SceneSystem.Tests
             await controller.NewTransition()
                 .WithOverlay()
                 .LoadResources("Cottage")
-                .LoadScene(EScene.Cottage)
+                .LoadScene(EScene.GameScene)
                 .UnloadScene(EScene.Title)
                 .ReleaseResources("Title")
                 .RunAsync();
@@ -61,8 +61,8 @@ namespace SceneSystem.Tests
                 "scene.unload:Title",
                 "resource.release:Title",
                 "resource.load:Cottage",
-                "scene.load:Cottage",
-                "scene.active:Cottage",
+                "scene.load:GameScene",
+                "scene.active:GameScene",
                 "overlay.hide",
             }, log);
         });
@@ -73,7 +73,7 @@ namespace SceneSystem.Tests
         {
             controller.SetOverlay(overlay);
 
-            await controller.NewTransition().LoadScene(EScene.Cottage).RunAsync();
+            await controller.NewTransition().LoadScene(EScene.GameScene).RunAsync();
 
             CollectionAssert.DoesNotContain(log, "overlay.show");
             CollectionAssert.DoesNotContain(log, "overlay.hide");
@@ -83,9 +83,9 @@ namespace SceneSystem.Tests
         [UnityTest]
         public IEnumerator RunAsync_LastLoadedSceneBecomesActive() => UniTask.ToCoroutine(async () =>
         {
-            await controller.NewTransition().LoadScene(EScene.DestructionRoom).LoadScene(EScene.Cottage).RunAsync();
+            await controller.NewTransition().LoadScene(EScene.RunScene).LoadScene(EScene.GameScene).RunAsync();
 
-            Assert.AreEqual(EScene.Cottage, sceneLoader.activeScene);
+            Assert.AreEqual(EScene.GameScene, sceneLoader.activeScene);
         });
 
         // 활성 씬 유지를 고르면 씬을 로드해도 활성 씬을 바꾸지 않는다
@@ -94,7 +94,7 @@ namespace SceneSystem.Tests
         {
             sceneLoader.activeScene = EScene.GameScene;
 
-            await controller.NewTransition().LoadScene(EScene.BattleScene).KeepActiveScene().RunAsync();
+            await controller.NewTransition().LoadScene(EScene.RunScene).KeepActiveScene().RunAsync();
 
             Assert.AreEqual(EScene.GameScene, sceneLoader.activeScene);
         });
@@ -104,13 +104,13 @@ namespace SceneSystem.Tests
         public IEnumerator RunAsync_WhileRunning_ThrowsAndResetsAfter() => UniTask.ToCoroutine(async () =>
         {
             sceneLoader.pending = new UniTaskCompletionSource();
-            UniTask first = controller.NewTransition().LoadScene(EScene.Cottage).RunAsync();
+            UniTask first = controller.NewTransition().LoadScene(EScene.GameScene).RunAsync();
 
             Assert.IsTrue(controller.IsTransitioning);
             bool thrown = false;
             try
             {
-                await controller.NewTransition().LoadScene(EScene.DestructionRoom).RunAsync();
+                await controller.NewTransition().LoadScene(EScene.RunScene).RunAsync();
             }
             catch (InvalidOperationException)
             {
@@ -129,11 +129,11 @@ namespace SceneSystem.Tests
         public IEnumerator RunAsync_StepFails_HidesOverlayAndRethrows() => UniTask.ToCoroutine(async () =>
         {
             controller.SetOverlay(overlay);
-            sceneLoader.failScene = EScene.DestructionRoom;
+            sceneLoader.failScene = EScene.RunScene;
             bool thrown = false;
             try
             {
-                await controller.NewTransition().WithOverlay().LoadScene(EScene.DestructionRoom).RunAsync();
+                await controller.NewTransition().WithOverlay().LoadScene(EScene.RunScene).RunAsync();
             }
             catch (InvalidOperationException)
             {
@@ -152,7 +152,7 @@ namespace SceneSystem.Tests
             bool thrown = false;
             try
             {
-                await controller.NewTransition().WithOverlay().LoadScene(EScene.Cottage).RunAsync();
+                await controller.NewTransition().WithOverlay().LoadScene(EScene.GameScene).RunAsync();
             }
             catch (InvalidOperationException)
             {
@@ -171,17 +171,17 @@ namespace SceneSystem.Tests
             await controller.NewTransition()
                 .LoadResources("Cottage")
                 .LoadResources("Common")
-                .LoadScene(EScene.DestructionRoom)
-                .LoadScene(EScene.Cottage)
+                .LoadScene(EScene.RunScene)
+                .LoadScene(EScene.GameScene)
                 .RunAsync();
 
             CollectionAssert.AreEqual(new[]
             {
                 "resource.load:Cottage",
                 "resource.load:Common",
-                "scene.load:DestructionRoom",
-                "scene.load:Cottage",
-                "scene.active:Cottage",
+                "scene.load:RunScene",
+                "scene.load:GameScene",
+                "scene.active:GameScene",
             }, log);
         });
 
@@ -199,11 +199,11 @@ namespace SceneSystem.Tests
         [UnityTest]
         public IEnumerator NewTransition_ReturnsIndependentBuilders() => UniTask.ToCoroutine(async () =>
         {
-            controller.NewTransition().LoadScene(EScene.Cottage).WithOverlay();
+            controller.NewTransition().LoadScene(EScene.GameScene).WithOverlay();
 
-            await controller.NewTransition().LoadScene(EScene.DestructionRoom).RunAsync();
+            await controller.NewTransition().LoadScene(EScene.RunScene).RunAsync();
 
-            CollectionAssert.AreEqual(new[] { "scene.load:DestructionRoom", "scene.active:DestructionRoom" }, log);
+            CollectionAssert.AreEqual(new[] { "scene.load:RunScene", "scene.active:RunScene" }, log);
         });
 
         // 리소스 라벨이 null이거나 비어 있으면 ArgumentException을 던진다

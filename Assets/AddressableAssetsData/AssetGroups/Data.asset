@@ -29,13 +29,6 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: 5a4b5588aeccdf14bb9f37a1ffb6c13a
-    m_Address: Data/Dungeon/Forest
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 5f3018c5d30c4ae4da62065578e3e2ed
     m_Address: Data/SkillTreeAsset
     m_ReadOnly: 0
@@ -50,20 +43,6 @@ MonoBehaviour:
     - Data
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: 730ce2a3b7607e94195d8ad8db18dde9
-    m_Address: Data/Dungeon/Demon
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 8300ff73aaf018b47a23d90087498d54
-    m_Address: Data/Dungeon/Elf
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 8fd734b2ff4d39a44be069b17582453d
     m_Address: Data/DefaultStats
     m_ReadOnly: 0
@@ -73,20 +52,6 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: d21736eee966cbd4eb0ac97b9b4c009f
     m_Address: Data/RelicDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: efbed975223179f43b39e17e0ad63cc9
-    m_Address: Data/Dungeon/Dwarf
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: efebf901706c9c5499462e2447a97695
-    m_Address: Data/Dungeon/Undead
     m_ReadOnly: 0
     m_SerializedLabels:
     - Data

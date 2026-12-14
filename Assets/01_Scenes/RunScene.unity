@@ -101153,6 +101153,7 @@ GameObject:
   - component: {fileID: 1668245423}
   - component: {fileID: 1668245422}
   - component: {fileID: 1668245421}
+  - component: {fileID: 1668245424}
   m_Layer: 0
   m_Name: HUDCanvas
   m_TagString: Untagged
@@ -101248,6 +101249,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1668245424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668245419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1602e1437e95a5c4ea3d7b57d5c6cc59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::UISystem.RunScreenLayout
+  sidePanel: {fileID: 553801179}
+  screenArea: {fileID: 937868217}
+  view: {fileID: 1304514119}
+  panelWidth: 0.25
+  duration: 0.35
 --- !u!1 &1668973354
 GameObject:
   m_ObjectHideFlags: 0
@@ -117748,6 +117766,7 @@ MonoBehaviour:
   playerHUD: {fileID: 297201418}
   runnerHUD: {fileID: 674360088}
   sidePanel: {fileID: 553801182}
+  screenLayout: {fileID: 1668245424}
   prepPanel: {fileID: 1933674106}
   workshop: {fileID: 1933674105}
   upgradeUI: {fileID: 1453371448}
