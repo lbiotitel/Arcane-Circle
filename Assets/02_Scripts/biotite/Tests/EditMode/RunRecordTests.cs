@@ -1,5 +1,6 @@
 using Items;
 using System.Collections.Generic;
+using System.Linq;
 using Currencies;
 using NUnit.Framework;
 using UnityEditor;
@@ -35,9 +36,9 @@ namespace RunSystem.Tests
             Assert.IsTrue(record.IsCleared);
         }
 
-        // 덱에는 다른 종족 성만 빠지고, 그 종족 출신과 자주 나오는 태그 카드의 비중이 높다
+        // 덱에는 다른 종족 성만 빠지고, 시작 패는 고른 종족의 성과 종족을 가리지 않은 카드로 준다
         [Test]
-        public void Deck_ExcludesOtherCastlesAndFavorsFaction()
+        public void Deck_ExcludesOtherCastlesAndIgnoresFaction()
         {
             List<WagonPartData> cards = new List<WagonPartData>();
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
@@ -47,12 +48,10 @@ namespace RunSystem.Tests
             Assert.AreEqual(3, hand.Count);
             Assert.AreSame(orc.Castle, hand.Find(card => card.Kind == EWagonPartKind.Castle));
             Assert.AreEqual(cards.Count - 6, deck.Cards.Count);
-            foreach (WagonPartData card in deck.Cards)
-            {
-                bool favored = card.Faction == EFaction.Orc;
-                foreach (ECardTag tag in card.Tags) favored |= tag == ECardTag.Summon || tag == ECardTag.Speed;
-                Assert.AreEqual(favored ? 2 : 1, deck.GetWeight(card), card.DisplayName);
-            }
+            Assert.IsTrue(deck.Cards.All(card => card.Kind != EWagonPartKind.Castle || card == orc.Castle));
+            HashSet<EFaction> origins = new HashSet<EFaction>();
+            for (int i = 0; i < 100; i++) foreach (WagonPartData card in deck.Begin(orc)) origins.Add(card.Faction);
+            Assert.Greater(origins.Count, 2);
         }
 
         // 첫 판에는 유니크·레전드가 나오지 않고, 늦은 판에는 네 등급이 모두 나온다

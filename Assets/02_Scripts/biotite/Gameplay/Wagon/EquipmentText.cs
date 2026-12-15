@@ -121,12 +121,12 @@ namespace WagonSystem
             };
         }
 
-        /// <summary>카드 첫 줄에 쓸 출신 종족·종류·태그를 만든다.</summary>
+        /// <summary>종류·태그 한 줄을 만든다 (성만 종족 이름을 앞에 쓴다).</summary>
         /// <param name="data">부품</param>
         /// <returns>한 줄 문구</returns>
         public static string TypeLine(WagonPartData data)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder($"{FactionName(data.Faction)} · {KindName(data.Kind)}");
+            System.Text.StringBuilder text = new System.Text.StringBuilder(data.Kind == EWagonPartKind.Castle ? $"{FactionName(data.Faction)} · {KindName(data.Kind)}" : KindName(data.Kind));
             foreach (ECardTag tag in data.Tags) text.Append($" #{TagName(tag)}");
             return text.ToString();
         }

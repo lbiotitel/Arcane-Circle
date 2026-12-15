@@ -10,7 +10,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성 카드·패시브·자주 나오는 태그를 보여 주며 계약·뒤로를 알린다
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성 카드·패시브를 보여 주며 계약·뒤로를 알린다
     public class FactionSelectUI : MonoBehaviour
     {
         private const float PANEL_TINT = 0.45f;   // 왕 뒤 면에 섞을 종족색 비율
@@ -46,7 +46,6 @@ namespace UISystem
 
         [SerializeField] private PartCardView castleCard;   // 그 종족만 쓰는 성
         [SerializeField] private TMP_Text passiveText;
-        [SerializeField] private TMP_Text tagText;          // 상점에 자주 나오는 태그
 
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
         public event Action OnBack;                  // 타이틀로 돌아감
@@ -102,7 +101,7 @@ namespace UISystem
             root.SetActive(false);
         }
 
-        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·성·패시브·태그를 바꾸고 고른 왕 칸만 밝힌다.</summary>
+        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·성·패시브를 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
         private void Select(FactionData faction)
         {
@@ -119,7 +118,6 @@ namespace UISystem
             summaryText.text = faction.Summary;
             castleCard.Show(faction.Castle);
             passiveText.text = string.Join("\n", faction.Passives.Select(passive => AbilityText.Line(passive, 1)));
-            tagText.text = string.Join("   ", faction.FavoredTags.Select(tag => $"#{EquipmentText.TagName(tag)}").Prepend($"#{faction.DisplayName}"));
             PlaySwitch(FactionStyle.GetColor(faction.Faction), kingButtons[index].transform.localPosition);
         }
 

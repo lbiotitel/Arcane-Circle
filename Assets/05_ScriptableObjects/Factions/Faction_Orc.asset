@@ -35,7 +35,6 @@ MonoBehaviour:
     targetKinds: 08000000
     effect:
       rid: 5861278036479706047
-  favoredTags: 0000000004000000
   cards:
   - {fileID: 11400000, guid: ac2d748679a2353408a080475a20513c, type: 2}
   - {fileID: 11400000, guid: 8fc67346444c1ca4cbcdd2ab486fbe8e, type: 2}

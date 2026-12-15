@@ -20,7 +20,7 @@ namespace UISystem
         [SerializeField] private TMP_Text statusText;
 
         [SerializeField] private TMP_Text gradeText;   // 맨 아래 왼쪽
-        [SerializeField] private TMP_Text typeText;    // 맨 아래 오른쪽 종족·종류·태그
+        [SerializeField] private TMP_Text typeText;    // 맨 아래 오른쪽 종류·태그
 
         /// <summary>블록의 부품 이름·수치·효과를 띄운다.</summary>
         /// <param name="block">마우스를 올린 블록</param>
