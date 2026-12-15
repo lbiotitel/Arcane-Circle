@@ -3,12 +3,10 @@ using Enemies;
 using Enemies.UI;
 using GameEvents;
 using Skills.UI;
-using SkillTree;
-using SkillTree.UI;
 using UISystem;
 using UnityEngine;
 
-// 인게임(오두막) 씬 진입점, 모델과 Presenter를 만들어 연결하고 책상 시트(스킬·패시브 트리·도감)를 연다
+// 인게임(오두막) 씬 진입점, 모델과 Presenter를 만들어 연결하고 책상 시트(스킬·도감)를 연다
 public class InGameController : MonoBehaviour
 {
     [SerializeField] private Transform playerSpawnPoint;   // 플레이어를 만들 위치
@@ -25,22 +23,14 @@ public class InGameController : MonoBehaviour
     private UIContainer ui;               // 종료 시 Managers가 먼저 사라져도 UI를 정리할 수 있게 캐시
     private EventManager events;          // 종료 시 Managers가 먼저 사라져도 구독 해제할 수 있게 캐시
 
-    private SkillTreeRuntime skillTree;
-    private SkillTreeStatApplier skillTreeStatApplier;
-
-    public SkillTreeRuntime SkillTree => skillTree;   // 콘솔 등 외부에서 읽기용
-
     private PlayerHUDPresenter playerHUDPresenter;
     private InteractionPromptPresenter interactionPromptPresenter;
     private CrosshairPresenter crosshairPresenter;
 
-    private SkillTreeUI skillTreeUI;                 // 처음 열 때 생성된다
-    private SkillTreePresenter skillTreePresenter;   // 처음 열 때 생성된다
-    private StatPresenter statPresenter;             // 패시브 트리 시트를 처음 열 때 생성된다
     private SkillPresenter skillPresenter;           // 처음 열 때 생성된다
     private OptionUI optionUI;                       // 처음 열 때 생성된다
 
-    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, 트리 런타임과 스탯 반영기, HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
+    /// <summary>플레이어를 만들어 씬 오브젝트에 연결하고, HUD·상호작용 안내·조준점 Presenter를 만들고 이벤트를 구독한다.</summary>
     private void Start()
     {
         currency = Managers.Player.Currency;
@@ -48,16 +38,12 @@ public class InGameController : MonoBehaviour
         events = Managers.Event;
         player = PlayerFactory.Create(playerSpawnPoint.position, playerSpawnPoint.rotation, gameObject.scene);
         player.GetComponent<InteractionController>().SetHeldLabel(heldItemLabel);
-        SkillTreeAsset asset = Managers.Resource.Get<SkillTreeAsset>(Defines.Resource.Data.SKILL_TREE_ASSET);
-        skillTree = new SkillTreeRuntime(asset, currency);
-        skillTreeStatApplier = new SkillTreeStatApplier(skillTree, player.Stats);
         playerHUDPresenter = new PlayerHUDPresenter(player, currency, playerHUD, Managers.UI.Popup);
         interactionPromptPresenter = new InteractionPromptPresenter(player.GetComponent<InteractionController>(), interactionPromptUI);
         crosshairPresenter = new CrosshairPresenter(events, crosshairUI);
         player.OnBattleChanged += HandleBattleChanged;
         player.Input.OnOptionToggle += HandleOptionToggle;
         events.Subscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
-        events.Subscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
         events.Subscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
     }
 
@@ -67,18 +53,14 @@ public class InGameController : MonoBehaviour
         playerHUDPresenter?.Tick();
     }
 
-    /// <summary>Presenter·반영기를 정리하고 입력·이벤트 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
+    /// <summary>Presenter를 정리하고 입력·이벤트 구독을 해제한 뒤 이 씬에서 연 UI를 정리한다.</summary>
     private void OnDestroy()
     {
         skillPresenter?.Dispose();
-        skillTreePresenter?.Dispose();
         playerHUDPresenter?.Dispose();
         interactionPromptPresenter?.Dispose();
         crosshairPresenter?.Dispose();
-        statPresenter?.Dispose();
-        skillTreeStatApplier?.Dispose();
         events?.Unsubscribe<SkillUIOpenRequestedEvent>(HandleSkillUIOpenRequested);
-        events?.Unsubscribe<SkillTreeOpenRequestedEvent>(HandleSkillTreeOpenRequested);
         events?.Unsubscribe<BestiaryOpenRequestedEvent>(HandleBestiaryOpenRequested);
         ui?.Clear();
         if (player != null)
@@ -106,21 +88,7 @@ public class InGameController : MonoBehaviour
         screenLayout.SetBattle(battle, player.PlayerCamera.Camera);
     }
 
-    /// <summary>패시브 트리 시트가 닫혀 있으면 연다 (스킬 등록 시트가 열려 있으면 바뀐다). 처음 열 때 뷰와 트리·스탯 Presenter를 만든다.</summary>
-    /// <param name="evt">패시브 트리 열기 요청 이벤트</param>
-    private void HandleSkillTreeOpenRequested(SkillTreeOpenRequestedEvent evt)
-    {
-        if (skillTreeUI != null && skillTreeUI.IsOpen) return;
-        skillTreeUI = ui.Sheet.Open<SkillTreeUI>(created =>
-        {
-            created.Init(skillTree.Asset, player.Input);
-            skillTreePresenter = new SkillTreePresenter(skillTree, currency, created.View, ui.Popup);
-            PlayerData playerData = Managers.Resource.Get<PlayerData>(Defines.Resource.Data.PLAYER_DATA);
-            statPresenter = new StatPresenter(player.Stats, playerData.ClassName, playerData.ClassIcon, created.StatPanel);
-        });
-    }
-
-    /// <summary>스킬 등록 시트를 연다 (패시브 트리 시트가 열려 있으면 바뀐다). 처음 열 때 Presenter를 만든다.</summary>
+    /// <summary>스킬 등록 시트를 연다 (도감 시트가 열려 있으면 바뀐다). 처음 열 때 Presenter를 만든다.</summary>
     /// <param name="evt">스킬 UI 열기 요청 이벤트</param>
     private void HandleSkillUIOpenRequested(SkillUIOpenRequestedEvent evt)
     {

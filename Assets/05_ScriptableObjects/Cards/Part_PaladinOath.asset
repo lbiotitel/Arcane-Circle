@@ -9,32 +9,45 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7550b19fb79ca744083a49c68b978a10, type: 3}
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
   m_Name: Part_PaladinOath
   m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
   id: paladin_oath
   displayName: "\uC131\uAE30\uC0AC\uC758 \uB9F9\uC138"
-  grade: 0
+  grade: 1
   description: 
-  price: 30
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: -12215787, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 1, g: 0.9411765, b: 0.69803923, a: 1}
-  kind: 9
+  kind: 5
+  tags: 03000000
   shape:
   - {x: 0, y: 0}
-  hp: 0
-  stats:
-  - type: 23
-    modType: 0
-    value: 20
-  - type: 26
-    modType: 0
-    value: 0.5
+  hp: 20
+  stats: []
   neighborBonuses: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 0
+    targetKinds: 
+    effect:
+      rid: 5861278036479705473
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels: []
-  spellTargets: 0200000005000000
-  bonusScale: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705473
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        ratio: 0.2

@@ -14,21 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
   id: frost_turret
   displayName: "\uB0C9\uAE30 \uD3EC\uD0D1"
-  grade: 0
+  grade: 1
   description: 
-  price: 55
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 61aed6b216d696f4eab681471c706e5b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 347ddb09970a803448afef618873d646, type: 3}
   color: {r: 0.5, g: 0.9, b: 1, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278038809116805
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 378669040922526622, guid: d6e547586fd4540429eb7e8d4afadf10, type: 3}
   - {fileID: 3098958484542356515, guid: 3b8a11bf706000b48bdbdac7ec375512, type: 3}
@@ -64,3 +79,11 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278038809116805
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        status: 1
+        burnMultiplier: 0

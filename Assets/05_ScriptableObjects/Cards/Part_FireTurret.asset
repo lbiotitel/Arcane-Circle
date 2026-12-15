@@ -14,21 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
   id: fire_turret
   displayName: "\uD654\uC5FC \uD3EC\uD0D1"
-  grade: 0
+  grade: 1
   description: 
-  price: 55
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: 80fd390290564784a87b0e62f0471d03, type: 3}
+  blockIcon: {fileID: 21300000, guid: ce10e5a703a7f4d4498db4e69d0b6c5c, type: 3}
   color: {r: 1, g: 0.45, b: 0.2, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278038809116802
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 6487603159662230452, guid: 4caac733a1411da44a1eb98edafa54ec, type: 3}
   - {fileID: 7167216486092472058, guid: 815a8bf177d5f9646a525aceaf0c5b14, type: 3}
@@ -64,3 +79,11 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278038809116802
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        status: 0
+        burnMultiplier: 0.4

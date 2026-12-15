@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Combat;
+using Items;
 using Stats;
 using UnityEngine;
 
@@ -19,6 +20,8 @@ namespace WagonSystem
 
         private readonly List<RunnerPart> parts = new List<RunnerPart>();
         private RunnerPart struck;       // 이번 피해를 직접 맞은 부품
+        public RunnerPart Struck => struck;   // 피해 알림 중에만 값이 있다
+        protected override double DamageTakenRate => struck != null ? struck.Status.DamageRate : 1d;
         private float frontSide = -1f;   // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
 
         private double chassisBase;   // 차체 기본 체력 (부품 체력과 같은 기준)
@@ -128,29 +131,6 @@ namespace WagonSystem
             return FindCastle();
         }
 
-        /// <summary>유닛이 날아가 때릴 타워를 줄과 상관없이 고른다: 포탑, 막사, 그 밖의 부품 순서로 같은 종류면 가장 가까운 것, 없으면 차체와 성.</summary>
-        /// <param name="from">유닛 위치</param>
-        /// <returns>노릴 곳, 모두 부서졌으면 null</returns>
-        public ITargetable PickTower(Vector3 from)
-        {
-            RunnerPart nearest = null;
-            int best = int.MaxValue;
-            float nearestSqr = float.MaxValue;
-            foreach (RunnerPart part in parts)
-            {
-                if (!IsOuterPart(part)) continue;
-                EWagonPartKind kind = part.Part.Data.Kind;
-                int rank = kind == EWagonPartKind.Turret ? 0 : kind == EWagonPartKind.Barracks ? 1 : 2;
-                Vector3 offset = part.Position - from;
-                offset.y = 0f;
-                if (rank > best || (rank == best && offset.sqrMagnitude >= nearestSqr)) continue;
-                best = rank;
-                nearestSqr = offset.sqrMagnitude;
-                nearest = part;
-            }
-            return nearest != null ? nearest : GetTarget(from);
-        }
-
         /// <summary>부품 하나가 맞은 피해를 그 부품부터 깎는다.</summary>
         /// <param name="part">맞은 부품</param>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
@@ -159,6 +139,37 @@ namespace WagonSystem
             struck = part;
             TakeDamage(context);
             struck = null;
+        }
+
+        /// <summary>남은 부품의 체력을 최대 체력 비율로 채우거나 깎는다 (깎을 때 넘친 피해는 다른 부품으로 가지 않는다).</summary>
+        /// <param name="placed">바꿀 부품</param>
+        /// <param name="ratio">최대 체력 비율, 음수면 깎는다</param>
+        public void ChangePartHp(PlacedPart placed, double ratio)
+        {
+            RunnerPart part = parts.Find(item => item.Part == placed);
+            if (IsDead || part == null || part.Hp <= 0d) return;
+            double amount = part.MaxHp * ratio;
+            if (amount < 0d)
+            {
+                Strike(part, new DamageContext(Math.Min(part.Hp, -amount), 1d, default(EItemGrade), 1d, 1d, 0d, 1d));
+                return;
+            }
+            part.Heal(amount);
+            SyncHp();
+        }
+
+        /// <summary>부서진 부품을 되살린다.</summary>
+        /// <param name="placed">되살릴 부품</param>
+        /// <param name="ratio">되살아날 체력 비율</param>
+        /// <returns>되살렸는지</returns>
+        public bool TryRevivePart(PlacedPart placed, double ratio)
+        {
+            RunnerPart part = parts.Find(item => item.Part == placed);
+            if (IsDead || part == null || part.Hp > 0d) return false;
+            part.Revive(ratio);
+            RefreshExposure();
+            SyncHp();
+            return true;
         }
 
         /// <summary>재생 중이면 초당 체력 재생만큼 차체와 남은 부품을 회복한다.</summary>

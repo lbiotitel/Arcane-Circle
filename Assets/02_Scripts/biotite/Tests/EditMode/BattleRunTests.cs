@@ -88,14 +88,12 @@ namespace Items.Tests
         [Test]
         public void Earn_AccumulatesPerType()
         {
-            run.Earn(ECurrencyType.Essence, 5d);
-            run.Earn(ECurrencyType.Essence, 3d);
+            run.Earn(ECurrencyType.Ticket, 5d);
+            run.Earn(ECurrencyType.Ticket, 3d);
             run.Earn(ECurrencyType.Gold, 2d);
 
-            Assert.AreEqual(8d, run.GetEarned(ECurrencyType.Essence));
+            Assert.AreEqual(8d, run.GetEarned(ECurrencyType.Ticket));
             Assert.AreEqual(2d, run.GetEarned(ECurrencyType.Gold));
-            Assert.AreEqual(0d, run.GetEarned(ECurrencyType.Ticket));
-            Assert.AreEqual(8d, run.Essence);
         }
 
         // 0 이하나 무한대는 기록하지 않고 이벤트도 내지 않는다

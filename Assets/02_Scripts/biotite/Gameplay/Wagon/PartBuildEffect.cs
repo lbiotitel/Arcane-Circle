@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 부품 설치 연출: 부품이 바닥에서 솟아오르고, 판자가 떨어져 자리 잡고, 레벨업·마법이면 통통 튀며 조각이 흩어진다
+    // 마차 부품 설치 연출: 부품이 바닥에서 솟아오르고, 판자가 떨어져 자리 잡고, 레벨업이면 통통 튀며 조각이 흩어진다
     public class PartBuildEffect
     {
         private const float DURATION = 0.35f;     // 솟아오르기·튀기 시간 (초)
@@ -52,7 +52,7 @@ namespace WagonSystem
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_BUILD);
         }
 
-        /// <summary>부품을 통통 튀게 하고 조각을 흩뿌린다 (레벨업·마법).</summary>
+        /// <summary>부품을 통통 튀게 하고 조각을 흩뿌린다 (레벨업).</summary>
         /// <param name="root">부품 루트</param>
         /// <param name="color">조각 색</param>
         /// <param name="sfx">낼 효과음 주소</param>

@@ -9,7 +9,7 @@ namespace WagonSystem
     {
         [SerializeField] private EWagonPartKind targetKind;
         [SerializeField] private ENeighborArea area;
-        [SerializeField] private bool growing;   // 카드 구간(100m)을 지날 때마다 한 번씩 더 쌓인다
+        [SerializeField] private bool growing;   // 판이 끝날 때마다 한 번씩 더 쌓인다
         [SerializeField] private EquipmentStat stat;
 
         public EWagonPartKind TargetKind => targetKind;

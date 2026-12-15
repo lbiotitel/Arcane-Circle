@@ -14,21 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.TurretCardData
   id: starbow_tower
   displayName: "\uBCC4\uBE5B \uD65C\uD0D1"
-  grade: 0
+  grade: 3
   description: 
-  price: 60
+  price: 80
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: e07906b87e955e5458e9153e8465a171, type: 3}
+  blockIcon: {fileID: 21300000, guid: c840342f1d8a24647a3331a730cdaf85, type: 3}
   color: {r: 0.4, g: 0.6, b: 0.9490196, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 8792816427494706938, guid: 315ec967dc5a936479a4881665014893, type: 3}
   - {fileID: 7873901024900316788, guid: 5c3dfbba954c01d43a62b4b37224fe46, type: 3}
@@ -64,3 +69,6 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds: []

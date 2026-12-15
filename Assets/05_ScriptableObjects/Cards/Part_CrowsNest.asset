@@ -14,31 +14,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: crows_nest
   displayName: "\uB9DD\uB8E8 \uB3DB\uB300"
-  grade: 0
+  grade: 2
   description: 
-  price: 40
+  price: 55
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 51502efcea0e07b439a9dbe52f62e5b7, type: 3}
+  blockIcon: {fileID: 21300000, guid: 3a56d3673124f6144b990c42b09511b0, type: 3}
   color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
   kind: 5
+  tags: 05000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  neighborBonuses:
-  - targetKind: 1
-    area: 3
-    growing: 0
-    stat:
-      type: 29
-      modType: 0
-      value: 3
+  neighborBonuses: []
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 5
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 3
+    targetKinds: 01000000
+    effect:
+      rid: 5861278036479705269
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 1492794702286662725, guid: 52168044bb147ab45820eda6955c936f, type: 3}
   - {fileID: 9072817310803974838, guid: ad4eb5d5f3d5db646991e64bc65c2868, type: 3}
   - {fileID: 3665269714657952893, guid: 0ca5ff9581218cd4381010acfc56ca8b, type: 3}
   - {fileID: 8123136025737011975, guid: 0d9dbdf73a2a60748b8778db8286e399, type: 3}
   - {fileID: 4021975359824028386, guid: aebf9e8febb9cdd408bdfd88e32ca030, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705269
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        count: 1
+        damageMultiplier: 1

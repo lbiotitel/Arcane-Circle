@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksCardData
   id: moon_stable
   displayName: "\uB2EC\uBE5B \uAE30\uBCD1 \uB9C8\uAD6C\uAC04"
-  grade: 0
+  grade: 1
   description: 
-  price: 70
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 51013338a8f33a64f9e207454d7c792d, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0feeb588ffab83546b9d97577da17dd6, type: 3}
   color: {r: 0.69803923, g: 0.8509804, b: 0.9019608, a: 1}
   kind: 8
+  tags: 00000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -33,6 +35,9 @@ MonoBehaviour:
     modType: 0
     value: 0.2
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 1054566236268837396, guid: 92694508747008340961bb7270b61dba, type: 3}
   - {fileID: 983281614100735950, guid: 61bda4a6fb4b8d04e87ace9e0947835a, type: 3}
@@ -45,3 +50,8 @@ MonoBehaviour:
   unitLifetime: 18
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: a023f2a3703c20947a553d19692795af, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds: []

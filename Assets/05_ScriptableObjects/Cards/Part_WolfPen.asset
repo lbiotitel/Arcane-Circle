@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksCardData
   id: wolf_pen
   displayName: "\uB291\uB300 \uAE30\uC218 \uC6B0\uB9AC"
-  grade: 0
+  grade: 1
   description: 
-  price: 70
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 5a17e1b93f132384598cd5b6c1995735, type: 3}
+  blockIcon: {fileID: 21300000, guid: a3eaa0866a9088045a3cd35c8ee1114c, type: 3}
   color: {r: 0.5019608, g: 0.5019608, b: 0.36078432, a: 1}
   kind: 8
+  tags: 00000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -33,6 +35,9 @@ MonoBehaviour:
     modType: 1
     value: 0.4
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 1609218914740539738, guid: 7d31f6921156b2842815e37be5d81089, type: 3}
   - {fileID: 3860606879022446671, guid: 48ba9b457d6a66b49b076534eb3c7d56, type: 3}
@@ -45,3 +50,8 @@ MonoBehaviour:
   unitLifetime: 18
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: a5f129636311ef945b178eb21aad82d3, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds: []

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC218\uB9AC \uC7A5\uCE58"
   grade: 0
   description: 
-  price: 40
+  price: 20
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -24,6 +24,7 @@ MonoBehaviour:
   icon: {fileID: 43085520, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.5, g: 0.8, b: 0.55, a: 1}
   kind: 2
+  tags: 03000000
   shape:
   - {x: 0, y: 0}
   hp: 40
@@ -32,4 +33,10 @@ MonoBehaviour:
     modType: 0
     value: 1
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels: []
+  references:
+    version: 2
+    RefIds: []

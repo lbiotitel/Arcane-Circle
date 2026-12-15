@@ -20,6 +20,7 @@ namespace Combat
         public virtual Transform TargetPoint => transform;   // 단일 투사체가 날아가 맞힐 지점
         public virtual Transform CastPoint => null;          // 스킬이 나가는 손, null이면 발밑 + 스킬 데이터의 시작 오프셋
         public virtual float BodyRadius => 0f;               // 몸 둘레 반지름 (m), 노리는 쪽이 거리에서 뺀다
+        protected virtual double DamageTakenRate => 1d;      // 받는 피해 배율 (부식)
         public Vector3 Position => transform.position;
         public bool IsTargetable => !IsDead && gameObject.activeInHierarchy;
         protected virtual string DefaultStatsKey => Defines.Resource.Data.DEFAULT_STATS;   // 빠진 스탯을 채울 기본 스탯 에셋 주소
@@ -44,8 +45,8 @@ namespace Combat
             if (IsDead || !gameObject.activeInHierarchy) return;   // 풀에 돌아간 개체는 늦게 온 투사체에 맞지 않는다
             DamageResult result = DamageCalculator.Calculate(context);
             double before = Hp;
-            ApplyDamage(result.Amount);
-            result = new DamageResult(before - Hp, result.IsCritical, result.IsKnockback, context.Attacker);
+            ApplyDamage(result.Amount * DamageTakenRate);
+            result = new DamageResult(before - Hp, result.IsCritical, result.IsKnockback, context.Attacker, context.IsStatus);
             PlayHitFeedback(result);
             OnDamaged?.Invoke(this, result);
             if (IsDead) OnDied?.Invoke(this);

@@ -28,11 +28,11 @@ namespace CardEditor
         private const float SHAPE_CELL = 22f;
         private const float LEVEL_COLUMN = 62f;
 
-        private static readonly string[] typeNames = { "성", "건물", "유닛", "마법" };   // EquipmentText.CardTypeName과 같은 이름
-        private static readonly int[] typeGoals = { 1, 5, 2, 2 };                        // 종족마다 채울 장수 (기획서 15장)
+        private static readonly string[] typeNames = { "성", "건물", "유닛" };   // EquipmentText.CardTypeName과 같은 이름
+        private static readonly int[] typeGoals = { 1, 7, 2 };                        // 종족마다 채울 장수 (기획서 15장)
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 카드에 쓰지 않는 필드
         {
-            "m_Script", "id", "displayName", "price", "faction", "kind", "icon", "color", "shape",
+            "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
             "grade", "description", "prefab", "holdPosition", "holdRotation",
         };
 
@@ -165,7 +165,7 @@ namespace CardEditor
             EditorGUI.DrawRect(new Rect(cell.x, cell.y, cell.width, 4f), FactionStyle.GetColor(card.Faction));
             EnemyDataEditor.DrawSprite(new Rect(cell.x + 10f, cell.y + 8f, cell.width - 20f, 64f), card.Icon);
             GUI.Label(new Rect(cell.x, cell.y + 72f, cell.width, 18f), card.DisplayName, EditorStyles.centeredGreyMiniLabel);
-            GUI.Label(new Rect(cell.x, cell.y + 88f, cell.width, 18f), $"{EquipmentText.CardTypeName(card.Kind)} · {card.Price}G", EditorStyles.centeredGreyMiniLabel);
+            GUI.Label(new Rect(cell.x, cell.y + 88f, cell.width, 18f), $"{GradeStyle.GetName(card.Grade)} · {card.Price}G", EditorStyles.centeredGreyMiniLabel);
             List<string> issues = GetIssues(card);
             if (!IsInFactionList(card)) issues.Add("종족 목록에 없음");
             if (runner != null && !sceneCards.Contains(card)) issues.Add("러너 씬 카드 목록에 없음");
@@ -248,7 +248,7 @@ namespace CardEditor
         private void DrawIssues(RunnerController runner)
         {
             foreach (string issue in GetIssues(selected)) EditorGUILayout.HelpBox(issue, MessageType.Warning);
-            if (!IsInFactionList(selected) && DrawFixRow("종족 목록에 없어 종족 선택 화면에 보이지 않습니다.", "등록", false)) RegisterFaction(selected);
+            if (!IsInFactionList(selected) && DrawFixRow("종족 목록에 없어 시작 패에 나오지 않습니다.", "등록", false)) RegisterFaction(selected);
             if (runner == null) EditorGUILayout.HelpBox("RunScene을 열면 러너 카드 목록에 들어 있는지도 확인합니다.", MessageType.None);
             else if (!sceneCards.Contains(selected) && DrawFixRow("러너 씬의 카드 목록에 없어 게임에 나오지 않습니다.", "등록", Application.isPlaying)) AddToList(runner, "allCards", selected);
             if (SharesAttack(selected) && DrawFixRow("다른 카드와 같은 공격 데이터를 씁니다.", "나누기", false))
@@ -273,10 +273,10 @@ namespace CardEditor
             return clicked;
         }
 
-        /// <summary>레벨 1~5의 값을 표로 그린다 (마법은 레벨이 없어 건너뛴다).</summary>
+        /// <summary>레벨 1~5의 값을 표로 그린다.</summary>
         private void DrawLevelTable()
         {
-            if (selected.Kind == EWagonPartKind.Spell || selected.Kind == EWagonPartKind.Plank) return;
+            if (selected.Kind == EWagonPartKind.Plank) return;
             EditorGUILayout.Space();
             DrawLevelRow("레벨별 값", lv => $"Lv{lv}", EditorStyles.boldLabel);
             if (selected is TurretCardData turret)
@@ -291,6 +291,7 @@ namespace CardEditor
                 DrawLevelRow("병사 공격력", lv => $"+{(LevelScale(lv) - 1d) * 100d:0}%", EditorStyles.label);
             }
             foreach (EquipmentStat stat in selected.Stats) DrawStatRow(string.Empty, stat);
+            foreach (CardAbility ability in selected.Abilities) EditorGUILayout.LabelField($"Lv{level} 능력: {AbilityText.Line(ability, level)}", EditorStyles.wordWrappedLabel);
             foreach (NeighborBonus bonus in selected.NeighborBonuses)
             {
                 string line = EquipmentText.BonusLine(bonus);
@@ -325,7 +326,7 @@ namespace CardEditor
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
-            foreach (string field in new[] { "id", "displayName", "price", "faction", "kind", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
+            foreach (string field in new[] { "id", "displayName", "grade", "price", "faction", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
             EditorGUILayout.Space();
             DrawShape();
             EditorGUILayout.Space();
@@ -382,7 +383,7 @@ namespace CardEditor
             if (string.IsNullOrEmpty(card.Id)) issues.Add("id가 비어 있습니다.");
             else if (idCounts.TryGetValue(card.Id, out int count) && count > 1) issues.Add($"id '{card.Id}'를 {count}장이 함께 씁니다.");
             if (card.Icon == null) issues.Add("그림이 없습니다.");
-            bool needsModel = card.Kind != EWagonPartKind.Spell && card.Kind != EWagonPartKind.Plank;
+            bool needsModel = card.Kind != EWagonPartKind.Plank;
             if (needsModel && card.GetModel(1) == null) issues.Add("모형이 없어 임시 도형으로 보입니다.");
             if (card is TurretCardData turret && turret.Attack == null) issues.Add("쏠 공격(attack)이 없습니다.");
             if (card is BarracksCardData barracks && barracks.UnitAttack == null) issues.Add("병사 공격(unitAttack)이 없습니다.");
@@ -505,7 +506,6 @@ namespace CardEditor
             menu.AddItem(new GUIContent("포탑"), false, () => CreateCard<TurretCardData>(EWagonPartKind.Turret));
             menu.AddItem(new GUIContent("성"), false, () => CreateCard<TurretCardData>(EWagonPartKind.Castle));
             menu.AddItem(new GUIContent("막사"), false, () => CreateCard<BarracksCardData>(EWagonPartKind.Barracks));
-            menu.AddItem(new GUIContent("마법"), false, () => CreateCard<SpellCardData>(EWagonPartKind.Spell));
             menu.ShowAsContext();
         }
 

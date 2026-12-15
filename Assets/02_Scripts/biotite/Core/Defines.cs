@@ -28,17 +28,6 @@ public static class Defines
             public const string ENEMY_DEATH_BLOOD = "Prefab/EnemyDeathBlood";
         }
 
-        // UI 프리팹 주소
-        public static class UI
-        {
-            public const string SKILL_NODE_START = "UI/SkillNode_Start";
-            public const string SKILL_NODE_MINOR = "UI/SkillNode_Minor";
-            public const string SKILL_NODE_NOTABLE = "UI/SkillNode_Notable";
-            public const string SKILL_NODE_KEYSTONE = "UI/SkillNode_Keystone";
-            public const string SKILL_LINE = "UI/SkillLine";
-        }
-
-
         // 오디오 클립 주소
         public static class Audio
         {
@@ -54,7 +43,6 @@ public static class Defines
         // 데이터 에셋 주소
         public static class Data
         {
-            public const string SKILL_TREE_ASSET = "Data/SkillTreeAsset";
             public const string PLAYER_DATA = "Data/PlayerData";
             public const string DEFAULT_STATS = "Data/DefaultStats";
             public const string DEFAULT_ENEMY_STATS = "Data/DefaultEnemyStats";   // 적 전용 기본 스탯

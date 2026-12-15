@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksCardData
   id: high_demon_gate
   displayName: "\uACE0\uC704 \uC545\uB9C8 \uC18C\uD658\uBB38"
-  grade: 0
+  grade: 1
   description: 
-  price: 75
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: e72a3b87891456a40b0be57e8cf61fd3, type: 3}
+  blockIcon: {fileID: 21300000, guid: b61bb9178595fa24ebd42dd8c48aa78c, type: 3}
   color: {r: 0.9490196, g: 0.34901962, b: 0.23921569, a: 1}
   kind: 8
+  tags: 00000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -33,6 +35,9 @@ MonoBehaviour:
     modType: 1
     value: 0.8
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 5931073596405582845, guid: 765d13add5f62cd4fab803a951858ff3, type: 3}
   - {fileID: 3230249213860635147, guid: b9731f85f51886d41a9543548e24ab94, type: 3}
@@ -45,3 +50,8 @@ MonoBehaviour:
   unitLifetime: 20
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: a75642fe96645cb41b828d54fc4731e8, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds: []

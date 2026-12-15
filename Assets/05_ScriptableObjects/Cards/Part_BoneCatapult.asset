@@ -14,22 +14,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.TurretCardData
   id: bone_catapult
   displayName: "\uBF08 \uD22C\uC11D\uAE30"
-  grade: 0
+  grade: 1
   description: 
-  price: 65
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 11ad3afc301da724ab6a034efd61ba72, type: 3}
+  blockIcon: {fileID: 21300000, guid: d16c0caaa64294e4986c058c36165d8b, type: 3}
   color: {r: 0.8509804, g: 0.8117647, b: 0.69803923, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    every: 10
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278036479705257
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278038809116806
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 2269559416266972547, guid: b60e0ee8f65ac4d4483a9ae15e21dd82, type: 3}
   - {fileID: 8011771968464175593, guid: bea715db0d398624ab83f20e4dd23b10, type: 3}
@@ -65,3 +90,16 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705257
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        count: 1
+        damageMultiplier: 3
+    - rid: 5861278038809116806
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        status: 2
+        burnMultiplier: 0

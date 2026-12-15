@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Combat;
 using Skills;
@@ -17,6 +18,12 @@ namespace WagonSystem
         private IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
         private readonly object statSource = new object();   // 부품 스탯·이웃 보너스·마차 성장분 수정자의 출처
         private bool firing;
+
+        private const float EXTRA_INTERVAL = 0.1f;   // 능력으로 이어 쏘는 간격 (초)
+        private readonly Queue<double> extraShots = new Queue<double>();   // 능력으로 더 쏠 공격의 피해 배율
+        private float extraWait;
+
+        public event Action<PlacedPart, Vector3> OnFired;   // 쏨 (부품, 노린 자리)
 
         public PlacedPart Part { get; private set; }
 
@@ -42,7 +49,7 @@ namespace WagonSystem
         }
 
         /// <summary>부품 스탯·보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
-        /// <param name="bonuses">카드·레벨·마법·이웃 보너스 스탯</param>
+        /// <param name="bonuses">카드·레벨·이웃 보너스 스탯</param>
         /// <param name="wagon">성장분을 줄 마차</param>
         public void Configure(IReadOnlyList<EquipmentStat> bonuses, Wagon wagon)
         {
@@ -60,18 +67,46 @@ namespace WagonSystem
         public void SetFiring(bool on)
         {
             firing = on;
+            if (!on) extraShots.Clear();
         }
 
-        /// <summary>쏘는 중이면 사거리 안 가장 가까운 상대 전투원을, 마차면 그 앞줄 부품을 쏜다.</summary>
+        /// <summary>노릴 적이 있으면 기다리지 않고 이어 쏜다.</summary>
+        /// <param name="count">쏠 횟수</param>
+        /// <param name="multiplier">피해 배율</param>
+        public void FireNow(int count, double multiplier)
+        {
+            ITargetable target = firing ? FindTarget() : null;
+            if (target == null) return;
+            for (int i = 0; i < count; i++)
+            {
+                extraShots.Enqueue(multiplier);
+                OnFired?.Invoke(Part, target.Position);
+            }
+        }
+
+        /// <summary>쏘는 중이면 노린 적을 보고 평타와 능력으로 더 쏠 공격을 쏜다.</summary>
         private void Update()
         {
-            Caster.Tick(Time.deltaTime);
-            if (!firing || hostiles == null) return;
-            Entity nearest = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
-            ITargetable target = nearest is Wagon wagon ? wagon.GetTarget(transform.position) : nearest;
+            Caster.Tick(Time.deltaTime, Part.Status.SpeedRate);
+            extraWait -= Time.deltaTime;
+            ITargetable target = firing && !Part.Status.Has(EStatus.Stun) ? FindTarget() : null;
             if (target == null) return;
             Face(target.Position);
-            Caster.TryBasicAttack(target.Position, target, null);
+            if (extraShots.Count > 0 && extraWait <= 0f)
+            {
+                extraWait = EXTRA_INTERVAL;
+                Caster.FireExtra(target, extraShots.Dequeue());
+            }
+            if (Caster.TryBasicAttack(target.Position, target, null)) OnFired?.Invoke(Part, target.Position);
+        }
+
+        /// <summary>사거리 안 가장 가까운 상대 전투원을, 마차면 그 앞줄 부품을 고른다.</summary>
+        /// <returns>쏠 대상, 없으면 null</returns>
+        private ITargetable FindTarget()
+        {
+            if (hostiles == null) return null;
+            Entity nearest = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
+            return nearest is Wagon wagon ? wagon.GetTarget(transform.position) : nearest;
         }
 
         /// <summary>머리를 그 점 쪽으로 돌린다.</summary>

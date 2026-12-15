@@ -6,10 +6,10 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 마차 조립 창, 카드 패(창고)와 3D 마차 사이 끌어 놓기(같은 부품 위면 레벨업, 마법은 부품 위에 걸기)·우클릭 회전·떼기를 받아 WagonLayout을 바꾸고, 놓인 부품을 꾹 누르면 툴팁만 띄운다
+    // 마차 조립 창, 창고 블록 줄과 3D 마차 사이 끌어 놓기(같은 부품 위면 레벨업)·우클릭 회전·꺼내기를 받아 WagonLayout을 바꾸고, 놓인 부품을 꾹 누르면 툴팁만 띄운다
     public class WagonWorkshopUI : MonoBehaviour
     {
-        [SerializeField] private PartHandView hand;      // 창고 카드 패
+        [SerializeField] private PartHandView hand;      // 창고 블록 줄
         [SerializeField] private WagonBoardView board;   // 3D 조립판 (칸 변환·타일·유령)
 
         [SerializeField, Min(1f)] private float dragThreshold = 8f;   // 놓인 부품을 끌기로 보는 포인터 이동 (화면 픽셀)
@@ -21,8 +21,8 @@ namespace UISystem
         private PartTooltipUI tooltip;   // 떠 있는 툴팁, 없으면 null
 
         private WagonPartData dragData;     // 끄는 부품, 끄는 중이 아니면 null
-        private PlacedPart dragPlaced;      // 마차에서 든 부품, 패의 카드면 null
-        private int dragStorageIndex;       // 패의 카드면 그 부품의 창고 번호
+        private PlacedPart dragPlaced;      // 마차에서 든 부품, 패의 블록이면 null
+        private int dragStorageIndex;       // 패의 블록이면 그 부품의 창고 번호
         private bool dragFromHand;
         private int dragRotation;
         private Vector2 pointer;
@@ -33,18 +33,18 @@ namespace UISystem
         /// <summary>패 이벤트를 구독한다.</summary>
         private void Awake()
         {
-            hand.OnCardBeginDragged += HandleCardBeginDrag;
-            hand.OnCardDragged += HandleCardDrag;
-            hand.OnCardEndDragged += HandleCardEndDrag;
+            hand.OnBlockBeginDragged += HandleBlockBeginDrag;
+            hand.OnBlockDragged += HandleBlockDrag;
+            hand.OnBlockEndDragged += HandleBlockEndDrag;
         }
 
         /// <summary>모델·패 구독을 푼다.</summary>
         private void OnDestroy()
         {
             if (layout != null) layout.OnChanged -= Refresh;
-            hand.OnCardBeginDragged -= HandleCardBeginDrag;
-            hand.OnCardDragged -= HandleCardDrag;
-            hand.OnCardEndDragged -= HandleCardEndDrag;
+            hand.OnBlockBeginDragged -= HandleBlockBeginDrag;
+            hand.OnBlockDragged -= HandleBlockDrag;
+            hand.OnBlockEndDragged -= HandleBlockEndDrag;
         }
 
         /// <summary>창이 열리면 격자 타일을 보인다.</summary>
@@ -77,7 +77,7 @@ namespace UISystem
             Refresh();
         }
 
-        /// <summary>끄는 중이면 회전·유령·놓기를, 아니면 마차 위 부품의 누름·끌기·꾹 누르기를 처리한다 (툴팁이 뜨면 뗄 때까지 끌 수 없다).</summary>
+        /// <summary>끄는 중이면 회전·유령·놓기를, 아니면 마차 위 부품의 우클릭 꺼내기·누름·끌기·꾹 누르기를 처리한다 (툴팁이 뜨면 뗄 때까지 끌 수 없다).</summary>
         private void Update()
         {
             Mouse mouse = Mouse.current;
@@ -89,6 +89,13 @@ namespace UISystem
                 if (!dragFromHand) pointer = position;
                 UpdateGhost();
                 if (!dragFromHand && mouse.leftButton.wasReleasedThisFrame) FinishDrag(position);
+                return;
+            }
+            if (mouse.rightButton.wasPressedThisFrame && tooltip == null)
+            {
+                PlacedPart part = PartAt(position);
+                if (part != null) layout.TryUninstall(part);
+                pressedPart = null;
                 return;
             }
             if (mouse.leftButton.wasPressedThisFrame)
@@ -111,7 +118,7 @@ namespace UISystem
             }
         }
 
-        /// <summary>놓인 부품의 레벨·마법·스탯 툴팁을 띄운다.</summary>
+        /// <summary>놓인 부품의 레벨·스탯 툴팁을 띄운다.</summary>
         /// <param name="part">꾹 누른 부품</param>
         private void ShowTooltip(PlacedPart part)
         {
@@ -133,23 +140,33 @@ namespace UISystem
             RefreshStorage();
         }
 
-        /// <summary>창고 부품을 종류별로 묶어 패의 카드 한 장(첫 창고 번호·개수)으로 그린다.</summary>
+        /// <summary>창고 부품을 같은 부품·레벨끼리 묶어 패의 블록 한 장(첫 창고 번호·개수)으로 그린다.</summary>
         private void RefreshStorage()
         {
-            List<WagonPartData> seen = new List<WagonPartData>();
-            int index = 0;
+            List<StoredPart> seen = new List<StoredPart>();
             for (int i = 0; i < layout.Storage.Count; i++)
             {
-                WagonPartData data = layout.Storage[i];
-                if (seen.Contains(data)) continue;
-                seen.Add(data);
+                StoredPart stored = layout.Storage[i];
+                if (seen.Exists(stored.IsSame)) continue;
                 int count = 0;
-                foreach (WagonPartData other in layout.Storage) if (other == data) count++;
-                PartCardView card = hand.Get(index++);
-                card.Show(data, count > 1 ? $"×{count}" : string.Empty);
-                card.Tag = i;
+                foreach (StoredPart other in layout.Storage) if (stored.IsSame(other)) count++;
+                PartBlockView block = hand.Get(seen.Count);
+                block.Show(stored.Data, stored.Level, Badge(stored.Level, count));
+                block.Tag = i;
+                seen.Add(stored);
             }
-            hand.HideFrom(index);
+            hand.HideFrom(seen.Count);
+        }
+
+        /// <summary>창고 블록 아래 글을 만든다 (레벨 1과 한 개는 쓰지 않는다).</summary>
+        /// <param name="level">레벨</param>
+        /// <param name="count">개수</param>
+        /// <returns>"Lv3 ×2" 같은 글</returns>
+        private static string Badge(int level, int count)
+        {
+            string levelText = level > 1 ? $"<color=#FFD54A>Lv{level}</color>" : string.Empty;
+            string countText = count > 1 ? $"×{count}" : string.Empty;
+            return $"{levelText} {countText}".Trim();
         }
 
         /// <summary>들 수 있는 놓인 부품이면 끌기를 시작한다.</summary>
@@ -162,18 +179,18 @@ namespace UISystem
             StartDrag(part.Data, part, -1, false);
         }
 
-        /// <summary>패의 카드 끌기를 시작한다.</summary>
-        /// <param name="card">끌기 시작한 카드</param>
-        private void HandleCardBeginDrag(PartCardView card)
+        /// <summary>패의 블록 끌기를 시작한다.</summary>
+        /// <param name="block">끌기 시작한 블록</param>
+        private void HandleBlockBeginDrag(PartBlockView block)
         {
-            StartDrag(card.Data, null, card.Tag, true);
+            StartDrag(block.Data, null, block.Tag, true);
         }
 
         /// <summary>끄는 부품을 정한다.</summary>
         /// <param name="data">끄는 부품</param>
-        /// <param name="placed">마차에서 든 부품, 패의 카드면 null</param>
-        /// <param name="storageIndex">패의 카드면 창고 번호</param>
-        /// <param name="fromHand">패의 카드인지</param>
+        /// <param name="placed">마차에서 든 부품, 패의 블록이면 null</param>
+        /// <param name="storageIndex">패의 블록이면 창고 번호</param>
+        /// <param name="fromHand">패의 블록인지</param>
         private void StartDrag(WagonPartData data, PlacedPart placed, int storageIndex, bool fromHand)
         {
             dragData = data;
@@ -183,64 +200,67 @@ namespace UISystem
             dragRotation = placed != null ? placed.Rotation : 0;
         }
 
-        /// <summary>패의 카드를 끄는 포인터를 기억한다.</summary>
+        /// <summary>패의 블록을 끄는 포인터를 기억한다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
-        private void HandleCardDrag(Vector2 screenPosition)
+        private void HandleBlockDrag(Vector2 screenPosition)
         {
             pointer = screenPosition;
         }
 
-        /// <summary>패의 카드 끌기를 끝낸다.</summary>
-        /// <param name="card">끌던 카드</param>
+        /// <summary>패의 블록 끌기를 끝낸다.</summary>
+        /// <param name="block">끌던 블록</param>
         /// <param name="screenPosition">놓은 화면 좌표</param>
-        private void HandleCardEndDrag(PartCardView card, Vector2 screenPosition)
+        private void HandleBlockEndDrag(PartBlockView block, Vector2 screenPosition)
         {
             if (dragData != null && dragFromHand) FinishDrag(screenPosition);
         }
 
-        /// <summary>마법·겹치기 대상이면 그 부품에 칸 유령을, 아니면 포인터 칸에 복셀 모형 유령을 띄우고, 패의 카드는 마차 위에서 숨긴다.</summary>
+        /// <summary>든 부품을 그 칸에 놓으면 마차에서 꺼내는 것인지 확인한다 (놓을 수 없고 모두 바닥 밖).</summary>
+        /// <param name="cell">왼쪽 위 칸</param>
+        /// <returns>꺼내는 것인지</returns>
+        private bool IsTakingOut(Vector2Int cell)
+        {
+            return !layout.CanPlace(dragData, cell, dragRotation, dragPlaced) && layout.IsOffDeck(dragData, cell, dragRotation, dragPlaced);
+        }
+
+        /// <summary>겹치기 대상이면 그 부품에 칸 유령을, 아니면 포인터 칸에 복셀 모형 유령을 띄우며(꺼내는 자리면 끈다), 패의 블록은 마차 위에서 숨긴다.</summary>
         private void UpdateGhost()
         {
-            PlacedPart target = EnchantTarget(pointer) ?? MergeTarget(pointer);
+            PlacedPart target = MergeTarget(pointer);
             bool onBoard = TryGetBoardCell(pointer, dragData.GetSize(dragRotation), out Vector2Int cell);
-            if (dragFromHand) hand.SetDraggedVisible(!onBoard);
+            if (dragFromHand)
+            {
+                hand.SetDraggedVisible(!onBoard);
+                hand.SetDraggedRotation(dragRotation);
+            }
+            bool takingOut = dragPlaced != null && onBoard && IsTakingOut(cell);
             if (target != null) board.ShowGhost(target.Cells, target.Position, true);
-            else if (onBoard) board.ShowGhost(dragData.GetCells(dragRotation), cell, layout.CanPlace(dragData, cell, dragRotation, dragPlaced), dragData.GetModel(dragPlaced != null ? dragPlaced.Level : 1), dragData.GetSize(dragRotation), dragRotation);
+            else if (onBoard && !takingOut) board.ShowGhost(dragData.GetCells(dragRotation), cell, layout.CanPlace(dragData, cell, dragRotation, dragPlaced), dragData.GetModel(dragPlaced != null ? dragPlaced.Level : layout.Storage[dragStorageIndex].Level), dragData.GetSize(dragRotation), dragRotation);
             else board.HideGhost();
         }
 
-        /// <summary>마법은 부품에 걸고, 같은 부품 위면 겹쳐 레벨을 올리고, 마차 위면 놓거나 옮기고, 마차 밖이면 놓인 부품을 떼어 패로 보낸다.</summary>
+        /// <summary>같은 부품 위면 겹쳐 레벨을 올리고, 마차 위면 놓거나 옮기고, 바닥 밖이면 놓인 부품을 꺼내 패로 보낸다.</summary>
         /// <param name="screenPosition">놓은 화면 좌표</param>
         private void FinishDrag(Vector2 screenPosition)
         {
-            PlacedPart enchantTarget = EnchantTarget(screenPosition);
             PlacedPart mergeTarget = MergeTarget(screenPosition);
             WagonPartData data = dragData;
             PlacedPart placed = dragPlaced;
             int storageIndex = dragStorageIndex;
             int rotation = dragRotation;
+            bool onBoard = TryGetBoardCell(screenPosition, data.GetSize(rotation), out Vector2Int target);
+            bool takingOut = placed != null && (!onBoard || IsTakingOut(target));
             dragData = null;
             dragPlaced = null;
             board.HideGhost();
-            if (data.Kind == EWagonPartKind.Spell)
-            {
-                if (enchantTarget != null) layout.TryEnchantFromStorage(storageIndex, enchantTarget);
-                return;
-            }
             if (mergeTarget != null)
             {
                 if (placed == null) layout.TryMergeFromStorage(storageIndex, mergeTarget);
                 else layout.TryMergePlaced(placed, mergeTarget);
             }
-            else if (TryGetBoardCell(screenPosition, data.GetSize(rotation), out Vector2Int target))
-            {
-                if (placed == null) layout.TryInstall(storageIndex, target, rotation);
-                else layout.TryMove(placed, target, rotation);
-            }
-            else if (placed != null)
-            {
-                layout.TryUninstall(placed);
-            }
+            else if (takingOut) layout.TryUninstall(placed);
+            else if (onBoard && placed == null) layout.TryInstall(storageIndex, target, rotation);
+            else if (onBoard) layout.TryMove(placed, target, rotation);
         }
 
         /// <summary>포인터 아래 놓인 부품이 끄는 부품과 같아 겹칠 수 있으면 그 부품을 돌려준다.</summary>
@@ -251,16 +271,6 @@ namespace UISystem
             if (dragData == null || !TryGetBoardCell(screenPosition, Vector2Int.one, out Vector2Int cell)) return null;
             PlacedPart target = layout.GetTopAt(cell);
             return target != dragPlaced && layout.CanMerge(dragData, target) ? target : null;
-        }
-
-        /// <summary>끄는 카드가 마법이고 포인터 아래 놓인 부품에 걸 수 있으면 그 부품을 돌려준다.</summary>
-        /// <param name="screenPosition">포인터 화면 좌표</param>
-        /// <returns>걸 부품, 없으면 null</returns>
-        private PlacedPart EnchantTarget(Vector2 screenPosition)
-        {
-            if (dragData == null || dragData.Kind != EWagonPartKind.Spell) return null;
-            PlacedPart target = PartAt(screenPosition);
-            return layout.CanEnchant(dragData, target) ? target : null;
         }
 
         /// <summary>포인터 아래 칸의 윗층 부품, 없으면 그 칸의 판자를 찾는다.</summary>

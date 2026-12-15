@@ -15,7 +15,7 @@ namespace RunEditor
         private const float THUMB_SIZE = 32f;
         private static readonly string[] tabNames = { "맵 규칙", "맵 테마" };
         private const float LIST_WIDTH = 200f;
-        private const int PREVIEW_DAYS = 20;
+        private const int PREVIEW_ROUNDS = RunRecord.MAX_HEARTS + RunRecord.GOAL_TROPHIES - 1;   // 미리보기 표의 판 수 (가장 긴 도전)
         private const float TABLE_DAY_WIDTH = 40f;
 
         private int tab;   // 0 = 맵 규칙, 1 = 맵 테마
@@ -32,7 +32,7 @@ namespace RunEditor
         private SerializedObject serializedTheme;
         private int previewSeed;   // 테마 배치 미리보기 난수 씨앗, "다시 뽑기"로 바꾼다
 
-        private readonly Dictionary<string, float> fillRates = new Dictionary<string, float>();   // 곡선별 "날마다 ×" 입력값
+        private readonly Dictionary<string, float> fillRates = new Dictionary<string, float>();   // 곡선별 "판마다 ×" 입력값
 
         /// <summary>Run Editor 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Run Editor")]
@@ -61,7 +61,7 @@ namespace RunEditor
             EditorGUILayout.BeginHorizontal();
             if (tab == 0)
             {
-                RunMapData clicked = DrawList(maps, selected, "맵", m => $"{m.name}  ({m.Regions.Count}지역)", () => CreateAsset(MAP_FOLDER, selected, "NewRunMap", Select), () => DeleteAsset(selected, () => Select(null)));
+                RunMapData clicked = DrawList(maps, selected, "맵", m => m.name, () => CreateAsset(MAP_FOLDER, selected, "NewRunMap", Select), () => DeleteAsset(selected, () => Select(null)));
                 if (clicked != null) Select(clicked);
                 if (selected == null) EditorGUILayout.HelpBox("왼쪽에서 맵을 고르거나 새로 만드세요.", MessageType.Info);
                 else DrawDetail();
@@ -168,7 +168,7 @@ namespace RunEditor
             foreach (string name in names) EditorGUILayout.PropertyField(serializedTheme.FindProperty(name), true);
         }
 
-        /// <summary>고른 맵의 이름·경로·대결·적 예산·보상·미리보기·지역을 그린다.</summary>
+        /// <summary>고른 맵의 이름·대결·적 예산·보상·미리보기·지역을 그린다.</summary>
         private void DrawDetail()
         {
             EditorGUILayout.BeginVertical();
@@ -176,37 +176,25 @@ namespace RunEditor
             serialized.Update();
             detailScroll = EditorGUILayout.BeginScrollView(detailScroll);
 
-            EditorGUILayout.LabelField("경로", EditorStyles.boldLabel);
-            DrawProperties("encounterGap", "encountersPerRegion");
-            EditorGUILayout.HelpBox($"지역 하나 {selected.EncounterGap * selected.EncountersPerRegion:0} m · 상단 {selected.EncountersPerRegion}번 뒤 영주 도시", MessageType.None);
-            EditorGUILayout.Space();
-
             EditorGUILayout.LabelField("대결", EditorStyles.boldLabel);
             DrawProperties("laneGap", "hpScale");
-            DrawCurve("budgetByDay", "적 마차 예산 골드 (날)");
-            DrawProperties("lordBudget");
-            DrawCurve("enemyPowerByDay", "적 체력·공격 배율 (날)");
-            EditorGUILayout.HelpBox("적 마차는 예산만큼 그 지역 종족 카드와 공용 카드를 사서 짭니다. 대결 하나가 하루입니다.", MessageType.None);
+            DrawCurve("budgetByRound", "적 마차 예산 골드 (판)");
+            EditorGUILayout.HelpBox("예산은 Enemy Wagon Editor의 자동 채우기에만 씁니다. 실제 적은 저장된 배치에서 뽑습니다.", MessageType.None);
             EditorGUILayout.Space();
 
             EditorGUILayout.LabelField("골드", EditorStyles.boldLabel);
-            DrawProperties("startGold", "rerollCost");
-            EditorGUILayout.Space();
-
-            EditorGUILayout.LabelField("보상", EditorStyles.boldLabel);
-            DrawCurve("essenceByDay", "정수 (날)");
-            DrawProperties("lordEssence");
-            DrawCurve("cargoRollsByDay", "화물 굴림 횟수 (날)");
+            DrawCurve("goldByRound", "준비 때 주는 골드 (판)");
+            DrawProperties("loseGold");
+            EditorGUILayout.PropertyField(serialized.FindProperty("gradeOdds"), new GUIContent("상점 등급 확률 (판)"), true);
             EditorGUILayout.Space();
 
             serialized.ApplyModifiedProperties();
-            EditorGUILayout.LabelField("날짜별 미리보기", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("판별 미리보기", EditorStyles.boldLabel);
             DrawPreviewTable();
             EditorGUILayout.Space();
 
             serialized.Update();
-            EditorGUILayout.LabelField("적 종족과 땅 (판마다 몇 종족을 골라 섞음, 테마는 맵 테마 탭에서 만든다)", EditorStyles.boldLabel);
-            DrawProperties("rivalCount");
+            EditorGUILayout.LabelField("종족마다의 땅 (테마는 맵 테마 탭에서 만든다)", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(serialized.FindProperty("regions"), true);
             serialized.ApplyModifiedProperties();
 
@@ -214,7 +202,7 @@ namespace RunEditor
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>곡선 칸과, 날마다 같은 비율로 곱해지게 1~20일 키를 채우는 버튼을 그린다.</summary>
+        /// <summary>곡선 칸과, 판마다 같은 비율로 곱해지게 판마다 키를 채우는 버튼을 그린다.</summary>
         /// <param name="property">곡선 필드 이름</param>
         /// <param name="label">보여 줄 이름</param>
         private void DrawCurve(string property, string label)
@@ -224,45 +212,42 @@ namespace RunEditor
             EditorGUILayout.PropertyField(curveProperty, new GUIContent(label));
             if (!fillRates.TryGetValue(property, out float rate)) rate = 1.2f;
             fillRates[property] = EditorGUILayout.FloatField(rate, GUILayout.Width(45f));
-            if (GUILayout.Button("날마다 ×", GUILayout.Width(65f))) curveProperty.animationCurveValue = GrowthCurve(curveProperty.animationCurveValue.Evaluate(1f), fillRates[property]);
+            if (GUILayout.Button("판마다 ×", GUILayout.Width(65f))) curveProperty.animationCurveValue = GrowthCurve(curveProperty.animationCurveValue.Evaluate(1f), fillRates[property]);
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>1일 값에서 시작해 날마다 비율을 곱하는 1~20일 곡선을 만든다.</summary>
-        /// <param name="start">1일 값</param>
-        /// <param name="rate">날마다 곱할 비율</param>
+        /// <summary>1판 값에서 시작해 판마다 비율을 곱하는 곡선을 만든다.</summary>
+        /// <param name="start">1판 값</param>
+        /// <param name="rate">판마다 곱할 비율</param>
         /// <returns>만든 곡선</returns>
         private static AnimationCurve GrowthCurve(float start, float rate)
         {
             AnimationCurve curve = new AnimationCurve();
-            for (int day = 1; day <= PREVIEW_DAYS; day++) curve.AddKey(day, start * Mathf.Pow(rate, day - 1));
+            for (int round = 1; round <= PREVIEW_ROUNDS; round++) curve.AddKey(round, start * Mathf.Pow(rate, round - 1));
             for (int i = 0; i < curve.length; i++) AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
             for (int i = 0; i < curve.length; i++) AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
             return curve;
         }
 
-        /// <summary>1~20일 상단의 예산·적 배율·정수·화물 횟수와, 지역 마지막 날에는 이어지는 영주의 예산·정수를 표로 그린다.</summary>
+        /// <summary>판마다 적 예산·주는 골드를 표로 그린다.</summary>
         private void DrawPreviewTable()
         {
             GUIStyle style = EditorStyles.miniLabel;
-            DrawTableRow(EditorStyles.miniBoldLabel, "날", "예산 골드", "적 배율", "정수", "화물 횟수", "영주 예산", "영주 정수");
-            for (int day = 1; day <= PREVIEW_DAYS; day++)
+            DrawTableRow(EditorStyles.miniBoldLabel, "판", "적 예산", "주는 골드");
+            for (int round = 1; round <= PREVIEW_ROUNDS; round++)
             {
-                bool lordDay = day % selected.EncountersPerRegion == 0;
-                string lordBudget = lordDay ? $"{selected.Budget(day, true):0}" : "";
-                string lordEssence = lordDay ? $"{selected.Essence(day, true):0}" : "";
-                DrawTableRow(style, day.ToString(), $"{selected.Budget(day, false):0}", $"×{selected.EnemyPower(day):0.##}", $"{selected.Essence(day, false):0}", selected.CargoRolls(day).ToString(), lordBudget, lordEssence);
+                DrawTableRow(style, round.ToString(), $"{selected.Budget(round):0}", $"{selected.Gold(round):0}");
             }
         }
 
-        /// <summary>표 한 줄을 날 칸과 같은 폭의 칸들로 그린다.</summary>
+        /// <summary>표 한 줄을 판 칸과 같은 폭의 칸들로 그린다.</summary>
         /// <param name="style">글자 모양</param>
-        /// <param name="day">날 칸 글자</param>
+        /// <param name="round">판 칸 글자</param>
         /// <param name="cells">나머지 칸 글자</param>
-        private void DrawTableRow(GUIStyle style, string day, params string[] cells)
+        private void DrawTableRow(GUIStyle style, string round, params string[] cells)
         {
             Rect line = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight - 2f);
-            GUI.Label(new Rect(line.x, line.y, TABLE_DAY_WIDTH, line.height), day, style);
+            GUI.Label(new Rect(line.x, line.y, TABLE_DAY_WIDTH, line.height), round, style);
             float cellWidth = (line.width - TABLE_DAY_WIDTH) / cells.Length;
             for (int i = 0; i < cells.Length; i++) GUI.Label(new Rect(line.x + TABLE_DAY_WIDTH + cellWidth * i, line.y, cellWidth, line.height), cells[i], style);
         }

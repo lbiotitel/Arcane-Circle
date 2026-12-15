@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::RunSystem.FactionData
   faction: 6
   displayName: "\uD574\uC801"
-  summary: "\uD654\uC57D\uD1B5 \uC606 \uD3EC\uD0D1\uC774 \uAC15\uD574\uC9C4\uB2E4"
+  summary: "\uBD80\uC11C\uC9C8\uC218\uB85D \uBE68\uB77C\uC9C0\uB294 \uD3EC\uACA9"
   description: "\uD654\uC57D\uD1B5 \uC606\uC5D0 \uD3EC\uD0D1\uC744 \uBD99\uC5EC \uD654\uB825\uC744
     \uBAA8\uC73C\uACE0 \uC120\uC6D0\uB4E4\uC774 \uB9C8\uCC28\uB97C \uC9C0\uD0A8\uB2E4."
   emblem: {fileID: 0}
@@ -23,6 +23,18 @@ MonoBehaviour:
   - {fileID: -1342776334, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
   - {fileID: 21179885, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
   - {fileID: 2017366930, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
+  passives:
+  - trigger: 2
+    triggerSide: 2
+    triggerArea: 5
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 5
+    targetKinds: 0100000007000000
+    effect:
+      rid: 5861278036479706051
+  favoredTags: 0100000002000000
   cards:
   - {fileID: 11400000, guid: 51072f216f5e5bf46b94ebcca59034bf, type: 2}
   - {fileID: 11400000, guid: fa8b691567191a64f89b4767d5f4a6ec, type: 2}
@@ -35,3 +47,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a66e6e093da3b4b4480a2c1b6b11e996, type: 2}
   - {fileID: 11400000, guid: 5249a8199d3cb8a449ca5b89009f5e08, type: 2}
   fortress: {fileID: 11400000, guid: 12534e3eb383e5f4a873939cbd48fdff, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479706051
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 25
+          modType: 1
+          value: 0.2
+        duration: 5
+        wholeRun: 0

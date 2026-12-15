@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksCardData
   id: raider_cabin
   displayName: "\uB3CC\uACA9\uB300 \uC120\uC2E4"
-  grade: 0
+  grade: 1
   description: 
-  price: 70
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 60968a75492f05f4d934270618155009, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9a846632ef7d49e488fb3b1cd19fb135, type: 3}
   color: {r: 0.18431373, g: 0.6392157, b: 0.70980394, a: 1}
   kind: 8
+  tags: 0000000002000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -33,6 +35,19 @@ MonoBehaviour:
     modType: 0
     value: 0.3
   neighborBonuses: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278036479705265
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 8783664758776799765, guid: ac070f629fbc8b04aae532dd560ee873, type: 3}
   - {fileID: 5522663098993340466, guid: 637fb7aaac2dbb94aad279d74c40f09e, type: 3}
@@ -45,3 +60,17 @@ MonoBehaviour:
   unitLifetime: 18
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: dafb882eb7a36e44794923572722a2db, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705265
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        atEnemyFront: 0
+        damageMultiplier: 3
+        radius: 1.2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
+        vfxScale: 0.3

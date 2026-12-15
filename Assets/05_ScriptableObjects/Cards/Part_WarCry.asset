@@ -9,32 +9,50 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7550b19fb79ca744083a49c68b978a10, type: 3}
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
   m_Name: Part_WarCry
   m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
   id: war_cry
   displayName: "\uD53C\uC758 \uD568\uC131"
-  grade: 0
+  grade: 1
   description: 
-  price: 30
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 1795578820, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.8509804, g: 0.2, b: 0.16862746, a: 1}
-  kind: 9
+  kind: 5
+  tags: 04000000
   shape:
   - {x: 0, y: 0}
-  hp: 0
-  stats:
-  - type: 6
-    modType: 1
-    value: 0.25
-  - type: 23
-    modType: 1
-    value: 0.25
+  hp: 20
+  stats: []
   neighborBonuses: []
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 5
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 0
+    targetKinds: 0100000008000000
+    effect:
+      rid: 5861278036479705472
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels: []
-  spellTargets: 08000000
-  bonusScale: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705472
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 25
+          modType: 1
+          value: 1
+        duration: 5
+        wholeRun: 0

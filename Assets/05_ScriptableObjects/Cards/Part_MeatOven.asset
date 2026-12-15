@@ -16,14 +16,16 @@ MonoBehaviour:
   displayName: "\uACE0\uAE30 \uD654\uB355"
   grade: 0
   description: 
-  price: 40
+  price: 20
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 905a92edc973b0748b597e29c431efb0, type: 3}
+  blockIcon: {fileID: 21300000, guid: fe8dc5625c5af954295d547665a6f2b5, type: 3}
   color: {r: 0.8, g: 0.4509804, b: 0.2, a: 1}
   kind: 5
+  tags: 03000000
   shape:
   - {x: 0, y: 0}
   hp: 20
@@ -36,9 +38,15 @@ MonoBehaviour:
       type: 23
       modType: 1
       value: 0.25
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 4626398371793652573, guid: 3de1e555b52048049baf707bd7da9598, type: 3}
   - {fileID: 2951372349133969337, guid: 42c004ddc35793047a9644c368d8e087, type: 3}
   - {fileID: 5302944952371711396, guid: e5c5ab532b774f7439aa92db1c1a5144, type: 3}
   - {fileID: 5330293154769490232, guid: df1943a8202a15b4f83fa292d96362f9, type: 3}
   - {fileID: 5043795080619573333, guid: c3e9b387fa274a74c972fb534ca2d794, type: 3}
+  references:
+    version: 2
+    RefIds: []

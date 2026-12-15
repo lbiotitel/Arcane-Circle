@@ -7,16 +7,14 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 마차 부품 툴팁, 이름·레벨·걸린 마법과 레벨·마법·이웃 보너스가 모두 걸린 지금 스탯을 그린다
+    // 마차 부품 툴팁, 이름·레벨과 레벨·강화·이웃 보너스가 모두 걸린 지금 스탯을 그린다
     public class PartTooltipUI : TooltipUI
     {
-        private const string SPELL_COLOR = "#C9A3FF";   // 걸린 마법 이름 색
         private const string LABEL_COLOR = "#A8A8B8";   // 스탯 이름 색
 
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private TMP_Text levelText;
         [SerializeField] private TMP_Text typeText;
-        [SerializeField] private TMP_Text spellText;
         [SerializeField] private TMP_Text statText;
 
         private readonly List<EquipmentStat> wagonStats = new List<EquipmentStat>();   // 부품이 마차에 주는 스탯
@@ -33,27 +31,13 @@ namespace UISystem
             nameText.text = data.DisplayName;
             levelText.gameObject.SetActive(!plank);
             levelText.text = $"레벨 {part.Level}/{WagonLayout.MAX_LEVEL}";
-            typeText.text = $"{EquipmentText.FactionName(data.Faction)} · {EquipmentText.KindName(data.Kind)}";
-            spellText.gameObject.SetActive(!plank);
-            spellText.text = SpellLines(part.Enchant);
+            typeText.text = EquipmentText.TypeLine(data);
             statText.text = StatLines(part, wagon.GetCombatStats(part), wagonStats);
             statText.gameObject.SetActive(statText.text.Length > 0);
             Place();
         }
 
-        /// <summary>걸린 마법 이름과 효과 줄을 만든다.</summary>
-        /// <param name="spell">걸린 마법, 없으면 null</param>
-        /// <returns>표시 문구</returns>
-        private static string SpellLines(SpellCardData spell)
-        {
-            if (spell == null) return "걸린 마법 없음";
-            StringBuilder text = new StringBuilder($"<color={SPELL_COLOR}>마법 · {spell.DisplayName}</color>");
-            foreach (EquipmentStat stat in spell.Stats) text.Append($"\n{EquipmentText.Line(stat)}");
-            if (spell.BonusScale > 0d) text.Append($"\n이웃 보너스 ×{1d + spell.BonusScale:0.##}");
-            return text.ToString();
-        }
-
-        /// <summary>전투 스탯과 마차에 주는 스탯 줄을 만든다.</summary>
+        /// <summary>전투 스탯과 카드 능력, 마차에 주는 스탯 줄을 만든다.</summary>
         /// <param name="part">놓인 부품</param>
         /// <param name="combat">전투 스탯, 없으면 null</param>
         /// <param name="wagonStats">마차에 주는 스탯</param>
@@ -74,6 +58,8 @@ namespace UISystem
                 AddRow(text, "사거리", $"{(barracks != null ? barracks.UnitRange : combat.GetValue(EStatType.AttackRange)):0.#}m");
                 AddRow(text, "넉백 확률", $"{combat.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
             }
+            if (part.Data.RoundGold > 0f) text.Append($"\n{EquipmentText.GoldLine(part.Data, part.LevelScale)}");
+            foreach (CardAbility ability in part.Data.Abilities) text.Append($"\n{AbilityText.Line(ability, part.Level)}");
             if (wagonStats.Count == 0) return text.ToString();
             if (text.Length > 0) text.Append('\n');
             text.Append($"<color={LABEL_COLOR}>마차에 주는 효과</color>");

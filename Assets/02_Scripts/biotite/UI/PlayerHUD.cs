@@ -14,10 +14,6 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private RectTransform goldIcon;      // 얻을 때 톡 튀는 아이콘
     private double goldShown;      // 지금 화면에 보이는 값 (카운트업 시작점)
 
-    [SerializeField] private TMP_Text essenceLabel;
-    [SerializeField] private RectTransform essenceIcon;
-    private double essenceShown;
-
     [SerializeField] private TMP_Text ticketLabel;
     [SerializeField] private RectTransform ticketIcon;
     private double ticketShown;
@@ -190,9 +186,6 @@ public class PlayerHUD : MonoBehaviour
             case ECurrencyType.Gold:
                 goldShown = amount;
                 break;
-            case ECurrencyType.Essence:
-                essenceShown = amount;
-                break;
             case ECurrencyType.Ticket:
                 ticketShown = amount;
                 break;
@@ -209,8 +202,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldLabel;
-            case ECurrencyType.Essence:
-                return essenceLabel;
             case ECurrencyType.Ticket:
                 return ticketLabel;
             default:
@@ -227,8 +218,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldIcon;
-            case ECurrencyType.Essence:
-                return essenceIcon;
             case ECurrencyType.Ticket:
                 return ticketIcon;
             default:
@@ -245,8 +234,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldShown;
-            case ECurrencyType.Essence:
-                return essenceShown;
             case ECurrencyType.Ticket:
                 return ticketShown;
             default:

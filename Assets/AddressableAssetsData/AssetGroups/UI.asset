@@ -50,57 +50,8 @@ MonoBehaviour:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: 42610e2ad4c5c6a429a497095a7f1020
-    m_Address: UI/SkillNode_Keystone
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 4737558aa08eefe429f6047a7ede6f10
     m_Address: UI/RelicInspectUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 6f5b5d47ddd76ac4786511e4820e546b
-    m_Address: UI/SkillTreeUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 8aa992ebac989a54ba7a8403896a7698
-    m_Address: UI/SkillLine
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 8dfef4065b4623841bbc12fdaf6870cb
-    m_Address: UI/SkillNode_Notable
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: a6cc5392a5d5c39439804345bda142f4
-    m_Address: UI/SkillNodeTooltipUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: af3fb71af7e1b514f94718141caffe68
-    m_Address: UI/SkillNode_Start
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: d5b9d99229c1eb54e95c537cdc566e2d
-    m_Address: UI/SkillNode_Minor
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI

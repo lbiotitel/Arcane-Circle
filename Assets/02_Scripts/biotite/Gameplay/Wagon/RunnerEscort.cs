@@ -1,3 +1,5 @@
+using Items;
+using System;
 using System.Collections.Generic;
 using Combat;
 using DG.Tweening;
@@ -6,11 +8,12 @@ using RunSystem;
 using Skills;
 using Stats;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
     // 막사가 부른 날개 달린 작은 병사, 정해진 시간 동안 노린 타워로 날아가 직접 때리고 가는 길에 상대 병사를 만나면 먼저 싸우며, 시간이 끝나면 사라지고 쓰러지면 떨어진다 (공격력은 마차를 따른다)
-    public class RunnerEscort : Entity, IPartAttacker
+    public class RunnerEscort : Entity, IPartAttacker, IStatusTarget
     {
         private const float MOVE_SPEED = 4f;   // 날아가는 속도 (m/초)
         private const float ORBIT_SPEED = 1.2f;       // 사거리 안에서 상대 둘레를 맴도는 속도 (m/초)
@@ -41,7 +44,12 @@ namespace WagonSystem
         private bool diving;                      // 타워를 때리려 내려와 있는지
         private bool emerged;                     // 막사 위로 다 나왔는지
 
-        public PlacedPart Part { get; private set; }   // 내보낸 막사
+        public PlacedPart Part { get; private set; }         // 내보낸 부품
+        public BarracksCardData Card { get; private set; }   // 병사의 모습·공격을 가진 막사 카드
+        public StatusHolder Status { get; } = new StatusHolder();
+        protected override double DamageTakenRate => Status.DamageRate;
+
+        public event Action<RunnerEscort, Vector3> OnAttacked;   // 공격함 (노린 자리)
         private float range;
         private float lifeLeft;
         private readonly object statSource = new object();
@@ -97,21 +105,20 @@ namespace WagonSystem
             push?.Kill();
         }
 
-        /// <summary>평타·노릴 상대·공격 거리·싸우는 시간을 받아 스탯과 시전기를 만든다.</summary>
-        /// <param name="part">내보낸 막사 부품</param>
-        /// <param name="attack">병사 평타</param>
+        /// <summary>막사 카드의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
+        /// <param name="part">내보낸 부품</param>
+        /// <param name="card">병사 정보를 가진 막사 카드</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
-        /// <param name="attackRange">공격 거리 (m)</param>
-        /// <param name="lifetime">싸우는 시간 (초)</param>
-        public void Init(PlacedPart part, BasicAttackSkillData attack, IReadOnlyList<Entity> targets, float attackRange, float lifetime)
+        public void Init(PlacedPart part, BarracksCardData card, IReadOnlyList<Entity> targets)
         {
             Part = part;
+            Card = card;
             hostiles = targets;
-            range = attackRange;
-            lifeLeft = lifetime;
+            range = card.UnitRange;
+            lifeLeft = card.UnitLifetime;
             InitStats(new StatBlock());
             Caster.SetSkills(new List<SkillData>());
-            Caster.SetBasicAttack(attack);
+            Caster.SetBasicAttack(card.UnitAttack);
             Caster.BuildIfDirty();
         }
 
@@ -121,14 +128,17 @@ namespace WagonSystem
             Stats.Increase(EStatType.Hp, MaxHp);
         }
 
-        /// <summary>병사 그림의 애니메이션과 종족 날개를 정한다 (애니메이션이 없으면 프리팹 기본 그림).</summary>
-        /// <param name="controller">병사 애니메이터 컨트롤러</param>
-        /// <param name="faction">날개를 정할 종족</param>
-        public void SetLook(RuntimeAnimatorController controller, EFaction faction)
+        /// <summary>막사 카드의 병사 그림·날개·크기로 바꾼다.</summary>
+        /// <param name="card">병사의 모습을 가진 막사 카드</param>
+        public void SetLook(BarracksCardData card)
         {
-            if (controller != null) animator.runtimeAnimatorController = controller;
+            if (card.UnitAnimator != null) animator.runtimeAnimatorController = card.UnitAnimator;
             spriteRenderer = animator.GetComponent<SpriteRenderer>();
-            wings.SetFaction(faction);
+            wings.SetFaction(card.Faction);
+            if (card.UnitScale == 1f) return;
+            baseScale *= card.UnitScale;
+            punch?.Kill();
+            punch = transform.DOScale(baseScale, EMERGE_DURATION).SetEase(Ease.OutBack);
         }
 
         /// <summary>공격력을 마차와 같게 맞추고 막사가 주는 스탯을 다시 건다.</summary>
@@ -166,7 +176,8 @@ namespace WagonSystem
         /// <summary>시간을 줄이고 막사 위로 나온 뒤, 가까운 상대 병사나 노린 타워로 날아가 닿는 거리면 맴돌며 평타를 친다.</summary>
         private void Update()
         {
-            Caster.Tick(Time.deltaTime);
+            Caster.Tick(Time.deltaTime, Status.SpeedRate);
+            TickStatus();
             lifeLeft -= Time.deltaTime;
             Hover();
             if (Expired || hostiles == null) return;
@@ -176,7 +187,7 @@ namespace WagonSystem
                 knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, 2f * KNOCKBACK_DISTANCE / (KNOCKBACK_DURATION * KNOCKBACK_DURATION) * Time.deltaTime);
                 return;
             }
-            if (!emerged) return;
+            if (!emerged || Status.Has(EStatus.Stun)) return;
             RunnerEscort rival = FindRival();
             if (rival == null && (tower == null || !tower.IsTargetable || tower is Wagon)) tower = PickTower();
             ITargetable target = rival != null ? rival : tower;
@@ -194,12 +205,22 @@ namespace WagonSystem
             diveHeight = (hull != null ? goal.y : target.TargetPoint.position.y) + TOWER_HEIGHT;
             Vector3 facing = hull != null ? toCenter : offset;   // 차체를 때리면 요새 가운데를 본다
             bool moving = offset.magnitude > stop + STOP_MARGIN;
-            if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Time.deltaTime, offset.magnitude - stop);
-            else transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Time.deltaTime);
+            if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Status.SpeedRate * Time.deltaTime, offset.magnitude - stop);
+            else transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Status.SpeedRate * Time.deltaTime);
             if (facing.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(facing);
             bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, null);
-            if (attacked) animator.SetTrigger(Defines.AnimatorParam.AttackId);
             UpdateFacing(facing);
+            if (!attacked) return;
+            animator.SetTrigger(Defines.AnimatorParam.AttackId);
+            OnAttacked?.Invoke(this, target.Position);
+        }
+
+        /// <summary>걸린 상태이상의 시간을 재고 화상 피해를 받으며 그림에 색을 입힌다.</summary>
+        private void TickStatus()
+        {
+            double burn = Status.Tick(Time.deltaTime);
+            if (burn > 0d) TakeDamage(new DamageContext(burn, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, Status.BurnAttacker, true));
+            spriteRenderer.color = StatusStyle.GetColor(Status);
         }
 
         /// <summary>정한 높이(타워를 때리면 낮게)까지 움직이고 제자리에서 위아래로 흔들린다.</summary>
@@ -290,13 +311,13 @@ namespace WagonSystem
             return nearest;
         }
 
-        /// <summary>상대 마차에서 때리러 갈 타워를 고른다.</summary>
+        /// <summary>상대 마차의 가장 가까운 열에서 때리러 갈 부품을 고른다.</summary>
         /// <returns>노릴 곳, 없으면 null</returns>
         private ITargetable PickTower()
         {
             foreach (Entity enemy in hostiles)
             {
-                if (enemy is Wagon wagon && wagon.IsTargetable) return wagon.PickTower(transform.position);
+                if (enemy is Wagon wagon && wagon.IsTargetable) return wagon.GetTarget(transform.position);
             }
             return null;
         }

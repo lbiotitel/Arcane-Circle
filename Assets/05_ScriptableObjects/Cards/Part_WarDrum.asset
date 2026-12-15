@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: war_drum
   displayName: "\uC804\uC7C1 \uBD81"
-  grade: 0
+  grade: 3
   description: 
-  price: 45
+  price: 80
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 26e6857c35462824f9ee73555890d9d0, type: 3}
+  blockIcon: {fileID: 21300000, guid: 89e7fbb2efb6b9f4b84f6c2e951c9dcd, type: 3}
   color: {r: 0.7490196, g: 0.29803923, b: 0.2, a: 1}
   kind: 5
+  tags: 04000000
   shape:
   - {x: 0, y: 0}
   hp: 20
@@ -36,9 +38,15 @@ MonoBehaviour:
       type: 25
       modType: 1
       value: 0.2
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 2683497761970543839, guid: d9353f08986f2f841a5abc4f8042739e, type: 3}
   - {fileID: 6865073819869095419, guid: 0fa6bc7b50eada1409e03e37ea02a63e, type: 3}
   - {fileID: 8171127079139103883, guid: 773b7c4afbf95664ab2db55a1bc918d5, type: 3}
   - {fileID: 3736317165121421679, guid: befb9020d54b78e498fecbf00f614055, type: 3}
   - {fileID: 7463954203754022817, guid: 0863f61db8d8c1e4492720a07856471f, type: 3}
+  references:
+    version: 2
+    RefIds: []

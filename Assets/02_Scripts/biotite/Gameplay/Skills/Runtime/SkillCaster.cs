@@ -85,11 +85,21 @@ namespace Skills
             return true;
         }
 
+        /// <summary>평타 간격과 상관없이 평타를 한 번 더 쏜다.</summary>
+        /// <param name="target">노릴 대상</param>
+        /// <param name="multiplier">이번 공격의 피해 배율</param>
+        public void FireExtra(ITargetable target, double multiplier)
+        {
+            if (basicAttackSource == null || basicAttackSource.Vfx == null) return;
+            Launch(new SkillContext(self, basicAttackSource, basicAttackSource.SkillDamage * multiplier, target.Position, target));
+        }
+
         /// <summary>평타 간격과 스킬 상태를 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
-        public void Tick(float deltaTime)
+        /// <param name="attackRate">평타 간격이 흐르는 빠르기 (투사체는 그대로)</param>
+        public void Tick(float deltaTime, float attackRate = 1f)
         {
-            basicAttack?.Tick(deltaTime, self);
+            basicAttack?.Tick(deltaTime * attackRate, self);
             for (int i = 0; i < skills.Count; i++)
             {
                 skills[i].Tick(deltaTime, self);

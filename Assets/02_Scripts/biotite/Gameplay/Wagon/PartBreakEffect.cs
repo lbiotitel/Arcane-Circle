@@ -34,14 +34,27 @@ namespace WagonSystem
         /// <summary>부서진 부품을 모두 원래 모양으로 되돌리고 연기를 치운다.</summary>
         public void Clear()
         {
-            foreach ((Transform root, GameObject smoke) in broken)
-            {
-                if (smoke != null) Object.Destroy(smoke);
-                if (root == null) continue;
-                root.DOKill();
-                root.localScale = Vector3.one;
-            }
-            broken.Clear();
+            for (int i = broken.Count - 1; i >= 0; i--) RestoreAt(i);
+        }
+
+        /// <summary>부서진 부품 하나를 원래 모양으로 되돌린다.</summary>
+        /// <param name="root">부품 루트</param>
+        public void Restore(Transform root)
+        {
+            int index = broken.FindIndex(item => item.root == root);
+            if (index >= 0) RestoreAt(index);
+        }
+
+        /// <summary>그 번호의 부품을 되돌리고 목록에서 뺀다.</summary>
+        /// <param name="index">부서진 목록 번호</param>
+        private void RestoreAt(int index)
+        {
+            (Transform root, GameObject smoke) = broken[index];
+            broken.RemoveAt(index);
+            if (smoke != null) Object.Destroy(smoke);
+            if (root == null) return;
+            root.DOKill();
+            root.localScale = Vector3.one;
         }
     }
 }

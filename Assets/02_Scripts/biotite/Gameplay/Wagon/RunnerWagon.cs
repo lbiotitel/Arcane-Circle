@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Combat;
+using DG.Tweening;
 using RunSystem;
 using UnityEngine;
 
@@ -51,11 +52,13 @@ namespace WagonSystem
 
         private PartBuildEffect buildEffect;
         private WagonHitEffect hitEffect;
-        private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation, int level, SpellCardData enchant)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation, int level, SpellCardData enchant)>();   // 직전에 만든 부품 상태, 바뀐 부품을 찾는다
+        private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation, int level)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation, int level)>();   // 직전에 만든 부품 상태, 바뀐 부품을 찾는다
 
         private readonly List<RunnerPart> bodies = new List<RunnerPart>();   // 판자를 뺀 부품마다 하나, 체력과 판정을 가진다
         private Wagon entity;         // 같은 오브젝트의 전투 개체
+        public Wagon WagonEntity => entity;
         private WagonLayout layout;   // 지금 모형의 조립 모델
+        public WagonLayout Layout => layout;
 
         private RunnerTreadmill treadmill;
         private float rolled;                // 지금까지 구른 거리 (m)
@@ -63,9 +66,15 @@ namespace WagonSystem
         private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();   // 성 포함
         private readonly List<(RunnerBarracks barracks, PlacedPart part)> barracksList = new List<(RunnerBarracks barracks, PlacedPart part)>();
         private readonly List<EquipmentStat> bonusBuffer = new List<EquipmentStat>();
+        private RunnerArmy army;   // 이 마차의 병사 전부
         private bool firing;
+        public LayerMask HostileMask => turretPrefab.TargetMask;   // 맞힐 상대 레이어
 
-        public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 마차의 병사가 맞음
+        private const float TRIGGER_PUNCH = 0.25f;      // 능력이 발동할 때 부품이 튀는 비율
+        private const float TRIGGER_DURATION = 0.3f;    // 튀는 시간 (초)
+
+        public event Action<Entity, DamageResult> OnUnitDamaged;          // 이 마차의 병사가 맞음
+        public event Action<ETrigger, PlacedPart, Vector3> OnTriggered;   // 능력이 반응할 사건 (종류, 일으킨 부품, 자리)
 
         public float Reach { get; private set; }   // 마부 자리에서 바닥 끝까지 가장 먼 거리 (m)
         public float ViewReach => Reach + (fortress != null ? fortress.LimbSpan : 0f);   // 다리·큰 바퀴까지 화면에 담을 거리 (m)
@@ -101,19 +110,21 @@ namespace WagonSystem
         private void OnDestroy()
         {
             if (treadmill != null) treadmill.OnScrolled -= Roll;
+            army?.Clear();
             if (entity == null) return;
             entity.OnPartBroken -= HandlePartBroken;
             entity.OnRepaired -= HandleRepaired;
         }
 
-        /// <summary>부서진 부품의 공격·소환을 멈추고 이웃 보너스를 다시 건 뒤 무너뜨린다.</summary>
+        /// <summary>부서진 부품의 공격·소환을 멈추고 이웃 보너스를 다시 건 뒤 무너뜨리고 알린다.</summary>
         /// <param name="part">부서진 부품</param>
         private void HandlePartBroken(RunnerPart part)
         {
             foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part.Part) turret.SetFiring(false);
-            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part.Part) barracks.StopSpawning();
+            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part.Part) barracks.SetActive(false);
             ConfigureTurrets(layout, entity);
             breakEffect.Play(part.transform);
+            OnTriggered?.Invoke(ETrigger.Broken, part.Part, part.Position);
         }
 
         /// <summary>무너진 모양과 그을림을 되돌리고 이웃 보너스를 다시 건다.</summary>
@@ -145,7 +156,7 @@ namespace WagonSystem
             generated = new GameObject("Generated").transform;
             generated.SetParent(body, false);
             turrets.Clear();
-            foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.OnUnitDamaged -= HandleUnitDamaged;
+            CreateArmy(hostiles, allies);
             barracksList.Clear();
             bodies.Clear();
             List<Vector2Int> deck = new List<Vector2Int>(layout.Chassis);
@@ -172,14 +183,14 @@ namespace WagonSystem
             foreach (PlacedPart part in layout.Placed)
             {
                 if (part.Data.Kind == EWagonPartKind.Plank) continue;
-                Transform root = BuildPart(layout, part, hostiles, allies);
+                Transform root = BuildPart(layout, part, hostiles);
                 RunnerPart partBody = root.gameObject.AddComponent<RunnerPart>();
                 partBody.Init(part, entity);
                 bodies.Add(partBody);
                 if (playEffects) PlayBuildEffect(part, root);
             }
             built.Clear();
-            foreach (PlacedPart part in layout.Placed) built[part] = (part.Position, part.Rotation, part.Level, part.Enchant);
+            foreach (PlacedPart part in layout.Placed) built[part] = (part.Position, part.Rotation, part.Level);
             FitToDeck(layout, deck);
             FitBody(layout, deck);
             entity.SetParts(bodies);
@@ -195,14 +206,13 @@ namespace WagonSystem
             return !built.TryGetValue(part, out var before) || before.position != part.Position || before.rotation != part.Rotation;
         }
 
-        /// <summary>새로 놓이거나 옮긴 부품은 솟아오르게, 레벨이 오르거나 마법이 걸린 부품은 튀게 한다.</summary>
+        /// <summary>새로 놓이거나 옮긴 부품은 솟아오르게, 레벨이 오른 부품은 튀게 한다.</summary>
         /// <param name="part">놓인 부품</param>
         /// <param name="root">부품 루트</param>
         private void PlayBuildEffect(PlacedPart part, Transform root)
         {
             if (IsMoved(part)) buildEffect.PlayPlace(root, part.Data.Color);
             else if (part.Level > built[part].level) buildEffect.PlayPop(root, Color.yellow, Defines.Resource.Audio.SFX_BUILD);
-            else if (part.Enchant != null && part.Enchant != built[part].enchant) buildEffect.PlayPop(root, part.Enchant.Color, Defines.Resource.Audio.SFX_LOOT_MOVE);
         }
 
         /// <summary>같은 오브젝트의 마차 전투 개체에 몸 둘레를, 충돌 상자에 바닥 크기를 맞춘다 (차체만 남았을 때 맞는다).</summary>
@@ -218,9 +228,9 @@ namespace WagonSystem
             box.size = new Vector3(bounds.size.x + CELL_SIZE, DeckTop + 1f, bounds.size.z + CELL_SIZE);
         }
 
-        /// <summary>포탑·성·막사에 카드 스탯(성은 마차로 가서 뺀다)·레벨·마법·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
+        /// <summary>포탑·성과 나가 있는 병사에 카드 스탯(성은 마차로 가서 뺀다)·레벨·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
         /// <param name="layout">마차 조립 모델</param>
-        /// <param name="wagonEntity">성장분을 줄 마차 (병사는 마차 공격력을 쓴다)</param>
+        /// <param name="wagonEntity">성장분을 줄 마차</param>
         public void ConfigureTurrets(WagonLayout layout, Wagon wagonEntity)
         {
             foreach ((RunnerTurret turret, PlacedPart part) in turrets)
@@ -231,14 +241,7 @@ namespace WagonSystem
                 layout.GetReceivedBonuses(part, bonusBuffer);
                 turret.Configure(bonusBuffer, wagonEntity);
             }
-            double wagonAttack = wagonEntity.Stats.GetValue(Stats.EStatType.Attack);
-            foreach ((RunnerBarracks barracks, PlacedPart part) in barracksList)
-            {
-                layout.GetCardStats(part, bonusBuffer);
-                layout.AppendBoostStats(part, bonusBuffer);
-                layout.GetReceivedBonuses(part, bonusBuffer);
-                barracks.Configure(wagonAttack, bonusBuffer);
-            }
+            army?.RefreshStats();
         }
 
         /// <summary>포탑·성은 실제로 쏘는 스탯을, 막사는 내보낼 병사의 스탯을 돌려준다 (툴팁용).</summary>
@@ -247,8 +250,7 @@ namespace WagonSystem
         public Stats.StatContainer GetCombatStats(PlacedPart part)
         {
             foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part) return turret.Stats;
-            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part) return barracks.PreviewUnitStats();
-            return null;
+            return part.Data.Kind == EWagonPartKind.Barracks ? army?.PreviewStats(part) : null;
         }
 
         /// <summary>깎인 부품을 그을리고 맞은 연출(튀기·번쩍임)을 튼다.</summary>
@@ -258,13 +260,126 @@ namespace WagonSystem
             hitEffect.Play();
         }
 
-        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정한다.</summary>
+        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사를 치운다.</summary>
         /// <param name="on">싸울지</param>
         public void SetFiring(bool on)
         {
             firing = on;
             foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.SetFiring(on);
             foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.SetActive(on);
+            if (!on) army?.Clear();
+        }
+
+        /// <summary>강화가 바뀐 뒤 포탑과 병사의 스탯을 다시 건다.</summary>
+        public void RefreshStats()
+        {
+            ConfigureTurrets(layout, entity);
+        }
+
+        /// <summary>능력이 발동한 부품을 튀긴다 (부서진 부품은 무너진 채 둔다).</summary>
+        /// <param name="part">능력을 가진 부품</param>
+        public void PlayTrigger(PlacedPart part)
+        {
+            if (part.IsBroken) return;
+            Transform root = FindBody(part).transform;
+            root.DOKill(true);
+            root.DOPunchScale(Vector3.one * TRIGGER_PUNCH, TRIGGER_DURATION, 6, 0.6f).SetLink(root.gameObject);
+        }
+
+        /// <summary>부품 루트의 위치를 돌려준다.</summary>
+        /// <param name="part">놓인 부품</param>
+        /// <returns>부품 위치</returns>
+        public Vector3 GetPosition(PlacedPart part)
+        {
+            return FindBody(part).Position;
+        }
+
+        /// <summary>포탑·성은 바로 쏘게 하고 막사는 바로 부대를 부르게 한다.</summary>
+        /// <param name="part">발동할 부품</param>
+        /// <param name="count">횟수</param>
+        /// <param name="multiplier">쏘는 피해 배율</param>
+        public void Activate(PlacedPart part, int count, double multiplier)
+        {
+            foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part) turret.FireNow(count, multiplier);
+            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part) for (int i = 0; i < count; i++) barracks.CallSquad();
+        }
+
+        /// <summary>부품 자리에서 병사를 부른다.</summary>
+        /// <param name="owner">병사를 부를 부품</param>
+        /// <param name="card">병사 정보를 가진 막사 카드</param>
+        /// <param name="count">병사 수</param>
+        public void Summon(PlacedPart owner, BarracksCardData card, int count)
+        {
+            Transform root = FindBody(owner).transform;
+            for (int i = 0; i < count; i++) army.Spawn(owner, card, root.position, root.rotation);
+        }
+
+        /// <summary>우리 부품이 상대에게 상태이상을 걸었다고 알린다.</summary>
+        /// <param name="part">건 부품</param>
+        /// <param name="point">걸린 대상의 자리</param>
+        public void NotifyStatusApplied(PlacedPart part, Vector3 point)
+        {
+            OnTriggered?.Invoke(ETrigger.StatusApplied, part, point);
+        }
+
+        /// <summary>부품 체력을 최대 체력 비율로 바꾸고 그을린 정도를 맞춘다.</summary>
+        /// <param name="part">바꿀 부품</param>
+        /// <param name="ratio">최대 체력 비율, 음수면 깎는다</param>
+        public void ChangePartHp(PlacedPart part, double ratio)
+        {
+            entity.ChangePartHp(part, ratio);
+            RefreshScorch();
+        }
+
+        /// <summary>부서진 부품을 되살려 모양을 되돌리고 다시 싸우게 한다.</summary>
+        /// <param name="part">되살릴 부품</param>
+        /// <param name="ratio">되살아날 체력 비율</param>
+        public void Revive(PlacedPart part, double ratio)
+        {
+            if (!entity.TryRevivePart(part, ratio)) return;
+            breakEffect.Restore(FindBody(part).transform);
+            RefreshScorch();
+            hitEffect.Repaint();
+            foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part) turret.SetFiring(firing);
+            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part) barracks.SetActive(firing);
+            ConfigureTurrets(layout, entity);
+            PlayTrigger(part);
+        }
+
+        /// <summary>부품의 몸을 찾는다.</summary>
+        /// <param name="part">놓인 부품 (판자 제외)</param>
+        /// <returns>부품 몸</returns>
+        private RunnerPart FindBody(PlacedPart part)
+        {
+            return bodies.Find(body => body.Part == part);
+        }
+
+        /// <summary>지난 병사를 치우고 새 조립을 따르는 부대를 만든다.</summary>
+        /// <param name="hostiles">병사가 노릴 상대 진영 전투원</param>
+        /// <param name="allies">병사를 넣고 뺄 우리 진영 전투원</param>
+        private void CreateArmy(IReadOnlyList<Entity> hostiles, List<Entity> allies)
+        {
+            army?.Clear();
+            army = new RunnerArmy(escortPrefab, layout, entity, hostiles, allies);
+            army.OnUnitDamaged += HandleUnitDamaged;
+            army.OnUnitDied += HandleUnitDied;
+            army.OnUnitAttacked += HandleFired;
+        }
+
+        /// <summary>병사가 쓰러졌음을 알린다.</summary>
+        /// <param name="part">병사를 내보낸 부품</param>
+        /// <param name="point">쓰러진 자리</param>
+        private void HandleUnitDied(PlacedPart part, Vector3 point)
+        {
+            OnTriggered?.Invoke(ETrigger.UnitDied, part, point);
+        }
+
+        /// <summary>부품이 쏘거나 막사의 병사가 공격했음을 알린다.</summary>
+        /// <param name="part">공격한 부품</param>
+        /// <param name="point">노린 자리</param>
+        private void HandleFired(PlacedPart part, Vector3 point)
+        {
+            OnTriggered?.Invoke(ETrigger.Fired, part, point);
         }
 
         /// <summary>간 만큼 바퀴나 이동 요새를 움직이고, 간 거리에 맞춰 차체를 튀기고 기울인다.</summary>
@@ -282,19 +397,20 @@ namespace WagonSystem
             body.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(phase * 0.5f) * swayAngle);
         }
 
-        /// <summary>차체를 튄 높이와 떠오른 높이에 맞춘다.</summary>
+        /// <summary>병사를 정리하고 차체를 튄 높이와 떠오른 높이에 맞춘다.</summary>
         private void Update()
         {
+            army?.Tick();
+            foreach (RunnerPart part in bodies) hitEffect.SetTint(part.transform, StatusStyle.GetColor(part.Status));
             body.localPosition = bodyBase + Vector3.up * (bounce + (drive != null ? drive.Lift : 0f));
         }
 
         /// <summary>부품 하나의 모형을 차지 칸 가운데 루트 아래에 감싸는 크기로 만들고, 포탑이면 시전기까지 붙이며, 레벨만큼 빛 표시를 단다.</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="part">놓인 부품</param>
-        /// <param name="hostiles">포탑·병사가 노릴 상대 진영 전투원</param>
-        /// <param name="allies">우리 진영 전투원</param>
+        /// <param name="hostiles">포탑이 노릴 상대 진영 전투원</param>
         /// <returns>부품 루트 (바닥 높이, 차지 칸 가운데)</returns>
-        private Transform BuildPart(WagonLayout layout, PlacedPart part, IReadOnlyList<Entity> hostiles, List<Entity> allies)
+        private Transform BuildPart(WagonLayout layout, PlacedPart part, IReadOnlyList<Entity> hostiles)
         {
             Vector2Int size = part.Size;
             Vector2 center = part.Position + new Vector2(size.x - 1, size.y - 1) * 0.5f;
@@ -304,12 +420,11 @@ namespace WagonSystem
             Vector3 footprint = new Vector3(size.x * CELL_SIZE * 0.9f, 0f, size.y * CELL_SIZE * 0.9f);
             Color color = part.Data.Color;
             GameObject model = part.Data.GetModel(part.Level);
-            if (part.Enchant != null) Prim(PrimitiveType.Sphere, root, new Vector3(footprint.x * 0.5f - 0.1f, 0.95f, -footprint.z * 0.5f + 0.1f), Vector3.one * 0.14f, glowMaterial, part.Enchant.Color);
             if (model == null) for (int i = 1; i < part.Level; i++) Box(root, new Vector3(-footprint.x * 0.5f + 0.08f + (i - 1) * 0.14f, 0.05f, -footprint.z * 0.5f + 0.08f), Vector3.one * 0.1f, glowMaterial, Color.yellow);
             if (model != null && part.Data.Kind != EWagonPartKind.Turret && part.Data.Kind != EWagonPartKind.Castle)
             {
                 SpawnModel(root, part, model);
-                if (part.Data.Kind == EWagonPartKind.Barracks) AddBarracks(root, part, hostiles, allies);
+                if (part.Data.Kind == EWagonPartKind.Barracks) AddBarracks(root, part);
                 return root;
             }
             switch (part.Data.Kind)
@@ -338,7 +453,7 @@ namespace WagonSystem
                     BuildTurret(root, part, Vector3.up * 0.9f, footprint * 0.7f, color, hostiles, null);
                     break;
                 case EWagonPartKind.Barracks:
-                    BuildBarracks(root, part, footprint, color, hostiles, allies);
+                    BuildBarracks(root, part, footprint, color);
                     break;
                 case EWagonPartKind.Rune:
                     Box(root, Vector3.up * 0.4f, new Vector3(footprint.x * 0.55f, 0.8f, 0.16f), metalMaterial, color);
@@ -356,26 +471,21 @@ namespace WagonSystem
         /// <param name="part">막사 부품</param>
         /// <param name="footprint">감싸는 크기</param>
         /// <param name="color">부품 색</param>
-        /// <param name="hostiles">병사가 노릴 상대 진영 전투원</param>
-        /// <param name="allies">우리 진영 전투원</param>
-        private void BuildBarracks(Transform root, PlacedPart part, Vector3 footprint, Color color, IReadOnlyList<Entity> hostiles, List<Entity> allies)
+        private void BuildBarracks(Transform root, PlacedPart part, Vector3 footprint, Color color)
         {
             Box(root, Vector3.up * 0.25f, new Vector3(footprint.x, 0.5f, footprint.z), woodMaterial, color);
             Box(root, Vector3.up * 0.6f, new Vector3(footprint.x * 0.7f, 0.25f, footprint.z * 1.02f), metalMaterial, color);
-            AddBarracks(root, part, hostiles, allies);
+            AddBarracks(root, part);
         }
 
         /// <summary>병사를 내보내는 막사를 부품 루트에 붙인다.</summary>
         /// <param name="root">부품 루트</param>
         /// <param name="part">막사 부품</param>
-        /// <param name="hostiles">병사가 노릴 상대 진영 전투원</param>
-        /// <param name="allies">우리 진영 전투원</param>
-        private void AddBarracks(Transform root, PlacedPart part, IReadOnlyList<Entity> hostiles, List<Entity> allies)
+        private void AddBarracks(Transform root, PlacedPart part)
         {
             RunnerBarracks barracks = new GameObject("Barracks").AddComponent<RunnerBarracks>();
             barracks.transform.SetParent(root, false);
-            barracks.Init(part, escortPrefab, hostiles, allies);
-            barracks.OnUnitDamaged += HandleUnitDamaged;
+            barracks.Init(part, army);
             barracksList.Add((barracks, part));
         }
 
@@ -404,6 +514,7 @@ namespace WagonSystem
             Transform muzzle = head != null ? head.Find(MODEL_MUZZLE) : null;
             if (head == null || muzzle == null) (head, muzzle) = BuildTurretHead(turret.transform, footprint, color);
             turret.Init(part, hostiles, head, muzzle);
+            turret.OnFired += HandleFired;
             turrets.Add((turret, part));
             return turret;
         }

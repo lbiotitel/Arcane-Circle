@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
   id: engine
   displayName: "\uB9C8\uB825 \uC5D4\uC9C4"
-  grade: 0
+  grade: 3
   description: 
-  price: 50
+  price: 80
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: bca8e4987129df9408e83a79a500cbb7, type: 3}
+  blockIcon: {fileID: 21300000, guid: 4cf159dcb4d12f54cb9722dc5b5dabf1, type: 3}
   color: {r: 0.85, g: 0.3, b: 0.35, a: 1}
   kind: 3
+  tags: 04000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -42,9 +44,15 @@ MonoBehaviour:
       type: 25
       modType: 1
       value: 0.25
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 1611881314135322948, guid: 4df5b690be308264baf2745797f902a0, type: 3}
   - {fileID: 844655910403928193, guid: 882144a65efc3a442b763f4cc137b50c, type: 3}
   - {fileID: 5854175872926219757, guid: 02ac2616903168c4591a501516e15ece, type: 3}
   - {fileID: 8633778791241874748, guid: 95e12eaf123bccf48907cb08e7470d92, type: 3}
   - {fileID: 7266348851583236534, guid: 07789cc7aa4185b4d89330c067a830ec, type: 3}
+  references:
+    version: 2
+    RefIds: []

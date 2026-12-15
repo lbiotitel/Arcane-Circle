@@ -4,115 +4,116 @@ using UnityEngine;
 
 namespace UISystem
 {
-    // 창고 카드 패, 카드를 부채꼴로 펼치고 마우스를 올린 카드를 들어 올리며, 끄는 카드는 포인터를 따라가게 한다
+    // 창고 블록 줄, 블록을 폭에 맞춰 한 줄로 늘어놓고 마우스를 올리면 툴팁을 띄우며, 끄는 블록은 포인터를 따라가게 한다
     public class PartHandView : MonoBehaviour
     {
-        [SerializeField] private PartCardView cardPrefab;
-        [SerializeField, Min(10f)] private float spacing = 130f;      // 카드 사이 간격 (UI 단위)
-        [SerializeField, Min(100f)] private float maxWidth = 1300f;   // 카드가 많으면 이 폭 안으로 좁힌다
-        [SerializeField] private float tiltPerCard = 3f;              // 가운데에서 한 장 멀어질 때마다 기우는 각도 (도)
-        [SerializeField] private float dropPerCard = 6f;              // 가운데에서 멀어질수록 내려가는 높이 (제곱 비례)
-        [SerializeField] private float hoverLift = 0f;                // 올린 카드를 더 올릴 높이, 카드 피벗이 아래라 커지면 위로 솟는다 (크게 하면 포인터가 빠져 깜빡인다)
-        [SerializeField, Min(1f)] private float hoverScale = 1.35f;
-        [SerializeField, Min(1f)] private float followSpeed = 16f;    // 제자리로 따라가는 빠르기
+        private const float BADGE_SPACE = 40f;   // 블록 아래 등급 줄과 개수 글자가 들어갈 높이
 
-        private readonly List<PartCardView> cards = new List<PartCardView>();
+        [SerializeField] private PartBlockView blockPrefab;
+        [SerializeField, Min(0f)] private float spacing = 26f;        // 블록 사이 빈 간격 (UI 단위)
+        [SerializeField, Min(100f)] private float maxWidth = 960f;   // 블록이 많으면 이 폭 안으로 줄인다
+        [SerializeField, Min(1f)] private float followSpeed = 16f;    // 제자리로 따라가는 빠르기
+        [SerializeField] private PartInfoTooltip tooltip;
+
+        private readonly List<PartBlockView> blocks = new List<PartBlockView>();
         private int shownCount;
-        private PartCardView hovered;
-        private PartCardView dragged;
+        private PartBlockView hovered;
+        private PartBlockView dragged;
         private Vector2 pointer;
 
-        public event Action<PartCardView> OnCardBeginDragged;
-        public event Action<Vector2> OnCardDragged;                  // 포인터 화면 좌표
-        public event Action<PartCardView, Vector2> OnCardEndDragged;
-        public event Action<PartCardView> OnCardHovered;
-        public event Action<PartCardView> OnCardUnhovered;
+        public event Action<PartBlockView> OnBlockBeginDragged;
+        public event Action<Vector2> OnBlockDragged;                  // 포인터 화면 좌표
+        public event Action<PartBlockView, Vector2> OnBlockEndDragged;
 
-        /// <summary>패의 index번째 카드를 켜서 돌려준다 (모자라면 만든다).</summary>
-        /// <param name="index">카드 번호</param>
-        /// <returns>켠 카드</returns>
-        public PartCardView Get(int index)
+        /// <summary>패의 index번째 블록을 켜서 돌려준다 (모자라면 만든다).</summary>
+        /// <param name="index">블록 번호</param>
+        /// <returns>켠 블록</returns>
+        public PartBlockView Get(int index)
         {
-            while (cards.Count <= index) cards.Add(CreateCard());
-            cards[index].gameObject.SetActive(true);
-            return cards[index];
+            while (blocks.Count <= index) blocks.Add(CreateBlock());
+            blocks[index].gameObject.SetActive(true);
+            return blocks[index];
         }
 
-        /// <summary>count번째부터 남은 카드를 끄고 순서를 맞춘다.</summary>
-        /// <param name="count">켜 둘 카드 수</param>
+        /// <summary>count번째부터 남은 블록을 끈다.</summary>
+        /// <param name="count">켜 둘 블록 수</param>
         public void HideFrom(int count)
         {
             shownCount = count;
-            for (int i = count; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
-            if (hovered != null && !hovered.gameObject.activeSelf) hovered = null;
-            RestoreOrder();
+            for (int i = count; i < blocks.Count; i++) blocks[i].gameObject.SetActive(false);
+            hovered = null;
+            tooltip.Hide();
         }
 
-        /// <summary>끄는 카드를 보일지 정한다 (격자 위에서는 부품 모양 유령이 대신 보인다).</summary>
+        /// <summary>끄는 블록을 보일지 정한다 (격자 위에서는 부품 모양 유령이 대신 보인다).</summary>
         /// <param name="visible">보일지</param>
         public void SetDraggedVisible(bool visible)
         {
             if (dragged != null) dragged.transform.localScale = visible ? Vector3.one : Vector3.zero;
         }
 
-        /// <summary>카드마다 제자리(부채꼴·들어 올림·끌기)로 부드럽게 옮긴다.</summary>
+        /// <summary>끄는 블록을 회전한 모양으로 바꾼다.</summary>
+        /// <param name="rotation">회전 단계</param>
+        public void SetDraggedRotation(int rotation)
+        {
+            if (dragged != null) dragged.SetRotation(rotation);
+        }
+
+        /// <summary>창이 닫히면 올림과 툴팁을 버린다.</summary>
+        private void OnDisable()
+        {
+            hovered = null;
+            tooltip.Hide();
+        }
+
+        /// <summary>블록을 가운데 정렬한 한 줄 자리로 부드럽게 옮기고 끄는 블록은 포인터에 붙인다.</summary>
         private void Update()
         {
             float step = 1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime);
-            float gap = shownCount > 1 ? Mathf.Min(spacing, maxWidth / (shownCount - 1)) : 0f;
+            float total = Mathf.Max(0, shownCount - 1) * spacing;
+            for (int i = 0; i < shownCount; i++) total += blocks[i].Rect.sizeDelta.x;
+            float scale = total > maxWidth ? maxWidth / total : 1f;
+            float left = -total * scale * 0.5f;
             for (int i = 0; i < shownCount; i++)
             {
-                PartCardView card = cards[i];
-                if (card == dragged)
+                PartBlockView block = blocks[i];
+                Vector2 size = block.Rect.sizeDelta * scale;
+                Vector3 position = new Vector3(left + size.x * 0.5f, BADGE_SPACE + size.y * 0.5f, 0f);
+                left += size.x + spacing * scale;
+                if (block == dragged)
                 {
-                    card.transform.position = pointer;
-                    card.transform.localRotation = Quaternion.identity;
+                    block.transform.position = pointer;
                     continue;
                 }
-                float offset = i - (shownCount - 1) * 0.5f;
-                Vector3 position = new Vector3(offset * gap, -offset * offset * dropPerCard, 0f);
-                Quaternion rotation = Quaternion.Euler(0f, 0f, -offset * tiltPerCard);
-                Vector3 scale = Vector3.one;
-                if (card == hovered && dragged == null)
-                {
-                    position.y = hoverLift;
-                    rotation = Quaternion.identity;
-                    scale = Vector3.one * hoverScale;
-                }
-                card.transform.localPosition = Vector3.Lerp(card.transform.localPosition, position, step);
-                card.transform.localRotation = Quaternion.Slerp(card.transform.localRotation, rotation, step);
-                card.transform.localScale = Vector3.Lerp(card.transform.localScale, scale, step);
+                block.transform.localPosition = Vector3.Lerp(block.transform.localPosition, position, step);
+                block.transform.localScale = Vector3.Lerp(block.transform.localScale, Vector3.one * scale, step);
             }
         }
 
-        /// <summary>카드를 만들고 이벤트를 붙인다.</summary>
-        /// <returns>만든 카드</returns>
-        private PartCardView CreateCard()
+        /// <summary>블록을 만들고 이벤트를 붙인다.</summary>
+        /// <returns>만든 블록</returns>
+        private PartBlockView CreateBlock()
         {
-            PartCardView card = Instantiate(cardPrefab, transform);
-            card.transform.localPosition = Vector3.zero;
-            card.OnBeginDragged += HandleBeginDrag;
-            card.OnDragged += HandleDrag;
-            card.OnEndDragged += HandleEndDrag;
-            card.OnHoverEntered += HandleHoverEntered;
-            card.OnHoverExited += HandleHoverExited;
-            return card;
+            PartBlockView block = Instantiate(blockPrefab, transform);
+            block.transform.localPosition = Vector3.zero;
+            block.OnBeginDragged += HandleBeginDrag;
+            block.OnDragged += HandleDrag;
+            block.OnEndDragged += HandleEndDrag;
+            block.OnHoverEntered += HandleHoverEntered;
+            block.OnHoverExited += HandleHoverExited;
+            return block;
         }
 
-        /// <summary>카드를 순서대로 겹치게 되돌린다 (오른쪽 카드가 위).</summary>
-        private void RestoreOrder()
+        /// <summary>끄는 블록으로 정하고 맨 위로 올린 뒤 알린다.</summary>
+        /// <param name="block">끌기 시작한 블록</param>
+        private void HandleBeginDrag(PartBlockView block)
         {
-            for (int i = 0; i < shownCount; i++) cards[i].transform.SetSiblingIndex(i);
-        }
-
-        /// <summary>끄는 카드로 정하고 맨 위로 올린 뒤 알린다.</summary>
-        /// <param name="card">끌기 시작한 카드</param>
-        private void HandleBeginDrag(PartCardView card)
-        {
-            dragged = card;
-            card.SetRaycast(false);
-            card.transform.SetAsLastSibling();
-            OnCardBeginDragged?.Invoke(card);
+            dragged = block;
+            hovered = null;
+            tooltip.Hide();
+            block.SetRaycast(false);
+            block.transform.SetAsLastSibling();
+            OnBlockBeginDragged?.Invoke(block);
         }
 
         /// <summary>포인터를 기억하고 알린다.</summary>
@@ -121,41 +122,38 @@ namespace UISystem
         {
             if (dragged == null) return;
             pointer = screenPosition;
-            OnCardDragged?.Invoke(screenPosition);
+            OnBlockDragged?.Invoke(screenPosition);
         }
 
-        /// <summary>카드를 패로 돌려놓고 놓은 위치를 알린다.</summary>
-        /// <param name="card">끌던 카드</param>
+        /// <summary>블록을 패로 돌려놓고 놓은 위치를 알린다.</summary>
+        /// <param name="block">끌던 블록</param>
         /// <param name="screenPosition">놓은 화면 좌표</param>
-        private void HandleEndDrag(PartCardView card, Vector2 screenPosition)
+        private void HandleEndDrag(PartBlockView block, Vector2 screenPosition)
         {
-            if (dragged != card) return;
+            if (dragged != block) return;
             dragged = null;
-            card.SetRaycast(true);
-            card.transform.localScale = Vector3.one;
-            hovered = null;
-            RestoreOrder();
-            OnCardEndDragged?.Invoke(card, screenPosition);
+            block.SetRaycast(true);
+            block.transform.localScale = Vector3.one;
+            block.SetRotation(0);
+            OnBlockEndDragged?.Invoke(block, screenPosition);
         }
 
-        /// <summary>올린 카드를 맨 위로 올리고 알린다.</summary>
-        /// <param name="card">마우스를 올린 카드</param>
-        private void HandleHoverEntered(PartCardView card)
+        /// <summary>끄는 중이 아니면 블록 위에 툴팁을 띄운다.</summary>
+        /// <param name="block">마우스를 올린 블록</param>
+        private void HandleHoverEntered(PartBlockView block)
         {
             if (dragged != null) return;
-            hovered = card;
-            card.transform.SetAsLastSibling();
-            OnCardHovered?.Invoke(card);
+            hovered = block;
+            tooltip.Show(block, true);
         }
 
-        /// <summary>올림을 풀고 순서를 되돌린 뒤 알린다.</summary>
-        /// <param name="card">마우스가 나간 카드</param>
-        private void HandleHoverExited(PartCardView card)
+        /// <summary>올린 블록에서 나가면 툴팁을 닫는다.</summary>
+        /// <param name="block">마우스가 나간 블록</param>
+        private void HandleHoverExited(PartBlockView block)
         {
-            if (hovered != card) return;
+            if (hovered != block) return;
             hovered = null;
-            RestoreOrder();
-            OnCardUnhovered?.Invoke(card);
+            tooltip.Hide();
         }
     }
 }

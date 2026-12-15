@@ -22,8 +22,10 @@ MonoBehaviour:
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: d25b492a4cc900d499e5af88047672f2, type: 3}
+  blockIcon: {fileID: 21300000, guid: cdab0c03f719c0b499dfc11068616cb7, type: 3}
   color: {r: 0.85, g: 0.25, b: 0.3, a: 1}
   kind: 7
+  tags: 
   shape:
   - {x: 0, y: 0}
   hp: 35
@@ -32,6 +34,9 @@ MonoBehaviour:
     modType: 1
     value: 0.4
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 6702382412440158646, guid: e8fb71a7a1175184490816b5f8e4bc74, type: 3}
   - {fileID: 6282101769887270633, guid: 6db3af8ebd27ba84d98550e969e4855d, type: 3}
@@ -67,3 +72,6 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds: []

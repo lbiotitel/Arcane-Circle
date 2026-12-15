@@ -16,7 +16,6 @@ namespace Items
         public LootContainer RoomLoot { get; } = new LootContainer();   // 이번 방에서 얻어 아직 가방에 넣지 않은 전리품
         public BackpackGrid Backpack { get; } = new BackpackGrid(BACKPACK_WIDTH, BACKPACK_HEIGHT);   // 판 동안 유지되는 가방
         private readonly Dictionary<ECurrencyType, double> earned = new Dictionary<ECurrencyType, double>();   // 이번 판에 번 재화 (지갑과 따로 셈)
-        public double Essence => GetEarned(ECurrencyType.Essence);
         public event Action OnEarnedChanged;
 
         /// <summary>새 판을 시작한다. 가방과 방 전리품을 비우고 열린 칸 수를 정한다.</summary>
@@ -108,7 +107,7 @@ namespace Items
             }
             Backpack.Clear();
             RoomLoot.Clear();
-            return new SettlementResult(time - startTime, Essence, moved, defeated);
+            return new SettlementResult(time - startTime, moved, defeated);
         }
     }
 }

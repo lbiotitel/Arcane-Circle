@@ -26,7 +26,6 @@ public static class ConsoleCommands
     public static void Register(ConsoleSystem console)
     {
         console.Register("Add Gold", "Add Gold <수량>", AddGold);
-        console.Register("Add Essence", "Add Essence <수량>", AddEssence);
         console.Register("Add Ticket", "Add Ticket <수량>", AddTicket);
         console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
         console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill, SkillIds);
@@ -35,7 +34,6 @@ public static class ConsoleCommands
         console.Register("Remove Relic", "Remove Relic <유물 id>", RemoveRelic, OwnedRelicIds);
         console.Register("Remove All Relics", "Remove All Relics", RemoveAllRelics);
         console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
-        console.Register("Allocate All Nodes", "Allocate All Nodes", AllocateAllNodes);
         console.Register("Set Time", "Set Time <시각 0~24>", SetTime);
         console.Register("Skip Day", "Skip Day", SkipDay);
         console.Register("Add Loot", "Add Loot <전리품 id> [수량]", AddLoot, LootIds);
@@ -143,38 +141,6 @@ public static class ConsoleCommands
         foreach (WagonPartData card in context.Deck.Cards)
             if (card.Faction == context.Faction && given.Add(card)) context.Layout.AddToStorage(card);
         return $"{EquipmentText.FactionName(context.Faction)} 카드 {given.Count}장을 창고에 넣음";
-    }
-
-    /// <summary>남은 랭크 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 최대 랭크까지 찍는다.</summary>
-    /// <param name="args">없음</param>
-    /// <returns>결과 메시지</returns>
-    private static string AllocateAllNodes(string[] args)
-    {
-        if (args.Length != 0) return "사용법: Allocate All Nodes";
-        InGameController game = UnityEngine.Object.FindFirstObjectByType<InGameController>();
-        if (game == null || game.SkillTree == null) return "이 씬에 스킬 트리가 없음";
-        SkillTree.SkillTreeRuntime tree = game.SkillTree;
-        double cost = 0d;
-        foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
-        {
-            cost += tree.GetCostToMax(node.id);
-        }
-        Managers.Player.Currency.Add(ECurrencyType.Essence, cost);
-        int count = 0;
-        bool progressed = true;
-        while (progressed)   // 더 올릴 랭크가 없을 때까지 반복
-        {
-            progressed = false;
-            foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
-            {
-                if (tree.TryAllocate(node.id))
-                {
-                    count++;
-                    progressed = true;
-                }
-            }
-        }
-        return $"랭크 {count}번 올림 (정수 {NumberFormatter.ToKorean(cost)} 지급)";
     }
 
     /// <summary>자동완성용 스킬 id 목록을 만든다.</summary>
@@ -403,14 +369,6 @@ public static class ConsoleCommands
     private static string AddGold(string[] args)
     {
         return AddCurrency(ECurrencyType.Gold, args);
-    }
-
-    /// <summary>정수를 더한다.</summary>
-    /// <param name="args">[수량]</param>
-    /// <returns>결과 메시지</returns>
-    private static string AddEssence(string[] args)
-    {
-        return AddCurrency(ECurrencyType.Essence, args);
     }
 
     /// <summary>슬롯머신 티켓을 더한다.</summary>

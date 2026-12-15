@@ -14,12 +14,17 @@ namespace WagonSystem
         [SerializeField, Min(1f)] private float unitRange = 6f;       // 병사 공격 거리 (m)
         [SerializeField] private RuntimeAnimatorController unitAnimator;   // 병사 모습 (Idle·Walk·Attack), 비우면 프리팹 기본 그림
 
+        [SerializeField, Min(0.1f)] private float unitScale = 1f;          // 병사 크기 배율
+        [SerializeField, Min(0.1f)] private float unitHpScale = 1f;        // 병사 최대 체력 배율
+
         public BasicAttackSkillData UnitAttack => unitAttack;
         public RuntimeAnimatorController UnitAnimator => unitAnimator;
         public int UnitSquad => unitSquad;
         public float UnitCooldown => unitCooldown;
         public float UnitLifetime => unitLifetime;
         public float UnitRange => unitRange;
+        public float UnitScale => unitScale;
+        public float UnitHpScale => unitHpScale;
 
         /// <summary>그 레벨의 막사가 한 번에 내보내는 병사 수를 구한다 (레벨마다 1명씩 는다).</summary>
         /// <param name="level">막사 레벨</param>

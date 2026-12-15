@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
   id: cargo
   displayName: "\uC9D0\uCE78"
-  grade: 0
+  grade: 1
   description: 
-  price: 40
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -24,14 +24,12 @@ MonoBehaviour:
   icon: {fileID: 802418391, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
   kind: 4
+  tags: 05000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   hp: 20
-  stats:
-  - type: 28
-    modType: 0
-    value: 6
+  stats: []
   neighborBonuses:
   - targetKind: 1
     area: 0
@@ -40,4 +38,10 @@ MonoBehaviour:
       type: 6
       modType: 1
       value: 0.15
+  abilities: []
+  roundGold: 8
+  goldNeedsIntact: 0
   levelModels: []
+  references:
+    version: 2
+    RefIds: []

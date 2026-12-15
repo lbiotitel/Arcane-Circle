@@ -11,7 +11,6 @@ namespace RunSystem
         [SerializeField, Min(1f)] private float prepMargin = 1.15f;   // 준비 중 격자 위아래에 남길 여유 배율
         private Vector3 prepCenter;   // 조립 격자 가운데 (월드)
         private Vector2 prepSize;     // 담을 격자 가로·세로 (m)
-        private float prepShift;      // 준비 시점을 옆으로 옮긴 거리 (m), 적 마차를 볼 때 쓴다
         private Camera view;
 
         [SerializeField, Range(20f, 90f)] private float duelPitch = 42f;   // 대결 중 내려다보는 각도 (도)
@@ -56,13 +55,6 @@ namespace RunSystem
             prepView = on;
         }
 
-        /// <summary>준비 시점을 옆으로 옮긴다.</summary>
-        /// <param name="shift">오른쪽으로 옮길 거리 (m), 음수면 왼쪽</param>
-        public void SetPrepShift(float shift)
-        {
-            prepShift = shift;
-        }
-
         /// <summary>두 마차가 모두 들어오는 대결 시점으로 바꾼다.</summary>
         /// <param name="center">두 마차 가운데 (월드)</param>
         /// <param name="width">두 마차를 감싸는 폭 (m)</param>
@@ -87,7 +79,7 @@ namespace RunSystem
             if (prepView)
             {
                 rotation = Quaternion.Euler(prepPitch, 0f, 0f);
-                position = prepCenter + Vector3.right * prepShift - rotation * Vector3.forward * FitDistance(prepSize * prepMargin);
+                position = prepCenter - rotation * Vector3.forward * FitDistance(prepSize * prepMargin);
             }
             else if (duelView)
             {

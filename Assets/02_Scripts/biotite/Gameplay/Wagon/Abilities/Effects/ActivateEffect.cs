@@ -1,0 +1,29 @@
+using System;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 포탑·성은 기다리지 않고 쏘게 하고 막사는 부대를 부르게 한다
+    [Serializable]
+    public class ActivateEffect : AbilityEffect
+    {
+        [SerializeField, Min(1)] private int count = 1;
+        [SerializeField, Min(0f)] private double damageMultiplier = 1d;   // 즉시 쏘는 공격의 피해 배율
+
+        /// <summary>대상 부품을 즉시 발동시킨다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(AbilityContext context)
+        {
+            foreach (PlacedPart part in context.Targets) context.Wagon.Activate(part, count, damageMultiplier);
+        }
+
+        /// <summary>횟수와 피해 배율을 쓴다 (공격력이 레벨을 따르므로 배율은 그대로다).</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            string power = damageMultiplier != 1d ? $"{damageMultiplier:0.#}배 피해로 " : string.Empty;
+            return count > 1 ? $"{power}{count}번 즉시 발동" : $"{power}즉시 발동";
+        }
+    }
+}

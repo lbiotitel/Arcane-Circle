@@ -34,6 +34,7 @@ namespace EditorTools.Voxel
                 count++;
             }
             int icons = VoxelCardIconBaker.BakeAll();
+            VoxelCardIconBaker.BakeBlocks();
             AssetDatabase.SaveAssets();
             Debug.Log($"[Voxel] 모형 {count}개를 굽고 카드 그림 {icons}장을 찍었다");
         }

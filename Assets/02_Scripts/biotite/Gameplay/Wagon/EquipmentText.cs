@@ -46,12 +46,11 @@ namespace WagonSystem
                 EWagonPartKind.Rune => "룬석",
                 EWagonPartKind.Castle => "성",
                 EWagonPartKind.Barracks => "막사",
-                EWagonPartKind.Spell => "마법",
                 _ => "짐칸",
             };
         }
 
-        /// <summary>카드 종류(성·건물·유닛·마법) 이름을 돌려준다.</summary>
+        /// <summary>카드 종류(성·건물·유닛) 이름을 돌려준다.</summary>
         /// <param name="kind">부품 종류</param>
         /// <returns>카드 종류 이름</returns>
         public static string CardTypeName(EWagonPartKind kind)
@@ -60,7 +59,6 @@ namespace WagonSystem
             {
                 EWagonPartKind.Castle => "성",
                 EWagonPartKind.Barracks => "유닛",
-                EWagonPartKind.Spell => "마법",
                 _ => "건물",
             };
         }
@@ -85,27 +83,70 @@ namespace WagonSystem
 
         /// <summary>이웃 보너스 한 줄을 범위·대상·성장 여부까지 넣어 쓴다.</summary>
         /// <param name="bonus">이웃 보너스</param>
-        /// <returns>예: "주변 8칸 포탑마다 공격력 +10% (100m마다 누적)"</returns>
+        /// <returns>예: "주변 8칸 포탑마다 공격력 +10% (판마다 누적)"</returns>
         public static string BonusLine(NeighborBonus bonus)
         {
-            string area = bonus.Area switch
+            string growing = bonus.Growing ? " (판마다 누적)" : string.Empty;
+            return $"{AreaName(bonus.Area)} {KindName(bonus.TargetKind)}마다 {Line(bonus.Stat)}{growing}";
+        }
+
+        /// <summary>효과가 닿는 범위 이름을 돌려준다.</summary>
+        /// <param name="area">범위</param>
+        /// <returns>이름</returns>
+        public static string AreaName(ENeighborArea area)
+        {
+            return area switch
             {
                 ENeighborArea.Around => "주변 8칸",
                 ENeighborArea.Row => "같은 줄",
-                ENeighborArea.Front => "앞쪽 열",
+                ENeighborArea.Front => "앞쪽",
+                ENeighborArea.All => "모든",
                 _ => "맞닿은",
             };
-            string growing = bonus.Growing ? " (100m마다 누적)" : string.Empty;
-            return $"{area} {KindName(bonus.TargetKind)}마다 {Line(bonus.Stat)}{growing}";
         }
 
-        /// <summary>종류 이름들을 쉼표로 잇는다.</summary>
+        /// <summary>태그 이름을 돌려준다.</summary>
+        /// <param name="tag">태그</param>
+        /// <returns>이름</returns>
+        public static string TagName(ECardTag tag)
+        {
+            return tag switch
+            {
+                ECardTag.Summon => "소환",
+                ECardTag.Artillery => "포격",
+                ECardTag.Explosion => "폭발",
+                ECardTag.Defense => "방어",
+                ECardTag.Speed => "속도",
+                _ => "강화",
+            };
+        }
+
+        /// <summary>카드 첫 줄에 쓸 출신 종족·종류·태그를 만든다.</summary>
+        /// <param name="data">부품</param>
+        /// <returns>한 줄 문구</returns>
+        public static string TypeLine(WagonPartData data)
+        {
+            System.Text.StringBuilder text = new System.Text.StringBuilder($"{FactionName(data.Faction)} · {KindName(data.Kind)}");
+            foreach (ECardTag tag in data.Tags) text.Append($" #{TagName(tag)}");
+            return text.ToString();
+        }
+
+        /// <summary>매 판 얻는 골드 한 줄을 쓴다.</summary>
+        /// <param name="data">부품</param>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>한 줄 문구</returns>
+        public static string GoldLine(WagonPartData data, double scale)
+        {
+            return $"매 판 골드 +{data.RoundGold * scale:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}";
+        }
+
+        /// <summary>종류 이름들을 가운뎃점으로 잇는다.</summary>
         /// <param name="kinds">종류 목록</param>
-        /// <returns>예: "포탑, 막사"</returns>
-        private static string KindNames(System.Collections.Generic.IReadOnlyList<EWagonPartKind> kinds)
+        /// <returns>예: "포탑·막사"</returns>
+        public static string KindNames(System.Collections.Generic.IReadOnlyList<EWagonPartKind> kinds)
         {
             System.Text.StringBuilder text = new System.Text.StringBuilder();
-            foreach (EWagonPartKind kind in kinds) text.Append(text.Length > 0 ? ", " : string.Empty).Append(KindName(kind));
+            foreach (EWagonPartKind kind in kinds) text.Append(text.Length > 0 ? "·" : string.Empty).Append(KindName(kind));
             return text.ToString();
         }
 
@@ -123,30 +164,25 @@ namespace WagonSystem
         /// <returns>설명 글</returns>
         public static string PartSummary(WagonPartData data)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder($"{FactionName(data.Faction)} · {CardTypeName(data.Kind)}");
-            if (data.Kind != EWagonPartKind.Spell && CardTypeName(data.Kind) == "건물") text.Append($" ({KindName(data.Kind)})");
+            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeLine(data));
             switch (data.Kind)
             {
                 case EWagonPartKind.Turret:
-                    text.Append("\n가까운 적을 스스로 쏨");
                     if (data is TurretCardData turret) text.Append($"\n{TurretLine(turret)}");
                     break;
                 case EWagonPartKind.Castle:
-                    text.Append("\n마차에 하나만 · 가까운 적을 스스로 쏨");
+                    text.Append("\n마차에 하나만");
                     if (data is TurretCardData castle) text.Append($"\n{TurretLine(castle)}");
                     break;
                 case EWagonPartKind.Barracks:
-                    if (data is BarracksCardData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(1)}명 ({barracks.UnitLifetime:0}초간 싸움, 레벨마다 +1명)");
-                    break;
-                case EWagonPartKind.Spell:
-                    if (!(data is SpellCardData spell)) break;
-                    text.Append(spell.SpellTargets.Count == 0 ? "\n대상: 놓인 부품 하나" : $"\n대상: {KindNames(spell.SpellTargets)}");
-                    if (spell.BonusScale > 0d) text.Append($"\n이웃 보너스 ×{1d + spell.BonusScale:0.##}");
+                    if (data is BarracksCardData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(1)}명 ({barracks.UnitLifetime:0}초간 싸움)");
                     break;
             }
-            if (data.Kind != EWagonPartKind.Plank && data.Kind != EWagonPartKind.Spell) text.Append($"\n부품 체력 {data.Hp:0}");
+            if (data.Kind != EWagonPartKind.Plank) text.Append($"\n부품 체력 {data.Hp:0}");
             foreach (EquipmentStat stat in data.Stats) text.Append($"\n{Line(stat)}");
+            if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
             foreach (NeighborBonus bonus in data.NeighborBonuses) text.Append($"\n{BonusLine(bonus)}");
+            foreach (CardAbility ability in data.Abilities) text.Append($"\n{AbilityText.Line(ability, 1)}");
             return text.ToString();
         }
 
@@ -165,6 +201,7 @@ namespace WagonSystem
         {
             return stat.ModType switch
             {
+                EStatModType.Flat when stat.Type == EStatType.CritChance || stat.Type == EStatType.KnockbackChance => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 EStatModType.Flat => $"{stat.Value:+0.##;-0.##;0}",
                 EStatModType.PercentAdd => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 _ => $"×{1d + stat.Value:0.##}",

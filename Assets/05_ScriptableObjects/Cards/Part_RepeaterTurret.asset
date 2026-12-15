@@ -16,19 +16,24 @@ MonoBehaviour:
   displayName: "\uC5F0\uBC1C \uCD1D\uD0D1"
   grade: 0
   description: 
-  price: 60
+  price: 20
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 87104ddf9d42953409d5f50d602277fe, type: 3}
+  blockIcon: {fileID: 21300000, guid: bd7b001fadb1c8945ab51af5252e88da, type: 3}
   color: {r: 0.8509804, g: 0.6039216, b: 0.2509804, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 5180609700462609410, guid: 2c3fa503b5c0cb04598a191f29d49ff4, type: 3}
   - {fileID: 4483995875286345334, guid: 5dd72be1ef14e50429c81e2bb467898d, type: 3}
@@ -64,3 +69,6 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds: []

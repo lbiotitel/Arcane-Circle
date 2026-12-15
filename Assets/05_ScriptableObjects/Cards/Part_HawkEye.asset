@@ -9,32 +9,38 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7550b19fb79ca744083a49c68b978a10, type: 3}
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
   m_Name: Part_HawkEye
   m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
   id: hawk_eye
   displayName: "\uB9E4\uC758 \uB208"
   grade: 0
   description: 
-  price: 30
+  price: 20
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: -2146027384, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.54901963, g: 0.9019608, b: 0.8509804, a: 1}
-  kind: 9
+  kind: 5
+  tags: 05000000
   shape:
   - {x: 0, y: 0}
-  hp: 0
-  stats:
-  - type: 29
-    modType: 0
-    value: 4
-  - type: 8
-    modType: 0
-    value: 0.1
-  neighborBonuses: []
+  hp: 20
+  stats: []
+  neighborBonuses:
+  - targetKind: 1
+    area: 0
+    growing: 0
+    stat:
+      type: 8
+      modType: 0
+      value: 0.1
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels: []
-  spellTargets: 0100000007000000
-  bonusScale: 0
+  references:
+    version: 2
+    RefIds: []

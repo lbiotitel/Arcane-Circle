@@ -9,29 +9,38 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7550b19fb79ca744083a49c68b978a10, type: 3}
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
   m_Name: Part_Rage
   m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
   id: rage
   displayName: "\uAD11\uD3ED\uD654"
   grade: 0
   description: 
-  price: 30
+  price: 20
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: -171032790, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.9, g: 0.35, b: 0.25, a: 1}
-  kind: 9
+  kind: 5
+  tags: 04000000
   shape:
   - {x: 0, y: 0}
-  hp: 0
-  stats:
-  - type: 25
-    modType: 1
-    value: 0.3
-  neighborBonuses: []
+  hp: 20
+  stats: []
+  neighborBonuses:
+  - targetKind: 8
+    area: 0
+    growing: 0
+    stat:
+      type: 25
+      modType: 1
+      value: 0.3
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels: []
-  spellTargets: 0100000008000000
-  bonusScale: 0
+  references:
+    version: 2
+    RefIds: []

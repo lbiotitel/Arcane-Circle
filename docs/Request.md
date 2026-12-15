@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 정수·장사 폐지 (2026-12-15)
+- 내용: 정수 재화와 패시브 트리(영구 강화)를 없앴다. `ECurrencyType.Essence`는 지웠고, `EStatType.EssenceGain`은 hoon `StatEffect.cs`의 이름표가 쓰고 있어 남겨 뒀다. 이 줄을 빼 주면 biotite가 enum에서 지운다 (`EssenceGain`을 쓰는 유물이 있으면 다른 스탯으로). 판 흐름도 바뀌었다: 하트 5개·트로피 10개로 매 판 상점 → 대결을 반복하고, 전리품·화물·영주 도시 장사는 없다. 그래서 손님에게 전리품을 파는 거래는 지금 게임에 들어갈 자리가 없다. 아래 "몬스터 무리 폐지" 요청의 화물 거래 부분은 취소한다. `CottageShopTest` 씬의 재화 표시에 남은 `EssencePill`도 지워 달라
+- 관련 파일: `hoon/Relic/StatEffect.cs`, `biotite/Gameplay/Stats/EStatType.cs`, `hoon/Customer/`, `01_Scenes/Test/CottageShopTest.unity`
+
 ### [biotite → hoon] UI를 Modern UI 시트로 교체 (2026-12-15)
 - 내용: 모든 UI를 `06_Art/Sprites/Modern UI.png` 시트의 `MUI_*` 조각으로 꾸미기로 했다. biotite 화면(RunScene, 타이틀, `03_Prefabs/UI`, 부품 카드)은 바꿨다. hoon 프리팹도 맞춰 달라. 대응: 창 `UI_Px_Panel` → `MUI_FlatDark`(모서리 장식이 있는 `MUI_Panel`은 쓰지 않는다), 칸 `UI_Px_Slot` → `MUI_SlotEmpty`(빈 칸은 `MUI_SlotDark`), 재화·탭 `UI_Px_Pill` → `MUI_Field`, 주 버튼 `MUI_ButtonGreen`(눌림 `MUI_ButtonGreenPressed`), 보조 버튼 `MUI_SlotEmpty`(눌림 `MUI_SlotDark`), 닫기 `MUI_CloseButton`(눌림 `MUI_BtnCancelPressed`). 시트는 이미 남색이라 틀 이미지 색은 흰색으로 두고, Image의 Pixels Per Unit Multiplier는 1로 둔다. 시트 PPU를 32 → 33.33으로 바꿔 1080p에서 픽셀이 3배로 보인다. `UI_Px_*` 파일은 hoon 프리팹이 쓰고 있어 남겨 뒀다
 - 관련 파일: `03_Prefabs/Customer/CustomerWindow.prefab`, `03_Prefabs/LootStorage/StoredLootList.prefab`, `03_Prefabs/Shop/`, `03_Prefabs/Relic/UI/`, `03_Prefabs/Cottage/SlotMachine.prefab`
@@ -21,7 +25,7 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 관련 파일: `docs/GameDesign.md` 머리말·15장, `biotite/Gameplay/Items/LootData.cs`, `05_ScriptableObjects/Loot/`
 
 ### [biotite → hoon] 쓰지 않는 스탯 타입 정리 (2026-12-15)
-- 내용: 마차 러너에서 효과가 없는 스탯을 `EStatType`에서 지우려 한다: `PrismChance`·`TicketChance`(프리즘 대상 삭제됨), `SkillSlotCount`(스킬 슬롯 폐지), 속성 6종 `FireDamage`·`WaterDamage`·`EarthDamage`·`LightDamage`·`DarkDamage`·`AllElementDamage`. hoon `Relic/StatEffect.cs`(이름표·확률 목록)와 `Tests/EditMode/StatEffectTests.cs`(PrismChance 사용)가 이 이름을 직접 적고 있어서, 지우면 컴파일이 깨진다. 이 참조를 빼 주고, 이 스탯을 쓰는 유물 `Relic_MushroomCandles`(PrismChance)·`Relic_ManaOrb`(AllElementDamage)를 다른 스탯으로 바꿔 달라. 처리되면 biotite가 enum과 데이터 에셋 항목을 지운다. 참고로 `PotSuccessChance`(27번)는 쓰는 곳이 없어 이미 지웠고, 새 스탯 `KnockbackChance`(30번, 넉백 확률 0~1, 기본 0.25)를 추가했다. `GoldGain`·`EssenceGain`은 유물 효과로 쓸 수 있게 남긴다
+- 내용: 마차 러너에서 효과가 없는 스탯을 `EStatType`에서 지우려 한다: `PrismChance`·`TicketChance`(프리즘 대상 삭제됨), `SkillSlotCount`(스킬 슬롯 폐지), 속성 6종 `FireDamage`·`WaterDamage`·`EarthDamage`·`LightDamage`·`DarkDamage`·`AllElementDamage`. hoon `Relic/StatEffect.cs`(이름표·확률 목록)와 `Tests/EditMode/StatEffectTests.cs`(PrismChance 사용)가 이 이름을 직접 적고 있어서, 지우면 컴파일이 깨진다. 이 참조를 빼 주고, 이 스탯을 쓰는 유물 `Relic_MushroomCandles`(PrismChance)·`Relic_ManaOrb`(AllElementDamage)를 다른 스탯으로 바꿔 달라. 처리되면 biotite가 enum과 데이터 에셋 항목을 지운다. 참고로 `PotSuccessChance`(27번)는 쓰는 곳이 없어 이미 지웠고, 새 스탯 `KnockbackChance`(30번, 넉백 확률 0~1, 기본 0.25)를 추가했다. `GoldGain`은 유물 효과로 쓸 수 있게 남긴다. `EssenceGain`은 아래 "정수·장사 폐지" 요청대로 지운다
 - 관련 파일: `biotite/Gameplay/Stats/EStatType.cs`, `hoon/Relic/StatEffect.cs`, `hoon/Tests/EditMode/StatEffectTests.cs`, `05_ScriptableObjects/Relics/Relic_MushroomCandles.asset`, `05_ScriptableObjects/Relics/Relic_ManaOrb.asset`
 
 ### [biotite → hoon] 옛 방 전투·노드 지도 코드 삭제와 Missing Script 정리 (2026-12-14)

@@ -14,21 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.TurretCardData
   id: harpoon_turret
   displayName: "\uC791\uC0B4 \uD3EC\uD0D1"
-  grade: 0
+  grade: 1
   description: 
-  price: 55
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 84e7318a77f60f44cba9f31b35d0a19f, type: 3}
+  blockIcon: {fileID: 21300000, guid: c9216ee371bc3644094b5924918514f0, type: 3}
   color: {r: 0.3019608, g: 0.54901963, b: 0.6509804, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 5
+    triggerKinds: 
+    every: 1
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278036479705267
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 1001775689353987187, guid: c765d72722f87ec43bac6617cc09b485, type: 3}
   - {fileID: 4644746575401953178, guid: 8959a85ca16660844936ae4db6aae332, type: 3}
@@ -69,3 +84,11 @@ MonoBehaviour:
       max: 1
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705267
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        count: 1
+        damageMultiplier: 1

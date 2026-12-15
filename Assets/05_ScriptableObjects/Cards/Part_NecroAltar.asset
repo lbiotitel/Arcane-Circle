@@ -14,38 +14,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: necro_altar
   displayName: "\uAC15\uB839\uC220 \uC81C\uB2E8"
-  grade: 0
+  grade: 1
   description: 
-  price: 45
+  price: 35
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 854446e28694b694c875a06e1771ed1e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 96a420563f4d46f46aedb4bbef3564ca, type: 3}
   color: {r: 0.5019608, g: 0.34901962, b: 0.7019608, a: 1}
   kind: 5
+  tags: 00000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  neighborBonuses:
-  - targetKind: 8
-    area: 1
-    growing: 0
-    stat:
-      type: 23
-      modType: 1
-      value: 0.2
-  - targetKind: 8
-    area: 1
-    growing: 0
-    stat:
-      type: 25
-      modType: 1
-      value: 0.1
+  neighborBonuses: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    every: 5
+    maxTimes: 0
+    targetArea: 4
+    targetKinds: 
+    effect:
+      rid: 5861278036479705262
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 7887273505842236987, guid: 0c17e62bf74350747a69fade468fe80d, type: 3}
   - {fileID: 283971333754189373, guid: 42c82e896fc489e4e80d87be7fc070a4, type: 3}
   - {fileID: 5668226369576609827, guid: fb85ff8b5b9511742a7f55d5973bef45, type: 3}
   - {fileID: 8816220552926500777, guid: c6e9d5fde8ba1294f972dd6957397ca1, type: 3}
   - {fileID: 856721620921537627, guid: 5c3cf62936ca5324aa59590fd3df407f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705262
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        unitCard: {fileID: 11400000, guid: c0e5de59a2cf84c4f8fb4980182c00d5, type: 2}
+        unitName: "\uB9AC\uCE58"
+        count: 1

@@ -155,7 +155,7 @@ namespace Skills
         /// <param name="mask">적 레이어</param>
         /// <param name="hits">맞은 적을 채울 목록</param>
         /// <param name="impacts">도착 VFX 위치를 채울 목록</param>
-        private static void CollectCircle(Vector3 center, float radius, LayerMask mask, List<IDamageable> hits, List<Vector3> impacts)
+        public static void CollectCircle(Vector3 center, float radius, LayerMask mask, List<IDamageable> hits, List<Vector3> impacts)
         {
             int count = Physics.OverlapCapsuleNonAlloc(center, center + Vector3.up * AREA_HEIGHT, radius, Overlaps, mask, QueryTriggerInteraction.Ignore);
             AddTargets(count, hits, null);
@@ -239,11 +239,16 @@ namespace Skills
             impacts.Add(endPosition);
         }
 
-        /// <summary>도착 처리: 판정을 끝내고 파티클 방출을 멈춘다 (남은 꼬리는 자연스럽게 사라진다).</summary>
+        /// <summary>도착 처리: 판정을 끝내고 방출을 멈춘 뒤, 날아온 탄이면 핵 입자만 지운다 (남은 꼬리는 자연스럽게 사라진다).</summary>
         private void Arrive()
         {
             arrived = true;
-            if (particle != null) particle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            if (particle == null) return;
+            particle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            ESkillMotionType motion = Context.Data.Vfx.MotionType;
+            if (motion != ESkillMotionType.Straight && motion != ESkillMotionType.Bezier) return;
+            foreach (ParticleSystem part in Instance.GetComponentsInChildren<ParticleSystem>())
+                if (part.main.simulationSpace == ParticleSystemSimulationSpace.Local) part.Clear(false);   // 로컬 = 탄을 따라다니는 핵
         }
 
         /// <summary>진행도에 맞게 VFX를 옮기고 진행 방향을 보게 한다. 빔은 끝을 바라보게만 한다.</summary>

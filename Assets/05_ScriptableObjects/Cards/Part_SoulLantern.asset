@@ -14,31 +14,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: soul_lantern
   displayName: "\uC601\uD63C \uB4F1\uBD88"
-  grade: 0
+  grade: 3
   description: 
-  price: 45
+  price: 80
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 69f5f9b5dbe207644864848fc119705e, type: 3}
+  blockIcon: {fileID: 21300000, guid: c175dfa00fd947a43a1739bf8f1e3bb9, type: 3}
   color: {r: 0.54901963, g: 1, b: 0.69803923, a: 1}
   kind: 6
+  tags: 05000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  neighborBonuses:
-  - targetKind: 8
-    area: 1
-    growing: 1
-    stat:
-      type: 6
-      modType: 1
-      value: 0.04
+  neighborBonuses: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    every: 10
+    maxTimes: 0
+    targetArea: 5
+    targetKinds: 08000000
+    effect:
+      rid: 5861278036479705261
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels:
   - {fileID: 6594155515160642784, guid: 9942be9b98a9a3245b99c67fe4083f1f, type: 3}
   - {fileID: 3487664987051011323, guid: abb05d253eae1744d90dbb7a190a5121, type: 3}
   - {fileID: 5289028939687248041, guid: a42c93727c42df942a68b3cd00ee6ccf, type: 3}
   - {fileID: 6821173201832956248, guid: b66d333e55179e64fa1c03679cfe5973, type: 3}
   - {fileID: 7261057518010116054, guid: 1aad9d71867628243b943ca902f3d536, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278036479705261
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 6
+          modType: 1
+          value: 0.01
+        duration: 0
+        wholeRun: 1

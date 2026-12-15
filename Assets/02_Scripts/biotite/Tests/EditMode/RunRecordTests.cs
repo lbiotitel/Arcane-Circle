@@ -1,0 +1,110 @@
+using Items;
+using System.Collections.Generic;
+using Currencies;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using WagonSystem;
+
+namespace RunSystem.Tests
+{
+    // 하트·트로피 성적과 매 판 상점 규칙
+    public class RunRecordTests
+    {
+        // 하트를 다 잃으면 끝나고 우승은 아니다
+        [Test]
+        public void Lose_AllHearts_EndsWithoutClear()
+        {
+            RunRecord record = new RunRecord();
+            for (int i = 1; i < RunRecord.MAX_HEARTS; i++) record.Lose();
+            Assert.IsFalse(record.IsOver);
+            record.Lose();
+            Assert.IsTrue(record.IsOver);
+            Assert.IsFalse(record.IsCleared);
+        }
+
+        // 트로피를 다 모으면 우승으로 끝난다
+        [Test]
+        public void Win_GoalTrophies_Clears()
+        {
+            RunRecord record = new RunRecord();
+            for (int i = 1; i < RunRecord.GOAL_TROPHIES; i++) record.Win();
+            Assert.IsFalse(record.IsOver);
+            record.Win();
+            Assert.IsTrue(record.IsOver);
+            Assert.IsTrue(record.IsCleared);
+        }
+
+        // 덱에는 다른 종족 성만 빠지고, 그 종족 출신과 자주 나오는 태그 카드의 비중이 높다
+        [Test]
+        public void Deck_ExcludesOtherCastlesAndFavorsFaction()
+        {
+            List<WagonPartData> cards = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            FactionData orc = AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset");
+            RunDeck deck = new RunDeck(cards, ScriptableObject.CreateInstance<RunMapData>());
+            List<WagonPartData> hand = deck.Begin(orc);
+            Assert.AreEqual(3, hand.Count);
+            Assert.AreSame(orc.Castle, hand.Find(card => card.Kind == EWagonPartKind.Castle));
+            Assert.AreEqual(cards.Count - 6, deck.Cards.Count);
+            foreach (WagonPartData card in deck.Cards)
+            {
+                bool favored = card.Faction == EFaction.Orc;
+                foreach (ECardTag tag in card.Tags) favored |= tag == ECardTag.Summon || tag == ECardTag.Speed;
+                Assert.AreEqual(favored ? 2 : 1, deck.GetWeight(card), card.DisplayName);
+            }
+        }
+
+        // 첫 판에는 유니크·레전드가 나오지 않고, 늦은 판에는 네 등급이 모두 나온다
+        [Test]
+        public void Draw_FollowsGradeChanceOfRound()
+        {
+            List<WagonPartData> cards = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            RunDeck deck = new RunDeck(cards, ScriptableObject.CreateInstance<RunMapData>());
+            deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
+            HashSet<EItemGrade> late = new HashSet<EItemGrade>();
+            for (int i = 0; i < 500; i++)
+            {
+                Assert.LessOrEqual(deck.Draw(1).Grade, EItemGrade.Rare);
+                late.Add(deck.Draw(12).Grade);
+            }
+            Assert.AreEqual(4, late.Count);
+        }
+
+        // ㄱ자 부품은 뒤집은 모양과 같은 회전을 찾고, 두 번 뒤집으면 처음으로 돌아온다
+        [Test]
+        public void GetMirroredRotation_CornerShape_FlipsBack()
+        {
+            WagonPartData corner = AssetDatabase.LoadAssetAtPath<WagonPartData>("Assets/05_ScriptableObjects/Cards/Part_CornerWall.asset");
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.AreNotEqual(i, corner.GetMirroredRotation(i));
+                Assert.AreEqual(i, corner.GetMirroredRotation(corner.GetMirroredRotation(i)));
+            }
+        }
+
+        // 골드가 있으면 카드를 사서 창고에 넣고 칸을 비우며, 모자라면 못 산다
+        [Test]
+        public void TryBuy_SpendsGoldOnceAndFillsStorage()
+        {
+            List<WagonPartData> cards = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            RunDeck deck = new RunDeck(cards, ScriptableObject.CreateInstance<RunMapData>());
+            deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
+            CurrencyContainer wallet = new CurrencyContainer();
+            WagonLayout layout = new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one);
+            RunShop shop = new RunShop(deck, wallet, layout);
+            shop.Roll(1);
+            Assert.AreEqual(RunShop.OFFER_COUNT, shop.Offers.Count);
+            WagonPartData card = shop.Offers[0];
+            Assert.IsFalse(shop.TryBuy(0));
+            wallet.Add(ECurrencyType.Gold, card.Price);
+            Assert.IsTrue(shop.TryBuy(0));
+            Assert.AreEqual(0d, shop.Gold);
+            Assert.AreSame(card, layout.Storage[0].Data);
+            Assert.IsNull(shop.Offers[0]);
+            Assert.IsFalse(shop.TryBuy(0));
+        }
+    }
+}

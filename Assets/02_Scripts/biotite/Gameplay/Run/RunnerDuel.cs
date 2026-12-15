@@ -8,17 +8,16 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 준비할 때 왼쪽에 세운 적 마차를 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄우고 준 피해를 모은다
+    // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 매칭된 적 마차를 왼쪽에 세워 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄우고 준 피해를 모은다
     public class RunnerDuel : MonoBehaviour
     {
         [SerializeField] private RunnerWagon enemyWagon;    // 적 마차 모형·포탑·막사
         [SerializeField] private Wagon enemyEntity;         // 적 마차 전투 개체
         public RunnerWagon EnemyWagon => enemyWagon;
 
-        [SerializeField, Min(1f)] private float prepDistance = 16f;   // 준비 중 적 마차가 왼쪽 화면 밖에 서 있는 거리 (m)
+        [SerializeField, Min(1f)] private float prepDistance = 16f;   // 적 마차가 나타나는 왼쪽 화면 밖 거리 (m)
         [SerializeField, Min(1f)] private float closeSpeed = 3f;       // 출발 뒤 옆 자리로 옮겨 가는 속도 (m/초)
         private Vector3 lane;   // 적 마차가 싸울 때 달리는 옆 자리
-        public float PrepDistance => prepDistance;
         public WagonLayout EnemyLayout { get; private set; }   // 이번 적 마차 조립 모델
 
         private const float WRECK_BEHIND = 35f;       // 부서진 마차가 뒤로 처지는 거리 (m)
@@ -26,11 +25,11 @@ namespace RunSystem
 
         private RunnerWagon playerWagon;
         private Wagon playerEntity;
+        private FactionData playerFaction;   // 종족 패시브
+        private FactionData enemyFaction;
         private WagonData wagonData;   // 두 마차가 같이 쓰는 초기 스탯
         private RunMapData map;        // 옆 자리 간격·체력 배율
         private readonly object hpSource = new object();
-        private readonly object powerSource = new object();
-        private static readonly EStatType[] PowerStats = { EStatType.MaxHp, EStatType.Damage, EStatType.Attack };   // 적 배율을 거는 스탯 (피해는 포탑, 공격력은 병사가 따른다)
 
         private readonly List<Entity> playerSide = new List<Entity>();
         private readonly List<Entity> enemySide = new List<Entity>();
@@ -45,18 +44,22 @@ namespace RunSystem
         private readonly DuelTally tally = new DuelTally();
         public DuelTally Tally => tally;   // 이번(준비 중이면 지난) 대결에서 우리 부품이 준 피해
 
+        private readonly AbilityRunner abilities = new AbilityRunner();   // 두 마차의 카드 능력과 종족 패시브를 발동한다
+
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
 
         /// <summary>플레이어 마차와 공용 스탯·맵 규칙을 받아 진영을 만들고 적 마차를 치워 둔다.</summary>
         /// <param name="wagon">플레이어 마차 모형</param>
         /// <param name="entity">플레이어 마차 전투 개체</param>
+        /// <param name="faction">플레이어 종족</param>
         /// <param name="data">마차 초기 스탯</param>
         /// <param name="rules">옆 자리 간격·체력 배율</param>
         /// <param name="road">적 마차 바퀴도 굴릴 배경</param>
-        public void Init(RunnerWagon wagon, Wagon entity, WagonData data, RunMapData rules, RunnerTreadmill road)
+        public void Init(RunnerWagon wagon, Wagon entity, FactionData faction, WagonData data, RunMapData rules, RunnerTreadmill road)
         {
             playerWagon = wagon;
             playerEntity = entity;
+            playerFaction = faction;
             wagonData = data;
             map = rules;
             playerSide.Add(playerEntity);
@@ -65,6 +68,9 @@ namespace RunSystem
             enemyEntity.OnDamaged += HandleEnemyDamaged;
             enemyEntity.OnDied += HandleEnemyDied;
             enemyWagon.OnUnitDamaged += HandleEnemyUnitDamaged;
+            playerWagon.OnUnitDamaged += HandlePlayerUnitDamaged;
+            playerWagon.OnTriggered += HandlePlayerTriggered;
+            enemyWagon.OnTriggered += HandleEnemyTriggered;
             playerEntity.SetFrontSide(-1f);
             enemyEntity.SetFrontSide(1f);
             enemyWagon.Init(road);
@@ -75,27 +81,41 @@ namespace RunSystem
         private void OnDestroy()
         {
             if (playerEntity != null) playerEntity.OnDamaged -= HandlePlayerDamaged;
-            if (enemyWagon != null) enemyWagon.OnUnitDamaged -= HandleEnemyUnitDamaged;
+            if (playerWagon != null)
+            {
+                playerWagon.OnUnitDamaged -= HandlePlayerUnitDamaged;
+                playerWagon.OnTriggered -= HandlePlayerTriggered;
+            }
+            if (enemyWagon != null)
+            {
+                enemyWagon.OnUnitDamaged -= HandleEnemyUnitDamaged;
+                enemyWagon.OnTriggered -= HandleEnemyTriggered;
+            }
             if (enemyEntity == null) return;
             enemyEntity.OnDamaged -= HandleEnemyDamaged;
             enemyEntity.OnDied -= HandleEnemyDied;
         }
 
+        /// <summary>싸우는 중이면 카드 능력을 돌린다.</summary>
+        private void Update()
+        {
+            abilities.Tick(Time.deltaTime);
+        }
+
         /// <summary>조립 모델대로 적 마차를 플레이어 마차 왼쪽에 같은 방향으로 세운다 (이미 서 있으면 바꾼다).</summary>
         /// <param name="layout">적 마차 조립 모델</param>
-        /// <param name="power">적 체력·공격 배율</param>
-        /// <param name="fortress">적 종족의 이동 요새, 없으면 null</param>
-        public void Raise(WagonLayout layout, float power, FortressData fortress)
+        /// <param name="faction">적 종족 (이동 요새·패시브)</param>
+        public void Raise(WagonLayout layout, FactionData faction)
         {
             enemySide.Clear();
             EnemyLayout = layout;
+            enemyFaction = faction;
             lane = playerWagon.transform.position + Vector3.left * map.LaneGap;
             enemyWagon.transform.SetPositionAndRotation(playerWagon.transform.position + Vector3.left * prepDistance, Quaternion.identity);
             enemyWagon.gameObject.SetActive(true);
             enemyEntity.Init(wagonData);
             ScaleHp(enemyEntity);
-            foreach (EStatType type in PowerStats) enemyEntity.Stats.AddModifier(type, new StatModifier(power - 1d, EStatModType.PercentMult, powerSource));
-            enemyWagon.SetFortress(fortress);
+            enemyWagon.SetFortress(faction.Fortress);
             enemyWagon.Rebuild(layout, playerSide, enemySide, false);
             new WagonStatApplier(enemyEntity.Stats).Apply(layout);
             enemyWagon.ConfigureTurrets(layout, enemyEntity);
@@ -112,7 +132,7 @@ namespace RunSystem
             return enemyWagon.transform.position == lane;
         }
 
-        /// <summary>두 마차의 포탑·막사·체력 재생을 켜거나 끈다. 켤 때 준 피해를 새로 센다.</summary>
+        /// <summary>두 마차의 포탑·막사·체력 재생·카드 능력을 켜거나 끈다. 켤 때 준 피해를 새로 센다.</summary>
         /// <param name="on">싸울지</param>
         public void SetFighting(bool on)
         {
@@ -121,6 +141,8 @@ namespace RunSystem
             enemyWagon.SetFiring(on);
             playerEntity.SetRegenerating(on);
             enemyEntity.SetRegenerating(on);
+            if (on) abilities.Begin(playerWagon.Layout, playerWagon, enemyWagon.Layout, enemyWagon, playerFaction.Passives, enemyFaction.Passives);
+            else abilities.End();
         }
 
         /// <summary>부서진 적 마차를 기울이며 뒤로 처지게 하고, 끝나면 치운 뒤 알린다.</summary>
@@ -140,7 +162,7 @@ namespace RunSystem
         }
 
         /// <summary>적 마차를 치운다 (병사는 싸움을 끌 때 막사가 치운다).</summary>
-        private void Clear()
+        public void Clear()
         {
             enemyWagon.gameObject.SetActive(false);
             enemySide.Clear();
@@ -158,6 +180,7 @@ namespace RunSystem
         /// <param name="result">받은 피해</param>
         private void HandlePlayerDamaged(Entity entity, DamageResult result)
         {
+            RaiseHit(EDuelSide.Enemy, playerEntity.Struck, result);
             PlayHit(playerWagon);
         }
 
@@ -167,6 +190,7 @@ namespace RunSystem
         private void HandleEnemyDamaged(Entity entity, DamageResult result)
         {
             Record(result);
+            RaiseHit(EDuelSide.Player, enemyEntity.Struck, result);
             PlayHit(enemyWagon);
         }
 
@@ -176,6 +200,26 @@ namespace RunSystem
         private void HandleEnemyUnitDamaged(Entity unit, DamageResult result)
         {
             Record(result);
+            RaiseHit(EDuelSide.Player, unit as IStatusTarget, result);
+        }
+
+        /// <summary>우리 병사가 맞으면 적의 명중으로 알린다.</summary>
+        /// <param name="unit">맞은 병사</param>
+        /// <param name="result">피해 결과</param>
+        private void HandlePlayerUnitDamaged(Entity unit, DamageResult result)
+        {
+            RaiseHit(EDuelSide.Enemy, unit as IStatusTarget, result);
+        }
+
+        /// <summary>부품이나 그 막사의 병사가 직접 맞힌 피해면 명중 사건을 알린다 (상태이상 피해와 능력으로 부른 병사는 뺀다).</summary>
+        /// <param name="side">맞힌 편</param>
+        /// <param name="target">맞은 병사나 부품</param>
+        /// <param name="result">피해 결과</param>
+        private void RaiseHit(EDuelSide side, IStatusTarget target, DamageResult result)
+        {
+            if (result.IsStatus || target == null || !(result.Attacker is IPartAttacker attacker)) return;
+            if (attacker is RunnerEscort escort && escort.Card != escort.Part.Data) return;
+            abilities.Raise(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target));
         }
 
         /// <summary>우리 부품이 준 피해면 그 부품 몫으로 더한다.</summary>
@@ -191,6 +235,24 @@ namespace RunSystem
         {
             wagon.PlayHit();
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
+        }
+
+        /// <summary>플레이어 마차에서 일어난 사건을 능력에 넘긴다.</summary>
+        /// <param name="trigger">사건 종류</param>
+        /// <param name="part">일으킨 부품</param>
+        /// <param name="point">일어난 자리</param>
+        private void HandlePlayerTriggered(ETrigger trigger, PlacedPart part, Vector3 point)
+        {
+            abilities.Raise(new DuelEvent(trigger, EDuelSide.Player, part, point));
+        }
+
+        /// <summary>적 마차에서 일어난 사건을 능력에 넘긴다.</summary>
+        /// <param name="trigger">사건 종류</param>
+        /// <param name="part">일으킨 부품</param>
+        /// <param name="point">일어난 자리</param>
+        private void HandleEnemyTriggered(ETrigger trigger, PlacedPart part, Vector3 point)
+        {
+            abilities.Raise(new DuelEvent(trigger, EDuelSide.Enemy, part, point));
         }
 
         /// <summary>적 마차가 부서졌음을 알린다.</summary>

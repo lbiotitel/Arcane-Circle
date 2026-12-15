@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uB9C8\uB825 \uD3EC\uD0D1"
   grade: 0
   description: 
-  price: 50
+  price: 20
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -24,11 +24,15 @@ MonoBehaviour:
   icon: {fileID: 1251170507, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.55, g: 0.6, b: 1, a: 1}
   kind: 1
+  tags: 01000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
   neighborBonuses: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
   levelModels: []
   attack: {fileID: 11400000, guid: 0789c613d4570e941846d991d53e2300, type: 2}
   turretStats:
@@ -59,3 +63,6 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  references:
+    version: 2
+    RefIds: []
