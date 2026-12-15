@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1519952297691165500, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 2204924225467628160, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9
@@ -63,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 4066511904316814235, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
       propertyPath: m_Name
       value: TurretDemonCastle_Main
+      objectReference: {fileID: 0}
+    - target: {fileID: 6766051728532528700, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.175
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

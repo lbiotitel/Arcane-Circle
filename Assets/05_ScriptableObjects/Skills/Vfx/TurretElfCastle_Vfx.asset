@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TurretElfCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 806584117922673780, guid: 9f88b6c4ab4ffc748924809d2cd0145f, type: 3}
+  scale: 0.6
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,4 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 4913240785680922596, guid: 8d4c929339427134ebdd342c99ef56a6, type: 3}
+  impactScale: 0.29
   impactLifetime: 2

@@ -26,6 +26,7 @@ MonoBehaviour:
   kind: 8
   shape:
   - {x: 0, y: 0}
+  hp: 30
   stats: []
   neighborBonuses: []
   levelModels:
@@ -35,7 +36,8 @@ MonoBehaviour:
   - {fileID: 4024673239279432114, guid: aae4f4f62f1d18749b10c46cc1c2c182, type: 3}
   - {fileID: 3378121761471521237, guid: 594bcc3a7de5a304ab70a011e099a63d, type: 3}
   unitAttack: {fileID: 11400000, guid: 124918ca2decae1488e6835ce04b5dcd, type: 2}
+  unitSquad: 6
   unitCooldown: 10
   unitLifetime: 18
   unitRange: 2
-  unitAnimator: {fileID: 0}
+  unitAnimator: {fileID: 22100000, guid: be771db8dbd4d35409d4eccce73c62db, type: 2}

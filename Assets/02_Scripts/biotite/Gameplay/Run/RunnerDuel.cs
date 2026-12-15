@@ -8,19 +8,19 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 준비할 때 왼쪽에 세운 적 마차를 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄운다
+    // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 준비할 때 왼쪽에 세운 적 마차를 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄우고 준 피해를 모은다
     public class RunnerDuel : MonoBehaviour
     {
         [SerializeField] private RunnerWagon enemyWagon;    // 적 마차 모형·포탑·막사
         [SerializeField] private Wagon enemyEntity;         // 적 마차 전투 개체
+        public RunnerWagon EnemyWagon => enemyWagon;
 
-        [SerializeField, Min(1f)] private float prepDistance = 6.5f;   // 준비 중 적 마차가 왼쪽에 서 있는 거리 (m)
+        [SerializeField, Min(1f)] private float prepDistance = 16f;   // 준비 중 적 마차가 왼쪽 화면 밖에 서 있는 거리 (m)
         [SerializeField, Min(1f)] private float closeSpeed = 3f;       // 출발 뒤 옆 자리로 옮겨 가는 속도 (m/초)
         private Vector3 lane;   // 적 마차가 싸울 때 달리는 옆 자리
         public float PrepDistance => prepDistance;
         public WagonLayout EnemyLayout { get; private set; }   // 이번 적 마차 조립 모델
 
-        [SerializeField] private DamageTextSpawner damageText;
         private const float WRECK_BEHIND = 35f;       // 부서진 마차가 뒤로 처지는 거리 (m)
         private const float WRECK_DURATION = 1.6f;    // 부서진 마차가 기울며 뒤로 처지는 시간 (초)
 
@@ -38,9 +38,12 @@ namespace RunSystem
         public List<Entity> EnemySide => enemySide;     // 적 마차와 살아 있는 병사, 적이 없으면 빔
 
         public Vector3 Center => playerWagon.transform.position + Vector3.left * (map.LaneGap * 0.5f);   // 두 마차 가운데
-        public float Width => map.LaneGap + playerWagon.Reach + enemyWagon.Reach;                         // 두 마차를 감싸는 폭 (m)
+        public float Width => map.LaneGap + playerWagon.ViewReach + enemyWagon.ViewReach;                 // 두 마차를 다리·바퀴까지 감싸는 폭 (m)
 
         public float EnemyHpRatio => (float)(enemyEntity.Hp / enemyEntity.MaxHp);   // 적 마차에 남은 체력 (0~1)
+
+        private readonly DuelTally tally = new DuelTally();
+        public DuelTally Tally => tally;   // 이번(준비 중이면 지난) 대결에서 우리 부품이 준 피해
 
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
 
@@ -61,6 +64,9 @@ namespace RunSystem
             playerEntity.OnDamaged += HandlePlayerDamaged;
             enemyEntity.OnDamaged += HandleEnemyDamaged;
             enemyEntity.OnDied += HandleEnemyDied;
+            enemyWagon.OnUnitDamaged += HandleEnemyUnitDamaged;
+            playerEntity.SetFrontSide(-1f);
+            enemyEntity.SetFrontSide(1f);
             enemyWagon.Init(road);
             Clear();
         }
@@ -69,6 +75,7 @@ namespace RunSystem
         private void OnDestroy()
         {
             if (playerEntity != null) playerEntity.OnDamaged -= HandlePlayerDamaged;
+            if (enemyWagon != null) enemyWagon.OnUnitDamaged -= HandleEnemyUnitDamaged;
             if (enemyEntity == null) return;
             enemyEntity.OnDamaged -= HandleEnemyDamaged;
             enemyEntity.OnDied -= HandleEnemyDied;
@@ -77,7 +84,8 @@ namespace RunSystem
         /// <summary>조립 모델대로 적 마차를 플레이어 마차 왼쪽에 같은 방향으로 세운다 (이미 서 있으면 바꾼다).</summary>
         /// <param name="layout">적 마차 조립 모델</param>
         /// <param name="power">적 체력·공격 배율</param>
-        public void Raise(WagonLayout layout, float power)
+        /// <param name="fortress">적 종족의 이동 요새, 없으면 null</param>
+        public void Raise(WagonLayout layout, float power, FortressData fortress)
         {
             enemySide.Clear();
             EnemyLayout = layout;
@@ -87,6 +95,7 @@ namespace RunSystem
             enemyEntity.Init(wagonData);
             ScaleHp(enemyEntity);
             foreach (EStatType type in PowerStats) enemyEntity.Stats.AddModifier(type, new StatModifier(power - 1d, EStatModType.PercentMult, powerSource));
+            enemyWagon.SetFortress(fortress);
             enemyWagon.Rebuild(layout, playerSide, enemySide, false);
             new WagonStatApplier(enemyEntity.Stats).Apply(layout);
             enemyWagon.ConfigureTurrets(layout, enemyEntity);
@@ -103,10 +112,11 @@ namespace RunSystem
             return enemyWagon.transform.position == lane;
         }
 
-        /// <summary>두 마차의 포탑·막사·체력 재생을 켜거나 끈다.</summary>
+        /// <summary>두 마차의 포탑·막사·체력 재생을 켜거나 끈다. 켤 때 준 피해를 새로 센다.</summary>
         /// <param name="on">싸울지</param>
         public void SetFighting(bool on)
         {
+            if (on) tally.Clear();
             playerWagon.SetFiring(on);
             enemyWagon.SetFiring(on);
             playerEntity.SetRegenerating(on);
@@ -143,22 +153,36 @@ namespace RunSystem
             entity.Stats.AddModifier(EStatType.MaxHp, new StatModifier(map.HpScale - 1d, EStatModType.PercentMult, hpSource));
         }
 
-        /// <summary>플레이어 마차가 맞은 연출과 붉은 피해 숫자를 띄운다.</summary>
+        /// <summary>플레이어 마차가 맞은 연출을 띄운다.</summary>
         /// <param name="entity">맞은 마차</param>
         /// <param name="result">받은 피해</param>
         private void HandlePlayerDamaged(Entity entity, DamageResult result)
         {
-            damageText.ShowOnScreen(Camera.main.WorldToScreenPoint(entity.TargetPoint.position), result, true);
             PlayHit(playerWagon);
         }
 
-        /// <summary>적 마차가 맞은 연출을 띄운다.</summary>
+        /// <summary>적 마차가 맞은 피해를 모으고 맞은 연출을 띄운다.</summary>
         /// <param name="entity">맞은 마차</param>
         /// <param name="result">받은 피해</param>
         private void HandleEnemyDamaged(Entity entity, DamageResult result)
         {
-            damageText.Show(entity.TargetPoint.position, result);
+            Record(result);
             PlayHit(enemyWagon);
+        }
+
+        /// <summary>적 병사가 맞은 피해를 모은다.</summary>
+        /// <param name="unit">맞은 병사</param>
+        /// <param name="result">받은 피해</param>
+        private void HandleEnemyUnitDamaged(Entity unit, DamageResult result)
+        {
+            Record(result);
+        }
+
+        /// <summary>우리 부품이 준 피해면 그 부품 몫으로 더한다.</summary>
+        /// <param name="result">적이 받은 피해</param>
+        private void Record(DamageResult result)
+        {
+            if (result.Attacker is IPartAttacker attacker) tally.Add(attacker.Part, result.Amount);
         }
 
         /// <summary>맞은 마차를 튀기고 번쩍이며 맞는 소리를 낸다.</summary>

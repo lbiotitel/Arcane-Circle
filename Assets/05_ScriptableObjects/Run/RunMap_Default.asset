@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::RunSystem.RunMapData
   encounterGap: 250
   encountersPerRegion: 4
-  laneGap: 9
-  hpScale: 3
+  laneGap: 11
+  hpScale: 1
   budgetByDay:
     serializedVersion: 2
     m_Curve:
@@ -287,6 +287,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  rivalCount: 4
   regions:
   - faction: 1
     cargo:
@@ -392,6 +393,38 @@ MonoBehaviour:
         chance: 0.58
         countRange: {x: 1, y: 1}
       - loot: {fileID: 11400000, guid: 92a254e6a39029849a318772d4734efb, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
+  - faction: 5
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: b5b4b0804e7e88a44b72a2a9b219492f, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: f5ec777e006cd054d8fe846e2018fda4, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 3fd74756af659024e9f9526a88d42f38, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 7e874c330a031ab46b5c8c2432c800a3, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
+  - faction: 6
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: b5b4b0804e7e88a44b72a2a9b219492f, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: f5ec777e006cd054d8fe846e2018fda4, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 3fd74756af659024e9f9526a88d42f38, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 7e874c330a031ab46b5c8c2432c800a3, type: 2}
         chance: 0.58
         countRange: {x: 1, y: 1}
     theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}

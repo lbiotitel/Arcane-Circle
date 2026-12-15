@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 포탑·성, 카드 스탯으로 만든 자기 스탯으로 사거리 안 가장 가까운 상대 전투원(마차·병사)을 쏜다
-    public class RunnerTurret : Entity
+    // 마차 포탑·성, 카드 스탯으로 만든 자기 스탯으로 사거리 안 가장 가까운 상대 전투원을 쏜다 (마차면 상대 쪽 줄의 부품부터)
+    public class RunnerTurret : Entity, IPartAttacker
     {
         private static readonly List<SkillData> NoSkills = new List<SkillData>();
 
@@ -18,15 +18,19 @@ namespace WagonSystem
         private readonly object statSource = new object();   // 부품 스탯·이웃 보너스·마차 성장분 수정자의 출처
         private bool firing;
 
+        public PlacedPart Part { get; private set; }
+
         public override Transform CastPoint => muzzle != null ? muzzle : transform;
 
         /// <summary>카드 스탯·평타로 포탑을 준비한다.</summary>
-        /// <param name="card">포탑·성 카드</param>
+        /// <param name="part">포탑·성 부품</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="headTransform">도는 머리</param>
         /// <param name="muzzleTransform">총구</param>
-        public void Init(TurretCardData card, IReadOnlyList<Entity> targets, Transform headTransform, Transform muzzleTransform)
+        public void Init(PlacedPart part, IReadOnlyList<Entity> targets, Transform headTransform, Transform muzzleTransform)
         {
+            Part = part;
+            TurretCardData card = (TurretCardData)part.Data;
             hostiles = targets;
             head = headTransform;
             muzzle = muzzleTransform;
@@ -58,12 +62,13 @@ namespace WagonSystem
             firing = on;
         }
 
-        /// <summary>쏘는 중이면 사거리 안 가장 가까운 상대 전투원을 쏜다.</summary>
+        /// <summary>쏘는 중이면 사거리 안 가장 가까운 상대 전투원을, 마차면 그 앞줄 부품을 쏜다.</summary>
         private void Update()
         {
             Caster.Tick(Time.deltaTime);
             if (!firing || hostiles == null) return;
-            Entity target = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
+            Entity nearest = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
+            ITargetable target = nearest is Wagon wagon ? wagon.GetTarget(transform.position) : nearest;
             if (target == null) return;
             Face(target.Position);
             Caster.TryBasicAttack(target.Position, target, null);

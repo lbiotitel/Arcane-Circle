@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 228716660938347150, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.075
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543726793850261258, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200682504069285025, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 6460257270075343260, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

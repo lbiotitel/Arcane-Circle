@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ArcherPost_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 3260385576940821322, guid: 65fcc0a4e57f752459cf24e6a05ff6e0, type: 3}
+  scale: 1
   spawnOrigin: 0
   motionType: 0
   duration: 0.35
@@ -25,4 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 0}
+  impactScale: 1
   impactLifetime: 2

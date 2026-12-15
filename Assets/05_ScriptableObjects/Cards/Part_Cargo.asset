@@ -27,6 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  hp: 20
   stats:
   - type: 28
     modType: 0

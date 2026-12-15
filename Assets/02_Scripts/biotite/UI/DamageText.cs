@@ -31,15 +31,17 @@ public class DamageText : MonoBehaviour
     /// <param name="screenPosition">띄울 화면 좌표 (px)</param>
     /// <param name="result">표시할 피해 결과</param>
     /// <param name="playerHit">플레이어가 맞은 피해인지 (빨강, 앞에 -)</param>
+    /// <param name="scale">숫자 크기와 움직이는 거리 비율</param>
     /// <param name="onFinished">연출이 끝났을 때 호출 (풀 반납)</param>
-    public void Play(Vector2 screenPosition, DamageResult result, bool playerHit, Action<DamageText> onFinished)
+    public void Play(Vector2 screenPosition, DamageResult result, bool playerHit, float scale, Action<DamageText> onFinished)
     {
         transform.DOKill();
         label.DOKill();
-        float canvasScale = transform.lossyScale.y / Mathf.Max(baseScale.y, 0.0001f);   // 기준 해상도 px → 실제 화면 px
+        transform.localScale = baseScale;   // 지난번 크기가 남아 있으면 아래 비율이 틀어진다
+        float canvasScale = transform.lossyScale.y / Mathf.Max(baseScale.y, 0.0001f) * scale;   // 기준 해상도 px → 실제 화면 px
         float jitter = playerHit ? 0f : UnityEngine.Random.Range(-jitterX, jitterX);   // 맞은 피해는 떨어지며 흩어지므로 시작은 가운데
         transform.position = screenPosition + Vector2.right * jitter * canvasScale;
-        transform.localScale = baseScale * (result.IsCritical ? 1.5f : 1f);
+        transform.localScale = baseScale * (result.IsCritical ? 1.5f * scale : scale);
         string amount = NumberFormatter.ToKorean(Math.Ceiling(result.Amount));   // 소수 피해가 0으로 보이지 않게 올린다
         label.text = playerHit ? "-" + amount : amount;
         label.color = playerHit ? playerHitColor : result.IsCritical ? critColor : normalColor;
@@ -57,7 +59,7 @@ public class DamageText : MonoBehaviour
         sequence.Insert(duration * 0.2f, DOTween.ToAlpha(() => label.color, color => label.color = color, 0f, duration * 0.8f).SetTarget(label));   // 움직이는 동안 흐려진다
         if (result.IsCritical)
         {
-            sequence.Insert(0f, transform.DOPunchScale(baseScale * 0.5f, 0.25f, 6, 0.6f));
+            sequence.Insert(0f, transform.DOPunchScale(baseScale * (0.5f * scale), 0.25f, 6, 0.6f));
         }
         sequence.OnComplete(() => onFinished(this));
     }

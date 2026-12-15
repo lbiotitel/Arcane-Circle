@@ -205,7 +205,8 @@ namespace RunEditor
             EditorGUILayout.Space();
 
             serialized.Update();
-            EditorGUILayout.LabelField("지역 (판마다 섞어 차례로 지남, 테마는 맵 테마 탭에서 만든다)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("적 종족과 땅 (판마다 몇 종족을 골라 섞음, 테마는 맵 테마 탭에서 만든다)", EditorStyles.boldLabel);
+            DrawProperties("rivalCount");
             EditorGUILayout.PropertyField(serialized.FindProperty("regions"), true);
             serialized.ApplyModifiedProperties();
 

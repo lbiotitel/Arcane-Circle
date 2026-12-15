@@ -13,23 +13,20 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 러너 씬 진입점, 메인에서 고른 종족으로 시작 카드를 받고 판 진행(준비 → [상단 대결 → 화물 정리]×4 → 영주 도시 장사 → 준비 → 영주 대결 → 보상 반복)을 상태 머신으로 돌린다
+    // 러너 씬 진입점, 메인에서 고른 종족으로 시작 카드를 받고 판 진행([준비 → 상단 대결 → 보상(카드·화물)]×4 → 영주 도시 장사 → 준비 → 영주 대결 → 보상 반복)을 상태 머신으로 돌린다
     public class RunnerController : MonoBehaviour
     {
-        private const int START_CARDS = 3;   // 시작할 때 받는 계약 종족 카드 수
-
         [SerializeField, Range(0.1f, 10f)] private float walkSpeedScale = 1.5f;   // 이동 속도 스탯에 곱할 배율
 
         [SerializeField, FormerlySerializedAs("cardPool")] private List<WagonPartData> allCards = new List<WagonPartData>();   // 공용·종족 카드 전체
-        [SerializeField] private WagonPartData startPlank;    // 시작할 때 2장 주는 판자
-        [SerializeField] private WagonPartData startTurret;   // 시작 카드에 포탑이 없으면 주는 기본 포탑
+        [SerializeField] private List<FactionData> factions = new List<FactionData>();   // 종족 전체, 종족마다 타는 이동 요새를 찾는다
         [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
 
         [SerializeField] private RunMapData map;   // 맵 규칙 (상단 수·적 예산·보상·지역), Run Editor에서 고친다
 
         [SerializeField] private Vector2Int gridSize = new Vector2Int(9, 11);   // 마차 조립 격자 칸 수
         [SerializeField] private RectInt chassis = new RectInt(3, 4, 3, 3);     // 뗄 수 없는 기본 차대
-        [SerializeField] private Vector2Int driverCell = new Vector2Int(4, 5);  // 마부 자리 (성을 놓는 칸)
+        [SerializeField] private Vector2Int driverCell = new Vector2Int(4, 5);  // 차대의 가운데 칸 (모형 위치의 기준)
 
         [SerializeField] private RunnerTreadmill treadmill;
         [SerializeField] private RunnerDuel duel;            // 적 마차와 대결
@@ -46,6 +43,7 @@ namespace RunSystem
         [SerializeField] private RunScreenLayout screenLayout;   // 옆 패널 밀어 넣기·빼기
         [SerializeField] private RunnerPrepPanel prepPanel;
         [SerializeField] private WagonWorkshopUI workshop;
+        [SerializeField] private DuelResultUI resultUI;           // 준비 화면의 지난 대결 준 피해
         [SerializeField] private PartCardUI cardUI;               // 대결 보상 카드 고르기
         [SerializeField] private MorningShopUI shopUI;
         [SerializeField] private BackpackUI backpackUI;           // 전투 씬의 가방 창을 복사해 둔 것, 대결 뒤 화물을 정리한다
@@ -65,6 +63,9 @@ namespace RunSystem
         {
             wagonEntity.Init(wagonData);
             wagon.Init(treadmill);
+            context.Factions = factions;
+            context.Faction = Managers.Player.SelectedFaction ?? testFaction;
+            wagon.SetFortress(context.FortressOf(context.Faction));
             duel.Init(wagon, wagonEntity, wagonData, map, treadmill);
 
             BattleRun run = new BattleRun();
@@ -82,7 +83,6 @@ namespace RunSystem
             BeginRun();
             machine = new StateMachine(new PrepState(context));
             machine.AddState(new DuelState(context));
-            machine.AddState(new LootState(context));
             machine.AddState(new RewardState(context));
             machine.AddState(new TradeState(context));
             machine.AddState(new DeadState(context, ReturnToSelect));
@@ -93,9 +93,8 @@ namespace RunSystem
         /// <param name="run">짐 더미와 가방</param>
         private void FillContext(BattleRun run)
         {
-            context.Faction = Managers.Player.SelectedFaction ?? testFaction;
             context.Map = map;
-            context.Deck = new RunDeck(allCards, startPlank, startTurret);
+            context.Deck = new RunDeck(allCards);
             context.Route = new RegionRoute(map);
             context.EnemyBuilder = new EnemyWagonBuilder(allCards, gridSize, chassis, driverCell);
             context.Layout = layout;
@@ -111,6 +110,7 @@ namespace RunSystem
             context.HUD = runnerHUD;
             context.PrepPanel = prepPanel;
             context.ScreenLayout = screenLayout;
+            context.ResultUI = resultUI;
             context.CardUI = cardUI;
             context.BackpackUI = backpackUI;
             context.ShopUI = shopUI;
@@ -119,7 +119,7 @@ namespace RunSystem
         /// <summary>계약 종족으로 덱·시작 패를 만들어 창고에 넣고 시작 골드를 준 뒤, 가방·이긴 수·날짜·지역을 처음으로 돌린다.</summary>
         private void BeginRun()
         {
-            layout.Reset(context.Deck.Begin(context.Faction, START_CARDS));
+            layout.Reset(context.Deck.Begin(context.Faction));
             context.Run.Begin(Time.time, context.BagSlots());
             context.Wins = 0;
             context.Day = 0;
@@ -161,9 +161,9 @@ namespace RunSystem
         {
             wagon.Rebuild(layout, duel.EnemySide, duel.PlayerSide, true);
             RefreshStats();
-            viewCamera.Frame(wagon.Reach);
+            viewCamera.Frame(wagon.Reach, wagon.DeckTop);
             Vector2 grid = (Vector2)gridSize * RunnerWagon.CELL_SIZE;
-            viewCamera.FramePrep(wagon.transform.TransformPoint(RunnerWagon.CellToLocal(layout, (Vector2)(gridSize - Vector2Int.one) * 0.5f, wagon.DeckTop)), new Vector2(grid.x + duel.PrepDistance * 2f, grid.y));
+            viewCamera.FramePrep(wagon.transform.TransformPoint(RunnerWagon.CellToLocal(layout, (Vector2)(gridSize - Vector2Int.one) * 0.5f, wagon.DeckTop)), grid);
         }
 
         /// <summary>부품 스탯을 마차에 다시 걸고 포탑을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>

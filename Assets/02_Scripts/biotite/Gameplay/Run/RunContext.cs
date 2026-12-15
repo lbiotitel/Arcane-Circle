@@ -13,6 +13,7 @@ namespace RunSystem
     {
         public StateMachine Machine { get; set; }
         public EFaction Faction { get; set; }   // 계약한 종족
+        public IReadOnlyList<FactionData> Factions { get; set; }   // 종족 전체, 종족의 이동 요새를 찾는다
         public int Day { get; set; }             // 이번 판 몇째 날 (상단 대결을 준비할 때마다 오른다)
         public int Wins { get; set; }            // 이번 판에 부순 적 마차 수
 
@@ -37,7 +38,8 @@ namespace RunSystem
 
         public RunnerHUD HUD { get; set; }
         public RunnerPrepPanel PrepPanel { get; set; }
-        public RunScreenLayout ScreenLayout { get; set; }   // 준비 중엔 옆 패널을 빼고 화면을 넓힌다
+        public RunScreenLayout ScreenLayout { get; set; }   // 준비·대결 중엔 옆 패널을 빼고 화면을 넓힌다
+        public DuelResultUI ResultUI { get; set; }   // 준비 화면의 지난 대결 준 피해
         public PartCardUI CardUI { get; set; }
         public BackpackUI BackpackUI { get; set; }
         public MorningShopUI ShopUI { get; set; }
@@ -52,6 +54,15 @@ namespace RunSystem
             return (float)WagonEntity.Stats.GetValue(EStatType.MoveSpeed) * WalkSpeedScale;
         }
 
+        /// <summary>그 종족이 타는 이동 요새를 찾는다.</summary>
+        /// <param name="faction">종족</param>
+        /// <returns>이동 요새, 없으면 null (바퀴 마차)</returns>
+        public FortressData FortressOf(EFaction faction)
+        {
+            foreach (FactionData data in Factions) if (data.Faction == faction) return data.Fortress;
+            return null;
+        }
+
         /// <summary>가방 칸 수(짐칸으로 오르는 스탯)를 구한다.</summary>
         /// <returns>열린 칸 수</returns>
         public int BagSlots()
@@ -59,12 +70,12 @@ namespace RunSystem
             return (int)WagonEntity.Stats.GetValue(EStatType.BackpackSlots);
         }
 
-        /// <summary>지금 지역의 화물 테이블을 그날 횟수만큼 굴려 화물 더미에 쌓는다.</summary>
+        /// <summary>부순 적 종족의 화물 테이블을 그날 횟수만큼 굴려 화물 더미에 쌓는다.</summary>
         public void RollCargo()
         {
             for (int i = Map.CargoRolls(Day); i > 0; i--)
             {
-                Route.Current.Cargo.Roll(random, rolled);
+                Route.Enemy.Cargo.Roll(random, rolled);
                 foreach ((LootData loot, int count) in rolled) Run.RoomLoot.Add(loot, count);
             }
         }

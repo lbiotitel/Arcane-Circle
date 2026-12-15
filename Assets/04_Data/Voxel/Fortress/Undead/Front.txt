@@ -1,0 +1,33 @@
+# 언데드 요새 앞 — 거인의 해골
+levels 1
+size 28 28 24
+1 box 11 7 0 16 12 4 bone
+1 box 4 9 4 23 25 17 bone
+1 box 6 26 6 21 27 15 bone
+1 box 3 12 6 24 22 14 bone
+1 box 5 10 18 22 24 19 bone
+1 box 7 7 9 20 9 20 bone
+1 box 6 14 18 11 19 19 cloth_black
+1 box 16 14 18 21 19 19 cloth_black
+1 box 7 15 18 10 18 18 glow_soul
+1 box 17 15 18 20 18 18 glow_soul
+1 box 8 16 19 9 17 19 glow_soul
+1 box 18 16 19 19 17 19 glow_soul
+1 box 12 11 19 15 13 19 cloth_black
+1 box 13 14 19 14 14 19 cloth_black
+1 box 7 5 19 8 8 21 bone
+1 box 10 5 19 11 8 21 bone
+1 box 13 5 19 14 8 21 bone
+1 box 16 5 19 17 8 21 bone
+1 box 19 5 19 20 8 21 bone
+1 box 6 1 8 21 3 20 bone
+1 box 5 2 7 6 8 11 bone
+1 box 21 2 7 22 8 11 bone
+1 box 8 3 9 19 3 17 cloth_black
+1 box 7 3 19 8 4 21 bone
+1 box 10 3 19 11 4 21 bone
+1 box 13 3 19 14 4 21 bone
+1 box 16 3 19 17 4 21 bone
+1 box 19 3 19 20 4 21 bone
+1 box 17 20 17 18 25 17 grave_dark
+1 box 19 22 16 20 24 17 grave_dark

@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: TurretStarBowTower_Main
       objectReference: {fileID: 0}
+    - target: {fileID: 1417707213581111288, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624966281180481852, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.075
+      objectReference: {fileID: 0}
     - target: {fileID: 4625607647778589653, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.3

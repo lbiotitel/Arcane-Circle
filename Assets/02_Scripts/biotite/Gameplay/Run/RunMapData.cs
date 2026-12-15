@@ -26,6 +26,7 @@ namespace RunSystem
         [SerializeField, Min(1f)] private float lordEssence = 3f;    // 영주 정수 배율
         [SerializeField] private AnimationCurve cargoRollsByDay = AnimationCurve.Linear(1f, 1f, 20f, 3f);   // 몇째 날 → 화물 테이블을 굴리는 횟수
 
+        [SerializeField, Min(1)] private int rivalCount = 4;   // 한 판에 나오는 적 종족 수, 지역 후보에서 계약한 종족을 빼고 고른다
         [SerializeField] private List<RunnerRegion> regions = new List<RunnerRegion>();   // 지역 후보, 판마다 섞어 차례로 지난다
 
         public float EncounterGap => encounterGap;
@@ -33,6 +34,7 @@ namespace RunSystem
         public float LaneGap => laneGap;
         public float HpScale => hpScale;
         public float StartGold => startGold;
+        public int RivalCount => rivalCount;
         public IReadOnlyList<RunnerRegion> Regions => regions;
 
         /// <summary>그날 적 마차를 짤 예산을 곡선에서 읽는다.</summary>

@@ -39,9 +39,10 @@ namespace UISystem
         /// <param name="wins">부순 적 마차 수</param>
         /// <param name="essence">이번 판에 얻은 정수</param>
         /// <param name="lostGold">잃은 골드</param>
-        public void ShowDeath(int day, float distance, int wins, double essence, double lostGold)
+        /// <param name="damage">마지막 대결에서 준 피해</param>
+        public void ShowDeath(int day, float distance, int wins, double essence, double lostGold, double damage)
         {
-            deathText.text = $"마차가 부서졌다\n\n{day}일째 · {distance:0} m · 부순 마차 {wins}\n<color=#9CF0FF>얻은 정수 +{essence:0}</color>   <color=#FF8A80>잃은 골드 {lostGold:0}</color>";
+            deathText.text = $"마차가 부서졌다\n\n{day}일째 · {distance:0} m · 부순 마차 {wins}\n이번 대결에서 준 피해 {damage:N0}\n<color=#9CF0FF>얻은 정수 +{essence:0}</color>   <color=#FF8A80>잃은 골드 {lostGold:0}</color>";
             deathPanel.SetActive(true);
         }
 

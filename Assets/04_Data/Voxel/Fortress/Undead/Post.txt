@@ -1,0 +1,14 @@
+# 뒤 어깨에 선 영혼 등잔
+levels 1
+size 8 16 8
+1 box 2 0 2 5 1 5 grave
+1 box 3 2 3 4 8 4 bone
+1 box 1 9 1 6 9 6 grave_dark
+1 box 2 10 2 5 12 5 glow_soul
+1 box 1 10 1 1 12 1 bone
+1 box 6 10 1 6 12 1 bone
+1 box 1 10 6 1 12 6 bone
+1 box 6 10 6 6 12 6 bone
+1 box 1 13 1 6 13 6 grave_dark
+1 box 2 14 2 5 14 5 roof_purple
+1 box 3 15 3 4 15 4 bone

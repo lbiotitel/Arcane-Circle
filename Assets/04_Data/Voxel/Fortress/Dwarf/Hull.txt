@@ -1,0 +1,72 @@
+# 드워프 요새 몸통 — 둥근 철갑 안의 화로, 앞뒤 아궁이에서 불빛이 샌다 (중심 23 23)
+levels 1
+size 46 14 46
+1 cyl 23 23 0 0 9 lava
+1 cyl 23 23 0 0 6 iron
+1 cyl 23 23 1 2 13 granite_dark
+1 cyl 23 23 3 4 17 iron
+1 cyl 23 23 5 5 19 brass
+1 cyl 23 23 6 11 22 iron
+1 cyl 23 23 8 9 22.6 copper
+1 cyl 23 23 12 12 22.6 brass
+1 cyl 23 23 13 13 20 granite_dark
+1 box 44 10 27 44 10 27 steel
+1 box 44 7 27 44 7 27 steel
+1 box 41 10 35 41 10 35 steel
+1 box 41 7 35 41 7 35 steel
+1 box 35 10 41 35 10 41 steel
+1 box 35 7 41 35 7 41 steel
+1 box 27 10 44 27 10 44 steel
+1 box 27 7 44 27 7 44 steel
+1 box 18 10 44 18 10 44 steel
+1 box 18 7 44 18 7 44 steel
+1 box 10 10 41 10 10 41 steel
+1 box 10 7 41 10 7 41 steel
+1 box 4 10 35 4 10 35 steel
+1 box 4 7 35 4 7 35 steel
+1 box 1 10 27 1 10 27 steel
+1 box 1 7 27 1 7 27 steel
+1 box 1 10 18 1 10 18 steel
+1 box 1 7 18 1 7 18 steel
+1 box 4 10 10 4 10 10 steel
+1 box 4 7 10 4 7 10 steel
+1 box 10 10 4 10 10 4 steel
+1 box 10 7 4 10 7 4 steel
+1 box 18 10 1 18 10 1 steel
+1 box 18 7 1 18 7 1 steel
+1 box 27 10 1 27 10 1 steel
+1 box 27 7 1 27 7 1 steel
+1 box 35 10 4 35 10 4 steel
+1 box 35 7 4 35 7 4 steel
+1 box 41 10 10 41 10 10 steel
+1 box 41 7 10 41 7 10 steel
+1 box 44 10 18 44 10 18 steel
+1 box 44 7 18 44 7 18 steel
+1 box 15 5 43 30 12 45 iron
+1 box 16 12 43 29 12 45 brass
+1 box 17 6 43 28 10 45 lava
+1 box 19 6 45 19 10 45 coal
+1 box 22 6 45 22 10 45 coal
+1 box 23 6 45 23 10 45 coal
+1 box 26 6 45 26 10 45 coal
+1 box 17 10 45 28 10 45 iron
+1 box 15 5 45 15 11 45 brass
+1 box 30 5 45 30 11 45 brass
+1 box 15 5 0 30 12 2 iron
+1 box 16 12 0 29 12 2 brass
+1 box 17 6 0 28 10 2 lava
+1 box 19 6 0 19 10 0 coal
+1 box 22 6 0 22 10 0 coal
+1 box 23 6 0 23 10 0 coal
+1 box 26 6 0 26 10 0 coal
+1 box 17 10 0 28 10 0 iron
+1 box 15 5 0 15 11 0 brass
+1 box 30 5 0 30 11 0 brass
+1 box 43 5 18 45 11 27 iron
+1 box 43 6 20 45 10 25 glow_amber
+1 box 45 6 22 45 10 23 iron
+1 box 45 8 20 45 8 25 iron
+1 box 0 5 18 2 11 27 iron
+1 box 0 6 20 2 10 25 glow_amber
+1 box 0 6 22 0 10 23 iron
+1 box 0 8 20 0 8 25 iron

@@ -1,0 +1,13 @@
+# 엘프 요새 난간 — 휘어진 가지와 잎 (한 칸 길이)
+levels 1
+size 12 6 2
+1 box 0 0 0 0 4 1 bark_pale
+1 box 11 0 0 11 4 1 bark_pale
+1 box 1 3 0 3 3 1 bark_pale
+1 box 4 4 0 7 4 1 bark_pale
+1 box 8 3 0 10 3 1 bark_pale
+1 box 0 0 0 11 0 1 bark
+1 box 2 4 0 4 5 1 leaf_jade
+1 box 8 4 0 9 5 1 leaf_jade
+1 box 5 1 0 6 2 1 leaf_deep
+1 box 6 5 0 6 5 0 glow_jade

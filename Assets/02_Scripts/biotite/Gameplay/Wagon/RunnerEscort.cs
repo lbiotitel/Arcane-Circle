@@ -1,25 +1,57 @@
 using System.Collections.Generic;
 using Combat;
 using DG.Tweening;
+using Enemies;
+using RunSystem;
 using Skills;
 using Stats;
 using UnityEngine;
 
 namespace WagonSystem
 {
-    // 막사가 부른 작은 병사, 정해진 시간 동안 가장 가까운 상대 전투원(병사·마차)에게 진군해 평타를 치고, 시간이 끝나거나 쓰러지면 사라진다 (공격력은 마차를 따른다)
-    public class RunnerEscort : Entity
+    // 막사가 부른 날개 달린 작은 병사, 정해진 시간 동안 노린 타워로 날아가 직접 때리고 가는 길에 상대 병사를 만나면 먼저 싸우며, 시간이 끝나면 사라지고 쓰러지면 떨어진다 (공격력은 마차를 따른다)
+    public class RunnerEscort : Entity, IPartAttacker
     {
-        private const float MOVE_SPEED = 4f;   // 움직이는 속도 (m/초)
+        private const float MOVE_SPEED = 4f;   // 날아가는 속도 (m/초)
+        private const float ORBIT_SPEED = 1.2f;       // 사거리 안에서 상대 둘레를 맴도는 속도 (m/초)
+        private const float FLY_HEIGHT = 1.4f;        // 막사 바닥에서 떠오르는 높이 (m)
+        private const float FLY_SPREAD = 0.35f;       // 병사마다 다른 높이 폭 (m)
+        private const float CLIMB_SPEED = 4f;         // 막사에서 떠오르는 속도 (m/초)
+        private const float BOB_HEIGHT = 0.1f;        // 위아래로 흔들리는 폭 (m)
+        private const float BOB_SPEED = 4f;           // 위아래로 흔들리는 빠르기
+        private const float EMERGE_SCALE = 0.1f;      // 막사에서 나오기 시작할 때 크기 비율
+        private const float EMERGE_DURATION = 0.35f;  // 막사에서 나오며 커지는 시간 (초)
+        private const float EMERGE_MARGIN = 0.3f;     // 뜰 높이에서 이만큼 남을 때까지는 위로만 오른다 (m)
+        private float flyHeight;    // 이 병사가 떠 있을 높이
+        private float altitude;     // 흔들림을 뺀 지금 높이
+        private float bobPhase;
+        private float orbitSide;    // 맴도는 방향과 빠르기 배율 (음수면 반대로)
+
         private const float FACE_THRESHOLD = 0.05f;   // 이보다 좌우 차이가 작으면 보는 방향을 바꾸지 않는다 (m)
 
+        private const float ENGAGE_RADIUS = 2.5f;   // 이 안에 상대 병사가 있으면 타워보다 먼저 싸운다 (m)
+        private const float TOWER_DISTANCE = 0.6f;  // 타워를 때릴 때 다가가는 거리 (m)
+        private const float STOP_MARGIN = 0.01f;    // 다 다가간 것으로 보는 오차 (m)
+        private const float HULL_DISTANCE = 0.1f;   // 차체를 때릴 때 벽 바깥 자리에 다가가는 거리 (m)
+        private const float TOWER_REACH = 1f;       // 타워를 때릴 수 있는 거리 (m)
+        private const float TOWER_HEIGHT = 0.45f;   // 타워를 때릴 때 노리는 지점 위로 떠 있는 높이 (m)
+        private float diveHeight;                 // 타워를 때리려 내려올 높이
         private IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
+        private ITargetable tower;                // 때리러 갈 타워, 부서지면 다시 고른다
+        private bool diving;                      // 타워를 때리려 내려와 있는지
+        private bool emerged;                     // 막사 위로 다 나왔는지
+
+        public PlacedPart Part { get; private set; }   // 내보낸 막사
         private float range;
         private float lifeLeft;
         private readonly object statSource = new object();
 
         [SerializeField] private Animator animator;   // 스프라이트 모형 (Idle·Walk·Attack)
         private SpriteRenderer spriteRenderer;        // 보는 방향으로 뒤집을 그림
+        [SerializeField] private UnitWings wings;
+
+        [SerializeField] private Transform hand;   // 공격 이펙트가 나오는 몸 앞
+        public override Transform CastPoint => hand;
 
         public bool Expired => lifeLeft <= 0f || IsDead;
 
@@ -27,20 +59,34 @@ namespace WagonSystem
         private const float FLASH_DURATION = 0.12f;   // 맞았을 때 흰색에서 원래 색으로 돌아오는 시간 (초)
         private const float PUNCH_SCALE = 0.2f;       // 맞을 때 튀는 크기 비율
         private const float PUNCH_DURATION = 0.15f;   // 튀었다 돌아오는 시간 (초)
+        private const float PUSH_DISTANCE = 0.5f;     // 맞을 때 그림이 뒤로 밀렸다 돌아오는 거리 (크기 1 기준, m)
+        [SerializeField] private ParticleSystem hitSpark;   // 맞을 때 튀는 불꽃
         private MaterialPropertyBlock block;
         private Vector3 baseScale;
         private Tween flash;
         private Tween punch;
+        private Tween push;
+
+        private const float FALL_HEIGHT = 1.5f;        // 쓰러져 떨어지는 높이 (m)
+        private const float FALL_DURATION = 0.5f;      // 떨어지는 시간 (초)
+        private const float FALL_SPIN = 540f;          // 떨어지며 도는 각도 (도)
+        private const float FALL_SHRINK_START = 0.6f;  // 떨어지는 시간 중 작아지기 시작하는 때 (비율)
 
         private const float KNOCKBACK_DISTANCE = 1.2f;    // 한 번 밀려나는 거리 (m)
         private const float KNOCKBACK_DURATION = 0.15f;   // 밀려나는 시간 (초)
         private Vector3 knockbackVelocity;   // 지금 밀려나는 속도, 0으로 줄어든다
 
-        /// <summary>원래 크기와 프로퍼티 블록을 준비한다.</summary>
+        /// <summary>원래 크기와 프로퍼티 블록을 준비하고 떠 있을 높이·흔들림·맴도는 방향을 병사마다 다르게 정한 뒤 작게 나와 커지게 한다.</summary>
         private void Awake()
         {
             baseScale = transform.localScale;
             block = new MaterialPropertyBlock();
+            altitude = transform.position.y;
+            flyHeight = altitude + FLY_HEIGHT + Random.Range(-FLY_SPREAD, FLY_SPREAD);
+            bobPhase = Random.value * Mathf.PI * 2f;
+            orbitSide = Random.Range(0.6f, 1.2f) * (Random.value < 0.5f ? -1f : 1f);
+            transform.localScale = baseScale * EMERGE_SCALE;
+            punch = transform.DOScale(baseScale, EMERGE_DURATION).SetEase(Ease.OutBack);
         }
 
         /// <summary>남은 피격 연출을 끝낸다.</summary>
@@ -48,33 +94,41 @@ namespace WagonSystem
         {
             flash?.Kill();
             punch?.Kill();
+            push?.Kill();
         }
 
         /// <summary>평타·노릴 상대·공격 거리·싸우는 시간을 받아 스탯과 시전기를 만든다.</summary>
+        /// <param name="part">내보낸 막사 부품</param>
         /// <param name="attack">병사 평타</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="attackRange">공격 거리 (m)</param>
         /// <param name="lifetime">싸우는 시간 (초)</param>
-        public void Init(BasicAttackSkillData attack, IReadOnlyList<Entity> targets, float attackRange, float lifetime)
+        public void Init(PlacedPart part, BasicAttackSkillData attack, IReadOnlyList<Entity> targets, float attackRange, float lifetime)
         {
+            Part = part;
             hostiles = targets;
             range = attackRange;
             lifeLeft = lifetime;
             InitStats(new StatBlock());
-            Stats.Increase(EStatType.Hp, MaxHp);
             Caster.SetSkills(new List<SkillData>());
             Caster.SetBasicAttack(attack);
             Caster.BuildIfDirty();
         }
 
-        /// <summary>스프라이트 모형의 애니메이션을 정한다, 없으면 스프라이트 모형을 숨긴다.</summary>
-        /// <param name="controller">병사 애니메이터 컨트롤러</param>
-        public void SetLook(RuntimeAnimatorController controller)
+        /// <summary>체력을 가득 채운다.</summary>
+        public void Refill()
         {
-            if (animator == null) return;
-            animator.gameObject.SetActive(controller != null);
+            Stats.Increase(EStatType.Hp, MaxHp);
+        }
+
+        /// <summary>병사 그림의 애니메이션과 종족 날개를 정한다 (애니메이션이 없으면 프리팹 기본 그림).</summary>
+        /// <param name="controller">병사 애니메이터 컨트롤러</param>
+        /// <param name="faction">날개를 정할 종족</param>
+        public void SetLook(RuntimeAnimatorController controller, EFaction faction)
+        {
             if (controller != null) animator.runtimeAnimatorController = controller;
             spriteRenderer = animator.GetComponent<SpriteRenderer>();
+            wings.SetFaction(faction);
         }
 
         /// <summary>공격력을 마차와 같게 맞추고 막사가 주는 스탯을 다시 건다.</summary>
@@ -109,11 +163,12 @@ namespace WagonSystem
             foreach (EquipmentStat stat in bonuses) target.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, source));
         }
 
-        /// <summary>시간을 줄이고, 가장 가까운 상대에게 진군해 닿는 거리(마차면 몸 둘레까지) 안이면 평타를 친다.</summary>
+        /// <summary>시간을 줄이고 막사 위로 나온 뒤, 가까운 상대 병사나 노린 타워로 날아가 닿는 거리면 맴돌며 평타를 친다.</summary>
         private void Update()
         {
             Caster.Tick(Time.deltaTime);
             lifeLeft -= Time.deltaTime;
+            Hover();
             if (Expired || hostiles == null) return;
             if (knockbackVelocity != Vector3.zero)
             {
@@ -121,17 +176,40 @@ namespace WagonSystem
                 knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, 2f * KNOCKBACK_DISTANCE / (KNOCKBACK_DURATION * KNOCKBACK_DURATION) * Time.deltaTime);
                 return;
             }
-            Entity target = FindTarget();
+            if (!emerged) return;
+            RunnerEscort rival = FindRival();
+            if (rival == null && (tower == null || !tower.IsTargetable || tower is Wagon)) tower = PickTower();
+            ITargetable target = rival != null ? rival : tower;
+            diving = false;
             if (target == null) return;
-            Vector3 offset = target.Position - transform.position;
+            Vector3 toCenter = target.Position - transform.position;
+            toCenter.y = 0f;
+            Wagon hull = target as Wagon;   // 부품이 다 부서져 차체를 때릴 때
+            Vector3 goal = hull != null ? hull.GetHullPoint(transform.position) : target.Position;
+            Vector3 offset = goal - transform.position;
             offset.y = 0f;
-            float stop = range * 0.8f + target.BodyRadius;
-            bool moving = offset.magnitude > stop;
+            float stop = rival != null ? range * 0.8f : hull != null ? HULL_DISTANCE : TOWER_DISTANCE;
+            float reach = rival != null ? range : TOWER_REACH;
+            diving = rival == null && offset.magnitude <= reach * 2f;
+            diveHeight = (hull != null ? goal.y : target.TargetPoint.position.y) + TOWER_HEIGHT;
+            Vector3 facing = hull != null ? toCenter : offset;   // 차체를 때리면 요새 가운데를 본다
+            bool moving = offset.magnitude > stop + STOP_MARGIN;
             if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Time.deltaTime, offset.magnitude - stop);
-            if (offset.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(offset);
-            bool attacked = offset.magnitude <= range + target.BodyRadius && Caster.TryBasicAttack(target.Position, target, null);
-            UpdateAnimation(attacked);
-            UpdateFacing(offset);
+            else transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Time.deltaTime);
+            if (facing.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(facing);
+            bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, null);
+            if (attacked) animator.SetTrigger(Defines.AnimatorParam.AttackId);
+            UpdateFacing(facing);
+        }
+
+        /// <summary>정한 높이(타워를 때리면 낮게)까지 움직이고 제자리에서 위아래로 흔들린다.</summary>
+        private void Hover()
+        {
+            altitude = Mathf.MoveTowards(altitude, diving ? diveHeight : flyHeight, CLIMB_SPEED * Time.deltaTime);
+            emerged |= altitude >= flyHeight - EMERGE_MARGIN;
+            Vector3 position = transform.position;
+            position.y = altitude + Mathf.Sin(bobPhase + Time.time * BOB_SPEED) * BOB_HEIGHT;
+            transform.position = position;
         }
 
         /// <summary>바라볼 곳이 화면 왼쪽이면 그림을 뒤집는다 (그림은 오른쪽을 본다).</summary>
@@ -144,53 +222,83 @@ namespace WagonSystem
             if (Mathf.Abs(side) > FACE_THRESHOLD) spriteRenderer.flipX = side < 0f;
         }
 
-        /// <summary>달리는 마차들과 나란히 가야 하니 늘 걷는 동작을 두고, 평타가 나갔으면 공격 동작을 튼다.</summary>
-        /// <param name="attacked">이번 프레임에 평타가 나갔는지</param>
-        private void UpdateAnimation(bool attacked)
-        {
-            if (animator == null || !animator.isActiveAndEnabled) return;
-            animator.SetBool(Defines.AnimatorParam.IsWalkingId, true);
-            if (attacked) animator.SetTrigger(Defines.AnimatorParam.AttackId);
-        }
-
-        /// <summary>맞으면 톡 튀고 하얗게 번쩍이며, 넉백이 터졌으면 보던 반대쪽으로 밀려난다.</summary>
+        /// <summary>맞으면 톡 튀고 뒤로 살짝 밀리며 하얗게 번쩍이고 불꽃이 튀며, 넉백이 터졌으면 보던 반대쪽으로 밀려난다.</summary>
         /// <param name="result">받은 피해</param>
         protected override void PlayHitFeedback(DamageResult result)
         {
             punch?.Kill();
             transform.localScale = baseScale;
             punch = transform.DOPunchScale(baseScale * PUNCH_SCALE, PUNCH_DURATION, 6, 0.6f);
+            push?.Kill();
+            animator.transform.localPosition = Vector3.zero;
+            push = animator.transform.DOPunchPosition(Vector3.back * PUSH_DISTANCE, PUNCH_DURATION, 1, 0f);
+            hitSpark.Play();
             flash?.Kill();
             flash = DOVirtual.Float(1f, 0f, FLASH_DURATION, SetFlash);
             if (result.IsKnockback && knockbackVelocity == Vector3.zero) knockbackVelocity = -transform.forward * (2f * KNOCKBACK_DISTANCE / KNOCKBACK_DURATION);
         }
 
-        /// <summary>스프라이트의 피격 흰색 정도를 바꾼다.</summary>
+        /// <summary>싸움을 멈추고 빙글 돌며 떨어지다 작아져 사라진다.</summary>
+        public void Fall()
+        {
+            enabled = false;
+            SetFlash(0f);
+            animator.enabled = false;
+            wings.enabled = false;
+            Transform model = animator.transform;
+            model.GetComponent<SpriteBillboard>().enabled = false;
+            Quaternion facing = model.rotation;
+            DOTween.Sequence().SetLink(gameObject)
+                .Append(transform.DOMoveY(-FALL_HEIGHT, FALL_DURATION).SetRelative().SetEase(Ease.InQuad))
+                .Join(DOVirtual.Float(0f, orbitSide < 0f ? -FALL_SPIN : FALL_SPIN, FALL_DURATION, angle => model.rotation = facing * Quaternion.Euler(0f, 0f, angle)))
+                .Insert(FALL_DURATION * FALL_SHRINK_START, transform.DOScale(0f, FALL_DURATION * (1f - FALL_SHRINK_START)))
+                .OnComplete(() => Destroy(gameObject));
+        }
+
+        /// <summary>몸과 날개의 피격 흰색 정도를 바꾼다.</summary>
         /// <param name="amount">0 = 원래 색, 1 = 완전히 흰색</param>
         private void SetFlash(float amount)
         {
-            if (spriteRenderer == null) return;
-            spriteRenderer.GetPropertyBlock(block);
-            block.SetFloat(FlashAmountId, amount);
-            spriteRenderer.SetPropertyBlock(block);
+            SetFlash(spriteRenderer, amount);
+            SetFlash(wings.Renderer, amount);
         }
 
-        /// <summary>가장 가까운 살아 있는 상대 전투원을 찾는다 (마차는 몸 둘레 기준).</summary>
-        /// <returns>노릴 상대, 없으면 null</returns>
-        private Entity FindTarget()
+        /// <summary>그림 하나의 피격 흰색 정도를 바꾼다.</summary>
+        /// <param name="renderer">몸이나 날개 그림</param>
+        /// <param name="amount">0 = 원래 색, 1 = 완전히 흰색</param>
+        private void SetFlash(SpriteRenderer renderer, float amount)
         {
-            float nearestSqr = float.MaxValue;
-            Entity nearest = null;
+            renderer.GetPropertyBlock(block);
+            block.SetFloat(FlashAmountId, amount);
+            renderer.SetPropertyBlock(block);
+        }
+
+        /// <summary>가까이 있는 살아 있는 상대 병사 중 가장 가까운 것을 찾는다.</summary>
+        /// <returns>먼저 싸울 병사, 없으면 null</returns>
+        private RunnerEscort FindRival()
+        {
+            float nearestSqr = ENGAGE_RADIUS * ENGAGE_RADIUS;
+            RunnerEscort nearest = null;
             foreach (Entity enemy in hostiles)
             {
-                if (enemy == null || !enemy.IsTargetable) continue;
-                float gap = Mathf.Max(0f, (enemy.Position - transform.position).magnitude - enemy.BodyRadius);
-                float sqr = gap * gap;
+                if (!(enemy is RunnerEscort rival) || rival == null || !rival.IsTargetable) continue;
+                float sqr = (rival.Position - transform.position).sqrMagnitude;
                 if (sqr >= nearestSqr) continue;
                 nearestSqr = sqr;
-                nearest = enemy;
+                nearest = rival;
             }
             return nearest;
+        }
+
+        /// <summary>상대 마차에서 때리러 갈 타워를 고른다.</summary>
+        /// <returns>노릴 곳, 없으면 null</returns>
+        private ITargetable PickTower()
+        {
+            foreach (Entity enemy in hostiles)
+            {
+                if (enemy is Wagon wagon && wagon.IsTargetable) return wagon.PickTower(transform.position);
+            }
+            return null;
         }
     }
 }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: RifleBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 8529612624963913003, guid: 06e7421962747964799ea51218d077fa, type: 3}
+  scale: 0.93
   spawnOrigin: 0
   motionType: 1
   duration: 0.6
@@ -22,7 +23,8 @@ MonoBehaviour:
   spawnSpread: 0
   hitCount: 1
   range: 20
-  radius: 1
+  radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 0}
+  impactScale: 1
   impactLifetime: 2

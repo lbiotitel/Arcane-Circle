@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RunSystem
 {
-    // 러너 한 지역 = 한 종족의 땅, 그 종족 카드로 짠 마차들이 나오고 부수면 이 땅의 화물을 뺏는다
+    // 적 종족 하나와 그 땅, 그 종족 카드로 짠 마차를 부수면 이 화물을 뺏고 땅 끝에는 이 종족 영주가 있다
     [Serializable]
     public class RunnerRegion
     {

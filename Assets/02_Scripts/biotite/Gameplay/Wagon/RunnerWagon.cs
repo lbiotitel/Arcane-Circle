@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Combat;
 using RunSystem;
@@ -5,7 +6,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 겉모습, 조립 모델대로 바닥 타일·부품 모형·포탑을 만들고 새로 놓이거나 바뀐 부품에 설치 연출을 걸며, 바퀴를 바닥 끝에 맞추고 흐른 거리만큼 굴리며 차체를 흔든다
+    // 마차 겉모습, 조립 모델대로 바닥 타일·부품 모형·포탑을 만들고 새로 놓이거나 바뀐 부품에 설치 연출을 걸며, 바퀴나 이동 요새의 다리·큰 바퀴를 바닥 끝에 맞추고 흐른 거리만큼 움직이며 차체를 흔든다
     public class RunnerWagon : MonoBehaviour
     {
         public const float CELL_SIZE = 0.7f;   // 격자 한 칸의 3D 크기 (m)
@@ -24,7 +25,10 @@ namespace WagonSystem
         private static readonly Color axleColor = new Color32(0x5E, 0x3B, 0x1C, 0xFF);   // 팔레트 wood_dark
         private readonly Transform[] axles = new Transform[2];   // 앞·뒤 바퀴 쌍을 잇는 축
 
-        [SerializeField] private float deckTop = 0.6f;   // 바닥 윗면 높이 (m)
+        private FortressData fortress;   // 종족의 이동 요새, 없으면 바퀴 마차
+        private FortressDrive drive;     // 지금 만든 다리나 큰 바퀴, 바퀴 마차면 null
+
+        [SerializeField] private float deckTop = 0.6f;   // 바퀴 마차의 바닥 윗면 높이 (m)
         [SerializeField] private GameObject deckModel;      // 바닥 한 칸 복셀 모형, 비우면 나무 상자
         [SerializeField] private GameObject railModel;      // 바깥 테두리 난간 (x 방향 한 칸 길이)
         [SerializeField] private GameObject lanternModel;   // 맨 앞 줄 양 끝 등불
@@ -40,22 +44,35 @@ namespace WagonSystem
         private Transform generated;   // 조립 모델로 만든 모형의 부모
         private MaterialPropertyBlock block;
 
+        [SerializeField] private GameObject smokePrefab;   // 부서진 부품에서 피어오를 연기
+        private const float SCORCHED = 0.45f;              // 거의 부서진 부품의 밝기
+        private const float BROKEN = 0.2f;                 // 부서진 부품의 밝기
+        private PartBreakEffect breakEffect;
+
         private PartBuildEffect buildEffect;
         private WagonHitEffect hitEffect;
         private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation, int level, SpellCardData enchant)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation, int level, SpellCardData enchant)>();   // 직전에 만든 부품 상태, 바뀐 부품을 찾는다
 
+        private readonly List<RunnerPart> bodies = new List<RunnerPart>();   // 판자를 뺀 부품마다 하나, 체력과 판정을 가진다
+        private Wagon entity;         // 같은 오브젝트의 전투 개체
+        private WagonLayout layout;   // 지금 모형의 조립 모델
+
         private RunnerTreadmill treadmill;
         private float rolled;                // 지금까지 구른 거리 (m)
+        private float bounce;                // 가면서 튀어 오른 높이 (m)
         private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();   // 성 포함
         private readonly List<(RunnerBarracks barracks, PlacedPart part)> barracksList = new List<(RunnerBarracks barracks, PlacedPart part)>();
         private readonly List<EquipmentStat> bonusBuffer = new List<EquipmentStat>();
         private bool firing;
 
-        public float Reach { get; private set; }   // 마부 자리에서 바닥 끝까지 가장 먼 거리 (m)
-        public Transform Body => body;
-        public float DeckTop => deckTop;
+        public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 마차의 병사가 맞음
 
-        /// <summary>연출을 준비하고 배경이 흐른 만큼 구르게 구독한다.</summary>
+        public float Reach { get; private set; }   // 마부 자리에서 바닥 끝까지 가장 먼 거리 (m)
+        public float ViewReach => Reach + (fortress != null ? fortress.LimbSpan : 0f);   // 다리·큰 바퀴까지 화면에 담을 거리 (m)
+        public Transform Body => body;
+        public float DeckTop => fortress != null ? fortress.DeckTop : deckTop;   // 바닥 윗면 높이 (m)
+
+        /// <summary>연출을 준비하고 배경이 흐른 거리와 부품이 부서지고 고쳐지는 것을 구독한다.</summary>
         /// <param name="road">흐른 거리를 주는 배경</param>
         public void Init(RunnerTreadmill road)
         {
@@ -64,27 +81,73 @@ namespace WagonSystem
             block = new MaterialPropertyBlock();
             buildEffect = new PartBuildEffect(woodMaterial);
             hitEffect = new WagonHitEffect(body);
+            breakEffect = new PartBreakEffect(smokePrefab);
+            entity = GetComponent<Wagon>();
+            entity.OnPartBroken += HandlePartBroken;
+            entity.OnRepaired += HandleRepaired;
             treadmill.OnScrolled += Roll;
         }
 
-        /// <summary>배경 구독을 푼다.</summary>
+        /// <summary>탈 이동 요새를 정하고 바퀴를 숨기거나 보인다 (다음에 다시 만들 때 모양이 바뀐다).</summary>
+        /// <param name="data">종족의 이동 요새, null이면 바퀴 마차</param>
+        public void SetFortress(FortressData data)
+        {
+            fortress = data;
+            foreach (Transform wheel in wheels) wheel.gameObject.SetActive(data == null);
+            foreach (Transform axle in axles) if (axle != null) axle.gameObject.SetActive(data == null);
+        }
+
+        /// <summary>배경과 전투 개체 구독을 푼다.</summary>
         private void OnDestroy()
         {
             if (treadmill != null) treadmill.OnScrolled -= Roll;
+            if (entity == null) return;
+            entity.OnPartBroken -= HandlePartBroken;
+            entity.OnRepaired -= HandleRepaired;
         }
 
-        /// <summary>조립 모델대로 바닥 타일·부품 모형·포탑을 다시 만들고, 새로 놓이거나 바뀐 부품에 연출을 걸며 바퀴·몸 둘레·충돌 상자를 맞춘다.</summary>
+        /// <summary>부서진 부품의 공격·소환을 멈추고 이웃 보너스를 다시 건 뒤 무너뜨린다.</summary>
+        /// <param name="part">부서진 부품</param>
+        private void HandlePartBroken(RunnerPart part)
+        {
+            foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part.Part) turret.SetFiring(false);
+            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part.Part) barracks.StopSpawning();
+            ConfigureTurrets(layout, entity);
+            breakEffect.Play(part.transform);
+        }
+
+        /// <summary>무너진 모양과 그을림을 되돌리고 이웃 보너스를 다시 건다.</summary>
+        private void HandleRepaired()
+        {
+            if (layout == null) return;
+            breakEffect.Clear();
+            RefreshScorch();
+            hitEffect.Repaint();
+            ConfigureTurrets(layout, entity);
+        }
+
+        /// <summary>남은 체력에 맞춰 부품마다 그을린 밝기를 정한다.</summary>
+        private void RefreshScorch()
+        {
+            foreach (RunnerPart part in bodies) hitEffect.SetScorch(part.transform, part.Part.IsBroken ? BROKEN : Mathf.Lerp(SCORCHED, 1f, part.HpRatio));
+        }
+
+        /// <summary>조립 모델대로 바닥 타일·부품 모형·포탑을 다시 만들고, 새로 놓이거나 바뀐 부품에 연출을 걸며 바퀴나 다리·몸 둘레·충돌 상자를 맞춘다.</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="hostiles">포탑·병사가 노릴 상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원, 막사가 병사를 넣고 뺀다</param>
         /// <param name="playEffects">새 부품에 설치 연출을 걸지 (적 마차는 조립된 채 나타난다)</param>
         public void Rebuild(WagonLayout layout, IReadOnlyList<Entity> hostiles, List<Entity> allies, bool playEffects)
         {
+            this.layout = layout;
+            breakEffect.Clear();
             if (generated != null) Destroy(generated.gameObject);
             generated = new GameObject("Generated").transform;
             generated.SetParent(body, false);
             turrets.Clear();
+            foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.OnUnitDamaged -= HandleUnitDamaged;
             barracksList.Clear();
+            bodies.Clear();
             List<Vector2Int> deck = new List<Vector2Int>(layout.Chassis);
             HashSet<Vector2Int> droppedCells = new HashSet<Vector2Int>();
             foreach (PlacedPart part in layout.Placed)
@@ -110,12 +173,16 @@ namespace WagonSystem
             {
                 if (part.Data.Kind == EWagonPartKind.Plank) continue;
                 Transform root = BuildPart(layout, part, hostiles, allies);
+                RunnerPart partBody = root.gameObject.AddComponent<RunnerPart>();
+                partBody.Init(part, entity);
+                bodies.Add(partBody);
                 if (playEffects) PlayBuildEffect(part, root);
             }
             built.Clear();
             foreach (PlacedPart part in layout.Placed) built[part] = (part.Position, part.Rotation, part.Level, part.Enchant);
-            FitWheels(layout, deck);
+            FitToDeck(layout, deck);
             FitBody(layout, deck);
+            entity.SetParts(bodies);
             hitEffect.Track(generated);
             SetFiring(firing);
         }
@@ -138,17 +205,17 @@ namespace WagonSystem
             else if (part.Enchant != null && part.Enchant != built[part].enchant) buildEffect.PlayPop(root, part.Enchant.Color, Defines.Resource.Audio.SFX_LOOT_MOVE);
         }
 
-        /// <summary>같은 오브젝트의 마차 전투 개체에 몸 둘레를, 충돌 상자에 바닥 크기를 맞춘다 (범위 공격이 맞히게).</summary>
+        /// <summary>같은 오브젝트의 마차 전투 개체에 몸 둘레를, 충돌 상자에 바닥 크기를 맞춘다 (차체만 남았을 때 맞는다).</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="deck">바닥 칸 전부</param>
         private void FitBody(WagonLayout layout, List<Vector2Int> deck)
         {
-            if (TryGetComponent(out Wagon entity)) entity.SetBodyRadius(Reach);
+            entity.SetBody(Reach, DeckTop);
             if (!TryGetComponent(out BoxCollider box) || deck.Count == 0) return;
-            Bounds bounds = new Bounds(CellToLocal(layout, deck[0], deckTop), Vector3.zero);
-            foreach (Vector2Int cell in deck) bounds.Encapsulate(CellToLocal(layout, cell, deckTop));
-            box.center = new Vector3(bounds.center.x, deckTop * 0.5f + 0.5f, bounds.center.z);
-            box.size = new Vector3(bounds.size.x + CELL_SIZE, deckTop + 1f, bounds.size.z + CELL_SIZE);
+            Bounds bounds = new Bounds(CellToLocal(layout, deck[0], DeckTop), Vector3.zero);
+            foreach (Vector2Int cell in deck) bounds.Encapsulate(CellToLocal(layout, cell, DeckTop));
+            box.center = new Vector3(bounds.center.x, DeckTop * 0.5f + 0.5f, bounds.center.z);
+            box.size = new Vector3(bounds.size.x + CELL_SIZE, DeckTop + 1f, bounds.size.z + CELL_SIZE);
         }
 
         /// <summary>포탑·성·막사에 카드 스탯(성은 마차로 가서 뺀다)·레벨·마법·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
@@ -184,9 +251,10 @@ namespace WagonSystem
             return null;
         }
 
-        /// <summary>맞은 연출(튀기·번쩍임)을 튼다.</summary>
+        /// <summary>깎인 부품을 그을리고 맞은 연출(튀기·번쩍임)을 튼다.</summary>
         public void PlayHit()
         {
+            RefreshScorch();
             hitEffect.Play();
         }
 
@@ -199,16 +267,25 @@ namespace WagonSystem
             foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.SetActive(on);
         }
 
-        /// <summary>간 만큼 바퀴를 굴리고, 구른 거리에 맞춰 차체를 튀기고 기울인다.</summary>
+        /// <summary>간 만큼 바퀴나 이동 요새를 움직이고, 간 거리에 맞춰 차체를 튀기고 기울인다.</summary>
         /// <param name="step">이번 프레임에 간 거리 (m)</param>
         private void Roll(float step)
         {
             rolled += step;
             float spin = step / wheelRadius * Mathf.Rad2Deg;
             foreach (Transform wheel in wheels) wheel.Rotate(Vector3.right, spin, Space.Self);
-            float phase = rolled / bounceLength * Mathf.PI;
-            body.localPosition = bodyBase + Vector3.up * (Mathf.Abs(Mathf.Sin(phase)) * bounceHeight);
+            if (drive != null) drive.Advance(step);
+            float length = fortress != null ? fortress.CycleLength * 0.5f : bounceLength;
+            float height = fortress != null ? fortress.BodyBounce : bounceHeight;
+            float phase = rolled / length * Mathf.PI;
+            bounce = Mathf.Abs(Mathf.Sin(phase)) * height;
             body.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(phase * 0.5f) * swayAngle);
+        }
+
+        /// <summary>차체를 튄 높이와 떠오른 높이에 맞춘다.</summary>
+        private void Update()
+        {
+            body.localPosition = bodyBase + Vector3.up * (bounce + (drive != null ? drive.Lift : 0f));
         }
 
         /// <summary>부품 하나의 모형을 차지 칸 가운데 루트 아래에 감싸는 크기로 만들고, 포탑이면 시전기까지 붙이며, 레벨만큼 빛 표시를 단다.</summary>
@@ -223,7 +300,7 @@ namespace WagonSystem
             Vector2 center = part.Position + new Vector2(size.x - 1, size.y - 1) * 0.5f;
             Transform root = new GameObject(part.Data.name).transform;
             root.SetParent(generated, false);
-            root.localPosition = CellToLocal(layout, center, deckTop);
+            root.localPosition = CellToLocal(layout, center, DeckTop);
             Vector3 footprint = new Vector3(size.x * CELL_SIZE * 0.9f, 0f, size.y * CELL_SIZE * 0.9f);
             Color color = part.Data.Color;
             GameObject model = part.Data.GetModel(part.Level);
@@ -298,7 +375,16 @@ namespace WagonSystem
             RunnerBarracks barracks = new GameObject("Barracks").AddComponent<RunnerBarracks>();
             barracks.transform.SetParent(root, false);
             barracks.Init(part, escortPrefab, hostiles, allies);
+            barracks.OnUnitDamaged += HandleUnitDamaged;
             barracksList.Add((barracks, part));
+        }
+
+        /// <summary>막사의 병사가 맞았음을 알린다.</summary>
+        /// <param name="unit">맞은 병사</param>
+        /// <param name="result">받은 피해</param>
+        private void HandleUnitDamaged(Entity unit, DamageResult result)
+        {
+            OnUnitDamaged?.Invoke(unit, result);
         }
 
         /// <summary>포탑 받침·도는 머리·포신·수정과 포구를 만들고 포탑 시전기를 붙인다 (성은 성 위에 얹는다).</summary>
@@ -317,7 +403,7 @@ namespace WagonSystem
             Transform head = model != null ? SpawnModel(turret.transform, part, model).Find(MODEL_HEAD) : null;
             Transform muzzle = head != null ? head.Find(MODEL_MUZZLE) : null;
             if (head == null || muzzle == null) (head, muzzle) = BuildTurretHead(turret.transform, footprint, color);
-            turret.Init((TurretCardData)part.Data, hostiles, head, muzzle);
+            turret.Init(part, hostiles, head, muzzle);
             turrets.Add((turret, part));
             return turret;
         }
@@ -349,18 +435,19 @@ namespace WagonSystem
         /// <returns>만든 바닥</returns>
         private Transform BuildDeckTile(WagonLayout layout, Vector2Int cell, Color wood)
         {
-            if (deckModel == null) return Box(generated, CellToLocal(layout, cell, deckTop - 0.075f), new Vector3(CELL_SIZE * 0.98f, 0.15f, CELL_SIZE * 0.98f), woodMaterial, wood);
-            float height = deckModel.GetComponent<MeshFilter>().sharedMesh.bounds.max.y;
-            return SpawnTrim(deckModel, CellToLocal(layout, cell, deckTop - height), 0f);
+            GameObject model = fortress != null ? fortress.DeckModel : deckModel;
+            if (model == null) return Box(generated, CellToLocal(layout, cell, DeckTop - 0.075f), new Vector3(CELL_SIZE * 0.98f, 0.15f, CELL_SIZE * 0.98f), woodMaterial, wood);
+            return SpawnTrim(model, CellToLocal(layout, cell, DeckTop - FortressData.HeightOf(model)), 0f);
         }
 
-        /// <summary>바닥 바깥 테두리(앞쪽 변 제외)에 난간을, 맨 앞 줄 양 끝에 등불을 놓는다.</summary>
+        /// <summary>바닥 바깥 테두리(앞쪽 변 제외)에 난간을, 바퀴 마차면 맨 앞 줄 양 끝에 등불을 놓는다.</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="deck">바닥 칸 전부</param>
         private void BuildTrim(WagonLayout layout, List<Vector2Int> deck)
         {
             HashSet<Vector2Int> cells = new HashSet<Vector2Int>(deck);
             if (cells.Count == 0) return;
+            GameObject rail = fortress != null ? fortress.RailModel : railModel;
             int frontRow = int.MaxValue;
             foreach (Vector2Int cell in cells) frontRow = Mathf.Min(frontRow, cell.y);
             Vector2Int frontLeft = new Vector2Int(int.MaxValue, frontRow);
@@ -372,16 +459,16 @@ namespace WagonSystem
                     frontLeft.x = Mathf.Min(frontLeft.x, cell.x);
                     frontRight.x = Mathf.Max(frontRight.x, cell.x);
                 }
-                if (railModel == null) continue;
+                if (rail == null) continue;
                 foreach (Vector2Int side in railSides)
                 {
                     if (cells.Contains(cell + side)) continue;
-                    SpawnTrim(railModel, CellToLocal(layout, cell + (Vector2)side * RAIL_INSET, deckTop), side.x != 0 ? 90f : 0f);
+                    SpawnTrim(rail, CellToLocal(layout, cell + (Vector2)side * RAIL_INSET, DeckTop), side.x != 0 ? 90f : 0f);
                 }
             }
-            if (lanternModel == null) return;
-            SpawnTrim(lanternModel, CellToLocal(layout, frontLeft + new Vector2(-LANTERN_INSET, -LANTERN_INSET), deckTop), 0f);
-            SpawnTrim(lanternModel, CellToLocal(layout, frontRight + new Vector2(LANTERN_INSET, -LANTERN_INSET), deckTop), 0f);
+            if (fortress != null || lanternModel == null) return;
+            SpawnTrim(lanternModel, CellToLocal(layout, frontLeft + new Vector2(-LANTERN_INSET, -LANTERN_INSET), DeckTop), 0f);
+            SpawnTrim(lanternModel, CellToLocal(layout, frontRight + new Vector2(LANTERN_INSET, -LANTERN_INSET), DeckTop), 0f);
         }
 
         /// <summary>장식 모형 하나를 만든 모형 아래에 놓는다.</summary>
@@ -410,21 +497,48 @@ namespace WagonSystem
             return instance;
         }
 
-        /// <summary>앞 바퀴 둘을 바닥 맨 앞, 뒤 바퀴 둘을 맨 뒤, 좌우는 바닥 가장 바깥에 두고 닿는 거리를 구한다.</summary>
+        /// <summary>바닥 둘레와 닿는 거리를 구해 이동 요새면 몸통과 다리·큰 바퀴를 만들고 아니면 바퀴를 맞춘다.</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="deck">바닥 칸 전부</param>
-        private void FitWheels(WagonLayout layout, List<Vector2Int> deck)
+        private void FitToDeck(WagonLayout layout, List<Vector2Int> deck)
         {
-            float front = float.MinValue, back = float.MaxValue, side = 0f, reach = 0f;
+            float front = float.MinValue, back = float.MaxValue, left = float.MaxValue, right = float.MinValue, reach = 0f;
             foreach (Vector2Int cell in deck)
             {
                 Vector3 local = CellToLocal(layout, cell, 0f);
                 front = Mathf.Max(front, local.z);
                 back = Mathf.Min(back, local.z);
-                side = Mathf.Max(side, Mathf.Abs(local.x));
+                left = Mathf.Min(left, local.x);
+                right = Mathf.Max(right, local.x);
                 reach = Mathf.Max(reach, new Vector2(local.x, local.z).magnitude);
             }
-            Reach = reach + CELL_SIZE * 0.5f;
+            float half = CELL_SIZE * 0.5f;
+            Reach = reach + half;
+            drive = null;
+            if (fortress != null) BuildFortress(Rect.MinMaxRect(left - half, back - half, right + half, front + half));
+            else FitWheels(front, back, Mathf.Max(-left, right));
+        }
+
+        /// <summary>기본 차대 아래에 몸통을, 바닥 앞뒤 끝에 장식을, 양옆에 다리나 큰 바퀴를 단다.</summary>
+        /// <param name="deck">바닥 바깥 둘레 (x는 좌우, y는 앞뒤, m)</param>
+        private void BuildFortress(Rect deck)
+        {
+            float bottom = DeckTop - FortressData.HeightOf(fortress.DeckModel) - FortressData.HeightOf(fortress.HullModel);
+            SpawnTrim(fortress.HullModel, Vector3.up * bottom, 0f);
+            if (fortress.FrontModel != null) SpawnTrim(fortress.FrontModel, new Vector3(deck.center.x, bottom, deck.yMax - FortressData.BoundsOf(fortress.FrontModel).min.z), 0f);
+            if (fortress.BackModel != null) SpawnTrim(fortress.BackModel, new Vector3(deck.center.x, bottom, deck.yMin - FortressData.BoundsOf(fortress.BackModel).max.z), 0f);
+            GameObject root = new GameObject("Drive");
+            root.transform.SetParent(generated, false);
+            drive = FortressDrive.Attach(root, fortress);
+            drive.Init(fortress, transform, deck, rolled);
+        }
+
+        /// <summary>앞 바퀴 둘을 바닥 맨 앞, 뒤 바퀴 둘을 맨 뒤, 좌우는 바닥 가장 바깥에 둔다.</summary>
+        /// <param name="front">맨 앞 칸 위치 (m)</param>
+        /// <param name="back">맨 뒤 칸 위치 (m)</param>
+        /// <param name="side">가운데에서 가장 먼 옆 칸까지 거리 (m)</param>
+        private void FitWheels(float front, float back, float side)
+        {
             float x = side + CELL_SIZE * 0.5f + 0.08f;
             float[] zs = { front - CELL_SIZE * 0.3f, front - CELL_SIZE * 0.3f, back + CELL_SIZE * 0.3f, back + CELL_SIZE * 0.3f };
             for (int i = 0; i < wheels.Count && i < zs.Length; i++)
@@ -463,6 +577,20 @@ namespace WagonSystem
         public static Vector2 LocalToCell(WagonLayout layout, Vector3 local)
         {
             return new Vector2(local.x / CELL_SIZE + layout.DriverCell.x, -local.z / CELL_SIZE + layout.DriverCell.y);
+        }
+
+        /// <summary>광선이 바닥 평면에 닿는 격자 좌표를 구한다 (내림하면 칸 번호).</summary>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="ray">화면에서 쏜 광선</param>
+        /// <param name="point">격자 좌표 (소수)</param>
+        /// <returns>격자 위인지</returns>
+        public bool TryGetCellPoint(WagonLayout layout, Ray ray, out Vector2 point)
+        {
+            point = default;
+            Plane deck = new Plane(body.up, body.TransformPoint(new Vector3(0f, DeckTop, 0f)));
+            if (!deck.Raycast(ray, out float enter)) return false;
+            point = LocalToCell(layout, body.InverseTransformPoint(ray.GetPoint(enter))) + Vector2.one * 0.5f;
+            return point.x >= 0f && point.y >= 0f && point.x < layout.GridSize.x && point.y < layout.GridSize.y;
         }
 
         /// <summary>충돌체 없는 상자를 만든다.</summary>

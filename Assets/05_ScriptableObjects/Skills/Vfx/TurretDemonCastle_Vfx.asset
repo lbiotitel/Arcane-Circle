@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TurretDemonCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4671499369321817951, guid: 3d4fd4bc178d8944e83f7b7a0c76790e, type: 3}
+  scale: 0.29
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,4 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 5016407015697012263, guid: ec6156973e91a4443a832cb4b0bd385b, type: 3}
+  impactScale: 0.22
   impactLifetime: 2

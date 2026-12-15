@@ -1,0 +1,55 @@
+# 엘프 요새 몸통 — 땅에서 뜯겨 떠오른 섬, 늘어진 뿌리와 마력 수정
+levels 1
+size 36 24 36
+1 cyl 18 18 10 10 5 elf_stone
+1 cyl 18 18 11 11 7 bark
+1 cyl 18 18 12 12 9 elf_stone
+1 cyl 18 18 13 13 11 elf_stone
+1 cyl 18 18 14 14 12.5 bark
+1 cyl 18 18 15 15 14 elf_stone
+1 cyl 18 18 16 16 15 elf_stone
+1 cyl 18 18 17 17 16 glow_jade
+1 cyl 18 18 18 18 16.5 elf_stone_gold
+1 cyl 18 18 19 19 17 elf_stone
+1 cyl 18 18 20 20 17.5 leaf_deep
+1 cyl 18 18 21 21 18 leaf_jade
+1 cyl 18 18 22 22 18 leaf_jade
+1 cyl 18 18 23 23 17 bark_pale
+1 cyl 18 18 0 0 0.8 glow_ice
+1 cyl 18 18 1 1 1.2 glow_ice
+1 cyl 18 18 2 2 1.8 crystal
+1 cyl 18 18 3 3 2.4 crystal
+1 cyl 18 18 4 4 3 glow_ice
+1 cyl 18 18 5 5 3.6 crystal
+1 cyl 18 18 6 6 4 crystal
+1 cyl 18 18 7 7 4 glow_ice
+1 cyl 18 18 8 8 3.4 crystal
+1 cyl 18 18 9 9 3.6 crystal
+1 box 28 5 21 29 16 22 bark
+1 box 28 5 21 28 5 21 glow_jade
+1 box 24 8 27 25 16 28 bark_pale
+1 box 24 8 27 24 8 27 glow_jade
+1 box 18 6 29 19 16 30 bark
+1 box 18 6 29 18 6 29 glow_jade
+1 box 11 9 27 12 16 28 bark_pale
+1 box 11 9 27 11 9 27 glow_jade
+1 box 7 4 21 8 16 22 bark
+1 box 7 4 21 7 4 21 glow_jade
+1 box 7 7 14 8 16 15 bark_pale
+1 box 7 7 14 7 7 14 glow_jade
+1 box 11 5 8 12 16 9 bark
+1 box 11 5 8 11 5 8 glow_jade
+1 box 17 9 6 18 16 7 bark_pale
+1 box 17 9 6 17 9 6 glow_jade
+1 box 24 6 8 25 16 9 bark
+1 box 24 6 8 24 6 8 glow_jade
+1 box 28 8 14 29 16 15 bark_pale
+1 box 28 8 14 28 8 14 glow_jade
+1 box 8 7 9 9 13 10 crystal
+1 box 8 6 9 8 6 9 glow_ice
+1 box 26 7 8 27 13 9 crystal
+1 box 26 6 8 26 6 8 glow_ice
+1 box 27 7 27 28 13 28 crystal
+1 box 27 6 27 27 6 27 glow_ice
+1 box 9 7 26 10 13 27 crystal
+1 box 9 6 26 9 6 26 glow_ice

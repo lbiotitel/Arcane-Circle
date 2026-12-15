@@ -2,10 +2,11 @@ using System;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine;
+using WagonSystem;
 
 namespace UISystem
 {
-    // 출발 준비·부품 붙이기 창, 마차 조립 창을 담고 버튼 글자를 바꾸며 켜고 끄고 버튼을 이벤트로 내보낸다 (RunnerController가 직접 부른다)
+    // 출발 준비·부품 붙이기 창, 내 마차 조립과 적 마차 살펴보기를 바꿔 켜고 버튼을 이벤트로 내보낸다 (PrepState가 직접 부른다)
     public class RunnerPrepPanel : MonoBehaviour
     {
         [SerializeField] private Button departButton;
@@ -14,14 +15,22 @@ namespace UISystem
         [SerializeField] private Button rerollButton;   // 다른 적으로 바꾸기
         [SerializeField] private TMP_Text rerollText;
 
+        [SerializeField] private Button viewButton;   // 적 마차 보기·돌아오기 화살표
+        [SerializeField] private TMP_Text viewText;
+        [SerializeField] private WagonWorkshopUI workshop;   // 내 마차 조립, 내 마차를 볼 때만 켠다
+        [SerializeField] private PartHandView hand;
+        [SerializeField] private EnemyInspectUI inspector;   // 적 부품 툴팁, 적 마차를 볼 때만 켠다
+
         public event Action OnDepartClicked;
         public event Action OnRerollClicked;
+        public event Action OnViewClicked;
 
         /// <summary>버튼들을 구독한다.</summary>
         private void Awake()
         {
             departButton.onClick.AddListener(HandleDepartClicked);
             rerollButton.onClick.AddListener(HandleRerollClicked);
+            viewButton.onClick.AddListener(HandleViewClicked);
         }
 
         /// <summary>버튼 구독을 푼다.</summary>
@@ -29,6 +38,7 @@ namespace UISystem
         {
             departButton.onClick.RemoveListener(HandleDepartClicked);
             rerollButton.onClick.RemoveListener(HandleRerollClicked);
+            viewButton.onClick.RemoveListener(HandleViewClicked);
         }
 
         /// <summary>출발 버튼 글자를 바꿔 창을 띄운다.</summary>
@@ -50,6 +60,24 @@ namespace UISystem
             rerollButton.interactable = affordable;
         }
 
+        /// <summary>살펴볼 적 마차를 정한다.</summary>
+        /// <param name="layout">적 마차 조립 모델</param>
+        /// <param name="wagon">적 마차 모형</param>
+        public void BindEnemy(WagonLayout layout, RunnerWagon wagon)
+        {
+            inspector.Bind(layout, wagon);
+        }
+
+        /// <summary>내 마차 조립과 적 마차 살펴보기를 바꾸고 화살표를 돌린다.</summary>
+        /// <param name="on">적 마차를 보는지</param>
+        public void SetEnemyView(bool on)
+        {
+            workshop.enabled = !on;
+            hand.gameObject.SetActive(!on);
+            inspector.enabled = on;
+            viewText.text = on ? "▶" : "◀";
+        }
+
         /// <summary>창을 닫는다.</summary>
         public void Hide()
         {
@@ -66,6 +94,12 @@ namespace UISystem
         private void HandleRerollClicked()
         {
             OnRerollClicked?.Invoke();
+        }
+
+        /// <summary>보는 마차 바꾸기를 알린다.</summary>
+        private void HandleViewClicked()
+        {
+            OnViewClicked?.Invoke();
         }
     }
 }

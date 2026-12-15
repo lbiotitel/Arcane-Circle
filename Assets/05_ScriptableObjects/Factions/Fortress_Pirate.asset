@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3178c613c9390041a4507965b9e7933, type: 3}
+  m_Name: Fortress_Pirate
+  m_EditorClassIdentifier: Game::WagonSystem.FortressData
+  deckModel: {fileID: 7854887902193877889, guid: 5a4864d37ee93cb4e88096302353b55c, type: 3}
+  railModel: {fileID: 7257919776828758955, guid: 2809de7b088727d4291c2cb409ecad71, type: 3}
+  hullModel: {fileID: 7363792043326009615, guid: 855ad5592507e8e428fdc1d668b36f14, type: 3}
+  frontModel: {fileID: 5491271309402259125, guid: b8ca254d0a44a214da84e6c9039004dd, type: 3}
+  backModel: {fileID: 992527335719446290, guid: 050cb53b6855c314f9942ada66d8c82f, type: 3}
+  deckTop: 1.5
+  shoulderModel: {fileID: 4826331476889601770, guid: cdc328fc71315cf4cae76810730d2233, type: 3}
+  beamModel: {fileID: 7428744181747419379, guid: 4916518043568ce439a426189fc2b9ab, type: 3}
+  postModel: {fileID: 6229626124223477760, guid: 69865b7cec38eb24d99d029f8de52827, type: 3}
+  smokePrefab: {fileID: 0}
+  pairs: 2
+  shoulderInset: 0.1
+  hipHeight: 0.94
+  wheelModel: {fileID: 3299646505097893707, guid: b0ddfa462774d114eb1792d74c1549d3, type: 3}
+  thighModel: {fileID: 0}
+  shinModel: {fileID: 0}
+  footModel: {fileID: 0}
+  gearModel: {fileID: 0}
+  dustPrefab: {fileID: 526385919660150937, guid: 042d610c2e7c6534a81d91acd591acda, type: 3}
+  kneeDirection: {x: 0.6, y: 1, z: 0}
+  footOut: 0.8
+  footSpread: 0.85
+  sidePace: 0
+  stride: 1.7
+  stance: 0.42
+  footLift: 0.5
+  bodyBounce: 0.07

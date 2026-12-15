@@ -26,13 +26,11 @@ MonoBehaviour:
   kind: 7
   shape:
   - {x: 0, y: 0}
+  hp: 35
   stats:
   - type: 7
     modType: 1
     value: 0.4
-  - type: 23
-    modType: 0
-    value: -15
   neighborBonuses: []
   levelModels:
   - {fileID: 6702382412440158646, guid: e8fb71a7a1175184490816b5f8e4bc74, type: 3}

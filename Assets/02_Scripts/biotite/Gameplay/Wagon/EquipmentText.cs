@@ -132,11 +132,11 @@ namespace WagonSystem
                     if (data is TurretCardData turret) text.Append($"\n{TurretLine(turret)}");
                     break;
                 case EWagonPartKind.Castle:
-                    text.Append("\n마부 자리 전용 · 좌클릭한 쪽을 쏨");
+                    text.Append("\n마차에 하나만 · 가까운 적을 스스로 쏨");
                     if (data is TurretCardData castle) text.Append($"\n{TurretLine(castle)}");
                     break;
                 case EWagonPartKind.Barracks:
-                    if (data is BarracksCardData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 ({barracks.UnitLifetime:0}초간 싸움, 최대 1+레벨)");
+                    if (data is BarracksCardData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(1)}명 ({barracks.UnitLifetime:0}초간 싸움, 레벨마다 +1명)");
                     break;
                 case EWagonPartKind.Spell:
                     if (!(data is SpellCardData spell)) break;
@@ -144,6 +144,7 @@ namespace WagonSystem
                     if (spell.BonusScale > 0d) text.Append($"\n이웃 보너스 ×{1d + spell.BonusScale:0.##}");
                     break;
             }
+            if (data.Kind != EWagonPartKind.Plank && data.Kind != EWagonPartKind.Spell) text.Append($"\n부품 체력 {data.Hp:0}");
             foreach (EquipmentStat stat in data.Stats) text.Append($"\n{Line(stat)}");
             foreach (NeighborBonus bonus in data.NeighborBonuses) text.Append($"\n{BonusLine(bonus)}");
             return text.ToString();

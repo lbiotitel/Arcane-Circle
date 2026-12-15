@@ -25,7 +25,7 @@ namespace RunSystem
         /// <param name="allCards">공용·종족 카드 전체</param>
         /// <param name="gridSize">조립 격자 칸 수</param>
         /// <param name="chassis">기본 차대</param>
-        /// <param name="driverCell">마부 자리</param>
+        /// <param name="driverCell">가운데 칸</param>
         public EnemyWagonBuilder(IReadOnlyList<WagonPartData> allCards, Vector2Int gridSize, RectInt chassis, Vector2Int driverCell)
         {
             this.allCards = allCards;
@@ -135,7 +135,7 @@ namespace RunSystem
             return true;
         }
 
-        /// <summary>살 수 있는 판자를 마부 자리에서 가장 가까운 곳에 붙여 바닥을 넓힌다.</summary>
+        /// <summary>살 수 있는 판자를 가운데 칸에서 가장 가까운 곳에 붙여 바닥을 넓힌다.</summary>
         /// <returns>넓혔는지</returns>
         private bool TryExtend()
         {

@@ -13,6 +13,7 @@ namespace Skills
 
         private readonly Vector3 selfPosition;     // 시전 순간의 시전 위치 (손이 있으면 손, 없으면 발밑)
         private readonly bool fromHand;            // 손에서 쏘는지 (시작 오프셋을 더하지 않음)
+        private readonly bool followsHand;         // 손 앞 제자리 VFX라 움직이는 시전자의 손을 따라가는지
         private Vector3 endPosition;               // 대상 직선이면 대상 지점, 빔·조준점 직선이면 사거리 끝, 원이면 중심 (대상을 따라 갱신)
         private ITargetable target;                // 노린 대상, 없거나 도중에 잃으면 null
         private readonly LayerMask hitMask;        // 판정할 적 레이어
@@ -40,6 +41,7 @@ namespace Skills
             this.hitMask = hitMask;
             SkillVfxData vfx = context.Data.Vfx;
             fromHand = context.Self.CastPoint != null;
+            followsHand = fromHand && vfx.SpawnOrigin == ESpawnOrigin.Self && vfx.MotionType == ESkillMotionType.Impact;
             selfPosition = GetCastPosition(context.Self);
             target = context.AimTarget;
             endPosition = GetEndPosition(vfx, selfPosition, context.AimPoint, target);
@@ -63,6 +65,7 @@ namespace Skills
         {
             SkillVfxData vfx = Context.Data.Vfx;
             elapsed += deltaTime;
+            if (followsHand) Instance.transform.position = Context.Self.CastPoint.position + jitter;
             if (arrived) return elapsed >= vfx.Lifetime;
             Vector3 previous = Instance.transform.position;
             if (target != null && !target.IsTargetable) target = null;   // 죽거나 풀에 돌아가면 대상을 버리고 마지막 위치까지 날며 닿은 적을 맞힌다
@@ -247,6 +250,7 @@ namespace Skills
         /// <param name="vfx">움직임 데이터</param>
         private void Move(SkillVfxData vfx)
         {
+            if (followsHand) return;
             if (vfx.MotionType == ESkillMotionType.Beam)
             {
                 FaceEnd();

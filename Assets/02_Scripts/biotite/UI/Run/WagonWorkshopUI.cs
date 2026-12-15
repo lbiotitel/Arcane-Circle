@@ -19,7 +19,6 @@ namespace UISystem
         [SerializeField, Min(0f)] private float holdTime = 0.3f;   // 툴팁이 뜰 때까지 누르는 시간 (초)
         private float pressTime;
         private PartTooltipUI tooltip;   // 떠 있는 툴팁, 없으면 null
-        private readonly List<EquipmentStat> wagonStats = new List<EquipmentStat>();
 
         private WagonPartData dragData;     // 끄는 부품, 끄는 중이 아니면 null
         private PlacedPart dragPlaced;      // 마차에서 든 부품, 패의 카드면 null
@@ -116,9 +115,8 @@ namespace UISystem
         /// <param name="part">꾹 누른 부품</param>
         private void ShowTooltip(PlacedPart part)
         {
-            WagonStatApplier.CollectWagonStats(layout, part, wagonStats);
             tooltip = Managers.UI.Popup.Open<PartTooltipUI>();
-            tooltip.OpenUI(part, wagon.GetCombatStats(part), wagonStats);
+            tooltip.OpenUI(layout, part, wagon);
         }
 
         /// <summary>떠 있는 툴팁을 닫는다.</summary>
@@ -270,11 +268,7 @@ namespace UISystem
         /// <returns>부품, 없으면 null</returns>
         private PlacedPart PartAt(Vector2 screenPosition)
         {
-            if (!TryGetBoardCell(screenPosition, Vector2Int.one, out Vector2Int cell)) return null;
-            PlacedPart top = layout.GetTopAt(cell);
-            if (top != null) return top;
-            foreach (PlacedPart part in layout.Placed) if (part.Covers(cell)) return part;
-            return null;
+            return TryGetBoardCell(screenPosition, Vector2Int.one, out Vector2Int cell) ? layout.GetPartAt(cell) : null;
         }
 
         /// <summary>포인터가 UI 위가 아니면 조립판에서 칸을 구한다.</summary>

@@ -1,0 +1,38 @@
+# 엘프 요새 앞 — 가지뿔 돋은 나무 사슴 머리
+levels 1
+size 36 41 18
+1 box 11 9 0 24 23 6 bark
+1 box 12 11 7 23 22 10 bark_pale
+1 box 14 10 11 21 17 15 bark_pale
+1 box 15 10 16 20 14 17 bark
+1 box 16 12 17 19 13 17 leaf_deep
+1 box 12 17 10 13 19 11 glow_jade
+1 box 22 17 10 23 19 11 glow_jade
+1 box 17 18 11 18 23 11 glow_jade
+1 box 10 21 0 25 24 4 leaf_jade
+1 box 7 19 2 10 21 4 bark_pale
+1 box 25 19 2 28 21 4 bark_pale
+1 box 11 24 4 12 28 5 bark_pale
+1 box 23 24 4 24 28 5 bark_pale
+1 box 8 27 4 11 28 5 bark_pale
+1 box 24 27 4 27 28 5 bark_pale
+1 box 7 28 4 8 34 5 bark_pale
+1 box 27 28 4 28 34 5 bark_pale
+1 box 3 31 4 7 32 5 bark_pale
+1 box 28 31 4 32 32 5 bark_pale
+1 box 2 32 4 3 36 5 bark_pale
+1 box 32 32 4 33 36 5 bark_pale
+1 box 9 32 4 11 33 5 bark_pale
+1 box 24 32 4 26 33 5 bark_pale
+1 box 11 33 4 12 37 5 bark_pale
+1 box 23 33 4 24 37 5 bark_pale
+1 box 0 35 3 4 37 6 leaf_jade
+1 box 31 35 3 35 37 6 leaf_jade
+1 box 5 34 3 9 36 6 leaf_jade
+1 box 26 34 3 30 36 6 leaf_jade
+1 box 10 37 3 14 39 6 leaf_jade
+1 box 21 37 3 25 39 6 leaf_jade
+1 box 1 38 4 2 38 5 glow_jade
+1 box 33 38 4 34 38 5 glow_jade
+1 box 12 40 4 12 40 5 glow_jade
+1 box 23 40 4 23 40 5 glow_jade

@@ -1,0 +1,10 @@
+# 쇠발 — 넓은 발판과 발톱 셋
+levels 1
+size 14 5 14
+1 cyl 7 7 0 0 6.4 granite_dark
+1 cyl 7 7 1 1 6 iron
+1 cyl 7 7 2 2 4.6 iron
+1 cyl 7 7 3 4 3 brass
+1 box 6 0 10 7 2 13 steel
+1 box 0 0 3 3 2 5 steel
+1 box 10 0 3 13 2 5 steel

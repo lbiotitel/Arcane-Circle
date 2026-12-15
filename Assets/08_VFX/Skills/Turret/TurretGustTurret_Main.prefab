@@ -64,6 +64,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: TurretGustTurret_Main
       objectReference: {fileID: 0}
+    - target: {fileID: 1591377794998053321, guid: d4cff8d923ba58547897e7c8f9eb2795, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.075
+      objectReference: {fileID: 0}
+    - target: {fileID: 5902475633965057083, guid: d4cff8d923ba58547897e7c8f9eb2795, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7486020934286143304, guid: d4cff8d923ba58547897e7c8f9eb2795, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

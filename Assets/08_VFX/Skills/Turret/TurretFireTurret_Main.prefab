@@ -60,9 +60,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1184770142084149521, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.125
+      objectReference: {fileID: 0}
     - target: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
       propertyPath: m_Name
       value: TurretFireTurret_Main
+      objectReference: {fileID: 0}
+    - target: {fileID: 4401211344417363868, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 4994643028508157758, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

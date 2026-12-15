@@ -17,7 +17,6 @@ namespace UISystem
 
         [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.12f);
         [SerializeField] private Color deckColor = new Color(1f, 1f, 1f, 0.05f);
-        [SerializeField] private Color driverColor = new Color(1f, 0.82f, 0.3f, 0.45f);
         private readonly List<Renderer> tiles = new List<Renderer>();
         private Transform tileRoot;
 
@@ -53,13 +52,13 @@ namespace UISystem
             SetVisible(false);
         }
 
-        /// <summary>타일 색을 마부 자리·바닥·빈 칸에 맞춰 다시 칠한다.</summary>
+        /// <summary>타일 색을 바닥·빈 칸에 맞춰 다시 칠한다.</summary>
         public void Refresh()
         {
             for (int i = 0; i < tiles.Count; i++)
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
-                Paint(tiles[i], cell == layout.DriverCell ? driverColor : layout.IsDeck(cell) ? deckColor : emptyColor);
+                Paint(tiles[i], layout.IsDeck(cell) ? deckColor : emptyColor);
             }
         }
 
@@ -80,12 +79,7 @@ namespace UISystem
         public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
         {
             cell = default;
-            Transform body = wagon.Body;
-            Plane deck = new Plane(body.up, body.TransformPoint(new Vector3(0f, wagon.DeckTop, 0f)));
-            Ray ray = viewCamera.ScreenPointToRay(screenPosition);
-            if (!deck.Raycast(ray, out float enter)) return false;
-            Vector2 point = RunnerWagon.LocalToCell(layout, body.InverseTransformPoint(ray.GetPoint(enter))) + Vector2.one * 0.5f;
-            if (point.x < 0f || point.y < 0f || point.x >= layout.GridSize.x || point.y >= layout.GridSize.y) return false;
+            if (!wagon.TryGetCellPoint(layout, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }

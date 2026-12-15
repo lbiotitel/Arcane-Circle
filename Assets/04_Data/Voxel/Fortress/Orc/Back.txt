@@ -1,0 +1,18 @@
+# 오크 요새 뒤 — 짐승 엉덩이와 꼬리, 매단 전리품
+levels 1
+size 26 16 9
+1 box 3 2 5 22 14 8 hide
+1 box 5 4 3 20 12 4 hide
+1 box 11 9 1 14 12 2 hide
+1 box 12 3 0 13 10 1 leather
+1 box 11 0 0 14 3 1 cloth_black
+1 box 2 14 3 5 15 8 wood_crude
+1 box 20 14 3 23 15 8 wood_crude
+1 box 3 9 2 4 13 2 rope
+1 box 21 9 2 22 13 2 rope
+1 box 2 5 1 5 8 3 bone
+1 box 20 5 1 23 8 3 bone
+1 box 2 6 1 2 7 1 cloth_black
+1 box 23 6 1 23 7 1 cloth_black
+1 box 5 6 1 5 7 1 cloth_black
+1 box 20 6 1 20 7 1 cloth_black

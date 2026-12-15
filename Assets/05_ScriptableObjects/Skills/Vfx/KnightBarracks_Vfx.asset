@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: KnightBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5892535414623248769, guid: 7d69132bfc621db4c87f82f69e48768f, type: 3}
+  scale: 0.33
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -22,7 +23,8 @@ MonoBehaviour:
   spawnSpread: 0
   hitCount: 1
   range: 20
-  radius: 1
+  radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 0}
+  impactScale: 1
   impactLifetime: 2

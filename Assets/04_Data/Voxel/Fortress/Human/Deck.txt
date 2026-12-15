@@ -1,0 +1,14 @@
+# 인간 요새 바닥 한 칸 — 나무 들보 위의 판석과 나무판
+levels 1
+size 12 4 12
+1 box 0 0 4 11 0 7 wood_dark
+1 box 0 1 0 11 1 11 wood_dark
+1 box 0 2 0 11 3 11 stone
+1 box 2 3 2 9 3 9 plank
+1 box 5 3 2 6 3 9 wood
+1 box 0 3 0 11 3 0 stone_dark
+1 box 0 3 0 0 3 11 stone_dark
+1 box 2 3 2 2 3 2 gold
+1 box 2 3 9 2 3 9 gold
+1 box 9 3 2 9 3 2 gold
+1 box 9 3 9 9 3 9 gold

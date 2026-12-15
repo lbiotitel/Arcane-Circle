@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TurretGustTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4940532637118182278, guid: 757608dd3fb0e0143a90d22790319101, type: 3}
+  scale: 0.6
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,4 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 2845502594669273775, guid: 47853c2debed5a248a6710a954eb2a89, type: 3}
+  impactScale: 0.29
   impactLifetime: 2

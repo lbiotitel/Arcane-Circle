@@ -37,16 +37,25 @@ namespace Combat
             Caster ??= new SkillCaster(this);
         }
 
-        /// <summary>계산한 피해만큼 체력을 줄이고 연출·알림을 낸다. 체력이 0이 되면 죽음을 알린다.</summary>
+        /// <summary>계산한 피해만큼 체력을 줄이고 실제로 깎인 양으로 연출·알림을 낸다. 체력이 0이 되면 죽음을 알린다.</summary>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
         public void TakeDamage(DamageContext context)
         {
             if (IsDead || !gameObject.activeInHierarchy) return;   // 풀에 돌아간 개체는 늦게 온 투사체에 맞지 않는다
             DamageResult result = DamageCalculator.Calculate(context);
-            Stats.Decrease(EStatType.Hp, result.Amount);
+            double before = Hp;
+            ApplyDamage(result.Amount);
+            result = new DamageResult(before - Hp, result.IsCritical, result.IsKnockback, context.Attacker);
             PlayHitFeedback(result);
             OnDamaged?.Invoke(this, result);
             if (IsDead) OnDied?.Invoke(this);
+        }
+
+        /// <summary>체력을 깎는다, 체력을 나눠 가진 자식은 바꾼다.</summary>
+        /// <param name="amount">받은 피해</param>
+        protected virtual void ApplyDamage(double amount)
+        {
+            Stats.Decrease(EStatType.Hp, amount);
         }
 
         /// <summary>맞았을 때의 연출, 자식이 필요하면 바꾼다.</summary>

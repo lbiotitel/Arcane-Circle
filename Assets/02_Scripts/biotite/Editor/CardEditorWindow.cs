@@ -285,9 +285,9 @@ namespace CardEditor
                 DrawLevelRow("공격력", lv => $"{block.GetBaseValue(EStatType.Attack) * LevelScale(lv):0.##}", EditorStyles.label);
                 DrawLevelRow("초당 피해 (치명타 제외)", lv => $"{block.GetBaseValue(EStatType.Attack) * LevelScale(lv) * block.GetBaseValue(EStatType.AttackSpeed):0.##}", EditorStyles.label);
             }
-            if (selected is BarracksCardData)
+            if (selected is BarracksCardData barracks)
             {
-                DrawLevelRow("최대 병사 수", lv => $"{1 + lv}", EditorStyles.label);
+                DrawLevelRow("한 번에 나오는 병사 수", lv => $"{barracks.SquadSize(lv)}", EditorStyles.label);
                 DrawLevelRow("병사 공격력", lv => $"+{(LevelScale(lv) - 1d) * 100d:0}%", EditorStyles.label);
             }
             foreach (EquipmentStat stat in selected.Stats) DrawStatRow(string.Empty, stat);
@@ -325,7 +325,7 @@ namespace CardEditor
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
-            foreach (string field in new[] { "id", "displayName", "price", "faction", "kind", "icon", "color" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
+            foreach (string field in new[] { "id", "displayName", "price", "faction", "kind", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
             EditorGUILayout.Space();
             DrawShape();
             EditorGUILayout.Space();

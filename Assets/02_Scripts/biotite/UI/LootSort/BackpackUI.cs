@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Items;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -11,6 +12,9 @@ namespace UISystem
     // 전투 화면 오른쪽의 상시 가방 창, 열린 칸·잠긴 칸과 든 전리품(모양대로)을 그리고, 방이 끝나 정리 중일 때만 왼쪽 획득 목록에서 끌어 넣기·옮기기·회전(90°씩)·꺼내기를 받는다
     public class BackpackUI : MonoBehaviour
     {
+        private const string FINISH_TEXT = "정리 끝 (남은 짐은 버림)";
+        private const string PICK_FIRST_TEXT = "카드를 먼저 고르세요";
+
         [SerializeField] private GameObject panel;                     // 오른쪽 가방 창, 전투 중에만 켠다
 
         [SerializeField] private RectTransform gridRoot;               // 가방 칸 부모, 피벗 왼쪽 위
@@ -35,6 +39,7 @@ namespace UISystem
         private Vector2 pointer;
 
         [SerializeField] private Button takeButton;   // 진행하기, 닫으면 남은 획득 목록은 버려진다
+        [SerializeField] private TMP_Text takeLabel;
 
         private readonly ItemTooltipOpener tooltip = new ItemTooltipOpener();
         private BattleRun run;          // 그리는 판, 전투 중에만 있다
@@ -94,6 +99,14 @@ namespace UISystem
             sortTransform.DOKill();
             sortTransform.localScale = Vector3.one * 0.9f;
             sortTransform.DOScale(1f, sortPopDuration).SetEase(Ease.OutBack).SetUpdate(true).SetLink(sortPanel);
+        }
+
+        /// <summary>진행하기 버튼을 누를 수 있는지 정하고 글자를 맞춘다.</summary>
+        /// <param name="on">누를 수 있는지 (카드를 골랐는지)</param>
+        public void SetFinishable(bool on)
+        {
+            takeButton.interactable = on;
+            takeLabel.text = on ? FINISH_TEXT : PICK_FIRST_TEXT;
         }
 
         /// <summary>남은 획득 목록을 버리고 목록 창을 닫은 뒤 콜백을 한 번 부른다.</summary>

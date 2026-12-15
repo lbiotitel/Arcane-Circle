@@ -19,6 +19,11 @@ MonoBehaviour:
     \uC655\uC758 \uCD95\uBCF5\uC73C\uB85C \uC131\uACFC \uB9C9\uC0AC\uB97C \uAC15\uD558\uAC8C
     \uD55C\uB2E4."
   emblem: {fileID: 0}
+  kingFrames:
+  - {fileID: -68615000, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
+  - {fileID: 1748691637, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
+  - {fileID: 1276091977, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
+  - {fileID: -877381228, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
   cards:
   - {fileID: 11400000, guid: 7e614a11e278a044e8d5985bac1abe84, type: 2}
   - {fileID: 11400000, guid: b852070ffcfd9614799d695acb7cfa2c, type: 2}
@@ -30,3 +35,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b577a840bd06c4c498149636363ad7aa, type: 2}
   - {fileID: 11400000, guid: b3f8f0f66542fa741941fe68efd96a0e, type: 2}
   - {fileID: 11400000, guid: 5d5c9175005a35341ab3d269d4ef313a, type: 2}
+  fortress: {fileID: 11400000, guid: 49e15c492572a6b48ae43390279d685d, type: 2}

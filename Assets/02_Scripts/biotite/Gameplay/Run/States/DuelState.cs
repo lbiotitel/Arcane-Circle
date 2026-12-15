@@ -43,11 +43,12 @@ namespace RunStates
             context.Duel.SetFighting(true);
         }
 
-        /// <summary>싸움을 끄고 달리기 시점으로 돌린다.</summary>
+        /// <summary>싸움을 끄고 옆 패널을 다시 넣고 달리기 시점으로 돌린다.</summary>
         public override void Exit()
         {
             context.Duel.OnEnemyWrecked -= HandleEnemyWrecked;
             context.Duel.SetFighting(false);
+            context.ScreenLayout.SetSidePanelShown(true);
             context.Camera.SetRunView();
         }
 

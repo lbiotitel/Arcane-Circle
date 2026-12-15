@@ -1,0 +1,9 @@
+# 어깨뼈 — 묘석 갑옷을 얹은 관절
+levels 1
+size 12 15 12
+1 cyl 6 6 1 10 5 bone
+1 cyl 6 6 3 8 6 bone
+1 cyl 6 6 11 13 6 grave
+1 cyl 6 6 14 14 4 grave_dark
+1 box 0 5 5 11 6 6 glow_soul
+1 box 5 5 0 6 6 11 glow_soul

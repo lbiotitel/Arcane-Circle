@@ -1,0 +1,33 @@
+# 데몬 요새 몸통 — 흑요석 껍질 틈으로 용암이 샌다
+levels 1
+size 36 14 36
+1 cyl 18 18 0 0 9 obsidian
+1 cyl 18 18 1 1 12 basalt_lava
+1 cyl 18 18 2 2 14 basalt
+1 cyl 18 18 3 3 15 lava
+1 cyl 18 18 4 4 16.5 basalt
+1 cyl 18 18 5 5 17 basalt_lava
+1 cyl 18 18 6 6 17.5 basalt
+1 cyl 18 18 7 7 17 lava
+1 cyl 18 18 8 8 18 obsidian
+1 cyl 18 18 9 9 18 obsidian
+1 cyl 18 18 10 10 17.5 basalt_lava
+1 cyl 18 18 11 11 17.5 obsidian
+1 cyl 18 18 12 12 17 basalt
+1 cyl 18 18 13 13 16 obsidian
+1 box 34 4 21 34 9 21 obsidian
+1 box 31 4 27 31 9 27 obsidian
+1 box 27 4 31 27 9 31 obsidian
+1 box 21 4 34 21 9 34 obsidian
+1 box 14 4 34 14 9 34 obsidian
+1 box 8 4 31 8 9 31 obsidian
+1 box 4 4 27 4 9 27 obsidian
+1 box 1 4 21 1 9 21 obsidian
+1 box 1 4 14 1 9 14 obsidian
+1 box 4 4 8 4 9 8 obsidian
+1 box 8 4 4 8 9 4 obsidian
+1 box 14 4 1 14 9 1 obsidian
+1 box 21 4 1 21 9 1 obsidian
+1 box 27 4 4 27 9 4 obsidian
+1 box 31 4 8 31 9 8 obsidian
+1 box 34 4 14 34 9 14 obsidian

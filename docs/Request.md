@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] UI를 Modern UI 시트로 교체 (2026-12-15)
+- 내용: 모든 UI를 `06_Art/Sprites/Modern UI.png` 시트의 `MUI_*` 조각으로 꾸미기로 했다. biotite 화면(RunScene, 타이틀, `03_Prefabs/UI`, 부품 카드)은 바꿨다. hoon 프리팹도 맞춰 달라. 대응: 창 `UI_Px_Panel` → `MUI_FlatDark`(모서리 장식이 있는 `MUI_Panel`은 쓰지 않는다), 칸 `UI_Px_Slot` → `MUI_SlotEmpty`(빈 칸은 `MUI_SlotDark`), 재화·탭 `UI_Px_Pill` → `MUI_Field`, 주 버튼 `MUI_ButtonGreen`(눌림 `MUI_ButtonGreenPressed`), 보조 버튼 `MUI_SlotEmpty`(눌림 `MUI_SlotDark`), 닫기 `MUI_CloseButton`(눌림 `MUI_BtnCancelPressed`). 시트는 이미 남색이라 틀 이미지 색은 흰색으로 두고, Image의 Pixels Per Unit Multiplier는 1로 둔다. 시트 PPU를 32 → 33.33으로 바꿔 1080p에서 픽셀이 3배로 보인다. `UI_Px_*` 파일은 hoon 프리팹이 쓰고 있어 남겨 뒀다
+- 관련 파일: `03_Prefabs/Customer/CustomerWindow.prefab`, `03_Prefabs/LootStorage/StoredLootList.prefab`, `03_Prefabs/Shop/`, `03_Prefabs/Relic/UI/`, `03_Prefabs/Cottage/SlotMachine.prefab`
+
 ### [biotite → hoon] 몬스터 무리 폐지, 적 마차 대결과 화물 거래 (2026-12-15)
 - 내용: 러너 전투를 몬스터 무리에서 **적 마차 대결**로 전면 교체했다 (기획서 머리말·15장). 컨셉은 거대한 마차 위의 움직이는 성끼리 벌이는 전쟁이고, 적 마차는 그 지역 종족의 카드로 짜인다. 이기면 **화물**(그 종족 상단의 물건, 거래 전용)과 정수를 준다. 그래서 몬스터 드롭 테이블과 몬스터 부산물 전리품(`05_ScriptableObjects/Loot` 15종)은 러너에서 쓰지 않게 되고, 손님에게 팔 품목이 **종족별 상단 화물**로 바뀐다. 장사는 아침마다가 아니라 **지역 끝 영주 도시에 도착했을 때** 한 번 한다 (지역마다 상단 대결 4번 → 영주 도시 장사 → 영주 마차 대결). 화물도 `LootData`(이름·가격·아이콘·칸 모양) 구조를 그대로 쓸 예정이라 `LootContainer`·`TrySpend` 같은 판매 쪽 코드는 바뀌지 않는다. 종족마다 화물 품목·가격을 어떻게 잡을지(손님이 원하는 품목과 맞물리게), 손님 거래를 영주 도시 장사에 붙이는 방식에 의견을 달라
 - 관련 파일: `docs/GameDesign.md` 머리말·15장, `biotite/Gameplay/Items/LootData.cs`, `05_ScriptableObjects/Loot/`

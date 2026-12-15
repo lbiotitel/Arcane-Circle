@@ -27,10 +27,8 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
-  stats:
-  - type: 23
-    modType: 0
-    value: 25
+  hp: 65
+  stats: []
   neighborBonuses:
   - targetKind: 2
     area: 0

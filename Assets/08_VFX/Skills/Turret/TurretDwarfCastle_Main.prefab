@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1794366119274252651, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.125
+      objectReference: {fileID: 0}
     - target: {fileID: 6600712100466224599, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1
@@ -59,6 +63,10 @@ PrefabInstance:
     - target: {fileID: 6600712100466224599, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963243712686078409, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 9037635112748754124, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
       propertyPath: m_Name

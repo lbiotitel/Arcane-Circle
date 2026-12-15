@@ -131,7 +131,7 @@ namespace Skills
             GameObject prefab = context.Data.Vfx.Prefab;
             if (prefab != null)
             {
-                projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab, self.TargetMask));
+                projectiles.Add(new Projectile(context, GetPool(prefab, context.Data.Vfx.Scale).Get(), prefab, self.TargetMask));
                 return;
             }
             hitBuffer.Clear();
@@ -192,7 +192,7 @@ namespace Skills
             {
                 return;
             }
-            GameObject instance = GetPool(vfx.ImpactPrefab).Get();
+            GameObject instance = GetPool(vfx.ImpactPrefab, vfx.ImpactScale).Get();
             instance.transform.position = position;
             ParticleSystem particle = instance.GetComponentInChildren<ParticleSystem>();
             if (particle != null)
@@ -231,15 +231,33 @@ namespace Skills
             }
         }
 
+        /// <summary>VFX를 만들고 크기 배율을 건다 (파티클이 모두 부모 크기를 따르게 바꾼다).</summary>
+        /// <param name="prefab">VFX 프리팹</param>
+        /// <param name="scale">크기 배율</param>
+        /// <returns>만든 VFX</returns>
+        private static GameObject CreateVfx(GameObject prefab, float scale)
+        {
+            GameObject instance = Object.Instantiate(prefab);
+            if (Mathf.Approximately(scale, 1f)) return instance;
+            instance.transform.localScale *= scale;
+            foreach (ParticleSystem particle in instance.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                ParticleSystem.MainModule main = particle.main;
+                main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            }
+            return instance;
+        }
+
         /// <summary>프리팹의 풀을 가져오고 없으면 만든다.</summary>
         /// <param name="prefab">VFX 프리팹</param>
+        /// <param name="scale">새로 만들 때 줄 크기 배율</param>
         /// <returns>프리팹 전용 풀</returns>
-        private ObjectPool<GameObject> GetPool(GameObject prefab)
+        private ObjectPool<GameObject> GetPool(GameObject prefab, float scale)
         {
             if (!pools.TryGetValue(prefab, out ObjectPool<GameObject> pool))
             {
                 pool = new ObjectPool<GameObject>(
-                    () => Object.Instantiate(prefab),
+                    () => CreateVfx(prefab, scale),
                     instance => instance.SetActive(true),
                     instance => instance.SetActive(false),
                     instance =>

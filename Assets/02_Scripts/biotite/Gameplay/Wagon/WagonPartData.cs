@@ -18,6 +18,8 @@ namespace WagonSystem
         [SerializeField] private List<Vector2Int> shape = new List<Vector2Int> { Vector2Int.zero };   // 차지하는 칸 (왼쪽 위 기준, y는 뒤쪽)
         private Vector2Int[][] rotatedCells;   // 회전 단계별 칸, 처음 쓸 때 만든다
 
+        [SerializeField, Min(0f)] private float hp = 20f;   // 부품 체력, 마차 체력은 놓인 부품의 합이다 (판자·마법은 쓰지 않음)
+
         [SerializeField] private List<EquipmentStat> stats = new List<EquipmentStat>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
         [SerializeField] private List<NeighborBonus> neighborBonuses = new List<NeighborBonus>();
 
@@ -27,6 +29,7 @@ namespace WagonSystem
         public Sprite Icon => icon;
         public Color Color => color;
         public EWagonPartKind Kind => kind;
+        public float Hp => hp;
         public IReadOnlyList<EquipmentStat> Stats => stats;
         public IReadOnlyList<NeighborBonus> NeighborBonuses => neighborBonuses;
 

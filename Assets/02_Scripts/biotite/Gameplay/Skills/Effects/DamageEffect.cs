@@ -25,7 +25,8 @@ namespace Skills
                 1d,
                 stats.GetValue(EStatType.CritChance),
                 stats.GetValue(EStatType.CritDamage),
-                stats.GetValue(EStatType.KnockbackChance)));
+                stats.GetValue(EStatType.KnockbackChance),
+                context.Self));
         }
 
         /// <summary>스킬 원소에 맞는 속성 데미지 스탯을 고른다.</summary>

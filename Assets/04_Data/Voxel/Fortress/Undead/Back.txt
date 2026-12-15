@@ -1,0 +1,18 @@
+# 언데드 요새 뒤 — 골반과 꼬리뼈, 걸린 묘석
+levels 1
+size 28 15 12
+1 box 2 7 8 25 13 11 bone
+1 box 1 4 7 6 12 11 bone
+1 box 21 4 7 26 12 11 bone
+1 box 3 6 7 4 9 8 cloth_black
+1 box 23 6 7 24 9 8 cloth_black
+1 box 11 6 4 16 10 8 bone
+1 box 12 4 2 15 7 4 bone
+1 box 12 1 1 15 4 2 bone
+1 box 13 0 0 14 2 1 bone
+1 box 7 2 9 9 8 10 grave
+1 box 18 2 9 20 8 10 grave
+1 box 8 8 9 8 9 10 grave
+1 box 19 8 9 19 9 10 grave
+1 box 8 5 8 8 5 8 glow_purple
+1 box 19 5 8 19 5 8 glow_purple

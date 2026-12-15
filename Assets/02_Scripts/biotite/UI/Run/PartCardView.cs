@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using RunSystem;
 using TMPro;
 using UnityEngine;
@@ -9,16 +10,14 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 부품 카드 한 장, 종족 색 틀·문장·이름 배너·그림 창·격자 모양·설명 상자·표시(개수나 가격)를 그리고 클릭·끌기·마우스 올림을 알린다
+    // 부품 카드 한 장, 종족 색 바깥 선·문장·이름 배너와 그림·격자 모양·설명·표시(개수나 가격)를 그리고 클릭·끌기·마우스 올림을 알린다
     public class PartCardView : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
     {
         private const string LOCKED_TEXT = "아직 공개되지 않은 카드";
 
-        [SerializeField] private Image frame;       // 바깥 틀
+        [SerializeField] private Image frame;       // 카드 바탕 위 바깥 선
         [SerializeField] private Image emblem;      // 왼쪽 위 문장 원
         [SerializeField] private Image banner;      // 이름 배너
-        [SerializeField] private Image artWindow;   // 그림 창
-        [SerializeField] private Image descBox;     // 설명 상자
 
         [SerializeField] private TMP_Text kindText;    // 문장 안 카드 종류 한 글자
         [SerializeField] private TMP_Text nameText;
@@ -85,6 +84,14 @@ namespace UISystem
             group.alpha = on ? 1f : 0.45f;
         }
 
+        /// <summary>카드를 서서히 투명하게 만든다.</summary>
+        /// <param name="duration">걸리는 시간 (초)</param>
+        /// <returns>투명해지는 트윈</returns>
+        public Tween FadeOut(float duration)
+        {
+            return DOTween.To(() => group.alpha, value => group.alpha = value, 0f, duration);
+        }
+
         /// <summary>끄는 동안 다른 카드·격자가 포인터를 받도록 레이캐스트를 끄거나 켠다.</summary>
         /// <param name="on">레이캐스트를 받을지</param>
         public void SetRaycast(bool on)
@@ -92,15 +99,13 @@ namespace UISystem
             group.blocksRaycasts = on;
         }
 
-        /// <summary>틀·문장·배너·창·상자를 종족 색으로 물들이고 종류 글을 밝은 색으로 쓴다.</summary>
+        /// <summary>바깥 선·문장·배너를 종족 색으로 물들이고 종류 글을 밝은 색으로 쓴다.</summary>
         /// <param name="color">종족 색</param>
         private void Paint(Color color)
         {
             frame.color = color;
             emblem.color = color;
             banner.color = color;
-            artWindow.color = color;
-            descBox.color = color;
             typeText.color = Color.Lerp(color, Color.white, 0.55f);
         }
 

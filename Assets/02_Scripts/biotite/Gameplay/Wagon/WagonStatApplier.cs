@@ -3,7 +3,7 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 포탑·막사가 아닌 부품(성 포함)의 스탯과 그 부품이 받는 이웃 보너스를 대상 스탯에 다시 건다
+    // 판자를 뺀 모든 부품의 체력과, 포탑·막사가 아닌 부품(성 포함)의 스탯과 그 부품이 받는 이웃 보너스를 대상 스탯에 다시 건다
     public class WagonStatApplier
     {
         private readonly StatContainer target;
@@ -17,13 +17,14 @@ namespace WagonSystem
             this.target = target;
         }
 
-        /// <summary>지난 수정자를 지우고 지금 조립으로 다시 건다 (건물은 전부, 성은 카드 스탯만, 포탑·막사는 건너뛴다).</summary>
+        /// <summary>지난 수정자를 지우고 지금 조립으로 부품 체력과 스탯을 다시 건다 (스탯은 건물은 전부, 성은 카드 스탯만, 포탑·막사는 건너뛴다).</summary>
         /// <param name="layout">마차 조립</param>
         public void Apply(WagonLayout layout)
         {
             target.RemoveModifier(source);
             foreach (PlacedPart part in layout.Placed)
             {
+                if (part.Data.Kind != EWagonPartKind.Plank) target.AddModifier(EStatType.MaxHp, new StatModifier(part.MaxHp, EStatModType.Flat, source));
                 CollectWagonStats(layout, part, buffer);
                 foreach (EquipmentStat stat in buffer) target.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, source));
             }

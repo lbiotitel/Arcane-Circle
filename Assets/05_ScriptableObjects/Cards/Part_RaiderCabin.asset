@@ -27,6 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  hp: 30
   stats:
   - type: 30
     modType: 0
@@ -39,6 +40,7 @@ MonoBehaviour:
   - {fileID: 6421053985280553762, guid: a4a40f608b5c198478823ca7bd4dc3fe, type: 3}
   - {fileID: 7968427856467228409, guid: 6d8affda09d3ad9439036eb77b2b4172, type: 3}
   unitAttack: {fileID: 11400000, guid: 6287d0839b19f7246b2b5981acf77e60, type: 2}
+  unitSquad: 4
   unitCooldown: 9
   unitLifetime: 18
   unitRange: 2

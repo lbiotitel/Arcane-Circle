@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3178c613c9390041a4507965b9e7933, type: 3}
+  m_Name: Fortress_Demon
+  m_EditorClassIdentifier: Game::WagonSystem.FortressData
+  deckModel: {fileID: 7138543953829074261, guid: bee0daf6b1816c1469a280e3c5add3dd, type: 3}
+  railModel: {fileID: 409492797200930875, guid: 9ed645af44f608d4d9f43004e5f118e1, type: 3}
+  hullModel: {fileID: 9122270536215877439, guid: 4aa0738a0a552bb449e90f7fdd46b5e4, type: 3}
+  frontModel: {fileID: 2581436697708722719, guid: fe1ee230a21b6934ea069774fd7de007, type: 3}
+  backModel: {fileID: 6260056319586885662, guid: 346fe5b6584de5840abe238aba449e7a, type: 3}
+  deckTop: 1.45
+  shoulderModel: {fileID: 4933611413466453172, guid: db36a943e02a0df4fbade2df9409a9c4, type: 3}
+  beamModel: {fileID: 3842294909132683337, guid: 46f8231136cb8a54a8a48e6e573d0202, type: 3}
+  postModel: {fileID: 5389549714014229360, guid: 7235d8c7e003c184298a45823ba1f1c0, type: 3}
+  smokePrefab: {fileID: 644431503608137403, guid: 2c1b8049fa8043040a93bfd7c0f27543, type: 3}
+  pairs: 4
+  shoulderInset: 0.25
+  hipHeight: 1.05
+  wheelModel: {fileID: 0}
+  crystalModel: {fileID: 0}
+  circleModel: {fileID: 0}
+  thighModel: {fileID: 2812664994163760401, guid: bc9982a12c755cd409c674729260d8e2, type: 3}
+  shinModel: {fileID: 8837446611053183355, guid: d777064c2c163df48bc59227db3512a6, type: 3}
+  footModel: {fileID: 3044801676714111677, guid: 24dc2af09c7c96245ab6441087e48db2, type: 3}
+  gearModel: {fileID: 0}
+  dustPrefab: {fileID: 526385919660150937, guid: 042d610c2e7c6534a81d91acd591acda, type: 3}
+  kneeDirection: {x: 0.35, y: 1, z: 0}
+  footOut: 1.15
+  footSpread: 1.6
+  sidePace: 0
+  stride: 1.15
+  stance: 0.58
+  footLift: 0.45
+  bodyBounce: 0.04

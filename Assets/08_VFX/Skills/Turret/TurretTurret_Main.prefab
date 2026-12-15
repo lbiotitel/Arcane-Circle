@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8695780465445237735, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.325
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

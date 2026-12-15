@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 조립 모델: 기본 차대와 판자가 바닥층, 성은 마부 자리에, 나머지는 판자 위에 겹치지 않게 놓고(같은 부품 위면 레벨업), 마법은 놓인 부품에 걸며, 범위별 이웃 보너스를 계산한다 (y는 뒤쪽)
+    // 마차 조립 모델: 기본 차대와 판자가 바닥층, 나머지는 바닥 위에 겹치지 않게 놓고(같은 부품 위면 레벨업, 성은 마차에 하나만), 마법은 놓인 부품에 걸며, 범위별 이웃 보너스를 계산한다 (y는 뒤쪽)
     public class WagonLayout
     {
         public const int MAX_LEVEL = 5;   // 겹쳐 올릴 수 있는 최대 레벨
@@ -14,17 +14,17 @@ namespace WagonSystem
         private readonly List<WagonPartData> storage = new List<WagonPartData>();
 
         public Vector2Int GridSize { get; }
-        public Vector2Int DriverCell { get; }   // 마부 자리, 부품을 놓을 수 없다
+        public Vector2Int DriverCell { get; }   // 처음 차대의 가운데 칸, 모형 위치의 기준
         public IReadOnlyCollection<Vector2Int> Chassis => chassis;
         public IReadOnlyList<PlacedPart> Placed => placed;
         public IReadOnlyList<WagonPartData> Storage => storage;
 
         public event Action OnChanged;   // 놓기·옮기기·떼기·창고 추가로 내용이 바뀜
 
-        /// <summary>격자 크기와 기본 차대, 마부 자리를 받아 만든다.</summary>
+        /// <summary>격자 크기와 기본 차대, 가운데 칸을 받아 만든다.</summary>
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
-        /// <param name="driverCell">마부 자리 (차대 안)</param>
+        /// <param name="driverCell">가운데 칸 (차대 안)</param>
         public WagonLayout(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell)
         {
             GridSize = gridSize;
@@ -106,12 +106,11 @@ namespace WagonSystem
             return true;
         }
 
-        /// <summary>마부 자리의 성을 찾는다.</summary>
+        /// <summary>놓인 성을 찾는다.</summary>
         /// <returns>성, 없으면 null</returns>
         public PlacedPart GetCastle()
         {
-            PlacedPart top = GetTopAt(DriverCell);
-            return top != null && top.Data.Kind == EWagonPartKind.Castle ? top : null;
+            return placed.Find(part => part.Data.Kind == EWagonPartKind.Castle);
         }
 
         /// <summary>마법을 그 부품에 걸 수 있는지 확인한다.</summary>
@@ -163,6 +162,17 @@ namespace WagonSystem
             return null;
         }
 
+        /// <summary>칸의 윗층 부품, 없으면 그 칸의 판자를 찾는다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>부품, 없으면 null</returns>
+        public PlacedPart GetPartAt(Vector2Int cell)
+        {
+            PlacedPart top = GetTopAt(cell);
+            if (top != null) return top;
+            foreach (PlacedPart part in placed) if (part.Covers(cell)) return part;
+            return null;
+        }
+
         /// <summary>부품을 그 자리·회전으로 놓을 수 있는지 확인한다.</summary>
         /// <param name="data">놓을 부품</param>
         /// <param name="position">왼쪽 위 칸</param>
@@ -172,8 +182,9 @@ namespace WagonSystem
         public bool CanPlace(WagonPartData data, Vector2Int position, int rotation, PlacedPart ignore = null)
         {
             if (data.Kind == EWagonPartKind.Spell) return false;
-            if (data.Kind == EWagonPartKind.Castle) return CanPlaceCastle(data, position, rotation);
             if (ignore != null && !CanLift(ignore)) return false;
+            PlacedPart replaced = data.Kind == EWagonPartKind.Castle && ignore == null ? GetCastle() : null;   // 새 성을 놓으면 창고로 돌아갈 성
+            if (replaced != null && replaced.Data == data) return false;   // 같은 성은 겹쳐서 레벨만 올린다
             bool plank = data.Kind == EWagonPartKind.Plank;
             bool touchesDeck = false;
             foreach (Vector2Int offset in data.GetCells(rotation))
@@ -186,9 +197,9 @@ namespace WagonSystem
                     if (TouchesDeck(cell, ignore)) touchesDeck = true;
                     continue;
                 }
-                if (cell == DriverCell || !IsDeck(cell)) return false;
+                if (!IsDeck(cell)) return false;
                 PlacedPart occupant = GetTopAt(cell);
-                if (occupant != null && occupant != ignore) return false;
+                if (occupant != null && occupant != ignore && occupant != replaced) return false;
             }
             return !plank || touchesDeck;
         }
@@ -269,14 +280,14 @@ namespace WagonSystem
             if (kind == EWagonPartKind.Turret || kind == EWagonPartKind.Castle || kind == EWagonPartKind.Barracks) result.Add(new EquipmentStat(Stats.EStatType.Attack, Stats.EStatModType.PercentAdd, part.LevelScale - 1d));
         }
 
-        /// <summary>그 부품이 범위 안 이웃에게서 받는 보너스 스탯을 준 부품의 레벨·성장 횟수·걸린 마법 배율에 맞춰 모은다.</summary>
+        /// <summary>그 부품이 범위 안 이웃에게서 받는 보너스 스탯을 준 부품의 레벨·성장 횟수·걸린 마법 배율에 맞춰 모은다 (부서진 부품은 주지 않는다).</summary>
         /// <param name="part">받는 부품</param>
         /// <param name="result">받는 스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void GetReceivedBonuses(PlacedPart part, List<EquipmentStat> result)
         {
             foreach (PlacedPart giver in placed)
             {
-                if (giver == part || giver.Data.Kind == EWagonPartKind.Plank) continue;
+                if (giver == part || giver.IsBroken || giver.Data.Kind == EWagonPartKind.Plank) continue;
                 foreach (NeighborBonus bonus in giver.Data.NeighborBonuses)
                 {
                     if (bonus.TargetKind != part.Data.Kind || !InArea(giver, part, bonus.Area)) continue;
@@ -314,21 +325,7 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>성은 한 칸짜리로 마부 자리에만 놓인다 (다른 성이 있으면 바꿔 놓는다).</summary>
-        /// <param name="data">성 카드</param>
-        /// <param name="position">왼쪽 위 칸</param>
-        /// <param name="rotation">회전 단계</param>
-        /// <returns>놓을 수 있는지</returns>
-        private bool CanPlaceCastle(WagonPartData data, Vector2Int position, int rotation)
-        {
-            foreach (Vector2Int offset in data.GetCells(rotation))
-            {
-                if (position + offset != DriverCell) return false;
-            }
-            return true;
-        }
-
-        /// <summary>마부 자리의 성을 떼어 창고로 돌려보낸다 (레벨·마법은 사라진다).</summary>
+        /// <summary>놓인 성을 떼어 창고로 돌려보낸다 (레벨·마법은 사라진다).</summary>
         private void ReturnCastle()
         {
             PlacedPart castle = GetCastle();

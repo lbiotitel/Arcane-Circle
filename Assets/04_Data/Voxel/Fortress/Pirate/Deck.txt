@@ -1,0 +1,17 @@
+# 해적 요새 갑판 한 칸 — 앞뒤로 놓인 널과 못
+levels 1
+size 12 4 12
+1 box 0 0 4 11 0 7 wood_dark
+1 box 0 1 0 11 2 11 hull
+1 box 0 3 0 2 3 11 dock
+1 box 2 3 0 2 3 11 hull
+1 box 0 3 0 1 3 0 hull
+1 box 3 3 0 5 3 11 deck
+1 box 5 3 0 5 3 11 hull
+1 box 3 3 5 4 3 5 hull
+1 box 6 3 0 8 3 11 dock
+1 box 8 3 0 8 3 11 hull
+1 box 6 3 10 7 3 10 hull
+1 box 9 3 0 11 3 11 deck
+1 box 11 3 0 11 3 11 hull
+1 box 9 3 3 10 3 3 hull
