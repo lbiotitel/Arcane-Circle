@@ -20,6 +20,7 @@ namespace WagonSystem
             { EStatType.MoveSpeed, "이동 속도" },
             { EStatType.BackpackSlots, "적재량" },
             { EStatType.AttackRange, "사거리" },
+            { EStatType.KnockbackChance, "넉백 확률" },
         };
 
         /// <summary>스탯 한 줄을 "이름 값"으로 쓴다.</summary>
@@ -135,7 +136,7 @@ namespace WagonSystem
                     if (data is TurretCardData castle) text.Append($"\n{TurretLine(castle)}");
                     break;
                 case EWagonPartKind.Barracks:
-                    if (data is BarracksCardData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 호위병 ({barracks.UnitLifetime:0}초간 싸움, 최대 1+레벨)");
+                    if (data is BarracksCardData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 ({barracks.UnitLifetime:0}초간 싸움, 최대 1+레벨)");
                     break;
                 case EWagonPartKind.Spell:
                     if (!(data is SpellCardData spell)) break;
@@ -163,8 +164,8 @@ namespace WagonSystem
         {
             return stat.ModType switch
             {
-                EStatModType.Flat => $"+{stat.Value:0.##}",
-                EStatModType.PercentAdd => $"+{stat.Value * 100d:0.#}%",
+                EStatModType.Flat => $"{stat.Value:+0.##;-0.##;0}",
+                EStatModType.PercentAdd => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 _ => $"×{1d + stat.Value:0.##}",
             };
         }

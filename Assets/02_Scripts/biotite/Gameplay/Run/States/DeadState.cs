@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace RunStates
 {
-    // 쓰러짐: 세상을 멈추고 판 안의 골드를 잃은 뒤 정산(날·거리·처치·얻은 정수·잃은 골드)을 띄우고, "종족 선택으로"를 누르면 판을 끝낸다
+    // 쓰러짐: 세상을 멈추고 판 안의 골드를 잃은 뒤 정산(날·거리·부순 마차·얻은 정수·잃은 골드)을 띄우고, "종족 선택으로"를 누르면 판을 끝낸다
     public class DeadState : State
     {
         private readonly RunContext context;
@@ -29,7 +29,7 @@ namespace RunStates
             double lostGold = context.Wallet.Get(ECurrencyType.Gold);
             if (lostGold > 0d) context.Wallet.TrySpend(ECurrencyType.Gold, lostGold);
             double essence = context.Wallet.Get(ECurrencyType.Essence) - context.StartEssence;
-            context.HUD.ShowDeath(context.Day, context.Spawner.Distance, context.Rewards.Kills, essence, lostGold);
+            context.HUD.ShowDeath(context.Day, context.Route.Distance, context.Wins, essence, lostGold);
             context.HUD.OnDeathConfirmed += HandleConfirmed;
         }
 

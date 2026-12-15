@@ -1,0 +1,115 @@
+# 대장간 (인간 지원, 1칸) — 화로 입구와 무기 걸이는 카메라가 보는 뒤쪽(z 낮은 쪽)
+size 12 21 12
+card forge
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 돌·금 모서리 → Lv4 금 징 돌 → Lv5 금 징 돌과 파란 빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 8 3 0 10 moss
+1 box 9 0 9 10 0 10 moss
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 cobble
+3 box 0 1 0 0 1 0 gold
+3 box 11 1 0 11 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_blue
+
+# Lv1 그루터기 모루와 작은 화로
+1 box 3 1 5 4 2 6 wood
+1 box 2 3 4 5 3 7 iron
+1 box 1 3 5 1 3 6 iron
+1 box 7 1 1 10 3 4 stone_dark
+1 box 8 1 1 9 2 1 fire
+
+# Lv2 큰 화로와 굴뚝, 풀무, 연장 걸이, 석탄 통
+2 box 3 1 5 4 2 6 wood
+2 box 2 3 4 5 3 7 iron
+2 box 1 3 5 1 3 6 iron
+2 box 7 1 1 10 5 4 stone_dark
+2 box 8 1 1 9 3 1 fire
+2 box 8 6 2 9 9 3 stone_dark
+2 box 8 10 2 8 10 2 smoke
+2 box 5 1 1 6 2 3 leather
+2 box 5 3 2 6 3 2 wood
+2 box 1 1 1 1 4 1 wood_dark
+2 box 3 1 1 3 4 1 wood_dark
+2 box 1 4 1 3 4 1 wood
+2 box 2 2 1 2 3 1 steel
+2 box 1 1 8 2 3 9 wood
+2 box 1 3 8 2 3 9 stone_dark
+
+# Lv3~4 모루, 큰 화로, 기둥과 파란 모임지붕, 뒤 무기 걸이
+3-4 box 3 2 5 4 3 6 wood
+3-4 box 2 4 4 5 4 7 iron
+3-4 box 1 4 5 1 4 6 iron
+3 box 7 2 1 10 6 4 stone_dark
+3-4 box 8 2 1 9 4 1 fire
+3-4 box 5 2 1 6 3 3 leather
+3-4 box 5 4 2 6 4 2 wood
+3 box 0 2 11 11 4 11 stone
+3 box 0 2 1 0 4 11 stone
+3 box 11 2 1 11 4 11 stone
+3 box 0 2 0 0 8 0 wood_dark
+3 box 11 2 0 11 8 0 wood_dark
+3 box 0 2 11 0 8 11 wood_dark
+3 box 11 2 11 11 8 11 wood_dark
+3 box 0 9 0 11 9 11 roof_blue
+3 box 1 10 1 10 10 10 roof_blue
+3 box 2 11 2 9 11 9 roof_blue
+3 box 3 12 3 8 12 8 roof_blue
+3 box 8 7 2 9 14 3 stone_dark
+3-4 box 1 6 0 5 6 0 wood
+3-4 box 2 3 0 2 5 0 steel
+3-4 box 4 3 0 4 5 0 steel
+
+# Lv4 금 징 반벽, 금 처마, 금 띠 화로, 높은 굴뚝과 연기, 칼 통
+4 box 7 2 1 10 7 4 stone_dark
+4 box 7 5 1 10 5 1 gold
+4 box 0 2 11 11 5 11 stone_gold
+4 box 0 2 1 0 5 11 stone_gold
+4 box 11 2 1 11 5 11 stone_gold
+4 box 0 2 0 0 9 0 wood_dark
+4 box 11 2 0 11 9 0 wood_dark
+4 box 0 2 11 0 9 11 wood_dark
+4 box 11 2 11 11 9 11 wood_dark
+4 box 0 10 0 11 10 11 gold
+4 box 1 10 1 10 10 10 roof_blue
+4 box 1 11 1 10 11 10 roof_blue
+4 box 2 12 2 9 12 9 roof_blue
+4 box 3 13 3 8 13 8 roof_blue
+4 box 8 8 2 9 17 3 stone_dark
+4 box 8 18 2 8 18 2 smoke
+4 box 9 19 3 9 19 3 smoke
+4 box 1 2 9 2 4 10 wood
+4 box 1 5 9 1 6 9 steel
+4 box 2 5 10 2 6 10 steel
+
+# Lv5 2층 공방: 금 징 1층과 화로 입구, 나무 2층, 파란 박공지붕, 굴뚝 불꽃, 금 망치 간판
+5 box 1 2 1 10 7 10 stone_gold
+5 box 1 2 1 10 2 10 stone_dark
+5 box 3 2 1 8 5 1 air
+5 box 3 2 2 8 5 2 stone_dark
+5 box 4 2 2 7 3 2 fire
+5 box 3 6 1 8 6 1 gold
+5 box 0 8 0 11 11 11 wood
+5 box 0 8 0 0 11 0 wood_dark
+5 box 11 8 0 11 11 0 wood_dark
+5 box 0 8 11 0 11 11 wood_dark
+5 box 11 8 11 11 11 11 wood_dark
+5 box 0 8 0 11 8 0 wood_dark
+5 box 0 11 0 11 11 0 gold
+5 box 0 9 4 0 10 7 glow_gold
+5 box 11 9 4 11 10 7 glow_gold
+5 box 5 8 0 6 9 0 wood_dark
+5 box 4 10 0 7 10 0 gold
+5 box 5 10 0 6 10 0 glow_gold
+5 gable 0 12 0 11 11 z roof_blue
+5 box 5 17 0 6 17 11 gold
+5 box 9 8 4 10 19 5 stone_dark
+5 box 9 19 4 10 19 5 fire
+5 box 9 20 4 9 20 4 smoke
+5 box 9 2 0 10 2 0 iron
+5 box 9 3 0 10 3 0 steel
+5 box 1 2 0 2 3 0 wood
+5 box 1 3 0 2 3 0 gold

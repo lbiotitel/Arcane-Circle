@@ -22,7 +22,6 @@ namespace UISystem
         private PartCardView dragged;
         private Vector2 pointer;
 
-        public event Action<PartCardView> OnCardClicked;
         public event Action<PartCardView> OnCardBeginDragged;
         public event Action<Vector2> OnCardDragged;                  // 포인터 화면 좌표
         public event Action<PartCardView, Vector2> OnCardEndDragged;
@@ -92,7 +91,6 @@ namespace UISystem
         {
             PartCardView card = Instantiate(cardPrefab, transform);
             card.transform.localPosition = Vector3.zero;
-            card.OnClicked += HandleClicked;
             card.OnBeginDragged += HandleBeginDrag;
             card.OnDragged += HandleDrag;
             card.OnEndDragged += HandleEndDrag;
@@ -105,13 +103,6 @@ namespace UISystem
         private void RestoreOrder()
         {
             for (int i = 0; i < shownCount; i++) cards[i].transform.SetSiblingIndex(i);
-        }
-
-        /// <summary>클릭을 알린다.</summary>
-        /// <param name="card">누른 카드</param>
-        private void HandleClicked(PartCardView card)
-        {
-            OnCardClicked?.Invoke(card);
         }
 
         /// <summary>끄는 카드로 정하고 맨 위로 올린 뒤 알린다.</summary>

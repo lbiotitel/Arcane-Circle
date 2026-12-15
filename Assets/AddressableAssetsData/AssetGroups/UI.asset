@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: UI
   m_GUID: d1592027d670bb94a99d0aead19a537b
   m_SerializeEntries:
+  - m_GUID: 01b9bd74818061948bd0443e6ff892a3
+    m_Address: UI/PartTooltipUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 24e1180dcf70b684585bddde94474ca4
     m_Address: UI/SkillUI
     m_ReadOnly: 0

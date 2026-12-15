@@ -5,9 +5,11 @@ using Enemies;
 using Currencies;
 using Items;
 using Relics;
+using RunSystem;
 using Skills;
 using Stats;
 using UnityEngine;
+using WagonSystem;
 
 // 콘솔 명령어 정의, 새 명령어는 Register에 한 줄 추가하고 실행 메서드를 만든다
 public static class ConsoleCommands
@@ -38,6 +40,7 @@ public static class ConsoleCommands
         console.Register("Skip Day", "Skip Day", SkipDay);
         console.Register("Add Loot", "Add Loot <전리품 id> [수량]", AddLoot, LootIds);
         console.Register("Add All Loot", "Add All Loot [수량]", AddAllLoot);
+        console.Register("Add All Card", "Add All Card", AddAllCard);
     }
 
     /// <summary>하루 시각을 바꾼다.</summary>
@@ -125,6 +128,21 @@ public static class ConsoleCommands
             kinds++;
         }
         return $"전리품 {kinds}종을 {count}개씩 넣음";
+    }
+
+    /// <summary>계약한 종족의 카드를 종류별로 한 장씩 창고에 넣는다.</summary>
+    /// <param name="args">없음</param>
+    /// <returns>결과 메시지</returns>
+    private static string AddAllCard(string[] args)
+    {
+        if (args.Length != 0) return "사용법: Add All Card";
+        RunnerController runner = UnityEngine.Object.FindFirstObjectByType<RunnerController>();
+        if (runner == null) return "판 진행 중이 아님 (RunScene에서만 쓸 수 있음)";
+        RunContext context = runner.Context;
+        HashSet<WagonPartData> given = new HashSet<WagonPartData>();
+        foreach (WagonPartData card in context.Deck.Cards)
+            if (card.Faction == context.Faction && given.Add(card)) context.Layout.AddToStorage(card);
+        return $"{EquipmentText.FactionName(context.Faction)} 카드 {given.Count}장을 창고에 넣음";
     }
 
     /// <summary>남은 랭크 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 최대 랭크까지 찍는다.</summary>

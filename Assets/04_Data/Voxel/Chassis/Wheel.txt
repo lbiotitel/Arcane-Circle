@@ -1,0 +1,22 @@
+# 마차 바퀴 — 눕혀서 만들고 씬에서 세운다 (y가 바퀴 축), 지름 약 0.9m
+levels 1
+size 16 4 16
+1 cyl 8 8 1 2 7.7 iron
+1 cyl 8 8 1 2 6.7 wood
+1 cyl 8 8 1 2 5.7 air
+1 box 7 1 2 8 2 13 wood
+1 box 2 1 7 13 2 8 wood
+1 box 4 1 4 4 2 4 wood
+1 box 5 1 5 5 2 5 wood
+1 box 6 1 6 6 2 6 wood
+1 box 9 1 9 9 2 9 wood
+1 box 10 1 10 10 2 10 wood
+1 box 11 1 11 11 2 11 wood
+1 box 11 1 4 11 2 4 wood
+1 box 10 1 5 10 2 5 wood
+1 box 9 1 6 9 2 6 wood
+1 box 6 1 9 6 2 9 wood
+1 box 5 1 10 5 2 10 wood
+1 box 4 1 11 4 2 11 wood
+1 cyl 8 8 0 3 2 iron
+1 cyl 8 8 0 3 1 wood_dark

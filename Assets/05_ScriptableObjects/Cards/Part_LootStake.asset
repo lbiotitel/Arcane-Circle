@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_LootStake
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: loot_stake
+  displayName: "\uC804\uB9AC\uD488 \uB9D0\uB69D"
+  grade: 0
+  description: 
+  price: 45
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: c42d6bf3a25fbf2428abea217d779389, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 6
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses:
+  - targetKind: 8
+    area: 0
+    growing: 1
+    stat:
+      type: 6
+      modType: 1
+      value: 0.05
+  levelModels:
+  - {fileID: 663309674249388966, guid: d3451c5086924bf44a8522755ce25669, type: 3}
+  - {fileID: 2019997254291819805, guid: f1de7761987d0b5439a2bcf26eb582aa, type: 3}
+  - {fileID: 7397399823989985614, guid: cdc935f21a09a1540b778b75874ecc19, type: 3}
+  - {fileID: 6126742866536111951, guid: 405cbdaa0e02ba54bb498e3f706500c7, type: 3}
+  - {fileID: 17548163685275395, guid: 8cc79dc1f9cefe1498857975bacf0917, type: 3}

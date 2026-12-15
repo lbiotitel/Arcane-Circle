@@ -1,0 +1,128 @@
+# 임프 소환진 (데몬 유닛, 1칸) — 바닥 소환진에서 임프가 나온다, 높은 문은 앞쪽(z 높은 쪽), 촛불은 카메라 쪽
+size 12 20 12
+card impcircle
+
+# 받침: Lv1 그을린 흙 → Lv2 현무암 → Lv3 두꺼운 현무암·뿔 모서리 → Lv4 용암 징 현무암 → Lv5 용암 징 현무암과 용암 선
+1 box 1 0 1 10 0 10 soil
+1 box 1 0 7 3 0 10 obsidian
+1 box 8 0 1 10 0 2 obsidian
+2 box 0 0 0 11 0 11 basalt
+3 box 0 0 0 11 1 11 basalt
+3 box 0 1 0 0 1 0 horn
+3 box 0 1 11 0 1 11 horn
+3 box 11 1 0 11 1 0 horn
+3 box 11 1 11 11 1 11 horn
+4-5 box 0 0 0 11 1 11 basalt_lava
+5 box 0 1 0 11 1 0 lava
+
+# Lv1 바닥 용암 고리와 초
+1 cyl 6 6 1 1 4.6 basalt
+1 cyl 6 6 1 1 3.8 lava
+1 cyl 6 6 1 1 2.8 obsidian
+1 box 5 1 3 6 1 8 lava
+1 box 3 1 5 8 1 6 lava
+1 box 1 1 1 1 2 1 cloth_white
+1 box 1 1 10 1 2 10 cloth_white
+1 box 10 1 1 10 2 1 cloth_white
+1 box 10 1 10 10 2 10 cloth_white
+1 box 1 3 1 1 3 1 fire
+1 box 1 3 10 1 3 10 fire
+1 box 10 3 1 10 3 1 fire
+1 box 10 3 10 10 3 10 fire
+
+# Lv2 큰 소환진, 흑요석 선돌 두 개와 뿔, 초
+2 cyl 6 6 1 1 5.6 basalt
+2 cyl 6 6 1 1 4.8 lava
+2 cyl 6 6 1 1 3.8 obsidian
+2 box 5 1 2 6 1 9 lava
+2 box 2 1 5 9 1 6 lava
+2 box 1 1 9 2 7 10 obsidian
+2 box 9 1 9 10 7 10 obsidian
+2 box 1 8 9 1 9 9 horn
+2 box 10 8 9 10 9 9 horn
+2 box 1 4 8 2 5 8 lava
+2 box 9 4 8 10 5 8 lava
+2 box 1 1 1 1 3 1 cloth_white
+2 box 10 1 1 10 3 1 cloth_white
+2 box 1 4 1 1 4 1 fire
+2 box 10 4 1 10 4 1 fire
+
+# Lv3~ 2단 소환진과 용암 별
+3-5 cyl 6 5.5 2 2 5.4 basalt
+3-5 cyl 6 5.5 2 2 4.6 lava
+3-5 cyl 6 5.5 2 2 3.6 obsidian
+3-5 box 5 2 2 6 2 8 lava
+3-5 box 3 2 5 8 2 5 lava
+3-5 box 4 2 3 4 2 3 lava
+3-5 box 7 2 3 7 2 3 lava
+3-5 box 4 2 7 4 2 7 lava
+3-5 box 7 2 7 7 2 7 lava
+
+# Lv3 흑요석 문과 용암 막, 뿔 장식, 앞 화로
+3 box 1 2 9 10 10 10 obsidian
+3 box 3 3 9 8 8 9 air
+3 box 3 3 10 8 8 10 lava
+3 box 4 4 10 7 7 10 glow_red
+3 box 1 11 9 1 13 9 horn
+3 box 10 11 9 10 13 9 horn
+3 box 4 9 8 7 11 8 bone
+3 box 4 10 8 4 10 8 window
+3 box 7 10 8 7 10 8 window
+3 box 0 2 0 1 3 1 obsidian
+3 box 10 2 0 11 3 1 obsidian
+3 box 0 4 0 0 5 0 fire
+3 box 11 4 0 11 5 0 fire
+
+# Lv4~ 큰 현무암 문, 둥근 윗변, 큰 뿔, 모서리 기둥 화로
+4-5 box 0 2 9 11 9 11 basalt_lava
+4-5 box 1 10 9 10 11 11 basalt
+4-5 box 2 12 9 9 12 11 obsidian
+4-5 box 3 3 9 8 9 9 air
+4-5 box 3 3 10 8 9 10 lava
+4-5 box 4 4 10 7 8 10 glow_red
+4-5 box 2 3 8 2 9 8 obsidian
+4-5 box 9 3 8 9 9 8 obsidian
+4-5 box 2 10 8 9 10 8 obsidian
+4-5 box 0 10 10 0 12 10 horn
+4-5 box 11 10 10 11 12 10 horn
+4-5 box 1 12 10 1 14 10 horn
+4-5 box 10 12 10 10 14 10 horn
+4 box 4 10 8 7 12 8 bone
+4 box 4 11 8 4 11 8 lava
+4 box 7 11 8 7 11 8 lava
+4-5 box 0 2 0 1 5 1 obsidian
+4-5 box 10 2 0 11 5 1 obsidian
+4-5 box 0 6 0 1 6 1 iron
+4-5 box 10 6 0 11 6 1 iron
+4-5 box 0 7 0 0 7 0 fire
+4-5 box 11 7 0 11 7 0 fire
+4-5 box 1 7 1 1 7 1 fire
+4-5 box 10 7 1 10 7 1 fire
+
+# Lv5 큰 뿔 해골, 문 위 불꽃, 소용돌이 빛, 붉은 깃발
+5 box 3 12 8 8 13 8 bone
+5 box 4 11 8 7 14 8 bone
+5 box 4 12 8 4 12 8 glow_red
+5 box 7 12 8 7 12 8 glow_red
+5 box 4 10 8 4 10 8 bone
+5 box 7 10 8 7 10 8 bone
+5 box 5 10 8 6 10 8 bone
+5 box 5 11 8 6 11 8 window
+5 box 1 15 10 1 17 10 horn
+5 box 10 15 10 10 17 10 horn
+5 box 2 17 10 2 18 10 glow_red
+5 box 9 17 10 9 18 10 glow_red
+5 box 3 13 10 4 14 10 fire
+5 box 7 13 10 8 14 10 fire
+5 box 5 13 10 6 16 10 fire
+5 box 5 5 10 6 7 10 cloth_white
+5 box 0 7 0 1 8 1 fire
+5 box 10 7 0 11 8 1 fire
+5 box 0 9 0 0 9 0 fire
+5 box 11 9 0 11 9 0 fire
+5 box 0 3 0 0 4 0 lava
+5 box 11 3 0 11 4 0 lava
+5 box 1 3 8 1 9 8 cloth_crimson
+5 box 10 3 8 10 9 8 cloth_crimson
+5 box 1 3 8 1 3 8 horn
+5 box 10 3 8 10 3 8 horn

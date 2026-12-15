@@ -13,7 +13,7 @@ namespace WagonSystem
         Support,  // 지원 장치 (범위 안 부품을 돕는다)
         Rune,     // 룬석 (구간마다 쌓여 강해진다)
         Castle,   // 성 (마부 자리 전용, 플레이어 평타 강화)
-        Barracks, // 유닛 막사 (쿨타임마다 호위병 소환)
+        Barracks, // 유닛 막사 (쿨타임마다 병사 소환)
         Spell,    // 마법 (놓인 부품 하나에 걸고 사라짐)
     }
 }

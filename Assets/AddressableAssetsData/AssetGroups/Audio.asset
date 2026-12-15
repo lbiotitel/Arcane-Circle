@@ -29,6 +29,13 @@ MonoBehaviour:
     - Audio
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 215dc05b9ae71ac4ebbf3bb88d7f6aa0
+    m_Address: Audio/SFX/Build
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2e964292dca1b9f43b3b0d8bec4b2edf
     m_Address: Audio/SFX/Crit
     m_ReadOnly: 0

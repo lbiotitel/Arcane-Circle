@@ -28,27 +28,8 @@ MonoBehaviour:
   - {x: 0, y: 0}
   stats: []
   neighborBonuses: []
-  branches:
-  - displayName: "\uC5F0\uC0AC"
-    statPerLevel:
-      type: 25
-      modType: 1
-      value: 0.15
-    maxLevel: 5
-  - displayName: "\uC704\uB825"
-    statPerLevel:
-      type: 6
-      modType: 1
-      value: 0.2
-    maxLevel: 5
-  - displayName: "\uC9D1\uC911"
-    statPerLevel:
-      type: 8
-      modType: 0
-      value: 0.05
-    maxLevel: 5
-  modelPrefab: {fileID: 0}
-  attack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}
+  levelModels: []
+  attack: {fileID: 11400000, guid: 0789c613d4570e941846d991d53e2300, type: 2}
   turretStats:
     stats:
     - type: 6

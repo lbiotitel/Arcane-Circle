@@ -21,7 +21,7 @@ MonoBehaviour:
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
-  icon: {fileID: -1332755400, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  icon: {fileID: 21300000, guid: 4651bd64c47bee74eba7222d76562b34, type: 3}
   color: {r: 0.4, g: 0.55, b: 1, a: 1}
   kind: 5
   shape:
@@ -35,5 +35,9 @@ MonoBehaviour:
       type: 6
       modType: 1
       value: 0.3
-  branches: []
-  modelPrefab: {fileID: 0}
+  levelModels:
+  - {fileID: 6856795775736596859, guid: a2eb1c8f36fd69e4886911d6562ffb92, type: 3}
+  - {fileID: 5525679087614236214, guid: ae6a9dc1670200a47b4c047b768cc4b1, type: 3}
+  - {fileID: 5615817943122067843, guid: e9971a330310c624e808d33de7c4ccf3, type: 3}
+  - {fileID: 6001527580535089879, guid: d527880e991af7044aff022e149698ac, type: 3}
+  - {fileID: 1274246614977587294, guid: 2c12cebfe46f99e409260e46ef5a86c4, type: 3}

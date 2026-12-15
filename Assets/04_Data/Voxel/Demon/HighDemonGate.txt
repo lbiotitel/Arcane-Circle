@@ -1,0 +1,158 @@
+# 고위 악마 소환문 (데몬 유닛, 가로 2칸) — 문은 카메라가 보는 뒤쪽(z 낮은 쪽)을 본다
+size 24 21 12
+card high_demon_gate
+
+# 받침: Lv1 그을린 흙 → Lv2 현무암 → Lv3 두꺼운 현무암·뿔 모서리 → Lv4 용암 징 현무암 → Lv5 용암 징 현무암과 용암 선
+1 box 1 0 1 22 0 10 soil
+1 box 1 0 7 3 0 10 obsidian
+1 box 20 0 1 22 0 2 obsidian
+2 box 0 0 0 23 0 11 basalt
+3 box 0 0 0 23 1 11 basalt
+3 box 0 1 0 0 1 0 horn
+3 box 0 1 11 0 1 11 horn
+3 box 23 1 0 23 1 0 horn
+3 box 23 1 11 23 1 11 horn
+4-5 box 0 0 0 23 1 11 basalt_lava
+5 box 0 1 0 23 1 0 lava
+
+# Lv1 선돌 두 개 사이 불막
+1 box 6 1 6 8 7 8 basalt
+1 box 15 1 6 17 7 8 basalt
+1 box 6 8 6 17 8 8 obsidian
+1 box 9 1 7 14 7 7 lava
+1 box 6 9 7 6 10 7 horn
+1 box 17 9 7 17 10 7 horn
+1 box 2 1 3 3 2 4 basalt
+1 box 20 1 3 21 2 4 basalt
+1 box 2 3 3 2 3 3 fire
+1 box 21 3 3 21 3 3 fire
+1 box 9 1 3 14 1 5 obsidian
+
+# Lv2 흑요석 문과 뿔, 룬 바닥, 화로
+2 box 5 1 6 8 10 9 basalt
+2 box 15 1 6 18 10 9 basalt
+2 box 5 11 6 18 12 9 obsidian
+2 box 9 1 7 14 10 8 lava
+2 box 10 2 7 13 9 7 glow_red
+2 box 4 12 7 4 15 8 horn
+2 box 19 12 7 19 15 8 horn
+2 box 5 13 7 5 13 8 horn
+2 box 18 13 7 18 13 8 horn
+2 box 10 11 5 13 13 5 bone
+2 box 10 12 5 10 12 5 window
+2 box 13 12 5 13 12 5 window
+2 box 7 1 2 16 1 5 obsidian
+2 box 9 1 3 14 1 3 lava
+2 box 1 1 2 3 3 4 basalt
+2 box 20 1 2 22 3 4 basalt
+2 box 1 4 2 3 4 4 fire
+2 box 20 4 2 22 4 4 fire
+
+# Lv3 큰 문과 톱니 돌, 사슬, 계단
+3 box 4 2 6 8 12 10 basalt
+3 box 15 2 6 19 12 10 basalt
+3 box 4 13 6 19 14 10 obsidian
+3 box 9 2 7 14 12 9 lava
+3 box 10 3 7 13 11 7 glow_red
+3 box 9 11 6 9 12 7 obsidian
+3 box 14 11 6 14 12 7 obsidian
+3 box 3 14 7 3 18 9 horn
+3 box 20 14 7 20 18 9 horn
+3 box 4 15 7 4 16 9 horn
+3 box 19 15 7 19 16 9 horn
+3 box 9 14 5 14 15 5 bone
+3 box 10 13 5 13 16 5 bone
+3 box 10 14 5 10 14 5 glow_red
+3 box 13 14 5 13 14 5 glow_red
+3 box 10 12 5 10 12 5 bone
+3 box 13 12 5 13 12 5 bone
+3 box 11 12 5 12 12 5 bone
+3 box 11 13 5 12 13 5 window
+3 box 7 2 3 16 2 5 obsidian
+3 box 9 2 2 14 2 3 lava
+3 box 5 4 5 7 10 5 cloth_crimson
+3 box 16 4 5 18 10 5 cloth_crimson
+3 box 5 4 5 7 4 5 horn
+3 box 16 4 5 18 4 5 horn
+3 box 1 2 2 2 6 3 obsidian
+3 box 21 2 2 22 6 3 obsidian
+3 box 1 7 2 2 7 3 iron
+3 box 21 7 2 22 7 3 iron
+3 box 1 8 2 2 8 3 fire
+3 box 21 8 2 22 8 3 fire
+3 box 2 2 8 3 7 9 basalt
+3 box 20 2 8 21 7 9 basalt
+
+# Lv4~ 용암 징 문루, 아치, 큰 뿔, 양옆 첨탑, 용암 계단
+4-5 box 4 2 6 8 14 11 basalt_lava
+4-5 box 15 2 6 19 14 11 basalt_lava
+4-5 box 4 15 6 19 16 11 obsidian
+4-5 box 9 2 8 14 14 10 lava
+4-5 box 10 3 8 13 13 8 glow_red
+4-5 box 9 12 6 9 14 8 obsidian
+4-5 box 14 12 6 14 14 8 obsidian
+4-5 box 10 14 6 13 14 8 obsidian
+4-5 box 3 14 7 3 19 9 horn
+4-5 box 20 14 7 20 19 9 horn
+4-5 box 4 17 7 5 18 9 horn
+4-5 box 18 17 7 19 18 9 horn
+4-5 box 2 17 8 2 19 8 horn
+4-5 box 21 17 8 21 19 8 horn
+4-5 box 9 16 5 14 17 5 bone
+4-5 box 10 15 5 13 18 5 bone
+4-5 box 10 16 5 10 16 5 glow_red
+4-5 box 13 16 5 13 16 5 glow_red
+4-5 box 10 14 5 10 14 5 bone
+4-5 box 13 14 5 13 14 5 bone
+4-5 box 11 14 5 12 14 5 bone
+4-5 box 11 15 5 12 15 5 window
+4-5 box 7 2 2 16 2 5 obsidian
+4-5 box 8 3 4 15 3 5 obsidian
+4-5 box 10 2 1 13 3 5 lava
+4-5 box 5 4 5 7 12 5 cloth_crimson
+4-5 box 16 4 5 18 12 5 cloth_crimson
+4-5 box 5 4 5 7 4 5 gold
+4-5 box 16 4 5 18 4 5 gold
+4-5 box 6 7 5 6 9 5 horn
+4-5 box 17 7 5 17 9 5 horn
+4-5 box 0 2 7 3 10 10 basalt
+4-5 box 20 2 7 23 10 10 basalt
+4-5 box 0 11 7 3 11 10 obsidian
+4-5 box 20 11 7 23 11 10 obsidian
+4-5 box 1 12 8 2 14 9 roof_crimson
+4-5 box 21 12 8 22 14 9 roof_crimson
+4-5 box 1 15 8 1 16 8 horn
+4-5 box 22 15 8 22 16 8 horn
+4-5 box 1 5 6 2 8 6 lava
+4-5 box 21 5 6 22 8 6 lava
+4-5 box 1 2 1 3 5 3 obsidian
+4-5 box 20 2 1 22 5 3 obsidian
+4-5 box 1 6 1 3 6 3 iron
+4-5 box 20 6 1 22 6 3 iron
+4-5 box 2 7 2 2 7 2 fire
+4-5 box 21 7 2 21 7 2 fire
+
+# Lv5 문에서 나오는 악마 손과 눈, 큰 화로 불, 빛나는 뿔 끝
+5 box 10 9 7 10 10 7 cloth_white
+5 box 13 9 7 13 10 7 cloth_white
+5 box 9 4 6 9 6 7 cloth_crimson
+5 box 14 4 6 14 6 7 cloth_crimson
+5 box 10 5 6 10 5 7 cloth_crimson
+5 box 13 5 6 13 5 7 cloth_crimson
+5 box 9 7 6 9 7 6 horn
+5 box 14 7 6 14 7 6 horn
+5 box 1 7 1 3 8 3 fire
+5 box 20 7 1 22 8 3 fire
+5 box 2 9 2 2 10 2 fire
+5 box 21 9 2 21 10 2 fire
+5 box 3 20 8 3 20 8 glow_red
+5 box 20 20 8 20 20 8 glow_red
+5 box 2 20 8 2 20 8 glow_red
+5 box 21 20 8 21 20 8 glow_red
+5 box 1 17 8 1 17 8 glow_red
+5 box 22 17 8 22 17 8 glow_red
+5 box 8 3 5 8 13 5 lava
+5 box 15 3 5 15 13 5 lava
+5 box 8 17 6 15 18 6 fire
+5 box 0 4 7 0 9 7 lava
+5 box 23 4 7 23 9 7 lava

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SpearBarracks
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: spear_barracks
+  displayName: "\uCC3D\uBCD1 \uB9C9\uC0AC"
+  grade: 0
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 5
+  icon: {fileID: 21300000, guid: 824e0faf788a60d488905890b4ed41af, type: 3}
+  color: {r: 0.5, g: 0.65, b: 1, a: 1}
+  kind: 8
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses: []
+  levelModels:
+  - {fileID: 2413206717223849020, guid: 85e50890afd132e43b55e360868b22de, type: 3}
+  - {fileID: 3835183248104474361, guid: 21f37a7a39896c049a4d311baf1dd010, type: 3}
+  - {fileID: 1505278181413566339, guid: 35ec4c5633ba9d54fa193876914bc1ae, type: 3}
+  - {fileID: 5439639638041765044, guid: a77ecd4f08895e44d928e15aa5599fc1, type: 3}
+  - {fileID: 8942399260882646791, guid: 1a460670535210442b1bdf351e9b1284, type: 3}
+  unitAttack: {fileID: 11400000, guid: f60a80a268d68fa42ac57e53cee6a5ec, type: 2}
+  unitCooldown: 8
+  unitLifetime: 16
+  unitRange: 3
+  unitAnimator: {fileID: 22100000, guid: 6af66b194c5c0de40b1f141f6842dde2, type: 2}

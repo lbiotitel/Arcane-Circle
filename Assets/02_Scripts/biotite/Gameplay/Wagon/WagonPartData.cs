@@ -18,11 +18,10 @@ namespace WagonSystem
         [SerializeField] private List<Vector2Int> shape = new List<Vector2Int> { Vector2Int.zero };   // 차지하는 칸 (왼쪽 위 기준, y는 뒤쪽)
         private Vector2Int[][] rotatedCells;   // 회전 단계별 칸, 처음 쓸 때 만든다
 
-        [SerializeField] private List<EquipmentStat> stats = new List<EquipmentStat>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 호위병에)
+        [SerializeField] private List<EquipmentStat> stats = new List<EquipmentStat>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
         [SerializeField] private List<NeighborBonus> neighborBonuses = new List<NeighborBonus>();
-        [SerializeField] private List<PartBranch> branches = new List<PartBranch>();   // 정수로 올리는 강화 갈래, 하나만 고른다
 
-        [SerializeField] private GameObject modelPrefab;   // 3D 모형, 비우면 종류별 임시 도형
+        [SerializeField] private List<GameObject> levelModels = new List<GameObject>();   // 레벨 순서 3D 모형, 비우면 종류별 임시 도형
 
         public EFaction Faction => faction;
         public Sprite Icon => icon;
@@ -30,8 +29,15 @@ namespace WagonSystem
         public EWagonPartKind Kind => kind;
         public IReadOnlyList<EquipmentStat> Stats => stats;
         public IReadOnlyList<NeighborBonus> NeighborBonuses => neighborBonuses;
-        public IReadOnlyList<PartBranch> Branches => branches;
-        public GameObject ModelPrefab => modelPrefab;
+
+        /// <summary>레벨에 맞는 3D 모형을 돌려준다 (목록보다 높으면 마지막 모형).</summary>
+        /// <param name="level">부품 레벨 (1부터)</param>
+        /// <returns>모형 프리팹, 없으면 null</returns>
+        public GameObject GetModel(int level)
+        {
+            if (levelModels.Count == 0) return null;
+            return levelModels[Mathf.Clamp(level - 1, 0, levelModels.Count - 1)];
+        }
 
         /// <summary>회전을 반영한 차지 칸을 돌려준다.</summary>
         /// <param name="rotation">시계 방향 90° 단계 (0~3)</param>

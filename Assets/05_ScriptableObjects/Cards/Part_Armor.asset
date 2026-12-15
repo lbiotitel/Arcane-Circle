@@ -40,17 +40,4 @@ MonoBehaviour:
       type: 23
       modType: 0
       value: 10
-  branches:
-  - displayName: "\uB450\uAED8"
-    statPerLevel:
-      type: 23
-      modType: 0
-      value: 15
-    maxLevel: 5
-  - displayName: "\uC790\uAC00 \uC218\uB9AC"
-    statPerLevel:
-      type: 26
-      modType: 0
-      value: 0.3
-    maxLevel: 5
-  modelPrefab: {fileID: 0}
+  levelModels: []

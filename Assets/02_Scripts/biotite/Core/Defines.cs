@@ -48,6 +48,7 @@ public static class Defines
             public const string SFX_RESOURCE_GET = "Audio/SFX/ResourceGet";
             public const string SFX_LOOT_MOVE = "Audio/SFX/LootMove";
             public const string SFX_DEAD = "Audio/SFX/Dead";
+            public const string SFX_BUILD = "Audio/SFX/Build";
         }
 
         // 데이터 에셋 주소

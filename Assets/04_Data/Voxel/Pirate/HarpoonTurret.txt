@@ -1,0 +1,204 @@
+# 작살 포탑 (해적 포탑, 1칸) — 갑판 망대 위에서 작살 쇠뇌가 돈다, 밧줄 감개는 카메라가 보는 뒤쪽(z 낮은 쪽)
+size 12 20 12
+card harpoon_turret
+head 6 5 6 1
+head 6 7 6 2
+head 6 10 6 3
+head 6 13 6 4-5
+muzzle 6 6.5 11 1
+muzzle 6 8.5 12 2
+muzzle 6 12 12 3
+muzzle 6 15 12 4-5
+
+# 받침: Lv1 젖은 널과 모래 → Lv2 부두 널 → Lv3 두꺼운 부두 널·금 모서리 → Lv4 금 징 널 → Lv5 금 징 널과 청록 빛 선
+1 box 1 0 1 10 0 10 dock
+1 box 1 0 7 3 0 10 rope
+1 box 8 0 1 10 0 2 rope
+2 box 0 0 0 11 0 11 dock
+3 box 0 0 0 11 1 11 dock
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 dock_brass
+5 box 0 1 0 11 1 0 glow_teal
+
+# Lv1 술통 받침과 밧줄 더미
+1 cyl 6 6 1 3 3 hull
+1 cyl 6 6 2 2 3 iron
+1 cyl 6 6 4 4 3.8 deck
+1 cyl 2 2 1 2 1.6 rope
+1 box 9 1 8 10 2 10 hull
+
+# Lv2 뱃머리 모양 대와 밧줄 감개
+2 box 2 1 2 9 5 9 hull
+2 box 2 3 2 9 3 9 deck
+2 box 1 6 1 10 6 10 deck
+2 box 1 1 1 1 5 1 rope
+2 box 1 1 10 1 5 10 rope
+2 box 10 1 1 10 5 1 rope
+2 box 10 1 10 10 5 10 rope
+2 box 3 2 0 8 4 1 rope
+2 box 2 1 0 2 5 1 wood_dark
+2 box 9 1 0 9 5 1 wood_dark
+2 box 10 1 4 11 3 6 sail
+
+# Lv3 널 탑과 청록 띠, 금 테, 닻, 큰 밧줄 감개
+3 box 1 2 1 10 8 10 hull
+3 box 1 6 1 10 7 10 cloth_teal
+3 box 0 9 0 11 9 11 deck
+3 box 0 2 0 0 8 0 rope
+3 box 0 2 11 0 8 11 rope
+3 box 11 2 0 11 8 0 rope
+3 box 11 2 11 11 8 11 rope
+3 box 3 2 0 8 5 0 wood_dark
+3 box 4 3 0 7 4 0 rope
+3 box 0 3 5 0 7 6 iron
+3 box 11 3 5 11 7 6 iron
+3 box 0 3 4 0 4 4 iron
+3 box 11 3 4 11 4 4 iron
+3 box 0 3 7 0 4 7 iron
+3 box 11 3 7 11 4 7 iron
+3 box 5 7 0 6 8 0 gold
+3 box 0 10 0 0 10 0 gold
+3 box 0 10 11 0 10 11 gold
+3 box 11 10 0 11 10 0 gold
+3 box 11 10 11 11 10 11 gold
+
+# Lv4~ 높은 선체 탑, 금 띠, 검은 해골 판, 작살 걸이, 그물
+4-5 box 1 2 1 10 11 10 hull
+4-5 box 1 4 1 10 4 10 deck
+4-5 box 1 8 1 10 8 10 gold
+4-5 box 1 9 1 10 10 10 cloth_teal
+4-5 box 0 12 0 11 12 11 deck
+4-5 box 0 2 0 0 11 0 wood_dark
+4-5 box 0 2 11 0 11 11 wood_dark
+4-5 box 11 2 0 11 11 0 wood_dark
+4-5 box 11 2 11 11 11 11 wood_dark
+4-5 box 0 13 0 0 13 0 gold
+4-5 box 0 13 11 0 13 11 gold
+4-5 box 11 13 0 11 13 0 gold
+4-5 box 11 13 11 11 13 11 gold
+4 box 3 6 0 8 10 0 cloth_black
+4 box 4 7 0 7 10 0 bone
+4 box 5 6 0 6 6 0 bone
+4 box 4 8 0 4 8 0 cloth_black
+4 box 7 8 0 7 8 0 cloth_black
+4 box 3 6 0 3 6 0 bone
+4 box 8 6 0 8 6 0 bone
+5 box 3 6 0 8 10 0 cloth_black
+5 box 4 7 0 7 10 0 bone
+5 box 5 6 0 6 6 0 bone
+5 box 4 8 0 4 8 0 glow_teal
+5 box 7 8 0 7 8 0 glow_teal
+5 box 3 6 0 3 6 0 bone
+5 box 8 6 0 8 6 0 bone
+4-5 box 3 2 0 8 4 0 rope
+4-5 box 3 2 0 3 5 0 wood_dark
+4-5 box 8 2 0 8 5 0 wood_dark
+4-5 box 0 3 3 0 10 3 wood_dark
+4-5 box 11 3 3 11 10 3 wood_dark
+4-5 box 0 11 3 0 11 3 steel
+4-5 box 11 11 3 11 11 3 steel
+4-5 box 0 3 8 0 10 8 wood_dark
+4-5 box 11 3 8 11 10 8 wood_dark
+4-5 box 0 11 8 0 11 8 steel
+4-5 box 11 11 8 11 11 8 steel
+4-5 box 0 5 4 0 8 7 rope
+4-5 box 11 5 4 11 8 7 rope
+
+# Lv5 빛나는 작살촉과 등불
+5 box 0 11 3 0 11 3 glow_teal
+5 box 11 11 3 11 11 3 glow_teal
+5 box 0 11 8 0 11 8 glow_teal
+5 box 11 11 8 11 11 8 glow_teal
+5 box 0 13 0 0 14 0 glow_gold
+5 box 0 13 11 0 14 11 glow_gold
+5 box 11 13 0 11 14 0 glow_gold
+5 box 11 13 11 11 14 11 glow_gold
+5 box 1 4 0 2 6 0 cloth_teal
+5 box 9 4 0 10 6 0 cloth_teal
+5 box 0 6 5 0 7 6 glow_teal
+5 box 11 6 5 11 7 6 glow_teal
+5 box 1 9 0 2 10 0 gold
+5 box 9 9 0 10 10 0 gold
+
+# 머리 Lv1: 작은 작살 쇠뇌
+1 head box 5 5 2 6 5 8 hull
+1 head box 4 5 4 7 5 6 wood_dark
+1 head box 3 6 7 4 6 7 deck
+1 head box 7 6 7 8 6 7 deck
+1 head box 2 6 6 2 6 6 deck
+1 head box 9 6 6 9 6 6 deck
+1 head box 5 6 3 6 6 9 wood
+1 head box 5 6 10 6 6 10 steel
+1 head box 4 6 8 4 6 8 steel
+1 head box 7 6 8 7 6 8 steel
+
+# 머리 Lv2: 밧줄 감은 작살 쇠뇌
+2 head box 5 7 2 6 7 8 hull
+2 head box 4 7 4 7 7 6 wood_dark
+2 head box 3 8 7 4 8 7 deck
+2 head box 7 8 7 8 8 7 deck
+2 head box 2 8 6 2 8 6 deck
+2 head box 9 8 6 9 8 6 deck
+2 head box 5 8 3 6 8 10 wood
+2 head box 5 8 11 6 8 11 steel
+2 head box 4 8 9 4 8 9 steel
+2 head box 7 8 9 7 8 9 steel
+2 head box 3 8 4 4 8 4 rope
+2 head box 7 8 4 8 8 4 rope
+2 head box 1 8 5 1 8 5 deck
+2 head box 10 8 5 10 8 5 deck
+2 head box 5 9 2 6 9 4 rope
+
+# 머리 Lv3: 금 테 큰 작살 쇠뇌
+3 head box 5 10 2 6 10 8 hull
+3 head box 4 10 4 7 11 6 wood_dark
+3 head box 3 12 7 4 12 7 deck
+3 head box 7 12 7 8 12 7 deck
+3 head box 2 12 6 2 12 6 deck
+3 head box 9 12 6 9 12 6 deck
+3 head box 5 12 3 6 12 10 wood
+3 head box 5 12 11 6 12 11 steel
+3 head box 3 12 4 4 12 4 rope
+3 head box 7 12 4 8 12 4 rope
+3 head box 1 12 5 1 12 5 deck
+3 head box 10 12 5 10 12 5 deck
+3 head box 5 13 2 6 13 4 rope
+3 head box 4 11 3 4 11 3 gold
+3 head box 7 11 3 7 11 3 gold
+3 head box 4 12 5 7 12 5 gold
+3 head box 2 13 6 4 13 7 iron
+3 head box 7 13 6 9 13 7 iron
+3 head box 4 12 10 4 12 9 steel
+3 head box 7 12 10 7 12 9 steel
+
+# 머리 Lv4~: 겹활 대형 작살포, Lv5 빛나는 작살
+4-5 head box 5 13 2 6 13 8 hull
+4-5 head box 4 13 4 7 14 6 wood_dark
+4-5 head box 3 15 7 4 15 7 deck
+4-5 head box 7 15 7 8 15 7 deck
+4-5 head box 2 15 6 2 15 6 deck
+4-5 head box 9 15 6 9 15 6 deck
+4-5 head box 5 15 3 6 15 10 wood
+4-5 head box 5 15 11 6 15 11 steel
+4-5 head box 3 15 4 4 15 4 rope
+4-5 head box 7 15 4 8 15 4 rope
+4-5 head box 1 15 5 1 15 5 deck
+4-5 head box 10 15 5 10 15 5 deck
+4-5 head box 5 16 2 6 16 4 rope
+4-5 head box 4 14 3 4 14 3 gold
+4-5 head box 7 14 3 7 14 3 gold
+4-5 head box 4 15 5 7 15 5 gold
+4-5 head box 2 16 6 4 16 7 iron
+4-5 head box 7 16 6 9 16 7 iron
+4-5 head box 4 15 10 4 15 9 steel
+4-5 head box 7 15 10 7 15 9 steel
+4-5 head box 5 16 3 6 17 5 iron
+4-5 head box 4 16 8 7 16 8 steel
+4-5 head box 5 16 7 6 16 10 steel
+5 head box 5 15 10 6 16 11 glow_teal
+5 head box 1 15 5 1 16 5 glow_teal
+5 head box 10 15 5 10 16 5 glow_teal
+5 head box 5 18 4 6 18 4 gold

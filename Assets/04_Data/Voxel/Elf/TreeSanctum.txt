@@ -1,0 +1,172 @@
+# 나무 성소 (엘프 성, 마부 자리 1칸) — 살아 있는 나무 위에서 수정 활 머리가 돈다
+size 12 21 12
+card elfcastle
+head 6 8 6 1
+head 6 10 6 2
+head 6 12 6 3
+head 6 15 6 4-5
+muzzle 6 9.5 10 1
+muzzle 6 11.5 10 2
+muzzle 6 13.5 10 3
+muzzle 6 16.5 10 4-5
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 leaf_jade
+1 box 8 0 1 10 0 2 leaf_jade
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 elf_stone
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# Lv1 그루터기와 잎 테, 밝은 나무 바닥
+1 cyl 6 6 1 1 3.8 bark
+1 cyl 6 6 2 6 2.6 bark
+1 cyl 6 6 5 6 4.4 leaf_jade
+1 cyl 6 6 7 7 4.6 bark_pale
+1 box 5 2 3 6 3 3 window
+1 box 9 1 2 9 2 2 leaf_jade
+1 box 2 1 9 2 2 9 leaf_deep
+
+# Lv2 굵은 나무, 두 겹 잎, 나무 문, 버섯과 새싹
+2 cyl 6 6 1 1 4.8 bark
+2 cyl 6 6 2 8 3.2 bark
+2 cyl 6 6 6 6 4.6 leaf_deep
+2 cyl 6 6 7 8 5.4 leaf_jade
+2 cyl 6 6 9 9 4.8 bark_pale
+2 box 5 1 2 6 3 2 window
+2 box 4 1 2 4 4 2 bark_pale
+2 box 7 1 2 7 4 2 bark_pale
+2 box 4 4 2 7 4 2 bark_pale
+2 box 10 1 1 10 2 1 cloth_white
+2 box 9 3 1 10 3 2 cloth_jade
+2 box 1 1 10 1 3 10 leaf_jade
+
+# Lv3 흰 돌 성소 아랫단과 나무 줄기, 모서리 첨탑, 옥빛 깃발
+3 box 2 2 2 9 5 9 elf_stone
+3 box 2 6 2 9 6 9 bark_pale
+3 cyl 6 6 7 10 3.4 bark
+3 cyl 6 6 8 8 4.4 leaf_deep
+3 cyl 6 6 9 10 5 leaf_jade
+3 cyl 6 6 11 11 4.6 bark_pale
+3 cyl 1.5 1.5 2 9 1.5 elf_stone
+3 cyl 1.5 10.5 2 9 1.5 elf_stone
+3 cyl 10.5 1.5 2 9 1.5 elf_stone
+3 cyl 10.5 10.5 2 9 1.5 elf_stone
+3 cone 1.5 1.5 10 4 2 leaf_deep
+3 cone 1.5 10.5 10 4 2 leaf_deep
+3 cone 10.5 1.5 10 4 2 leaf_deep
+3 cone 10.5 10.5 10 4 2 leaf_deep
+3 box 5 2 1 6 4 1 bark
+3 box 4 2 1 4 5 1 bark_pale
+3 box 7 2 1 7 5 1 bark_pale
+3 box 4 5 1 7 5 1 bark_pale
+3 box 3 3 1 3 6 1 cloth_jade
+3 box 8 3 1 8 6 1 cloth_jade
+
+# Lv4~ 2층 성소, 금 띠, 굵은 줄기와 잎 왕관, 높은 첨탑
+4-5 box 2 2 2 9 7 9 elf_stone_gold
+4-5 box 2 8 2 9 8 9 gold
+4-5 cyl 6 6 9 13 3.6 bark
+4-5 cyl 6 6 10 10 4.2 leaf_deep
+4-5 cyl 6 6 11 12 4.8 leaf_jade
+4-5 cyl 6 6 13 13 4.2 leaf_deep
+4-5 cyl 6 6 14 14 4.6 bark_pale
+4-5 cyl 1.5 1.5 2 12 1.5 elf_stone
+4-5 cyl 1.5 10.5 2 12 1.5 elf_stone
+4-5 cyl 10.5 1.5 2 12 1.5 elf_stone
+4-5 cyl 10.5 10.5 2 12 1.5 elf_stone
+4-5 cyl 1.5 1.5 8 8 1.5 gold
+4-5 cyl 1.5 10.5 8 8 1.5 gold
+4-5 cyl 10.5 1.5 8 8 1.5 gold
+4-5 cyl 10.5 10.5 8 8 1.5 gold
+4-5 cone 1.5 1.5 13 5 2 leaf_deep
+4-5 cone 1.5 10.5 13 5 2 leaf_deep
+4-5 cone 10.5 1.5 13 5 2 leaf_deep
+4-5 cone 10.5 10.5 13 5 2 leaf_deep
+4 box 1 18 1 1 18 1 gold
+4 box 1 18 10 1 18 10 gold
+4 box 10 18 1 10 18 1 gold
+4 box 10 18 10 10 18 10 gold
+4-5 box 5 2 1 6 5 1 bark
+4-5 box 4 2 1 4 6 1 gold
+4-5 box 7 2 1 7 6 1 gold
+4-5 box 4 6 1 7 6 1 gold
+4-5 box 3 3 1 3 7 1 cloth_jade
+4-5 box 8 3 1 8 7 1 cloth_jade
+4-5 box 3 3 1 3 3 1 gold
+4-5 box 8 3 1 8 3 1 gold
+4 box 1 6 0 1 7 0 window
+4 box 10 6 0 10 7 0 window
+
+# Lv5 빛나는 첨탑 끝·창·룬, 늘어진 덩굴과 빛 열매
+5 box 1 18 1 1 18 1 glow_jade
+5 box 1 18 10 1 18 10 glow_jade
+5 box 10 18 1 10 18 1 glow_jade
+5 box 10 18 10 10 18 10 glow_jade
+5 box 1 6 0 1 7 0 glow_jade
+5 box 10 6 0 10 7 0 glow_jade
+5 box 1 10 0 1 11 0 glow_jade
+5 box 10 10 0 10 11 0 glow_jade
+5 box 5 7 1 6 8 1 glow_jade
+5 box 5 10 1 6 12 1 leaf_jade
+5 box 5 11 1 6 11 1 glow_jade
+5 box 1 9 5 1 11 5 leaf_jade
+5 box 10 9 5 10 11 5 leaf_jade
+5 box 1 8 5 1 8 5 glow_jade
+5 box 10 8 5 10 8 5 glow_jade
+5 box 1 10 7 1 11 7 leaf_deep
+5 box 10 10 7 10 11 7 leaf_deep
+5 box 1 9 7 1 9 7 glow_jade
+5 box 10 9 7 10 9 7 glow_jade
+
+# 머리 Lv1: 작은 흰 나무 활
+1 head box 5 8 3 6 8 8 bark_pale
+1 head box 4 9 7 5 9 7 bark
+1 head box 6 9 7 7 9 7 bark
+1 head box 3 9 6 3 9 6 bark
+1 head box 8 9 6 8 9 6 bark
+1 head box 5 9 4 6 9 9 steel
+
+# 머리 Lv2: 휜 나무 활과 잎 장식
+2 head box 5 10 3 6 10 8 bark_pale
+2 head box 3 11 7 5 11 7 bark
+2 head box 6 11 7 8 11 7 bark
+2 head box 2 11 6 2 11 6 bark
+2 head box 9 11 6 9 11 6 bark
+2 head box 2 11 5 2 11 5 leaf_jade
+2 head box 9 11 5 9 11 5 leaf_jade
+2 head box 5 11 4 6 11 9 steel
+
+# 머리 Lv3: 금 손잡이 활과 수정 화살
+3 head box 5 12 3 6 12 8 bark_pale
+3 head box 3 13 7 5 13 7 gold
+3 head box 6 13 7 8 13 7 gold
+3 head box 2 13 6 2 13 6 gold
+3 head box 9 13 6 9 13 6 gold
+3 head box 2 13 5 2 13 5 leaf_jade
+3 head box 9 13 5 9 13 5 leaf_jade
+3 head box 5 12 4 6 12 5 gold
+3 head box 5 13 4 6 13 9 crystal
+
+# 머리 Lv4~: 두 겹 금 테 활과 큰 수정 화살, Lv5 빛나는 화살
+4-5 head box 5 15 3 6 15 8 bark_pale
+4-5 head box 3 16 7 5 16 7 gold
+4-5 head box 6 16 7 8 16 7 gold
+4-5 head box 2 16 6 2 16 6 gold
+4-5 head box 9 16 6 9 16 6 gold
+4-5 head box 2 16 5 2 16 5 leaf_jade
+4-5 head box 9 16 5 9 16 5 leaf_jade
+4-5 head box 5 15 4 6 15 5 gold
+4-5 head box 3 17 7 4 17 7 bark_pale
+4-5 head box 7 17 7 8 17 7 bark_pale
+4-5 head box 2 17 6 2 17 6 bark_pale
+4-5 head box 9 17 6 9 17 6 bark_pale
+4-5 head box 5 16 4 6 16 9 crystal
+4-5 head box 5 17 5 6 17 8 crystal
+5 head box 5 16 8 6 16 9 glow_jade
+5 head box 5 17 7 6 17 8 glow_jade

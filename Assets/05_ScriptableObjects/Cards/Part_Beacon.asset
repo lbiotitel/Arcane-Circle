@@ -35,5 +35,4 @@ MonoBehaviour:
       type: 25
       modType: 1
       value: 0.1
-  branches: []
-  modelPrefab: {fileID: 0}
+  levelModels: []

@@ -25,11 +25,11 @@ namespace UISystem
             goldText.text = NumberFormatter.ToKorean(gold);
         }
 
-        /// <summary>낮에 쌓인 짐 더미 개수를 쓴다 (밤 야영에 가방으로 정리한다).</summary>
+        /// <summary>뺏은 화물 더미 개수를 쓴다 (대결 뒤 가방으로 정리한다).</summary>
         /// <param name="count">짐 더미 개수</param>
         public void SetPile(int count)
         {
-            lootHeader.text = $"짐 더미 {count}개 <size=70%>(밤에 정리)</size>";
+            lootHeader.text = $"화물 더미 {count}개";
         }
 
         /// <summary>전리품 칸을 만들거나 개수를 바꾸고 톡 튀게 한다. 0이면 칸을 없앤다.</summary>

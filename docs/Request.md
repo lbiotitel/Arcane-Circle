@@ -12,6 +12,14 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 몬스터 무리 폐지, 적 마차 대결과 화물 거래 (2026-12-15)
+- 내용: 러너 전투를 몬스터 무리에서 **적 마차 대결**로 전면 교체했다 (기획서 머리말·15장). 컨셉은 거대한 마차 위의 움직이는 성끼리 벌이는 전쟁이고, 적 마차는 그 지역 종족의 카드로 짜인다. 이기면 **화물**(그 종족 상단의 물건, 거래 전용)과 정수를 준다. 그래서 몬스터 드롭 테이블과 몬스터 부산물 전리품(`05_ScriptableObjects/Loot` 15종)은 러너에서 쓰지 않게 되고, 손님에게 팔 품목이 **종족별 상단 화물**로 바뀐다. 장사는 아침마다가 아니라 **지역 끝 영주 도시에 도착했을 때** 한 번 한다 (지역마다 상단 대결 4번 → 영주 도시 장사 → 영주 마차 대결). 화물도 `LootData`(이름·가격·아이콘·칸 모양) 구조를 그대로 쓸 예정이라 `LootContainer`·`TrySpend` 같은 판매 쪽 코드는 바뀌지 않는다. 종족마다 화물 품목·가격을 어떻게 잡을지(손님이 원하는 품목과 맞물리게), 손님 거래를 영주 도시 장사에 붙이는 방식에 의견을 달라
+- 관련 파일: `docs/GameDesign.md` 머리말·15장, `biotite/Gameplay/Items/LootData.cs`, `05_ScriptableObjects/Loot/`
+
+### [biotite → hoon] 쓰지 않는 스탯 타입 정리 (2026-12-15)
+- 내용: 마차 러너에서 효과가 없는 스탯을 `EStatType`에서 지우려 한다: `PrismChance`·`TicketChance`(프리즘 대상 삭제됨), `SkillSlotCount`(스킬 슬롯 폐지), 속성 6종 `FireDamage`·`WaterDamage`·`EarthDamage`·`LightDamage`·`DarkDamage`·`AllElementDamage`. hoon `Relic/StatEffect.cs`(이름표·확률 목록)와 `Tests/EditMode/StatEffectTests.cs`(PrismChance 사용)가 이 이름을 직접 적고 있어서, 지우면 컴파일이 깨진다. 이 참조를 빼 주고, 이 스탯을 쓰는 유물 `Relic_MushroomCandles`(PrismChance)·`Relic_ManaOrb`(AllElementDamage)를 다른 스탯으로 바꿔 달라. 처리되면 biotite가 enum과 데이터 에셋 항목을 지운다. 참고로 `PotSuccessChance`(27번)는 쓰는 곳이 없어 이미 지웠고, 새 스탯 `KnockbackChance`(30번, 넉백 확률 0~1, 기본 0.25)를 추가했다. `GoldGain`·`EssenceGain`은 유물 효과로 쓸 수 있게 남긴다
+- 관련 파일: `biotite/Gameplay/Stats/EStatType.cs`, `hoon/Relic/StatEffect.cs`, `hoon/Tests/EditMode/StatEffectTests.cs`, `05_ScriptableObjects/Relics/Relic_MushroomCandles.asset`, `05_ScriptableObjects/Relics/Relic_ManaOrb.asset`
+
 ### [biotite → hoon] 옛 방 전투·노드 지도 코드 삭제와 Missing Script 정리 (2026-12-14)
 - 내용: 본편 전환 1단계로 biotite의 방 전투·노드 지도·던전 코드를 지웠다 (`BattleScene`, `BattleController`, `EnemySpawner`, `RewardSpawner`, `RewardPickup`, `StageController`, `BossEnemy`, `PrismEnemy`, `WanderMover`, `BattleAtmosphere`, `MapDesk`, `SkillDesk`, `Gameplay/Map/`·`UI/Map/` 전부, 지도 에디터, `05_ScriptableObjects/Map/`). hoon 코드 컴파일과 테스트에는 영향이 없다. 다만 `Test/CottageShopTest`와 `GameScene`에 붙어 있던 위 컴포넌트가 Missing Script로 남으니 지워 달라. `EScene`에서 `Cottage`·`DestructionRoom`·`BattleScene`을 뺐다 (`GameScene`=5, `RunScene`=7 번호 유지). `PlayerProgress.Dungeons`·`SelectedDungeon`도 없앴다. 2단계로 지울 것(hoon 참조가 끊기면): `Player`·`PlayerFactory`·`PlayerSpawnedEvent`, `InteractionController`·`PickableItem`·`IInteractable`·`HoldItemRequestedEvent`, `SpellBookData`·`Spellbook`, `DayNightCycle`, `GameScene`(오두막). 위 "마차 러너 본편 채택과 마법서 폐지" 요청과 함께 처리해 주면 된다
 - 관련 파일: `01_Scenes/Test/CottageShopTest.unity`, `01_Scenes/GameScene.unity`

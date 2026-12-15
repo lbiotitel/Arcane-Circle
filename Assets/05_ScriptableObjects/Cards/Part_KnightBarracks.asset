@@ -21,7 +21,7 @@ MonoBehaviour:
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
-  icon: {fileID: 43085520, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  icon: {fileID: 21300000, guid: edfa18b9504772746991d693b1478232, type: 3}
   color: {r: 0.45, g: 0.6, b: 1, a: 1}
   kind: 8
   shape:
@@ -29,9 +29,14 @@ MonoBehaviour:
   - {x: 1, y: 0}
   stats: []
   neighborBonuses: []
-  branches: []
-  modelPrefab: {fileID: 0}
-  unitAttack: {fileID: 11400000, guid: d5a9410becae8b0479727cc1cdce3a34, type: 2}
+  levelModels:
+  - {fileID: 5050737241184803207, guid: 5965b2b442611f341a5ae4cb151f5428, type: 3}
+  - {fileID: 4771298778805042623, guid: 65b746f4d6dda7346a680babea8282f6, type: 3}
+  - {fileID: 4718169310328097673, guid: b534d3fbae61d8344ab45636fafeb538, type: 3}
+  - {fileID: 6917375358134862753, guid: 625dd0d6fa1142d47a3d8d38296df81b, type: 3}
+  - {fileID: 8901747357684453026, guid: a0e6f82e55c22854698ee600dbe7349d, type: 3}
+  unitAttack: {fileID: 11400000, guid: e2dd54c9aec77ac468f702289c2fc5ac, type: 2}
   unitCooldown: 12
   unitLifetime: 22
   unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: edcccd9d19e9ce344b60ee89d33bab9f, type: 2}

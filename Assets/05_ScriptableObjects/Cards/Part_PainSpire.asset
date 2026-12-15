@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_PainSpire
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: pain_spire
+  displayName: "\uACE0\uD1B5\uC758 \uCCA8\uD0D1"
+  grade: 0
+  description: 
+  price: 45
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: fddee86962ca38f4a86d0ce683efce13, type: 3}
+  color: {r: 0.4509804, g: 0.2509804, b: 0.3019608, a: 1}
+  kind: 5
+  shape:
+  - {x: 0, y: 0}
+  stats:
+  - type: 23
+    modType: 0
+    value: -10
+  neighborBonuses:
+  - targetKind: 1
+    area: 0
+    growing: 0
+    stat:
+      type: 25
+      modType: 1
+      value: 0.3
+  levelModels:
+  - {fileID: 6371610938914665123, guid: 4b9dc21b505e4934f9f1108052d24b72, type: 3}
+  - {fileID: 6093849041376056394, guid: 971895f279129c34cb7141e2f13f30d8, type: 3}
+  - {fileID: 1463073508815676129, guid: 5f4c9e7188d641446bc634174c89c164, type: 3}
+  - {fileID: 6882920012969996966, guid: bfc8d858a7c4f2b499d1204d8425b622, type: 3}
+  - {fileID: 2701806637033979061, guid: 83e49e8523b43504b85fee7033fe39c3, type: 3}

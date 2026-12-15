@@ -22,5 +22,11 @@ MonoBehaviour:
   cards:
   - {fileID: 11400000, guid: ac2d748679a2353408a080475a20513c, type: 2}
   - {fileID: 11400000, guid: 8fc67346444c1ca4cbcdd2ab486fbe8e, type: 2}
+  - {fileID: 11400000, guid: a055332af16d0934cbb2cb61e5e98191, type: 2}
+  - {fileID: 11400000, guid: 6599de8aff1497f4baa7b364cf5282ed, type: 2}
+  - {fileID: 11400000, guid: 27a748a4b2f65e8419bbf0038f007b53, type: 2}
+  - {fileID: 11400000, guid: 39a0d735df10ae343931d034920678e2, type: 2}
   - {fileID: 11400000, guid: 13f818c3782eee0488679255f342717b, type: 2}
+  - {fileID: 11400000, guid: ce704f4609d1d214c80f5a02ad660412, type: 2}
   - {fileID: 11400000, guid: 094b053e17d1d50418ceb5940b6eac3a, type: 2}
+  - {fileID: 11400000, guid: d67ee1024efe9314c9aefc878b7994bf, type: 2}

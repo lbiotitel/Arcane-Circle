@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7550b19fb79ca744083a49c68b978a10, type: 3}
+  m_Name: Part_UndyingCurse
+  m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
+  id: undying_curse
+  displayName: "\uBD88\uC0AC\uC758 \uC800\uC8FC"
+  grade: 0
+  description: 
+  price: 30
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: -2075293676, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  color: {r: 0.6509804, g: 0.54901963, b: 0.8509804, a: 1}
+  kind: 9
+  shape:
+  - {x: 0, y: 0}
+  stats:
+  - type: 23
+    modType: 1
+    value: 0.6
+  neighborBonuses: []
+  levelModels: []
+  spellTargets: 08000000
+  bonusScale: 0

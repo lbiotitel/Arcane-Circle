@@ -1,0 +1,397 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72cf0b25ffa816a44a8f86b46aac1b58, type: 3}
+  m_Name: RunMap_Default
+  m_EditorClassIdentifier: Game::RunSystem.RunMapData
+  encounterGap: 250
+  encountersPerRegion: 4
+  laneGap: 9
+  hpScale: 3
+  budgetByDay:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 120
+      inSlope: 0
+      outSlope: 16.666666
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4
+      value: 170
+      inSlope: 16.666666
+      outSlope: 30
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5
+      value: 200
+      inSlope: 30
+      outSlope: 33.333332
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 8
+      value: 300
+      inSlope: 33.333332
+      outSlope: 150
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 9
+      value: 450
+      inSlope: 150
+      outSlope: 100
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 12
+      value: 750
+      inSlope: 100
+      outSlope: 150
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 13
+      value: 900
+      inSlope: 150
+      outSlope: 166.66667
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 16
+      value: 1400
+      inSlope: 166.66667
+      outSlope: 200
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 17
+      value: 1600
+      inSlope: 200
+      outSlope: 266.66666
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 2400
+      inSlope: 266.66666
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  lordBudget: 1.6
+  enemyPowerByDay:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 0.5
+      inSlope: 0
+      outSlope: 0.083333336
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4
+      value: 0.75
+      inSlope: 0.083333336
+      outSlope: 0.083333336
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 7
+      value: 1
+      inSlope: 0.083333336
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 1
+      inSlope: -0
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  startGold: 30
+  rerollCost: 10
+  essenceByDay:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 15
+      inSlope: 0
+      outSlope: 3
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4
+      value: 24
+      inSlope: 3
+      outSlope: 5.25
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 8
+      value: 45
+      inSlope: 5.25
+      outSlope: 8.75
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 12
+      value: 80
+      inSlope: 8.75
+      outSlope: 15
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 16
+      value: 140
+      inSlope: 15
+      outSlope: 25
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 240
+      inSlope: 25
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  lordEssence: 3
+  cargoRollsByDay:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4
+      value: 1
+      inSlope: -0
+      outSlope: 1
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5
+      value: 2
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 8
+      value: 2
+      inSlope: -0
+      outSlope: 1
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 9
+      value: 3
+      inSlope: 1
+      outSlope: 0.14285715
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 16
+      value: 4
+      inSlope: 0.14285715
+      outSlope: 0.25
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 5
+      inSlope: 0.25
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  regions:
+  - faction: 1
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: a08b0a343c2702a4f9d7c0b6ae203fa7, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 00ca5262a035496459551af64a9485f0, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 9781aaff6bcf8a04c85c82518974377d, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 5426149b27c768c4d9631bcaba707fec, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 145b81635f7851647aeb6bfe428c31f9, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: ba291520e89acda4ba073cbadd1710b2, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 115a7c14b713dc64681bd63d0f0e1c3b, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 615dd9e2c7f4f7a4f9af43922cfdeb34, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: b5d39ecd35f705148abe9a573b0bf6dc, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: b92686cfe1109a5469ca8ef64c08988b, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: a12bba3492860714fa28fa0234bad806, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 33ff7c2eb20648f47adc341cfa529128, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 994be297c2e9f7b41ab8765434e43dda, type: 2}
+        chance: 0.19
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
+  - faction: 2
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: b5b4b0804e7e88a44b72a2a9b219492f, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: f5ec777e006cd054d8fe846e2018fda4, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 3fd74756af659024e9f9526a88d42f38, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 7e874c330a031ab46b5c8c2432c800a3, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
+  - faction: 3
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: c1f26419111d06542813a1ae5794ce19, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 1f66c8c307bfcd14aaad82f9d719b485, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 46ff1b22afb4dd04380c4e2ec99d07f1, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 3af8cfabc78ac8647b835358fe8e5bff, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
+  - faction: 4
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: c3301956a9f59234786567ad600603ab, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 86bbe7a851e526a45aa99834a6fbbc2b, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 46eaffbe3943fd84a8264f866d233b5b, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 63bb8e919e85ef546b2646b1c7cb0b9f, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
+  - faction: 7
+    cargo:
+      drops:
+      - loot: {fileID: 11400000, guid: 756a4c7864c4c8e4f854c696aa0b7839, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 1edd8a48b609bd145bf2c3aba2c48f3a, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: d65b57a8d3227db42afb139e9aec4f83, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+      - loot: {fileID: 11400000, guid: 92a254e6a39029849a318772d4734efb, type: 2}
+        chance: 0.58
+        countRange: {x: 1, y: 1}
+    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}

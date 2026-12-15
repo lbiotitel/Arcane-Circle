@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TurretHellCannon_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 3823444741837808962, guid: 3ae1f220254ac7b4d9ad45ae7d65c114, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.7
+  lifetime: 1.7
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 1
+  spawnSpread: 0
+  hitCount: 1
+  range: 30
+  radius: 1.8
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 2955870589396826943, guid: 79fb7402199c70948bb5e4f2a14e75b3, type: 3}
+  impactLifetime: 2

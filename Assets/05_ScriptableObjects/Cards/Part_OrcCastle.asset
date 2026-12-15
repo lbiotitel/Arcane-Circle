@@ -21,7 +21,7 @@ MonoBehaviour:
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
-  icon: {fileID: 1251170507, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  icon: {fileID: 21300000, guid: b553720a222435a459e7f5c35e6ec284, type: 3}
   color: {r: 0.55, g: 0.7, b: 0.3, a: 1}
   kind: 7
   shape:
@@ -31,9 +31,13 @@ MonoBehaviour:
     modType: 0
     value: 30
   neighborBonuses: []
-  branches: []
-  modelPrefab: {fileID: 0}
-  attack: {fileID: 11400000, guid: cda2214304b150e478f311cb24f7acb5, type: 2}
+  levelModels:
+  - {fileID: 1363792014930148111, guid: 960db621af6ca814cbfb3317728ec1ad, type: 3}
+  - {fileID: 2742651096906134356, guid: f4319cc4385f71140aa096a2ea08fdee, type: 3}
+  - {fileID: 3782616695198597820, guid: 1e7276c7cc642e7459b372379956bc44, type: 3}
+  - {fileID: 8632622137794914276, guid: db9a4566b4df0aa49bbb3e93bd00315f, type: 3}
+  - {fileID: 73114004248007787, guid: 2947154291acd6b4495d7afc3b91e57a, type: 3}
+  attack: {fileID: 11400000, guid: f32f185a7edd9e2419533b18d47c5cd2, type: 2}
   turretStats:
     stats:
     - type: 6

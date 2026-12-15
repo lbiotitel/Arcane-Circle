@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_MoonStable
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksCardData
+  id: moon_stable
+  displayName: "\uB2EC\uBE5B \uAE30\uBCD1 \uB9C8\uAD6C\uAC04"
+  grade: 0
+  description: 
+  price: 70
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 51013338a8f33a64f9e207454d7c792d, type: 3}
+  color: {r: 0.69803923, g: 0.8509804, b: 0.9019608, a: 1}
+  kind: 8
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stats:
+  - type: 8
+    modType: 0
+    value: 0.2
+  neighborBonuses: []
+  levelModels:
+  - {fileID: 1054566236268837396, guid: 92694508747008340961bb7270b61dba, type: 3}
+  - {fileID: 983281614100735950, guid: 61bda4a6fb4b8d04e87ace9e0947835a, type: 3}
+  - {fileID: 1096072677539491317, guid: 7b57a984833799449b6122fd7e708945, type: 3}
+  - {fileID: 5057000615472713064, guid: a03aaf9bb84bd7a41968439bb63ba50d, type: 3}
+  - {fileID: 8522531465249477108, guid: 127c0b541d1412141808701f56442145, type: 3}
+  unitAttack: {fileID: 11400000, guid: 40420d9912a74ab4c9c4db16016f3df9, type: 2}
+  unitCooldown: 12
+  unitLifetime: 18
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: a023f2a3703c20947a553d19692795af, type: 2}

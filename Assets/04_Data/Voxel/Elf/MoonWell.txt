@@ -1,0 +1,126 @@
+# 월광 샘 (엘프 지원, 1칸) — 샘물 위에 초승달이 뜬다, 물길은 카메라가 보는 뒤쪽(z 낮은 쪽)으로 흐른다
+size 12 20 12
+card moon_well
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 leaf_jade
+1 box 8 0 1 10 0 2 leaf_jade
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 elf_stone
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# Lv1 돌 테 작은 샘과 풀
+1 cyl 6 6 1 2 3.8 cobble
+1 cyl 6 6 2 2 2.8 glow_blue
+1 box 1 1 1 2 2 2 leaf_jade
+1 box 9 1 9 10 1 10 leaf_deep
+1 box 9 1 2 9 3 2 cloth_white
+
+# Lv2 흰 돌 샘과 가운데 물기둥, 잎 덩굴
+2 cyl 6 6 1 3 4.8 elf_stone
+2 cyl 6 6 3 3 3.8 glow_blue
+2 box 5 3 5 6 6 6 elf_stone
+2 box 4 7 4 7 7 7 elf_stone
+2 box 5 8 5 6 8 6 glow_blue
+2 box 4 2 1 7 3 1 leaf_jade
+2 box 1 1 1 1 2 1 leaf_jade
+2 box 1 1 10 1 2 10 leaf_jade
+2 box 10 1 1 10 2 1 leaf_jade
+2 box 10 1 10 10 2 10 leaf_jade
+
+# Lv3 2단 샘, 금 테, 초승달 장식, 모서리 등
+3 cyl 6 6 2 4 5.2 elf_stone
+3 cyl 6 6 4 4 4.2 glow_blue
+3 box 4 4 5 7 7 8 elf_stone
+3 box 3 8 5 8 8 8 gold
+3 box 3 9 6 8 9 6 glow_gold
+3 box 3 10 6 6 10 6 glow_gold
+3 box 2 11 6 5 11 6 glow_gold
+3 box 2 12 6 4 12 6 glow_gold
+3 box 2 13 6 4 13 6 glow_gold
+3 box 3 14 6 4 14 6 glow_gold
+3 box 3 15 6 5 15 6 glow_gold
+3 box 3 9 6 6 9 7 gold
+3 box 0 2 0 1 5 1 elf_stone
+3 box 0 2 10 1 5 11 elf_stone
+3 box 10 2 0 11 5 1 elf_stone
+3 box 10 2 10 11 5 11 elf_stone
+3 box 0 6 0 0 7 0 crystal
+3 box 0 6 11 0 7 11 crystal
+3 box 11 6 0 11 7 0 crystal
+3 box 11 6 11 11 7 11 crystal
+3 box 5 2 0 6 3 0 glow_blue
+
+# Lv4~ 큰 샘과 물길, 흰 아치 기둥, 큰 초승달, 은빛 나무
+4-5 cyl 6 6.5 2 5 5.4 elf_stone_gold
+4-5 cyl 6 6.5 5 5 4.4 glow_blue
+4-5 box 4 2 0 7 5 1 elf_stone
+4-5 box 5 2 0 6 5 2 glow_blue
+4-5 box 4 5 6 7 8 9 elf_stone
+4-5 box 3 9 6 8 9 9 gold
+4-5 box 3 10 7 8 10 7 glow_gold
+4-5 box 2 11 7 9 11 7 glow_gold
+4-5 box 2 12 7 6 12 7 glow_gold
+4-5 box 1 13 7 4 13 7 glow_gold
+4-5 box 1 14 7 4 14 7 glow_gold
+4-5 box 1 15 7 4 15 7 glow_gold
+4-5 box 2 16 7 4 16 7 glow_gold
+4-5 box 2 17 7 4 17 7 glow_gold
+4-5 box 3 18 7 5 18 7 glow_gold
+4 box 3 10 8 8 10 8 cloth_white
+4 box 2 11 8 9 11 8 cloth_white
+4 box 2 12 8 6 12 8 cloth_white
+4 box 1 13 8 4 13 8 cloth_white
+4 box 1 14 8 4 14 8 cloth_white
+4 box 1 15 8 4 15 8 cloth_white
+4 box 2 16 8 4 16 8 cloth_white
+4 box 2 17 8 4 17 8 cloth_white
+4 box 3 18 8 5 18 8 cloth_white
+4-5 box 3 10 7 7 10 8 gold
+4-5 box 0 2 0 1 8 1 elf_stone
+4-5 box 0 2 10 1 8 11 elf_stone
+4-5 box 10 2 0 11 8 1 elf_stone
+4-5 box 10 2 10 11 8 11 elf_stone
+4-5 box 0 9 0 1 9 1 gold
+4-5 box 0 9 10 1 9 11 gold
+4-5 box 10 9 0 11 9 1 gold
+4-5 box 10 9 10 11 9 11 gold
+4-5 box 0 10 0 0 12 0 crystal
+4-5 box 0 10 11 0 12 11 crystal
+4-5 box 11 10 0 11 12 0 crystal
+4-5 box 11 10 11 11 12 11 crystal
+4-5 box 0 5 4 0 7 7 leaf_jade
+4-5 box 11 5 4 11 7 7 leaf_jade
+4-5 box 0 2 4 0 4 7 leaf_deep
+4-5 box 11 2 4 11 4 7 leaf_deep
+4-5 box 2 4 0 2 7 0 cloth_jade
+4-5 box 9 4 0 9 7 0 cloth_jade
+
+# Lv5 빛나는 달과 기둥, 별, 샘 위 물방울
+5 box 3 10 8 8 10 8 glow_blue
+5 box 2 11 8 9 11 8 glow_blue
+5 box 2 12 8 6 12 8 glow_blue
+5 box 1 13 8 4 13 8 glow_blue
+5 box 1 14 8 4 14 8 glow_blue
+5 box 1 15 8 4 15 8 glow_blue
+5 box 2 16 8 4 16 8 glow_blue
+5 box 2 17 8 4 17 8 glow_blue
+5 box 3 18 8 5 18 8 glow_blue
+5 box 0 10 0 0 12 0 glow_ice
+5 box 0 10 11 0 12 11 glow_ice
+5 box 11 10 0 11 12 0 glow_ice
+5 box 11 10 11 11 12 11 glow_ice
+5 box 2 6 4 2 7 4 glow_blue
+5 box 9 6 4 9 7 4 glow_blue
+5 box 0 6 5 0 6 6 glow_jade
+5 box 11 6 5 11 6 6 glow_jade
+5 box 3 8 5 8 8 5 glow_blue
+5 box 3 6 5 3 7 5 glow_blue
+5 box 8 6 5 8 7 5 glow_blue
+5 box 4 6 0 7 6 1 gold

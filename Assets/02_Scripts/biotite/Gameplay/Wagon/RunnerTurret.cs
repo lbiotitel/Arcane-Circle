@@ -1,36 +1,33 @@
 using System.Collections.Generic;
 using Combat;
-using RunSystem;
 using Skills;
 using Stats;
 using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 포탑·성, 카드 스탯으로 만든 자기 스탯으로 사거리 안 가장 가까운 적을 쏜다 (성은 조준점이 있으면 그쪽을 쏜다)
+    // 마차 포탑·성, 카드 스탯으로 만든 자기 스탯으로 사거리 안 가장 가까운 상대 전투원(마차·병사)을 쏜다
     public class RunnerTurret : Entity
     {
-        private const float AIM_PICK_RADIUS = 1.5f;   // 조준점에서 이 거리 안의 적을 노린다 (m)
         private static readonly List<SkillData> NoSkills = new List<SkillData>();
 
         private Transform head;     // 적을 향해 도는 머리
         private Transform muzzle;   // 투사체가 나가는 곳
 
-        private IReadOnlyList<RunnerEnemy> enemies;
+        private IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
         private readonly object statSource = new object();   // 부품 스탯·이웃 보너스·마차 성장분 수정자의 출처
         private bool firing;
-        private Vector3? aimPoint;   // 성 조준점, 없으면 자동
 
         public override Transform CastPoint => muzzle != null ? muzzle : transform;
 
         /// <summary>카드 스탯·평타로 포탑을 준비한다.</summary>
         /// <param name="card">포탑·성 카드</param>
-        /// <param name="targets">노릴 적 목록</param>
+        /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="headTransform">도는 머리</param>
         /// <param name="muzzleTransform">총구</param>
-        public void Init(TurretCardData card, IReadOnlyList<RunnerEnemy> targets, Transform headTransform, Transform muzzleTransform)
+        public void Init(TurretCardData card, IReadOnlyList<Entity> targets, Transform headTransform, Transform muzzleTransform)
         {
-            enemies = targets;
+            hostiles = targets;
             head = headTransform;
             muzzle = muzzleTransform;
             InitStats(card.TurretStats);
@@ -41,7 +38,7 @@ namespace WagonSystem
         }
 
         /// <summary>부품 스탯·보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
-        /// <param name="bonuses">카드·레벨·마법·이웃 보너스·강화 스탯</param>
+        /// <param name="bonuses">카드·레벨·마법·이웃 보너스 스탯</param>
         /// <param name="wagon">성장분을 줄 마차</param>
         public void Configure(IReadOnlyList<EquipmentStat> bonuses, Wagon wagon)
         {
@@ -61,27 +58,12 @@ namespace WagonSystem
             firing = on;
         }
 
-        /// <summary>조준점을 정한다.</summary>
-        /// <param name="point">노릴 곳, null이면 자동으로 가까운 적</param>
-        public void SetAim(Vector3? point)
-        {
-            aimPoint = point;
-        }
-
-        /// <summary>조준점이 있으면 그쪽을, 없으면 사거리 안 가장 가까운 적을 쏜다.</summary>
+        /// <summary>쏘는 중이면 사거리 안 가장 가까운 상대 전투원을 쏜다.</summary>
         private void Update()
         {
             Caster.Tick(Time.deltaTime);
-            if (!firing || enemies == null) return;
-            if (aimPoint.HasValue)
-            {
-                Vector3 point = aimPoint.Value;
-                RunnerEnemy picked = FindNearest(point, AIM_PICK_RADIUS);
-                Face(picked != null ? picked.Position : point);
-                Caster.TryBasicAttack(point, picked, null);
-                return;
-            }
-            RunnerEnemy target = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
+            if (!firing || hostiles == null) return;
+            Entity target = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
             if (target == null) return;
             Face(target.Position);
             Caster.TryBasicAttack(target.Position, target, null);
@@ -96,18 +78,19 @@ namespace WagonSystem
             if (look.sqrMagnitude > 0.001f) head.rotation = Quaternion.LookRotation(look);
         }
 
-        /// <summary>중심에서 반경 안의 가장 가까운 살아 있는 적을 찾는다.</summary>
+        /// <summary>중심에서 반경 안의 가장 가까운 살아 있는 상대 전투원을 찾는다.</summary>
         /// <param name="center">중심</param>
         /// <param name="radius">반경 (m)</param>
-        /// <returns>적, 없으면 null</returns>
-        private RunnerEnemy FindNearest(Vector3 center, float radius)
+        /// <returns>상대, 없으면 null</returns>
+        private Entity FindNearest(Vector3 center, float radius)
         {
             float nearestSqr = radius * radius;
-            RunnerEnemy nearest = null;
-            foreach (RunnerEnemy enemy in enemies)
+            Entity nearest = null;
+            foreach (Entity enemy in hostiles)
             {
-                if (enemy.IsDead) continue;
-                float sqr = (enemy.Position - center).sqrMagnitude;
+                if (enemy == null || !enemy.IsTargetable) continue;
+                float gap = Mathf.Max(0f, (enemy.Position - center).magnitude - enemy.BodyRadius);
+                float sqr = gap * gap;
                 if (sqr >= nearestSqr) continue;
                 nearestSqr = sqr;
                 nearest = enemy;

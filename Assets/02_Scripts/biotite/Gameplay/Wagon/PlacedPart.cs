@@ -15,7 +15,7 @@ namespace WagonSystem
         public double LevelScale => 1d + 0.5d * (Level - 1);   // 레벨마다 스탯·이웃 보너스 +50%
         public int Growth { get; internal set; } = 1;           // 성장형 보너스가 쌓인 횟수 (놓을 때 1)
         public SpellCardData Enchant { get; internal set; }     // 걸린 마법, 없으면 null (부품마다 1개)
-        public int MaxUnits => 1 + Level;                       // 막사: 동시에 살아 있는 호위병 수
+        public int MaxUnits => 1 + Level;                       // 막사: 동시에 살아 있는 병사 수
 
         /// <summary>놓인 자리를 만든다.</summary>
         /// <param name="data">부품</param>

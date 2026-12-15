@@ -28,5 +28,4 @@ MonoBehaviour:
   - {x: 0, y: 0}
   stats: []
   neighborBonuses: []
-  branches: []
-  modelPrefab: {fileID: 0}
+  levelModels: []

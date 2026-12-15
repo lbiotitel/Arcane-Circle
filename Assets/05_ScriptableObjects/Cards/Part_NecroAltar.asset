@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_NecroAltar
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: necro_altar
+  displayName: "\uAC15\uB839\uC220 \uC81C\uB2E8"
+  grade: 0
+  description: 
+  price: 45
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 854446e28694b694c875a06e1771ed1e, type: 3}
+  color: {r: 0.5019608, g: 0.34901962, b: 0.7019608, a: 1}
+  kind: 5
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses:
+  - targetKind: 8
+    area: 1
+    growing: 0
+    stat:
+      type: 23
+      modType: 1
+      value: 0.2
+  - targetKind: 8
+    area: 1
+    growing: 0
+    stat:
+      type: 25
+      modType: 1
+      value: 0.1
+  levelModels:
+  - {fileID: 7887273505842236987, guid: 0c17e62bf74350747a69fade468fe80d, type: 3}
+  - {fileID: 283971333754189373, guid: 42c82e896fc489e4e80d87be7fc070a4, type: 3}
+  - {fileID: 5668226369576609827, guid: fb85ff8b5b9511742a7f55d5973bef45, type: 3}
+  - {fileID: 8816220552926500777, guid: c6e9d5fde8ba1294f972dd6957397ca1, type: 3}
+  - {fileID: 856721620921537627, guid: 5c3cf62936ca5324aa59590fd3df407f, type: 3}

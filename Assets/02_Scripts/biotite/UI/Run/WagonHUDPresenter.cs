@@ -29,7 +29,6 @@ namespace UISystem
             DrawHp();
             foreach (ECurrencyType type in Enum.GetValues(typeof(ECurrencyType))) if (type != ECurrencyType.None) view.SetCurrency(type, currency.Get(type));
             wagon.Stats.OnStatChanged += HandleStatChanged;
-            wagon.OnDamaged += HandleDamaged;
             currency.OnCurrencyChanged += HandleCurrencyChanged;
         }
 
@@ -48,14 +47,6 @@ namespace UISystem
             if (type == EStatType.Hp || type == EStatType.MaxHp) DrawHp();
         }
 
-        /// <summary>받은 피해 숫자를 띄운다.</summary>
-        /// <param name="entity">맞은 마차</param>
-        /// <param name="result">받은 피해</param>
-        private void HandleDamaged(Entity entity, DamageResult result)
-        {
-            view.ShowDamage(result);
-        }
-
         /// <summary>재화가 늘면 획득 연출로, 줄면 바로 다시 그린다.</summary>
         /// <param name="type">바뀐 재화</param>
         /// <param name="oldValue">바뀌기 전</param>
@@ -70,7 +61,6 @@ namespace UISystem
         public void Dispose()
         {
             if (wagon != null && wagon.Stats != null) wagon.Stats.OnStatChanged -= HandleStatChanged;
-            if (wagon != null) wagon.OnDamaged -= HandleDamaged;
             currency.OnCurrencyChanged -= HandleCurrencyChanged;
         }
     }

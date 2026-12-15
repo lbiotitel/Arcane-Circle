@@ -39,17 +39,4 @@ MonoBehaviour:
       type: 6
       modType: 1
       value: 0.15
-  branches:
-  - displayName: "\uD655\uC7A5"
-    statPerLevel:
-      type: 28
-      modType: 0
-      value: 2
-    maxLevel: 5
-  - displayName: "\uD0C4\uC57D\uACE0"
-    statPerLevel:
-      type: 6
-      modType: 1
-      value: 0.05
-    maxLevel: 5
-  modelPrefab: {fileID: 0}
+  levelModels: []

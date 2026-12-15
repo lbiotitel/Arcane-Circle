@@ -4,11 +4,12 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 3D 마차 조립판, 화면 좌표를 격자 칸으로 바꾸고 바닥 높이에 격자 타일과 끄는 부품의 유령 상자를 그린다
+    // 3D 마차 조립판, 화면 좌표를 격자 칸으로 바꾸고 바닥 높이에 격자 타일과 끄는 부품의 유령(복셀 모형, 없으면 상자)을 그린다
     public class WagonBoardView : MonoBehaviour
     {
         private const float TILE_HEIGHT = 0.02f;   // 타일 두께 (m)
-        private const float GHOST_HEIGHT = 0.5f;   // 유령 상자 높이 (m)
+        private const float GHOST_HEIGHT = 0.5f;   // 모형 없는 부품의 유령 상자 높이 (m)
+        private const float PLATE_HEIGHT = 0.04f;  // 모형 아래 깔리는 칸 판 두께 (m)
 
         [SerializeField] private RunnerWagon wagon;
         [SerializeField] private Camera viewCamera;
@@ -24,6 +25,11 @@ namespace UISystem
         [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.45f);
         private readonly List<Renderer> ghostCells = new List<Renderer>();
         private Transform ghostRoot;
+
+        [SerializeField] private Color invalidModelTint = new Color(1f, 0.45f, 0.45f, 1f);   // 못 놓는 자리일 때 모형에 곱하는 색
+        private GameObject ghostModelSource;   // 지금 띄운 모형의 프리팹
+        private GameObject ghostModel;
+        private Renderer[] ghostModelRenderers;
 
         private WagonLayout layout;
         private MaterialPropertyBlock block;
@@ -84,27 +90,55 @@ namespace UISystem
             return true;
         }
 
-        /// <summary>부품 모양대로 유령 상자를 그 자리에 띄우고 놓을 수 있는지에 따라 칠한다.</summary>
+        /// <summary>부품 모양대로 칸에 유령을 띄우고 놓을 수 있는지에 따라 칠한다. 모형이 있으면 얇은 칸 판 위에 복셀 모형을, 없으면 상자를 띄운다.</summary>
         /// <param name="cells">차지 칸 (왼쪽 위 기준)</param>
         /// <param name="position">왼쪽 위 칸</param>
         /// <param name="valid">놓을 수 있는지</param>
-        public void ShowGhost(IReadOnlyList<Vector2Int> cells, Vector2Int position, bool valid)
+        /// <param name="model">띄울 레벨 모형, null이면 상자</param>
+        /// <param name="size">감싸는 크기 (칸)</param>
+        /// <param name="rotation">회전 (90도 단위)</param>
+        public void ShowGhost(IReadOnlyList<Vector2Int> cells, Vector2Int position, bool valid, GameObject model = null, Vector2Int size = default, int rotation = 0)
         {
-            Vector3 size = new Vector3(RunnerWagon.CELL_SIZE * 0.92f, GHOST_HEIGHT, RunnerWagon.CELL_SIZE * 0.92f);
+            float height = model != null ? PLATE_HEIGHT : GHOST_HEIGHT;
             for (int i = 0; i < cells.Count; i++)
             {
-                if (ghostCells.Count <= i) ghostCells.Add(CreateBox(ghostRoot, Vector3.zero, size));
+                if (ghostCells.Count <= i) ghostCells.Add(CreateBox(ghostRoot, Vector3.zero, Vector3.one));
                 ghostCells[i].gameObject.SetActive(true);
-                ghostCells[i].transform.localPosition = RunnerWagon.CellToLocal(layout, position + cells[i], wagon.DeckTop + GHOST_HEIGHT * 0.5f);
+                ghostCells[i].transform.localScale = new Vector3(RunnerWagon.CELL_SIZE * 0.92f, height, RunnerWagon.CELL_SIZE * 0.92f);
+                ghostCells[i].transform.localPosition = RunnerWagon.CellToLocal(layout, position + cells[i], wagon.DeckTop + height * 0.5f);
                 Paint(ghostCells[i], valid ? validColor : invalidColor);
             }
             for (int i = cells.Count; i < ghostCells.Count; i++) ghostCells[i].gameObject.SetActive(false);
+            ShowModel(model, position + new Vector2(size.x - 1, size.y - 1) * 0.5f, rotation, valid);
         }
 
-        /// <summary>유령 상자를 모두 숨긴다.</summary>
+        /// <summary>유령 칸과 모형을 모두 숨긴다.</summary>
         public void HideGhost()
         {
             foreach (Renderer cell in ghostCells) cell.gameObject.SetActive(false);
+            if (ghostModel != null) ghostModel.SetActive(false);
+        }
+
+        /// <summary>레벨 모형을 차지 칸 가운데에 회전해 띄우고, 못 놓는 자리면 붉게 물들인다 (프리팹이 바뀔 때만 새로 만든다).</summary>
+        /// <param name="model">모형 프리팹, null이면 숨김</param>
+        /// <param name="center">차지 칸 가운데 (칸 좌표)</param>
+        /// <param name="rotation">회전 (90도 단위)</param>
+        /// <param name="valid">놓을 수 있는지</param>
+        private void ShowModel(GameObject model, Vector2 center, int rotation, bool valid)
+        {
+            if (model != ghostModelSource)
+            {
+                if (ghostModel != null) Destroy(ghostModel);
+                ghostModelSource = model;
+                ghostModel = model != null ? Instantiate(model, ghostRoot) : null;
+                ghostModelRenderers = ghostModel != null ? ghostModel.GetComponentsInChildren<Renderer>() : null;
+                if (ghostModelRenderers != null) foreach (Renderer renderer in ghostModelRenderers) renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            if (ghostModel == null) return;
+            ghostModel.SetActive(true);
+            ghostModel.transform.localPosition = RunnerWagon.CellToLocal(layout, center, wagon.DeckTop);
+            ghostModel.transform.localRotation = Quaternion.Euler(0f, 90f * rotation, 0f);
+            foreach (Renderer renderer in ghostModelRenderers) Paint(renderer, valid ? Color.white : invalidModelTint);
         }
 
         /// <summary>차체 아래에 빈 부모를 만든다 (차체와 함께 흔들린다).</summary>

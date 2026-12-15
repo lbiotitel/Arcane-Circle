@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SoulLantern
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: soul_lantern
+  displayName: "\uC601\uD63C \uB4F1\uBD88"
+  grade: 0
+  description: 
+  price: 45
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 69f5f9b5dbe207644864848fc119705e, type: 3}
+  color: {r: 0.54901963, g: 1, b: 0.69803923, a: 1}
+  kind: 6
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses:
+  - targetKind: 8
+    area: 1
+    growing: 1
+    stat:
+      type: 6
+      modType: 1
+      value: 0.04
+  levelModels:
+  - {fileID: 6594155515160642784, guid: 9942be9b98a9a3245b99c67fe4083f1f, type: 3}
+  - {fileID: 3487664987051011323, guid: abb05d253eae1744d90dbb7a190a5121, type: 3}
+  - {fileID: 5289028939687248041, guid: a42c93727c42df942a68b3cd00ee6ccf, type: 3}
+  - {fileID: 6821173201832956248, guid: b66d333e55179e64fa1c03679cfe5973, type: 3}
+  - {fileID: 7261057518010116054, guid: 1aad9d71867628243b943ca902f3d536, type: 3}

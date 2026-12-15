@@ -1,0 +1,124 @@
+# 소총수 막사 (드워프 유닛, 1칸) — 문과 총 걸이는 카메라가 보는 뒤쪽(z 낮은 쪽)
+size 12 20 12
+card rifle_barracks
+
+# 받침: Lv1 자갈 낀 거친 돌 → Lv2 화강암 → Lv3 두꺼운 화강암·황동 모서리 → Lv4 황동 징 화강암 → Lv5 황동 징 화강암과 호박 빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 coal
+1 box 8 0 1 10 0 2 coal
+2 box 0 0 0 11 0 11 granite
+3 box 0 0 0 11 1 11 granite
+3 box 0 1 0 0 1 0 brass
+3 box 0 1 11 0 1 11 brass
+3 box 11 1 0 11 1 0 brass
+3 box 11 1 11 11 1 11 brass
+4-5 box 0 0 0 11 1 11 granite_brass
+5 box 0 1 0 11 1 0 glow_amber
+
+# Lv1 모래주머니 참호와 총 걸이, 천막
+1 box 1 1 4 10 2 4 hay
+1 box 1 1 5 1 2 10 hay
+1 box 10 1 5 10 2 10 hay
+1 gable 2 3 5 9 10 z cloth_orange
+1 box 2 1 6 2 2 10 wood_dark
+1 box 9 1 6 9 2 10 wood_dark
+1 box 1 1 1 5 1 1 wood_dark
+1 box 2 2 1 2 3 1 wood
+1 box 2 4 1 2 6 1 steel
+1 box 4 2 1 4 3 1 wood
+1 box 4 4 1 4 6 1 steel
+1 box 1 4 2 5 4 2 wood_dark
+1 box 1 1 2 1 4 2 wood_dark
+1 box 5 1 2 5 4 2 wood_dark
+1 box 8 1 1 10 2 2 wood
+
+# Lv2 돌 막사와 널 지붕, 총안, 총 걸이
+2 box 1 1 3 10 5 10 granite
+2 box 1 1 3 10 1 10 granite_dark
+2 box 7 1 2 8 4 3 wood_dark
+2 gable 0 6 2 11 11 z wood
+2 gable 0 6 2 11 2 z cloth_orange
+2 box 1 1 1 5 1 2 wood_dark
+2 box 1 4 2 5 4 2 wood_dark
+2 box 1 2 1 1 3 1 wood
+2 box 1 4 1 1 6 1 steel
+2 box 3 2 1 3 3 1 wood
+2 box 3 4 1 3 6 1 steel
+2 box 5 2 1 5 3 1 wood
+2 box 5 4 1 5 6 1 steel
+2 box 1 3 6 1 4 7 window
+2 box 10 3 6 10 4 7 window
+2 box 9 1 0 11 2 1 wood
+2 box 10 3 0 10 3 0 iron
+
+# Lv3~ 화강암 사격 막사, 황동 문틀, 총안, 총 걸이
+3-5 box 1 2 2 10 7 10 granite
+3 box 1 2 2 10 3 10 granite_dark
+4-5 box 1 2 2 10 4 10 granite_brass
+3-5 box 7 2 1 8 4 1 wood_dark
+3-5 box 6 2 1 6 5 1 brass
+3-5 box 9 2 1 9 5 1 brass
+3-5 box 6 5 1 9 5 1 brass
+3-5 box 0 2 0 4 2 1 wood_dark
+3-5 box 0 5 1 4 5 1 wood_dark
+3-5 box 0 3 0 0 4 0 wood
+3-5 box 0 5 0 0 7 0 steel
+3-5 box 2 3 0 2 4 0 wood
+3-5 box 2 5 0 2 7 0 steel
+3-5 box 4 3 0 4 4 0 wood
+3-5 box 4 5 0 4 7 0 steel
+3-5 box 1 5 5 1 6 7 window
+3-5 box 10 5 5 10 6 7 window
+
+# Lv3 구리 지붕과 굴뚝, 과녁 문장
+3 box 0 8 1 11 8 11 granite_dark
+3 gable 0 9 1 11 11 z copper
+3 box 5 14 1 6 14 11 brass
+3 box 5 8 0 6 8 0 cloth_white
+3 box 4 9 0 7 9 0 cloth_white
+3 box 4 10 0 7 10 0 cloth_white
+3 box 4 11 0 7 11 0 cloth_white
+3 box 5 12 0 6 12 0 cloth_white
+3 box 5 10 0 6 10 0 cloth_red
+3 box 8 12 7 9 16 8 granite_dark
+3 box 8 17 7 8 17 7 smoke
+
+# Lv4~ 2층 사격대, 앞으로 뻗은 긴 총, 구리 지붕, 탄약 상자
+4-5 box 0 8 1 11 8 11 brass
+4-5 box 1 9 3 10 11 10 granite_dark
+4-5 box 0 9 1 0 9 10 granite
+4-5 box 11 9 1 11 9 10 granite
+4-5 box 0 9 1 11 9 1 granite
+4-5 box 3 10 2 4 11 3 window
+4-5 box 7 10 2 8 11 3 window
+4-5 box 3 10 0 3 10 3 steel
+4-5 box 8 10 0 8 10 3 steel
+4-5 box 0 12 2 11 12 11 granite
+4-5 gable 0 13 2 11 11 z copper
+4-5 box 5 18 2 6 18 11 brass
+4-5 box 1 13 5 2 16 6 copper
+4-5 box 9 13 5 10 16 6 copper
+4-5 box 4 13 1 7 16 1 cloth_white
+4-5 box 5 12 1 6 17 1 cloth_white
+4-5 box 5 14 1 6 15 1 cloth_red
+4-5 box 9 2 0 11 3 1 wood
+4-5 box 9 4 0 11 4 0 brass
+4-5 box 0 3 4 0 7 8 cloth_orange
+4-5 box 11 3 4 11 7 8 cloth_orange
+4-5 box 0 5 5 0 6 7 window
+4-5 box 11 5 5 11 6 7 window
+
+# Lv5 빛나는 총구·과녁·창, 굴뚝 불
+5 box 3 10 0 3 10 0 fire
+5 box 8 10 0 8 10 0 fire
+5 box 5 14 1 6 15 1 glow_amber
+5 box 7 2 1 8 4 1 fire
+5 box 0 5 5 0 6 7 glow_amber
+5 box 11 5 5 11 6 7 glow_amber
+5 box 8 15 7 9 18 8 granite_dark
+5 box 8 19 7 9 19 8 fire
+5 box 0 10 1 0 10 1 glow_amber
+5 box 11 10 1 11 10 1 glow_amber
+5 box 0 7 0 0 7 0 glow_amber
+5 box 2 7 0 2 7 0 glow_amber
+5 box 4 7 0 4 7 0 glow_amber

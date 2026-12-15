@@ -1,0 +1,20 @@
+# 마차 바닥 한 칸 (1칸 = 12) — 판자는 앞뒤(z)로 놓이고, 아래는 짙은 받침목
+levels 1
+size 12 3 12
+1 box 0 0 0 11 1 11 wood_dark
+1 box 0 2 0 2 2 11 plank
+1 box 3 2 0 5 2 11 wood
+1 box 6 2 0 8 2 11 plank
+1 box 9 2 0 11 2 11 wood
+1 box 2 2 0 2 2 11 wood_dark
+1 box 5 2 0 5 2 11 wood_dark
+1 box 8 2 0 8 2 11 wood_dark
+1 box 11 2 0 11 2 11 wood_dark
+1 box 1 2 1 1 2 1 iron
+1 box 1 2 10 1 2 10 iron
+1 box 4 2 1 4 2 1 iron
+1 box 4 2 10 4 2 10 iron
+1 box 7 2 1 7 2 1 iron
+1 box 7 2 10 7 2 10 iron
+1 box 10 2 1 10 2 1 iron
+1 box 10 2 10 10 2 10 iron

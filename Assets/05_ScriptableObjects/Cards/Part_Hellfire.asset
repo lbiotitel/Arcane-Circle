@@ -21,7 +21,7 @@ MonoBehaviour:
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
-  icon: {fileID: -1332755400, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  icon: {fileID: -1788647491, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 1, g: 0.4, b: 0.15, a: 1}
   kind: 9
   shape:
@@ -31,7 +31,6 @@ MonoBehaviour:
     modType: 1
     value: 0.4
   neighborBonuses: []
-  branches: []
-  modelPrefab: {fileID: 0}
+  levelModels: []
   spellTargets: 01000000
   bonusScale: 0

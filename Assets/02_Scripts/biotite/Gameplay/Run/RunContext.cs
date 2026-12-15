@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Currencies;
 using Items;
 using StateMachineSystem;
@@ -12,34 +13,37 @@ namespace RunSystem
     {
         public StateMachine Machine { get; set; }
         public EFaction Faction { get; set; }   // 계약한 종족
-        public int Day { get; set; }             // 이번 판 몇째 날 (출발할 때 오른다)
+        public int Day { get; set; }             // 이번 판 몇째 날 (상단 대결을 준비할 때마다 오른다)
+        public int Wins { get; set; }            // 이번 판에 부순 적 마차 수
 
-        public float DayLength { get; set; }    // 하루에 달리는 거리 (m)
-        public float NightHeal { get; set; }    // 밤에 채우는 체력 (최대 체력 비율)
+        public RunMapData Map { get; set; }      // 적 예산·보상 곡선
 
         public RunDeck Deck { get; set; }
         public RegionRoute Route { get; set; }
-        public KillRewards Rewards { get; set; }
         public WagonLayout Layout { get; set; }
-        public BattleRun Run { get; set; }      // 짐 더미와 판 동안 들고 다니는 가방
+        public BattleRun Run { get; set; }      // 뺏은 화물 더미와 판 동안 들고 다니는 가방
         public CurrencyContainer Wallet { get; set; }
         public double StartEssence { get; set; }   // 판을 시작할 때의 정수, 정산에서 얻은 양을 구한다
         public MorningShop Shop { get; set; }
 
-        public Wagon WagonEntity { get; set; }   // 적이 노리는 마차 (체력·스탯)
+        public Wagon WagonEntity { get; set; }   // 플레이어 마차 (체력·스탯)
         public float WalkSpeedScale { get; set; }   // 이동 속도 스탯에 곱할 배율
-        public RunnerSpawner Spawner { get; set; }
+        public RunnerDuel Duel { get; set; }     // 마차 대결 (적 마차와 두 진영)
+        public EnemyWagonBuilder EnemyBuilder { get; set; }
         public RunnerTreadmill Treadmill { get; set; }
+        public RunnerScenery Scenery { get; set; }
         public RunnerWagon Wagon { get; set; }
-        public RunCamera Camera { get; set; }    // 준비 중 내려다보는 시점으로 바꾼다
+        public RunCamera Camera { get; set; }    // 준비·대결 시점으로 바꾼다
 
         public RunnerHUD HUD { get; set; }
         public RunnerPrepPanel PrepPanel { get; set; }
         public RunScreenLayout ScreenLayout { get; set; }   // 준비 중엔 옆 패널을 빼고 화면을 넓힌다
-        public PartUpgradeUI UpgradeUI { get; set; }
         public PartCardUI CardUI { get; set; }
         public BackpackUI BackpackUI { get; set; }
         public MorningShopUI ShopUI { get; set; }
+
+        private readonly System.Random random = new System.Random();
+        private readonly List<(LootData loot, int count)> rolled = new List<(LootData loot, int count)>();
 
         /// <summary>이동 속도 스탯에 배율을 곱한 달리는 속도를 구한다.</summary>
         /// <returns>달리는 속도 (m/초)</returns>
@@ -55,13 +59,28 @@ namespace RunSystem
             return (int)WagonEntity.Stats.GetValue(EStatType.BackpackSlots);
         }
 
-        /// <summary>마차·적·포탑·호위병을 멈춘다.</summary>
+        /// <summary>지금 지역의 화물 테이블을 그날 횟수만큼 굴려 화물 더미에 쌓는다.</summary>
+        public void RollCargo()
+        {
+            for (int i = Map.CargoRolls(Day); i > 0; i--)
+            {
+                Route.Current.Cargo.Roll(random, rolled);
+                foreach ((LootData loot, int count) in rolled) Run.RoomLoot.Add(loot, count);
+            }
+        }
+
+        /// <summary>지금 지역의 테마를 적용한다.</summary>
+        /// <param name="instant">배경을 모두 바로 바꿀지 (판 시작), 아니면 앞으로 오는 조각부터</param>
+        public void EnterRegion(bool instant)
+        {
+            Scenery.SetTheme(Route.Current.Theme, instant);
+        }
+
+        /// <summary>마차와 두 진영의 싸움을 멈춘다.</summary>
         public void StopWorld()
         {
             Treadmill.Speed = 0f;
-            Spawner.ClearAlive();
-            Spawner.enabled = false;
-            Wagon.SetFiring(false);
+            Duel.SetFighting(false);
         }
     }
 }

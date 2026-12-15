@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_RepeaterTurret
+  m_EditorClassIdentifier: Game::WagonSystem.TurretCardData
+  id: repeater_turret
+  displayName: "\uC5F0\uBC1C \uCD1D\uD0D1"
+  grade: 0
+  description: 
+  price: 60
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 87104ddf9d42953409d5f50d602277fe, type: 3}
+  color: {r: 0.8509804, g: 0.6039216, b: 0.2509804, a: 1}
+  kind: 1
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses: []
+  levelModels:
+  - {fileID: 5180609700462609410, guid: 2c3fa503b5c0cb04598a191f29d49ff4, type: 3}
+  - {fileID: 4483995875286345334, guid: 5dd72be1ef14e50429c81e2bb467898d, type: 3}
+  - {fileID: 3119990023950366937, guid: 010f86b9b6489aa46bd140907856de5c, type: 3}
+  - {fileID: 7654184727977032987, guid: 36153a16b9fc88244871b830fb65cd05, type: 3}
+  - {fileID: 9190242752543691281, guid: 6eb037b5ff441604f9427e52c88a46e3, type: 3}
+  attack: {fileID: 11400000, guid: e9e31e29b0a3c4f4194005c7de0f2141, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 16
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []

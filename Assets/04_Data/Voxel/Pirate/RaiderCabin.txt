@@ -1,0 +1,127 @@
+# 돌격대 선실 (해적 유닛, 가로 2칸) — 뱃머리 선실과 휜 칼 문장, 문은 카메라가 보는 뒤쪽(z 낮은 쪽)
+size 24 21 12
+card raider_cabin
+
+# 받침: Lv1 젖은 널과 모래 → Lv2 부두 널 → Lv3 두꺼운 부두 널·금 모서리 → Lv4 금 징 널 → Lv5 금 징 널과 청록 빛 선
+1 box 1 0 1 22 0 10 dock
+1 box 1 0 7 3 0 10 rope
+1 box 20 0 1 22 0 2 rope
+2 box 0 0 0 23 0 11 dock
+3 box 0 0 0 23 1 11 dock
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 23 1 0 23 1 0 gold
+3 box 23 1 11 23 1 11 gold
+4-5 box 0 0 0 23 1 11 dock_brass
+5 box 0 1 0 23 1 0 glow_teal
+
+# Lv1 조각배와 천막, 노
+1 box 11 1 4 20 2 8 hull
+1 box 12 2 5 19 2 7 deck
+1 box 21 2 5 22 3 7 hull
+1 box 12 3 4 20 3 4 deck
+1 box 12 3 8 20 3 8 deck
+1 gable 1 1 3 9 9 z sail
+1 box 4 1 3 6 2 3 window
+1 box 12 1 2 20 1 2 wood_dark
+1 box 19 1 1 21 1 3 deck
+
+# Lv2 널 선실과 뱃머리, 돛대, 휜 칼
+2 box 2 1 2 11 6 10 hull
+2 box 2 4 2 11 4 10 deck
+2 gable 1 7 1 12 11 z cloth_teal
+2 box 6 1 1 7 4 2 window
+2 box 13 1 3 20 3 9 hull
+2 box 14 3 4 19 3 8 deck
+2 box 21 2 4 22 4 8 hull
+2 box 13 4 3 20 4 3 rope
+2 box 13 4 9 20 4 9 rope
+2 box 16 4 6 16 13 6 wood_dark
+2 box 17 9 6 20 12 6 cloth_red
+2 box 3 1 1 3 5 1 steel
+2 box 3 2 1 4 2 1 gold
+2 box 12 1 3 12 2 9 dock
+
+# Lv3~ 큰 선체, 갑판, 선실 문, 뱃머리 조각
+3-5 box 2 2 2 20 5 10 hull
+3-5 box 2 4 2 20 4 10 deck
+3-5 box 21 3 3 22 6 9 hull
+3-5 box 23 5 5 23 8 7 gold
+3-5 box 12 6 2 20 6 10 deck
+3-5 box 12 7 2 20 7 2 rope
+3-5 box 12 7 10 20 7 10 rope
+3-5 box 2 6 2 11 10 10 hull
+3-5 box 6 2 1 7 5 1 window
+3-5 box 5 2 1 5 6 1 gold
+3-5 box 8 2 1 8 6 1 gold
+3-5 box 5 6 1 8 6 1 gold
+3-5 box 14 3 1 14 4 2 iron
+3-5 box 18 3 1 18 4 2 iron
+
+# Lv3 붉은 박공 지붕과 휜 칼 문장, 붉은 돛
+3 gable 1 11 1 12 11 z cloth_red
+3 gable 1 11 1 12 1 z hull
+3 box 6 16 1 7 16 11 rope
+3 box 4 8 1 4 8 1 steel
+3 box 5 9 1 5 9 1 steel
+3 box 8 9 1 8 9 1 steel
+3 box 9 8 1 9 8 1 steel
+3 box 6 8 1 7 10 1 bone
+3 box 16 7 6 16 17 6 wood_dark
+3 box 13 15 6 20 15 6 wood_dark
+3 box 13 10 6 20 14 6 cloth_red
+3 box 15 11 5 18 13 5 bone
+3 box 16 12 5 16 12 5 window
+3 box 18 12 5 18 12 5 window
+
+# Lv4~ 금 띠 2층 선실, 청록 지붕, 큰 해골 돛, 포문 대포
+4-5 box 1 11 1 12 11 11 gold
+4-5 box 2 8 2 11 8 10 cloth_teal
+4-5 gable 1 12 1 12 11 z roof_teal
+4-5 box 6 17 1 7 17 11 gold
+4-5 box 4 7 1 9 10 1 cloth_black
+4-5 box 4 7 1 5 7 1 steel
+4-5 box 8 7 1 9 7 1 steel
+4-5 box 5 8 1 5 8 1 steel
+4-5 box 8 8 1 8 8 1 steel
+4-5 box 6 8 1 7 10 1 bone
+4-5 box 4 10 1 4 10 1 steel
+4-5 box 9 10 1 9 10 1 steel
+4-5 box 12 2 2 20 2 10 dock_brass
+4-5 box 17 7 6 17 20 6 wood_dark
+4-5 box 13 18 6 21 18 6 gold
+4-5 box 13 11 6 21 17 6 cloth_red
+4-5 box 13 11 6 21 11 6 cloth_black
+4 box 14 12 5 19 16 5 cloth_black
+4 box 15 13 5 18 16 5 bone
+4 box 16 12 5 17 12 5 bone
+4 box 15 14 5 15 14 5 cloth_black
+4 box 18 14 5 18 14 5 cloth_black
+4 box 14 12 5 14 12 5 bone
+4 box 19 12 5 19 12 5 bone
+5 box 14 12 5 19 16 5 cloth_black
+5 box 15 13 5 18 16 5 bone
+5 box 16 12 5 17 12 5 bone
+5 box 15 14 5 15 14 5 glow_teal
+5 box 18 14 5 18 14 5 glow_teal
+5 box 14 12 5 14 12 5 bone
+5 box 19 12 5 19 12 5 bone
+4-5 box 13 3 0 13 4 2 iron
+4-5 box 16 3 0 16 4 2 iron
+4-5 box 19 3 0 19 4 2 iron
+4 box 2 6 1 2 7 1 fire
+4-5 box 20 7 3 20 8 3 gold
+
+# Lv5 빛나는 창·포구·등불, 금 조각상
+5 box 6 2 1 7 5 1 glow_gold
+5 box 2 6 0 3 8 1 glow_gold
+5 box 10 6 0 11 8 1 glow_gold
+5 box 13 3 0 13 4 0 glow_teal
+5 box 16 3 0 16 4 0 glow_teal
+5 box 19 3 0 19 4 0 glow_teal
+5 box 23 8 5 23 9 7 glow_teal
+5 box 1 9 4 1 10 5 glow_gold
+5 box 1 9 7 1 10 8 glow_gold
+5 box 5 13 0 8 14 0 gold
+5 box 6 13 0 7 13 0 glow_teal
+5 box 17 19 6 17 20 6 gold

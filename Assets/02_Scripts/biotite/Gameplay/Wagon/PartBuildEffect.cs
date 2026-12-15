@@ -35,7 +35,7 @@ namespace WagonSystem
             root.localScale = new Vector3(scale.x * SQUASH, 0f, scale.z * SQUASH);
             root.DOScale(scale, DURATION).SetEase(Ease.OutBack).SetUpdate(true).SetLink(root.gameObject);
             BurstChips(root, color);
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_LOOT_MOVE);
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_BUILD);
         }
 
         /// <summary>바닥 타일들을 위에서 떨어뜨려 튀며 자리 잡게 한다.</summary>
@@ -49,17 +49,18 @@ namespace WagonSystem
                 tile.localPosition = end + Vector3.up * DROP_HEIGHT;
                 tile.DOLocalMove(end, DURATION).SetEase(Ease.OutBounce).SetUpdate(true).SetLink(tile.gameObject);
             }
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_LOOT_MOVE);
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_BUILD);
         }
 
         /// <summary>부품을 통통 튀게 하고 조각을 흩뿌린다 (레벨업·마법).</summary>
         /// <param name="root">부품 루트</param>
         /// <param name="color">조각 색</param>
-        public void PlayPop(Transform root, Color color)
+        /// <param name="sfx">낼 효과음 주소</param>
+        public void PlayPop(Transform root, Color color, string sfx)
         {
             root.DOPunchScale(Vector3.one * 0.25f, DURATION, 6, 0.6f).SetUpdate(true).SetLink(root.gameObject);
             BurstChips(root, color);
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_LOOT_MOVE);
+            Managers.Audio.PlaySfx(sfx);
         }
 
         /// <summary>부품 바닥에서 작은 조각들을 사방으로 튀겼다가 작아지며 사라지게 한다.</summary>

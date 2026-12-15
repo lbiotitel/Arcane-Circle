@@ -6,10 +6,10 @@ using WagonSystem;
 
 namespace RunStates
 {
-    // 영주 보상: 시간을 멈추고 그 땅 종족 카드 중 1장을 고르게 한 뒤 다음 지역으로 넘기고 밤이 된다
+    // 대결 보상: 시간을 멈추고 이긴 적이 달고 있던 부품 카드 중 1장을 가져오게 한 뒤 길을 나아가고 화물 정리로 넘긴다
     public class RewardState : State
     {
-        private const int OPTION_COUNT = 3;   // 보여 줄 종족 카드 수
+        private const int OPTION_COUNT = 3;   // 보여 줄 카드 수
 
         private readonly RunContext context;
         private readonly List<WagonPartData> options = new List<WagonPartData>();
@@ -21,13 +21,10 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>포탑을 멈추고 그 땅 종족 카드를 뽑아 고르게 한다 (없으면 바로 넘긴다).</summary>
+        /// <summary>이긴 적이 달고 있던 부품 카드를 뽑아 고르게 한다 (없으면 바로 넘긴다).</summary>
         public override void Enter()
         {
-            context.Wagon.SetFiring(false);
-            RunnerRegion region = context.Route.Current;
-            if (region != null) context.Deck.Roll(region.Faction, OPTION_COUNT, options);
-            else options.Clear();
+            context.Deck.RollSpoils(context.Duel.EnemyLayout, context.Route.Current.Faction, OPTION_COUNT, options);
             if (options.Count == 0)
             {
                 Finish(null);
@@ -43,14 +40,22 @@ namespace RunStates
             Time.timeScale = 1f;
         }
 
-        /// <summary>고른 카드를 덱에 넣고 다음 지역 적으로 바꾼 뒤 밤으로 넘긴다.</summary>
+        /// <summary>고른 카드를 창고와 덱에 넣고, 영주였으면 다음 지역으로, 상단이었으면 길을 나아간 뒤 화물 정리로 넘긴다.</summary>
         /// <param name="card">고른 카드, 없으면 null</param>
         private void Finish(WagonPartData card)
         {
-            if (card != null) context.Deck.Add(card);
-            context.Route.Advance(context.Spawner.Distance);
-            if (context.Route.Current != null) context.Spawner.SetRoster(context.Route.Current.Enemies);
-            context.Machine.ChangeState<NightState>();
+            if (card != null)
+            {
+                context.Layout.AddToStorage(card);
+                context.Deck.Add(card);
+            }
+            if (context.Route.AtCity)
+            {
+                context.Route.Advance();
+                context.EnterRegion(false);
+            }
+            else context.Route.ClearEncounter();
+            context.Machine.ChangeState<LootState>();
         }
     }
 }

@@ -31,5 +31,4 @@ MonoBehaviour:
     modType: 0
     value: 1
   neighborBonuses: []
-  branches: []
-  modelPrefab: {fileID: 0}
+  levelModels: []

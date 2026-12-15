@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SoulFurnace
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: soul_furnace
+  displayName: "\uC601\uD63C \uD654\uB85C"
+  grade: 0
+  description: 
+  price: 50
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: cc277e904e5641d4e9b5dae37f19a4ce, type: 3}
+  color: {r: 0.4, g: 0.9019608, b: 0.6, a: 1}
+  kind: 6
+  shape:
+  - {x: 0, y: 0}
+  stats: []
+  neighborBonuses:
+  - targetKind: 1
+    area: 0
+    growing: 1
+    stat:
+      type: 8
+      modType: 0
+      value: 0.02
+  levelModels:
+  - {fileID: 6534847364454347382, guid: 19767d36325147840a885846fded05f4, type: 3}
+  - {fileID: 2206185243020660594, guid: c09632e6458fb3d4d87677dcfbd9686e, type: 3}
+  - {fileID: 5068801974571375580, guid: eb8728506cedef24bad53919e81141a6, type: 3}
+  - {fileID: 1617380372521980673, guid: 2eebbe0981c08194b8dd3de1d64de5d4, type: 3}
+  - {fileID: 766373601015934525, guid: de85f2c8ca3d9a24baec3c0503f06e9d, type: 3}

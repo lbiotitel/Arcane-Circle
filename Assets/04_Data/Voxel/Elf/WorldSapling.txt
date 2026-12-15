@@ -1,0 +1,105 @@
+# 세계수 묘목 (엘프 룬석, 1칸) — 레벨마다 자라는 빛 나무
+size 12 21 12
+card world_sapling
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 leaf_jade
+1 box 8 0 1 10 0 2 leaf_jade
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 elf_stone
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# Lv1 흙 화분과 새싹
+1 cyl 6 6 1 2 3.6 bark
+1 cyl 6 6 2 2 2.8 soil
+1 box 5 3 5 6 6 6 bark_pale
+1 box 3 6 5 4 7 6 leaf_jade
+1 box 7 7 5 8 8 6 leaf_jade
+1 box 5 7 5 6 8 6 leaf_deep
+1 box 5 9 5 5 9 5 glow_jade
+
+# Lv2 돌 화분의 어린 나무
+2 cyl 6 6 1 2 4.6 elf_stone
+2 cyl 6 6 2 2 3.6 moss
+2 box 5 3 5 6 7 6 bark
+2 box 4 3 5 7 3 6 bark
+2 cyl 6 6 8 10 3.8 leaf_jade
+2 cyl 6 6 9 9 4.6 leaf_jade
+2 cyl 6 6 11 11 2.8 leaf_deep
+2 box 3 7 3 3 7 3 glow_jade
+2 box 8 7 4 8 7 4 glow_jade
+
+# Lv3 뿌리 뻗은 나무와 두 겹 잎, 빛 열매
+3 cyl 6 6 2 2 5 moss
+3 cyl 6 6 3 9 2.2 bark
+3 cyl 6 6 3 3 3.4 bark
+3 box 2 2 2 3 3 3 bark
+3 box 2 2 8 3 3 9 bark
+3 box 8 2 2 9 3 3 bark
+3 box 8 2 8 9 3 9 bark
+3 cyl 6 6 9 12 5 leaf_jade
+3 cyl 6 6 9 9 4 leaf_deep
+3 cyl 6 6 13 15 3.8 leaf_jade
+3 cyl 6 6 13 13 4.4 leaf_deep
+3 cyl 6 6 16 16 2.2 leaf_jade
+3 box 2 8 3 2 8 3 glow_jade
+3 box 9 8 3 9 8 3 glow_jade
+3 box 5 11 1 6 12 1 glow_jade
+3 box 1 11 6 1 11 6 glow_jade
+3 box 10 11 6 10 11 6 glow_jade
+3 box 5 5 3 6 6 3 glow_jade
+
+# Lv4~ 굵은 세계수, 흰 돌 테, 세 겹 잎, 금 고리 룬
+4-5 cyl 6 6 2 2 5.6 elf_stone_gold
+4-5 cyl 6 6 3 3 4.8 moss
+4-5 cyl 6 6 3 10 2.8 bark
+4-5 cyl 6 6 4 4 3.8 bark
+4-5 box 1 3 1 2 4 2 bark
+4-5 box 1 3 9 2 4 10 bark
+4-5 box 9 3 1 10 4 2 bark
+4-5 box 9 3 9 10 4 10 bark
+4-5 cyl 6 6 7 7 3.2 gold
+4-5 cyl 6 6 10 13 5.8 leaf_jade
+4-5 cyl 6 6 10 10 5 leaf_deep
+4-5 cyl 6 6 14 16 4.6 leaf_jade
+4-5 cyl 6 6 14 14 5.2 leaf_deep
+4-5 cyl 6 6 17 18 3.2 leaf_jade
+4-5 cyl 6 6 17 17 3.8 leaf_deep
+4-5 box 5 19 5 6 19 6 leaf_jade
+4-5 box 5 4 2 6 6 3 bark
+4-5 box 5 5 2 6 5 2 glow_jade
+4-5 box 2 8 3 2 9 3 glow_jade
+4-5 box 9 8 3 9 9 3 glow_jade
+4-5 box 1 12 3 1 12 3 glow_jade
+4-5 box 10 12 3 10 12 3 glow_jade
+4-5 box 4 12 0 4 12 0 glow_jade
+4-5 box 7 15 1 7 15 1 glow_jade
+4-5 box 1 15 6 1 15 6 glow_jade
+4-5 box 10 15 6 10 15 6 glow_jade
+4-5 box 0 11 5 0 11 5 glow_jade
+4-5 box 11 11 5 11 11 5 glow_jade
+4-5 box 3 6 4 3 9 4 bark
+4-5 box 8 6 4 8 9 4 bark
+
+# Lv5 흰 꽃과 금빛 열매, 빛나는 뿌리 룬과 우듬지
+5 box 5 19 5 6 20 6 glow_gold
+5 cyl 6 6 7 7 3.2 glow_jade
+5 box 7 12 0 8 13 0 cloth_white
+5 box 3 11 0 3 11 0 glow_gold
+5 box 3 14 1 4 15 1 cloth_white
+5 box 0 12 7 0 13 8 cloth_white
+5 box 11 12 7 11 13 8 cloth_white
+5 box 0 12 3 0 12 3 glow_gold
+5 box 11 12 3 11 12 3 glow_gold
+5 box 5 17 2 6 17 2 glow_gold
+5 box 1 4 1 1 4 1 glow_jade
+5 box 1 4 10 1 4 10 glow_jade
+5 box 10 4 1 10 4 1 glow_jade
+5 box 10 4 10 10 4 10 glow_jade
+5 box 4 3 1 7 3 1 glow_jade

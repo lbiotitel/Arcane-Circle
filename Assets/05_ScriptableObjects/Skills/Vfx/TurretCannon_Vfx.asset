@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TurretCannon_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 2703691336493111537, guid: b4065e1f5668d1347b901e314eb2050c, type: 3}
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.5
+  lifetime: 1.5
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0.8
+  spawnSpread: 0
+  hitCount: 1
+  range: 30
+  radius: 1.2
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
+  impactLifetime: 2
