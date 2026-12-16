@@ -15,37 +15,11 @@ MonoBehaviour:
   m_GroupName: Data
   m_GUID: 58c11cc8718cdfe4f88158cf80ad8d7c
   m_SerializeEntries:
-  - m_GUID: 26ec0151395ee2044ac765068f08176f
-    m_Address: Data/DefaultEnemyStats
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    - GameScene
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 6bdcb8cce4c689d4694dc21151d6cf2e
-    m_Address: Data/PlayerData
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    - GameScene
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 8fd734b2ff4d39a44be069b17582453d
     m_Address: Data/DefaultStats
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Data
-    - GameScene
     - RunScene
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: d21736eee966cbd4eb0ac97b9b4c009f
-    m_Address: Data/RelicDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Data
-    - GameScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

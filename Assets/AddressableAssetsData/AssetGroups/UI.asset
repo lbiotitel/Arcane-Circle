@@ -19,65 +19,13 @@ MonoBehaviour:
     m_Address: UI/PartTooltipUI
     m_ReadOnly: 0
     m_SerializedLabels:
-    - GameScene
     - RunScene
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 24e1180dcf70b684585bddde94474ca4
-    m_Address: UI/SkillUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 282b3b9986d2940439a102c782aeb361
-    m_Address: UI/SkillTooltipUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 28b3e0a9b9411e349b5bc16d8a772690
-    m_Address: UI/RelicAcquirePopup
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 40e6c1a66491b384296a7a1112d02f3c
-    m_Address: UI/BestiaryUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 4737558aa08eefe429f6047a7ede6f10
-    m_Address: UI/RelicInspectUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: dbb696363ad65e5489eb230b3b91c12e
-    m_Address: UI/ItemTooltipUI
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: dc71494ebd3c64246bb207b7e71a1a9f
     m_Address: UI/OptionUI
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - GameScene
-    - UI
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

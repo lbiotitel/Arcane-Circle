@@ -135,7 +135,6 @@ namespace WagonSystem
             range = piece.UnitRange + (float)part.Traits.Sum(ETrait.UnitRange);
             lifeLeft = piece.UnitLifetime;
             InitStats(new StatBlock());
-            Caster.SetSkills(new List<SkillData>());
             Caster.SetBasicAttack(piece.UnitAttack);
             Caster.BuildIfDirty();
         }
@@ -236,7 +235,7 @@ namespace WagonSystem
             if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Status.SpeedRate * sprint * (1f + (float)Part.Traits.Sum(ETrait.Hunter)) * Time.deltaTime, offset.magnitude - stop);
             else transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Status.SpeedRate * Time.deltaTime);
             if (facing.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(facing);
-            bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, null, GetMultiplier(target), attacks == 0 && Part.Traits.Has(ETrait.FirstCrit) ? 1d : -1d);
+            bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, GetMultiplier(target), attacks == 0 && Part.Traits.Has(ETrait.FirstCrit) ? 1d : -1d);
             UpdateFacing(facing);
             if (!attacked) return;
             attacks++;

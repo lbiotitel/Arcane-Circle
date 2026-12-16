@@ -7,12 +7,10 @@ using Object = UnityEngine.Object;
 
 namespace Skills
 {
-    // 받은 평타·스킬 목록으로 스킬을 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 목록이 바뀌었을 때만 다시 만든다
+    // 받은 평타 데이터로 평타를 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 데이터가 바뀌었을 때만 다시 만든다
     public class SkillCaster : IDisposable
     {
         private readonly Entity self;
-        private IReadOnlyList<SkillData> source;   // 스킬을 만들 데이터 목록 (빈 칸은 null)
-        private readonly List<SkillBase> skills = new List<SkillBase>();
         private BasicAttackSkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
         private BasicAttackSkill basicAttack;
         private readonly List<Projectile> projectiles = new List<Projectile>();
@@ -22,25 +20,15 @@ namespace Skills
         private readonly List<Vector3> impactBuffer = new List<Vector3>();        // 한 번 판정에서 도착 VFX를 낼 위치
         private bool dirty = true;   // 목록이 바뀌어 다시 만들어야 하는지
 
-        public IReadOnlyList<SkillBase> Skills => skills;
         public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
         public bool IsBasicAttackReady => basicAttack != null && basicAttack.IsReady;   // 평타 간격이 지났는지
-        public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
         public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
-        /// <summary>시전자를 받아 만든다. 스킬 목록은 SetSkills로 받는다.</summary>
+        /// <summary>시전자를 받아 만든다.</summary>
         /// <param name="self">시전자</param>
         public SkillCaster(Entity self)
         {
             this.self = self;
-        }
-
-        /// <summary>스킬을 만들 데이터 목록을 받고, 다음 BuildIfDirty에서 다시 만들게 표시한다.</summary>
-        /// <param name="skillData">스킬 데이터 목록 (빈 칸은 null)</param>
-        public void SetSkills(IReadOnlyList<SkillData> skillData)
-        {
-            source = skillData;
-            dirty = true;
         }
 
         /// <summary>평타 데이터를 받고, 다음 BuildIfDirty에서 다시 만들게 표시한다.</summary>
@@ -51,41 +39,25 @@ namespace Skills
             dirty = true;
         }
 
-        /// <summary>목록이 바뀌었을 때만 받은 데이터로 평타와 스킬을 다시 만든다.</summary>
+        /// <summary>데이터가 바뀌었을 때만 평타를 다시 만든다.</summary>
         public void BuildIfDirty()
         {
-            if (!dirty || source == null)
-            {
-                return;
-            }
+            if (!dirty) return;
             dirty = false;
             basicAttack = basicAttackSource != null ? new BasicAttackSkill(basicAttackSource, this) : null;
-            skills.Clear();
-            foreach (SkillData data in source)
-            {
-                SkillBase skill = SkillFactory.Create(data, this);
-                if (skill != null)
-                {
-                    skills.Add(skill);
-                }
-            }
-            OnBuilt?.Invoke();
         }
 
-        /// <summary>평타 간격이 지났으면 평타를 치고 다 찬 스킬을 대상에게 시전한다 (충전은 평타가 맞을 때 ApplyStrike에서 한다).</summary>
+        /// <summary>평타 간격이 지났으면 평타를 친다.</summary>
         /// <param name="aimPoint">평타를 노린 대상이 없을 때 쏠 조준점</param>
         /// <param name="attackTarget">평타가 노릴 대상, 없으면 null</param>
-        /// <param name="skillTarget">충전된 스킬을 쓸 대상, null이면 시전하지 않는다</param>
         /// <param name="multiplier">평타의 피해 배율</param>
         /// <param name="critChance">평타의 크리티컬 확률, 음수면 시전자 스탯</param>
         /// <returns>평타를 쳤는지</returns>
-        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget, double multiplier = 1d, double critChance = -1d)
+        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, double multiplier = 1d, double critChance = -1d)
         {
             basicAttack?.SetShot(multiplier, critChance);
             if (basicAttack == null || !basicAttack.TryCast(self, attackTarget, aimPoint)) return false;
             OnBasicAttacked?.Invoke();
-            if (skillTarget == null || !skillTarget.IsTargetable) return true;
-            foreach (SkillBase skill in skills) skill.TryCast(self, skillTarget, skillTarget.Position);
             return true;
         }
 
@@ -105,16 +77,12 @@ namespace Skills
             basicAttack?.Skip(self);
         }
 
-        /// <summary>평타 간격과 스킬 상태를 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
+        /// <summary>평타 간격을 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="attackRate">평타 간격이 흐르는 빠르기 (투사체는 그대로)</param>
         public void Tick(float deltaTime, float attackRate = 1f)
         {
             basicAttack?.Tick(deltaTime * attackRate, self);
-            for (int i = 0; i < skills.Count; i++)
-            {
-                skills[i].Tick(deltaTime, self);
-            }
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 if (i >= projectiles.Count) continue;   // 앞선 판정에서 Stop이 불려 목록이 줄었으면 건너뛴다
@@ -200,7 +168,6 @@ namespace Skills
                 pool.Dispose();
             }
             pools.Clear();
-            skills.Clear();
             basicAttack = null;
         }
 
@@ -224,13 +191,11 @@ namespace Skills
             impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
         }
 
-        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다. 평타가 적을 맞혔으면 모든 스킬을 1회분 충전한다.</summary>
+        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
         /// <param name="context">시전 정보</param>
         private void ApplyStrike(SkillContext context)
         {
             if (impactBuffer.Count == 0 && hitBuffer.Count == 0) return;
-            if (hitBuffer.Count > 0 && context.Data is BasicAttackSkillData)
-                foreach (SkillBase skill in skills) skill.OnBasicAttack(self);   // 여러 명을 맞혀도 1회분
             foreach (Vector3 position in impactBuffer) SpawnImpact(context.Data.Vfx, position);
             PlaySfx(context.Data.HitSfxKey);
             double perHit = context.SkillDamage / context.Data.Vfx.HitsPerCast;

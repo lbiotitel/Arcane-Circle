@@ -19,8 +19,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/Lightning_Hit
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -28,8 +26,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/WindBlade_Hit
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -37,25 +33,13 @@ MonoBehaviour:
     m_Address: Audio/SFX/Build
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 2e964292dca1b9f43b3b0d8bec4b2edf
-    m_Address: Audio/SFX/Crit
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Audio
-    - GameScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 40e0bc3ffaee3e343aaecb6576365bee
     m_Address: Audio/SFX/Skill/Lightning_Cast
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -63,25 +47,19 @@ MonoBehaviour:
     m_Address: Audio/SFX/Victory
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 511d584ae9509fd429129e18116ac511
     m_Address: Audio/SFX/LootMove
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - Audio
-    - GameScene
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e
     m_Address: Audio/SFX/Skill/ArcaneBolt_Cast
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -89,8 +67,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Hit
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -98,8 +74,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/ArcaneBolt_Hit
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -107,8 +81,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/IceSpear_Hit
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -116,8 +88,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/IceSpear_Cast
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -125,8 +95,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/WindBlade_Cast
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -134,8 +102,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/Fireball_Cast
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -143,8 +109,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Dead
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -152,8 +116,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/Skill/Fireball_Hit
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -161,8 +123,6 @@ MonoBehaviour:
     m_Address: Audio/SFX/ResourceGet
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Audio
-    - GameScene
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 

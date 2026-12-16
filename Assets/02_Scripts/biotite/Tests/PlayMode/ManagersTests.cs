@@ -19,14 +19,13 @@ public class ManagersTests
         }
     }
 
-    // Managers를 만들면 Player(재화·스킬), Resource, Scene에 접근할 수 있다
+    // Managers를 만들면 Player(재화), Resource, Scene에 접근할 수 있다
     [Test]
     public void Create_ExposesSubsystems()
     {
         CreateManagers();
 
         Assert.IsNotNull(Managers.Player.Currency);
-        Assert.IsNotNull(Managers.Player.Skills);
         Assert.IsNotNull(Managers.Resource);
         Assert.IsNotNull(Managers.Scene);
     }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using EditorTools;
-using EnemyEditor;
 using RunSystem;
 using Stats;
 using UISystem;
@@ -141,6 +140,21 @@ namespace PieceEditor
             EditorGUILayout.EndVertical();
         }
 
+        /// <summary>스프라이트를 비율을 지켜 영역 가운데에 그린다.</summary>
+        /// <param name="rect">그릴 영역</param>
+        /// <param name="sprite">그릴 스프라이트</param>
+        private static void DrawSprite(Rect rect, Sprite sprite)
+        {
+            if (sprite == null) return;
+            Rect source = sprite.textureRect;
+            Texture2D texture = sprite.texture;
+            float scale = Mathf.Min(rect.width / source.width, rect.height / source.height);
+            Vector2 size = source.size * scale;
+            Rect fit = new Rect(rect.center - size * 0.5f, size);
+            Rect uv = new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height);
+            GUI.DrawTextureWithTexCoords(fit, texture, uv);
+        }
+
         /// <summary>기물 한 칸(등급 색 띠, 그림, 이름, 가격, 경고)을 그리고 누르면 고른다.</summary>
         /// <param name="cell">그릴 영역</param>
         /// <param name="piece">기물</param>
@@ -148,7 +162,7 @@ namespace PieceEditor
         {
             EditorGUI.DrawRect(cell, piece == selected ? new Color(0.25f, 0.42f, 0.6f) : new Color(0.17f, 0.17f, 0.17f));
             EditorGUI.DrawRect(new Rect(cell.x, cell.y, cell.width, 4f), GradeStyle.GetColor(piece.Grade));
-            EnemyDataEditor.DrawSprite(new Rect(cell.x + 10f, cell.y + 8f, cell.width - 20f, 64f), piece.Icon);
+            DrawSprite(new Rect(cell.x + 10f, cell.y + 8f, cell.width - 20f, 64f), piece.Icon);
             GUI.Label(new Rect(cell.x, cell.y + 72f, cell.width, 18f), piece.DisplayName, EditorStyles.centeredGreyMiniLabel);
             GUI.Label(new Rect(cell.x, cell.y + 88f, cell.width, 18f), $"{GradeStyle.GetName(piece.Grade)} · {piece.Price}G", EditorStyles.centeredGreyMiniLabel);
             List<string> issues = GetIssues(piece);
