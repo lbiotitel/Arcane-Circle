@@ -19,6 +19,7 @@ MonoBehaviour:
     m_Address: Data/Piece
     m_ReadOnly: 0
     m_SerializedLabels:
+    - PieceBook
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 

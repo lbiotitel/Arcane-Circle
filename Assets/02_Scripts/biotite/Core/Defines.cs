@@ -18,6 +18,7 @@ public static class Defines
         {
             public const string TITLE = "Title";
             public const string RUN_SCENE = "RunScene";
+            public const string PIECE_BOOK = "PieceBook";   // 타이틀에서 도감을 연 동안만 올리는 기물
         }
 
         // 오디오 클립 주소

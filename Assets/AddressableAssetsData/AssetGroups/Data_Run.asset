@@ -36,6 +36,13 @@ MonoBehaviour:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b14059fd697859c498df949ea38b4a4f
+    m_Address: Data/Theme/Forest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Title
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
   m_SchemaSet:

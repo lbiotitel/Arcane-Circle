@@ -5,7 +5,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 블록에 마우스를 올리면 뜨는 설명 상자와 그 아래 아이콘 설명, 상점과 창고가 하나를 같이 쓰며 블록 옆이나 위에 화면을 벗어나지 않게 놓는다
+    // 블록에 마우스를 올리면 뜨는 설명 상자와 그 아래 아이콘 설명, 상점·창고와 도감이 쓰며 블록 옆이나 위에 화면을 벗어나지 않게 놓는다
     public class PartInfoTooltip : MonoBehaviour
     {
         private const float GAP = 14f;      // 블록과 상자 사이 (UI 단위)
@@ -29,20 +29,30 @@ namespace UISystem
         /// <param name="above">블록 위에 띄울지, 아니면 오른쪽</param>
         public void Show(PartBlockView block, bool above)
         {
+            Show(block.Rect, block.Data, block.Level, above);
+        }
+
+        /// <summary>기물 이름·수치·효과를 그 칸 옆이나 위에 띄운다.</summary>
+        /// <param name="anchor">마우스를 올린 칸</param>
+        /// <param name="data">기물</param>
+        /// <param name="level">레벨</param>
+        /// <param name="above">칸 위에 띄울지, 아니면 오른쪽 (자리가 없으면 왼쪽)</param>
+        public void Show(RectTransform anchor, WagonPartData data, int level, bool above)
+        {
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
-            Write(block.Data, block.Level);
+            Write(data, level);
             RectTransform rect = (RectTransform)transform;
             LayoutRebuilder.ForceRebuildLayoutImmediate(rect);   // 글 길이에 맞춘 높이로 자리를 잡는다
             RectTransform parent = (RectTransform)transform.parent;
             Vector3[] corners = new Vector3[4];
-            block.Rect.GetWorldCorners(corners);
+            anchor.GetWorldCorners(corners);
             Vector2 min = parent.InverseTransformPoint(corners[0]);
             Vector2 max = parent.InverseTransformPoint(corners[2]);
             Vector2 half = rect.rect.size * 0.5f;
             Vector2 center = (min + max) * 0.5f;
             if (above) center.y = max.y + GAP_ABOVE + half.y;
-            else center.x = max.x + GAP + half.x;
+            else center.x = max.x + GAP + rect.rect.width + MARGIN <= parent.rect.max.x ? max.x + GAP + half.x : min.x - GAP - half.x;
             Vector2 limitMin = parent.rect.min + half + Vector2.one * MARGIN;
             Vector2 limitMax = parent.rect.max - half - Vector2.one * MARGIN;
             rect.localPosition = new Vector2(Mathf.Clamp(center.x, limitMin.x, limitMax.x), Mathf.Clamp(center.y, limitMin.y, limitMax.y));

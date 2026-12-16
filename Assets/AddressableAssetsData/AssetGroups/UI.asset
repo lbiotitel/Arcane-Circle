@@ -25,7 +25,8 @@ MonoBehaviour:
   - m_GUID: dc71494ebd3c64246bb207b7e71a1a9f
     m_Address: UI/OptionUI
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

@@ -5,27 +5,41 @@ using SceneSystem;
 using UISystem;
 using UnityEngine;
 using UnityEngine.UI;
+using WagonSystem;
 
-// 타이틀 씬 진입점, 시작 버튼을 누르면 종족 선택을 열고 계약하면 RunScene으로 전환한다 (판에서 돌아오면 종족 선택부터)
+// 타이틀 씬 진입점, 메뉴(게임 시작·도감·옵션·게임 종료)를 잇고 종족과 계약하면 RunScene으로 전환한다 (판에서 돌아오면 종족 선택부터)
 public class TitleController : MonoBehaviour
 {
-    [SerializeField] private GameObject titleFrame;   // 제목·시작 버튼 묶음
+    [SerializeField] private GameObject titleFrame;   // 제목·메뉴 묶음
     [SerializeField] private Button gameStartButton;
-    [SerializeField] private FactionSelectUI factionSelect;
+    [SerializeField] private Button bookButton;
+    [SerializeField] private Button optionButton;
+    [SerializeField] private Button quitButton;
 
-    /// <summary>버튼과 종족 선택 이벤트를 잇는다.</summary>
+    [SerializeField] private FactionSelectUI factionSelect;
+    [SerializeField] private PieceBookUI pieceBook;
+    [SerializeField] private TitleBackdrop backdrop;
+    private bool bookLoading;   // 도감 기물을 올리는 중인지
+
+    /// <summary>버튼과 종족 선택·도감 이벤트를 잇는다.</summary>
     private void Awake()
     {
         gameStartButton.onClick.AddListener(HandleGameStart);
+        bookButton.onClick.AddListener(HandleBook);
+        optionButton.onClick.AddListener(HandleOption);
+        quitButton.onClick.AddListener(Application.Quit);
         factionSelect.OnConfirmed += HandleConfirmed;
         factionSelect.OnBack += HandleBack;
+        pieceBook.OnClosed += HandleBookClosed;
     }
 
-    /// <summary>올라온 종족을 종족 선택에 넘기고, 판에서 돌아왔으면 바로 연다.</summary>
+    /// <summary>올라온 종족으로 배경과 종족 선택을 채우고, 판에서 돌아왔으면 종족 선택을 바로 연다.</summary>
     private void Start()
     {
         List<FactionData> factions = Managers.Resource.GetAll<FactionData>();
         factions.Sort((a, b) => a.Faction.CompareTo(b.Faction));
+        List<MapThemeData> themes = Managers.Resource.GetAll<MapThemeData>();
+        backdrop.Show(factions[Random.Range(0, factions.Count)], themes[Random.Range(0, themes.Count)]);
         factionSelect.Init(factions);
         if (Managers.Player.SelectedFaction.HasValue) OpenSelect();
     }
@@ -34,14 +48,18 @@ public class TitleController : MonoBehaviour
     private void OnDestroy()
     {
         gameStartButton.onClick.RemoveListener(HandleGameStart);
+        bookButton.onClick.RemoveListener(HandleBook);
+        optionButton.onClick.RemoveListener(HandleOption);
+        quitButton.onClick.RemoveListener(Application.Quit);
         factionSelect.OnConfirmed -= HandleConfirmed;
         factionSelect.OnBack -= HandleBack;
+        pieceBook.OnClosed -= HandleBookClosed;
     }
 
     /// <summary>시작 버튼을 누르면 종족 선택을 연다.</summary>
     private void HandleGameStart()
     {
-        if (!Managers.Scene.IsTransitioning) OpenSelect();
+        if (!bookLoading && !Managers.Scene.IsTransitioning) OpenSelect();
     }
 
     /// <summary>제목을 숨기고 종족 선택을 연다.</summary>
@@ -58,12 +76,51 @@ public class TitleController : MonoBehaviour
         titleFrame.SetActive(true);
     }
 
-    /// <summary>고른 종족을 기억하고 RunScene으로 전환한다.</summary>
+    /// <summary>도감 버튼을 누르면 도감을 연다.</summary>
+    private void HandleBook()
+    {
+        if (!bookLoading && !Managers.Scene.IsTransitioning) OpenBookAsync().Forget();
+    }
+
+    /// <summary>기물을 올린 뒤 도감을 연다.</summary>
+    private async UniTaskVoid OpenBookAsync()
+    {
+        bookLoading = true;
+        bookButton.interactable = false;
+        try
+        {
+            await Managers.Resource.LoadAsync(Defines.Resource.Label.PIECE_BOOK);
+            if (this == null) return;   // 기다리는 사이 씬이 사라졌으면 끝낸다
+            titleFrame.SetActive(false);
+            pieceBook.Show(Managers.Resource.GetAll<WagonPartData>());
+        }
+        finally
+        {
+            bookLoading = false;
+            if (bookButton != null) bookButton.interactable = true;
+        }
+    }
+
+    /// <summary>도감이 닫히면 기물을 내리고 제목으로 돌아간다.</summary>
+    private void HandleBookClosed()
+    {
+        Managers.Resource.Unload(Defines.Resource.Label.PIECE_BOOK);
+        titleFrame.SetActive(true);
+    }
+
+    /// <summary>옵션 버튼을 누르면 옵션 창을 연다.</summary>
+    private void HandleOption()
+    {
+        Managers.UI.Popup.Open<OptionUI>();
+    }
+
+    /// <summary>고른 종족을 기억하고 이 씬의 에셋을 쓰던 창을 치운 뒤 RunScene으로 전환한다.</summary>
     /// <param name="faction">계약한 종족</param>
     private void HandleConfirmed(EFaction faction)
     {
         if (Managers.Scene.IsTransitioning) return;
         Managers.Player.SelectedFaction = faction;
+        Managers.UI.Clear();
         Managers.Scene.NewTransition()
             .WithOverlay()
             .LoadResources(Defines.Resource.Label.RUN_SCENE)
