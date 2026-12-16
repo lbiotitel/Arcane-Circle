@@ -322,8 +322,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2fd5d1f8222b16a44ad4a8b45c3a298e, type: 2}
-  m_sharedMaterial: {fileID: -2344186557019929851, guid: 2fd5d1f8222b16a44ad4a8b45c3a298e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 62d19e01b1f4fd34ab0398e5680b3b16, type: 2}
+  m_sharedMaterial: {fileID: -3486903511749088463, guid: 62d19e01b1f4fd34ab0398e5680b3b16, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

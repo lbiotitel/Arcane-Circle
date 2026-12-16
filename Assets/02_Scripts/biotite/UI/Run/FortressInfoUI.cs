@@ -6,18 +6,9 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 왼쪽 위에 우리 요새의 종족·골드·체력·행동력과 행동력 사용량을 보인다 (PrepState가 직접 부른다)
+    // 준비 화면 왼쪽 위에 우리 요새의 종족·골드·체력·행동력과 초당 행동력 사용량을 보인다 (PrepState가 직접 부른다)
     public class FortressInfoUI : MonoBehaviour
     {
-        private static readonly (float ratio, string name, string color)[] useLevels =   // 초당 회복에 견준 사용량 단계
-        {
-            (0.4f, "매우 낮음", "#7BD88F"),
-            (0.8f, "낮음", "#B5D97A"),
-            (1.1f, "적당", "#FFD54A"),
-            (1.6f, "높음", "#FF9B4A"),
-            (float.MaxValue, "매우 높음", "#FF6161"),
-        };
-
         [SerializeField] private TMP_Text factionText;
         [SerializeField] private TMP_Text goldText;
         [SerializeField] private TMP_Text hpText;
@@ -81,17 +72,13 @@ namespace UISystem
             if (type == ECurrencyType.Gold) Refresh();
         }
 
-        /// <summary>골드·체력·행동력과 사용량 단계를 다시 쓴다.</summary>
+        /// <summary>골드·체력·행동력과 초당 사용량을 다시 쓴다.</summary>
         private void Refresh()
         {
             goldText.text = $"{wallet.Get(ECurrencyType.Gold):0}";
             hpText.text = $"{entity.MaxHp:0}";
             energyText.text = $"{entity.Energy.Max:0.#}";
-            double regen = entity.Stats.GetValue(Stats.EStatType.EnergyRegen);
-            double ratio = regen > 0d ? wagon.GetEnergyUse() / regen : double.MaxValue;
-            int level = System.Array.FindIndex(useLevels, step => ratio < step.ratio);
-            (float _, string name, string color) = useLevels[level < 0 ? useLevels.Length - 1 : level];
-            useText.text = $"<color={color}>{name}</color>";
+            useText.text = $"초당 {wagon.GetEnergyUse():0.#}";
         }
     }
 }
