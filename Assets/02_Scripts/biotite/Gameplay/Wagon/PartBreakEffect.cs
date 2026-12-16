@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 부서진 기물 연출: 주저앉으며 연기를 피우고, 고치면 원래 모양으로 되돌린다
+    // 부서진 기물 연출: 폭발하고 주저앉으며 연기를 피우고, 고치면 원래 모양으로 되돌린다
     public class PartBreakEffect
     {
         private const float CRUSH_WIDTH = 1.08f;     // 주저앉으며 옆으로 퍼지는 비율
@@ -12,19 +12,24 @@ namespace WagonSystem
         private const float CRUSH_DURATION = 0.3f;   // 주저앉는 시간 (초)
 
         private readonly GameObject smokePrefab;
+        private readonly GameObject explosionPrefab;
         private readonly List<(Transform root, GameObject smoke)> broken = new List<(Transform root, GameObject smoke)>();
 
-        /// <summary>연기 프리팹을 받는다.</summary>
+        /// <summary>연기와 폭발 프리팹을 받는다.</summary>
         /// <param name="smokePrefab">부서진 자리에 피울 연기, 비우면 없음</param>
-        public PartBreakEffect(GameObject smokePrefab)
+        /// <param name="explosionPrefab">부서지는 순간 한 번 터질 폭발 (끝나면 스스로 사라진다), 비우면 없음</param>
+        public PartBreakEffect(GameObject smokePrefab, GameObject explosionPrefab)
         {
             this.smokePrefab = smokePrefab;
+            this.explosionPrefab = explosionPrefab;
         }
 
-        /// <summary>기물을 주저앉히고 그 자리에 연기를 피운다.</summary>
+        /// <summary>기물 가운데에서 폭발을 터뜨리고 주저앉힌 뒤 연기를 피운다.</summary>
         /// <param name="root">기물 루트 (피벗이 바닥)</param>
-        public void Play(Transform root)
+        /// <param name="center">기물 가운데 위치</param>
+        public void Play(Transform root, Vector3 center)
         {
+            if (explosionPrefab != null) Object.Instantiate(explosionPrefab, center, Quaternion.identity, root.parent);
             root.DOKill();
             root.DOScale(new Vector3(CRUSH_WIDTH, CRUSH_HEIGHT, CRUSH_WIDTH), CRUSH_DURATION).SetEase(Ease.OutBounce).SetLink(root.gameObject);
             GameObject smoke = smokePrefab != null ? Object.Instantiate(smokePrefab, root.position, Quaternion.identity, root.parent) : null;

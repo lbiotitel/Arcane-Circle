@@ -17,7 +17,7 @@ namespace UISystem
         public void Show(DuelTally tally)
         {
             gameObject.SetActive(tally.Total > 0d);
-            totalText.text = $"준 피해 {tally.Total:N0}";
+            totalText.text = $"{KeywordText.Icon("damage")} {tally.Total:N0}";
             List<(PlacedPart part, double amount)> ranking = tally.GetRanking();
             for (int i = 0; i < rows.Count; i++)
             {

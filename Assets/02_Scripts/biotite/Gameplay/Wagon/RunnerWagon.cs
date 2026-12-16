@@ -45,7 +45,8 @@ namespace WagonSystem
         private Transform generated;   // 조립 모델로 만든 모형의 부모
         private MaterialPropertyBlock block;
 
-        [SerializeField] private GameObject smokePrefab;   // 부서진 기물에서 피어오를 연기
+        [SerializeField] private GameObject smokePrefab;       // 부서진 기물에서 피어오를 연기
+        [SerializeField] private GameObject explosionPrefab;   // 기물이 부서지는 순간 터질 폭발
         private const float SCORCHED = 0.45f;              // 거의 부서진 기물의 밝기
         private const float BROKEN = 0.2f;                 // 부서진 기물의 밝기
         private PartBreakEffect breakEffect;
@@ -100,7 +101,7 @@ namespace WagonSystem
             buildEffect = new PartBuildEffect(woodMaterial);
             hitEffect = new WagonHitEffect(body);
             hitSpark = Instantiate(hitSparkPrefab, transform);
-            breakEffect = new PartBreakEffect(smokePrefab);
+            breakEffect = new PartBreakEffect(smokePrefab, explosionPrefab);
             entity = GetComponent<Wagon>();
             entity.OnPartBroken += HandlePartBroken;
             entity.OnRepaired += HandleRepaired;
@@ -137,7 +138,7 @@ namespace WagonSystem
             foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part.Part) turret.SetFiring(false);
             foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part.Part) barracks.SetActive(false);
             RefreshStats();
-            breakEffect.Play(part.transform);
+            breakEffect.Play(part.transform, part.TargetPoint.position);
             Notify(ETrigger.Broken, part.Part, part.Position);
         }
 

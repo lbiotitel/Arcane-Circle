@@ -13,6 +13,7 @@ namespace UISystem
         private static readonly (string icon, string name, string info, string[] words)[] keywords =
         {
             ("attack", "공격력", "한 번 맞힐 때 주는 피해", new[] { "공격력" }),
+            ("damage", "피해", "공격으로 깎는 체력", new[] { "피해" }),
             ("speed", "공격 속도", "1초에 공격하는 횟수", new[] { "공격 속도" }),
             ("range", "사거리", "이 거리 안의 적을 공격한다", new[] { "사거리" }),
             ("hp", "체력", "다 잃으면 기물이 부서진다", new[] { "최대 체력", "체력" }),
