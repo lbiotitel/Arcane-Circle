@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RaiderCabin_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5892535414623248769, guid: 7d69132bfc621db4c87f82f69e48768f, type: 3}
-  scale: 0.33
+  scale: 0.165
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
