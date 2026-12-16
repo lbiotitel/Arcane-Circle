@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b52491d952ef0a4c90c51351cd8e9fe, type: 3}
+  m_Name: Theme_Pirate
+  m_EditorClassIdentifier: Game::RunSystem.MapThemeData
+  groundMaterial: {fileID: 2100000, guid: 05e321049dfffa643b656fc061b18fa4, type: 2}
+  pathMaterial: {fileID: 2100000, guid: 9c5f2df0f8d24794c99152781a88583b, type: 2}
+  pathWidth: 2.5
+  propGroups:
+  - name: "\uC57C\uC790\uC218"
+    sprites:
+    - {fileID: 21300000, guid: 9154df4f45dda6e42898c51c17375496, type: 3}
+    - {fileID: 21300000, guid: a62d84bc50b10894e91ad0c419bd6ab6, type: 3}
+    - {fileID: 21300000, guid: c25e99a523a33774d9c89cbbcfbf72d4, type: 3}
+    countPerChunk: 60
+    sideRange: {x: 6.5, y: 29}
+    sizeRange: {x: 2, y: 3.8}
+    brightnessRange: {x: 0.65, y: 1}
+  - name: "\uBC14\uC704"
+    sprites:
+    - {fileID: 21300000, guid: e43098dac99679e42b025a6bd8a49cd5, type: 3}
+    - {fileID: 21300000, guid: 7e497c366b56f484db4ceb761a988ac9, type: 3}
+    - {fileID: 21300000, guid: aafb5b237074e2d49be1e19f7fc1db15, type: 3}
+    - {fileID: 21300000, guid: 5496762c3042e8b458dd3db5cf5f611b, type: 3}
+    countPerChunk: 20
+    sideRange: {x: 5, y: 29}
+    sizeRange: {x: 1, y: 2.4}
+    brightnessRange: {x: 0.7, y: 1}
+  - name: "\uC120\uC6D0 \uC9D0"
+    sprites:
+    - {fileID: 21300000, guid: b5ce3219f894ae14a8684ec15eea51e7, type: 3}
+    - {fileID: 21300000, guid: 7b2d367d7c2521647b191ee88cf630c3, type: 3}
+    - {fileID: 21300000, guid: 8300b57a80e87c54b80f2ee58dfc0574, type: 3}
+    - {fileID: 21300000, guid: 55b5be866fdf37e41bee22a7b50bf8b1, type: 3}
+    - {fileID: 21300000, guid: 465c911224f3e8c4b9f9227688e99428, type: 3}
+    countPerChunk: 8
+    sideRange: {x: 3.5, y: 15}
+    sizeRange: {x: 1, y: 1.4}
+    brightnessRange: {x: 0.9, y: 1}
+  - name: "\uD480"
+    sprites:
+    - {fileID: 21300000, guid: bc24566a5b266414cb0141246759270b, type: 3}
+    - {fileID: 21300000, guid: f71d4962e6611b9459dce4bd36eb7913, type: 3}
+    - {fileID: 21300000, guid: d7b5c79f269f52c4aa1b0ae68fea011e, type: 3}
+    - {fileID: 21300000, guid: e101e2118cdf5934b930d148da04a2eb, type: 3}
+    countPerChunk: 26
+    sideRange: {x: 1.8, y: 19}
+    sizeRange: {x: 0.9, y: 1.4}
+    brightnessRange: {x: 0.85, y: 1}
+  fogColor: {r: 0.15, g: 0.31, b: 0.4, a: 1}
