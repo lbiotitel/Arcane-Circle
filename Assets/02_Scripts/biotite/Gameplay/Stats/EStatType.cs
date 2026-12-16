@@ -5,15 +5,8 @@ namespace Stats
     {
         None = 0,
 
-        // 마나 (폐지, hoon 코드가 참조를 지우면 삭제)
-        [System.Obsolete("마나 폐지")] Mana = 1,
-        [System.Obsolete("마나 폐지")] MaxMana = 2,
-        [System.Obsolete("마나 폐지")] ManaRegen = 4,           // 3번은 삭제된 클릭 마나, 저장된 번호 유지용
-        [System.Obsolete("마나 폐지")] ManaCostMultiplier = 5,
-
-        // 공격
-        Attack,                 // 공격력: 모든 스킬 피해의 기준값
-        [System.Obsolete("Attack으로 바뀜")] SpellPower = Attack,   // hoon 코드가 Attack으로 옮기면 삭제
+        // 공격 (1~5번은 삭제된 마나 스탯, 저장된 번호 유지용으로 비워 둠)
+        Attack = 6,             // 공격력: 모든 스킬 피해의 기준값
         Damage = 7,                // 모든 피해 증가 (배율)
         CritChance,             // 크리티컬 확률 (0~1)
         CritDamage,             // 크리티컬 데미지 배율
@@ -46,12 +39,27 @@ namespace Stats
         Hp = 24,                // 현재 체력 (ResourceStat)
 
         // 평타
-        AttackSpeed = 25,       // 공격 속도: 평타 간격 = 평타 공격 간격 / 값 (기본 1)
+        AttackSpeed = 25,       // 공격 속도: 초당 평타 횟수 (평타 간격 = 1초 / 값)
 
         // 회복
         HpRegen = 26,           // 전투 중 초당 체력 회복량
 
-        // 합성
-        PotSuccessChance = 27,  // 항아리 합성 성공 확률 보너스 (0~1, 더해짐)
+        // 27번은 삭제된 항아리 합성 확률, 저장된 번호 유지용으로 비워 둠
+
+        // 가방
+        BackpackSlots = 28,     // 전투 가방의 열린 칸 수 (윗줄부터 열림)
+
+        // 포탑
+        AttackRange = 29,       // 사거리: 포탑이 적을 노리는 거리 (m)
+        KnockbackChance = 30,   // 넉백 확률: 맞힌 적을 밀어낼 확률 (0~1)
+
+        // 행동력
+        MaxEnergy = 31,         // 최대 행동력
+        EnergyRegen = 32,       // 싸우는 동안 초당 행동력 회복
+        EnergyCost = 33,        // 포탑 한 발의 행동력 소모 배율
+
+        // 기물
+        Thorns = 34,            // 가시: 맞을 때마다 공격자에게 주는 피해
+        BlastDamage = 35,       // 폭발 피해 배율
     }
 }

@@ -1,0 +1,86 @@
+using System;
+using System.Collections.Generic;
+using Combat;
+using Items;
+using Skills;
+using Stats;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace WagonSystem
+{
+    // 한 자리에 폭발을 일으켜 둘레의 적 병사와 기물에 피해를 준다
+    [Serializable]
+    public class BlastEffect : AbilityEffect
+    {
+        private const float VFX_LIFETIME = 2f;   // 폭발 VFX를 치울 때까지 시간 (초)
+
+        [SerializeField] private EBlastPlace place;
+        [SerializeField, Min(0f)] private double damageMultiplier = 1d; // 마차 공격력에 곱할 배율
+        [SerializeField, Min(0.1f)] private float radius = 1.5f;        // 폭발 반경 (m)
+        [SerializeField, Range(0f, 1f)] private float knockbackChance;  // 맞은 병사를 밀어낼 확률
+
+        [SerializeField] private GameObject vfxPrefab;
+        [SerializeField, Min(0.01f)] private float vfxScale = 1f;
+
+        /// <summary>터질 자리를 정해 적에게 피해를 주고 VFX를 낸 뒤 폭발을 알린다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(AbilityContext context)
+        {
+            List<IDamageable> hits = new List<IDamageable>();
+            Vector3 point = context.Position;
+            if (place == EBlastPlace.EnemyAll)
+            {
+                foreach (RunnerPart body in context.Rival.Bodies)
+                {
+                    if (!body.IsTargetable) continue;
+                    hits.Add(body);
+                    PlayVfx(body.TargetPoint.position);
+                }
+            }
+            else
+            {
+                if (place == EBlastPlace.EnemyFront)
+                {
+                    ITargetable front = context.Hostile.WagonEntity.GetTarget(context.OwnerBody.Position);
+                    if (front == null) return;
+                    point = front.TargetPoint.position;
+                }
+                PlayVfx(point);
+                Projectile.CollectCircle(point, radius, context.Wagon.HostileMask, hits, new List<Vector3>());
+            }
+            double power = damageMultiplier * context.Scale * context.Owner.BlastRate;
+            StatContainer stats = context.Wagon.WagonEntity.Stats;
+            DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
+            foreach (IDamageable hit in hits) hit.TakeDamage(damage);
+            context.Runner.NotifyBlast(context.Team, context.Owner, point, power);
+        }
+
+        /// <summary>터지는 자리와 밀어내는지를 쓴다.</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            string where = place switch
+            {
+                EBlastPlace.EnemyFront => "적 앞줄에 폭발",
+                EBlastPlace.EnemyAll => "모든 적 기물에 폭발",
+                _ => "그 자리에 폭발",
+            };
+            string push = knockbackChance > 0f ? ", 병사를 밀어냄" : string.Empty;
+            return $"{where} (피해 {damageMultiplier * scale * 100d:0}%){push}";
+        }
+
+        /// <summary>폭발 VFX를 틀고 잠시 뒤 치운다.</summary>
+        /// <param name="point">터질 자리</param>
+        private void PlayVfx(Vector3 point)
+        {
+            if (vfxPrefab == null) return;
+            GameObject vfx = Object.Instantiate(vfxPrefab, point, Quaternion.identity);
+            vfx.transform.localScale *= vfxScale;
+            ParticleSystem particle = vfx.GetComponentInChildren<ParticleSystem>();
+            if (particle != null) particle.Play(true);
+            Object.Destroy(vfx, VFX_LIFETIME);
+        }
+    }
+}

@@ -1,0 +1,53 @@
+# 성전사 회당 (공용 막사, ㄱ자 3칸) — 십자창이 빛나는 흰 예배당과 종탑
+size 24 26 24
+piece crusader_hall
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 0 0 0 11 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 12 1 12 23 1 12 glow_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 예배당 (앞 두 칸)
+1-2 box 2 1 14 21 6 22 cloth_white
+1-2 gable 1 7 13 22 23 x roof_blue
+3-5 box 1 2 14 22 9 22 cloth_white
+3-5 gable 0 10 13 23 23 x roof_blue
+3-5 box 1 2 13 22 3 22 stone
+3-5 box 12 4 13 12 9 13 stone
+3-5 box 22 4 13 22 9 13 stone
+1-2 box 16 3 13 17 5 13 glow_gold
+3-5 box 16 4 13 18 8 13 gold
+3-5 box 17 4 12 17 8 12 glow_gold
+3-5 box 16 6 12 18 6 12 glow_gold
+4-5 box 0 15 18 23 15 18 gold
+
+# 종탑 (뒤 칸)
+1-2 box 2 1 2 9 10 10 cloth_white
+1-2 cone 6 6 11 6 5 roof_blue
+3-5 box 1 2 1 10 13 11 cloth_white
+3-5 box 1 2 1 10 3 11 stone
+3-5 box 0 14 0 11 14 11 stone
+3-5 box 3 10 0 8 13 11 window
+3-5 box 4 10 2 7 12 5 gold
+3-5 cone 6 6 15 8 6 roof_blue
+4-5 box 0 14 0 11 14 11 gold
+3-5 box 5 21 5 6 25 5 gold
+3-5 box 4 23 5 7 23 5 gold
+1-5 box 4 1 1 7 4 2 wood_dark
+3-5 box 4 2 0 7 5 1 wood_dark
+3-5 box 5 6 0 6 9 0 cloth_blue
+3-5 box 4 7 0 7 8 0 cloth_blue
+5 box 5 6 0 6 9 0 glow_gold
+5 box 4 7 0 7 8 0 glow_gold
+5 box 4 9 1 7 10 3 glow_gold

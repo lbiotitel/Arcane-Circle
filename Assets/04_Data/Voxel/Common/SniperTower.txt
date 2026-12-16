@@ -1,0 +1,108 @@
+# 저격 망루 (공용 포탑, 세로 2칸) — 높은 망루 위 긴 총과 조준경, 사다리
+size 12 24 24
+piece sniper_tower
+head 6 10 12 1
+head 6 12 12 2
+head 6 15 12 3
+head 6 16 12 4-5
+muzzle 6 14 23 1
+muzzle 6 16 23 2
+muzzle 6 19 23 3
+muzzle 6 20 23 4-5
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 0 0 0 11 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 망루 다리
+1-2 box 2 1 7 3 10 8 wood
+1-2 box 8 1 7 9 10 8 wood
+1-2 box 2 1 15 3 10 16 wood
+1-2 box 8 1 15 9 10 16 wood
+3-5 box 1 2 6 2 13 7 wood
+3-5 box 9 2 6 10 13 7 wood
+3-5 box 1 2 16 2 13 17 wood
+3-5 box 9 2 16 10 13 17 wood
+1 box 2 5 7 9 5 16 wood_dark
+2 box 2 7 7 9 7 16 wood_dark
+3-5 box 1 6 6 10 6 17 wood_dark
+3-5 box 1 11 6 10 11 17 wood_dark
+3-5 box 3 2 8 8 5 15 stone
+1 box 1 9 6 10 9 17 plank
+2 box 1 11 6 10 11 17 plank
+3 box 0 14 5 11 14 18 plank
+4-5 box 0 15 5 11 15 18 plank
+4-5 box 1 14 6 2 14 7 wood
+4-5 box 9 14 6 10 14 7 wood
+4-5 box 1 14 16 2 14 17 wood
+4-5 box 9 14 16 10 14 17 wood
+3-5 box 0 15 5 0 17 5 wood_dark
+3-5 box 11 15 5 11 17 5 wood_dark
+3-5 box 0 15 18 0 17 18 wood_dark
+3-5 box 11 15 18 11 17 18 wood_dark
+3-5 box 0 17 5 11 17 5 wood
+3-5 box 0 17 18 11 17 18 wood
+4-5 box 4 12 4 7 16 4 cloth_blue
+4-5 box 5 13 3 6 15 3 gold
+
+# 사다리
+1-5 box 4 1 5 4 9 5 wood
+1-5 box 7 1 5 7 9 5 wood
+1-5 box 4 2 5 7 2 5 rope
+1-5 box 4 4 5 7 4 5 rope
+1-5 box 4 6 5 7 6 5 rope
+1-5 box 4 8 5 7 8 5 rope
+3-5 box 4 10 5 7 10 5 rope
+
+# 뒤 탄약 상자
+1-5 box 2 1 1 5 3 3 wood
+1-5 box 2 2 1 5 2 3 iron
+3-5 box 7 2 1 10 4 3 wood_dark
+3-5 box 7 4 1 10 4 3 brass
+
+# 긴 총
+1 head box 5 10 11 6 12 12 iron
+2 head box 5 12 11 6 14 12 iron
+3 head box 5 15 11 6 17 12 iron
+4-5 head box 5 16 11 6 18 12 iron
+1 head box 5 12 5 6 14 9 wood
+2 head box 5 14 5 6 16 9 wood
+3 head box 5 17 5 6 19 9 wood
+4-5 head box 5 18 5 6 20 9 wood
+1 head box 5 13 9 6 14 15 wood
+2 head box 5 15 9 6 16 15 wood
+3 head box 5 18 9 6 19 15 wood
+4-5 head box 5 19 9 6 20 15 wood
+1 head box 5 14 14 6 14 22 steel
+2 head box 5 16 14 6 16 22 steel
+3 head box 5 19 14 6 19 22 steel
+4-5 head box 5 20 14 6 20 22 steel
+1 head box 5 16 9 6 16 13 brass
+2 head box 5 18 9 6 18 13 brass
+3 head box 5 21 9 6 21 13 brass
+4-5 head box 5 22 9 6 22 13 brass
+1 head box 5 15 11 6 15 11 iron
+2 head box 5 17 11 6 17 11 iron
+3 head box 5 20 11 6 20 11 iron
+4-5 head box 5 21 11 6 21 11 iron
+1 head box 5 16 8 6 16 8 glow_blue
+2 head box 5 18 8 6 18 8 glow_blue
+3 head box 5 21 8 6 21 8 glow_blue
+4-5 head box 5 22 8 6 22 8 glow_blue
+3 head box 4 17 5 7 19 8 wood
+4-5 head box 4 18 5 7 20 8 wood
+3 head box 4 21 9 7 22 13 brass
+4-5 head box 4 22 9 7 23 13 brass
+3 head box 5 21 8 6 22 8 glow_blue
+4-5 head box 5 22 8 6 23 8 glow_blue
+3 head box 4 18 21 7 20 23 iron
+4-5 head box 4 19 21 7 21 23 iron
+4-5 head box 4 20 15 7 20 15 gold
+5 head box 5 20 23 6 20 23 glow_red

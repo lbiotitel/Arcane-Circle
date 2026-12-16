@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SoulVessel
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: soul_vessel
+  displayName: "\uC601\uD63C \uADF8\uB987"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 94421822849e197498cef6070c65d468, type: 3}
+  blockIcon: {fileID: 21300000, guid: 742cd21a9a1b6af42b72d5f5eb630838, type: 3}
+  color: {r: 0.75, g: 0.82, b: 0.66, a: 1}
+  kind: 5
+  tags: 0000000004000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484057
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5321264669900217936, guid: 12432a4b1e3ea0d44961e985be24eb11, type: 3}
+  - {fileID: 5199471181835305451, guid: 39443275f7679864aaa4aea6188e83ac, type: 3}
+  - {fileID: 6587218955722291201, guid: 08cdf0a1ec0c4f94ab747178bf8f8c3d, type: 3}
+  - {fileID: 8778414974485016667, guid: 7271b2c2197cd154b8e21420ef6e21d5, type: 3}
+  - {fileID: 1933081999126880420, guid: f6f521b0ee87b9f4cbad823063118c13, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484057
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 1

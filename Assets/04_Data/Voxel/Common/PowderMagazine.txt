@@ -1,0 +1,53 @@
+# 화약 저장고 (공용 지원, ㄱ자 3칸) — 왼쪽 뒤 칸이 창고, 나머지 두 칸에 화약통을 쌓는다
+size 24 22 24
+piece powder_magazine
+
+# 바닥
+1-2 box 0 0 0 23 0 11 plank
+1-2 box 0 0 12 11 0 23 plank
+3-5 box 0 0 0 23 1 11 stone_dark
+3-5 box 0 0 12 11 1 23 stone_dark
+5 box 0 1 0 23 1 0 glow_amber
+5 box 0 1 0 0 1 23 glow_amber
+
+# 창고
+1-2 box 1 1 1 10 7 10 wood
+1-2 box 1 4 1 10 4 10 wood_dark
+1-2 gable 0 8 0 11 11 z wood_dark
+3-5 box 1 2 1 10 9 10 stone
+3-5 box 1 2 1 10 3 10 stone_dark
+3-5 gable 0 10 0 11 11 z roof_crimson
+1-5 box 4 2 1 7 6 1 coal
+3-5 box 3 7 1 8 7 1 iron
+4-5 box 5 15 0 6 16 11 iron
+
+# 앞 칸 화약통
+1-5 cyl 4 16 2 7 2.6 wood
+1-5 cyl 4 16 3 3 2.8 iron
+1-5 cyl 4 16 6 6 2.8 iron
+2-5 cyl 8.5 20 2 6 2.4 wood
+2-5 cyl 8.5 20 3 3 2.6 iron
+3-5 cyl 3.5 21 2 5 2 wood
+3-5 cyl 3.5 21 3 3 2.2 iron
+4-5 cyl 6 18 8 12 2.4 wood
+4-5 cyl 6 18 10 10 2.6 brass
+
+# 옆 칸 화약통
+1-5 cyl 16 5 2 7 2.6 wood
+1-5 cyl 16 5 3 3 2.8 iron
+1-5 cyl 16 5 6 6 2.8 iron
+2-5 cyl 20.5 8 2 6 2.4 wood
+2-5 cyl 20.5 8 3 3 2.6 iron
+3-5 cyl 20.5 3 2 5 2 wood
+3-5 cyl 20.5 3 3 3 2.2 iron
+4-5 cyl 18 6 8 12 2.4 wood
+4-5 cyl 18 6 10 10 2.6 brass
+
+# 심지
+1-3 box 4 8 16 4 9 16 rope
+1-3 box 16 8 5 16 9 5 rope
+4-5 box 6 13 18 6 14 18 rope
+4-5 box 18 13 6 18 14 6 rope
+5 box 6 15 18 6 16 18 fire
+5 box 18 15 6 18 16 6 fire
+5 box 4 8 1 7 8 1 glow_amber

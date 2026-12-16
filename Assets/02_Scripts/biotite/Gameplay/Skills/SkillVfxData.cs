@@ -7,6 +7,7 @@ namespace Skills
     public class SkillVfxData : ScriptableObject
     {
         [SerializeField] private GameObject prefab;
+        [SerializeField, Range(0.05f, 2f)] private float scale = 1f;   // 날아가는 VFX 크기 배율
         [SerializeField] private ESpawnOrigin spawnOrigin;
         [SerializeField] private ESkillMotionType motionType;
         [SerializeField, Min(0.01f)] private float duration = 0.5f;   // 이동 또는 유지 시간 (초)
@@ -21,9 +22,11 @@ namespace Skills
         [SerializeField, Min(0.05f)] private float lineHalfWidth = 0.5f;   // 직선 범위 판정 반폭 (m)
 
         [SerializeField] private GameObject impactPrefab;             // 도착할 때 그 자리에 낼 VFX, 비우면 없음
+        [SerializeField, Range(0.05f, 2f)] private float impactScale = 1f;   // 도착 VFX 크기 배율
         [SerializeField, Min(0.01f)] private float impactLifetime = 2f;   // 도착 VFX를 풀에 돌려줄 때까지의 시간 (초)
 
         public GameObject Prefab => prefab;
+        public float Scale => scale;
         public ESpawnOrigin SpawnOrigin => spawnOrigin;
         public ESkillMotionType MotionType => motionType;
         public float Duration => duration;
@@ -39,6 +42,7 @@ namespace Skills
         public bool IsLine => spawnOrigin == ESpawnOrigin.Self && (motionType == ESkillMotionType.Straight || motionType == ESkillMotionType.Beam);   // 시전자에서 뻗는 직선 범위인지, 아니면 조준점의 원
 
         public GameObject ImpactPrefab => impactPrefab;
+        public float ImpactScale => impactScale;
         public float ImpactLifetime => impactLifetime;
     }
 }

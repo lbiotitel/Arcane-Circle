@@ -1,30 +1,68 @@
 using Cysharp.Threading.Tasks;
+using RunSystem;
 using SceneSystem;
+using UISystem;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 타이틀 씬 진입점, 시작 버튼을 누르면 GameScene으로 전환한다
+// 타이틀 씬 진입점, 시작 버튼을 누르면 종족 선택을 열고 계약하면 RunScene으로 전환한다 (판에서 돌아오면 종족 선택부터)
 public class TitleController : MonoBehaviour
 {
+    [SerializeField] private GameObject titleFrame;   // 제목·시작 버튼 묶음
     [SerializeField] private Button gameStartButton;
+    [SerializeField] private FactionSelectUI factionSelect;
 
-    /// <summary>시작 버튼에 클릭 리스너를 코드로 연결한다.</summary>
+    /// <summary>버튼과 종족 선택 이벤트를 잇는다.</summary>
     private void Awake()
     {
-        gameStartButton.onClick.AddListener(OnGameStartClicked);
+        gameStartButton.onClick.AddListener(HandleGameStart);
+        factionSelect.OnConfirmed += HandleConfirmed;
+        factionSelect.OnBack += HandleBack;
     }
 
-    /// <summary>GameScene을 로드하고 Title을 언로드한다. 연타는 무시한다.</summary>
-    private void OnGameStartClicked()
+    /// <summary>판에서 돌아왔으면 종족 선택을 바로 연다.</summary>
+    private void Start()
     {
-        if (Managers.Scene.IsTransitioning)
-        {
-            return;
-        }
-        gameStartButton.interactable = false;
+        if (Managers.Player.SelectedFaction.HasValue) OpenSelect();
+    }
+
+    /// <summary>구독을 푼다.</summary>
+    private void OnDestroy()
+    {
+        gameStartButton.onClick.RemoveListener(HandleGameStart);
+        factionSelect.OnConfirmed -= HandleConfirmed;
+        factionSelect.OnBack -= HandleBack;
+    }
+
+    /// <summary>시작 버튼을 누르면 종족 선택을 연다.</summary>
+    private void HandleGameStart()
+    {
+        if (!Managers.Scene.IsTransitioning) OpenSelect();
+    }
+
+    /// <summary>제목을 숨기고 종족 선택을 연다.</summary>
+    private void OpenSelect()
+    {
+        titleFrame.SetActive(false);
+        factionSelect.Show(Managers.Player.SelectedFaction);
+    }
+
+    /// <summary>종족 선택을 닫고 제목으로 돌아간다.</summary>
+    private void HandleBack()
+    {
+        factionSelect.Hide();
+        titleFrame.SetActive(true);
+    }
+
+    /// <summary>고른 종족을 기억하고 RunScene으로 전환한다.</summary>
+    /// <param name="faction">계약한 종족</param>
+    private void HandleConfirmed(EFaction faction)
+    {
+        if (Managers.Scene.IsTransitioning) return;
+        Managers.Player.SelectedFaction = faction;
         Managers.Scene.NewTransition()
             .WithOverlay()
-            .LoadScene(EScene.GameScene)
+            .LoadScene(EScene.RunScene)
             .UnloadScene(EScene.Title)
             .RunAsync()
             .Forget();

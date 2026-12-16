@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ConquerorBanner
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: conqueror_banner
+  displayName: "\uC815\uBCF5\uC655\uC758 \uAD70\uAE30"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: a8daa485b869ebf45b96887f161396f1, type: 3}
+  blockIcon: {fileID: 21300000, guid: 5eb0bd5da4f1b1144b5007835ba27079, type: 3}
+  color: {r: 0.78, g: 0.55, b: 0.49, a: 1}
+  kind: 5
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  hp: 50
+  stats: []
+  rules:
+  - rid: 5861278050403484085
+  abilities:
+  - trigger: 3
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0.15
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484086
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6362660370392186983, guid: ca7db5bff7070ce45bd0f4f8eb6b9bc6, type: 3}
+  - {fileID: 3107181222147233942, guid: 58715fc47ef67b244a98c14c49c432c7, type: 3}
+  - {fileID: 3858489942806395970, guid: 7c9e0ab4cf3328f449a4bbc39503d8e8, type: 3}
+  - {fileID: 3444903800818203781, guid: 893aab4cdbd21a54b88ca24d50d799d7, type: 3}
+  - {fileID: 4894174582184195103, guid: 8c00ae8b045f73d41a30ccd1378df79b, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484085
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 08000000
+        tags: 00000000
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.4
+        growing: 0
+        condition: 0
+    - rid: 5861278050403484086
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 0}
+        unitName: "\uB418\uC0B4\uC544\uB09C \uBCD1\uC0AC"
+        count: 1
+        size: 1
+        strength: 1

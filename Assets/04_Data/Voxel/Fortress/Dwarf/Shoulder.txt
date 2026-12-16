@@ -1,0 +1,13 @@
+# 다리 어깨 — 엉덩이 관절을 감싼 철갑 상자
+levels 1
+size 12 14 14
+1 box 1 1 1 10 12 12 iron
+1 box 0 3 3 11 10 10 iron
+1 box 1 11 1 10 11 12 brass
+1 box 1 2 1 10 2 12 brass
+1 box 2 12 2 9 13 11 granite_dark
+1 box 3 13 4 8 13 9 copper
+1 box 3 4 0 8 9 0 copper
+1 box 4 5 0 7 8 0 glow_amber
+1 box 3 4 13 8 9 13 copper
+1 box 4 5 13 7 8 13 glow_amber

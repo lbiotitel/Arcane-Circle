@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_GuardianStone
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: guardian_stone
+  displayName: "\uC218\uD638\uC11D"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: b6d181f7845870b498a48a0040f6eede, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1099487c53139e444bd3d8ca98bdf192, type: 3}
+  color: {r: 0.49, g: 0.56, b: 0.88, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 50
+  stats: []
+  rules:
+  - rid: 5861278050403484006
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1830970120094342162, guid: 9f25c87edf8df544582775ff5337adde, type: 3}
+  - {fileID: 2161214045521522569, guid: 114f0f0348b53cd4a92bf7ffd8dcfb3f, type: 3}
+  - {fileID: 5580361304078044648, guid: 007cfc00710e52a4692b11db0bcf3130, type: 3}
+  - {fileID: 1146587125328950593, guid: cb1a4b7fa65a39d43be0cc91b93060cc, type: 3}
+  - {fileID: 45998409301876434, guid: 947ab859859922e4d9f589df37e48504, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484006
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 21
+        value: 15
+        max: 0
+        status: 0

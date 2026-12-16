@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniDemonFireThrower
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: demon_fire_thrower
+  displayName: "\uD654\uC5FC \uD22C\uCC99 \uC545\uB9C8"
+  description: "\uBA40\uB9AC\uC11C \uD654\uC5FC\uC744 \uB0B4\uBFDC\uB294\uB2E4."
+  portrait: {fileID: -124618157, guid: 24ec8719c824a34449d3779c60c3f5eb, type: 3}
+  animator: {fileID: 22100000, guid: ccbb41fd5cc03ea4a8f1988f2d7e6b6f, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 20
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 1.1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.625
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: 21a7fcf1541a54d4fb102e4aa1c84deb, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 6ac923b4dbe93f342b897787ccd77ca3, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: 1f66c8c307bfcd14aaad82f9d719b485, type: 2}
+      chance: 0.3
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 3af8cfabc78ac8647b835358fe8e5bff, type: 2}
+      chance: 0.2
+      countRange: {x: 1, y: 1}

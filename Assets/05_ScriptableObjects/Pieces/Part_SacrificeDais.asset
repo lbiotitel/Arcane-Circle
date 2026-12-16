@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SacrificeDais
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: sacrifice_dais
+  displayName: "\uD76C\uC0DD\uC758 \uB2E8\uC0C1"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 00a5fb86b8009474fb0636f2a5f0dde7, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1cca4464dcbf4e548bc2c7cd924e55c1, type: 3}
+  color: {r: 0.72, g: 0.92, b: 0.69, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483999
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7378314288588177752, guid: 03b6a12f300bbc843a9286747a2fb487, type: 3}
+  - {fileID: 2368836306716018347, guid: 32ed300b445832d40bf9a25ee9d2ded6, type: 3}
+  - {fileID: 8630699747050077178, guid: c3ed4f13583d06d448f018a2336772f8, type: 3}
+  - {fileID: 4533745783637027953, guid: 5412f900a65b26349bdde1f2019e07e1, type: 3}
+  - {fileID: 5332894546060651679, guid: 8fde74eb5e6cf914ba4515c8975163e6, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483999
+      type: {class: SacrificeEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        multiplier: 2

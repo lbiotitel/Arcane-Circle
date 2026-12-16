@@ -10,10 +10,10 @@ using UnityEngine;
 
 // 1인칭 플레이어, 스탯·시전기·피해는 Entity가 맡고 입력·이동·시점은 붙은 컴포넌트를 가져와 HFSM으로 처리한다
 [RequireComponent(typeof(InputController), typeof(CharacterController), typeof(PlayerCamera))]
+[RequireComponent(typeof(WeaponController))]
 public class Player : Entity
 {
     [SerializeField] private Transform targetPoint;   // 적 스킬이 맞힐 몸 가운데, 비우면 발밑
-    [SerializeField] private Transform castPoint;     // 스킬이 나가는 손 (1인칭 화면 앞), 비우면 발밑
     [SerializeField, Min(1f)] private float targetRadius = 20f;   // 조준한 적이 없을 때 스킬을 쓸 가장 가까운 적을 찾는 반경 (m)
 
     private CharacterController controller;
@@ -24,19 +24,22 @@ public class Player : Entity
     private AutoWalkState autoWalk;   // 노드까지 자동으로 걷는 상태
     private bool walking;             // 걷는 중인지 (잠금이 풀리면 걷기로 돌아간다)
 
-    private bool fighting;            // 살아 있는 적이 나와 싸우는 중인지 (체력 재생 조건)
+    private bool fighting;            // 살아 있는 적이 나와 싸우는 중인지 (체력 재생·평타 조건)
+    public bool IsFighting => fighting;
 
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();   // 전투 중 꺼 둔 캐릭터 렌더러
 
     public InputController Input { get; private set; }
     public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
-    public override Transform CastPoint => castPoint;
+    public override Transform CastPoint => Weapons.CastPoint;   // 든 무기의 끝, 맨손이면 발밑
     public PlayerCamera PlayerCamera { get; private set; }
+    public WeaponController Weapons { get; private set; }
     public TargetRadar Radar { get; private set; }       // 조준한 적이 없을 때 스킬 대상 (가장 가까운 적)
     public Vector2 MoveDirection { get; private set; }   // 마지막 WASD 입력 방향 (정규화)
     public bool IsBattle { get; private set; }            // 잠금이 풀리면 돌아갈 모드
     public bool IsLocked => stateMachine.Current is PlayerLockState;
-    public BattleSafeArea BattleArea { get; private set; }   // 들어와 있는 배틀존, 전투가 아니면 null
+    private Vector3 returnPosition;      // 전투에 들어가기 전 서 있던 곳, 나오면 여기로 돌아간다
+    private Quaternion returnRotation;
 
     public event Action<bool> OnBattleChanged;   // 전투 모드가 켜지거나 꺼짐
 
@@ -46,10 +49,11 @@ public class Player : Entity
         Input = GetComponent<InputController>();
         controller = GetComponent<CharacterController>();
         PlayerCamera = GetComponent<PlayerCamera>();
+        Weapons = GetComponent<WeaponController>();
         Input.OnMove += HandleMove;
     }
 
-    /// <summary>데이터의 초기 스탯으로 스탯·시전기·레이더를 만들고 평타(비었으면 기본 평타)와 장착 슬롯을 시전기에 넘긴 뒤 상태를 등록한다.</summary>
+    /// <summary>데이터의 초기 스탯으로 스탯·시전기·레이더를 만들고 평타(비었으면 기본 평타)와 장착 슬롯을 시전기에 넘기고 시작 무기를 든 뒤 상태를 등록한다.</summary>
     /// <param name="data">초기 스탯을 가진 플레이어 데이터</param>
     public void Init(PlayerData data)
     {
@@ -58,9 +62,11 @@ public class Player : Entity
         Stats.OnStatChanged += HandleStatChanged;
         ApplySlotCount();
         skillSlots = Managers.Player.Skills;
+        skillSlots.TryLearn(data.BasicAttack);   // 다른 평타로 바꿨다가 다시 낄 수 있게 기본 평타도 익혀 둔다
         if (skillSlots.BasicAttack == null) skillSlots.EquipBasicAttack(data.BasicAttack);
         Caster.SetSkills(skillSlots.Slots);
         Caster.SetBasicAttack(skillSlots.BasicAttack);
+        Weapons.Equip(data.StartWeapon);
         skillSlots.OnSlotsChanged += HandleSlotsChanged;
         stateMachine = new StateMachine(new FreeModeState(this));
         stateMachine.AddState(new BattleModeState(this));
@@ -132,23 +138,28 @@ public class Player : Entity
         base.OnDestroy();
     }
 
-    /// <summary>배틀존에 들어가 전투 모드로 바꾼다.</summary>
-    /// <param name="area">들어간 배틀존 (카메라 위치·복귀 위치를 가짐)</param>
-    public void EnterBattle(BattleSafeArea area)
+    /// <summary>지금 서 있는 곳을 복귀 위치로 기억하고 전투 모드로 바꾼다.</summary>
+    public void EnterBattle()
     {
-        BattleArea = area;
+        returnPosition = transform.position;
+        returnRotation = transform.rotation;
         SetBattle(true);
     }
 
-    /// <summary>전투를 끝내고 배틀존의 복귀 위치로 돌아간다.</summary>
+    /// <summary>전투를 끝내고 들어가기 전 서 있던 곳으로 돌아간다.</summary>
     public void ExitBattle()
     {
         if (!IsBattle) return;
-        Transform point = BattleArea.ReturnPoint;
         SetBattle(false);
-        Teleport(point.position);
-        transform.rotation = point.rotation;
-        BattleArea = null;
+        Teleport(returnPosition);
+        transform.rotation = returnRotation;
+    }
+
+    /// <summary>이 피해로 죽었으면 사망음을 낸다. 맞을 때 피격음은 내지 않는다.</summary>
+    /// <param name="result">받은 피해</param>
+    protected override void PlayHitFeedback(DamageResult result)
+    {
+        if (IsDead) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_DEAD);
     }
 
     /// <summary>전투 모드를 바꾸고, 바뀌었으면 체력(들어갈 때·돌아올 때 가득)·캐릭터 표시·커서를 맞춘 뒤 알린다. 잠겨 있으면 상태 전환은 잠금이 풀릴 때 반영된다.</summary>

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_wrath_of_heaven
   displayName: "\uD558\uB298\uC758 \uBD84\uB178"
+  description: "\uD558\uB298\uC774 \uBD84\uB178\uD574 \uAC70\uB300\uD55C \uBCBC\uB77D\uC744
+    \uB0B4\uB9B0\uB2E4."
   grade: 4
   icon: {fileID: 21300000, guid: 84cc5c307fe727745a4c5493a9d0e38b, type: 3}
   element: 3

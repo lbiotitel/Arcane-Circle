@@ -44,13 +44,13 @@ namespace Skills
             OnSlotsChanged?.Invoke();
         }
 
-        /// <summary>익힌 스킬을 슬롯에 장착한다. 다른 슬롯에 있던 스킬이면 두 슬롯을 맞바꾼다.</summary>
+        /// <summary>익힌 충전 스킬을 슬롯에 장착한다. 다른 슬롯에 있던 스킬이면 두 슬롯을 맞바꾼다.</summary>
         /// <param name="slotIndex">장착할 슬롯 번호</param>
-        /// <param name="skill">장착할 스킬</param>
+        /// <param name="skill">장착할 스킬 (충전 스킬만)</param>
         /// <returns>슬롯이 바뀌었는지</returns>
         public bool Equip(int slotIndex, SkillData skill)
         {
-            if (!IsValidSlot(slotIndex) || skill == null || !learned.Contains(skill))
+            if (!IsValidSlot(slotIndex) || !(skill is CooldownSkillData) || !learned.Contains(skill))
             {
                 return false;
             }
@@ -82,12 +82,12 @@ namespace Skills
             return true;
         }
 
-        /// <summary>평타 슬롯에 평타를 끼운다.</summary>
+        /// <summary>익힌 평타를 평타 슬롯에 끼운다.</summary>
         /// <param name="basicAttack">끼울 평타</param>
-        /// <returns>바뀌었는지 (같은 평타거나 null이면 false)</returns>
+        /// <returns>바뀌었는지 (같은 평타이거나 익히지 않았으면 false)</returns>
         public bool EquipBasicAttack(BasicAttackSkillData basicAttack)
         {
-            if (basicAttack == null || basicAttack == BasicAttack) return false;
+            if (basicAttack == null || basicAttack == BasicAttack || !learned.Contains(basicAttack)) return false;
             BasicAttack = basicAttack;
             OnSlotsChanged?.Invoke();
             return true;

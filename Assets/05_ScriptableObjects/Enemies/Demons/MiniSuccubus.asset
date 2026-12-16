@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniSuccubus
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: succubus
+  displayName: "\uC11C\uD050\uBC84\uC2A4"
+  description: "\uD640\uB9AC\uB294 \uB208\uBE5B\uC73C\uB85C \uB2E4\uAC00\uC624\uB294
+    \uC545\uB9C8."
+  portrait: {fileID: -740531375, guid: 5f687ba5677c0bd43931250db0fce98d, type: 3}
+  animator: {fileID: 22100000, guid: cf26acf7347c90742a2351259ddf07e1, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 30
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 1.6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: eaf036f885b9b234ab3c7541df389f41, type: 2}
+  skills:
+  - {fileID: 11400000, guid: b3d8be0173633884db664f484af2e650, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: 46ff1b22afb4dd04380c4e2ec99d07f1, type: 2}
+      chance: 0.35
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 3af8cfabc78ac8647b835358fe8e5bff, type: 2}
+      chance: 0.15
+      countRange: {x: 1, y: 1}

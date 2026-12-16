@@ -22,27 +22,6 @@ MonoBehaviour:
     - Prefab
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: bd44e065e064afe4485ded5272b4da47
-    m_Address: Prefab/SpriteBossEnemy
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Prefab
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: ea6f34919d012d145ab920fe38259395
-    m_Address: Prefab/SpritePrismEnemy
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Prefab
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: ffb7c75e53e53bd4cb89a0cd60ca136d
-    m_Address: Prefab/SpriteEnemy
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Prefab
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
   m_SchemaSet:

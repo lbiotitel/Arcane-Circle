@@ -12,6 +12,9 @@ namespace Combat
         public readonly double Multiplier;        // 키스톤 등 따로 곱하는 배율
         public readonly double CritChance;        // 크리티컬 확률 (0~1)
         public readonly double CritDamage;        // 크리티컬 데미지 배율
+        public readonly double KnockbackChance;   // 넉백 확률 (0~1)
+        public readonly object Attacker;          // 때린 개체나 기물, 모르면 null
+        public readonly bool IsStatus;            // 화상처럼 상태이상이 준 피해인지 (명중으로 세지 않음)
 
         /// <summary>공격 정보를 담아 만든다.</summary>
         /// <param name="attack">공격력</param>
@@ -21,7 +24,10 @@ namespace Combat
         /// <param name="multiplier">추가 곱 배율</param>
         /// <param name="critChance">크리티컬 확률 (0~1)</param>
         /// <param name="critDamage">크리티컬 데미지 배율</param>
-        public DamageContext(double attack, double skillMultiplier, EItemGrade grade, double damageRate, double multiplier, double critChance, double critDamage)
+        /// <param name="knockbackChance">넉백 확률 (0~1)</param>
+        /// <param name="attacker">때린 개체나 기물, 모르면 null</param>
+        /// <param name="isStatus">상태이상이 준 피해인지</param>
+        public DamageContext(double attack, double skillMultiplier, EItemGrade grade, double damageRate, double multiplier, double critChance, double critDamage, double knockbackChance = 0d, object attacker = null, bool isStatus = false)
         {
             Attack = attack;
             SkillMultiplier = skillMultiplier;
@@ -30,6 +36,9 @@ namespace Combat
             Multiplier = multiplier;
             CritChance = critChance;
             CritDamage = critDamage;
+            KnockbackChance = knockbackChance;
+            Attacker = attacker;
+            IsStatus = isStatus;
         }
     }
 }

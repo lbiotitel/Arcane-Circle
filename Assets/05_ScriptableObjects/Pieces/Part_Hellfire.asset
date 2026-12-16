@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_Hellfire
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: hellfire
+  displayName: "\uC9C0\uC625\uBD88 \uBD80\uC5EC"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 332f1387bfbd7e84787d5e3b468c92a3, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2ef443292e15cca43b171a8227022080, type: 3}
+  color: {r: 1, g: 0.4, b: 0.15, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403484008
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484009
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2198990776111973850, guid: d740f9a0768adfb4483fe70b95ae839f, type: 3}
+  - {fileID: 5817593376118501776, guid: c5975229cacd11741b8a6051263655dd, type: 3}
+  - {fileID: 3954360276336282296, guid: 65805bb7caf93fa4a9d4e45d11f42ceb, type: 3}
+  - {fileID: 8247301321230706969, guid: 6b2a4d03e3ac4bb4e8c5a85030ce936c, type: 3}
+  - {fileID: 8236789718277158204, guid: 0a8a6eb22a39fc54fa51179d9b3d4cdc, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484008
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.25
+        growing: 0
+        condition: 0
+    - rid: 5861278050403484009
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 0
+        place: 0
+        burnMultiplier: 0.5

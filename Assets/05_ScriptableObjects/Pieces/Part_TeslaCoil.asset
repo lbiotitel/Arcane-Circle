@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_TeslaCoil
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: tesla_coil
+  displayName: "\uC804\uAE30 \uCF54\uC77C"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 33dca57532c1cc84b8bc955f18a860a3, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9d2d6da31b8e6c4499032c2e2d5a9ca0, type: 3}
+  color: {r: 0.48, g: 0.72, b: 0.68, a: 1}
+  kind: 1
+  tags: 0100000004000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 18
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 8
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483779
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2497629570770610421, guid: b17478d331d712748a8c423e9dc95bf7, type: 3}
+  - {fileID: 4446128977404688904, guid: f9062ec0d0a88bc4e89f72d083fb13b1, type: 3}
+  - {fileID: 965778480804254615, guid: 28b2b36ee1e747b4781cb01d37c58134, type: 3}
+  - {fileID: 6621497032400788229, guid: 83b06592ae811874d945e39d254d5205, type: 3}
+  - {fileID: 3373060152410420160, guid: 5f264b2fa3fe08644a25c03c4d6df1c0, type: 3}
+  attack: {fileID: 11400000, guid: 0789c613d4570e941846d991d53e2300, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 14
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483779
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

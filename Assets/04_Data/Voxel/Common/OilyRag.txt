@@ -1,0 +1,41 @@
+# 기름걸레 (공용 지원 장치, 1칸) — 기름 먹은 걸레를 걸친 양동이와 기름병
+size 12 15 12
+piece oily_rag
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+1-2 cyl 6 6 1 4 3 iron
+1-2 cyl 6 6 4 4 2.2 coal
+1-2 box 3 4 2 6 5 5 cloth_orange
+1-2 box 3 2 2 5 4 2 cloth_orange
+3-5 cyl 6 7 2 3 3.4 iron
+3-5 cyl 6 7 4 8 4 iron
+3-5 cyl 6 7 9 9 4.5 steel
+3-5 cyl 6 7 9 9 3.4 coal
+3-5 box 1 10 6 1 12 7 steel
+3-5 box 10 10 6 10 12 7 steel
+3-5 box 1 13 6 10 13 7 steel
+
+# 걸친 걸레
+3-5 box 3 10 2 8 10 8 cloth_orange
+3-5 box 3 5 2 8 10 2 cloth_orange
+3-5 box 3 4 2 4 4 2 cloth_orange
+3-5 box 7 3 2 8 4 2 cloth_orange
+3-5 box 4 7 1 5 8 1 coal
+3-5 box 6 5 1 7 6 1 coal
+3-5 box 4 10 4 6 11 6 coal
+
+# 기름병과 흘린 기름
+2-5 box 10 1 1 11 4 2 brass
+3-5 box 10 2 1 11 5 2 brass
+3-5 box 10 6 1 10 7 1 wood
+3-5 box 2 2 0 6 2 1 coal
+4-5 cyl 6 7 6 6 4.2 gold
+4-5 box 3 5 2 8 10 2 cloth_orange
+5 box 4 7 1 5 8 1 glow_amber
+5 box 6 5 1 7 6 1 glow_amber
+5 box 5 14 6 6 14 7 glow_gold

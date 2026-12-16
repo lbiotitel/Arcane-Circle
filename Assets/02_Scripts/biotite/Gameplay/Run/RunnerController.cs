@@ -1,0 +1,168 @@
+using System.Collections.Generic;
+using Combat;
+using Currencies;
+using Cysharp.Threading.Tasks;
+using RunStates;
+using SceneSystem;
+using StateMachineSystem;
+using UISystem;
+using UnityEngine;
+using WagonSystem;
+
+namespace RunSystem
+{
+    // 러너 씬 진입점, 메인에서 고른 종족으로 시작 기물을 받고 판 진행(준비 → 대결 → 결과를 트로피를 다 모으거나 하트를 다 잃을 때까지 반복 → 정산)을 상태 머신으로 돌린다
+    public class RunnerController : MonoBehaviour
+    {
+        [SerializeField, Range(0.1f, 10f)] private float walkSpeedScale = 1.5f;   // 이동 속도 스탯에 곱할 배율
+
+        [SerializeField] private List<WagonPartData> allPieces = new List<WagonPartData>();   // 공용·종족 기물 전체
+        [SerializeField] private List<FactionData> factions = new List<FactionData>();   // 종족 전체, 종족마다 타는 이동 요새를 찾는다
+        [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
+
+        [SerializeField] private RunMapData map;   // 판 규칙 (골드·종족의 땅), Run Editor에서 고친다
+
+        [SerializeField] private TextAsset enemyWagons;   // 저장된 적 배치 (JSON), Enemy Wagon Editor에서 고친다
+
+        [SerializeField] private RunnerTreadmill treadmill;
+        [SerializeField] private RunnerDuel duel;            // 적 마차와 대결
+        [SerializeField] private RunnerScenery scenery;      // 지역 테마로 배경을 꾸민다
+        [SerializeField] private RunnerWagon wagon;          // 마차 모형·포탑·막사
+        [SerializeField] private Wagon wagonEntity;          // 플레이어 마차 전투 개체
+        [SerializeField] private WagonData wagonData;        // 마차 초기 스탯·격자 규격
+        [SerializeField] private RunCamera viewCamera;   // 마차를 보는 고정 카메라, 마차 크기에 맞춰 물러나고 준비 중엔 내려다본다
+
+        [SerializeField] private PlayerHUD playerHUD;
+        [SerializeField] private RunnerPrepPanel prepPanel;
+        [SerializeField] private WagonWorkshopUI workshop;
+        [SerializeField] private RunShopUI shopUI;                 // 준비 화면 상점
+        [SerializeField] private FortressInfoUI infoUI;           // 준비 화면 왼쪽 위 요새 정보
+        [SerializeField] private RunRecordUI recordUI;            // 준비 화면 오른쪽 위 라운드·승리·생명
+        [SerializeField] private DuelOutcomeUI outcomeUI;         // 대결 결과·정산 창
+        [SerializeField] private DuelResultUI resultUI;           // 준비 화면의 지난 대결 준 피해
+
+        [SerializeField] private EnergyBarUI energyBar;           // 우리 마차 행동력
+        [SerializeField] private DuelClockUI clockUI;             // 대결 중 싸운 시간
+        [SerializeField] private EnemyHudUI enemyHud;             // 대결 중 적 마차 체력·행동력
+
+        [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 배속 버튼
+
+        private WagonHUDPresenter hudPresenter;
+
+        private readonly RunContext context = new RunContext();
+        public RunContext Context => context;   // 콘솔 등 바깥에서 판 상태를 읽는다
+        private StateMachine machine;
+
+        private WagonLayout layout;
+        private WagonStatApplier statApplier;     // 기물 스탯을 마차에 건다
+
+        /// <summary>마차·조립·HUD·판 묶음을 만들고, 고른 종족으로 판을 준비해 마차 손질 상태부터 돌린다.</summary>
+        private void Start()
+        {
+            wagonEntity.Init(wagonData);
+            wagon.Init(treadmill);
+            context.Factions = factions;
+            context.Faction = Managers.Player.SelectedFaction ?? testFaction;
+            FactionData faction = context.FactionOf(context.Faction);
+            wagon.SetFortress(faction.Fortress);
+            context.Wallet = Managers.Player.Currency;
+            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet);
+
+            hudPresenter = new WagonHUDPresenter(wagonEntity, context.Wallet, playerHUD);
+            energyBar.Show(wagonEntity.Energy);
+            statApplier = new WagonStatApplier(wagonEntity.Stats);
+            layout = wagonData.CreateLayout();
+            layout.OnChanged += HandleLayoutChanged;
+            workshop.Bind(layout, wagon);
+            HandleLayoutChanged();
+
+            FillContext();
+            BeginRun();
+            machine = new StateMachine(new PrepState(context));
+            machine.AddState(new DuelState(context));
+            machine.AddState(new ResultState(context));
+            machine.AddState(new RunEndState(context, ReturnToSelect));
+            context.Machine = machine;
+        }
+
+        /// <summary>판 상태들이 함께 쓸 데이터·월드·창을 묶음에 담는다.</summary>
+        private void FillContext()
+        {
+            context.Map = map;
+            context.Deck = new RunDeck(allPieces, map);
+            context.Matcher = new EnemyMatcher(JsonUtility.FromJson<WagonSnapshotBook>(enemyWagons.text).Wagons);
+            context.Pieces = allPieces;
+            context.WagonData = wagonData;
+            context.Layout = layout;
+            context.Shop = new RunShop(context.Deck, context.Wallet, layout);
+            context.WagonEntity = wagonEntity;
+            context.WalkSpeedScale = walkSpeedScale;
+            context.Duel = duel;
+            context.Treadmill = treadmill;
+            context.Scenery = scenery;
+            context.Wagon = wagon;
+            context.Camera = viewCamera;
+            context.PrepPanel = prepPanel;
+            context.ResultUI = resultUI;
+            context.ShopUI = shopUI;
+            context.PlayerHUD = playerHUD;
+            context.InfoUI = infoUI;
+            context.RecordUI = recordUI;
+            context.OutcomeUI = outcomeUI;
+            context.SpeedUI = speedUI;
+            context.EnemyHud = enemyHud;
+            context.ClockUI = clockUI;
+        }
+
+        /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>
+        private void BeginRun()
+        {
+            layout.Reset(context.Deck.Begin(context.FactionOf(context.Faction)));
+            scenery.SetTheme(map.ThemeOf(context.Faction), true);
+        }
+
+        /// <summary>지금 상태를 돌린다.</summary>
+        private void Update()
+        {
+            machine?.UpdateState(Time.deltaTime);
+        }
+
+        /// <summary>판을 끝내고 타이틀의 종족 선택으로 돌아간다.</summary>
+        private void ReturnToSelect()
+        {
+            if (Managers.Scene.IsTransitioning) return;
+            Managers.Scene.NewTransition()
+                .WithOverlay()
+                .LoadScene(EScene.Title)
+                .UnloadScene(EScene.RunScene)
+                .RunAsync()
+                .Forget();
+        }
+
+        /// <summary>조립이 바뀌면 모형·포탑·막사를 다시 만들고 스탯을 다시 걸며 카메라 거리·준비 시점 격자를 맞춘다.</summary>
+        private void HandleLayoutChanged()
+        {
+            wagon.Rebuild(layout, duel.EnemySide, duel.PlayerSide, true);
+            RefreshStats();
+            viewCamera.Frame(wagon.Reach, wagon.DeckTop);
+            Vector2 grid = (Vector2)layout.GridSize * RunnerWagon.CELL_SIZE;
+            viewCamera.FramePrep(wagon.transform.TransformPoint(RunnerWagon.CellToLocal(layout, (Vector2)(layout.GridSize - Vector2Int.one) * 0.5f, wagon.DeckTop)), grid);
+        }
+
+        /// <summary>기물 스탯을 마차에 다시 걸고 포탑을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
+        private void RefreshStats()
+        {
+            statApplier.Apply(layout);
+            wagon.ConfigureTurrets(layout, wagonEntity);
+            wagonEntity.Refill();
+        }
+
+        /// <summary>구독을 풀고 Presenter·시간 배율을 정리한다.</summary>
+        private void OnDestroy()
+        {
+            hudPresenter?.Dispose();
+            if (layout != null) layout.OnChanged -= HandleLayoutChanged;
+            Time.timeScale = 1f;
+        }
+    }
+}

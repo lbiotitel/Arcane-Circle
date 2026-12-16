@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_thunderstrike
   displayName: "\uB099\uB8B0"
+  description: "\uD558\uB298\uC5D0\uC11C \uB300\uC0C1\uC5D0\uAC8C \uBCBC\uB77D\uC744
+    \uB0B4\uB9AC\uCE5C\uB2E4."
   grade: 2
   icon: {fileID: 21300000, guid: 057472a54a570e144bb2738854bce12a, type: 3}
   element: 3

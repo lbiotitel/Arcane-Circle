@@ -1,0 +1,171 @@
+# 황금 대포 (공용 포탑, 가로 2칸) — 온통 금으로 만든 대포와 금화 궤짝
+size 24 21 12
+piece golden_cannon
+head 6 4 6 1
+head 6 6 6 2
+head 6 8 6 3
+head 6 10 6 4-5
+muzzle 6 7 11 1
+muzzle 6 9 11 2
+muzzle 6 11 11 3
+muzzle 6 13 11 4-5
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+
+# 받침
+1 cyl 6 6 1 3 2.2 wood
+2 cyl 6 6 1 1 4 wood
+2 cyl 6 6 2 5 2.6 wood
+3 cyl 6 6 2 2 4.8 stone
+3 cyl 6 6 3 6 3.2 stone
+3 cyl 6 6 7 7 4.2 gold
+4-5 cyl 6 6 2 3 5 stone
+4-5 cyl 6 6 4 8 3.4 stone
+4-5 cyl 6 6 6 6 3.8 gold
+4-5 cyl 6 6 9 9 4.6 gold
+5 cyl 6 6 5 5 3.8 glow_gold
+
+# 머리와 몸
+1 head box 2 4 3 9 5 8 wood_dark
+2 head box 2 6 3 9 7 8 wood_dark
+3 head box 2 8 3 9 9 8 wood_dark
+4-5 head box 2 10 3 9 11 8 wood_dark
+1 head box 4 5 2 7 8 11 gold
+2 head box 4 7 2 7 10 11 gold
+3 head box 4 9 2 7 12 11 gold
+4-5 head box 4 11 2 7 14 11 gold
+1 head box 5 4 2 6 4 4 gold
+2 head box 5 6 2 6 6 4 gold
+3 head box 5 8 2 6 8 4 gold
+4-5 head box 5 10 2 6 10 4 gold
+1 head box 4 5 2 7 5 4 gold
+2 head box 4 7 2 7 7 4 gold
+3 head box 4 9 2 7 9 4 gold
+4-5 head box 4 11 2 7 11 4 gold
+1 head box 3 6 2 8 7 4 gold
+2 head box 3 8 2 8 9 4 gold
+3 head box 3 10 2 8 11 4 gold
+4-5 head box 3 12 2 8 13 4 gold
+1 head box 4 8 2 7 8 4 gold
+2 head box 4 10 2 7 10 4 gold
+3 head box 4 12 2 7 12 4 gold
+4-5 head box 4 14 2 7 14 4 gold
+1 head box 5 9 2 6 9 4 gold
+2 head box 5 11 2 6 11 4 gold
+3 head box 5 13 2 6 13 4 gold
+4-5 head box 5 15 2 6 15 4 gold
+1 head box 5 4 10 6 4 11 gold
+2 head box 5 6 10 6 6 11 gold
+3 head box 5 8 10 6 8 11 gold
+4-5 head box 5 10 10 6 10 11 gold
+1 head box 4 5 10 7 5 11 gold
+2 head box 4 7 10 7 7 11 gold
+3 head box 4 9 10 7 9 11 gold
+4-5 head box 4 11 10 7 11 11 gold
+1 head box 3 6 10 8 7 11 gold
+2 head box 3 8 10 8 9 11 gold
+3 head box 3 10 10 8 11 11 gold
+4-5 head box 3 12 10 8 13 11 gold
+1 head box 4 8 10 7 8 11 gold
+2 head box 4 10 10 7 10 11 gold
+3 head box 4 12 10 7 12 11 gold
+4-5 head box 4 14 10 7 14 11 gold
+1 head box 5 9 10 6 9 11 gold
+2 head box 5 11 10 6 11 11 gold
+3 head box 5 13 10 6 13 11 gold
+4-5 head box 5 15 10 6 15 11 gold
+1 head box 5 5 11 6 5 11 coal
+2 head box 5 7 11 6 7 11 coal
+3 head box 5 9 11 6 9 11 coal
+4-5 head box 5 11 11 6 11 11 coal
+1 head box 4 6 11 7 7 11 coal
+2 head box 4 8 11 7 9 11 coal
+3 head box 4 10 11 7 11 11 coal
+4-5 head box 4 12 11 7 13 11 coal
+1 head box 5 8 11 6 8 11 coal
+2 head box 5 10 11 6 10 11 coal
+3 head box 5 12 11 6 12 11 coal
+4-5 head box 5 14 11 6 14 11 coal
+1 head box 5 6 1 6 7 1 brass
+2 head box 5 8 1 6 9 1 brass
+3 head box 5 10 1 6 11 1 brass
+4-5 head box 5 12 1 6 13 1 brass
+3 head box 4 9 2 7 9 11 gold
+4-5 head box 4 11 2 7 11 11 gold
+3 head box 3 10 2 8 13 11 gold
+4-5 head box 3 12 2 8 15 11 gold
+3 head box 4 14 2 7 14 11 gold
+4-5 head box 4 16 2 7 16 11 gold
+3 head box 5 8 1 6 8 4 gold
+4-5 head box 5 10 1 6 10 4 gold
+3 head box 3 9 1 8 10 4 gold
+4-5 head box 3 11 1 8 12 4 gold
+3 head box 2 11 1 9 12 4 gold
+4-5 head box 2 13 1 9 14 4 gold
+3 head box 3 13 1 8 14 4 gold
+4-5 head box 3 15 1 8 16 4 gold
+3 head box 5 15 1 6 15 4 gold
+4-5 head box 5 17 1 6 17 4 gold
+3 head box 4 8 10 7 8 11 gold
+4-5 head box 4 10 10 7 10 11 gold
+3 head box 3 9 10 8 9 11 gold
+4-5 head box 3 11 10 8 11 11 gold
+3 head box 2 10 10 9 13 11 gold
+4-5 head box 2 12 10 9 15 11 gold
+3 head box 3 14 10 8 14 11 gold
+4-5 head box 3 16 10 8 16 11 gold
+3 head box 4 15 10 7 15 11 gold
+4-5 head box 4 17 10 7 17 11 gold
+3 head box 5 8 7 6 8 7 brass
+4-5 head box 5 10 7 6 10 7 brass
+3 head box 3 9 7 8 10 7 brass
+4-5 head box 3 11 7 8 12 7 brass
+3 head box 2 11 7 9 12 7 brass
+4-5 head box 2 13 7 9 14 7 brass
+3 head box 3 13 7 8 14 7 brass
+4-5 head box 3 15 7 8 16 7 brass
+3 head box 5 15 7 6 15 7 brass
+4-5 head box 5 17 7 6 17 7 brass
+3 head box 4 10 11 7 13 11 coal
+4-5 head box 4 12 11 7 15 11 coal
+3 head box 5 11 0 6 12 0 cloth_red
+4-5 head box 5 13 0 6 14 0 cloth_red
+3 head box 1 9 4 1 13 7 gold
+4-5 head box 1 11 4 1 15 7 gold
+3 head box 10 9 4 10 13 7 gold
+4-5 head box 10 11 4 10 15 7 gold
+4-5 head box 5 18 4 6 19 6 gold
+4-5 head box 4 19 5 7 19 5 gold
+5 head box 4 12 11 7 15 11 fire
+5 head box 5 13 0 6 14 0 glow_gold
+5 head box 5 20 5 6 20 5 glow_gold
+
+# 금화 궤짝
+1-5 box 14 1 3 21 4 8 wood
+1-5 box 14 2 3 21 2 8 brass
+1-2 box 15 5 4 20 5 7 gold
+3-5 box 13 2 3 22 6 9 wood
+3-5 box 1 2 1 1 2 1 stone_dark
+3-5 box 22 2 1 22 2 1 stone_dark
+3-5 box 13 2 3 13 6 9 brass
+3-5 box 22 2 3 22 6 9 brass
+3-5 box 14 7 4 21 7 8 gold
+3-5 box 15 8 5 20 8 7 gold
+3-5 box 13 7 9 22 11 10 wood
+3-5 box 13 9 9 22 9 10 brass
+3-5 box 17 4 2 18 5 2 gold
+2-5 cyl 15 1.5 1 2 1.2 gold
+3-5 cyl 20 1.5 2 4 1.4 gold
+4-5 cyl 15 1.5 2 5 1.4 gold
+5 box 16 9 6 18 9 6 glow_gold
+5 box 17 4 1 18 5 1 glow_gold

@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_SlingshotTurret
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: slingshot_turret
+  displayName: "\uC0C8\uCD1D \uD3EC\uD0D1"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 9af1629817570db4fa33bb9f7320be96, type: 3}
+  blockIcon: {fileID: 21300000, guid: c5fce6092f8b6b74bba94fd32c01718a, type: 3}
+  color: {r: 0.43, g: 0.4, b: 0.9, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483756
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6394385972753516158, guid: 184d4e9b45700884b80955ad47ccd5dd, type: 3}
+  - {fileID: 1671328988734800827, guid: bab4f2ff6b87e224f97b3ff21b042b52, type: 3}
+  - {fileID: 147325105705861112, guid: 6320766d8dbff2f4cad100ddb4baa668, type: 3}
+  - {fileID: 6276121185100115377, guid: 2fde236ca91c0264399bdc8a04471353, type: 3}
+  - {fileID: 4585403329875248196, guid: 58e6d1f914212644abdf171978f73e6b, type: 3}
+  attack: {fileID: 11400000, guid: b18d542572d435b4285988a7c2bb2b77, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 14
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.5
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483756
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 2
+        damageMultiplier: 1
+        stagger: 0

@@ -1,0 +1,87 @@
+# 강화 유리 돔 (공용 장갑, 2x2칸) — 놋쇠 살로 짠 유리 돔 안에 작은 나무가 자란다
+size 24 22 24
+piece glass_dome
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone_dark
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+1-2 cyl 12 12 1 2 10.4 stone
+1-2 cyl 12 12 3 3 9 crystal
+1-2 cyl 12 12 4 4 9 crystal
+1-2 cyl 12 12 5 5 8.8 crystal
+1-2 cyl 12 12 6 6 8.4 crystal
+1-2 cyl 12 12 7 7 7.6 crystal
+1-2 cyl 12 12 8 8 6.4 crystal
+1-2 cyl 12 12 9 9 4.6 crystal
+1-2 box 11 3 3 12 8 20 iron
+1-2 box 3 3 11 20 8 12 iron
+1-2 box 11 9 7 12 10 16 iron
+1-2 box 7 9 11 16 10 12 iron
+1-2 box 9 2 1 14 4 3 wood_dark
+3-5 cyl 12 12 2 4 11.6 stone
+3-5 cyl 12 12 5 5 11 brass
+3-5 cyl 12 12 6 6 10.4 crystal
+3-5 cyl 12 12 7 7 10.36 crystal
+3-5 cyl 12 12 8 8 10.22 crystal
+3-5 cyl 12 12 9 9 10 crystal
+3-5 cyl 12 12 10 10 9.68 crystal
+3-5 cyl 12 12 11 11 9.25 crystal
+3-5 cyl 12 12 12 12 8.7 crystal
+3-5 cyl 12 12 13 13 8 crystal
+3-5 cyl 12 12 14 14 7.1 crystal
+3-5 cyl 12 12 15 15 5.92 crystal
+3-5 cyl 12 12 16 16 4.23 crystal
+
+# 앞쪽 유리를 열어 안이 보인다
+3-5 box 4 6 0 10 13 9 air
+3-5 box 13 6 0 19 13 9 air
+3-5 cyl 12 12 5 5 10.6 leaf
+3-5 cyl 12 12 5 5 10.6 leaf
+3-5 cyl 12 12 5 5 5 moss
+3-5 box 6 6 6 7 9 7 bark
+3-5 cyl 7 7 10 12 2.6 leaf
+3-5 box 16 6 5 17 8 6 bark
+3-5 cyl 17 6 9 11 2.4 leaf_jade
+3-5 box 5 6 3 5 7 3 cloth_red
+3-5 box 19 6 4 19 7 4 cloth_white
+
+# 놋쇠 살
+3-5 box 11 6 1 12 10 2 brass
+3-5 box 11 10 2 12 13 3 brass
+3-5 box 11 13 3 12 15 6 brass
+3-5 box 11 16 6 12 17 17 brass
+3-5 box 11 6 21 12 13 22 brass
+3-5 box 1 6 11 2 11 12 brass
+3-5 box 2 11 11 4 14 12 brass
+3-5 box 4 14 11 7 16 12 brass
+3-5 box 21 6 11 22 11 12 brass
+3-5 box 19 11 11 21 14 12 brass
+3-5 box 16 14 11 19 16 12 brass
+3-5 box 7 16 11 16 17 12 brass
+3-5 cyl 12 12 17 18 2.4 gold
+3-5 box 4 10 4 10 10 4 brass
+3-5 box 13 10 4 19 10 4 brass
+3-5 box 4 6 4 4 13 4 brass
+3-5 box 19 6 4 19 13 4 brass
+4-5 box 10 2 0 13 4 1 gold
+4-5 cyl 12 12 19 20 1.2 gold
+5 cyl 12 12 19 21 1.6 glow_ice
+5 cyl 7 7 12 12 1.6 glow_gold
+5 cyl 17 6 11 11 1.4 glow_green
+5 box 11 3 0 12 3 0 glow_gold

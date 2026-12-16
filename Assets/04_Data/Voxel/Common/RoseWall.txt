@@ -1,0 +1,72 @@
+# 장미 덩굴벽 (공용 장갑, ㄱ자 3칸) — 격자 담을 타고 오른 가시덩굴에 붉은 장미가 폈다
+size 24 17 24
+piece rose_wall
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 0 0 0 11 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone_dark
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 12 1 12 23 1 12 glow_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 담 (앞 두 칸은 뒤쪽, 나머지는 앞으로 꺾였다)
+1-2 box 1 1 16 22 6 18 wood
+1-2 box 3 1 1 6 6 16 wood
+1-2 box 1 4 15 22 7 18 leaf
+1-2 box 2 5 1 7 7 16 leaf
+3-5 box 0 2 16 23 11 19 stone
+3-5 box 3 2 1 7 11 16 stone
+3-5 box 0 8 15 23 12 20 leaf_deep
+3-5 box 2 9 0 8 12 16 leaf_deep
+3-5 box 9 2 15 11 8 15 leaf_deep
+3-5 box 15 4 15 17 8 15 leaf
+3-5 box 20 2 15 22 8 15 leaf_deep
+3-5 box 2 2 0 3 9 0 leaf_deep
+3-5 box 7 5 0 8 9 1 leaf
+3-5 box 2 5 5 2 9 7 leaf
+3-5 box 2 2 10 2 9 12 leaf_deep
+3-5 box 1 13 16 6 13 19 leaf
+3-5 box 12 13 16 18 14 19 leaf
+3-5 box 4 13 3 7 13 10 leaf
+
+# 장미
+1-2 box 9 4 14 10 5 14 cloth_red
+1-2 box 17 5 14 18 6 14 cloth_red
+1-2 box 4 4 0 5 5 0 cloth_red
+3-5 box 10 8 14 12 10 14 cloth_red
+3-5 box 11 9 14 11 9 14 cloth_crimson
+5 box 11 9 14 11 9 14 glow_red
+3-5 box 15 5 14 17 7 14 cloth_red
+3-5 box 16 6 14 16 6 14 cloth_crimson
+5 box 16 6 14 16 6 14 glow_red
+3-5 box 20 9 14 22 11 14 cloth_red
+3-5 box 21 10 14 21 10 14 cloth_crimson
+5 box 21 10 14 21 10 14 glow_red
+3-5 box 4 7 0 6 9 0 cloth_red
+3-5 box 5 8 0 5 8 0 cloth_crimson
+5 box 5 8 0 5 8 0 glow_red
+3-5 box 2 11 4 2 12 5 cloth_red
+3-5 box 1 6 6 1 7 7 cloth_red
+3-5 box 1 10 11 1 11 12 cloth_red
+3-5 box 14 15 17 16 16 18 cloth_red
+3-5 box 5 14 5 6 15 6 cloth_red
+
+# 가시
+3-5 box 13 10 14 13 10 14 horn
+3-5 box 18 4 14 18 4 14 horn
+3-5 box 22 6 14 22 6 14 horn
+3-5 box 9 5 14 9 5 14 horn
+3-5 box 0 8 9 1 8 9 horn
+3-5 box 8 13 2 8 14 2 horn
+4-5 cyl 21.5 18 13 14 2.2 leaf
+4-5 box 20 15 17 21 16 18 cloth_red
+5 box 14 16 17 16 16 18 glow_red

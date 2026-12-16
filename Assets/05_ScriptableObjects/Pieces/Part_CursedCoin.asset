@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_CursedCoin
+  m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
+  id: cursed_coin
+  displayName: "\uC800\uC8FC\uBC1B\uC740 \uAE08\uD654"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 98d1e1e9df7cfa647a38129fc4f9eb4b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 6ad5aeae82769f140a3f67584c04cfcb, type: 3}
+  color: {r: 0.9019608, g: 0.7490196, b: 0.2509804, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403484003
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484004
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1011712370324126245, guid: 5eaa1e0fb1e402446acfdf139dc9651f, type: 3}
+  - {fileID: 3457941410114542212, guid: cccc04af0bc02834d8b1f727e62caef2, type: 3}
+  - {fileID: 2236484618380401270, guid: 414d22111b451e0479475f1a267edaf9, type: 3}
+  - {fileID: 4796375582236529266, guid: 7499b3e10e5f3254db4d2d04490c47e3, type: 3}
+  - {fileID: 8998673821962346408, guid: e0ef511d33735444a96fe3fb6482ec55, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484003
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 0100000008000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.5
+        growing: 0
+        condition: 0
+    - rid: 5861278050403484004
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: -0.3

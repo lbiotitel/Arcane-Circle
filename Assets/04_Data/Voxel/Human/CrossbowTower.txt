@@ -1,0 +1,194 @@
+# 석궁탑 (인간 포탑, 1칸) — x 오른쪽, y 위, z 앞(+z가 마차 앞, 카메라는 z 낮은 쪽을 봄)
+# 줄 형식: 레벨[-레벨] [head] 도형 값... 색   (box x0 y0 z0 x1 y1 z1 · cyl cx cz y0 y1 r · cone cx cz y0 h r · gable x0 y0 z0 x1 z1 축)
+# head·muzzle 줄: x y z [레벨범위], 뒤 줄이 덮어씀
+size 12 21 12
+piece crossbow_tower
+head 6 7 6 1
+head 6 10 6 2
+head 6 11 6 3
+head 6 15 6 4
+head 6 16 6 5
+muzzle 6 8.5 10 1
+muzzle 6 12.5 11 2
+muzzle 6 13.5 11 3
+muzzle 6 18.5 11 4
+muzzle 6 19.5 11 5
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 돌·금 모서리 → Lv4 금 징 돌 → Lv5 금 징 돌과 파란 빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 1 2 0 3 moss
+1 box 9 0 8 10 0 10 moss
+1 box 6 0 1 7 0 1 moss
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 cobble
+3 box 0 1 0 0 1 0 gold
+3 box 11 1 0 11 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 1 1 1 10 1 1 glow_blue
+5 box 1 1 10 10 1 10 glow_blue
+5 box 1 1 1 1 1 10 glow_blue
+5 box 10 1 1 10 1 10 glow_blue
+
+# Lv1 낮은 나무 망대
+1 box 2 1 2 3 5 3 wood_dark
+1 box 8 1 2 9 5 3 wood_dark
+1 box 2 1 8 3 5 9 wood_dark
+1 box 8 1 8 9 5 9 wood_dark
+1 box 4 3 2 7 3 2 wood
+1 box 4 3 9 7 3 9 wood
+1 box 2 3 4 2 3 7 wood
+1 box 9 3 4 9 3 7 wood
+1 box 1 6 1 10 6 10 plank
+
+# Lv2 높은 나무 비계, 화살통과 나무 상자
+2 box 2 1 2 3 8 3 wood_dark
+2 box 8 1 2 9 8 3 wood_dark
+2 box 2 1 8 3 8 9 wood_dark
+2 box 8 1 8 9 8 9 wood_dark
+2 box 4 3 2 7 3 2 wood
+2 box 4 3 9 7 3 9 wood
+2 box 2 3 4 2 3 7 wood
+2 box 9 3 4 9 3 7 wood
+2 box 4 6 2 7 6 2 wood
+2 box 4 6 9 7 6 9 wood
+2 box 2 6 4 2 6 7 wood
+2 box 9 6 4 9 6 7 wood
+2 box 0 9 0 11 9 11 plank
+2 box 0 9 0 11 9 0 wood_dark
+2 box 0 10 0 0 10 0 wood_dark
+2 box 11 10 0 11 10 0 wood_dark
+2 box 0 10 11 0 10 11 wood_dark
+2 box 11 10 11 11 10 11 wood_dark
+2 box 9 1 0 11 3 1 wood
+2 box 9 2 0 11 2 1 iron
+2 box 0 1 0 1 3 1 leather
+2 box 0 4 0 0 4 0 steel
+2 box 1 4 1 1 4 1 steel
+
+# Lv3 돌 원통탑, 화살 구멍, 톱니 흉벽, 앞 파란 깃발
+3 cyl 6 6 2 9 5 stone
+3 cyl 6 6 2 2 5 stone_dark
+3 box 5 5 1 6 6 1 window
+3 box 1 5 5 1 6 6 window
+3 box 10 5 5 10 6 6 window
+3 cyl 6 6 10 10 5.5 stone_dark
+3 box 5 11 0 6 11 0 stone
+3 box 5 11 11 6 11 11 stone
+3 box 0 11 5 0 11 6 stone
+3 box 11 11 5 11 11 6 stone
+3 box 2 11 2 2 11 2 stone
+3 box 9 11 2 9 11 2 stone
+3 box 2 11 9 2 11 9 stone
+3 box 9 11 9 9 11 9 stone
+3 box 3 4 1 3 8 1 cloth_blue
+3 box 8 4 1 8 8 1 cloth_blue
+3 box 3 4 1 3 4 1 cloth_white
+3 box 8 4 1 8 4 1 cloth_white
+
+# Lv4 2층 탑: 금 징 아랫단, 금 띠, 문, 깃발, 화살 통
+4 cyl 6 6 2 7 5.5 stone_gold
+4 cyl 6 6 8 8 5.5 gold
+4 cyl 6 6 9 13 4.5 stone
+4 cyl 6 6 14 14 5.5 stone_dark
+4 box 5 2 0 6 5 0 wood_dark
+4 box 4 6 0 7 6 0 gold
+4 box 4 2 0 4 5 0 gold
+4 box 7 2 0 7 5 0 gold
+4 box 5 11 1 6 11 1 window
+4 box 1 11 5 1 11 6 window
+4 box 10 11 5 10 11 6 window
+4 box 2 3 1 2 7 1 cloth_blue
+4 box 9 3 1 9 7 1 cloth_blue
+4 box 2 7 1 2 7 1 gold
+4 box 9 7 1 9 7 1 gold
+4 box 5 15 0 6 15 0 stone
+4 box 5 15 11 6 15 11 stone
+4 box 0 15 5 0 15 6 stone
+4 box 11 15 5 11 15 6 stone
+4 box 2 15 2 2 15 2 stone
+4 box 9 15 2 9 15 2 stone
+4 box 2 15 9 2 15 9 stone
+4 box 9 15 9 9 15 9 stone
+4 box 0 2 0 1 4 1 wood
+4 box 0 3 0 1 3 1 iron
+4 box 0 5 0 0 5 0 steel
+
+# Lv5 각진 요새탑: 금 징 벽, 금 띠, 앞 문장, 빛나는 창, 모서리 작은 탑
+5 box 2 2 2 9 13 9 stone_gold
+5 box 2 2 2 2 13 2 stone
+5 box 9 2 2 9 13 2 stone
+5 box 2 2 9 2 13 9 stone
+5 box 9 2 9 9 13 9 stone
+5 box 2 8 2 9 8 9 gold
+5 box 4 3 1 7 7 1 gold
+5 box 5 4 1 6 6 1 cloth_blue
+5 box 5 5 1 6 5 1 glow_gold
+5 box 1 10 5 1 11 6 glow_gold
+5 box 10 10 5 10 11 6 glow_gold
+5 box 5 10 1 6 11 1 glow_gold
+5 box 1 14 1 10 14 10 stone_dark
+5 box 3 15 3 8 15 8 plank
+5 box 5 15 1 6 15 1 stone
+5 box 5 15 10 6 15 10 stone
+5 box 1 15 5 1 15 6 stone
+5 box 10 15 5 10 15 6 stone
+5 cyl 2 2 14 15 1.2 stone
+5 cyl 10 2 14 15 1.2 stone
+5 cyl 2 10 14 15 1.2 stone
+5 cyl 10 10 14 15 1.2 stone
+5 cone 2 2 16 2 1.6 roof_blue
+5 cone 10 2 16 2 1.6 roof_blue
+5 cone 2 10 16 2 1.6 roof_blue
+5 cone 10 10 16 2 1.6 roof_blue
+5 box 1 18 1 2 18 2 gold
+5 box 9 18 1 10 18 2 gold
+5 box 1 18 9 2 18 10 gold
+5 box 9 18 9 10 18 10 gold
+5 box 0 2 0 1 4 1 wood
+5 box 0 3 0 1 3 1 gold
+
+# 머리 Lv1: 작은 나무 석궁
+1 head box 5 7 3 6 7 8 wood
+1 head box 3 8 7 8 8 7 wood_dark
+1 head box 3 8 6 3 8 6 wood_dark
+1 head box 8 8 6 8 8 6 wood_dark
+1 head box 5 8 4 6 8 9 steel
+
+# 머리 Lv2: 긴 나무 석궁
+2 head box 5 10 2 6 11 9 wood
+2 head box 2 11 8 9 11 8 wood_dark
+2 head box 2 11 7 2 11 7 wood_dark
+2 head box 9 11 7 9 11 7 wood_dark
+2 head box 5 12 4 6 12 10 steel
+
+# 머리 Lv3: 쇠 활 석궁
+3 head box 5 11 2 6 12 9 wood
+3 head box 5 12 5 6 12 5 iron
+3 head box 2 12 8 9 12 8 iron
+3 head box 2 12 7 2 12 7 iron
+3 head box 9 12 7 9 12 7 iron
+3 head box 5 13 4 6 13 10 steel
+
+# 머리 Lv4: 넓은 두 겹 활과 금 장식
+4 head box 5 15 2 6 16 9 wood
+4 head box 5 16 2 6 16 3 gold
+4 head box 1 16 8 10 17 8 iron
+4 head box 1 16 7 1 17 7 iron
+4 head box 10 16 7 10 17 7 iron
+4 head box 5 17 8 6 17 8 gold
+4 head box 5 18 3 6 18 10 steel
+
+# 머리 Lv5: 금 테 두 겹 활, 볼트 탄창, 빛나는 볼트
+5 head box 5 16 2 6 17 9 wood
+5 head box 5 17 2 6 17 3 gold
+5 head box 5 17 6 6 17 6 gold
+5 head box 2 17 8 9 17 8 iron
+5 head box 2 18 8 9 18 8 gold
+5 head box 2 17 7 2 18 7 gold
+5 head box 9 17 7 9 18 7 gold
+5 head box 4 19 3 7 20 5 wood
+5 head box 4 20 3 7 20 5 gold
+5 head box 5 19 6 6 19 9 steel
+5 head box 5 19 10 6 19 10 glow_blue

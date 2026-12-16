@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SmokeCrate
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: smoke_crate
+  displayName: "\uC5F0\uB9C9\uD0C4 \uC0C1\uC790"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 3f28c519909d0f64fa06b3d6e492bdf5, type: 3}
+  blockIcon: {fileID: 21300000, guid: d0f9cd5f31c50e54ea2ab96945b7b413, type: 3}
+  color: {r: 0.8, g: 0.76, b: 0.75, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 8
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 1
+      value: 0.5
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483834
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1586963086467164707, guid: 805638c2cffaa5c49b2d1201f4c05a7b, type: 3}
+  - {fileID: 5479870265624983573, guid: e4a82ab3770bdb14d819e427185035b5, type: 3}
+  - {fileID: 8082070335116587166, guid: f34f8360878c3054485db5f44e48e808, type: 3}
+  - {fileID: 5200471519543671095, guid: 3d1dc1ff737a8f84bb1d29370ffdccf7, type: 3}
+  - {fileID: 8013041827659988403, guid: 530ce2faec7bb064883355c50e5a113b, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483834
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 5
+        place: 2
+        burnMultiplier: 0

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SteelTempering
+  m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
+  id: steel_tempering
+  displayName: "\uAC15\uCCA0 \uB2F4\uAE08\uC9C8"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 9c1da7209d4e5cd43af0de7b6771f8d3, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0d41c7c724b61f9469ab5565a6bf144c, type: 3}
+  color: {r: 0.7490196, g: 0.8, b: 0.8509804, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483840
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3116681836281491784, guid: 703ca0f28ee0c88478e0b0e1140235a4, type: 3}
+  - {fileID: 9115406837466747302, guid: 15a71b019d64fec4e880829ede21ef30, type: 3}
+  - {fileID: 4731541669873351451, guid: 1dd4e2e8709ae68468386db37f5c1a28, type: 3}
+  - {fileID: 2181147415971497928, guid: ad64b13c48962804c83838dba23ff1bc, type: 3}
+  - {fileID: 6785586606329480261, guid: 084bc10f54a219d4fb47728555a6dee8, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483840
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.2
+        duration: 0
+        wholeRun: 0
+        max: 0

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SiegeBarracks
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: siege_barracks
+  displayName: "\uACF5\uC131\uBCD1 \uB9C9\uC0AC"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 5bf61fda26e33f443baa4c646496195f, type: 3}
+  blockIcon: {fileID: 21300000, guid: b466cbff3c6f8e84aa4a6dd402004b5d, type: 3}
+  color: {r: 0.62, g: 0.52, b: 0.28, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278050403484051
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8352576672360950034, guid: 184945ca52d64e3488245b825d9a2b05, type: 3}
+  - {fileID: 3308363435128737297, guid: ac380cfbcce583a43aa7309c919be363, type: 3}
+  - {fileID: 4088359824226817481, guid: 54017933a510d5b4bbfa5e1fcfe01b6d, type: 3}
+  - {fileID: 5328704418196967093, guid: 03eae5f7d42ffbf4597a919ac9411a11, type: 3}
+  - {fileID: 6066600080966627607, guid: 7b6e07ed569df57428ff0ef84f62b821, type: 3}
+  unitAttack: {fileID: 11400000, guid: 8921c7e86ca7f7e4a8b4639ca39f26ff, type: 2}
+  unitSquad: 3
+  unitCooldown: 15
+  energyCost: 6
+  unitLifetime: 24
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: 1e20d13791f13d948a91a3a871faac91, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484051
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 35
+        value: 0.6
+        max: 0
+        status: 0

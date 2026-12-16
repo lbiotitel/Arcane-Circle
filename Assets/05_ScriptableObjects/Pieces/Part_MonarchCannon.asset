@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_MonarchCannon
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: monarch_cannon
+  displayName: "\uAD70\uC8FC\uC758 \uB300\uD3EC"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: dda9a40638daf42438f371ceee8e018f, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0b716c80902810b4ba0b22527e8e8d16, type: 3}
+  color: {r: 0.36, g: 0.56, b: 0.65, a: 1}
+  kind: 1
+  tags: 0100000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 70
+  stats: []
+  rules:
+  - rid: 5861278050403483812
+  - rid: 5861278050403483813
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 9042263472701802063, guid: 367ded248ad420a49a0f7ea29cea7910, type: 3}
+  - {fileID: 4853585281983277759, guid: dbdd9a5dc82fd454b9be96dd48098333, type: 3}
+  - {fileID: 815407750228800500, guid: 41e4330b64c67384881fb0740cbd86fe, type: 3}
+  - {fileID: 8372402820051273481, guid: 3e646619ef91e5045a9255881f517ad7, type: 3}
+  - {fileID: 6833980774870125034, guid: fca22221ceeb34d4dbe8218f764dad5d, type: 3}
+  attack: {fileID: 11400000, guid: a6d0460ff6bcac54ba85cbcbf16ebec2, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 8
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 24
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 2.8
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483812
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 17
+        value: 1
+        max: 0
+        status: 0
+    - rid: 5861278050403483813
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 5
+          kind: 1
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 0
+          value: 1
+        growing: 0
+        condition: 0

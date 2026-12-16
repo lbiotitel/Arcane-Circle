@@ -1,0 +1,6 @@
+# 짐승 허벅지 (아래가 엉덩이, 위가 무릎)
+levels 1
+size 12 14 12
+1 cyl 6 6 0 13 5.4 hide
+1 cyl 6 6 0 7 6 hide
+1 cyl 6 6 9 10 5.7 leather

@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_OverheatEngine
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: overheat_engine
+  displayName: "\uACFC\uC5F4 \uC5D4\uC9C4"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 66266a5d34e036344b56f9867af56495, type: 3}
+  blockIcon: {fileID: 21300000, guid: 27bb14ce5098c4b48b9699f11f62f309, type: 3}
+  color: {r: 0.87, g: 0.22, b: 0.53, a: 1}
+  kind: 3
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 35
+  stats: []
+  rules:
+  - rid: 5861278050403484012
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484013
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484014
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4363396063407215859, guid: 38b0298fd0d8ec84ba35ac2bd2485efa, type: 3}
+  - {fileID: 8875608697635415058, guid: fcbe8435766d0ba47a0c4b86d6042db0, type: 3}
+  - {fileID: 8059796104472334058, guid: 24924884099415b44a5d68a1c2f19f96, type: 3}
+  - {fileID: 1217614285571146920, guid: d2d51922e44684c49b9dd3d1079b9870, type: 3}
+  - {fileID: 742007322278895593, guid: 4db2251fb22159044ad0d2c8ad388e00, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484012
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.6
+        growing: 0
+        condition: 0
+    - rid: 5861278050403484013
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: -0.08
+    - rid: 5861278050403484014
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 15
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

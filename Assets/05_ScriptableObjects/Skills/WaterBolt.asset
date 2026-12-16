@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_water_bolt
   displayName: "\uBB3C\uD0C4"
+  description: "\uBB3C \uB369\uC5B4\uB9AC\uB97C \uB465\uAE00\uAC8C \uB358\uC9C4\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: a658ec0d4c286ed489843b72ebb7a3a0, type: 3}
   element: 2

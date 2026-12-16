@@ -15,8 +15,10 @@ namespace Skills.UI
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private Sprite filledSprite;   // 스킬이 있을 때 배경
         [SerializeField] private Sprite emptySprite;    // 빈 칸 배경
+        [SerializeField] private GameObject lockIcon;   // 잠긴 슬롯에 켜는 자물쇠, 목록 칸은 비워 둔다
 
         public bool IsSlot { get; private set; }
+        public bool IsLocked { get; private set; }
         public int Index { get; private set; }
         public SkillCellData? Data { get; private set; }
 
@@ -48,6 +50,14 @@ namespace Skills.UI
             icon.enabled = icon.sprite != null;
             nameText.text = data.HasValue ? data.Value.Name : string.Empty;
             nameText.color = data.HasValue ? data.Value.GradeColor : Color.clear;
+        }
+
+        /// <summary>칸을 잠그거나 연다. 잠긴 칸은 자물쇠만 보인다.</summary>
+        /// <param name="locked">잠글지</param>
+        public void SetLocked(bool locked)
+        {
+            IsLocked = locked;
+            if (lockIcon != null) lockIcon.SetActive(locked);
         }
 
         /// <summary>드래그 시작을 알린다.</summary>

@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.CooldownSkillData
   id: enemy_berserk_spin
   displayName: "\uAD11\uB780\uC758 \uD68C\uC804\uBCA0\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 1
   vfx: {fileID: 11400000, guid: b2acc9525cb6ccd4f9ff745c290b4768, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   hitsRequired: 5

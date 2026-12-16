@@ -1,0 +1,53 @@
+# 보급 수레 (공용 짐칸, 가로 2칸) — 자루와 상자, 물통을 실은 손수레
+size 24 14 12
+piece supply_cart
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+1-2 box 3 3 3 20 4 9 wood
+1-2 box 5 1 1 6 1 2 wood_dark
+1-2 box 4 2 1 7 3 2 wood_dark
+1-2 box 5 4 1 6 4 2 wood_dark
+1-2 box 17 1 1 18 1 2 wood_dark
+1-2 box 16 2 1 19 3 2 wood_dark
+1-2 box 17 4 1 18 4 2 wood_dark
+1-2 box 4 5 4 9 7 8 plank
+1-2 cyl 14 6 5 7 2.4 sail
+1-2 box 21 4 5 22 5 6 wood_dark
+3-5 box 2 5 3 20 6 10 wood
+3-5 box 2 7 3 20 8 3 wood_dark
+3-5 box 2 7 10 20 8 10 wood_dark
+3-5 box 4 2 0 7 2 2 wood_dark
+3-5 box 3 3 0 8 6 2 wood_dark
+3-5 box 4 7 0 7 7 2 wood_dark
+3-5 box 5 4 0 6 5 0 iron
+3-5 box 15 2 0 18 2 2 wood_dark
+3-5 box 14 3 0 19 6 2 wood_dark
+3-5 box 15 7 0 18 7 2 wood_dark
+3-5 box 16 4 0 17 5 0 iron
+3-5 box 2 2 4 3 4 8 wood_dark
+3-5 box 21 5 4 23 6 4 wood_dark
+3-5 box 21 5 8 23 6 8 wood_dark
+3-5 box 3 7 4 8 11 9 plank
+3-5 box 3 9 4 8 9 9 iron
+3-5 cyl 12 6.5 7 11 2.8 sail
+3-5 cyl 12 6.5 12 12 1.6 rope
+3-5 cyl 17.5 6.5 7 12 2.6 wood
+3-5 cyl 17.5 6.5 8 8 2.9 iron
+3-5 cyl 17.5 6.5 11 11 2.9 iron
+3-5 cyl 17.5 6.5 12 12 1.8 crystal
+3-5 box 4 12 5 7 13 8 cloth_green
+4-5 box 2 9 3 20 9 3 gold
+4-5 box 9 7 2 14 8 2 cloth_blue
+5 box 5 4 0 6 5 0 glow_gold
+5 box 16 4 0 17 5 0 glow_gold
+5 cyl 17.5 6.5 13 13 1.6 glow_blue

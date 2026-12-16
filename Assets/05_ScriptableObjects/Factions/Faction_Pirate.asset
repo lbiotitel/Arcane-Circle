@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5831e0ae3db1e540a29fd23ac4617b7, type: 3}
+  m_Name: Faction_Pirate
+  m_EditorClassIdentifier: Game::RunSystem.FactionData
+  faction: 6
+  displayName: "\uD574\uC801"
+  summary: "\uBD80\uC11C\uC9C8\uC218\uB85D \uBE68\uB77C\uC9C0\uB294 \uD3EC\uACA9"
+  description: "\uD654\uC57D\uD1B5 \uC606\uC5D0 \uD3EC\uD0D1\uC744 \uBD99\uC5EC \uD654\uB825\uC744
+    \uBAA8\uC73C\uACE0 \uC120\uC6D0\uB4E4\uC774 \uB9C8\uCC28\uB97C \uC9C0\uD0A8\uB2E4."
+  emblem: {fileID: 0}
+  kingFrames:
+  - {fileID: 1493484604, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
+  - {fileID: -1342776334, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
+  - {fileID: 21179885, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
+  - {fileID: 2017366930, guid: 618d8901b5858e940b4a3ecc849705bf, type: 3}
+  passives:
+  - trigger: 2
+    triggerSide: 2
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 0100000007000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483982
+  pieces:
+  - {fileID: 11400000, guid: 51072f216f5e5bf46b94ebcca59034bf, type: 2}
+  - {fileID: 11400000, guid: fa8b691567191a64f89b4767d5f4a6ec, type: 2}
+  - {fileID: 11400000, guid: ca43c08e1934ed64f913c65fbf10935a, type: 2}
+  - {fileID: 11400000, guid: 68988bd4f4fc6a64aadc54739cf398ef, type: 2}
+  - {fileID: 11400000, guid: bed07bc2adbf0ac4fab6bc8648470627, type: 2}
+  - {fileID: 11400000, guid: 683360eaccc4d874fa2529545bd4716f, type: 2}
+  - {fileID: 11400000, guid: 8c3346eed0f66ac4b9963a0379230b92, type: 2}
+  - {fileID: 11400000, guid: 6fd95cf5bbdb62d498fc9c8f3ffc13ba, type: 2}
+  - {fileID: 11400000, guid: a66e6e093da3b4b4480a2c1b6b11e996, type: 2}
+  - {fileID: 11400000, guid: 5249a8199d3cb8a449ca5b89009f5e08, type: 2}
+  fortress: {fileID: 11400000, guid: 12534e3eb383e5f4a873939cbd48fdff, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483982
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.2
+        duration: 5
+        wholeRun: 0
+        max: 0

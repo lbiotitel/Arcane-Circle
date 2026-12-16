@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_RuinRune
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: ruin_rune
+  displayName: "\uD30C\uBA78 \uB8EC\uC11D"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: a379cc9246f30da4b900bffe0e61d6cf, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8e3201d5cb01c9a4a933f851de7bc67a, type: 3}
+  color: {r: 0.77, g: 0.49, b: 1, a: 1}
+  kind: 6
+  tags: 0200000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 10
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 02000000
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 02000000
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483859
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1837390064993419679, guid: 51dc5d80a3241454884a9fc4ca4e0f4c, type: 3}
+  - {fileID: 5488382369869209823, guid: 4367a170eab83b34388159c4e6cda592, type: 3}
+  - {fileID: 5584145286200577091, guid: 0b6ccdf62bbb2bb4987fbedecddd233a, type: 3}
+  - {fileID: 4420164402933633627, guid: 2f253ac1f732aa24b99a7c5a849580da, type: 3}
+  - {fileID: 7225121518049223560, guid: 64753e81e854d90448eba1b5619432a6, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483859
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 35
+          modType: 1
+          value: 0.02
+        duration: 0
+        wholeRun: 1
+        max: 0

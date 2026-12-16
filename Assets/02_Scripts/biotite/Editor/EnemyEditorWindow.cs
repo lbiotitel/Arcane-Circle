@@ -114,7 +114,7 @@ namespace EnemyEditor
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>Idle 미리보기, 이름, 기본 정보·스탯·평타·스킬·정수를 그린다.</summary>
+        /// <summary>Idle 미리보기, 이름, 기본 정보·스탯·평타·스킬을 그린다.</summary>
         private void DrawDetail()
         {
             EditorGUILayout.BeginVertical();
@@ -132,10 +132,6 @@ namespace EnemyEditor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("공격", EditorStyles.boldLabel);
             DrawProperties("basicAttack", "skills");
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("정수", EditorStyles.boldLabel);
-            DrawProperties("essenceMultiplier");
-            EditorGUILayout.LabelField("처치당 기본 정수", NumberFormatter.ToKorean(selected.EssenceReward));
             EditorGUILayout.EndScrollView();
             if (GUILayout.Button("Project에서 보기")) EditorGUIUtility.PingObject(selected);
             EditorGUILayout.EndVertical();

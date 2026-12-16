@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_AbyssGate
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: abyss_gate
+  displayName: "\uC2EC\uC5F0\uC758 \uBB38"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: db0da8dd2e9712440871013ab2fbe5ac, type: 3}
+  blockIcon: {fileID: 21300000, guid: 02921ed4b6dcefc4da2c7359199b9e42, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 80
+  stats:
+  - type: 6
+    modType: 1
+    value: 5
+  rules: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5823943786084611860, guid: d4c8b480443863a4fa5f681b465b3fdd, type: 3}
+  - {fileID: 7194006937376367552, guid: d129d9029193879488272c876610c786, type: 3}
+  - {fileID: 7926894902610575066, guid: c16f08c076fb551458b964f39710964d, type: 3}
+  - {fileID: 2986266367945554289, guid: 2fe9b6d87e9a05940976cdabb02eeb26, type: 3}
+  - {fileID: 5082241701193738957, guid: 7eaceba796374b941b0adb8c85f5d522, type: 3}
+  unitAttack: {fileID: 11400000, guid: e0b3661419f54754eb6683692cf7900e, type: 2}
+  unitSquad: 1
+  unitCooldown: 20
+  energyCost: 8
+  unitLifetime: 40
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: a8a035b8959a12a4fa8fb9330f287a2d, type: 2}
+  unitScale: 2.4
+  unitHpScale: 15
+  references:
+    version: 2
+    RefIds: []

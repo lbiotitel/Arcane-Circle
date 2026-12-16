@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_ragnarok
   displayName: "\uB77C\uADF8\uB098\uB85C\uD06C"
+  description: "\uD558\uB298\uC744 \uAC00\uB974\uB294 \uBD88\uB369\uC774 \uC5F4 \uAC1C\uB97C
+    \uB5A8\uC5B4\uB728\uB9B0\uB2E4."
   grade: 4
   icon: {fileID: 21300000, guid: b2a3a45fda3b8774aa4c547c4297bd28, type: 3}
   element: 1

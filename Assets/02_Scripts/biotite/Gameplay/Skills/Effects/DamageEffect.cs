@@ -23,8 +23,10 @@ namespace Skills
                 context.Data.Grade,
                 damageRate,
                 1d,
-                stats.GetValue(EStatType.CritChance),
-                stats.GetValue(EStatType.CritDamage)));
+                context.CritChance >= 0d ? context.CritChance : stats.GetValue(EStatType.CritChance),
+                stats.GetValue(EStatType.CritDamage),
+                stats.GetValue(EStatType.KnockbackChance),
+                context.Self));
         }
 
         /// <summary>스킬 원소에 맞는 속성 데미지 스탯을 고른다.</summary>

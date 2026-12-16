@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_shield_strike
   displayName: "\uBC29\uD328 \uCE58\uAE30"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 4
   vfx: {fileID: 11400000, guid: 10a125acad5b3c84d937f5839f8dfbc1, type: 2}
-  castSfxKey: Audio/SFX/Hit
-  hitSfxKey: Audio/SFX/Hit
+  castSfxKey: 
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  skillDamage: 1.15
-  attackInterval: 1.5
+  skillDamage: 1

@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_Beacon
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: beacon
+  displayName: "\uC2E0\uD638\uAE30"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 323188bcca9d3bb46b5a413fd2832f2a, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8a77c584ad1b1c248bf041197512d74f, type: 3}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484035
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 7
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484036
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 348225136515587617, guid: 99ea39d749f32e0468192d1bf0619e0b, type: 3}
+  - {fileID: 1415410918233217673, guid: e51244cfefd826c4ebd39007490c6e97, type: 3}
+  - {fileID: 895842324635432421, guid: 12594efc816b4da42894ce66ce5fb0d9, type: 3}
+  - {fileID: 5826492190096652122, guid: 5db630f7ff7927d4ea4ed33936513a7c, type: 3}
+  - {fileID: 4922424873724533530, guid: 90d2cc32383a2d24faf3696d496c205c, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484035
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: -0.1
+        duration: 7
+        wholeRun: 0
+        max: 0
+    - rid: 5861278050403484036
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.4
+        duration: 0
+        wholeRun: 0
+        max: 0

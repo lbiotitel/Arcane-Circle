@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_thunder_lance
   displayName: "\uB1CC\uC2E0\uC758 \uCC3D"
+  description: "\uBC88\uAC1C\uB85C \uBCBC\uB9B0 \uCC3D\uC744 \uB208 \uAE5C\uC9DD\uD560
+    \uC0C8\uC5D0 \uAFF0\uB6AB\uC5B4 \uBCF4\uB0B8\uB2E4."
   grade: 3
   icon: {fileID: 21300000, guid: aca93a24d1a79d54aac3aa2f2be1baf9, type: 3}
   element: 3

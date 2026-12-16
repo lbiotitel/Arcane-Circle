@@ -9,9 +9,13 @@ public class HpBarView : MonoBehaviour
     [SerializeField] private Image trail;   // Filled·Horizontal, 따라 줄어드는 잔상 막대
     [SerializeField, Min(0f)] private float trailDelay = 0.5f;   // 마지막 피격 후 잔상이 줄기 시작할 때까지 (초)
     [SerializeField, Min(0.01f)] private float trailSpeed = 1f;  // 잔상이 줄어드는 속도 (초당 막대 비율)
+    [SerializeField] private Image shield;  // Filled·Horizontal, 체력 위에 겹치는 보호막 막대, 비우면 표시 안 함
+    private double shownHp;
+    private double shownMaxHp;
+    private double shownShield;
     private float trailWaitUntil;   // 이 시각이 지나야 잔상이 줄어든다
 
-    [SerializeField] private TMP_Text label;   // "현재 / 최대", 비우면 표시 안 함
+    [SerializeField] private TMP_Text label;   // "현재 / 최대", 현재는 올려서 0이면 죽은 것만 보인다, 비우면 표시 안 함
 
     /// <summary>대기가 끝났으면 잔상을 앞 막대까지 일정한 속도로 줄인다.</summary>
     private void Update()
@@ -29,6 +33,15 @@ public class HpBarView : MonoBehaviour
         front.fillAmount = ratio;
         trail.fillAmount = ratio;
         SetLabel(hp, maxHp);
+    }
+
+    /// <summary>보호막을 체력 위에 겹쳐 그리고 숫자 뒤에 더한다.</summary>
+    /// <param name="amount">보호막 양</param>
+    public void SetShield(double amount)
+    {
+        shownShield = amount;
+        if (shield != null) shield.fillAmount = GetRatio(amount, shownMaxHp);
+        SetLabel(shownHp, shownMaxHp);
     }
 
     /// <summary>앞 막대는 바로 그린다. 잔상이 따라잡은 상태에서 줄었을 때만 대기를 세고, 앞 막대가 잔상을 넘으면 잔상도 맞춘다.</summary>
@@ -57,6 +70,9 @@ public class HpBarView : MonoBehaviour
     /// <param name="maxHp">최대 체력</param>
     private void SetLabel(double hp, double maxHp)
     {
-        if (label != null) label.text = $"{NumberFormatter.ToKorean(hp)} / {NumberFormatter.ToKorean(maxHp)}";
+        shownHp = hp;
+        shownMaxHp = maxHp;
+        string extra = shownShield > 0d ? $" <color=#9AD8FF>+{NumberFormatter.ToKorean(System.Math.Ceiling(shownShield))}</color>" : string.Empty;
+        if (label != null) label.text = $"{NumberFormatter.ToKorean(System.Math.Ceiling(hp))} / {NumberFormatter.ToKorean(maxHp)}{extra}";
     }
 }

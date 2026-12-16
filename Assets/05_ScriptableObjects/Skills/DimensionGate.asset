@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_dimension_gate
   displayName: "\uCC28\uC6D0\uBB38"
+  description: "\uBA38\uB9AC \uC704\uC5D0 \uCC28\uC6D0\uBB38\uC744 \uC5F4\uC5B4 \uBE5B\uC744
+    \uC3DF\uC544 \uBD93\uB294\uB2E4."
   grade: 3
   icon: {fileID: 21300000, guid: bd450c4b5ed35264b9902dde31bdcc8f, type: 3}
   element: 0

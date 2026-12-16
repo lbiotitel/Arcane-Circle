@@ -1,0 +1,315 @@
+# 겨울의 종언 (공용 포탑, 5칸) — 얼음 성채 위에 선 서리 여왕의 왕관 대포
+size 24 27 36
+piece winter_end
+head 12 4 24 1
+head 12 6 24 2
+head 12 8 24 3
+head 12 10 24 4-5
+muzzle 12 10 35 1
+muzzle 12 12 35 2
+muzzle 12 14 35 3
+muzzle 12 16 35 4-5
+
+# 바닥
+1 box 0 0 24 11 0 35 cloth_white
+1 box 12 0 24 23 0 35 cloth_white
+1 box 0 0 12 11 0 23 cloth_white
+1 box 12 0 12 23 0 23 cloth_white
+1 box 12 0 0 23 0 11 cloth_white
+2 box 0 0 24 11 0 35 cloth_white
+3 box 0 0 24 11 1 35 elf_stone
+4-5 box 0 0 24 11 1 35 elf_stone_gold
+2 box 12 0 24 23 0 35 cloth_white
+3 box 12 0 24 23 1 35 elf_stone
+4-5 box 12 0 24 23 1 35 elf_stone_gold
+2 box 0 0 12 11 0 23 cloth_white
+3 box 0 0 12 11 1 23 elf_stone
+4-5 box 0 0 12 11 1 23 elf_stone_gold
+2 box 12 0 12 23 0 23 cloth_white
+3 box 12 0 12 23 1 23 elf_stone
+4-5 box 12 0 12 23 1 23 elf_stone_gold
+2 box 12 0 0 23 0 11 cloth_white
+3 box 12 0 0 23 1 11 elf_stone
+4-5 box 12 0 0 23 1 11 elf_stone_gold
+5 box 0 1 12 11 1 12 glow_ice
+5 box 12 1 0 23 1 0 glow_ice
+
+# 뒤 칸 얼음 계단과 눈사람 병사
+1-5 box 13 1 2 22 2 10 cloth_white
+1-5 box 14 3 5 21 4 11 crystal
+3-5 box 14 3 1 21 3 4 elf_stone
+3-5 box 14 5 7 21 6 11 crystal
+1-5 cone 14 2 2 6 1.4 crystal
+1-5 cone 22 2 2 6 1.4 crystal
+3-5 cone 14 2 2 9 1.8 crystal
+3-5 cone 22 2 2 9 1.8 crystal
+
+# 성채
+
+# 받침
+1 cyl 12 24 1 3 8.6 elf_stone
+1 cyl 12 24 2 2 9 iron
+2 cyl 12 24 1 5 9 elf_stone
+2 cyl 12 24 2 2 9.4 iron
+2 cyl 12 24 5 5 9.4 iron
+3 cyl 12 24 2 7 9.2 elf_stone
+3 cyl 12 24 2 3 9.6 elf_stone
+3 cyl 12 24 7 7 9.6 crystal
+4-5 cyl 12 24 2 9 9.2 elf_stone
+4-5 cyl 12 24 2 3 9.6 elf_stone
+4-5 cyl 12 24 6 6 9.6 crystal
+4-5 cyl 12 24 9 9 9.6 crystal
+5 cyl 12 24 5 5 9.6 glow_ice
+
+# 머리와 몸
+1-5 box 1 1 13 3 1 15 cloth_white
+1-5 box 20 1 13 22 1 15 cloth_white
+1-5 box 1 1 20 3 1 22 cloth_white
+1-5 box 20 1 20 22 1 22 cloth_white
+1-2 cone 3 15 1 8 2.4 crystal
+1-2 cone 21 15 1 8 2.4 crystal
+1-2 cone 3 33 1 8 2.4 crystal
+1-2 cone 21 33 1 8 2.4 crystal
+3-5 cone 3 15 2 14 2.8 crystal
+3-5 cone 21 15 2 14 2.8 crystal
+3-5 cone 3 33 2 14 2.8 crystal
+3-5 cone 21 33 2 14 2.8 crystal
+5 cone 3 15 2 14 1.8 glow_ice
+5 cone 21 15 2 14 1.8 glow_ice
+
+# 왕관 대포
+1 head box 10 5 17 13 5 31 crystal
+2 head box 10 7 17 13 7 31 crystal
+3 head box 10 9 17 13 9 31 crystal
+4-5 head box 10 11 17 13 11 31 crystal
+1 head box 9 6 17 14 6 31 crystal
+2 head box 9 8 17 14 8 31 crystal
+3 head box 9 10 17 14 10 31 crystal
+4-5 head box 9 12 17 14 12 31 crystal
+1 head box 8 7 17 15 10 31 crystal
+2 head box 8 9 17 15 12 31 crystal
+3 head box 8 11 17 15 14 31 crystal
+4-5 head box 8 13 17 15 16 31 crystal
+1 head box 9 11 17 14 11 31 crystal
+2 head box 9 13 17 14 13 31 crystal
+3 head box 9 15 17 14 15 31 crystal
+4-5 head box 9 17 17 14 17 31 crystal
+1 head box 10 12 17 13 12 31 crystal
+2 head box 10 14 17 13 14 31 crystal
+3 head box 10 16 17 13 16 31 crystal
+4-5 head box 10 18 17 13 18 31 crystal
+1 head box 11 4 18 12 4 19 elf_stone
+2 head box 11 6 18 12 6 19 elf_stone
+3 head box 11 8 18 12 8 19 elf_stone
+4-5 head box 11 10 18 12 10 19 elf_stone
+1 head box 9 5 18 14 5 19 elf_stone
+2 head box 9 7 18 14 7 19 elf_stone
+3 head box 9 9 18 14 9 19 elf_stone
+4-5 head box 9 11 18 14 11 19 elf_stone
+1 head box 8 6 18 15 7 19 elf_stone
+2 head box 8 8 18 15 9 19 elf_stone
+3 head box 8 10 18 15 11 19 elf_stone
+4-5 head box 8 12 18 15 13 19 elf_stone
+1 head box 7 8 18 16 9 19 elf_stone
+2 head box 7 10 18 16 11 19 elf_stone
+3 head box 7 12 18 16 13 19 elf_stone
+4-5 head box 7 14 18 16 15 19 elf_stone
+1 head box 8 10 18 15 11 19 elf_stone
+2 head box 8 12 18 15 13 19 elf_stone
+3 head box 8 14 18 15 15 19 elf_stone
+4-5 head box 8 16 18 15 17 19 elf_stone
+1 head box 9 12 18 14 12 19 elf_stone
+2 head box 9 14 18 14 14 19 elf_stone
+3 head box 9 16 18 14 16 19 elf_stone
+4-5 head box 9 18 18 14 18 19 elf_stone
+1 head box 11 13 18 12 13 19 elf_stone
+2 head box 11 15 18 12 15 19 elf_stone
+3 head box 11 17 18 12 17 19 elf_stone
+4-5 head box 11 19 18 12 19 19 elf_stone
+1 head box 11 4 25 12 4 26 elf_stone
+2 head box 11 6 25 12 6 26 elf_stone
+3 head box 11 8 25 12 8 26 elf_stone
+4-5 head box 11 10 25 12 10 26 elf_stone
+1 head box 9 5 25 14 5 26 elf_stone
+2 head box 9 7 25 14 7 26 elf_stone
+3 head box 9 9 25 14 9 26 elf_stone
+4-5 head box 9 11 25 14 11 26 elf_stone
+1 head box 8 6 25 15 7 26 elf_stone
+2 head box 8 8 25 15 9 26 elf_stone
+3 head box 8 10 25 15 11 26 elf_stone
+4-5 head box 8 12 25 15 13 26 elf_stone
+1 head box 7 8 25 16 9 26 elf_stone
+2 head box 7 10 25 16 11 26 elf_stone
+3 head box 7 12 25 16 13 26 elf_stone
+4-5 head box 7 14 25 16 15 26 elf_stone
+1 head box 8 10 25 15 11 26 elf_stone
+2 head box 8 12 25 15 13 26 elf_stone
+3 head box 8 14 25 15 15 26 elf_stone
+4-5 head box 8 16 25 15 17 26 elf_stone
+1 head box 9 12 25 14 12 26 elf_stone
+2 head box 9 14 25 14 14 26 elf_stone
+3 head box 9 16 25 14 16 26 elf_stone
+4-5 head box 9 18 25 14 18 26 elf_stone
+1 head box 11 13 25 12 13 26 elf_stone
+2 head box 11 15 25 12 15 26 elf_stone
+3 head box 11 17 25 12 17 26 elf_stone
+4-5 head box 11 19 25 12 19 26 elf_stone
+1 head box 10 4 30 13 4 33 cloth_white
+2 head box 10 6 30 13 6 33 cloth_white
+3 head box 10 8 30 13 8 33 cloth_white
+4-5 head box 10 10 30 13 10 33 cloth_white
+1 head box 8 5 30 15 6 33 cloth_white
+2 head box 8 7 30 15 8 33 cloth_white
+3 head box 8 9 30 15 10 33 cloth_white
+4-5 head box 8 11 30 15 12 33 cloth_white
+1 head box 7 7 30 16 10 33 cloth_white
+2 head box 7 9 30 16 12 33 cloth_white
+3 head box 7 11 30 16 14 33 cloth_white
+4-5 head box 7 13 30 16 16 33 cloth_white
+1 head box 8 11 30 15 12 33 cloth_white
+2 head box 8 13 30 15 14 33 cloth_white
+3 head box 8 15 30 15 16 33 cloth_white
+4-5 head box 8 17 30 15 18 33 cloth_white
+1 head box 10 13 30 13 13 33 cloth_white
+2 head box 10 15 30 13 15 33 cloth_white
+3 head box 10 17 30 13 17 33 cloth_white
+4-5 head box 10 19 30 13 19 33 cloth_white
+1 head box 10 6 32 13 6 33 glow_ice
+2 head box 10 8 32 13 8 33 glow_ice
+3 head box 10 10 32 13 10 33 glow_ice
+4-5 head box 10 12 32 13 12 33 glow_ice
+1 head box 9 7 32 14 10 33 glow_ice
+2 head box 9 9 32 14 12 33 glow_ice
+3 head box 9 11 32 14 14 33 glow_ice
+4-5 head box 9 13 32 14 16 33 glow_ice
+1 head box 10 11 32 13 11 33 glow_ice
+2 head box 10 13 32 13 13 33 glow_ice
+3 head box 10 15 32 13 15 33 glow_ice
+4-5 head box 10 17 32 13 17 33 glow_ice
+1 head box 11 6 16 12 6 16 glow_blue
+2 head box 11 8 16 12 8 16 glow_blue
+3 head box 11 10 16 12 10 16 glow_blue
+4-5 head box 11 12 16 12 12 16 glow_blue
+1 head box 10 7 16 13 7 16 glow_blue
+2 head box 10 9 16 13 9 16 glow_blue
+3 head box 10 11 16 13 11 16 glow_blue
+4-5 head box 10 13 16 13 13 16 glow_blue
+1 head box 9 8 16 14 9 16 glow_blue
+2 head box 9 10 16 14 11 16 glow_blue
+3 head box 9 12 16 14 13 16 glow_blue
+4-5 head box 9 14 16 14 15 16 glow_blue
+1 head box 10 10 16 13 10 16 glow_blue
+2 head box 10 12 16 13 12 16 glow_blue
+3 head box 10 14 16 13 14 16 glow_blue
+4-5 head box 10 16 16 13 16 16 glow_blue
+1 head box 11 11 16 12 11 16 glow_blue
+2 head box 11 13 16 12 13 16 glow_blue
+3 head box 11 15 16 12 15 16 glow_blue
+4-5 head box 11 17 16 12 17 16 glow_blue
+3 head box 10 9 17 13 9 31 crystal
+4-5 head box 10 11 17 13 11 31 crystal
+3 head box 8 10 17 15 11 31 crystal
+4-5 head box 8 12 17 15 13 31 crystal
+3 head box 7 12 17 16 15 31 crystal
+4-5 head box 7 14 17 16 17 31 crystal
+3 head box 8 16 17 15 17 31 crystal
+4-5 head box 8 18 17 15 19 31 crystal
+3 head box 10 18 17 13 18 31 crystal
+4-5 head box 10 20 17 13 20 31 crystal
+3 head box 10 8 18 13 8 19 elf_stone
+4-5 head box 10 10 18 13 10 19 elf_stone
+3 head box 8 9 18 15 9 19 elf_stone
+4-5 head box 8 11 18 15 11 19 elf_stone
+3 head box 7 10 18 16 11 19 elf_stone
+4-5 head box 7 12 18 16 13 19 elf_stone
+3 head box 6 12 18 17 15 19 elf_stone
+4-5 head box 6 14 18 17 17 19 elf_stone
+3 head box 7 16 18 16 17 19 elf_stone
+4-5 head box 7 18 18 16 19 19 elf_stone
+3 head box 8 18 18 15 18 19 elf_stone
+4-5 head box 8 20 18 15 20 19 elf_stone
+3 head box 10 19 18 13 19 19 elf_stone
+4-5 head box 10 21 18 13 21 19 elf_stone
+3 head box 10 8 25 13 8 26 elf_stone
+4-5 head box 10 10 25 13 10 26 elf_stone
+3 head box 8 9 25 15 9 26 elf_stone
+4-5 head box 8 11 25 15 11 26 elf_stone
+3 head box 7 10 25 16 11 26 elf_stone
+4-5 head box 7 12 25 16 13 26 elf_stone
+3 head box 6 12 25 17 15 26 elf_stone
+4-5 head box 6 14 25 17 17 26 elf_stone
+3 head box 7 16 25 16 17 26 elf_stone
+4-5 head box 7 18 25 16 19 26 elf_stone
+3 head box 8 18 25 15 18 26 elf_stone
+4-5 head box 8 20 25 15 20 26 elf_stone
+3 head box 10 19 25 13 19 26 elf_stone
+4-5 head box 10 21 25 13 21 26 elf_stone
+3 head box 9 8 30 14 8 34 cloth_white
+4-5 head box 9 10 30 14 10 34 cloth_white
+3 head box 8 9 30 15 9 34 cloth_white
+4-5 head box 8 11 30 15 11 34 cloth_white
+3 head box 7 10 30 16 10 34 cloth_white
+4-5 head box 7 12 30 16 12 34 cloth_white
+3 head box 6 11 30 17 16 34 cloth_white
+4-5 head box 6 13 30 17 18 34 cloth_white
+3 head box 7 17 30 16 17 34 cloth_white
+4-5 head box 7 19 30 16 19 34 cloth_white
+3 head box 8 18 30 15 18 34 cloth_white
+4-5 head box 8 20 30 15 20 34 cloth_white
+3 head box 9 19 30 14 19 34 cloth_white
+4-5 head box 9 21 30 14 21 34 cloth_white
+3 head box 10 10 33 13 10 35 glow_ice
+4-5 head box 10 12 33 13 12 35 glow_ice
+3 head box 9 11 33 14 11 35 glow_ice
+4-5 head box 9 13 33 14 13 35 glow_ice
+3 head box 8 12 33 15 15 35 glow_ice
+4-5 head box 8 14 33 15 17 35 glow_ice
+3 head box 9 16 33 14 16 35 glow_ice
+4-5 head box 9 18 33 14 18 35 glow_ice
+3 head box 10 17 33 13 17 35 glow_ice
+4-5 head box 10 19 33 13 19 35 glow_ice
+3 head box 11 10 15 12 10 16 glow_blue
+4-5 head box 11 12 15 12 12 16 glow_blue
+3 head box 9 11 15 14 12 16 glow_blue
+4-5 head box 9 13 15 14 14 16 glow_blue
+3 head box 8 13 15 15 14 16 glow_blue
+4-5 head box 8 15 15 15 16 16 glow_blue
+3 head box 9 15 15 14 16 16 glow_blue
+4-5 head box 9 17 15 14 18 16 glow_blue
+3 head box 11 17 15 12 17 16 glow_blue
+4-5 head box 11 19 15 12 19 16 glow_blue
+2 head cone 12 22 15 6 1.8 crystal
+3 head cone 12 22 17 6 1.8 crystal
+4-5 head cone 12 22 19 6 1.8 crystal
+3 head cone 8 22 17 7 1.6 crystal
+4-5 head cone 8 22 19 7 1.6 crystal
+3 head cone 16 22 17 7 1.6 crystal
+4-5 head cone 16 22 19 7 1.6 crystal
+3 head cone 12 22 18 10 2.2 glow_ice
+4-5 head cone 12 22 20 10 2.2 glow_ice
+3 head cone 8.5 28 18 5 1.4 crystal
+4-5 head cone 8.5 28 20 5 1.4 crystal
+3 head cone 15.5 28 18 5 1.4 crystal
+4-5 head cone 15.5 28 20 5 1.4 crystal
+4-5 head box 10 10 22 13 10 22 gold
+4-5 head box 8 11 22 15 11 22 gold
+4-5 head box 7 12 22 16 13 22 gold
+4-5 head box 6 14 22 17 17 22 gold
+4-5 head box 7 18 22 16 19 22 gold
+4-5 head box 8 20 22 15 20 22 gold
+4-5 head box 10 21 22 13 21 22 gold
+4-5 head box 11 10 17 12 10 17 gold
+4-5 head box 9 11 17 14 11 17 gold
+4-5 head box 8 12 17 15 12 17 gold
+4-5 head box 7 13 17 16 14 17 gold
+4-5 head box 6 15 17 17 16 17 gold
+4-5 head box 7 17 17 16 18 17 gold
+4-5 head box 8 19 17 15 19 17 gold
+4-5 head box 9 20 17 14 20 17 gold
+4-5 head box 11 21 17 12 21 17 gold
+5 head cone 12 29 21 8 1.8 glow_ice
+5 head box 9 11 28 14 11 28 glow_blue
+5 head box 8 12 28 15 12 28 glow_blue
+5 head box 7 13 28 16 18 28 glow_blue
+5 head box 8 19 28 15 19 28 glow_blue
+5 head box 9 20 28 14 20 28 glow_blue

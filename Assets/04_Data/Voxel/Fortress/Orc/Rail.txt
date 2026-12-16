@@ -1,0 +1,13 @@
+# 오크 요새 말뚝 울타리 (한 칸 길이)
+levels 1
+size 12 8 2
+1 box 0 0 0 1 5 1 wood_crude
+1 box 0 6 0 1 6 0 bone
+1 box 3 0 0 4 6 1 wood_crude
+1 box 3 7 0 4 7 0 bone
+1 box 6 0 0 7 4 1 wood_crude
+1 box 6 5 0 7 5 0 bone
+1 box 9 0 0 10 6 1 wood_crude
+1 box 9 7 0 10 7 0 bone
+1 box 0 2 0 11 2 0 rope
+1 box 4 1 0 7 3 0 cloth_red

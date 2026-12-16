@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_IronPlate
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: iron_plate
+  displayName: "\uCCA0\uAC11\uD310"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 662be9986e9865b499eceafbe537e19a, type: 3}
+  blockIcon: {fileID: 21300000, guid: b44377a9d751ccb4bac16c160b802a96, type: 3}
+  color: {r: 0.6509804, g: 0.69803923, b: 0.7490196, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 70
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 6
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484067
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5164507767507511667, guid: 14b6e815d31851d438145f995e00147e, type: 3}
+  - {fileID: 1404402013580887239, guid: a8a8293939746af44a9ddf7b07bdcb20, type: 3}
+  - {fileID: 4856517247905020648, guid: f376f7d09073d2946a8e333691e5b02b, type: 3}
+  - {fileID: 9174244437641167068, guid: b69eb87ffe7e0014ea583b2b527b74ca, type: 3}
+  - {fileID: 9190487289584829029, guid: 4be06703562532646ac83783649fce0a, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484067
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 6
+        toSource: 0

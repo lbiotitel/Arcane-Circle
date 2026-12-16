@@ -1,0 +1,246 @@
+# 통나무 발사대 (공용 포탑, 세로 2칸) — 홈통에 통째로 깎은 통나무를 얹었다
+size 12 20 24
+piece log_launcher
+head 6 4 12 1
+head 6 6 12 2
+head 6 8 12 3
+head 6 10 12 4-5
+muzzle 6 8 23 1
+muzzle 6 10 23 2
+muzzle 6 12 23 3
+muzzle 6 14 23 4-5
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 0 0 0 11 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1 box 3 1 4 8 3 19 wood
+2 box 2 2 3 9 5 20 wood
+3 box 2 2 2 9 7 21 wood
+4-5 box 2 2 2 9 9 21 wood
+2 box 2 3 3 9 3 20 wood_dark
+3 box 2 4 2 9 4 21 iron
+4-5 box 2 4 2 9 4 21 gold
+4-5 box 2 8 2 9 8 21 gold
+1 box 1 1 5 1 3 7 wood_dark
+1 box 1 1 6 1 2 6 iron
+2 box 1 1 5 1 4 7 wood_dark
+2 box 1 2 4 1 3 8 wood_dark
+2 box 1 2 6 1 3 6 iron
+3 box 1 1 4 1 6 8 wood_dark
+3 box 1 2 3 1 5 9 wood_dark
+3 box 1 3 6 1 4 6 gold
+4-5 box 1 1 4 1 6 8 wood_dark
+4-5 box 1 2 3 1 5 9 wood_dark
+4-5 box 1 3 6 1 4 6 gold
+1 box 10 1 5 10 3 7 wood_dark
+1 box 10 1 6 10 2 6 iron
+2 box 10 1 5 10 4 7 wood_dark
+2 box 10 2 4 10 3 8 wood_dark
+2 box 10 2 6 10 3 6 iron
+3 box 10 1 4 10 6 8 wood_dark
+3 box 10 2 3 10 5 9 wood_dark
+3 box 10 3 6 10 4 6 gold
+4-5 box 10 1 4 10 6 8 wood_dark
+4-5 box 10 2 3 10 5 9 wood_dark
+4-5 box 10 3 6 10 4 6 gold
+1 box 1 1 16 1 3 18 wood_dark
+1 box 1 1 17 1 2 17 iron
+2 box 1 1 16 1 4 18 wood_dark
+2 box 1 2 15 1 3 19 wood_dark
+2 box 1 2 17 1 3 17 iron
+3 box 1 1 15 1 6 19 wood_dark
+3 box 1 2 14 1 5 20 wood_dark
+3 box 1 3 17 1 4 17 gold
+4-5 box 1 1 15 1 6 19 wood_dark
+4-5 box 1 2 14 1 5 20 wood_dark
+4-5 box 1 3 17 1 4 17 gold
+1 box 10 1 16 10 3 18 wood_dark
+1 box 10 1 17 10 2 17 iron
+2 box 10 1 16 10 4 18 wood_dark
+2 box 10 2 15 10 3 19 wood_dark
+2 box 10 2 17 10 3 17 iron
+3 box 10 1 15 10 6 19 wood_dark
+3 box 10 2 14 10 5 20 wood_dark
+3 box 10 3 17 10 4 17 gold
+4-5 box 10 1 15 10 6 19 wood_dark
+4-5 box 10 2 14 10 5 20 wood_dark
+4-5 box 10 3 17 10 4 17 gold
+1 cyl 6 12 3 3 3 wood_dark
+2 cyl 6 12 5 5 3.6 iron
+3 cyl 6 12 7 7 4 iron
+4-5 cyl 6 12 9 9 4.4 gold
+5 box 2 6 2 9 6 2 glow_gold
+
+# 머리와 몸
+1 head box 2 4 3 3 7 20 wood
+2 head box 2 6 3 3 9 20 wood
+3 head box 2 8 3 3 11 20 wood
+4-5 head box 2 10 3 3 13 20 wood
+1 head box 8 4 3 9 7 20 wood
+2 head box 8 6 3 9 9 20 wood
+3 head box 8 8 3 9 11 20 wood
+4-5 head box 8 10 3 9 13 20 wood
+1 head box 3 4 3 8 4 20 wood_dark
+2 head box 3 6 3 8 6 20 wood_dark
+3 head box 3 8 3 8 8 20 wood_dark
+4-5 head box 3 10 3 8 10 20 wood_dark
+1 head box 5 5 2 6 5 20 bark
+2 head box 5 7 2 6 7 20 bark
+3 head box 5 9 2 6 9 20 bark
+4-5 head box 5 11 2 6 11 20 bark
+1 head box 4 6 2 7 6 20 bark
+2 head box 4 8 2 7 8 20 bark
+3 head box 4 10 2 7 10 20 bark
+4-5 head box 4 12 2 7 12 20 bark
+1 head box 3 7 2 8 8 20 bark
+2 head box 3 9 2 8 10 20 bark
+3 head box 3 11 2 8 12 20 bark
+4-5 head box 3 13 2 8 14 20 bark
+1 head box 4 9 2 7 9 20 bark
+2 head box 4 11 2 7 11 20 bark
+3 head box 4 13 2 7 13 20 bark
+4-5 head box 4 15 2 7 15 20 bark
+1 head box 5 10 2 6 10 20 bark
+2 head box 5 12 2 6 12 20 bark
+3 head box 5 14 2 6 14 20 bark
+4-5 head box 5 16 2 6 16 20 bark
+1 head box 5 6 2 6 6 2 plank
+2 head box 5 8 2 6 8 2 plank
+3 head box 5 10 2 6 10 2 plank
+4-5 head box 5 12 2 6 12 2 plank
+1 head box 4 7 2 7 8 2 plank
+2 head box 4 9 2 7 10 2 plank
+3 head box 4 11 2 7 12 2 plank
+4-5 head box 4 13 2 7 14 2 plank
+1 head box 5 9 2 6 9 2 plank
+2 head box 5 11 2 6 11 2 plank
+3 head box 5 13 2 6 13 2 plank
+4-5 head box 5 15 2 6 15 2 plank
+1 head box 5 6 21 6 6 21 plank
+2 head box 5 8 21 6 8 21 plank
+3 head box 5 10 21 6 10 21 plank
+4-5 head box 5 12 21 6 12 21 plank
+1 head box 4 7 21 7 8 21 plank
+2 head box 4 9 21 7 10 21 plank
+3 head box 4 11 21 7 12 21 plank
+4-5 head box 4 13 21 7 14 21 plank
+1 head box 5 9 21 6 9 21 plank
+2 head box 5 11 21 6 11 21 plank
+3 head box 5 13 21 6 13 21 plank
+4-5 head box 5 15 21 6 15 21 plank
+1 head box 5 7 22 6 8 22 plank
+2 head box 5 9 22 6 10 22 plank
+3 head box 5 11 22 6 12 22 plank
+4-5 head box 5 13 22 6 14 22 plank
+1 head box 1 5 15 1 8 17 iron
+2 head box 1 7 15 1 10 17 iron
+3 head box 1 9 15 1 12 17 iron
+4-5 head box 1 11 15 1 14 17 iron
+1 head box 10 5 15 10 8 17 iron
+2 head box 10 7 15 10 10 17 iron
+3 head box 10 9 15 10 12 17 iron
+4-5 head box 10 11 15 10 14 17 iron
+2 head box 5 7 7 6 7 7 rope
+3 head box 5 9 7 6 9 7 rope
+4-5 head box 5 11 7 6 11 7 rope
+2 head box 4 8 7 7 8 7 rope
+3 head box 4 10 7 7 10 7 rope
+4-5 head box 4 12 7 7 12 7 rope
+2 head box 3 9 7 8 10 7 rope
+3 head box 3 11 7 8 12 7 rope
+4-5 head box 3 13 7 8 14 7 rope
+2 head box 4 11 7 7 11 7 rope
+3 head box 4 13 7 7 13 7 rope
+4-5 head box 4 15 7 7 15 7 rope
+2 head box 5 12 7 6 12 7 rope
+3 head box 5 14 7 6 14 7 rope
+4-5 head box 5 16 7 6 16 7 rope
+2 head box 5 7 16 6 7 16 rope
+3 head box 5 9 16 6 9 16 rope
+4-5 head box 5 11 16 6 11 16 rope
+2 head box 4 8 16 7 8 16 rope
+3 head box 4 10 16 7 10 16 rope
+4-5 head box 4 12 16 7 12 16 rope
+2 head box 3 9 16 8 10 16 rope
+3 head box 3 11 16 8 12 16 rope
+4-5 head box 3 13 16 8 14 16 rope
+2 head box 4 11 16 7 11 16 rope
+3 head box 4 13 16 7 13 16 rope
+4-5 head box 4 15 16 7 15 16 rope
+2 head box 5 12 16 6 12 16 rope
+3 head box 5 14 16 6 14 16 rope
+4-5 head box 5 16 16 6 16 16 rope
+3 head box 4 10 2 7 10 21 bark
+4-5 head box 4 12 2 7 12 21 bark
+3 head box 3 11 2 8 14 21 bark
+4-5 head box 3 13 2 8 16 21 bark
+3 head box 4 15 2 7 15 21 bark
+4-5 head box 4 17 2 7 17 21 bark
+3 head box 5 10 2 6 10 2 plank
+4-5 head box 5 12 2 6 12 2 plank
+3 head box 4 11 2 7 11 2 plank
+4-5 head box 4 13 2 7 13 2 plank
+3 head box 3 12 2 8 13 2 plank
+4-5 head box 3 14 2 8 15 2 plank
+3 head box 4 14 2 7 14 2 plank
+4-5 head box 4 16 2 7 16 2 plank
+3 head box 5 15 2 6 15 2 plank
+4-5 head box 5 17 2 6 17 2 plank
+3 head box 5 12 2 6 13 2 wood
+4-5 head box 5 14 2 6 15 2 wood
+3 head box 5 9 7 6 9 7 iron
+4-5 head box 5 11 7 6 11 7 iron
+3 head box 3 10 7 8 11 7 iron
+4-5 head box 3 12 7 8 13 7 iron
+3 head box 2 12 7 9 13 7 iron
+4-5 head box 2 14 7 9 15 7 iron
+3 head box 3 14 7 8 15 7 iron
+4-5 head box 3 16 7 8 17 7 iron
+3 head box 5 16 7 6 16 7 iron
+4-5 head box 5 18 7 6 18 7 iron
+3 head box 5 9 16 6 9 16 iron
+4-5 head box 5 11 16 6 11 16 iron
+3 head box 3 10 16 8 11 16 iron
+4-5 head box 3 12 16 8 13 16 iron
+3 head box 2 12 16 9 13 16 iron
+4-5 head box 2 14 16 9 15 16 iron
+3 head box 3 14 16 8 15 16 iron
+4-5 head box 3 16 16 8 17 16 iron
+3 head box 5 16 16 6 16 16 iron
+4-5 head box 5 18 16 6 18 16 iron
+3 head box 5 10 22 6 10 22 iron
+4-5 head box 5 12 22 6 12 22 iron
+3 head box 4 11 22 7 11 22 iron
+4-5 head box 4 13 22 7 13 22 iron
+3 head box 3 12 22 8 13 22 iron
+4-5 head box 3 14 22 8 15 22 iron
+3 head box 4 14 22 7 14 22 iron
+4-5 head box 4 16 22 7 16 22 iron
+3 head box 5 15 22 6 15 22 iron
+4-5 head box 5 17 22 6 17 22 iron
+3 head box 5 12 23 6 13 23 steel
+4-5 head box 5 14 23 6 15 23 steel
+3 head box 5 16 11 6 17 12 bark
+4-5 head box 5 18 11 6 19 12 bark
+3 head box 6 17 12 7 17 13 leaf
+4-5 head box 6 19 12 7 19 13 leaf
+4-5 head box 1 10 3 1 15 4 gold
+4-5 head box 10 10 3 10 15 4 gold
+4-5 head box 5 11 20 6 11 20 gold
+4-5 head box 3 12 20 8 13 20 gold
+4-5 head box 2 14 20 9 15 20 gold
+4-5 head box 3 16 20 8 17 20 gold
+4-5 head box 5 18 20 6 18 20 gold
+5 head box 4 12 11 7 12 12 glow_amber
+5 head box 3 13 11 8 16 12 glow_amber
+5 head box 4 17 11 7 17 12 glow_amber
+5 head box 5 14 2 6 15 2 glow_gold

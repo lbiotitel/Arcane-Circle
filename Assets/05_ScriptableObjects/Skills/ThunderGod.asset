@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_thunder_god
   displayName: "\uB1CC\uC2E0 \uAC15\uB9BC"
+  description: "\uBCBC\uB77D \uC5F4\uB124 \uC904\uAE30\uAC00 \uC274 \uC0C8 \uC5C6\uC774
+    \uB5A8\uC5B4\uC9C4\uB2E4."
   grade: 4
   icon: {fileID: 21300000, guid: e429059f9aef8e34cac4cc51768ddf12, type: 3}
   element: 3

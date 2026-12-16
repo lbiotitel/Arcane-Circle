@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SupplyBarracks
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: supply_barracks
+  displayName: "\uBCF4\uAE09\uB300 \uB9C9\uC0AC"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 64799914fca378648b50529bbe18ef01, type: 3}
+  blockIcon: {fileID: 21300000, guid: daf4fb7ec5e21744e87ff5efea804545, type: 3}
+  color: {r: 0.45, g: 0.37, b: 0.64, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 35
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484082
+    - rid: 5861278050403484083
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8397350204795494070, guid: 315a58c7ac2887c4d9547c46219f7139, type: 3}
+  - {fileID: 6926570494580958167, guid: 841574074c987d244b0afe7dccb28826, type: 3}
+  - {fileID: 2727936096211160245, guid: cbee58c773e459f4ba2cc8cd448e9c51, type: 3}
+  - {fileID: 2109187700512317557, guid: ca2b7f77047f42e489f53cff56e805ef, type: 3}
+  - {fileID: 8025168675385235662, guid: 5ee3545345fdea14796cc1914f3af922, type: 3}
+  unitAttack: {fileID: 11400000, guid: 40420d9912a74ab4c9c4db16016f3df9, type: 2}
+  unitSquad: 3
+  unitCooldown: 14
+  energyCost: 5.5
+  unitLifetime: 20
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: f225e5e4546f24e47b46f82459176662, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484082
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 2
+    - rid: 5861278050403484083
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 3
+        toSource: 0

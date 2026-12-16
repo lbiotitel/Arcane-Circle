@@ -1,0 +1,6 @@
+# 흑요석 들보 (y가 길이 방향, 늘려 쓴다)
+levels 1
+size 4 12 4
+1 box 0 0 0 3 11 3 obsidian
+1 box 1 0 0 2 11 0 lava
+1 box 1 0 3 2 11 3 lava

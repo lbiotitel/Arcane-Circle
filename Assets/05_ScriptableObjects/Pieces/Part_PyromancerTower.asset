@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_PyromancerTower
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: pyromancer_tower
+  displayName: "\uD654\uC5FC\uC220\uC0AC \uD0D1"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: aa49bdc2613e3794298621c46b096e80, type: 3}
+  blockIcon: {fileID: 21300000, guid: 676fbbb7e2c604f4795deeaa1b35c2ba, type: 3}
+  color: {r: 0.71, g: 0.49, b: 0.45, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 2
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484096
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6287723671814888105, guid: 285b9e179edb7a74fad6a3c2980fd4e3, type: 3}
+  - {fileID: 5057853954328599317, guid: e851b4257bcde7642ae47befd7330983, type: 3}
+  - {fileID: 1354356282970035784, guid: aa335d453768fbe4db5750cfe06d57cd, type: 3}
+  - {fileID: 3402277995426880694, guid: 27c72b51d846d0d4c94e00a13ac4b5ad, type: 3}
+  - {fileID: 170619813238205128, guid: 05b7621f80801d74d94dbbf12a57aa0e, type: 3}
+  unitAttack: {fileID: 11400000, guid: 80da6e1cf7348f441bce0cd996f92001, type: 2}
+  unitSquad: 3
+  unitCooldown: 14
+  energyCost: 5.5
+  unitLifetime: 20
+  unitRange: 8
+  unitAnimator: {fileID: 22100000, guid: d83a579382bb7514aaf339be93d626f4, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484096
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 0
+        place: 0
+        burnMultiplier: 0.4

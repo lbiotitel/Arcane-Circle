@@ -1,0 +1,8 @@
+# 거미 발톱
+levels 1
+size 5 3 5
+1 box 2 0 2 2 2 2 horn
+1 box 1 1 2 3 2 2 horn
+1 box 2 1 1 2 2 3 horn
+1 box 1 0 2 3 0 2 lava
+1 box 2 0 1 2 0 3 lava

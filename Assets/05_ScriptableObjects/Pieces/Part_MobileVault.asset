@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_MobileVault
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: mobile_vault
+  displayName: "\uC774\uB3D9 \uAE08\uACE0"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: bcb7497f1650d514787170ac22f9b989, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8a1cbffcc6d37604488ad248acb35520, type: 3}
+  color: {r: 0.62, g: 0.79, b: 0.26, a: 1}
+  kind: 4
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 80
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484052
+  roundGold: 16
+  goldNeedsIntact: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 1518836378399107651, guid: 43de9f3c26508cc4999c66b8678718db, type: 3}
+  - {fileID: 1317092538677151739, guid: da2676ff859c0fa449a1d336ce049746, type: 3}
+  - {fileID: 310822167284771861, guid: 7e810ae9ecb819b4ba0373933ff279e6, type: 3}
+  - {fileID: 1684689989530205001, guid: 1e1db0416dad7d440bc8cf4d30a1eace, type: 3}
+  - {fileID: 434385051639425769, guid: 702fe27972e97c04c98e33722b4f038d, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484052
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 15
+        toSource: 0

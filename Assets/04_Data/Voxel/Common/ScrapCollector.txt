@@ -1,0 +1,68 @@
+# 고철 수집기 (공용 짐칸, 가로 2칸) — 집게 크레인이 고철을 집어 수레에 쌓는다
+size 24 22 12
+piece scrap_collector
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+
+# 고철 수레
+1-2 box 11 1 2 22 4 10 wood
+1-2 box 12 5 3 21 5 9 rust
+1-2 box 14 6 4 18 7 7 iron
+3-5 box 11 2 2 22 7 11 iron
+3-5 box 11 4 1 22 5 1 rust
+3-5 box 12 8 3 21 8 10 rust
+3-5 box 13 9 4 20 10 9 iron
+3-5 box 15 11 5 19 12 8 rust
+3-5 box 16 8 2 17 8 3 steel
+3-5 box 15 9 2 18 9 3 steel
+3-5 box 14 10 2 19 11 3 steel
+3-5 box 15 12 2 18 12 3 steel
+3-5 box 16 13 2 17 13 3 steel
+3-5 box 16 8 2 17 13 3 steel
+3-5 box 14 10 2 19 11 3 steel
+3-5 box 14 8 2 14 8 3 steel
+3-5 box 14 13 2 14 13 3 steel
+3-5 box 19 8 2 19 8 3 steel
+3-5 box 19 13 2 19 13 3 steel
+3-5 box 16 10 1 17 11 2 coal
+3-5 box 20 9 4 21 13 5 steel
+3-5 box 12 9 6 13 14 6 copper
+3-5 box 19 11 8 20 12 9 brass
+3-5 box 13 1 0 14 1 1 wood_dark
+3-5 box 12 2 0 15 3 1 wood_dark
+3-5 box 13 4 0 14 4 1 wood_dark
+3-5 box 19 1 0 20 1 1 wood_dark
+3-5 box 18 2 0 21 3 1 wood_dark
+3-5 box 19 4 0 20 4 1 wood_dark
+
+# 크레인
+1-2 box 2 1 4 7 3 9 stone_dark
+1-2 box 4 4 5 5 10 7 iron
+1-2 box 4 10 5 12 11 6 iron
+1-2 box 12 8 5 12 9 6 steel
+3-5 box 1 2 3 8 5 10 stone_dark
+3-5 box 2 6 4 7 8 9 cloth_orange
+3-5 box 3 7 3 6 8 3 window
+3-5 box 4 9 5 5 18 7 iron
+3-5 box 4 17 5 15 19 7 cloth_orange
+3-5 box 2 16 5 3 19 7 stone_dark
+3-5 box 14 14 6 14 16 6 coal
+3-5 box 12 13 5 16 13 7 steel
+3-5 box 11 11 5 12 12 7 steel
+3-5 box 16 11 5 17 12 7 steel
+3-5 box 4 9 4 4 16 4 coal
+4-5 box 4 20 5 15 20 5 gold
+4-5 box 1 5 2 8 5 2 gold
+5 box 3 7 3 6 8 3 glow_amber
+5 box 13 10 3 13 11 3 glow_gold
+5 box 2 20 6 3 21 7 glow_red

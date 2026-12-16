@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_VengeancePlate
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: vengeance_plate
+  displayName: "\uBCF5\uC218\uC758 \uAC11\uC8FC"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: a2893ef8258bd97408a0b2533159e9ce, type: 3}
+  blockIcon: {fileID: 21300000, guid: 4ef547b49c26f9a4c8bd8f58eba25650, type: 3}
+  color: {r: 0.7, g: 0.74, b: 0.68, a: 1}
+  kind: 2
+  tags: 0300000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 100
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 7
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 15
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483997
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7958846321966988122, guid: 13653f3385499184f9871476ac4dbf4d, type: 3}
+  - {fileID: 5290273722775938724, guid: 7a86a33185718c8408fdf5a4a4879c15, type: 3}
+  - {fileID: 9051628425959936748, guid: 3c5134252fd17b34eaa6c29b1a13bca4, type: 3}
+  - {fileID: 8006037816635903225, guid: 617b612db6fc8f046af4398daa2a9fd8, type: 3}
+  - {fileID: 4346739550775071009, guid: 4acc9745261f22640ab7e9d7471f0f2d, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483997
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 6
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

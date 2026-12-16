@@ -1,0 +1,33 @@
+# 인간 요새 앞 — 두 첨탑 사이의 내리닫이 성문
+levels 1
+size 36 32 9
+1 box 6 0 0 29 20 4 stone
+1 box 5 0 0 30 2 5 stone_dark
+1 box 10 3 3 25 15 5 stone_dark
+1 box 12 3 4 23 14 5 window
+1 box 12 3 5 12 14 5 iron
+1 box 15 3 5 15 14 5 iron
+1 box 18 3 5 18 14 5 iron
+1 box 21 3 5 21 14 5 iron
+1 box 23 3 5 23 14 5 iron
+1 box 12 5 5 23 5 5 iron
+1 box 12 8 5 23 8 5 iron
+1 box 12 11 5 23 11 5 iron
+1 box 12 14 5 23 14 5 iron
+1 box 10 16 3 25 16 6 gold
+1 box 14 17 4 21 20 5 cloth_blue
+1 box 17 18 5 18 19 5 gold
+1 box 6 21 0 9 22 4 stone
+1 box 12 21 0 15 22 4 stone
+1 box 18 21 0 21 22 4 stone
+1 box 24 21 0 27 22 4 stone
+1 cyl 4 4.5 0 23 4 stone
+1 cyl 4 4.5 6 6 4.3 stone_dark
+1 cyl 4 4.5 22 23 4.4 gold
+1 cone 4 4.5 24 7 4.4 roof_blue
+1 box 3 16 8 4 19 8 window
+1 cyl 32 4.5 0 23 4 stone
+1 cyl 32 4.5 6 6 4.3 stone_dark
+1 cyl 32 4.5 22 23 4.4 gold
+1 cone 32 4.5 24 7 4.4 roof_blue
+1 box 31 16 8 32 19 8 window

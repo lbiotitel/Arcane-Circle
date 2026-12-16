@@ -1,0 +1,16 @@
+# 거북 발 — 뭉툭한 발톱
+levels 1
+size 11 3 14
+1 box 3 0 1 7 2 10 moss
+1 box 2 0 2 2 2 10 moss
+1 box 8 0 2 8 2 10 moss
+1 box 1 0 3 1 2 9 moss
+1 box 9 0 3 9 2 9 moss
+1 box 0 0 4 0 2 8 moss
+1 box 10 0 4 10 2 8 moss
+1 box 1 0 11 2 1 13 bone
+1 box 3 0 11 4 2 11 moss
+1 box 5 0 11 6 1 13 bone
+1 box 7 0 11 7 2 11 moss
+1 box 8 0 11 9 1 13 bone
+1 box 5 2 11 6 2 11 moss

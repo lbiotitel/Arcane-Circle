@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_frost_beam
   displayName: "\uB0C9\uAE30 \uAD11\uC120"
+  description: "\uC5BC\uC5B4\uBD99\uB294 \uAD11\uC120\uC744 \uBFDC\uC5B4 \uACC4\uC18D
+    \uC5BC\uB9B0\uB2E4."
   grade: 2
   icon: {fileID: 21300000, guid: ee4840b181f6f8a40aa169bc6a6d3c5d, type: 3}
   element: 2

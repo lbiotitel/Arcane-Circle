@@ -1,0 +1,116 @@
+# 기름 투척기 (공용 포탑, 1칸) — 팔에 검은 기름 항아리를 얹어 던진다, 옆에 기름통
+size 12 20 12
+piece oil_thrower
+head 6 4 6 1
+head 6 6 6 2
+head 6 8 6 3
+head 6 10 6 4-5
+muzzle 6 12 9 1
+muzzle 6 14 9 2
+muzzle 6 16 9 3
+muzzle 6 18 9 4-5
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1 box 1 1 1 2 1 2 wood
+1 box 1 1 9 2 1 10 wood
+1 box 9 1 1 10 1 2 wood
+1 box 9 1 9 10 1 10 wood
+1 box 2 2 2 3 3 3 wood
+1 box 2 2 8 3 3 9 wood
+1 box 8 2 2 9 3 3 wood
+1 box 8 2 8 9 3 9 wood
+1 cyl 6 6 3 3 3.6 wood
+2 box 1 1 1 2 2 2 wood
+2 box 1 1 9 2 2 10 wood
+2 box 9 1 1 10 2 2 wood
+2 box 9 1 9 10 2 10 wood
+2 box 2 3 2 3 4 3 wood
+2 box 2 3 8 3 4 9 wood
+2 box 8 3 2 9 4 3 wood
+2 box 8 3 8 9 4 9 wood
+2 cyl 6 6 5 5 3.6 wood
+3 box 1 2 1 2 4 2 wood
+3 box 1 2 9 2 4 10 wood
+3 box 9 2 1 10 4 2 wood
+3 box 9 2 9 10 4 10 wood
+3 box 2 5 2 3 6 3 wood
+3 box 2 5 8 3 6 9 wood
+3 box 8 5 2 9 6 3 wood
+3 box 8 5 8 9 6 9 wood
+3 cyl 6 6 2 6 1.5 wood
+3 cyl 6 6 7 7 4.2 iron
+3 cyl 6 6 4 4 2 gold
+4-5 box 1 2 1 2 5 2 wood
+4-5 box 1 2 9 2 5 10 wood
+4-5 box 9 2 1 10 5 2 wood
+4-5 box 9 2 9 10 5 10 wood
+4-5 box 2 6 2 3 8 3 wood
+4-5 box 2 6 8 3 8 9 wood
+4-5 box 8 6 2 9 8 3 wood
+4-5 box 8 6 8 9 8 9 wood
+4-5 cyl 6 6 2 8 1.5 iron
+4-5 cyl 6 6 9 9 4.4 gold
+5 cyl 6 6 5 5 2.4 glow_gold
+
+# 머리와 몸
+1 head box 3 4 3 8 5 9 wood
+2 head box 3 6 3 8 7 9 wood
+3 head box 3 8 3 8 9 9 wood
+4-5 head box 3 10 3 8 11 9 wood
+1 head box 3 6 5 3 8 6 wood_dark
+2 head box 3 8 5 3 10 6 wood_dark
+3 head box 3 10 5 3 12 6 wood_dark
+4-5 head box 3 12 5 3 14 6 wood_dark
+1 head box 8 6 5 8 8 6 wood_dark
+2 head box 8 8 5 8 10 6 wood_dark
+3 head box 8 10 5 8 12 6 wood_dark
+4-5 head box 8 12 5 8 14 6 wood_dark
+1 head box 3 8 5 8 8 6 iron
+2 head box 3 10 5 8 10 6 iron
+3 head box 3 12 5 8 12 6 iron
+4-5 head box 3 14 5 8 14 6 iron
+1 head box 5 7 2 6 8 7 wood_dark
+2 head box 5 9 2 6 10 7 wood_dark
+3 head box 5 11 2 6 12 7 wood_dark
+4-5 head box 5 13 2 6 14 7 wood_dark
+1 head box 4 8 0 7 8 3 wood_dark
+2 head box 4 10 0 7 10 3 wood_dark
+3 head box 4 12 0 7 12 3 wood_dark
+4-5 head box 4 14 0 7 14 3 wood_dark
+1 head box 4 9 0 7 11 3 leather
+2 head box 4 11 0 7 13 3 leather
+3 head box 4 13 0 7 15 3 leather
+4-5 head box 4 15 0 7 17 3 leather
+1 head box 5 12 1 6 12 2 coal
+2 head box 5 14 1 6 14 2 coal
+3 head box 5 16 1 6 16 2 coal
+4-5 head box 5 18 1 6 18 2 coal
+3 head box 3 13 1 8 15 2 leather
+4-5 head box 3 15 1 8 17 2 leather
+3 head box 4 16 0 7 16 3 leather
+4-5 head box 4 18 0 7 18 3 leather
+3 head box 5 16 1 6 17 2 coal
+4-5 head box 5 18 1 6 19 2 coal
+3 head box 4 14 0 7 14 0 cloth_orange
+4-5 head box 4 16 0 7 16 0 cloth_orange
+4-5 head box 4 14 7 7 15 8 gold
+5 head box 5 19 1 6 19 2 fire
+5 head box 5 16 0 6 16 0 glow_amber
+
+# 기름통과 웅덩이
+1-5 cyl 2.5 3 1 1 2.2 coal
+1-5 box 9 1 1 10 4 2 iron
+2-5 box 8 1 0 10 4 2 iron
+2-5 box 8 3 0 10 3 2 cloth_orange
+3-5 cyl 2.5 3 2 2 2.4 coal
+3-5 box 8 2 0 11 6 2 iron
+3-5 box 8 4 0 11 4 2 cloth_orange
+3-5 box 9 7 1 10 7 1 coal
+5 box 2 3 2 2 4 2 fire

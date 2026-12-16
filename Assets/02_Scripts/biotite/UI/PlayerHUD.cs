@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Combat;
 using Currencies;
 using DG.Tweening;
 using TMPro;
@@ -13,10 +14,6 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private RectTransform goldIcon;      // 얻을 때 톡 튀는 아이콘
     private double goldShown;      // 지금 화면에 보이는 값 (카운트업 시작점)
 
-    [SerializeField] private TMP_Text essenceLabel;
-    [SerializeField] private RectTransform essenceIcon;
-    private double essenceShown;
-
     [SerializeField] private TMP_Text ticketLabel;
     [SerializeField] private RectTransform ticketIcon;
     private double ticketShown;
@@ -28,12 +25,18 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private SkillSlotView basicAttackSlot;
     [SerializeField] private SkillSlotView[] skillSlots;
 
-    public event Action<int> OnSkillHovered;   // 마우스를 올린 스킬 칸 번호
-    public event Action OnSkillHoverEnded;
+    [SerializeField] private DamageTextSpawner damageText;   // 체력 막대 위에 띄울 받은 피해 숫자
+    private readonly Vector3[] hpBarCorners = new Vector3[4];
 
-    /// <summary>스킬 칸의 마우스 올림·나감을 구독한다.</summary>
+    public event Action<int> OnSkillHovered;   // 마우스를 올린 스킬 칸 번호
+    public event Action OnBasicAttackHovered;
+    public event Action OnSkillHoverEnded;     // 스킬 칸·평타 칸에서 나감
+
+    /// <summary>평타 칸·스킬 칸의 마우스 올림·나감을 구독한다.</summary>
     private void Awake()
     {
+        basicAttackSlot.OnHoverEntered += HandleBasicAttackHoverEntered;
+        basicAttackSlot.OnHoverExited += HandleSlotHoverExited;
         foreach (SkillSlotView slot in skillSlots)
         {
             slot.OnHoverEntered += HandleSlotHoverEntered;
@@ -41,9 +44,14 @@ public class PlayerHUD : MonoBehaviour
         }
     }
 
-    /// <summary>스킬 칸 구독을 해제한다.</summary>
+    /// <summary>평타 칸·스킬 칸 구독을 해제한다.</summary>
     private void OnDestroy()
     {
+        if (basicAttackSlot != null)
+        {
+            basicAttackSlot.OnHoverEntered -= HandleBasicAttackHoverEntered;
+            basicAttackSlot.OnHoverExited -= HandleSlotHoverExited;
+        }
         foreach (SkillSlotView slot in skillSlots)
         {
             if (slot == null) continue;
@@ -57,6 +65,13 @@ public class PlayerHUD : MonoBehaviour
     private void HandleSlotHoverEntered(SkillSlotView slot)
     {
         OnSkillHovered?.Invoke(Array.IndexOf(skillSlots, slot));
+    }
+
+    /// <summary>평타 칸에 마우스가 올라왔음을 알린다.</summary>
+    /// <param name="slot">평타 칸</param>
+    private void HandleBasicAttackHoverEntered(SkillSlotView slot)
+    {
+        OnBasicAttackHovered?.Invoke();
     }
 
     /// <summary>칸에서 나갔음을 알린다.</summary>
@@ -79,6 +94,22 @@ public class PlayerHUD : MonoBehaviour
     public void SetHp(double hp, double maxHp)
     {
         hpBar.SetHp(hp, maxHp);
+    }
+
+    /// <summary>체력 막대 위에 보호막을 그린다.</summary>
+    /// <param name="amount">보호막 양</param>
+    public void SetShield(double amount)
+    {
+        hpBar.SetShield(amount);
+    }
+
+    /// <summary>체력 막대 아래 가운데에 받은 피해 숫자를 띄운다 (막대가 화면 맨 위라 아래로 떨어뜨림).</summary>
+    /// <param name="result">받은 피해</param>
+    public void ShowDamage(DamageResult result)
+    {
+        ((RectTransform)hpBar.transform).GetWorldCorners(hpBarCorners);   // 0: 왼쪽 아래, 3: 오른쪽 아래
+        Vector3 bottom = (hpBarCorners[0] + hpBarCorners[3]) * 0.5f;
+        damageText.ShowOnScreen(RectTransformUtility.WorldToScreenPoint(null, bottom), result, true);
     }
 
     /// <summary>평타 칸에 아이콘을 넣는다. null이면 칸을 숨긴다.</summary>
@@ -162,9 +193,6 @@ public class PlayerHUD : MonoBehaviour
             case ECurrencyType.Gold:
                 goldShown = amount;
                 break;
-            case ECurrencyType.Essence:
-                essenceShown = amount;
-                break;
             case ECurrencyType.Ticket:
                 ticketShown = amount;
                 break;
@@ -181,8 +209,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldLabel;
-            case ECurrencyType.Essence:
-                return essenceLabel;
             case ECurrencyType.Ticket:
                 return ticketLabel;
             default:
@@ -199,8 +225,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldIcon;
-            case ECurrencyType.Essence:
-                return essenceIcon;
             case ECurrencyType.Ticket:
                 return ticketIcon;
             default:
@@ -217,8 +241,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldShown;
-            case ECurrencyType.Essence:
-                return essenceShown;
             case ECurrencyType.Ticket:
                 return ticketShown;
             default:

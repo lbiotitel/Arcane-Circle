@@ -1,0 +1,8 @@
+# 짐승 정강이 (아래가 무릎, 위가 발목)
+levels 1
+size 11 14 11
+1 cyl 5.5 5.5 0 13 4.6 hide
+1 cyl 5.5 5.5 0 3 5.4 hide
+1 cyl 5.5 5.5 8 11 5 rust
+1 box 5 9 10 5 10 10 bone
+1 box 5 9 0 5 10 0 bone

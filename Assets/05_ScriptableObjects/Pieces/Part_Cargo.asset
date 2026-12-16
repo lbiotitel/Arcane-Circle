@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_Cargo
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: cargo
+  displayName: "\uC9D0\uCE78"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 8bac9ffdc09c3ab408042cb47b4d9008, type: 3}
+  blockIcon: {fileID: 21300000, guid: 30ab4b7a0072a574d9ea75ebdf0237dc, type: 3}
+  color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+  kind: 4
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 20
+  stats:
+  - type: 31
+    modType: 0
+    value: 3
+  rules: []
+  abilities: []
+  roundGold: 8
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 87443058766084346, guid: dcec76b63a3a25e45896a3041ad70d42, type: 3}
+  - {fileID: 173274961293120887, guid: 45c205171bddf474bbe9ad75ba86594e, type: 3}
+  - {fileID: 9171779670090232, guid: 79e7fcd3bf63ed54c8d3885cd3e40118, type: 3}
+  - {fileID: 1047772569676529096, guid: fac8acbc71ba0b3489df8c10f048eb63, type: 3}
+  - {fileID: 7734120576075390281, guid: fe7b6bda6bbd42348ac8ec345326e7e5, type: 3}
+  references:
+    version: 2
+    RefIds: []

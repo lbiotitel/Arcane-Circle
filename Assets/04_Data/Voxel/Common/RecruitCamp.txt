@@ -1,0 +1,71 @@
+# 신병 훈련소 (공용 지원 장치, 가로 2칸) — 허수아비와 목검 거치대, 장애물 벽이 있는 훈련장
+size 24 18 12
+piece training_ground
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+
+# 훈련장 모래와 벽
+1-5 box 1 1 1 22 1 10 hay
+3-5 box 1 2 1 22 2 10 hay
+1-2 box 1 1 10 22 4 11 wood
+3-5 box 0 2 10 23 7 11 wood
+3-5 box 0 8 10 1 10 11 wood_dark
+3-5 box 22 8 10 23 10 11 wood_dark
+3-5 box 5 2 9 5 7 9 rope
+3-5 box 8 2 9 8 7 9 rope
+3-5 box 5 4 9 8 4 9 rope
+3-5 box 5 6 9 8 6 9 rope
+
+# 허수아비
+1-5 box 5 2 4 6 5 5 wood
+1-2 box 4 5 4 7 7 5 cloth_red
+1-2 box 2 6 4 9 6 5 wood
+1-2 box 5 8 4 6 9 5 hay
+3-5 box 4 6 4 7 10 6 cloth_red
+3-5 box 1 9 5 10 9 5 wood
+3-5 box 4 11 3 7 14 6 hay
+3-5 box 3 14 2 8 14 7 iron
+3-5 box 4 15 3 7 15 6 iron
+3-5 box 4 12 2 4 12 2 coal
+3-5 box 7 12 2 7 12 2 coal
+3-5 box 9 6 3 10 6 4 wood
+3-5 box 8 7 3 11 8 4 wood
+3-5 box 9 9 3 10 9 4 wood
+3-5 box 1 6 4 1 13 4 steel
+
+# 목검 거치대
+1-5 box 13 2 5 13 5 6 wood_dark
+1-5 box 21 2 5 21 5 6 wood_dark
+1-5 box 13 5 5 21 5 5 wood
+3-5 box 13 6 5 13 8 6 wood_dark
+3-5 box 21 6 5 21 8 6 wood_dark
+3-5 box 13 8 5 21 8 5 wood
+1-2 box 15 2 4 15 8 4 plank
+1-2 box 18 2 4 18 8 4 plank
+3-5 box 15 3 4 15 13 4 plank
+3-5 box 14 5 4 16 5 4 wood
+3-5 box 18 3 4 18 13 4 plank
+3-5 box 17 5 4 19 5 4 wood
+3-5 box 20 3 4 20 12 4 steel
+
+# 깃발과 과녁
+3-5 box 12 3 9 12 17 9 wood_dark
+3-5 box 13 12 9 18 17 9 cloth_blue
+3-5 box 15 13 8 16 16 8 gold
+4-5 box 0 8 9 23 8 9 gold
+4-5 box 0 11 10 1 11 11 gold
+4-5 box 22 11 10 23 11 11 gold
+5 box 4 12 2 4 12 2 glow_gold
+5 box 7 12 2 7 12 2 glow_gold
+5 box 15 13 7 16 16 7 glow_gold
+5 box 18 9 4 18 13 4 glow_blue

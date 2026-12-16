@@ -1,0 +1,11 @@
+# 뒤 마디에 선 불 화로
+levels 1
+size 8 14 8
+1 box 3 0 3 4 5 4 obsidian
+1 cyl 4 4 6 6 2.6 obsidian
+1 cyl 4 4 7 8 4 basalt
+1 cyl 4 4 9 9 3.2 lava
+1 box 2 10 2 5 11 5 fire
+1 box 3 12 3 4 13 4 fire
+1 box 0 8 3 0 10 4 horn
+1 box 7 8 3 7 10 4 horn

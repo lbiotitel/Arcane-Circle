@@ -17,7 +17,6 @@ namespace Enemies.UI
         private const string HEAD_COLOR = "#FFE9C2";     // 소제목 글자색
 
         [SerializeField] private Button closeButton;
-        [SerializeField] private Button treeTabButton;    // 패시브 트리 탭으로 바꾸는 버튼
         [SerializeField] private Button skillTabButton;   // 스킬 등록 탭으로 바꾸는 버튼
 
         [SerializeField] private TMP_Text seenCountText;          // "발견 n / 전체"
@@ -41,7 +40,6 @@ namespace Enemies.UI
         private void Awake()
         {
             closeButton.onClick.AddListener(CloseSelf);
-            treeTabButton.onClick.AddListener(HandleTreeTabClicked);
             skillTabButton.onClick.AddListener(HandleSkillTabClicked);
         }
 
@@ -49,7 +47,6 @@ namespace Enemies.UI
         private void OnDestroy()
         {
             closeButton.onClick.RemoveListener(CloseSelf);
-            treeTabButton.onClick.RemoveListener(HandleTreeTabClicked);
             skillTabButton.onClick.RemoveListener(HandleSkillTabClicked);
             foreach (BestiaryCellView cell in cells) cell.OnClicked -= HandleCellClicked;
             foreach (BestiaryDropRowView row in dropRows)
@@ -130,7 +127,7 @@ namespace Enemies.UI
             if (data.BasicAttack != null)
             {
                 double speed = data.Stats.GetBaseValue(EStatType.AttackSpeed);
-                float interval = data.BasicAttack.AttackInterval / (float)(speed > 0d ? speed : 1d);
+                double interval = speed > 0d ? 1d / speed : 1d;   // 공격 속도 = 초당 평타 횟수
                 builder.Append($"{data.BasicAttack.DisplayName}  {interval:0.##}초마다  <color={DAMAGE_COLOR}>×{data.BasicAttack.SkillDamage:0.##}</color>\n");
             }
             else builder.Append("없음\n");
@@ -191,12 +188,6 @@ namespace Enemies.UI
         private void HandleDropHoverExited(BestiaryDropRowView row)
         {
             tooltip.Hide();
-        }
-
-        /// <summary>패시브 트리 탭으로 바꿔 달라고 요청한다.</summary>
-        private void HandleTreeTabClicked()
-        {
-            Managers.Event.Publish(new SkillTreeOpenRequestedEvent());
         }
 
         /// <summary>스킬 등록 탭으로 바꿔 달라고 요청한다.</summary>

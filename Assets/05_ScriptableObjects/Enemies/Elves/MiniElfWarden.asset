@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniElfWarden
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: elf_warden
+  displayName: "\uC5D8\uD504 \uC218\uD638\uC790"
+  description: "\uC232\uC758 \uACBD\uACC4\uB97C \uC9C0\uD0A4\uB294 \uB178\uB828\uD55C
+    \uC218\uD638\uC790."
+  portrait: {fileID: -148956926, guid: 5b72a78a5c3c6c0498c02854097ffdbb, type: 3}
+  animator: {fileID: 22100000, guid: 2fdb7b8e222598c4cbc96dafb557d7a1, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 30
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 1.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: d48e9afa01cbbf54c80c325990900353, type: 2}
+  skills:
+  - {fileID: 11400000, guid: b3d8be0173633884db664f484af2e650, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: 3fd74756af659024e9f9526a88d42f38, type: 2}
+      chance: 0.35
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 7e874c330a031ab46b5c8c2432c800a3, type: 2}
+      chance: 0.15
+      countRange: {x: 1, y: 1}

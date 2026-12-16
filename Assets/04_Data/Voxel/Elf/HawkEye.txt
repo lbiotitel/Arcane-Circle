@@ -1,0 +1,56 @@
+# 매의 눈 (엘프 지원, 1칸) — 횃대에 앉아 뒤를 노려보는 매
+size 12 20 12
+piece hawk_eye
+
+# 바닥
+1 box 1 0 1 10 0 10 bark_pale
+2 box 0 0 0 11 0 11 bark_pale
+3 box 0 0 0 11 1 11 elf_stone
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# 횃대
+1-2 box 5 1 5 6 5 6 bark
+1-2 box 2 5 5 9 5 6 bark
+3-5 cyl 6 6 2 3 3.4 elf_stone
+3-5 box 5 4 5 6 8 6 bark
+3-5 box 1 8 5 10 8 6 bark
+3-5 box 1 7 5 2 7 6 leaf_jade
+4-5 box 9 7 5 10 7 6 leaf_jade
+
+# 매 (1-2레벨)
+1-2 box 4 6 4 7 9 7 leather
+1-2 box 5 6 3 6 8 3 cloth_white
+1-2 box 4 10 4 7 12 6 cloth_white
+1-2 box 5 10 3 6 10 3 gold
+1-2 box 4 11 3 4 11 3 window
+1-2 box 7 11 3 7 11 3 window
+1-2 box 3 6 5 3 9 8 wood_dark
+1-2 box 8 6 5 8 9 8 wood_dark
+1-2 box 5 5 8 6 6 10 wood_dark
+
+# 날개를 편 큰 매
+3-5 box 4 9 4 7 13 7 leather
+3-5 box 4 9 3 7 12 3 cloth_white
+3-5 box 4 14 3 7 16 6 cloth_white
+3-5 box 5 14 2 6 14 2 gold
+3-5 box 5 13 2 6 13 2 brass
+3-5 box 4 15 2 4 15 2 glow_amber
+3-5 box 7 15 2 7 15 2 glow_amber
+3-5 box 4 16 2 5 16 2 leather
+3-5 box 6 16 2 7 16 2 leather
+3-5 box 2 10 5 3 15 6 leather
+3-5 box 8 10 5 9 15 6 leather
+3-5 box 1 11 5 1 17 6 wood_dark
+3-5 box 10 11 5 10 17 6 wood_dark
+3-5 box 0 13 5 0 18 6 wood_dark
+3-5 box 11 13 5 11 18 6 wood_dark
+4-5 box 2 15 5 2 16 6 gold
+4-5 box 9 15 5 9 16 6 gold
+3-5 box 5 7 8 6 10 9 wood_dark
+3-5 box 4 8 3 4 8 4 gold
+3-5 box 7 8 3 7 8 4 gold
+5 box 4 17 4 7 17 5 gold
+5 box 5 18 4 6 18 5 glow_jade
+5 box 0 18 5 0 19 6 glow_jade
+5 box 11 18 5 11 19 6 glow_jade

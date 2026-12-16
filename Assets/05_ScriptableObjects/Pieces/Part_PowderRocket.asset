@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_PowderRocket
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: powder_rocket
+  displayName: "\uD654\uC57D \uB85C\uCF13"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: aa2524c5f94b6474384e0fa38ba57ef6, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0539879ac74c067438e27406e84c28d0, type: 3}
+  color: {r: 0.75, g: 0.79, b: 0.83, a: 1}
+  kind: 1
+  tags: 0100000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483803
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4496944528387774801, guid: 27ba53480ddf16c4d83f711bd80e2b10, type: 3}
+  - {fileID: 4957472757369533623, guid: f4b7f5ca57d24a640bff46763e7f6175, type: 3}
+  - {fileID: 2165198247300076048, guid: 38659d03173ecfb41879046cc0771a84, type: 3}
+  - {fileID: 1028344116381671637, guid: bd085d85ea2e30e4bb3eadd51c111478, type: 3}
+  - {fileID: 1272300812439990171, guid: 4a07325b1e393564695ff0da428bae6e, type: 3}
+  attack: {fileID: 11400000, guid: a6d0460ff6bcac54ba85cbcbf16ebec2, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 8
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.4
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 26
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 2.9
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483803
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 0.8
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

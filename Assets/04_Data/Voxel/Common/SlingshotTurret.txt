@@ -1,0 +1,111 @@
+# 새총 포탑 (공용 포탑, 1칸) — Y자 나뭇가지에 고무줄과 돌멩이를 건 커다란 새총
+size 12 21 12
+piece slingshot_turret
+head 6 4 6 1
+head 6 6 6 2
+head 6 8 6 3
+head 6 10 6 4-5
+muzzle 6 10 10 1
+muzzle 6 12 10 2
+muzzle 6 14 10 3
+muzzle 6 16 10 4-5
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1 cyl 6 6 1 3 2.2 wood
+2 cyl 6 6 1 1 4 wood
+2 cyl 6 6 2 5 2.6 wood
+3 cyl 6 6 2 2 4.8 stone
+3 cyl 6 6 3 6 3.2 stone
+3 cyl 6 6 7 7 4.2 gold
+4-5 cyl 6 6 2 3 5 stone
+4-5 cyl 6 6 4 8 3.4 stone
+4-5 cyl 6 6 6 6 3.8 gold
+4-5 cyl 6 6 9 9 4.6 gold
+5 cyl 6 6 5 5 3.8 glow_gold
+
+# 머리와 몸
+1 head box 5 4 6 6 6 7 bark
+2 head box 5 6 6 6 8 7 bark
+3 head box 5 8 6 6 10 7 bark
+4-5 head box 5 10 6 6 12 7 bark
+1 head box 3 7 6 8 7 7 bark
+2 head box 3 9 6 8 9 7 bark
+3 head box 3 11 6 8 11 7 bark
+4-5 head box 3 13 6 8 13 7 bark
+1 head box 2 8 6 3 9 7 bark
+2 head box 2 10 6 3 11 7 bark
+3 head box 2 12 6 3 13 7 bark
+4-5 head box 2 14 6 3 15 7 bark
+1 head box 8 8 6 9 9 7 bark
+2 head box 8 10 6 9 11 7 bark
+3 head box 8 12 6 9 13 7 bark
+4-5 head box 8 14 6 9 15 7 bark
+1 head box 1 10 6 2 12 7 bark
+2 head box 1 12 6 2 14 7 bark
+3 head box 1 14 6 2 16 7 bark
+4-5 head box 1 16 6 2 18 7 bark
+1 head box 9 10 6 10 12 7 bark
+2 head box 9 12 6 10 14 7 bark
+3 head box 9 14 6 10 16 7 bark
+4-5 head box 9 16 6 10 18 7 bark
+3 head box 1 17 6 2 17 7 bark
+4-5 head box 1 19 6 2 19 7 bark
+3 head box 9 17 6 10 17 7 bark
+4-5 head box 9 19 6 10 19 7 bark
+1 head box 1 11 5 2 11 5 cloth_red
+2 head box 1 13 5 2 13 5 cloth_red
+3 head box 1 15 5 2 15 5 cloth_red
+4-5 head box 1 17 5 2 17 5 cloth_red
+1 head box 9 11 5 10 11 5 cloth_red
+2 head box 9 13 5 10 13 5 cloth_red
+3 head box 9 15 5 10 15 5 cloth_red
+4-5 head box 9 17 5 10 17 5 cloth_red
+1 head box 2 11 4 2 11 4 cloth_red
+2 head box 2 13 4 2 13 4 cloth_red
+3 head box 2 15 4 2 15 4 cloth_red
+4-5 head box 2 17 4 2 17 4 cloth_red
+1 head box 9 11 4 9 11 4 cloth_red
+2 head box 9 13 4 9 13 4 cloth_red
+3 head box 9 15 4 9 15 4 cloth_red
+4-5 head box 9 17 4 9 17 4 cloth_red
+1 head box 3 10 3 3 10 3 cloth_red
+2 head box 3 12 3 3 12 3 cloth_red
+3 head box 3 14 3 3 14 3 cloth_red
+4-5 head box 3 16 3 3 16 3 cloth_red
+1 head box 8 10 3 8 10 3 cloth_red
+2 head box 8 12 3 8 12 3 cloth_red
+3 head box 8 14 3 8 14 3 cloth_red
+4-5 head box 8 16 3 8 16 3 cloth_red
+1 head box 4 9 2 7 11 2 leather
+2 head box 4 11 2 7 13 2 leather
+3 head box 4 13 2 7 15 2 leather
+4-5 head box 4 15 2 7 17 2 leather
+1 head box 5 10 1 6 11 1 cobble
+2 head box 5 12 1 6 13 1 cobble
+3 head box 5 14 1 6 15 1 cobble
+4-5 head box 5 16 1 6 17 1 cobble
+3 head box 4 13 1 7 15 1 cobble
+4-5 head box 4 15 1 7 17 1 cobble
+3 head box 5 13 0 6 15 0 cobble
+4-5 head box 5 15 0 6 17 0 cobble
+2 head box 1 11 6 2 11 7 rope
+3 head box 1 13 6 2 13 7 rope
+4-5 head box 1 15 6 2 15 7 rope
+2 head box 9 11 6 10 11 7 rope
+3 head box 9 13 6 10 13 7 rope
+4-5 head box 9 15 6 10 15 7 rope
+4-5 head box 1 20 6 2 20 7 gold
+4-5 head box 9 20 6 10 20 7 gold
+5 head box 5 16 0 6 16 0 glow_gold
+5 head box 1 20 6 1 20 7 glow_gold
+5 head box 10 20 6 10 20 7 glow_gold
+1-5 box 1 1 1 2 2 2 cobble
+3-5 box 1 2 1 3 3 3 cobble
+3-5 box 9 2 1 10 3 2 stone

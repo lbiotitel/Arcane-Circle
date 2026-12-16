@@ -1,0 +1,105 @@
+# 왕실 깃발 (인간 지원, 1칸) — 깃발은 장대 오른쪽으로, 열마다 앞뒤로 엇갈려 펄럭이는 모양
+size 12 21 12
+piece banner
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 돌·금 모서리 → Lv4 금 징 돌 → Lv5 금 징 돌과 파란 빛 고리(버프 범위)
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 1 3 0 3 moss
+1 box 8 0 8 10 0 10 moss
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 cobble
+3 box 0 1 0 0 1 0 gold
+3 box 11 1 0 11 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 stone_gold
+5 cyl 6 6 1 1 5.9 glow_blue
+5 cyl 6 6 1 1 4.9 stone_gold
+
+# Lv1 나무 그루터기와 장대, 파란 천
+1 box 4 1 4 7 2 7 wood
+1 box 5 3 5 5 13 5 wood_dark
+1 box 6 9 5 7 12 5 cloth_blue
+1 box 8 9 6 9 12 6 cloth_blue
+1 box 10 9 5 10 12 5 cloth_blue
+
+# Lv2 돌 받침, 흰 테 깃발, 쇠 창촉
+2 box 3 1 3 8 2 8 stone
+2 box 4 3 4 7 3 7 stone_dark
+2 box 5 4 5 5 15 5 wood_dark
+2 box 5 16 5 5 16 5 iron
+2 box 6 10 5 7 14 5 cloth_white
+2 box 8 10 6 9 14 6 cloth_white
+2 box 10 10 5 10 14 5 cloth_white
+2 box 6 11 5 7 13 5 cloth_blue
+2 box 8 11 6 9 13 6 cloth_blue
+
+# Lv3 2단 돌 받침, 금 창촉, 문장 깃발, 왼쪽 작은 깃발
+3 box 3 2 3 8 3 8 stone
+3 box 4 4 4 7 4 7 stone
+3 box 5 5 5 5 16 5 wood_dark
+3 box 5 17 5 5 18 5 gold
+3 box 6 10 5 7 15 5 cloth_white
+3 box 8 10 6 9 15 6 cloth_white
+3 box 10 10 5 11 15 5 cloth_white
+3 box 6 11 5 7 14 5 cloth_blue
+3 box 8 11 6 9 14 6 cloth_blue
+3 box 10 11 5 10 14 5 cloth_blue
+3 box 8 12 6 8 13 6 gold
+3 box 9 12 6 9 12 6 gold
+3 box 2 13 5 4 14 5 cloth_white
+3 box 3 13 5 4 13 5 cloth_blue
+
+# Lv4~ 금 띠 받침과 높은 장대, 큰 문장 깃발
+4-5 box 3 2 3 8 3 8 stone_gold
+4-5 box 3 4 3 8 4 8 gold
+4-5 box 4 5 4 7 5 7 stone
+4-5 box 5 6 5 5 17 5 wood_dark
+4-5 box 5 18 5 5 19 5 gold
+4 box 6 9 5 7 16 5 cloth_white
+4 box 8 9 6 9 16 6 cloth_white
+4 box 10 9 5 11 16 5 cloth_white
+4 box 6 10 5 7 15 5 cloth_blue
+4 box 8 10 6 9 15 6 cloth_blue
+4 box 10 10 5 10 15 5 cloth_blue
+4 box 7 12 5 7 12 5 gold
+4 box 8 11 6 8 14 6 gold
+4 box 9 12 6 9 13 6 gold
+4 box 2 14 5 4 15 5 cloth_white
+4 box 3 14 5 4 14 5 cloth_blue
+
+# Lv4 앞 모서리 작은 장대와 삼각기
+4 box 1 2 1 1 10 1 wood_dark
+4 box 10 2 1 10 10 1 wood_dark
+4 box 0 8 1 0 10 1 cloth_blue
+4 box 0 9 0 0 9 0 cloth_white
+4 box 11 8 1 11 10 1 cloth_blue
+4 box 11 9 0 11 9 0 cloth_white
+
+# Lv5 크게 펼친 왕실 깃발, 빛나는 문장과 구슬, 앞 화로, 뒤 삼각기
+5 box 6 8 5 7 17 5 cloth_white
+5 box 8 8 6 9 17 6 cloth_white
+5 box 10 8 5 11 17 5 cloth_white
+5 box 6 9 5 7 16 5 cloth_blue
+5 box 8 9 6 9 16 6 cloth_blue
+5 box 10 9 5 10 16 5 cloth_blue
+5 box 7 12 5 7 13 5 gold
+5 box 8 11 6 8 15 6 gold
+5 box 9 12 6 9 14 6 gold
+5 box 8 13 6 8 13 6 glow_gold
+5 box 6 8 5 7 8 5 gold
+5 box 8 8 6 9 8 6 gold
+5 box 10 8 5 11 8 5 gold
+5 box 5 20 5 5 20 5 glow_gold
+5 box 2 14 5 4 16 5 cloth_white
+5 box 3 15 5 4 15 5 cloth_blue
+5 box 1 2 1 2 3 2 iron
+5 box 1 4 1 2 4 2 fire
+5 box 9 2 1 10 3 2 iron
+5 box 9 4 1 10 4 2 fire
+5 box 1 2 10 1 12 10 wood_dark
+5 box 10 2 10 10 12 10 wood_dark
+5 box 0 9 10 0 12 10 cloth_blue
+5 box 11 9 10 11 12 10 cloth_blue
+5 box 0 13 10 0 13 10 gold
+5 box 11 13 10 11 13 10 gold

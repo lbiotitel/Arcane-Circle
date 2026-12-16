@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3178c613c9390041a4507965b9e7933, type: 3}
+  m_Name: Fortress_Merchant
+  m_EditorClassIdentifier: Game::WagonSystem.FortressData
+  deckModel: {fileID: 677357525656887325, guid: ed2424ec6afe97442b28a4b3b2acbd4a, type: 3}
+  railModel: {fileID: 0}
+  hullModel: {fileID: 5867263462677901045, guid: 30bfc92861cd7b241b6a0f262104655b, type: 3}
+  frontModel: {fileID: 4384239382703444086, guid: 0b2c70c37b1326840a2ff4a7eb8c08d9, type: 3}
+  backModel: {fileID: 3581969270591096614, guid: d8de490f4025d5b419b57e0485a7b9d7, type: 3}
+  deckTop: 1.55
+  shoulderModel: {fileID: 9217060511877116744, guid: bcbfee232912d9b4c8b0778ea484669e, type: 3}
+  beamModel: {fileID: 5984928374411117284, guid: f2122a657e81c6d4fbd36f6c46c73ea5, type: 3}
+  postModel: {fileID: 0}
+  smokePrefab: {fileID: 0}
+  pairs: 2
+  shoulderInset: 0.75
+  hipHeight: 0.65
+  wheelModel: {fileID: 0}
+  crystalModel: {fileID: 0}
+  circleModel: {fileID: 0}
+  thighModel: {fileID: 7409020276629684248, guid: 27d0079228be64046889bec63a16ff51, type: 3}
+  shinModel: {fileID: 6176352816200951227, guid: 0a32556e34bea5140b1f5cacfb1bff15, type: 3}
+  footModel: {fileID: 738856850898812280, guid: 27d4e1d9d66f2ac4ab7f77c2bf583fb1, type: 3}
+  gearModel: {fileID: 0}
+  dustPrefab: {fileID: 526385919660150937, guid: 042d610c2e7c6534a81d91acd591acda, type: 3}
+  kneeDirection: {x: 1, y: 0.5, z: 0}
+  footOut: 0
+  footSpread: 0.25
+  sidePace: 0
+  stride: 0.7
+  stance: 0.62
+  footLift: 0.2
+  bodyBounce: 0.05

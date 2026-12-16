@@ -1,0 +1,8 @@
+# 드워프 요새 가장자리 흉벽 (한 칸 길이, x 방향)
+levels 1
+size 12 5 2
+1 box 0 0 0 11 2 1 granite_brass
+1 box 0 3 0 3 4 1 granite
+1 box 8 3 0 11 4 1 granite
+1 box 0 4 0 3 4 1 brass
+1 box 8 4 0 11 4 1 brass

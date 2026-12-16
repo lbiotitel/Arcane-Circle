@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_FateGear
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: fate_gear
+  displayName: "\uC6B4\uBA85\uC758 \uD1B1\uB2C8"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 64be2dd89a36fcc49a30399ec76d7b65, type: 3}
+  blockIcon: {fileID: 21300000, guid: aaebd1682e3e2d747a1142d8d417e5f6, type: 3}
+  color: {r: 0.43, g: 0.73, b: 0.75, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 60
+  stats: []
+  rules:
+  - rid: 5861278050403484116
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1067362249176090871, guid: af0b085025b3ed4449c8f07278a81afe, type: 3}
+  - {fileID: 7037175262101022436, guid: fe3f214d10393d4418df743caf9e3a7e, type: 3}
+  - {fileID: 3600538404060573555, guid: e32e0087cc7d56946a89943d4309fb9e, type: 3}
+  - {fileID: 8892457587112603272, guid: 624ecadff00d65f4c818048def55c41e, type: 3}
+  - {fileID: 4348180918456437690, guid: 1bbe5fbe3c2d3dd4da0413e56f1a2d06, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484116
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 44
+        value: 1
+        max: 0
+        status: 0

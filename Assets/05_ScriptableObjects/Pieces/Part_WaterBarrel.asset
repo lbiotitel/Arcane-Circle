@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_WaterBarrel
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: water_barrel
+  displayName: "\uBB3C\uD1B5"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: a00587f1e08f1bd40a03733722a81810, type: 3}
+  blockIcon: {fileID: 21300000, guid: f6c4f4d107b6aa444b122644e971c736, type: 3}
+  color: {r: 0.66, g: 0.92, b: 0.77, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats:
+  - type: 31
+    modType: 0
+    value: 2
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483968
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8203463170105382530, guid: 8e3d0e04b6501474a951dca9838f1270, type: 3}
+  - {fileID: 7730203156045137102, guid: d9919273ab9f2cb4a89e6e5467d03a5b, type: 3}
+  - {fileID: 5390882359932922360, guid: cb09dab7111344f42be57a9a63f933a8, type: 3}
+  - {fileID: 8268208879972211386, guid: 433b2277dc3b5ca4880e6f23f06c3cf2, type: 3}
+  - {fileID: 3475833180235570706, guid: ef624a1b029e90a46aaead8ec9961766, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483968
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 3

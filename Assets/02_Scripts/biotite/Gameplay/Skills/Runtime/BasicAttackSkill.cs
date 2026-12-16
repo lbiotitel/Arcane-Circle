@@ -7,11 +7,16 @@ namespace Skills
     // 공격 간격(공격 속도 반영)마다 노린 대상(없으면 조준점)으로 한 발 쏘는 평타
     public class BasicAttackSkill : SkillBase
     {
+        private const float BASE_INTERVAL = 1f;    // 공격 속도 1(초당 1회)일 때 간격 (초)
         private const float MIN_INTERVAL = 0.1f;   // 공격 속도가 아무리 높아도 이보다 짧아지지 않는 간격 (초)
 
         private readonly BasicAttackSkillData data;
         private float wait;       // 다음 평타까지 남은 시간 (초)
         private float interval;   // 마지막 평타에 쓴 간격 (초)
+        private double multiplier = 1d;    // 다음 평타의 피해 배율
+        private double critChance = -1d;   // 다음 평타의 크리티컬 확률, 음수면 시전자 스탯
+
+        public bool IsReady => wait <= 0f;
 
         public override float CooldownRatio => interval > 0f ? Mathf.Clamp01(wait / interval) : 0f;
 
@@ -39,19 +44,35 @@ namespace Skills
         public override bool TryCast(Entity self, ITargetable target, Vector3 aimPoint)
         {
             if (wait > 0f || data.Vfx == null) return false;
-            interval = GetInterval(self.Stats);
-            wait = interval;
-            caster.Launch(new SkillContext(self, data, data.SkillDamage, aimPoint, target));
+            Skip(self);
+            caster.Launch(new SkillContext(self, data, data.SkillDamage * multiplier, aimPoint, target, null, critChance));
             return true;
         }
 
-        /// <summary>공격 속도 스탯을 반영한 평타 간격을 구한다. 스탯이 없으면 기본 간격이다.</summary>
+        /// <summary>다음 평타의 피해 배율과 크리티컬 확률을 정한다.</summary>
+        /// <param name="damageMultiplier">피해 배율</param>
+        /// <param name="chance">크리티컬 확률, 음수면 시전자 스탯</param>
+        public void SetShot(double damageMultiplier, double chance)
+        {
+            multiplier = damageMultiplier;
+            critChance = chance;
+        }
+
+        /// <summary>쏘지 않고 다음 평타까지 기다리게 한다.</summary>
+        /// <param name="self">시전자</param>
+        public void Skip(Entity self)
+        {
+            interval = GetInterval(self.Stats);
+            wait = interval;
+        }
+
+        /// <summary>공격 속도 스탯(초당 평타 횟수)으로 평타 간격을 구한다. 스탯이 없으면 기준 간격이다.</summary>
         /// <param name="stats">시전자 스탯</param>
         /// <returns>평타 간격 (초)</returns>
         private float GetInterval(StatContainer stats)
         {
             double speed = stats.Contains(EStatType.AttackSpeed) ? stats.GetValue(EStatType.AttackSpeed) : 1d;
-            return speed > 0d ? Mathf.Max(MIN_INTERVAL, (float)(data.AttackInterval / speed)) : data.AttackInterval;
+            return speed > 0d ? Mathf.Max(MIN_INTERVAL, (float)(BASE_INTERVAL / speed)) : BASE_INTERVAL;
         }
     }
 }

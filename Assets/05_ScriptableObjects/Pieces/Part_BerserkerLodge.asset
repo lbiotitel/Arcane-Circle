@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_BerserkerLodge
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: berserker_lodge
+  displayName: "\uAD11\uC804\uC0AC \uB9C9\uC0AC"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: d1eab62d3dd46244ca1027d8b584c3a9, type: 3}
+  blockIcon: {fileID: 21300000, guid: 43cba461335405146b606ab7db685ef9, type: 3}
+  color: {r: 0.76, g: 0.61, b: 0.55, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats:
+  - type: 6
+    modType: 1
+    value: 0.6
+  rules:
+  - rid: 5861278050403483922
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4957684440052946992, guid: 6d075798b388f01449fd1a91049d886d, type: 3}
+  - {fileID: 8835653840546706069, guid: af1dbcf0b40f8a04e97796410d3c8975, type: 3}
+  - {fileID: 5352088489960127693, guid: be22e8df019210b4cb4c5e34160f93a8, type: 3}
+  - {fileID: 8347536682617861932, guid: bf696bcb5a8d78e4aa4372c082b911ea, type: 3}
+  - {fileID: 1995695005308731675, guid: 716e8f1d80c91a54ba98b4db893a5e60, type: 3}
+  unitAttack: {fileID: 11400000, guid: 124918ca2decae1488e6835ce04b5dcd, type: 2}
+  unitSquad: 3
+  unitCooldown: 11
+  energyCost: 4.5
+  unitLifetime: 18
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: 20306b9df621f744d9ee3b224905662c, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483922
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 40
+        value: -0.2
+        max: 0
+        status: 0

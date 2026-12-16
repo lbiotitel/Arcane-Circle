@@ -1,0 +1,8 @@
+# 바퀴 축을 잡는 쇠 테 두른 나무 받침
+levels 1
+size 7 14 12
+1 box 0 0 1 6 11 10 wood_dark
+1 box 0 11 0 6 12 11 iron
+1 box 1 13 1 5 13 10 stone_dark
+1 box 0 5 0 6 6 11 gold
+1 box 0 0 0 6 1 11 iron

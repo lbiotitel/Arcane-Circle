@@ -1,0 +1,128 @@
+# 전리품 말뚝 (오크 룬석, 1칸) — 해골과 빼앗은 방패·깃발을 건 토템, 카메라가 보는 뒤쪽(z 낮은 쪽)을 본다
+size 12 20 12
+piece loot_stake
+
+# 받침: Lv1 이끼 낀 흙 → Lv2 누런 돌 → Lv3 두꺼운 돌·뼈 모서리 → Lv4 쇠 징 돌 → Lv5 쇠 징 돌과 초록 빛 선
+1 box 1 0 1 10 0 10 soil
+1 box 1 0 7 3 0 10 moss
+1 box 8 0 1 10 0 2 moss
+2 box 0 0 0 11 0 11 orc_stone
+3 box 0 0 0 11 1 11 orc_stone
+3 box 0 1 0 0 1 0 bone
+3 box 0 1 11 0 1 11 bone
+3 box 11 1 0 11 1 0 bone
+3 box 11 1 11 11 1 11 bone
+4-5 box 0 0 0 11 1 11 orc_stone_iron
+5 box 0 1 0 11 1 0 glow_green
+
+# Lv1 말뚝에 건 해골과 부러진 칼
+1 box 5 1 5 6 7 6 wood_crude
+1 box 4 5 4 7 7 4 bone
+1 box 4 6 4 4 6 4 window
+1 box 7 6 4 7 6 4 window
+1 box 4 8 5 7 8 6 wood_dark
+1 box 2 1 2 2 4 2 steel
+1 box 1 3 2 3 3 2 wood_dark
+1 box 8 1 2 10 1 4 hide
+
+# Lv2 굵은 말뚝, 해골 둘, 파란 방패, 전리품 자루
+2 box 4 1 5 7 11 8 wood_crude
+2 box 4 6 5 7 6 8 rust
+2 box 4 7 4 7 9 4 bone
+2 box 4 8 4 4 8 4 window
+2 box 7 8 4 7 8 4 window
+2 box 3 2 4 8 5 4 cloth_blue
+2 box 5 2 3 6 5 3 steel
+2 box 2 12 6 9 12 7 wood_dark
+2 box 2 10 6 2 11 7 bone
+2 box 9 10 6 9 11 7 bone
+2 box 1 1 1 3 2 3 hide
+2 box 2 3 2 2 3 2 gold
+2 box 9 1 2 10 2 3 wood
+2 box 9 3 2 10 3 3 gold
+
+# Lv3 돌 무더기 위 토템, 뿔 가로대, 방패와 찢긴 깃발
+3 cyl 6 6.5 2 3 4.6 orc_stone
+3 box 4 4 5 7 14 8 wood_crude
+3 box 4 9 5 7 9 8 rust
+3 box 3 12 4 8 13 4 bone
+3 box 4 11 4 7 14 4 bone
+3 box 4 12 4 4 12 4 window
+3 box 7 12 4 7 12 4 window
+3 box 4 10 4 4 10 4 bone
+3 box 7 10 4 7 10 4 bone
+3 box 5 10 4 6 10 4 bone
+3 box 5 11 4 6 11 4 window
+3 box 3 4 4 8 7 4 cloth_blue
+3 box 5 3 3 6 7 3 steel
+3 box 1 12 6 10 13 7 wood_dark
+3 box 0 13 6 0 15 7 bone
+3 box 11 13 6 11 15 7 bone
+3 box 1 7 6 2 11 6 cloth_white
+3 box 9 7 6 10 11 6 cloth_white
+3 box 1 8 6 1 8 6 gold
+3 box 10 8 6 10 8 6 gold
+3 box 1 2 1 2 3 2 hide
+3 box 9 2 1 10 3 2 hide
+3 box 1 4 1 1 4 1 gold
+3 box 10 4 1 10 4 1 gold
+3 box 5 15 6 6 16 7 bone
+
+# Lv4~ 징 박은 돌단, 겹친 해골 토템, 세 종족 방패, 금화 더미
+4-5 box 1 2 2 10 3 10 orc_stone_iron
+4-5 box 2 4 3 9 4 9 iron
+4-5 box 4 5 5 7 16 8 wood_crude
+4-5 box 4 10 5 7 10 8 iron
+4 box 3 13 4 8 14 4 bone
+4 box 4 12 4 7 15 4 bone
+4 box 4 13 4 4 13 4 window
+4 box 7 13 4 7 13 4 window
+4 box 4 11 4 4 11 4 bone
+4 box 7 11 4 7 11 4 bone
+4 box 5 11 4 6 11 4 bone
+4 box 5 12 4 6 12 4 window
+4-5 box 3 5 4 8 9 4 cloth_jade
+4-5 box 5 4 3 6 9 3 gold
+4-5 box 0 14 6 11 15 7 wood_dark
+4-5 box 0 16 6 0 18 7 bone
+4-5 box 11 16 6 11 18 7 bone
+4-5 box 1 8 6 2 13 6 cloth_crimson
+4-5 box 9 8 6 10 13 6 cloth_crimson
+4-5 box 1 10 6 2 11 6 gold
+4-5 box 9 10 6 10 11 6 gold
+4-5 box 1 5 6 1 7 9 copper
+4-5 box 10 5 6 10 7 9 copper
+4-5 box 1 4 6 1 4 9 copper
+4-5 box 10 4 6 10 4 9 copper
+4-5 box 1 4 1 3 4 2 gold
+4-5 box 1 2 0 4 3 1 gold
+4-5 box 8 2 0 10 3 1 hide
+4-5 box 9 4 1 9 4 1 gold
+4 box 4 17 6 7 19 6 bone
+4 box 4 18 6 4 18 6 window
+4 box 7 18 6 7 18 6 window
+4-5 box 4 17 7 7 17 7 wood_dark
+
+# Lv5 빛나는 해골, 왕관, 횃불, 초록 룬
+5 box 3 13 4 8 14 4 bone
+5 box 4 12 4 7 15 4 bone
+5 box 4 13 4 4 13 4 glow_green
+5 box 7 13 4 7 13 4 glow_green
+5 box 4 11 4 4 11 4 bone
+5 box 7 11 4 7 11 4 bone
+5 box 5 11 4 6 11 4 bone
+5 box 5 12 4 6 12 4 window
+5 box 4 16 4 7 16 4 gold
+5 box 4 17 4 4 17 4 gold
+5 box 7 17 4 7 17 4 gold
+5 box 4 17 5 7 18 7 bone
+5 box 4 18 5 4 18 5 glow_green
+5 box 7 18 5 7 18 5 glow_green
+5 box 5 19 6 6 19 6 glow_green
+5 box 0 2 9 0 5 9 iron
+5 box 11 2 9 11 5 9 iron
+5 box 0 6 9 0 7 9 fire
+5 box 11 6 9 11 7 9 fire
+5 box 5 6 3 6 7 3 glow_green
+5 box 0 15 6 0 15 6 glow_green
+5 box 11 15 6 11 15 6 glow_green

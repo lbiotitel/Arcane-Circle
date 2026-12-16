@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_GaleWindmill
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: gale_windmill
+  displayName: "\uC9C8\uD48D \uD48D\uCC28"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: e5a941109df0b334394b8aeb4f5f227f, type: 3}
+  blockIcon: {fileID: 21300000, guid: 29276211812c1594e93056cf656cddab, type: 3}
+  color: {r: 0.61, g: 0.55, b: 0.68, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278050403484088
+  - rid: 5861278050403484089
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4420206559741239111, guid: d51b73728409f354d820358cafaf0996, type: 3}
+  - {fileID: 4980460161585491935, guid: 6093307ad5266544f8a103ea8e9f2476, type: 3}
+  - {fileID: 3233380934734165676, guid: 910fdb5e64758064faba264973b7742c, type: 3}
+  - {fileID: 1735723882022147551, guid: 12a3d74ff25d30848b7815f6763d7477, type: 3}
+  - {fileID: 8383155719096595919, guid: 898b7a1000d4d144c8df257a9acc9d4e, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484088
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 3
+        kinds: 01000000
+        tags: 01000000
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.2
+        growing: 0
+        condition: 0
+    - rid: 5861278050403484089
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 3
+        kinds: 01000000
+        tags: 01000000
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 33
+          modType: 1
+          value: -0.1
+        growing: 0
+        condition: 0

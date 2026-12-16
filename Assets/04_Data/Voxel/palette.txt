@@ -1,0 +1,90 @@
+# 복셀 팔레트: 이름 RRGGBB 음영... [brick: 가로 몇 칸씩 같은 음영] [glow: 발광]
+wood        8B5A2B 7E5127 976434
+wood_dark   5E3B1C 523318 684222
+plank       B07D4A A3713F BB8753
+stone       A3A3AB 95959E B1B1B8 brick
+stone_dark  707079 64646D 7C7C85 brick
+stone_gold  A3A3AB 95959E B1B1B8 A3A3AB 95959E B1B1B8 E8B623
+cobble      948D85 857E77 A29B92 78726C
+moss        5E8C3A 6FA044 4F7A30
+iron        5A5F66 4F545A 646A72
+steel       C3C8CF B4B9C0
+roof_blue   2F5FB3 2A55A2 3669C2
+cloth_blue  3B70D2 3466C2
+cloth_white E9E5D8 DDD8CA
+gold        E8B623 D7A51C F2C741
+soil        6B4A2E 5F4128
+leaf        5FA040 529339 6BAD49
+wheat       E0C05A D4B24C
+hay         D2B062 C4A255
+leather     8C5A3C 7F5034
+window      1E2533
+smoke       B9B9B9 A8A8A8
+fire        FF7A1A FF9A2A glow
+glow_gold   FFD45A glow
+glow_blue   7FD8FF glow
+
+# 오크: 거친 통나무, 가죽, 뼈, 녹슨 쇠
+wood_crude  6E4B2A 64431F 7A5632
+hide        A47B4F 967046 B0875A
+bone        E3DABF D5CBAE EDE5CE
+rust        8A4B32 7B4230 99573A
+orc_stone   7D7A5F 716E55 898668 brick
+orc_stone_iron 7D7A5F 716E55 898668 7D7A5F 716E55 898668 4F545A brick
+cloth_green 6F9A3A 648C33
+cloth_red   B8392F A8322A
+glow_green  A6FF5A glow
+
+# 엘프: 나무껍질, 옥빛 잎, 흰 돌, 얼음 수정
+bark        7A6248 6E5740 866D52
+bark_pale   CDBE9E C0B08E D8CBAE
+leaf_jade   3FA878 379A6D 4CB686
+leaf_deep   2C7D5A 266F50 338A64
+elf_stone   D9DED2 CCD2C5 E4E8DE brick
+elf_stone_gold D9DED2 CCD2C5 E4E8DE D9DED2 CCD2C5 E4E8DE E8B623
+cloth_jade  5FD4A0 52C693
+crystal     8FE3F2 7AD6E8 A6ECF7
+glow_jade   8CFFC8 glow
+glow_ice    A8F4FF glow
+
+# 데몬: 현무암, 흑요석, 용암, 뿔
+basalt      4A3F45 41373D 544850 brick
+basalt_lava 4A3F45 41373D 544850 4A3F45 41373D 544850 E8551C
+obsidian    2A222E 231C27 332A38
+horn        D8C6A8 C9B694
+roof_crimson A32A24 94241F B2332B
+cloth_crimson C8372C B93026
+lava        FF4A12 FF6A1A FF8A2A glow
+glow_red    FF5A4A glow
+
+# 드워프: 화강암, 황동, 구리
+granite     8C8072 7F7467 988C7D brick
+granite_dark 5F564D 554D45 6A6056 brick
+granite_brass 8C8072 7F7467 988C7D 8C8072 7F7467 988C7D D9993F
+brass       D09A42 C08A36 DEA850
+copper      B8683F A85D38 C5764A
+cloth_orange D9822B C97525
+coal        2B2B2E 232326
+glow_amber  FFB347 glow
+
+# 해적: 선체 널, 갑판, 돛, 밧줄
+hull        6B4429 5F3C24 774E30
+deck        C49A62 B58C56 CFA76F
+dock        8F7D68 83715D 9B8973
+dock_brass  8F7D68 83715D 9B8973 8F7D68 83715D 9B8973 E8B623
+sail        EFE8D2 E2DAC2
+rope        C2A56A B39760
+roof_teal   23788A 1F6C7D 2A8598
+cloth_teal  2FA3B5 2894A5
+cloth_black 2A2A33 22222A
+glow_teal   6FF0FF glow
+
+# 언데드: 묘석, 무덤 흙, 보라 천, 영혼 불
+grave       6C6878 605C6C 787485 brick
+grave_dark  45414F 3C3945 4E4A59 brick
+grave_bone  6C6878 605C6C 787485 6C6878 605C6C 787485 E3DABF
+dirt        4A3E3A 403632 544743
+roof_purple 5B4590 513D82 664F9D
+cloth_purple 7E5FC4 7153B5
+glow_purple C79BFF glow
+glow_soul   8DFFB0 glow

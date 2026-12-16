@@ -1,0 +1,57 @@
+# 쌍둥이 병영 (공용 막사, ㄱ자 3칸) — 똑같이 생긴 붉은 병영과 푸른 병영을 구름다리로 이었다
+size 24 20 24
+piece twin_garrison
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 0 0 0 11 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone_dark
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 12 1 12 23 1 12 glow_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 붉은 병영 (뒤 칸)
+1-2 box 2 1 2 9 6 9 stone
+1-2 cone 6 6 7 6 5 cloth_red
+3-5 box 1 2 1 10 9 10 stone
+3-5 box 1 2 1 10 3 10 stone_dark
+3-5 cone 6 6 10 8 6 cloth_red
+1-5 box 5 2 1 6 4 2 coal
+3-5 box 4 2 0 7 5 1 coal
+3-5 box 2 6 0 3 7 0 glow_gold
+3-5 box 8 6 0 9 7 0 glow_gold
+
+# 푸른 병영 (앞 오른쪽 칸)
+1-2 box 14 1 14 21 6 21 stone
+1-2 cone 18 18 7 6 5 cloth_blue
+3-5 box 13 2 13 22 9 22 stone
+3-5 box 13 2 13 22 3 22 stone_dark
+3-5 cone 18 18 10 8 6 cloth_blue
+1-5 box 17 2 13 18 4 14 coal
+3-5 box 16 2 12 19 5 13 coal
+3-5 box 14 6 12 15 7 12 glow_gold
+3-5 box 20 6 12 21 7 12 glow_gold
+
+# 이음 건물
+1-2 box 3 1 14 8 4 21 wood
+1-2 box 2 5 13 13 5 22 wood_dark
+3-5 box 2 2 11 9 6 22 wood
+3-5 box 1 7 11 10 7 11 wood_dark
+3-5 box 1 7 12 13 7 22 wood_dark
+3-5 box 1 8 11 1 8 22 wood
+3-5 box 2 8 22 12 8 22 wood
+4-5 cyl 6 6 18 18 1.4 gold
+4-5 cyl 18 18 18 18 1.4 gold
+4-5 box 1 9 1 10 9 10 gold
+4-5 box 13 9 13 22 9 22 gold
+5 cyl 6 6 19 19 1.2 glow_red
+5 cyl 18 18 19 19 1.2 glow_blue
+5 box 4 8 14 8 8 18 glow_gold

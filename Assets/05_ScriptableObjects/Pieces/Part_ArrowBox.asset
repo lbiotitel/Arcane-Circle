@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_ArrowBox
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: arrow_box
+  displayName: "\uD654\uC0B4 \uC0C1\uC790"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 67cb7402dd86e354794a70306e185dcf, type: 3}
+  blockIcon: {fileID: 21300000, guid: d2bede724d2ee474d931b629b1abbef2, type: 3}
+  color: {r: 0.4, g: 0.65, b: 0.85, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483758
+    - rid: 5861278050403483759
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6497153327303405545, guid: d9ed5e7b736cd6b44a6f47a919f54a3b, type: 3}
+  - {fileID: 8301105250430469474, guid: 603874cb765d6d14589fd0f9867a4cf3, type: 3}
+  - {fileID: 4590980102790112579, guid: 50200747d739eac45a7a8a3d212e08c6, type: 3}
+  - {fileID: 3056287137577807262, guid: ea36be08be332d84589f00d61c1562a3, type: 3}
+  - {fileID: 4363741523744664783, guid: 0eced2473e17ae74f9a95cb97812aaf4, type: 3}
+  attack: {fileID: 11400000, guid: b18d542572d435b4285988a7c2bb2b77, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 16
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.4
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483758
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 12
+        damageMultiplier: 1
+        stagger: 0
+    - rid: 5861278050403483759
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: -0.5
+        duration: 0
+        wholeRun: 0
+        max: 0

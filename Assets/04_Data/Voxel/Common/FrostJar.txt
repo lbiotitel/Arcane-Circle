@@ -1,0 +1,39 @@
+# 서리 항아리 (공용 지원 장치, 1칸) — 얼음 결정이 자라 넘친 푸른 항아리에 눈꽃 무늬
+size 12 19 12
+piece frost_jar
+
+# 바닥
+1 box 1 0 1 10 0 10 cloth_white
+2 box 0 0 0 11 0 11 cloth_white
+3 box 0 0 0 11 1 11 elf_stone
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_ice
+1-2 cyl 6 6 1 1 2.4 roof_blue
+1-2 cyl 6 6 2 5 3.6 roof_blue
+1-2 cyl 6 6 6 6 2.6 cloth_white
+1-2 cone 6 6 7 3 2 crystal
+3-5 cyl 6 6.5 2 3 3.2 roof_blue
+3-5 cyl 6 6.5 4 8 4.7 roof_blue
+3-5 cyl 6 6.5 9 10 3.8 roof_blue
+3-5 cyl 6 6.5 11 12 4.4 cloth_white
+3-5 cyl 6 6.5 8 8 4.8 cloth_white
+3-5 box 5 6 1 6 6 1 cloth_white
+3-5 box 4 5 1 7 5 1 cloth_white
+3-5 box 4 4 1 7 4 1 cloth_white
+3-5 box 5 3 1 6 3 1 cloth_white
+3-5 cone 6 7 13 7 2.4 crystal
+3-5 cone 3.5 6 13 4 1.6 crystal
+3-5 cone 8.5 5.5 13 5 1.6 crystal
+3-5 box 3 9 1 3 12 2 crystal
+3-5 box 8 10 1 8 12 2 crystal
+3-5 box 9 7 2 9 10 2 crystal
+2-5 cone 1.8 2 1 4 1.4 crystal
+2-5 cone 10.2 2 1 4 1.4 crystal
+4-5 cyl 6 6.5 12 12 4.6 crystal
+5 cone 6 7 13 9 1.6 glow_ice
+5 box 5 6 1 6 6 1 glow_ice
+5 box 4 5 1 7 5 1 glow_ice
+5 box 4 4 1 7 4 1 glow_ice
+5 box 5 3 1 6 3 1 glow_ice
+5 cone 1.8 2 2 5 1.2 glow_ice
+5 cone 10.2 2 2 5 1.2 glow_ice

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_HeraldHorn
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: herald_horn
+  displayName: "\uC804\uB839\uC758 \uBFD4"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 0c68a219acc48184dad699ef546e850f, type: 3}
+  blockIcon: {fileID: 21300000, guid: fdd75b5455ffb5a42bdd9758a6607c1f, type: 3}
+  color: {r: 0.5, g: 0.6, b: 0.78, a: 1}
+  kind: 5
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 16
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 15
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 08000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483827
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5138147749974747896, guid: 60a4ecfaa52e0594c99030cbae16b072, type: 3}
+  - {fileID: 2581107585838133878, guid: 65e915ddb4b861d48a745d76a54617a9, type: 3}
+  - {fileID: 5036181992101094784, guid: 07c444120f882f642bbebdf16f3b3730, type: 3}
+  - {fileID: 5400915761520384860, guid: 8ce5efd07db46054eb7faf2a4950c867, type: 3}
+  - {fileID: 727582907082947612, guid: abd682f0a36c78746890cad8012be341, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483827
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

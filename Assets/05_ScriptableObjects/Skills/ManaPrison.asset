@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_mana_prison
   displayName: "\uB9C8\uB098 \uAC10\uC625"
+  description: "\uD314\uAC01 \uACB0\uACC4\uB85C \uAC00\uB454 \uB4A4 \uC548\uCABD\uC744
+    \uD3ED\uBC1C\uC2DC\uD0A8\uB2E4."
   grade: 2
   icon: {fileID: 21300000, guid: 341e922fbff1ebe4daf1ca0c2ca9ce27, type: 3}
   element: 0

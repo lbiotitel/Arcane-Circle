@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_void_lance
   displayName: "\uACF5\uD5C8 \uCC3D"
+  description: "\uACF5\uD5C8\uB97C \uB450\uB978 \uCC3D\uC744 \uBC88\uAC1C\uCC98\uB7FC
+    \uAF42\uB294\uB2E4."
   grade: 2
   icon: {fileID: 21300000, guid: 0b46af7ed3d786c4cb3ba2893e3a1392, type: 3}
   element: 0

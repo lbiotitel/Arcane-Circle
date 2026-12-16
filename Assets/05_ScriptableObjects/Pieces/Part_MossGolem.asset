@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_MossGolem
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: moss_golem
+  displayName: "\uC774\uB07C \uACE8\uB818"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 069be321f94de0145890e7a4dd1c5e97, type: 3}
+  blockIcon: {fileID: 21300000, guid: 626e0905b1bfefe4883a4ee17133d437, type: 3}
+  color: {r: 0.66, g: 0.59, b: 0.71, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 150
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484128
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 1
+  levelModels:
+  - {fileID: 679396918653912624, guid: ffb8d6b391792924a80b5627d8fcbe54, type: 3}
+  - {fileID: 915714538629923172, guid: 72e54eac1f6709b469cea952ac1301db, type: 3}
+  - {fileID: 2064660104798871692, guid: def15a0044b802247b8416d9f87ec68e, type: 3}
+  - {fileID: 4843146078255609431, guid: 215952b10ad60054d936fb9c1fd9219d, type: 3}
+  - {fileID: 3315808879187922641, guid: 0155b1aa654bfbe4e933c61bb14e6031, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484128
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: 0.04

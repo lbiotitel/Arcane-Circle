@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_MercenaryBarracks
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: mercenary_barracks
+  displayName: "\uC6A9\uBCD1 \uB9C9\uC0AC"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 574ab9e5d5e4e8944bc50329570f1e34, type: 3}
+  blockIcon: {fileID: 21300000, guid: 242155229535fc940be7b1249efbc021, type: 3}
+  color: {r: 0.7, g: 0.45, b: 0.25, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 60
+  stats:
+  - type: 6
+    modType: 1
+    value: 0.6
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 5
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483822
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5688064853308837800, guid: 982e13de74cf84749b121ab931dea262, type: 3}
+  - {fileID: 7170099373657248610, guid: 19deaf722a8abb44b9f881892e0c8d27, type: 3}
+  - {fileID: 2999303593424694630, guid: 489642bf52995fc4ab771191d691bfc8, type: 3}
+  - {fileID: 4013751197262846120, guid: 132f7fb725a4d2a47a22f76a0f6a2997, type: 3}
+  - {fileID: 2146178104553406281, guid: b1cb4e4cba9dce34bbcfad0f2f99141d, type: 3}
+  unitAttack: {fileID: 11400000, guid: f60a80a268d68fa42ac57e53cee6a5ec, type: 2}
+  unitSquad: 8
+  unitCooldown: 14
+  energyCost: 7
+  unitLifetime: 18
+  unitRange: 3
+  unitAnimator: {fileID: 22100000, guid: 6af66b194c5c0de40b1f141f6842dde2, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483822
+      type: {class: SquadGrowEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        add: 1
+        max: 0
+        doubles: 1

@@ -1,0 +1,96 @@
+# 방패 포탑 (공용 포탑, 1칸) — 큰 방패로 앞을 가린 포가 구멍으로 쏜다
+size 12 21 12
+piece shield_turret
+head 6 4 6 1
+head 6 6 6 2
+head 6 8 6 3
+head 6 10 6 4-5
+muzzle 6 7 11 1
+muzzle 6 9 11 2
+muzzle 6 11 11 3
+muzzle 6 13 11 4-5
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1 box 3 1 3 8 3 8 wood
+2 box 2 1 2 9 5 9 wood
+2 box 1 1 1 1 5 1 wood_dark
+2 box 1 1 10 1 5 10 wood_dark
+2 box 10 1 1 10 5 1 wood_dark
+2 box 10 1 10 10 5 10 wood_dark
+3 box 2 2 2 9 7 9 stone
+3 box 1 2 1 2 6 2 stone_dark
+3 box 1 2 9 2 6 10 stone_dark
+3 box 9 2 1 10 6 2 stone_dark
+3 box 9 2 9 10 6 10 stone_dark
+3 box 1 7 1 10 7 10 wood
+4-5 box 2 2 2 9 9 9 stone
+4-5 box 1 2 1 2 8 2 stone_dark
+4-5 box 1 2 9 2 8 10 stone_dark
+4-5 box 9 2 1 10 8 2 stone_dark
+4-5 box 9 2 9 10 8 10 stone_dark
+4-5 box 1 9 1 10 9 10 gold
+3-5 box 5 3 1 6 5 1 window
+5 box 5 3 1 6 5 1 glow_gold
+
+# 머리와 몸
+1 head box 4 5 2 7 8 8 iron
+2 head box 4 7 2 7 10 8 iron
+3 head box 4 9 2 7 12 8 iron
+4-5 head box 4 11 2 7 14 8 iron
+1 head box 5 6 9 6 7 11 steel
+2 head box 5 8 9 6 9 11 steel
+3 head box 5 10 9 6 11 11 steel
+4-5 head box 5 12 9 6 13 11 steel
+1 head box 2 4 8 9 10 9 cloth_blue
+2 head box 2 6 8 9 12 9 cloth_blue
+3 head box 2 8 8 9 14 9 cloth_blue
+4-5 head box 2 10 8 9 16 9 cloth_blue
+1 head box 2 4 8 2 10 9 steel
+2 head box 2 6 8 2 12 9 steel
+3 head box 2 8 8 2 14 9 steel
+4-5 head box 2 10 8 2 16 9 steel
+1 head box 9 4 8 9 10 9 steel
+2 head box 9 6 8 9 12 9 steel
+3 head box 9 8 8 9 14 9 steel
+4-5 head box 9 10 8 9 16 9 steel
+1 head box 2 10 8 9 10 9 steel
+2 head box 2 12 8 9 12 9 steel
+3 head box 2 14 8 9 14 9 steel
+4-5 head box 2 16 8 9 16 9 steel
+1 head box 5 6 1 6 7 1 copper
+2 head box 5 8 1 6 9 1 copper
+3 head box 5 10 1 6 11 1 copper
+4-5 head box 5 12 1 6 13 1 copper
+3 head box 1 8 8 10 16 9 cloth_blue
+4-5 head box 1 10 8 10 18 9 cloth_blue
+3 head box 1 8 8 1 16 9 steel
+4-5 head box 1 10 8 1 18 9 steel
+3 head box 10 8 8 10 16 9 steel
+4-5 head box 10 10 8 10 18 9 steel
+3 head box 1 16 8 10 16 9 steel
+4-5 head box 1 18 8 10 18 9 steel
+3 head box 3 17 8 8 17 9 steel
+4-5 head box 3 19 8 8 19 9 steel
+3 head box 5 12 10 6 16 10 gold
+4-5 head box 5 14 10 6 18 10 gold
+3 head box 0 9 5 0 15 8 steel
+4-5 head box 0 11 5 0 17 8 steel
+3 head box 11 9 5 11 15 8 steel
+4-5 head box 11 11 5 11 17 8 steel
+3 head box 0 11 6 0 13 7 cloth_blue
+4-5 head box 0 13 6 0 15 7 cloth_blue
+3 head box 11 11 6 11 13 7 cloth_blue
+4-5 head box 11 13 6 11 15 7 cloth_blue
+4-5 head box 3 19 8 8 20 9 gold
+4-5 head box 4 15 7 7 18 7 gold
+4-5 head box 0 18 5 0 18 8 gold
+4-5 head box 11 18 5 11 18 8 gold
+5 head box 5 16 6 6 17 6 glow_blue
+5 head box 5 12 0 6 13 0 glow_blue

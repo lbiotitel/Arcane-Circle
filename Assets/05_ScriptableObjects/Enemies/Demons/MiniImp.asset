@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniImp
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: imp
+  displayName: "\uC784\uD504"
+  description: "\uC791\uACE0 \uC7AC\uBE60\uB978 \uD558\uAE09 \uC545\uB9C8."
+  portrait: {fileID: -425886720, guid: 56a366fd989ee724eb8e8ca58afe7421, type: 3}
+  animator: {fileID: 22100000, guid: d806623eb4a76604d84d67f13cbaa6d7, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 12
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 0.63
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: c557eadcf5bcc5b499b2c589627c090a, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 9a0e88b254872bc45b7cda2a3d5b1521, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: c1f26419111d06542813a1ae5794ce19, type: 2}
+      chance: 0.35
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 46ff1b22afb4dd04380c4e2ec99d07f1, type: 2}
+      chance: 0.1
+      countRange: {x: 1, y: 1}

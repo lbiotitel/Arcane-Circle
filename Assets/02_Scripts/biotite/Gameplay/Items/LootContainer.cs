@@ -47,6 +47,14 @@ namespace Items
             return true;
         }
 
+        /// <summary>가진 전리품을 모두 버린다.</summary>
+        public void Clear()
+        {
+            List<KeyValuePair<LootData, int>> removed = new List<KeyValuePair<LootData, int>>(counts);
+            counts.Clear();
+            foreach (KeyValuePair<LootData, int> pair in removed) OnLootChanged?.Invoke(pair.Key, pair.Value, 0);
+        }
+
         /// <summary>가진 전리품을 모두 target에 더하고 자신은 비운다.</summary>
         /// <param name="target">옮겨 받을 보관함</param>
         /// <param name="moved">옮긴 전리품과 개수를 채울 목록 (먼저 비운다)</param>

@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_EternalWinterStone
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: eternal_winter_stone
+  displayName: "\uC601\uC6D0\uD55C \uACA8\uC6B8"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: fd2ec9412dcd0774799d8d32a64ae136, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1fda8bdb20b8e2341951b7472e6a07cf, type: 3}
+  color: {r: 0.77, g: 0.79, b: 0.65, a: 1}
+  kind: 5
+  tags: 0300000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  hp: 50
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484070
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484071
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5271400355948489375, guid: bb10f861e74f5784b85dc952d9f4ae68, type: 3}
+  - {fileID: 7073906819805079542, guid: eed42ca4f5e47ae448c16dceb909738d, type: 3}
+  - {fileID: 5200424440670058190, guid: 3f70dbf8137b84140bc3dc3d5ae3e206, type: 3}
+  - {fileID: 7483488212044157086, guid: 7ea7cf50d5e842c43b714e617519607d, type: 3}
+  - {fileID: 32283590865707628, guid: f697d922cdaf6874d9cdca701f7be327, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484070
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 1
+        burnMultiplier: 0
+    - rid: 5861278050403484071
+      type: {class: WagonBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 13
+          kind: 1
+          tag: 0
+          status: 1
+          unit: 0
+          max: 7.5
+        stat:
+          type: 32
+          modType: 1
+          value: -0.08
+        duration: 1
+        wholeRun: 0
+        toEnemy: 1

@@ -1,0 +1,166 @@
+# 냉기 포탑 (엘프 포탑, 1칸) — 나무·흰 돌 받침 위에서 얼음 수정 머리가 돈다
+size 12 21 12
+piece frost_turret
+head 6 5 6 1
+head 6 8 6 2
+head 6 11 6 3
+head 6 14 6 4-5
+muzzle 6 7 10 1
+muzzle 6 10 10 2
+muzzle 6 13.5 11 3
+muzzle 6 16.5 11 4-5
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 leaf_jade
+1 box 8 0 1 10 0 2 leaf_jade
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 elf_stone
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# Lv1 그루터기 받침과 작은 얼음 조각
+1 cyl 6 6 1 3 2.8 bark
+1 cyl 6 6 4 4 3.6 bark_pale
+1 box 1 1 2 2 2 3 crystal
+1 box 1 3 2 1 3 2 crystal
+1 box 9 1 1 9 2 2 crystal
+1 box 9 1 9 10 2 9 crystal
+
+# Lv2 높은 나무 받침과 잎 테, 모서리 얼음 기둥
+2 cyl 6 6 1 1 4.4 bark
+2 cyl 6 6 2 6 3 bark
+2 cyl 6 6 5 5 4 leaf_jade
+2 cyl 6 6 7 7 4.4 bark_pale
+2 box 1 1 1 2 3 2 crystal
+2 box 1 1 9 2 3 10 crystal
+2 box 9 1 1 10 3 2 crystal
+2 box 9 1 9 10 3 10 crystal
+2 box 1 4 1 1 5 1 crystal
+2 box 1 4 10 1 5 10 crystal
+2 box 10 4 1 10 5 1 crystal
+2 box 10 4 10 10 5 10 crystal
+
+# Lv3 흰 돌 원통탑, 얼음 창, 처마 고드름, 큰 얼음 기둥
+3 cyl 6 6 2 9 4.2 elf_stone
+3 cyl 6 6 2 2 5 elf_stone
+3 cyl 6 6 10 10 5.2 bark_pale
+3 box 5 5 1 6 7 2 crystal
+3 box 1 5 5 2 7 6 crystal
+3 box 9 5 5 10 7 6 crystal
+3 box 1 2 1 2 5 2 crystal
+3 box 1 2 9 2 5 10 crystal
+3 box 9 2 1 10 5 2 crystal
+3 box 9 2 9 10 5 10 crystal
+3 box 1 6 1 1 7 1 crystal
+3 box 1 6 10 1 7 10 crystal
+3 box 10 6 1 10 7 1 crystal
+3 box 10 6 10 10 7 10 crystal
+3 box 3 8 1 3 9 2 cloth_white
+3 box 8 8 1 8 9 2 cloth_white
+3 box 5 9 1 5 9 1 cloth_white
+3 box 6 9 1 6 9 1 cloth_white
+3 box 1 8 4 1 9 4 cloth_white
+3 box 10 8 4 10 9 4 cloth_white
+3 box 1 9 7 1 9 7 cloth_white
+3 box 10 9 7 10 9 7 cloth_white
+
+# Lv4~ 2단 흰 돌탑, 금 띠, 높은 얼음 기둥, 문과 고드름
+4-5 cyl 6 6 2 6 5.4 elf_stone_gold
+4-5 cyl 6 6 7 7 5.4 gold
+4-5 cyl 6 6 8 12 4.2 elf_stone
+4-5 cyl 6 6 13 13 5.2 elf_stone
+4-5 cyl 6 6 13 13 4.2 bark_pale
+4-5 box 5 2 0 6 4 1 bark
+4-5 box 4 2 0 4 5 0 gold
+4-5 box 7 2 0 7 5 0 gold
+4-5 box 4 5 0 7 5 0 gold
+4-5 box 5 9 1 6 11 2 crystal
+4-5 box 1 9 5 2 11 6 crystal
+4-5 box 9 9 5 10 11 6 crystal
+4-5 box 0 2 0 1 6 1 crystal
+4-5 box 0 2 10 1 6 11 crystal
+4-5 box 10 2 0 11 6 1 crystal
+4-5 box 10 2 10 11 6 11 crystal
+4-5 box 0 7 0 0 9 0 crystal
+4-5 box 0 7 11 0 9 11 crystal
+4-5 box 11 7 0 11 9 0 crystal
+4-5 box 11 7 11 11 9 11 crystal
+4-5 box 1 7 1 1 7 1 crystal
+4-5 box 1 7 10 1 7 10 crystal
+4-5 box 10 7 1 10 7 1 crystal
+4-5 box 10 7 10 10 7 10 crystal
+4-5 box 3 11 1 3 12 2 cloth_white
+4-5 box 8 11 1 8 12 2 cloth_white
+4-5 box 1 12 4 1 12 4 cloth_white
+4-5 box 10 12 4 10 12 4 cloth_white
+4-5 box 1 11 8 1 12 8 cloth_white
+4-5 box 10 11 8 10 12 8 cloth_white
+
+# Lv5 빛나는 얼음 끝과 창, 옥빛 깃발
+5 box 0 10 0 0 11 0 glow_ice
+5 box 0 10 11 0 11 11 glow_ice
+5 box 11 10 0 11 11 0 glow_ice
+5 box 11 10 11 11 11 11 glow_ice
+5 box 1 8 1 1 8 1 glow_ice
+5 box 1 8 10 1 8 10 glow_ice
+5 box 10 8 1 10 8 1 glow_ice
+5 box 10 8 10 10 8 10 glow_ice
+5 box 5 9 1 6 11 1 glow_ice
+5 box 1 9 5 1 11 6 glow_ice
+5 box 10 9 5 10 11 6 glow_ice
+5 box 2 3 0 2 6 0 cloth_jade
+5 box 9 3 0 9 6 0 cloth_jade
+5 box 2 3 0 2 3 0 gold
+5 box 9 3 0 9 3 0 gold
+
+# 머리 Lv1: 나무 틀에 끼운 얼음 조각
+1 head box 4 5 4 7 5 7 bark
+1 head box 5 6 4 6 7 7 crystal
+1 head box 5 6 8 6 7 9 crystal
+1 head box 5 8 5 6 8 5 crystal
+
+# 머리 Lv2: 나무 손이 받친 큰 수정
+2 head box 4 8 4 7 8 7 bark
+2 head box 3 9 5 3 10 6 bark
+2 head box 8 9 5 8 10 6 bark
+2 head box 4 9 4 7 10 7 crystal
+2 head box 5 9 8 6 10 9 crystal
+2 head box 5 11 5 6 12 6 crystal
+
+# 머리 Lv3: 은 테 수정과 앞 얼음 창
+3 head box 4 11 4 7 11 7 steel
+3 head box 4 12 3 7 14 7 crystal
+3 head box 3 12 4 3 14 6 crystal
+3 head box 8 12 4 8 14 6 crystal
+3 head box 5 15 4 6 16 6 crystal
+3 head box 2 13 4 2 13 6 steel
+3 head box 9 13 4 9 13 6 steel
+3 head box 3 13 3 3 13 3 steel
+3 head box 8 13 3 8 13 3 steel
+3 head box 3 13 7 3 13 7 steel
+3 head box 8 13 7 8 13 7 steel
+3 head box 5 12 8 6 14 8 crystal
+3 head box 5 13 9 6 13 10 crystal
+
+# 머리 Lv4~: 금 테 큰 수정과 앞 얼음 창, Lv5 빛나는 심
+4-5 head box 4 14 4 7 14 7 gold
+4-5 head box 4 15 3 7 17 7 crystal
+4-5 head box 3 15 4 3 17 6 crystal
+4-5 head box 8 15 4 8 17 6 crystal
+4-5 head box 5 18 4 6 19 6 crystal
+4-5 head box 2 16 4 2 16 6 gold
+4-5 head box 9 16 4 9 16 6 gold
+4-5 head box 3 16 3 3 16 3 gold
+4-5 head box 8 16 3 8 16 3 gold
+4-5 head box 3 16 7 3 16 7 gold
+4-5 head box 8 16 7 8 16 7 gold
+4-5 head box 5 15 8 6 17 8 crystal
+4-5 head box 5 16 9 6 16 10 crystal
+5 head box 5 20 5 6 20 5 glow_ice
+5 head box 5 15 2 6 17 2 glow_ice
+5 head box 5 16 9 6 16 10 glow_ice

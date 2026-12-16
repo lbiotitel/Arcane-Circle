@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_BoneRune
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: bonerune
+  displayName: "\uBF08 \uB8EC\uC11D"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 1ed4688ed690b0c40a56f3ba86979cfc, type: 3}
+  blockIcon: {fileID: 21300000, guid: 4c407bb911a522c439010cb9aa1ef181, type: 3}
+  color: {r: 0.8, g: 0.78, b: 0.7, a: 1}
+  kind: 6
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 1
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483923
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2664008902531209998, guid: 512d822a68c6ee74a88cb1f450dd52b3, type: 3}
+  - {fileID: 8417630065154378557, guid: 5c8cebc3741a434499f0f1d3281d31ed, type: 3}
+  - {fileID: 8439344808908705543, guid: 1702528f2bb9b0e47a72b2f43c14bc47, type: 3}
+  - {fileID: 7186470621296402298, guid: 6fd6c9dfcd7d1bc448bf434f160d9c46, type: 3}
+  - {fileID: 9204115023615835812, guid: 651623e9a3515eb47bb4fec24128cf41, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483923
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.05
+        duration: 0
+        wholeRun: 0
+        max: 0

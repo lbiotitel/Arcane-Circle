@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_spectral_storm
   displayName: "\uC720\uB839 \uD3ED\uD48D"
+  description: "\uC720\uB839 \uC5EC\uB35F\uC744 \uBD88\uB7EC \uC0AC\uBC29\uC5D0\uC11C
+    \uB36E\uCE58\uAC8C \uD55C\uB2E4."
   grade: 3
   icon: {fileID: 21300000, guid: f6bbaa16fe1da104988720c13d65e19b, type: 3}
   element: 0

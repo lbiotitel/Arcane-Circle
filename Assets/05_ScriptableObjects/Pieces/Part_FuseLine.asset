@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_FuseLine
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: fuse_line
+  displayName: "\uB3C4\uD654\uC120"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: f5636f7034f5f364b94e73dacaaf62c6, type: 3}
+  blockIcon: {fileID: 21300000, guid: de1ee8e6bc2c3bf4e8d2bebc22cf036a, type: 3}
+  color: {r: 0.79, g: 0.78, b: 0.69, a: 1}
+  kind: 5
+  tags: 02000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 10
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 02000000
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 1
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483952
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7069462538866396490, guid: 823bd655b740cfc42abe163da2a49ad5, type: 3}
+  - {fileID: 7742504693227161248, guid: 5e74b35005e1ea54eaecd41bdd1583b4, type: 3}
+  - {fileID: 2482894562675693523, guid: 718e2c178b90ed94f892e24c24a0c19b, type: 3}
+  - {fileID: 2737806242279831704, guid: fb94f3bbdee55864ea794a2b6c8d2134, type: 3}
+  - {fileID: 5655438815697555048, guid: f07967c49441d9f4c8803ab0c0c61a47, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483952
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 10
+          kind: 1
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 0.5
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

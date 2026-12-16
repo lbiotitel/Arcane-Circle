@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_CrusaderHall
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: crusader_hall
+  displayName: "\uC131\uC804\uC0AC \uD68C\uB2F9"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 82d89edf21cd65c468c1db2ad628e4dc, type: 3}
+  blockIcon: {fileID: 21300000, guid: a18321d94598cb34fa125b8e95520231, type: 3}
+  color: {r: 0.84, g: 0.69, b: 0.45, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 45
+  stats: []
+  rules:
+  - rid: 5861278050403484133
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484134
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7827958453171079403, guid: cdbd3cc3badd62c4589727bc5df4f6da, type: 3}
+  - {fileID: 8432709379528358064, guid: 14fc30fb3e888ff4991a7452552bbe19, type: 3}
+  - {fileID: 7754576161862723433, guid: 5ff85e8faae3d8f42bc2b3742da8cc92, type: 3}
+  - {fileID: 7586013645083433376, guid: 0054aea99f84c484288290340f6069a4, type: 3}
+  - {fileID: 8911642278959948494, guid: 8404fd583203ff948aca4d8769fd6a93, type: 3}
+  unitAttack: {fileID: 11400000, guid: e2dd54c9aec77ac468f702289c2fc5ac, type: 2}
+  unitSquad: 4
+  unitCooldown: 14
+  energyCost: 7
+  unitLifetime: 22
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: 6fe89e51319e4ce4a81aa664b754ee64, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484133
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 28
+        value: 0.4
+        max: 0
+        status: 0
+    - rid: 5861278050403484134
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 4
+        toSource: 0

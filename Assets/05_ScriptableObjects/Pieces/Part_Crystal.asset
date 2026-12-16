@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_Crystal
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: crystal
+  displayName: "\uB9C8\uB825 \uC218\uC815"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: da5d9d1eded578740bc61e6ee3e34881, type: 3}
+  blockIcon: {fileID: 21300000, guid: fa772f782df424b4ea9566ff4f27efc7, type: 3}
+  color: {r: 0.4, g: 0.85, b: 1, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats:
+  - type: 31
+    modType: 0
+    value: 5
+  rules: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1316145874860312465, guid: 86e78047cadf28d4b82ca76aa9a3fa81, type: 3}
+  - {fileID: 3059133746749030467, guid: acbce41f03e5a8d4780dec5d523a37a7, type: 3}
+  - {fileID: 4604154604240649977, guid: 6559ffaf0f5eeb845bc029b2be1a67bb, type: 3}
+  - {fileID: 1029231876396766724, guid: 2977206c4eefa5243b1a55d355dfe9d7, type: 3}
+  - {fileID: 5000620549180953743, guid: aaa895d358e45644391c4ee72e046337, type: 3}
+  references:
+    version: 2
+    RefIds: []

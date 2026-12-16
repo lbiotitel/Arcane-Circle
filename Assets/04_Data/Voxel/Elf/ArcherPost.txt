@@ -1,0 +1,120 @@
+# 궁수 초소 (엘프 유닛, 1칸) — 사다리·과녁·활 걸이는 카메라가 보는 뒤쪽(z 낮은 쪽)
+size 12 20 12
+piece archerpost
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 leaf_jade
+1 box 8 0 1 10 0 2 leaf_jade
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 elf_stone
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# Lv1 잎 지붕 쉼터, 활 걸이와 과녁
+1 box 2 1 4 2 4 4 bark
+1 box 9 1 4 9 4 4 bark
+1 box 2 1 10 2 4 10 bark
+1 box 9 1 10 9 4 10 bark
+1 gable 1 5 3 10 10 z leaf_jade
+1 gable 1 5 3 10 3 z leaf_deep
+1 box 3 1 8 8 1 9 bark_pale
+1 box 1 1 1 1 4 1 bark
+1 box 2 1 1 2 1 1 bark
+1 box 2 4 1 2 4 1 bark
+1 box 8 1 1 10 3 1 hay
+1 box 9 2 1 9 2 1 cloth_red
+
+# Lv2 기둥 위 초소와 사다리, 잎 지붕, 큰 과녁
+2 box 1 1 2 1 9 2 bark
+2 box 10 1 2 10 9 2 bark
+2 box 1 1 10 1 9 10 bark
+2 box 10 1 10 10 9 10 bark
+2 box 1 5 2 10 5 10 bark_pale
+2 box 1 7 2 1 7 10 bark_pale
+2 box 10 7 2 10 7 10 bark_pale
+2 box 1 7 10 10 7 10 bark_pale
+2 gable 0 10 1 11 11 z leaf_jade
+2 gable 0 10 1 11 1 z leaf_deep
+2 box 4 1 1 4 6 1 bark
+2 box 7 1 1 7 6 1 bark
+2 box 5 2 1 6 2 1 bark_pale
+2 box 5 4 1 6 4 1 bark_pale
+2 box 8 1 0 10 3 0 hay
+2 box 9 2 0 9 2 0 cloth_red
+2 box 1 1 0 2 2 1 leaf_jade
+
+# Lv3~ 흰 돌 1층과 문, 화살통, 과녁
+3-5 box 1 2 2 10 6 10 elf_stone
+3 box 1 2 2 10 2 10 cobble
+4-5 box 1 2 2 10 4 10 elf_stone_gold
+3-5 box 5 2 1 6 4 2 bark
+3-5 box 4 2 1 4 5 1 bark_pale
+3-5 box 7 2 1 7 5 1 bark_pale
+3-5 box 4 5 1 7 5 1 bark_pale
+3-5 box 0 2 0 1 3 1 bark
+3-5 box 0 4 0 0 4 0 cloth_white
+3-5 box 1 4 1 1 4 1 cloth_white
+3-5 box 9 2 0 11 4 0 hay
+3-5 box 10 3 0 10 3 0 cloth_red
+
+# Lv3 2층 나무 난간 초소와 옥빛 잎 지붕
+3 box 0 7 1 11 7 11 bark_pale
+3 box 1 8 2 1 10 2 bark
+3 box 1 8 9 1 10 9 bark
+3 box 10 8 2 10 10 2 bark
+3 box 10 8 9 10 10 9 bark
+3 box 0 9 1 0 9 11 bark_pale
+3 box 11 9 1 11 9 11 bark_pale
+3 box 0 8 1 0 9 1 bark_pale
+3 box 11 8 1 11 9 1 bark_pale
+3 box 1 9 1 3 9 1 bark_pale
+3 box 8 9 1 10 9 1 bark_pale
+3 box 0 9 11 11 9 11 bark_pale
+3 gable 0 11 1 11 11 z leaf_jade
+3 gable 0 11 1 11 1 z leaf_deep
+3 box 2 3 1 2 5 1 cloth_jade
+3 box 9 3 1 9 5 1 cloth_jade
+
+# Lv4~ 금 띠 난간, 둥근 잎 지붕과 금 처마, 옆 깃발
+4-5 box 0 7 1 11 7 11 gold
+4-5 box 1 7 2 10 7 10 bark_pale
+4-5 box 1 8 2 1 11 2 bark_pale
+4-5 box 1 8 9 1 11 9 bark_pale
+4-5 box 10 8 2 10 11 2 bark_pale
+4-5 box 10 8 9 10 11 9 bark_pale
+4-5 box 0 9 1 0 9 11 bark
+4-5 box 11 9 1 11 9 11 bark
+4-5 box 0 8 1 0 9 1 bark
+4-5 box 11 8 1 11 9 1 bark
+4-5 box 1 9 1 3 9 1 bark
+4-5 box 8 9 1 10 9 1 bark
+4-5 box 0 9 11 11 9 11 bark
+4-5 box 3 8 6 8 11 9 bark
+4-5 cyl 6 6.5 12 12 5.6 gold
+4-5 cone 6 6.5 13 6 5.4 leaf_jade
+4-5 box 2 3 1 2 6 1 cloth_jade
+4-5 box 9 3 1 9 6 1 cloth_jade
+4-5 box 2 3 1 2 3 1 gold
+4-5 box 9 3 1 9 3 1 gold
+4-5 box 0 4 5 0 6 7 cloth_jade
+4-5 box 11 4 5 11 6 7 cloth_jade
+4-5 box 0 4 5 0 4 7 gold
+4-5 box 11 4 5 11 4 7 gold
+
+# Lv5 매단 빛 등, 짙은 잎 띠, 빛나는 지붕 끝과 금 활 문장
+5 box 0 10 1 0 11 1 gold
+5 box 11 10 1 11 11 1 gold
+5 box 3 10 1 3 11 1 glow_jade
+5 box 8 10 1 8 11 1 glow_jade
+5 box 0 10 6 0 11 6 glow_jade
+5 box 11 10 6 11 11 6 glow_jade
+5 cyl 6 6.5 15 15 4.2 leaf_deep
+5 box 5 19 6 5 19 6 glow_jade
+5 box 6 19 6 6 19 6 glow_jade
+5 box 4 5 1 7 6 1 gold
+5 box 5 6 1 6 6 1 glow_jade

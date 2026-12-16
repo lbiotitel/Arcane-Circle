@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_TwilightThrone
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: twilight_throne
+  displayName: "\uD669\uD63C\uC758 \uC655\uC88C"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: ba3b266ea012169488f292f6e67e3ff1, type: 3}
+  blockIcon: {fileID: 21300000, guid: 539b40e9a6450004ba227de0e6675d11, type: 3}
+  color: {r: 0.58, g: 0.69, b: 0.53, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 1, y: 1}
+  hp: 60
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 20
+    targetArea: 5
+    targetKinds: 0100000008000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483825
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 7
+      value: 20
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483826
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3064612629107398588, guid: 9fbc348cb1d049a48874372a1b9a2062, type: 3}
+  - {fileID: 5692116469885737011, guid: e13807d91bdcab44bbf64c9abd046026, type: 3}
+  - {fileID: 2168513352010802289, guid: 0f0669673fa2b874781f685970070ccc, type: 3}
+  - {fileID: 8330388505236383251, guid: 35cba01dede56d341a676c1dfc568b9e, type: 3}
+  - {fileID: 5298697791127438459, guid: 173674dab5507084eb934ebbd9086533, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483825
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 1
+        duration: 0
+        wholeRun: 0
+        max: 0
+    - rid: 5861278050403483826
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: -0.02

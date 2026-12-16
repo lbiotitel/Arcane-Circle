@@ -1,0 +1,22 @@
+# 거인의 뼈 손
+levels 1
+size 15 4 20
+1 box 3 1 2 11 3 9 bone
+1 box 4 3 3 10 3 8 grave_dark
+1 box 5 0 3 9 0 8 bone
+1 box 2 1 10 3 3 13 bone
+1 box 2 1 14 3 2 16 bone
+1 box 2 0 17 3 1 19 bone
+1 box 5 1 10 6 3 13 bone
+1 box 5 1 14 6 2 16 bone
+1 box 5 0 17 6 1 19 bone
+1 box 8 1 10 9 3 13 bone
+1 box 8 1 14 9 2 16 bone
+1 box 8 0 17 9 1 19 bone
+1 box 11 1 10 12 3 13 bone
+1 box 11 1 14 12 2 16 bone
+1 box 11 0 17 12 1 19 bone
+1 box 0 1 4 2 2 6 bone
+1 box 0 0 7 1 1 10 bone
+1 box 12 1 4 14 2 6 bone
+1 box 13 0 7 14 1 10 bone

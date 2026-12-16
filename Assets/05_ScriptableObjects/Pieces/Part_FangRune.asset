@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_FangRune
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: fang_rune
+  displayName: "\uC1A1\uACF3\uB2C8 \uB8EC\uC11D"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 88bffa119e707c04ebb37b9d9c51a400, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0d4ee0c55d415a64ab0fe52b26540cf4, type: 3}
+  color: {r: 0.44, g: 0.49, b: 0.87, a: 1}
+  kind: 6
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 20
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 0100000008000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484087
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8052664578899971848, guid: 8975a891f77d73c428d3afaf351b13e2, type: 3}
+  - {fileID: 566519816806306926, guid: a169783bbdb4cc64197d851e98fbc387, type: 3}
+  - {fileID: 8942182527016767888, guid: e0454373dc3d36146a3080580e798d27, type: 3}
+  - {fileID: 8780170394791136760, guid: 892d7c6939611614f8ae2eee77c62985, type: 3}
+  - {fileID: 6505061138774267690, guid: e3c7bb474a1f5cb4eb674afaf18639a1, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484087
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 8
+          modType: 0
+          value: 0.01
+        duration: 0
+        wholeRun: 1
+        max: 0

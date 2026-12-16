@@ -1,0 +1,34 @@
+# 오크 요새 앞 — 엄니 난 멧돼지 머리
+levels 1
+size 34 28 26
+1 box 7 3 0 26 20 9 hide
+1 box 6 6 1 27 17 8 hide
+1 box 8 4 10 25 18 15 hide
+1 box 9 3 16 24 12 21 hide
+1 box 11 4 22 22 10 24 leather
+1 box 13 6 25 14 8 25 cloth_black
+1 box 19 6 25 20 8 25 cloth_black
+1 box 10 1 10 23 3 21 hide
+1 box 11 2 22 22 3 23 bone
+1 box 6 3 17 8 5 21 bone
+1 box 25 3 17 27 5 21 bone
+1 box 5 5 19 7 8 23 bone
+1 box 26 5 19 28 8 23 bone
+1 box 5 9 21 6 13 24 bone
+1 box 27 9 21 28 13 24 bone
+1 box 6 14 23 6 16 24 bone
+1 box 27 14 23 27 16 24 bone
+1 box 8 13 14 10 15 16 cloth_black
+1 box 23 13 14 25 15 16 cloth_black
+1 box 8 14 15 9 15 16 glow_gold
+1 box 24 14 15 25 15 16 glow_gold
+1 box 7 16 13 12 17 16 leather
+1 box 21 16 13 26 17 16 leather
+1 box 3 17 2 7 22 5 hide
+1 box 26 17 2 30 22 5 hide
+1 box 2 19 3 4 24 4 leather
+1 box 29 19 3 31 24 4 leather
+1 box 14 19 2 19 23 13 wood_crude
+1 box 13 20 4 20 21 11 cloth_red
+1 box 15 24 3 18 25 9 bone
+1 box 16 26 4 17 27 6 bone

@@ -1,0 +1,13 @@
+# 뒤 마디에 자란 어린 나무
+levels 1
+size 12 19 12
+1 box 5 0 5 6 9 6 bark_pale
+1 cyl 6 6 9 10 4 leaf_deep
+1 cyl 6 6 11 14 5.6 leaf_jade
+1 cyl 6 6 15 16 4 leaf_jade
+1 cyl 6 6 17 18 2 leaf_jade
+1 box 1 12 4 1 12 4 glow_jade
+1 box 10 13 7 10 13 7 glow_jade
+1 box 5 12 1 5 12 1 glow_jade
+1 box 6 13 10 6 13 10 glow_jade
+1 box 3 15 3 3 15 3 glow_jade

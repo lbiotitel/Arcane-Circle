@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_AssassinGuild
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: assassin_guild
+  displayName: "\uC554\uC0B4\uB2E8 \uC9C0\uBD80"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: cb0975916aec30f41afc0c5d5ed57bf9, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1c24b3e76c770914b94c977937a3f0a7, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats:
+  - type: 9
+    modType: 0
+    value: 0.5
+  rules:
+  - rid: 5861278050403483942
+  - rid: 5861278050403483943
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1496451508403666382, guid: 3ab3cecd195937e4da564515000f9b7c, type: 3}
+  - {fileID: 9080590661289430891, guid: 54f084bf429096b4e8181dbaeb24f438, type: 3}
+  - {fileID: 2869937866800400740, guid: 3007279a3f3a35e4d9c267e9560426fe, type: 3}
+  - {fileID: 7135594931848201723, guid: 559d49bf7a4d3e040b6c9301a9001c1b, type: 3}
+  - {fileID: 3174683991633663933, guid: a509f77766465dd48b68a457aea5527b, type: 3}
+  unitAttack: {fileID: 11400000, guid: 6287d0839b19f7246b2b5981acf77e60, type: 2}
+  unitSquad: 3
+  unitCooldown: 13
+  energyCost: 6.5
+  unitLifetime: 18
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: e3bf1ef4a03164349b43877c501cdce1, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483942
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 33
+        value: 1
+        max: 0
+        status: 0
+    - rid: 5861278050403483943
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 30
+        value: 1
+        max: 0
+        status: 0

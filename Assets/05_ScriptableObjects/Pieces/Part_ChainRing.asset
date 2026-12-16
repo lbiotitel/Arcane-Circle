@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ChainRing
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: chain_ring
+  displayName: "\uC5F0\uC1C4\uC758 \uACE0\uB9AC"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 18641ee08c57ec647972f7f9b9bc4b52, type: 3}
+  blockIcon: {fileID: 21300000, guid: c7e9a66216cef834194e94faa00988ba, type: 3}
+  color: {r: 0.78, g: 0.84, b: 0.61, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  hp: 45
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 13
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 8
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 0100000008000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484100
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1691218402527234429, guid: 11d765102841b304b9ac8da8793aaf0d, type: 3}
+  - {fileID: 6612884098823870735, guid: 29e67c7243fb7fe4b989b0b8ddae2c95, type: 3}
+  - {fileID: 902155987739600505, guid: 2e2c2d85cb60d16448c166787a5f0764, type: 3}
+  - {fileID: 5758911393017245159, guid: 120620f1585adb342b801e9d6d829642, type: 3}
+  - {fileID: 4289240129201639544, guid: 3fd1ba1ad3969bc4bb591d89e71f6282, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484100
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TurretBoneCatapult_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 6366674869428784800, guid: 88544781a82df9f45bd7cac5d7b0fd69, type: 3}
+  scale: 0.27
+  spawnOrigin: 0
+  motionType: 1
+  duration: 0.9
+  lifetime: 1.9
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 3
+  spawnSpread: 0
+  hitCount: 1
+  range: 30
+  radius: 0.8
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 8785566904567176597, guid: d1d5858a7d65ed046a6af1fe55592438, type: 3}
+  impactScale: 0.18
+  impactLifetime: 2

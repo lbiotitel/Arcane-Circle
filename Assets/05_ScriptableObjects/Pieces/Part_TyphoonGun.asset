@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_TyphoonGun
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: typhoon_gun
+  displayName: "\uD0DC\uD48D \uAE30\uAD00\uD3EC"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 42f17b86c9bf3c24fa70f911bc69141b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1ae61f468c4030b4f8ba1cf5650f22e9, type: 3}
+  color: {r: 0.71, g: 0.43, b: 0.95, a: 1}
+  kind: 1
+  tags: 0100000004000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 45
+  stats: []
+  rules:
+  - rid: 5861278050403483810
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483811
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4327170694481498378, guid: 72c63d3551aaf7142a77ef549e8dd0cb, type: 3}
+  - {fileID: 4516407752757365120, guid: 204b724130b078c4cbd1e2f86b094797, type: 3}
+  - {fileID: 619959988441344660, guid: 1a28b33b56361a4418dec41d9af464d8, type: 3}
+  - {fileID: 8339798539402961453, guid: 3cb700e12049baf4f8f3fe3d392297fa, type: 3}
+  - {fileID: 12898582745147712, guid: ec54ae9fa1ee9bb46aa1cbf5698f6206, type: 3}
+  attack: {fileID: 11400000, guid: e9e31e29b0a3c4f4194005c7de0f2141, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 17
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.4
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483810
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 19
+        value: 0.5
+        max: 0
+        status: 0
+    - rid: 5861278050403483811
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 2

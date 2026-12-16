@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_volt_ball
   displayName: "\uC804\uAE30 \uAD6C\uC2AC"
+  description: "\uC804\uAE30 \uAD6C\uC2AC\uC744 \uB465\uAE00\uAC8C \uB358\uC9C4\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: 644c3c5054bb4904096b7d3b5b4b4f92, type: 3}
   element: 3

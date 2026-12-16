@@ -1,0 +1,13 @@
+# 짐승 어깨 — 털가죽 위에 녹슨 가시 갑옷
+levels 1
+size 14 18 16
+1 cyl 7 8 1 14 7 hide
+1 cyl 7 8 3 12 7.8 hide
+1 cyl 7 8 13 15 6 rust
+1 cyl 7 8 16 16 3 rust
+1 box 6 16 7 7 17 8 bone
+1 box 1 15 7 2 16 8 bone
+1 box 11 15 7 12 16 8 bone
+1 box 6 15 2 7 16 3 bone
+1 box 6 15 12 7 16 13 bone
+1 box 0 9 3 13 10 12 leather

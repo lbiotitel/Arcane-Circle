@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_chief_cleave
   displayName: "\uC871\uC7A5\uC758 \uB300\uAC80"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 1
   vfx: {fileID: 11400000, guid: f0cf6f9935a36514683277d70cccd0da, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  skillDamage: 1.35
-  attackInterval: 1.8
+  skillDamage: 1

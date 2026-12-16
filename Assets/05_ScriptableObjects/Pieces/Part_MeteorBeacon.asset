@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_MeteorBeacon
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: meteor_beacon
+  displayName: "\uC720\uC131 \uC2E0\uD638\uB300"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 431d29332ec0e8d419a0fb393fd74a49, type: 3}
+  blockIcon: {fileID: 21300000, guid: 49a49c9cded67124eb924a10088ae294, type: 3}
+  color: {r: 0.55, g: 0.5, b: 0.86, a: 1}
+  kind: 1
+  tags: 0100000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483784
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 560808233969833064, guid: a55704872dde5f542832b1cf191dfd70, type: 3}
+  - {fileID: 6944816492999447355, guid: 0814910eafe10d44981d56c6a6453185, type: 3}
+  - {fileID: 127620724203289491, guid: b1d9e76d32f050b4cba9a2168989f18e, type: 3}
+  - {fileID: 7054150713331880008, guid: b73b11c0f0e4b2a4483c3714fe158af4, type: 3}
+  - {fileID: 7150076308907858683, guid: 34f59c1b400e2614d91bcc3131997e86, type: 3}
+  attack: {fileID: 11400000, guid: 05c7bc5468be88e4c81961895353929f, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 22
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1.5
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483784
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 4
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

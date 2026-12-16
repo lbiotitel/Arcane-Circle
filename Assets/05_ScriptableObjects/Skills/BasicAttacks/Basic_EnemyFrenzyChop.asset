@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
   id: basic_enemy_frenzy_chop
   displayName: "\uAD11\uD3EC\uD55C \uB3C4\uB07C\uC9C8"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 1
   vfx: {fileID: 11400000, guid: 0626854a4c78839429ba66aad6f5a0e8, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
-  skillDamage: 0.55
-  attackInterval: 1.2
+  skillDamage: 1

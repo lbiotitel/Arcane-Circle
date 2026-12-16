@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TurretGustTurret_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 4940532637118182278, guid: 757608dd3fb0e0143a90d22790319101, type: 3}
+  scale: 0.6
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.4
+  lifetime: 1.4
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  range: 30
+  radius: 1
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 2845502594669273775, guid: 47853c2debed5a248a6710a954eb2a89, type: 3}
+  impactScale: 0.29
+  impactLifetime: 2

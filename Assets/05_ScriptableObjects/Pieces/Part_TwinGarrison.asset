@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_TwinGarrison
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: twin_garrison
+  displayName: "\uC30D\uB465\uC774 \uBCD1\uC601"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 2bd1fec517e425844b12c51ddf5759cf, type: 3}
+  blockIcon: {fileID: 21300000, guid: 28a012fe6a5f5f2449084227c0c2ca7f, type: 3}
+  color: {r: 0.53, g: 0.38, b: 0.48, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 35
+  stats: []
+  rules:
+  - rid: 5861278050403484058
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4313004611354426184, guid: bb0d025b5421a9b418bc6a1c0ef8e603, type: 3}
+  - {fileID: 4999361881478283949, guid: 533a21894b0703b48bf830ba252d607c, type: 3}
+  - {fileID: 3188206724916838788, guid: c00969bf863346c4aa871c7825b10325, type: 3}
+  - {fileID: 6667437012072671618, guid: 94f698965d177a046af01c91bf43ba72, type: 3}
+  - {fileID: 5616314749392812400, guid: d746f864124847d4092c8544bd68fe1c, type: 3}
+  unitAttack: {fileID: 11400000, guid: e2dd54c9aec77ac468f702289c2fc5ac, type: 2}
+  unitSquad: 4
+  unitCooldown: 12
+  energyCost: 5
+  unitLifetime: 18
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: c4a73e443e78cda4a8b3e931ccc55b55, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484058
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 41
+        value: 1
+        max: 0
+        status: 0

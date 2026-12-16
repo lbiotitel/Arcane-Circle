@@ -1,0 +1,113 @@
+# 화약통 (해적 지원, 1칸) — 해골 표식은 카메라가 보는 뒤쪽(z 낮은 쪽), 심지는 위로
+size 12 20 12
+piece powderkeg
+
+# 받침: Lv1 젖은 널과 모래 → Lv2 부두 널 → Lv3 두꺼운 부두 널·금 모서리 → Lv4 금 징 널 → Lv5 금 징 널과 청록 빛 선
+1 box 1 0 1 10 0 10 dock
+1 box 1 0 7 3 0 10 rope
+1 box 8 0 1 10 0 2 rope
+2 box 0 0 0 11 0 11 dock
+3 box 0 0 0 11 1 11 dock
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 dock_brass
+5 box 0 1 0 11 1 0 glow_teal
+
+# Lv1 화약통 하나와 작은 통, 심지
+1 cyl 5 6.5 1 5 2.9 hull
+1 cyl 5 6.5 2 2 2.9 iron
+1 cyl 5 6.5 4 4 2.9 iron
+1 box 5 6 6 5 7 6 rope
+1 box 4 3 3 5 3 3 cloth_black
+1 cyl 9.5 3 1 3 1.5 hull
+1 cyl 9.5 3 2 2 1.5 iron
+
+# Lv2 통 세 개와 밧줄, 긴 심지, 나무 상자
+2 cyl 3.5 7.5 1 6 2.9 hull
+2 cyl 3.5 7.5 2 2 2.9 iron
+2 cyl 3.5 7.5 5 5 2.9 iron
+2 cyl 8.5 7.5 1 6 2.9 hull
+2 cyl 8.5 7.5 2 2 2.9 iron
+2 cyl 8.5 7.5 5 5 2.9 iron
+2 cyl 6 7.5 7 11 2.6 hull
+2 cyl 6 7.5 8 8 2.6 iron
+2 cyl 6 7.5 10 10 2.6 iron
+2 box 6 12 7 6 13 7 rope
+2 box 6 14 7 6 14 7 fire
+2 box 1 1 1 4 3 3 wood
+2 box 1 2 1 4 2 3 rope
+2 box 7 1 2 9 1 4 iron
+2 box 8 2 3 8 2 3 iron
+2 box 5 8 4 6 9 4 cloth_black
+
+# Lv3 큰 화약통과 나무 받침, 해골 판, 양옆 작은 통
+3 box 1 2 3 10 2 11 wood_dark
+3 cyl 6 7 3 11 4.4 hull
+3 cyl 6 7 4 4 4.6 iron
+3 cyl 6 7 10 10 4.6 iron
+3 cyl 6 7 12 12 3.4 deck
+3 cyl 6 7 13 13 1.2 iron
+3 box 6 14 7 6 15 7 rope
+3 box 6 16 7 6 16 7 fire
+3 box 3 5 2 8 9 2 cloth_black
+3 box 4 6 2 7 9 2 bone
+3 box 5 5 2 6 5 2 bone
+3 box 4 7 2 4 7 2 cloth_black
+3 box 7 7 2 7 7 2 cloth_black
+3 box 3 5 2 3 5 2 bone
+3 box 8 5 2 8 5 2 bone
+3 cyl 2 2 2 4 1.5 hull
+3 cyl 10 2 2 4 1.5 hull
+3 cyl 2 2 3 3 1.5 iron
+3 cyl 10 2 3 3 1.5 iron
+
+# Lv4~ 아주 큰 화약통, 금 테, 검은 해골 판, 포탄 더미와 통, 청록 덮개
+4-5 box 0 2 2 11 2 11 hull
+4-5 cyl 6 6.5 3 13 5.2 hull
+4-5 cyl 6 6.5 7 9 5.5 hull
+4-5 cyl 6 6.5 4 4 5.4 gold
+4-5 cyl 6 6.5 12 12 5.4 gold
+4-5 cyl 6 6.5 14 14 4.4 deck
+4-5 cyl 6 6.5 15 15 1.6 gold
+4-5 box 6 16 6 6 17 6 rope
+4-5 box 7 17 6 7 18 6 rope
+4 box 7 19 6 7 19 6 fire
+4 box 3 6 0 8 10 0 cloth_black
+4 box 4 7 0 7 10 0 bone
+4 box 5 6 0 6 6 0 bone
+4 box 4 8 0 4 8 0 cloth_black
+4 box 7 8 0 7 8 0 cloth_black
+4 box 3 6 0 3 6 0 bone
+4 box 8 6 0 8 6 0 bone
+4-5 box 3 6 1 8 10 1 cloth_black
+4-5 cyl 1.5 1.5 2 4 1.5 hull
+4-5 cyl 1.5 1.5 3 3 1.5 iron
+4-5 box 9 2 0 11 2 2 iron
+4-5 box 10 3 1 10 3 1 iron
+4-5 box 0 10 5 0 13 7 cloth_teal
+4-5 box 11 10 5 11 13 7 cloth_teal
+4-5 box 1 14 5 2 14 7 cloth_teal
+4-5 box 9 14 5 10 14 7 cloth_teal
+
+# Lv5 빛나는 해골 눈과 틈, 큰 불꽃 심지, 금 세로 띠
+5 box 3 6 0 8 10 0 cloth_black
+5 box 4 7 0 7 10 0 bone
+5 box 5 6 0 6 6 0 bone
+5 box 4 8 0 4 8 0 glow_teal
+5 box 7 8 0 7 8 0 glow_teal
+5 box 3 6 0 3 6 0 bone
+5 box 8 6 0 8 6 0 bone
+5 box 0 10 5 0 10 7 gold
+5 box 11 10 5 11 10 7 gold
+5 box 0 5 6 0 9 6 glow_teal
+5 box 11 5 6 11 9 6 glow_teal
+5 box 6 18 5 8 18 7 fire
+5 box 7 19 6 7 19 6 fire
+5 box 5 11 1 6 13 1 gold
+5 box 5 14 2 6 14 3 glow_teal
+5 box 3 5 1 8 5 1 gold
+5 box 3 11 1 4 11 1 glow_teal
+5 box 7 11 1 8 11 1 glow_teal
+5 box 1 5 1 1 5 1 fire

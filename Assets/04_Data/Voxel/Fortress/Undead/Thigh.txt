@@ -1,0 +1,8 @@
+# 위팔뼈 (아래가 어깨, 위가 팔꿈치)
+levels 1
+size 9 16 9
+1 cyl 4.5 4.5 0 15 2.2 bone
+1 cyl 4.5 4.5 0 2 3.8 bone
+1 cyl 4.5 4.5 13 15 4.2 bone
+1 box 0 13 3 8 15 5 bone
+1 box 3 6 2 5 9 6 cloth_purple

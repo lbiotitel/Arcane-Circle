@@ -1,0 +1,21 @@
+# 엘프 요새 뒤 — 늘어진 덩굴과 빛나는 꽃
+levels 1
+size 32 24 4
+1 box 0 21 0 31 23 3 leaf_jade
+1 box 2 20 1 29 20 3 leaf_deep
+1 box 1 10 1 2 20 2 leaf_jade
+1 box 1 10 0 2 11 1 cloth_white
+1 box 5 14 1 6 20 2 leaf_deep
+1 box 5 14 0 6 15 1 glow_jade
+1 box 9 8 1 10 20 2 leaf_jade
+1 box 9 8 0 10 9 1 cloth_white
+1 box 13 12 1 14 20 2 leaf_deep
+1 box 13 12 0 14 13 1 glow_jade
+1 box 17 7 1 18 20 2 leaf_jade
+1 box 17 7 0 18 8 1 cloth_white
+1 box 21 13 1 22 20 2 leaf_deep
+1 box 21 13 0 22 14 1 glow_jade
+1 box 25 9 1 26 20 2 leaf_jade
+1 box 25 9 0 26 10 1 cloth_white
+1 box 29 15 1 30 20 2 leaf_deep
+1 box 29 15 0 30 16 1 glow_jade

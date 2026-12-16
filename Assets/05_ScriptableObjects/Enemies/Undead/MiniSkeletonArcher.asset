@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72aa4cf3e667a3f498ff97391899b33c, type: 3}
+  m_Name: MiniSkeletonArcher
+  m_EditorClassIdentifier: Biotite::Breakables.BreakableObjectData
+  id: skeleton_archer
+  displayName: "\uD574\uACE8 \uAD81\uC218"
+  description: "\uBA40\uB9AC\uC11C \uB179\uC2A8 \uD654\uC0B4\uC744 \uC3D8\uB294 \uD574\uACE8."
+  portrait: {fileID: 1852894091, guid: f1fc4526efcc0e44985dd76456410cee, type: 3}
+  animator: {fileID: 22100000, guid: 3cf4c54cb6053ee43b8deb8a9bc95ddc, type: 2}
+  statBlock:
+    stats:
+    - type: 23
+      baseValue: 12
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 6
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.125
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  basicAttack: {fileID: 11400000, guid: a6f56fb427d69494c80a254d535bf6a6, type: 2}
+  skills:
+  - {fileID: 11400000, guid: bad95208b5250fc4a9a19bf2ba7a2571, type: 2}
+  essenceMultiplier: 1
+  lootTable:
+    drops:
+    - loot: {fileID: 11400000, guid: 756a4c7864c4c8e4f854c696aa0b7839, type: 2}
+      chance: 0.35
+      countRange: {x: 1, y: 1}
+    - loot: {fileID: 11400000, guid: 1edd8a48b609bd145bf2c3aba2c48f3a, type: 2}
+      chance: 0.2
+      countRange: {x: 1, y: 1}

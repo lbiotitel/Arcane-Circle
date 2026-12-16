@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_fire_slash
   displayName: "\uD654\uC5FC \uBCA0\uAE30"
+  description: "\uB300\uC0C1\uC744 \uBD88\uAF43 \uCE7C\uB0A0\uB85C \uB465\uAE00\uAC8C
+    \uBCA4\uB2E4."
   grade: 1
   icon: {fileID: 21300000, guid: 58be3832980e0b34db72a081633cded0, type: 3}
   element: 1

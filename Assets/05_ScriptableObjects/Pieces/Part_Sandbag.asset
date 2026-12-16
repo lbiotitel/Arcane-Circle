@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_Sandbag
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: sandbag
+  displayName: "\uBAA8\uB798\uC8FC\uBA38\uB2C8"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: d2fc25ba93511034da54707db8f8e205, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2069cc95602583940a8b3a0adeea011d, type: 3}
+  color: {r: 0.75, g: 0.58, b: 0.57, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 45
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483884
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2991044684855090061, guid: e186a39472061244592b6eeeaa77e905, type: 3}
+  - {fileID: 4737760325102465985, guid: fafeeb7fcd5dd6548a81772bc7e8ad51, type: 3}
+  - {fileID: 6676893519664729046, guid: c8ca83cf658c9d94697dbfe7faa95582, type: 3}
+  - {fileID: 78578169862068320, guid: 2e105b9b1ea65fc41a2ac94f523c7ef6, type: 3}
+  - {fileID: 6451649289862499509, guid: ffa8525a8006d6b4b88b7cd5fdc2550c, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483884
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 8
+        toSource: 0

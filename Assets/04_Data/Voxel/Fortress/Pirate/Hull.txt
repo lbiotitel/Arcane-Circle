@@ -1,0 +1,32 @@
+# 해적 요새 몸통 — 아래로 좁아지는 배 밑창, 금띠와 포문
+levels 1
+size 36 15 36
+1 box 9 0 0 26 0 35 wood_dark
+1 box 7 1 0 28 1 35 hull
+1 box 5 2 0 30 2 35 hull
+1 box 4 3 0 31 3 35 hull
+1 box 3 4 0 32 4 35 wood_dark
+1 box 2 5 0 33 5 35 hull
+1 box 1 6 0 34 6 35 hull
+1 box 0 7 0 35 7 35 hull
+1 box 0 8 0 35 8 35 wood_dark
+1 box 0 9 0 35 9 35 hull
+1 box 0 10 0 35 10 35 hull
+1 box 0 11 0 35 11 35 hull
+1 box 0 12 0 35 12 35 wood_dark
+1 box 0 13 0 35 13 35 hull
+1 box 0 14 0 35 14 35 hull
+1 box 0 12 0 35 12 35 gold
+1 box 16 0 0 19 1 35 wood_dark
+1 box 0 7 5 0 10 8 wood_dark
+1 box 0 8 6 0 9 7 cloth_black
+1 box 0 7 16 0 10 19 wood_dark
+1 box 0 8 17 0 9 18 cloth_black
+1 box 0 7 27 0 10 30 wood_dark
+1 box 0 8 28 0 9 29 cloth_black
+1 box 35 7 5 35 10 8 wood_dark
+1 box 35 8 6 35 9 7 cloth_black
+1 box 35 7 16 35 10 19 wood_dark
+1 box 35 8 17 35 9 18 cloth_black
+1 box 35 7 27 35 10 30 wood_dark
+1 box 35 8 28 35 9 29 cloth_black

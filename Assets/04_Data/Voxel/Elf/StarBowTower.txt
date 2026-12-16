@@ -1,0 +1,188 @@
+# 별빛 활탑 (엘프 포탑, 1칸) — 가는 흰 탑 위에서 긴 별빛 활이 돈다
+size 12 21 12
+piece starbow_tower
+head 6 7 6 1
+head 6 10 6 2
+head 6 13 6 3
+head 6 15 6 4-5
+muzzle 6 8.5 10 1
+muzzle 6 11.5 11 2
+muzzle 6 14.5 11 3
+muzzle 6 16.5 12 4-5
+
+# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
+1 box 1 0 1 10 0 10 cobble
+1 box 1 0 7 3 0 10 leaf_jade
+1 box 8 0 1 10 0 2 leaf_jade
+2 box 0 0 0 11 0 11 cobble
+3 box 0 0 0 11 1 11 elf_stone
+3 box 0 1 0 0 1 0 gold
+3 box 0 1 11 0 1 11 gold
+3 box 11 1 0 11 1 0 gold
+3 box 11 1 11 11 1 11 gold
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_jade
+
+# Lv1 가는 나무 기둥과 잎 받침
+1 cyl 6 6 1 5 2 bark
+1 cyl 6 6 1 1 3 bark
+1 cyl 6 6 6 6 3.4 bark_pale
+1 box 4 3 5 4 4 7 leaf_jade
+1 box 2 1 2 2 2 3 leaf_deep
+1 box 9 1 8 9 1 9 cloth_white
+
+# Lv2 흰 돌 밑단과 나무 탑, 잎 고리, 별 장식
+2 cyl 6 6 1 3 3.6 elf_stone
+2 cyl 6 6 4 8 2.6 bark_pale
+2 cyl 6 6 7 7 3.6 leaf_jade
+2 cyl 6 6 9 9 4.2 bark_pale
+2 box 5 1 2 6 2 2 bark
+2 box 5 5 3 6 5 3 gold
+2 box 1 1 1 1 3 1 bark
+2 box 1 1 10 1 3 10 bark
+2 box 10 1 1 10 3 1 bark
+2 box 10 1 10 10 3 10 bark
+2 box 1 4 1 1 4 1 glow_gold
+2 box 1 4 10 1 4 10 glow_gold
+2 box 10 4 1 10 4 1 glow_gold
+2 box 10 4 10 10 4 10 glow_gold
+
+# Lv3 높은 흰 탑, 금 띠, 네 귀 첨탑, 별 창
+3 cyl 6 6 2 4 4.6 elf_stone
+3 cyl 6 6 5 11 3.4 elf_stone
+3 cyl 6 6 8 8 3.8 gold
+3 cyl 6 6 12 12 4.8 bark_pale
+3 box 1 2 1 2 6 2 elf_stone
+3 box 1 2 9 2 6 10 elf_stone
+3 box 9 2 1 10 6 2 elf_stone
+3 box 9 2 9 10 6 10 elf_stone
+3 box 1 7 1 2 8 2 leaf_deep
+3 box 1 7 9 2 8 10 leaf_deep
+3 box 9 7 1 10 8 2 leaf_deep
+3 box 9 7 9 10 8 10 leaf_deep
+3 box 1 9 1 1 9 1 leaf_deep
+3 box 1 9 10 1 9 10 leaf_deep
+3 box 10 9 1 10 9 1 leaf_deep
+3 box 10 9 10 10 9 10 leaf_deep
+3 box 5 2 1 6 4 1 bark
+3 box 5 9 2 6 11 2 window
+3 box 4 10 2 7 10 2 glow_blue
+3 box 4 5 2 4 7 2 cloth_jade
+3 box 7 5 2 7 7 2 cloth_jade
+
+# Lv4~ 2단 흰 탑과 금 테, 남색 별 깃발, 버팀 날개, 별 문양
+4-5 cyl 6 6 2 6 5 elf_stone_gold
+4-5 cyl 6 6 7 7 5.2 gold
+4-5 cyl 6 6 8 13 3.6 elf_stone
+4-5 cyl 6 6 12 12 4 gold
+4-5 cyl 6 6 14 14 5 bark_pale
+4-5 box 0 2 0 1 8 1 elf_stone
+4-5 box 0 2 10 1 8 11 elf_stone
+4-5 box 10 2 0 11 8 1 elf_stone
+4-5 box 10 2 10 11 8 11 elf_stone
+4-5 box 0 9 0 1 10 1 roof_blue
+4-5 box 0 9 10 1 10 11 roof_blue
+4-5 box 10 9 0 11 10 1 roof_blue
+4-5 box 10 9 10 11 10 11 roof_blue
+4-5 box 0 11 0 0 12 0 roof_blue
+4-5 box 0 11 11 0 12 11 roof_blue
+4-5 box 11 11 0 11 12 0 roof_blue
+4-5 box 11 11 11 11 12 11 roof_blue
+4 box 0 13 0 0 13 0 gold
+4 box 0 13 11 0 13 11 gold
+4 box 11 13 0 11 13 0 gold
+4 box 11 13 11 11 13 11 gold
+4-5 box 5 2 0 6 5 0 bark
+4-5 box 4 2 0 4 6 0 gold
+4-5 box 7 2 0 7 6 0 gold
+4-5 box 4 6 0 7 6 0 gold
+4-5 box 3 3 0 3 6 0 roof_blue
+4-5 box 8 3 0 8 6 0 roof_blue
+4-5 box 5 10 2 6 10 2 glow_blue
+4-5 box 4 9 2 7 9 2 glow_blue
+4-5 box 5 8 2 6 8 2 glow_blue
+4-5 box 0 3 5 0 7 6 roof_blue
+4-5 box 11 3 5 11 7 6 roof_blue
+4-5 box 1 8 5 2 11 6 elf_stone
+4-5 box 9 8 5 10 11 6 elf_stone
+4-5 box 0 5 5 0 5 6 gold
+4-5 box 11 5 5 11 5 6 gold
+
+# Lv5 빛나는 첨탑 끝과 별, 덩굴
+5 box 0 13 0 0 14 0 glow_blue
+5 box 0 13 11 0 14 11 glow_blue
+5 box 11 13 0 11 14 0 glow_blue
+5 box 11 13 11 11 14 11 glow_blue
+5 box 3 9 2 8 9 2 glow_blue
+5 box 5 8 2 6 11 2 glow_gold
+5 box 0 5 5 0 5 6 glow_blue
+5 box 11 5 5 11 5 6 glow_blue
+5 box 5 3 0 6 4 0 glow_jade
+5 box 2 12 5 2 13 6 leaf_jade
+5 box 9 12 5 9 13 6 leaf_jade
+5 box 0 3 1 0 6 2 leaf_jade
+5 box 11 3 1 11 6 2 leaf_jade
+
+# 머리 Lv1: 나무 긴 활
+1 head box 5 7 3 6 7 8 bark_pale
+1 head box 3 8 7 5 8 7 bark
+1 head box 6 8 7 8 8 7 bark
+1 head box 2 8 6 2 8 6 bark
+1 head box 9 8 6 9 8 6 bark
+1 head box 2 8 5 4 8 5 cloth_white
+1 head box 7 8 5 9 8 5 cloth_white
+1 head box 5 8 4 6 8 9 steel
+
+# 머리 Lv2: 금 손잡이 긴 활
+2 head box 5 10 3 6 10 8 bark_pale
+2 head box 3 11 7 5 11 7 bark
+2 head box 6 11 7 8 11 7 bark
+2 head box 2 11 6 2 11 6 bark
+2 head box 9 11 6 9 11 6 bark
+2 head box 1 11 5 1 11 5 bark
+2 head box 10 11 5 10 11 5 bark
+2 head box 4 10 7 7 10 7 gold
+2 head box 2 11 4 4 11 4 cloth_white
+2 head box 7 11 4 9 11 4 cloth_white
+2 head box 5 11 4 6 11 10 steel
+
+# 머리 Lv3: 남색 별 활
+3 head box 5 13 3 6 13 8 bark_pale
+3 head box 3 14 7 5 14 7 roof_blue
+3 head box 6 14 7 8 14 7 roof_blue
+3 head box 2 14 6 2 14 6 roof_blue
+3 head box 9 14 6 9 14 6 roof_blue
+3 head box 1 14 5 1 14 5 roof_blue
+3 head box 10 14 5 10 14 5 roof_blue
+3 head box 4 13 7 7 13 7 gold
+3 head box 2 15 6 3 15 6 gold
+3 head box 8 15 6 9 15 6 gold
+3 head box 1 15 4 1 15 5 crystal
+3 head box 10 15 4 10 15 5 crystal
+3 head box 2 14 4 4 14 4 cloth_white
+3 head box 7 14 4 9 14 4 cloth_white
+3 head box 5 14 4 6 14 10 crystal
+
+# 머리 Lv4~: 날개 편 별빛 큰 활, Lv5 빛나는 화살과 별
+4-5 head box 5 15 3 6 15 8 bark_pale
+4-5 head box 3 16 7 5 16 7 roof_blue
+4-5 head box 6 16 7 8 16 7 roof_blue
+4-5 head box 2 16 6 2 16 6 roof_blue
+4-5 head box 9 16 6 9 16 6 roof_blue
+4-5 head box 1 16 5 1 16 5 roof_blue
+4-5 head box 10 16 5 10 16 5 roof_blue
+4-5 head box 4 15 7 7 15 7 gold
+4-5 head box 2 17 6 3 17 6 gold
+4-5 head box 8 17 6 9 17 6 gold
+4-5 head box 1 17 4 1 17 5 crystal
+4-5 head box 10 17 4 10 17 5 crystal
+4-5 head box 2 16 4 4 16 4 cloth_white
+4-5 head box 7 16 4 9 16 4 cloth_white
+4-5 head box 5 16 4 6 16 11 crystal
+4-5 head box 1 18 3 1 18 4 crystal
+4-5 head box 10 18 3 10 18 4 crystal
+4-5 head box 5 17 3 6 18 5 gold
+5 head box 5 16 9 6 16 11 glow_blue
+5 head box 5 19 4 6 20 4 glow_gold
+5 head box 1 18 3 1 18 4 glow_blue
+5 head box 10 18 3 10 18 4 glow_blue

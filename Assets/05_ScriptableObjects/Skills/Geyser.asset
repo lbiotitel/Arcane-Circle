@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_geyser
   displayName: "\uAC04\uD5D0\uCC9C"
+  description: "\uB300\uC0C1 \uBC11\uC5D0\uC11C \uBB3C\uC904\uAE30\uB97C \uC138 \uBC88
+    \uBFDC\uB294\uB2E4."
   grade: 1
   icon: {fileID: 21300000, guid: ae2a72439316c2848b28cd3af4c774c4, type: 3}
   element: 2

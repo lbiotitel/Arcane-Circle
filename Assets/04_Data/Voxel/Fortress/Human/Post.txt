@@ -1,0 +1,11 @@
+# 뒤 받침에 선 등불 망루
+levels 1
+size 8 17 8
+1 cyl 4 4 0 8 3.2 stone
+1 cyl 4 4 9 9 4 gold
+1 box 2 10 2 5 12 5 glow_gold
+1 box 1 10 1 1 12 1 iron
+1 box 1 10 6 1 12 6 iron
+1 box 6 10 1 6 12 1 iron
+1 box 6 10 6 6 12 6 iron
+1 cone 4 4 13 4 4 roof_blue

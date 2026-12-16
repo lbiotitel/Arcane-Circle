@@ -1,0 +1,43 @@
+# 훈련용 허수아비 (공용 지원 장치, 1칸) — 가슴에 과녁을 단 밀짚 허수아비, 화살이 꽂혔다
+size 12 21 12
+piece training_dummy
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+1-2 box 5 1 5 6 10 6 wood
+1-2 box 1 6 5 10 6 6 wood
+1-2 box 4 3 4 7 7 7 hay
+1-2 box 4 8 4 7 10 7 sail
+1-2 box 5 5 3 6 6 3 cloth_red
+3-5 cyl 6 6.5 2 3 3.4 wood_dark
+3-5 box 5 4 6 6 18 7 wood
+3-5 box 0 11 6 11 12 7 wood
+3-5 box 3 5 4 8 12 9 hay
+3-5 box 0 10 5 1 13 8 hay
+3-5 box 10 10 5 11 13 8 hay
+3-5 box 3 5 3 8 5 9 rope
+3-5 box 4 6 2 7 6 3 cloth_white
+3-5 box 3 7 2 8 10 3 cloth_white
+3-5 box 4 11 2 7 11 3 cloth_white
+3-5 box 5 7 1 6 7 2 cloth_red
+3-5 box 4 8 1 7 9 2 cloth_red
+3-5 box 5 10 1 6 10 2 cloth_red
+3-5 box 5 8 1 6 9 1 cloth_white
+3-5 box 4 13 4 7 17 8 sail
+3-5 box 3 13 4 8 13 8 rope
+3-5 box 4 15 3 4 16 3 coal
+3-5 box 7 15 3 7 16 3 coal
+3-5 cyl 6 6.5 18 18 4 hay
+3-5 cyl 6 6.5 19 20 2.4 hay
+3-5 box 8 7 0 8 7 3 wood
+3-5 box 8 7 0 8 8 0 cloth_blue
+3-5 box 2 11 3 2 11 5 wood
+4-5 cyl 6 6.5 19 19 2.7 cloth_red
+4-5 cyl 6 6.5 3 3 3.7 gold
+5 box 5 8 1 6 9 1 glow_red
+5 box 4 15 3 4 16 3 glow_gold
+5 box 7 15 3 7 16 3 glow_gold

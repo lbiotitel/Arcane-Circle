@@ -28,13 +28,13 @@ Unity 6 (6000.3.18f1) / URP 17.3 / Input System 1.19 프로젝트.
 | `10_UI` | UI 에셋 (UXML/USS, UI 스프라이트 등) |
 | `11_Fonts` | 폰트, TMP 폰트 에셋 |
 | `12_Settings` | URP 에셋, 렌더러, Volume 프로필 등 |
-| `Editor` | 에디터 전용 스크립트 (현재 `SkillTree` 에디터 툴) |
+| `Editor` | 에디터 전용 스크립트 (현재 비어 있음) |
 | `Plugins` | 서드파티 플러그인 |
 | `Resources` | `Resources.Load`로 읽는 에셋 (꼭 필요할 때만) |
 
 ### 작업자별 스크립트 폴더
 
-- `02_Scripts/biotite` — biotite 담당 (`Core`, `Gameplay`, `SkillTree`, `UI`, `Utilities`)
+- `02_Scripts/biotite` — biotite 담당 (`Core`, `Gameplay`, `UI`, `Utilities`)
 - `02_Scripts/hoon` — hoon 담당
 - 다른 작업자의 폴더에 있는 파일은 수정·생성·삭제하지 않는다. 필요하면 해당 작업자에게 요청한다.
 - 개인별 작업 범위는 각자의 `CLAUDE.local.md`(Git 제외)에 적는다.
@@ -47,6 +47,11 @@ Unity 6 (6000.3.18f1) / URP 17.3 / Input System 1.19 프로젝트.
 - 각 MonoBehaviour는 클래스명과 같은 이름의 `.cs` 파일에 하나씩 둔다.
 - `TutorialInfo`는 템플릿 기본 폴더로 삭제해도 된다.
 - 스크립트를 작성할때는 사용자에게 방식을 설명한 뒤 허락을 받고 만든다.
+
+## 기물 데이터
+
+- 기물의 이름·등급·수치·효과와 등급 확률은 전부 [기물 시트](https://docs.google.com/spreadsheets/d/17gJ0b2jvDhaFSWDnVmgCD8-xcN_q_CNQc1D3kPj8zUU/edit?gid=0#gid=0)에 적는다. md 파일에는 적지 않는다.
+- 기물을 만들거나 고칠 때는 시트에 먼저 적고 확인받은 뒤 게임에 반영한다.
 
 ## 주석
 

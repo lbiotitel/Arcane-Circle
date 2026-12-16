@@ -50,7 +50,7 @@ namespace Enemies
         protected virtual bool UsesOwnHpBar => true;         // 머리 위 자기 체력 막대를 쓸지 (보스는 위쪽 큰 막대)
         protected override string DefaultStatsKey => Defines.Resource.Data.DEFAULT_ENEMY_STATS;   // 적은 플레이어와 따로 적 기본 스탯을 쓴다
         public EnemyData Data { get; private set; }
-        public FloorScale FloorScale { get; private set; } = FloorScale.One;   // 층 배율, 체력·정수 보상·공격력에 곱한다
+        public FloorScale FloorScale { get; private set; } = FloorScale.One;   // 층 배율, 체력·공격력에 곱한다
         public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
         private Transform PunchTarget => model != null ? model : transform;
 
@@ -77,7 +77,7 @@ namespace Enemies
         /// <summary>데이터 스탯에 종류별·층 체력 배율과 층 공격력 배율을 걸고 스킬을 준비한 뒤 톡 커지며 나타난다.</summary>
         /// <param name="data">이번에 맡을 적 데이터</param>
         /// <param name="attackTarget">공격할 대상, 없으면 공격하지 않음</param>
-        /// <param name="floorScale">층 배율 (체력·정수·공격력)</param>
+        /// <param name="floorScale">층 배율 (체력·공격력)</param>
         public void Init(EnemyData data, Entity attackTarget, FloorScale floorScale)
         {
             Data = data;

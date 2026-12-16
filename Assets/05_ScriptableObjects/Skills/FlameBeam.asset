@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_flame_beam
   displayName: "\uD654\uC5FC \uAD11\uC120"
+  description: "\uBD89\uC740 \uC5F4\uC120\uC744 \uBFDC\uC5B4 \uC9C0\uC9C4\uB2E4."
   grade: 2
   icon: {fileID: 21300000, guid: f30d24ae22e16d847909033c850ab569, type: 3}
   element: 1

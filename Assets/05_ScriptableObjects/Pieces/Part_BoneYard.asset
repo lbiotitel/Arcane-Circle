@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_BoneYard
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: boneyard
+  displayName: "\uD574\uACE8 \uB9C9\uC0AC"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: ab38d05c215ba154c92de5d9d61d66e9, type: 3}
+  blockIcon: {fileID: 21300000, guid: 468ae251173323a4db7a93524e27af1d, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484041
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 75303135364280663, guid: ecbe374d7aac0be4ebaf1cb411584838, type: 3}
+  - {fileID: 7642211036840263476, guid: 90ad5f8c83317ce4d9e62583bf9b0f19, type: 3}
+  - {fileID: 7370698941873391760, guid: e93ad660dcdede14bbe7bac6419fe781, type: 3}
+  - {fileID: 4655490782101374902, guid: 0a3c62872af92ef4f858f3e59c06c82a, type: 3}
+  - {fileID: 152628233049220247, guid: 9eef5338f63d3674c9b563d8021c3e49, type: 3}
+  unitAttack: {fileID: 11400000, guid: ad5ae364e82daf54e8deba32f7a45b7b, type: 2}
+  unitSquad: 6
+  unitCooldown: 7
+  energyCost: 2
+  unitLifetime: 14
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: d250c0d8aecd53c4493498e39850e5b3, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484041
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000}
+        unitName: "\uD574\uACE8"
+        count: 1
+        size: 1
+        strength: 1

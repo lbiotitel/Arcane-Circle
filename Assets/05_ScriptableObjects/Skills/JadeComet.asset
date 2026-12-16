@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_jade_comet
   displayName: "\uBE44\uCDE8 \uD61C\uC131"
+  description: "\uBE44\uCDE8\uBE5B \uD61C\uC131\uC744 \uB358\uC838 \uB5A8\uC5B4\uB728\uB9B0\uB2E4."
   grade: 3
   icon: {fileID: 21300000, guid: 00039df8aadd46543af1d9c47816e167, type: 3}
   element: 4

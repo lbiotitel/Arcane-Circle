@@ -101,16 +101,27 @@ MonoBehaviour:
       max: 1
       parent: 0
     - type: 23
-      baseValue: 100
+      baseValue: 50
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 26
-      baseValue: 0.3
+      baseValue: 0
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 25
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 28
+      baseValue: 12
+      min: 0
+      max: 66
+      parent: 0
     resources: []
   basicAttack: {fileID: 11400000, guid: 42d0ae98c580c444b96c793348da2e02, type: 2}
+  startWeapon: {fileID: 18762641577444337, guid: 18b6068e92b6e8347999998477d8fb7f, type: 3}
   className: "\uB9C8\uBC95\uC0AC"
-  classIcon: {fileID: -2028590178, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  classIcon: {fileID: 2087102168, guid: da1332c523ea3b3418351bde9dae7064, type: 3}

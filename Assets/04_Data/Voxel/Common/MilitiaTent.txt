@@ -1,0 +1,31 @@
+# 민병대 천막 (공용 막사, 1칸) — 기운 천막 앞에 쇠스랑과 나무 방패를 세웠다
+size 12 16 12
+piece militia_tent
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+1 gable 1 1 2 10 10 z sail
+2 gable 1 1 2 10 10 z sail
+2 gable 1 2 2 10 10 z sail
+3-5 box 1 2 2 10 5 10 sail
+3-5 gable 0 6 1 11 11 z sail
+3-5 gable 0 6 5 11 6 z cloth_blue
+1-5 box 5 1 1 6 3 2 coal
+3-5 box 4 2 1 7 5 2 coal
+1-2 box 7 3 4 8 3 5 cloth_red
+3-5 box 2 8 3 3 8 4 leather
+
+# 쇠스랑과 나무 방패
+1-5 box 10 1 1 10 7 1 wood
+1-5 box 9 7 1 11 7 1 iron
+1-5 box 9 8 1 9 9 1 iron
+1-5 box 11 8 1 11 9 1 iron
+2-5 box 1 1 0 3 4 1 wood
+2-5 box 2 2 0 2 3 0 iron
+4-5 box 5 12 1 6 15 1 wood_dark
+4-5 box 7 13 1 9 15 1 cloth_blue
+5 box 5 2 0 6 3 0 glow_amber

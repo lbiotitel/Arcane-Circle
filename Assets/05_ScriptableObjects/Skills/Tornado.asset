@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_tornado
   displayName: "\uD68C\uC624\uB9AC"
+  description: "\uB300\uC0C1\uC744 \uD718\uAC10\uB294 \uD68C\uC624\uB9AC\uB97C \uC77C\uC73C\uD0A8\uB2E4."
   grade: 2
   icon: {fileID: 21300000, guid: b6f1deaa2c18c6f4da21a089aecd69f7, type: 3}
   element: 4

@@ -24,7 +24,9 @@ namespace Skills
 
         public IReadOnlyList<SkillBase> Skills => skills;
         public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
+        public bool IsBasicAttackReady => basicAttack != null && basicAttack.IsReady;   // 평타 간격이 지났는지
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
+        public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
         /// <summary>시전자를 받아 만든다. 스킬 목록은 SetSkills로 받는다.</summary>
         /// <param name="self">시전자</param>
@@ -74,26 +76,48 @@ namespace Skills
         /// <param name="aimPoint">평타를 노린 대상이 없을 때 쏠 조준점</param>
         /// <param name="attackTarget">평타가 노릴 대상, 없으면 null</param>
         /// <param name="skillTarget">충전된 스킬을 쓸 대상, null이면 시전하지 않는다</param>
+        /// <param name="multiplier">평타의 피해 배율</param>
+        /// <param name="critChance">평타의 크리티컬 확률, 음수면 시전자 스탯</param>
         /// <returns>평타를 쳤는지</returns>
-        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget)
+        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget, double multiplier = 1d, double critChance = -1d)
         {
+            basicAttack?.SetShot(multiplier, critChance);
             if (basicAttack == null || !basicAttack.TryCast(self, attackTarget, aimPoint)) return false;
+            OnBasicAttacked?.Invoke();
             if (skillTarget == null || !skillTarget.IsTargetable) return true;
             foreach (SkillBase skill in skills) skill.TryCast(self, skillTarget, skillTarget.Position);
             return true;
         }
 
+        /// <summary>평타 간격과 상관없이 평타를 한 번 더 쏜다.</summary>
+        /// <param name="target">노릴 대상</param>
+        /// <param name="multiplier">이번 공격의 피해 배율</param>
+        /// <param name="critChance">이번 공격의 크리티컬 확률, 음수면 시전자 스탯</param>
+        public void FireExtra(ITargetable target, double multiplier, double critChance = -1d)
+        {
+            if (basicAttackSource == null || basicAttackSource.Vfx == null) return;
+            Launch(new SkillContext(self, basicAttackSource, basicAttackSource.SkillDamage * multiplier, target.Position, target, null, critChance));
+        }
+
+        /// <summary>쏘지 않고 평타 간격만 다시 센다 (빗나간 공격).</summary>
+        public void SkipBasicAttack()
+        {
+            basicAttack?.Skip(self);
+        }
+
         /// <summary>평타 간격과 스킬 상태를 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
-        public void Tick(float deltaTime)
+        /// <param name="attackRate">평타 간격이 흐르는 빠르기 (투사체는 그대로)</param>
+        public void Tick(float deltaTime, float attackRate = 1f)
         {
-            basicAttack?.Tick(deltaTime, self);
+            basicAttack?.Tick(deltaTime * attackRate, self);
             for (int i = 0; i < skills.Count; i++)
             {
                 skills[i].Tick(deltaTime, self);
             }
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
+                if (i >= projectiles.Count) continue;   // 앞선 판정에서 Stop이 불려 목록이 줄었으면 건너뛴다
                 Projectile projectile = projectiles[i];
                 hitBuffer.Clear();
                 impactBuffer.Clear();
@@ -128,7 +152,7 @@ namespace Skills
             GameObject prefab = context.Data.Vfx.Prefab;
             if (prefab != null)
             {
-                projectiles.Add(new Projectile(context, GetPool(prefab).Get(), prefab, self.TargetMask));
+                projectiles.Add(new Projectile(context, GetPool(prefab, context.Data.Vfx.Scale).Get(), prefab, self.TargetMask));
                 return;
             }
             hitBuffer.Clear();
@@ -189,7 +213,7 @@ namespace Skills
             {
                 return;
             }
-            GameObject instance = GetPool(vfx.ImpactPrefab).Get();
+            GameObject instance = GetPool(vfx.ImpactPrefab, vfx.ImpactScale).Get();
             instance.transform.position = position;
             ParticleSystem particle = instance.GetComponentInChildren<ParticleSystem>();
             if (particle != null)
@@ -228,15 +252,33 @@ namespace Skills
             }
         }
 
+        /// <summary>VFX를 만들고 크기 배율을 건다 (파티클이 모두 부모 크기를 따르게 바꾼다).</summary>
+        /// <param name="prefab">VFX 프리팹</param>
+        /// <param name="scale">크기 배율</param>
+        /// <returns>만든 VFX</returns>
+        private static GameObject CreateVfx(GameObject prefab, float scale)
+        {
+            GameObject instance = Object.Instantiate(prefab);
+            if (Mathf.Approximately(scale, 1f)) return instance;
+            instance.transform.localScale *= scale;
+            foreach (ParticleSystem particle in instance.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                ParticleSystem.MainModule main = particle.main;
+                main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            }
+            return instance;
+        }
+
         /// <summary>프리팹의 풀을 가져오고 없으면 만든다.</summary>
         /// <param name="prefab">VFX 프리팹</param>
+        /// <param name="scale">새로 만들 때 줄 크기 배율</param>
         /// <returns>프리팹 전용 풀</returns>
-        private ObjectPool<GameObject> GetPool(GameObject prefab)
+        private ObjectPool<GameObject> GetPool(GameObject prefab, float scale)
         {
             if (!pools.TryGetValue(prefab, out ObjectPool<GameObject> pool))
             {
                 pool = new ObjectPool<GameObject>(
-                    () => Object.Instantiate(prefab),
+                    () => CreateVfx(prefab, scale),
                     instance => instance.SetActive(true),
                     instance => instance.SetActive(false),
                     instance =>

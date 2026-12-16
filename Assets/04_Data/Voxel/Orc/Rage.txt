@@ -1,0 +1,57 @@
+# 광폭화 (오크 지원, 1칸) — 이빨을 드러낸 붉은 토템 양옆에 도끼를 박았다
+size 12 19 12
+piece rage
+
+# 바닥
+1 box 1 0 1 10 0 10 wood_crude
+2 box 0 0 0 11 0 11 wood_crude
+3 box 0 0 0 11 1 11 orc_stone
+4-5 box 0 0 0 11 1 11 orc_stone_iron
+5 box 0 1 0 11 1 0 glow_green
+
+# 토템 얼굴
+1 box 3 1 4 8 8 9 cloth_red
+2 box 3 1 4 8 10 9 cloth_red
+3-5 box 2 2 3 9 13 9 cloth_red
+1-2 box 3 1 4 8 2 9 wood_crude
+3-5 box 2 2 3 9 3 9 wood_crude
+1-2 box 4 3 3 7 4 3 window
+1-2 box 4 4 3 4 4 3 bone
+1-2 box 7 4 3 7 4 3 bone
+1-2 box 4 7 3 4 7 3 fire
+1-2 box 7 7 3 7 7 3 fire
+3-5 box 3 4 2 8 7 2 window
+3-5 box 3 6 2 3 7 2 bone
+3-5 box 8 6 2 8 7 2 bone
+3-5 box 5 4 2 5 4 2 bone
+3-5 box 6 4 2 6 4 2 bone
+3-5 box 3 4 2 3 5 2 bone
+3-5 box 8 4 2 8 5 2 bone
+3-5 box 3 9 2 4 10 2 fire
+3-5 box 7 9 2 8 10 2 fire
+3-5 box 3 11 2 5 11 2 wood_dark
+3-5 box 6 11 2 8 11 2 wood_dark
+3-5 box 2 12 2 3 12 2 wood_dark
+3-5 box 8 12 2 9 12 2 wood_dark
+
+# 볏과 뿔
+1 box 5 9 4 6 10 9 hide
+2 box 5 11 4 6 12 9 hide
+3-5 box 5 14 3 6 16 9 cloth_orange
+3-5 box 1 12 5 1 15 6 bone
+3-5 box 10 12 5 10 15 6 bone
+4-5 box 0 14 5 0 17 6 bone
+4-5 box 11 14 5 11 17 6 bone
+
+# 박힌 도끼
+2-5 box 1 1 4 1 8 4 wood_crude
+2-5 box 10 1 4 10 8 4 wood_crude
+2-5 box 0 6 2 1 9 4 steel
+2-5 box 10 6 2 11 9 4 steel
+4-5 box 0 5 1 0 10 2 steel
+4-5 box 11 5 1 11 10 2 steel
+4-5 box 3 8 2 8 8 2 rust
+5 box 4 5 2 7 6 2 fire
+5 box 5 17 4 6 18 8 fire
+5 box 3 9 1 4 10 1 glow_red
+5 box 7 9 1 8 10 1 glow_red

@@ -1,0 +1,7 @@
+# 거미 다리 뿌리 마디
+levels 1
+size 8 11 8
+1 cyl 4 4 0 9 4 obsidian
+1 cyl 4 4 4 5 4.3 lava
+1 cyl 4 4 8 10 3 basalt
+1 box 3 10 3 4 10 4 horn

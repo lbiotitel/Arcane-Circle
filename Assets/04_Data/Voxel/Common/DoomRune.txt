@@ -1,0 +1,63 @@
+# 파멸 룬석 (공용 룬석, 세로 2칸) — 두 동강 난 검은 선돌 사이로 붉은 폭발이 터진다
+size 12 24 24
+piece ruin_rune
+
+# 바닥
+1 box 0 0 12 11 0 23 basalt
+1 box 0 0 0 11 0 11 basalt
+2 box 0 0 12 11 0 23 basalt
+3 box 0 0 12 11 1 23 basalt
+4-5 box 0 0 12 11 1 23 basalt_lava
+2 box 0 0 0 11 0 11 basalt
+3 box 0 0 0 11 1 11 basalt
+4-5 box 0 0 0 11 1 11 basalt_lava
+5 box 0 1 0 11 1 0 glow_red
+
+# 갈라진 선돌
+1-2 box 2 1 14 5 12 20 obsidian
+1-2 box 7 1 14 10 9 20 obsidian
+1-2 box 5 2 15 7 10 19 lava
+3-5 box 0 2 14 4 20 22 obsidian
+3-5 box 7 2 14 11 15 22 obsidian
+3-5 box 1 21 15 3 23 21 obsidian
+3-5 box 8 16 16 10 17 21 obsidian
+3-5 box 4 3 16 7 16 20 lava
+3-5 box 5 4 14 6 13 16 fire
+3-5 cone 6 18 17 7 2 fire
+3-5 box 8 19 17 11 22 20 obsidian
+3-5 box 7 18 18 8 19 19 fire
+3-5 box 1 13 13 2 13 13 glow_red
+3-5 box 0 12 13 0 12 13 glow_red
+3-5 box 0 11 13 1 11 13 glow_red
+3-5 box 3 11 13 3 11 13 glow_red
+3-5 box 1 10 13 2 10 13 glow_red
+3-5 box 0 9 13 0 9 13 glow_red
+3-5 box 3 9 13 3 9 13 glow_red
+3-5 box 1 8 13 2 8 13 glow_red
+3-5 box 9 10 13 10 10 13 glow_red
+3-5 box 8 9 13 8 9 13 glow_red
+3-5 box 11 9 13 11 9 13 glow_red
+3-5 box 9 8 13 10 8 13 glow_red
+3-5 box 8 7 13 8 7 13 glow_red
+3-5 box 10 7 13 11 7 13 glow_red
+3-5 box 11 6 13 11 6 13 glow_red
+3-5 box 9 5 13 10 5 13 glow_red
+
+# 앞쪽 폭발 구덩이
+1-2 cyl 6 6 1 1 4.4 basalt
+1-2 cyl 6 6 2 2 2.6 lava
+3-5 cyl 6 6 2 3 5.6 basalt
+3-5 cyl 6 6 3 3 3.8 lava
+3-5 cone 6 6 4 5 2.6 fire
+3-5 box 1 4 1 2 5 2 obsidian
+3-5 box 9 4 1 10 5 2 obsidian
+3-5 box 1 4 21 2 5 22 obsidian
+3-5 box 9 4 21 10 5 22 obsidian
+3-5 box 5 2 10 6 3 14 lava
+3-5 box 1 4 6 1 6 7 obsidian
+3-5 box 10 4 5 10 7 6 obsidian
+4-5 box 0 17 13 4 17 22 horn
+4-5 box 7 13 13 11 13 22 horn
+5 cone 6 6 4 8 1.6 glow_gold
+5 cone 6 18 17 10 1.4 glow_gold
+5 box 5 4 13 6 11 14 glow_gold

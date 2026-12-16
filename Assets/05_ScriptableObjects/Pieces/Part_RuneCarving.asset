@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_RuneCarving
+  m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
+  id: rune_carving
+  displayName: "\uB8EC \uC0C8\uAE30\uAE30"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 32ef9fa05c785214ea705227edb76972, type: 3}
+  blockIcon: {fileID: 21300000, guid: dbf06f4126d961c45a0ee9aebc3dc963, type: 3}
+  color: {r: 1, g: 0.7019608, b: 0.2784314, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483950
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4583885856737346202, guid: 5241008faa0a1b94298527c57a0aba0a, type: 3}
+  - {fileID: 6830167233266201176, guid: fb12e20df5a75944cab59507336eb460, type: 3}
+  - {fileID: 2636030027841518503, guid: 667bfffbc8a1bce4698fea3cd9b05e1f, type: 3}
+  - {fileID: 4799721913105502280, guid: f092714b97825554b98985f660049bfb, type: 3}
+  - {fileID: 1240026430897811603, guid: 5cc6785fc8a4693468bea9db0dc1255e, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483950
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

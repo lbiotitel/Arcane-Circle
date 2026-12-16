@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_EmergencySupplies
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: emergency_supplies
+  displayName: "\uBE44\uC0C1 \uBCF4\uAE09\uD488"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 074bb0d10bc449e499540d4ba0b8f58e, type: 3}
+  blockIcon: {fileID: 21300000, guid: b284fc8f0ddfc314ab3bb37f5828024b, type: 3}
+  color: {r: 0.4, g: 0.82, b: 0.5, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 3
+      value: 3
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484121
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 4
+      value: 3
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484122
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2914981962435114469, guid: 6c06eb0dbe5472648b74cd2746e32497, type: 3}
+  - {fileID: 48360873019569353, guid: 624bbfbfd80f57d4b875dd1821fb4d16, type: 3}
+  - {fileID: 6704872664199469285, guid: 6144608cd31b4f048a897c908d6d47dc, type: 3}
+  - {fileID: 139444954247263627, guid: fafd687ce6a009046bf815b282208f53, type: 3}
+  - {fileID: 4761632650341261936, guid: 09f05af577145994a97b0e4df40ad196, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484121
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 2
+    - rid: 5861278050403484122
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 4
+        toSource: 0

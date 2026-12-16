@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Biotite::Skills.CooldownSkillData
   id: skill_magic_missile
   displayName: "\uB9C8\uB825 \uD654\uC0B4"
+  description: "\uC791\uC740 \uB9C8\uB825 \uD654\uC0B4\uC744 \uACE7\uAC8C \uC3DC\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: 17399e1b9ea134c4d97cd1729668f3d6, type: 3}
   element: 0

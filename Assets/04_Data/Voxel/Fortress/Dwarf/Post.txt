@@ -1,0 +1,10 @@
+# 뒤 어깨에 선 굴뚝
+levels 1
+size 8 15 8
+1 cyl 4 4 0 2 4 iron
+1 cyl 4 4 3 11 3 granite_dark
+1 cyl 4 4 5 5 3.6 brass
+1 cyl 4 4 9 9 3.6 brass
+1 cyl 4 4 12 14 4 iron
+1 cyl 4 4 13 14 2.2 coal
+1 cyl 4 4 13 13 2.2 lava

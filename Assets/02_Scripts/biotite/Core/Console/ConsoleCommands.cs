@@ -5,9 +5,11 @@ using Enemies;
 using Currencies;
 using Items;
 using Relics;
+using RunSystem;
 using Skills;
 using Stats;
 using UnityEngine;
+using WagonSystem;
 
 // 콘솔 명령어 정의, 새 명령어는 Register에 한 줄 추가하고 실행 메서드를 만든다
 public static class ConsoleCommands
@@ -24,7 +26,6 @@ public static class ConsoleCommands
     public static void Register(ConsoleSystem console)
     {
         console.Register("Add Gold", "Add Gold <수량>", AddGold);
-        console.Register("Add Essence", "Add Essence <수량>", AddEssence);
         console.Register("Add Ticket", "Add Ticket <수량>", AddTicket);
         console.Register("Learn All Skills", "Learn All Skills", LearnAllSkills);
         console.Register("Learn Skill", "Learn Skill <스킬 id>", LearnSkill, SkillIds);
@@ -33,11 +34,11 @@ public static class ConsoleCommands
         console.Register("Remove Relic", "Remove Relic <유물 id>", RemoveRelic, OwnedRelicIds);
         console.Register("Remove All Relics", "Remove All Relics", RemoveAllRelics);
         console.Register("Set Stat", "Set Stat <스탯 이름> <값>", SetStat, StatNames);
-        console.Register("Allocate All Nodes", "Allocate All Nodes", AllocateAllNodes);
         console.Register("Set Time", "Set Time <시각 0~24>", SetTime);
         console.Register("Skip Day", "Skip Day", SkipDay);
         console.Register("Add Loot", "Add Loot <전리품 id> [수량]", AddLoot, LootIds);
         console.Register("Add All Loot", "Add All Loot [수량]", AddAllLoot);
+        console.Register("Add All Piece", "Add All Piece", AddAllPiece);
     }
 
     /// <summary>하루 시각을 바꾼다.</summary>
@@ -127,36 +128,19 @@ public static class ConsoleCommands
         return $"전리품 {kinds}종을 {count}개씩 넣음";
     }
 
-    /// <summary>남은 노드 비용만큼 정수를 주고 시작 노드부터 연결 순서대로 모든 노드를 할당한다.</summary>
+    /// <summary>계약한 종족의 기물을 종류별로 하나씩 창고에 넣는다.</summary>
     /// <param name="args">없음</param>
     /// <returns>결과 메시지</returns>
-    private static string AllocateAllNodes(string[] args)
+    private static string AddAllPiece(string[] args)
     {
-        if (args.Length != 0) return "사용법: Allocate All Nodes";
-        InGameController game = UnityEngine.Object.FindFirstObjectByType<InGameController>();
-        if (game == null || game.SkillTree == null) return "이 씬에 스킬 트리가 없음";
-        SkillTree.SkillTreeRuntime tree = game.SkillTree;
-        double cost = 0d;
-        foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
-        {
-            if (!tree.IsAllocated(node.id)) cost += tree.GetCost(node.id);
-        }
-        Managers.Player.Currency.Add(ECurrencyType.Essence, cost);
-        int count = 0;
-        bool progressed = true;
-        while (progressed)   // 새로 열린 노드가 없을 때까지 반복
-        {
-            progressed = false;
-            foreach (SkillTree.SkillTreeNode node in tree.Asset.nodes)
-            {
-                if (tree.TryAllocate(node.id))
-                {
-                    count++;
-                    progressed = true;
-                }
-            }
-        }
-        return $"노드 {count}개 할당 (정수 {NumberFormatter.ToKorean(cost)} 지급)";
+        if (args.Length != 0) return "사용법: Add All Piece";
+        RunnerController runner = UnityEngine.Object.FindFirstObjectByType<RunnerController>();
+        if (runner == null) return "판 진행 중이 아님 (RunScene에서만 쓸 수 있음)";
+        RunContext context = runner.Context;
+        HashSet<WagonPartData> given = new HashSet<WagonPartData>();
+        foreach (WagonPartData piece in context.Deck.Pieces)
+            if (piece.Faction == context.Faction && given.Add(piece)) context.Layout.AddToStorage(piece);
+        return $"{EquipmentText.FactionName(context.Faction)} 기물 {given.Count}개를 창고에 넣음";
     }
 
     /// <summary>자동완성용 스킬 id 목록을 만든다.</summary>
@@ -294,15 +278,15 @@ public static class ConsoleCommands
         return $"{type}: {before} → {stats.GetValue(type)}";
     }
 
-    /// <summary>로드된 모든 스킬 데이터를 익힌다.</summary>
+    /// <summary>마법서에 연결된 모든 스킬을 익힌다 (적 전용 스킬은 제외).</summary>
     /// <param name="args">없음</param>
     /// <returns>결과 메시지</returns>
     private static string LearnAllSkills(string[] args)
     {
         int count = 0;
-        foreach (SkillData skill in Managers.Resource.GetAll<SkillData>())
+        foreach (Items.SpellBookData book in Managers.Resource.GetAll<Items.SpellBookData>())
         {
-            if (Managers.Player.Skills.TryLearn(skill))
+            if (Managers.Player.Skills.TryLearn(book.Skill))
             {
                 count++;
             }
@@ -385,14 +369,6 @@ public static class ConsoleCommands
     private static string AddGold(string[] args)
     {
         return AddCurrency(ECurrencyType.Gold, args);
-    }
-
-    /// <summary>정수를 더한다.</summary>
-    /// <param name="args">[수량]</param>
-    /// <returns>결과 메시지</returns>
-    private static string AddEssence(string[] args)
-    {
-        return AddCurrency(ECurrencyType.Essence, args);
     }
 
     /// <summary>슬롯머신 티켓을 더한다.</summary>

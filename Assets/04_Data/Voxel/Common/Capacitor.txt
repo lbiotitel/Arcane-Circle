@@ -1,0 +1,61 @@
+# 축전지 (공용 지원 장치, 가로 2칸) — 전극이 솟은 유리 축전지 셋과 전압계
+size 24 21 12
+piece capacitor
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+1-5 box 1 1 2 22 2 10 wood_dark
+1-2 cyl 4 6 3 6 2.6 crystal
+1-2 cyl 4 6 3 3 2.9 copper
+1-2 cyl 4 6 7 7 2.9 iron
+1-2 cyl 4 6 8 9 1 brass
+3-5 cyl 4 6.5 4 13 3.4 crystal
+3-5 cyl 4 6.5 4 5 3.7 copper
+3-5 cyl 4 6.5 9 9 3.7 copper
+3-5 cyl 4 6.5 14 14 3.7 iron
+3-5 cyl 4 6.5 15 17 1.2 brass
+3-5 cyl 4 6.5 18 18 2 gold
+5 cyl 4 6.5 6 8 3.4 glow_blue
+5 cyl 4 6.5 10 13 3.4 glow_ice
+1-2 cyl 12 6 3 6 2.6 crystal
+1-2 cyl 12 6 3 3 2.9 copper
+1-2 cyl 12 6 7 7 2.9 iron
+1-2 cyl 12 6 8 9 1 brass
+3-5 cyl 12 6.5 4 13 3.4 crystal
+3-5 cyl 12 6.5 4 5 3.7 copper
+3-5 cyl 12 6.5 9 9 3.7 copper
+3-5 cyl 12 6.5 14 14 3.7 iron
+3-5 cyl 12 6.5 15 17 1.2 brass
+3-5 cyl 12 6.5 18 18 2 gold
+5 cyl 12 6.5 6 8 3.4 glow_blue
+5 cyl 12 6.5 10 13 3.4 glow_ice
+1-2 cyl 20 6 3 6 2.6 crystal
+1-2 cyl 20 6 3 3 2.9 copper
+1-2 cyl 20 6 7 7 2.9 iron
+1-2 cyl 20 6 8 9 1 brass
+3-5 cyl 20 6.5 4 13 3.4 crystal
+3-5 cyl 20 6.5 4 5 3.7 copper
+3-5 cyl 20 6.5 9 9 3.7 copper
+3-5 cyl 20 6.5 14 14 3.7 iron
+3-5 cyl 20 6.5 15 17 1.2 brass
+3-5 cyl 20 6.5 18 18 2 gold
+5 cyl 20 6.5 6 8 3.4 glow_blue
+5 cyl 20 6.5 10 13 3.4 glow_ice
+3-5 box 0 2 2 23 3 11 iron
+3-5 box 4 17 6 20 17 6 copper
+3-5 box 9 2 0 14 6 2 iron
+3-5 box 10 4 0 13 5 0 cloth_white
+3-5 box 12 4 0 12 5 0 cloth_red
+4-5 box 0 3 1 23 3 1 gold
+5 box 7 18 6 9 19 6 glow_blue
+5 box 15 18 6 17 19 6 glow_blue
+5 box 8 20 6 8 20 6 glow_ice

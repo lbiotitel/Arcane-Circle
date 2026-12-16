@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Skills.CooldownSkillData
   id: enemy_axe_throw
   displayName: "\uB3C4\uB07C \uD22C\uCC99"
+  description: 
   grade: 0
   icon: {fileID: 0}
   element: 4
   vfx: {fileID: 11400000, guid: e5b1188f270d662448e1be3fd5e96196, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
-  hitSfxKey: Audio/SFX/Hit
+  hitSfxKey: 
   effects:
   - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
   hitsRequired: 3

@@ -7,9 +7,9 @@ namespace Combat
     {
         private const double GRADE_STEP = 1.6;
 
-        /// <summary>공격 정보로 크리티컬을 판정하고 최종 피해를 계산한다.</summary>
+        /// <summary>공격 정보로 크리티컬·넉백을 판정하고 최종 피해를 계산한다.</summary>
         /// <param name="context">공격 정보</param>
-        /// <returns>최종 피해량과 크리티컬 여부</returns>
+        /// <returns>최종 피해량과 크리티컬·넉백 여부</returns>
         public static DamageResult Calculate(DamageContext context)
         {
             double amount = context.Attack * context.SkillMultiplier
@@ -20,7 +20,8 @@ namespace Combat
             {
                 amount *= context.CritDamage;
             }
-            return new DamageResult(amount, isCritical);
+            bool isKnockback = Random.value < context.KnockbackChance;
+            return new DamageResult(amount, isCritical, isKnockback);
         }
     }
 }

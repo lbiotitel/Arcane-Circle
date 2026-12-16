@@ -12,6 +12,38 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 비동기 PvP용 배치 올리기·상대 받기 (2026-12-16)
+- 내용: 다른 플레이어가 저장한 마차 배치와 싸우는 비동기 PvP를 준비한다. 로그인·통신·서버는 hoon, 배치 JSON을 만들고 그 JSON으로 적을 세우는 것은 biotite가 맡는다. 필요한 기능은 두 가지다. (1) 올리기: 매칭을 누를 때 배치 JSON과 검색용 값(게임 버전, 판 번호, 트로피 수)을 넘기면 로그인한 플레이어 것으로 저장한다. (2) 상대 받기: 게임 버전이 같고 판 번호가 같은(없으면 가까운) 다른 플레이어의 배치 JSON 하나를 무작위로 준다. 자기 배치는 뺀다. 결과는 콜백으로 주고, 실패·시간 초과(3초 정도)·상대 없음은 null로 알려 주면 biotite가 로컬 배치(`EnemyWagons.json`)로 대신한다. 배치 JSON은 기물 정보가 계속 늘어나니 서버에서 해석하거나 고치지 말고 글자 그대로 저장하고, 크기 제한만 둔다. 어떤 서버를 쓸지, 이 방식에 문제가 없는지 의견을 달라. 아래 옛 오두막·마법서 정리 요청보다 이것을 먼저 봐 달라
+- 관련 파일: `biotite/Gameplay/Run/EnemyMatcher.cs`, `biotite/Gameplay/Wagon/WagonSnapshot.cs`, `04_Data/EnemyWagons.json`
+
+### [biotite → hoon] 정수·장사 폐지 (2026-12-15)
+- 내용: 정수 재화와 패시브 트리(영구 강화)를 없앴다. `ECurrencyType.Essence`는 지웠고, `EStatType.EssenceGain`은 hoon `StatEffect.cs`의 이름표가 쓰고 있어 남겨 뒀다. 이 줄을 빼 주면 biotite가 enum에서 지운다 (`EssenceGain`을 쓰는 유물이 있으면 다른 스탯으로). 판 흐름도 바뀌었다: 하트 5개·트로피 10개로 매 판 상점 → 대결을 반복하고, 전리품·화물·영주 도시 장사는 없다. 그래서 손님에게 전리품을 파는 거래는 지금 게임에 들어갈 자리가 없다. 아래 "몬스터 무리 폐지" 요청의 화물 거래 부분은 취소한다. `CottageShopTest` 씬의 재화 표시에 남은 `EssencePill`도 지워 달라
+- 관련 파일: `hoon/Relic/StatEffect.cs`, `biotite/Gameplay/Stats/EStatType.cs`, `hoon/Customer/`, `01_Scenes/Test/CottageShopTest.unity`
+
+### [biotite → hoon] UI를 Modern UI 시트로 교체 (2026-12-15)
+- 내용: 모든 UI를 `06_Art/Sprites/Modern UI.png` 시트의 `MUI_*` 조각으로 꾸미기로 했다. biotite 화면(RunScene, 타이틀, `03_Prefabs/UI`, 부품 카드)은 바꿨다. hoon 프리팹도 맞춰 달라. 대응: 창 `UI_Px_Panel` → `MUI_FlatDark`(모서리 장식이 있는 `MUI_Panel`은 쓰지 않는다), 칸 `UI_Px_Slot` → `MUI_SlotEmpty`(빈 칸은 `MUI_SlotDark`), 재화·탭 `UI_Px_Pill` → `MUI_Field`, 주 버튼 `MUI_ButtonGreen`(눌림 `MUI_ButtonGreenPressed`), 보조 버튼 `MUI_SlotEmpty`(눌림 `MUI_SlotDark`), 닫기 `MUI_CloseButton`(눌림 `MUI_BtnCancelPressed`). 시트는 이미 남색이라 틀 이미지 색은 흰색으로 두고, Image의 Pixels Per Unit Multiplier는 1로 둔다. 시트 PPU를 32 → 33.33으로 바꿔 1080p에서 픽셀이 3배로 보인다. `UI_Px_*` 파일은 hoon 프리팹이 쓰고 있어 남겨 뒀다
+- 관련 파일: `03_Prefabs/Customer/CustomerWindow.prefab`, `03_Prefabs/LootStorage/StoredLootList.prefab`, `03_Prefabs/Shop/`, `03_Prefabs/Relic/UI/`, `03_Prefabs/Cottage/SlotMachine.prefab`
+
+### [biotite → hoon] 몬스터 무리 폐지, 적 마차 대결과 화물 거래 (2026-12-15)
+- 내용: 러너 전투를 몬스터 무리에서 **적 마차 대결**로 전면 교체했다 (기획서 머리말·15장). 컨셉은 거대한 마차 위의 움직이는 성끼리 벌이는 전쟁이고, 적 마차는 그 지역 종족의 카드로 짜인다. 이기면 **화물**(그 종족 상단의 물건, 거래 전용)과 정수를 준다. 그래서 몬스터 드롭 테이블과 몬스터 부산물 전리품(`05_ScriptableObjects/Loot` 15종)은 러너에서 쓰지 않게 되고, 손님에게 팔 품목이 **종족별 상단 화물**로 바뀐다. 장사는 아침마다가 아니라 **지역 끝 영주 도시에 도착했을 때** 한 번 한다 (지역마다 상단 대결 4번 → 영주 도시 장사 → 영주 마차 대결). 화물도 `LootData`(이름·가격·아이콘·칸 모양) 구조를 그대로 쓸 예정이라 `LootContainer`·`TrySpend` 같은 판매 쪽 코드는 바뀌지 않는다. 종족마다 화물 품목·가격을 어떻게 잡을지(손님이 원하는 품목과 맞물리게), 손님 거래를 영주 도시 장사에 붙이는 방식에 의견을 달라
+- 관련 파일: `docs/GameDesign.md` 머리말·15장, `biotite/Gameplay/Items/LootData.cs`, `05_ScriptableObjects/Loot/`
+
+### [biotite → hoon] 쓰지 않는 스탯 타입 정리 (2026-12-15)
+- 내용: 마차 러너에서 효과가 없는 스탯을 `EStatType`에서 지우려 한다: `PrismChance`·`TicketChance`(프리즘 대상 삭제됨), `SkillSlotCount`(스킬 슬롯 폐지), 속성 6종 `FireDamage`·`WaterDamage`·`EarthDamage`·`LightDamage`·`DarkDamage`·`AllElementDamage`. hoon `Relic/StatEffect.cs`(이름표·확률 목록)와 `Tests/EditMode/StatEffectTests.cs`(PrismChance 사용)가 이 이름을 직접 적고 있어서, 지우면 컴파일이 깨진다. 이 참조를 빼 주고, 이 스탯을 쓰는 유물 `Relic_MushroomCandles`(PrismChance)·`Relic_ManaOrb`(AllElementDamage)를 다른 스탯으로 바꿔 달라. 처리되면 biotite가 enum과 데이터 에셋 항목을 지운다. 참고로 `PotSuccessChance`(27번)는 쓰는 곳이 없어 이미 지웠고, 새 스탯 `KnockbackChance`(30번, 넉백 확률 0~1, 기본 0.25)를 추가했다. `GoldGain`은 유물 효과로 쓸 수 있게 남긴다. `EssenceGain`은 아래 "정수·장사 폐지" 요청대로 지운다
+- 관련 파일: `biotite/Gameplay/Stats/EStatType.cs`, `hoon/Relic/StatEffect.cs`, `hoon/Tests/EditMode/StatEffectTests.cs`, `05_ScriptableObjects/Relics/Relic_MushroomCandles.asset`, `05_ScriptableObjects/Relics/Relic_ManaOrb.asset`
+
+### [biotite → hoon] 옛 방 전투·노드 지도 코드 삭제와 Missing Script 정리 (2026-12-14)
+- 내용: 본편 전환 1단계로 biotite의 방 전투·노드 지도·던전 코드를 지웠다 (`BattleScene`, `BattleController`, `EnemySpawner`, `RewardSpawner`, `RewardPickup`, `StageController`, `BossEnemy`, `PrismEnemy`, `WanderMover`, `BattleAtmosphere`, `MapDesk`, `SkillDesk`, `Gameplay/Map/`·`UI/Map/` 전부, 지도 에디터, `05_ScriptableObjects/Map/`). hoon 코드 컴파일과 테스트에는 영향이 없다. 다만 `Test/CottageShopTest`와 `GameScene`에 붙어 있던 위 컴포넌트가 Missing Script로 남으니 지워 달라. `EScene`에서 `Cottage`·`DestructionRoom`·`BattleScene`을 뺐다 (`GameScene`=5, `RunScene`=7 번호 유지). `PlayerProgress.Dungeons`·`SelectedDungeon`도 없앴다. 2단계로 지울 것(hoon 참조가 끊기면): `Player`·`PlayerFactory`·`PlayerSpawnedEvent`, `InteractionController`·`PickableItem`·`IInteractable`·`HoldItemRequestedEvent`, `SpellBookData`·`Spellbook`, `DayNightCycle`, `GameScene`(오두막). 위 "마차 러너 본편 채택과 마법서 폐지" 요청과 함께 처리해 주면 된다
+- 관련 파일: `01_Scenes/Test/CottageShopTest.unity`, `01_Scenes/GameScene.unity`
+
+### [biotite → hoon] 마차 러너 본편 채택과 마법서 폐지 (2026-12-14)
+- 내용: 마차 러너를 본편으로 옮기기로 했다 (기획서 머리말·15장 "본편 전환 결정"). 판마다 한 종족(언데드·인간·해적·엘프·데몬·드워프·오크)과 계약해 그 종족 카드로 싸우고, 영주를 잡으면 그 종족 카드를 얻는다. 오두막은 판 사이 허브(영구 업그레이드·유물·슬롯머신·출발)로 남고, 노드 지도와 방 전투(`BattleScene`)는 지운다. **마법서를 폐지**해서 `SpellBookData`·`Spellbook`·스킬 등록을 biotite에서 지울 예정이다. hoon 쪽에서 마법서를 참조하는 곳: 항아리(`MagicPot`), 마법서 상점(`ShopTable`·`ShopStock`), 손님 마법서 제안(`SpellBookOffer`·`CustomerCatalog`·`CustomerWindow`), 테스트(`CustomerTests`·`ShopStockTests`). 지도·던전을 참조하는 곳: `ERelicSource`, `RelicCollectionTests`. 이 참조를 정리해 주면 biotite가 지운다. 항아리·상점을 지울지 다른 용도로 바꿀지, 손님 거래를 아침 장사와 오두막 중 어디에 붙일지 의견을 달라. 또 **플레이어 캐릭터를 없앤다**: 오두막은 고정 카메라와 마우스 클릭으로 시설을 쓰고, 1인칭 이동·F 상호작용(`InteractionController`)·줍기(`PickableItem`)를 폐지하며, `Player`·`PlayerSpawnedEvent`도 지운다. 이것들을 쓰는 hoon 파일: `CustomerBell`·`CustomerChoice`·`CustomerWindow`·`StoredLoot*`·`MagicPot`·`PotCatcher`·`RelicController`·`RelicDisplay`·`RelicEffectApplier`·`RelicTestAltar`·`Shop*`. 시설을 클릭으로 쓰는 공용 방식은 biotite가 만들어 알린다. 유물 효과를 어디에 걸지는 아직 정하지 않았고, 정해지면 다시 알린다
+- 관련 파일: `docs/GameDesign.md` 머리말·3장·9장·15장, `hoon/Pot/`, `hoon/Shop/`, `hoon/Customer/`, `hoon/LootStorage/`, `hoon/Relic/`
+
+### [biotite → hoon] 마차 상인 개편 기획 확인과 프로토타입 플레이 (2026-12-14)
+- 내용: 합의한 마차 상인 방향을 기획서 15장에 정리했다 (거래처 계약, 낮 300m → 밤 야영 짐 정리 → 아침 장사, 지역 영주·교역로, 카드 4종 성·건물·유닛·마법). 플레이하려면 `Bootstrap` 씬의 `Bootstrapper` → `firstScene`을 `RunnerPrototype`으로 바꾸고 실행한다 (커밋할 때는 `Title`로 되돌릴 것). 아침 장사는 "전부 팔기 → 카드 상점" 간이판이라, hoon의 1인칭 손님 거래를 여기에 어떻게 붙일지 의견을 달라. `RunnerSpawner`의 `oneHpTest`가 지금 켜져 있어 모든 적이 체력 1로 나온다 (진행 확인용, 끄면 원래 체력)
+- 관련 파일: `docs/GameDesign.md` 15장, `01_Scenes/Test/RunnerPrototype.unity`, `biotite/Prototype/Runner/MorningShop.cs`
+
 ### [biotite → hoon] 전리품을 손님 판매에 연결 (2026-12-12)
 - 내용: 몬스터 부산물 전리품을 만들었다 (기획서 14장 "전리품 드롭"). `LootData : ItemData`라서 id·이름·등급·설명·가격(`Price`)을 그대로 쓰고, `Icon`(PixelIcons16 칸)이 더 있다. 흡수한 전리품은 `Managers.Player.Loot`(`LootContainer`)에 쌓인다: `Counts`(얻은 순서대로 전리품별 개수), `Get(loot)`, `Add(loot, amount)`, `TrySpend(loot, amount)`(손님 판매용 빼기), 변경 이벤트 `OnLootChanged(loot, old, new)`. 에셋은 `05_ScriptableObjects/Loot`에 15종이 있고, 오른쪽 위 HUD에 가진 전리품 목록(`LootListUI`)이 보인다
 - 관련 파일: `biotite/Gameplay/Items/LootData.cs`, `biotite/Gameplay/Items/LootContainer.cs`, `05_ScriptableObjects/Loot/`

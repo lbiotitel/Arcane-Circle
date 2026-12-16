@@ -1,0 +1,46 @@
+using System;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 능력을 가진 기물 자리에서 병사를 부르거나, 쓰러진 병사를 그 자리에서 우리 편으로 되살린다
+    [Serializable]
+    public class SummonEffect : AbilityEffect
+    {
+        [SerializeField] private BarracksPieceData unitPiece;   // 부를 병사의 모습·공격을 가진 막사 기물, 비우면 쓰러진 병사
+        [SerializeField] private string unitName;             // 기물 문구에 쓸 병사 이름
+        [SerializeField, Min(1)] private int count = 1;
+        [SerializeField, Min(0.1f)] private float size = 1f;       // 병사 크기 배율
+        [SerializeField, Min(0.01f)] private float strength = 1f;  // 병사 공격력·체력 배율
+
+        /// <summary>레벨에 맞는 수만큼 병사를 부른다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(AbilityContext context)
+        {
+            RunnerEscort fallen = context.Target as RunnerEscort;
+            BarracksPieceData piece = unitPiece != null ? unitPiece : fallen != null ? fallen.Piece : null;
+            if (piece == null) return;
+            Transform root = context.OwnerBody.transform;
+            Vector3 point = unitPiece == null || strength < 1f ? context.Position : root.position;
+            for (int i = 0; i < GetCount(context.Scale); i++) context.Wagon.Army.Spawn(context.Owner, piece, point, root.rotation, false, size, strength);
+        }
+
+        /// <summary>병사 이름과 수를 쓴다.</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            int total = GetCount(scale);
+            if (unitPiece == null) return "우리 편으로 되살아난다";
+            return total > 1 ? $"{unitName} {total}명 소환" : $"{unitName} 소환";
+        }
+
+        /// <summary>레벨 배율을 반영한 병사 수를 구한다.</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>병사 수</returns>
+        private int GetCount(double scale)
+        {
+            return (int)(count * scale);
+        }
+    }
+}

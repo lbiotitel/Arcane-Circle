@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SmithTongs
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: smith_tongs
+  displayName: "\uB300\uC7A5\uC7A5\uC774\uC758 \uC9D1\uAC8C"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 40b81acfa1fda9d4b8cff017f0c4cf91, type: 3}
+  blockIcon: {fileID: 21300000, guid: 069741eccfddb4243885ecfdc53554dd, type: 3}
+  color: {r: 0.58, g: 0.73, b: 0.7, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403484092
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4616583809890950283, guid: 7ca73bd5f46aad44bb104ff79324ad34, type: 3}
+  - {fileID: 2023098827483842545, guid: f61ba49bab78a99419e7d4b81d47e44b, type: 3}
+  - {fileID: 1194668078486145087, guid: 168467b2d6cdfb740b0b35c6d0fb8276, type: 3}
+  - {fileID: 6956783687983783462, guid: 792ed2371f1b204458449dc86f529cb1, type: 3}
+  - {fileID: 2657338491326851324, guid: 24f67290df2123843bb0b9d1aaf1178d, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484092
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 49
+        value: 0.15
+        max: 0
+        status: 0
