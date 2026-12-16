@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using Stats;
 using UnityEditor;
 using UnityEngine;
 using WagonSystem;
@@ -99,6 +100,73 @@ namespace RunSystem.Tests
                     if (part.Data.Kind != EWagonPartKind.Plank) Assert.AreSame(part.Data, mirrored.GetTopAt(cell)?.Data);
                 }
             }
+        }
+
+        // 성장·보호막·강화가 JSON을 거쳐도 그대로 돌아온다
+        [Test]
+        public void Restore_AfterJson_KeepsGrownState()
+        {
+            WagonPartData castle = FindCastle();
+            WagonLayout layout = LoadWagonData().CreateLayout();
+            EquipmentStat boost = new EquipmentStat(EStatType.Damage, EStatModType.Flat, 2.5d);
+            Assert.IsTrue(layout.TryRestore(castle, FindSpot(layout, castle), 0, 2, 5, 30d, new[] { boost }));
+            WagonSnapshot saved = new WagonSnapshot();
+            saved.Capture(layout);
+            PlacedPart restored = RestoreCastle(JsonUtility.ToJson(saved), castle);
+            Assert.AreEqual(2, restored.Level);
+            Assert.AreEqual(5, restored.Growth);
+            Assert.AreEqual(30d, restored.KeptShield);
+            Assert.AreEqual(1, restored.Boosts.Run.Count);
+            Assert.AreEqual(boost, restored.Boosts.Run[0]);
+        }
+
+        // 성장 정보가 없는 옛 JSON은 갓 놓은 기물로 돌아온다
+        [Test]
+        public void Restore_OldJson_StartsFresh()
+        {
+            WagonPartData castle = FindCastle();
+            Vector2Int spot = FindSpot(LoadWagonData().CreateLayout(), castle);
+            string json = $"{{\"parts\":[{{\"pieceId\":\"{castle.Id}\",\"position\":{{\"x\":{spot.x},\"y\":{spot.y}}},\"rotation\":0,\"level\":1}}]}}";
+            PlacedPart restored = RestoreCastle(json, castle);
+            Assert.AreEqual(1, restored.Growth);
+            Assert.AreEqual(0d, restored.KeptShield);
+            Assert.IsEmpty(restored.Boosts.Run);
+        }
+
+        // 마차 초기 데이터를 읽는다
+        private static WagonData LoadWagonData()
+        {
+            return AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
+        }
+
+        // 성 기물 하나를 찾는다
+        private static WagonPartData FindCastle()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            {
+                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (piece.Kind == EWagonPartKind.Castle) return piece;
+            }
+            return null;
+        }
+
+        // 기물을 돌리지 않고 놓을 수 있는 첫 칸을 찾는다
+        private static Vector2Int FindSpot(WagonLayout layout, WagonPartData piece)
+        {
+            for (int y = 0; y < layout.GridSize.y; y++)
+                for (int x = 0; x < layout.GridSize.x; x++)
+                    if (layout.CanPlace(piece, new Vector2Int(x, y), 0)) return new Vector2Int(x, y);
+            Assert.Fail("놓을 자리가 없음");
+            return default;
+        }
+
+        // JSON 배치를 빈 마차에 펼쳐 성을 돌려준다
+        private static PlacedPart RestoreCastle(string json, WagonPartData castle)
+        {
+            WagonLayout layout = LoadWagonData().CreateLayout();
+            Assert.AreEqual(0, JsonUtility.FromJson<WagonSnapshot>(json).Restore(layout, new[] { castle }));
+            foreach (PlacedPart part in layout.Placed) if (part.Data == castle) return part;
+            return null;
         }
 
         // 적힌 기물·자리·회전·레벨 그대로 놓인 기물이 있는지 본다

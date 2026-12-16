@@ -449,17 +449,22 @@ namespace WagonSystem
             return true;
         }
 
-        /// <summary>창고를 거치지 않고 기물을 그 자리·레벨로 놓는다.</summary>
+        /// <summary>창고를 거치지 않고 기물을 그 자리·레벨과 쌓인 상태로 놓는다.</summary>
         /// <param name="piece">놓을 기물</param>
         /// <param name="position">왼쪽 위 칸</param>
         /// <param name="rotation">회전 단계</param>
         /// <param name="level">레벨</param>
+        /// <param name="growth">성장 횟수 (1보다 작으면 1)</param>
+        /// <param name="keptShield">다음 대결로 가져갈 보호막</param>
+        /// <param name="boosts">판이 끝날 때까지 남는 강화, 없으면 null</param>
         /// <returns>놓았는지</returns>
-        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int level)
+        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int level, int growth = 1, double keptShield = 0d, IReadOnlyList<EquipmentStat> boosts = null)
         {
             if (!CanPlace(piece, position, rotation)) return false;
             if (piece.Kind == EWagonPartKind.Castle && GetCastle() != null) return false;
-            placed.Add(new PlacedPart(piece, position, rotation) { Level = Mathf.Clamp(level, 1, MAX_LEVEL) });
+            PlacedPart part = new PlacedPart(piece, position, rotation) { Level = Mathf.Clamp(level, 1, MAX_LEVEL), Growth = Mathf.Max(1, growth), KeptShield = keptShield };
+            if (boosts != null) foreach (EquipmentStat stat in boosts) part.Boosts.AddRun(stat);
+            placed.Add(part);
             NotifyChanged();
             return true;
         }

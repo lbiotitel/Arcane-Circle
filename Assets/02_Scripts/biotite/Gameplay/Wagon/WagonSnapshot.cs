@@ -51,7 +51,7 @@ namespace WagonSystem
                     Vector2Int position = part.Position;
                     int rotation = mirrored ? piece.GetMirroredRotation(part.Rotation) : part.Rotation;
                     if (mirrored) position.x = layout.GridSize.x - position.x - piece.GetSize(part.Rotation).x;
-                    if (!layout.TryRestore(piece, position, rotation, part.Level)) continue;
+                    if (!layout.TryRestore(piece, position, rotation, part.Level, part.Growth, part.KeptShield, part.Boosts)) continue;
                     waiting.RemoveAt(i--);
                     changed = true;
                 }
