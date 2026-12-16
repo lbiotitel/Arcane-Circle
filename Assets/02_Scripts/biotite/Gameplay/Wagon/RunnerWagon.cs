@@ -37,11 +37,13 @@ namespace WagonSystem
         private bool seated;       // 앉으려는지
         private bool steady;       // 걸어도 몸통을 흔들지 않을지 (배치 중)
         private float sway = 1f;   // 흔들리는 정도 (0~1)
-        private FortressGate gate;   // 지상군이 나오는 뒷문
+        private FortressGate gate;   // 지상군이 나오는 상대 쪽 옆문
         public bool IsSettled => seated ? seat >= 1f && (gate == null || gate.IsOpen) : seat <= 0f;   // 다 앉아 문을 열었거나 다 일어섰는지
 
         private const float GATE_WIDTH = 0.8f;        // 문 폭 (m)
         private const float GATE_HEIGHT = 0.8f;       // 문 높이 (m)
+        private const float GATE_MIN_WIDTH = 0.45f;   // 어깨 사이가 이보다 좁으면 어깨 밑으로 낸다 (m)
+        private const float GATE_RAMP = 0.3f;         // 발판이 어깨·바퀴 바깥으로 더 나오는 길이 (m)
         private const float GATE_POST = 0.1f;         // 문틀 굵기 (m)
         private static readonly Color gateHole = new Color(0.04f, 0.03f, 0.05f);
         private static readonly Color gateIron = new Color(0.35f, 0.36f, 0.42f);
@@ -764,29 +766,54 @@ namespace WagonSystem
             drive.Init(fortress, transform, deck, rolled);
             entity.SetGround(Rect.MinMaxRect(deck.xMin - fortress.LimbSpan, deck.yMin, deck.xMax + fortress.LimbSpan, deck.yMax));
             sitDepth = bottom - SIT_CLEARANCE;
-            float depth = fortress.BackModel != null ? FortressData.BoundsOf(fortress.BackModel).size.z : 0f;
-            BuildGate(new Vector3(deck.center.x, bottom, deck.yMin - depth));
+            BuildGate(deck, bottom);
             army.Gate = gate;
         }
 
-        /// <summary>몸통 뒤에 문틀과 어두운 입구, 바깥으로 눕는 문짝을 만든다.</summary>
-        /// <param name="position">문 아래 가운데 (차체 로컬)</param>
-        private void BuildGate(Vector3 position)
+        /// <summary>상대 쪽 옆면 밑, 어깨 사이 가장 넓은 틈에 문틀·어두운 입구·문짝과 다리 바깥까지 뻗는 발판을 만든다.</summary>
+        /// <param name="deck">바닥 바깥 둘레 (x는 좌우, y는 앞뒤, m)</param>
+        /// <param name="bottom">몸통 아래 높이 (m)</param>
+        private void BuildGate(Rect deck, float bottom)
         {
+            Bounds shoulder = FortressData.BoundsOf(fortress.ShoulderModel);
+            float spacing = (deck.height - fortress.ShoulderInset * 2f) / (fortress.Pairs - 1);
+            float gap = spacing - shoulder.size.z - GATE_POST * 2f;
+            bool under = gap < GATE_MIN_WIDTH;   // 어깨 사이가 좁으면 어깨 밑으로 낮게 낸다
+            float width = under ? GATE_WIDTH : Mathf.Min(GATE_WIDTH, gap);
+            float height = under ? Mathf.Min(GATE_HEIGHT, fortress.HipHeight - shoulder.extents.y - bottom) : GATE_HEIGHT;
+            float side = entity.FrontSide;
+            float wall = side * FortressData.BoundsOf(fortress.HullModel).extents.x;
+            float edge = side < 0f ? deck.xMin : deck.xMax;
+            float z = deck.center.y + (fortress.Pairs % 2 == 0 ? 0f : spacing * 0.5f);
+            float length = Mathf.Abs(edge - wall) + (fortress.ThighModel != null ? shoulder.size.x : fortress.LimbSpan) + GATE_RAMP;
+
             gate = new GameObject("Gate").AddComponent<FortressGate>();
             gate.transform.SetParent(generated, false);
-            gate.transform.localPosition = position;
-            gate.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            gate.transform.localPosition = new Vector3(wall, bottom, z);
+            gate.transform.localRotation = Quaternion.Euler(0f, 90f * side, 0f);
             Color wood = woodMaterial.GetColor("_BaseColor");
-            Box(gate.transform, new Vector3(0f, GATE_HEIGHT * 0.5f, 0.02f), new Vector3(GATE_WIDTH, GATE_HEIGHT, 0.04f), woodMaterial, gateHole);
-            Box(gate.transform, new Vector3(0f, GATE_HEIGHT + GATE_POST * 0.5f, 0.06f), new Vector3(GATE_WIDTH + GATE_POST * 2f, GATE_POST, 0.14f), metalMaterial, gateIron);
-            foreach (float side in new[] { -1f, 1f }) Box(gate.transform, new Vector3(side * (GATE_WIDTH + GATE_POST) * 0.5f, GATE_HEIGHT * 0.5f, 0.06f), new Vector3(GATE_POST, GATE_HEIGHT, 0.14f), metalMaterial, gateIron);
-            Transform door = new GameObject("Door").transform;
-            door.SetParent(gate.transform, false);
-            door.localPosition = Vector3.forward * 0.07f;
-            Box(door, new Vector3(0f, GATE_HEIGHT * 0.5f, 0f), new Vector3(GATE_WIDTH * 0.96f, GATE_HEIGHT, 0.05f), woodMaterial, wood);
-            foreach (float height in new[] { 0.25f, 0.75f }) Box(door, new Vector3(0f, GATE_HEIGHT * height, 0f), new Vector3(GATE_WIDTH * 0.97f, 0.08f, 0.07f), metalMaterial, gateIron);
-            gate.Init(door);
+            Box(gate.transform, new Vector3(0f, height * 0.5f, 0.02f), new Vector3(width, height, 0.04f), woodMaterial, gateHole);
+            Box(gate.transform, new Vector3(0f, height + GATE_POST * 0.5f, 0.06f), new Vector3(width + GATE_POST * 2f, GATE_POST, 0.14f), metalMaterial, gateIron);
+            foreach (float post in new[] { -0.5f, 0.5f }) Box(gate.transform, new Vector3(post * (width + GATE_POST), height * 0.5f, 0.06f), new Vector3(GATE_POST, height, 0.14f), metalMaterial, gateIron);
+            Transform door = AddPivot("Door", new Vector3(0f, height, 0.07f));
+            Box(door, Vector3.down * (height * 0.5f), new Vector3(width * 0.96f, height, 0.05f), woodMaterial, wood);
+            foreach (float strap in new[] { 0.25f, 0.75f }) Box(door, Vector3.down * (height * strap), new Vector3(width * 0.97f, 0.08f, 0.07f), metalMaterial, gateIron);
+            Transform ramp = AddPivot("Ramp", Vector3.up * 0.02f);
+            Box(ramp, Vector3.forward * (length * 0.5f), new Vector3(width * 0.9f, 0.05f, length), woodMaterial, wood);
+            foreach (float strap in new[] { 0.4f, 0.65f, 0.9f }) Box(ramp, Vector3.forward * (length * strap), new Vector3(width * 0.92f, 0.07f, 0.08f), metalMaterial, gateIron);
+            gate.Init(door, ramp, length);
+        }
+
+        /// <summary>문에서 움직일 부분의 축을 만든다.</summary>
+        /// <param name="pivotName">이름</param>
+        /// <param name="position">문 기준 위치</param>
+        /// <returns>축</returns>
+        private Transform AddPivot(string pivotName, Vector3 position)
+        {
+            Transform pivot = new GameObject(pivotName).transform;
+            pivot.SetParent(gate.transform, false);
+            pivot.localPosition = position;
+            return pivot;
         }
 
         /// <summary>앞 바퀴 둘을 바닥 맨 앞, 뒤 바퀴 둘을 맨 뒤, 좌우는 바닥 가장 바깥에 둔다.</summary>

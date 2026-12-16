@@ -121,6 +121,8 @@ namespace WagonSystem
             return Position + new Vector3(side, 0f, ground.center.y + ground.height * 0.5f * lane);
         }
 
+        public float FrontSide => frontSide;   // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
+
         /// <summary>상대가 있는 쪽을 정한다 (그쪽 줄부터 맞는다).</summary>
         /// <param name="side">왼쪽 -1, 오른쪽 1</param>
         public void SetFrontSide(float side)

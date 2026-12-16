@@ -67,8 +67,9 @@ namespace WagonSystem
             else if (gated) position = Gate.Inside;
             else if (walks) position.y = wagon.Position.y;
             Vector2 spread = Random.insideUnitCircle * SPAWN_SPREAD;
-            RunnerEscort escort = Object.Instantiate(prefab, position + new Vector3(spread.x, 0f, gated ? 0f : spread.y), rotation);
-            if (walks) escort.SetGrounded(wagon.Position.y, gated ? Gate.Exit : escort.transform.position);
+            Vector3 offset = gated ? Gate.transform.right * spread.x : new Vector3(spread.x, 0f, spread.y);   // 문에서는 폭 안에서만 흩는다
+            RunnerEscort escort = Object.Instantiate(prefab, position + offset, rotation);
+            if (walks) escort.SetGrounded(wagon.Position.y, gated ? Gate.Exit + offset : escort.transform.position);
             escort.SetLook(piece, size);
             escort.Init(owner, piece, hostiles, isMain, strength);
             CollectStats(escort);

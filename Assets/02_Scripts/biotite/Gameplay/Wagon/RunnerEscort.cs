@@ -275,7 +275,6 @@ namespace WagonSystem
         {
             Vector3 offset = exit - transform.position;
             offset.y = 0f;
-            offset.x = 0f;   // 문 폭 안에서 나란히 나온다
             float step = MOVE_SPEED * Status.SpeedRate * sprint * Time.deltaTime;
             emerged = offset.magnitude <= step;
             transform.position += Vector3.ClampMagnitude(offset, step);
