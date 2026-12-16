@@ -127,7 +127,7 @@ namespace RunEditor
             EditorGUILayout.Space();
 
             EditorGUILayout.LabelField("바닥", EditorStyles.boldLabel);
-            DrawThemeProperties("groundMaterial", "pathMaterial", "pathWidth");
+            DrawThemeProperties("groundMaterial");
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("소품 묶음", EditorStyles.boldLabel);
             DrawThemeProperties("propGroups");

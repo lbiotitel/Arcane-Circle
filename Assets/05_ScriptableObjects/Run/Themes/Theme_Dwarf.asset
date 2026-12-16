@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Theme_Dwarf
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: fab63cc9c9bf1bb41adbcd84758df45e, type: 2}
-  pathMaterial: {fileID: 2100000, guid: d2ece2b0d8b066e46b5acba73f4b3946, type: 2}
-  pathWidth: 2.5
   propGroups:
   - name: "\uB208 \uB36E\uC778 \uC18C\uB098\uBB34"
     sprites:

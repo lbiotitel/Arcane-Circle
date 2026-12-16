@@ -74,7 +74,7 @@ namespace RunSystem
             statApplier = new WagonStatApplier(wagonEntity.Stats);
             layout = wagonData.CreateLayout();
             layout.OnChanged += HandleLayoutChanged;
-            workshop.Bind(layout, wagon);
+            workshop.Bind(layout, wagon, map.Fusions);
             HandleLayoutChanged();
 
             FillContext();

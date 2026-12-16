@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Theme_Forest
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: e098bf3be1ad7704da9ac14f4d907a4e, type: 2}
-  pathMaterial: {fileID: 2100000, guid: 2fe1e456d79d9f647af6a69d3554dba1, type: 2}
-  pathWidth: 2.5
   propGroups:
   - name: "\uB098\uBB34"
     sprites:

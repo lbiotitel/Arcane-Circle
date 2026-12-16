@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Theme_Orc
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: 5be173aa7a8a8de4db491621120d974b, type: 2}
-  pathMaterial: {fileID: 2100000, guid: 56d53862688a50641936cbbc0d256b92, type: 2}
-  pathWidth: 2.5
   propGroups:
   - name: "\uBC14\uC704"
     sprites:

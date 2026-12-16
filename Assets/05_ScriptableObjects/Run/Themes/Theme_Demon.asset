@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Theme_Demon
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: ca659251f9aa530479ef49d7f6919c5d, type: 2}
-  pathMaterial: {fileID: 2100000, guid: b387d0c038cbfe04090ac69a838890db, type: 2}
-  pathWidth: 2.5
   propGroups:
   - name: "\uBD88\uD0C4 \uB098\uBB34"
     sprites:

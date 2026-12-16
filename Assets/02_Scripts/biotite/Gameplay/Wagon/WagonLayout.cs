@@ -305,6 +305,22 @@ namespace WagonSystem
             return target != null && target.Data == data && data.Kind != EWagonPartKind.Plank && target.Level < MAX_LEVEL;
         }
 
+        /// <summary>그 기물과 합칠 수 있는 놓인 기물을 모은다 (같은 기물이거나 합체 재료).</summary>
+        /// <param name="data">합칠 기물</param>
+        /// <param name="recipes">합체 목록</param>
+        /// <returns>합칠 수 있는 놓인 기물</returns>
+        public List<PlacedPart> GetMergeable(WagonPartData data, IReadOnlyList<FusionRecipe> recipes)
+        {
+            List<PlacedPart> result = new List<PlacedPart>();
+            foreach (PlacedPart part in placed)
+            {
+                bool mergeable = CanMerge(data, part);
+                foreach (FusionRecipe recipe in recipes) mergeable |= recipe.Matches(data, part.Data);
+                if (mergeable) result.Add(part);
+            }
+            return result;
+        }
+
         /// <summary>창고 기물을 같은 놓인 기물 위에 겹쳐 레벨과 강화를 더한다 (최대 레벨까지).</summary>
         /// <param name="storageIndex">창고 칸 번호</param>
         /// <param name="target">밑에 있는 놓인 기물</param>

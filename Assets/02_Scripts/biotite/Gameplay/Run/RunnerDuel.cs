@@ -23,6 +23,8 @@ namespace RunSystem
         private Vector3 lane;   // 적 마차가 싸울 때 달리는 옆 자리
         public WagonLayout EnemyLayout { get; private set; }   // 이번 적 마차 조립 모델
 
+        [SerializeField] private DamageTextSpawner damageText;   // 요새와 기물이 받은 피해 숫자 (병사는 띄우지 않음)
+
         private const float WRECK_BEHIND = 35f;       // 부서진 마차가 뒤로 처지는 거리 (m)
         private const float WRECK_DURATION = 1.6f;    // 부서진 마차가 기울며 뒤로 처지는 시간 (초)
 
@@ -245,7 +247,7 @@ namespace RunSystem
         private void HandlePlayerDamaged(Entity entity, DamageResult result)
         {
             RaiseHit(EDuelSide.Enemy, playerEntity.Struck, result, playerEntity.BrokeStruck);
-            PlayHit(playerWagon, playerEntity.Struck, result);
+            PlayHit(playerWagon, playerEntity, result);
         }
 
         /// <summary>적 마차가 맞은 피해를 모으고 맞은 연출을 띄운다.</summary>
@@ -255,7 +257,7 @@ namespace RunSystem
         {
             Record(result);
             RaiseHit(EDuelSide.Player, enemyEntity.Struck, result, enemyEntity.BrokeStruck);
-            PlayHit(enemyWagon, enemyEntity.Struck, result);
+            PlayHit(enemyWagon, enemyEntity, result);
         }
 
         /// <summary>적 병사가 맞은 피해를 모은다.</summary>
@@ -332,11 +334,13 @@ namespace RunSystem
 
         /// <summary>맞은 기물이나 요새에 맞은 연출을 틀고 맞는 소리를 낸다.</summary>
         /// <param name="wagon">맞은 마차 모형</param>
-        /// <param name="struck">맞은 기물, 요새가 맞았으면 null</param>
+        /// <param name="entity">맞은 마차</param>
         /// <param name="result">피해 결과</param>
-        private void PlayHit(RunnerWagon wagon, RunnerPart struck, DamageResult result)
+        private void PlayHit(RunnerWagon wagon, Wagon entity, DamageResult result)
         {
+            RunnerPart struck = entity.Struck;
             wagon.PlayHit(struck, result);
+            if (result.Amount > 0d) damageText.Gather(struck != null ? struck.TargetPoint : entity.TargetPoint, result, entity == playerEntity);
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
         }
 

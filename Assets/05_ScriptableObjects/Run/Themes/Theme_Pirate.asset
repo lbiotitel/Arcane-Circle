@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Theme_Pirate
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: 05e321049dfffa643b656fc061b18fa4, type: 2}
-  pathMaterial: {fileID: 2100000, guid: 9c5f2df0f8d24794c99152781a88583b, type: 2}
-  pathWidth: 2.5
   propGroups:
   - name: "\uC57C\uC790\uC218"
     sprites:

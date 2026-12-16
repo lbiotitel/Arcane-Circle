@@ -3,16 +3,17 @@ using UnityEngine;
 
 namespace RunSystem
 {
-    // 배경 조각을 지역 테마로 꾸민다: 바닥·길 재질을 바꾸고 소품 스프라이트를 뿌리며, 테마가 바뀌면 앞으로 오는 조각부터 바꾸고 안개색을 천천히 옮긴다
+    // 배경 조각을 지역 테마로 꾸민다: 바닥 재질을 바꾸고 소품 스프라이트를 뿌리며, 테마가 바뀌면 앞으로 오는 조각부터 바꾸고 안개색을 천천히 옮긴다
     public class RunnerScenery : MonoBehaviour
     {
         private const string FLOOR = "Floor";
-        private const string PATH = "Path";
 
         [SerializeField] private RunnerTreadmill treadmill;
         [SerializeField] private Material propMaterial;   // 소품 스프라이트 재질
-        [SerializeField, Min(0f)] private float duelClearing = 18f;   // 길 오른쪽 이 거리까지는 큰 소품을 비운다 (m), 상점과 적 마차 자리
+        [SerializeField, Min(0f)] private float duelClearing = 18f;   // 땅 가운데에서 오른쪽으로 이 거리까지는 큰 소품을 비운다 (m), 상점과 적 마차 자리
         [SerializeField, Min(0f)] private float tallHeight = 1.5f;    // 이보다 키 큰 소품만 비운다 (m), 풀·돌은 남긴다
+
+        [SerializeField, Min(0f)] private float buryDepth = 0.12f;    // 크기 1인 소품을 땅에 묻는 깊이 (m)
 
         [SerializeField, Min(0.1f)] private float fogBlendTime = 4f;   // 안개색이 새 테마로 바뀌는 시간 (초)
         private Color fogFrom;
@@ -62,13 +63,12 @@ namespace RunSystem
             foreach (Transform chunk in treadmill.Chunks) Dress(chunk);
         }
 
-        /// <summary>조각 하나의 바닥·길 재질을 바꾸고 소품을 새로 뿌린다.</summary>
+        /// <summary>조각 하나의 바닥 재질을 바꾸고 소품을 새로 뿌린다.</summary>
         /// <param name="chunk">꾸밀 조각</param>
         private void Dress(Transform chunk)
         {
             if (theme == null) return;
-            DressPlane(chunk.Find(FLOOR), theme.GroundMaterial, -1f);
-            DressPlane(chunk.Find(PATH), theme.PathMaterial, theme.PathWidth);
+            if (theme.GroundMaterial != null) chunk.Find(FLOOR).GetComponent<Renderer>().sharedMaterial = theme.GroundMaterial;
             if (!props.TryGetValue(chunk, out List<SpriteRenderer> list)) props[chunk] = list = new List<SpriteRenderer>();
             int used = 0;
             foreach (ThemePropGroup group in theme.PropGroups)
@@ -83,25 +83,11 @@ namespace RunSystem
                     prop.sprite = sprite;
                     prop.flipX = flip;
                     prop.color = new Color(brightness, brightness, brightness);
-                    prop.transform.localPosition = position;
+                    prop.transform.localPosition = position + Vector3.down * (buryDepth * size);
                     prop.transform.localScale = Vector3.one * size;
                 }
             }
             for (int i = used; i < list.Count; i++) list[i].gameObject.SetActive(false);
-        }
-
-        /// <summary>바닥·길 판의 재질과 폭을 바꾼다.</summary>
-        /// <param name="plane">판, 없으면 넘어감</param>
-        /// <param name="material">재질, null이면 그대로</param>
-        /// <param name="width">폭 (m), 음수면 그대로</param>
-        private static void DressPlane(Transform plane, Material material, float width)
-        {
-            if (plane == null) return;
-            if (material != null) plane.GetComponent<Renderer>().sharedMaterial = material;
-            if (width < 0f) return;
-            Vector3 scale = plane.localScale;
-            scale.x = width;
-            plane.localScale = scale;
         }
 
         /// <summary>조각 아래에 소품 스프라이트 하나를 만든다.</summary>

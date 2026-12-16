@@ -26,6 +26,7 @@ namespace UISystem
         [SerializeField] private Color receiverColor = new Color(0.05f, 0.85f, 0.15f, 1f);    // 효과를 받는 기물
         [SerializeField] private Color giverColor = new Color(0.05f, 0.35f, 1f, 1f);     // 효과를 주는 기물
         [SerializeField] private Color sourceColor = Color.white;                           // 마우스를 올렸거나 끄는 기물
+        [SerializeField] private Color mergeColor = new Color(1f, 0.75f, 0.1f, 1f);        // 상점 기물과 합칠 수 있는 기물
         [SerializeField] private Material outlineMaterial;
         private readonly List<PieceOutline> outlines = new List<PieceOutline>();
         private int outlineCount;   // 켜진 아웃라인 수
@@ -98,6 +99,14 @@ namespace UISystem
                 if (part.Data.Kind == EWagonPartKind.Plank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
                 else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
             }
+        }
+
+        /// <summary>상점 기물과 합칠 수 있는 기물에 아웃라인을 켠다.</summary>
+        /// <param name="parts">합칠 수 있는 기물</param>
+        public void ShowMergeable(IReadOnlyList<PlacedPart> parts)
+        {
+            Refresh();
+            foreach (PlacedPart part in parts) Outline(part, mergeColor, mergeColor);
         }
 
         /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>

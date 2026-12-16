@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Theme_Undead
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: c592f28a47ad7c04091d665febe4bfda, type: 2}
-  pathMaterial: {fileID: 2100000, guid: 6b2bdb1f2ec11584d9f016c5bd4a36ec, type: 2}
-  pathWidth: 2.5
   propGroups:
   - name: "\uC8FD\uC740 \uB098\uBB34"
     sprites:
