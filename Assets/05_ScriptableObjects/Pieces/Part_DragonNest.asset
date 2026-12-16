@@ -74,6 +74,7 @@ MonoBehaviour:
   unitLifetime: 60
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: 2c2b377e4ca182540a4da771e2fcd10d, type: 2}
+  unitMove: 2
   unitScale: 2.2
   unitHpScale: 12
   references:

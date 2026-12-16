@@ -22386,6 +22386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9514fcbed6db446b7a457913c41590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::WagonSystem.MerchantWagon
+  treadmill: {fileID: 605736439}
   fortress: {fileID: 11400000, guid: 4f8f6f9b656334647988980c3347e628, type: 2}
   cargoModel: {fileID: 5578127055691919517, guid: c23ef19e6af16274aa78b14f15a3b46d, type: 3}
   deckSize: {x: 5, y: 8}

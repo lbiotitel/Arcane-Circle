@@ -23,6 +23,7 @@ namespace WagonSystem
 
         private readonly List<RunnerEscort> alive = new List<RunnerEscort>();
         private readonly List<EquipmentStat> stats = new List<EquipmentStat>();   // 병사 하나에 걸 스탯
+        public FortressGate Gate { private get; set; }   // 지상군이 나올 문, 없으면 나올 자리에서 바로 걷는다
         public bool HasRoom => alive.Count < MAX_FIELD_UNITS;
 
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 병사가 맞음
@@ -59,13 +60,15 @@ namespace WagonSystem
             if (!HasRoom) return null;
             PartTraits traits = owner.Traits;
             Wagon hostile = FindHostileWagon();
-            if (isMain && hostile != null && traits.Has(ETrait.Ambush))
-            {
-                ITargetable back = hostile.GetBackTarget();
-                if (back != null) position = back.Position;
-            }
+            bool ambush = isMain && hostile != null && traits.Has(ETrait.Ambush);
+            bool walks = piece.UnitMove == EUnitMove.Ground;
+            bool gated = walks && !ambush && Gate != null && IsAboard(position);
+            if (ambush) position = walks ? hostile.GetGroundPoint(hostile.Position * 2f - wagon.Position, 0f) : hostile.GetBackTarget()?.Position ?? position;
+            else if (gated) position = Gate.Inside;
+            else if (walks) position.y = wagon.Position.y;
             Vector2 spread = Random.insideUnitCircle * SPAWN_SPREAD;
-            RunnerEscort escort = Object.Instantiate(prefab, position + new Vector3(spread.x, 0f, spread.y), rotation);
+            RunnerEscort escort = Object.Instantiate(prefab, position + new Vector3(spread.x, 0f, gated ? 0f : spread.y), rotation);
+            if (walks) escort.SetGrounded(wagon.Position.y, gated ? Gate.Exit : escort.transform.position);
             escort.SetLook(piece, size);
             escort.Init(owner, piece, hostiles, isMain, strength);
             CollectStats(escort);
@@ -152,6 +155,16 @@ namespace WagonSystem
         {
             foreach (Entity enemy in hostiles) if (enemy is Wagon found && found.IsTargetable) return found;
             return null;
+        }
+
+        /// <summary>그 자리가 우리 요새 위인지 확인한다.</summary>
+        /// <param name="position">자리</param>
+        /// <returns>요새 위인지</returns>
+        private bool IsAboard(Vector3 position)
+        {
+            Vector3 offset = position - wagon.Position;
+            offset.y = 0f;
+            return offset.magnitude <= wagon.BodyRadius;
         }
 
         /// <summary>마차 공격력을 부대 인원으로 나눠 병사 하나의 공격력을 구한다.</summary>

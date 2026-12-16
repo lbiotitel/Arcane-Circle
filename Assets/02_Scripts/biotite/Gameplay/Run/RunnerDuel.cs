@@ -26,7 +26,7 @@ namespace RunSystem
         [SerializeField] private DamageTextSpawner damageText;   // 요새와 기물이 받은 피해 숫자 (병사는 띄우지 않음)
 
         private const float WRECK_BEHIND = 35f;       // 부서진 마차가 뒤로 처지는 거리 (m)
-        private const float WRECK_DURATION = 1.6f;    // 부서진 마차가 기울며 뒤로 처지는 시간 (초)
+        private const float WRECK_DURATION = 1.6f;    // 부서진 마차가 뒤로 처지는 시간 (초)
 
         private RunnerWagon playerWagon;
         private Wagon playerEntity;
@@ -190,6 +190,21 @@ namespace RunSystem
             return enemyWagon.transform.position == lane;
         }
 
+        /// <summary>두 요새를 앉히기 시작하고 다 앉아 문을 열었는지 알린다.</summary>
+        /// <returns>둘 다 싸울 준비가 됐는지</returns>
+        public bool SitDown()
+        {
+            playerWagon.SetSeated(true);
+            enemyWagon.SetSeated(true);
+            return playerWagon.IsSettled && enemyWagon.IsSettled;
+        }
+
+        /// <summary>부서진 적 마차를 그 자리에서 기울인다.</summary>
+        public void Collapse()
+        {
+            enemyWagon.transform.DORotate(new Vector3(0f, -12f, 14f), WRECK_DURATION * 0.4f).SetEase(Ease.OutBounce).SetLink(gameObject);
+        }
+
         /// <summary>두 마차의 포탑·막사·체력 재생·기물 능력을 켜거나 끈다. 켤 때 준 피해를 새로 센다.</summary>
         /// <param name="on">싸울지</param>
         public void SetFighting(bool on)
@@ -211,14 +226,11 @@ namespace RunSystem
             abilities.Begin(playerTeam, enemyTeam);
         }
 
-        /// <summary>부서진 적 마차를 기울이며 뒤로 처지게 하고, 끝나면 치운 뒤 알린다.</summary>
+        /// <summary>부서진 적 마차를 뒤에 남겨 두고, 끝나면 치운 뒤 알린다.</summary>
         /// <param name="finished">연출이 끝나면 부를 콜백</param>
         public void PlayWreck(Action finished)
         {
-            Transform wreck = enemyWagon.transform;
-            DOTween.Sequence()
-                .Append(wreck.DOMoveZ(-WRECK_BEHIND, WRECK_DURATION).SetRelative().SetEase(Ease.InQuad))
-                .Join(wreck.DORotate(new Vector3(0f, -12f, 14f), WRECK_DURATION * 0.4f).SetEase(Ease.OutBounce))
+            enemyWagon.transform.DOMoveZ(-WRECK_BEHIND, WRECK_DURATION).SetRelative().SetEase(Ease.InQuad)
                 .SetLink(gameObject)
                 .OnComplete(() =>
                 {

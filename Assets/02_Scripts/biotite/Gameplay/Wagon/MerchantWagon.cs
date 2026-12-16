@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DG.Tweening;
+using RunSystem;
 using UISystem;
 using UnityEngine;
 
@@ -19,6 +20,9 @@ namespace WagonSystem
 
         private const float PLATE_HEIGHT = 0.06f;    // 모형이 없는 판자를 대신하는 받침 두께 (m)
         private const int COLUMNS = 2;
+
+        [SerializeField] private RunnerTreadmill treadmill;   // 걷는 만큼 다리를 움직일 배경
+        private FortressDrive drive;
 
         [SerializeField] private FortressData fortress;     // 거북 겉모습, 바닥 모형이 등딱지 전체다
         [SerializeField] private GameObject cargoModel;     // 등 뒤쪽 양옆에 쌓은 짐
@@ -50,6 +54,25 @@ namespace WagonSystem
         {
             block = new MaterialPropertyBlock();
             BuildFortress();
+        }
+
+        /// <summary>배경이 흐르는 만큼 걷기 시작한다.</summary>
+        private void OnEnable()
+        {
+            treadmill.OnScrolled += Walk;
+        }
+
+        /// <summary>걷기를 멈춘다.</summary>
+        private void OnDisable()
+        {
+            treadmill.OnScrolled -= Walk;
+        }
+
+        /// <summary>간 만큼 다리를 움직인다.</summary>
+        /// <param name="step">이번에 간 거리 (m)</param>
+        private void Walk(float step)
+        {
+            drive.Advance(step);
         }
 
         /// <summary>요새를 보이고 바뀐 자리의 기물만 다시 세운다.</summary>
@@ -128,7 +151,8 @@ namespace WagonSystem
             cargo = Spawn(cargoModel, Vector3.up * fortress.DeckTop);
             GameObject root = new GameObject("Drive");
             root.transform.SetParent(transform, false);
-            FortressDrive.Attach(root, fortress).Init(fortress, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
+            drive = FortressDrive.Attach(root, fortress);
+            drive.Init(fortress, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
         }
 
         /// <summary>모형 하나를 요새 아래에 놓는다.</summary>

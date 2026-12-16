@@ -15,6 +15,7 @@ namespace WagonSystem
         [SerializeField] private Transform targetPoint;   // 차체만 남았을 때 노릴 곳, 비우면 마차 중심
         [SerializeField] private Collider chassisBody;    // 차체 판정, 성을 뺀 기물이 다 부서지면 켠다
         private float deckTop;   // 갑판 높이 (m)
+        private Rect ground;     // 다리·바퀴까지 두른 땅 자리 (x는 좌우, y는 앞뒤, 마차 로컬 m)
         private const float HULL_MARGIN = 0.4f;   // 차체를 때리는 병사가 벽에서 떨어져 서는 거리 (m)
         private bool regenerating;
 
@@ -101,6 +102,23 @@ namespace WagonSystem
             else point.z += point.z < hull.center.z ? -gapZ : gapZ;
             point.y = Position.y + deckTop;
             return point;
+        }
+
+        /// <summary>지상군이 다가올 둘레를 맞춘다.</summary>
+        /// <param name="rect">다리·바퀴까지 두른 땅 자리 (마차 로컬 m)</param>
+        public void SetGround(Rect rect)
+        {
+            ground = rect;
+        }
+
+        /// <summary>지상군이 요새를 때릴 땅 위 자리를 구한다 (서 있는 쪽 옆면).</summary>
+        /// <param name="from">병사 위치</param>
+        /// <param name="lane">옆면에서 설 자리 (뒤 -1 ~ 앞 1)</param>
+        /// <returns>다리·바퀴 바깥 자리</returns>
+        public Vector3 GetGroundPoint(Vector3 from, float lane)
+        {
+            float side = from.x < Position.x ? ground.xMin : ground.xMax;
+            return Position + new Vector3(side, 0f, ground.center.y + ground.height * 0.5f * lane);
         }
 
         /// <summary>상대가 있는 쪽을 정한다 (그쪽 줄부터 맞는다).</summary>

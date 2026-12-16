@@ -12,7 +12,7 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 막사가 부른 날개 달린 작은 병사, 정해진 시간 동안 노린 타워로 날아가 직접 때리고 가는 길에 상대 병사를 만나면 먼저 싸우며, 시간이 끝나면 사라지고 쓰러지면 떨어진다 (공격력은 마차를 따른다)
+    // 막사가 부른 작은 병사, 정해진 시간 동안 노린 요새로 날아가거나(공중군) 문을 나와 걸어가(지상군) 때리고 가는 길에 상대 병사를 만나면 먼저 싸우며, 시간이 끝나면 사라지고 쓰러지면 떨어진다 (공격력은 마차를 따른다)
     public class RunnerEscort : Entity, IPartAttacker, IStatusTarget
     {
         private const float MOVE_SPEED = 4f;   // 날아가는 속도 (m/초)
@@ -28,6 +28,11 @@ namespace WagonSystem
         private float flyHeight;    // 이 병사가 떠 있을 높이
         private float altitude;     // 흔들림을 뺀 지금 높이
         private float bobPhase;
+        private bool grounded;      // 땅을 걷는 병사인지
+        private Vector3 exit;       // 문을 나와 처음 설 자리
+        private float lane;         // 요새 옆면에서 설 자리 (뒤 -1 ~ 앞 1)
+        private const float GROUND_LANE = 0.9f;       // 요새 옆면을 나눠 서는 폭 (비율)
+        private const float GROUND_DIVE = 0.3f;       // 공중군이 지상군과 싸울 때 떠 있는 높이 (m)
         private float orbitSide;    // 맴도는 방향과 빠르기 배율 (음수면 반대로)
 
         private const float FACE_THRESHOLD = 0.05f;   // 이보다 좌우 차이가 작으면 보는 방향을 바꾸지 않는다 (m)
@@ -42,7 +47,7 @@ namespace WagonSystem
         private IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
         private ITargetable tower;                // 때리러 갈 타워, 부서지면 다시 고른다
         private bool diving;                      // 타워를 때리려 내려와 있는지
-        private bool emerged;                     // 막사 위로 다 나왔는지
+        private bool emerged;                     // 막사나 문에서 다 나왔는지
 
         public PlacedPart Part { get; private set; }         // 내보낸 기물
         public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
@@ -92,6 +97,7 @@ namespace WagonSystem
         private const float FALL_HEIGHT = 1.5f;        // 쓰러져 떨어지는 높이 (m)
         private const float FALL_DURATION = 0.5f;      // 떨어지는 시간 (초)
         private const float FALL_SPIN = 540f;          // 떨어지며 도는 각도 (도)
+        private const float TOPPLE_ANGLE = 90f;        // 지상군이 쓰러지며 눕는 각도 (도)
         private const float FALL_SHRINK_START = 0.6f;  // 떨어지는 시간 중 작아지기 시작하는 때 (비율)
 
         private const float KNOCKBACK_DISTANCE = 1.2f;    // 한 번 밀려나는 거리 (m)
@@ -145,7 +151,18 @@ namespace WagonSystem
             Stats.Increase(EStatType.Hp, MaxHp);
         }
 
-        /// <summary>막사 기물의 병사 그림·날개·크기로 바꾼다.</summary>
+        /// <summary>땅을 걷는 병사로 바꾼다.</summary>
+        /// <param name="height">땅 높이</param>
+        /// <param name="exitPoint">문을 나와 처음 설 자리</param>
+        public void SetGrounded(float height, Vector3 exitPoint)
+        {
+            grounded = true;
+            flyHeight = height;
+            exit = exitPoint;
+            lane = Random.Range(-GROUND_LANE, GROUND_LANE);
+        }
+
+        /// <summary>막사 기물의 병사 그림·날개·크기로 바꾼다 (공중군만 날개를 단다).</summary>
         /// <param name="piece">병사의 모습을 가진 막사 기물</param>
         /// <param name="size">크기 배율</param>
         public void SetLook(BarracksPieceData piece, float size)
@@ -153,6 +170,8 @@ namespace WagonSystem
             if (piece.UnitAnimator != null) animator.runtimeAnimatorController = piece.UnitAnimator;
             spriteRenderer = animator.GetComponent<SpriteRenderer>();
             wings.SetFaction(piece.Faction);
+            wings.enabled = piece.UnitMove == EUnitMove.Flying;
+            wings.Renderer.enabled = wings.enabled;
             if (piece.UnitScale * size == 1f) return;
             baseScale *= piece.UnitScale * size;
             punch?.Kill();
@@ -212,7 +231,12 @@ namespace WagonSystem
                 knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, 2f * KNOCKBACK_DISTANCE / (KNOCKBACK_DURATION * KNOCKBACK_DURATION) * Time.deltaTime);
                 return;
             }
-            if (!emerged || Status.Has(EStatus.Stun)) return;
+            if (Status.Has(EStatus.Stun)) return;
+            if (!emerged)
+            {
+                if (grounded) WalkOut(sprint);
+                return;
+            }
             bool rallying = rallyLeft > 0f && rallyTarget != null && rallyTarget.IsTargetable;
             RunnerEscort rival = rallying ? null : challenger != null && challenger.IsTargetable ? challenger : Part.Traits.Has(ETrait.Siege) ? null : FindRival();
             if (rallying) tower = rallyTarget;
@@ -223,17 +247,19 @@ namespace WagonSystem
             Vector3 toCenter = target.Position - transform.position;
             toCenter.y = 0f;
             Wagon hull = target as Wagon;   // 기물이 다 부서져 차체를 때릴 때
-            Vector3 goal = hull != null ? hull.GetHullPoint(transform.position) : target.Position;
+            Wagon fort = grounded && rival == null ? hull != null ? hull : FindFort() : null;   // 지상군은 기물 대신 요새 옆면으로 간다
+            Vector3 goal = fort != null ? fort.GetGroundPoint(transform.position, lane) : hull != null ? hull.GetHullPoint(transform.position) : target.Position;
             Vector3 offset = goal - transform.position;
             offset.y = 0f;
-            float stop = rival != null ? range * 0.8f : hull != null ? HULL_DISTANCE : TOWER_DISTANCE;
+            float stop = rival != null ? range * 0.8f : hull != null || fort != null ? HULL_DISTANCE : TOWER_DISTANCE;
             float reach = rival != null ? range : TOWER_REACH;
-            diving = rival == null && offset.magnitude <= reach * 2f;
-            diveHeight = (hull != null ? goal.y : target.TargetPoint.position.y) + TOWER_HEIGHT;
-            Vector3 facing = hull != null ? toCenter : offset;   // 차체를 때리면 요새 가운데를 본다
+            diving = rival != null ? rival.grounded : offset.magnitude <= reach * 2f;
+            diveHeight = rival != null ? rival.Position.y + GROUND_DIVE : (hull != null ? goal.y : target.TargetPoint.position.y) + TOWER_HEIGHT;
+            Vector3 facing = hull != null || fort != null ? toCenter : offset;   // 차체를 때리면 요새 가운데를 본다
             bool moving = offset.magnitude > stop + STOP_MARGIN;
             if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Status.SpeedRate * sprint * (1f + (float)Part.Traits.Sum(ETrait.Hunter)) * Time.deltaTime, offset.magnitude - stop);
-            else transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Status.SpeedRate * Time.deltaTime);
+            else if (fort == null) transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Status.SpeedRate * Time.deltaTime);
+            if (grounded) animator.SetBool(Defines.AnimatorParam.IsWalkingId, fort == null || moving);
             if (facing.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(facing);
             bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, GetMultiplier(target), attacks == 0 && Part.Traits.Has(ETrait.FirstCrit) ? 1d : -1d);
             UpdateFacing(facing);
@@ -241,6 +267,19 @@ namespace WagonSystem
             attacks++;
             animator.SetTrigger(Defines.AnimatorParam.AttackId);
             OnAttacked?.Invoke(this, target.Position);
+        }
+
+        /// <summary>문을 나와 처음 설 자리까지 걷는다.</summary>
+        /// <param name="sprint">빠르기 배율</param>
+        private void WalkOut(float sprint)
+        {
+            Vector3 offset = exit - transform.position;
+            offset.y = 0f;
+            offset.x = 0f;   // 문 폭 안에서 나란히 나온다
+            float step = MOVE_SPEED * Status.SpeedRate * sprint * Time.deltaTime;
+            emerged = offset.magnitude <= step;
+            transform.position += Vector3.ClampMagnitude(offset, step);
+            animator.SetBool(Defines.AnimatorParam.IsWalkingId, true);
         }
 
         /// <summary>보호막을 얻는다.</summary>
@@ -305,13 +344,13 @@ namespace WagonSystem
             spriteRenderer.color = StatusStyle.GetColor(Status);
         }
 
-        /// <summary>정한 높이(타워를 때리면 낮게)까지 움직이고 제자리에서 위아래로 흔들린다.</summary>
+        /// <summary>공중군은 정한 높이(때릴 때는 낮게)까지 움직이며 위아래로 흔들리고, 지상군은 땅으로 내려온다.</summary>
         private void Hover()
         {
-            altitude = Mathf.MoveTowards(altitude, diving ? diveHeight : flyHeight, CLIMB_SPEED * Time.deltaTime);
-            emerged |= altitude >= flyHeight - EMERGE_MARGIN;
+            altitude = Mathf.MoveTowards(altitude, diving && !grounded ? diveHeight : flyHeight, CLIMB_SPEED * Time.deltaTime);
+            if (!grounded) emerged |= altitude >= flyHeight - EMERGE_MARGIN;
             Vector3 position = transform.position;
-            position.y = altitude + Mathf.Sin(bobPhase + Time.time * BOB_SPEED) * BOB_HEIGHT;
+            position.y = grounded ? altitude : altitude + Mathf.Sin(bobPhase + Time.time * BOB_SPEED) * BOB_HEIGHT;
             transform.position = position;
         }
 
@@ -341,7 +380,7 @@ namespace WagonSystem
             if (result.IsKnockback && knockbackVelocity == Vector3.zero) knockbackVelocity = -transform.forward * (2f * KNOCKBACK_DISTANCE / KNOCKBACK_DURATION);
         }
 
-        /// <summary>싸움을 멈추고 빙글 돌며 떨어지다 작아져 사라진다.</summary>
+        /// <summary>싸움을 멈추고 공중군은 빙글 돌며 떨어지고 지상군은 옆으로 넘어진 뒤 작아져 사라진다.</summary>
         public void Fall()
         {
             enabled = false;
@@ -351,9 +390,10 @@ namespace WagonSystem
             Transform model = animator.transform;
             model.GetComponent<SpriteBillboard>().enabled = false;
             Quaternion facing = model.rotation;
+            float turn = (orbitSide < 0f ? -1f : 1f) * (grounded ? TOPPLE_ANGLE : FALL_SPIN);
             DOTween.Sequence().SetLink(gameObject)
-                .Append(transform.DOMoveY(-FALL_HEIGHT, FALL_DURATION).SetRelative().SetEase(Ease.InQuad))
-                .Join(DOVirtual.Float(0f, orbitSide < 0f ? -FALL_SPIN : FALL_SPIN, FALL_DURATION, angle => model.rotation = facing * Quaternion.Euler(0f, 0f, angle)))
+                .Append(transform.DOMoveY(grounded ? 0f : -FALL_HEIGHT, FALL_DURATION).SetRelative().SetEase(Ease.InQuad))
+                .Join(DOVirtual.Float(0f, turn, FALL_DURATION, angle => model.rotation = facing * Quaternion.Euler(0f, 0f, angle)))
                 .Insert(FALL_DURATION * FALL_SHRINK_START, transform.DOScale(0f, FALL_DURATION * (1f - FALL_SHRINK_START)))
                 .OnComplete(() => Destroy(gameObject));
         }
@@ -385,12 +425,22 @@ namespace WagonSystem
             foreach (Entity enemy in hostiles)
             {
                 if (!(enemy is RunnerEscort rival) || rival == null || !rival.IsTargetable) continue;
-                float sqr = (rival.Position - transform.position).sqrMagnitude;
+                Vector3 offset = rival.Position - transform.position;
+                offset.y = 0f;   // 지상군과 공중군도 서로 만나면 싸운다
+                float sqr = offset.sqrMagnitude;
                 if (sqr >= nearestSqr) continue;
                 nearestSqr = sqr;
                 nearest = rival;
             }
             return nearest;
+        }
+
+        /// <summary>상대 요새를 찾는다.</summary>
+        /// <returns>남은 상대 요새, 없으면 null</returns>
+        private Wagon FindFort()
+        {
+            foreach (Entity enemy in hostiles) if (enemy is Wagon wagon && wagon.IsTargetable) return wagon;
+            return null;
         }
 
         /// <summary>상대 마차의 가장 가까운 열에서 때리러 갈 기물을 고른다.</summary>

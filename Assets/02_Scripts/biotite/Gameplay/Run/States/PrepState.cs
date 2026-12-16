@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace RunStates
 {
-    // 준비: 세상을 멈추고 상점과 조립 창을 띄워 기물을 사서 붙이게 하고, 매칭을 누르면 상대를 찾아 오른쪽 화면 밖에 세운 뒤 대결로 넘긴다
+    // 준비: 몸통을 흔들지 않고 걸으며 상점과 조립 창을 띄워 기물을 사서 붙이게 하고, 매칭을 누르면 상대를 찾아 오른쪽 화면 밖에 세운 뒤 대결로 넘긴다
     public class PrepState : State
     {
         private readonly RunContext context;
@@ -23,9 +23,11 @@ namespace RunStates
         {
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
-            context.StopWorld();
             context.Duel.Clear();
             context.WagonEntity.Refill();
+            context.Wagon.SetSteady(true);
+            context.Wagon.SetSeated(false);
+            context.Treadmill.Speed = context.WalkSpeed();
             context.PlayerHUD.SetBattleVisible(false);
             context.InfoUI.Show(context.FactionOf(context.Faction), context.Wagon, context.WagonEntity, context.Layout, context.Wallet);
             context.RecordUI.Show(context.Record);
@@ -45,6 +47,7 @@ namespace RunStates
             context.InfoUI.Hide();
             context.RecordUI.Hide();
             context.PlayerHUD.SetBattleVisible(true);
+            context.Wagon.SetSteady(false);
             context.Camera.SetPrepView(false);
         }
 

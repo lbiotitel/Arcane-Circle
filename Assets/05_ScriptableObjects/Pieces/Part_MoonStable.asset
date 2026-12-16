@@ -53,6 +53,7 @@ MonoBehaviour:
   unitLifetime: 18
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: a023f2a3703c20947a553d19692795af, type: 2}
+  unitMove: 1
   unitScale: 1
   unitHpScale: 1
   references:
