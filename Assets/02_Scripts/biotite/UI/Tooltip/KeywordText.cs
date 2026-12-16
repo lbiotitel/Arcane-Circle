@@ -48,18 +48,20 @@ namespace UISystem
 
         /// <summary>글에 나온 아이콘마다 이름과 설명을 한 줄씩 쓴다.</summary>
         /// <param name="text">아이콘 태그가 든 글</param>
+        /// <param name="named">아이콘 옆에 이름이 적혀 있어 설명이 필요 없는 글</param>
         /// <param name="statuses">"화상: 초당 피해 40%"처럼 한 줄씩 쓴 상태이상 수치, 없으면 빈 글</param>
         /// <returns>설명 글, 아이콘이 없으면 빈 글</returns>
-        public static string Explain(string text, string statuses)
+        public static string Explain(string text, string named, string statuses)
         {
             HashSet<string> shown = new HashSet<string>();
             foreach (Match match in iconPattern.Matches(text)) shown.Add(match.Groups[1].Value);
+            foreach (Match match in iconPattern.Matches(named)) shown.Remove(match.Groups[1].Value);
             StringBuilder lines = new StringBuilder();
             foreach ((string icon, string name, string info, string[] _) in keywords)
             {
                 if (!shown.Contains(icon)) continue;
                 if (lines.Length > 0) lines.Append('\n');
-                lines.Append($"{Icon(icon)} <color=#FFFFFF>{name}</color>  {info}{FindDetail(name, statuses)}");
+                lines.Append($"{Icon(icon)} <color=#5CE0E6>{name}</color>  {info}{FindDetail(name, statuses)}");
             }
             return lines.ToString();
         }

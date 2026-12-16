@@ -1,0 +1,72 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using WagonSystem;
+
+namespace UISystem
+{
+    // 두 기물 툴팁이 함께 쓰는 본문, 머리글(이름·종류·칸 모양) 아래에 구역 상자와 태그를 늘어놓는다
+    public class PartTooltipBody : MonoBehaviour
+    {
+        private const float HEADER_PADDING = 32f;   // 칸 모양 위아래 여백의 합
+
+        [SerializeField] private TMP_Text nameText;
+        [SerializeField] private TMP_Text subText;   // 등급·종류
+        [SerializeField] private Image corners;      // 등급 색 모서리 꺾쇠
+
+        [SerializeField] private LayoutElement header;
+        [SerializeField] private PieceShapeView shapeView;
+
+        [SerializeField] private TooltipSection sectionTemplate;   // 꺼 둔 구역 원본
+        private readonly List<TooltipSection> sections = new List<TooltipSection>();
+
+        [SerializeField] private RectTransform tagRow;
+        [SerializeField] private RectTransform tagTemplate;   // 꺼 둔 태그 원본 (자식에 글 하나)
+        private readonly List<RectTransform> tags = new List<RectTransform>();
+
+        /// <summary>기물의 머리글·구역·태그를 그린다.</summary>
+        /// <param name="part">기물, 아직 안 놓은 기물이어도 된다</param>
+        /// <param name="sub">이름 아래 한 줄</param>
+        /// <param name="blocks">구역 글, 아이콘 설명은 맨 뒤</param>
+        public void Show(PlacedPart part, string sub, IReadOnlyList<TooltipBlock> blocks)
+        {
+            WagonPartData data = part.Data;
+            nameText.text = data.DisplayName;
+            nameText.color = corners.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
+            subText.text = sub;
+            shapeView.Show(part);
+            header.minHeight = ((RectTransform)shapeView.transform).sizeDelta.y + HEADER_PADDING;
+            ShowSections(blocks);
+            ShowTags(data.Tags);
+        }
+
+        /// <summary>구역 상자를 모자라면 더 만들어 채우고 남는 것은 끈다 (태그 줄은 아이콘 설명 앞에 둔다).</summary>
+        /// <param name="blocks">구역 글</param>
+        private void ShowSections(IReadOnlyList<TooltipBlock> blocks)
+        {
+            while (sections.Count < blocks.Count) sections.Add(Instantiate(sectionTemplate, sectionTemplate.transform.parent));
+            for (int i = 0; i < sections.Count; i++)
+            {
+                sections[i].gameObject.SetActive(i < blocks.Count);
+                if (i >= blocks.Count) continue;
+                sections[i].Show(blocks[i]);
+                sections[i].transform.SetAsLastSibling();
+                if (blocks[i].Kind != ETooltipBlock.Keyword) tagRow.SetAsLastSibling();
+            }
+        }
+
+        /// <summary>태그를 알약으로 늘어놓고 없으면 줄을 끈다.</summary>
+        /// <param name="list">기물 태그</param>
+        private void ShowTags(IReadOnlyList<EPieceTag> list)
+        {
+            tagRow.gameObject.SetActive(list.Count > 0);
+            while (tags.Count < list.Count) tags.Add(Instantiate(tagTemplate, tagRow));
+            for (int i = 0; i < tags.Count; i++)
+            {
+                tags[i].gameObject.SetActive(i < list.Count);
+                if (i < list.Count) tags[i].GetComponentInChildren<TMP_Text>(true).text = EquipmentText.TagName(list[i]);
+            }
+        }
+    }
+}

@@ -572,6 +572,18 @@ namespace WagonSystem
             }
         }
 
+        /// <summary>남은 다른 기물이 그 기물에 거는 규칙을 모은다.</summary>
+        /// <param name="part">받는 기물</param>
+        /// <param name="result">준 기물과 규칙을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void GetReceivedRules(PlacedPart part, List<(PlacedPart giver, PieceRule rule)> result)
+        {
+            foreach (PlacedPart giver in placed)
+            {
+                if (giver.IsBroken || giver == part) continue;
+                foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part)) result.Add((giver, rule));
+            }
+        }
+
         /// <summary>놓인 기물이 이번 판에 주는 골드를 더한다 (레벨을 반영하고, 부서지면 안 주는 기물은 뺀다).</summary>
         /// <returns>골드 (반올림)</returns>
         public double GetRoundGold()

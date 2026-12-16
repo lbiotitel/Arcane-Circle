@@ -15,8 +15,9 @@ namespace UISystem
     {
         private const float PANEL_TINT = 0.45f;   // 왕 뒤 면에 섞을 종족색 비율
 
-        private static readonly Color DarkBase = new Color(0.1f, 0.09f, 0.14f, 1f);
-        private static readonly Color UnselectedPlate = new Color(0.6f, 0.6f, 0.65f, 1f);
+        private static readonly Color DarkBase = new Color(0.03f, 0.05f, 0.09f, 1f);
+        private static readonly Color SelectedPlate = new Color(0.36f, 0.52f, 0.8f, 1f);
+        private static readonly Color UnselectedPlate = new Color(0.16f, 0.22f, 0.34f, 1f);
         private static readonly Color UnselectedKing = new Color(0.45f, 0.45f, 0.5f, 1f);
 
         [SerializeField] private GameObject root;
@@ -121,7 +122,7 @@ namespace UISystem
             }
             for (int i = 0; i < kingButtons.Count; i++)
             {
-                kingButtons[i].image.color = i == index ? Color.white : UnselectedPlate;
+                kingButtons[i].image.color = i == index ? SelectedPlate : UnselectedPlate;
                 kings[i].SetColor(i == index ? Color.white : UnselectedKing);
             }
             bigKing.Play(faction.KingFrames);

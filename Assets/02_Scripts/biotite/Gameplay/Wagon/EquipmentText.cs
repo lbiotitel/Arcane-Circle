@@ -113,12 +113,20 @@ namespace WagonSystem
             };
         }
 
+        /// <summary>기물 종류 이름을 쓴다 (타워는 종족 이름을 앞에 쓴다).</summary>
+        /// <param name="data">기물</param>
+        /// <returns>예: "포탑", "오크 · 타워"</returns>
+        public static string TypeName(WagonPartData data)
+        {
+            return data.IsTower ? $"{FactionName(data.Faction)} · 타워" : KindName(data.Kind);
+        }
+
         /// <summary>종류·태그 한 줄을 만든다 (타워만 종족 이름을 앞에 쓴다).</summary>
         /// <param name="data">기물</param>
         /// <returns>한 줄 문구</returns>
         public static string TypeLine(WagonPartData data)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder(data.IsTower ? $"{FactionName(data.Faction)} · 타워" : KindName(data.Kind));
+            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeName(data));
             foreach (EPieceTag tag in data.Tags) text.Append($" #{TagName(tag)}");
             return text.ToString();
         }
