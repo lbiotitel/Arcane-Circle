@@ -48,7 +48,10 @@ MonoBehaviour:
     targetsOne: 0
     effects:
     - rid: 5861278050403483989
-  castle: {fileID: 11400000, guid: 442f43310bce4504e98e2a40cfd51261, type: 2}
+  starters:
+  - {fileID: 11400000, guid: 442f43310bce4504e98e2a40cfd51261, type: 2}
+  - {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
+  - {fileID: 11400000, guid: faef68f3e607fe743ba2ba13afd9c051, type: 2}
   fortress: {fileID: 11400000, guid: bb61c07f39f56d64c8204adbcfa45c0b, type: 2}
   references:
     version: 2

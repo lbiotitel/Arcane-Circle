@@ -28,7 +28,7 @@ MonoBehaviour:
   - trigger: 1
     triggerSide: 0
     triggerArea: 5
-    triggerKinds: 0100000007000000
+    triggerKinds: 01000000
     triggerTags: 
     filtersStatus: 0
     triggerStatus: 0
@@ -43,12 +43,15 @@ MonoBehaviour:
       goldCost: 0
     delay: 0
     targetArea: 5
-    targetKinds: 0100000007000000
+    targetKinds: 01000000
     targetTags: 
     targetsOne: 0
     effects:
     - rid: 5861278050403484011
-  castle: {fileID: 11400000, guid: 035d16f573161bd40a92327fa739d912, type: 2}
+  starters:
+  - {fileID: 11400000, guid: 035d16f573161bd40a92327fa739d912, type: 2}
+  - {fileID: 11400000, guid: 0e21d7d8d2b99f6408caafbc97a29078, type: 2}
+  - {fileID: 11400000, guid: 2ad9442ae474a5746b1a10722e286f81, type: 2}
   fortress: {fileID: 11400000, guid: 8543dd3cafbd46d4290113b282406ae7, type: 2}
   references:
     version: 2

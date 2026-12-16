@@ -69,16 +69,16 @@ namespace UISystem
         /// <param name="level">레벨</param>
         private void Write(WagonPartData data, int level)
         {
-            bool castle = data.Kind == EWagonPartKind.Castle;   // 성은 등급이 없다
+            bool tower = data.IsTower;   // 타워는 등급이 없다
             nameText.text = level > 1 ? $"{data.DisplayName} Lv{level}" : data.DisplayName;
-            nameText.color = castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);
+            nameText.color = tower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);
             frame.color = nameText.color;
             shapeView.Show(new PlacedPart(data, Vector2Int.zero, 0));
             statText.text = PartTooltipText.BaseStats(data, level);
             effectText.text = PartTooltipText.Effects(data, level);
             effectText.gameObject.SetActive(effectText.text.Length > 0);
             keywords.Show(statText.text + effectText.text, PartTooltipText.Statuses(data, level));
-            gradeText.text = castle ? string.Empty : GradeStyle.GetName(data.Grade);
+            gradeText.text = tower ? string.Empty : GradeStyle.GetName(data.Grade);
             gradeText.color = nameText.color;
             typeText.text = EquipmentText.TypeLine(data);
         }

@@ -49,7 +49,7 @@ namespace UISystem
             Data = data;
             Level = level;
             badgeText.text = badge;
-            gradeLine.color = data.Kind == EWagonPartKind.Castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 성은 등급이 없다
+            gradeLine.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
             SetRotation(0);
         }
 

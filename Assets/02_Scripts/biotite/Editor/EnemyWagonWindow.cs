@@ -36,7 +36,7 @@ namespace PieceEditor
         private int brushRotation;
         private PlacedPart picked;     // 격자에서 고른 기물
 
-        private static readonly string[] paletteTypes = { "성", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
+        private static readonly string[] paletteTypes = { "타워", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
 
         private string[] factionNames;
         private int listFaction = -1;      // 목록에 보일 종족, -1은 전체
@@ -355,7 +355,7 @@ namespace PieceEditor
             EditorGUILayout.BeginVertical(GUILayout.Width(PALETTE_WIDTH));
             paletteType = EditorGUILayout.Popup("기물 종류", paletteType, paletteTypes);
             paletteScroll = EditorGUILayout.BeginScrollView(paletteScroll);
-            List<WagonPartData> shown = pieces.FindAll(piece => EquipmentText.PieceTypeName(piece.Kind) == paletteTypes[paletteType]);
+            List<WagonPartData> shown = pieces.FindAll(piece => EquipmentText.PieceTypeName(piece) == paletteTypes[paletteType]);
             int rows = Mathf.CeilToInt(shown.Count / (float)PALETTE_COLUMNS);
             Rect area = GUILayoutUtility.GetRect(PALETTE_COLUMNS * PIECE_SIZE, rows * (PIECE_SIZE + 16f), GUILayout.ExpandWidth(false));
             for (int i = 0; i < shown.Count; i++)

@@ -10,7 +10,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성 기물·패시브를 보여 주며 계약·뒤로를 알린다
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·시작 기물·패시브를 보여 주며 계약·뒤로를 알린다
     public class FactionSelectUI : MonoBehaviour
     {
         private const float PANEL_TINT = 0.45f;   // 왕 뒤 면에 섞을 종족색 비율
@@ -44,7 +44,7 @@ namespace UISystem
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button backButton;
 
-        [SerializeField] private PieceView castlePiece;   // 그 종족만 쓰는 성
+        [SerializeField] private List<PieceView> starterPieces = new List<PieceView>();   // 갖고 시작하는 기물, 첫째가 타워
         [SerializeField] private TMP_Text passiveText;
 
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
@@ -108,7 +108,7 @@ namespace UISystem
             root.SetActive(false);
         }
 
-        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·성·패시브를 바꾸고 고른 왕 칸만 밝힌다.</summary>
+        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·시작 기물·패시브를 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
         private void Select(FactionData faction)
         {
@@ -127,7 +127,7 @@ namespace UISystem
             bigKing.Play(faction.KingFrames);
             nameText.text = faction.DisplayName;
             summaryText.text = faction.Summary;
-            castlePiece.Show(faction.Castle);
+            for (int i = 0; i < starterPieces.Count; i++) starterPieces[i].Show(faction.Starters[i]);
             passiveText.text = string.Join("\n", faction.Passives.Select(passive => AbilityText.Line(passive, 1)));
             PlaySwitch(FactionStyle.GetColor(faction.Faction), kingButtons[index].transform.localPosition);
         }

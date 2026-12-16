@@ -87,22 +87,22 @@ namespace RunSystem
 
         /// <summary>마차에 놓인 기물을 판다.</summary>
         /// <param name="part">팔 기물</param>
-        /// <returns>팔았는지 (성이나 들 수 없는 판자면 false)</returns>
+        /// <returns>팔았는지 (타워나 들 수 없는 판자면 false)</returns>
         public bool TrySell(PlacedPart part)
         {
-            if (part.Data.Kind == EWagonPartKind.Castle || !layout.TryRemove(part)) return false;
+            if (part.Data.IsTower || !layout.TryRemove(part)) return false;
             Earn(GetSellPrice(part.Data, part.Level, part.Growth));
             return true;
         }
 
         /// <summary>창고 기물을 판다.</summary>
         /// <param name="storageIndex">창고 칸 번호</param>
-        /// <returns>팔았는지 (성이면 false)</returns>
+        /// <returns>팔았는지 (타워면 false)</returns>
         public bool TrySellStored(int storageIndex)
         {
             if (storageIndex < 0 || storageIndex >= layout.Storage.Count) return false;
             StoredPart stored = layout.Storage[storageIndex];
-            if (stored.Data.Kind == EWagonPartKind.Castle || !layout.TryRemoveStored(storageIndex)) return false;
+            if (stored.Data.IsTower || !layout.TryRemoveStored(storageIndex)) return false;
             Earn(GetSellPrice(stored.Data, stored.Level, stored.Growth));
             return true;
         }

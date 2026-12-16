@@ -26,7 +26,7 @@ namespace UISystem
             Data = data;
             icon.sprite = data.Icon;
             nameText.text = data.DisplayName;
-            gradeLine.color = data.Kind == EWagonPartKind.Castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 성은 등급이 없다
+            gradeLine.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
         }
 
         /// <summary>마우스가 올라옴을 알린다.</summary>

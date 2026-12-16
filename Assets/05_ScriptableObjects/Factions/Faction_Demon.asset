@@ -66,12 +66,15 @@ MonoBehaviour:
       goldCost: 0
     delay: 0
     targetArea: 5
-    targetKinds: 010000000800000007000000
+    targetKinds: 0100000008000000
     targetTags: 
     targetsOne: 0
     effects:
     - rid: 5861278050403483910
-  castle: {fileID: 11400000, guid: b5cfb44c58f7af149ab5b8f2239ae450, type: 2}
+  starters:
+  - {fileID: 11400000, guid: b5cfb44c58f7af149ab5b8f2239ae450, type: 2}
+  - {fileID: 11400000, guid: aa82d14227583a34db7e5df637920006, type: 2}
+  - {fileID: 11400000, guid: bade83fb56d10e14cac819a1dfcb24ad, type: 2}
   fortress: {fileID: 11400000, guid: 1dba15d20abcd9c49bc3300de3b8ebe7, type: 2}
   references:
     version: 2

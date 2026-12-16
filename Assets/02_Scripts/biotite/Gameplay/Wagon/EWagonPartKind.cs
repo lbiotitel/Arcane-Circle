@@ -2,7 +2,7 @@
 
 namespace WagonSystem
 {
-    // 마차 기물 종류, 판자는 바닥층이고 나머지(성·건물·유닛)는 바닥 위에 놓는다
+    // 마차 기물 종류, 판자는 바닥층이고 나머지는 바닥 위에 놓는다
     public enum EWagonPartKind
     {
         Plank,    // 판자 (바닥을 넓힘)
@@ -12,7 +12,6 @@ namespace WagonSystem
         Cargo,    // 짐칸
         Support,  // 지원 장치 (범위 안 기물을 돕는다)
         Rune,     // 룬석 (구간마다 쌓여 강해진다)
-        Castle,   // 성 (마차에 하나만, 스스로 쏘고 마차 스탯을 준다)
-        Barracks, // 유닛 막사 (쿨타임마다 병사 소환)
+        Barracks = 8, // 유닛 막사 (쿨타임마다 병사 소환)
     }
 }

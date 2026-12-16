@@ -106,7 +106,7 @@ namespace UISystem
         /// <param name="growth">성장 횟수</param>
         public void ShowSellHint(WagonPartData piece, int level, int growth)
         {
-            if (piece.Kind == EWagonPartKind.Castle) return;
+            if (piece.IsTower) return;
             sellText.text = $"<color=#FFD54A>+{RunShop.GetSellPrice(piece, level, growth):0}G</color>";
         }
 

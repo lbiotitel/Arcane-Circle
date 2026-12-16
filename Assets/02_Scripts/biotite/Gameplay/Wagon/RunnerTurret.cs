@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 마차 포탑·성, 기물 스탯으로 만든 자기 스탯으로 행동력을 써서 사거리 안 가장 가까운 상대를 쏜다 (마차면 상대 쪽 줄의 기물부터, 성은 행동력을 쓰지 않는다)
+    // 마차 포탑, 기물 스탯으로 만든 자기 스탯으로 행동력을 써서 사거리 안 가장 가까운 상대를 쏜다 (마차면 상대 쪽 줄의 기물부터, 타워는 행동력을 쓰지 않는다)
     public class RunnerTurret : Entity, IPartAttacker
     {
 
@@ -45,7 +45,7 @@ namespace WagonSystem
         private PartTraits Traits => Part.Traits;
 
         /// <summary>기물 스탯·평타로 포탑을 준비한다.</summary>
-        /// <param name="part">포탑·성 기물</param>
+        /// <param name="part">포탑 기물</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="headTransform">도는 머리</param>
         /// <param name="muzzleTransform">총구</param>

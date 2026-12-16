@@ -67,7 +67,7 @@ namespace WagonSystem
         private RunnerTreadmill treadmill;
         private float rolled;                // 지금까지 구른 거리 (m)
         private float bounce;                // 가면서 튀어 오른 높이 (m)
-        private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();   // 성 포함
+        private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();
         private readonly List<(RunnerBarracks barracks, PlacedPart part)> barracksList = new List<(RunnerBarracks barracks, PlacedPart part)>();
         private readonly List<EquipmentStat> bonusBuffer = new List<EquipmentStat>();
         private RunnerArmy army;   // 이 마차의 병사 전부
@@ -237,14 +237,14 @@ namespace WagonSystem
             box.size = new Vector3(bounds.size.x + CELL_SIZE, DeckTop + 1f, bounds.size.z + CELL_SIZE);
         }
 
-        /// <summary>포탑·성과 나가 있는 병사에 기물 스탯(성은 마차로 가서 뺀다)·레벨·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
+        /// <summary>포탑과 나가 있는 병사에 기물 스탯(타워는 마차로 가서 뺀다)·레벨·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="wagonEntity">성장분을 줄 마차</param>
         public void ConfigureTurrets(WagonLayout layout, Wagon wagonEntity)
         {
             foreach ((RunnerTurret turret, PlacedPart part) in turrets)
             {
-                if (part.Data.Kind == EWagonPartKind.Castle) bonusBuffer.Clear();
+                if (part.Data.IsTower) bonusBuffer.Clear();
                 else layout.GetPieceStats(part, bonusBuffer);
                 layout.AppendBoostStats(part, bonusBuffer);
                 layout.GetReceivedBonuses(part, bonusBuffer);
@@ -254,7 +254,7 @@ namespace WagonSystem
             army?.RefreshStats();
         }
 
-        /// <summary>포탑·성은 실제로 쏘는 스탯을, 막사는 내보낼 병사의 스탯을 돌려준다 (툴팁용).</summary>
+        /// <summary>포탑은 실제로 쏘는 스탯을, 막사는 내보낼 병사의 스탯을 돌려준다 (툴팁용).</summary>
         /// <param name="part">놓인 기물</param>
         /// <returns>전투 스탯, 싸우지 않는 기물이면 null</returns>
         public Stats.StatContainer GetCombatStats(PlacedPart part)
@@ -487,7 +487,7 @@ namespace WagonSystem
             Color color = part.Data.Color;
             GameObject model = part.Data.GetModel(part.Level);
             if (model == null) for (int i = 1; i < part.Level; i++) Box(root, new Vector3(-footprint.x * 0.5f + 0.08f + (i - 1) * 0.14f, 0.05f, -footprint.z * 0.5f + 0.08f), Vector3.one * 0.1f, glowMaterial, Color.yellow);
-            if (model != null && part.Data.Kind != EWagonPartKind.Turret && part.Data.Kind != EWagonPartKind.Castle)
+            if (model != null && part.Data.Kind != EWagonPartKind.Turret)
             {
                 SpawnModel(root, part, model);
                 if (part.Data.Kind == EWagonPartKind.Barracks) AddBarracks(root, part);
@@ -508,15 +508,6 @@ namespace WagonSystem
                 case EWagonPartKind.Support:
                     Prim(PrimitiveType.Cylinder, root, Vector3.up * 0.3f, new Vector3(0.18f, 0.3f, 0.18f), metalMaterial, color);
                     Prim(PrimitiveType.Sphere, root, Vector3.up * 0.72f, Vector3.one * 0.26f, glowMaterial, color);
-                    break;
-                case EWagonPartKind.Castle:
-                    if (model != null)
-                    {
-                        BuildTurret(root, part, Vector3.zero, footprint * 0.7f, color, hostiles, model);
-                        break;
-                    }
-                    Box(root, Vector3.up * 0.45f, new Vector3(footprint.x * 0.8f, 0.9f, footprint.z * 0.8f), metalMaterial, color);
-                    BuildTurret(root, part, Vector3.up * 0.9f, footprint * 0.7f, color, hostiles, null);
                     break;
                 case EWagonPartKind.Barracks:
                     BuildBarracks(root, part, footprint, color);
@@ -564,7 +555,7 @@ namespace WagonSystem
             OnUnitDamaged?.Invoke(unit, result);
         }
 
-        /// <summary>포탑 받침·도는 머리·포신·수정과 포구를 만들고 포탑 시전기를 붙인다 (성은 성 위에 얹는다).</summary>
+        /// <summary>포탑 받침·도는 머리·포신·수정과 포구를 만들고 포탑 시전기를 붙인다.</summary>
         /// <param name="root">기물 루트</param>
         /// <param name="part">포탑 기물</param>
         /// <param name="position">기물 루트 기준 위치</param>

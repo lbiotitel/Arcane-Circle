@@ -34,7 +34,7 @@ namespace UISystem
             WagonPartData data = part.Data;
             bool plank = data.Kind == EWagonPartKind.Plank;
             nameText.text = data.DisplayName;
-            nameText.color = frame.color = data.Kind == EWagonPartKind.Castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);
+            nameText.color = frame.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);
             shapeView.Show(part);
             levelText.gameObject.SetActive(!plank);
             levelText.text = $"레벨 {part.Level}/{WagonLayout.MAX_LEVEL}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}";

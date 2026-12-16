@@ -18,7 +18,7 @@ namespace RunSystem
 
         [SerializeField] private List<PieceAbility> passives = new List<PieceAbility>();   // 대결 내내 걸리는 종족 패시브
 
-        [SerializeField] private WagonPartData castle;   // 이 종족만 쓰는 성
+        [SerializeField] private List<WagonPartData> starters = new List<WagonPartData>();   // 시작할 때 주는 기물, 첫째가 타워
 
         [SerializeField] private FortressData fortress;   // 이 종족이 타는 이동 요새, 비우면 바퀴 마차
 
@@ -29,7 +29,7 @@ namespace RunSystem
         public Sprite Emblem => emblem;
         public IReadOnlyList<Sprite> KingFrames => kingFrames;
         public IReadOnlyList<PieceAbility> Passives => passives;
-        public WagonPartData Castle => castle;
+        public IReadOnlyList<WagonPartData> Starters => starters;
         public FortressData Fortress => fortress;
     }
 }

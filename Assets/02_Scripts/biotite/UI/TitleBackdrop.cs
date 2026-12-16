@@ -3,7 +3,7 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 타이틀 배경: 무작위 종족의 이동 요새를 성 하나만 태워 세우고, 길을 흘려 보내 걸어가는 것처럼 보이게 한다 (TitleController가 직접 부른다)
+    // 타이틀 배경: 무작위 종족의 이동 요새를 타워 하나만 태워 세우고, 길을 흘려 보내 걸어가는 것처럼 보이게 한다 (TitleController가 직접 부른다)
     public class TitleBackdrop : MonoBehaviour
     {
         private const float RAIL_INSET = 0.5f - 1f / 12f;   // 칸 가운데에서 난간까지 거리 (칸)
@@ -14,7 +14,7 @@ namespace RunSystem
         [SerializeField, Min(0f)] private float walkSpeed = 1.6f;   // 걷는 속도 (m/초)
 
         [SerializeField] private Vector2Int deckSize = new Vector2Int(3, 4);   // 바닥 가로·세로 칸 수
-        [SerializeField, Min(0.1f)] private float castleScale = 1.6f;          // 성만 보이니 크게 세우는 비율
+        [SerializeField, Min(0.1f)] private float castleScale = 1.6f;          // 타워만 보이니 크게 세우는 비율
         private FortressData fortress;
         private Transform body;
         private FortressDrive drive;
@@ -42,8 +42,8 @@ namespace RunSystem
             body.SetParent(transform, false);
             BuildDeck();
             BuildFortress();
-            Transform castle = Spawn(faction.Castle.GetModel(1), Vector3.up * fortress.DeckTop, 0f);
-            castle.localScale *= castleScale;
+            Transform tower = Spawn(faction.Starters[0].GetModel(1), Vector3.up * fortress.DeckTop, 0f);
+            tower.localScale *= castleScale;
             scenery.SetTheme(theme, true);
             view.backgroundColor = theme.FogColor;
             treadmill.Speed = walkSpeed;

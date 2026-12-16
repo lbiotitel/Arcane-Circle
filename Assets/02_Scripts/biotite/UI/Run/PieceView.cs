@@ -28,8 +28,8 @@ namespace UISystem
         public void Show(WagonPartData data)
         {
             Paint(FactionStyle.GetColor(data.Faction));
-            if (data.Kind != EWagonPartKind.Castle) frame.color = GradeStyle.GetColor(data.Grade);   // 성은 등급이 없다
-            kindText.text = EquipmentText.PieceTypeName(data.Kind).Substring(0, 1);
+            if (!data.IsTower) frame.color = GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
+            kindText.text = EquipmentText.PieceTypeName(data).Substring(0, 1);
             nameText.text = data.DisplayName;
             string summary = EquipmentText.PartSummary(data);
             int split = summary.IndexOf('\n');

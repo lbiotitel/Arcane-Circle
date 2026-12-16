@@ -43,7 +43,7 @@ namespace PieceEditor
             this.factions = factions;
         }
 
-        /// <summary>종족의 성과 시작 기물을 놓고, 예산이 남는 동안 건물과 무기를 번갈아 사서 마차를 짠다.</summary>
+        /// <summary>종족의 시작 기물을 놓고, 예산이 남는 동안 건물과 무기를 번갈아 사서 마차를 짠다.</summary>
         /// <param name="faction">적 종족</param>
         /// <param name="round">만나는 판</param>
         /// <param name="budget">쓸 골드 (시작 기물은 빼고)</param>
@@ -99,7 +99,7 @@ namespace PieceEditor
         private bool TryLevelUp()
         {
             List<WagonPartData> choices = new List<WagonPartData>();
-            foreach (PlacedPart part in layout.Placed) if (part.Data.Kind != EWagonPartKind.Castle && part.Data.Price <= gold && layout.CanMerge(part.Data, part)) choices.Add(part.Data);
+            foreach (PlacedPart part in layout.Placed) if (!part.Data.IsTower && part.Data.Price <= gold && layout.CanMerge(part.Data, part)) choices.Add(part.Data);
             if (choices.Count == 0) return false;
             WagonPartData piece = choices[Random.Range(0, choices.Count)];
             gold -= piece.Price;
@@ -132,7 +132,7 @@ namespace PieceEditor
             for (int i = 0; i < DRAW_ATTEMPTS; i++)
             {
                 WagonPartData piece = deck.Draw(round);
-                if (piece != null && piece.Kind != EWagonPartKind.Plank && piece.Kind != EWagonPartKind.Castle && piece.Price <= gold && match(piece)) return piece;
+                if (piece != null && piece.Kind != EWagonPartKind.Plank && piece.Price <= gold && match(piece)) return piece;
             }
             return null;
         }

@@ -40,9 +40,9 @@ namespace RunSystem.Tests
             Assert.AreEqual("[hp] 50", Plain(PartTooltipText.BaseStats(Find("dragon_nest"), 1)));
         }
 
-        // 포탑은 한 발, 막사는 부대 하나의 행동력을 쓰고 성은 쓰지 않는다
+        // 포탑은 한 발, 막사는 부대 하나의 행동력을 쓰고 타워는 쓰지 않는다
         [Test]
-        public void BaseStats_FightingPieces_ShowEnergyExceptCastle()
+        public void BaseStats_FightingPieces_ShowEnergyExceptTower()
         {
             StringAssert.Contains("[energy] 0.8", Plain(PartTooltipText.BaseStats(Find("turret"), 1)));
             StringAssert.Contains("[energy] 3", Plain(PartTooltipText.BaseStats(Find("goblincamp"), 1)));
@@ -56,7 +56,7 @@ namespace RunSystem.Tests
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
             {
                 WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece.Kind == EWagonPartKind.Turret) Assert.Greater(((TurretPieceData)piece).EnergyCost, 0f, piece.Id);
+                if (piece.Kind == EWagonPartKind.Turret && !piece.IsTower) Assert.Greater(((TurretPieceData)piece).EnergyCost, 0f, piece.Id);
                 if (piece.Kind == EWagonPartKind.Barracks) Assert.Greater(((BarracksPieceData)piece).EnergyCost, 0f, piece.Id);
             }
         }
