@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ApprenticeTower
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: apprentice_tower
+  displayName: "\uACAC\uC2B5 \uB9C8\uBC95\uC0AC \uD0D1"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 1092218f97f36304fbeb09c5960b4087, type: 3}
+  blockIcon: {fileID: 21300000, guid: a15277cafa9acd541ac97ad92c66acbb, type: 3}
+  color: {r: 0.53, g: 0.7, b: 0.34, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484037
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4656441505717121350, guid: a2115aa07d733684ca8ab75501e0a116, type: 3}
+  - {fileID: 5287541554697867678, guid: 223e1625a57cf0e4fa15ff07c143d30e, type: 3}
+  - {fileID: 4877565872272404462, guid: 4f22084b9b299254081472e1d72e1ee4, type: 3}
+  - {fileID: 2691761142669391003, guid: f918ff6a60f19b943bfbee461de3713d, type: 3}
+  - {fileID: 1419729160783628580, guid: d56c5caebda07684792e391fe78a8838, type: 3}
+  unitAttack: {fileID: 11400000, guid: aef12326f45b4d2438207160ce2584e0, type: 2}
+  unitSquad: 3
+  unitCooldown: 13
+  unitLifetime: 20
+  unitRange: 8
+  unitAnimator: {fileID: 22100000, guid: e5a05bbf75a693c4695e47c28f527939, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484037
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0

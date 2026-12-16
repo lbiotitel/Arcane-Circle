@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_BandageBundle
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: bandage_bundle
+  displayName: "\uBD95\uB300 \uAFB8\uB7EC\uBBF8"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: aab6e132dd967dc47b65a5139be64d50, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9457a29d97b1865499e3430b593a99a8, type: 3}
+  color: {r: 0.76, g: 0.55, b: 0.57, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 8
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 1
+      value: 0.7
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483911
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2382299693540501101, guid: 2ff8434700036a843860c99e73781dd7, type: 3}
+  - {fileID: 8182835386370736730, guid: 688760bd177a8b64cbf166b44e7f9121, type: 3}
+  - {fileID: 8423358663355096304, guid: b3d9f98695cbc894eb85b4201bb076cd, type: 3}
+  - {fileID: 2957468548682416067, guid: 94e3030993409ca4e98ddaae082358c0, type: 3}
+  - {fileID: 2217156865702499249, guid: 04264f4614db8a34894453051580e715, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483911
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: 0.05

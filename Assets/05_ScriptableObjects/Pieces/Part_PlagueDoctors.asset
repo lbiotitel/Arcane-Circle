@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_PlagueDoctors
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: plague_doctors
+  displayName: "\uC5ED\uBCD1 \uC758\uC0AC\uB2E8"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 672a274fc6cff5941b863f6d1678b610, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0888514dadc441043822349f94607f6f, type: 3}
+  color: {r: 0.69, g: 0.6, b: 0.3, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 35
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 2
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484060
+  - trigger: 3
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 2
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484061
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2866439332580198027, guid: df25bc0863c874947af96d7ce7ccd07a, type: 3}
+  - {fileID: 7696860562765053896, guid: 490f44ca3799fc74ca78cbf213efe838, type: 3}
+  - {fileID: 3899736940156626349, guid: 9c3ac7bbd2106bc49b60d6a483b17d81, type: 3}
+  - {fileID: 5194061174547973271, guid: c9055b80a999fab4cbe9440583a101a8, type: 3}
+  - {fileID: 829465081379859100, guid: 1400785333f31c6478c92e808c3f0e65, type: 3}
+  unitAttack: {fileID: 11400000, guid: aef12326f45b4d2438207160ce2584e0, type: 2}
+  unitSquad: 3
+  unitCooldown: 14
+  unitLifetime: 20
+  unitRange: 7
+  unitAnimator: {fileID: 22100000, guid: 7df66b8e564ebe643bfa1db2c43dd9ee, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484060
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 2
+        place: 0
+        burnMultiplier: 0
+    - rid: 5861278050403484061
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 0}
+        unitName: "\uC880\uBE44"
+        count: 1
+        size: 1
+        strength: 1

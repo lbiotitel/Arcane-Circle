@@ -1,6 +1,6 @@
 # 작살 포탑 (해적 포탑, 1칸) — 갑판 망대 위에서 작살 쇠뇌가 돈다, 밧줄 감개는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card harpoon_turret
+piece harpoon_turret
 head 6 5 6 1
 head 6 7 6 2
 head 6 10 6 3

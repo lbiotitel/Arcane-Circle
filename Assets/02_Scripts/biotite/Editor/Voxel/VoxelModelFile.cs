@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace EditorTools.Voxel
 {
-    // 복셀 모형 텍스트(크기·카드·머리·도형 목록)를 읽고 레벨마다 복셀 격자로 칠한다
+    // 복셀 모형 텍스트(크기·기물·머리·도형 목록)를 읽고 레벨마다 복셀 격자로 칠한다
     public class VoxelModelFile
     {
         public const int EMPTY = -1;
@@ -35,7 +35,7 @@ namespace EditorTools.Voxel
         private readonly List<LevelPoint> muzzles = new List<LevelPoint>();      // 투사체가 나가는 곳 (복셀 좌표), 뒤 줄이 덮어씀
 
         public Vector3Int Size { get; private set; }
-        public string CardId { get; private set; }
+        public string PieceId { get; private set; }
         public int Levels { get; private set; }   // levels 줄로 정한 레벨 수, 0이면 굽는 쪽 기본값
         public bool HasHead => headPivots.Count > 0;
 
@@ -66,7 +66,7 @@ namespace EditorTools.Voxel
         }
 
         /// <summary>그 레벨의 머리 회전 중심을 돌려준다.</summary>
-        /// <param name="level">부품 레벨</param>
+        /// <param name="level">기물 레벨</param>
         /// <returns>복셀 좌표</returns>
         public Vector3 HeadPivotAt(int level)
         {
@@ -74,7 +74,7 @@ namespace EditorTools.Voxel
         }
 
         /// <summary>그 레벨의 투사체 출발점을 돌려준다.</summary>
-        /// <param name="level">부품 레벨</param>
+        /// <param name="level">기물 레벨</param>
         /// <returns>복셀 좌표</returns>
         public Vector3 MuzzleAt(int level)
         {
@@ -82,7 +82,7 @@ namespace EditorTools.Voxel
         }
 
         /// <summary>그 레벨에 해당하는 도형을 순서대로 칠한 격자를 만든다 (뒤 도형이 덮어씀).</summary>
-        /// <param name="level">부품 레벨</param>
+        /// <param name="level">기물 레벨</param>
         /// <param name="head">true면 머리 도형만, false면 몸통 도형만</param>
         /// <returns>팔레트 색 번호 격자, 빈 칸은 EMPTY</returns>
         public int[,,] Rasterize(int level, bool head)
@@ -110,8 +110,8 @@ namespace EditorTools.Voxel
                 case "size":
                     Size = new Vector3Int(ToInt(tokens[1]), ToInt(tokens[2]), ToInt(tokens[3]));
                     return;
-                case "card":
-                    CardId = tokens[1];
+                case "piece":
+                    PieceId = tokens[1];
                     return;
                 case "levels":
                     Levels = ToInt(tokens[1]);
@@ -166,7 +166,7 @@ namespace EditorTools.Voxel
 
         /// <summary>그 레벨에 해당하는 마지막 좌표를 고른다.</summary>
         /// <param name="points">레벨 범위가 붙은 좌표 목록</param>
-        /// <param name="level">부품 레벨</param>
+        /// <param name="level">기물 레벨</param>
         /// <returns>복셀 좌표, 없으면 0</returns>
         private static Vector3 PointAt(List<LevelPoint> points, int level)
         {

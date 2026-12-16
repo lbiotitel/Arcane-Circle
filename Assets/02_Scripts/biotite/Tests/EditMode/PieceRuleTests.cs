@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using Items;
+using NUnit.Framework;
+using Stats;
+using UnityEngine;
+using WagonSystem;
+using Object = UnityEngine.Object;
+
+namespace RunSystem.Tests
+{
+    // 행동력·보호막·가시·합체·변신 규칙 검증
+    public class PieceRuleTests
+    {
+        private readonly List<Object> created = new List<Object>();
+        private WagonLayout layout;
+
+        // 빈 3×3 차대를 만든다
+        [SetUp]
+        public void SetUp()
+        {
+            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+        }
+
+        // 만든 것을 지운다
+        [TearDown]
+        public void TearDown()
+        {
+            foreach (Object item in created) Object.DestroyImmediate(item);
+            created.Clear();
+        }
+
+        // 행동력이 모자라면 쓰지 않고 그대로 둔다
+        [Test]
+        public void TrySpend_NotEnoughEnergy_KeepsCurrent()
+        {
+            EnergyPool energy = new EnergyPool();
+            energy.Refill(10d);
+            Assert.IsTrue(energy.TrySpend(8d));
+            Assert.IsFalse(energy.TrySpend(3d));
+            Assert.AreEqual(2d, energy.Current);
+        }
+
+        // 행동력은 최대를 넘게 차지 않는다
+        [Test]
+        public void Gain_OverMax_StopsAtMax()
+        {
+            EnergyPool energy = new EnergyPool();
+            energy.Refill(10d);
+            energy.TrySpend(1d);
+            energy.Gain(5d);
+            Assert.AreEqual(10d, energy.Current);
+        }
+
+        // 보호막이 체력보다 먼저 깎인다
+        [Test]
+        public void Absorb_WithShield_SpendsShieldFirst()
+        {
+            RunnerPart body = Body(20d);
+            body.AddShield(5d);
+            body.Absorb(8d);
+            Assert.AreEqual(0d, body.Shield);
+            Assert.AreEqual(17d, body.Hp);
+        }
+
+        // 대가로 잃는 체력은 보호막을 거치지 않는다
+        [Test]
+        public void Absorb_Piercing_IgnoresShield()
+        {
+            RunnerPart body = Body(20d);
+            body.AddShield(5d);
+            body.Absorb(8d, true);
+            Assert.AreEqual(5d, body.Shield);
+            Assert.AreEqual(12d, body.Hp);
+        }
+
+        // 기물의 가시 스탯은 레벨 배율만큼 커진다
+        [TestCase(1, 4d)]
+        [TestCase(3, 8d)]
+        public void RefreshRules_ThornsStat_ScalesWithLevel(int level, double expected)
+        {
+            WagonPartData piece = Piece();
+            SetField(piece, "stats", new List<EquipmentStat> { new EquipmentStat(EStatType.Thorns, EStatModType.Flat, 4d) });
+            PlacedPart part = Place(piece, 2, 2, level);
+            layout.RefreshRules();
+            Assert.AreEqual(expected, part.Thorns, 0.0001d);
+        }
+
+        // 맞닿은 두 재료는 하나로 합쳐지고 낮은 레벨을 따른다
+        [Test]
+        public void Evolve_AdjacentMaterials_FuseIntoResult()
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            WagonPartData result = Piece();
+            Place(first, 2, 2, 3);
+            Place(second, 3, 2, 2);
+            layout.Evolve(new[] { new FusionRecipe(first, second, result) }, null);
+            Assert.AreEqual(1, layout.Placed.Count);
+            Assert.AreEqual(result, layout.Placed[0].Data);
+            Assert.AreEqual(2, layout.Placed[0].Level);
+        }
+
+        // 떨어져 있거나 잠근 재료는 합쳐지지 않는다
+        [TestCase(4, false)]
+        [TestCase(3, true)]
+        public void Evolve_FarOrLocked_DoesNotFuse(int x, bool locked)
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            PlacedPart part = Place(first, 2, 2);
+            Place(second, x, 2);
+            if (locked) layout.ToggleLock(part);
+            layout.Evolve(new[] { new FusionRecipe(first, second, Piece()) }, null);
+            Assert.AreEqual(2, layout.Placed.Count);
+        }
+
+        // 정해진 판을 채우면 변하고 그전에는 그대로다
+        [Test]
+        public void Evolve_TransformRule_ChangesAfterRounds()
+        {
+            WagonPartData result = Piece();
+            TransformRule rule = new TransformRule();
+            SetField(rule, "result", result);
+            WagonPartData piece = Piece();
+            SetField(piece, "rules", new List<PieceRule> { rule });
+            Place(piece, 2, 2);
+            for (int round = 1; round <= 3; round++)
+            {
+                Assert.AreEqual(piece, layout.Placed[0].Data);
+                layout.Grow();
+                layout.Evolve(Array.Empty<FusionRecipe>(), null);
+            }
+            Assert.AreEqual(result, layout.Placed[0].Data);
+        }
+
+        // 체력을 가득 채운 기물 몸을 만든다
+        private RunnerPart Body(double hp)
+        {
+            GameObject item = new GameObject("Body");
+            created.Add(item);
+            RunnerPart body = item.AddComponent<RunnerPart>();
+            typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
+            body.Repair(hp);
+            return body;
+        }
+
+        // 한 칸 기물을 만든다
+        private WagonPartData Piece()
+        {
+            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            created.Add(data);
+            SetField(data, "kind", EWagonPartKind.Armor);
+            return data;
+        }
+
+        // 기물을 그 칸에 놓는다
+        private PlacedPart Place(WagonPartData data, int x, int y, int level = 1)
+        {
+            Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0, level));
+            return layout.Placed[layout.Placed.Count - 1];
+        }
+
+        // 비공개 필드를 채운다
+        private static void SetField(object target, string name, object value)
+        {
+            Type type = target.GetType();
+            FieldInfo field = null;
+            for (; field == null; type = type.BaseType) field = type.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);
+            field.SetValue(target, value);
+        }
+    }
+}

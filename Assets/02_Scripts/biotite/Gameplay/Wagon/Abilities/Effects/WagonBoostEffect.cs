@@ -1,0 +1,35 @@
+using System;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 우리나 적 마차의 스탯(최대 행동력 등)을 바꾼다
+    [Serializable]
+    public class WagonBoostEffect : AbilityEffect
+    {
+        [SerializeField] private EquipmentStat stat;
+        [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
+        [SerializeField] private bool wholeRun;             // 이 기물이 있는 동안 판이 끝날 때까지 남는지
+        [SerializeField] private bool toEnemy;
+
+        /// <summary>마차에 강화를 걸고 스탯을 다시 계산한다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(AbilityContext context)
+        {
+            EquipmentStat scaled = new EquipmentStat(stat.Type, stat.ModType, stat.Value * context.Scale);
+            RunnerWagon wagon = toEnemy ? context.Hostile : context.Wagon;
+            if (wholeRun) context.Owner.Boosts.AddRun(scaled);
+            wagon.Boosts.AddDuel(scaled, duration, this);
+            wagon.RefreshStats();
+        }
+
+        /// <summary>누구의 무슨 스탯인지 쓴다.</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            string span = wholeRun ? " (판 끝까지)" : duration > 0f ? $" ({duration:0.#}초)" : " (대결 동안)";
+            return $"{(toEnemy ? "적 " : string.Empty)}{EquipmentText.Line(new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale))}{span}";
+        }
+    }
+}

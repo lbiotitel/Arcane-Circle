@@ -1,0 +1,201 @@
+# 산탄포 (공용 포탑, ㄱ자 3칸) — 입이 크게 벌어진 나팔 산탄포와 쇠구슬 더미
+size 24 19 24
+piece scattergun
+head 18 4 18 1
+head 18 6 18 2
+head 18 8 18 3
+head 18 10 18 4-5
+muzzle 18 7 23 1
+muzzle 18 9 23 2
+muzzle 18 11 23 3
+muzzle 18 13 23 4-5
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone_dark
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 12 11 1 12 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+
+# 받침
+1 cyl 18 18 1 3 2.2 wood
+2 cyl 18 18 1 1 4 wood
+2 cyl 18 18 2 5 2.6 wood
+3 cyl 18 18 2 2 4.8 stone
+3 cyl 18 18 3 6 3.2 stone
+3 cyl 18 18 7 7 4.2 gold
+4-5 cyl 18 18 2 3 5 stone
+4-5 cyl 18 18 4 8 3.4 stone
+4-5 cyl 18 18 6 6 3.8 gold
+4-5 cyl 18 18 9 9 4.6 gold
+5 cyl 18 18 5 5 3.8 glow_gold
+
+# 머리와 몸
+1 head box 16 4 13 19 7 15 wood
+2 head box 16 6 13 19 9 15 wood
+3 head box 16 8 13 19 11 15 wood
+4-5 head box 16 10 13 19 13 15 wood
+1 head box 17 5 16 18 5 18 iron
+2 head box 17 7 16 18 7 18 iron
+3 head box 17 9 16 18 9 18 iron
+4-5 head box 17 11 16 18 11 18 iron
+1 head box 16 6 16 19 7 18 iron
+2 head box 16 8 16 19 9 18 iron
+3 head box 16 10 16 19 11 18 iron
+4-5 head box 16 12 16 19 13 18 iron
+1 head box 17 8 16 18 8 18 iron
+2 head box 17 10 16 18 10 18 iron
+3 head box 17 12 16 18 12 18 iron
+4-5 head box 17 14 16 18 14 18 iron
+1 head box 17 4 19 18 4 20 brass
+2 head box 17 6 19 18 6 20 brass
+3 head box 17 8 19 18 8 20 brass
+4-5 head box 17 10 19 18 10 20 brass
+1 head box 16 5 19 19 5 20 brass
+2 head box 16 7 19 19 7 20 brass
+3 head box 16 9 19 19 9 20 brass
+4-5 head box 16 11 19 19 11 20 brass
+1 head box 15 6 19 20 7 20 brass
+2 head box 15 8 19 20 9 20 brass
+3 head box 15 10 19 20 11 20 brass
+4-5 head box 15 12 19 20 13 20 brass
+1 head box 16 8 19 19 8 20 brass
+2 head box 16 10 19 19 10 20 brass
+3 head box 16 12 19 19 12 20 brass
+4-5 head box 16 14 19 19 14 20 brass
+1 head box 17 9 19 18 9 20 brass
+2 head box 17 11 19 18 11 20 brass
+3 head box 17 13 19 18 13 20 brass
+4-5 head box 17 15 19 18 15 20 brass
+1 head box 17 3 21 18 3 22 brass
+2 head box 17 5 21 18 5 22 brass
+3 head box 17 7 21 18 7 22 brass
+4-5 head box 17 9 21 18 9 22 brass
+1 head box 15 4 21 20 5 22 brass
+2 head box 15 6 21 20 7 22 brass
+3 head box 15 8 21 20 9 22 brass
+4-5 head box 15 10 21 20 11 22 brass
+1 head box 14 6 21 21 7 22 brass
+2 head box 14 8 21 21 9 22 brass
+3 head box 14 10 21 21 11 22 brass
+4-5 head box 14 12 21 21 13 22 brass
+1 head box 15 8 21 20 9 22 brass
+2 head box 15 10 21 20 11 22 brass
+3 head box 15 12 21 20 13 22 brass
+4-5 head box 15 14 21 20 15 22 brass
+1 head box 17 10 21 18 10 22 brass
+2 head box 17 12 21 18 12 22 brass
+3 head box 17 14 21 18 14 22 brass
+4-5 head box 17 16 21 18 16 22 brass
+1 head box 17 4 22 18 4 22 coal
+2 head box 17 6 22 18 6 22 coal
+3 head box 17 8 22 18 8 22 coal
+4-5 head box 17 10 22 18 10 22 coal
+1 head box 16 5 22 19 5 22 coal
+2 head box 16 7 22 19 7 22 coal
+3 head box 16 9 22 19 9 22 coal
+4-5 head box 16 11 22 19 11 22 coal
+1 head box 15 6 22 20 7 22 coal
+2 head box 15 8 22 20 9 22 coal
+3 head box 15 10 22 20 11 22 coal
+4-5 head box 15 12 22 20 13 22 coal
+1 head box 16 8 22 19 8 22 coal
+2 head box 16 10 22 19 10 22 coal
+3 head box 16 12 22 19 12 22 coal
+4-5 head box 16 14 22 19 14 22 coal
+1 head box 17 9 22 18 9 22 coal
+2 head box 17 11 22 18 11 22 coal
+3 head box 17 13 22 18 13 22 coal
+4-5 head box 17 15 22 18 15 22 coal
+2 head box 17 10 12 18 11 14 copper
+3 head box 17 12 12 18 13 14 copper
+4-5 head box 17 14 12 18 15 14 copper
+3 head box 17 9 14 18 9 18 iron
+4-5 head box 17 11 14 18 11 18 iron
+3 head box 16 10 14 19 10 18 iron
+4-5 head box 16 12 14 19 12 18 iron
+3 head box 15 11 14 20 12 18 iron
+4-5 head box 15 13 14 20 14 18 iron
+3 head box 16 13 14 19 13 18 iron
+4-5 head box 16 15 14 19 15 18 iron
+3 head box 17 14 14 18 14 18 iron
+4-5 head box 17 16 14 18 16 18 iron
+3 head box 17 8 19 18 8 20 brass
+4-5 head box 17 10 19 18 10 20 brass
+3 head box 15 9 19 20 10 20 brass
+4-5 head box 15 11 19 20 12 20 brass
+3 head box 14 11 19 21 12 20 brass
+4-5 head box 14 13 19 21 14 20 brass
+3 head box 15 13 19 20 14 20 brass
+4-5 head box 15 15 19 20 16 20 brass
+3 head box 17 15 19 18 15 20 brass
+4-5 head box 17 17 19 18 17 20 brass
+3 head box 16 7 21 19 7 23 brass
+4-5 head box 16 9 21 19 9 23 brass
+3 head box 14 8 21 21 9 23 brass
+4-5 head box 14 10 21 21 11 23 brass
+3 head box 13 10 21 22 13 23 brass
+4-5 head box 13 12 21 22 15 23 brass
+3 head box 14 14 21 21 15 23 brass
+4-5 head box 14 16 21 21 17 23 brass
+3 head box 16 16 21 19 16 23 brass
+4-5 head box 16 18 21 19 18 23 brass
+3 head box 17 8 22 18 8 23 coal
+4-5 head box 17 10 22 18 10 23 coal
+3 head box 15 9 22 20 10 23 coal
+4-5 head box 15 11 22 20 12 23 coal
+3 head box 14 11 22 21 12 23 coal
+4-5 head box 14 13 22 21 14 23 coal
+3 head box 15 13 22 20 14 23 coal
+4-5 head box 15 15 22 20 16 23 coal
+3 head box 17 15 22 18 15 23 coal
+4-5 head box 17 17 22 18 17 23 coal
+3 head box 16 9 16 19 9 16 gold
+4-5 head box 16 11 16 19 11 16 gold
+3 head box 15 10 16 20 13 16 gold
+4-5 head box 15 12 16 20 15 16 gold
+3 head box 16 14 16 19 14 16 gold
+4-5 head box 16 16 16 19 16 16 gold
+3 head box 16 9 11 19 13 13 wood
+4-5 head box 16 11 11 19 15 13 wood
+4-5 head box 15 9 21 20 9 21 gold
+4-5 head box 14 10 21 21 10 21 gold
+4-5 head box 13 11 21 22 16 21 gold
+4-5 head box 14 17 21 21 17 21 gold
+4-5 head box 15 18 21 20 18 21 gold
+5 head box 17 10 23 18 10 23 fire
+5 head box 15 11 23 20 12 23 fire
+5 head box 14 13 23 21 14 23 fire
+5 head box 15 15 23 20 16 23 fire
+5 head box 17 17 23 18 17 23 fire
+5 head box 17 13 10 18 14 10 glow_amber
+
+# 옆 칸 쇠구슬 상자
+1-5 box 1 1 14 9 4 21 wood
+1-5 box 1 2 14 9 2 21 iron
+1-5 box 2 5 15 8 5 20 iron
+2-5 box 3 6 16 7 6 19 iron
+3-5 box 1 5 14 9 5 21 wood_dark
+3-5 box 2 5 15 8 6 20 steel
+3-5 box 4 7 16 7 7 19 steel
+4-5 box 4 3 13 6 4 13 gold
+
+# 뒤 칸 탄피와 화약통
+1-5 cyl 16 6 1 5 2.6 cloth_red
+1-5 cyl 16 6 1 2 2.8 brass
+2-5 cyl 21 4 1 4 1.8 cloth_red
+2-5 cyl 21 4 1 2 2 brass
+3-5 cyl 16 6 2 8 2.8 cloth_red
+3-5 cyl 16 6 2 3 3.1 brass
+3-5 cyl 21 4 2 6 2 cloth_red
+3-5 cyl 21 4 2 3 2.3 brass
+5 cyl 16 6 9 9 1.4 glow_gold

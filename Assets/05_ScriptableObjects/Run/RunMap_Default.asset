@@ -186,21 +186,44 @@ MonoBehaviour:
     rare: 0.25
     unique: 0
     legend: 0
-  - fromRound: 4
-    normal: 0.55
-    rare: 0.33
-    unique: 0.12
+    mythic: 0
+  - fromRound: 3
+    normal: 0.6
+    rare: 0.32
+    unique: 0.08
     legend: 0
-  - fromRound: 7
-    normal: 0.35
-    rare: 0.38
-    unique: 0.22
-    legend: 0.05
-  - fromRound: 10
-    normal: 0.22
+    mythic: 0
+  - fromRound: 5
+    normal: 0.45
     rare: 0.36
+    unique: 0.16
+    legend: 0.03
+    mythic: 0
+  - fromRound: 7
+    normal: 0.33
+    rare: 0.36
+    unique: 0.23
+    legend: 0.08
+    mythic: 0
+  - fromRound: 9
+    normal: 0.24
+    rare: 0.33
+    unique: 0.28
+    legend: 0.13
+    mythic: 0.02
+  - fromRound: 11
+    normal: 0.17
+    rare: 0.28
     unique: 0.3
-    legend: 0.12
+    legend: 0.2
+    mythic: 0.05
+  - fromRound: 13
+    normal: 0.1
+    rare: 0.23
+    unique: 0.32
+    legend: 0.26
+    mythic: 0.09
+  fusionTable: {fileID: 11400000, guid: 8ff4a89874d4c6d49a1531b1f53884db, type: 2}
   regions:
   - faction: 1
     theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}

@@ -1,6 +1,6 @@
 # 나무 성소 (엘프 성, 마부 자리 1칸) — 살아 있는 나무 위에서 수정 활 머리가 돈다
 size 12 21 12
-card elfcastle
+piece elfcastle
 head 6 8 6 1
 head 6 10 6 2
 head 6 12 6 3

@@ -8,25 +8,25 @@ namespace RunSystem.Tests
 {
     public class WagonStorageTests
     {
-        private WagonPartData card;
+        private WagonPartData piece;
         private WagonLayout layout;
 
-        // 1칸 부품 카드와 3×3 차대를 만든다
+        // 1칸 기물과 3×3 차대를 만든다
         [SetUp]
         public void SetUp()
         {
-            card = CreateCard(EWagonPartKind.Armor);
+            piece = CreatePiece(EWagonPartKind.Armor);
             layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
         }
 
-        // 만든 카드를 지운다
+        // 만든 기물을 지운다
         [TearDown]
         public void TearDown()
         {
-            Object.DestroyImmediate(card);
+            Object.DestroyImmediate(piece);
         }
 
-        // 꺼낸 부품은 레벨·성장·강화를 지킨 채 다시 놓인다
+        // 꺼낸 기물은 레벨·성장·강화를 지킨 채 다시 놓인다
         [Test]
         public void TryInstall_AfterUninstall_KeepsLevelGrowthAndBoosts()
         {
@@ -45,7 +45,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, layout.Storage.Count);
         }
 
-        // 창고의 레벨 부품을 겹치면 레벨이 더해지고 최대 레벨에서 멈춘다
+        // 창고의 레벨 기물을 겹치면 레벨이 더해지고 최대 레벨에서 멈춘다
         [TestCase(1, 2, 3)]
         [TestCase(4, 3, 5)]
         public void TryMergeFromStorage_AddsStoredLevel(int targetLevel, int storedLevel, int expected)
@@ -63,36 +63,37 @@ namespace RunSystem.Tests
         [TestCase(2, 2, false)]
         public void IsOffDeck_ChecksEveryCell(int x, int y, bool expected)
         {
-            Assert.AreEqual(expected, layout.IsOffDeck(card, new Vector2Int(x, y), 0));
+            Assert.AreEqual(expected, layout.IsOffDeck(piece, new Vector2Int(x, y), 0));
         }
 
-        // 같은 카드라도 레벨이 다르면 창고에서 따로 묶는다
+        // 같은 기물이라도 레벨이 다르면 창고에서 따로 묶는다
         [Test]
         public void IsSame_DifferentLevel_ReturnsFalse()
         {
-            layout.AddToStorage(card);
-            layout.AddToStorage(card);
+            layout.AddToStorage(piece);
+            layout.AddToStorage(piece);
             layout.TryUninstall(Place(new Vector2Int(2, 2), 2));
 
             Assert.IsTrue(layout.Storage[0].IsSame(layout.Storage[1]));
             Assert.IsFalse(layout.Storage[0].IsSame(layout.Storage[2]));
         }
 
-        // 그 자리에 그 레벨로 부품을 놓는다
+        // 그 자리에 그 레벨로 기물을 놓는다
         private PlacedPart Place(Vector2Int cell, int level)
         {
-            Assert.IsTrue(layout.TryRestore(card, cell, 0, level));
+            Assert.IsTrue(layout.TryRestore(piece, cell, 0, level));
             return layout.GetTopAt(cell);
         }
 
-        // 종류와 성장형 이웃 보너스만 정한 카드를 만든다
-        private static WagonPartData CreateCard(EWagonPartKind kind)
+        // 종류와 성장형 규칙만 정한 기물을 만든다
+        private static WagonPartData CreatePiece(EWagonPartKind kind)
         {
             WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
             SerializedObject serialized = new SerializedObject(data);
             serialized.FindProperty("kind").intValue = (int)kind;
-            serialized.FindProperty("neighborBonuses").arraySize = 1;
-            serialized.FindProperty("neighborBonuses").GetArrayElementAtIndex(0).FindPropertyRelative("growing").boolValue = true;
+            serialized.FindProperty("rules").arraySize = 1;
+            serialized.FindProperty("rules").GetArrayElementAtIndex(0).managedReferenceValue = new StatRule();
+            serialized.FindProperty("rules").GetArrayElementAtIndex(0).FindPropertyRelative("growing").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return data;
         }

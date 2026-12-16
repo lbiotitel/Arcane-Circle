@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_FirstAidTent
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: first_aid_tent
+  displayName: "\uC751\uAE09 \uCC9C\uB9C9"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 38688c6111b5a7845be118f81270f877, type: 3}
+  blockIcon: {fileID: 21300000, guid: 6223acb9aa1c24546a82e7a1136a0b1f, type: 3}
+  color: {r: 0.48, g: 0.64, b: 0.54, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 6
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 1
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483924
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8455489612908789868, guid: ba74ca4d65af7744d8238b26d78ef9f7, type: 3}
+  - {fileID: 2613648450916290322, guid: 077e8e1d8cd24274385acc1f31128be6, type: 3}
+  - {fileID: 4615372049290415168, guid: 0c60195e0d59ce641a8096529a8283b8, type: 3}
+  - {fileID: 6569743804762969570, guid: 81677c769fc6f954bac44cffe5af2b28, type: 3}
+  - {fileID: 8926167813388460043, guid: 9664d4f8573b1b6468aba7922901ad30, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483924
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: 0.04

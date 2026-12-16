@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_AlarmBell
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: alarm_bell
+  displayName: "\uC804\uD22C \uBE44\uC0C1\uBCA8"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 7c7caf395b6a04a47a894e12f5603923, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9c1026cc1bc30e64c934b08ec4c3fa0e, type: 3}
+  color: {r: 0.67, g: 0.94, b: 0.41, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 8
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 1
+      value: 0.7
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483895
+    - rid: 5861278050403483896
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7572154206843382719, guid: 57aed9040f5a42e4ab8ce06103d8fd4f, type: 3}
+  - {fileID: 888841500106242, guid: a95b4c6c3246fd24cb965cfe9f750351, type: 3}
+  - {fileID: 7876749387328114628, guid: 5f404c3a22a678e46be7a91a8c6853e6, type: 3}
+  - {fileID: 8011384990244738228, guid: a23c7d2576b2b6547b5d1ca666d74541, type: 3}
+  - {fileID: 7721595748483965959, guid: 3f6bec370a65901419b410a589d804f1, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483895
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 10
+        toSource: 0
+    - rid: 5861278050403483896
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 5

@@ -4,10 +4,11 @@ using Combat;
 using Skills;
 using Stats;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 마차 포탑·성, 카드 스탯으로 만든 자기 스탯으로 사거리 안 가장 가까운 상대 전투원을 쏜다 (마차면 상대 쪽 줄의 부품부터)
+    // 마차 포탑·성, 기물 스탯으로 만든 자기 스탯으로 행동력을 써서 사거리 안 가장 가까운 상대를 쏜다 (마차면 상대 쪽 줄의 기물부터, 성은 행동력을 쓰지 않는다)
     public class RunnerTurret : Entity, IPartAttacker
     {
         private static readonly List<SkillData> NoSkills = new List<SkillData>();
@@ -16,43 +17,68 @@ namespace WagonSystem
         private Transform muzzle;   // 투사체가 나가는 곳
 
         private IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
-        private readonly object statSource = new object();   // 부품 스탯·이웃 보너스·마차 성장분 수정자의 출처
+        private readonly object statSource = new object();   // 기물 스탯·규칙·마차 성장분 수정자의 출처
         private bool firing;
+
+        private Wagon wagon;        // 행동력을 같이 쓰는 우리 마차
+        private RunnerPart body;    // 이 포탑을 단 기물의 몸
+        public RunnerPart Body => body;
+        private double baseCost;    // 배율을 곱하기 전 한 발의 행동력
+        private const float HUNGRY_ENERGY = 3f;   // 행동력이 이보다 적으면 배고픈 포탑이 빨라진다
 
         private const float EXTRA_INTERVAL = 0.1f;   // 능력으로 이어 쏘는 간격 (초)
         private readonly Queue<double> extraShots = new Queue<double>();   // 능력으로 더 쏠 공격의 피해 배율
         private float extraWait;
 
-        public event Action<PlacedPart, Vector3> OnFired;   // 쏨 (부품, 노린 자리)
+        private int shots;              // 이번 대결에서 쏜 횟수
+        private int sureCrits;          // 남은 확정 치명타
+        private bool? nextCritical;     // 다음 공격이 치명타인지, 아직 굴리지 않았으면 null
+        private double critBuildup;     // 쏠수록 쌓인 크리티컬 확률
+        private double heat;            // 쏠수록 쌓인 공격 속도
+        private float waited;           // 행동력을 기다린 시간 (초)
+        private ITargetable lastTarget;   // 직전에 쏜 대상
+        private int streak;               // 같은 대상을 이어 쏜 횟수
+
+        public event Action<PlacedPart, Vector3> OnFired;   // 쏨 (기물, 노린 자리)
 
         public PlacedPart Part { get; private set; }
-
         public override Transform CastPoint => muzzle != null ? muzzle : transform;
+        private PartTraits Traits => Part.Traits;
 
-        /// <summary>카드 스탯·평타로 포탑을 준비한다.</summary>
-        /// <param name="part">포탑·성 부품</param>
+        /// <summary>기물 스탯·평타로 포탑을 준비한다.</summary>
+        /// <param name="part">포탑·성 기물</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="headTransform">도는 머리</param>
         /// <param name="muzzleTransform">총구</param>
         public void Init(PlacedPart part, IReadOnlyList<Entity> targets, Transform headTransform, Transform muzzleTransform)
         {
             Part = part;
-            TurretCardData card = (TurretCardData)part.Data;
+            TurretPieceData piece = (TurretPieceData)part.Data;
             hostiles = targets;
             head = headTransform;
             muzzle = muzzleTransform;
-            InitStats(card.TurretStats);
+            InitStats(piece.TurretStats);
             Stats.Increase(EStatType.Hp, MaxHp);   // 죽은 개체로 보이지 않게
+            double speed = piece.TurretStats.GetBaseValue(EStatType.AttackSpeed);
+            baseCost = part.Data.Kind == EWagonPartKind.Castle ? 0d : 1d / (speed > 0d ? speed : 1d);
             Caster.SetSkills(NoSkills);
-            Caster.SetBasicAttack(card.Attack);
+            Caster.SetBasicAttack(piece.Attack);
             Caster.BuildIfDirty();
         }
 
-        /// <summary>부품 스탯·보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
-        /// <param name="bonuses">카드·레벨·이웃 보너스 스탯</param>
-        /// <param name="wagon">성장분을 줄 마차</param>
-        public void Configure(IReadOnlyList<EquipmentStat> bonuses, Wagon wagon)
+        /// <summary>이 포탑을 단 기물의 몸을 받는다.</summary>
+        /// <param name="part">기물의 몸</param>
+        public void SetBody(RunnerPart part)
         {
+            body = part;
+        }
+
+        /// <summary>기물 스탯·보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
+        /// <param name="bonuses">기물·레벨·규칙 스탯</param>
+        /// <param name="owner">성장분을 주고 행동력을 나눠 쓸 마차</param>
+        public void Configure(IReadOnlyList<EquipmentStat> bonuses, Wagon owner)
+        {
+            wagon = owner;
             Stats.RemoveModifier(statSource);
             foreach (EquipmentStat stat in bonuses) Stats.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, statSource));
             foreach (EStatType type in Wagon.GrowthStats)
@@ -62,21 +88,31 @@ namespace WagonSystem
             }
         }
 
-        /// <summary>쏠지 정한다.</summary>
+        /// <summary>쏠지 정하고 이번 대결에 쌓인 것을 비운다.</summary>
         /// <param name="on">쏠지</param>
         public void SetFiring(bool on)
         {
             firing = on;
-            if (!on) extraShots.Clear();
+            extraShots.Clear();
+            shots = 0;
+            sureCrits = 0;
+            nextCritical = null;
+            critBuildup = 0d;
+            heat = 0d;
+            waited = 0f;
+            lastTarget = null;
+            streak = 0;
         }
 
-        /// <summary>노릴 적이 있으면 기다리지 않고 이어 쏜다.</summary>
+        /// <summary>노릴 적이 있으면 행동력 없이 이어 쏜다.</summary>
         /// <param name="count">쏠 횟수</param>
         /// <param name="multiplier">피해 배율</param>
-        public void FireNow(int count, double multiplier)
+        /// <param name="wait">첫 발을 늦출 시간 (초)</param>
+        public void FireNow(int count, double multiplier, float wait = 0f)
         {
-            ITargetable target = firing ? FindTarget() : null;
+            ITargetable target = CanShoot() ? FindTarget() : null;
             if (target == null) return;
+            extraWait = Mathf.Max(extraWait, wait);
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);
@@ -84,29 +120,147 @@ namespace WagonSystem
             }
         }
 
+        /// <summary>다음 공격 몇 번을 치명타로 만든다.</summary>
+        /// <param name="count">횟수</param>
+        public void AddSureCrits(int count)
+        {
+            sureCrits += count;
+        }
+
         /// <summary>쏘는 중이면 노린 적을 보고 평타와 능력으로 더 쏠 공격을 쏜다.</summary>
         private void Update()
         {
-            Caster.Tick(Time.deltaTime, Part.Status.SpeedRate);
+            double hungry = wagon != null && wagon.Energy.Current < HUNGRY_ENERGY ? Traits.Sum(ETrait.Hungry) : 0d;
+            Caster.Tick(Time.deltaTime, Part.Status.SpeedRate * (float)(1d + heat + hungry));
             extraWait -= Time.deltaTime;
-            ITargetable target = firing && !Part.Status.Has(EStatus.Stun) ? FindTarget() : null;
+            ITargetable target = CanShoot() ? FindTarget() : null;
             if (target == null) return;
             Face(target.Position);
             if (extraShots.Count > 0 && extraWait <= 0f)
             {
                 extraWait = EXTRA_INTERVAL;
-                Caster.FireExtra(target, extraShots.Dequeue());
+                Shoot(target, extraShots.Dequeue(), true);
             }
-            if (Caster.TryBasicAttack(target.Position, target, null)) OnFired?.Invoke(Part, target.Position);
+            if (!Caster.IsBasicAttackReady) return;
+            if (!TryPay(target))
+            {
+                waited += Time.deltaTime;
+                heat = 0d;
+                return;
+            }
+            Shoot(target, 1d, false);
+            OnFired?.Invoke(Part, target.Position);
         }
 
-        /// <summary>사거리 안 가장 가까운 상대 전투원을, 마차면 그 앞줄 부품을 고른다.</summary>
+        /// <summary>쏠 수 있는 상태인지 확인한다.</summary>
+        /// <returns>쏠 수 있는지</returns>
+        private bool CanShoot()
+        {
+            return firing && !Part.Status.Has(EStatus.Stun) && !Traits.Has(ETrait.Silenced);
+        }
+
+        /// <summary>한 발의 행동력을 낸다 (모자라면 규칙에 따라 자기 체력을 낸다).</summary>
+        /// <param name="target">쏠 대상</param>
+        /// <returns>냈는지</returns>
+        private bool TryPay(ITargetable target)
+        {
+            nextCritical ??= RollCritical(target);
+            double cost = nextCritical.Value && Traits.Has(ETrait.CritFree) ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
+            if (wagon.Energy.TrySpend(cost)) return true;
+            if (!Traits.Has(ETrait.BloodPay)) return false;
+            body.Lose(body.MaxHp * Traits.Sum(ETrait.BloodPay));
+            return true;
+        }
+
+        /// <summary>한 번 공격한다: 불발·빗나감을 굴리고 피해 배율과 치명타를 정해 발 수만큼 쏜다.</summary>
+        /// <param name="target">쏠 대상</param>
+        /// <param name="multiplier">피해 배율</param>
+        /// <param name="extra">능력으로 더 쏘는 공격인지</param>
+        private void Shoot(ITargetable target, double multiplier, bool extra)
+        {
+            if (Part.Status.Has(EStatus.Blind) || Random.value < Traits.Sum(ETrait.Misfire))
+            {
+                if (!extra) Caster.SkipBasicAttack();
+                return;
+            }
+            bool critical = extra ? RollCritical(target) : nextCritical ?? RollCritical(target);
+            if (!extra) nextCritical = null;
+            shots++;
+            multiplier *= GetMultiplier(target);
+            double critChance = critical ? 1d : 0d;
+            if (extra) Caster.FireExtra(target, multiplier, critChance);
+            else Caster.TryBasicAttack(target.Position, target, null, multiplier, critChance);
+            for (int i = GetPellets(target); i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
+            if (Traits.Has(ETrait.Pierce) && target is RunnerPart pierced) foreach (RunnerPart other in FindHostileWagon().GetLine(pierced)) Caster.FireExtra(other, multiplier, critChance);
+            if (critical && sureCrits > 0) sureCrits--;
+            critBuildup = critical ? 0d : critBuildup + Traits.Sum(ETrait.CritBuildup);
+            heat = Math.Min(Traits.Limit(ETrait.Overheat), heat + Traits.Sum(ETrait.Overheat));
+            waited = 0f;
+        }
+
+        /// <summary>이번 공격이 치명타인지 정한다.</summary>
+        /// <param name="target">쏠 대상</param>
+        /// <returns>치명타인지</returns>
+        private bool RollCritical(ITargetable target)
+        {
+            int nth = (int)Traits.Sum(ETrait.NthCrit);
+            if (sureCrits > 0 || (nth > 0 && (shots + 1) % nth == 0)) return true;
+            double chance = Stats.GetValue(EStatType.CritChance) + critBuildup;
+            if (target is IStatusTarget holder) chance += Traits.SumVersus(ETrait.CritVsStatus, holder.Status);
+            return Random.value < chance;
+        }
+
+        /// <summary>대상의 상태와 쏜 횟수로 피해 배율을 구한다.</summary>
+        /// <param name="target">쏠 대상</param>
+        /// <returns>피해 배율</returns>
+        private double GetMultiplier(ITargetable target)
+        {
+            streak = target == lastTarget ? streak + 1 : 0;
+            lastTarget = target;
+            double bonus = 1d;
+            if (target is IStatusTarget holder) bonus += Traits.SumVersus(ETrait.DamageVsStatus, holder.Status);
+            if (target is RunnerPart part && part.Shield > 0d) bonus += Traits.Sum(ETrait.DamageVsShield);
+            bonus += Math.Min(Traits.Limit(ETrait.Streak), streak * Traits.Sum(ETrait.Streak));
+            bonus += Math.Min(Traits.Limit(ETrait.Patience), Math.Floor(waited) * Traits.Sum(ETrait.Patience));
+            int nth = (int)Traits.Sum(ETrait.NthPower);
+            if (nth > 0 && shots % nth == 0) bonus *= Traits.Limit(ETrait.NthPower);
+            if (Random.value < Traits.Sum(ETrait.Jackpot)) bonus *= Traits.Limit(ETrait.Jackpot);
+            return bonus;
+        }
+
+        /// <summary>한 번에 쏠 발 수를 구한다.</summary>
+        /// <param name="target">쏠 대상</param>
+        /// <returns>발 수</returns>
+        private int GetPellets(ITargetable target)
+        {
+            int count = Traits.Has(ETrait.DoubleShot) ? 2 : 1;
+            if (!Traits.Has(ETrait.Scatter)) return count;
+            float closeness = 1f - Mathf.Clamp01((target.Position - transform.position).magnitude / (float)Stats.GetValue(EStatType.AttackRange));
+            return Mathf.RoundToInt(Mathf.Lerp((float)Traits.Sum(ETrait.Scatter), Traits.Limit(ETrait.Scatter), closeness));
+        }
+
+        /// <summary>표식이 걸린 기물, 가장 약한 기물(규칙이 있으면), 사거리 안 가장 가까운 상대 순서로 고른다.</summary>
         /// <returns>쏠 대상, 없으면 null</returns>
         private ITargetable FindTarget()
         {
             if (hostiles == null) return null;
+            Wagon hostile = FindHostileWagon();
+            if (hostile != null && hostile.Marked != null) return hostile.Marked;
+            if (hostile != null && Traits.Has(ETrait.HuntWeakest))
+            {
+                RunnerPart weakest = hostile.GetWeakest();
+                if (weakest != null) return weakest;
+            }
             Entity nearest = FindNearest(transform.position, (float)Stats.GetValue(EStatType.AttackRange));
-            return nearest is Wagon wagon ? wagon.GetTarget(transform.position) : nearest;
+            return nearest is Wagon found ? found.GetTarget(transform.position) : nearest;
+        }
+
+        /// <summary>남은 적 마차를 찾는다.</summary>
+        /// <returns>적 마차, 없으면 null</returns>
+        private Wagon FindHostileWagon()
+        {
+            foreach (Entity enemy in hostiles) if (enemy is Wagon found && found.IsTargetable) return found;
+            return null;
         }
 
         /// <summary>머리를 그 점 쪽으로 돌린다.</summary>

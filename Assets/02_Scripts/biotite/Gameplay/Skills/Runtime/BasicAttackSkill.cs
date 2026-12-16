@@ -13,6 +13,10 @@ namespace Skills
         private readonly BasicAttackSkillData data;
         private float wait;       // 다음 평타까지 남은 시간 (초)
         private float interval;   // 마지막 평타에 쓴 간격 (초)
+        private double multiplier = 1d;    // 다음 평타의 피해 배율
+        private double critChance = -1d;   // 다음 평타의 크리티컬 확률, 음수면 시전자 스탯
+
+        public bool IsReady => wait <= 0f;
 
         public override float CooldownRatio => interval > 0f ? Mathf.Clamp01(wait / interval) : 0f;
 
@@ -40,10 +44,26 @@ namespace Skills
         public override bool TryCast(Entity self, ITargetable target, Vector3 aimPoint)
         {
             if (wait > 0f || data.Vfx == null) return false;
+            Skip(self);
+            caster.Launch(new SkillContext(self, data, data.SkillDamage * multiplier, aimPoint, target, null, critChance));
+            return true;
+        }
+
+        /// <summary>다음 평타의 피해 배율과 크리티컬 확률을 정한다.</summary>
+        /// <param name="damageMultiplier">피해 배율</param>
+        /// <param name="chance">크리티컬 확률, 음수면 시전자 스탯</param>
+        public void SetShot(double damageMultiplier, double chance)
+        {
+            multiplier = damageMultiplier;
+            critChance = chance;
+        }
+
+        /// <summary>쏘지 않고 다음 평타까지 기다리게 한다.</summary>
+        /// <param name="self">시전자</param>
+        public void Skip(Entity self)
+        {
             interval = GetInterval(self.Stats);
             wait = interval;
-            caster.Launch(new SkillContext(self, data, data.SkillDamage, aimPoint, target));
-            return true;
         }
 
         /// <summary>공격 속도 스탯(초당 평타 횟수)으로 평타 간격을 구한다. 스탯이 없으면 기준 간격이다.</summary>

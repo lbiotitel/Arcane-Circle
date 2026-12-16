@@ -1,0 +1,147 @@
+# 황혼의 왕좌 (공용 지원 장치, ㅜ자 4칸) — 지는 해를 등진 보랏빛 높은 왕좌와 초승달 기둥
+size 36 35 24
+piece twilight_throne
+
+# 바닥
+1 box 0 0 12 11 0 23 dirt
+1 box 12 0 12 23 0 23 dirt
+1 box 24 0 12 35 0 23 dirt
+1 box 12 0 0 23 0 11 dirt
+2 box 0 0 12 11 0 23 dirt
+3 box 0 0 12 11 1 23 grave
+4-5 box 0 0 12 11 1 23 grave_bone
+2 box 12 0 12 23 0 23 dirt
+3 box 12 0 12 23 1 23 grave
+4-5 box 12 0 12 23 1 23 grave_bone
+2 box 24 0 12 35 0 23 dirt
+3 box 24 0 12 35 1 23 grave
+4-5 box 24 0 12 35 1 23 grave_bone
+2 box 12 0 0 23 0 11 dirt
+3 box 12 0 0 23 1 11 grave
+4-5 box 12 0 0 23 1 11 grave_bone
+5 box 0 1 12 11 1 12 glow_soul
+5 box 24 1 12 35 1 12 glow_soul
+5 box 12 1 0 23 1 0 glow_soul
+
+# 단과 계단
+1-2 box 12 1 13 23 3 22 grave_dark
+3-5 box 10 2 13 25 5 22 grave_dark
+3-5 box 10 5 12 25 5 22 gold
+1-2 box 14 1 6 21 1 12 cloth_purple
+3-5 box 14 2 8 21 3 12 grave_dark
+3-5 box 15 2 2 20 2 8 cloth_purple
+3-5 box 15 4 7 20 4 11 cloth_purple
+
+# 지는 해
+1-2 box 16 6 20 19 6 20 cloth_orange
+1-2 box 14 7 20 21 7 20 cloth_orange
+1-2 box 13 8 20 22 9 20 cloth_orange
+1-2 box 12 10 20 23 13 20 cloth_orange
+1-2 box 13 14 20 22 15 20 cloth_orange
+1-2 box 14 16 20 21 16 20 cloth_orange
+1-2 box 16 17 20 19 17 20 cloth_orange
+3-5 box 16 8 20 19 8 21 cloth_orange
+3-5 box 13 9 20 22 9 21 cloth_orange
+3-5 box 11 10 20 24 10 21 cloth_orange
+3-5 box 10 11 20 25 11 21 cloth_orange
+3-5 box 9 12 20 26 12 21 cloth_orange
+3-5 box 8 13 20 27 14 21 cloth_orange
+3-5 box 7 15 20 28 17 21 cloth_orange
+3-5 box 6 18 20 29 21 21 cloth_orange
+3-5 box 7 22 20 28 24 21 cloth_orange
+3-5 box 8 25 20 27 26 21 cloth_orange
+3-5 box 9 27 20 26 27 21 cloth_orange
+3-5 box 10 28 20 25 28 21 cloth_orange
+3-5 box 11 29 20 24 29 21 cloth_orange
+3-5 box 13 30 20 22 30 21 cloth_orange
+3-5 box 16 31 20 19 31 21 cloth_orange
+3-5 box 15 11 19 20 11 20 fire
+3-5 box 13 12 19 22 12 20 fire
+3-5 box 12 13 19 23 13 20 fire
+3-5 box 11 14 19 24 14 20 fire
+3-5 box 10 15 19 25 16 20 fire
+3-5 box 9 17 19 26 22 20 fire
+3-5 box 10 23 19 25 24 20 fire
+3-5 box 11 25 19 24 25 20 fire
+3-5 box 12 26 19 23 26 20 fire
+3-5 box 13 27 19 22 27 20 fire
+3-5 box 15 28 19 20 28 20 fire
+3-5 box 16 8 22 19 8 22 cloth_crimson
+3-5 box 13 9 22 22 9 22 cloth_crimson
+3-5 box 11 10 22 24 10 22 cloth_crimson
+3-5 box 10 11 22 25 11 22 cloth_crimson
+3-5 box 9 12 22 26 12 22 cloth_crimson
+3-5 box 8 13 22 27 14 22 cloth_crimson
+3-5 box 7 15 22 28 17 22 cloth_crimson
+3-5 box 6 18 22 29 21 22 cloth_crimson
+3-5 box 7 22 22 28 24 22 cloth_crimson
+3-5 box 8 25 22 27 26 22 cloth_crimson
+3-5 box 9 27 22 26 27 22 cloth_crimson
+3-5 box 10 28 22 25 28 22 cloth_crimson
+3-5 box 11 29 22 24 29 22 cloth_crimson
+3-5 box 13 30 22 22 30 22 cloth_crimson
+3-5 box 16 31 22 19 31 22 cloth_crimson
+
+# 왕좌
+1-2 box 14 4 14 21 6 19 cloth_purple
+1-2 box 14 7 18 21 14 19 roof_purple
+1-2 box 13 4 14 13 9 19 grave_dark
+1-2 box 22 4 14 22 9 19 grave_dark
+3-5 box 13 6 12 22 9 18 roof_purple
+3-5 box 14 10 12 21 10 17 cloth_crimson
+3-5 box 13 10 17 22 25 18 roof_purple
+3-5 box 15 11 16 20 22 16 cloth_crimson
+3-5 box 11 6 12 12 13 18 grave_dark
+3-5 box 23 6 12 24 13 18 grave_dark
+3-5 box 11 14 12 12 14 18 gold
+3-5 box 23 14 12 24 14 18 gold
+3-5 box 13 26 17 14 30 18 gold
+3-5 box 21 26 17 22 30 18 gold
+3-5 box 17 26 17 18 32 18 gold
+3-5 box 16 23 15 19 25 16 gold
+
+# 초승달 기둥과 별
+1-2 box 4 1 17 6 9 19 grave
+1-2 box 29 1 17 31 9 19 grave
+1-2 box 4 10 17 6 11 19 glow_purple
+1-2 box 29 10 17 31 11 19 glow_purple
+3-5 box 3 2 15 8 4 20 grave_dark
+3-5 box 27 2 15 32 4 20 grave_dark
+3-5 box 4 5 16 7 16 19 grave
+3-5 box 28 5 16 31 16 19 grave
+3-5 box 3 17 15 8 18 20 gold
+3-5 box 27 17 15 32 18 20 gold
+3-5 box 5 18 16 6 18 18 wheat
+3-5 box 3 19 16 8 20 18 wheat
+3-5 box 2 21 16 9 22 18 wheat
+3-5 box 3 23 16 8 24 18 wheat
+3-5 box 5 25 16 6 25 18 wheat
+3-5 box 29 18 16 30 18 18 wheat
+3-5 box 27 19 16 32 20 18 wheat
+3-5 box 26 21 16 33 22 18 wheat
+3-5 box 27 23 16 32 24 18 wheat
+3-5 box 29 25 16 30 25 18 wheat
+3-5 box 6 20 16 9 20 18 air
+3-5 box 5 21 16 10 24 18 air
+3-5 box 6 25 16 9 25 18 air
+3-5 box 26 20 16 29 20 18 air
+3-5 box 25 21 16 30 24 18 air
+3-5 box 26 25 16 29 25 18 air
+4-5 box 4 10 15 7 11 15 gold
+4-5 box 28 10 15 31 11 15 gold
+5 box 15 11 19 20 11 19 glow_amber
+5 box 13 12 19 22 12 19 glow_amber
+5 box 12 13 19 23 13 19 glow_amber
+5 box 11 14 19 24 14 19 glow_amber
+5 box 10 15 19 25 16 19 glow_amber
+5 box 9 17 19 26 22 19 glow_amber
+5 box 10 23 19 25 24 19 glow_amber
+5 box 11 25 19 24 25 19 glow_amber
+5 box 12 26 19 23 26 19 glow_amber
+5 box 13 27 19 22 27 19 glow_amber
+5 box 15 28 19 20 28 19 glow_amber
+5 box 16 23 15 19 25 15 glow_purple
+5 box 17 33 17 18 34 18 glow_purple
+5 box 4 6 15 7 8 15 glow_purple
+5 box 28 6 15 31 8 15 glow_purple
+5 box 15 2 2 20 2 2 glow_amber

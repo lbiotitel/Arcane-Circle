@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 오른쪽 위에서 지난 대결의 준 피해 합계와 많이 준 부품들을 보인다 (PrepState가 직접 부른다)
+    // 준비 화면 오른쪽 위에서 지난 대결의 준 피해 합계와 많이 준 기물들을 보인다 (PrepState가 직접 부른다)
     public class DuelResultUI : MonoBehaviour
     {
         [SerializeField] private TMP_Text totalText;

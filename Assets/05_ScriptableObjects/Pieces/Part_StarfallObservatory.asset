@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_StarfallObservatory
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: starfall_observatory
+  displayName: "\uBCC4\uB625\uBCC4 \uAD00\uCE21\uD3EC"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 5535e8bc65d53044db53a304a0ea3518, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1f8e433a88abf954c88a9704a21395ec, type: 3}
+  color: {r: 0.38, g: 0.44, b: 0.74, a: 1}
+  kind: 1
+  tags: 0100000002000000
+  shape:
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 45
+  stats:
+  - type: 8
+    modType: 0
+    value: 0.15
+  rules: []
+  abilities:
+  - trigger: 9
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483809
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3333239093686817362, guid: c938a371c6d266146a370b40a5665dcf, type: 3}
+  - {fileID: 925406398519482167, guid: c7d0845ef46b7cc4b948894d0e650245, type: 3}
+  - {fileID: 8001356323000930461, guid: f042efe40bd3d764bb3eeaedcbe203dc, type: 3}
+  - {fileID: 8244180873313435261, guid: 4f7f5dbdc6196884c98537b4cc42bf35, type: 3}
+  - {fileID: 4764742633331843007, guid: 32618e24dfd1d584c9837878ed1bd69b, type: 3}
+  attack: {fileID: 11400000, guid: 423964306a9b5854a99a6ec051e64480, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 30
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483809
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 4
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

@@ -3,13 +3,15 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 병사나 부품 하나에 걸린 상태이상: 남은 시간을 재고 빠르기·받는 피해 배율·화상 피해를 알려 준다
+    // 병사나 기물 하나에 걸린 상태이상: 남은 시간을 재고 빠르기·받는 피해 배율·화상 피해를 알려 준다
     public class StatusHolder
     {
         private const float BURN_DURATION = 3f;
         private const float SLOW_DURATION = 3f;
         private const float CORRODE_DURATION = 4f;
         private const float STUN_DURATION = 1f;
+        private const float SEAL_DURATION = 3f;
+        private const float BLIND_DURATION = 4f;
 
         private const int MAX_BURN_STACKS = 3;       // 화상이 쌓이는 최대 횟수
         private const float BURN_INTERVAL = 0.5f;    // 화상 피해를 주는 간격 (초)
@@ -26,7 +28,7 @@ namespace WagonSystem
 
         private readonly float[] remaining = new float[Enum.GetValues(typeof(EStatus)).Length];   // EStatus 순서 남은 시간 (초)
 
-        public object BurnAttacker { get; private set; }   // 화상을 마지막으로 건 부품
+        public object BurnAttacker { get; private set; }   // 화상을 마지막으로 건 기물
         public float SpeedRate => Has(EStatus.Stun) ? 0f : Has(EStatus.Slow) ? SLOW_RATE : 1f;   // 공격·이동 빠르기 배율
         public double DamageRate => Has(EStatus.Corrode) ? CORRODE_RATE : 1d;                    // 받는 피해 배율
 
@@ -41,7 +43,7 @@ namespace WagonSystem
         /// <summary>상태이상을 걸거나 시간을 다시 채운다, 화상은 한 겹 쌓고 기절은 쉬는 시간이면 걸리지 않는다.</summary>
         /// <param name="status">상태이상 종류</param>
         /// <param name="damagePerSecond">화상 1중첩의 초당 피해</param>
-        /// <param name="attacker">건 부품</param>
+        /// <param name="attacker">건 기물</param>
         /// <returns>걸렸는지</returns>
         public bool TryAdd(EStatus status, double damagePerSecond, object attacker)
         {
@@ -96,6 +98,8 @@ namespace WagonSystem
                 EStatus.Burn => BURN_DURATION,
                 EStatus.Slow => SLOW_DURATION,
                 EStatus.Corrode => CORRODE_DURATION,
+                EStatus.Seal => SEAL_DURATION,
+                EStatus.Blind => BLIND_DURATION,
                 _ => STUN_DURATION,
             };
         }

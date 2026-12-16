@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_HeavyMount
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: heavy_mount
+  displayName: "\uC911\uD3EC \uBC1B\uCE68\uB300"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 19debfe786c539f46995c3655ec23043, type: 3}
+  blockIcon: {fileID: 21300000, guid: 543cf0ba3ea19c64db994fb13a9a1120, type: 3}
+  color: {r: 0.68, g: 0.72, b: 0.42, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278050403484104
+  - rid: 5861278050403484105
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1663924006113290392, guid: c62530737fbe2fc4283045c7fbf8a0ed, type: 3}
+  - {fileID: 1670252330641790336, guid: dfada1fe446ef034488cb869c99e434c, type: 3}
+  - {fileID: 5941202849105392574, guid: 614e9367c8399204885665dd8db92dad, type: 3}
+  - {fileID: 4628948278628164520, guid: 6f2718ca35d8abc4799736607fe31622, type: 3}
+  - {fileID: 6675210495600205939, guid: b9d3e9ee526ccc34fab38558a81bef55, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484104
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 7
+          modType: 1
+          value: 0.3
+        growing: 0
+        condition: 0
+    - rid: 5861278050403484105
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: -0.3
+        growing: 0
+        condition: 0

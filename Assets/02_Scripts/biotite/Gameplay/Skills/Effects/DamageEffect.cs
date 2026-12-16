@@ -23,7 +23,7 @@ namespace Skills
                 context.Data.Grade,
                 damageRate,
                 1d,
-                stats.GetValue(EStatType.CritChance),
+                context.CritChance >= 0d ? context.CritChance : stats.GetValue(EStatType.CritChance),
                 stats.GetValue(EStatType.CritDamage),
                 stats.GetValue(EStatType.KnockbackChance),
                 context.Self));

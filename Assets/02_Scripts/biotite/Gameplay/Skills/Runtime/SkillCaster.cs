@@ -24,6 +24,7 @@ namespace Skills
 
         public IReadOnlyList<SkillBase> Skills => skills;
         public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
+        public bool IsBasicAttackReady => basicAttack != null && basicAttack.IsReady;   // 평타 간격이 지났는지
         public event Action OnBuilt;   // 슬롯 데이터로 스킬을 다시 만들었음
         public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
@@ -75,9 +76,12 @@ namespace Skills
         /// <param name="aimPoint">평타를 노린 대상이 없을 때 쏠 조준점</param>
         /// <param name="attackTarget">평타가 노릴 대상, 없으면 null</param>
         /// <param name="skillTarget">충전된 스킬을 쓸 대상, null이면 시전하지 않는다</param>
+        /// <param name="multiplier">평타의 피해 배율</param>
+        /// <param name="critChance">평타의 크리티컬 확률, 음수면 시전자 스탯</param>
         /// <returns>평타를 쳤는지</returns>
-        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget)
+        public bool TryBasicAttack(Vector3 aimPoint, ITargetable attackTarget, ITargetable skillTarget, double multiplier = 1d, double critChance = -1d)
         {
+            basicAttack?.SetShot(multiplier, critChance);
             if (basicAttack == null || !basicAttack.TryCast(self, attackTarget, aimPoint)) return false;
             OnBasicAttacked?.Invoke();
             if (skillTarget == null || !skillTarget.IsTargetable) return true;
@@ -88,10 +92,17 @@ namespace Skills
         /// <summary>평타 간격과 상관없이 평타를 한 번 더 쏜다.</summary>
         /// <param name="target">노릴 대상</param>
         /// <param name="multiplier">이번 공격의 피해 배율</param>
-        public void FireExtra(ITargetable target, double multiplier)
+        /// <param name="critChance">이번 공격의 크리티컬 확률, 음수면 시전자 스탯</param>
+        public void FireExtra(ITargetable target, double multiplier, double critChance = -1d)
         {
             if (basicAttackSource == null || basicAttackSource.Vfx == null) return;
-            Launch(new SkillContext(self, basicAttackSource, basicAttackSource.SkillDamage * multiplier, target.Position, target));
+            Launch(new SkillContext(self, basicAttackSource, basicAttackSource.SkillDamage * multiplier, target.Position, target, null, critChance));
+        }
+
+        /// <summary>쏘지 않고 평타 간격만 다시 센다 (빗나간 공격).</summary>
+        public void SkipBasicAttack()
+        {
+            basicAttack?.Skip(self);
         }
 
         /// <summary>평타 간격과 스킬 상태를 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>

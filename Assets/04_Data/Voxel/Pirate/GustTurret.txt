@@ -1,6 +1,6 @@
 # 돌풍 포탑 (해적 포탑, 1칸) — 줄무늬 등대 위에서 바람 나팔이 돈다, 작은 돛 바람개비는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 21 12
-card gust_turret
+piece gust_turret
 head 6 5 6 1
 head 6 8 6 2
 head 6 11 6 3

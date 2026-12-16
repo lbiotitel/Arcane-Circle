@@ -60,6 +60,7 @@ namespace UISystem
         public void ShowWin(RunRecord record)
         {
             Open("승리", WinColor, record.IsCleared ? string.Empty : $"우승까지 {RunRecord.GOAL_TROPHIES - record.Trophies}승", "다음", true);
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_VICTORY);
             DrawTrophies(record.Trophies);
             Image gained = trophies[record.Trophies - 1];
             gained.color = new Color(1f, 1f, 1f, 0f);

@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_HealingFountain
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: healing_fountain
+  displayName: "\uCE58\uC720\uC758 \uBD84\uC218"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 4aca26f5de785974994e602108001f55, type: 3}
+  blockIcon: {fileID: 21300000, guid: b18a93e4d49f3ff4d9c75476705f862c, type: 3}
+  color: {r: 0.43, g: 0.63, b: 0.5, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 40
+  stats: []
+  rules:
+  - rid: 5861278050403483984
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483985
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 9098484346832844845, guid: a2f12f93462d2214997ef7ba270f9e54, type: 3}
+  - {fileID: 640124651876686206, guid: 87238dc1d30d6b14087c9d2986f33728, type: 3}
+  - {fileID: 1250309080747194360, guid: ad89b52654784124ea29a047d1416a3c, type: 3}
+  - {fileID: 7763452885313856329, guid: 557f47e85dc745d4bace1a0c069ac454, type: 3}
+  - {fileID: 7917730366406040770, guid: c13fdf9e354199c4899634bb4ca11e88, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483984
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 26
+        value: 1
+        max: 0
+        status: 0
+    - rid: 5861278050403483985
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: 0.02

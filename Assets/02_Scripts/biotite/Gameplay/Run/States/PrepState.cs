@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace RunStates
 {
-    // 준비: 세상을 멈추고 상점과 조립 창을 띄워 카드를 사서 붙이게 하고, 매칭을 누르면 상대를 찾아 왼쪽 화면 밖에 세운 뒤 대결로 넘긴다
+    // 준비: 세상을 멈추고 상점과 조립 창을 띄워 기물을 사서 붙이게 하고, 매칭을 누르면 상대를 찾아 왼쪽 화면 밖에 세운 뒤 대결로 넘긴다
     public class PrepState : State
     {
         private readonly RunContext context;
@@ -59,8 +59,8 @@ namespace RunStates
                 return;
             }
             WagonLayout layout = context.WagonData.CreateLayout();
-            int lost = enemy.Restore(layout, context.Cards, true);
-            if (lost > 0) Debug.LogWarning($"적 배치 '{enemy.Name}'에서 부품 {lost}개를 놓지 못했습니다.");
+            int lost = enemy.Restore(layout, context.Pieces, true);
+            if (lost > 0) Debug.LogWarning($"적 배치 '{enemy.Name}'에서 기물 {lost}개를 놓지 못했습니다.");
             context.Scenery.SetTheme(context.Map.ThemeOf(enemy.Faction), false);
             context.Duel.Raise(layout, context.FactionOf(enemy.Faction));
             context.Machine.ChangeState<DuelState>();

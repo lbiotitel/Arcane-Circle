@@ -7,7 +7,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 마차 부품 툴팁, 이름·레벨과 레벨·강화·이웃 보너스가 모두 걸린 지금 스탯을 그린다
+    // 마차 기물 툴팁, 이름·레벨과 레벨·강화·이웃 보너스가 모두 걸린 지금 스탯을 그린다
     public class PartTooltipUI : TooltipUI
     {
         private const string LABEL_COLOR = "#A8A8B8";   // 스탯 이름 색
@@ -17,11 +17,11 @@ namespace UISystem
         [SerializeField] private TMP_Text typeText;
         [SerializeField] private TMP_Text statText;
 
-        private readonly List<EquipmentStat> wagonStats = new List<EquipmentStat>();   // 부품이 마차에 주는 스탯
+        private readonly List<EquipmentStat> wagonStats = new List<EquipmentStat>();   // 기물이 마차에 주는 스탯
 
-        /// <summary>부품 정보를 그리고 마우스 옆에 놓는다.</summary>
-        /// <param name="layout">부품이 놓인 마차 조립 모델</param>
-        /// <param name="part">놓인 부품</param>
+        /// <summary>기물 정보를 그리고 마우스 옆에 놓는다.</summary>
+        /// <param name="layout">기물이 놓인 마차 조립 모델</param>
+        /// <param name="part">놓인 기물</param>
         /// <param name="wagon">전투 스탯을 읽을 마차 모형</param>
         public void OpenUI(WagonLayout layout, PlacedPart part, RunnerWagon wagon)
         {
@@ -30,26 +30,27 @@ namespace UISystem
             bool plank = data.Kind == EWagonPartKind.Plank;
             nameText.text = data.DisplayName;
             levelText.gameObject.SetActive(!plank);
-            levelText.text = $"레벨 {part.Level}/{WagonLayout.MAX_LEVEL}";
+            levelText.text = $"레벨 {part.Level}/{WagonLayout.MAX_LEVEL}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}";
             typeText.text = EquipmentText.TypeLine(data);
             statText.text = StatLines(part, wagon.GetCombatStats(part), wagonStats);
             statText.gameObject.SetActive(statText.text.Length > 0);
             Place();
         }
 
-        /// <summary>전투 스탯과 카드 능력, 마차에 주는 스탯 줄을 만든다.</summary>
-        /// <param name="part">놓인 부품</param>
+        /// <summary>전투 스탯과 기물 능력, 마차에 주는 스탯 줄을 만든다.</summary>
+        /// <param name="part">놓인 기물</param>
         /// <param name="combat">전투 스탯, 없으면 null</param>
         /// <param name="wagonStats">마차에 주는 스탯</param>
         /// <returns>표시 문구, 보일 것이 없으면 빈 글</returns>
         private static string StatLines(PlacedPart part, StatContainer combat, IReadOnlyList<EquipmentStat> wagonStats)
         {
             StringBuilder text = new StringBuilder();
-            if (part.Data.Kind != EWagonPartKind.Plank) AddRow(text, "부품 체력", $"{part.MaxHp:0.#}");
+            if (part.Data.Kind != EWagonPartKind.Plank) AddRow(text, "기물 체력", $"{part.MaxHp:0.#}");
+            if (part.Thorns > 0d) AddRow(text, "가시", $"{part.Thorns:0.#}");
             if (combat != null)
             {
-                BarracksCardData barracks = part.Data as BarracksCardData;
-                if (barracks != null) AddRow(text, "병사", $"{barracks.SquadSize(part.Level)}명 · {barracks.UnitCooldown:0.#}초마다");
+                BarracksPieceData barracks = part.Data as BarracksPieceData;
+                if (barracks != null) AddRow(text, "병사", $"{barracks.SquadSize(part.EffectiveLevel)}명 · {barracks.UnitCooldown:0.#}초마다");
                 AddRow(text, "공격력", $"{combat.GetValue(EStatType.Attack):0.##}");
                 AddRow(text, "피해 배율", $"×{combat.GetValue(EStatType.Damage):0.##}");
                 AddRow(text, "공격 속도", $"초당 {combat.GetValue(EStatType.AttackSpeed):0.##}회");
@@ -59,7 +60,8 @@ namespace UISystem
                 AddRow(text, "넉백 확률", $"{combat.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
             }
             if (part.Data.RoundGold > 0f) text.Append($"\n{EquipmentText.GoldLine(part.Data, part.LevelScale)}");
-            foreach (CardAbility ability in part.Data.Abilities) text.Append($"\n{AbilityText.Line(ability, part.Level)}");
+            foreach (PieceRule rule in part.Data.Rules) text.Append($"\n{rule.Header()}: {rule.Describe(part.LevelScale)}");
+            foreach (PieceAbility ability in part.Data.Abilities) text.Append($"\n{AbilityText.Line(ability, part.Level)}");
             if (wagonStats.Count == 0) return text.ToString();
             if (text.Length > 0) text.Append('\n');
             text.Append($"<color={LABEL_COLOR}>마차에 주는 효과</color>");

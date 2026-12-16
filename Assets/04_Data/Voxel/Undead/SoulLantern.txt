@@ -1,6 +1,6 @@
 # 영혼 등불 (언데드 룬석, 1칸) — 영혼 불을 담은 큰 등, 카메라가 보는 뒤쪽(z 낮은 쪽)에 해골
 size 12 20 12
-card soul_lantern
+piece soul_lantern
 
 # 받침: Lv1 무덤 흙 → Lv2 묘석 → Lv3 두꺼운 묘석·뼈 모서리 → Lv4 뼈 징 묘석 → Lv5 뼈 징 묘석과 보라 빛 선
 1 box 1 0 1 10 0 10 dirt

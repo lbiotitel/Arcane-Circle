@@ -12,25 +12,25 @@ namespace RunSystem.Tests
         [Test]
         public void Effects_SameBonusForTwoKinds_MergesHeader()
         {
-            Assert.AreEqual("맞닿은 포탑·막사\n공격력 +20%", Plain(PartTooltipText.Effects(Find("war_altar"), 1)));
+            Assert.AreEqual("맞닿은 포탑·막사\n공격력 +50%\n\n대결 시작 시\n맞닿은 기물 체력 30% 잃음", Plain(PartTooltipText.Effects(Find("cursed_coin"), 1)));
         }
 
         // 효과에는 상태이상 이름만 쓰고 설명은 따로 쓴다
         [Test]
         public void Statuses_BurnTurret_ExplainsSeparately()
         {
-            WagonPartData card = Find("fire_turret");
-            Assert.AreEqual("맞힌 적에게\n화상을 건다", Plain(PartTooltipText.Effects(card, 1)));
-            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(card, 1)));
+            WagonPartData piece = Find("fire_turret");
+            Assert.AreEqual("맞힌 적에게\n화상을 건다\n\n우리 기물이 화상을 5번 걸 때마다\n즉시 발동", Plain(PartTooltipText.Effects(piece, 1)));
+            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece, 1)));
         }
 
         // 레벨이 오르면 그 레벨의 수치를 쓴다
         [Test]
         public void BaseStats_HigherLevel_UsesLevelValues()
         {
-            WagonPartData card = Find("engine");
-            Assert.AreEqual("체력 20", Plain(PartTooltipText.BaseStats(card, 1)));
-            Assert.AreEqual("체력 40", Plain(PartTooltipText.BaseStats(card, 3)));
+            WagonPartData piece = Find("engine");
+            Assert.AreEqual("체력 20", Plain(PartTooltipText.BaseStats(piece, 1)));
+            Assert.AreEqual("체력 40", Plain(PartTooltipText.BaseStats(piece, 3)));
         }
 
         // 병사를 주기로 뽑지 않는 용의 둥지는 체력만 쓴다
@@ -46,13 +46,13 @@ namespace RunSystem.Tests
             return Regex.Replace(text, "<[^>]*>", string.Empty);
         }
 
-        // 카드 번호로 카드 에셋을 찾는다
+        // 기물 번호로 기물 에셋을 찾는다
         private static WagonPartData Find(string id)
         {
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
             {
-                WagonPartData card = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (card.Id == id) return card;
+                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (piece.Id == id) return piece;
             }
             return null;
         }

@@ -12,6 +12,7 @@ namespace Skills
         public readonly Vector3 AimPoint;     // 조준한 지점 (노린 대상이 없을 때 쓴다)
         public readonly ITargetable AimTarget;   // 노린 대상, 없으면 조준점으로 쏜다
         public readonly IDamageable Target;   // 맞은 적, 판정 전에는 null
+        public readonly double CritChance;    // 이번 시전의 크리티컬 확률, 음수면 시전자 스탯을 쓴다
 
         /// <summary>시전 정보를 담아 만든다.</summary>
         /// <param name="self">시전자</param>
@@ -20,7 +21,8 @@ namespace Skills
         /// <param name="aimPoint">조준한 지점</param>
         /// <param name="aimTarget">노린 대상, 없으면 null</param>
         /// <param name="target">맞은 적, 판정 전이면 null</param>
-        public SkillContext(Entity self, ActiveSkillData data, double skillDamage, Vector3 aimPoint, ITargetable aimTarget, IDamageable target = null)
+        /// <param name="critChance">크리티컬 확률, 음수면 시전자 스탯</param>
+        public SkillContext(Entity self, ActiveSkillData data, double skillDamage, Vector3 aimPoint, ITargetable aimTarget, IDamageable target = null, double critChance = -1d)
         {
             Self = self;
             Data = data;
@@ -28,6 +30,7 @@ namespace Skills
             AimPoint = aimPoint;
             AimTarget = aimTarget;
             Target = target;
+            CritChance = critChance;
         }
 
         /// <summary>맞은 적과 그 한 번의 배율을 넣은 시전 정보를 만든다.</summary>
@@ -36,7 +39,7 @@ namespace Skills
         /// <returns>효과에 넘길 시전 정보</returns>
         public SkillContext WithHit(IDamageable target, double skillDamage)
         {
-            return new SkillContext(Self, Data, skillDamage, AimPoint, AimTarget, target);
+            return new SkillContext(Self, Data, skillDamage, AimPoint, AimTarget, target, CritChance);
         }
     }
 }

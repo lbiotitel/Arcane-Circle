@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_WorldShield
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: world_shield
+  displayName: "\uC138\uACC4\uC758 \uBC29\uD328"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: cc8483451201a8749883d9a02fa0c8a5, type: 3}
+  blockIcon: {fileID: 21300000, guid: 62d1a64264a4b9a4ead23473a4a16ff4, type: 3}
+  color: {r: 0.49, g: 0.78, b: 0.87, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 260
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483849
+  - trigger: 20
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 100
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 02000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483850
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4518133525174695649, guid: 822ca1ab300838342bdfb04393b3c18c, type: 3}
+  - {fileID: 778376356552726250, guid: 871bbd9f6819ede41bcb7ec71d7849a4, type: 3}
+  - {fileID: 5969281724324026514, guid: 0e3545f09f37191469a274f5573deef6, type: 3}
+  - {fileID: 6806014600356106855, guid: 4e509da858b518640adf454158a050a4, type: 3}
+  - {fileID: 7185412017158962630, guid: 9975855f48faa134fbafaf8bb93266a3, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483849
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 12
+        toSource: 0
+    - rid: 5861278050403483850
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 34
+          modType: 0
+          value: 1
+        duration: 0
+        wholeRun: 0
+        max: 0

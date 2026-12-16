@@ -2,7 +2,7 @@
 
 namespace RunSystem
 {
-    // 카드가 속한 종족(파벌), 공용은 어느 판에나 나온다
+    // 기물이 속한 종족(파벌), 공용은 어느 판에나 나온다
     public enum EFaction
     {
         Common,    // 공용

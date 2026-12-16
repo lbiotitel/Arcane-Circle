@@ -1,0 +1,110 @@
+# 사슬 갈고리 (공용 포탑, 1칸) — 사슬 감개에 큰 쇠갈고리를 걸어 던진다
+size 12 18 12
+piece chain_hook
+head 6 4 6 1
+head 6 6 6 2
+head 6 8 6 3
+head 6 10 6 4-5
+muzzle 6 7 11 1
+muzzle 6 9 11 2
+muzzle 6 11 11 3
+muzzle 6 13 11 4-5
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1 cyl 6 6 1 3 2.2 wood
+2 cyl 6 6 1 1 4 wood
+2 cyl 6 6 2 5 2.6 wood
+3 cyl 6 6 2 2 4.8 stone
+3 cyl 6 6 3 6 3.2 stone
+3 cyl 6 6 7 7 4.2 gold
+4-5 cyl 6 6 2 3 5 stone
+4-5 cyl 6 6 4 8 3.4 stone
+4-5 cyl 6 6 6 6 3.8 gold
+4-5 cyl 6 6 9 9 4.6 gold
+5 cyl 6 6 5 5 3.8 glow_gold
+
+# 머리와 몸
+1 head box 2 4 2 9 4 7 wood_dark
+2 head box 2 6 2 9 6 7 wood_dark
+3 head box 2 8 2 9 8 7 wood_dark
+4-5 head box 2 10 2 9 10 7 wood_dark
+1 head box 2 4 2 2 9 7 wood
+2 head box 2 6 2 2 11 7 wood
+3 head box 2 8 2 2 13 7 wood
+4-5 head box 2 10 2 2 15 7 wood
+1 head box 9 4 2 9 9 7 wood
+2 head box 9 6 2 9 11 7 wood
+3 head box 9 8 2 9 13 7 wood
+4-5 head box 9 10 2 9 15 7 wood
+1 head box 4 6 9 4 8 10 iron
+2 head box 4 8 9 4 10 10 iron
+3 head box 4 10 9 4 12 10 iron
+4-5 head box 4 12 9 4 14 10 iron
+1 head box 7 6 9 7 8 10 iron
+2 head box 7 8 9 7 10 10 iron
+3 head box 7 10 9 7 12 10 iron
+4-5 head box 7 12 9 7 14 10 iron
+1 head box 3 5 3 8 8 5 steel
+2 head box 3 7 3 8 10 5 steel
+3 head box 3 9 3 8 12 5 steel
+4-5 head box 3 11 3 8 14 5 steel
+1 head box 5 5 3 6 8 5 iron
+2 head box 5 7 3 6 10 5 iron
+3 head box 5 9 3 6 12 5 iron
+4-5 head box 5 11 3 6 14 5 iron
+2 head box 1 8 4 1 9 5 iron
+3 head box 1 10 4 1 11 5 iron
+4-5 head box 1 12 4 1 13 5 iron
+2 head box 10 8 4 10 9 5 iron
+3 head box 10 10 4 10 11 5 iron
+4-5 head box 10 12 4 10 13 5 iron
+1 head box 5 6 6 6 6 9 steel
+2 head box 5 8 6 6 8 9 steel
+3 head box 5 10 6 6 10 9 steel
+4-5 head box 5 12 6 6 12 9 steel
+1 head box 5 6 10 6 8 10 iron
+2 head box 5 8 10 6 10 10 iron
+3 head box 5 10 10 6 12 10 iron
+4-5 head box 5 12 10 6 14 10 iron
+1 head box 3 8 10 4 8 11 iron
+2 head box 3 10 10 4 10 11 iron
+3 head box 3 12 10 4 12 11 iron
+4-5 head box 3 14 10 4 14 11 iron
+1 head box 7 8 10 8 8 11 iron
+2 head box 7 10 10 8 10 11 iron
+3 head box 7 12 10 8 12 11 iron
+4-5 head box 7 14 10 8 14 11 iron
+1 head box 3 7 9 3 8 9 iron
+2 head box 3 9 9 3 10 9 iron
+3 head box 3 11 9 3 12 9 iron
+4-5 head box 3 13 9 3 14 9 iron
+1 head box 8 7 9 8 8 9 iron
+2 head box 8 9 9 8 10 9 iron
+3 head box 8 11 9 8 12 9 iron
+4-5 head box 8 13 9 8 14 9 iron
+3 head box 2 13 9 3 13 11 iron
+4-5 head box 2 15 9 3 15 11 iron
+3 head box 8 13 9 9 13 11 iron
+4-5 head box 8 15 9 9 15 11 iron
+3 head box 2 14 2 2 14 7 brass
+4-5 head box 2 16 2 2 16 7 brass
+3 head box 9 14 2 9 14 7 brass
+4-5 head box 9 16 2 9 16 7 brass
+3 head box 5 13 10 6 15 11 iron
+4-5 head box 5 15 10 6 17 11 iron
+4-5 head box 1 11 3 1 14 6 gold
+4-5 head box 10 11 3 10 14 6 gold
+5 head box 5 11 3 6 11 5 glow_amber
+5 head box 5 12 2 6 13 6 glow_amber
+5 head box 5 14 3 6 14 5 glow_amber
+2-5 cyl 2 2 2 2 1.6 steel
+2-5 cyl 10 2 2 2 1.6 steel
+3-5 box 9 3 1 10 3 1 iron
+3-5 box 9 4 2 9 5 2 iron

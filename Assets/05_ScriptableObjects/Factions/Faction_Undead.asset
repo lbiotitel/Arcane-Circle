@@ -29,13 +29,26 @@ MonoBehaviour:
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
     every: 10
     maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
     targetArea: 4
     targetKinds: 
-    effect:
-      rid: 5861278036479706044
-  cards:
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483989
+  pieces:
   - {fileID: 11400000, guid: 442f43310bce4504e98e2a40cfd51261, type: 2}
   - {fileID: 11400000, guid: faef68f3e607fe743ba2ba13afd9c051, type: 2}
   - {fileID: 11400000, guid: 00b49db0462138248866cfdfdd3fc637, type: 2}
@@ -50,9 +63,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278036479706044
+    - rid: 5861278050403483989
       type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
-        unitCard: {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
         unitName: "\uD574\uACE8"
         count: 2
+        size: 1
+        strength: 1

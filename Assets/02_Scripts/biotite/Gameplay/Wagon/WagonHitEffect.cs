@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차가 맞으면 차체를 톡 튀기고, 만든 모형 전체를 하얗게 밝혔다가 원래 색(깎인 부품은 그을린 색)으로 돌린다
+    // 마차가 맞으면 차체를 톡 튀기고, 만든 모형 전체를 하얗게 밝혔다가 원래 색(깎인 기물은 그을린 색)으로 돌린다
     public class WagonHitEffect
     {
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -15,9 +15,9 @@ namespace WagonSystem
 
         private readonly Transform body;
         private readonly List<(Renderer renderer, Color color)> parts = new List<(Renderer renderer, Color color)>();   // 지금 모형의 렌더러와 원래 색
-        private readonly Dictionary<Transform, float> scorches = new Dictionary<Transform, float>();   // 부품 루트마다 칠한 밝기
+        private readonly Dictionary<Transform, float> scorches = new Dictionary<Transform, float>();   // 기물 루트마다 칠한 밝기
         private readonly Dictionary<Renderer, float> shades = new Dictionary<Renderer, float>();       // 렌더러마다 그을린 밝기 (없으면 1)
-        private readonly Dictionary<Transform, Color> rootTints = new Dictionary<Transform, Color>();   // 부품 루트마다 입힌 상태이상 색
+        private readonly Dictionary<Transform, Color> rootTints = new Dictionary<Transform, Color>();   // 기물 루트마다 입힌 상태이상 색
         private readonly Dictionary<Renderer, Color> tints = new Dictionary<Renderer, Color>();         // 렌더러마다 입힌 색 (없으면 흰색)
         private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
         private Tween flash;
@@ -48,8 +48,8 @@ namespace WagonSystem
             }
         }
 
-        /// <summary>부품 모형의 그을린 밝기를 정한다 (다음에 칠할 때 보인다).</summary>
-        /// <param name="root">부품 루트</param>
+        /// <summary>기물 모형의 그을린 밝기를 정한다 (다음에 칠할 때 보인다).</summary>
+        /// <param name="root">기물 루트</param>
         /// <param name="brightness">남은 밝기 (1이면 멀쩡함)</param>
         public void SetScorch(Transform root, float brightness)
         {
@@ -58,8 +58,8 @@ namespace WagonSystem
             foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true)) shades[renderer] = brightness;
         }
 
-        /// <summary>부품 하나에 상태이상 색을 입힌다, 색이 바뀔 때만 다시 칠한다.</summary>
-        /// <param name="root">부품 루트</param>
+        /// <summary>기물 하나에 상태이상 색을 입힌다, 색이 바뀔 때만 다시 칠한다.</summary>
+        /// <param name="root">기물 루트</param>
         /// <param name="color">입힐 색, 흰색이면 원래대로</param>
         public void SetTint(Transform root, Color color)
         {

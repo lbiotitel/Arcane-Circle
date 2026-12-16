@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_SawbladeLauncher
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: sawblade_launcher
+  displayName: "\uD1B1\uB0A0 \uBC1C\uC0AC\uAE30"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 9739cb25648960e4285b094999ab7935, type: 3}
+  blockIcon: {fileID: 21300000, guid: da7c2c604ab40884e9ba6c1940e0d52f, type: 3}
+  color: {r: 0.62, g: 0.67, b: 0.67, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403483770
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3466573263312545097, guid: d3b4a6e54b7466b4a85306439f154c21, type: 3}
+  - {fileID: 4513010896501888794, guid: f24a4ecf1be9f0a46ac2a38d798ae3dd, type: 3}
+  - {fileID: 6387877956269648413, guid: 291b7cee733399646b161f112a79e920, type: 3}
+  - {fileID: 8194833765587720944, guid: 3a8fa582508493e4884b9fae3c0e3893, type: 3}
+  - {fileID: 949192667091695993, guid: b847f9940ab023e4681d63fd2c624675, type: 3}
+  attack: {fileID: 11400000, guid: f150cd03fedc09c43bf2c4271c74c53e, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 14
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483770
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 7
+        value: 0.1
+        max: 2
+        status: 0

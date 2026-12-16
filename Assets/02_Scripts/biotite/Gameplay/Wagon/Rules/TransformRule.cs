@@ -1,0 +1,29 @@
+using System;
+using Items;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 놓아 둔 채 정해진 판이 지나면 다른 기물로 변하는 규칙
+    [Serializable]
+    public class TransformRule : PieceRule
+    {
+        [SerializeField, Min(1)] private int rounds = 3;
+        [SerializeField] private WagonPartData result;        // 변할 기물, 비우면 그 등급에서 무작위
+        [SerializeField] private EItemGrade randomGrade;
+
+        public int Rounds => rounds;
+        public override bool CountsRounds => true;
+        public WagonPartData Result => result;
+        public EItemGrade RandomGrade => randomGrade;
+
+        /// <summary>언제 무엇으로 변하는지 쓴다.</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            string target = result != null ? result.DisplayName : $"무작위 {UISystem.GradeStyle.GetName(randomGrade)} 기물";
+            return $"놓아 둔 채 {rounds}판이 지나면 변한다: {target}";
+        }
+    }
+}

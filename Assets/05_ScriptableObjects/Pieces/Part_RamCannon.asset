@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_RamCannon
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: ram_cannon
+  displayName: "\uD30C\uC131\uD1F4 \uD3EC"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 8c3890124d7446e498e0fca605c3656d, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2f2624fd023dcf2449997b41b5ec5e15, type: 3}
+  color: {r: 0.64, g: 0.68, b: 0.82, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 60
+  stats: []
+  rules:
+  - rid: 5861278050403483793
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483794
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7692918561144707301, guid: 4df9ae3c239e003428f93e2b768844fd, type: 3}
+  - {fileID: 6795413328404581654, guid: 56cb1d17ca065264f98bbaa7bfebf3a1, type: 3}
+  - {fileID: 7397032220109006556, guid: d73c23afb6712d04f9ddcd1f3cb86afc, type: 3}
+  - {fileID: 1340159999140130923, guid: 5d11c1a84acbaa0428a0ef026209b0c6, type: 3}
+  - {fileID: 9109391400996988470, guid: 2a2e4d11f46ba6b4eaa79b89db0b02dd, type: 3}
+  attack: {fileID: 11400000, guid: a6d0460ff6bcac54ba85cbcbf16ebec2, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 15
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483793
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 6
+        value: 1
+        max: 0
+        status: 0
+    - rid: 5861278050403483794
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 2
+        place: 1
+        burnMultiplier: 0

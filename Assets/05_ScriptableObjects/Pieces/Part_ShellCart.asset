@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ShellCart
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: shell_cart
+  displayName: "\uD3EC\uD0C4 \uC218\uB808"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: e451a04ff8c491045a5a341a7279b706, type: 3}
+  blockIcon: {fileID: 21300000, guid: 359c8b1163addce4e8fa3e1aac25cb04, type: 3}
+  color: {r: 0.93, g: 0.5, b: 0.5, a: 1}
+  kind: 4
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules:
+  - rid: 5861278050403483839
+  abilities: []
+  roundGold: 5
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4651823321550327566, guid: fef37f484fd0c7f4d922abbba8d15bc5, type: 3}
+  - {fileID: 7803010632958609050, guid: e51c3e7e2e2ec814cadf1b6be45f4ca5, type: 3}
+  - {fileID: 7524839957748502068, guid: 66d94cfa0ad80364d9068ac80afa6439, type: 3}
+  - {fileID: 1170725519239853453, guid: e679adadc81adb4439cc04c1d92f9ab2, type: 3}
+  - {fileID: 7143690668212695416, guid: f0ffdc86b2dd73e49ae4fdfd91372dc3, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483839
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 33
+          modType: 1
+          value: -0.1
+        growing: 0
+        condition: 0

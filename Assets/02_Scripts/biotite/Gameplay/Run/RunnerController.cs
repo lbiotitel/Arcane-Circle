@@ -7,17 +7,16 @@ using SceneSystem;
 using StateMachineSystem;
 using UISystem;
 using UnityEngine;
-using UnityEngine.Serialization;
 using WagonSystem;
 
 namespace RunSystem
 {
-    // 러너 씬 진입점, 메인에서 고른 종족으로 시작 카드를 받고 판 진행(준비 → 대결 → 결과를 트로피를 다 모으거나 하트를 다 잃을 때까지 반복 → 정산)을 상태 머신으로 돌린다
+    // 러너 씬 진입점, 메인에서 고른 종족으로 시작 기물을 받고 판 진행(준비 → 대결 → 결과를 트로피를 다 모으거나 하트를 다 잃을 때까지 반복 → 정산)을 상태 머신으로 돌린다
     public class RunnerController : MonoBehaviour
     {
         [SerializeField, Range(0.1f, 10f)] private float walkSpeedScale = 1.5f;   // 이동 속도 스탯에 곱할 배율
 
-        [SerializeField, FormerlySerializedAs("cardPool")] private List<WagonPartData> allCards = new List<WagonPartData>();   // 공용·종족 카드 전체
+        [SerializeField] private List<WagonPartData> allPieces = new List<WagonPartData>();   // 공용·종족 기물 전체
         [SerializeField] private List<FactionData> factions = new List<FactionData>();   // 종족 전체, 종족마다 타는 이동 요새를 찾는다
         [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
 
@@ -41,6 +40,11 @@ namespace RunSystem
         [SerializeField] private DuelOutcomeUI outcomeUI;         // 대결 결과·정산 창
         [SerializeField] private DuelResultUI resultUI;           // 준비 화면의 지난 대결 준 피해
 
+        [SerializeField] private EnergyBarUI energyBar;           // 우리 마차 행동력
+        [SerializeField] private EnergyBarUI enemyEnergyBar;      // 적 마차 행동력
+
+        [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 배속 버튼
+
         private WagonHUDPresenter hudPresenter;
 
         private readonly RunContext context = new RunContext();
@@ -48,7 +52,7 @@ namespace RunSystem
         private StateMachine machine;
 
         private WagonLayout layout;
-        private WagonStatApplier statApplier;     // 부품 스탯을 마차에 건다
+        private WagonStatApplier statApplier;     // 기물 스탯을 마차에 건다
 
         /// <summary>마차·조립·HUD·판 묶음을 만들고, 고른 종족으로 판을 준비해 마차 손질 상태부터 돌린다.</summary>
         private void Start()
@@ -59,10 +63,12 @@ namespace RunSystem
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;
             FactionData faction = context.FactionOf(context.Faction);
             wagon.SetFortress(faction.Fortress);
-            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill);
-
             context.Wallet = Managers.Player.Currency;
+            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet);
+
             hudPresenter = new WagonHUDPresenter(wagonEntity, context.Wallet, playerHUD);
+            energyBar.Show(wagonEntity.Energy);
+            enemyEnergyBar.Show(duel.EnemyEnergy);
             statApplier = new WagonStatApplier(wagonEntity.Stats);
             layout = wagonData.CreateLayout();
             layout.OnChanged += HandleLayoutChanged;
@@ -82,9 +88,9 @@ namespace RunSystem
         private void FillContext()
         {
             context.Map = map;
-            context.Deck = new RunDeck(allCards, map);
+            context.Deck = new RunDeck(allPieces, map);
             context.Matcher = new EnemyMatcher(JsonUtility.FromJson<WagonSnapshotBook>(enemyWagons.text).Wagons);
-            context.Cards = allCards;
+            context.Pieces = allPieces;
             context.WagonData = wagonData;
             context.Layout = layout;
             context.Shop = new RunShop(context.Deck, context.Wallet, layout);
@@ -100,6 +106,7 @@ namespace RunSystem
             context.ShopUI = shopUI;
             context.RecordUI = recordUI;
             context.OutcomeUI = outcomeUI;
+            context.SpeedUI = speedUI;
         }
 
         /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>
@@ -137,7 +144,7 @@ namespace RunSystem
             viewCamera.FramePrep(wagon.transform.TransformPoint(RunnerWagon.CellToLocal(layout, (Vector2)(layout.GridSize - Vector2Int.one) * 0.5f, wagon.DeckTop)), grid);
         }
 
-        /// <summary>부품 스탯을 마차에 다시 걸고 포탑을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
+        /// <summary>기물 스탯을 마차에 다시 걸고 포탑을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
         private void RefreshStats()
         {
             statApplier.Apply(layout);

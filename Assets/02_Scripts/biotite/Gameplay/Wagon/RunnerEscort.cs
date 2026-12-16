@@ -44,12 +44,26 @@ namespace WagonSystem
         private bool diving;                      // 타워를 때리려 내려와 있는지
         private bool emerged;                     // 막사 위로 다 나왔는지
 
-        public PlacedPart Part { get; private set; }         // 내보낸 부품
-        public BarracksCardData Card { get; private set; }   // 병사의 모습·공격을 가진 막사 카드
+        public PlacedPart Part { get; private set; }         // 내보낸 기물
+        public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
         public StatusHolder Status { get; } = new StatusHolder();
         protected override double DamageTakenRate => Status.DamageRate;
 
         public event Action<RunnerEscort, Vector3> OnAttacked;   // 공격함 (노린 자리)
+        public event Action<RunnerEscort> OnPromoted;            // 오래 살아남아 정예가 됨
+
+        public bool IsMain { get; private set; }       // 막사가 부대로 내보낸 병사인지
+        public double Strength { get; private set; } = 1d;   // 공격력·체력 배율
+        private const double ELITE_STRENGTH = 2d;      // 정예가 되면 곱할 배율
+        private const float ELITE_SIZE = 1.3f;         // 정예의 크기 배율
+        private bool elite;
+        private float age;                             // 나온 뒤 지난 시간 (초)
+        private int attacks;                           // 공격한 횟수
+        private double shield;                         // 체력보다 먼저 깎이는 보호막
+        private RunnerEscort challenger;               // 결투 상대, 있으면 그 병사만 노린다
+        private ITargetable rallyTarget;               // 돌격할 대상
+        private float rallyLeft;                       // 남은 돌격 시간 (초)
+        private double rallyBonus;                     // 돌격 중 피해 증가
         private float range;
         private float lifeLeft;
         private readonly object statSource = new object();
@@ -105,20 +119,24 @@ namespace WagonSystem
             push?.Kill();
         }
 
-        /// <summary>막사 카드의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
-        /// <param name="part">내보낸 부품</param>
-        /// <param name="card">병사 정보를 가진 막사 카드</param>
+        /// <summary>막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
+        /// <param name="part">내보낸 기물</param>
+        /// <param name="piece">병사 정보를 가진 막사 기물</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
-        public void Init(PlacedPart part, BarracksCardData card, IReadOnlyList<Entity> targets)
+        /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
+        /// <param name="strength">공격력·체력 배율</param>
+        public void Init(PlacedPart part, BarracksPieceData piece, IReadOnlyList<Entity> targets, bool isMain, double strength)
         {
             Part = part;
-            Card = card;
+            Piece = piece;
             hostiles = targets;
-            range = card.UnitRange;
-            lifeLeft = card.UnitLifetime;
+            IsMain = isMain;
+            Strength = strength;
+            range = piece.UnitRange + (float)part.Traits.Sum(ETrait.UnitRange);
+            lifeLeft = piece.UnitLifetime;
             InitStats(new StatBlock());
             Caster.SetSkills(new List<SkillData>());
-            Caster.SetBasicAttack(card.UnitAttack);
+            Caster.SetBasicAttack(piece.UnitAttack);
             Caster.BuildIfDirty();
         }
 
@@ -128,15 +146,16 @@ namespace WagonSystem
             Stats.Increase(EStatType.Hp, MaxHp);
         }
 
-        /// <summary>막사 카드의 병사 그림·날개·크기로 바꾼다.</summary>
-        /// <param name="card">병사의 모습을 가진 막사 카드</param>
-        public void SetLook(BarracksCardData card)
+        /// <summary>막사 기물의 병사 그림·날개·크기로 바꾼다.</summary>
+        /// <param name="piece">병사의 모습을 가진 막사 기물</param>
+        /// <param name="size">크기 배율</param>
+        public void SetLook(BarracksPieceData piece, float size)
         {
-            if (card.UnitAnimator != null) animator.runtimeAnimatorController = card.UnitAnimator;
+            if (piece.UnitAnimator != null) animator.runtimeAnimatorController = piece.UnitAnimator;
             spriteRenderer = animator.GetComponent<SpriteRenderer>();
-            wings.SetFaction(card.Faction);
-            if (card.UnitScale == 1f) return;
-            baseScale *= card.UnitScale;
+            wings.SetFaction(piece.Faction);
+            if (piece.UnitScale * size == 1f) return;
+            baseScale *= piece.UnitScale * size;
             punch?.Kill();
             punch = transform.DOScale(baseScale, EMERGE_DURATION).SetEase(Ease.OutBack);
         }
@@ -146,8 +165,10 @@ namespace WagonSystem
         /// <param name="bonuses">걸 스탯 (막사 자기 스탯·이웃 보너스)</param>
         public void Configure(double wagonAttack, IReadOnlyList<EquipmentStat> bonuses)
         {
+            double hp = Hp;
             Stats.RemoveModifier(statSource);
             AddBonuses(Stats, wagonAttack, bonuses, statSource);
+            Stats.Decrease(EStatType.Hp, System.Math.Max(0d, Hp - hp));   // 스탯을 다시 거는 동안 저절로 찬 체력을 되돌린다
         }
 
         /// <summary>나가기 전 병사의 스탯을 미리 계산한다 (툴팁용).</summary>
@@ -176,9 +197,14 @@ namespace WagonSystem
         /// <summary>시간을 줄이고 막사 위로 나온 뒤, 가까운 상대 병사나 노린 타워로 날아가 닿는 거리면 맴돌며 평타를 친다.</summary>
         private void Update()
         {
-            Caster.Tick(Time.deltaTime, Status.SpeedRate);
+            float sprint = age < Part.Traits.Sum(ETrait.Sprint) ? 2f : 1f;
+            float frenzy = 1f + (float)(Part.Traits.Sum(ETrait.Frenzy) * (1d - Hp / System.Math.Max(1d, MaxHp)));
+            Caster.Tick(Time.deltaTime, Status.SpeedRate * sprint * frenzy);
             TickStatus();
             lifeLeft -= Time.deltaTime;
+            rallyLeft -= Time.deltaTime;
+            age += Time.deltaTime;
+            if (!elite && Part.Traits.Has(ETrait.Veteran) && age >= Part.Traits.Sum(ETrait.Veteran)) Promote();
             Hover();
             if (Expired || hostiles == null) return;
             if (knockbackVelocity != Vector3.zero)
@@ -188,14 +214,16 @@ namespace WagonSystem
                 return;
             }
             if (!emerged || Status.Has(EStatus.Stun)) return;
-            RunnerEscort rival = FindRival();
+            bool rallying = rallyLeft > 0f && rallyTarget != null && rallyTarget.IsTargetable;
+            RunnerEscort rival = rallying ? null : challenger != null && challenger.IsTargetable ? challenger : Part.Traits.Has(ETrait.Siege) ? null : FindRival();
+            if (rallying) tower = rallyTarget;
             if (rival == null && (tower == null || !tower.IsTargetable || tower is Wagon)) tower = PickTower();
             ITargetable target = rival != null ? rival : tower;
             diving = false;
             if (target == null) return;
             Vector3 toCenter = target.Position - transform.position;
             toCenter.y = 0f;
-            Wagon hull = target as Wagon;   // 부품이 다 부서져 차체를 때릴 때
+            Wagon hull = target as Wagon;   // 기물이 다 부서져 차체를 때릴 때
             Vector3 goal = hull != null ? hull.GetHullPoint(transform.position) : target.Position;
             Vector3 offset = goal - transform.position;
             offset.y = 0f;
@@ -205,14 +233,69 @@ namespace WagonSystem
             diveHeight = (hull != null ? goal.y : target.TargetPoint.position.y) + TOWER_HEIGHT;
             Vector3 facing = hull != null ? toCenter : offset;   // 차체를 때리면 요새 가운데를 본다
             bool moving = offset.magnitude > stop + STOP_MARGIN;
-            if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Status.SpeedRate * Time.deltaTime, offset.magnitude - stop);
+            if (moving) transform.position += offset.normalized * Mathf.Min(MOVE_SPEED * Status.SpeedRate * sprint * (1f + (float)Part.Traits.Sum(ETrait.Hunter)) * Time.deltaTime, offset.magnitude - stop);
             else transform.position += Vector3.Cross(Vector3.up, facing.normalized) * (orbitSide * ORBIT_SPEED * Status.SpeedRate * Time.deltaTime);
             if (facing.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(facing);
-            bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, null);
+            bool attacked = offset.magnitude <= reach && Caster.TryBasicAttack(target.Position, target, null, GetMultiplier(target), attacks == 0 && Part.Traits.Has(ETrait.FirstCrit) ? 1d : -1d);
             UpdateFacing(facing);
             if (!attacked) return;
+            attacks++;
             animator.SetTrigger(Defines.AnimatorParam.AttackId);
             OnAttacked?.Invoke(this, target.Position);
+        }
+
+        /// <summary>보호막을 얻는다.</summary>
+        /// <param name="amount">얻을 양</param>
+        public void AddShield(double amount)
+        {
+            shield += amount;
+        }
+
+        /// <summary>그 병사하고만 싸우게 한다.</summary>
+        /// <param name="rival">결투 상대</param>
+        public void Challenge(RunnerEscort rival)
+        {
+            challenger = rival;
+        }
+
+        /// <summary>정해진 시간 동안 그 대상으로 돌격한다.</summary>
+        /// <param name="target">돌격할 대상</param>
+        /// <param name="duration">시간 (초)</param>
+        /// <param name="damageBonus">피해 증가</param>
+        public void Rally(ITargetable target, float duration, double damageBonus)
+        {
+            rallyTarget = target;
+            rallyLeft = duration;
+            rallyBonus = damageBonus;
+        }
+
+        /// <summary>정예가 되어 강해지고 커진다.</summary>
+        private void Promote()
+        {
+            elite = true;
+            Strength *= ELITE_STRENGTH;
+            baseScale *= ELITE_SIZE;
+            punch?.Kill();
+            punch = transform.DOScale(baseScale, EMERGE_DURATION).SetEase(Ease.OutBack);
+            OnPromoted?.Invoke(this);
+        }
+
+        /// <summary>돌격과 대상 종류로 피해 배율을 구한다.</summary>
+        /// <param name="target">때릴 대상</param>
+        /// <returns>피해 배율</returns>
+        private double GetMultiplier(ITargetable target)
+        {
+            double bonus = 1d + (rallyLeft > 0f ? rallyBonus : 0d);
+            return target is RunnerPart ? bonus + Part.Traits.Sum(ETrait.Siege) : bonus;
+        }
+
+        /// <summary>보호막부터 깎고 남은 피해만 체력에서 뺀다.</summary>
+        /// <param name="amount">받은 피해</param>
+        protected override void ApplyDamage(double amount)
+        {
+            double blocked = System.Math.Min(shield, amount);
+            shield -= blocked;
+            base.ApplyDamage(amount - blocked);
         }
 
         /// <summary>걸린 상태이상의 시간을 재고 화상 피해를 받으며 그림에 색을 입힌다.</summary>
@@ -311,13 +394,15 @@ namespace WagonSystem
             return nearest;
         }
 
-        /// <summary>상대 마차의 가장 가까운 열에서 때리러 갈 부품을 고른다.</summary>
+        /// <summary>상대 마차의 가장 가까운 열에서 때리러 갈 기물을 고른다.</summary>
         /// <returns>노릴 곳, 없으면 null</returns>
         private ITargetable PickTower()
         {
             foreach (Entity enemy in hostiles)
             {
-                if (enemy is Wagon wagon && wagon.IsTargetable) return wagon.GetTarget(transform.position);
+                if (!(enemy is Wagon wagon) || !wagon.IsTargetable) continue;
+                if (Part.Traits.Has(ETrait.Hunter) && wagon.GetWeakest() != null) return wagon.GetWeakest();
+                return Part.Traits.Has(ETrait.Ambush) ? wagon.GetBackTarget() : wagon.GetTarget(transform.position);
             }
             return null;
         }

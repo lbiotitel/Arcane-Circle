@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+using Items;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 발동 시점 없이 늘 걸려 있는 기물 규칙의 부모: 어느 범위의 어떤 기물에 걸리는지
+    [Serializable]
+    public abstract class PieceRule
+    {
+        [SerializeField] private ENeighborArea area = ENeighborArea.Self;
+        [SerializeField] private List<EWagonPartKind> kinds = new List<EWagonPartKind>();   // 비우면 전부
+        [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
+        [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
+        [SerializeField] private AmountScale per;                                           // 수치에 곱할 개수
+
+        public ENeighborArea Area => area;
+        public IReadOnlyList<EWagonPartKind> Kinds => kinds;
+        protected AmountScale Per => per;
+        public bool IsCounted => per.Source != EAmountSource.One;                  // 개수에 따라 수치가 바뀌는지
+        public bool CountsAdjacent => per.CountsAdjacent;                          // 맞닿은 기물을 세는지
+        public virtual bool CountsRounds => per.Source == EAmountSource.Rounds;    // 놓은 뒤 지난 판을 세는지
+
+        /// <summary>그 기물에 규칙이 걸리는지 확인한다.</summary>
+        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="receiver">받을 기물</param>
+        /// <returns>걸리는지</returns>
+        public bool Affects(PlacedPart giver, PlacedPart receiver)
+        {
+            WagonPartData data = receiver.Data;
+            if (data.Kind == EWagonPartKind.Plank || (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags))) return false;
+            if (grades.Count > 0 && !grades.Contains(data.Grade)) return false;
+            return WagonLayout.IsInArea(giver, receiver, area);
+        }
+
+        /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
+        /// <param name="owner">규칙을 가진 기물</param>
+        /// <param name="other">볼 이웃</param>
+        /// <returns>세어지는지</returns>
+        public bool CountsNeighbor(PlacedPart owner, PlacedPart other)
+        {
+            return per.CountsNeighbor(owner, other);
+        }
+
+        /// <summary>누구에게 걸리는지 쓴다.</summary>
+        /// <returns>예: "맞닿은 포탑·막사", 자기 자신이면 "항상"</returns>
+        public string Header()
+        {
+            if (area == ENeighborArea.Self) return "항상";
+            string grade = grades.Count == 0 ? string.Empty : $"{UISystem.GradeStyle.GetName(grades[0])}{(grades.Count > 1 ? " 이상" : string.Empty)} ";
+            return $"{EquipmentText.AreaName(area)} {grade}{PartFilter.Describe(kinds, tags)}";
+        }
+
+        /// <summary>규칙이 하는 일을 쓴다.</summary>
+        /// <param name="scale">레벨 배율</param>
+        /// <returns>문구</returns>
+        public abstract string Describe(double scale);
+    }
+}

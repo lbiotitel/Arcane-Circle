@@ -1,6 +1,6 @@
 # 리치의 서재 (언데드 유닛, 가로 2칸) — 책장과 문은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 24 21 12
-card lich_library
+piece lich_library
 
 # 받침: Lv1 무덤 흙 → Lv2 묘석 → Lv3 두꺼운 묘석·뼈 모서리 → Lv4 뼈 징 묘석 → Lv5 뼈 징 묘석과 보라 빛 선
 1 box 1 0 1 22 0 10 dirt

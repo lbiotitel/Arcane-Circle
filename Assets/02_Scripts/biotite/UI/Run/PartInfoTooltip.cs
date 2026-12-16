@@ -22,7 +22,7 @@ namespace UISystem
         [SerializeField] private TMP_Text gradeText;   // 맨 아래 왼쪽
         [SerializeField] private TMP_Text typeText;    // 맨 아래 오른쪽 종류·태그
 
-        /// <summary>블록의 부품 이름·수치·효과를 띄운다.</summary>
+        /// <summary>블록의 기물 이름·수치·효과를 띄운다.</summary>
         /// <param name="block">마우스를 올린 블록</param>
         /// <param name="above">블록 위에 띄울지, 아니면 오른쪽</param>
         public void Show(PartBlockView block, bool above)
@@ -53,7 +53,7 @@ namespace UISystem
         }
 
         /// <summary>그 레벨의 글을 구역마다 쓰고 쓸 것이 없는 구역은 끈다.</summary>
-        /// <param name="data">부품</param>
+        /// <param name="data">기물</param>
         /// <param name="level">레벨</param>
         private void Write(WagonPartData data, int level)
         {

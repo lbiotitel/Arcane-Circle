@@ -1,0 +1,46 @@
+# 얼음 장벽 (공용 장갑, 가로 2칸) — 솟아오른 얼음 기둥이 벽을 이룬다
+size 24 22 12
+piece ice_wall
+
+# 바닥
+1 box 0 0 0 11 0 11 cloth_white
+1 box 12 0 0 23 0 11 cloth_white
+2 box 0 0 0 11 0 11 cloth_white
+3 box 0 0 0 11 1 11 elf_stone
+4-5 box 0 0 0 11 1 11 elf_stone_gold
+2 box 12 0 0 23 0 11 cloth_white
+3 box 12 0 0 23 1 11 elf_stone
+4-5 box 12 0 0 23 1 11 elf_stone_gold
+5 box 0 1 0 11 1 0 glow_ice
+5 box 12 1 0 23 1 0 glow_ice
+1-2 box 1 1 4 22 4 8 crystal
+1-2 cone 4 6 5 4 2.4 crystal
+1-2 cone 20 6 5 4 2.4 crystal
+1-2 cone 9.5 6.5 4 7 2.6 crystal
+1-2 cone 14.5 6.5 4 7 2.6 crystal
+3-5 box 0 2 3 23 7 9 crystal
+3-5 box 0 2 2 23 3 10 cloth_white
+3-5 cone 3 6.5 6 9 3.2 crystal
+3-5 cone 21 6.5 6 9 3.2 crystal
+3-5 cone 7.5 6 6 13 3 crystal
+3-5 cone 16.5 6 6 13 3 crystal
+3-5 cone 12 6.5 6 16 3.8 crystal
+3-5 box 5 4 2 6 8 2 glow_ice
+3-5 box 17 4 2 18 8 2 glow_ice
+3-5 box 2 5 2 2 9 2 cloth_white
+3-5 box 21 5 2 21 9 2 cloth_white
+3-5 box 11 5 2 12 12 2 glow_ice
+3-5 box 9 8 3 9 11 3 cloth_white
+3-5 box 14 8 3 14 11 3 cloth_white
+3-5 cone 2 2 2 4 1.6 crystal
+3-5 cone 22 2 2 4 1.6 crystal
+3-5 cone 8 1.5 2 3 1.4 crystal
+3-5 cone 16 1.5 2 3 1.4 crystal
+4-5 box 4 8 3 4 10 3 elf_stone
+4-5 box 19 8 3 19 10 3 elf_stone
+3-5 box 0 8 5 1 8 8 cloth_white
+5 cone 7.5 6 8 13 2 glow_blue
+5 cone 16.5 6 8 13 2 glow_blue
+5 cone 12 6.5 8 17 2.4 glow_ice
+5 cone 2 2 2 5 1.2 glow_ice
+5 cone 22 2 2 5 1.2 glow_ice

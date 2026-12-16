@@ -1,6 +1,6 @@
 # 화약 저장고 (공용 지원, ㄱ자 3칸) — 왼쪽 뒤 칸이 창고, 나머지 두 칸에 화약통을 쌓는다
 size 24 22 24
-card powder_magazine
+piece powder_magazine
 
 # 바닥
 1-2 box 0 0 0 23 0 11 plank

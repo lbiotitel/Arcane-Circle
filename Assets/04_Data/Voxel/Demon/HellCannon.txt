@@ -1,6 +1,6 @@
 # 지옥 포문 (데몬 포탑, 세로 2칸) — 용암 대 위에서 짐승 아가리 포가 칸 가운데(z 12)를 축으로 돈다
 size 12 20 24
-card hell_cannon
+piece hell_cannon
 head 6 5 12 1
 head 6 7 12 2
 head 6 8 12 3

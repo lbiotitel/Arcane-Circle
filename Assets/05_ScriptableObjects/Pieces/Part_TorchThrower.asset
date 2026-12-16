@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_TorchThrower
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: torch_thrower
+  displayName: "\uD683\uBD88 \uD22C\uCC99\uB300"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 01234399ce7071f4e889a338493080c2, type: 3}
+  blockIcon: {fileID: 21300000, guid: 6c127eaa6b566aa46a9e62a9c019f71f, type: 3}
+  color: {r: 0.66, g: 0.71, b: 0.84, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483764
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2344432936571980618, guid: 6831ba1395d67814eb54cbeece9e85ca, type: 3}
+  - {fileID: 7210009785416158665, guid: 18c7b28e107ef024eb55a1e3a0667a86, type: 3}
+  - {fileID: 2598870164010971722, guid: 368686f886eb395438f1fff3f0aa8c24, type: 3}
+  - {fileID: 2203155288661498989, guid: 253a806e47b674d42818898fa39d8edf, type: 3}
+  - {fileID: 6281600454988295766, guid: f3e1f613d9d39ce42a679c9f17772e56, type: 3}
+  attack: {fileID: 11400000, guid: 0595e01e128516146ab704834d3956b6, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 14
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483764
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 0
+        place: 1
+        burnMultiplier: 0.4

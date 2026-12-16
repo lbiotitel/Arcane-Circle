@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 부서진 부품 연출: 주저앉으며 연기를 피우고, 고치면 원래 모양으로 되돌린다
+    // 부서진 기물 연출: 주저앉으며 연기를 피우고, 고치면 원래 모양으로 되돌린다
     public class PartBreakEffect
     {
         private const float CRUSH_WIDTH = 1.08f;     // 주저앉으며 옆으로 퍼지는 비율
@@ -21,8 +21,8 @@ namespace WagonSystem
             this.smokePrefab = smokePrefab;
         }
 
-        /// <summary>부품을 주저앉히고 그 자리에 연기를 피운다.</summary>
-        /// <param name="root">부품 루트 (피벗이 바닥)</param>
+        /// <summary>기물을 주저앉히고 그 자리에 연기를 피운다.</summary>
+        /// <param name="root">기물 루트 (피벗이 바닥)</param>
         public void Play(Transform root)
         {
             root.DOKill();
@@ -31,21 +31,21 @@ namespace WagonSystem
             broken.Add((root, smoke));
         }
 
-        /// <summary>부서진 부품을 모두 원래 모양으로 되돌리고 연기를 치운다.</summary>
+        /// <summary>부서진 기물을 모두 원래 모양으로 되돌리고 연기를 치운다.</summary>
         public void Clear()
         {
             for (int i = broken.Count - 1; i >= 0; i--) RestoreAt(i);
         }
 
-        /// <summary>부서진 부품 하나를 원래 모양으로 되돌린다.</summary>
-        /// <param name="root">부품 루트</param>
+        /// <summary>부서진 기물 하나를 원래 모양으로 되돌린다.</summary>
+        /// <param name="root">기물 루트</param>
         public void Restore(Transform root)
         {
             int index = broken.FindIndex(item => item.root == root);
             if (index >= 0) RestoreAt(index);
         }
 
-        /// <summary>그 번호의 부품을 되돌리고 목록에서 뺀다.</summary>
+        /// <summary>그 번호의 기물을 되돌리고 목록에서 뺀다.</summary>
         /// <param name="index">부서진 목록 번호</param>
         private void RestoreAt(int index)
         {

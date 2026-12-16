@@ -25,11 +25,14 @@ namespace RunSystem
             new GradeOdds(10, 0.22f, 0.36f, 0.3f, 0.12f),
         };
 
+        [SerializeField] private WagonSystem.FusionTable fusionTable;   // 맞닿은 재료의 합체 목록
+
         [SerializeField] private List<RunnerRegion> regions = new List<RunnerRegion>();   // 종족마다의 땅, 상대 종족의 땅에서 싸운다
 
         public float LaneGap => laneGap;
         public float HpScale => hpScale;
         public double LoseGold => loseGold;
+        public IReadOnlyList<WagonSystem.FusionRecipe> Fusions => fusionTable != null ? fusionTable.Recipes : System.Array.Empty<WagonSystem.FusionRecipe>();
 
         /// <summary>적 배치를 자동으로 채울 예산을 곡선에서 읽는다.</summary>
         /// <param name="round">판 번호 (1부터)</param>
@@ -49,7 +52,7 @@ namespace RunSystem
 
         /// <summary>그 판 상점에서 그 등급이 나올 비율을 준다.</summary>
         /// <param name="round">판 번호</param>
-        /// <param name="grade">카드 등급</param>
+        /// <param name="grade">기물 등급</param>
         /// <returns>비율</returns>
         public float GradeChance(int round, EItemGrade grade)
         {

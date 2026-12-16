@@ -1,6 +1,6 @@
 # 돌격대 선실 (해적 유닛, 가로 2칸) — 뱃머리 선실과 휜 칼 문장, 문은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 24 21 12
-card raider_cabin
+piece raider_cabin
 
 # 받침: Lv1 젖은 널과 모래 → Lv2 부두 널 → Lv3 두꺼운 부두 널·금 모서리 → Lv4 금 징 널 → Lv5 금 징 널과 청록 빛 선
 1 box 1 0 1 22 0 10 dock

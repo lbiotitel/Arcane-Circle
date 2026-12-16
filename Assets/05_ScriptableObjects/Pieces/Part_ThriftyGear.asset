@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ThriftyGear
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: thrifty_gear
+  displayName: "\uC808\uC57D \uD1B1\uB2C8"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 95d9ef6167f68b44a8f92b31f042a39e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2a247487a76b0d84b88da488703a8a15, type: 3}
+  color: {r: 0.76, g: 0.79, b: 0.4, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403483957
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4255218446210040190, guid: 4d8ae79f688df1d4a89af7adca04c63b, type: 3}
+  - {fileID: 2334271149795984557, guid: fe0742e0f2d19034384ab0b807fffdfd, type: 3}
+  - {fileID: 3400139102282749096, guid: 6595ba3c0f22b9545af27d9c94f9011e, type: 3}
+  - {fileID: 3895507629401723431, guid: e91ee29fbf379cb49bd13bbed77a1de4, type: 3}
+  - {fileID: 3574237550159871308, guid: 24deb65c3d52bbb46b8a7055fc22dc5a, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483957
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 33
+          modType: 1
+          value: -0.25
+        growing: 0
+        condition: 0

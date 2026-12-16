@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_LavaWall
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: lava_wall
+  displayName: "\uC6A9\uC554\uC11D \uBCBD"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 0077003cc5ff0f3429688d6bb12ed878, type: 3}
+  blockIcon: {fileID: 21300000, guid: d8ad917aae669444884601a0039a91fc, type: 3}
+  color: {r: 0.53, g: 0.59, b: 0.67, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 80
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 7
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0.25
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483875
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4217630524186419699, guid: 772eccaa06345cb47961f357ddf6eeca, type: 3}
+  - {fileID: 3304069681336655087, guid: 9d5259973420261468f9eaac0d2b572a, type: 3}
+  - {fileID: 8396441741190439523, guid: c07c718f932664847b911bf058475226, type: 3}
+  - {fileID: 2280350617393407732, guid: e43f81b66bc967744a5aef460340fd70, type: 3}
+  - {fileID: 7631571849136206085, guid: 57f58bbc693ff7e4daa9811e5ddf30c1, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483875
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 0
+        place: 0
+        burnMultiplier: 0.4

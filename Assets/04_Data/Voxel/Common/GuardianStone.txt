@@ -1,0 +1,40 @@
+# 수호석 (공용 장갑, 1칸) — 팔짱 낀 얼굴 석상이 빛나는 눈으로 지킨다
+size 12 18 12
+piece guardian_stone
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+1-2 box 2 1 3 9 9 8 stone
+1-2 box 3 10 4 8 10 8 stone
+1-2 box 2 8 2 9 8 2 stone_dark
+1-2 box 5 5 1 6 7 2 stone_dark
+1-2 box 3 7 2 4 7 2 glow_blue
+1-2 box 7 7 2 8 7 2 glow_blue
+1-2 box 4 3 2 7 3 2 coal
+3-5 box 1 2 3 10 14 9 stone
+3-5 box 2 15 4 9 16 8 stone
+3-5 box 1 13 2 10 14 2 stone_dark
+3-5 box 5 9 1 6 13 2 stone_dark
+3-5 box 4 9 1 7 9 2 stone_dark
+3-5 box 2 11 2 4 12 2 glow_blue
+3-5 box 7 11 2 9 12 2 glow_blue
+3-5 box 3 7 2 8 7 2 coal
+
+# 팔짱
+3-5 box 0 4 4 0 11 7 stone_dark
+3-5 box 11 4 4 11 11 7 stone_dark
+3-5 box 0 4 1 11 5 2 stone_dark
+3-5 box 3 3 1 5 3 2 stone
+3-5 box 6 6 1 8 6 2 stone
+3-5 box 1 14 7 3 16 8 moss
+3-5 box 8 2 2 10 3 2 moss
+4-5 box 1 15 3 10 15 9 gold
+4-5 box 5 14 1 6 15 2 gold
+5 box 5 15 2 6 16 2 glow_gold
+5 box 4 17 5 7 17 7 glow_blue
+5 box 0 8 4 0 9 5 glow_blue
+5 box 11 8 4 11 9 5 glow_blue

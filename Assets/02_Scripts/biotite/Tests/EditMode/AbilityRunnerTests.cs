@@ -23,7 +23,8 @@ namespace RunSystem.Tests
             public override void Apply(AbilityContext context)
             {
                 Calls++;
-                Targets = new List<PlacedPart>(context.Targets);
+                Targets.Clear();
+                foreach (RunnerPart body in context.Targets) Targets.Add(body.Part);
                 OnApply?.Invoke();
             }
 
@@ -50,7 +51,7 @@ namespace RunSystem.Tests
             effect = new RecordEffect();
         }
 
-        // 만든 카드를 없앤다
+        // 만든 기물을 없앤다
         [TearDown]
         public void TearDown()
         {
@@ -62,7 +63,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_EveryThird_FiresOncePerThreeEvents()
         {
-            PlacedPart owner = Place(player, 2, 2, new CardAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 2, 2, new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect));
             Begin();
             Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 7);
             Assert.AreEqual(2, effect.Calls);
@@ -72,8 +73,8 @@ namespace RunSystem.Tests
         [Test]
         public void GetEvery_HigherLevel_ReducesButNotBelowOne()
         {
-            CardAbility five = new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect);
-            CardAbility one = new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            PieceAbility five = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect);
+            PieceAbility one = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             Assert.AreEqual(5, five.GetEvery(2));
             Assert.AreEqual(4, five.GetEvery(3));
             Assert.AreEqual(3, five.GetEvery(5));
@@ -84,7 +85,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_EnemySide_IgnoresOwnEvents()
         {
-            PlacedPart owner = Place(player, 2, 2, new CardAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 2, 2, new PieceAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect));
             PlacedPart other = Place(enemy, 2, 2);
             Begin();
             Raise(ETrigger.Broken, EDuelSide.Player, owner, 1);
@@ -93,11 +94,11 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, effect.Calls);
         }
 
-        // 이웃 사건에 반응하는 능력은 떨어진 부품과 자기 자신의 사건을 무시한다
+        // 이웃 사건에 반응하는 능력은 떨어진 기물과 자기 자신의 사건을 무시한다
         [Test]
         public void Tick_AdjacentArea_OnlyReactsToNeighbors()
         {
-            PlacedPart owner = Place(player, 1, 1, new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Adjacent, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Adjacent, 1, ENeighborArea.Self, effect));
             PlacedPart near = Place(player, 2, 1);
             PlacedPart far = Place(player, 4, 4);
             Begin();
@@ -108,14 +109,14 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, effect.Calls);
         }
 
-        // 부서진 부품은 자기가 부서진 사건에만 반응한다
+        // 부서진 기물은 자기가 부서진 사건에만 반응한다
         [Test]
         public void Tick_BrokenOwner_ReactsOnlyToItsOwnBreak()
         {
             RecordEffect died = new RecordEffect();
             PlacedPart owner = Place(player, 1, 1,
-                new CardAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
-                new CardAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, died));
+                new PieceAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
+                new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, died));
             Begin();
             SetBroken(owner);
             Raise(ETrigger.Broken, EDuelSide.Player, owner, 1);
@@ -124,11 +125,11 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, died.Calls);
         }
 
-        // 효과는 범위 안의 부서지지 않은 부품만 받는다
+        // 효과는 범위 안의 부서지지 않은 기물만 받는다
         [Test]
         public void Tick_Targets_SkipBrokenAndOutOfArea()
         {
-            PlacedPart owner = Place(player, 1, 1, new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, effect));
+            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, effect));
             PlacedPart near = Place(player, 2, 1);
             PlacedPart broken = Place(player, 1, 2);
             Place(player, 4, 4);
@@ -142,7 +143,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_MaxTimes_StopsUntilNextDuel()
         {
-            PlacedPart owner = Place(player, 1, 1, new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1));
+            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 3);
             Assert.AreEqual(1, effect.Calls);
@@ -151,16 +152,16 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, effect.Calls);
         }
 
-        // 자기 효과로 자기를 다시 부르는 연쇄는 정해진 단계에서 멈춘다
+        // 자기 효과로 자기를 다시 부르는 연쇄는 쉬는 시간에 막혀 이어지지 않는다
         [Test]
-        public void Tick_SelfChain_StopsAtMaxDepth()
+        public void Tick_SelfChain_StopsByCooldown()
         {
-            PlacedPart owner = Place(player, 1, 1, new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             effect.OnApply = () => runner.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
-            Assert.AreEqual(9, effect.Calls);
+            Assert.AreEqual(1, effect.Calls);
         }
 
         // 효과 도중 대결이 끝나면 남은 능력은 발동하지 않는다
@@ -168,8 +169,8 @@ namespace RunSystem.Tests
         public void Tick_EndedByEffect_StopsRemaining()
         {
             PlacedPart owner = Place(player, 1, 1,
-                new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
-                new CardAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+                new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
+                new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             effect.OnApply = () => runner.End();
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
@@ -209,13 +210,13 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, stats.Count);
         }
 
-        // 종족 패시브는 부품 없이도 우리 편 어디서 난 사건이든 센다
+        // 종족 패시브는 기물 없이도 우리 편 어디서 난 사건이든 센다
         [Test]
         public void Passive_CountsEventsFromAnyOwnPart()
         {
             PlacedPart part = Place(player, 0, 0);
-            CardAbility passive = new CardAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.All, effect);
-            runner.Begin(player, null, enemy, null, new[] { passive });
+            PieceAbility passive = new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.All, effect);
+            runner.Begin(Team(player, passive), Team(enemy));
             runner.Tick(0.1f);
             Raise(ETrigger.UnitDied, EDuelSide.Enemy, null, 3);
             Assert.AreEqual(0, effect.Calls);
@@ -226,8 +227,33 @@ namespace RunSystem.Tests
         // 마차 모형 없이 대결을 시작하고 시작 사건을 흘려보낸다
         private void Begin()
         {
-            runner.Begin(player, null, enemy, null);
+            runner.Begin(Team(player), Team(enemy));
             runner.Tick(0.1f);
+        }
+
+        // 시간으로 세는 능력은 정한 초마다 발동한다
+        [Test]
+        public void Tick_Timer_FiresEveryInterval()
+        {
+            Place(player, 1, 1, new PieceAbility(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, 2f, ENeighborArea.Self, effect));
+            Begin();
+            for (int i = 0; i < 50; i++) runner.Tick(0.1f);
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 조립 모델의 기물마다 몸을 만들어 한쪽을 준비한다
+        private DuelTeam Team(WagonLayout layout, params PieceAbility[] passives)
+        {
+            List<RunnerPart> bodies = new List<RunnerPart>();
+            foreach (PlacedPart part in layout.Placed)
+            {
+                GameObject item = new GameObject("Body");
+                created.Add(item);
+                RunnerPart body = item.AddComponent<RunnerPart>();
+                typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, part);
+                bodies.Add(body);
+            }
+            return new DuelTeam(layout, null, bodies, passives);
         }
 
         // 같은 사건을 여러 번 일으키고 처리한다
@@ -237,13 +263,13 @@ namespace RunSystem.Tests
             runner.Tick(0.1f);
         }
 
-        // 능력을 가진 한 칸 부품을 만들어 놓는다
-        private PlacedPart Place(WagonLayout layout, int x, int y, params CardAbility[] abilities)
+        // 능력을 가진 한 칸 기물을 만들어 놓는다
+        private PlacedPart Place(WagonLayout layout, int x, int y, params PieceAbility[] abilities)
         {
             WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Turret);
-            SetField(data, "abilities", new List<CardAbility>(abilities));
+            SetField(data, "abilities", new List<PieceAbility>(abilities));
             PlacedPart part = new PlacedPart(data, new Vector2Int(x, y), 0);
             ((List<PlacedPart>)layout.Placed).Add(part);
             return part;
@@ -255,13 +281,13 @@ namespace RunSystem.Tests
             return new EquipmentStat(EStatType.Attack, EStatModType.PercentAdd, value);
         }
 
-        // 부품을 부서진 상태로 만든다
+        // 기물을 부서진 상태로 만든다
         private static void SetBroken(PlacedPart part)
         {
             typeof(PlacedPart).GetProperty(nameof(PlacedPart.IsBroken)).SetValue(part, true);
         }
 
-        // 카드의 비공개 필드를 채운다
+        // 기물의 비공개 필드를 채운다
         private static void SetField(WagonPartData data, string name, object value)
         {
             typeof(WagonPartData).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, value);

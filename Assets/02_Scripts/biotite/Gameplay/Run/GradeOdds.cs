@@ -13,6 +13,7 @@ namespace RunSystem
         [SerializeField, Min(0f)] private float rare;
         [SerializeField, Min(0f)] private float unique;
         [SerializeField, Min(0f)] private float legend;
+        [SerializeField, Min(0f)] private float mythic;
 
         public int FromRound => fromRound;
 
@@ -22,17 +23,19 @@ namespace RunSystem
         /// <param name="rare">레어 비율</param>
         /// <param name="unique">유니크 비율</param>
         /// <param name="legend">레전드 비율</param>
-        public GradeOdds(int fromRound, float normal, float rare, float unique, float legend)
+        /// <param name="mythic">신화 비율</param>
+        public GradeOdds(int fromRound, float normal, float rare, float unique, float legend, float mythic = 0f)
         {
             this.fromRound = fromRound;
             this.normal = normal;
             this.rare = rare;
             this.unique = unique;
             this.legend = legend;
+            this.mythic = mythic;
         }
 
         /// <summary>그 등급이 나올 비율을 준다.</summary>
-        /// <param name="grade">카드 등급</param>
+        /// <param name="grade">기물 등급</param>
         /// <returns>비율, 상점에 없는 등급이면 0</returns>
         public float ChanceOf(EItemGrade grade)
         {
@@ -42,6 +45,7 @@ namespace RunSystem
                 EItemGrade.Rare => rare,
                 EItemGrade.Unique => unique,
                 EItemGrade.Legend => legend,
+                EItemGrade.Mythic => mythic,
                 _ => 0f,
             };
         }

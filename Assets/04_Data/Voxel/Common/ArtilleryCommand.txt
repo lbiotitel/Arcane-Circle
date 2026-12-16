@@ -1,0 +1,62 @@
+# 포병 지휘소 (공용 지원 장치, 가로 2칸) — 망원경과 신호 깃발을 세운 관측 초소, 탄도 지도 탁자
+size 24 22 12
+piece artillery_command
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+1-2 box 1 1 3 10 6 10 wood
+1-2 box 0 7 2 11 7 11 plank
+3-5 box 1 2 3 10 8 10 stone
+3-5 box 1 2 3 10 3 10 stone_dark
+3-5 box 0 9 2 11 9 11 wood
+3-5 box 30 1 1 30 1 1 air
+3-5 box -7 1 1 -7 1 1 air
+3-5 box 0 10 2 0 11 11 wood
+3-5 box 11 10 2 11 11 11 wood
+3-5 box 0 10 11 11 11 11 wood
+1-5 box 4 2 2 7 4 3 coal
+3-5 box 4 2 2 7 6 3 coal
+
+# 망원경
+1-2 box 5 8 6 6 9 7 iron
+1-2 box 5 10 3 6 11 9 brass
+1-2 box 4 9 8 7 12 10 brass
+3-5 box 5 10 6 6 13 7 iron
+3-5 box 5 13 2 6 14 7 brass
+3-5 box 4 13 7 7 16 10 brass
+3-5 box 5 14 11 6 15 11 crystal
+3-5 box 5 13 1 6 14 1 iron
+
+# 지도 탁자
+1-5 box 13 1 3 21 3 9 wood_dark
+1-5 box 12 4 2 22 4 10 wood
+1-5 box 13 5 3 21 5 9 sail
+1-5 box 14 5 4 15 5 5 cloth_red
+1-5 box 16 5 6 17 5 7 cloth_red
+1-5 box 19 5 8 20 5 8 coal
+3-5 box 14 6 7 14 7 7 cloth_blue
+3-5 box 20 6 4 20 7 4 cloth_red
+3-5 box 12 2 10 22 8 11 stone
+3-5 box 13 9 10 14 10 11 iron
+3-5 box 16 9 10 17 10 11 iron
+
+# 신호 깃발
+2-5 box 21 5 10 21 14 10 wood_dark
+2-5 box 16 11 10 20 14 10 cloth_orange
+3-5 box 22 9 10 22 20 10 wood_dark
+3-5 box 16 15 10 21 19 10 cloth_orange
+3-5 box 18 16 9 19 18 9 cloth_white
+4-5 box 0 9 2 11 9 2 gold
+4-5 box 4 13 8 7 16 8 gold
+5 box 5 14 11 6 15 11 glow_ice
+5 box 14 5 4 15 5 5 glow_red
+5 box 22 21 10 22 21 10 glow_gold

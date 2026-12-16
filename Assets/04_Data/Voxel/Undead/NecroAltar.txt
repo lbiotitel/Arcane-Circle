@@ -1,6 +1,6 @@
 # 강령술 제단 (언데드 지원, 1칸) — 관 위로 영혼이 솟고 펼친 책은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card necro_altar
+piece necro_altar
 
 # 받침: Lv1 무덤 흙 → Lv2 묘석 → Lv3 두꺼운 묘석·뼈 모서리 → Lv4 뼈 징 묘석 → Lv5 뼈 징 묘석과 보라 빛 선
 1 box 1 0 1 10 0 10 dirt

@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_PirateKingFleet
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: pirate_king_fleet
+  displayName: "\uD574\uC801\uC655\uC758 \uD568\uB300"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: fafc57002223b264a91391ee78ec2c6b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 546d0cee65b3b8441b555f2ec1e63a2f, type: 3}
+  color: {r: 0.62, g: 0.44, b: 0.43, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 50
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484072
+    - rid: 5861278050403484073
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 880932973756438265, guid: 6e7227ca517577942b077881f4ec772d, type: 3}
+  - {fileID: 2027220208527152917, guid: 4f88184b28daefa458ee07d0f5ff5985, type: 3}
+  - {fileID: 1051432154734423971, guid: 45c00cd34165eba419f150cc3ed19617, type: 3}
+  - {fileID: 8917611643807217735, guid: 6c67d4c4991b2b540bf8fd055fb93808, type: 3}
+  - {fileID: 7529506274174015930, guid: 7b1e7926b3a576f41957654ed89b5296, type: 3}
+  unitAttack: {fileID: 11400000, guid: 57328bcba6fdb5843bc2373fe95cb309, type: 2}
+  unitSquad: 6
+  unitCooldown: 10
+  unitLifetime: 18
+  unitRange: 6
+  unitAnimator: {fileID: 22100000, guid: 3397bc59e777c5242b38892ae7410e4e, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484072
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0
+    - rid: 5861278050403484073
+      type: {class: GoldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 11
+          kind: 1
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 0.2
+        limit: 20

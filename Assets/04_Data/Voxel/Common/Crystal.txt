@@ -1,0 +1,38 @@
+# 마력 수정 (공용 지원, 1칸) — 받침에서 솟은 큰 푸른 수정
+size 12 19 12
+piece crystal
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1-2 cyl 6 6 1 1 4.6 cobble
+3-5 cyl 6 6 2 3 5.4 stone
+4-5 cyl 6 6 3 3 5.6 gold
+
+# 큰 수정
+1 cyl 6 6 2 6 1.8 crystal
+1 cone 6 6 7 4 1.8 crystal
+2 cyl 6 6 2 8 2.3 crystal
+2 cone 6 6 9 5 2.3 crystal
+3-5 cyl 6 6 4 6 2.3 crystal
+3-5 cyl 6 6 7 12 3 crystal
+3-5 cone 6 6 13 7 3 crystal
+1 box 5 3 4 5 6 4 glow_blue
+2 box 5 3 3 5 7 4 glow_blue
+3-5 box 5 6 3 5 13 3 glow_blue
+5 box 6 8 3 6 11 3 glow_ice
+
+# 곁 수정
+1-5 cone 2.5 3.5 1 5 1.5 crystal
+2-5 cone 9.5 3 1 7 1.6 crystal
+3-5 cone 2.5 3.5 3 8 1.8 glow_blue
+3-5 cone 9.5 3 3 9 1.7 crystal
+4-5 cone 9.5 9 3 10 1.8 crystal
+4-5 cone 2.5 9 3 7 1.8 crystal
+5 cone 9.5 3 3 9 1.7 glow_blue
+5 cyl 6 6 4 4 4.6 glow_blue

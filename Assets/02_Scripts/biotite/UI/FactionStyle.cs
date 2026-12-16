@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace UISystem
 {
-    // 종족별 바탕색, 카드 틀과 종족 선택 창이 함께 쓴다
+    // 종족별 바탕색, 기물 틀과 종족 선택 창이 함께 쓴다
     public static class FactionStyle
     {
         /// <summary>종족의 바탕색을 반환한다.</summary>

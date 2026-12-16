@@ -1,0 +1,133 @@
+# 불멸의 성채 (공용 장갑, 3x2칸) — 네 탑과 높은 본성, 성문 위 불사조 문장이 꺼지지 않는다
+size 36 36 24
+piece immortal_citadel
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 24 0 12 35 0 23 plank
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+1 box 24 0 0 35 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 24 0 12 35 0 23 plank
+3 box 24 0 12 35 1 23 stone
+4-5 box 24 0 12 35 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone
+4-5 box 12 0 0 23 1 11 stone_gold
+2 box 24 0 0 35 0 11 plank
+3 box 24 0 0 35 1 11 stone
+4-5 box 24 0 0 35 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+5 box 24 1 0 35 1 0 glow_gold
+
+# 성벽과 탑
+1-2 box 2 1 3 33 6 20 stone
+1-2 box 5 5 6 30 6 17 cobble
+1-2 cyl 4 4 1 9 3.6 stone
+1-2 cyl 32 4 1 9 3.6 stone
+1-2 cyl 4 20 1 9 3.6 stone
+1-2 cyl 32 20 1 9 3.6 stone
+1-2 cone 4 4 10 4 3.8 roof_blue
+1-2 cone 32 4 10 4 3.8 roof_blue
+1-2 cone 4 20 10 4 3.8 roof_blue
+1-2 cone 32 20 10 4 3.8 roof_blue
+3-5 box 2 2 2 33 10 21 stone
+3-5 box 2 2 2 33 3 21 stone_dark
+3-5 box 5 9 5 30 10 18 cobble
+3-5 box 9 11 2 10 12 3 stone
+3-5 box 13 11 2 14 12 3 stone
+3-5 box 17 11 2 18 12 3 stone
+3-5 box 21 11 2 22 12 3 stone
+3-5 box 25 11 2 26 12 3 stone
+3-5 box 9 11 20 10 12 21 stone
+3-5 box 13 11 20 14 12 21 stone
+3-5 box 17 11 20 18 12 21 stone
+3-5 box 21 11 20 22 12 21 stone
+3-5 box 25 11 20 26 12 21 stone
+3-5 cyl 4 4 2 15 4 stone
+3-5 cyl 32 4 2 15 4 stone
+3-5 cyl 4 20 2 15 4 stone
+3-5 cyl 32 20 2 15 4 stone
+3-5 cyl 4 4 2 3 4 stone_dark
+3-5 cyl 32 4 2 3 4 stone_dark
+3-5 cyl 4 20 2 3 4 stone_dark
+3-5 cyl 32 20 2 3 4 stone_dark
+3-5 cyl 4 4 13 13 4 gold
+3-5 cyl 32 4 13 13 4 gold
+3-5 cyl 4 20 13 13 4 gold
+3-5 cyl 32 20 13 13 4 gold
+3-5 cone 4 4 16 6 4 roof_blue
+3-5 cone 32 4 16 6 4 roof_blue
+3-5 cone 4 20 16 6 4 roof_blue
+3-5 cone 32 20 16 6 4 roof_blue
+
+# 본성
+1-2 box 11 7 8 24 13 17 stone
+1-2 gable 10 14 7 25 18 x roof_blue
+3-5 box 10 11 8 25 20 18 stone
+3-5 box 10 11 8 25 11 18 gold
+3-5 box 9 21 7 26 21 19 stone_gold
+3-5 box 9 22 7 10 23 8 stone
+3-5 box 13 22 7 14 23 8 stone
+3-5 box 17 22 7 18 23 8 stone
+3-5 box 21 22 7 22 23 8 stone
+3-5 box 25 22 7 26 23 8 stone
+3-5 box 9 22 18 10 23 19 stone
+3-5 box 13 22 18 14 23 19 stone
+3-5 box 17 22 18 18 23 19 stone
+3-5 box 21 22 18 22 23 19 stone
+3-5 box 25 22 18 26 23 19 stone
+3-5 box 14 22 10 21 25 16 stone
+3-5 cone 18 13.5 26 7 5 roof_blue
+3-5 box 12 14 7 13 17 7 window
+3-5 box 22 14 7 23 17 7 window
+5 box 12 14 7 13 17 7 glow_gold
+5 box 22 14 7 23 17 7 glow_gold
+
+# 성문
+1-2 box 15 1 2 20 5 3 wood_dark
+3-5 box 13 2 0 22 12 3 stone_dark
+3-5 box 15 2 0 20 7 1 wood_dark
+3-5 box 15 4 0 20 4 0 iron
+3-5 box 17 2 0 18 7 0 iron
+3-5 box 13 13 0 22 13 3 gold
+
+# 불사조 문장
+1-2 box 15 12 7 15 12 7 fire
+1-2 box 20 12 7 20 12 7 fire
+1-2 box 15 11 7 16 11 7 fire
+1-2 box 19 11 7 20 11 7 fire
+1-2 box 16 10 7 19 10 7 fire
+1-2 box 17 9 7 18 9 7 fire
+3-5 box 13 19 6 13 19 7 fire
+3-5 box 17 19 6 18 19 7 fire
+3-5 box 22 19 6 22 19 7 fire
+3-5 box 13 18 6 14 18 7 fire
+3-5 box 17 18 6 18 18 7 fire
+3-5 box 21 18 6 22 18 7 fire
+3-5 box 14 17 6 21 17 7 fire
+3-5 box 15 16 6 20 16 7 fire
+3-5 box 17 15 6 18 15 7 fire
+3-5 box 16 14 6 16 14 7 fire
+3-5 box 19 14 6 19 14 7 fire
+5 box 17 18 5 18 18 5 glow_gold
+5 box 16 17 5 19 17 5 glow_gold
+5 box 17 16 5 18 16 5 glow_gold
+3-5 box 16 9 0 19 11 0 cloth_red
+5 box 17 10 0 18 10 0 glow_gold
+5 box 3 21 3 4 23 4 glow_gold
+5 box 31 21 3 32 23 4 glow_gold
+5 box 3 21 19 4 23 20 glow_gold
+5 box 31 21 19 32 23 20 glow_gold
+5 cone 18 13.5 32 5 2 fire

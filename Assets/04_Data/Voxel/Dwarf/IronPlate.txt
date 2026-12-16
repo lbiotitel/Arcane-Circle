@@ -1,6 +1,6 @@
 # 철갑판 (드워프 장갑, 세로 2칸) — z 방향으로 긴 철판 벽, 방패 문양은 양옆과 뒤쪽
 size 12 18 24
-card iron_plate
+piece iron_plate
 
 # 받침: Lv1 자갈 낀 거친 돌 → Lv2 화강암 → Lv3 두꺼운 화강암·황동 모서리 → Lv4 황동 징 화강암 → Lv5 황동 징 화강암과 호박 빛 선
 1 box 2 0 1 9 0 22 cobble

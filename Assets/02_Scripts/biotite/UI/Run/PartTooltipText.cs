@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 부품 툴팁의 글을 구역별로 만든다: 기본 수치, 조건 소제목과 효과, 상태이상 설명 (수치는 강조색, 그 레벨의 값)
+    // 기물 툴팁의 글을 구역별로 만든다: 기본 수치, 조건 소제목과 효과, 상태이상 설명 (수치는 강조색, 그 레벨의 값)
     public static class PartTooltipText
     {
         private const string HEADER_FORMAT = "<align=center><color=#A8ADC4>{0}</color></align>";   // 조건 소제목
@@ -14,7 +14,7 @@ namespace UISystem
         private static readonly Regex numbers = new Regex(@"[+\-×]?\d+(?:\.\d+)?(?:%|배)?(?!칸)");   // "8칸" 같은 범위 이름은 뺀다
 
         /// <summary>공격·소환과 체력 같은 기본 수치를 쓴다.</summary>
-        /// <param name="data">부품</param>
+        /// <param name="data">기물</param>
         /// <param name="level">레벨</param>
         /// <returns>한두 줄 글</returns>
         public static string BaseStats(WagonPartData data, int level)
@@ -22,14 +22,14 @@ namespace UISystem
             double scale = LevelScale(level);
             if (data.Kind == EWagonPartKind.Plank) return "마차 바닥을 넓힌다";
             string hp = $"체력 {data.Hp * scale:0}";
-            if (data.Kind == EWagonPartKind.Barracks && data is BarracksCardData barracks) return Highlight($"{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(level)}명\n{hp}");
-            if (!(data is TurretCardData turret)) return Highlight(hp);
+            if (data.Kind == EWagonPartKind.Barracks && data is BarracksPieceData barracks) return Highlight($"{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(level)}명\n{hp}");
+            if (!(data is TurretPieceData turret)) return Highlight(hp);
             StatBlock block = turret.TurretStats;
             return Highlight($"공격력 {block.GetBaseValue(EStatType.Attack) * scale:0.#}   초당 {block.GetBaseValue(EStatType.AttackSpeed):0.#}회\n사거리 {block.GetBaseValue(EStatType.AttackRange):0}m   {hp}");
         }
 
-        /// <summary>주는 스탯·골드·이웃 보너스·능력을 조건 소제목 아래 효과로 묶어 쓴다.</summary>
-        /// <param name="data">부품</param>
+        /// <summary>주는 스탯·골드·규칙·능력을 조건 소제목 아래 효과로 묶어 쓴다.</summary>
+        /// <param name="data">기물</param>
         /// <param name="level">레벨</param>
         /// <returns>여러 구역 글, 효과가 없으면 빈 글</returns>
         public static string Effects(WagonPartData data, int level)
@@ -38,8 +38,8 @@ namespace UISystem
             List<(string header, List<string> lines)> sections = new List<(string header, List<string> lines)>();
             foreach (EquipmentStat stat in data.Stats) AddLine(sections, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", StatLine(stat, scale));
             if (data.RoundGold > 0f) AddLine(sections, "매 판", $"골드 +{data.RoundGold * scale:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}");
-            AddBonuses(sections, data.NeighborBonuses, scale);
-            foreach (CardAbility ability in data.Abilities) AddLine(sections, AbilityText.Condition(ability, level), AbilityText.ShortEffect(ability, level));
+            foreach (PieceRule rule in data.Rules) AddLine(sections, rule.Header(), rule.Describe(scale));
+            foreach (PieceAbility ability in data.Abilities) AddLine(sections, AbilityText.Condition(ability, level), AbilityText.ShortEffect(ability, level));
             StringBuilder text = new StringBuilder();
             foreach ((string header, List<string> lines) in sections)
             {
@@ -51,32 +51,22 @@ namespace UISystem
         }
 
         /// <summary>능력이 거는 상태이상마다 설명 한 줄을 쓴다.</summary>
-        /// <param name="data">부품</param>
+        /// <param name="data">기물</param>
         /// <param name="level">레벨</param>
         /// <returns>예: "화상: 초당 피해 40%", 없으면 빈 글</returns>
         public static string Statuses(WagonPartData data, int level)
         {
             List<string> lines = new List<string>();
-            foreach (CardAbility ability in data.Abilities)
-                if (ability.Effect is StatusEffect status) lines.Add($"{status.Name}: {Highlight(status.Detail(LevelScale(level)))}");
-            return string.Join("\n", lines);
-        }
-
-        /// <summary>같은 범위에 같은 보너스를 주는 종류를 한 소제목으로 묶어 더한다.</summary>
-        /// <param name="sections">구역 목록</param>
-        /// <param name="bonuses">이웃 보너스</param>
-        /// <param name="scale">레벨 배율</param>
-        private static void AddBonuses(List<(string header, List<string> lines)> sections, IReadOnlyList<NeighborBonus> bonuses, double scale)
-        {
-            List<(ENeighborArea area, string line, List<EWagonPartKind> kinds)> groups = new List<(ENeighborArea area, string line, List<EWagonPartKind> kinds)>();
-            foreach (NeighborBonus bonus in bonuses)
+            foreach (PieceAbility ability in data.Abilities)
             {
-                string line = StatLine(bonus.Stat, scale) + (bonus.Growing ? " (판마다 누적)" : string.Empty);
-                int index = groups.FindIndex(group => group.area == bonus.Area && group.line == line);
-                if (index >= 0) groups[index].kinds.Add(bonus.TargetKind);
-                else groups.Add((bonus.Area, line, new List<EWagonPartKind> { bonus.TargetKind }));
+                foreach (AbilityEffect effect in ability.Effects)
+                {
+                    if (!(effect is StatusEffect status)) continue;
+                    string line = $"{status.Name}: {Highlight(status.Detail(LevelScale(level)))}";
+                    if (!lines.Contains(line)) lines.Add(line);
+                }
             }
-            foreach ((ENeighborArea area, string line, List<EWagonPartKind> kinds) in groups) AddLine(sections, $"{EquipmentText.AreaName(area)} {EquipmentText.KindNames(kinds)}", line);
+            return string.Join("\n", lines);
         }
 
         /// <summary>같은 소제목이 있으면 그 밑에, 없으면 새 구역에 한 줄을 더한다.</summary>

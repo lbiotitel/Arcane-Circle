@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_MossRune
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: moss_rune
+  displayName: "\uC774\uB07C \uB8EC\uC11D"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: af4379bb2891e9c45b7f119ed1d43d43, type: 3}
+  blockIcon: {fileID: 21300000, guid: 869c459506b71674bb69dc59293d05af, type: 3}
+  color: {r: 0.49, g: 0.5, b: 1, a: 1}
+  kind: 6
+  tags: 0300000005000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403483963
+  - rid: 5861278050403483964
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7156458894939188331, guid: 8b6c61c41e74f6340a8e22ba8fc442f5, type: 3}
+  - {fileID: 2534164412446753805, guid: 7264e0cfc96328f4a9390402da63fb2e, type: 3}
+  - {fileID: 6754784606409897889, guid: 9f73b92e97dddd841886015573e94a0d, type: 3}
+  - {fileID: 2590924098977971719, guid: 046cf627558aa094190aea2a07bcfaf3, type: 3}
+  - {fileID: 7822276810009888157, guid: 062360058598d994eac12e28828cfecd, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483963
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 02000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 23
+          modType: 0
+          value: 4
+        growing: 1
+        condition: 0
+    - rid: 5861278050403483964
+      type: {class: TransformRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        rounds: 4
+        result: {fileID: 11400000, guid: 63f95a9bccc5b5843ac557568f8e7f01, type: 2}
+        randomGrade: 0

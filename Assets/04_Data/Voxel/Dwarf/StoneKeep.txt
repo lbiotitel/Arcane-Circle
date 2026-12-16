@@ -1,6 +1,6 @@
 # 돌 요새 (드워프 성, 마부 자리 1칸) — 낮고 두꺼운 화강암 성 위에서 쌍포 머리가 돈다
 size 12 21 12
-card dwarfcastle
+piece dwarfcastle
 head 6 7 6 1
 head 6 9 6 2
 head 6 10 6 3

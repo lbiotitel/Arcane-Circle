@@ -1,6 +1,6 @@
 # 기사단 막사 (인간 유닛, 가로 2칸) — 입구·간판은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 24 21 12
-card knightbarracks
+piece knightbarracks
 
 # 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 돌·금 모서리 → Lv4 금 징 돌 → Lv5 금 징 돌과 파란 빛 선
 1 box 1 0 1 22 0 10 cobble

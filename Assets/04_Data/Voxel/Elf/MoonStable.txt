@@ -1,6 +1,6 @@
 # 달빛 기병 마구간 (엘프 유닛, 가로 2칸) — 흰 말은 카메라가 보는 뒤쪽(z 낮은 쪽)에 선다
 size 24 20 12
-card moon_stable
+piece moon_stable
 
 # 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
 1 box 1 0 1 22 0 10 cobble

@@ -1,6 +1,6 @@
 # 해골 막사 (언데드 유닛, 1칸) — 무덤과 납골당 문은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card boneyard
+piece boneyard
 
 # 받침: Lv1 무덤 흙 → Lv2 묘석 → Lv3 두꺼운 묘석·뼈 모서리 → Lv4 뼈 징 묘석 → Lv5 뼈 징 묘석과 보라 빛 선
 1 box 1 0 1 10 0 10 dirt

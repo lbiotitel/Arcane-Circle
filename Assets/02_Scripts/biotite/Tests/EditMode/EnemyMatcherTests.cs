@@ -60,12 +60,12 @@ namespace RunSystem.Tests
             }
         }
 
-        // 저장된 배치 파일의 모든 부품이 지금 카드로 그대로 놓인다
+        // 저장된 배치 파일의 모든 기물이 지금 기물로 그대로 놓인다
         [Test]
         public void Restore_SavedFile_PlacesEveryPart()
         {
-            List<WagonPartData> cards = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<WagonPartData> pieces = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
             WagonData data = AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
             TextAsset file = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/04_Data/EnemyWagons.json");
             WagonSnapshotBook book = JsonUtility.FromJson<WagonSnapshotBook>(file.text);
@@ -73,25 +73,25 @@ namespace RunSystem.Tests
             foreach (WagonSnapshot wagon in book.Wagons)
             {
                 WagonLayout layout = data.CreateLayout();
-                Assert.AreEqual(0, wagon.Restore(layout, cards), $"{wagon.Round}판 {wagon.Faction} {wagon.Name}");
+                Assert.AreEqual(0, wagon.Restore(layout, pieces), $"{wagon.Round}판 {wagon.Faction} {wagon.Name}");
                 foreach (PartSnapshot saved in wagon.Parts)
-                    Assert.IsTrue(Exists(layout, saved), $"{wagon.Round}판 {wagon.Faction} {saved.CardId}");
+                    Assert.IsTrue(Exists(layout, saved), $"{wagon.Round}판 {wagon.Faction} {saved.PieceId}");
             }
         }
 
-        // 적으로 세우면 왼쪽 열 부품이 오른쪽 열로 가고 빠지는 부품이 없다
+        // 적으로 세우면 왼쪽 열 기물이 오른쪽 열로 가고 빠지는 기물이 없다
         [Test]
         public void Restore_Mirrored_FlipsColumnsWithoutLoss()
         {
-            List<WagonPartData> cards = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<WagonPartData> pieces = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
             WagonData data = AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
             foreach (WagonSnapshot wagon in JsonUtility.FromJson<WagonSnapshotBook>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/04_Data/EnemyWagons.json").text).Wagons)
             {
                 WagonLayout normal = data.CreateLayout();
                 WagonLayout mirrored = data.CreateLayout();
-                wagon.Restore(normal, cards);
-                Assert.AreEqual(0, wagon.Restore(mirrored, cards, true));
+                wagon.Restore(normal, pieces);
+                Assert.AreEqual(0, wagon.Restore(mirrored, pieces, true));
                 foreach (PlacedPart part in normal.Placed)
                 {
                     Vector2Int cell = part.Position + part.Cells[0];
@@ -101,11 +101,11 @@ namespace RunSystem.Tests
             }
         }
 
-        // 적힌 카드·자리·회전·레벨 그대로 놓인 부품이 있는지 본다
+        // 적힌 기물·자리·회전·레벨 그대로 놓인 기물이 있는지 본다
         private static bool Exists(WagonLayout layout, PartSnapshot saved)
         {
             foreach (PlacedPart part in layout.Placed)
-                if (part.Data.Id == saved.CardId && part.Position == saved.Position && part.Rotation == saved.Rotation && part.Level == saved.Level) return true;
+                if (part.Data.Id == saved.PieceId && part.Position == saved.Position && part.Rotation == saved.Rotation && part.Level == saved.Level) return true;
             return false;
         }
 

@@ -1,6 +1,6 @@
 # 화염 포탑 (데몬 포탑, 1칸) — 현무암 탑 위에서 용 머리 화염포가 돈다
 size 12 21 12
-card fire_turret
+piece fire_turret
 head 6 5 6 1
 head 6 8 6 2
 head 6 11 6 3

@@ -38,7 +38,7 @@ public static class ConsoleCommands
         console.Register("Skip Day", "Skip Day", SkipDay);
         console.Register("Add Loot", "Add Loot <전리품 id> [수량]", AddLoot, LootIds);
         console.Register("Add All Loot", "Add All Loot [수량]", AddAllLoot);
-        console.Register("Add All Card", "Add All Card", AddAllCard);
+        console.Register("Add All Piece", "Add All Piece", AddAllPiece);
     }
 
     /// <summary>하루 시각을 바꾼다.</summary>
@@ -128,19 +128,19 @@ public static class ConsoleCommands
         return $"전리품 {kinds}종을 {count}개씩 넣음";
     }
 
-    /// <summary>계약한 종족의 카드를 종류별로 한 장씩 창고에 넣는다.</summary>
+    /// <summary>계약한 종족의 기물을 종류별로 하나씩 창고에 넣는다.</summary>
     /// <param name="args">없음</param>
     /// <returns>결과 메시지</returns>
-    private static string AddAllCard(string[] args)
+    private static string AddAllPiece(string[] args)
     {
-        if (args.Length != 0) return "사용법: Add All Card";
+        if (args.Length != 0) return "사용법: Add All Piece";
         RunnerController runner = UnityEngine.Object.FindFirstObjectByType<RunnerController>();
         if (runner == null) return "판 진행 중이 아님 (RunScene에서만 쓸 수 있음)";
         RunContext context = runner.Context;
         HashSet<WagonPartData> given = new HashSet<WagonPartData>();
-        foreach (WagonPartData card in context.Deck.Cards)
-            if (card.Faction == context.Faction && given.Add(card)) context.Layout.AddToStorage(card);
-        return $"{EquipmentText.FactionName(context.Faction)} 카드 {given.Count}장을 창고에 넣음";
+        foreach (WagonPartData piece in context.Deck.Pieces)
+            if (piece.Faction == context.Faction && given.Add(piece)) context.Layout.AddToStorage(piece);
+        return $"{EquipmentText.FactionName(context.Faction)} 기물 {given.Count}개를 창고에 넣음";
     }
 
     /// <summary>자동완성용 스킬 id 목록을 만든다.</summary>

@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_IceHarpoon
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: ice_harpoon
+  displayName: "\uC5BC\uC74C \uC791\uC0B4\uD3EC"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: dc5619fd55c8b3d4392a6c59068b64a1, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2a6e7de47fd747141945b1c001475cbf, type: 3}
+  color: {r: 0.42, g: 0.7, b: 0.7, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483791
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 1
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483792
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 577590960705823516, guid: 002d1715f333322449f8a5d89cead23f, type: 3}
+  - {fileID: 7896538417729698286, guid: c0fb2856a51139546ad94565c07f322f, type: 3}
+  - {fileID: 3706117884014955853, guid: 3e95a5218c6909049ac4260f5a7c401d, type: 3}
+  - {fileID: 7704078987069717887, guid: 31b643a614b9fad41ab2f37928b8532a, type: 3}
+  - {fileID: 5861783293489848196, guid: 8dac6d49d2d40ab45863e4ae2f45882d, type: 3}
+  attack: {fileID: 11400000, guid: d24b6d9a374672242b2aac967165e777, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 4
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 20
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483791
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0
+    - rid: 5861278050403483792
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 3
+        place: 0
+        burnMultiplier: 0

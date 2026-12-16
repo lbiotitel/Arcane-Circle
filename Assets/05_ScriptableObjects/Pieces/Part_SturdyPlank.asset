@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SturdyPlank
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: sturdy_plank
+  displayName: "\uD2BC\uD2BC\uD55C \uD310\uC790"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 61e045f715e4d2f47ba4fba1c817310b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 3a4864bafd8a7b74fbda0bdbd2936ab1, type: 3}
+  color: {r: 0.74, g: 0.36, b: 0.37, a: 1}
+  kind: 0
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 0
+  stats: []
+  rules:
+  - rid: 5861278050403483949
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1910790486308536024, guid: aac5d1133e4bfe14c872425b66de284c, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483949
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 6
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 23
+          modType: 0
+          value: 10
+        growing: 0
+        condition: 0

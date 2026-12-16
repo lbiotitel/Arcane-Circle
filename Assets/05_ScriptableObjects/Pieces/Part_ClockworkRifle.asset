@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_ClockworkRifle
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: clockwork_rifle
+  displayName: "\uC815\uBC00 \uD0DC\uC5FD\uCD1D"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: bd7ce3ed03ed5d147a094c5d0a7e21ca, type: 3}
+  blockIcon: {fileID: 21300000, guid: 6984b3e636e045d4db5609a018dd3aa8, type: 3}
+  color: {r: 0.72, g: 0.78, b: 0.67, a: 1}
+  kind: 1
+  tags: 0100000005000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats:
+  - type: 9
+    modType: 0
+    value: 0.3
+  rules:
+  - rid: 5861278050403483804
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1484077956114794710, guid: 3f18d3873fde55d45a01aae66dc2f999, type: 3}
+  - {fileID: 6394120877119869537, guid: 8c05659a26e87e04994e669459701625, type: 3}
+  - {fileID: 8347334084415054354, guid: 5150331646aecda4da842270b7803ad4, type: 3}
+  - {fileID: 1756951241357259376, guid: a5eaa88d55f61c64bb6ab210399fbc41, type: 3}
+  - {fileID: 4243107682834896065, guid: 3a6275ab1463a2f44b1b54c5dc961f01, type: 3}
+  attack: {fileID: 11400000, guid: e9e31e29b0a3c4f4194005c7de0f2141, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 22
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483804
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 13
+        value: 3
+        max: 0
+        status: 0

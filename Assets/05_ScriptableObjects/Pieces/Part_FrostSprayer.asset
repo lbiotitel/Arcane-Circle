@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_FrostSprayer
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: frost_sprayer
+  displayName: "\uC11C\uB9AC \uBD84\uC0AC\uAE30"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 3587aea3defdd2342b8bd9aeecd7cbcb, type: 3}
+  blockIcon: {fileID: 21300000, guid: 160d0a2a13bc1ce429c4f7002cfcd93f, type: 3}
+  color: {r: 0.64, g: 0.71, b: 0.67, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules:
+  - rid: 5861278050403483771
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483772
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5819123748938092013, guid: b52bdb0a7314f4348b70dd4462c8e3b8, type: 3}
+  - {fileID: 2132236624927795137, guid: da3719c72735ce8418bf13b9763a1115, type: 3}
+  - {fileID: 6034561557722205478, guid: b9950cfb6ed281449b0e0381abeec7a5, type: 3}
+  - {fileID: 5501246570170767288, guid: 00473544baa9d3744b90d23425aa8fee, type: 3}
+  - {fileID: 5109224096664406733, guid: fedc0bb562ee08041a1ee82b1fc00f66, type: 3}
+  attack: {fileID: 11400000, guid: 403e7f1d1e4f1c84cb70ac817750c59a, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 13
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483771
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 4
+        value: 0.3
+        max: 0
+        status: 1
+    - rid: 5861278050403483772
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0

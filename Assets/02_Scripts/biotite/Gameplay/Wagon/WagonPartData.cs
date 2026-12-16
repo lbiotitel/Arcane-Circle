@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 부품 카드, 출신 종족·종류·태그·격자 모양·스탯·이웃 보너스를 가진다 (포탑·막사는 하위 카드가 종류별 값을 더 가진다)
+    // 마차 기물, 출신 종족·종류·태그·격자 모양·스탯·규칙·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
     [CreateAssetMenu(fileName = "NewWagonPart", menuName = "Prototype/Wagon Part")]
     public class WagonPartData : ItemData
     {
@@ -16,18 +16,20 @@ namespace WagonSystem
         [SerializeField] private Sprite blockIcon;   // 바닥이 격자에 맞고 높이가 한 칸 위로 솟는 앞면 그림, 모형이 없으면 빈다
         [SerializeField] private Color color = Color.gray;   // 조립 창 칸 색·임시 모형 색
         [SerializeField] private EWagonPartKind kind;
-        [SerializeField] private List<ECardTag> tags = new List<ECardTag>();   // 역할 태그
+        [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();   // 역할 태그
         [SerializeField] private List<Vector2Int> shape = new List<Vector2Int> { Vector2Int.zero };   // 차지하는 칸 (왼쪽 위 기준, y는 뒤쪽)
         private Vector2Int[][] rotatedCells;   // 회전 단계별 칸, 처음 쓸 때 만든다
 
-        [SerializeField, Min(0f)] private float hp = 20f;   // 부품 체력, 마차 체력은 놓인 부품의 합이다 (판자는 쓰지 않음)
+        [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 마차 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
         [SerializeField] private List<EquipmentStat> stats = new List<EquipmentStat>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
-        [SerializeField] private List<NeighborBonus> neighborBonuses = new List<NeighborBonus>();
-        [SerializeField] private List<CardAbility> abilities = new List<CardAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
+        [SerializeReference] private List<PieceRule> rules = new List<PieceRule>();   // 늘 걸려 있는 규칙
+        [SerializeField] private List<PieceAbility> abilities = new List<PieceAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
         [SerializeField] private bool goldNeedsIntact;       // 지난 대결에서 부서지지 않아야 골드를 주는지
+
+        [SerializeField] private bool notSold;   // 상점에 나오지 않는지 (합체·변신·추가 기물)
 
         [SerializeField] private List<GameObject> levelModels = new List<GameObject>();   // 레벨 순서 3D 모형, 비우면 종류별 임시 도형
 
@@ -36,16 +38,25 @@ namespace WagonSystem
         public Sprite BlockIcon => blockIcon;
         public Color Color => color;
         public EWagonPartKind Kind => kind;
-        public IReadOnlyList<ECardTag> Tags => tags;
+        public IReadOnlyList<EPieceTag> Tags => tags;
         public float Hp => hp;
         public IReadOnlyList<EquipmentStat> Stats => stats;
-        public IReadOnlyList<NeighborBonus> NeighborBonuses => neighborBonuses;
-        public IReadOnlyList<CardAbility> Abilities => abilities;
+        public IReadOnlyList<PieceRule> Rules => rules;
+        public IReadOnlyList<PieceAbility> Abilities => abilities;
         public float RoundGold => roundGold;
         public bool GoldNeedsIntact => goldNeedsIntact;
+        public bool NotSold => notSold;
+
+        /// <summary>그 태그가 있는지 확인한다.</summary>
+        /// <param name="tag">역할 태그</param>
+        /// <returns>있는지</returns>
+        public bool HasTag(EPieceTag tag)
+        {
+            return tags.Contains(tag);
+        }
 
         /// <summary>레벨에 맞는 3D 모형을 돌려준다 (목록보다 높으면 마지막 모형).</summary>
-        /// <param name="level">부품 레벨 (1부터)</param>
+        /// <param name="level">기물 레벨 (1부터)</param>
         /// <returns>모형 프리팹, 없으면 null</returns>
         public GameObject GetModel(int level)
         {

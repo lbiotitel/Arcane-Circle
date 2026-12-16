@@ -1,0 +1,42 @@
+# 도박사의 주사위 (공용 지원 장치, 1칸) — 초록 융단 위에 겹쳐 쌓인 붉은 주사위와 흰 주사위, 칩
+size 12 17 12
+piece gambler_dice
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+1-5 box 1 1 1 10 1 10 cloth_green
+3-5 box 0 2 0 11 2 11 cloth_green
+1-2 box 2 2 4 5 5 7 cloth_red
+1-2 box 3 3 3 4 4 3 cloth_white
+1-2 box 7 2 3 9 4 5 cloth_white
+1-2 box 8 3 2 8 3 2 coal
+3-5 box 0 3 3 6 9 9 cloth_red
+3-5 box 1 4 2 1 4 3 cloth_white
+3-5 box 5 4 2 5 4 3 cloth_white
+3-5 box 3 6 2 3 6 3 cloth_white
+3-5 box 1 8 2 1 8 3 cloth_white
+3-5 box 5 8 2 5 8 3 cloth_white
+3-5 box 3 10 4 8 15 9 cloth_white
+3-5 box 4 11 3 4 14 3 coal
+3-5 box 4 12 3 4 12 3 air
+3-5 box 7 11 3 7 11 3 coal
+3-5 box 7 13 3 7 13 3 coal
+3-5 box 7 15 3 7 15 3 coal
+3-5 box 4 16 5 4 16 5 coal
+3-5 box 7 16 8 7 16 8 coal
+3-5 cyl 9 2.5 3 3 1.9 gold
+3-5 cyl 9 2.5 4 4 1.9 cloth_blue
+3-5 cyl 9 2.5 5 5 1.9 gold
+3-5 box 8 3 7 11 7 10 cloth_white
+3-5 box 9 5 6 10 6 6 coal
+4-5 box 0 2 0 11 2 0 gold
+5 box 4 11 3 4 14 3 glow_gold
+5 box 4 12 3 4 12 3 air
+5 box 7 11 3 7 11 3 glow_gold
+5 box 7 13 3 7 13 3 glow_gold
+5 box 7 15 3 7 15 3 glow_gold
+5 cyl 9 2.5 6 6 1.9 glow_gold

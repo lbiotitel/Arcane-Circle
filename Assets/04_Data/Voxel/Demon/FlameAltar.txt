@@ -1,6 +1,6 @@
 # 불꽃 제단 (데몬 성, 마부 자리 1칸) — 제단 위에서 불을 담은 뿔 해골 머리가 돈다
 size 12 21 12
-card demoncastle
+piece demoncastle
 head 6 5 6 1
 head 6 8 6 2
 head 6 11 6 3

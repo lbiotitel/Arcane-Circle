@@ -28,13 +28,26 @@ MonoBehaviour:
     triggerSide: 2
     triggerArea: 5
     triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
     every: 1
     maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
     targetArea: 5
     targetKinds: 0100000007000000
-    effect:
-      rid: 5861278036479706051
-  cards:
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483982
+  pieces:
   - {fileID: 11400000, guid: 51072f216f5e5bf46b94ebcca59034bf, type: 2}
   - {fileID: 11400000, guid: fa8b691567191a64f89b4767d5f4a6ec, type: 2}
   - {fileID: 11400000, guid: ca43c08e1934ed64f913c65fbf10935a, type: 2}
@@ -49,12 +62,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278036479706051
+    - rid: 5861278050403483982
       type: {class: BoostEffect, ns: WagonSystem, asm: Game}
       data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
         stat:
           type: 25
           modType: 1
           value: 0.2
         duration: 5
         wholeRun: 0
+        max: 0

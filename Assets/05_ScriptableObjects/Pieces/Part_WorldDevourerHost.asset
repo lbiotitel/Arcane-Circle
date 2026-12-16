@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_WorldDevourerHost
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: world_devourer_host
+  displayName: "\uC138\uACC4\uB97C \uC0BC\uD0A8 \uAD70\uC138"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: ecc9dfc59da582049a02bf1d89d252db, type: 3}
+  blockIcon: {fileID: 21300000, guid: 525593c38c02d65478bc27726416e292, type: 3}
+  color: {r: 0.56, g: 0.69, b: 0.57, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 80
+  stats: []
+  rules:
+  - rid: 5861278050403484031
+  abilities:
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484032
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7567833889033859031, guid: ce456e2b624977d4798aa650dd052416, type: 3}
+  - {fileID: 687813307184381145, guid: 27482f9761668f94eba4a780b227d8b9, type: 3}
+  - {fileID: 4148880839215219308, guid: 22cb2d7af1f09344799192be77685779, type: 3}
+  - {fileID: 2828504024861552975, guid: 64cb8216560368b4bb1bde1349ef36e3, type: 3}
+  - {fileID: 8856232354858233197, guid: f4bf119c281e449449acf05c7bde945f, type: 3}
+  unitAttack: {fileID: 11400000, guid: 124918ca2decae1488e6835ce04b5dcd, type: 2}
+  unitSquad: 8
+  unitCooldown: 10
+  unitLifetime: 24
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: c39b78023a4fb154bb64288bb6cd8d89, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484031
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 39
+        value: 15
+        max: 20
+        status: 0
+    - rid: 5861278050403484032
+      type: {class: SquadGrowEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        add: 1
+        max: 10
+        doubles: 0

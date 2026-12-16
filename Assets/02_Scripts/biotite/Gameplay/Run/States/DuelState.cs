@@ -28,6 +28,7 @@ namespace RunStates
             context.Duel.OnEnemyWrecked += HandleEnemyWrecked;
             context.WagonEntity.OnDied += HandleWagonDied;
             context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
+            context.SpeedUI.Show();
         }
 
         /// <summary>적 마차가 나란해지면 싸움을 켠다.</summary>
@@ -46,6 +47,7 @@ namespace RunStates
             context.WagonEntity.OnDied -= HandleWagonDied;
             context.Duel.SetFighting(false);
             context.Camera.SetRunView();
+            context.SpeedUI.Hide();
         }
 
         /// <summary>이기면 늦게 온 투사체에 지지 않게 체력을 채우고 적이 부서지는 연출 뒤 결과로 넘긴다.</summary>
@@ -53,7 +55,7 @@ namespace RunStates
         {
             if (decided) return;
             decided = true;
-            context.PartGold = context.Layout.GetRoundGold();   // 부품을 고치기 전에 부서졌는지 본다
+            context.PartGold = context.Layout.GetRoundGold();   // 기물을 고치기 전에 부서졌는지 본다
             context.Won = true;
             context.Duel.SetFighting(false);
             context.WagonEntity.Refill();
@@ -66,7 +68,7 @@ namespace RunStates
         {
             if (decided) return;
             decided = true;
-            context.PartGold = context.Layout.GetRoundGold();   // 부품을 고치기 전에 부서졌는지 본다
+            context.PartGold = context.Layout.GetRoundGold();   // 기물을 고치기 전에 부서졌는지 본다
             context.Won = false;
             Finish();
         }

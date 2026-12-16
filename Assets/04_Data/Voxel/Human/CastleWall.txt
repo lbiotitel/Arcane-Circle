@@ -1,6 +1,6 @@
 # 성벽 (인간 장갑, 세로 3칸) — 벽은 z 방향으로 길다
 size 12 20 36
-card castle_wall
+piece castle_wall
 
 # 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 돌·금 모서리 → Lv4 금 징 돌 → Lv5 금 징 돌과 파란 빛 선
 1 box 2 0 0 9 0 35 cobble

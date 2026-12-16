@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_SealTurret
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: seal_turret
+  displayName: "\uBD09\uC1C4 \uD3EC\uD0D1"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 77cde300de8bfcc42ae77be3114d69cd, type: 3}
+  blockIcon: {fileID: 21300000, guid: 82a890b16aa7fd9478fd2d6f9ea48138, type: 3}
+  color: {r: 0.45, g: 0.8, b: 0.75, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 5
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483802
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6347458865427861800, guid: ad711ea0da754904ca2d6dae871b7697, type: 3}
+  - {fileID: 8187918180385384068, guid: 58c1ebc1e4531584482ab673b4e72bd7, type: 3}
+  - {fileID: 6927626038625842785, guid: e6f051641688ed14585d2fa01394d05e, type: 3}
+  - {fileID: 4336236277377233176, guid: 0f5ed5dd3bfd6a546b7eda3eeac8d5fd, type: 3}
+  - {fileID: 8919181275458710788, guid: 0731420024f168f438c951f82cd42d94, type: 3}
+  attack: {fileID: 11400000, guid: 0789c613d4570e941846d991d53e2300, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 18
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483802
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 4
+        place: 0
+        burnMultiplier: 0

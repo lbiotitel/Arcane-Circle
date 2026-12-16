@@ -1,6 +1,6 @@
 # 폭죽 발사대 (공용 포탑, ㅗ자 4칸) — 앞줄 가운데에서 발사관 묶음이 돌고 양옆에 폭죽 상자를 둔다
 size 36 24 24
-card firework_launcher
+piece firework_launcher
 head 18 7 18
 muzzle 18 12 23 1-3
 muzzle 18 14 24 4-5

@@ -1,6 +1,6 @@
 # 고위 악마 소환문 (데몬 유닛, 가로 2칸) — 문은 카메라가 보는 뒤쪽(z 낮은 쪽)을 본다
 size 24 21 12
-card high_demon_gate
+piece high_demon_gate
 
 # 받침: Lv1 그을린 흙 → Lv2 현무암 → Lv3 두꺼운 현무암·뿔 모서리 → Lv4 용암 징 현무암 → Lv5 용암 징 현무암과 용암 선
 1 box 1 0 1 22 0 10 soil

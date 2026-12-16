@@ -10,7 +10,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성 카드·패시브를 보여 주며 계약·뒤로를 알린다
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성 기물·패시브를 보여 주며 계약·뒤로를 알린다
     public class FactionSelectUI : MonoBehaviour
     {
         private const float PANEL_TINT = 0.45f;   // 왕 뒤 면에 섞을 종족색 비율
@@ -44,7 +44,7 @@ namespace UISystem
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button backButton;
 
-        [SerializeField] private PartCardView castleCard;   // 그 종족만 쓰는 성
+        [SerializeField] private PieceView castlePiece;   // 그 종족만 쓰는 성
         [SerializeField] private TMP_Text passiveText;
 
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
@@ -116,7 +116,7 @@ namespace UISystem
             bigKing.Play(faction.KingFrames);
             nameText.text = faction.DisplayName;
             summaryText.text = faction.Summary;
-            castleCard.Show(faction.Castle);
+            castlePiece.Show(faction.Castle);
             passiveText.text = string.Join("\n", faction.Passives.Select(passive => AbilityText.Line(passive, 1)));
             PlaySwitch(FactionStyle.GetColor(faction.Faction), kingButtons[index].transform.localPosition);
         }

@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_GiantCamp
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: giant_camp
+  displayName: "\uAC70\uC778 \uC57C\uC601\uC9C0"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 073f6ccc9e0fa6b409a9edcb1398bad5, type: 3}
+  blockIcon: {fileID: 21300000, guid: 157db7b12cf8c9c4ab96a8811c5eb458, type: 3}
+  color: {r: 0.68, g: 0.49, b: 0.54, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 50
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483917
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 6
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483918
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 10664056833382442, guid: fac95bd538d945848b39d461c85522d3, type: 3}
+  - {fileID: 4925813699744358245, guid: 13052a33c85c6da4b82b56847544ea16, type: 3}
+  - {fileID: 789625177897238190, guid: 7f5078d79e7a6d84fb8e4e51cb51fd5e, type: 3}
+  - {fileID: 8541636367894210471, guid: 4f50a6a29b1ab22488df9a5cfba47b0f, type: 3}
+  - {fileID: 5084038724141419567, guid: 6c4bb6e7bb37ea64dab66711a2549ccf, type: 3}
+  unitAttack: {fileID: 11400000, guid: e0b3661419f54754eb6683692cf7900e, type: 2}
+  unitSquad: 2
+  unitCooldown: 18
+  unitLifetime: 28
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: 180fcf2fe1108db408645cd6487e10c5, type: 2}
+  unitScale: 1.6
+  unitHpScale: 5
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483917
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 3
+        place: 0
+        burnMultiplier: 0
+    - rid: 5861278050403483918
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000}
+        unitName: "\uC791\uC740 \uAC70\uC778"
+        count: 3
+        size: 0.6
+        strength: 0.3

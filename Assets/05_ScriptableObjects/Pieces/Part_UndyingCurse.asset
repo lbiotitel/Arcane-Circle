@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_UndyingCurse
+  m_EditorClassIdentifier: Game::WagonSystem.SpellCardData
+  id: undying_curse
+  displayName: "\uBD88\uC0AC\uC758 \uC800\uC8FC"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 200a42069f8cdf544ae421b29477acb2, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8cb39e8656e36364ab70418470cdd500, type: 3}
+  color: {r: 0.6509804, g: 0.54901963, b: 0.8509804, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484075
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8280928424175809272, guid: 689ffb25bba4658448a1f525e0307227, type: 3}
+  - {fileID: 7725274872511825238, guid: f04ff1f8fbba8b94091e7b1449ecb758, type: 3}
+  - {fileID: 3467285907708470295, guid: ea65723afe119ac4f8b37f0aa9926e03, type: 3}
+  - {fileID: 566242441450043840, guid: 00a06d787f0d10943b0fcb67107db4b9, type: 3}
+  - {fileID: 4888012735627629542, guid: ff7608520ae543047965348c6c0e9bb4, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484075
+      type: {class: ReviveEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        hpRatio: 0.5

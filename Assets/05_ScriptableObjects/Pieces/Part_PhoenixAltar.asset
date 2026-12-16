@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_PhoenixAltar
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: phoenix_altar
+  displayName: "\uBD88\uC0AC\uC870 \uC81C\uB2E8"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: aaca143269f76244b9ee0db6089a933d, type: 3}
+  blockIcon: {fileID: 21300000, guid: fa4f1acaed7ad244889b8444c9dc2aba, type: 3}
+  color: {r: 0.6, g: 0.61, b: 0.44, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 1, y: 1}
+  hp: 60
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483835
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 1
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483836
+    - rid: 5861278050403483837
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2433772088823656382, guid: 624fe6b723cd8d84d937575e16c787ad, type: 3}
+  - {fileID: 4393741948865671842, guid: af497c5a1cee9934b9303abc3a83f983, type: 3}
+  - {fileID: 7316302000765468278, guid: 410eeb048ad944d4592ef1114b4cd0bf, type: 3}
+  - {fileID: 4470519231577357242, guid: 203ea11fc5a6b0246b13c4e72efe2143, type: 3}
+  - {fileID: 1123735386699399001, guid: 81d291594368c1a4fb853b8833a623f4, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483835
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: -0.3
+    - rid: 5861278050403483836
+      type: {class: ReviveEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        hpRatio: 0.5
+    - rid: 5861278050403483837
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 10
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.91

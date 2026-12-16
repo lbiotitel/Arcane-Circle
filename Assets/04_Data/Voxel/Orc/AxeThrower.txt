@@ -1,6 +1,6 @@
 # 도끼 투척대 (오크 포탑, 1칸) — 통나무 대 위에서 쌍도끼 던지개가 돈다, 해골은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card axe_thrower
+piece axe_thrower
 head 6 5 6 1
 head 6 7 6 2
 head 6 10 6 3

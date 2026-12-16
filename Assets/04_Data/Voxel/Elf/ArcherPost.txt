@@ -1,6 +1,6 @@
 # 궁수 초소 (엘프 유닛, 1칸) — 사다리·과녁·활 걸이는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card archerpost
+piece archerpost
 
 # 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 흰 돌·금 모서리 → Lv4 금 징 흰 돌 → Lv5 금 징 흰 돌과 옥빛 선
 1 box 1 0 1 10 0 10 cobble

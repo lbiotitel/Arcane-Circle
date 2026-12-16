@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_RaiderCabin
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksCardData
+  id: raider_cabin
+  displayName: "\uB3CC\uACA9\uB300 \uC120\uC2E4"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 60968a75492f05f4d934270618155009, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9a846632ef7d49e488fb3b1cd19fb135, type: 3}
+  color: {r: 0.18431373, g: 0.6392157, b: 0.70980394, a: 1}
+  kind: 8
+  tags: 0000000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats:
+  - type: 30
+    modType: 0
+    value: 0.3
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484065
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8783664758776799765, guid: ac070f629fbc8b04aae532dd560ee873, type: 3}
+  - {fileID: 5522663098993340466, guid: 637fb7aaac2dbb94aad279d74c40f09e, type: 3}
+  - {fileID: 4282256729495311454, guid: 2282779817cb7a446bdafb5c6fc4b2bd, type: 3}
+  - {fileID: 6421053985280553762, guid: a4a40f608b5c198478823ca7bd4dc3fe, type: 3}
+  - {fileID: 7968427856467228409, guid: 6d8affda09d3ad9439036eb77b2b4172, type: 3}
+  unitAttack: {fileID: 11400000, guid: 6287d0839b19f7246b2b5981acf77e60, type: 2}
+  unitSquad: 4
+  unitCooldown: 9
+  unitLifetime: 18
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: dafb882eb7a36e44794923572722a2db, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484065
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 3
+        radius: 1.2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
+        vfxScale: 0.3

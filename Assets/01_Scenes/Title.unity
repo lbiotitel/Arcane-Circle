@@ -1653,7 +1653,7 @@ MonoBehaviour:
   kingSlide: 90
   confirmButton: {fileID: 574784543}
   backButton: {fileID: 1067453064}
-  castleCard: {fileID: 1879854190}
+  castlePiece: {fileID: 1879854190}
   passiveText: {fileID: 1409053616}
 --- !u!224 &872810807
 RectTransform:

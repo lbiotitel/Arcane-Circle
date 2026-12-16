@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_GenesisTablet
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: genesis_tablet
+  displayName: "\uCC3D\uC138\uC758 \uC11D\uD310"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: aa7f474b04cc3c345ba26ddd3e5d2d49, type: 3}
+  blockIcon: {fileID: 21300000, guid: 159289bfefbdc8648ae281316e603f9c, type: 3}
+  color: {r: 0.78, g: 0.44, b: 0.75, a: 1}
+  kind: 6
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  hp: 50
+  stats: []
+  rules:
+  - rid: 5861278050403483876
+  - rid: 5861278050403483877
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 864378663275180546, guid: a98ed045caf5ae940b26bcbbc71bb0c8, type: 3}
+  - {fileID: 1421070068453773489, guid: 158ea5c76b3fcbc45ac517f5e7919b97, type: 3}
+  - {fileID: 8690991433255390102, guid: 7fde1e0381283cf4585f121d0e50879f, type: 3}
+  - {fileID: 920201794609383307, guid: 4654db266d653e848b076c2214194ac4, type: 3}
+  - {fileID: 281391235816242536, guid: db8fe19a8ce40334a989d92323d017b6, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483876
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 0100000008000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.03
+        growing: 1
+        condition: 0
+    - rid: 5861278050403483877
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 06000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 45
+        value: 1
+        max: 0
+        status: 0

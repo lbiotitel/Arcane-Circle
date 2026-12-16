@@ -1,6 +1,6 @@
 # 뼈 투석기 (언데드 포탑, 세로 2칸) — 큰 뼈 팔 투석기가 칸 가운데(z 12)를 축으로 돈다, 해골 탄은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 24
-card bone_catapult
+piece bone_catapult
 head 6 4 12 1
 head 6 6 12 2
 head 6 7 12 3

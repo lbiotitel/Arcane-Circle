@@ -96,6 +96,13 @@ public class PlayerHUD : MonoBehaviour
         hpBar.SetHp(hp, maxHp);
     }
 
+    /// <summary>체력 막대 위에 보호막을 그린다.</summary>
+    /// <param name="amount">보호막 양</param>
+    public void SetShield(double amount)
+    {
+        hpBar.SetShield(amount);
+    }
+
     /// <summary>체력 막대 아래 가운데에 받은 피해 숫자를 띄운다 (막대가 화면 맨 위라 아래로 떨어뜨림).</summary>
     /// <param name="result">받은 피해</param>
     public void ShowDamage(DamageResult result)

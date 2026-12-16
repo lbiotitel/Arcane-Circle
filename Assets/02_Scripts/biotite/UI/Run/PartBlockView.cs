@@ -9,7 +9,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 부품 블록 하나, 칸 모양 바닥 판에 앞면 그림(없으면 카드 그림)과 등급 색 줄·표시(가격이나 개수)를 그리고 클릭·끌기·마우스 올림을 알린다
+    // 기물 블록 하나, 칸 모양 바닥 판에 앞면 그림(없으면 기물 그림)과 등급 색 줄·표시(가격이나 개수)를 그리고 클릭·끌기·마우스 올림을 알린다
     public class PartBlockView : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
     {
         private const float CELL = 64f;      // 한 칸 크기 (UI 단위), 모든 블록이 같다
@@ -38,8 +38,8 @@ namespace UISystem
         public event Action<PartBlockView> OnHoverEntered;
         public event Action<PartBlockView> OnHoverExited;
 
-        /// <summary>부품 블록을 그린다.</summary>
-        /// <param name="data">부품</param>
+        /// <summary>기물 블록을 그린다.</summary>
+        /// <param name="data">기물</param>
         /// <param name="level">레벨</param>
         /// <param name="badge">블록 아래 표시, 없으면 빈 문자열</param>
         public void Show(WagonPartData data, int level, string badge)
@@ -51,7 +51,7 @@ namespace UISystem
             SetRotation(0);
         }
 
-        /// <summary>회전한 모양으로 칸과 그림을 다시 놓는다 (앞면 그림은 돌리지 않은 모양에만 쓰고, 돌리면 카드 그림을 쓴다).</summary>
+        /// <summary>회전한 모양으로 칸과 그림을 다시 놓는다 (앞면 그림은 돌리지 않은 모양에만 쓰고, 돌리면 기물 그림을 쓴다).</summary>
         /// <param name="rotation">시계 방향 90° 단계</param>
         public void SetRotation(int rotation)
         {

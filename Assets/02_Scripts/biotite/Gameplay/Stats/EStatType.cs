@@ -52,5 +52,14 @@ namespace Stats
         // 포탑
         AttackRange = 29,       // 사거리: 포탑이 적을 노리는 거리 (m)
         KnockbackChance = 30,   // 넉백 확률: 맞힌 적을 밀어낼 확률 (0~1)
+
+        // 행동력
+        MaxEnergy = 31,         // 최대 행동력
+        EnergyRegen = 32,       // 싸우는 동안 초당 행동력 회복
+        EnergyCost = 33,        // 포탑 한 발의 행동력 소모 배율
+
+        // 기물
+        Thorns = 34,            // 가시: 맞을 때마다 공격자에게 주는 피해
+        BlastDamage = 35,       // 폭발 피해 배율
     }
 }

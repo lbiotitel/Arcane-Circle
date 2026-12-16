@@ -1,0 +1,51 @@
+# 성기사의 맹세 (인간 지원, 1칸) — 땅에 꽂은 성검 앞에 십자 방패를 세웠다
+size 12 20 12
+piece paladin_oath
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 바위
+1-2 cyl 6 7 1 2 4 cobble
+3-5 cyl 6 7 2 3 5 stone
+3-5 cyl 6 7 4 4 3.6 stone
+
+# 성검
+1-2 box 5 3 7 6 9 7 steel
+1-2 box 3 10 7 8 10 7 gold
+1-2 box 5 11 7 6 12 7 leather
+3-5 box 5 4 7 6 13 8 steel
+3-5 box 2 14 7 9 14 8 gold
+3-5 box 1 14 7 1 15 8 gold
+3-5 box 10 14 7 10 15 8 gold
+3-5 box 5 15 7 6 17 8 leather
+3-5 box 5 18 7 6 18 8 gold
+5 box 5 18 7 6 19 8 glow_gold
+
+# 방패
+1-2 box 3 4 3 8 8 4 cloth_blue
+1-2 box 4 2 3 7 3 4 cloth_blue
+1-2 box 5 3 2 6 8 2 cloth_white
+1-2 box 4 6 2 7 6 2 cloth_white
+3-5 box 2 6 2 9 12 3 steel
+3-5 box 3 4 2 8 5 3 steel
+3-5 box 4 3 2 7 3 3 steel
+3-5 box 3 6 1 8 11 2 cloth_blue
+3-5 box 4 4 1 7 5 2 cloth_blue
+3-5 box 5 4 1 6 11 1 gold
+3-5 box 3 8 1 8 9 1 gold
+5 box 5 8 0 6 9 0 glow_gold
+
+# 촛불
+2-5 box 1 1 4 1 3 4 cloth_white
+2-5 box 10 1 4 10 3 4 cloth_white
+2-5 box 1 4 4 1 4 4 fire
+2-5 box 10 4 4 10 4 4 fire
+4-5 box 10 2 9 10 6 9 cloth_white
+4-5 box 1 2 9 1 6 9 cloth_white
+4-5 box 10 7 9 10 7 9 fire
+4-5 box 1 7 9 1 7 9 fire

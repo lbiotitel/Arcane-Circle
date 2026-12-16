@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_WinterEnd
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: winter_end
+  displayName: "\uACA8\uC6B8\uC758 \uC885\uC5B8"
+  grade: 4
+  description: 
+  price: 120
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 3f1164057eec1c64abdacae930cd0ab5, type: 3}
+  blockIcon: {fileID: 21300000, guid: 32d4447c420ad21469972f8183891b5d, type: 3}
+  color: {r: 0.42, g: 0.74, b: 0.94, a: 1}
+  kind: 1
+  tags: 0100000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 1, y: 2}
+  hp: 60
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483818
+  - trigger: 5
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 1
+    every: 20
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483819
+    - rid: 5861278050403483820
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 465549615165424670, guid: 1114dc989d71d22449a022d2ea3d3109, type: 3}
+  - {fileID: 580955048868952224, guid: 8f714b716869d7e43b5a012d43880006, type: 3}
+  - {fileID: 5145023605854733538, guid: a756482876201ba4cbf922c5281813ae, type: 3}
+  - {fileID: 1174311683400901928, guid: a6d5e07c263aae943a2015c98aa7b651, type: 3}
+  - {fileID: 8123245016954049140, guid: 3b5e292c6443f4b4a8f32783db69c1f8, type: 3}
+  attack: {fileID: 11400000, guid: 403e7f1d1e4f1c84cb70ac817750c59a, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 24
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483818
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0
+    - rid: 5861278050403483819
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 5
+        radius: 2.5
+        knockbackChance: 0
+        vfxPrefab: {fileID: 1262855179439408522, guid: e183a6d93c9ce2a41a7eb37334752daf, type: 3}
+        vfxScale: 0.8
+    - rid: 5861278050403483820
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 3
+        place: 1
+        burnMultiplier: 0

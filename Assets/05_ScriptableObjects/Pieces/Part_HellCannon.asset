@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_HellCannon
+  m_EditorClassIdentifier: Game::WagonSystem.TurretCardData
+  id: hell_cannon
+  displayName: "\uC9C0\uC625 \uD3EC\uBB38"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 2b20bf5de85563d43bb88d69a955541e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 21bbe0f9efe76954ea58a0f0de772f67, type: 3}
+  color: {r: 0.8, g: 0.2, b: 0.12156863, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483738
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3381513509616355455, guid: c34a71448d0767946affb33526ffa38c, type: 3}
+  - {fileID: 8928634371278402439, guid: 11a92327835495645a70515301b3c324, type: 3}
+  - {fileID: 2491536953041451953, guid: a1af426528e3f7344a3c381a3bb00cba, type: 3}
+  - {fileID: 2506811302088183675, guid: 421375683d356184a94feec346be88ab, type: 3}
+  - {fileID: 1265259909079732071, guid: 8ee71a8ebd075be49a2e48d797609922, type: 3}
+  attack: {fileID: 11400000, guid: 05c7bc5468be88e4c81961895353929f, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 18
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483738
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 3
+        stagger: 0

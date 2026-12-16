@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShieldBarracks
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: shieldbarracks
+  displayName: "\uBC29\uD328\uBCD1 \uB9C9\uC0AC"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 6ddb9bc8570f3de4ea1554fce773b29e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 623449b53ec48f4429edcedde8b2c8d6, type: 3}
+  color: {r: 0.6, g: 0.55, b: 0.4, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278050403483906
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8470250091291840995, guid: 35b1add59de562a429ee972257663bd7, type: 3}
+  - {fileID: 9203604509172023000, guid: 69f109aa15f4f8640b3cd3a2daacde9b, type: 3}
+  - {fileID: 4009054132856273285, guid: 5b6249004a0cf614eb0e1da824b94916, type: 3}
+  - {fileID: 5257949744000505559, guid: 35103f32133e47143814d2a7a94ef9a0, type: 3}
+  - {fileID: 5170137088884042397, guid: 32a7c44ed64e6974cbb0b3b6dcfddc97, type: 3}
+  unitAttack: {fileID: 11400000, guid: 8921c7e86ca7f7e4a8b4639ca39f26ff, type: 2}
+  unitSquad: 4
+  unitCooldown: 12
+  unitLifetime: 24
+  unitRange: 2
+  unitAnimator: {fileID: 22100000, guid: 1511c312c74e4034da91ee93164bfd65, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483906
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 28
+        value: 0.3
+        max: 0
+        status: 0

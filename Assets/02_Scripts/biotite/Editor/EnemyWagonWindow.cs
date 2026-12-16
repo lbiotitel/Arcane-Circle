@@ -7,9 +7,9 @@ using UnityEditor;
 using UnityEngine;
 using WagonSystem;
 
-namespace CardEditor
+namespace PieceEditor
 {
-    // 적 배치 에디터: 왼쪽에서 배치를 고르고, 가운데 격자에 오른쪽 카드를 놓아 짠 뒤 JSON 파일로 저장한다
+    // 적 배치 에디터: 왼쪽에서 배치를 고르고, 가운데 격자에 오른쪽 기물을 놓아 짠 뒤 JSON 파일로 저장한다
     public class EnemyWagonWindow : EditorWindow
     {
         private const string FILE_PATH = "Assets/04_Data/EnemyWagons.json";
@@ -18,10 +18,10 @@ namespace CardEditor
         private const float LIST_WIDTH = 230f;
         private const float PALETTE_WIDTH = 250f;
         private const float CELL = 46f;          // 격자 한 칸 크기
-        private const float CARD_SIZE = 54f;     // 카드 그림 크기
+        private const float PIECE_SIZE = 54f;     // 기물 그림 크기
         private const int PALETTE_COLUMNS = 4;
 
-        private readonly List<WagonPartData> cards = new List<WagonPartData>();
+        private readonly List<WagonPartData> pieces = new List<WagonPartData>();
         private WagonData wagonData;
         private RunMapData map;   // 자동 채우기 예산
         private EnemyWagonBuilder builder;
@@ -30,15 +30,17 @@ namespace CardEditor
         private bool unsaved;   // 파일에 쓰지 않은 변경이 있는지
         private WagonSnapshot selected;
         private WagonLayout layout;   // 고른 배치를 펼친 조립 모델
-        private int lost;             // 고른 배치에서 놓지 못한 부품 수
+        private int lost;             // 고른 배치에서 놓지 못한 기물 수
 
-        private WagonPartData brush;   // 놓을 카드, 없으면 부품 고르기
+        private WagonPartData brush;   // 놓을 기물, 없으면 기물 고르기
         private int brushRotation;
-        private PlacedPart picked;     // 격자에서 고른 부품
+        private PlacedPart picked;     // 격자에서 고른 기물
+
+        private static readonly string[] paletteTypes = { "성", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
 
         private string[] factionNames;
         private int listFaction = -1;      // 목록에 보일 종족, -1은 전체
-        private int paletteFaction;        // 카드 칸에 보일 종족
+        private int paletteType;           // 기물 칸에 보일 종류 (paletteTypes 번호)
         private Vector2 listScroll;
         private Vector2 boardScroll;
         private Vector2 paletteScroll;
@@ -50,18 +52,18 @@ namespace CardEditor
             GetWindow<EnemyWagonWindow>("Enemy Wagon Editor").minSize = new Vector2(980f, 620f);
         }
 
-        /// <summary>카드·격자 규격·배치 파일을 읽는다.</summary>
+        /// <summary>기물·격자 규격·배치 파일을 읽는다.</summary>
         private void OnEnable()
         {
             factionNames = Array.ConvertAll((EFaction[])Enum.GetValues(typeof(EFaction)), EquipmentText.FactionName);
-            cards.Clear();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
-            cards.Sort((a, b) => a.Kind != b.Kind ? a.Kind.CompareTo(b.Kind) : a.Price.CompareTo(b.Price));
+            pieces.Clear();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            pieces.Sort((a, b) => a.Kind != b.Kind ? a.Kind.CompareTo(b.Kind) : a.Price.CompareTo(b.Price));
             wagonData = LoadFirst<WagonData>();
             map = AssetDatabase.LoadAssetAtPath<RunMapData>(MAP_PATH);
             List<FactionData> factions = new List<FactionData>();
             foreach (string guid in AssetDatabase.FindAssets("t:FactionData")) factions.Add(AssetDatabase.LoadAssetAtPath<FactionData>(AssetDatabase.GUIDToAssetPath(guid)));
-            builder = new EnemyWagonBuilder(cards, wagonData, map, factions);
+            builder = new EnemyWagonBuilder(pieces, wagonData, map, factions);
             saveChangesMessage = "저장하지 않은 적 배치가 있습니다. 저장할까요?";
             Load();
         }
@@ -109,7 +111,7 @@ namespace CardEditor
             layout = null;
             if (wagon == null) return;
             layout = wagonData.CreateLayout();
-            lost = wagon.Restore(layout, cards);
+            lost = wagon.Restore(layout, pieces);
         }
 
         /// <summary>격자에서 바꾼 조립을 배치에 옮겨 적는다.</summary>
@@ -120,7 +122,7 @@ namespace CardEditor
             SetUnsaved(true);
         }
 
-        /// <summary>목록·격자·카드 칸을 나란히 그린다.</summary>
+        /// <summary>목록·격자·기물 칸을 나란히 그린다.</summary>
         private void OnGUI()
         {
             if (wagonData == null)
@@ -136,7 +138,7 @@ namespace CardEditor
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>R 키로 놓을 카드를 돌리고 Esc로 카드 놓기를 그만둔다.</summary>
+        /// <summary>R 키로 놓을 기물을 돌리고 Esc로 기물 놓기를 그만둔다.</summary>
         private void HandleRotateKey()
         {
             Event current = Event.current;
@@ -192,7 +194,7 @@ namespace CardEditor
             Select(wagon);
         }
 
-        /// <summary>배치 정보와 격자, 고른 부품을 그린다.</summary>
+        /// <summary>배치 정보와 격자, 고른 기물을 그린다.</summary>
         private void DrawEditor()
         {
             EditorGUILayout.BeginVertical();
@@ -208,8 +210,8 @@ namespace CardEditor
             selected.Round = Mathf.Max(1, EditorGUILayout.IntField("만나는 판", selected.Round));
             if (EditorGUI.EndChangeCheck()) SetUnsaved(true);
             DrawAutoFill();
-            if (lost > 0) EditorGUILayout.HelpBox($"없어진 카드나 놓을 수 없는 자리라 부품 {lost}개가 빠졌습니다. 배치를 고치면 빠진 채로 저장됩니다.", MessageType.Warning);
-            EditorGUILayout.LabelField(brush != null ? $"놓기: {brush.DisplayName} · 왼쪽 클릭 놓기(같은 카드면 레벨 업), 오른쪽 클릭 떼기, R 회전, Esc 그만" : "왼쪽 클릭 부품 고르기, 오른쪽 클릭 떼기 · 왼쪽 열이 상대 쪽(먼저 맞음), 위가 마차 앞", EditorStyles.miniLabel);
+            if (lost > 0) EditorGUILayout.HelpBox($"없어진 기물이나 놓을 수 없는 자리라 기물 {lost}개가 빠졌습니다. 배치를 고치면 빠진 채로 저장됩니다.", MessageType.Warning);
+            EditorGUILayout.LabelField(brush != null ? $"놓기: {brush.DisplayName} · 왼쪽 클릭 놓기(같은 기물이면 레벨 업), 오른쪽 클릭 떼기, R 회전, Esc 그만" : "왼쪽 클릭 기물 고르기, 오른쪽 클릭 떼기 · 왼쪽 열이 상대 쪽(먼저 맞음), 위가 마차 앞", EditorStyles.miniLabel);
             boardScroll = EditorGUILayout.BeginScrollView(boardScroll);
             DrawBoard();
             EditorGUILayout.EndScrollView();
@@ -224,7 +226,7 @@ namespace CardEditor
             foreach (PlacedPart part in layout.Placed) cost += part.Data.Price * part.Level;
             double budget = map != null ? map.Budget(selected.Round) : cost;
             EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.LabelField($"부품 {layout.Placed.Count}개 · 값 {cost:0} / 그 판 예산 {budget:0} (시작 카드 제외)");
+            EditorGUILayout.LabelField($"기물 {layout.Placed.Count}개 · 값 {cost:0} / 그 판 예산 {budget:0} (시작 기물 제외)");
             if (GUILayout.Button("예산만큼 자동 채우기", GUILayout.Width(150f)) && (layout.Placed.Count == 0 || EditorUtility.DisplayDialog("자동 채우기", "지금 배치를 지우고 새로 짤까요?", "새로 짜기", "취소")))
             {
                 layout = builder.Build(selected.Faction, selected.Round, budget);
@@ -234,7 +236,7 @@ namespace CardEditor
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>격자와 놓인 부품, 놓을 자리 미리보기를 그리고 클릭을 처리한다.</summary>
+        /// <summary>격자와 놓인 기물, 놓을 자리 미리보기를 그리고 클릭을 처리한다.</summary>
         private void DrawBoard()
         {
             Vector2Int grid = layout.GridSize;
@@ -262,12 +264,12 @@ namespace CardEditor
             wantsMouseMove = true;
         }
 
-        /// <summary>놓인 부품의 칸 색·그림·레벨을 그린다.</summary>
+        /// <summary>놓인 기물의 칸 색·그림·레벨을 그린다.</summary>
         /// <param name="board">격자 영역</param>
-        /// <param name="part">놓인 부품</param>
+        /// <param name="part">놓인 기물</param>
         private void DrawPart(Rect board, PlacedPart part)
         {
-            Color color = FactionStyle.GetColor(part.Data.Faction);
+            Color color = GradeStyle.GetColor(part.Data.Grade);
             foreach (Vector2Int offset in part.Cells) EditorGUI.DrawRect(CellRect(board, part.Position + offset), part == picked ? Color.Lerp(color, Color.white, 0.45f) : color);
             Rect first = CellRect(board, part.Position);
             Rect last = CellRect(board, part.Position + part.Size - Vector2Int.one);
@@ -286,7 +288,7 @@ namespace CardEditor
             return new Rect(board.x + cell.x * CELL, board.y + cell.y * CELL, CELL - 1f, CELL - 1f);
         }
 
-        /// <summary>오른쪽 클릭은 떼고, 왼쪽 클릭은 든 카드를 놓거나 부품을 고른다.</summary>
+        /// <summary>오른쪽 클릭은 떼고, 왼쪽 클릭은 든 기물을 놓거나 기물을 고른다.</summary>
         /// <param name="cell">누른 칸</param>
         /// <param name="button">마우스 버튼 번호</param>
         private void HandleClick(Vector2Int cell, int button)
@@ -305,7 +307,7 @@ namespace CardEditor
             Event.current.Use();
         }
 
-        /// <summary>든 카드를 같은 부품 위면 겹치고 아니면 그 칸에 놓는다.</summary>
+        /// <summary>든 기물을 같은 기물 위면 겹치고 아니면 그 칸에 놓는다.</summary>
         /// <param name="cell">누른 칸</param>
         /// <returns>놓았는지</returns>
         private bool TryUseBrush(Vector2Int cell)
@@ -318,7 +320,7 @@ namespace CardEditor
             return merge ? layout.TryMergeFromStorage(index, top) : layout.TryInstall(index, cell, brushRotation);
         }
 
-        /// <summary>고른 부품의 레벨 칸과 카드 설명을 그린다.</summary>
+        /// <summary>고른 기물의 레벨 칸과 기물 설명을 그린다.</summary>
         private void DrawPicked()
         {
             if (picked == null) return;
@@ -333,38 +335,38 @@ namespace CardEditor
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>부품 레벨을 바꿔 적고 격자를 다시 펼친다.</summary>
-        /// <param name="part">바꿀 부품</param>
+        /// <summary>기물 레벨을 바꿔 적고 격자를 다시 펼친다.</summary>
+        /// <param name="part">바꿀 기물</param>
         /// <param name="level">새 레벨</param>
         private void SetLevel(PlacedPart part, int level)
         {
             Vector2Int position = part.Position;
             WagonPartData data = part.Data;
             selected.Capture(layout);
-            selected.Parts.Find(item => item.Position == position && item.CardId == data.Id).Level = level;
+            selected.Parts.Find(item => item.Position == position && item.PieceId == data.Id).Level = level;
             Select(selected);
             picked = layout.GetTopAt(position + data.GetCells(part.Rotation)[0]);
             SetUnsaved(true);
         }
 
-        /// <summary>놓을 카드를 종족별로 고르는 칸을 그린다.</summary>
+        /// <summary>놓을 기물을 종류별로 고르는 칸을 그린다.</summary>
         private void DrawPalette()
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(PALETTE_WIDTH));
-            paletteFaction = EditorGUILayout.Popup("카드 종족", paletteFaction, factionNames);
+            paletteType = EditorGUILayout.Popup("기물 종류", paletteType, paletteTypes);
             paletteScroll = EditorGUILayout.BeginScrollView(paletteScroll);
-            List<WagonPartData> shown = cards.FindAll(card => (int)card.Faction == paletteFaction);
+            List<WagonPartData> shown = pieces.FindAll(piece => EquipmentText.PieceTypeName(piece.Kind) == paletteTypes[paletteType]);
             int rows = Mathf.CeilToInt(shown.Count / (float)PALETTE_COLUMNS);
-            Rect area = GUILayoutUtility.GetRect(PALETTE_COLUMNS * CARD_SIZE, rows * (CARD_SIZE + 16f), GUILayout.ExpandWidth(false));
+            Rect area = GUILayoutUtility.GetRect(PALETTE_COLUMNS * PIECE_SIZE, rows * (PIECE_SIZE + 16f), GUILayout.ExpandWidth(false));
             for (int i = 0; i < shown.Count; i++)
             {
-                WagonPartData card = shown[i];
-                Rect rect = new Rect(area.x + i % PALETTE_COLUMNS * CARD_SIZE, area.y + i / PALETTE_COLUMNS * (CARD_SIZE + 16f), CARD_SIZE - 3f, CARD_SIZE - 3f);
-                EditorGUI.DrawRect(rect, card == brush ? new Color(0.95f, 0.8f, 0.3f) : FactionStyle.GetColor(card.Faction));
-                DrawIcon(new Rect(rect.x + 4f, rect.y + 4f, rect.width - 8f, rect.height - 8f), card);
-                GUI.Label(new Rect(rect.x, rect.yMax, rect.width + 3f, 16f), card.DisplayName, EditorStyles.miniLabel);
-                if (!GUI.Button(rect, new GUIContent(string.Empty, EquipmentText.PartSummary(card)), GUIStyle.none)) continue;
-                brush = brush == card ? null : card;
+                WagonPartData piece = shown[i];
+                Rect rect = new Rect(area.x + i % PALETTE_COLUMNS * PIECE_SIZE, area.y + i / PALETTE_COLUMNS * (PIECE_SIZE + 16f), PIECE_SIZE - 3f, PIECE_SIZE - 3f);
+                EditorGUI.DrawRect(rect, piece == brush ? new Color(0.95f, 0.8f, 0.3f) : GradeStyle.GetColor(piece.Grade));
+                DrawIcon(new Rect(rect.x + 4f, rect.y + 4f, rect.width - 8f, rect.height - 8f), piece);
+                GUI.Label(new Rect(rect.x, rect.yMax, rect.width + 3f, 16f), piece.DisplayName, EditorStyles.miniLabel);
+                if (!GUI.Button(rect, new GUIContent(string.Empty, EquipmentText.PartSummary(piece)), GUIStyle.none)) continue;
+                brush = brush == piece ? null : piece;
                 brushRotation = 0;
             }
             EditorGUILayout.EndScrollView();
@@ -372,14 +374,14 @@ namespace CardEditor
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>카드 그림을 비율대로 그린다.</summary>
+        /// <summary>기물 그림을 비율대로 그린다.</summary>
         /// <param name="rect">그릴 자리</param>
-        /// <param name="card">카드</param>
-        private static void DrawIcon(Rect rect, WagonPartData card)
+        /// <param name="piece">기물</param>
+        private static void DrawIcon(Rect rect, WagonPartData piece)
         {
-            if (card.Icon == null) return;
-            Texture2D texture = card.Icon.texture;
-            Rect source = card.Icon.textureRect;
+            if (piece.Icon == null) return;
+            Texture2D texture = piece.Icon.texture;
+            Rect source = piece.Icon.textureRect;
             GUI.DrawTextureWithTexCoords(rect, texture, new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height));
         }
     }

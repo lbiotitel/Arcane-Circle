@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ShieldSmith
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: shield_smith
+  displayName: "\uBC29\uD328 \uB300\uC7A5\uC7A5\uC774"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: a1e9797dbda2b114f997ecfbd5bc7520, type: 3}
+  blockIcon: {fileID: 21300000, guid: 12bc050795253cf4cbacf81b39671adb, type: 3}
+  color: {r: 0.4, g: 0.61, b: 0.69, a: 1}
+  kind: 5
+  tags: 0300000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 20
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 40
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 0100000008000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484066
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7525502393668955514, guid: 1fc4c507c9d0f9143b1bac649a60982b, type: 3}
+  - {fileID: 3387373137936928178, guid: 09654e86a61251b44874d5e37592d4d0, type: 3}
+  - {fileID: 3674436420622924484, guid: 1abf14c85ba31914a92a3b3941135092, type: 3}
+  - {fileID: 9010921631540758614, guid: 4bfa8c272ecc4f144898c62fcd677604, type: 3}
+  - {fileID: 5657586977659965614, guid: 7f711ffbfd570f64dbe7c68553ba78ed, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484066
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.1
+        duration: 0
+        wholeRun: 0
+        max: 0

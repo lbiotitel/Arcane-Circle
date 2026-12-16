@@ -1,6 +1,6 @@
 # 용의 둥지 (공용 지원, 2x2칸) — 바위와 나뭇가지 둥지 안에 큰 알, 레벨이 오르면 금이 가고 빛난다
 size 24 24 24
-card dragon_nest
+piece dragon_nest
 
 # 바위 바닥
 1-5 cyl 12 12 0 1 11.8 basalt

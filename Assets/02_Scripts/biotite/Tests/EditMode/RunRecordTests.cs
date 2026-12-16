@@ -36,21 +36,22 @@ namespace RunSystem.Tests
             Assert.IsTrue(record.IsCleared);
         }
 
-        // 덱에는 다른 종족 성만 빠지고, 시작 패는 고른 종족의 성과 종족을 가리지 않은 카드로 준다
+        // 덱에는 다른 종족 성만 빠지고, 시작 패는 고른 종족의 성과 종족을 가리지 않은 기물로 준다
         [Test]
         public void Deck_ExcludesOtherCastlesAndIgnoresFaction()
         {
-            List<WagonPartData> cards = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<WagonPartData> pieces = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
             FactionData orc = AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset");
-            RunDeck deck = new RunDeck(cards, ScriptableObject.CreateInstance<RunMapData>());
+            RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             List<WagonPartData> hand = deck.Begin(orc);
             Assert.AreEqual(3, hand.Count);
-            Assert.AreSame(orc.Castle, hand.Find(card => card.Kind == EWagonPartKind.Castle));
-            Assert.AreEqual(cards.Count - 6, deck.Cards.Count);
-            Assert.IsTrue(deck.Cards.All(card => card.Kind != EWagonPartKind.Castle || card == orc.Castle));
+            Assert.AreSame(orc.Castle, hand.Find(piece => piece.Kind == EWagonPartKind.Castle));
+            Assert.LessOrEqual(deck.Pieces.Count, 101);
+            Assert.IsFalse(deck.Pieces.Any(piece => piece.NotSold));
+            Assert.IsTrue(deck.Pieces.All(piece => piece.Kind != EWagonPartKind.Castle || piece == orc.Castle));
             HashSet<EFaction> origins = new HashSet<EFaction>();
-            for (int i = 0; i < 100; i++) foreach (WagonPartData card in deck.Begin(orc)) origins.Add(card.Faction);
+            for (int i = 0; i < 100; i++) foreach (WagonPartData piece in deck.Begin(orc)) origins.Add(piece.Faction);
             Assert.Greater(origins.Count, 2);
         }
 
@@ -58,9 +59,9 @@ namespace RunSystem.Tests
         [Test]
         public void Draw_FollowsGradeChanceOfRound()
         {
-            List<WagonPartData> cards = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
-            RunDeck deck = new RunDeck(cards, ScriptableObject.CreateInstance<RunMapData>());
+            List<WagonPartData> pieces = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
             HashSet<EItemGrade> late = new HashSet<EItemGrade>();
             for (int i = 0; i < 500; i++)
@@ -71,11 +72,11 @@ namespace RunSystem.Tests
             Assert.AreEqual(4, late.Count);
         }
 
-        // ㄱ자 부품은 뒤집은 모양과 같은 회전을 찾고, 두 번 뒤집으면 처음으로 돌아온다
+        // ㄱ자 기물은 뒤집은 모양과 같은 회전을 찾고, 두 번 뒤집으면 처음으로 돌아온다
         [Test]
         public void GetMirroredRotation_CornerShape_FlipsBack()
         {
-            WagonPartData corner = AssetDatabase.LoadAssetAtPath<WagonPartData>("Assets/05_ScriptableObjects/Cards/Part_CornerWall.asset");
+            WagonPartData corner = AssetDatabase.LoadAssetAtPath<WagonPartData>("Assets/05_ScriptableObjects/Pieces/Part_CornerWall.asset");
             for (int i = 0; i < 4; i++)
             {
                 Assert.AreNotEqual(i, corner.GetMirroredRotation(i));
@@ -83,25 +84,25 @@ namespace RunSystem.Tests
             }
         }
 
-        // 골드가 있으면 카드를 사서 창고에 넣고 칸을 비우며, 모자라면 못 산다
+        // 골드가 있으면 기물을 사서 창고에 넣고 칸을 비우며, 모자라면 못 산다
         [Test]
         public void TryBuy_SpendsGoldOnceAndFillsStorage()
         {
-            List<WagonPartData> cards = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) cards.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
-            RunDeck deck = new RunDeck(cards, ScriptableObject.CreateInstance<RunMapData>());
+            List<WagonPartData> pieces = new List<WagonPartData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
             CurrencyContainer wallet = new CurrencyContainer();
             WagonLayout layout = new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one);
             RunShop shop = new RunShop(deck, wallet, layout);
             shop.Roll(1);
             Assert.AreEqual(RunShop.OFFER_COUNT, shop.Offers.Count);
-            WagonPartData card = shop.Offers[0];
+            WagonPartData piece = shop.Offers[0];
             Assert.IsFalse(shop.TryBuy(0));
-            wallet.Add(ECurrencyType.Gold, card.Price);
+            wallet.Add(ECurrencyType.Gold, piece.Price);
             Assert.IsTrue(shop.TryBuy(0));
             Assert.AreEqual(0d, shop.Gold);
-            Assert.AreSame(card, layout.Storage[0].Data);
+            Assert.AreSame(piece, layout.Storage[0].Data);
             Assert.IsNull(shop.Offers[0]);
             Assert.IsFalse(shop.TryBuy(0));
         }

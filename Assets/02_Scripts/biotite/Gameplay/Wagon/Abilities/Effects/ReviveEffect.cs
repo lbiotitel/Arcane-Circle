@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 사건을 일으킨 부서진 부품을 되살린다
+    // 사건을 일으킨 부서진 기물을 되살린다
     [Serializable]
     public class ReviveEffect : AbilityEffect
     {
         [SerializeField, Range(0.01f, 1f)] private float hpRatio = 0.5f;   // 되살아날 때 체력 비율
 
-        /// <summary>부서진 부품을 되살린다.</summary>
+        /// <summary>부서진 기물을 되살린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
@@ -21,7 +21,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return $"그 부품을 체력 {hpRatio * 100f:0}%로 되살림";
+            return $"그 기물을 체력 {hpRatio * 100f:0}%로 되살림";
         }
     }
 }

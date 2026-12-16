@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_BannerConvoy
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: banner_convoy
+  displayName: "\uAE43\uBC1C \uC218\uC1A1\uB300"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 339cbd3d11d60c64287a0356513e3c4a, type: 3}
+  blockIcon: {fileID: 21300000, guid: c9694d18bedbece4b9447100003c6731, type: 3}
+  color: {r: 0.71, g: 0.55, b: 0.51, a: 1}
+  kind: 8
+  tags: 0000000004000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  hp: 45
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 08000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484055
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3428728672377654074, guid: e282b63877faebb44807dafb27979887, type: 3}
+  - {fileID: 8940412706942510250, guid: 08f4ca47402e48142a7b4ff87850fe5a, type: 3}
+  - {fileID: 3231133767259845015, guid: 979b6e6852056314c9c2e11bed450718, type: 3}
+  - {fileID: 1529613255055800811, guid: 508542754d7199e488963d945b748c21, type: 3}
+  - {fileID: 5609027919509886014, guid: 873859b3e08d7ab4e89cc43b063d70d3, type: 3}
+  unitAttack: {fileID: 11400000, guid: f60a80a268d68fa42ac57e53cee6a5ec, type: 2}
+  unitSquad: 4
+  unitCooldown: 13
+  unitLifetime: 18
+  unitRange: 3
+  unitAnimator: {fileID: 22100000, guid: 6af66b194c5c0de40b1f141f6842dde2, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484055
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.1
+        duration: 6
+        wholeRun: 0
+        max: 0

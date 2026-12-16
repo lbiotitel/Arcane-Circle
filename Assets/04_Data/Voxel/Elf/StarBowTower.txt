@@ -1,6 +1,6 @@
 # 별빛 활탑 (엘프 포탑, 1칸) — 가는 흰 탑 위에서 긴 별빛 활이 돈다
 size 12 21 12
-card starbow_tower
+piece starbow_tower
 head 6 7 6 1
 head 6 10 6 2
 head 6 13 6 3

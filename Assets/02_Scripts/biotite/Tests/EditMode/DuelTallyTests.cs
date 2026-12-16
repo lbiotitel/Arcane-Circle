@@ -5,7 +5,7 @@ using WagonSystem;
 
 namespace RunSystem.Tests
 {
-    // DuelTally 부품별 피해 합산 규칙 검증
+    // DuelTally 기물별 피해 합산 규칙 검증
     public class DuelTallyTests
     {
         private WagonPartData data;
@@ -13,7 +13,7 @@ namespace RunSystem.Tests
         private PlacedPart barracks;
         private DuelTally tally;
 
-        // 부품 둘과 빈 합산을 준비한다
+        // 기물 둘과 빈 합산을 준비한다
         [SetUp]
         public void SetUp()
         {
@@ -30,7 +30,7 @@ namespace RunSystem.Tests
             Object.DestroyImmediate(data);
         }
 
-        // 같은 부품이 여러 번 준 피해는 한 줄로 합쳐진다
+        // 같은 기물이 여러 번 준 피해는 한 줄로 합쳐진다
         [Test]
         public void Add_SamePartTwice_SumsIntoOneEntry()
         {
@@ -41,7 +41,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(15d, ranking[0].amount, 0.0001d);
         }
 
-        // 합계는 모든 부품이 준 피해의 합이다
+        // 합계는 모든 기물이 준 피해의 합이다
         [Test]
         public void Total_SeveralParts_IsSumOfAll()
         {
@@ -50,7 +50,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(17d, tally.Total, 0.0001d);
         }
 
-        // 같은 카드라도 놓인 자리가 다르면 따로 세고, 많이 준 부품이 먼저 온다
+        // 같은 기물이라도 놓인 자리가 다르면 따로 세고, 많이 준 기물이 먼저 온다
         [Test]
         public void GetRanking_SeveralParts_SortsByDamageDescending()
         {

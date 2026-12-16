@@ -1,6 +1,6 @@
 # 전쟁 망루 (오크 성, 마부 자리 1칸) — 위에 뿔 활 투창기가 돈다, 해골 문장은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 21 12
-card orccastle
+piece orccastle
 head 6 8 6 1
 head 6 9 6 2
 head 6 11 6 3

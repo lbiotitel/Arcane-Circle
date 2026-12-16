@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_ShieldTurret
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: shield_turret
+  displayName: "\uBC29\uD328 \uD3EC\uD0D1"
+  grade: 1
+  description: 
+  price: 35
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: b155461ebea937e46922313b556230b8, type: 3}
+  blockIcon: {fileID: 21300000, guid: e8249624f24aa1343ba30dba8d810d2e, type: 3}
+  color: {r: 0.56, g: 0.55, b: 0.84, a: 1}
+  kind: 1
+  tags: 0100000003000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 45
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483781
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3401140537707229007, guid: 085ab624e4f552a42af0989dc509d144, type: 3}
+  - {fileID: 7906155279513952632, guid: 39af588edb6b83f45859a1d249c99011, type: 3}
+  - {fileID: 3995172917750890952, guid: c597c079891624841b9b16454743f94d, type: 3}
+  - {fileID: 5018432809326452628, guid: aca54215b6574094f8bc5275861608c3, type: 3}
+  - {fileID: 7611587434362396263, guid: a821fd9736d94c54fab31b9fa4cc9ebd, type: 3}
+  attack: {fileID: 11400000, guid: 0789c613d4570e941846d991d53e2300, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 15
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483781
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 8
+        toSource: 0

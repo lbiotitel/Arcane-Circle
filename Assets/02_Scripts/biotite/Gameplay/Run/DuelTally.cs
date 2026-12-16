@@ -3,15 +3,15 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 대결 한 판에서 우리 부품마다 준 피해를 모은다 (병사가 준 피해는 그 막사 몫)
+    // 대결 한 판에서 우리 기물마다 준 피해를 모은다 (병사가 준 피해는 그 막사 몫)
     public class DuelTally
     {
         private readonly Dictionary<PlacedPart, double> damages = new Dictionary<PlacedPart, double>();
 
         public double Total { get; private set; }   // 준 피해 합계
 
-        /// <summary>부품이 준 피해를 더한다.</summary>
-        /// <param name="part">때린 부품</param>
+        /// <summary>기물이 준 피해를 더한다.</summary>
+        /// <param name="part">때린 기물</param>
         /// <param name="amount">준 피해</param>
         public void Add(PlacedPart part, double amount)
         {
@@ -27,8 +27,8 @@ namespace RunSystem
             Total = 0d;
         }
 
-        /// <summary>부품별 피해를 많이 준 순서로 구한다.</summary>
-        /// <returns>부품과 준 피해 목록</returns>
+        /// <summary>기물별 피해를 많이 준 순서로 구한다.</summary>
+        /// <returns>기물과 준 피해 목록</returns>
         public List<(PlacedPart part, double amount)> GetRanking()
         {
             List<(PlacedPart part, double amount)> ranking = new List<(PlacedPart part, double amount)>();

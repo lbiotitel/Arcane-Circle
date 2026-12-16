@@ -1,6 +1,6 @@
 # 고기 화덕 (오크 지원, 1칸) — 화구와 고기 걸이는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card meat_oven
+piece meat_oven
 
 # 받침: Lv1 이끼 낀 흙 → Lv2 누런 돌 → Lv3 두꺼운 돌·뼈 모서리 → Lv4 쇠 징 돌 → Lv5 쇠 징 돌과 초록 빛 선
 1 box 1 0 1 10 0 10 soil

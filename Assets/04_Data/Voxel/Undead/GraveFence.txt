@@ -1,6 +1,6 @@
 # 묘지 울타리 (언데드 장갑, 세로 2칸) — z 방향으로 긴 쇠·뼈 울타리와 비석
 size 12 18 24
-card grave_fence
+piece grave_fence
 
 # 받침: Lv1 무덤 흙 → Lv2 묘석 → Lv3 두꺼운 묘석·뼈 모서리 → Lv4 뼈 징 묘석 → Lv5 뼈 징 묘석과 보라 빛 선
 1 box 2 0 1 9 0 22 dirt

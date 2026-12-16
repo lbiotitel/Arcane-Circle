@@ -1,6 +1,6 @@
 # 연발 총탑 (드워프 포탑, 1칸) — 화강암 대 위에서 여러 총열 총이 돈다, 탄약 상자는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
-card repeater_turret
+piece repeater_turret
 head 6 5 6 1
 head 6 7 6 2
 head 6 10 6 3

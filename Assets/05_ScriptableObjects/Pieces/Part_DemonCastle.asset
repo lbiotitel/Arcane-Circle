@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_DemonCastle
+  m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
+  id: demoncastle
+  displayName: "\uBD88\uAF43 \uC81C\uB2E8"
+  grade: 0
+  description: 
+  price: 90
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: d25b492a4cc900d499e5af88047672f2, type: 3}
+  blockIcon: {fileID: 21300000, guid: cdab0c03f719c0b499dfc11068616cb7, type: 3}
+  color: {r: 0.85, g: 0.25, b: 0.3, a: 1}
+  kind: 7
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  hp: 35
+  stats:
+  - type: 7
+    modType: 1
+    value: 0.4
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483750
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6702382412440158646, guid: e8fb71a7a1175184490816b5f8e4bc74, type: 3}
+  - {fileID: 6282101769887270633, guid: 6db3af8ebd27ba84d98550e969e4855d, type: 3}
+  - {fileID: 5710509763318248900, guid: 8b38fe9011d5dab48913abfb596dac52, type: 3}
+  - {fileID: 6833964264553793339, guid: 9eccba7803ddf0f45ac8c513a34dcfb2, type: 3}
+  - {fileID: 5693172322017513358, guid: 37318c147e4d7074e9623fff28b0ced5, type: 3}
+  attack: {fileID: 11400000, guid: baf1a3df004b25c4e86f301687bc6c90, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483750
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.15
+        duration: 0
+        wholeRun: 0
+        max: 0

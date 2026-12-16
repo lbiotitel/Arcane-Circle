@@ -1,0 +1,104 @@
+# 깃발 수송대 (공용 막사, 가로 3칸) — 긴 짐마차에 커다란 깃발 세 폭을 세우고 북과 나팔을 실었다
+size 36 23 12
+piece banner_convoy
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+1 box 24 0 0 35 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+2 box 24 0 0 35 0 11 plank
+3 box 24 0 0 35 1 11 stone_dark
+4-5 box 24 0 0 35 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+5 box 24 1 0 35 1 0 glow_gold
+
+# 긴 마차
+1-2 box 2 2 3 33 4 9 wood
+1-2 box 2 3 3 33 3 9 wood_dark
+3-5 box 1 3 3 34 6 10 wood
+3-5 box 1 4 3 34 4 10 wood_dark
+3-5 box 1 7 10 34 8 10 wood
+1-2 box 5 1 2 6 1 2 wood_dark
+1-2 box 4 2 2 7 2 2 wood_dark
+1-2 box 5 3 2 6 3 2 wood_dark
+1-2 box 29 1 2 30 1 2 wood_dark
+1-2 box 28 2 2 31 2 2 wood_dark
+1-2 box 29 3 2 30 3 2 wood_dark
+1-2 box 14 1 2 15 1 2 wood_dark
+1-2 box 13 2 2 16 2 2 wood_dark
+1-2 box 14 3 2 15 3 2 wood_dark
+1-2 box 20 1 2 21 1 2 wood_dark
+1-2 box 19 2 2 22 2 2 wood_dark
+1-2 box 20 3 2 21 3 2 wood_dark
+3-5 box 4 2 1 7 3 2 wood_dark
+3-5 box 3 4 1 8 4 2 wood_dark
+3-5 box 4 5 1 7 6 2 wood_dark
+3-5 box 28 2 1 31 3 2 wood_dark
+3-5 box 27 4 1 32 4 2 wood_dark
+3-5 box 28 5 1 31 6 2 wood_dark
+3-5 box 5 4 0 6 4 0 iron
+3-5 box 29 4 0 30 4 0 iron
+3-5 box 13 2 1 16 3 2 wood_dark
+3-5 box 12 4 1 17 4 2 wood_dark
+3-5 box 13 5 1 16 6 2 wood_dark
+3-5 box 19 2 1 22 3 2 wood_dark
+3-5 box 18 4 1 23 4 2 wood_dark
+3-5 box 19 5 1 22 6 2 wood_dark
+3-5 box 14 4 0 15 4 0 iron
+3-5 box 20 4 0 21 4 0 iron
+
+# 깃발 세 폭
+1-2 box 5 5 6 5 13 6 wood_dark
+1-2 box 30 5 6 30 13 6 wood_dark
+1-2 box 6 8 6 10 13 6 cloth_red
+1-2 box 25 8 6 29 13 6 cloth_red
+1-2 box 17 5 6 17 15 6 wood_dark
+1-2 box 18 9 6 22 15 6 cloth_blue
+3-5 box 5 7 6 5 18 6 wood_dark
+3-5 box 30 7 6 30 18 6 wood_dark
+3-5 box 2 18 6 9 18 6 wood_dark
+3-5 box 26 18 6 33 18 6 wood_dark
+3-5 box 2 10 6 9 17 6 cloth_red
+3-5 box 26 10 6 33 17 6 cloth_red
+3-5 box 4 12 5 7 15 5 cloth_white
+3-5 box 28 12 5 31 15 5 cloth_white
+3-5 box 2 10 6 2 10 6 air
+3-5 box 33 10 6 33 10 6 air
+3-5 box 5 10 6 6 10 6 air
+3-5 box 29 10 6 30 10 6 air
+3-5 box 9 10 6 9 10 6 air
+3-5 box 26 10 6 26 10 6 air
+3-5 box 17 7 6 18 20 6 wood_dark
+3-5 box 13 20 6 22 20 6 wood_dark
+3-5 box 13 10 6 22 19 6 cloth_blue
+3-5 box 13 10 6 14 10 6 air
+3-5 box 17 10 6 18 10 6 air
+3-5 box 21 10 6 22 10 6 air
+3-5 box 16 12 5 19 17 5 gold
+3-5 box 15 14 5 20 15 5 gold
+4-5 box 5 19 6 5 20 6 gold
+4-5 box 30 19 6 30 20 6 gold
+4-5 box 17 21 6 18 22 6 gold
+4-5 box 13 19 5 22 19 5 gold
+4-5 box 2 17 5 9 17 5 gold
+4-5 box 26 17 5 33 17 5 gold
+5 box 5 13 4 6 14 4 glow_gold
+5 box 29 13 4 30 14 4 glow_gold
+5 box 17 14 4 18 15 4 glow_gold
+
+# 북과 나팔
+1-5 cyl 12 6.5 5 6 1.8 cloth_orange
+1-5 cyl 24 6.5 5 6 1.8 cloth_orange
+1-5 cyl 12 6.5 7 7 1.8 sail
+1-5 cyl 24 6.5 7 7 1.8 sail
+3-5 cyl 11.5 5 7 9 2 cloth_orange
+3-5 cyl 24.5 5 7 9 2 cloth_orange
+3-5 cyl 11.5 5 10 10 2 sail
+3-5 cyl 24.5 5 10 10 2 sail

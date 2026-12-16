@@ -1,0 +1,172 @@
+# 쇠뇌 (공용 포탑, 세로 2칸) — 굵은 나무 활대와 감개가 달린 큰 쇠뇌
+size 12 16 24
+piece heavy_crossbow
+head 6 4 12 1
+head 6 6 12 2
+head 6 8 12 3
+head 6 10 12 4-5
+muzzle 6 6 23 1
+muzzle 6 8 23 2
+muzzle 6 10 23 3
+muzzle 6 12 23 4-5
+
+# 바닥
+1 box 0 0 12 11 0 23 plank
+1 box 0 0 0 11 0 11 plank
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 받침
+1 box 3 1 4 8 3 19 wood
+2 box 2 2 3 9 5 20 wood
+3 box 2 2 2 9 7 21 wood
+4-5 box 2 2 2 9 9 21 wood
+2 box 2 3 3 9 3 20 wood_dark
+3 box 2 4 2 9 4 21 iron
+4-5 box 2 4 2 9 4 21 gold
+4-5 box 2 8 2 9 8 21 gold
+1 box 1 1 5 1 3 7 wood_dark
+1 box 1 1 6 1 2 6 iron
+2 box 1 1 5 1 4 7 wood_dark
+2 box 1 2 4 1 3 8 wood_dark
+2 box 1 2 6 1 3 6 iron
+3 box 1 1 4 1 6 8 wood_dark
+3 box 1 2 3 1 5 9 wood_dark
+3 box 1 3 6 1 4 6 gold
+4-5 box 1 1 4 1 6 8 wood_dark
+4-5 box 1 2 3 1 5 9 wood_dark
+4-5 box 1 3 6 1 4 6 gold
+1 box 10 1 5 10 3 7 wood_dark
+1 box 10 1 6 10 2 6 iron
+2 box 10 1 5 10 4 7 wood_dark
+2 box 10 2 4 10 3 8 wood_dark
+2 box 10 2 6 10 3 6 iron
+3 box 10 1 4 10 6 8 wood_dark
+3 box 10 2 3 10 5 9 wood_dark
+3 box 10 3 6 10 4 6 gold
+4-5 box 10 1 4 10 6 8 wood_dark
+4-5 box 10 2 3 10 5 9 wood_dark
+4-5 box 10 3 6 10 4 6 gold
+1 box 1 1 16 1 3 18 wood_dark
+1 box 1 1 17 1 2 17 iron
+2 box 1 1 16 1 4 18 wood_dark
+2 box 1 2 15 1 3 19 wood_dark
+2 box 1 2 17 1 3 17 iron
+3 box 1 1 15 1 6 19 wood_dark
+3 box 1 2 14 1 5 20 wood_dark
+3 box 1 3 17 1 4 17 gold
+4-5 box 1 1 15 1 6 19 wood_dark
+4-5 box 1 2 14 1 5 20 wood_dark
+4-5 box 1 3 17 1 4 17 gold
+1 box 10 1 16 10 3 18 wood_dark
+1 box 10 1 17 10 2 17 iron
+2 box 10 1 16 10 4 18 wood_dark
+2 box 10 2 15 10 3 19 wood_dark
+2 box 10 2 17 10 3 17 iron
+3 box 10 1 15 10 6 19 wood_dark
+3 box 10 2 14 10 5 20 wood_dark
+3 box 10 3 17 10 4 17 gold
+4-5 box 10 1 15 10 6 19 wood_dark
+4-5 box 10 2 14 10 5 20 wood_dark
+4-5 box 10 3 17 10 4 17 gold
+1 cyl 6 12 3 3 3 wood_dark
+2 cyl 6 12 5 5 3.6 iron
+3 cyl 6 12 7 7 4 iron
+4-5 cyl 6 12 9 9 4.4 gold
+5 box 2 6 2 9 6 2 glow_gold
+
+# 머리와 몸
+1 head box 4 4 2 7 5 20 wood
+2 head box 4 6 2 7 7 20 wood
+3 head box 4 8 2 7 9 20 wood
+4-5 head box 4 10 2 7 11 20 wood
+1 head box 5 6 6 6 6 21 hay
+2 head box 5 8 6 6 8 21 hay
+3 head box 5 10 6 6 10 21 hay
+4-5 head box 5 12 6 6 12 21 hay
+1 head box 5 6 21 6 6 23 steel
+2 head box 5 8 21 6 8 23 steel
+3 head box 5 10 21 6 10 23 steel
+4-5 head box 5 12 21 6 12 23 steel
+1 head box 2 5 17 4 6 19 wood_dark
+2 head box 2 7 17 4 8 19 wood_dark
+3 head box 2 9 17 4 10 19 wood_dark
+4-5 head box 2 11 17 4 12 19 wood_dark
+1 head box 7 5 17 9 6 19 wood_dark
+2 head box 7 7 17 9 8 19 wood_dark
+3 head box 7 9 17 9 10 19 wood_dark
+4-5 head box 7 11 17 9 12 19 wood_dark
+1 head box 0 5 14 2 6 17 wood_dark
+2 head box 0 7 14 2 8 17 wood_dark
+3 head box 0 9 14 2 10 17 wood_dark
+4-5 head box 0 11 14 2 12 17 wood_dark
+1 head box 9 5 14 11 6 17 wood_dark
+2 head box 9 7 14 11 8 17 wood_dark
+3 head box 9 9 14 11 10 17 wood_dark
+4-5 head box 9 11 14 11 12 17 wood_dark
+1 head box 1 6 11 1 6 13 rope
+2 head box 1 8 11 1 8 13 rope
+3 head box 1 10 11 1 10 13 rope
+4-5 head box 1 12 11 1 12 13 rope
+1 head box 10 6 11 10 6 13 rope
+2 head box 10 8 11 10 8 13 rope
+3 head box 10 10 11 10 10 13 rope
+4-5 head box 10 12 11 10 12 13 rope
+1 head box 2 6 9 2 6 11 rope
+2 head box 2 8 9 2 8 11 rope
+3 head box 2 10 9 2 10 11 rope
+4-5 head box 2 12 9 2 12 11 rope
+1 head box 9 6 9 9 6 11 rope
+2 head box 9 8 9 9 8 11 rope
+3 head box 9 10 9 9 10 11 rope
+4-5 head box 9 12 9 9 12 11 rope
+1 head box 3 6 7 4 6 8 rope
+2 head box 3 8 7 4 8 8 rope
+3 head box 3 10 7 4 10 8 rope
+4-5 head box 3 12 7 4 12 8 rope
+1 head box 7 6 7 8 6 8 rope
+2 head box 7 8 7 8 8 8 rope
+3 head box 7 10 7 8 10 8 rope
+4-5 head box 7 12 7 8 12 8 rope
+1 head box 5 7 6 5 7 8 cloth_red
+2 head box 5 9 6 5 9 8 cloth_red
+3 head box 5 11 6 5 11 8 cloth_red
+4-5 head box 5 13 6 5 13 8 cloth_red
+1 head box 6 7 6 6 7 8 cloth_red
+2 head box 6 9 6 6 9 8 cloth_red
+3 head box 6 11 6 6 11 8 cloth_red
+4-5 head box 6 13 6 6 13 8 cloth_red
+1 head box 1 4 3 10 4 3 iron
+2 head box 1 6 3 10 6 3 iron
+3 head box 1 8 3 10 8 3 iron
+4-5 head box 1 10 3 10 10 3 iron
+1 head box 1 5 2 10 5 4 iron
+2 head box 1 7 2 10 7 4 iron
+3 head box 1 9 2 10 9 4 iron
+4-5 head box 1 11 2 10 11 4 iron
+1 head box 1 6 3 10 6 3 iron
+2 head box 1 8 3 10 8 3 iron
+3 head box 1 10 3 10 10 3 iron
+4-5 head box 1 12 3 10 12 3 iron
+3 head box 0 8 2 0 11 5 iron
+4-5 head box 0 10 2 0 13 5 iron
+3 head box 11 8 2 11 11 5 iron
+4-5 head box 11 10 2 11 13 5 iron
+3 head box 0 9 13 1 11 15 iron
+4-5 head box 0 11 13 1 13 15 iron
+3 head box 10 9 13 11 11 15 iron
+4-5 head box 10 11 13 11 13 15 iron
+3 head box 4 11 17 7 12 19 iron
+4-5 head box 4 13 17 7 14 19 iron
+4-5 head box 2 13 17 3 13 18 gold
+4-5 head box 8 13 17 9 13 18 gold
+4-5 head box 4 15 17 7 15 19 gold
+4-5 head box 4 10 20 7 11 21 gold
+5 head box 5 12 21 6 12 23 glow_amber
+5 head box 0 11 2 0 12 3 glow_gold
+5 head box 11 11 2 11 12 3 glow_gold

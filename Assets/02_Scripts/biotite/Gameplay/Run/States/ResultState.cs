@@ -16,7 +16,7 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>성적과 재화를 반영하고 성장형 부품을 키운 뒤 결과 창을 띄운다.</summary>
+        /// <summary>성적과 재화를 반영하고 성장형 기물을 키우고 합체·변신시킨 뒤 결과 창을 띄운다.</summary>
         public override void Enter()
         {
             context.StopWorld();
@@ -24,6 +24,7 @@ namespace RunStates
             else ApplyLose();
             context.RecordUI.Show(context.Record);
             context.Layout.Grow();
+            context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
             context.OutcomeUI.OnNextClicked += HandleNext;
         }
 

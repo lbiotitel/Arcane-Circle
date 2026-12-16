@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_JavelinPost
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: javelin_post
+  displayName: "\uD22C\uCC3D\uBCD1 \uCD08\uC18C"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: b69b7fbcbcd7d0c4a913574b40af2f6b, type: 3}
+  blockIcon: {fileID: 21300000, guid: e7f0a9934f1f3a940bc06ff53ab16484, type: 3}
+  color: {r: 0.56, g: 0.52, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278050403483900
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 525244328321417651, guid: a8980c37f75cc164ca7abba8194cc60b, type: 3}
+  - {fileID: 6319999373412615062, guid: 97f80f4e3b612834eb0f3bc26dcd4c13, type: 3}
+  - {fileID: 1117996480714689714, guid: a79118c3efa30264bb59d7a2c2721409, type: 3}
+  - {fileID: 4035979486039722439, guid: e11fdd3e968bd6a4c9303fc57ff6cd83, type: 3}
+  - {fileID: 7506271111239589444, guid: bb2d6c7b027ada141b47e14ab5b8be1f, type: 3}
+  unitAttack: {fileID: 11400000, guid: 57328bcba6fdb5843bc2373fe95cb309, type: 2}
+  unitSquad: 4
+  unitCooldown: 11
+  unitLifetime: 18
+  unitRange: 6
+  unitAnimator: {fileID: 22100000, guid: 75bf710fc3c1f2543891316b35f02b08, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483900
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 32
+        value: 2
+        max: 0
+        status: 0

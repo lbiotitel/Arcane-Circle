@@ -1,6 +1,6 @@
 # 가시 장갑 (오크 장갑, 세로 2칸) — 방책은 z 방향으로 길고 양옆으로 가시가 나온다
 size 12 18 24
-card spikedarmor
+piece spikedarmor
 
 # 받침: Lv1 이끼 낀 흙 → Lv2 누런 돌 → Lv3 두꺼운 돌·뼈 모서리 → Lv4 쇠 징 돌 → Lv5 쇠 징 돌과 초록 빛 선
 1 box 2 0 1 9 0 22 soil

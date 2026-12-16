@@ -1,0 +1,53 @@
+# 전장의 악보 (공용 지원 장치, 가로 2칸) — 펼친 큰 악보대에 붉은 음표가 떠오르고 북이 놓였다
+size 24 25 12
+piece battle_score
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+1-2 box 5 1 5 6 5 6 wood_dark
+1-2 box 1 5 4 11 10 5 sail
+1-2 box 3 7 3 3 8 3 coal
+1-2 box 8 6 3 8 7 3 coal
+1-2 cyl 17 6 1 4 3.6 cloth_red
+1-2 cyl 17 6 5 5 3.6 sail
+3-5 cyl 7 7 2 2 4 wood_dark
+3-5 box 6 3 6 7 8 7 wood_dark
+3-5 box 0 8 5 13 18 6 wood
+3-5 box 0 8 3 13 8 5 wood_dark
+3-5 box 1 9 4 6 17 4 sail
+3-5 box 7 9 4 12 17 4 cloth_white
+3-5 box 1 11 3 12 11 3 wood_dark
+3-5 box 1 13 3 12 13 3 wood_dark
+3-5 box 1 15 3 12 15 3 wood_dark
+3-5 box 2 11 2 3 12 3 coal
+3-5 box 3 13 2 3 16 3 coal
+3-5 box 6 13 2 7 14 3 cloth_red
+3-5 box 7 15 2 7 17 3 cloth_red
+3-5 box 10 10 2 11 11 3 coal
+3-5 box 11 12 2 11 15 3 coal
+
+# 북과 떠오른 음표
+3-5 cyl 18.5 6.5 2 8 4.4 cloth_red
+3-5 cyl 18.5 6.5 3 3 4.8 gold
+3-5 cyl 18.5 6.5 8 8 4.8 gold
+3-5 cyl 18.5 6.5 9 9 4.4 sail
+3-5 box 16 10 4 21 10 4 wood
+3-5 box 16 10 8 21 10 8 wood
+3-5 box 16 10 4 16 11 4 cloth_white
+3-5 box 16 10 8 16 11 8 cloth_white
+4-5 box 0 19 5 13 19 6 gold
+5 box 3 19 5 4 20 6 glow_red
+5 box 4 20 5 4 23 6 glow_red
+5 box 8 19 5 9 20 6 glow_gold
+5 box 9 20 5 9 24 6 glow_gold
+5 box 5 23 5 6 23 6 glow_red
+5 box 10 24 5 11 24 6 glow_gold

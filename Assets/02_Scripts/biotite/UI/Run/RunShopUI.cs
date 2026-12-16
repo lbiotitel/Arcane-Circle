@@ -20,6 +20,10 @@ namespace UISystem
         [SerializeField] private RectTransform blockGrid;                       // 첫 블록의 가운데가 원점
         [SerializeField] private Vector2 blockGap = new Vector2(204f, 274f);    // 블록 사이 가로·세로 간격
         [SerializeField] private PartInfoTooltip tooltip;
+        [SerializeField] private RectTransform sellArea;   // 기물을 놓으면 팔리는 자리
+        [SerializeField] private GameObject sellHint;      // 파는 값을 알리는 덮개
+        [SerializeField] private TMP_Text sellText;
+
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
 
         private RunShop shop;
@@ -28,8 +32,8 @@ namespace UISystem
         private void Awake()
         {
             for (int i = 0; i < RunShop.OFFER_COUNT; i++) blocks.Add(CreateBlock(i));
-            rerollText.text = $"다시 뽑기 {RunShop.REROLL_COST}G";
             rerollButton.onClick.AddListener(HandleReroll);
+            HideSellHint();
         }
 
         /// <summary>버튼·블록·상점 구독을 푼다.</summary>
@@ -56,12 +60,47 @@ namespace UISystem
             Refresh();
         }
 
+        /// <summary>화면 좌표가 기물을 파는 자리 위인지 확인한다.</summary>
+        /// <param name="screenPosition">화면 좌표</param>
+        /// <returns>파는 자리 위인지</returns>
+        public bool IsOverSellArea(Vector2 screenPosition)
+        {
+            return RectTransformUtility.RectangleContainsScreenPoint(sellArea, screenPosition);
+        }
+
+        /// <summary>끄는 기물을 팔면 받을 골드를 상점 위에 띄운다.</summary>
+        /// <param name="piece">끄는 기물</param>
+        /// <param name="level">레벨</param>
+        /// <param name="growth">성장 횟수</param>
+        public void ShowSellHint(WagonPartData piece, int level, int growth)
+        {
+            if (piece.Kind == EWagonPartKind.Castle) return;
+            sellText.text = $"여기에 놓아 판매\n<color=#FFD54A>+{RunShop.GetSellPrice(piece, level, growth):0} G</color>";
+            sellHint.SetActive(true);
+        }
+
+        /// <summary>판매 안내를 닫는다.</summary>
+        public void HideSellHint()
+        {
+            sellHint.SetActive(false);
+        }
+
+        /// <summary>마차에서 든 기물이나 창고 기물을 판다.</summary>
+        /// <param name="placed">마차에서 든 기물, 창고 기물이면 null</param>
+        /// <param name="storageIndex">창고 기물이면 창고 번호</param>
+        public void Sell(PlacedPart placed, int storageIndex)
+        {
+            bool sold = placed != null ? shop.TrySell(placed) : shop.TrySellStored(storageIndex);
+            if (sold) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
+        }
+
         /// <summary>골드와 진열 블록를 다시 그린다 (팔린 칸은 비우고, 골드가 모자라면 흐리게).</summary>
         private void Refresh()
         {
             tooltip.Hide();
             goldText.text = $"<color=#FFD54A>{shop.Gold:0} G</color>";
-            rerollButton.interactable = shop.Gold >= RunShop.REROLL_COST;
+            rerollButton.interactable = shop.CanReroll;
+            rerollText.text = shop.FreeRerolls > 0 ? $"무료 다시 뽑기 {shop.FreeRerolls}번" : $"다시 뽑기 {RunShop.REROLL_COST}G";
             for (int i = 0; i < blocks.Count; i++)
             {
                 WagonPartData data = i < shop.Offers.Count ? shop.Offers[i] : null;

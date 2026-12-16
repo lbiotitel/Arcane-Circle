@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_IronFortressGate
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: iron_fortress_gate
+  displayName: "\uCCA0\uBCBD \uC694\uC0C8\uBB38"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: e7f6223949e2b464080fd667428cc9d4, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8a597f4c5af955f4fa74d9fd16994379, type: 3}
+  color: {r: 0.55, g: 0.56, b: 0.56, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 3, y: 0}
+  hp: 160
+  stats:
+  - type: 34
+    modType: 0
+    value: 1
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483939
+    - rid: 5861278050403483940
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7908577667467557902, guid: f50b6566a9d3d294cb3a5d8c6c1a951b, type: 3}
+  - {fileID: 4076151627873140914, guid: 357c09d52e59e0043942b3146c9f4559, type: 3}
+  - {fileID: 3759115794748888720, guid: 559d7a4b1277cc04f87ca4400b23b8c3, type: 3}
+  - {fileID: 4714590768426308714, guid: 4901abbea2c0dd5469e13677a946b305, type: 3}
+  - {fileID: 2155979849609572486, guid: c30551b4c46e5d24e97afff6c7dcf30d, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483939
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 30
+        toSource: 0
+    - rid: 5861278050403483940
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 2
+          kind: 1
+          tag: 3
+          status: 0
+          unit: 0
+          max: 0
+        amount: 5
+        toSource: 0

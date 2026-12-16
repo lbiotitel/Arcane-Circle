@@ -50,6 +50,13 @@ MonoBehaviour:
     - Audio
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 4348e5f5685f7e642afe968a49cd3b8f
+    m_Address: Audio/SFX/Victory
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Audio
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 511d584ae9509fd429129e18116ac511
     m_Address: Audio/SFX/LootMove
     m_ReadOnly: 0

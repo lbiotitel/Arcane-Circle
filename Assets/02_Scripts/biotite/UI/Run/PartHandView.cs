@@ -45,7 +45,7 @@ namespace UISystem
             tooltip.Hide();
         }
 
-        /// <summary>끄는 블록을 보일지 정한다 (격자 위에서는 부품 모양 유령이 대신 보인다).</summary>
+        /// <summary>끄는 블록을 보일지 정한다 (격자 위에서는 기물 모양 유령이 대신 보인다).</summary>
         /// <param name="visible">보일지</param>
         public void SetDraggedVisible(bool visible)
         {

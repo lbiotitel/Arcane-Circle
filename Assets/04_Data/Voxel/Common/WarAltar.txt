@@ -1,6 +1,6 @@
 # 전쟁 제단 (공용 지원, 십자 5칸) — 가운데 제단의 불꽃과 네 방향 무기 기둥
 size 36 26 36
-card war_altar
+piece war_altar
 
 # 바닥
 1-2 box 12 0 0 23 0 35 cobble

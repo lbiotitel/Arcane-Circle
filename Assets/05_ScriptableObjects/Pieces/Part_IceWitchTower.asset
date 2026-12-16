@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_IceWitchTower
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: ice_witch_tower
+  displayName: "\uC5BC\uC74C \uB9C8\uB140 \uD0D1"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 887afa540afc39848857de19e286f04b, type: 3}
+  blockIcon: {fileID: 21300000, guid: f93cf650ed832954bb221dc14ce359be, type: 3}
+  color: {r: 0.81, g: 0.61, b: 0.46, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  hp: 40
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 2
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484080
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 1
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403484081
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6806333494638578733, guid: e73dca774f75dfd4c926821ebe51b806, type: 3}
+  - {fileID: 2058051495029652084, guid: ec705683bfd418a4592cb0ce5c94a465, type: 3}
+  - {fileID: 3413004441649145893, guid: d6c912fcd810f8143b250eedc6bbb90d, type: 3}
+  - {fileID: 2462855868436181018, guid: 4eacc986586f3974691c7b818aa2fd1a, type: 3}
+  - {fileID: 3111380478349800691, guid: 1ceae4f19e08dcc40944edd85fbebc0f, type: 3}
+  unitAttack: {fileID: 11400000, guid: aef12326f45b4d2438207160ce2584e0, type: 2}
+  unitSquad: 3
+  unitCooldown: 15
+  unitLifetime: 20
+  unitRange: 8
+  unitAnimator: {fileID: 22100000, guid: eb1a75623206e854590abc7ea6565cc9, type: 2}
+  unitScale: 1
+  unitHpScale: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403484080
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0
+    - rid: 5861278050403484081
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 3
+        place: 0
+        burnMultiplier: 0

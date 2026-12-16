@@ -2,7 +2,7 @@
 # 줄 형식: 레벨[-레벨] [head] 도형 값... 색   (box x0 y0 z0 x1 y1 z1 · cyl cx cz y0 y1 r · cone cx cz y0 h r · gable x0 y0 z0 x1 z1 축)
 # head·muzzle 줄: x y z [레벨범위], 뒤 줄이 덮어씀
 size 12 21 12
-card crossbow_tower
+piece crossbow_tower
 head 6 7 6 1
 head 6 10 6 2
 head 6 11 6 3

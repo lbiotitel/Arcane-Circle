@@ -15,7 +15,7 @@ namespace RunSystem
         public IReadOnlyList<FactionData> Factions { get; set; }   // 종족 전체, 종족의 이동 요새와 패시브를 찾는다
         public RunRecord Record { get; } = new RunRecord();   // 판 수·하트·트로피
         public bool Won { get; set; }            // 방금 끝난 대결을 이겼는지
-        public double PartGold { get; set; }     // 방금 끝난 대결 뒤 부품(짐칸 등)이 주는 골드, 다음 준비 때 받는다
+        public double PartGold { get; set; }     // 방금 끝난 대결 뒤 기물(짐칸 등)이 주는 골드, 다음 준비 때 받는다
 
         public RunMapData Map { get; set; }      // 골드·보상 곡선, 종족마다의 땅
 
@@ -28,7 +28,7 @@ namespace RunSystem
         public float WalkSpeedScale { get; set; }   // 이동 속도 스탯에 곱할 배율
         public RunnerDuel Duel { get; set; }     // 마차 대결 (적 마차와 두 진영)
         public EnemyMatcher Matcher { get; set; }   // 저장된 배치에서 상대를 찾는다
-        public IReadOnlyList<WagonPartData> Cards { get; set; }   // 공용·종족 카드 전체
+        public IReadOnlyList<WagonPartData> Pieces { get; set; }   // 공용·종족 기물 전체
         public WagonData WagonData { get; set; }   // 마차 초기 스탯·격자 규격
         public RunnerTreadmill Treadmill { get; set; }
         public RunnerScenery Scenery { get; set; }
@@ -39,6 +39,7 @@ namespace RunSystem
         public DuelResultUI ResultUI { get; set; }   // 준비 화면의 지난 대결 준 피해
         public RunShopUI ShopUI { get; set; }       // 준비 화면 상점
         public RunRecordUI RecordUI { get; set; }   // 화면 위 하트·트로피
+        public DuelSpeedUI SpeedUI { get; set; }       // 대결 중 배속 버튼
         public DuelOutcomeUI OutcomeUI { get; set; }   // 대결 결과·정산 창
 
 

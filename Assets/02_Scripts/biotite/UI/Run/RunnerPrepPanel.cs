@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 출발 준비·부품 붙이기 창, 매칭 버튼을 이벤트로 내보낸다 (PrepState가 직접 부른다)
+    // 출발 준비·기물 붙이기 창, 매칭 버튼을 이벤트로 내보낸다 (PrepState가 직접 부른다)
     public class RunnerPrepPanel : MonoBehaviour
     {
         [SerializeField] private Button departButton;

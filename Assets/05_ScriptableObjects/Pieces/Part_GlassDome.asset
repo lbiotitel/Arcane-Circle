@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_GlassDome
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: glass_dome
+  displayName: "\uAC15\uD654 \uC720\uB9AC \uB3D4"
+  grade: 2
+  description: 
+  price: 55
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 17ef0367de35a7f4bbc95efdb30b5607, type: 3}
+  blockIcon: {fileID: 21300000, guid: f8a98f6d7b8eea2448354232f4eecd82, type: 3}
+  color: {r: 0.48, g: 0.57, b: 0.66, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 90
+  stats: []
+  rules:
+  - rid: 5861278050403483973
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483974
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1719569991014209393, guid: bedd0a4da3b420b41b5ef6c540ae8ff7, type: 3}
+  - {fileID: 639178839576769388, guid: 108997b9a4ff14a4095879a99c2c4e7c, type: 3}
+  - {fileID: 4865217380000009787, guid: 0bfa31c269f269a4ebf09f96115699e2, type: 3}
+  - {fileID: 2033652985417940255, guid: 34a1c067386355a41938032b12242877, type: 3}
+  - {fileID: 1181672506471177564, guid: 8f28840a6a28b7e46a9d9acd596f2667, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483973
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 24
+        value: 5
+        max: 0
+        status: 0
+    - rid: 5861278050403483974
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 2
+        place: 1
+        burnMultiplier: 0

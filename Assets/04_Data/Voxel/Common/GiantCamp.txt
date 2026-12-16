@@ -1,0 +1,72 @@
+# 거인 야영지 (공용 막사, 2x2칸) — 통나무만 한 침상과 집채만 한 고기 솥, 거인의 몽둥이
+size 24 21 24
+piece giant_camp
+
+# 바닥
+1 box 0 0 12 11 0 23 wood_crude
+1 box 12 0 12 23 0 23 wood_crude
+1 box 0 0 0 11 0 11 wood_crude
+1 box 12 0 0 23 0 11 wood_crude
+2 box 0 0 12 11 0 23 wood_crude
+3 box 0 0 12 11 1 23 orc_stone
+4-5 box 0 0 12 11 1 23 orc_stone_iron
+2 box 12 0 12 23 0 23 wood_crude
+3 box 12 0 12 23 1 23 orc_stone
+4-5 box 12 0 12 23 1 23 orc_stone_iron
+2 box 0 0 0 11 0 11 wood_crude
+3 box 0 0 0 11 1 11 orc_stone
+4-5 box 0 0 0 11 1 11 orc_stone_iron
+2 box 12 0 0 23 0 11 wood_crude
+3 box 12 0 0 23 1 11 orc_stone
+4-5 box 12 0 0 23 1 11 orc_stone_iron
+5 box 0 1 0 11 1 0 glow_green
+5 box 12 1 0 23 1 0 glow_green
+
+# 거대 천막 (앞)
+1-2 gable 1 1 13 22 22 z hide
+3-5 gable 0 2 13 23 23 z hide
+3-5 gable 0 3 13 23 23 z hide
+3-5 gable 0 3 13 23 13 z leather
+1-2 box 9 1 12 14 5 13 coal
+3-5 box 8 2 12 15 8 14 coal
+1-2 box 11 12 12 12 13 22 wood_crude
+3-5 box 11 14 12 12 17 23 wood_crude
+3-5 box 9 15 12 10 18 12 bone
+3-5 box 13 15 12 14 18 12 bone
+4-5 box 7 17 12 8 20 12 bone
+4-5 box 15 17 12 16 20 12 bone
+
+# 모닥불 솥
+1-2 cyl 6.5 5.5 1 1 3.4 cobble
+1-2 cyl 6.5 5.5 2 4 2.6 iron
+1-2 cyl 6.5 5.5 4 4 1.8 cloth_orange
+3-5 cyl 6.5 5.5 2 2 5 cobble
+3-5 cyl 6.5 5.5 3 3 4 fire
+3-5 cyl 6.5 5.5 4 7 4.4 iron
+3-5 cyl 6.5 5.5 8 8 4.8 rust
+3-5 cyl 6.5 5.5 8 8 3.6 cloth_orange
+3-5 box 7 9 5 8 12 6 bone
+3-5 box 6 13 5 9 14 6 bone
+3-5 box 4 9 4 5 9 5 leaf
+5 cyl 6.5 5.5 8 8 3.6 glow_amber
+
+# 거인의 몽둥이
+1-2 box 18 1 5 19 7 6 bark
+1-2 box 17 8 4 20 12 7 bark
+3-5 box 18 2 5 19 8 6 bark
+3-5 box 17 9 4 20 11 7 bark
+3-5 box 16 12 3 21 17 8 bark
+3-5 box 16 13 2 16 13 2 steel
+3-5 box 18 15 2 19 15 2 steel
+3-5 box 21 13 2 21 13 2 steel
+3-5 box 15 15 5 15 15 6 steel
+3-5 box 22 15 5 22 15 6 steel
+4-5 box 16 12 3 21 12 8 rust
+
+# 큰 발자국과 뼈
+2-5 box 14 1 1 15 2 8 bone
+3-5 box 14 2 1 15 3 9 bone
+3-5 box 13 2 1 16 4 1 bone
+3-5 box 13 2 9 16 4 9 bone
+5 box 18 14 2 19 14 2 glow_green
+5 box 9 3 12 14 6 12 glow_amber

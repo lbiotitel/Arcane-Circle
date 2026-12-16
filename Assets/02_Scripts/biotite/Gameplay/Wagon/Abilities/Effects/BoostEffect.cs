@@ -3,23 +3,24 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 대상 부품의 스탯을 올린다
+    // 대상 기물의 스탯을 올린다
     [Serializable]
     public class BoostEffect : AbilityEffect
     {
         [SerializeField] private EquipmentStat stat;
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
         [SerializeField] private bool wholeRun;             // 판이 끝날 때까지 남는지
+        [SerializeField, Min(0f)] private double max;       // 한 대결에서 쌓을 수 있는 최대, 0이면 제한 없음
 
         /// <summary>대상에 강화를 걸고 전투 스탯을 다시 계산한다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            EquipmentStat scaled = Scale(context.Scale);
-            foreach (PlacedPart part in context.Targets)
+            EquipmentStat scaled = new EquipmentStat(stat.Type, stat.ModType, stat.Value * context.Scale);
+            foreach (RunnerPart body in context.Targets)
             {
-                if (wholeRun) part.Boosts.AddRun(scaled);
-                else part.Boosts.AddDuel(scaled, duration);
+                if (wholeRun) body.Part.Boosts.AddRun(scaled);
+                else body.Part.Boosts.AddDuel(scaled, duration, this, max);
             }
             context.Wagon.RefreshStats();
         }
@@ -29,16 +30,9 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            string span = wholeRun ? " (판 끝까지)" : duration > 0f ? $" ({duration:0.#}초)" : string.Empty;
-            return $"{EquipmentText.Line(Scale(scale))}{span}";
-        }
-
-        /// <summary>레벨 배율을 곱한 스탯을 만든다.</summary>
-        /// <param name="scale">레벨 배율</param>
-        /// <returns>걸 스탯</returns>
-        private EquipmentStat Scale(double scale)
-        {
-            return new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale);
+            string span = wholeRun ? "판 끝까지" : duration > 0f ? $"{duration:0.#}초" : "대결 동안";
+            string limit = max > 0d ? $", 최대 {(stat.ModType == Stats.EStatModType.Flat ? $"{max:0.#}" : $"+{max * 100d:0}%")}" : string.Empty;
+            return $"{EquipmentText.Line(new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale))} ({span}{limit})";
         }
     }
 }

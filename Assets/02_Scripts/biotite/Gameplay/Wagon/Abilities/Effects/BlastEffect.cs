@@ -9,13 +9,13 @@ using Object = UnityEngine.Object;
 
 namespace WagonSystem
 {
-    // 한 자리에 폭발을 일으켜 둘레의 적 병사와 부품에 피해를 준다
+    // 한 자리에 폭발을 일으켜 둘레의 적 병사와 기물에 피해를 준다
     [Serializable]
     public class BlastEffect : AbilityEffect
     {
         private const float VFX_LIFETIME = 2f;   // 폭발 VFX를 치울 때까지 시간 (초)
 
-        [SerializeField] private bool atEnemyFront;                     // 사건 자리 대신 적 앞줄에서 터질지
+        [SerializeField] private EBlastPlace place;
         [SerializeField, Min(0f)] private double damageMultiplier = 1d; // 마차 공격력에 곱할 배율
         [SerializeField, Min(0.1f)] private float radius = 1.5f;        // 폭발 반경 (m)
         [SerializeField, Range(0f, 1f)] private float knockbackChance;  // 맞은 병사를 밀어낼 확률
@@ -23,23 +23,37 @@ namespace WagonSystem
         [SerializeField] private GameObject vfxPrefab;
         [SerializeField, Min(0.01f)] private float vfxScale = 1f;
 
-        /// <summary>터질 자리를 정해 반경 안의 적에게 피해를 주고 VFX를 낸다.</summary>
+        /// <summary>터질 자리를 정해 적에게 피해를 주고 VFX를 낸 뒤 폭발을 알린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            Vector3 point = context.Position;
-            if (atEnemyFront)
-            {
-                ITargetable front = context.Hostile.WagonEntity.GetTarget(context.Wagon.GetPosition(context.Owner));
-                if (front == null) return;
-                point = front.TargetPoint.position;
-            }
-            PlayVfx(point);
             List<IDamageable> hits = new List<IDamageable>();
-            Projectile.CollectCircle(point, radius, context.Wagon.HostileMask, hits, new List<Vector3>());
+            Vector3 point = context.Position;
+            if (place == EBlastPlace.EnemyAll)
+            {
+                foreach (RunnerPart body in context.Rival.Bodies)
+                {
+                    if (!body.IsTargetable) continue;
+                    hits.Add(body);
+                    PlayVfx(body.TargetPoint.position);
+                }
+            }
+            else
+            {
+                if (place == EBlastPlace.EnemyFront)
+                {
+                    ITargetable front = context.Hostile.WagonEntity.GetTarget(context.OwnerBody.Position);
+                    if (front == null) return;
+                    point = front.TargetPoint.position;
+                }
+                PlayVfx(point);
+                Projectile.CollectCircle(point, radius, context.Wagon.HostileMask, hits, new List<Vector3>());
+            }
+            double power = damageMultiplier * context.Scale * context.Owner.BlastRate;
             StatContainer stats = context.Wagon.WagonEntity.Stats;
-            DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), damageMultiplier * context.Scale, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
+            DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
             foreach (IDamageable hit in hits) hit.TakeDamage(damage);
+            context.Runner.NotifyBlast(context.Team, context.Owner, point, power);
         }
 
         /// <summary>터지는 자리와 밀어내는지를 쓴다.</summary>
@@ -47,9 +61,14 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            string place = atEnemyFront ? "적 앞줄에 폭발" : "그 자리에 폭발";
+            string where = place switch
+            {
+                EBlastPlace.EnemyFront => "적 앞줄에 폭발",
+                EBlastPlace.EnemyAll => "모든 적 기물에 폭발",
+                _ => "그 자리에 폭발",
+            };
             string push = knockbackChance > 0f ? ", 병사를 밀어냄" : string.Empty;
-            return $"{place} (피해 {damageMultiplier * scale * 100d:0}%){push}";
+            return $"{where} (피해 {damageMultiplier * scale * 100d:0}%){push}";
         }
 
         /// <summary>폭발 VFX를 틀고 잠시 뒤 치운다.</summary>

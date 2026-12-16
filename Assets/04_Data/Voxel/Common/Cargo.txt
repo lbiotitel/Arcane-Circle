@@ -1,0 +1,56 @@
+# 짐칸 (공용 짐칸, 가로 2칸) — 상자와 자루, 통을 밧줄로 묶어 실었다
+size 24 13 12
+piece cargo
+
+# 바닥
+1 box 0 0 0 11 0 11 plank
+1 box 12 0 0 23 0 11 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+
+# 난간
+1-5 box 0 1 10 23 3 11 wood
+1-5 box 0 2 10 23 2 11 wood_dark
+2-5 box 0 1 0 1 6 1 wood_dark
+2-5 box 22 1 0 23 6 1 wood_dark
+2-5 box 0 1 10 1 6 11 wood_dark
+2-5 box 22 1 10 23 6 11 wood_dark
+
+# 상자
+1-5 box 2 1 3 8 6 9 wood
+1-5 box 2 1 3 8 1 9 wood_dark
+1-5 box 2 6 3 8 6 9 wood_dark
+1-5 box 2 1 3 2 6 3 wood_dark
+1-5 box 8 1 3 8 6 3 wood_dark
+3-5 box 3 7 4 7 11 8 plank
+3-5 box 3 9 3 7 9 8 iron
+4-5 box 5 8 3 5 10 3 gold
+
+# 자루
+1-5 cyl 12.5 5.5 1 4 2.6 hay
+1-5 cyl 12.5 5.5 5 5 1.2 rope
+1-5 cyl 12.5 5.5 6 6 1.8 hay
+2-5 cyl 15 8 1 5 2.4 leather
+2-5 cyl 15 8 6 6 1 rope
+4-5 cyl 13.5 7 7 10 2.4 hay
+4-5 cyl 13.5 7 11 11 1.2 rope
+
+# 통
+1-5 cyl 19.5 5 1 6 2.8 wood
+1-5 cyl 19.5 5 2 2 3 iron
+1-5 cyl 19.5 5 5 5 3 iron
+3-5 cyl 19.5 5 7 11 2.4 hull
+3-5 cyl 19.5 5 9 9 2.6 brass
+
+# 밧줄과 빛
+3-5 box 2 5 2 8 5 2 rope
+4-5 box 10 1 1 13 3 2 gold
+5 box 10 4 1 13 4 2 glow_gold
+5 box 5 9 2 5 9 2 glow_gold
+5 cyl 19.5 5 12 12 1.2 glow_gold

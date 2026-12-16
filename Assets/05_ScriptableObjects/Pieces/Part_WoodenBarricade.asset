@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_WoodenBarricade
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: wooden_barricade
+  displayName: "\uB098\uBB34 \uBC29\uCC45"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 4afa8e8996f19dd45a818d2dea6bf54b, type: 3}
+  blockIcon: {fileID: 21300000, guid: c2a2e4955c36c90479fed06201886180, type: 3}
+  color: {r: 0.77, g: 0.65, b: 0.63, a: 1}
+  kind: 2
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 55
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483953
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 441165183521862566, guid: c0006cc921ae0d34094370ed2fd4be8f, type: 3}
+  - {fileID: 4024465385224531353, guid: 9390d3f0f3d27894795c08859c772bb8, type: 3}
+  - {fileID: 2687685996351497814, guid: 54af464f5dcd95944bc4d586289ae51c, type: 3}
+  - {fileID: 5157817594606714072, guid: d58479a045a2dad49830d45c238634de, type: 3}
+  - {fileID: 4018832961740987685, guid: 6d71866e5d3690340b624762db04677e, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483953
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 10
+        toSource: 0

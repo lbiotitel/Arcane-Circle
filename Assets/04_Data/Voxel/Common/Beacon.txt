@@ -1,0 +1,37 @@
+# 신호기 (공용 지원, 1칸) — 높은 기둥에 신호 깃발과 신호등을 달았다
+size 12 21 12
+piece beacon
+
+# 바닥
+1 box 1 0 1 10 0 10 plank
+2 box 0 0 0 11 0 11 plank
+3 box 0 0 0 11 1 11 stone_dark
+4-5 box 0 0 0 11 1 11 stone_gold
+5 box 0 1 0 11 1 0 glow_gold
+
+# 기둥
+1-2 cyl 6 6 1 2 3 stone
+3-5 box 3 2 3 8 4 8 stone
+4-5 box 2 2 2 9 2 9 gold
+1 box 5 3 5 6 11 6 wood
+2 box 5 3 5 6 14 6 wood
+3-5 box 5 4 5 6 17 6 wood_dark
+
+# 신호 깃발
+1-2 box 1 9 5 4 11 5 cloth_red
+2-5 box 7 11 5 10 13 5 cloth_orange
+3-5 box 0 13 5 4 16 5 cloth_red
+3-5 box 2 13 5 2 16 5 cloth_white
+3-5 box 7 7 5 11 10 5 cloth_blue
+3-5 box 7 8 5 11 9 5 cloth_white
+
+# 신호등
+1-2 box 4 6 3 7 8 4 iron
+1-2 box 5 7 2 6 7 3 fire
+3-5 box 4 5 3 7 12 4 iron
+3-5 box 5 10 2 6 11 3 glow_red
+3-5 box 5 6 2 6 7 3 glow_green
+4-5 box 5 8 2 6 9 3 glow_amber
+4-5 cyl 6 6 18 18 2 gold
+5 cyl 6 6 18 19 1.6 fire
+5 box 5 20 5 6 20 6 glow_gold

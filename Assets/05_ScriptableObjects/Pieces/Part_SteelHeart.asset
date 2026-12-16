@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SteelHeart
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: steel_heart
+  displayName: "\uAC15\uCCA0 \uC2EC\uC7A5"
+  grade: 3
+  description: 
+  price: 80
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 3cb71a6a7d83b994cb8b8fa9dfa56921, type: 3}
+  blockIcon: {fileID: 21300000, guid: 99e9229500297a942a4bb7a9ce209db6, type: 3}
+  color: {r: 0.98, g: 0.31, b: 0.35, a: 1}
+  kind: 3
+  tags: 0300000001000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 40
+  stats:
+  - type: 32
+    modType: 1
+    value: -0.5
+  rules: []
+  abilities:
+  - trigger: 20
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278050403483986
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3349724128557698387, guid: 59bd6b48018352d40abf0c35a38dc6a4, type: 3}
+  - {fileID: 7498317035868246328, guid: 585d1dac286793a47abfe803ad08a89a, type: 3}
+  - {fileID: 7532167717036079576, guid: ddf5f1698e439444ab2b72c97e905f99, type: 3}
+  - {fileID: 153424116745840414, guid: b4194ccde05689e4ba34f7625e1830f7, type: 3}
+  - {fileID: 1869708362900218342, guid: 0dd1b30470ea462478a4574a08229ff4, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483986
+      type: {class: WagonBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 31
+          modType: 0
+          value: 0.5
+        duration: 0
+        wholeRun: 0
+        toEnemy: 0

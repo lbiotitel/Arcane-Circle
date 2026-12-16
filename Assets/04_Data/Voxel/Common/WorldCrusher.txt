@@ -1,0 +1,219 @@
+# 세계 분쇄포 (공용 포탑, 십자 5칸) — 부서진 별을 문 초거대 대포
+size 36 29 36
+piece world_crusher
+head 18 7 18 1
+head 18 7 18 2
+head 18 10 18 3-5
+muzzle 18 14 35 1
+muzzle 18 14 35 2
+muzzle 18 17 35 3-5
+
+# 바닥
+1 box 12 0 24 23 0 35 plank
+1 box 0 0 12 11 0 23 plank
+1 box 12 0 12 23 0 23 plank
+1 box 24 0 12 35 0 23 plank
+1 box 12 0 0 23 0 11 plank
+2 box 12 0 24 23 0 35 plank
+3 box 12 0 24 23 1 35 stone_dark
+4-5 box 12 0 24 23 1 35 stone_gold
+2 box 0 0 12 11 0 23 plank
+3 box 0 0 12 11 1 23 stone_dark
+4-5 box 0 0 12 11 1 23 stone_gold
+2 box 12 0 12 23 0 23 plank
+3 box 12 0 12 23 1 23 stone_dark
+4-5 box 12 0 12 23 1 23 stone_gold
+2 box 24 0 12 35 0 23 plank
+3 box 24 0 12 35 1 23 stone_dark
+4-5 box 24 0 12 35 1 23 stone_gold
+2 box 12 0 0 23 0 11 plank
+3 box 12 0 0 23 1 11 stone_dark
+4-5 box 12 0 0 23 1 11 stone_gold
+5 box 0 1 12 11 1 12 glow_gold
+5 box 24 1 12 35 1 12 glow_gold
+5 box 12 1 0 23 1 0 glow_gold
+
+# 네 방향 버팀대
+1-2 box 14 1 2 16 4 10 stone
+1-2 box 19 1 2 21 4 10 stone
+1-2 box 14 1 25 16 4 33 stone
+1-2 box 19 1 25 21 4 33 stone
+3-5 box 13 2 1 16 6 11 stone
+3-5 box 19 2 1 22 6 11 stone
+3-5 box 13 2 24 16 6 34 stone
+3-5 box 19 2 24 22 6 34 stone
+1-2 box 2 1 14 10 4 16 stone
+1-2 box 25 1 14 33 4 16 stone
+1-2 box 2 1 19 10 4 21 stone
+1-2 box 25 1 19 33 4 21 stone
+3-5 box 1 2 13 11 6 16 stone
+3-5 box 24 2 13 34 6 16 stone
+3-5 box 1 2 19 11 6 22 stone
+3-5 box 24 2 19 34 6 22 stone
+4-5 box 13 7 1 16 7 4 gold
+4-5 box 19 7 1 22 7 4 gold
+4-5 box 13 7 31 16 7 34 gold
+4-5 box 19 7 31 22 7 34 gold
+4-5 box 1 7 13 4 7 16 gold
+4-5 box 31 7 13 34 7 16 gold
+4-5 box 1 7 19 4 7 22 gold
+4-5 box 31 7 19 34 7 22 gold
+1-5 box 17 1 1 18 3 34 iron
+1-5 box 1 1 17 34 3 18 iron
+5 box 17 4 1 18 4 34 lava
+5 box 1 4 17 34 4 18 lava
+
+# 가운데 포대
+1-2 cyl 18 18 1 6 8 stone_dark
+3-5 cyl 18 18 2 9 8.2 stone_dark
+1-2 cyl 18 18 6 6 8.2 iron
+3-5 cyl 18 18 5 5 8.4 iron
+3-5 cyl 18 18 9 9 8.4 brass
+4-5 cyl 18 18 7 7 8.4 gold
+
+# 초거대 포신
+1 head box 12 7 12 23 10 23 iron
+2 head box 12 7 12 23 10 23 iron
+3-5 head box 12 10 12 23 13 23 iron
+1 head box 17 8 8 18 8 30 iron
+1 head box 15 9 8 20 9 30 iron
+1 head box 14 10 8 21 11 30 iron
+1 head box 13 12 8 22 13 30 iron
+1 head box 14 14 8 21 15 30 iron
+1 head box 15 16 8 20 16 30 iron
+1 head box 17 17 8 18 17 30 iron
+2 head box 16 8 8 19 8 32 iron
+2 head box 14 9 8 21 10 32 iron
+2 head box 13 11 8 22 14 32 iron
+2 head box 14 15 8 21 16 32 iron
+2 head box 16 17 8 19 17 32 iron
+3-5 head box 16 11 6 19 11 33 iron
+3-5 head box 14 12 6 21 12 33 iron
+3-5 head box 13 13 6 22 14 33 iron
+3-5 head box 12 15 6 23 18 33 iron
+3-5 head box 13 19 6 22 20 33 iron
+3-5 head box 14 21 6 21 21 33 iron
+3-5 head box 16 22 6 19 22 33 iron
+1 head box 17 7 12 18 7 14 brass
+2 head box 17 7 12 18 7 14 brass
+1 head box 15 8 12 20 8 14 brass
+2 head box 15 8 12 20 8 14 brass
+1 head box 14 9 12 21 9 14 brass
+2 head box 14 9 12 21 9 14 brass
+1 head box 13 10 12 22 11 14 brass
+2 head box 13 10 12 22 11 14 brass
+1 head box 12 12 12 23 13 14 brass
+2 head box 12 12 12 23 13 14 brass
+1 head box 13 14 12 22 15 14 brass
+2 head box 13 14 12 22 15 14 brass
+1 head box 14 16 12 21 16 14 brass
+2 head box 14 16 12 21 16 14 brass
+1 head box 15 17 12 20 17 14 brass
+2 head box 15 17 12 20 17 14 brass
+1 head box 17 18 12 18 18 14 brass
+2 head box 17 18 12 18 18 14 brass
+1 head box 17 7 22 18 7 23 brass
+2 head box 17 7 22 18 7 23 brass
+1 head box 15 8 22 20 8 23 brass
+2 head box 15 8 22 20 8 23 brass
+1 head box 14 9 22 21 9 23 brass
+2 head box 14 9 22 21 9 23 brass
+1 head box 13 10 22 22 11 23 brass
+2 head box 13 10 22 22 11 23 brass
+1 head box 12 12 22 23 13 23 brass
+2 head box 12 12 22 23 13 23 brass
+1 head box 13 14 22 22 15 23 brass
+2 head box 13 14 22 22 15 23 brass
+1 head box 14 16 22 21 16 23 brass
+2 head box 14 16 22 21 16 23 brass
+1 head box 15 17 22 20 17 23 brass
+2 head box 15 17 22 20 17 23 brass
+1 head box 17 18 22 18 18 23 brass
+2 head box 17 18 22 18 18 23 brass
+1 head box 15 8 29 20 8 30 steel
+1 head box 14 9 29 21 9 30 steel
+1 head box 13 10 29 22 15 30 steel
+1 head box 14 16 29 21 16 30 steel
+1 head box 15 17 29 20 17 30 steel
+2 head box 16 7 30 19 7 32 steel
+2 head box 14 8 30 21 8 32 steel
+2 head box 13 9 30 22 10 32 steel
+2 head box 12 11 30 23 14 32 steel
+2 head box 13 15 30 22 16 32 steel
+2 head box 14 17 30 21 17 32 steel
+2 head box 16 18 30 19 18 32 steel
+3-5 head box 16 10 10 19 10 12 brass
+3-5 head box 14 11 10 21 11 12 brass
+3-5 head box 13 12 10 22 12 12 brass
+3-5 head box 12 13 10 23 14 12 brass
+3-5 head box 11 15 10 24 18 12 brass
+3-5 head box 12 19 10 23 20 12 brass
+3-5 head box 13 21 10 22 21 12 brass
+3-5 head box 14 22 10 21 22 12 brass
+3-5 head box 16 23 10 19 23 12 brass
+3-5 head box 16 10 19 19 10 20 brass
+3-5 head box 14 11 19 21 11 20 brass
+3-5 head box 13 12 19 22 12 20 brass
+3-5 head box 12 13 19 23 14 20 brass
+3-5 head box 11 15 19 24 18 20 brass
+3-5 head box 12 19 19 23 20 20 brass
+3-5 head box 13 21 19 22 21 20 brass
+3-5 head box 14 22 19 21 22 20 brass
+3-5 head box 16 23 19 19 23 20 brass
+3-5 head box 15 10 30 20 10 34 steel
+3-5 head box 13 11 30 22 11 34 steel
+3-5 head box 12 12 30 23 13 34 steel
+3-5 head box 11 14 30 24 19 34 steel
+3-5 head box 12 20 30 23 21 34 steel
+3-5 head box 13 22 30 22 22 34 steel
+3-5 head box 15 23 30 20 23 34 steel
+1 head box 16 10 30 19 10 32 coal
+2 head box 16 10 30 19 10 32 coal
+1 head box 15 11 30 20 14 32 coal
+2 head box 15 11 30 20 14 32 coal
+1 head box 16 15 30 19 15 32 coal
+2 head box 16 15 30 19 15 32 coal
+3-5 head box 17 12 33 18 12 35 lava
+3-5 head box 15 13 33 20 13 35 lava
+3-5 head box 14 14 33 21 15 35 lava
+3-5 head box 13 16 33 22 17 35 lava
+3-5 head box 14 18 33 21 19 35 lava
+3-5 head box 15 20 33 20 20 35 lava
+3-5 head box 17 21 33 18 21 35 lava
+1 head box 16 10 7 19 10 7 copper
+2 head box 16 10 7 19 10 7 copper
+1 head box 15 11 7 20 14 7 copper
+2 head box 15 11 7 20 14 7 copper
+1 head box 16 15 7 19 15 7 copper
+2 head box 16 15 7 19 15 7 copper
+3-5 head box 15 13 4 20 13 5 brass
+3-5 head box 14 14 4 21 19 5 brass
+3-5 head box 15 20 4 20 20 5 brass
+3-5 head box 16 14 3 19 14 3 lava
+3-5 head box 15 15 3 20 18 3 lava
+3-5 head box 16 19 3 19 19 3 lava
+3-5 head box 9 13 13 11 19 19 stone
+3-5 head box 24 13 13 26 19 19 stone
+4-5 head box 9 20 13 11 21 19 gold
+4-5 head box 24 20 13 26 21 19 gold
+
+# 포신 위 부서진 별
+3-5 head cyl 18 15.5 24 25 2.4 basalt_lava
+4-5 head cyl 18 15.5 26 27 3 basalt_lava
+5 head cyl 18 15.5 28 28 2 lava
+5 head box 15 23 24 15 23 28 lava
+5 head box 20 23 24 20 23 28 lava
+5 head box 15 11 15 20 11 16 lava
+5 head box 14 12 15 21 12 16 lava
+5 head box 13 13 15 22 13 16 lava
+5 head box 12 14 15 23 19 16 lava
+5 head box 13 20 15 22 20 16 lava
+5 head box 14 21 15 21 21 16 lava
+5 head box 15 22 15 20 22 16 lava
+5 head box 15 11 25 20 11 26 lava
+5 head box 14 12 25 21 12 26 lava
+5 head box 13 13 25 22 13 26 lava
+5 head box 12 14 25 23 19 26 lava
+5 head box 13 20 25 22 20 26 lava
+5 head box 14 21 25 21 21 26 lava
+5 head box 15 22 25 20 22 26 lava

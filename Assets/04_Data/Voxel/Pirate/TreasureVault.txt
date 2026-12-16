@@ -1,6 +1,6 @@
 # 보물 창고 (해적 짐칸, 가로 2칸) — 큰 보물 상자와 금화, 카메라가 보는 뒤쪽(z 낮은 쪽)으로 열린다
 size 24 18 12
-card treasure_vault
+piece treasure_vault
 
 # 받침: Lv1 젖은 널과 모래 → Lv2 부두 널 → Lv3 두꺼운 부두 널·금 모서리 → Lv4 금 징 널 → Lv5 금 징 널과 청록 빛 선
 1 box 1 0 1 22 0 10 dock

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_StoneThrower
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: stone_thrower
+  displayName: "\uB3CC \uD22C\uCC99\uAE30"
+  grade: 0
+  description: 
+  price: 20
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 48c9520c971b0614eb41232bc2d567f3, type: 3}
+  blockIcon: {fileID: 21300000, guid: 3bbcb56adcc65eb48a9be24a348de48e, type: 3}
+  color: {r: 0.6, g: 0.79, b: 0.85, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278050403483757
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 825987699767501281, guid: 94c30422e68c5334db24131e197b2c43, type: 3}
+  - {fileID: 902887414186194820, guid: 8c2a3416f14c7e646b94a004f396ef80, type: 3}
+  - {fileID: 557001434131450445, guid: dee736b16f70f774ab15c8b8918d8121, type: 3}
+  - {fileID: 1603209745521653152, guid: e14a7133785e02b44bd6dca3254d3501, type: 3}
+  - {fileID: 7076975829267729314, guid: f2169910d0f9da845a9e21e76d860f4b, type: 3}
+  attack: {fileID: 11400000, guid: cf036b0869ee05e44adea542f5bae9a8, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 4
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 18
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 1
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278050403483757
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 6
+          kind: 1
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.4
+        growing: 0
+        condition: 0

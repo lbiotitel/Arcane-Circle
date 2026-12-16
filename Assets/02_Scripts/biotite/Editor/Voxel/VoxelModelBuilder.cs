@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace EditorTools.Voxel
 {
-    // 04_Data/Voxel의 복셀 모형 텍스트를 레벨별 메시·프리팹으로 굽고 카드의 레벨 모형에 연결한다
+    // 04_Data/Voxel의 복셀 모형 텍스트를 레벨별 메시·프리팹으로 굽고 기물의 레벨 모형에 연결한다
     public static class VoxelModelBuilder
     {
         private const string DATA_ROOT = "Assets/04_Data/Voxel";
@@ -33,13 +33,13 @@ namespace EditorTools.Voxel
                 BakeModel(assetPath, palette, material);
                 count++;
             }
-            int icons = VoxelCardIconBaker.BakeAll();
-            VoxelCardIconBaker.BakeBlocks();
+            int icons = VoxelPieceIconBaker.BakeAll();
+            VoxelPieceIconBaker.BakeBlocks();
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Voxel] 모형 {count}개를 굽고 카드 그림 {icons}장을 찍었다");
+            Debug.Log($"[Voxel] 모형 {count}개를 굽고 기물 그림 {icons}장을 찍었다");
         }
 
-        /// <summary>모형 파일 하나를 레벨마다(levels 1이면 하나만) 메시·프리팹으로 굽고 카드에 연결한다.</summary>
+        /// <summary>모형 파일 하나를 레벨마다(levels 1이면 하나만) 메시·프리팹으로 굽고 기물에 연결한다.</summary>
         /// <param name="path">모형 텍스트 경로</param>
         /// <param name="palette">팔레트</param>
         /// <param name="material">복셀 재질</param>
@@ -70,7 +70,7 @@ namespace EditorTools.Voxel
                 prefabs.Add(PrefabUtility.SaveAsPrefabAsset(root, EnsureFolder(PREFAB_ROOT + folder) + $"/{levelName}.prefab"));
                 Object.DestroyImmediate(root);
             }
-            if (!string.IsNullOrEmpty(file.CardId)) LinkCard(file.CardId, prefabs);
+            if (!string.IsNullOrEmpty(file.PieceId)) LinkPiece(file.PieceId, prefabs);
         }
 
         /// <summary>메시를 에셋으로 저장한다 (이미 있으면 내용만 바꿔 GUID를 유지).</summary>
@@ -152,23 +152,23 @@ namespace EditorTools.Voxel
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
-        /// <summary>id가 같은 카드의 레벨 모형 목록을 프리팹으로 채운다.</summary>
-        /// <param name="cardId">카드 id</param>
+        /// <summary>id가 같은 기물의 레벨 모형 목록을 프리팹으로 채운다.</summary>
+        /// <param name="pieceId">기물 id</param>
         /// <param name="prefabs">레벨 순서 프리팹</param>
-        private static void LinkCard(string cardId, List<GameObject> prefabs)
+        private static void LinkPiece(string pieceId, List<GameObject> prefabs)
         {
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
             {
-                WagonPartData card = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (card == null || card.Id != cardId) continue;
-                SerializedObject serialized = new SerializedObject(card);
+                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (piece == null || piece.Id != pieceId) continue;
+                SerializedObject serialized = new SerializedObject(piece);
                 SerializedProperty list = serialized.FindProperty("levelModels");
                 list.arraySize = prefabs.Count;
                 for (int i = 0; i < prefabs.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = prefabs[i];
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 return;
             }
-            Debug.Log($"[Voxel] 카드 '{cardId}'가 아직 없어 연결하지 않았다");
+            Debug.Log($"[Voxel] 기물 '{pieceId}'가 아직 없어 연결하지 않았다");
         }
 
         /// <summary>경로의 폴더가 없으면 AssetDatabase로 차례로 만든다.</summary>
