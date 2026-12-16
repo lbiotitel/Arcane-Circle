@@ -2571,6 +2571,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.PieceShapeView
   emptyColor: {r: 1, g: 1, b: 1, a: 0.08}
+  reachColor: {r: 0.4, g: 1, b: 0.45, a: 0.6}
 --- !u!114 &293074435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8627,6 +8628,7 @@ MonoBehaviour:
   turretPrefab: {fileID: 7523348778052021770, guid: ed66b7062c53ef94e860c2b22b94b923, type: 3}
   escortPrefab: {fileID: 1382145594927426121, guid: ab54d095ca790c845824fd8dbdc2bbe9, type: 3}
   smokePrefab: {fileID: 3546135185393187754, guid: 9f340f0899d9cff42b3f4d9566cc390e, type: 3}
+  hitSparkPrefab: {fileID: 7713291749102403802, guid: 55f4f8a6d71e2ad4394a8e98dcdbeedf, type: 3}
 --- !u!4 &771854527
 Transform:
   m_ObjectHideFlags: 0
@@ -15160,6 +15162,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1372012564}
   m_CullTransparentMesh: 1
+--- !u!1 &1377868304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1377868305}
+  - component: {fileID: 1377868307}
+  - component: {fileID: 1377868306}
+  m_Layer: 0
+  m_Name: Face
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1377868305
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377868304}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1730472452}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 36, y: -30}
+  m_SizeDelta: {x: 44, y: 44}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1377868306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377868304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a836d6297ddd57d4eaf08117eaa63610, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1377868307
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377868304}
+  m_CullTransparentMesh: 1
 --- !u!1 &1387510177
 GameObject:
   m_ObjectHideFlags: 0
@@ -19164,6 +19241,7 @@ RectTransform:
   - {fileID: 548560537}
   - {fileID: 1862507625}
   - {fileID: 552775135}
+  - {fileID: 1377868305}
   m_Father: {fileID: 1933674102}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -19221,6 +19299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d31005bd34dc2714fb4b89ec3b5487f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.FortressInfoUI
+  factionFace: {fileID: 1377868306}
   factionText: {fileID: 1749728860}
   goldText: {fileID: 838084412}
   hpText: {fileID: 2019618853}
@@ -19425,8 +19504,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 150, y: -31}
-  m_SizeDelta: {x: 264, y: 38}
+  m_AnchoredPosition: {x: 176, y: -31}
+  m_SizeDelta: {x: 212, y: 38}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1749728860
 MonoBehaviour:
@@ -19850,6 +19929,7 @@ MonoBehaviour:
   turretPrefab: {fileID: 6754986792888131594, guid: 3ce67cb9f0e653544b9548cba6208f20, type: 3}
   escortPrefab: {fileID: 1889447711148582802, guid: 3bcaeb2fda5c36249ab7f01e0afe5a42, type: 3}
   smokePrefab: {fileID: 3546135185393187754, guid: 9f340f0899d9cff42b3f4d9566cc390e, type: 3}
+  hitSparkPrefab: {fileID: 7713291749102403802, guid: 55f4f8a6d71e2ad4394a8e98dcdbeedf, type: 3}
 --- !u!4 &1782410463
 Transform:
   m_ObjectHideFlags: 0

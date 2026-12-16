@@ -50,6 +50,9 @@ namespace WagonSystem
         private const float BROKEN = 0.2f;                 // 부서진 기물의 밝기
         private PartBreakEffect breakEffect;
 
+        [SerializeField] private ParticleSystem hitSparkPrefab;   // 맞은 기물의 겉면에서 튀는 불꽃
+        private ParticleSystem hitSpark;
+
         private PartBuildEffect buildEffect;
         private WagonHitEffect hitEffect;
         private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation, int level)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation, int level)>();   // 직전에 만든 기물 상태, 바뀐 기물을 찾는다
@@ -96,6 +99,7 @@ namespace WagonSystem
             block = new MaterialPropertyBlock();
             buildEffect = new PartBuildEffect(woodMaterial);
             hitEffect = new WagonHitEffect(body);
+            hitSpark = Instantiate(hitSparkPrefab, transform);
             breakEffect = new PartBreakEffect(smokePrefab);
             entity = GetComponent<Wagon>();
             entity.OnPartBroken += HandlePartBroken;
@@ -198,7 +202,7 @@ namespace WagonSystem
             FitToDeck(layout, deck);
             FitBody(layout, deck);
             entity.SetParts(bodies);
-            hitEffect.Track(generated);
+            hitEffect.Track(generated, bodies);
             SetFiring(firing);
         }
 
@@ -258,11 +262,21 @@ namespace WagonSystem
             return part.Data.Kind == EWagonPartKind.Barracks ? army?.PreviewStats(part) : null;
         }
 
-        /// <summary>깎인 기물을 그을리고 맞은 연출(튀기·번쩍임)을 튼다.</summary>
-        public void PlayHit()
+        /// <summary>깎인 기물을 그을리고, 기물이 맞았으면 그 기물만, 아니면 요새만 맞은 연출을 튼다.</summary>
+        /// <param name="struck">맞은 기물, 요새가 맞았으면 null</param>
+        /// <param name="result">피해 결과</param>
+        public void PlayHit(RunnerPart struck, DamageResult result)
         {
             RefreshScorch();
-            hitEffect.Play();
+            if (struck == null)
+            {
+                hitEffect.PlayBody();
+                return;
+            }
+            hitEffect.PlayPart(struck.transform, !result.IsStatus && !struck.Part.IsBroken);
+            if (result.IsStatus) return;
+            hitSpark.transform.position = result.Attacker is Component striker ? struck.GetHitPoint(striker.transform.position) : struck.TargetPoint.position;
+            hitSpark.Play();
         }
 
         /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사를 치운다.</summary>

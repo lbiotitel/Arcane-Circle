@@ -16,6 +16,7 @@ namespace PieceEditor
     // 기물을 종류별로 모아 보고, 모형·레벨별 값을 비교하며 고치고, 새로 만들어 러너 씬에 등록하는 창
     public class PieceEditorWindow : EditorWindow
     {
+        private const string DECK_PATH = "Assets/03_Prefabs/Wagon/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
 
         private const int MAX_LEVEL = WagonLayout.MAX_LEVEL;
@@ -208,9 +209,12 @@ namespace PieceEditor
             EditorGUILayout.BeginVertical(GUILayout.Width(PREVIEW_SIZE));
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, PREVIEW_SIZE, GUILayout.ExpandWidth(false));
             GameObject model = selected.GetModel(level);
+            bool usesDeck = model == null && selected.Kind == EWagonPartKind.Plank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
+            if (usesDeck) model = AssetDatabase.LoadAssetAtPath<GameObject>(DECK_PATH);
             if (model != null)
             {
                 preview.Draw(rect, model);
+                if (usesDeck) GUI.Label(rect, "종족 요새의 바닥 모형을 씁니다", EditorStyles.centeredGreyMiniLabel);
             }
             else
             {

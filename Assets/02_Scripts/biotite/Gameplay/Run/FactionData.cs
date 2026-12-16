@@ -12,7 +12,7 @@ namespace RunSystem
         [SerializeField] private string displayName;
         [SerializeField] private string summary;                  // 종족 기물에 보일 한 줄
         [SerializeField, TextArea(2, 5)] private string description;   // 골랐을 때 보일 설명
-        [SerializeField] private Sprite emblem;                   // 종족 문장, 비워도 됨
+        [SerializeField] private Sprite emblem;                   // 종족 얼굴 그림
 
         [SerializeField] private List<Sprite> kingFrames = new List<Sprite>();   // 종족 선택 화면에서 움직일 왕 그림, 순서대로
 

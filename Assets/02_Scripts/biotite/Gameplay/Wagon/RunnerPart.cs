@@ -72,6 +72,26 @@ namespace WagonSystem
             bodies.Add(body);
         }
 
+        /// <summary>공격이 날아온 쪽에서 가장 가까운 겉면 위치를 구한다.</summary>
+        /// <param name="from">공격한 쪽 위치</param>
+        /// <returns>맞은 위치</returns>
+        public Vector3 GetHitPoint(Vector3 from)
+        {
+            Vector3 local = transform.InverseTransformPoint(from);
+            local.y = AIM_HEIGHT;
+            Vector3 best = center.localPosition;
+            float nearest = float.MaxValue;
+            foreach (BoxCollider body in bodies)
+            {
+                Vector3 point = new Bounds(body.center, body.size).ClosestPoint(local);
+                float distance = (point - local).sqrMagnitude;
+                if (distance >= nearest) continue;
+                nearest = distance;
+                best = point;
+            }
+            return transform.TransformPoint(best);
+        }
+
         /// <summary>무적·상태이상의 시간을 재고 화상 피해를 받는다.</summary>
         private void Update()
         {

@@ -245,7 +245,7 @@ namespace RunSystem
         private void HandlePlayerDamaged(Entity entity, DamageResult result)
         {
             RaiseHit(EDuelSide.Enemy, playerEntity.Struck, result, playerEntity.BrokeStruck);
-            PlayHit(playerWagon);
+            PlayHit(playerWagon, playerEntity.Struck, result);
         }
 
         /// <summary>적 마차가 맞은 피해를 모으고 맞은 연출을 띄운다.</summary>
@@ -255,7 +255,7 @@ namespace RunSystem
         {
             Record(result);
             RaiseHit(EDuelSide.Player, enemyEntity.Struck, result, enemyEntity.BrokeStruck);
-            PlayHit(enemyWagon);
+            PlayHit(enemyWagon, enemyEntity.Struck, result);
         }
 
         /// <summary>적 병사가 맞은 피해를 모은다.</summary>
@@ -330,11 +330,13 @@ namespace RunSystem
             if (result.Attacker is IPartAttacker attacker) tally.Add(attacker.Part, result.Amount);
         }
 
-        /// <summary>맞은 마차를 튀기고 번쩍이며 맞는 소리를 낸다.</summary>
+        /// <summary>맞은 기물이나 요새에 맞은 연출을 틀고 맞는 소리를 낸다.</summary>
         /// <param name="wagon">맞은 마차 모형</param>
-        private void PlayHit(RunnerWagon wagon)
+        /// <param name="struck">맞은 기물, 요새가 맞았으면 null</param>
+        /// <param name="result">피해 결과</param>
+        private void PlayHit(RunnerWagon wagon, RunnerPart struck, DamageResult result)
         {
-            wagon.PlayHit();
+            wagon.PlayHit(struck, result);
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
         }
 

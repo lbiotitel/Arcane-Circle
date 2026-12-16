@@ -18,7 +18,7 @@ MonoBehaviour:
   description: "\uB9C8\uCC28\uB97C \uAC00\uC2DC \uC7A5\uAC11\uC73C\uB85C \uB450\uB974\uACE0
     \uACE0\uBE14\uB9B0\uC744 \uC3DF\uC544\uB0B8\uB2E4. \uAD11\uD3ED\uD654\uB85C \uD3EC\uD0D1\uACFC
     \uB9C9\uC0AC\uB97C \uBE60\uB974\uAC8C \uB9CC\uB4E0\uB2E4."
-  emblem: {fileID: 0}
+  emblem: {fileID: 21300000, guid: a836d6297ddd57d4eaf08117eaa63610, type: 3}
   kingFrames:
   - {fileID: -1891680694, guid: dae8a417f704ff849b4cc2724238c99b, type: 3}
   - {fileID: -227222105, guid: dae8a417f704ff849b4cc2724238c99b, type: 3}

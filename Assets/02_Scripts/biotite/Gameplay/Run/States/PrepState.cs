@@ -27,7 +27,7 @@ namespace RunStates
             context.Duel.Clear();
             context.WagonEntity.Refill();
             context.PlayerHUD.SetBattleVisible(false);
-            context.InfoUI.Show(context.Faction, context.Wagon, context.WagonEntity, context.Layout, context.Wallet);
+            context.InfoUI.Show(context.FactionOf(context.Faction), context.Wagon, context.WagonEntity, context.Layout, context.Wallet);
             context.RecordUI.Show(context.Record);
             context.Camera.SetPrepView(true);
             context.PrepPanel.Show("매칭");
