@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DG.Tweening;
+using UISystem;
 using UnityEngine;
 
 namespace WagonSystem
@@ -7,7 +8,15 @@ namespace WagonSystem
     // 상인의 거북 요새, 준비 화면에서 등에 파는 기물 모형을 진열한다 (RunShopUI가 직접 부른다)
     public class MerchantWagon : MonoBehaviour
     {
-        private const float DISPLAY_SCALE = 0.65f;   // 진열 기물의 크기 비율, 모두 같다
+        private const float SMALL_SCALE = 0.85f;   // 가로세로 2칸 이하 진열 기물의 크기 비율
+        private const float LARGE_SCALE = 0.65f;   // 더 큰 기물의 크기 비율, 옆 기물과 겹치지 않게 줄인다
+        private const int SMALL_CELLS = 2;
+
+        private const float MAT_HEIGHT = 0.04f;    // 깔개 두께 (m)
+        private const float MAT_MARGIN = 0.12f;    // 깔개가 기물 밖으로 나오는 폭 (m)
+        private const float MAT_RIM = 0.05f;       // 등급 색 테두리 폭 (m)
+        private static readonly Color matColor = new Color(0.93f, 0.87f, 0.72f);
+
         private const float PLATE_HEIGHT = 0.06f;    // 모형이 없는 판자를 대신하는 받침 두께 (m)
         private const int COLUMNS = 2;
 
@@ -35,8 +44,6 @@ namespace WagonSystem
 
         private readonly List<Transform> slots = new List<Transform>();
         private readonly List<WagonPartData> shown = new List<WagonPartData>();   // 자리마다 지금 세운 기물, 빈 자리는 null
-
-        public static float DisplayCellSize => RunnerWagon.CELL_SIZE * DISPLAY_SCALE;   // 진열 기물 한 칸의 크기 (m)
 
         /// <summary>거북을 한 번 만든다.</summary>
         private void Awake()
@@ -100,6 +107,14 @@ namespace WagonSystem
             return slots[index].position;
         }
 
+        /// <summary>그 자리에 세운 기물 한 칸의 크기를 구한다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <returns>한 칸의 크기 (m)</returns>
+        public float CellSizeOf(int index)
+        {
+            return RunnerWagon.CELL_SIZE * slots[index].localScale.x;
+        }
+
         /// <summary>등딱지를 놓고 아래에 배, 앞뒤에 머리와 꼬리, 위에 짐, 양옆에 다리를 단다.</summary>
         private void BuildFortress()
         {
@@ -139,35 +154,60 @@ namespace WagonSystem
             Transform slot = new GameObject($"Slot{index}").transform;
             slot.SetParent(transform, false);
             slot.localPosition = new Vector3(x, fortress.DeckTop, z);
-            slot.localScale = Vector3.one * DISPLAY_SCALE;
             slots.Add(slot);
             shown.Add(null);
         }
 
-        /// <summary>나무 판 위에 기물 모형을 세운다 (모형이 없는 판자는 칸마다 받침을 깐다).</summary>
+        /// <summary>크기를 정하고 깔개 위에 기물 모형을 세운다 (모형이 없는 판자는 칸마다 받침을 깐다).</summary>
         /// <param name="slot">진열 자리</param>
         /// <param name="piece">기물</param>
         private void BuildPiece(Transform slot, WagonPartData piece)
         {
+            Vector2Int size = piece.GetSize(0);
+            slot.localScale = Vector3.one * (Mathf.Max(size.x, size.y) <= SMALL_CELLS ? SMALL_SCALE : LARGE_SCALE);
+            BuildMat(slot, (Vector2)size * RunnerWagon.CELL_SIZE, GradeStyle.GetColor(piece.Grade));
             GameObject model = piece.GetModel(1);
             if (model != null)
             {
-                Instantiate(model, slot);
+                Instantiate(model, slot).transform.localPosition += Vector3.up * MAT_HEIGHT;
                 return;
             }
-            Vector2 center = (Vector2)(piece.GetSize(0) - Vector2Int.one) * 0.5f;
+            Vector2 center = (Vector2)(size - Vector2Int.one) * 0.5f;
             foreach (Vector2Int cell in piece.GetCells(0))
             {
-                GameObject plate = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                Destroy(plate.GetComponent<Collider>());
-                plate.transform.SetParent(slot, false);
-                plate.transform.localPosition = new Vector3((cell.x - center.x) * RunnerWagon.CELL_SIZE, PLATE_HEIGHT * 0.5f, (center.y - cell.y) * RunnerWagon.CELL_SIZE);
-                plate.transform.localScale = new Vector3(RunnerWagon.CELL_SIZE, PLATE_HEIGHT, RunnerWagon.CELL_SIZE);
-                Renderer plateRenderer = plate.GetComponent<Renderer>();
-                plateRenderer.sharedMaterial = plateMaterial;
-                block.SetColor("_BaseColor", piece.Color);
-                plateRenderer.SetPropertyBlock(block);
+                Vector3 position = new Vector3((cell.x - center.x) * RunnerWagon.CELL_SIZE, MAT_HEIGHT + PLATE_HEIGHT * 0.5f, (center.y - cell.y) * RunnerWagon.CELL_SIZE);
+                CreateBox(slot, position, new Vector3(RunnerWagon.CELL_SIZE, PLATE_HEIGHT, RunnerWagon.CELL_SIZE), piece.Color);
             }
+        }
+
+        /// <summary>기물보다 조금 넓은 밝은 깔개를 깔고 등급 색 테두리를 두른다.</summary>
+        /// <param name="slot">진열 자리</param>
+        /// <param name="size">기물을 감싸는 크기 (m)</param>
+        /// <param name="rimColor">테두리 색</param>
+        private void BuildMat(Transform slot, Vector2 size, Color rimColor)
+        {
+            Vector2 mat = size + Vector2.one * (MAT_MARGIN * 2f);
+            Vector2 rim = mat + Vector2.one * (MAT_RIM * 2f);
+            CreateBox(slot, Vector3.up * (MAT_HEIGHT * 0.25f), new Vector3(rim.x, MAT_HEIGHT * 0.5f, rim.y), rimColor);
+            CreateBox(slot, Vector3.up * (MAT_HEIGHT * 0.5f), new Vector3(mat.x, MAT_HEIGHT, mat.y), matColor);
+        }
+
+        /// <summary>색을 입힌 상자 하나를 자리에 놓는다.</summary>
+        /// <param name="slot">진열 자리</param>
+        /// <param name="position">상자 가운데 (로컬 m)</param>
+        /// <param name="scale">크기 (m)</param>
+        /// <param name="color">색</param>
+        private void CreateBox(Transform slot, Vector3 position, Vector3 scale, Color color)
+        {
+            GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            Destroy(box.GetComponent<Collider>());
+            box.transform.SetParent(slot, false);
+            box.transform.localPosition = position;
+            box.transform.localScale = scale;
+            Renderer boxRenderer = box.GetComponent<Renderer>();
+            boxRenderer.sharedMaterial = plateMaterial;
+            block.SetColor("_BaseColor", color);
+            boxRenderer.SetPropertyBlock(block);
         }
     }
 }

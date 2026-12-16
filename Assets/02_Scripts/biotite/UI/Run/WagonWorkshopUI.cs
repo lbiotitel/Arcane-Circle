@@ -247,7 +247,7 @@ namespace UISystem
             StartDrag(EDragSource.Shop, block.Data, null, block.Tag, 1);
         }
 
-        /// <summary>끄는 기물을 정하고, 우리 기물이면 팔 값을 보인다.</summary>
+        /// <summary>끄는 기물을 정하고, 판자면 빈 칸을 보이고, 우리 기물이면 팔 값을 보인다.</summary>
         /// <param name="source">나온 곳</param>
         /// <param name="data">끄는 기물</param>
         /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
@@ -262,6 +262,8 @@ namespace UISystem
             dragLevel = level;
             dragRotation = placed != null ? placed.Rotation : 0;
             HideTooltip();
+            linkedPart = null;
+            board.SetEmptyVisible(data.Kind == EWagonPartKind.Plank);
             if (source != EDragSource.Shop) shopUI.ShowSellHint(data, level, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
 
@@ -338,6 +340,8 @@ namespace UISystem
             dragData = null;
             dragPlaced = null;
             wagon.SetLifted(null);
+            linkedPart = null;
+            board.SetEmptyVisible(false);
             hand.ShowDropZone(false, false);
             shopUI.HideSellHint();
             if (shopUI.IsOverSellArea(screenPosition)) SellDragged(placed);

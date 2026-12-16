@@ -75,7 +75,7 @@ namespace UISystem
             {
                 Vector3 slot = merchant.SlotPosition(i);
                 Vector2 screen = view.WorldToScreenPoint(slot);
-                Vector2 side = view.WorldToScreenPoint(slot + Vector3.right * MerchantWagon.DisplayCellSize);
+                Vector2 side = view.WorldToScreenPoint(slot + Vector3.right * merchant.CellSizeOf(i));
                 blocks[i].PlaceOver(screen, side.x - screen.x);
             }
         }
