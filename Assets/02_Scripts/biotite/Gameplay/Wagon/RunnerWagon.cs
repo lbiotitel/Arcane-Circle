@@ -279,14 +279,16 @@ namespace WagonSystem
             hitSpark.Play();
         }
 
-        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사를 치운다.</summary>
+        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사와 날아가던 투사체를 치운다.</summary>
         /// <param name="on">싸울지</param>
         public void SetFiring(bool on)
         {
             firing = on;
             foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.SetFiring(on);
             foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.SetActive(on);
-            if (!on) army?.Clear();
+            if (on) return;
+            army?.Clear();
+            foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.Caster?.Stop();
         }
 
         /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
