@@ -1,0 +1,30 @@
+namespace Pvp
+{
+    // 서버 표의 배치 한 줄: 누가, 어느 버전·판에, 어떤 배치를 올렸는지
+    public class WagonEntry
+    {
+        public string PlayerId { get; }
+        public string Version { get; }
+        public int Round { get; }
+        public int Trophies { get; }
+        public float Rand { get; }   // 무작위로 고를 때 쓰는 0~1 값
+        public string Json { get; }  // 배치 JSON, 해석하지 않고 그대로 둔다
+
+        /// <summary>배치 한 줄을 만든다.</summary>
+        /// <param name="playerId">올린 플레이어 아이디</param>
+        /// <param name="version">게임 버전</param>
+        /// <param name="round">판 번호</param>
+        /// <param name="trophies">트로피 수</param>
+        /// <param name="rand">0~1 무작위 값</param>
+        /// <param name="json">배치 JSON</param>
+        public WagonEntry(string playerId, string version, int round, int trophies, float rand, string json)
+        {
+            PlayerId = playerId;
+            Version = version;
+            Round = round;
+            Trophies = trophies;
+            Rand = rand;
+            Json = json;
+        }
+    }
+}

@@ -1,0 +1,75 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+
+namespace Pvp.Tests
+{
+    // FirestoreFormat의 문서·검색 JSON 만들기와 응답 읽기 테스트
+    public class FirestoreFormatTests
+    {
+        // 문서 JSON을 응답 모양으로 감싸 읽으면 같은 값이 나온다
+        [Test]
+        public void ToDocument_ParseBack_SameValues()
+        {
+            WagonEntry entry = new WagonEntry("abc", "0.1.0", 3, 4, 0.72f, "{\"name\":\"성 \\\"A\\\"\",\"parts\":[]}");
+
+            List<WagonEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + FirestoreFormat.ToDocument(entry) + ",\"readTime\":\"t\"}]");
+
+            Assert.AreEqual(1, parsed.Count);
+            Assert.AreEqual("abc", parsed[0].PlayerId);
+            Assert.AreEqual("0.1.0", parsed[0].Version);
+            Assert.AreEqual(3, parsed[0].Round);
+            Assert.AreEqual(4, parsed[0].Trophies);
+            Assert.AreEqual(0.72f, parsed[0].Rand, 0.0001f);
+            Assert.AreEqual(entry.Json, parsed[0].Json);
+        }
+
+        // 문서 JSON은 Firestore 형식(정수는 integerValue 문자열, rand는 doubleValue)으로 쓴다
+        [Test]
+        public void ToDocument_Entry_UsesFirestoreTypes()
+        {
+            string json = FirestoreFormat.ToDocument(new WagonEntry("abc", "0.1.0", 3, 4, 0.5f, "{}"));
+
+            StringAssert.Contains("\"round\":{\"integerValue\":\"3\"}", json);
+            StringAssert.Contains("\"trophies\":{\"integerValue\":\"4\"}", json);
+            StringAssert.Contains("\"rand\":{\"doubleValue\":0.5}", json);
+            StringAssert.Contains("\"playerId\":{\"stringValue\":\"abc\"}", json);
+        }
+
+        // 검색 JSON에 컬렉션·버전·판·rand 시작값·줄 수가 들어간다
+        [Test]
+        public void ToQuery_Values_ContainsFilters()
+        {
+            string query = FirestoreFormat.ToQuery("0.1.0", 3, 0.25f, 5);
+
+            StringAssert.Contains("\"collectionId\":\"wagons\"", query);
+            StringAssert.Contains("{\"stringValue\":\"0.1.0\"}", query);
+            StringAssert.Contains("{\"integerValue\":\"3\"}", query);
+            StringAssert.Contains("{\"doubleValue\":0.25}", query);
+            StringAssert.Contains("\"GREATER_THAN_OR_EQUAL\"", query);
+            StringAssert.Contains("\"limit\":5", query);
+        }
+
+        // 버전에 따옴표가 있어도 JSON이 깨지지 않게 이스케이프한다
+        [Test]
+        public void ToQuery_QuoteInVersion_Escaped()
+        {
+            StringAssert.Contains("{\"stringValue\":\"a\\\"b\"}", FirestoreFormat.ToQuery("a\"b", 1, 0f, 5));
+        }
+
+        // 결과가 없는 응답(readTime만 있음)은 빈 목록
+        [Test]
+        public void ParseQuery_NoDocument_Empty()
+        {
+            Assert.AreEqual(0, FirestoreFormat.ParseQuery("[{\"readTime\":\"2026-12-17T00:00:00Z\"}]").Count);
+        }
+
+        // JSON이 아닌 응답은 예외 없이 빈 목록
+        [TestCase("")]
+        [TestCase("not json")]
+        [TestCase(null)]
+        public void ParseQuery_Broken_Empty(string response)
+        {
+            Assert.AreEqual(0, FirestoreFormat.ParseQuery(response).Count);
+        }
+    }
+}
