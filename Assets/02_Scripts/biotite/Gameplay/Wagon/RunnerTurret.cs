@@ -59,8 +59,7 @@ namespace WagonSystem
             muzzle = muzzleTransform;
             InitStats(piece.TurretStats);
             Stats.Increase(EStatType.Hp, MaxHp);   // 죽은 개체로 보이지 않게
-            double speed = piece.TurretStats.GetBaseValue(EStatType.AttackSpeed);
-            baseCost = part.Data.Kind == EWagonPartKind.Castle ? 0d : 1d / (speed > 0d ? speed : 1d);
+            baseCost = piece.EnergyCost;
             Caster.SetSkills(NoSkills);
             Caster.SetBasicAttack(piece.Attack);
             Caster.BuildIfDirty();
@@ -86,6 +85,13 @@ namespace WagonSystem
                 double growth = wagon.GetGrowth(type);
                 if (growth != 0d) Stats.AddModifier(type, new StatModifier(growth, EStatModType.Flat, statSource));
             }
+        }
+
+        /// <summary>쉬지 않고 쏠 때 1초에 쓰는 행동력을 구한다.</summary>
+        /// <returns>초당 행동력</returns>
+        public double GetEnergyUse()
+        {
+            return baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost) * Stats.GetValue(EStatType.AttackSpeed);
         }
 
         /// <summary>쏠지 정하고 이번 대결에 쌓인 것을 비운다.</summary>

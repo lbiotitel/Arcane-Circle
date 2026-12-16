@@ -16,9 +16,9 @@ namespace RunSystem
         [SerializeField] private RunnerWagon enemyWagon;    // 적 마차 모형·포탑·막사
         [SerializeField] private Wagon enemyEntity;         // 적 마차 전투 개체
         public RunnerWagon EnemyWagon => enemyWagon;
-        public EnergyPool EnemyEnergy => enemyEntity.Energy;
+        public Wagon EnemyEntity => enemyEntity;
 
-        [SerializeField, Min(1f)] private float prepDistance = 16f;   // 적 마차가 나타나는 왼쪽 화면 밖 거리 (m)
+        [SerializeField, Min(1f)] private float prepDistance = 16f;   // 적 마차가 나타나는 오른쪽 화면 밖 거리 (m)
         [SerializeField, Min(1f)] private float closeSpeed = 3f;       // 출발 뒤 옆 자리로 옮겨 가는 속도 (m/초)
         private Vector3 lane;   // 적 마차가 싸울 때 달리는 옆 자리
         public WagonLayout EnemyLayout { get; private set; }   // 이번 적 마차 조립 모델
@@ -39,7 +39,7 @@ namespace RunSystem
         public List<Entity> PlayerSide => playerSide;   // 플레이어 마차와 살아 있는 병사
         public List<Entity> EnemySide => enemySide;     // 적 마차와 살아 있는 병사, 적이 없으면 빔
 
-        public Vector3 Center => playerWagon.transform.position + Vector3.left * (map.LaneGap * 0.5f);   // 두 마차 가운데
+        public Vector3 Center => playerWagon.transform.position + Vector3.right * (map.LaneGap * 0.5f);   // 두 마차 가운데
         public float Width => map.LaneGap + playerWagon.ViewReach + enemyWagon.ViewReach;                 // 두 마차를 다리·바퀴까지 감싸는 폭 (m)
 
         public float EnemyHpRatio => (float)(enemyEntity.Hp / enemyEntity.MaxHp);   // 적 마차에 남은 체력 (0~1)
@@ -52,8 +52,14 @@ namespace RunSystem
         private DuelTeam enemyTeam;
         private CurrencyContainer wallet;   // 능력이 골드를 얻거나 쓸 플레이어 지갑
 
-        private const float LONG_DUEL = 40f;            // 이 시간부터 양쪽이 받는 피해가 커진다 (초)
-        private const double LONG_DUEL_GROWTH = 0.05d;  // 그 뒤 1초마다 커지는 비율
+        private const float GROWTH_START = 10f;       // 이 시간부터 양쪽이 받는 피해가 커진다 (초)
+        private const double GROWTH_RATE = 0.05d;     // 그 뒤 1초마다 커지는 비율
+        private const float WEAR_START = 45f;         // 이 시간부터 1초마다 두 요새가 함께 닳는다 (초)
+        private const double WEAR_STEP = 0.02d;       // 닳을 때마다 더 커지는 비율 (최대 체력 기준)
+        private int worn;        // 이번 대결에서 닳은 횟수
+        private bool fighting;
+        public bool IsFighting => fighting;
+        public float Clock => abilities.Clock;   // 싸우기 시작하고 지난 시간 (초)
 
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
 
@@ -84,8 +90,8 @@ namespace RunSystem
             playerWagon.OnUnitDamaged += HandlePlayerUnitDamaged;
             playerWagon.OnTriggered += HandlePlayerTriggered;
             enemyWagon.OnTriggered += HandleEnemyTriggered;
-            playerEntity.SetFrontSide(-1f);
-            enemyEntity.SetFrontSide(1f);
+            playerEntity.SetFrontSide(1f);
+            enemyEntity.SetFrontSide(-1f);
             enemyWagon.Init(road);
             Clear();
         }
@@ -114,16 +120,45 @@ namespace RunSystem
             enemyEntity.OnDied -= HandleEnemyDied;
         }
 
-        /// <summary>싸우는 중이면 기물 능력을 돌린다.</summary>
+        /// <summary>싸우는 중이면 기물 능력을 돌리고, 시간이 갈수록 피해를 키우며, 오래 끌면 두 요새를 함께 닳게 한다 (같이 부서지면 우리가 이긴다).</summary>
         private void Update()
         {
+            if (!fighting) return;
             abilities.Tick(Time.deltaTime);
-            double rate = 1d + Math.Max(0d, abilities.Clock - LONG_DUEL) * LONG_DUEL_GROWTH;
+            double rate = GetDamageScale(abilities.Clock);
             playerEntity.DamageScale = rate;
             enemyEntity.DamageScale = rate;
+            if (!fighting || worn >= GetWearCount(abilities.Clock)) return;
+            worn++;
+            enemyEntity.Wear(GetWearRatio(worn));
+            if (fighting) playerEntity.Wear(GetWearRatio(worn));
         }
 
-        /// <summary>조립 모델대로 적 마차를 플레이어 마차 왼쪽에 같은 방향으로 세운다 (이미 서 있으면 바꾼다).</summary>
+        /// <summary>대결 시간에 따라 받는 피해에 곱할 배율을 구한다.</summary>
+        /// <param name="clock">대결이 시작되고 지난 시간 (초)</param>
+        /// <returns>배율 (1부터)</returns>
+        public static double GetDamageScale(float clock)
+        {
+            return 1d + Math.Max(0d, clock - GROWTH_START) * GROWTH_RATE;
+        }
+
+        /// <summary>그 시간까지 요새가 닳아야 하는 횟수를 구한다.</summary>
+        /// <param name="clock">대결이 시작되고 지난 시간 (초)</param>
+        /// <returns>횟수</returns>
+        public static int GetWearCount(float clock)
+        {
+            return Mathf.Max(0, Mathf.FloorToInt(clock - WEAR_START));
+        }
+
+        /// <summary>몇 번째로 닳는지에 따라 잃을 최대 체력 비율을 구한다.</summary>
+        /// <param name="count">이번 대결에서 닳은 횟수 (1부터)</param>
+        /// <returns>최대 체력 비율</returns>
+        public static double GetWearRatio(int count)
+        {
+            return count * WEAR_STEP;
+        }
+
+        /// <summary>조립 모델대로 적 마차를 플레이어 마차 오른쪽에 같은 방향으로 세운다 (이미 서 있으면 바꾼다).</summary>
         /// <param name="layout">적 마차 조립 모델</param>
         /// <param name="faction">적 종족 (이동 요새·패시브)</param>
         public void Raise(WagonLayout layout, FactionData faction)
@@ -131,8 +166,8 @@ namespace RunSystem
             enemySide.Clear();
             EnemyLayout = layout;
             enemyFaction = faction;
-            lane = playerWagon.transform.position + Vector3.left * map.LaneGap;
-            enemyWagon.transform.SetPositionAndRotation(playerWagon.transform.position + Vector3.left * prepDistance, Quaternion.identity);
+            lane = playerWagon.transform.position + Vector3.right * map.LaneGap;
+            enemyWagon.transform.SetPositionAndRotation(playerWagon.transform.position + Vector3.right * prepDistance, Quaternion.identity);
             enemyWagon.gameObject.SetActive(true);
             enemyEntity.Init(wagonData);
             ScaleHp(enemyEntity);
@@ -158,6 +193,8 @@ namespace RunSystem
         public void SetFighting(bool on)
         {
             if (on) tally.Clear();
+            fighting = on;
+            worn = 0;
             playerWagon.SetFiring(on);
             enemyWagon.SetFiring(on);
             playerEntity.SetRegenerating(on);

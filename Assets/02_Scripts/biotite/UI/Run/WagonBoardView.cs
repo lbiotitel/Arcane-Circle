@@ -9,6 +9,7 @@ namespace UISystem
     {
         private const float TILE_HEIGHT = 0.02f;   // 타일 두께 (m)
         private const float GHOST_HEIGHT = 0.5f;   // 모형 없는 기물의 유령 상자 높이 (m)
+        private const float HELD_LIFT = 0.4f;      // 격자 밖에서 든 기물이 바닥에서 뜨는 높이 (m)
         private const float PLATE_HEIGHT = 0.04f;  // 모형 아래 깔리는 칸 판 두께 (m)
 
         [SerializeField] private RunnerWagon wagon;
@@ -174,7 +175,39 @@ namespace UISystem
                 Paint(ghostCells[i], valid ? validColor : invalidColor);
             }
             for (int i = cells.Count; i < ghostCells.Count; i++) ghostCells[i].gameObject.SetActive(false);
-            ShowModel(model, position + new Vector2(size.x - 1, size.y - 1) * 0.5f, rotation, valid);
+            ShowModel(model, RunnerWagon.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagon.DeckTop), rotation, valid);
+        }
+
+        /// <summary>격자 밖에서도 든 기물을 포인터 아래에 띄운다 (모형이 없으면 상자).</summary>
+        /// <param name="screenPosition">포인터 화면 좌표</param>
+        /// <param name="data">든 기물</param>
+        /// <param name="level">레벨</param>
+        /// <param name="rotation">회전 (90도 단위)</param>
+        public void ShowHeld(Vector2 screenPosition, WagonPartData data, int level, int rotation)
+        {
+            HideGhost();
+            float height = wagon.DeckTop + HELD_LIFT;
+            Ray ray = viewCamera.ScreenPointToRay(screenPosition);
+            if (!new Plane(Vector3.up, ghostRoot.TransformPoint(Vector3.up * height)).Raycast(ray, out float distance)) return;
+            Vector3 point = ghostRoot.InverseTransformPoint(ray.GetPoint(distance));
+            GameObject model = data.GetModel(level);
+            ShowModel(model, point, rotation, true);
+            if (model != null) return;
+            IReadOnlyList<Vector2Int> cells = data.GetCells(rotation);
+            Vector2 center = (Vector2)(data.GetSize(rotation) - Vector2Int.one) * 0.5f;
+            ShowGhost(cells, Vector2Int.zero, true);
+            for (int i = 0; i < cells.Count; i++) ghostCells[i].transform.localPosition = point + RunnerWagon.CellToLocal(layout, cells[i], 0f) - RunnerWagon.CellToLocal(layout, center, 0f);
+        }
+
+        /// <summary>띄운 모형을 떼어 내준다 (판 기물을 상인이 가져간다).</summary>
+        /// <returns>모형, 없으면 null</returns>
+        public Transform ReleaseModel()
+        {
+            if (ghostModel == null) return null;
+            Transform released = ghostModel.transform;
+            ghostModel = null;
+            ghostModelSource = null;
+            return released;
         }
 
         /// <summary>유령 칸과 모형을 모두 숨긴다.</summary>
@@ -184,12 +217,12 @@ namespace UISystem
             if (ghostModel != null) ghostModel.SetActive(false);
         }
 
-        /// <summary>레벨 모형을 차지 칸 가운데에 회전해 띄우고, 못 놓는 자리면 붉게 물들인다 (프리팹이 바뀔 때만 새로 만든다).</summary>
+        /// <summary>레벨 모형을 회전해 띄우고, 못 놓는 자리면 붉게 물들인다 (프리팹이 바뀔 때만 새로 만든다).</summary>
         /// <param name="model">모형 프리팹, null이면 숨김</param>
-        /// <param name="center">차지 칸 가운데 (칸 좌표)</param>
+        /// <param name="localPosition">모형 바닥 가운데 (차체 로컬)</param>
         /// <param name="rotation">회전 (90도 단위)</param>
         /// <param name="valid">놓을 수 있는지</param>
-        private void ShowModel(GameObject model, Vector2 center, int rotation, bool valid)
+        private void ShowModel(GameObject model, Vector3 localPosition, int rotation, bool valid)
         {
             if (model != ghostModelSource)
             {
@@ -200,7 +233,7 @@ namespace UISystem
             }
             if (ghostModel == null) return;
             ghostModel.SetActive(true);
-            ghostModel.transform.localPosition = RunnerWagon.CellToLocal(layout, center, wagon.DeckTop);
+            ghostModel.transform.localPosition = localPosition;
             ghostModel.transform.localRotation = Quaternion.Euler(0f, 90f * rotation, 0f);
             foreach (Renderer renderer in ghostModelRenderers) Paint(renderer, valid ? Color.white : invalidModelTint);
         }

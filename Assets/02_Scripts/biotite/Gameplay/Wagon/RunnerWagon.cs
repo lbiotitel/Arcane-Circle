@@ -69,6 +69,7 @@ namespace WagonSystem
         private RunnerArmy army;   // 이 마차의 병사 전부
         public RunnerArmy Army => army;
         public IReadOnlyList<RunnerPart> Bodies => bodies;
+        private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 기물의 렌더러
         public PartBoosts Boosts { get; } = new PartBoosts();   // 이번 대결에만 마차에 걸린 강화
         private readonly object boostSource = new object();
         private readonly List<EquipmentStat> boostBuffer = new List<EquipmentStat>();
@@ -274,6 +275,16 @@ namespace WagonSystem
             if (!on) army?.Clear();
         }
 
+        /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
+        /// <returns>초당 행동력</returns>
+        public double GetEnergyUse()
+        {
+            double use = 0d;
+            foreach ((RunnerTurret turret, PlacedPart _) in turrets) use += turret.GetEnergyUse();
+            foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) use += barracks.GetEnergyUse();
+            return use;
+        }
+
         /// <summary>강화나 규칙이 바뀐 뒤 기물 체력과 마차·포탑·병사의 스탯을 다시 건다.</summary>
         public void RefreshStats()
         {
@@ -310,6 +321,22 @@ namespace WagonSystem
             foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part) barracks.SetActive(firing);
             RefreshStats();
             PlayTrigger(part);
+        }
+
+        /// <summary>끄느라 집어 든 기물의 모형을 자리에서 숨기고, 먼저 숨긴 것은 되돌린다.</summary>
+        /// <param name="part">집어 든 기물, null이면 되돌리기만 한다</param>
+        public void SetLifted(PlacedPart part)
+        {
+            foreach (Renderer hidden in liftedRenderers) if (hidden != null) hidden.enabled = true;
+            liftedRenderers.Clear();
+            RunnerPart found = part != null ? FindBody(part) : null;
+            if (found == null) return;
+            foreach (Renderer shown in found.GetComponentsInChildren<Renderer>())
+            {
+                if (!shown.enabled) continue;
+                shown.enabled = false;
+                liftedRenderers.Add(shown);
+            }
         }
 
         /// <summary>기물의 몸을 찾는다.</summary>
@@ -507,7 +534,7 @@ namespace WagonSystem
         {
             RunnerBarracks barracks = new GameObject("Barracks").AddComponent<RunnerBarracks>();
             barracks.transform.SetParent(root, false);
-            barracks.Init(part, army);
+            barracks.Init(part, army, entity);
             barracks.OnSquadCalled += HandleSquadCalled;
             barracksList.Add((barracks, part));
         }

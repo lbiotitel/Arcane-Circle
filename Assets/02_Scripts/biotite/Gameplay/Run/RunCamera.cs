@@ -9,6 +9,7 @@ namespace RunSystem
 
         [SerializeField, Range(30f, 90f)] private float prepPitch = 75f;   // 준비 중 내려다보는 각도 (도, 90이면 바로 위)
         [SerializeField, Min(1f)] private float prepMargin = 1.15f;   // 준비 중 격자 위아래에 남길 여유 배율
+        [SerializeField, Min(0f)] private float prepShift = 1.7f;      // 오른쪽 상인 요새까지 담으려고 시점을 오른쪽으로 옮기는 거리 (m)
         private Vector3 prepCenter;   // 조립 격자 가운데 (월드)
         private Vector2 prepSize;     // 담을 격자 가로·세로 (m)
         private Camera view;
@@ -79,7 +80,7 @@ namespace RunSystem
             if (prepView)
             {
                 rotation = Quaternion.Euler(prepPitch, 0f, 0f);
-                position = prepCenter - rotation * Vector3.forward * FitDistance(prepSize * prepMargin);
+                position = prepCenter + Vector3.right * prepShift - rotation * Vector3.forward * FitDistance(prepSize * prepMargin);
             }
             else if (duelView)
             {

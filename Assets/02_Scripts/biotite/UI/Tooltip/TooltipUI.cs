@@ -25,18 +25,22 @@ namespace UISystem
             FollowPointer();
         }
 
-        /// <summary>마우스 옆에 놓고, 화면 밖으로 나가면 반대쪽으로 뒤집는다.</summary>
+        /// <summary>마우스 옆에 놓고, 자리가 모자라면 반대쪽으로 뒤집은 뒤 화면 안으로 밀어 넣는다.</summary>
         private void FollowPointer()
         {
             if (Mouse.current == null) return;
             Vector2 pointer = Mouse.current.position.ReadValue();
             pointer = new Vector2(Mathf.Clamp(pointer.x, 0f, Screen.width), Mathf.Clamp(pointer.y, 0f, Screen.height));   // 창 밖 좌표가 와도 화면 안에 둔다
             Vector2 size = panel.rect.size * panel.lossyScale;
-            bool flipX = pointer.x + cursorOffset.x + size.x > Screen.width;
-            bool flipY = pointer.y + cursorOffset.y - size.y < 0f;
-            panel.pivot = new Vector2(flipX ? 1f : 0f, flipY ? 0f : 1f);
-            Vector2 offset = new Vector2(flipX ? -cursorOffset.x : cursorOffset.x, flipY ? -cursorOffset.y : cursorOffset.y);
-            panel.position = pointer + offset * panel.lossyScale;
+            Vector2 offset = cursorOffset * panel.lossyScale;
+            bool flipX = pointer.x + offset.x + size.x > Screen.width;
+            bool flipY = pointer.y + offset.y - size.y < 0f;
+            float left = flipX ? pointer.x - offset.x - size.x : pointer.x + offset.x;
+            float bottom = flipY ? pointer.y - offset.y : pointer.y + offset.y - size.y;
+            left = Mathf.Max(0f, Mathf.Min(left, Screen.width - size.x));
+            bottom = Mathf.Min(Mathf.Max(0f, bottom), Screen.height - size.y);   // 화면보다 길면 이름이 있는 위쪽을 보인다
+            panel.pivot = Vector2.zero;
+            panel.position = new Vector2(left, bottom);
         }
     }
 }

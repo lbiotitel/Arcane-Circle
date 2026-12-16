@@ -94,6 +94,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  energyCost: 1.9
   references:
     version: 2
     RefIds:

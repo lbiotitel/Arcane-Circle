@@ -38,8 +38,12 @@ namespace RunSystem
         public RunnerPrepPanel PrepPanel { get; set; }
         public DuelResultUI ResultUI { get; set; }   // 준비 화면의 지난 대결 준 피해
         public RunShopUI ShopUI { get; set; }       // 준비 화면 상점
-        public RunRecordUI RecordUI { get; set; }   // 화면 위 하트·트로피
+        public PlayerHUD PlayerHUD { get; set; }         // 대결 중 우리 체력·행동력 막대
+        public FortressInfoUI InfoUI { get; set; }       // 준비 화면 왼쪽 위 요새 정보
+        public RunRecordUI RecordUI { get; set; }   // 준비 화면 오른쪽 위 라운드·승리·생명
         public DuelSpeedUI SpeedUI { get; set; }       // 대결 중 배속 버튼
+        public DuelClockUI ClockUI { get; set; }       // 대결 중 싸운 시간
+        public EnemyHudUI EnemyHud { get; set; }       // 대결 중 적 마차 체력·행동력
         public DuelOutcomeUI OutcomeUI { get; set; }   // 대결 결과·정산 창
 
 

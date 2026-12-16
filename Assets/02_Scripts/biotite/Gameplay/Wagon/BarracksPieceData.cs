@@ -10,6 +10,7 @@ namespace WagonSystem
         [SerializeField] private BasicAttackSkillData unitAttack;     // 병사 평타
         [SerializeField, Min(1)] private int unitSquad = 4;           // 레벨 1에서 한 번에 나오는 병사 수
         [SerializeField, Min(1f)] private float unitCooldown = 12f;   // 부대를 부르는 간격 (초)
+        [SerializeField, Min(0f)] private float energyCost;           // 부대 하나를 준비하는 동안 나눠 쓰는 행동력
         [SerializeField, Min(1f)] private float unitLifetime = 20f;   // 병사가 싸우는 시간 (초)
         [SerializeField, Min(1f)] private float unitRange = 6f;       // 병사 공격 거리 (m)
         [SerializeField] private RuntimeAnimatorController unitAnimator;   // 병사 모습 (Idle·Walk·Attack), 비우면 프리팹 기본 그림
@@ -21,6 +22,7 @@ namespace WagonSystem
         public RuntimeAnimatorController UnitAnimator => unitAnimator;
         public int UnitSquad => unitSquad;
         public float UnitCooldown => unitCooldown;
+        public float EnergyCost => energyCost;
         public float UnitLifetime => unitLifetime;
         public float UnitRange => unitRange;
         public float UnitScale => unitScale;

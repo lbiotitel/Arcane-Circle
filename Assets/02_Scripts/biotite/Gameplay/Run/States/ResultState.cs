@@ -22,7 +22,6 @@ namespace RunStates
             context.StopWorld();
             if (context.Won) ApplyWin();
             else ApplyLose();
-            context.RecordUI.Show(context.Record);
             context.Layout.Grow();
             context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
             context.OutcomeUI.OnNextClicked += HandleNext;

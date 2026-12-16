@@ -18,7 +18,7 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>달리기 시작하며 체력을 채우고 두 마차가 보이는 시점으로 바꾼다.</summary>
+        /// <summary>달리기 시작하며 체력을 채우고 두 마차가 보이는 시점으로 바꾸고 적 체력·행동력을 띄운다.</summary>
         public override void Enter()
         {
             fighting = false;
@@ -29,6 +29,8 @@ namespace RunStates
             context.WagonEntity.OnDied += HandleWagonDied;
             context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
             context.SpeedUI.Show();
+            context.EnemyHud.Show(context.Duel.EnemyEntity);
+            context.ClockUI.Show(context.Duel);
         }
 
         /// <summary>적 마차가 나란해지면 싸움을 켠다.</summary>
@@ -48,6 +50,8 @@ namespace RunStates
             context.Duel.SetFighting(false);
             context.Camera.SetRunView();
             context.SpeedUI.Hide();
+            context.EnemyHud.Hide();
+            context.ClockUI.Hide();
         }
 
         /// <summary>이기면 늦게 온 투사체에 지지 않게 체력을 채우고 적이 부서지는 연출 뒤 결과로 넘긴다.</summary>

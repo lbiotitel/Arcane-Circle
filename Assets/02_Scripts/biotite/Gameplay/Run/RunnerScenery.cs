@@ -11,7 +11,7 @@ namespace RunSystem
 
         [SerializeField] private RunnerTreadmill treadmill;
         [SerializeField] private Material propMaterial;   // 소품 스프라이트 재질
-        [SerializeField, Min(0f)] private float duelClearing = 18f;   // 길 왼쪽 이 거리까지는 큰 소품을 비운다 (m), 나란히 달릴 적 마차 자리
+        [SerializeField, Min(0f)] private float duelClearing = 18f;   // 길 오른쪽 이 거리까지는 큰 소품을 비운다 (m), 상점과 적 마차 자리
         [SerializeField, Min(0f)] private float tallHeight = 1.5f;    // 이보다 키 큰 소품만 비운다 (m), 풀·돌은 남긴다
 
         [SerializeField, Min(0.1f)] private float fogBlendTime = 4f;   // 안개색이 새 테마로 바뀌는 시간 (초)
@@ -76,7 +76,7 @@ namespace RunSystem
                 for (int i = 0; i < group.CountPerChunk; i++)
                 {
                     var (sprite, position, size, brightness, flip) = group.Roll(random, treadmill.ChunkLength);
-                    if (sprite == null || (sprite.bounds.size.y * size > tallHeight && position.x < 0f && position.x > -duelClearing)) continue;
+                    if (sprite == null || (sprite.bounds.size.y * size > tallHeight && position.x > 0f && position.x < duelClearing)) continue;
                     if (list.Count <= used) list.Add(CreateProp(chunk));
                     SpriteRenderer prop = list[used++];
                     prop.gameObject.SetActive(true);

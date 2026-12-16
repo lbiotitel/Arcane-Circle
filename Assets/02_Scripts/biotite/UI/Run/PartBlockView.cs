@@ -16,6 +16,7 @@ namespace UISystem
         private const float PLATE_SHADE = 0.55f;   // 그림이 보이도록 색 판을 어둡게 하는 비율
         private const float FLOOR_ALPHA = 0.35f;   // 앞면 그림 밑에 까는 바닥 판의 투명도
         private const float DISABLED_ALPHA = 0.4f;
+        private const float OVER_BADGE_SCALE = 0.85f;   // 3D 기물 위에 겹칠 때 표시 글자의 크기 비율
 
         [SerializeField] private RectTransform cellRoot;   // 칸을 만들 곳
         private readonly List<Image> cells = new List<Image>();   // 차지한 칸마다 포인터를 받는 바닥 판
@@ -74,6 +75,23 @@ namespace UISystem
                 cells[i].rectTransform.anchoredPosition = new Vector2(shape[i].x * CELL, -shape[i].y * CELL);
                 cells[i].color = plate;
             }
+        }
+
+        /// <summary>판과 그림을 숨기고 표시와 등급 줄만 남긴다 (포인터는 그대로 칸 모양에서 받는다).</summary>
+        public void ShowBadgeOnly()
+        {
+            icon.enabled = false;
+            foreach (Image cell in cells) cell.color = Color.clear;
+        }
+
+        /// <summary>3D 기물 위에 겹치도록 화면 자리와 크기를 맞춘다 (표시 글자 크기는 칸과 상관없이 같다).</summary>
+        /// <param name="screenPosition">기물 가운데 화면 좌표</param>
+        /// <param name="cellPixels">화면에 보이는 한 칸의 픽셀 크기</param>
+        public void PlaceOver(Vector2 screenPosition, float cellPixels)
+        {
+            Rect.position = screenPosition;
+            Rect.localScale = Vector3.one * (cellPixels / (CELL * Rect.parent.lossyScale.x));
+            badgeText.rectTransform.localScale = Vector3.one * (OVER_BADGE_SCALE / Rect.localScale.x);
         }
 
         /// <summary>누를 수 있는지 정하고 못 누르면 흐리게 그린다.</summary>

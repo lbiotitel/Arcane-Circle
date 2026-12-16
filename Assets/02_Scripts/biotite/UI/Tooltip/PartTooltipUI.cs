@@ -3,6 +3,7 @@ using System.Text;
 using Stats;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using WagonSystem;
 
 namespace UISystem
@@ -17,6 +18,10 @@ namespace UISystem
         [SerializeField] private TMP_Text typeText;
         [SerializeField] private TMP_Text statText;
 
+        [SerializeField] private Image frame;           // 등급 색 테두리
+        [SerializeField] private KeywordPanel keywords;   // 아이콘 설명
+        [SerializeField] private PieceShapeView shapeView;   // 놓인 방향 그대로의 칸 모양
+
         private readonly List<EquipmentStat> wagonStats = new List<EquipmentStat>();   // 기물이 마차에 주는 스탯
 
         /// <summary>기물 정보를 그리고 마우스 옆에 놓는다.</summary>
@@ -29,10 +34,13 @@ namespace UISystem
             WagonPartData data = part.Data;
             bool plank = data.Kind == EWagonPartKind.Plank;
             nameText.text = data.DisplayName;
+            nameText.color = frame.color = data.Kind == EWagonPartKind.Castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);
+            shapeView.Show(data, part.Rotation);
             levelText.gameObject.SetActive(!plank);
             levelText.text = $"레벨 {part.Level}/{WagonLayout.MAX_LEVEL}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}";
             typeText.text = EquipmentText.TypeLine(data);
-            statText.text = StatLines(part, wagon.GetCombatStats(part), wagonStats);
+            statText.text = KeywordText.WithIcons(StatLines(part, wagon.GetCombatStats(part), wagonStats));
+            keywords.Show(statText.text, PartTooltipText.Statuses(data, part.Level));
             statText.gameObject.SetActive(statText.text.Length > 0);
             Place();
         }
@@ -45,18 +53,19 @@ namespace UISystem
         private static string StatLines(PlacedPart part, StatContainer combat, IReadOnlyList<EquipmentStat> wagonStats)
         {
             StringBuilder text = new StringBuilder();
-            if (part.Data.Kind != EWagonPartKind.Plank) AddRow(text, "기물 체력", $"{part.MaxHp:0.#}");
-            if (part.Thorns > 0d) AddRow(text, "가시", $"{part.Thorns:0.#}");
+            if (part.Data.Kind != EWagonPartKind.Plank) AddRow(text, KeywordText.Icon("hp"), $"{part.MaxHp:0.#}");
+            if (part.Thorns > 0d) AddRow(text, KeywordText.Icon("thorns"), $"{part.Thorns:0.#}");
             if (combat != null)
             {
                 BarracksPieceData barracks = part.Data as BarracksPieceData;
                 if (barracks != null) AddRow(text, "병사", $"{barracks.SquadSize(part.EffectiveLevel)}명 · {barracks.UnitCooldown:0.#}초마다");
-                AddRow(text, "공격력", $"{combat.GetValue(EStatType.Attack):0.##}");
+                float energy = barracks != null ? barracks.EnergyCost : part.Data is TurretPieceData turret ? turret.EnergyCost : 0f;
+                if (energy > 0f) AddRow(text, KeywordText.Icon("energy"), $"{energy * (barracks != null ? 1d : combat.GetValue(EStatType.EnergyCost)):0.##}");
+                AddRow(text, KeywordText.Icon("attack"), $"{combat.GetValue(EStatType.Attack):0.##}");
                 AddRow(text, "피해 배율", $"×{combat.GetValue(EStatType.Damage):0.##}");
-                AddRow(text, "공격 속도", $"초당 {combat.GetValue(EStatType.AttackSpeed):0.##}회");
-                AddRow(text, "크리티컬 확률", $"{combat.GetValue(EStatType.CritChance) * 100d:0.#}%");
-                AddRow(text, "크리티컬 데미지", $"×{combat.GetValue(EStatType.CritDamage):0.##}");
-                AddRow(text, "사거리", $"{(barracks != null ? barracks.UnitRange : combat.GetValue(EStatType.AttackRange)):0.#}m");
+                AddRow(text, KeywordText.Icon("speed"), $"{combat.GetValue(EStatType.AttackSpeed):0.##}");
+                AddRow(text, KeywordText.Icon("crit"), $"{combat.GetValue(EStatType.CritChance) * 100d:0.#}%  ×{combat.GetValue(EStatType.CritDamage):0.##}");
+                AddRow(text, KeywordText.Icon("range"), $"{(barracks != null ? barracks.UnitRange : combat.GetValue(EStatType.AttackRange)):0.#}m");
                 AddRow(text, "넉백 확률", $"{combat.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
             }
             if (part.Data.RoundGold > 0f) text.Append($"\n{EquipmentText.GoldLine(part.Data, part.LevelScale)}");
@@ -71,7 +80,7 @@ namespace UISystem
 
         /// <summary>스탯 한 줄을 이름과 값으로 덧붙인다.</summary>
         /// <param name="text">덧붙일 글</param>
-        /// <param name="label">스탯 이름</param>
+        /// <param name="label">스탯 이름이나 아이콘</param>
         /// <param name="value">값</param>
         private static void AddRow(StringBuilder text, string label, string value)
         {

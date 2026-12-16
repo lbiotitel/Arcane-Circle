@@ -49,6 +49,7 @@ MonoBehaviour:
   unitAttack: {fileID: 11400000, guid: 40420d9912a74ab4c9c4db16016f3df9, type: 2}
   unitSquad: 3
   unitCooldown: 12
+  energyCost: 5
   unitLifetime: 18
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: a023f2a3703c20947a553d19692795af, type: 2}

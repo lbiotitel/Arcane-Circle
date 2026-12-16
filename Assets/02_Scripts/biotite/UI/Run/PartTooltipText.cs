@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 기물 툴팁의 글을 구역별로 만든다: 기본 수치, 조건 소제목과 효과, 상태이상 설명 (수치는 강조색, 그 레벨의 값)
+    // 기물 툴팁의 글을 구역별로 만든다: 기본 수치, 조건 소제목과 효과, 상태이상 설명 (수치는 강조색, 키워드는 아이콘, 그 레벨의 값)
     public static class PartTooltipText
     {
         private const string HEADER_FORMAT = "<align=center><color=#A8ADC4>{0}</color></align>";   // 조건 소제목
@@ -21,11 +21,12 @@ namespace UISystem
         {
             double scale = LevelScale(level);
             if (data.Kind == EWagonPartKind.Plank) return "마차 바닥을 넓힌다";
-            string hp = $"체력 {data.Hp * scale:0}";
-            if (data.Kind == EWagonPartKind.Barracks && data is BarracksPieceData barracks) return Highlight($"{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(level)}명\n{hp}");
+            string hp = $"{KeywordText.Icon("hp")} {data.Hp * scale:0}";
+            if (data.Kind == EWagonPartKind.Barracks && data is BarracksPieceData barracks) return Highlight($"{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(level)}명\n{KeywordText.Icon("energy")} {barracks.EnergyCost:0.#}   {hp}");
             if (!(data is TurretPieceData turret)) return Highlight(hp);
             StatBlock block = turret.TurretStats;
-            return Highlight($"공격력 {block.GetBaseValue(EStatType.Attack) * scale:0.#}   초당 {block.GetBaseValue(EStatType.AttackSpeed):0.#}회\n사거리 {block.GetBaseValue(EStatType.AttackRange):0}m   {hp}");
+            string energy = turret.EnergyCost > 0f ? $"{KeywordText.Icon("energy")} {turret.EnergyCost:0.#}   " : string.Empty;
+            return Highlight($"{KeywordText.Icon("attack")} {block.GetBaseValue(EStatType.Attack) * scale:0.#}   {KeywordText.Icon("speed")} {block.GetBaseValue(EStatType.AttackSpeed):0.#}   {KeywordText.Icon("range")} {block.GetBaseValue(EStatType.AttackRange):0}m\n{energy}{hp}");
         }
 
         /// <summary>주는 스탯·골드·규칙·능력을 조건 소제목 아래 효과로 묶어 쓴다.</summary>
@@ -47,7 +48,7 @@ namespace UISystem
                 text.AppendFormat(HEADER_FORMAT, Highlight(header));
                 foreach (string line in lines) text.Append('\n').Append(Highlight(line));
             }
-            return text.ToString();
+            return KeywordText.WithIcons(text.ToString());
         }
 
         /// <summary>능력이 거는 상태이상마다 설명 한 줄을 쓴다.</summary>

@@ -36,12 +36,14 @@ namespace RunSystem
         [SerializeField] private RunnerPrepPanel prepPanel;
         [SerializeField] private WagonWorkshopUI workshop;
         [SerializeField] private RunShopUI shopUI;                 // 준비 화면 상점
-        [SerializeField] private RunRecordUI recordUI;            // 화면 위 하트·트로피
+        [SerializeField] private FortressInfoUI infoUI;           // 준비 화면 왼쪽 위 요새 정보
+        [SerializeField] private RunRecordUI recordUI;            // 준비 화면 오른쪽 위 라운드·승리·생명
         [SerializeField] private DuelOutcomeUI outcomeUI;         // 대결 결과·정산 창
         [SerializeField] private DuelResultUI resultUI;           // 준비 화면의 지난 대결 준 피해
 
         [SerializeField] private EnergyBarUI energyBar;           // 우리 마차 행동력
-        [SerializeField] private EnergyBarUI enemyEnergyBar;      // 적 마차 행동력
+        [SerializeField] private DuelClockUI clockUI;             // 대결 중 싸운 시간
+        [SerializeField] private EnemyHudUI enemyHud;             // 대결 중 적 마차 체력·행동력
 
         [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 배속 버튼
 
@@ -68,7 +70,6 @@ namespace RunSystem
 
             hudPresenter = new WagonHUDPresenter(wagonEntity, context.Wallet, playerHUD);
             energyBar.Show(wagonEntity.Energy);
-            enemyEnergyBar.Show(duel.EnemyEnergy);
             statApplier = new WagonStatApplier(wagonEntity.Stats);
             layout = wagonData.CreateLayout();
             layout.OnChanged += HandleLayoutChanged;
@@ -104,9 +105,13 @@ namespace RunSystem
             context.PrepPanel = prepPanel;
             context.ResultUI = resultUI;
             context.ShopUI = shopUI;
+            context.PlayerHUD = playerHUD;
+            context.InfoUI = infoUI;
             context.RecordUI = recordUI;
             context.OutcomeUI = outcomeUI;
             context.SpeedUI = speedUI;
+            context.EnemyHud = enemyHud;
+            context.ClockUI = clockUI;
         }
 
         /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>

@@ -21,6 +21,8 @@ namespace UISystem
         [SerializeField] private List<Image> accents = new List<Image>();   // 띠 위아래 선, 결과 색으로 물든다
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text detailText;
+        [SerializeField] private TMP_Text gainText;    // 얻은 것 칸의 글 (초록)
+        [SerializeField] private TMP_Text lossText;    // 잃은 것 칸의 글 (빨강)
         [SerializeField] private Button nextButton;
         [SerializeField] private TMP_Text nextText;
 
@@ -60,6 +62,7 @@ namespace UISystem
         public void ShowWin(RunRecord record)
         {
             Open("승리", WinColor, record.IsCleared ? string.Empty : $"우승까지 {RunRecord.GOAL_TROPHIES - record.Trophies}승", "다음", true);
+            SetChanges("트로피 +1", string.Empty);
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_VICTORY);
             DrawTrophies(record.Trophies);
             Image gained = trophies[record.Trophies - 1];
@@ -91,7 +94,8 @@ namespace UISystem
         /// <param name="gold">위로금</param>
         public void ShowLose(RunRecord record, double gold)
         {
-            Open("패배", LoseColor, $"위로금 <color=#FFD54A>+{gold:0} G</color>", "다음", false);
+            Open("패배", LoseColor, string.Empty, "다음", false);
+            SetChanges($"골드 +{gold:0}", "생명 -1");
             for (int i = 0; i < hearts.Count; i++)
             {
                 hearts[i].sprite = i <= record.Hearts ? fullHeart : emptyHeart;
@@ -125,6 +129,7 @@ namespace UISystem
             titleText.text = title;
             titleText.color = color;
             detailText.text = detail;
+            SetChanges(string.Empty, string.Empty);
             nextText.text = next;
             foreach (Image accent in accents) accent.color = color;
             trophyGroup.SetActive(showTrophies);
@@ -136,6 +141,17 @@ namespace UISystem
             sequence = DOTween.Sequence().SetUpdate(true)
                 .Append(DOTween.To(() => group.alpha, value => group.alpha = value, 1f, OPEN_DURATION))
                 .Join(band.DOScaleY(1f, OPEN_DURATION).SetEase(Ease.OutCubic));
+        }
+
+        /// <summary>얻은 것과 잃은 것을 칸에 쓰고 빈 칸은 숨긴다.</summary>
+        /// <param name="gain">얻은 것</param>
+        /// <param name="loss">잃은 것</param>
+        private void SetChanges(string gain, string loss)
+        {
+            gainText.text = gain;
+            lossText.text = loss;
+            gainText.transform.parent.gameObject.SetActive(gain.Length > 0);
+            lossText.transform.parent.gameObject.SetActive(loss.Length > 0);
         }
 
         /// <summary>모은 만큼 트로피를 채우고 나머지는 어둡게 그린다.</summary>

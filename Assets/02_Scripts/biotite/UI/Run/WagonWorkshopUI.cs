@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 마차 조립 창, 창고 블록 줄과 3D 마차 사이 끌어 놓기(같은 기물 위면 레벨업)·우클릭 회전·꺼내기·상점에 놓아 팔기를 받아 WagonLayout을 바꾸고, 놓인 기물에 커서를 올리면 툴팁과 효과를 주고받는 기물을 보인다
+    // 마차 조립 창, 상점·창고 블록과 3D 마차 사이 끌어 놓기(같은 기물 위면 레벨업)·우클릭 회전·꺼내기·상점에 놓아 팔기를 받아 WagonLayout을 바꾸고, 놓인 기물에 커서를 올리면 툴팁과 효과를 주고받는 기물을 보인다
     public class WagonWorkshopUI : MonoBehaviour
     {
         [SerializeField] private PartHandView hand;      // 창고 블록 줄
@@ -22,10 +22,19 @@ namespace UISystem
         private float hoverTime;         // 커서가 올라온 시각
         private PartTooltipUI tooltip;   // 떠 있는 툴팁, 없으면 null
 
+        // 끄는 기물이 나온 곳
+        private enum EDragSource
+        {
+            Placed,
+            Hand,
+            Shop,
+        }
+
         private WagonPartData dragData;     // 끄는 기물, 끄는 중이 아니면 null
-        private PlacedPart dragPlaced;      // 마차에서 든 기물, 패의 블록이면 null
-        private int dragStorageIndex;       // 패의 블록이면 그 기물의 창고 번호
-        private bool dragFromHand;
+        private EDragSource dragSource;
+        private PlacedPart dragPlaced;      // 마차에서 든 기물, 블록이면 null
+        private int dragIndex;              // 창고 번호나 진열 칸 번호
+        private int dragLevel;
         private int dragRotation;
         private Vector2 pointer;
 
@@ -40,6 +49,9 @@ namespace UISystem
             hand.OnBlockBeginDragged += HandleBlockBeginDrag;
             hand.OnBlockDragged += HandleBlockDrag;
             hand.OnBlockEndDragged += HandleBlockEndDrag;
+            shopUI.OnOfferBeginDragged += HandleOfferBeginDrag;
+            shopUI.OnOfferDragged += HandleBlockDrag;
+            shopUI.OnOfferEndDragged += HandleBlockEndDrag;
         }
 
         /// <summary>모델·패 구독을 푼다.</summary>
@@ -49,6 +61,9 @@ namespace UISystem
             hand.OnBlockBeginDragged -= HandleBlockBeginDrag;
             hand.OnBlockDragged -= HandleBlockDrag;
             hand.OnBlockEndDragged -= HandleBlockEndDrag;
+            shopUI.OnOfferBeginDragged -= HandleOfferBeginDrag;
+            shopUI.OnOfferDragged -= HandleBlockDrag;
+            shopUI.OnOfferEndDragged -= HandleBlockEndDrag;
         }
 
         /// <summary>창이 열리면 격자 타일을 보인다.</summary>
@@ -65,6 +80,8 @@ namespace UISystem
             pressedPart = null;
             linkedPart = null;
             shopUI.HideSellHint();
+            hand.ShowDropZone(false, false);
+            if (wagon != null) wagon.SetLifted(null);
             HideTooltip();
             board.SetVisible(false);
         }
@@ -92,9 +109,9 @@ namespace UISystem
             if (dragData != null)
             {
                 if (mouse.rightButton.wasPressedThisFrame) dragRotation = (dragRotation + 1) % 4;
-                if (!dragFromHand) pointer = position;
+                if (dragSource == EDragSource.Placed) pointer = position;
                 UpdateGhost();
-                if (!dragFromHand && mouse.leftButton.wasReleasedThisFrame) FinishDrag(position);
+                if (dragSource == EDragSource.Placed && mouse.leftButton.wasReleasedThisFrame) FinishDrag(position);
                 return;
             }
             PlacedPart hovered = PartAt(position);
@@ -212,45 +229,55 @@ namespace UISystem
         {
             if (!layout.CanLift(part)) return;
             pointer = position;
-            StartDrag(part.Data, part, -1, false);
+            StartDrag(EDragSource.Placed, part.Data, part, -1, part.Level);
+            wagon.SetLifted(part);
         }
 
         /// <summary>패의 블록 끌기를 시작한다.</summary>
         /// <param name="block">끌기 시작한 블록</param>
         private void HandleBlockBeginDrag(PartBlockView block)
         {
-            StartDrag(block.Data, null, block.Tag, true);
+            StartDrag(EDragSource.Hand, block.Data, null, block.Tag, layout.Storage[block.Tag].Level);
         }
 
-        /// <summary>끄는 기물을 정한다.</summary>
+        /// <summary>상점 진열 기물 끌기를 시작한다 (놓을 때 산다).</summary>
+        /// <param name="block">끌기 시작한 블록</param>
+        private void HandleOfferBeginDrag(PartBlockView block)
+        {
+            StartDrag(EDragSource.Shop, block.Data, null, block.Tag, 1);
+        }
+
+        /// <summary>끄는 기물을 정하고, 우리 기물이면 팔 값을 보인다.</summary>
+        /// <param name="source">나온 곳</param>
         /// <param name="data">끄는 기물</param>
-        /// <param name="placed">마차에서 든 기물, 패의 블록이면 null</param>
-        /// <param name="storageIndex">패의 블록이면 창고 번호</param>
-        /// <param name="fromHand">패의 블록인지</param>
-        private void StartDrag(WagonPartData data, PlacedPart placed, int storageIndex, bool fromHand)
+        /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
+        /// <param name="index">창고 번호나 진열 칸 번호</param>
+        /// <param name="level">레벨</param>
+        private void StartDrag(EDragSource source, WagonPartData data, PlacedPart placed, int index, int level)
         {
             dragData = data;
             dragPlaced = placed;
-            dragStorageIndex = storageIndex;
-            dragFromHand = fromHand;
+            dragSource = source;
+            dragIndex = index;
+            dragLevel = level;
             dragRotation = placed != null ? placed.Rotation : 0;
             HideTooltip();
-            shopUI.ShowSellHint(data, placed != null ? placed.Level : layout.Storage[storageIndex].Level, placed != null ? placed.Growth : layout.Storage[storageIndex].Growth);
+            if (source != EDragSource.Shop) shopUI.ShowSellHint(data, level, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
 
-        /// <summary>패의 블록을 끄는 포인터를 기억한다.</summary>
+        /// <summary>블록을 끄는 포인터를 기억한다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
         private void HandleBlockDrag(Vector2 screenPosition)
         {
             pointer = screenPosition;
         }
 
-        /// <summary>패의 블록 끌기를 끝낸다.</summary>
+        /// <summary>블록 끌기를 끝낸다.</summary>
         /// <param name="block">끌던 블록</param>
         /// <param name="screenPosition">놓은 화면 좌표</param>
         private void HandleBlockEndDrag(PartBlockView block, Vector2 screenPosition)
         {
-            if (dragData != null && dragFromHand) FinishDrag(screenPosition);
+            if (dragData != null && dragSource != EDragSource.Placed) FinishDrag(screenPosition);
         }
 
         /// <summary>든 기물을 그 칸에 놓으면 마차에서 꺼내는 것인지 확인한다 (놓을 수 없고 모두 바닥 밖).</summary>
@@ -261,21 +288,23 @@ namespace UISystem
             return !layout.CanPlace(dragData, cell, dragRotation, dragPlaced) && layout.IsOffDeck(dragData, cell, dragRotation, dragPlaced);
         }
 
-        /// <summary>겹치기 대상이면 그 기물에 칸 유령을, 아니면 포인터 칸에 복셀 모형 유령을 띄우며(꺼내는 자리면 끈다), 패의 블록은 마차 위에서 숨긴다.</summary>
+        /// <summary>마차 위면 놓일 칸이나 겹칠 기물에 유령을, 그 밖이면 포인터에 든 모형을 띄우고, 창고나 거북 위면 그곳을 밝힌다.</summary>
         private void UpdateGhost()
         {
-            PlacedPart target = MergeTarget(pointer);
-            bool onBoard = TryGetBoardCell(pointer, dragData.GetSize(dragRotation), out Vector2Int cell);
-            if (dragFromHand)
-            {
-                hand.SetDraggedVisible(!onBoard);
-                hand.SetDraggedRotation(dragRotation);
-            }
-            bool takingOut = dragPlaced != null && onBoard && IsTakingOut(cell);
+            bool overHand = hand.IsOverDropZone(pointer);
+            bool overShop = shopUI.IsOverSellArea(pointer);
+            hand.ShowDropZone(true, overHand);
+            shopUI.SetSellHovered(overShop && dragSource != EDragSource.Shop);
+            Vector2Int size = dragData.GetSize(dragRotation);
+            Vector2Int cell = default;
+            bool onBoard = !overHand && !overShop && TryGetBoardCell(pointer, size, out cell);
+            PlacedPart target = onBoard ? MergeTarget(pointer) : null;
+            if (target == null && dragPlaced != null && onBoard) onBoard = !IsTakingOut(cell);
+            bool placeable = target == null && onBoard && layout.CanPlace(dragData, cell, dragRotation, dragPlaced);
             if (target != null) board.ShowGhost(target.Cells, target.Position, true);
-            else if (onBoard && !takingOut) board.ShowGhost(dragData.GetCells(dragRotation), cell, layout.CanPlace(dragData, cell, dragRotation, dragPlaced), dragData.GetModel(dragPlaced != null ? dragPlaced.Level : layout.Storage[dragStorageIndex].Level), dragData.GetSize(dragRotation), dragRotation);
-            else board.HideGhost();
-            ShowDragLinks(cell, target == null && onBoard && !takingOut && layout.CanPlace(dragData, cell, dragRotation, dragPlaced));
+            else if (onBoard) board.ShowGhost(dragData.GetCells(dragRotation), cell, placeable, dragData.GetModel(dragLevel), size, dragRotation);
+            else board.ShowHeld(pointer, dragData, dragLevel, dragRotation);
+            ShowDragLinks(cell, placeable);
         }
 
         /// <summary>기물과 효과를 주고받는 칸·기물을 보인다 (같은 기물이면 그대로 둔다).</summary>
@@ -297,30 +326,70 @@ namespace UISystem
             else if (linkedPart == null || linkedPart == dragPlaced || linkedPart.Data != dragData || linkedPart.Position != cell || linkedPart.Rotation != dragRotation) ShowLinks(new PlacedPart(dragData, cell, dragRotation));
         }
 
-        /// <summary>상점 위면 팔고, 같은 기물 위면 겹쳐 레벨을 올리고, 마차 위면 놓거나 옮기고, 바닥 밖이면 놓인 기물을 꺼내 패로 보낸다.</summary>
+        /// <summary>끌기를 끝내고 놓은 곳에 따라 팔거나, 창고에 넣거나, 마차에 놓거나 겹친다.</summary>
         /// <param name="screenPosition">놓은 화면 좌표</param>
         private void FinishDrag(Vector2 screenPosition)
         {
             PlacedPart mergeTarget = MergeTarget(screenPosition);
             WagonPartData data = dragData;
             PlacedPart placed = dragPlaced;
-            int storageIndex = dragStorageIndex;
-            int rotation = dragRotation;
-            bool onBoard = TryGetBoardCell(screenPosition, data.GetSize(rotation), out Vector2Int target);
-            bool takingOut = placed != null && (!onBoard || IsTakingOut(target));
+            bool onBoard = TryGetBoardCell(screenPosition, data.GetSize(dragRotation), out Vector2Int cell);
+            bool takingOut = placed != null && (!onBoard || IsTakingOut(cell));
             dragData = null;
             dragPlaced = null;
-            board.HideGhost();
+            wagon.SetLifted(null);
+            hand.ShowDropZone(false, false);
             shopUI.HideSellHint();
-            if (shopUI.IsOverSellArea(screenPosition)) shopUI.Sell(placed, storageIndex);
-            else if (mergeTarget != null)
-            {
-                if (placed == null) layout.TryMergeFromStorage(storageIndex, mergeTarget);
-                else layout.TryMergePlaced(placed, mergeTarget);
-            }
+            if (shopUI.IsOverSellArea(screenPosition)) SellDragged(placed);
+            else if (hand.IsOverDropZone(screenPosition)) StoreDragged(placed);
+            else if (mergeTarget != null) MergeDragged(placed, mergeTarget);
             else if (takingOut) layout.TryUninstall(placed);
-            else if (onBoard && placed == null) layout.TryInstall(storageIndex, target, rotation);
-            else if (onBoard) layout.TryMove(placed, target, rotation);
+            else if (onBoard) PlaceDragged(data, placed, cell);
+            board.HideGhost();
+        }
+
+        /// <summary>우리 기물이면 팔고 든 모형을 상인에게 준다 (상점 기물이면 사지 않는다).</summary>
+        /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
+        private void SellDragged(PlacedPart placed)
+        {
+            if (dragSource != EDragSource.Shop && shopUI.Sell(placed, dragIndex)) shopUI.TakeIn(board.ReleaseModel());
+        }
+
+        /// <summary>상점 기물이면 사고 놓인 기물이면 떼어 창고에 넣는다.</summary>
+        /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
+        private void StoreDragged(PlacedPart placed)
+        {
+            if (dragSource == EDragSource.Shop) shopUI.TryBuy(dragIndex);
+            else if (placed != null) layout.TryUninstall(placed);
+        }
+
+        /// <summary>같은 기물 위에 겹쳐 레벨을 올린다 (상점 기물이면 먼저 산다).</summary>
+        /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
+        /// <param name="target">겹칠 기물</param>
+        private void MergeDragged(PlacedPart placed, PlacedPart target)
+        {
+            if (placed != null) layout.TryMergePlaced(placed, target);
+            else if (TryTakeBlock()) layout.TryMergeFromStorage(dragIndex, target);
+        }
+
+        /// <summary>그 칸에 놓거나 옮긴다 (상점 기물이면 놓을 수 있을 때만 산다).</summary>
+        /// <param name="data">끌던 기물</param>
+        /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
+        /// <param name="cell">왼쪽 위 칸</param>
+        private void PlaceDragged(WagonPartData data, PlacedPart placed, Vector2Int cell)
+        {
+            if (placed != null) layout.TryMove(placed, cell, dragRotation);
+            else if (layout.CanPlace(data, cell, dragRotation) && TryTakeBlock()) layout.TryInstall(dragIndex, cell, dragRotation);
+        }
+
+        /// <summary>상점 기물이면 사서 창고 번호로 바꾼다.</summary>
+        /// <returns>창고에 있는 기물이 되었는지</returns>
+        private bool TryTakeBlock()
+        {
+            if (dragSource != EDragSource.Shop) return true;
+            if (!shopUI.TryBuy(dragIndex)) return false;
+            dragIndex = layout.Storage.Count - 1;
+            return true;
         }
 
         /// <summary>포인터 아래 놓인 기물이 끄는 기물과 같아 겹칠 수 있으면 그 기물을 돌려준다.</summary>

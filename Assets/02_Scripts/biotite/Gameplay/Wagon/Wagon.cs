@@ -21,11 +21,12 @@ namespace WagonSystem
         private readonly List<RunnerPart> parts = new List<RunnerPart>();
         private RunnerPart struck;       // 이번 피해를 직접 맞은 기물
         private bool draining;           // 보호막을 거치지 않고 체력을 잃는 중인지
+        private bool wearing;            // 오래 끈 대결이라 요새 전체가 닳는 중인지
         private double strikeRate = 1d;  // 이번 피해에 곱할 배율 (표식)
         public RunnerPart Struck => struck;   // 피해 알림 중에만 값이 있다
         public bool BrokeStruck { get; private set; }   // 이번 피해로 맞은 기물이 부서졌는지, 피해 알림 중에만 쓴다
-        protected override double DamageTakenRate => draining ? 1d : DamageScale * strikeRate * (struck != null ? struck.Status.DamageRate : 1d);
-        public double DamageScale { get; set; } = 1d;   // 장기전에서 커지는 받는 피해 배율
+        protected override double DamageTakenRate => draining || wearing ? 1d : DamageScale * strikeRate * (struck != null ? struck.Status.DamageRate : 1d);
+        public double DamageScale { get; set; } = 1d;   // 대결이 길어질수록 커지는 받는 피해 배율
 
         private RunnerPart taunter;   // 적의 공격을 끌어오는 기물
         private int tauntLeft;        // 더 끌어올 공격 수
@@ -197,6 +198,30 @@ namespace WagonSystem
             draining = false;
         }
 
+        /// <summary>요새 전체가 보호막과 무적을 거치지 않고 최대 체력 비율만큼 닳는다.</summary>
+        /// <param name="ratio">잃을 최대 체력 비율</param>
+        public void Wear(double ratio)
+        {
+            wearing = true;
+            TakeDamage(new DamageContext(MaxHp * ratio, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
+            wearing = false;
+        }
+
+        /// <summary>차체와 남은 기물을 저마다 최대 체력 비율만큼 깎고 합을 맞춘다.</summary>
+        /// <param name="ratio">잃을 최대 체력 비율</param>
+        private void WearAll(double ratio)
+        {
+            chassisHp = Math.Max(0d, chassisHp - chassisMax * ratio);
+            foreach (RunnerPart part in parts)
+            {
+                if (part.Hp <= 0d) continue;
+                part.Absorb(part.MaxHp * ratio, true);
+                if (part.Part.IsBroken) OnPartBroken?.Invoke(part);
+            }
+            RefreshExposure();
+            SyncHp();
+        }
+
         /// <summary>맞은 기물을 적어 두고 피해를 계산한다.</summary>
         /// <param name="part">맞은 기물</param>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
@@ -352,6 +377,11 @@ namespace WagonSystem
         protected override void ApplyDamage(double amount)
         {
             BrokeStruck = false;
+            if (wearing)
+            {
+                WearAll(amount / MaxHp);
+                return;
+            }
             RunnerPart part = struck != null && struck.Hp > 0d ? struck : FindFront(Position);
             if (part == struck && part != null && !draining) amount = Guard(part, amount);
             while (amount > 0d)

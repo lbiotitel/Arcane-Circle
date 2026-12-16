@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 창고 블록 줄, 블록을 폭에 맞춰 한 줄로 늘어놓고 마우스를 올리면 툴팁을 띄우며, 끄는 블록은 포인터를 따라가게 한다
+    // 창고 블록 줄, 블록을 폭에 맞춰 한 줄로 늘어놓고 마우스를 올리면 툴팁을 띄우며, 끄는 블록은 숨기고(3D 모형이 대신 보인다) 기물을 넣을 창고 자리를 보인다
     public class PartHandView : MonoBehaviour
     {
         private const float BADGE_SPACE = 40f;   // 블록 아래 등급 줄과 개수 글자가 들어갈 높이
@@ -15,11 +17,15 @@ namespace UISystem
         [SerializeField, Min(1f)] private float followSpeed = 16f;    // 제자리로 따라가는 빠르기
         [SerializeField] private PartInfoTooltip tooltip;
 
+        [SerializeField] private Image dropZone;      // 끄는 기물을 놓으면 창고로 가는 자리
+        [SerializeField] private TMP_Text dropText;   // 자리 위에 뜨는 안내 글
+        [SerializeField] private Color dropIdleColor = new Color(1f, 1f, 1f, 0.35f);
+        [SerializeField] private Color dropHoverColor = new Color(0.55f, 1f, 0.6f, 0.9f);
+
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
         private int shownCount;
         private PartBlockView hovered;
         private PartBlockView dragged;
-        private Vector2 pointer;
 
         public event Action<PartBlockView> OnBlockBeginDragged;
         public event Action<Vector2> OnBlockDragged;                  // 포인터 화면 좌표
@@ -45,18 +51,22 @@ namespace UISystem
             tooltip.Hide();
         }
 
-        /// <summary>끄는 블록을 보일지 정한다 (격자 위에서는 기물 모양 유령이 대신 보인다).</summary>
+        /// <summary>끄는 동안 창고 자리를 보이고, 포인터가 위에 있으면 밝히며 안내 글을 띄운다.</summary>
         /// <param name="visible">보일지</param>
-        public void SetDraggedVisible(bool visible)
+        /// <param name="hovered">포인터가 위에 있는지</param>
+        public void ShowDropZone(bool visible, bool hovered)
         {
-            if (dragged != null) dragged.transform.localScale = visible ? Vector3.one : Vector3.zero;
+            dropZone.gameObject.SetActive(visible);
+            dropZone.color = hovered ? dropHoverColor : dropIdleColor;
+            dropText.gameObject.SetActive(hovered);
         }
 
-        /// <summary>끄는 블록을 회전한 모양으로 바꾼다.</summary>
-        /// <param name="rotation">회전 단계</param>
-        public void SetDraggedRotation(int rotation)
+        /// <summary>화면 좌표가 창고 자리 위인지 확인한다.</summary>
+        /// <param name="screenPosition">화면 좌표</param>
+        /// <returns>창고 자리 위인지</returns>
+        public bool IsOverDropZone(Vector2 screenPosition)
         {
-            if (dragged != null) dragged.SetRotation(rotation);
+            return RectTransformUtility.RectangleContainsScreenPoint(dropZone.rectTransform, screenPosition);
         }
 
         /// <summary>창이 닫히면 올림과 툴팁을 버린다.</summary>
@@ -66,7 +76,7 @@ namespace UISystem
             tooltip.Hide();
         }
 
-        /// <summary>블록을 가운데 정렬한 한 줄 자리로 부드럽게 옮기고 끄는 블록은 포인터에 붙인다.</summary>
+        /// <summary>블록을 가운데 정렬한 한 줄 자리로 부드럽게 옮긴다 (끄는 블록은 둔다).</summary>
         private void Update()
         {
             float step = 1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime);
@@ -80,11 +90,7 @@ namespace UISystem
                 Vector2 size = block.Rect.sizeDelta * scale;
                 Vector3 position = new Vector3(left + size.x * 0.5f, BADGE_SPACE + size.y * 0.5f, 0f);
                 left += size.x + spacing * scale;
-                if (block == dragged)
-                {
-                    block.transform.position = pointer;
-                    continue;
-                }
+                if (block == dragged) continue;
                 block.transform.localPosition = Vector3.Lerp(block.transform.localPosition, position, step);
                 block.transform.localScale = Vector3.Lerp(block.transform.localScale, Vector3.one * scale, step);
             }
@@ -104,7 +110,7 @@ namespace UISystem
             return block;
         }
 
-        /// <summary>끄는 블록으로 정하고 맨 위로 올린 뒤 알린다.</summary>
+        /// <summary>끄는 블록으로 정하고 숨긴 뒤 알린다.</summary>
         /// <param name="block">끌기 시작한 블록</param>
         private void HandleBeginDrag(PartBlockView block)
         {
@@ -112,17 +118,15 @@ namespace UISystem
             hovered = null;
             tooltip.Hide();
             block.SetRaycast(false);
-            block.transform.SetAsLastSibling();
+            block.transform.localScale = Vector3.zero;
             OnBlockBeginDragged?.Invoke(block);
         }
 
-        /// <summary>포인터를 기억하고 알린다.</summary>
+        /// <summary>포인터를 알린다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
         private void HandleDrag(Vector2 screenPosition)
         {
-            if (dragged == null) return;
-            pointer = screenPosition;
-            OnBlockDragged?.Invoke(screenPosition);
+            if (dragged != null) OnBlockDragged?.Invoke(screenPosition);
         }
 
         /// <summary>블록을 패로 돌려놓고 놓은 위치를 알린다.</summary>
@@ -134,7 +138,6 @@ namespace UISystem
             dragged = null;
             block.SetRaycast(true);
             block.transform.localScale = Vector3.one;
-            block.SetRotation(0);
             OnBlockEndDragged?.Invoke(block, screenPosition);
         }
 

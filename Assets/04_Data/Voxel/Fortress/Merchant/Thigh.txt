@@ -1,0 +1,16 @@
+# 거북 허벅지 (아래가 엉덩이, 위가 무릎)
+levels 1
+size 9 6 10
+1 box 3 0 0 5 5 9 moss
+1 box 1 0 1 2 5 8 moss
+1 box 6 0 1 7 5 8 moss
+1 box 0 0 3 0 5 6 moss
+1 box 8 0 3 8 5 6 moss
+1 box 2 1 0 2 4 0 moss
+1 box 6 1 0 6 4 0 moss
+1 box 0 1 2 0 4 2 moss
+1 box 8 1 2 8 4 2 moss
+1 box 0 1 7 0 4 7 moss
+1 box 8 1 7 8 4 7 moss
+1 box 2 1 9 2 4 9 moss
+1 box 6 1 9 6 4 9 moss
