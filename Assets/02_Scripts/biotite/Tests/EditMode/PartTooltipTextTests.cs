@@ -12,7 +12,7 @@ namespace RunSystem.Tests
         [Test]
         public void Effects_SameBonusForTwoKinds_MergesHeader()
         {
-            Assert.AreEqual("맞닿은 포탑·막사\n[attack]공격력 +50%\n\n대결 시작 시\n맞닿은 기물 [hp]체력 30% 잃음", Plain(PartTooltipText.Effects(Find("cursed_coin"), 1)));
+            Assert.AreEqual("맞닿은 포탑·막사\n[attack] +50%\n\n대결 시작\n맞닿은 기물 [hp] 30% 잃음", Plain(PartTooltipText.Effects(Find("cursed_coin"), 1)));
         }
 
         // 효과에는 상태이상 이름만 쓰고 설명은 따로 쓴다
@@ -20,7 +20,7 @@ namespace RunSystem.Tests
         public void Statuses_BurnTurret_ExplainsSeparately()
         {
             WagonPartData piece = Find("fire_turret");
-            Assert.AreEqual("맞힌 적에게\n[burn]화상을 건다\n\n우리 기물이 [burn]화상을 5번 걸 때마다\n즉시 발동", Plain(PartTooltipText.Effects(piece, 1)));
+            Assert.AreEqual("명중\n[burn] 부여\n\n[burn] ×5\n즉시 발동", Plain(PartTooltipText.Effects(piece, 1)));
             Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece, 1)));
         }
 

@@ -63,7 +63,7 @@ namespace WagonSystem
         }
 
         /// <summary>누구에게 무엇을 거는지만 쓴다.</summary>
-        /// <returns>예: "적 앞줄에 화상을 건다"</returns>
+        /// <returns>예: "적 앞줄에 화상 부여"</returns>
         public string Short()
         {
             string where = place switch
@@ -72,7 +72,7 @@ namespace WagonSystem
                 EStatusPlace.EnemyTurrets => "모든 적 포탑에 ",
                 _ => string.Empty,
             };
-            return $"{where}{AbilityText.WithParticle(Name, "을", "를")} 건다";
+            return $"{where}{Name} 부여";
         }
 
         /// <summary>상태이상이 하는 일을 수치와 함께 쓴다.</summary>

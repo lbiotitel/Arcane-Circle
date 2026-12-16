@@ -178,8 +178,8 @@ namespace RunEditor
 
             EditorGUILayout.LabelField("대결", EditorStyles.boldLabel);
             DrawProperties("laneGap", "hpScale");
-            DrawCurve("budgetByRound", "적 마차 예산 골드 (판)");
-            EditorGUILayout.HelpBox("예산은 Enemy Wagon Editor의 자동 채우기에만 씁니다. 실제 적은 저장된 배치에서 뽑습니다.", MessageType.None);
+            DrawProperties("budgetRate");
+            EditorGUILayout.HelpBox("적 예산은 플레이어가 그 판까지 받는 골드에 이 비율을 곱한 값입니다. Enemy Wagon Editor의 자동 채우기에만 씁니다. 실제 적은 저장된 배치에서 뽑습니다.", MessageType.None);
             EditorGUILayout.Space();
 
             EditorGUILayout.LabelField("골드", EditorStyles.boldLabel);

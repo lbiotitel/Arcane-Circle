@@ -5,12 +5,14 @@ using WagonSystem;
 
 namespace PieceEditor
 {
-    // 적 배치 자동 채우기: 플레이어처럼 성과 종족 기물로 시작해 같은 상점 확률로 예산만큼 기물을 사고, 방어 기물은 상대 쪽·지원 기물은 도울 기물 옆에 놓는다
+    // 적 배치 자동 채우기: 플레이어처럼 성과 종족 기물로 시작해 같은 상점 확률로 예산만큼 종족 컨셉에 맞는 기물부터 사고, 방어 기물은 상대 쪽·지원 기물은 도울 기물 옆에 놓는다
     public class EnemyWagonBuilder
     {
         private const int MAX_ATTEMPTS = 200;       // 놓을 곳이 없을 때 끝없이 돌지 않게 막는 횟수
         private const int DRAW_ATTEMPTS = 40;       // 조건에 맞는 기물을 찾으려 뽑는 횟수
         private const float MERGE_CHANCE = 0.5f;    // 이미 놓인 기물을 뽑으면 겹쳐 올릴 확률
+
+        private const float PLANK_RATE = 0.2f;      // 판자에 쓸 수 있는 예산 비율
 
         private const float FRONT_WEIGHT = 1f;      // 방어 기물을 상대 쪽(왼쪽)에 두려는 정도 (칸마다)
         private const float BACK_WEIGHT = 0.5f;     // 나머지 기물을 뒤쪽(오른쪽)에 두려는 정도 (칸마다)
@@ -26,6 +28,7 @@ namespace PieceEditor
         private RunDeck deck;         // 그 종족의 덱
         private WagonLayout layout;   // 지금 짜는 마차
         private double gold;          // 남은 예산
+        private double plankGold;     // 판자에 더 쓸 수 있는 골드
 
         /// <summary>기물 전체와 격자 규격, 판 규칙, 종족 목록을 받아 둔다.</summary>
         /// <param name="allPieces">공용·종족 기물 전체</param>
@@ -49,6 +52,7 @@ namespace PieceEditor
         {
             layout = wagonData.CreateLayout();
             gold = budget;
+            plankGold = budget * PLANK_RATE;
             deck = new RunDeck(allPieces, map);
             foreach (WagonPartData piece in deck.Begin(FindFaction(faction)))
             {
@@ -57,11 +61,49 @@ namespace PieceEditor
             for (int i = 0; i < MAX_ATTEMPTS; i++)
             {
                 bool wantWeapon = i % 2 == 1;
-                WagonPartData piece = Draw(round, data => IsWeapon(data) == wantWeapon) ?? Draw(round, data => true);
+                WagonPartData piece = Draw(round, data => IsWeapon(data) == wantWeapon && FitsTheme(faction, data)) ?? Draw(round, data => FitsTheme(faction, data)) ?? Draw(round, data => true);
                 if (piece == null) break;   // 살 수 있는 기물이 없음
                 if (TryBuy(piece)) gold -= piece.Price;
             }
+            while (TryLevelUp()) { }   // 자리가 없어 남은 골드는 놓인 기물의 레벨에 쓴다
             return layout;
+        }
+
+        /// <summary>기물이 그 종족의 컨셉에 맞는지 본다 (오크·언데드 소환, 해적·드워프 포격, 데몬 상태이상, 엘프 속도, 인간 방어).</summary>
+        /// <param name="faction">종족</param>
+        /// <param name="data">기물</param>
+        /// <returns>맞는지</returns>
+        private static bool FitsTheme(EFaction faction, WagonPartData data)
+        {
+            switch (faction)
+            {
+                case EFaction.Orc:
+                case EFaction.Undead:
+                    return data.HasTag(EPieceTag.Summon);
+                case EFaction.Pirate:
+                    return data.HasTag(EPieceTag.Artillery) || data.HasTag(EPieceTag.Explosion);
+                case EFaction.Dwarf:
+                    return data.HasTag(EPieceTag.Artillery);
+                case EFaction.Elf:
+                    return data.HasTag(EPieceTag.Speed);
+                case EFaction.Human:
+                    return data.HasTag(EPieceTag.Defense);
+                default:
+                    foreach (PieceAbility ability in data.Abilities) foreach (AbilityEffect effect in ability.Effects) if (effect is StatusEffect) return true;
+                    return false;
+            }
+        }
+
+        /// <summary>놓인 기물 중 값을 낼 수 있는 하나를 무작위로 골라 레벨을 올린다.</summary>
+        /// <returns>올렸는지</returns>
+        private bool TryLevelUp()
+        {
+            List<WagonPartData> choices = new List<WagonPartData>();
+            foreach (PlacedPart part in layout.Placed) if (part.Data.Kind != EWagonPartKind.Castle && part.Data.Price <= gold && layout.CanMerge(part.Data, part)) choices.Add(part.Data);
+            if (choices.Count == 0) return false;
+            WagonPartData piece = choices[Random.Range(0, choices.Count)];
+            gold -= piece.Price;
+            return TryMerge(piece);
         }
 
         /// <summary>종족 데이터를 찾는다.</summary>
@@ -103,7 +145,7 @@ namespace PieceEditor
             if (Random.value < MERGE_CHANCE && TryMerge(piece)) return true;
             while (!TryPlace(piece))
             {
-                if (!TryExtend(gold - piece.Price)) return TryMerge(piece);
+                if (!TryExtend(System.Math.Min(plankGold, gold - piece.Price))) return TryMerge(piece);
             }
             return true;
         }
@@ -206,7 +248,11 @@ namespace PieceEditor
                 if ((spot.position - layout.DriverCell).sqrMagnitude < (nearest.position - layout.DriverCell).sqrMagnitude) nearest = spot;
             }
             Install(plank, nearest);
-            if (limit < double.MaxValue) gold -= plank.Price;
+            if (limit < double.MaxValue)
+            {
+                gold -= plank.Price;
+                plankGold -= plank.Price;
+            }
             return true;
         }
 

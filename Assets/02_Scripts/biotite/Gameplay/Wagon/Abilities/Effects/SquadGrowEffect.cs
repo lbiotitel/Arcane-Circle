@@ -28,7 +28,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            if (doubles) return "이번 대결 동안 부대 2배";
+            if (doubles) return "부대 2배";
             return $"다음 부대부터 +{(int)(add * scale)}명{(max > 0 ? $" (최대 +{max})" : string.Empty)}";
         }
     }

@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace UISystem
 {
-    // 툴팁 글 속 키워드(행동력·둔화 등)에 아이콘을 붙이고, 글에 나온 아이콘의 설명을 쓴다
+    // 툴팁 글 속 키워드(행동력·둔화 등)를 아이콘으로 바꾸고, 글에 나온 아이콘의 설명을 쓴다
     public static class KeywordText
     {
         private const string ICON_FORMAT = "<sprite name=\"{0}\">";
@@ -37,12 +37,12 @@ namespace UISystem
             return string.Format(ICON_FORMAT, icon);
         }
 
-        /// <summary>글 속 키워드마다 앞에 아이콘을 붙인다.</summary>
+        /// <summary>글 속 키워드를 뒤따르는 조사까지 아이콘으로 바꾼다.</summary>
         /// <param name="text">글</param>
-        /// <returns>아이콘을 붙인 글</returns>
+        /// <returns>아이콘으로 바꾼 글</returns>
         public static string WithIcons(string text)
         {
-            return wordPattern.Replace(text, match => Icon(FindIcon(match.Value)) + match.Value);
+            return wordPattern.Replace(text, match => Icon(FindIcon(match.Groups[1].Value)));
         }
 
         /// <summary>글에 나온 아이콘마다 이름과 설명을 한 줄씩 쓴다.</summary>
@@ -83,13 +83,13 @@ namespace UISystem
             return string.Empty;
         }
 
-        /// <summary>모든 키워드 낱말을 찾는 식을 만든다.</summary>
+        /// <summary>모든 키워드 낱말과 뒤따르는 조사를 찾는 식을 만든다.</summary>
         /// <returns>낱말 찾기 식</returns>
         private static Regex BuildPattern()
         {
             List<string> all = new List<string>();
             foreach ((string _, string _, string _, string[] words) in keywords) all.AddRange(words);
-            return new Regex(string.Join("|", all));
+            return new Regex($"({string.Join("|", all)})(?:[이가을를은는의에](?= ))?");
         }
     }
 }
