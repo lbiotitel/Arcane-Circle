@@ -16,7 +16,7 @@ namespace UISystem
         [SerializeField] private TMP_Text statText;     // 기본 수치
         [SerializeField] private TMP_Text effectText;   // 조건 소제목과 효과
 
-        [SerializeField] private PieceShapeView shapeView;   // 돌리지 않은 칸 모양
+        [SerializeField] private PieceShapeView shapeView;   // 돌리지 않은 칸 모양과 효과 범위
 
         [SerializeField] private Image frame;           // 등급 색 테두리
         [SerializeField] private KeywordPanel keywords;   // 아이콘 설명
@@ -63,7 +63,7 @@ namespace UISystem
             nameText.text = level > 1 ? $"{data.DisplayName} Lv{level}" : data.DisplayName;
             nameText.color = castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);
             frame.color = nameText.color;
-            shapeView.Show(data, 0);
+            shapeView.Show(new PlacedPart(data, Vector2Int.zero, 0));
             statText.text = PartTooltipText.BaseStats(data, level);
             effectText.text = PartTooltipText.Effects(data, level);
             effectText.gameObject.SetActive(effectText.text.Length > 0);
