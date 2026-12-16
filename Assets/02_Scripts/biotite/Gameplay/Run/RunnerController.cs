@@ -16,20 +16,20 @@ namespace RunSystem
     {
         [SerializeField, Range(0.1f, 10f)] private float walkSpeedScale = 1.5f;   // 이동 속도 스탯에 곱할 배율
 
-        [SerializeField] private List<WagonPartData> allPieces = new List<WagonPartData>();   // 공용·종족 기물 전체
-        [SerializeField] private List<FactionData> factions = new List<FactionData>();   // 종족 전체, 종족마다 타는 이동 요새를 찾는다
+        private List<WagonPartData> allPieces;   // 공용·종족 기물 전체
+        private List<FactionData> factions;   // 종족 전체, 종족마다 타는 이동 요새를 찾는다
         [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
 
-        [SerializeField] private RunMapData map;   // 판 규칙 (골드·종족의 땅), Run Editor에서 고친다
+        private RunMapData map;   // 판 규칙 (골드·종족의 땅), Run Editor에서 고친다
 
-        [SerializeField] private TextAsset enemyWagons;   // 저장된 적 배치 (JSON), Enemy Wagon Editor에서 고친다
+        private TextAsset enemyWagons;   // 저장된 적 배치 (JSON), Enemy Wagon Editor에서 고친다
 
         [SerializeField] private RunnerTreadmill treadmill;
         [SerializeField] private RunnerDuel duel;            // 적 마차와 대결
         [SerializeField] private RunnerScenery scenery;      // 지역 테마로 배경을 꾸민다
         [SerializeField] private RunnerWagon wagon;          // 마차 모형·포탑·막사
         [SerializeField] private Wagon wagonEntity;          // 플레이어 마차 전투 개체
-        [SerializeField] private WagonData wagonData;        // 마차 초기 스탯·격자 규격
+        private WagonData wagonData;        // 마차 초기 스탯·격자 규격
         [SerializeField] private RunCamera viewCamera;   // 마차를 보는 고정 카메라, 마차 크기에 맞춰 물러나고 준비 중엔 내려다본다
 
         [SerializeField] private PlayerHUD playerHUD;
@@ -59,6 +59,7 @@ namespace RunSystem
         /// <summary>마차·조립·HUD·판 묶음을 만들고, 고른 종족으로 판을 준비해 마차 손질 상태부터 돌린다.</summary>
         private void Start()
         {
+            LoadData();
             wagonEntity.Init(wagonData);
             wagon.Init(treadmill);
             context.Factions = factions;
@@ -73,7 +74,7 @@ namespace RunSystem
             statApplier = new WagonStatApplier(wagonEntity.Stats);
             layout = wagonData.CreateLayout();
             layout.OnChanged += HandleLayoutChanged;
-            workshop.Bind(layout, wagon);
+            workshop.Bind(layout, wagon, map.Fusions);
             HandleLayoutChanged();
 
             FillContext();
@@ -83,6 +84,16 @@ namespace RunSystem
             machine.AddState(new ResultState(context));
             machine.AddState(new RunEndState(context, ReturnToSelect));
             context.Machine = machine;
+        }
+
+        /// <summary>RunScene 라벨로 올라온 기물·종족·판 규칙·요새 규격·적 배치를 꺼낸다.</summary>
+        private void LoadData()
+        {
+            allPieces = Managers.Resource.GetAll<WagonPartData>();
+            factions = Managers.Resource.GetAll<FactionData>();
+            map = Managers.Resource.Get<RunMapData>(Defines.Resource.Data.RUN_MAP);
+            wagonData = Managers.Resource.Get<WagonData>(Defines.Resource.Data.WAGON_DATA);
+            enemyWagons = Managers.Resource.Get<TextAsset>(Defines.Resource.Data.ENEMY_WAGONS);
         }
 
         /// <summary>판 상태들이 함께 쓸 데이터·월드·창을 묶음에 담는다.</summary>
@@ -127,14 +138,17 @@ namespace RunSystem
             machine?.UpdateState(Time.deltaTime);
         }
 
-        /// <summary>판을 끝내고 타이틀의 종족 선택으로 돌아간다.</summary>
+        /// <summary>판을 끝내고 이 씬의 에셋을 쓰던 창을 치운 뒤 타이틀의 종족 선택으로 돌아간다.</summary>
         private void ReturnToSelect()
         {
             if (Managers.Scene.IsTransitioning) return;
+            Managers.UI.Clear();
             Managers.Scene.NewTransition()
                 .WithOverlay()
+                .LoadResources(Defines.Resource.Label.TITLE)
                 .LoadScene(EScene.Title)
                 .UnloadScene(EScene.RunScene)
+                .ReleaseResources(Defines.Resource.Label.RUN_SCENE)
                 .RunAsync()
                 .Forget();
         }

@@ -18,7 +18,7 @@ MonoBehaviour:
   description: "\uAE43\uBC1C \uC544\uB798 \uAE30\uC0AC\uB2E8 \uB9C9\uC0AC\uB97C \uBAA8\uC73C\uACE0
     \uC655\uC758 \uCD95\uBCF5\uC73C\uB85C \uC131\uACFC \uB9C9\uC0AC\uB97C \uAC15\uD558\uAC8C
     \uD55C\uB2E4."
-  emblem: {fileID: 0}
+  emblem: {fileID: 21300000, guid: d3207fe9bc1b9f442baed1b78a0948b3, type: 3}
   kingFrames:
   - {fileID: -68615000, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
   - {fileID: 1748691637, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
@@ -48,17 +48,10 @@ MonoBehaviour:
     targetsOne: 0
     effects:
     - rid: 5861278050403483874
-  pieces:
+  starters:
   - {fileID: 11400000, guid: 7e614a11e278a044e8d5985bac1abe84, type: 2}
-  - {fileID: 11400000, guid: b852070ffcfd9614799d695acb7cfa2c, type: 2}
-  - {fileID: 11400000, guid: f1287c09608d69e4e9889320ec3b68a4, type: 2}
-  - {fileID: 11400000, guid: b4edb66fffaf3424b98e31bd191310db, type: 2}
-  - {fileID: 11400000, guid: 6a583a95fcb481648bcdd51c92578a1c, type: 2}
-  - {fileID: 11400000, guid: 45e271f66f0387643bfc6bd2fd915053, type: 2}
-  - {fileID: 11400000, guid: f4db4f0124a065c4ea690608d2df0b9a, type: 2}
   - {fileID: 11400000, guid: b577a840bd06c4c498149636363ad7aa, type: 2}
-  - {fileID: 11400000, guid: b3f8f0f66542fa741941fe68efd96a0e, type: 2}
-  - {fileID: 11400000, guid: 5d5c9175005a35341ab3d269d4ef313a, type: 2}
+  - {fileID: 11400000, guid: 6a583a95fcb481648bcdd51c92578a1c, type: 2}
   fortress: {fileID: 11400000, guid: 49e15c492572a6b48ae43390279d685d, type: 2}
   references:
     version: 2

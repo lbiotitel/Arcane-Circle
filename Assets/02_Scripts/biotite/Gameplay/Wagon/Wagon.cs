@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 진영 하나의 전투 개체인 마차, 체력은 기물과 차체 체력의 합이고 상대 쪽 줄 기물 → 차체 → 성 순서로 깎이며 모두 부서지면 대결에서 진다 (싸우는 동안만 재생된다)
+    // 진영 하나의 전투 개체인 마차, 체력은 기물과 차체 체력의 합이고 상대 쪽 줄 기물 → 차체 순서로 깎이며 모두 부서지면 대결에서 진다 (싸우는 동안만 재생된다)
     public class Wagon : Entity
     {
         private const float ROW_TOLERANCE = 0.1f;   // 이 안의 차이는 같은 줄로 본다 (m)
@@ -15,6 +15,7 @@ namespace WagonSystem
         [SerializeField] private Transform targetPoint;   // 차체만 남았을 때 노릴 곳, 비우면 마차 중심
         [SerializeField] private Collider chassisBody;    // 차체 판정, 성을 뺀 기물이 다 부서지면 켠다
         private float deckTop;   // 갑판 높이 (m)
+        private Rect ground;     // 다리·바퀴까지 두른 땅 자리 (x는 좌우, y는 앞뒤, 마차 로컬 m)
         private const float HULL_MARGIN = 0.4f;   // 차체를 때리는 병사가 벽에서 떨어져 서는 거리 (m)
         private bool regenerating;
 
@@ -103,6 +104,25 @@ namespace WagonSystem
             return point;
         }
 
+        /// <summary>지상군이 다가올 둘레를 맞춘다.</summary>
+        /// <param name="rect">다리·바퀴까지 두른 땅 자리 (마차 로컬 m)</param>
+        public void SetGround(Rect rect)
+        {
+            ground = rect;
+        }
+
+        /// <summary>지상군이 요새를 때릴 땅 위 자리를 구한다 (서 있는 쪽 옆면).</summary>
+        /// <param name="from">병사 위치</param>
+        /// <param name="lane">옆면에서 설 자리 (뒤 -1 ~ 앞 1)</param>
+        /// <returns>다리·바퀴 바깥 자리</returns>
+        public Vector3 GetGroundPoint(Vector3 from, float lane)
+        {
+            float side = from.x < Position.x ? ground.xMin : ground.xMax;
+            return Position + new Vector3(side, 0f, ground.center.y + ground.height * 0.5f * lane);
+        }
+
+        public float FrontSide => frontSide;   // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
+
         /// <summary>상대가 있는 쪽을 정한다 (그쪽 줄부터 맞는다).</summary>
         /// <param name="side">왼쪽 -1, 오른쪽 1</param>
         public void SetFrontSide(float side)
@@ -157,7 +177,7 @@ namespace WagonSystem
             regenerating = on;
         }
 
-        /// <summary>포탑이 쏠 곳을 고른다: 상대 쪽 줄에서 가장 가까운 기물, 없으면 차체, 그다음 성.</summary>
+        /// <summary>포탑이 쏠 곳을 고른다: 상대 쪽 줄에서 가장 가까운 기물, 없으면 차체.</summary>
         /// <param name="from">쏘는 위치</param>
         /// <returns>노릴 곳, 모두 부서졌으면 null</returns>
         public ITargetable GetTarget(Vector3 from)
@@ -165,8 +185,7 @@ namespace WagonSystem
             if (tauntLeft > 0 && taunter != null && taunter.Hp > 0d) return taunter;
             RunnerPart front = FindFront(from);
             if (front != null) return front;
-            if (chassisHp > 0d) return this;
-            return FindCastle();
+            return chassisHp > 0d ? this : null;
         }
 
         /// <summary>기물 하나가 맞은 피해를 그 기물부터 깎는다.</summary>
@@ -278,44 +297,39 @@ namespace WagonSystem
             {
                 if (markBonus <= 0d) return null;
                 if (marked != null && marked.Hp > 0d) return marked;
-                List<RunnerPart> left = parts.FindAll(IsOuterPart);
+                List<RunnerPart> left = parts.FindAll(part => part.Hp > 0d);
                 marked = left.Count > 0 ? left[UnityEngine.Random.Range(0, left.Count)] : null;
                 return marked;
             }
         }
 
-        /// <summary>성을 뺀 남은 기물 중 체력이 가장 낮은 것을 찾는다.</summary>
+        /// <summary>남은 기물 중 체력이 가장 낮은 것을 찾는다.</summary>
         /// <returns>기물, 없으면 null</returns>
         public RunnerPart GetWeakest()
         {
             RunnerPart weakest = null;
-            foreach (RunnerPart part in parts) if (IsOuterPart(part) && (weakest == null || part.Hp < weakest.Hp)) weakest = part;
+            foreach (RunnerPart part in parts) if (part.Hp > 0d && (weakest == null || part.Hp < weakest.Hp)) weakest = part;
             return weakest;
         }
 
         /// <summary>상대에게서 가장 먼 줄의 남은 기물을 찾는다.</summary>
-        /// <returns>뒷줄 기물, 없으면 차체나 성</returns>
+        /// <returns>뒷줄 기물, 없으면 차체</returns>
         public ITargetable GetBackTarget()
         {
             RunnerPart back = null;
-            foreach (RunnerPart part in parts) if (IsOuterPart(part) && (back == null || part.Position.x * frontSide < back.Position.x * frontSide)) back = part;
+            foreach (RunnerPart part in parts) if (part.Hp > 0d && (back == null || part.Position.x * frontSide < back.Position.x * frontSide)) back = part;
             return back != null ? back : GetTarget(Position);
         }
 
         /// <summary>상대 쪽 맨 앞줄에 남은 기물을 모두 찾는다.</summary>
-        /// <returns>앞줄 기물, 성만 남았으면 성</returns>
+        /// <returns>앞줄 기물</returns>
         public List<RunnerPart> GetFrontRow()
         {
             List<RunnerPart> row = new List<RunnerPart>();
             RunnerPart front = FindFront(Position);
-            if (front == null)
-            {
-                RunnerPart castle = FindCastle();
-                if (castle != null) row.Add(castle);
-                return row;
-            }
+            if (front == null) return row;
             float edge = GetEdge(front);
-            foreach (RunnerPart part in parts) if (IsOuterPart(part) && GetEdge(part) >= edge - ROW_TOLERANCE) row.Add(part);
+            foreach (RunnerPart part in parts) if (part.Hp > 0d && GetEdge(part) >= edge - ROW_TOLERANCE) row.Add(part);
             return row;
         }
 
@@ -324,7 +338,7 @@ namespace WagonSystem
         /// <returns>같은 줄 기물 (자신 제외)</returns>
         public List<RunnerPart> GetLine(RunnerPart origin)
         {
-            return parts.FindAll(part => part != origin && IsOuterPart(part) && Mathf.Abs(part.Position.z - origin.Position.z) < part.HalfDepth + origin.HalfDepth - ROW_TOLERANCE);
+            return parts.FindAll(part => part != origin && part.Hp > 0d && Mathf.Abs(part.Position.z - origin.Position.z) < part.HalfDepth + origin.HalfDepth - ROW_TOLERANCE);
         }
 
         /// <summary>싸우는 중 바뀐 기물 최대 체력을 몸과 마차 최대 체력에 반영한다.</summary>
@@ -394,7 +408,6 @@ namespace WagonSystem
                     if (chassisHp <= 0d) RefreshExposure();
                     continue;
                 }
-                if (part == null) part = FindCastle();
                 if (part == null) break;
                 amount = part.Absorb(amount, draining);
                 if (!part.Part.IsBroken) break;
@@ -429,15 +442,14 @@ namespace WagonSystem
             else if (difference < 0d) Stats.Decrease(EStatType.Hp, -difference);
         }
 
-        /// <summary>맞는 순서에 맞춰 기물·차체·성의 판정을 켜고 끈다.</summary>
+        /// <summary>맞는 순서에 맞춰 기물과 차체의 판정을 켜고 끈다.</summary>
         private void RefreshExposure()
         {
-            bool outerLeft = parts.Exists(IsOuterPart);
-            foreach (RunnerPart part in parts) part.SetExposed(IsOuterPart(part) || (part.Hp > 0d && !outerLeft && chassisHp <= 0d));
-            if (chassisBody != null) chassisBody.enabled = !outerLeft && chassisHp > 0d;
+            foreach (RunnerPart part in parts) part.SetExposed(part.Hp > 0d);
+            if (chassisBody != null) chassisBody.enabled = !parts.Exists(part => part.Hp > 0d) && chassisHp > 0d;
         }
 
-        /// <summary>성을 뺀 남은 기물 중 상대 쪽으로 가장 나온 줄에서 가장 가까운 것을 찾는다.</summary>
+        /// <summary>남은 기물 중 상대 쪽으로 가장 나온 줄에서 가장 가까운 것을 찾는다.</summary>
         /// <param name="from">거리를 잴 위치</param>
         /// <returns>맨 앞 기물, 없으면 null</returns>
         private RunnerPart FindFront(Vector3 from)
@@ -447,7 +459,7 @@ namespace WagonSystem
             float bestDistance = float.MaxValue;
             foreach (RunnerPart part in parts)
             {
-                if (!IsOuterPart(part)) continue;
+                if (part.Hp <= 0d) continue;
                 float edge = GetEdge(part);
                 float distance = (part.Position - from).sqrMagnitude;
                 if (edge < bestEdge - ROW_TOLERANCE || (edge <= bestEdge + ROW_TOLERANCE && distance >= bestDistance)) continue;
@@ -480,21 +492,6 @@ namespace WagonSystem
             Shield = 0d;
             foreach (RunnerPart item in parts) Shield += item.Shield;
             OnShieldChanged?.Invoke();
-        }
-
-        /// <summary>남은 성을 찾는다.</summary>
-        /// <returns>성, 없거나 부서졌으면 null</returns>
-        private RunnerPart FindCastle()
-        {
-            return parts.Find(part => part.Part.Data.Kind == EWagonPartKind.Castle && part.Hp > 0d);
-        }
-
-        /// <summary>성보다 먼저 맞을 남은 기물인지 확인한다.</summary>
-        /// <param name="part">기물</param>
-        /// <returns>성이 아니고 부서지지 않았는지</returns>
-        private static bool IsOuterPart(RunnerPart part)
-        {
-            return part.Hp > 0d && part.Part.Data.Kind != EWagonPartKind.Castle;
         }
     }
 }

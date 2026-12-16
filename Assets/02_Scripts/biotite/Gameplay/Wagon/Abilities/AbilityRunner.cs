@@ -338,18 +338,13 @@ namespace WagonSystem
             result.Add(picked);
         }
 
-        /// <summary>종족 패시브가 병사를 부를 자리로 쓸 남은 기물을 찾는다 (성 먼저).</summary>
+        /// <summary>종족 패시브가 병사를 부를 자리로 쓸 남은 기물을 찾는다.</summary>
         /// <param name="layout">조립 모델</param>
         /// <returns>남은 기물, 없으면 null</returns>
         private static PlacedPart FindAnchor(WagonLayout layout)
         {
-            PlacedPart anchor = null;
-            foreach (PlacedPart part in layout.Placed)
-            {
-                if (part.IsBroken || part.Data.Kind == EWagonPartKind.Plank) continue;
-                if (anchor == null || part.Data.Kind == EWagonPartKind.Castle) anchor = part;
-            }
-            return anchor;
+            foreach (PlacedPart part in layout.Placed) if (!part.IsBroken && part.Data.Kind != EWagonPartKind.Plank) return part;
+            return null;
         }
     }
 }

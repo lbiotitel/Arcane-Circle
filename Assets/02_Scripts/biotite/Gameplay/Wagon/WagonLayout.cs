@@ -262,7 +262,7 @@ namespace WagonSystem
             part.BlastRate = Math.Max(0d, blast);
         }
 
-        /// <summary>따라 할 기물을 찾는다: 맞닿은 기물 중 가장 비싼 것 (성·판자와 따라 하는 기물은 제외, 막사는 막사만 따라 한다).</summary>
+        /// <summary>따라 할 기물을 찾는다: 맞닿은 기물 중 가장 비싼 것 (타워·판자와 따라 하는 기물은 제외, 막사는 막사만 따라 한다).</summary>
         /// <param name="part">따라 하는 기물</param>
         /// <returns>따라 할 기물, 없으면 null</returns>
         private PlacedPart FindModel(PlacedPart part)
@@ -270,7 +270,7 @@ namespace WagonSystem
             PlacedPart model = null;
             foreach (PlacedPart other in placed)
             {
-                if (other.Data.Kind == EWagonPartKind.Plank || other.Data.Kind == EWagonPartKind.Castle || HasTrait(other.Data, ETrait.Mimic)) continue;
+                if (other.Data.Kind == EWagonPartKind.Plank || other.Data.IsTower || HasTrait(other.Data, ETrait.Mimic)) continue;
                 if (part.Data.Kind == EWagonPartKind.Barracks && other.Data.Kind != EWagonPartKind.Barracks) continue;
                 if (IsInArea(part, other, ENeighborArea.Adjacent) && (model == null || other.Data.Price > model.Data.Price)) model = other;
             }
@@ -303,6 +303,22 @@ namespace WagonSystem
         public bool CanMerge(WagonPartData data, PlacedPart target)
         {
             return target != null && target.Data == data && data.Kind != EWagonPartKind.Plank && target.Level < MAX_LEVEL;
+        }
+
+        /// <summary>그 기물과 합칠 수 있는 놓인 기물을 모은다 (같은 기물이거나 합체 재료).</summary>
+        /// <param name="data">합칠 기물</param>
+        /// <param name="recipes">합체 목록</param>
+        /// <returns>합칠 수 있는 놓인 기물</returns>
+        public List<PlacedPart> GetMergeable(WagonPartData data, IReadOnlyList<FusionRecipe> recipes)
+        {
+            List<PlacedPart> result = new List<PlacedPart>();
+            foreach (PlacedPart part in placed)
+            {
+                bool mergeable = CanMerge(data, part);
+                foreach (FusionRecipe recipe in recipes) mergeable |= recipe.Matches(data, part.Data);
+                if (mergeable) result.Add(part);
+            }
+            return result;
         }
 
         /// <summary>창고 기물을 같은 놓인 기물 위에 겹쳐 레벨과 강화를 더한다 (최대 레벨까지).</summary>
@@ -341,13 +357,6 @@ namespace WagonSystem
             if (UnityEngine.Random.value < SumTrait(ETrait.MergeLuck)) level++;
             target.Level = Mathf.Min(MAX_LEVEL, target.Level + level);
             foreach (EquipmentStat stat in boosts) target.Boosts.AddRun(stat);
-        }
-
-        /// <summary>놓인 성을 찾는다.</summary>
-        /// <returns>성, 없으면 null</returns>
-        public PlacedPart GetCastle()
-        {
-            return placed.Find(part => part.Data.Kind == EWagonPartKind.Castle);
         }
 
         /// <summary>칸이 바닥(기본 차대나 판자)인지 확인한다.</summary>
@@ -408,8 +417,6 @@ namespace WagonSystem
         public bool CanPlace(WagonPartData data, Vector2Int position, int rotation, PlacedPart ignore = null)
         {
             if (ignore != null && !CanLift(ignore)) return false;
-            PlacedPart replaced = data.Kind == EWagonPartKind.Castle && ignore == null ? GetCastle() : null;   // 새 성을 놓으면 창고로 돌아갈 성
-            if (replaced != null && replaced.Data == data) return false;   // 같은 성은 겹쳐서 레벨만 올린다
             bool plank = data.Kind == EWagonPartKind.Plank;
             bool touchesDeck = false;
             foreach (Vector2Int offset in data.GetCells(rotation))
@@ -424,7 +431,7 @@ namespace WagonSystem
                 }
                 if (!IsDeck(cell)) return false;
                 PlacedPart occupant = GetTopAt(cell);
-                if (occupant != null && occupant != ignore && occupant != replaced) return false;
+                if (occupant != null && occupant != ignore) return false;
             }
             return !plank || touchesDeck;
         }
@@ -441,7 +448,6 @@ namespace WagonSystem
             WagonPartData data = stored.Data;
             if (!CanPlace(data, position, rotation)) return false;
             storage.RemoveAt(storageIndex);
-            if (data.Kind == EWagonPartKind.Castle) ReturnCastle();
             PlacedPart part = new PlacedPart(data, position, rotation) { Level = stored.Level, Growth = stored.Growth };
             foreach (EquipmentStat stat in stored.Boosts) part.Boosts.AddRun(stat);
             placed.Add(part);
@@ -461,7 +467,6 @@ namespace WagonSystem
         public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int level, int growth = 1, double keptShield = 0d, IReadOnlyList<EquipmentStat> boosts = null)
         {
             if (!CanPlace(piece, position, rotation)) return false;
-            if (piece.Kind == EWagonPartKind.Castle && GetCastle() != null) return false;
             PlacedPart part = new PlacedPart(piece, position, rotation) { Level = Mathf.Clamp(level, 1, MAX_LEVEL), Growth = Mathf.Max(1, growth), KeptShield = keptShield };
             if (boosts != null) foreach (EquipmentStat stat in boosts) part.Boosts.AddRun(stat);
             placed.Add(part);
@@ -539,7 +544,7 @@ namespace WagonSystem
             foreach (EquipmentStat stat in part.Data.Stats) result.Add(Scale(stat, part.Power));
         }
 
-        /// <summary>능력으로 쌓인 강화와 레벨 공격력(포탑·성·막사는 레벨마다 +50%)을 더한다.</summary>
+        /// <summary>능력으로 쌓인 강화와 레벨 공격력(포탑·막사는 레벨마다 +50%)을 더한다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void AppendBoostStats(PlacedPart part, List<EquipmentStat> result)
@@ -547,7 +552,7 @@ namespace WagonSystem
             part.Boosts.AppendTo(result);
             if (part.EffectiveLevel <= 1) return;
             EWagonPartKind kind = part.Data.Kind;
-            if (kind == EWagonPartKind.Turret || kind == EWagonPartKind.Castle || kind == EWagonPartKind.Barracks) result.Add(new EquipmentStat(EStatType.Attack, EStatModType.PercentAdd, part.LevelScale - 1d));
+            if (kind == EWagonPartKind.Turret || kind == EWagonPartKind.Barracks) result.Add(new EquipmentStat(EStatType.Attack, EStatModType.PercentAdd, part.LevelScale - 1d));
         }
 
         /// <summary>그 기물이 남은 기물의 규칙에서 받는 스탯을 모은다 (자기 규칙도 포함).</summary>
@@ -564,6 +569,18 @@ namespace WagonSystem
                     EquipmentStat line = stat.Evaluate(this, giver);
                     if (line.Value != 0d) result.Add(line);
                 }
+            }
+        }
+
+        /// <summary>남은 다른 기물이 그 기물에 거는 규칙을 모은다.</summary>
+        /// <param name="part">받는 기물</param>
+        /// <param name="result">준 기물과 규칙을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void GetReceivedRules(PlacedPart part, List<(PlacedPart giver, PieceRule rule)> result)
+        {
+            foreach (PlacedPart giver in placed)
+            {
+                if (giver.IsBroken || giver == part) continue;
+                foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part)) result.Add((giver, rule));
             }
         }
 
@@ -613,15 +630,6 @@ namespace WagonSystem
                 if (hit) return true;
             }
             return false;
-        }
-
-        /// <summary>놓인 성을 떼어 레벨·강화를 지킨 채 창고로 돌려보낸다.</summary>
-        private void ReturnCastle()
-        {
-            PlacedPart castle = GetCastle();
-            if (castle == null) return;
-            placed.Remove(castle);
-            storage.Add(new StoredPart(castle));
         }
 
         /// <summary>스탯 값에 배율을 곱한 새 줄을 만든다.</summary>

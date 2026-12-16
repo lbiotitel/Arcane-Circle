@@ -28,7 +28,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            string span = wholeRun ? " (판 끝까지)" : duration > 0f ? $" ({duration:0.#}초)" : " (대결 동안)";
+            string span = wholeRun ? " (판 끝까지)" : duration > 0f ? $" ({duration:0.#}초)" : string.Empty;
             return $"{(toEnemy ? "적 " : string.Empty)}{EquipmentText.Line(new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale))}{span}";
         }
     }

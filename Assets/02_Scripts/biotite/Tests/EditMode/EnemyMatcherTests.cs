@@ -106,13 +106,13 @@ namespace RunSystem.Tests
         [Test]
         public void Restore_AfterJson_KeepsGrownState()
         {
-            WagonPartData castle = FindCastle();
+            WagonPartData tower = FindTower();
             WagonLayout layout = LoadWagonData().CreateLayout();
             EquipmentStat boost = new EquipmentStat(EStatType.Damage, EStatModType.Flat, 2.5d);
-            Assert.IsTrue(layout.TryRestore(castle, FindSpot(layout, castle), 0, 2, 5, 30d, new[] { boost }));
+            Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 2, 5, 30d, new[] { boost }));
             WagonSnapshot saved = new WagonSnapshot();
             saved.Capture(layout);
-            PlacedPart restored = RestoreCastle(JsonUtility.ToJson(saved), castle);
+            PlacedPart restored = RestoreTower(JsonUtility.ToJson(saved), tower);
             Assert.AreEqual(2, restored.Level);
             Assert.AreEqual(5, restored.Growth);
             Assert.AreEqual(30d, restored.KeptShield);
@@ -124,10 +124,10 @@ namespace RunSystem.Tests
         [Test]
         public void Restore_OldJson_StartsFresh()
         {
-            WagonPartData castle = FindCastle();
-            Vector2Int spot = FindSpot(LoadWagonData().CreateLayout(), castle);
-            string json = $"{{\"parts\":[{{\"pieceId\":\"{castle.Id}\",\"position\":{{\"x\":{spot.x},\"y\":{spot.y}}},\"rotation\":0,\"level\":1}}]}}";
-            PlacedPart restored = RestoreCastle(json, castle);
+            WagonPartData tower = FindTower();
+            Vector2Int spot = FindSpot(LoadWagonData().CreateLayout(), tower);
+            string json = $"{{\"parts\":[{{\"pieceId\":\"{tower.Id}\",\"position\":{{\"x\":{spot.x},\"y\":{spot.y}}},\"rotation\":0,\"level\":1}}]}}";
+            PlacedPart restored = RestoreTower(json, tower);
             Assert.AreEqual(1, restored.Growth);
             Assert.AreEqual(0d, restored.KeptShield);
             Assert.IsEmpty(restored.Boosts.Run);
@@ -139,13 +139,13 @@ namespace RunSystem.Tests
             return AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
         }
 
-        // 성 기물 하나를 찾는다
-        private static WagonPartData FindCastle()
+        // 타워 하나를 찾는다
+        private static WagonPartData FindTower()
         {
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
             {
                 WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece.Kind == EWagonPartKind.Castle) return piece;
+                if (piece.IsTower) return piece;
             }
             return null;
         }
@@ -160,12 +160,12 @@ namespace RunSystem.Tests
             return default;
         }
 
-        // JSON 배치를 빈 마차에 펼쳐 성을 돌려준다
-        private static PlacedPart RestoreCastle(string json, WagonPartData castle)
+        // JSON 배치를 빈 마차에 펼쳐 타워를 돌려준다
+        private static PlacedPart RestoreTower(string json, WagonPartData tower)
         {
             WagonLayout layout = LoadWagonData().CreateLayout();
-            Assert.AreEqual(0, JsonUtility.FromJson<WagonSnapshot>(json).Restore(layout, new[] { castle }));
-            foreach (PlacedPart part in layout.Placed) if (part.Data == castle) return part;
+            Assert.AreEqual(0, JsonUtility.FromJson<WagonSnapshot>(json).Restore(layout, new[] { tower }));
+            foreach (PlacedPart part in layout.Placed) if (part.Data == tower) return part;
             return null;
         }
 

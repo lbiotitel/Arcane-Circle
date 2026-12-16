@@ -21,8 +21,8 @@ MonoBehaviour:
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   faction: 0
-  icon: {fileID: 575572328, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
-  blockIcon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 75c19fba221076840b01fe3656ed7220, type: 3}
+  blockIcon: {fileID: 21300000, guid: 36b38cb9ee22c0a40b590171f0e71ac4, type: 3}
   color: {r: 0.62, g: 0.43, b: 0.25, a: 1}
   kind: 0
   tags: 

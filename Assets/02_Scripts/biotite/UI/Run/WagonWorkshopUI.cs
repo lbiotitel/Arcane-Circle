@@ -41,6 +41,7 @@ namespace UISystem
         private PlacedPart linkedPart;   // 효과 표시를 띄운 기물 (끄는 중이면 놓을 자리의 임시 기물), 없으면 null
 
         private WagonLayout layout;
+        private IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
         private RunnerWagon wagon;
 
         /// <summary>패 이벤트를 구독한다.</summary>
@@ -52,6 +53,7 @@ namespace UISystem
             shopUI.OnOfferBeginDragged += HandleOfferBeginDrag;
             shopUI.OnOfferDragged += HandleBlockDrag;
             shopUI.OnOfferEndDragged += HandleBlockEndDrag;
+            shopUI.OnOfferHovered += HandleOfferHovered;
         }
 
         /// <summary>모델·패 구독을 푼다.</summary>
@@ -64,6 +66,7 @@ namespace UISystem
             shopUI.OnOfferBeginDragged -= HandleOfferBeginDrag;
             shopUI.OnOfferDragged -= HandleBlockDrag;
             shopUI.OnOfferEndDragged -= HandleBlockEndDrag;
+            shopUI.OnOfferHovered -= HandleOfferHovered;
         }
 
         /// <summary>창이 열리면 격자 타일을 보인다.</summary>
@@ -89,8 +92,10 @@ namespace UISystem
         /// <summary>다룰 마차 조립 모델을 받아 조립판을 만들고 구독한다.</summary>
         /// <param name="target">마차 조립 모델</param>
         /// <param name="wagonModel">마차 모형 (툴팁의 전투 스탯)</param>
-        public void Bind(WagonLayout target, RunnerWagon wagonModel)
+        /// <param name="recipes">합체 목록</param>
+        public void Bind(WagonLayout target, RunnerWagon wagonModel, IReadOnlyList<FusionRecipe> recipes)
         {
+            fusions = recipes;
             wagon = wagonModel;
             if (layout != null) layout.OnChanged -= Refresh;
             layout = target;
@@ -247,7 +252,16 @@ namespace UISystem
             StartDrag(EDragSource.Shop, block.Data, null, block.Tag, 1);
         }
 
-        /// <summary>끄는 기물을 정하고, 우리 기물이면 팔 값을 보인다.</summary>
+        /// <summary>마우스를 올린 상점 기물과 합칠 수 있는 놓인 기물을 알린다.</summary>
+        /// <param name="data">마우스를 올린 진열 기물, 벗어났으면 null</param>
+        private void HandleOfferHovered(WagonPartData data)
+        {
+            linkedPart = null;
+            if (data == null) board.Refresh();
+            else board.ShowMergeable(layout.GetMergeable(data, fusions));
+        }
+
+        /// <summary>끄는 기물을 정하고, 판자면 빈 칸을 보이고, 우리 기물이면 팔 값을 보인다.</summary>
         /// <param name="source">나온 곳</param>
         /// <param name="data">끄는 기물</param>
         /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
@@ -262,6 +276,8 @@ namespace UISystem
             dragLevel = level;
             dragRotation = placed != null ? placed.Rotation : 0;
             HideTooltip();
+            linkedPart = null;
+            board.SetEmptyVisible(data.Kind == EWagonPartKind.Plank);
             if (source != EDragSource.Shop) shopUI.ShowSellHint(data, level, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
 
@@ -338,6 +354,8 @@ namespace UISystem
             dragData = null;
             dragPlaced = null;
             wagon.SetLifted(null);
+            linkedPart = null;
+            board.SetEmptyVisible(false);
             hand.ShowDropZone(false, false);
             shopUI.HideSellHint();
             if (shopUI.IsOverSellArea(screenPosition)) SellDragged(placed);

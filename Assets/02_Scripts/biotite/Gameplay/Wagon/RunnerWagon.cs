@@ -29,6 +29,25 @@ namespace WagonSystem
         private FortressData fortress;   // 종족의 이동 요새, 없으면 바퀴 마차
         private FortressDrive drive;     // 지금 만든 다리나 큰 바퀴, 바퀴 마차면 null
 
+        private const float SIT_TIME = 0.6f;          // 앉거나 일어서는 시간 (초)
+        private const float SIT_CLEARANCE = 0.03f;    // 앉았을 때 몸통과 땅 사이 틈 (m)
+        private const float STEADY_TIME = 0.4f;       // 몸통이 흔들리거나 멈추기까지 시간 (초)
+        private float sitDepth;    // 앉을 때 내려가는 높이 (m)
+        private float seat;        // 앉은 정도 (0~1)
+        private bool seated;       // 앉으려는지
+        private bool steady;       // 걸어도 몸통을 흔들지 않을지 (배치 중)
+        private float sway = 1f;   // 흔들리는 정도 (0~1)
+        private FortressGate gate;   // 지상군이 나오는 상대 쪽 옆문
+        public bool IsSettled => seated ? seat >= 1f && (gate == null || gate.IsOpen) : seat <= 0f;   // 다 앉아 문을 열었거나 다 일어섰는지
+
+        private const float GATE_WIDTH = 0.8f;        // 문 폭 (m)
+        private const float GATE_HEIGHT = 0.8f;       // 문 높이 (m)
+        private const float GATE_MIN_WIDTH = 0.45f;   // 어깨 사이가 이보다 좁으면 어깨 밑으로 낸다 (m)
+        private const float GATE_RAMP = 0.3f;         // 발판이 어깨·바퀴 바깥으로 더 나오는 길이 (m)
+        private const float GATE_POST = 0.1f;         // 문틀 굵기 (m)
+        private static readonly Color gateHole = new Color(0.04f, 0.03f, 0.05f);
+        private static readonly Color gateIron = new Color(0.35f, 0.36f, 0.42f);
+
         [SerializeField] private float deckTop = 0.6f;   // 바퀴 마차의 바닥 윗면 높이 (m)
         [SerializeField] private GameObject deckModel;      // 바닥 한 칸 복셀 모형, 비우면 나무 상자
         [SerializeField] private GameObject railModel;      // 바깥 테두리 난간 (x 방향 한 칸 길이)
@@ -45,10 +64,14 @@ namespace WagonSystem
         private Transform generated;   // 조립 모델로 만든 모형의 부모
         private MaterialPropertyBlock block;
 
-        [SerializeField] private GameObject smokePrefab;   // 부서진 기물에서 피어오를 연기
+        [SerializeField] private GameObject smokePrefab;       // 부서진 기물에서 피어오를 연기
+        [SerializeField] private GameObject explosionPrefab;   // 기물이 부서지는 순간 터질 폭발
         private const float SCORCHED = 0.45f;              // 거의 부서진 기물의 밝기
         private const float BROKEN = 0.2f;                 // 부서진 기물의 밝기
         private PartBreakEffect breakEffect;
+
+        [SerializeField] private ParticleSystem hitSparkPrefab;   // 맞은 기물의 겉면에서 튀는 불꽃
+        private ParticleSystem hitSpark;
 
         private PartBuildEffect buildEffect;
         private WagonHitEffect hitEffect;
@@ -63,7 +86,8 @@ namespace WagonSystem
         private RunnerTreadmill treadmill;
         private float rolled;                // 지금까지 구른 거리 (m)
         private float bounce;                // 가면서 튀어 오른 높이 (m)
-        private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();   // 성 포함
+        private float tilt;                  // 가면서 기운 각도 (도)
+        private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();
         private readonly List<(RunnerBarracks barracks, PlacedPart part)> barracksList = new List<(RunnerBarracks barracks, PlacedPart part)>();
         private readonly List<EquipmentStat> bonusBuffer = new List<EquipmentStat>();
         private RunnerArmy army;   // 이 마차의 병사 전부
@@ -96,7 +120,8 @@ namespace WagonSystem
             block = new MaterialPropertyBlock();
             buildEffect = new PartBuildEffect(woodMaterial);
             hitEffect = new WagonHitEffect(body);
-            breakEffect = new PartBreakEffect(smokePrefab);
+            hitSpark = Instantiate(hitSparkPrefab, transform);
+            breakEffect = new PartBreakEffect(smokePrefab, explosionPrefab);
             entity = GetComponent<Wagon>();
             entity.OnPartBroken += HandlePartBroken;
             entity.OnRepaired += HandleRepaired;
@@ -110,8 +135,24 @@ namespace WagonSystem
         public void SetFortress(FortressData data)
         {
             fortress = data;
+            seated = false;
+            seat = 0f;
             foreach (Transform wheel in wheels) wheel.gameObject.SetActive(data == null);
             foreach (Transform axle in axles) if (axle != null) axle.gameObject.SetActive(data == null);
+        }
+
+        /// <summary>몸을 내려 문을 열거나, 문을 닫고 일어서기 시작한다.</summary>
+        /// <param name="on">앉을지</param>
+        public void SetSeated(bool on)
+        {
+            seated = on;
+        }
+
+        /// <summary>걸어도 몸통을 흔들지 않을지 정한다.</summary>
+        /// <param name="on">흔들지 않을지</param>
+        public void SetSteady(bool on)
+        {
+            steady = on;
         }
 
         /// <summary>배경과 전투 개체 구독을 푼다.</summary>
@@ -133,7 +174,7 @@ namespace WagonSystem
             foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part.Part) turret.SetFiring(false);
             foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part.Part) barracks.SetActive(false);
             RefreshStats();
-            breakEffect.Play(part.transform);
+            breakEffect.Play(part.transform, part.TargetPoint.position);
             Notify(ETrigger.Broken, part.Part, part.Position);
         }
 
@@ -198,7 +239,7 @@ namespace WagonSystem
             FitToDeck(layout, deck);
             FitBody(layout, deck);
             entity.SetParts(bodies);
-            hitEffect.Track(generated);
+            hitEffect.Track(generated, bodies);
             SetFiring(firing);
         }
 
@@ -232,14 +273,14 @@ namespace WagonSystem
             box.size = new Vector3(bounds.size.x + CELL_SIZE, DeckTop + 1f, bounds.size.z + CELL_SIZE);
         }
 
-        /// <summary>포탑·성과 나가 있는 병사에 기물 스탯(성은 마차로 가서 뺀다)·레벨·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
+        /// <summary>포탑과 나가 있는 병사에 기물 스탯(타워는 마차로 가서 뺀다)·레벨·받은 이웃 보너스를 걸고, 포탑에는 마차의 피해·치명타 성장분을 더한다.</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="wagonEntity">성장분을 줄 마차</param>
         public void ConfigureTurrets(WagonLayout layout, Wagon wagonEntity)
         {
             foreach ((RunnerTurret turret, PlacedPart part) in turrets)
             {
-                if (part.Data.Kind == EWagonPartKind.Castle) bonusBuffer.Clear();
+                if (part.Data.IsTower) bonusBuffer.Clear();
                 else layout.GetPieceStats(part, bonusBuffer);
                 layout.AppendBoostStats(part, bonusBuffer);
                 layout.GetReceivedBonuses(part, bonusBuffer);
@@ -249,7 +290,7 @@ namespace WagonSystem
             army?.RefreshStats();
         }
 
-        /// <summary>포탑·성은 실제로 쏘는 스탯을, 막사는 내보낼 병사의 스탯을 돌려준다 (툴팁용).</summary>
+        /// <summary>포탑은 실제로 쏘는 스탯을, 막사는 내보낼 병사의 스탯을 돌려준다 (툴팁용).</summary>
         /// <param name="part">놓인 기물</param>
         /// <returns>전투 스탯, 싸우지 않는 기물이면 null</returns>
         public Stats.StatContainer GetCombatStats(PlacedPart part)
@@ -258,21 +299,33 @@ namespace WagonSystem
             return part.Data.Kind == EWagonPartKind.Barracks ? army?.PreviewStats(part) : null;
         }
 
-        /// <summary>깎인 기물을 그을리고 맞은 연출(튀기·번쩍임)을 튼다.</summary>
-        public void PlayHit()
+        /// <summary>깎인 기물을 그을리고, 기물이 맞았으면 그 기물만, 아니면 요새만 맞은 연출을 튼다.</summary>
+        /// <param name="struck">맞은 기물, 요새가 맞았으면 null</param>
+        /// <param name="result">피해 결과</param>
+        public void PlayHit(RunnerPart struck, DamageResult result)
         {
             RefreshScorch();
-            hitEffect.Play();
+            if (struck == null)
+            {
+                hitEffect.PlayBody();
+                return;
+            }
+            hitEffect.PlayPart(struck.transform, !result.IsStatus && !struck.Part.IsBroken);
+            if (result.IsStatus) return;
+            hitSpark.transform.position = result.Attacker is Component striker ? struck.GetHitPoint(striker.transform.position) : struck.TargetPoint.position;
+            hitSpark.Play();
         }
 
-        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사를 치운다.</summary>
+        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사와 날아가던 투사체를 치운다.</summary>
         /// <param name="on">싸울지</param>
         public void SetFiring(bool on)
         {
             firing = on;
             foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.SetFiring(on);
             foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.SetActive(on);
-            if (!on) army?.Clear();
+            if (on) return;
+            army?.Clear();
+            foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.Caster?.Stop();
         }
 
         /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
@@ -443,15 +496,19 @@ namespace WagonSystem
             float height = fortress != null ? fortress.BodyBounce : bounceHeight;
             float phase = rolled / length * Mathf.PI;
             bounce = Mathf.Abs(Mathf.Sin(phase)) * height;
-            body.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(phase * 0.5f) * swayAngle);
+            tilt = Mathf.Sin(phase * 0.5f) * swayAngle;
         }
 
-        /// <summary>병사를 정리하고 차체를 튄 높이와 떠오른 높이에 맞춘다.</summary>
+        /// <summary>병사를 정리하고, 앉거나 일어서며 문을 여닫고, 차체를 흔들림과 앉은 높이에 맞춘다.</summary>
         private void Update()
         {
             army?.Tick();
             foreach (RunnerPart part in bodies) hitEffect.SetTint(part.transform, StatusStyle.GetColor(part));
-            body.localPosition = bodyBase + Vector3.up * (bounce + (drive != null ? drive.Lift : 0f));
+            if (gate != null) gate.SetOpen(seated && seat >= 1f);
+            if (seated || gate == null || gate.IsClosed) seat = Mathf.MoveTowards(seat, seated ? 1f : 0f, Time.deltaTime / SIT_TIME);
+            sway = Mathf.MoveTowards(sway, steady || seated ? 0f : 1f, Time.deltaTime / STEADY_TIME);
+            body.localPosition = bodyBase + Vector3.up * ((bounce + (drive != null ? drive.Lift : 0f)) * sway - sitDepth * Mathf.SmoothStep(0f, 1f, seat));
+            body.localRotation = Quaternion.Euler(0f, 0f, tilt * sway);
         }
 
         /// <summary>기물 하나의 모형을 차지 칸 가운데 루트 아래에 감싸는 크기로 만들고, 포탑이면 시전기까지 붙이며, 레벨만큼 빛 표시를 단다.</summary>
@@ -470,7 +527,7 @@ namespace WagonSystem
             Color color = part.Data.Color;
             GameObject model = part.Data.GetModel(part.Level);
             if (model == null) for (int i = 1; i < part.Level; i++) Box(root, new Vector3(-footprint.x * 0.5f + 0.08f + (i - 1) * 0.14f, 0.05f, -footprint.z * 0.5f + 0.08f), Vector3.one * 0.1f, glowMaterial, Color.yellow);
-            if (model != null && part.Data.Kind != EWagonPartKind.Turret && part.Data.Kind != EWagonPartKind.Castle)
+            if (model != null && part.Data.Kind != EWagonPartKind.Turret)
             {
                 SpawnModel(root, part, model);
                 if (part.Data.Kind == EWagonPartKind.Barracks) AddBarracks(root, part);
@@ -491,15 +548,6 @@ namespace WagonSystem
                 case EWagonPartKind.Support:
                     Prim(PrimitiveType.Cylinder, root, Vector3.up * 0.3f, new Vector3(0.18f, 0.3f, 0.18f), metalMaterial, color);
                     Prim(PrimitiveType.Sphere, root, Vector3.up * 0.72f, Vector3.one * 0.26f, glowMaterial, color);
-                    break;
-                case EWagonPartKind.Castle:
-                    if (model != null)
-                    {
-                        BuildTurret(root, part, Vector3.zero, footprint * 0.7f, color, hostiles, model);
-                        break;
-                    }
-                    Box(root, Vector3.up * 0.45f, new Vector3(footprint.x * 0.8f, 0.9f, footprint.z * 0.8f), metalMaterial, color);
-                    BuildTurret(root, part, Vector3.up * 0.9f, footprint * 0.7f, color, hostiles, null);
                     break;
                 case EWagonPartKind.Barracks:
                     BuildBarracks(root, part, footprint, color);
@@ -547,7 +595,7 @@ namespace WagonSystem
             OnUnitDamaged?.Invoke(unit, result);
         }
 
-        /// <summary>포탑 받침·도는 머리·포신·수정과 포구를 만들고 포탑 시전기를 붙인다 (성은 성 위에 얹는다).</summary>
+        /// <summary>포탑 받침·도는 머리·포신·수정과 포구를 만들고 포탑 시전기를 붙인다.</summary>
         /// <param name="root">기물 루트</param>
         /// <param name="part">포탑 기물</param>
         /// <param name="position">기물 루트 기준 위치</param>
@@ -698,6 +746,8 @@ namespace WagonSystem
             float half = CELL_SIZE * 0.5f;
             Reach = reach + half;
             drive = null;
+            gate = null;
+            sitDepth = 0f;
             if (fortress != null) BuildFortress(Rect.MinMaxRect(left - half, back - half, right + half, front + half));
             else FitWheels(front, back, Mathf.Max(-left, right));
         }
@@ -714,6 +764,56 @@ namespace WagonSystem
             root.transform.SetParent(generated, false);
             drive = FortressDrive.Attach(root, fortress);
             drive.Init(fortress, transform, deck, rolled);
+            entity.SetGround(Rect.MinMaxRect(deck.xMin - fortress.LimbSpan, deck.yMin, deck.xMax + fortress.LimbSpan, deck.yMax));
+            sitDepth = bottom - SIT_CLEARANCE;
+            BuildGate(deck, bottom);
+            army.Gate = gate;
+        }
+
+        /// <summary>상대 쪽 옆면 밑, 어깨 사이 가장 넓은 틈에 문틀·어두운 입구·문짝과 다리 바깥까지 뻗는 발판을 만든다.</summary>
+        /// <param name="deck">바닥 바깥 둘레 (x는 좌우, y는 앞뒤, m)</param>
+        /// <param name="bottom">몸통 아래 높이 (m)</param>
+        private void BuildGate(Rect deck, float bottom)
+        {
+            Bounds shoulder = FortressData.BoundsOf(fortress.ShoulderModel);
+            float spacing = (deck.height - fortress.ShoulderInset * 2f) / (fortress.Pairs - 1);
+            float gap = spacing - shoulder.size.z - GATE_POST * 2f;
+            bool under = gap < GATE_MIN_WIDTH;   // 어깨 사이가 좁으면 어깨 밑으로 낮게 낸다
+            float width = under ? GATE_WIDTH : Mathf.Min(GATE_WIDTH, gap);
+            float height = under ? Mathf.Min(GATE_HEIGHT, fortress.HipHeight - shoulder.extents.y - bottom) : GATE_HEIGHT;
+            float side = entity.FrontSide;
+            float wall = side * FortressData.BoundsOf(fortress.HullModel).extents.x;
+            float edge = side < 0f ? deck.xMin : deck.xMax;
+            float z = deck.center.y + (fortress.Pairs % 2 == 0 ? 0f : spacing * 0.5f);
+            float length = Mathf.Abs(edge - wall) + (fortress.ThighModel != null ? shoulder.size.x : fortress.LimbSpan) + GATE_RAMP;
+
+            gate = new GameObject("Gate").AddComponent<FortressGate>();
+            gate.transform.SetParent(generated, false);
+            gate.transform.localPosition = new Vector3(wall, bottom, z);
+            gate.transform.localRotation = Quaternion.Euler(0f, 90f * side, 0f);
+            Color wood = woodMaterial.GetColor("_BaseColor");
+            Box(gate.transform, new Vector3(0f, height * 0.5f, 0.02f), new Vector3(width, height, 0.04f), woodMaterial, gateHole);
+            Box(gate.transform, new Vector3(0f, height + GATE_POST * 0.5f, 0.06f), new Vector3(width + GATE_POST * 2f, GATE_POST, 0.14f), metalMaterial, gateIron);
+            foreach (float post in new[] { -0.5f, 0.5f }) Box(gate.transform, new Vector3(post * (width + GATE_POST), height * 0.5f, 0.06f), new Vector3(GATE_POST, height, 0.14f), metalMaterial, gateIron);
+            Transform door = AddPivot("Door", new Vector3(0f, height, 0.07f));
+            Box(door, Vector3.down * (height * 0.5f), new Vector3(width * 0.96f, height, 0.05f), woodMaterial, wood);
+            foreach (float strap in new[] { 0.25f, 0.75f }) Box(door, Vector3.down * (height * strap), new Vector3(width * 0.97f, 0.08f, 0.07f), metalMaterial, gateIron);
+            Transform ramp = AddPivot("Ramp", Vector3.up * 0.02f);
+            Box(ramp, Vector3.forward * (length * 0.5f), new Vector3(width * 0.9f, 0.05f, length), woodMaterial, wood);
+            foreach (float strap in new[] { 0.4f, 0.65f, 0.9f }) Box(ramp, Vector3.forward * (length * strap), new Vector3(width * 0.92f, 0.07f, 0.08f), metalMaterial, gateIron);
+            gate.Init(door, ramp, length);
+        }
+
+        /// <summary>문에서 움직일 부분의 축을 만든다.</summary>
+        /// <param name="pivotName">이름</param>
+        /// <param name="position">문 기준 위치</param>
+        /// <returns>축</returns>
+        private Transform AddPivot(string pivotName, Vector3 position)
+        {
+            Transform pivot = new GameObject(pivotName).transform;
+            pivot.SetParent(gate.transform, false);
+            pivot.localPosition = position;
+            return pivot;
         }
 
         /// <summary>앞 바퀴 둘을 바닥 맨 앞, 뒤 바퀴 둘을 맨 뒤, 좌우는 바닥 가장 바깥에 둔다.</summary>

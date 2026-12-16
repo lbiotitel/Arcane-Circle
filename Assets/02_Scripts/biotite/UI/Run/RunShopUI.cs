@@ -31,6 +31,7 @@ namespace UISystem
         public event Action<PartBlockView> OnOfferBeginDragged;
         public event Action<Vector2> OnOfferDragged;                  // 포인터 화면 좌표
         public event Action<PartBlockView, Vector2> OnOfferEndDragged;
+        public event Action<WagonPartData> OnOfferHovered;            // 마우스를 올린 진열 기물, 벗어났으면 null
 
         private RunShop shop;
 
@@ -75,7 +76,7 @@ namespace UISystem
             {
                 Vector3 slot = merchant.SlotPosition(i);
                 Vector2 screen = view.WorldToScreenPoint(slot);
-                Vector2 side = view.WorldToScreenPoint(slot + Vector3.right * MerchantWagon.DisplayCellSize);
+                Vector2 side = view.WorldToScreenPoint(slot + Vector3.right * merchant.CellSizeOf(i));
                 blocks[i].PlaceOver(screen, side.x - screen.x);
             }
         }
@@ -105,7 +106,7 @@ namespace UISystem
         /// <param name="growth">성장 횟수</param>
         public void ShowSellHint(WagonPartData piece, int level, int growth)
         {
-            if (piece.Kind == EWagonPartKind.Castle) return;
+            if (piece.IsTower) return;
             sellText.text = $"<color=#FFD54A>+{RunShop.GetSellPrice(piece, level, growth):0}G</color>";
         }
 
@@ -226,7 +227,9 @@ namespace UISystem
         /// <param name="block">마우스를 올린 블록</param>
         private void HandleHoverEntered(PartBlockView block)
         {
-            if (!dragging) tooltip.Show(block, false);
+            if (dragging) return;
+            tooltip.Show(block, false);
+            OnOfferHovered?.Invoke(block.Data);
         }
 
         /// <summary>툴팁을 닫는다.</summary>
@@ -234,6 +237,7 @@ namespace UISystem
         private void HandleHoverExited(PartBlockView block)
         {
             tooltip.Hide();
+            if (!dragging) OnOfferHovered?.Invoke(null);
         }
 
         /// <summary>진열을 다시 뽑고 상인의 방울을 흔든다.</summary>

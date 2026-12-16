@@ -15,6 +15,7 @@ namespace WagonSystem
         [SerializeField, Min(1f)] private float unitRange = 6f;       // 병사 공격 거리 (m)
         [SerializeField] private RuntimeAnimatorController unitAnimator;   // 병사 모습 (Idle·Walk·Attack), 비우면 프리팹 기본 그림
 
+        [SerializeField] private EUnitMove unitMove;                       // 걸어가는지 날아가는지
         [SerializeField, Min(0.1f)] private float unitScale = 1f;          // 병사 크기 배율
         [SerializeField, Min(0.1f)] private float unitHpScale = 1f;        // 병사 최대 체력 배율
 
@@ -25,6 +26,7 @@ namespace WagonSystem
         public float EnergyCost => energyCost;
         public float UnitLifetime => unitLifetime;
         public float UnitRange => unitRange;
+        public EUnitMove UnitMove => unitMove;
         public float UnitScale => unitScale;
         public float UnitHpScale => unitHpScale;
 

@@ -1,18 +1,17 @@
 using Items;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace RunSystem
 {
-    // 판 규칙: 대결 조건, 판마다의 골드·적 예산 곡선, 종족마다의 땅
+    // 판 규칙: 대결 조건, 판마다의 골드·적 예산 비율, 종족마다의 땅
     [CreateAssetMenu(fileName = "NewRunMap", menuName = "Run/Run Map Data")]
     public class RunMapData : ScriptableObject
     {
         [SerializeField, Min(5f)] private float laneGap = 13f;   // 대결할 때 두 마차 사이 거리 (m)
         [SerializeField, Min(1f)] private float hpScale = 6f;    // 두 마차 최대 체력에 같이 거는 배율, 클수록 대결이 길다
 
-        [SerializeField, FormerlySerializedAs("budgetByDay")] private AnimationCurve budgetByRound = AnimationCurve.Linear(1f, 100f, 14f, 1000f);   // 판 번호 → 적 배치를 자동으로 채울 때 쓰는 예산 (골드)
+        [SerializeField, Min(0f)] private float budgetRate = 0.9f;   // 적 예산 비율, 플레이어가 그 판까지 받는 골드에 곱한다
 
         [SerializeField] private AnimationCurve goldByRound = AnimationCurve.Linear(1f, 30f, 14f, 150f);   // 판 번호 → 준비를 시작할 때 주는 골드
         [SerializeField, Min(0f)] private float loseGold = 15f;   // 지면 주는 위로금 (골드)
@@ -34,12 +33,14 @@ namespace RunSystem
         public double LoseGold => loseGold;
         public IReadOnlyList<WagonSystem.FusionRecipe> Fusions => fusionTable != null ? fusionTable.Recipes : System.Array.Empty<WagonSystem.FusionRecipe>();
 
-        /// <summary>적 배치를 자동으로 채울 예산을 곡선에서 읽는다.</summary>
+        /// <summary>적 배치를 자동으로 채울 예산을 플레이어가 그 판까지 받는 골드에서 구한다.</summary>
         /// <param name="round">판 번호 (1부터)</param>
         /// <returns>예산 (골드)</returns>
         public double Budget(int round)
         {
-            return budgetByRound.Evaluate(round);
+            double total = 0d;
+            for (int i = 1; i <= round; i++) total += Gold(i);
+            return total * budgetRate;
         }
 
         /// <summary>준비를 시작할 때 주는 골드를 곡선에서 읽는다.</summary>

@@ -4,11 +4,9 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 이번 판 덱, 자기 종족의 성과 무작위로 고른 기물 100개를 담고 판마다의 등급 확률로 기물을 뽑는다 (같은 등급이면 모두 같은 확률)
+    // 이번 판 덱, 시작 기물의 짝과 무작위로 고른 기물을 100개 담고 판마다의 등급 확률로 기물을 뽑는다 (같은 등급이면 모두 같은 확률)
     public class RunDeck
     {
-        private const int START_RANDOM_PIECES = 2;   // 시작 패에서 성 말고 무작위로 주는 기물 수
-
         private static readonly EItemGrade[] Grades = { EItemGrade.Normal, EItemGrade.Rare, EItemGrade.Unique, EItemGrade.Legend, EItemGrade.Mythic };   // 상점에 나오는 등급
         private static readonly int[] GradeCounts = { 30, 30, 20, 13, 7 };   // 한 판에 나올 등급별 기물 수
         private const int FUSION_BUNDLES = 8;   // 재료가 함께 나오게 먼저 고를 합체 수
@@ -29,39 +27,25 @@ namespace RunSystem
             this.allPieces = allPieces;
         }
 
-        /// <summary>이번 판에 나올 기물을 등급마다 정해진 수만큼 고르고 시작 패(그 종족 성 1개와 무작위 기물)를 돌려준다.</summary>
+        /// <summary>이번 판에 나올 기물을 등급마다 정해진 수만큼 고르고 그 종족의 시작 기물을 돌려준다.</summary>
         /// <param name="faction">고른 종족</param>
-        /// <returns>시작 패</returns>
-        public List<WagonPartData> Begin(FactionData faction)
+        /// <returns>시작 기물 (첫째가 타워)</returns>
+        public IReadOnlyList<WagonPartData> Begin(FactionData faction)
         {
             pieces.Clear();
             List<WagonPartData> pool = new List<WagonPartData>();
-            List<WagonPartData> hand = new List<WagonPartData>();
-            foreach (WagonPartData piece in allPieces)
-            {
-                if (piece.Kind != EWagonPartKind.Castle)
-                {
-                    if (!piece.NotSold) pool.Add(piece);
-                }
-                else if (piece.Faction == faction.Faction) hand.Add(piece);
-            }
-            PickPool(pool);
-            List<WagonPartData> others = pieces.FindAll(piece => map.GradeChance(1, piece.Grade) > 0f);   // 첫 판 상점에 없는 등급은 주지 않는다
-            pieces.AddRange(hand);
-            while (others.Count > 0 && hand.Count < 1 + START_RANDOM_PIECES)
-            {
-                int index = random.Next(others.Count);
-                hand.Add(others[index]);
-                others.RemoveAt(index);
-            }
-            return hand;
+            foreach (WagonPartData piece in allPieces) if (!piece.NotSold) pool.Add(piece);
+            PickPool(pool, faction.Starters);
+            return faction.Starters;
         }
 
-        /// <summary>등급마다 정해진 수만큼 무작위로 고른다, 합체 재료는 짝이 함께 나오도록 묶음으로 먼저 고른다.</summary>
+        /// <summary>등급마다 정해진 수만큼 무작위로 고른다, 시작 기물은 레벨을 올릴 수 있게 꼭 넣고 합체 재료는 짝이 함께 나오도록 묶음으로 먼저 고른다.</summary>
         /// <param name="pool">상점에 나올 수 있는 기물 전체</param>
-        private void PickPool(List<WagonPartData> pool)
+        /// <param name="starters">시작 기물</param>
+        private void PickPool(List<WagonPartData> pool, IReadOnlyList<WagonPartData> starters)
         {
             int[] left = (int[])GradeCounts.Clone();
+            foreach (WagonPartData piece in starters) if (pool.Contains(piece)) TryPick(piece, left);
             List<FusionRecipe> recipes = new List<FusionRecipe>(map.Fusions);
             Shuffle(recipes);
             int bundles = 0;
@@ -100,12 +84,12 @@ namespace RunSystem
             }
         }
 
-        /// <summary>그 등급의 기물을 무작위로 뽑는다 (성 제외).</summary>
+        /// <summary>그 등급의 기물을 무작위로 뽑는다.</summary>
         /// <param name="grade">등급</param>
         /// <returns>뽑은 기물, 없으면 null</returns>
         public WagonPartData DrawOf(EItemGrade grade)
         {
-            List<WagonPartData> candidates = pieces.FindAll(piece => piece.Grade == grade && piece.Kind != EWagonPartKind.Castle);
+            List<WagonPartData> candidates = pieces.FindAll(piece => piece.Grade == grade);
             return candidates.Count > 0 ? candidates[random.Next(candidates.Count)] : null;
         }
 

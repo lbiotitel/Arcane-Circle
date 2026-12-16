@@ -10,17 +10,18 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성 기물·패시브를 보여 주며 계약·뒤로를 알린다
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·시작 기물·패시브를 보여 주며 계약·뒤로를 알린다
     public class FactionSelectUI : MonoBehaviour
     {
         private const float PANEL_TINT = 0.45f;   // 왕 뒤 면에 섞을 종족색 비율
 
-        private static readonly Color DarkBase = new Color(0.1f, 0.09f, 0.14f, 1f);
-        private static readonly Color UnselectedPlate = new Color(0.6f, 0.6f, 0.65f, 1f);
+        private static readonly Color DarkBase = new Color(0.03f, 0.05f, 0.09f, 1f);
+        private static readonly Color SelectedPlate = new Color(0.36f, 0.52f, 0.8f, 1f);
+        private static readonly Color UnselectedPlate = new Color(0.16f, 0.22f, 0.34f, 1f);
         private static readonly Color UnselectedKing = new Color(0.45f, 0.45f, 0.5f, 1f);
 
         [SerializeField] private GameObject root;
-        [SerializeField] private List<FactionData> factions = new List<FactionData>();
+        private IReadOnlyList<FactionData> factions;
 
         [SerializeField] private RectTransform kingRow;   // 작은 왕을 늘어놓을 곳 (가로 레이아웃)
         [SerializeField] private Button kingTemplate;     // 꺼 둔 왕 칸 원본 (자식에 UISpriteAnimator 하나)
@@ -44,16 +45,17 @@ namespace UISystem
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button backButton;
 
-        [SerializeField] private PieceView castlePiece;   // 그 종족만 쓰는 성
+        [SerializeField] private List<PieceView> starterPieces = new List<PieceView>();   // 갖고 시작하는 기물, 첫째가 타워
         [SerializeField] private TMP_Text passiveText;
 
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
         public event Action OnBack;                  // 타이틀로 돌아감
 
-        /// <summary>왕 칸을 만들고 버튼을 잇는다.</summary>
-        private void Awake()
+        /// <summary>종족마다 왕 칸을 만든다.</summary>
+        /// <param name="list">고를 수 있는 종족, 보일 순서대로</param>
+        public void Init(IReadOnlyList<FactionData> list)
         {
-            kingTemplate.gameObject.SetActive(false);
+            factions = list;
             foreach (FactionData faction in factions)
             {
                 Button button = Instantiate(kingTemplate, kingRow);
@@ -66,6 +68,12 @@ namespace UISystem
                 kings.Add(king);
             }
             selectFrame.SetAsLastSibling();
+        }
+
+        /// <summary>왕 칸 원본을 숨기고 버튼을 잇는다.</summary>
+        private void Awake()
+        {
+            kingTemplate.gameObject.SetActive(false);
             confirmButton.onClick.AddListener(HandleConfirm);
             backButton.onClick.AddListener(HandleBack);
             bigKingRect = (RectTransform)bigKing.transform;
@@ -101,22 +109,26 @@ namespace UISystem
             root.SetActive(false);
         }
 
-        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·성·패시브를 바꾸고 고른 왕 칸만 밝힌다.</summary>
+        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·시작 기물·패시브를 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
         private void Select(FactionData faction)
         {
             if (selected == faction) return;
             selected = faction;
-            int index = factions.IndexOf(faction);
+            int index = 0;
             for (int i = 0; i < kingButtons.Count; i++)
             {
-                kingButtons[i].image.color = i == index ? Color.white : UnselectedPlate;
+                if (factions[i] == faction) index = i;
+            }
+            for (int i = 0; i < kingButtons.Count; i++)
+            {
+                kingButtons[i].image.color = i == index ? SelectedPlate : UnselectedPlate;
                 kings[i].SetColor(i == index ? Color.white : UnselectedKing);
             }
             bigKing.Play(faction.KingFrames);
             nameText.text = faction.DisplayName;
             summaryText.text = faction.Summary;
-            castlePiece.Show(faction.Castle);
+            for (int i = 0; i < starterPieces.Count; i++) starterPieces[i].Show(faction.Starters[i]);
             passiveText.text = string.Join("\n", faction.Passives.Select(passive => AbilityText.Line(passive, 1)));
             PlaySwitch(FactionStyle.GetColor(faction.Faction), kingButtons[index].transform.localPosition);
         }

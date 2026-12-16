@@ -81,19 +81,19 @@ namespace WagonSystem
             string text = source switch
             {
                 EAmountSource.One => string.Empty,
-                EAmountSource.KindCount => $"마차의 {EquipmentText.KindName(kind)} 하나마다",
-                EAmountSource.TagCount => $"마차의 #{EquipmentText.TagName(tag)} 하나마다",
-                EAmountSource.AdjacentKindCount => $"맞닿은 {EquipmentText.KindName(kind)} 하나마다",
-                EAmountSource.AdjacentTagCount => $"맞닿은 기물에 #{EquipmentText.TagName(tag)}이 있으면",
-                EAmountSource.AdjacentAttack => "맞닿은 포탑의 공격력 1마다",
-                EAmountSource.BrokenCount => "부서진 우리 기물 하나마다",
-                EAmountSource.Rounds => "지난 판마다",
-                EAmountSource.HeldGold => $"가진 골드 {Math.Max(1f, unit):0}마다",
+                EAmountSource.KindCount => $"{EquipmentText.KindName(kind)}당",
+                EAmountSource.TagCount => $"#{EquipmentText.TagName(tag)}당",
+                EAmountSource.AdjacentKindCount => $"맞닿은 {EquipmentText.KindName(kind)}당",
+                EAmountSource.AdjacentTagCount => $"맞닿은 #{EquipmentText.TagName(tag)} 있으면",
+                EAmountSource.AdjacentAttack => "맞닿은 포탑 공격력 1당",
+                EAmountSource.BrokenCount => "부서진 우리 기물당",
+                EAmountSource.Rounds => "지난 판당",
+                EAmountSource.HeldGold => $"가진 골드 {Math.Max(1f, unit):0}당",
                 EAmountSource.LostHp => "잃은 체력만큼",
                 EAmountSource.EventPower => "그 위력만큼",
                 EAmountSource.EventPrice => "그 기물 가격만큼",
-                EAmountSource.BlastCount => "이번 대결에서 터진 폭발마다",
-                _ => $"{StatusStyle.GetName(status)}에 걸린 적 기물 하나마다",
+                EAmountSource.BlastCount => "터진 폭발당",
+                _ => $"{StatusStyle.GetName(status)} 걸린 적 기물당",
             };
             if (text.Length == 0) return text;
             return max > 1f ? $"{text} (최대 {max:0.#}번) " : $"{text} ";

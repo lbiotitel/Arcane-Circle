@@ -62,12 +62,5 @@ namespace RunSystem
             foreach (FactionData data in Factions) if (data.Faction == faction) return data;
             return null;
         }
-
-        /// <summary>마차와 두 진영의 싸움을 멈춘다.</summary>
-        public void StopWorld()
-        {
-            Treadmill.Speed = 0f;
-            Duel.SetFighting(false);
-        }
     }
 }

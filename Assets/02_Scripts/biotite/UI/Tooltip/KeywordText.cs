@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace UISystem
 {
-    // 툴팁 글 속 키워드(행동력·둔화 등)에 아이콘을 붙이고, 글에 나온 아이콘의 설명을 쓴다
+    // 툴팁 글 속 키워드(행동력·둔화 등)를 아이콘으로 바꾸고, 글에 나온 아이콘의 설명을 쓴다
     public static class KeywordText
     {
         private const string ICON_FORMAT = "<sprite name=\"{0}\">";
@@ -13,6 +13,7 @@ namespace UISystem
         private static readonly (string icon, string name, string info, string[] words)[] keywords =
         {
             ("attack", "공격력", "한 번 맞힐 때 주는 피해", new[] { "공격력" }),
+            ("damage", "피해", "공격으로 깎는 체력", new[] { "피해" }),
             ("speed", "공격 속도", "1초에 공격하는 횟수", new[] { "공격 속도" }),
             ("range", "사거리", "이 거리 안의 적을 공격한다", new[] { "사거리" }),
             ("hp", "체력", "다 잃으면 기물이 부서진다", new[] { "최대 체력", "체력" }),
@@ -37,28 +38,30 @@ namespace UISystem
             return string.Format(ICON_FORMAT, icon);
         }
 
-        /// <summary>글 속 키워드마다 앞에 아이콘을 붙인다.</summary>
+        /// <summary>글 속 키워드를 뒤따르는 조사까지 아이콘으로 바꾼다.</summary>
         /// <param name="text">글</param>
-        /// <returns>아이콘을 붙인 글</returns>
+        /// <returns>아이콘으로 바꾼 글</returns>
         public static string WithIcons(string text)
         {
-            return wordPattern.Replace(text, match => Icon(FindIcon(match.Value)) + match.Value);
+            return wordPattern.Replace(text, match => Icon(FindIcon(match.Groups[1].Value)));
         }
 
         /// <summary>글에 나온 아이콘마다 이름과 설명을 한 줄씩 쓴다.</summary>
         /// <param name="text">아이콘 태그가 든 글</param>
+        /// <param name="named">아이콘 옆에 이름이 적혀 있어 설명이 필요 없는 글</param>
         /// <param name="statuses">"화상: 초당 피해 40%"처럼 한 줄씩 쓴 상태이상 수치, 없으면 빈 글</param>
         /// <returns>설명 글, 아이콘이 없으면 빈 글</returns>
-        public static string Explain(string text, string statuses)
+        public static string Explain(string text, string named, string statuses)
         {
             HashSet<string> shown = new HashSet<string>();
             foreach (Match match in iconPattern.Matches(text)) shown.Add(match.Groups[1].Value);
+            foreach (Match match in iconPattern.Matches(named)) shown.Remove(match.Groups[1].Value);
             StringBuilder lines = new StringBuilder();
             foreach ((string icon, string name, string info, string[] _) in keywords)
             {
                 if (!shown.Contains(icon)) continue;
                 if (lines.Length > 0) lines.Append('\n');
-                lines.Append($"{Icon(icon)} <color=#FFFFFF>{name}</color>  {info}{FindDetail(name, statuses)}");
+                lines.Append($"{Icon(icon)} <color=#5CE0E6>{name}</color>  {info}{FindDetail(name, statuses)}");
             }
             return lines.ToString();
         }
@@ -83,13 +86,13 @@ namespace UISystem
             return string.Empty;
         }
 
-        /// <summary>모든 키워드 낱말을 찾는 식을 만든다.</summary>
+        /// <summary>모든 키워드 낱말과 뒤따르는 조사를 찾는 식을 만든다.</summary>
         /// <returns>낱말 찾기 식</returns>
         private static Regex BuildPattern()
         {
             List<string> all = new List<string>();
             foreach ((string _, string _, string _, string[] words) in keywords) all.AddRange(words);
-            return new Regex(string.Join("|", all));
+            return new Regex($"({string.Join("|", all)})(?:[이가을를은는의에](?= ))?");
         }
     }
 }

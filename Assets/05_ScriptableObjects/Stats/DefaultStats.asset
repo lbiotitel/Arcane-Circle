@@ -15,7 +15,7 @@ MonoBehaviour:
   stats:
     stats:
     - type: 23
-      baseValue: 10
+      baseValue: 3
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

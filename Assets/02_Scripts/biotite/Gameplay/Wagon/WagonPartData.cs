@@ -46,6 +46,7 @@ namespace WagonSystem
         public float RoundGold => roundGold;
         public bool GoldNeedsIntact => goldNeedsIntact;
         public bool NotSold => notSold;
+        public virtual bool IsTower => false;   // 종족이 갖고 시작하는 타워인지
 
         /// <summary>그 태그가 있는지 확인한다.</summary>
         /// <param name="tag">역할 태그</param>

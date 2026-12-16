@@ -24,7 +24,6 @@ namespace WagonSystem
         [SerializeField] private GameObject wheelModel;   // 바퀴 (y축이 축, 원점이 안쪽 면), 넣으면 다리 대신 쓴다
 
         [SerializeField] private GameObject crystalModel;   // 양옆에 떠 있는 마력 수정, 넣으면 다리 대신 떠다닌다
-        [SerializeField] private GameObject circleModel;    // 땅에 비치는 마법진
 
         [SerializeField] private GameObject thighModel;   // 허벅지 (원점이 엉덩이, 끝이 무릎)
         [SerializeField] private GameObject shinModel;    // 정강이 (원점이 무릎, 끝이 발목)
@@ -59,7 +58,6 @@ namespace WagonSystem
         public GameObject WheelModel => wheelModel;
 
         public GameObject CrystalModel => crystalModel;
-        public GameObject CircleModel => circleModel;
 
         public GameObject ThighModel => thighModel;
         public GameObject ShinModel => shinModel;

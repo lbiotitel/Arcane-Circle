@@ -8,10 +8,9 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 마차 포탑·성, 기물 스탯으로 만든 자기 스탯으로 행동력을 써서 사거리 안 가장 가까운 상대를 쏜다 (마차면 상대 쪽 줄의 기물부터, 성은 행동력을 쓰지 않는다)
+    // 마차 포탑, 기물 스탯으로 만든 자기 스탯으로 행동력을 써서 사거리 안 가장 가까운 상대를 쏜다 (마차면 상대 쪽 줄의 기물부터, 타워는 행동력을 쓰지 않는다)
     public class RunnerTurret : Entity, IPartAttacker
     {
-        private static readonly List<SkillData> NoSkills = new List<SkillData>();
 
         private Transform head;     // 적을 향해 도는 머리
         private Transform muzzle;   // 투사체가 나가는 곳
@@ -46,7 +45,7 @@ namespace WagonSystem
         private PartTraits Traits => Part.Traits;
 
         /// <summary>기물 스탯·평타로 포탑을 준비한다.</summary>
-        /// <param name="part">포탑·성 기물</param>
+        /// <param name="part">포탑 기물</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="headTransform">도는 머리</param>
         /// <param name="muzzleTransform">총구</param>
@@ -60,7 +59,6 @@ namespace WagonSystem
             InitStats(piece.TurretStats);
             Stats.Increase(EStatType.Hp, MaxHp);   // 죽은 개체로 보이지 않게
             baseCost = piece.EnergyCost;
-            Caster.SetSkills(NoSkills);
             Caster.SetBasicAttack(piece.Attack);
             Caster.BuildIfDirty();
         }
@@ -195,7 +193,7 @@ namespace WagonSystem
             multiplier *= GetMultiplier(target);
             double critChance = critical ? 1d : 0d;
             if (extra) Caster.FireExtra(target, multiplier, critChance);
-            else Caster.TryBasicAttack(target.Position, target, null, multiplier, critChance);
+            else Caster.TryBasicAttack(target.Position, target, multiplier, critChance);
             for (int i = GetPellets(target); i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
             if (Traits.Has(ETrait.Pierce) && target is RunnerPart pierced) foreach (RunnerPart other in FindHostileWagon().GetLine(pierced)) Caster.FireExtra(other, multiplier, critChance);
             if (critical && sureCrits > 0) sureCrits--;

@@ -23,7 +23,7 @@ MonoBehaviour:
   postModel: {fileID: 2195653752617690347, guid: 985581b31b27f67429ef1a527a0bcdc1, type: 3}
   smokePrefab: {fileID: 644431503608137403, guid: 2c1b8049fa8043040a93bfd7c0f27543, type: 3}
   pairs: 2
-  shoulderInset: 0.45
+  shoulderInset: 0.2
   hipHeight: 1
   wheelModel: {fileID: 0}
   crystalModel: {fileID: 0}

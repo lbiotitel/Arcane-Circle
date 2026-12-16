@@ -50,7 +50,7 @@ MonoBehaviour:
   energyCost: 3
   unitLifetime: 18
   unitRange: 2
-  unitAnimator: {fileID: 22100000, guid: ef564c47b7c3cac4d8b922e2ff9fe4f8, type: 2}
+  unitAnimator: {fileID: 22100000, guid: f8ccc2efbbb1ead49975a0b9a58bfcae, type: 2}
   unitScale: 1
   unitHpScale: 1
   references:

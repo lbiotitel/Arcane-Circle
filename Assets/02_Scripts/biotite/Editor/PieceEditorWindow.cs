@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using EditorTools;
-using EnemyEditor;
 using RunSystem;
 using Stats;
 using UISystem;
@@ -16,6 +15,7 @@ namespace PieceEditor
     // 기물을 종류별로 모아 보고, 모형·레벨별 값을 비교하며 고치고, 새로 만들어 러너 씬에 등록하는 창
     public class PieceEditorWindow : EditorWindow
     {
+        private const string DECK_PATH = "Assets/03_Prefabs/Wagon/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
 
         private const int MAX_LEVEL = WagonLayout.MAX_LEVEL;
@@ -29,7 +29,7 @@ namespace PieceEditor
         private const float SHAPE_CELL = 22f;
         private const float LEVEL_COLUMN = 62f;
 
-        private static readonly string[] typeNames = { "성", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
+        private static readonly string[] typeNames = { "타워", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
             "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
@@ -39,7 +39,6 @@ namespace PieceEditor
         private readonly List<WagonPartData> pieces = new List<WagonPartData>();
         private readonly List<FactionData> factions = new List<FactionData>();
         private readonly Dictionary<string, int> idCounts = new Dictionary<string, int>();   // id마다 쓰는 기물 수
-        private readonly HashSet<Object> scenePieces = new HashSet<Object>();                 // 열린 러너 씬의 기물 목록, 그릴 때마다 새로 읽는다
 
         private int typeFilter;     // 0 = 모든 종류, 그 뒤는 typeNames 번호 + 1
         private string search = string.Empty;
@@ -85,22 +84,14 @@ namespace PieceEditor
             Repaint();
         }
 
-        /// <summary>씬이 바뀌면 씬 등록 경고를 다시 그린다.</summary>
-        private void OnHierarchyChange()
-        {
-            Repaint();
-        }
-
         /// <summary>거르기 줄 아래에 목록과 상세를 나란히 그린다.</summary>
         private void OnGUI()
         {
             DrawFilters();
-            RunnerController runner = FindRunner();
-            ReadScenePieces(runner);
             EditorGUILayout.BeginHorizontal();
-            DrawList(runner);
+            DrawList();
             if (selected == null) EditorGUILayout.HelpBox("왼쪽에서 기물을 고르거나 새로 만드세요.", MessageType.Info);
-            else DrawDetail(runner);
+            else DrawDetail();
             EditorGUILayout.EndHorizontal();
         }
 
@@ -117,8 +108,7 @@ namespace PieceEditor
         }
 
         /// <summary>만들기·복제·삭제 버튼, 기물 격자, 종류별 개수를 그린다.</summary>
-        /// <param name="runner">열린 씬의 러너, 없으면 null</param>
-        private void DrawList(RunnerController runner)
+        private void DrawList()
         {
             float width = position.width * LIST_RATIO;
             EditorGUILayout.BeginVertical(GUILayout.Width(width));
@@ -129,7 +119,7 @@ namespace PieceEditor
                 if (GUILayout.Button("복제", GUILayout.Width(50f))) DuplicateSelected();
                 if (GUILayout.Button("삭제", GUILayout.Width(50f)))
                 {
-                    DeleteSelected(runner);
+                    DeleteSelected();
                     GUIUtility.ExitGUI();   // 지운 에셋을 이번 GUI 패스에서 더 그리지 않게
                 }
             }
@@ -143,27 +133,39 @@ namespace PieceEditor
             for (int i = 0; i < visible.Count; i++)
             {
                 Rect cell = new Rect(grid.x + i % columns * CELL_WIDTH, grid.y + i / columns * CELL_HEIGHT, CELL_WIDTH - 4f, CELL_HEIGHT - 4f);
-                DrawCell(cell, visible[i], runner);
+                DrawCell(cell, visible[i]);
             }
             EditorGUILayout.EndScrollView();
             DrawCounts();
             EditorGUILayout.EndVertical();
         }
 
+        /// <summary>스프라이트를 비율을 지켜 영역 가운데에 그린다.</summary>
+        /// <param name="rect">그릴 영역</param>
+        /// <param name="sprite">그릴 스프라이트</param>
+        private static void DrawSprite(Rect rect, Sprite sprite)
+        {
+            if (sprite == null) return;
+            Rect source = sprite.textureRect;
+            Texture2D texture = sprite.texture;
+            float scale = Mathf.Min(rect.width / source.width, rect.height / source.height);
+            Vector2 size = source.size * scale;
+            Rect fit = new Rect(rect.center - size * 0.5f, size);
+            Rect uv = new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height);
+            GUI.DrawTextureWithTexCoords(fit, texture, uv);
+        }
+
         /// <summary>기물 한 칸(등급 색 띠, 그림, 이름, 가격, 경고)을 그리고 누르면 고른다.</summary>
         /// <param name="cell">그릴 영역</param>
         /// <param name="piece">기물</param>
-        /// <param name="runner">열린 씬의 러너, 없으면 null</param>
-        private void DrawCell(Rect cell, WagonPartData piece, RunnerController runner)
+        private void DrawCell(Rect cell, WagonPartData piece)
         {
             EditorGUI.DrawRect(cell, piece == selected ? new Color(0.25f, 0.42f, 0.6f) : new Color(0.17f, 0.17f, 0.17f));
             EditorGUI.DrawRect(new Rect(cell.x, cell.y, cell.width, 4f), GradeStyle.GetColor(piece.Grade));
-            EnemyDataEditor.DrawSprite(new Rect(cell.x + 10f, cell.y + 8f, cell.width - 20f, 64f), piece.Icon);
+            DrawSprite(new Rect(cell.x + 10f, cell.y + 8f, cell.width - 20f, 64f), piece.Icon);
             GUI.Label(new Rect(cell.x, cell.y + 72f, cell.width, 18f), piece.DisplayName, EditorStyles.centeredGreyMiniLabel);
             GUI.Label(new Rect(cell.x, cell.y + 88f, cell.width, 18f), $"{GradeStyle.GetName(piece.Grade)} · {piece.Price}G", EditorStyles.centeredGreyMiniLabel);
             List<string> issues = GetIssues(piece);
-            if (!IsCastleLinked(piece)) issues.Add("종족의 성으로 연결되지 않음");
-            if (runner != null && !scenePieces.Contains(piece)) issues.Add("러너 씬 기물 목록에 없음");
             if (SharesAttack(piece)) issues.Add("다른 기물과 같은 공격 데이터를 씀");
             string tooltip = string.Join("\n", issues);
             if (issues.Count > 0) GUI.Label(new Rect(cell.xMax - 22f, cell.y + 6f, 20f, 20f), EditorGUIUtility.IconContent("console.warnicon.sml"));
@@ -174,13 +176,12 @@ namespace PieceEditor
         private void DrawCounts()
         {
             string detail = string.Empty;
-            foreach (string typeName in typeNames) detail += $"   {typeName} {pieces.FindAll(piece => EquipmentText.PieceTypeName(piece.Kind) == typeName).Count}";
+            foreach (string typeName in typeNames) detail += $"   {typeName} {pieces.FindAll(piece => EquipmentText.PieceTypeName(piece) == typeName).Count}";
             EditorGUILayout.LabelField($"기물 {pieces.Count}개{detail}", EditorStyles.boldLabel);
         }
 
         /// <summary>고른 기물의 모형, 설명, 레벨별 값, 경고, 편집칸을 그린다.</summary>
-        /// <param name="runner">열린 씬의 러너, 없으면 null</param>
-        private void DrawDetail(RunnerController runner)
+        private void DrawDetail()
         {
             serialized.Update();
             EditorGUILayout.BeginVertical();
@@ -193,7 +194,7 @@ namespace PieceEditor
             EditorGUILayout.LabelField(EquipmentText.PartSummary(selected), EditorStyles.wordWrappedLabel);
             EditorGUILayout.EndVertical();
             EditorGUILayout.EndHorizontal();
-            DrawIssues(runner);
+            DrawIssues();
             DrawLevelTable();
             DrawFields();
             EditorGUILayout.EndScrollView();
@@ -208,9 +209,12 @@ namespace PieceEditor
             EditorGUILayout.BeginVertical(GUILayout.Width(PREVIEW_SIZE));
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, PREVIEW_SIZE, GUILayout.ExpandWidth(false));
             GameObject model = selected.GetModel(level);
+            bool usesDeck = model == null && selected.Kind == EWagonPartKind.Plank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
+            if (usesDeck) model = AssetDatabase.LoadAssetAtPath<GameObject>(DECK_PATH);
             if (model != null)
             {
                 preview.Draw(rect, model);
+                if (usesDeck) GUI.Label(rect, "종족 요새의 바닥 모형을 씁니다", EditorStyles.centeredGreyMiniLabel);
             }
             else
             {
@@ -224,13 +228,9 @@ namespace PieceEditor
         }
 
         /// <summary>데이터 경고와 빠진 등록을 채우는 버튼을 그린다.</summary>
-        /// <param name="runner">열린 씬의 러너, 없으면 null</param>
-        private void DrawIssues(RunnerController runner)
+        private void DrawIssues()
         {
             foreach (string issue in GetIssues(selected)) EditorGUILayout.HelpBox(issue, MessageType.Warning);
-            if (!IsCastleLinked(selected) && DrawFixRow("종족의 성으로 연결되지 않았습니다.", "연결", false)) LinkCastle(selected);
-            if (runner == null) EditorGUILayout.HelpBox("RunScene을 열면 러너 기물 목록에 들어 있는지도 확인합니다.", MessageType.None);
-            else if (!scenePieces.Contains(selected) && DrawFixRow("러너 씬의 기물 목록에 없어 게임에 나오지 않습니다.", "등록", Application.isPlaying)) AddToList(runner, "allPieces", selected);
             if (SharesAttack(selected) && DrawFixRow("다른 기물과 같은 공격 데이터를 씁니다.", "나누기", false))
             {
                 PieceDataCopier.OwnAll(selected);
@@ -302,7 +302,7 @@ namespace PieceEditor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
             foreach (string field in new[] { "id", "displayName", "grade", "price", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
-            if (selected.Kind == EWagonPartKind.Castle) EditorGUILayout.PropertyField(serialized.FindProperty("faction"));   // 종족은 성만 고른다
+            if (selected.IsTower) EditorGUILayout.PropertyField(serialized.FindProperty("faction"));   // 종족은 타워만 고른다
             EditorGUILayout.Space();
             DrawShape();
             EditorGUILayout.Space();
@@ -385,103 +385,12 @@ namespace PieceEditor
             return piece is BarracksPieceData barracks ? barracks.UnitAttack : null;
         }
 
-        /// <summary>성이 자기 종족에만 연결됐는지 확인한다 (성이 아니면 항상 참).</summary>
-        /// <param name="piece">볼 기물</param>
-        /// <returns>제대로 연결됐는지</returns>
-        private bool IsCastleLinked(WagonPartData piece)
-        {
-            if (piece.Kind != EWagonPartKind.Castle) return true;
-            foreach (FactionData faction in factions)
-                if (Contains(faction.Pieces, piece) != (faction.Faction == piece.Faction)) return false;
-            return true;
-        }
-
-        /// <summary>목록에 기물이 있는지 확인한다.</summary>
-        /// <param name="list">기물 목록</param>
-        /// <param name="piece">찾을 기물</param>
-        /// <returns>있는지</returns>
-        private static bool Contains(IReadOnlyList<WagonPartData> list, WagonPartData piece)
-        {
-            foreach (WagonPartData item in list)
-                if (item == piece) return true;
-            return false;
-        }
-
-        /// <summary>열린 씬에서 러너를 찾는다.</summary>
-        /// <returns>러너, 러너 씬이 안 열려 있으면 null</returns>
-        private static RunnerController FindRunner()
-        {
-            return FindFirstObjectByType<RunnerController>(FindObjectsInactive.Include);
-        }
-
-        /// <summary>러너 씬의 기물 목록을 읽어 둔다.</summary>
-        /// <param name="runner">열린 씬의 러너, 없으면 null</param>
-        private void ReadScenePieces(RunnerController runner)
-        {
-            scenePieces.Clear();
-            if (runner == null) return;
-            SerializedProperty list = new SerializedObject(runner).FindProperty("allPieces");
-            for (int i = 0; i < list.arraySize; i++) scenePieces.Add(list.GetArrayElementAtIndex(i).objectReferenceValue);
-        }
-
-        /// <summary>기물 목록 속성에서 기물의 번호를 찾는다.</summary>
-        /// <param name="list">기물 목록 속성</param>
-        /// <param name="piece">찾을 기물</param>
-        /// <returns>번호, 없으면 -1</returns>
-        private static int IndexOfPiece(SerializedProperty list, WagonPartData piece)
-        {
-            for (int i = 0; i < list.arraySize; i++)
-                if (list.GetArrayElementAtIndex(i).objectReferenceValue == piece) return i;
-            return -1;
-        }
-
-        /// <summary>성을 자기 종족에 연결하고 다른 종족에서는 뺀다.</summary>
-        /// <param name="piece">연결할 성</param>
-        private void LinkCastle(WagonPartData piece)
-        {
-            foreach (FactionData faction in factions)
-            {
-                if (faction.Faction == piece.Faction) AddToList(faction, "pieces", piece);
-                else RemoveFromList(faction, "pieces", piece);
-            }
-        }
-
-        /// <summary>대상의 기물 목록 끝에 기물을 넣는다 (이미 있으면 그대로).</summary>
-        /// <param name="owner">목록을 가진 에셋이나 컴포넌트</param>
-        /// <param name="field">목록 필드 이름</param>
-        /// <param name="piece">넣을 기물</param>
-        private static void AddToList(Object owner, string field, WagonPartData piece)
-        {
-            SerializedObject target = new SerializedObject(owner);
-            SerializedProperty list = target.FindProperty(field);
-            if (IndexOfPiece(list, piece) >= 0) return;
-            list.arraySize++;
-            list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = piece;
-            target.ApplyModifiedProperties();
-        }
-
-        /// <summary>대상의 기물 목록에서 기물을 뺀다.</summary>
-        /// <param name="owner">목록을 가진 에셋이나 컴포넌트</param>
-        /// <param name="field">목록 필드 이름</param>
-        /// <param name="piece">뺄 기물</param>
-        private static void RemoveFromList(Object owner, string field, WagonPartData piece)
-        {
-            SerializedObject target = new SerializedObject(owner);
-            SerializedProperty list = target.FindProperty(field);
-            int index = IndexOfPiece(list, piece);
-            if (index < 0) return;
-            list.GetArrayElementAtIndex(index).objectReferenceValue = null;   // 참조가 남아 있으면 칸이 안 지워질 수 있다
-            list.DeleteArrayElementAtIndex(index);
-            target.ApplyModifiedProperties();
-        }
-
         /// <summary>만들 기물 종류를 고르는 메뉴를 띄운다.</summary>
         private void ShowCreateMenu()
         {
             GenericMenu menu = new GenericMenu();
             menu.AddItem(new GUIContent("건물"), false, () => CreatePiece<WagonPartData>(EWagonPartKind.Support));
             menu.AddItem(new GUIContent("포탑"), false, () => CreatePiece<TurretPieceData>(EWagonPartKind.Turret));
-            menu.AddItem(new GUIContent("성"), false, () => CreatePiece<TurretPieceData>(EWagonPartKind.Castle));
             menu.AddItem(new GUIContent("막사"), false, () => CreatePiece<BarracksPieceData>(EWagonPartKind.Barracks));
             menu.ShowAsContext();
         }
@@ -542,19 +451,21 @@ namespace PieceEditor
         }
 
         /// <summary>확인을 받은 뒤 등록을 풀고 고른 기물과 그 기물만 쓰는 공격·연출을 지운다.</summary>
-        /// <param name="runner">열린 씬의 러너, 없으면 null</param>
-        private void DeleteSelected(RunnerController runner)
+        private void DeleteSelected()
         {
-            if (Application.isPlaying || runner == null)
+            if (Application.isPlaying)
             {
-                EditorUtility.DisplayDialog("기물 삭제", "러너 기물 목록에 빈 칸이 남지 않도록, 플레이를 끝내고 RunScene을 연 뒤 지워 주세요.", "확인");
+                EditorUtility.DisplayDialog("기물 삭제", "플레이를 끝낸 뒤 지워 주세요.", "확인");
+                return;
+            }
+            if (factions.Exists(faction => new List<WagonPartData>(faction.Starters).Contains(selected)))
+            {
+                EditorUtility.DisplayDialog("기물 삭제", "종족의 시작 기물입니다. 종족 데이터에서 먼저 빼 주세요.", "확인");
                 return;
             }
             List<string> paths = PieceDataCopier.FindOwned(selected);
             paths.Insert(0, AssetDatabase.GetAssetPath(selected));
-            if (!EditorUtility.DisplayDialog("기물 삭제", $"{selected.DisplayName}을(를) 삭제할까요?\n아래 에셋을 모두 지우며 되돌릴 수 없습니다.\n\n{string.Join("\n", paths)}\n\n러너 씬의 기물 목록에서도 빠지니 씬을 저장해 주세요.", "삭제", "취소")) return;
-            foreach (FactionData faction in factions) RemoveFromList(faction, "pieces", selected);
-            RemoveFromList(runner, "allPieces", selected);
+            if (!EditorUtility.DisplayDialog("기물 삭제", $"{selected.DisplayName}을(를) 삭제할까요?\n아래 에셋을 모두 지우며 되돌릴 수 없습니다.\n\n{string.Join("\n", paths)}", "삭제", "취소")) return;
             Select(null);
             List<string> failed = new List<string>();
             if (!AssetDatabase.DeleteAssets(paths.ToArray(), failed)) Debug.LogError("지우지 못한 에셋: " + string.Join(", ", failed));
@@ -568,7 +479,7 @@ namespace PieceEditor
         private bool IsVisible(WagonPartData piece)
         {
             if (piece == null) return false;
-            if (typeFilter > 0 && EquipmentText.PieceTypeName(piece.Kind) != typeNames[typeFilter - 1]) return false;
+            if (typeFilter > 0 && EquipmentText.PieceTypeName(piece) != typeNames[typeFilter - 1]) return false;
             return string.IsNullOrEmpty(search) || Matches(piece.DisplayName) || Matches(piece.Id);
         }
 
@@ -608,7 +519,7 @@ namespace PieceEditor
         /// <returns>typeNames 번호</returns>
         private static int TypeIndex(WagonPartData piece)
         {
-            return Array.IndexOf(typeNames, EquipmentText.PieceTypeName(piece.Kind));
+            return Array.IndexOf(typeNames, EquipmentText.PieceTypeName(piece));
         }
 
         /// <summary>그 형식의 에셋을 모두 읽는다.</summary>

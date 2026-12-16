@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CrewQuarters_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 3260385576940821322, guid: 65fcc0a4e57f752459cf24e6a05ff6e0, type: 3}
-  scale: 1
+  scale: 0.5
   spawnOrigin: 0
   motionType: 0
   duration: 0.35

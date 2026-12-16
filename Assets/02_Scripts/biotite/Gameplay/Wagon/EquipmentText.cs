@@ -49,23 +49,18 @@ namespace WagonSystem
                 EWagonPartKind.Engine => "엔진",
                 EWagonPartKind.Support => "지원 장치",
                 EWagonPartKind.Rune => "룬석",
-                EWagonPartKind.Castle => "성",
                 EWagonPartKind.Barracks => "막사",
                 _ => "짐칸",
             };
         }
 
-        /// <summary>기물 종류(성·건물·유닛) 이름을 돌려준다.</summary>
-        /// <param name="kind">기물 종류</param>
+        /// <summary>기물 종류(타워·건물·유닛) 이름을 돌려준다.</summary>
+        /// <param name="data">기물</param>
         /// <returns>기물 종류 이름</returns>
-        public static string PieceTypeName(EWagonPartKind kind)
+        public static string PieceTypeName(WagonPartData data)
         {
-            return kind switch
-            {
-                EWagonPartKind.Castle => "성",
-                EWagonPartKind.Barracks => "유닛",
-                _ => "건물",
-            };
+            if (data.IsTower) return "타워";
+            return data.Kind == EWagonPartKind.Barracks ? "유닛" : "건물";
         }
 
         /// <summary>종족 이름을 돌려준다.</summary>
@@ -118,12 +113,20 @@ namespace WagonSystem
             };
         }
 
-        /// <summary>종류·태그 한 줄을 만든다 (성만 종족 이름을 앞에 쓴다).</summary>
+        /// <summary>기물 종류 이름을 쓴다 (타워는 종족 이름을 앞에 쓴다).</summary>
+        /// <param name="data">기물</param>
+        /// <returns>예: "포탑", "오크 · 타워"</returns>
+        public static string TypeName(WagonPartData data)
+        {
+            return data.IsTower ? $"{FactionName(data.Faction)} · 타워" : KindName(data.Kind);
+        }
+
+        /// <summary>종류·태그 한 줄을 만든다 (타워만 종족 이름을 앞에 쓴다).</summary>
         /// <param name="data">기물</param>
         /// <returns>한 줄 문구</returns>
         public static string TypeLine(WagonPartData data)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder(data.Kind == EWagonPartKind.Castle ? $"{FactionName(data.Faction)} · {KindName(data.Kind)}" : KindName(data.Kind));
+            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeName(data));
             foreach (EPieceTag tag in data.Tags) text.Append($" #{TagName(tag)}");
             return text.ToString();
         }
@@ -148,7 +151,7 @@ namespace WagonSystem
         }
 
         /// <summary>포탑 기물의 공격력·공속·사거리를 한 줄로 만든다.</summary>
-        /// <param name="piece">포탑·성 기물</param>
+        /// <param name="piece">포탑 기물</param>
         /// <returns>예: "공격력 2 · 공속 1/초 · 사거리 16m"</returns>
         private static string TurretLine(TurretPieceData piece)
         {
@@ -166,10 +169,6 @@ namespace WagonSystem
             {
                 case EWagonPartKind.Turret:
                     if (data is TurretPieceData turret) text.Append($"\n{TurretLine(turret)}");
-                    break;
-                case EWagonPartKind.Castle:
-                    text.Append("\n마차에 하나만");
-                    if (data is TurretPieceData castle) text.Append($"\n{TurretLine(castle)}");
                     break;
                 case EWagonPartKind.Barracks:
                     if (data is BarracksPieceData barracks) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize(1)}명 ({barracks.UnitLifetime:0}초간 싸움)");

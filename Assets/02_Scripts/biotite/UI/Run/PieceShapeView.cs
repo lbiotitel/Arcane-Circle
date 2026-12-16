@@ -5,45 +5,76 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 툴팁 오른쪽 위에 기물이 차지하는 칸 모양을 작은 격자로 그린다
+    // 툴팁 오른쪽 위에 기물이 차지하는 칸과 효과가 닿는 칸을 작은 격자로 그린다
     public class PieceShapeView : MonoBehaviour
     {
-        private const float CELL = 18f;   // 한 칸 크기 (UI 단위)
-        private const float STEP = 20f;   // 칸과 칸 사이 간격을 더한 거리
+        private const float MAX_STEP = 20f;   // 칸과 칸 사이 거리의 최대 (UI 단위)
+        private const float MAX_SIZE = 90f;   // 격자가 커져도 글을 가리지 않는 한 변의 최대
+        private const float GAP = 2f;         // 칸 사이 간격
+        private const float RIM = 3f;         // 범위가 있을 때 기물 칸에 두르는 테두리 두께
 
-        [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.08f);   // 감싸는 네모 안의 빈 칸
-        private readonly List<Image> cells = new List<Image>();
+        [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.08f);   // 격자 안의 빈 칸
+        [SerializeField] private Color reachColor = new Color(0.4f, 1f, 0.45f, 0.6f);   // 효과가 닿는 칸, 조립판과 같은 초록
 
-        /// <summary>회전한 모양을 감싸는 네모에 차지하는 칸은 기물 색, 빈 칸은 어둡게 그린다.</summary>
-        /// <param name="data">기물</param>
-        /// <param name="rotation">시계 방향 90° 단계</param>
-        public void Show(WagonPartData data, int rotation)
+        private readonly List<Image> cells = new List<Image>();   // 칸 바탕
+        private readonly List<Image> cores = new List<Image>();   // 바탕 안쪽의 기물 색
+
+        /// <summary>차지하는 칸은 기물 색, 효과가 닿는 칸은 초록, 나머지는 어둡게 그린다 (범위가 있으면 기물 칸에 흰 테두리, 그 칸에도 닿으면 초록 테두리).</summary>
+        /// <param name="part">기물, 아직 안 놓은 기물이어도 된다</param>
+        public void Show(PlacedPart part)
         {
-            HashSet<Vector2Int> shape = new HashSet<Vector2Int>(data.GetCells(rotation));
-            Vector2Int size = data.GetSize(rotation);
-            ((RectTransform)transform).sizeDelta = (Vector2)size * STEP;
-            while (cells.Count < size.x * size.y) cells.Add(CreateCell());
+            HashSet<Vector2Int> shape = new HashSet<Vector2Int>(part.Cells);
+            HashSet<Vector2Int> reach = new HashSet<Vector2Int>(PieceLinks.Reach(part));
+            Vector2Int min = Vector2Int.zero;
+            Vector2Int max = part.Data.GetSize(part.Rotation) - Vector2Int.one;
+            foreach (Vector2Int cell in reach)
+            {
+                min = Vector2Int.Min(min, cell);
+                max = Vector2Int.Max(max, cell);
+            }
+            Vector2Int size = max - min + Vector2Int.one;
+            float step = Mathf.Min(MAX_STEP, Mathf.Floor(MAX_SIZE / Mathf.Max(size.x, size.y)));
+            ((RectTransform)transform).sizeDelta = (Vector2)size * step;
+            while (cells.Count < size.x * size.y) AddCell();
             for (int i = 0; i < cells.Count; i++)
             {
                 bool used = i < size.x * size.y;
                 cells[i].gameObject.SetActive(used);
                 if (!used) continue;
-                Vector2Int cell = new Vector2Int(i % size.x, i / size.x);
-                cells[i].rectTransform.anchoredPosition = new Vector2(cell.x * STEP, -cell.y * STEP);
-                cells[i].color = shape.Contains(cell) ? data.Color : emptyColor;
+                Vector2Int cell = min + new Vector2Int(i % size.x, i / size.x);
+                bool filled = shape.Contains(cell);
+                bool reached = reach.Contains(cell);
+                cells[i].rectTransform.anchoredPosition = new Vector2(i % size.x, -(i / size.x)) * step;
+                cells[i].rectTransform.sizeDelta = Vector2.one * (step - GAP);
+                cells[i].color = reached ? reachColor : !filled ? emptyColor : reach.Count > 0 ? Color.white : part.Data.Color;
+                cores[i].gameObject.SetActive(filled && reach.Count > 0);
+                cores[i].color = part.Data.Color;
             }
         }
 
-        /// <summary>칸 네모 하나를 만든다.</summary>
-        /// <returns>만든 네모</returns>
-        private Image CreateCell()
+        /// <summary>칸 바탕과 그 안쪽 네모를 하나씩 만든다.</summary>
+        private void AddCell()
         {
-            Image cell = new GameObject("Cell", typeof(RectTransform)).AddComponent<Image>();
-            cell.raycastTarget = false;
-            cell.rectTransform.SetParent(transform, false);
+            Image cell = CreateImage(transform);
             cell.rectTransform.anchorMin = cell.rectTransform.anchorMax = cell.rectTransform.pivot = new Vector2(0f, 1f);
-            cell.rectTransform.sizeDelta = Vector2.one * CELL;
-            return cell;
+            cells.Add(cell);
+            Image core = CreateImage(cell.transform);
+            core.rectTransform.anchorMin = Vector2.zero;
+            core.rectTransform.anchorMax = Vector2.one;
+            core.rectTransform.offsetMin = Vector2.one * RIM;
+            core.rectTransform.offsetMax = -Vector2.one * RIM;
+            cores.Add(core);
+        }
+
+        /// <summary>네모 그림 하나를 만든다.</summary>
+        /// <param name="parent">붙일 곳</param>
+        /// <returns>만든 네모</returns>
+        private static Image CreateImage(Transform parent)
+        {
+            Image image = new GameObject("Cell", typeof(RectTransform)).AddComponent<Image>();
+            image.raycastTarget = false;
+            image.rectTransform.SetParent(parent, false);
+            return image;
         }
     }
 }

@@ -36,23 +36,26 @@ namespace RunSystem.Tests
             Assert.IsTrue(record.IsCleared);
         }
 
-        // 덱에는 다른 종족 성만 빠지고, 시작 패는 고른 종족의 성과 종족을 가리지 않은 기물로 준다
+        // 시작 기물은 그 종족이 정한 셋이고 첫째만 타워다, 타워는 상점에 없고 나머지 둘은 꼭 있다
         [Test]
-        public void Deck_ExcludesOtherCastlesAndIgnoresFaction()
+        public void Deck_GivesStartersAndHidesTowers()
         {
             List<WagonPartData> pieces = new List<WagonPartData>();
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
             FactionData orc = AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset");
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
-            List<WagonPartData> hand = deck.Begin(orc);
-            Assert.AreEqual(3, hand.Count);
-            Assert.AreSame(orc.Castle, hand.Find(piece => piece.Kind == EWagonPartKind.Castle));
-            Assert.LessOrEqual(deck.Pieces.Count, 101);
+            CollectionAssert.AreEqual(new[] { "orccastle", "goblincamp", "meat_oven" }, deck.Begin(orc).Select(piece => piece.Id));
+            Assert.LessOrEqual(deck.Pieces.Count, 100);
             Assert.IsFalse(deck.Pieces.Any(piece => piece.NotSold));
-            Assert.IsTrue(deck.Pieces.All(piece => piece.Kind != EWagonPartKind.Castle || piece == orc.Castle));
-            HashSet<EFaction> origins = new HashSet<EFaction>();
-            for (int i = 0; i < 100; i++) foreach (WagonPartData piece in deck.Begin(orc)) origins.Add(piece.Faction);
-            Assert.Greater(origins.Count, 2);
+            Assert.IsFalse(deck.Pieces.Any(piece => piece.IsTower));
+            foreach (string guid in AssetDatabase.FindAssets("t:FactionData"))
+            {
+                FactionData faction = AssetDatabase.LoadAssetAtPath<FactionData>(AssetDatabase.GUIDToAssetPath(guid));
+                deck.Begin(faction);
+                Assert.AreEqual(3, faction.Starters.Count, faction.name);
+                Assert.IsTrue(faction.Starters[0].IsTower, faction.name);
+                Assert.IsTrue(faction.Starters.Skip(1).All(deck.Pieces.Contains), faction.name);
+            }
         }
 
         // 첫 판에는 유니크·레전드가 나오지 않고, 늦은 판에는 네 등급이 모두 나온다

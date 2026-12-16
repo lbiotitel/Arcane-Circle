@@ -20,11 +20,13 @@ namespace UISystem
         [SerializeField] private Color deckColor = new Color(1f, 1f, 1f, 0.05f);
         private readonly List<Renderer> tiles = new List<Renderer>();
         private Transform tileRoot;
+        private bool showsEmpty;   // 바닥이 없는 칸도 보일지 (판자를 끄는 동안만)
 
         [SerializeField] private Color reachColor = new Color(0.4f, 1f, 0.45f, 0.35f);      // 효과가 닿는 칸
         [SerializeField] private Color receiverColor = new Color(0.05f, 0.85f, 0.15f, 1f);    // 효과를 받는 기물
         [SerializeField] private Color giverColor = new Color(0.05f, 0.35f, 1f, 1f);     // 효과를 주는 기물
         [SerializeField] private Color sourceColor = Color.white;                           // 마우스를 올렸거나 끄는 기물
+        [SerializeField] private Color mergeColor = new Color(1f, 0.75f, 0.1f, 1f);        // 상점 기물과 합칠 수 있는 기물
         [SerializeField] private Material outlineMaterial;
         private readonly List<PieceOutline> outlines = new List<PieceOutline>();
         private int outlineCount;   // 켜진 아웃라인 수
@@ -61,16 +63,26 @@ namespace UISystem
             SetVisible(false);
         }
 
-        /// <summary>효과 표시를 지우고 타일 색을 바닥·빈 칸에 맞춰 다시 칠한다.</summary>
+        /// <summary>효과 표시를 지우고 타일을 바닥·빈 칸에 맞춰 다시 칠한다 (빈 칸은 판자를 끌 때만 보인다).</summary>
         public void Refresh()
         {
             for (int i = 0; i < tiles.Count; i++)
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
-                Paint(tiles[i], layout.IsDeck(cell) ? deckColor : emptyColor);
+                bool deck = layout.IsDeck(cell);
+                tiles[i].gameObject.SetActive(deck || showsEmpty);
+                Paint(tiles[i], deck ? deckColor : emptyColor);
             }
             foreach (PieceOutline outline in outlines) outline.Hide();
             outlineCount = 0;
+        }
+
+        /// <summary>바닥이 없는 빈 칸도 보일지 정한다.</summary>
+        /// <param name="visible">보일지</param>
+        public void SetEmptyVisible(bool visible)
+        {
+            showsEmpty = visible;
+            Refresh();
         }
 
         /// <summary>효과가 닿는 칸을 칠하고 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
@@ -87,6 +99,14 @@ namespace UISystem
                 if (part.Data.Kind == EWagonPartKind.Plank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
                 else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
             }
+        }
+
+        /// <summary>상점 기물과 합칠 수 있는 기물에 아웃라인을 켠다.</summary>
+        /// <param name="parts">합칠 수 있는 기물</param>
+        public void ShowMergeable(IReadOnlyList<PlacedPart> parts)
+        {
+            Refresh();
+            foreach (PlacedPart part in parts) Outline(part, mergeColor, mergeColor);
         }
 
         /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>
@@ -139,6 +159,7 @@ namespace UISystem
             if (tileRoot == null) return;
             tileRoot.gameObject.SetActive(visible);
             if (visible) return;
+            showsEmpty = false;
             HideGhost();
             Refresh();
         }

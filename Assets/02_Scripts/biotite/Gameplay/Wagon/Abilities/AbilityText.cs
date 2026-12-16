@@ -8,7 +8,7 @@ namespace WagonSystem
         /// <summary>능력 한 줄을 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="level">기물 레벨</param>
-        /// <returns>예: "우리 병사 10명이 죽을 때마다 주변 8칸 포탑 공격력 +5%"</returns>
+        /// <returns>예: "병사 사망 ×10: 주변 8칸 포탑 공격력 +5%"</returns>
         public static string Line(PieceAbility ability, int level)
         {
             return $"{Condition(ability, level)}: {ShortEffect(ability, level)}";
@@ -17,7 +17,7 @@ namespace WagonSystem
         /// <summary>언제 발동하는지만 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="level">기물 레벨</param>
-        /// <returns>예: "우리 병사 10명이 죽을 때마다"</returns>
+        /// <returns>예: "병사 사망 ×10"</returns>
         public static string Condition(PieceAbility ability, int level)
         {
             return TriggerText(ability, ability.GetEvery(level));
@@ -64,11 +64,11 @@ namespace WagonSystem
         /// <returns>문구, 제한이 없으면 빈 글</returns>
         private static string Limit(PieceAbility ability)
         {
-            if (ability.MaxTimes == 0) return string.Empty;
-            return $" ({(ability.TimesPerPart ? "기물마다" : "대결마다")} {ability.MaxTimes}번)";
+            if (ability.MaxTimes == 0 || (ability.Trigger == ETrigger.Timer && ability.MaxTimes == 1)) return string.Empty;
+            return $" ({(ability.TimesPerPart ? "기물마다" : "최대")} {ability.MaxTimes}번)";
         }
 
-        /// <summary>언제 발동하는지 쓴다.</summary>
+        /// <summary>언제 발동하는지 "무엇 ×몇 번"으로 짧게 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="every">몇 번째 사건마다인지</param>
         /// <returns>문구</returns>
@@ -76,69 +76,67 @@ namespace WagonSystem
         {
             string hp = ability.Condition.DescribeHp();
             if (hp.Length > 0) return hp;
-            bool many = every > 1f;
-            string kinds = PartFilter.Describe(ability.TriggerKinds, ability.TriggerTags);
-            string subject = WithParticle(kinds, "이", "가");
+            string times = every > 1f ? $" ×{every:0}" : string.Empty;
+            bool ours = ability.TriggerSide == ETriggerSide.Ours;
+            bool self = ours && ability.TriggerArea == ENeighborArea.Self;
+            bool all = ours && ability.TriggerArea == ENeighborArea.All;
+            bool filtered = ability.TriggerKinds.Count > 0 || ability.TriggerTags.Count > 0;
             string source = ability.TriggerSide switch
             {
-                ETriggerSide.Enemy => "적",
-                ETriggerSide.Both => "어느 편이든",
-                _ => ability.TriggerArea == ENeighborArea.All ? "우리" : EquipmentText.AreaName(ability.TriggerArea),
+                ETriggerSide.Enemy => "적 ",
+                ETriggerSide.Both => "양쪽 ",
+                _ => self || all ? string.Empty : $"{EquipmentText.AreaName(ability.TriggerArea)} ",
             };
-            bool self = ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self;
-            string who = self ? string.Empty : $"{source} {subject} ";
-            string times = many ? $"{every:0}번 " : string.Empty;
-            string status = ability.FiltersStatus ? StatusStyle.GetName(ability.TriggerStatus) : string.Empty;
-            string afflicted = ability.FiltersStatus ? $"{status}에 걸린 적을 " : string.Empty;
+            string part = $"{(all && !filtered ? "우리 " : source)}{PartFilter.Describe(ability.TriggerKinds, ability.TriggerTags)} ";
+            string who = self ? string.Empty : part;
+            string units = $"{(self ? "이곳 " : source)}{(ability.FiltersStatus ? $"{StatusStyle.GetName(ability.TriggerStatus)} 걸린 " : string.Empty)}병사";
+            string status = ability.FiltersStatus ? StatusStyle.GetName(ability.TriggerStatus) : "상태이상";
             switch (ability.Trigger)
             {
                 case ETrigger.DuelStart:
-                    return "대결 시작 시";
+                    return "대결 시작";
                 case ETrigger.Timer:
-                    return ability.MaxTimes == 1 ? $"대결 시작 {every:0.#}초 후" : $"{every:0.#}초마다";
+                    return ability.MaxTimes == 1 ? $"{every:0.#}초 후" : $"{every:0.#}초마다";
                 case ETrigger.Fired:
-                    if (self) return many ? $"{every:0}번째 공격마다" : "공격할 때마다";
-                    return $"{who}{times}공격할 때마다";
+                    return $"{who}공격{times}";
                 case ETrigger.Broken:
-                    return self ? "부서질 때" : $"{source} {(many ? $"{kinds} {every:0}개가" : subject)} {(ability.MaxTimes == 1 ? "부서지면" : "부서질 때마다")}";
+                    return $"{who}파괴{times}";
                 case ETrigger.Hit:
-                    if (ability.FiltersStatus) return $"{who}{afflicted}{times}맞힐 때마다";
-                    if (self) return many ? $"{every:0}번째 명중마다" : "맞힌 적에게";
-                    return $"{who}{(many ? $"{times}맞힐 때마다" : "맞힌 적에게")}";
+                    return $"{who}{(ability.FiltersStatus ? $"{status} 걸린 적 " : string.Empty)}명중{times}";
                 case ETrigger.StatusApplied:
-                    return $"{who}{(ability.FiltersStatus ? WithParticle(status, "을", "를") : "상태이상을")} {times}걸 때마다";
+                    return $"{(self ? "직접 " : all && !filtered ? string.Empty : who)}{status}{(times.Length > 0 ? times : " 부여")}";
                 case ETrigger.Struck:
-                    return $"{who}{times}맞을 때마다";
+                    return $"{who}피격{times}";
                 case ETrigger.Hurt:
-                    return $"{who}{times}체력을 잃을 때마다";
+                    return $"{who}체력 손실{times}";
                 case ETrigger.Critical:
-                    return self ? $"치명타가 {times}날 때마다" : $"{source} {(ability.TriggerKinds.Count > 0 ? $"{kinds} " : string.Empty)}치명타 {(many ? $"{every:0}번" : "한 번")}마다";
+                    return $"{who}치명타{times}";
                 case ETrigger.Blasted:
-                    return $"{source} {WithParticle(kinds, "이", "가")} {times}터질 때마다";
+                    return $"{part}폭발{times}";
                 case ETrigger.Destroyed:
-                    return $"{who}적 기물을 {times}부술 때마다";
+                    return $"{(all && !filtered ? string.Empty : who)}적 기물 파괴{times}";
                 case ETrigger.ThornsDealt:
-                    return $"{who}가시로 피해를 {times}줄 때마다";
+                    return $"{who}가시 피해{times}";
                 case ETrigger.Activated:
-                    return $"{who}능력을 {times}발동할 때마다";
+                    return $"{who}능력 발동{times}";
                 case ETrigger.Healed:
-                    return "체력 회복 효과가 발동할 때마다";
+                    return "체력 회복";
                 case ETrigger.SquadOut:
-                    return $"{(self ? string.Empty : $"{source} {(ability.TriggerKinds.Count > 0 ? $"{kinds}의 " : string.Empty)}")}부대가 {times}나올 때마다";
+                    return $"{(self ? string.Empty : filtered ? part : source)}부대 출전{times}";
                 case ETrigger.UnitSpawned:
-                    return $"{(self ? "이곳의" : source)} 병사{(many ? $" {every:0}명이" : "가")} 나올 때마다";
+                    return $"{units} 등장{times}";
                 case ETrigger.ChampionWon:
-                    return "우리 투사가 이기면";
+                    return "투사 승리";
                 case ETrigger.EnergySpent:
-                    return ability.MaxTimes == 1 ? $"행동력을 {every:0} 쓰면" : $"행동력을 {every:0} 쓸 때마다";
+                    return $"행동력 {every:0} 소모";
                 case ETrigger.EnergyFull:
-                    return $"행동력이 가득 찬 채 {every:0.#}초가 지나면";
+                    return $"행동력 가득 {every:0.#}초";
                 case ETrigger.Shielded:
-                    return $"{(self ? "자기가" : $"{source} {subject}")} 보호막을 {every:0} 얻을 때마다";
+                    return $"{who}보호막 {every:0} 획득";
                 case ETrigger.DamageShared:
-                    return $"대신 받은 피해 {every:0}마다";
+                    return $"대신 받은 피해 {every:0}";
                 default:
-                    return $"{(self ? "이곳의" : source)} {(ability.FiltersStatus ? $"{status}에 걸린 " : string.Empty)}병사{(many ? $" {every:0}명이" : "가")} 죽을 때마다";
+                    return $"{units} 사망{times}";
             }
         }
 

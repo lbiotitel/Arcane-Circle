@@ -10,16 +10,6 @@ namespace GameEvents
     {
     }
 
-    // 스킬 등록 시트를 열어 달라는 요청 (몬스터 도감 시트의 스킬 등록 탭)
-    public struct SkillUIOpenRequestedEvent
-    {
-    }
-
-    // 몬스터 도감 시트를 열어 달라는 요청 (스킬 등록 시트의 몬스터 도감 탭)
-    public struct BestiaryOpenRequestedEvent
-    {
-    }
-
     // 디버그 콘솔이 열리거나 닫혔을 때
     public struct ConsoleToggledEvent
     {

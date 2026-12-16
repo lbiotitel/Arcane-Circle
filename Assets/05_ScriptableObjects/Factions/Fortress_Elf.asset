@@ -27,7 +27,6 @@ MonoBehaviour:
   hipHeight: 1.5
   wheelModel: {fileID: 0}
   crystalModel: {fileID: 5605842148302831734, guid: 3235a4305f654ba4b982c037c274b8be, type: 3}
-  circleModel: {fileID: 7892795267897724745, guid: 4dc54a0bea2e21a47a18ba7439894369, type: 3}
   thighModel: {fileID: 0}
   shinModel: {fileID: 0}
   footModel: {fileID: 0}

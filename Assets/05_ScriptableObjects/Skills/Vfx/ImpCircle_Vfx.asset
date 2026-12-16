@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ImpCircle_Vfx
   m_EditorClassIdentifier: Biotite::Skills.SkillVfxData
   prefab: {fileID: 4349867569923141808, guid: b469a17a254b8814eb1b69d3c3f3e44a, type: 3}
-  scale: 1
+  scale: 0.5
   spawnOrigin: 0
   motionType: 1
   duration: 0.7

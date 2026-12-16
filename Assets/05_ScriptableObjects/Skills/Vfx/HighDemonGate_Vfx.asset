@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HighDemonGate_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2109998142212410232, guid: 79a72aec277cd6b45916cbaa19a75d93, type: 3}
-  scale: 0.38
+  scale: 0.19
   spawnOrigin: 0
   motionType: 2
   duration: 0.2

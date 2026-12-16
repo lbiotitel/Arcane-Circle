@@ -71,6 +71,19 @@ namespace RunSystem.Tests
             CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout, ghost, origin).Receivers);
         }
 
+        // 툴팁의 범위는 맞닿은 칸은 넷, 앞쪽은 두 칸까지, 마차 전체는 없다
+        [TestCase(ENeighborArea.Adjacent, 4)]
+        [TestCase(ENeighborArea.Around, 8)]
+        [TestCase(ENeighborArea.Front, 2)]
+        [TestCase(ENeighborArea.Row, 4)]
+        [TestCase(ENeighborArea.OnTop, 1)]
+        [TestCase(ENeighborArea.All, 0)]
+        public void Reach_EachArea_CountsCellsWithinLimit(ENeighborArea area, int expected)
+        {
+            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
+            Assert.AreEqual(expected, PieceLinks.Reach(giver).Count);
+        }
+
         // 우리 편 사건에 반응하는 능력을 만든다
         private static PieceAbility Ability(ETrigger trigger, ENeighborArea triggerArea, ENeighborArea targetArea, EWagonPartKind kind)
         {

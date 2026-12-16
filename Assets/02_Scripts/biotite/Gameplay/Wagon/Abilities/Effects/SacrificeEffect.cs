@@ -16,7 +16,7 @@ namespace WagonSystem
             RunnerPart victim = null;
             foreach (RunnerPart body in context.Targets)
             {
-                if (body.Part == context.Owner || body.Part.Data.Kind == EWagonPartKind.Castle) continue;
+                if (body.Part == context.Owner || body.Part.Data.IsTower) continue;
                 if (victim == null || body.Part.Data.Price < victim.Part.Data.Price) victim = body;
             }
             if (victim == null) return;

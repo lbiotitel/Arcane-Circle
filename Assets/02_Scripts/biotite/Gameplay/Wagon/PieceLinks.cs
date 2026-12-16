@@ -6,6 +6,8 @@ namespace WagonSystem
     // 기물 하나가 효과를 주는 칸·기물과, 그 기물에 효과를 주는 기물을 찾은 결과 (그리지 않고 계산만 한다)
     public class PieceLinks
     {
+        private const int REACH_LIMIT = 2;   // 줄·앞쪽처럼 끝까지 닿는 범위를 그림에 보일 칸 수
+
         private readonly List<Vector2Int> cells = new List<Vector2Int>();
         private readonly List<PlacedPart> receivers = new List<PlacedPart>();
         private readonly List<PlacedPart> givers = new List<PlacedPart>();
@@ -26,12 +28,7 @@ namespace WagonSystem
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
                 if (!layout.IsDeck(cell, ignore)) continue;
-                foreach (ENeighborArea area in areas)
-                {
-                    if ((part.Covers(cell) && area != ENeighborArea.OnTop) || !WagonLayout.ReachesCell(part, cell, area)) continue;
-                    cells.Add(cell);
-                    break;
-                }
+                if (Reaches(part, cell, areas)) cells.Add(cell);
             }
             foreach (PlacedPart other in layout.Placed)
             {
@@ -39,6 +36,32 @@ namespace WagonSystem
                 if (Gives(part, other)) receivers.Add(other);
                 if (Gives(other, part) || Feeds(other, part)) givers.Add(other);
             }
+        }
+
+        /// <summary>조립판과 상관없이 효과가 닿는 칸을 기물의 왼쪽 위 칸 기준으로 찾는다 (기물에서 2칸까지).</summary>
+        /// <param name="part">볼 기물, 아직 안 놓은 기물이어도 된다</param>
+        /// <returns>닿는 칸, 자기 자신이나 마차 전체에만 주면 빈 목록</returns>
+        public static List<Vector2Int> Reach(PlacedPart part)
+        {
+            HashSet<ENeighborArea> areas = new HashSet<ENeighborArea>();
+            foreach (WagonPartData data in SourcesOf(part)) CollectAreas(data, areas);
+            Vector2Int size = part.Data.GetSize(part.Rotation);
+            List<Vector2Int> reach = new List<Vector2Int>();
+            for (int y = -REACH_LIMIT; y < size.y + REACH_LIMIT; y++)
+                for (int x = -REACH_LIMIT; x < size.x + REACH_LIMIT; x++)
+                    if (Reaches(part, part.Position + new Vector2Int(x, y), areas)) reach.Add(new Vector2Int(x, y));
+            return reach;
+        }
+
+        /// <summary>범위 중 하나라도 그 칸에 닿는지 확인한다 (기물이 차지한 칸은 위에 놓인 기물을 볼 때만 센다).</summary>
+        /// <param name="part">효과를 주는 기물</param>
+        /// <param name="cell">격자 칸</param>
+        /// <param name="areas">범위들</param>
+        /// <returns>닿는지</returns>
+        private static bool Reaches(PlacedPart part, Vector2Int cell, HashSet<ENeighborArea> areas)
+        {
+            foreach (ENeighborArea area in areas) if ((!part.Covers(cell) || area == ENeighborArea.OnTop) && WagonLayout.ReachesCell(part, cell, area)) return true;
+            return false;
         }
 
         /// <summary>그 기물이 쓰는 규칙·능력의 주인 데이터를 모은다 (따라 하는 기물이면 그 기물까지).</summary>

@@ -24,7 +24,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: d48661aa04e2dbd4c881689ce42f8ec7, type: 3}
   blockIcon: {fileID: 21300000, guid: 308d01dc4225040439ae392c7463a14b, type: 3}
   color: {r: 0.35, g: 0.5, b: 0.95, a: 1}
-  kind: 7
+  kind: 1
   tags: 
   shape:
   - {x: 0, y: 0}
@@ -60,7 +60,7 @@ MonoBehaviour:
     - rid: 5861278050403483752
   roundGold: 0
   goldNeedsIntact: 0
-  notSold: 0
+  notSold: 1
   levelModels:
   - {fileID: 1129616657097471921, guid: a214c57f9a57c00409d52e4b9523c16d, type: 3}
   - {fileID: 4823224711080135331, guid: d0900d8ca25838149b0be52bccf3ff92, type: 3}
@@ -96,6 +96,8 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
+  energyCost: 0
+  isTower: 1
   references:
     version: 2
     RefIds:

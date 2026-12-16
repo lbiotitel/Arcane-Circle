@@ -3,7 +3,7 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 판자를 뺀 모든 기물의 체력과, 포탑·막사가 아닌 기물(성 포함)이 마차에 주는 스탯을 대상 스탯에 다시 건다
+    // 판자를 뺀 모든 기물의 체력과, 포탑·막사가 아닌 기물(타워 포함)이 마차에 주는 스탯을 대상 스탯에 다시 건다
     public class WagonStatApplier
     {
         private readonly StatContainer target;
@@ -37,11 +37,12 @@ namespace WagonSystem
         public static void CollectWagonStats(WagonLayout layout, PlacedPart part, List<EquipmentStat> result)
         {
             EWagonPartKind kind = part.Data.Kind;
-            bool fights = kind == EWagonPartKind.Turret || kind == EWagonPartKind.Barracks;
+            bool tower = part.Data.IsTower;
+            bool fights = !tower && kind is EWagonPartKind.Turret or EWagonPartKind.Barracks;
             List<EquipmentStat> extra = new List<EquipmentStat>();
             layout.GetReceivedBonuses(part, extra);
             part.Boosts.AppendTo(extra);
-            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || kind == EWagonPartKind.Castle || WagonLayout.IsPartStat(stat.Type)));
+            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || WagonLayout.IsPartStat(stat.Type)));
             layout.GetPieceStats(part, result);
             result.RemoveAll(stat => fights ? !IsEnergyStat(stat.Type) : WagonLayout.IsPartStat(stat.Type) && stat.Type != EStatType.MaxHp);
             result.AddRange(extra);

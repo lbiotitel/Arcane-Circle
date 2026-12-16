@@ -24,6 +24,7 @@ namespace UISystem
         [SerializeField] private Image icon;
         [SerializeField] private Image gradeLine;      // 블록 바로 아래 등급 색 줄
         [SerializeField] private TMP_Text badgeText;   // 등급 줄 아래 가격·개수
+        [SerializeField] private RectTransform badgePlate;   // 3D 기물 위에 겹칠 때만 켜는 글자 뒤 어두운 판
         [SerializeField] private CanvasGroup group;
         private bool interactable = true;
 
@@ -48,7 +49,7 @@ namespace UISystem
             Data = data;
             Level = level;
             badgeText.text = badge;
-            gradeLine.color = data.Kind == EWagonPartKind.Castle ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 성은 등급이 없다
+            gradeLine.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
             SetRotation(0);
         }
 
@@ -77,10 +78,12 @@ namespace UISystem
             }
         }
 
-        /// <summary>판과 그림을 숨기고 표시와 등급 줄만 남긴다 (포인터는 그대로 칸 모양에서 받는다).</summary>
+        /// <summary>판·그림·등급 줄을 숨기고 어두운 판 위의 표시만 남긴다 (포인터는 그대로 칸 모양에서 받는다).</summary>
         public void ShowBadgeOnly()
         {
             icon.enabled = false;
+            gradeLine.enabled = false;
+            badgePlate.gameObject.SetActive(true);
             foreach (Image cell in cells) cell.color = Color.clear;
         }
 
@@ -92,6 +95,7 @@ namespace UISystem
             Rect.position = screenPosition;
             Rect.localScale = Vector3.one * (cellPixels / (CELL * Rect.parent.lossyScale.x));
             badgeText.rectTransform.localScale = Vector3.one * (OVER_BADGE_SCALE / Rect.localScale.x);
+            badgePlate.localScale = badgeText.rectTransform.localScale;
         }
 
         /// <summary>누를 수 있는지 정하고 못 누르면 흐리게 그린다.</summary>

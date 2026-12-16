@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b52491d952ef0a4c90c51351cd8e9fe, type: 3}
+  m_Name: Theme_Dwarf
+  m_EditorClassIdentifier: Game::RunSystem.MapThemeData
+  groundMaterial: {fileID: 2100000, guid: fab63cc9c9bf1bb41adbcd84758df45e, type: 2}
+  propGroups:
+  - name: "\uB208 \uB36E\uC778 \uC18C\uB098\uBB34"
+    sprites:
+    - {fileID: 21300000, guid: b0c7c1034239c22409160034029a58d8, type: 3}
+    - {fileID: 21300000, guid: 4ffc15245e2d5be49865eefce50eda9b, type: 3}
+    - {fileID: 21300000, guid: 92f19fa5f0f9fc541807fc425c3f9801, type: 3}
+    - {fileID: 21300000, guid: 4ed50f72122ea7f42b7cd950ec0cc71c, type: 3}
+    - {fileID: 21300000, guid: ce4b2de4713142141bbf72e60a1211fb, type: 3}
+    - {fileID: 21300000, guid: 2a8124551bcc0ed4daa6a3ed6d683d73, type: 3}
+    countPerChunk: 75
+    sideRange: {x: 6, y: 29}
+    sizeRange: {x: 1.2, y: 2.6}
+    brightnessRange: {x: 0.6, y: 1}
+  - name: "\uBC14\uC704\uC0B0"
+    sprites:
+    - {fileID: 21300000, guid: 94025d86d345eff4fa7a7954d36646f4, type: 3}
+    - {fileID: 21300000, guid: b4b2ffad509a0d54db383094d4684d1b, type: 3}
+    - {fileID: 21300000, guid: 3d30f720572dcbc49a9e924454c2f918, type: 3}
+    - {fileID: 21300000, guid: 245558b0226f6ce4a8426276da6ef544, type: 3}
+    - {fileID: 21300000, guid: 5ce1e4735c016c249befebe3a602c968, type: 3}
+    - {fileID: 21300000, guid: b2b4e90e51e0c0341bc9c62d50a56f83, type: 3}
+    countPerChunk: 24
+    sideRange: {x: 7, y: 29}
+    sizeRange: {x: 1.5, y: 3.6}
+    brightnessRange: {x: 0.65, y: 1}
+  - name: "\uC5BC\uC74C"
+    sprites:
+    - {fileID: 21300000, guid: 6b05fa011f45ade47bab199adebdc2e4, type: 3}
+    - {fileID: 21300000, guid: c6944ac0174f7754797053ccc6fb5269, type: 3}
+    - {fileID: 21300000, guid: 1f2b29a89bcfd51408e2a6bc123cb46a, type: 3}
+    countPerChunk: 10
+    sideRange: {x: 4, y: 20}
+    sizeRange: {x: 1, y: 1.7}
+    brightnessRange: {x: 0.85, y: 1}
+  - name: "\uB3CC"
+    sprites:
+    - {fileID: 21300000, guid: a782ba597ee164648ab8a4bb20382996, type: 3}
+    - {fileID: 21300000, guid: a65d6637156dff6468828590793b57a4, type: 3}
+    countPerChunk: 18
+    sideRange: {x: 1.8, y: 19}
+    sizeRange: {x: 1, y: 1.5}
+    brightnessRange: {x: 0.85, y: 1}
+  - name: "\uB208\uC0AC\uB78C"
+    sprites:
+    - {fileID: 21300000, guid: 76ba8baf71f95cf4094f6a2d68a6c262, type: 3}
+    - {fileID: 21300000, guid: e3d1f7ca4c93b7742ab1c37d8a27058a, type: 3}
+    countPerChunk: 1
+    sideRange: {x: 3, y: 9}
+    sizeRange: {x: 1.1, y: 1.3}
+    brightnessRange: {x: 1, y: 1}
+  fogColor: {r: 0.27, g: 0.36, b: 0.5, a: 1}

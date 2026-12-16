@@ -10,18 +10,18 @@ namespace RunSystem.Tests
     public class RunShopSellTests
     {
         private WagonPartData piece;
-        private WagonPartData castle;
+        private WagonPartData tower;
         private WagonPartData plank;
         private WagonLayout layout;
         private CurrencyContainer wallet;
         private RunShop shop;
 
-        // 35골드 기물·성·판자와 3×3 차대를 만든다
+        // 35골드 기물·타워·판자와 3×3 차대를 만든다
         [SetUp]
         public void SetUp()
         {
             piece = CreatePiece(EWagonPartKind.Armor);
-            castle = CreatePiece(EWagonPartKind.Castle);
+            tower = CreateTower();
             plank = CreatePiece(EWagonPartKind.Plank);
             layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             wallet = new CurrencyContainer();
@@ -33,7 +33,7 @@ namespace RunSystem.Tests
         public void TearDown()
         {
             Object.DestroyImmediate(piece);
-            Object.DestroyImmediate(castle);
+            Object.DestroyImmediate(tower);
             Object.DestroyImmediate(plank);
         }
 
@@ -69,12 +69,12 @@ namespace RunSystem.Tests
             Assert.AreEqual(52d, wallet.Get(ECurrencyType.Gold));
         }
 
-        // 성은 마차에서도 창고에서도 팔 수 없다
+        // 타워는 마차에서도 창고에서도 팔 수 없다
         [Test]
-        public void TrySell_Castle_ReturnsFalse()
+        public void TrySell_Tower_ReturnsFalse()
         {
-            Assert.IsTrue(layout.TryRestore(castle, new Vector2Int(3, 3), 0, 1));
-            layout.AddToStorage(castle);
+            Assert.IsTrue(layout.TryRestore(tower, new Vector2Int(3, 3), 0, 1));
+            layout.AddToStorage(tower);
 
             Assert.IsFalse(shop.TrySell(layout.Placed[0]));
             Assert.IsFalse(shop.TrySellStored(0));
@@ -91,6 +91,17 @@ namespace RunSystem.Tests
 
             Assert.IsFalse(shop.TrySell(placedPlank));
             Assert.AreEqual(2, layout.Placed.Count);
+        }
+
+        // 종족 타워 하나를 만든다
+        private static TurretPieceData CreateTower()
+        {
+            TurretPieceData data = ScriptableObject.CreateInstance<TurretPieceData>();
+            SerializedObject serialized = new SerializedObject(data);
+            serialized.FindProperty("kind").intValue = (int)EWagonPartKind.Turret;
+            serialized.FindProperty("isTower").boolValue = true;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return data;
         }
 
         // 종류와 가격 35만 정한 기물을 만든다

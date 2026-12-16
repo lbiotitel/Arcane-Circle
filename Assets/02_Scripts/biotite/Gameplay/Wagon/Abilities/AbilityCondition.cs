@@ -61,15 +61,15 @@ namespace WagonSystem
         }
 
         /// <summary>조건을 쓴다 (체력 조건은 언제인지로 따로 쓴다).</summary>
-        /// <returns>예: "행동력이 3보다 적으면 ", 조건이 없으면 빈 글</returns>
+        /// <returns>예: "행동력 3 미만이면 ", 조건이 없으면 빈 글</returns>
         public string Describe()
         {
             string text = check switch
             {
-                EAbilityCheck.EnergyBelow => $"행동력이 {value:0.#}보다 적으면 ",
-                EAbilityCheck.EnergyAtLeast => $"행동력이 {value:0.#} 이상이면 ",
-                EAbilityCheck.HitsPart => "기물을 맞히면 ",
-                EAbilityCheck.TimeOver => $"대결 {value:0}초가 지나면 ",
+                EAbilityCheck.EnergyBelow => $"행동력 {value:0.#} 미만이면 ",
+                EAbilityCheck.EnergyAtLeast => $"행동력 {value:0.#} 이상이면 ",
+                EAbilityCheck.HitsPart => "기물 명중 시 ",
+                EAbilityCheck.TimeOver => $"{value:0}초 후 ",
                 _ => string.Empty,
             };
             if (chance > 0f) text += $"{chance * 100f:0}% 확률로 ";
@@ -79,13 +79,13 @@ namespace WagonSystem
         }
 
         /// <summary>체력 조건이면 언제인지 쓴다.</summary>
-        /// <returns>예: "마차 체력이 50% 아래가 되면", 체력 조건이 아니면 빈 글</returns>
+        /// <returns>예: "마차 체력 50% 미만", 체력 조건이 아니면 빈 글</returns>
         public string DescribeHp()
         {
             return check switch
             {
-                EAbilityCheck.WagonHpBelow => $"마차 체력이 {value * 100f:0}% 아래가 되면",
-                EAbilityCheck.OwnerHpBelow => $"자기 체력이 {value * 100f:0}% 아래가 되면",
+                EAbilityCheck.WagonHpBelow => $"마차 체력 {value * 100f:0}% 미만",
+                EAbilityCheck.OwnerHpBelow => $"자기 체력 {value * 100f:0}% 미만",
                 _ => string.Empty,
             };
         }
