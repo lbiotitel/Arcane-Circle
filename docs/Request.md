@@ -52,6 +52,14 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 적 데이터 id를 옛 파괴 대상 이름(`breakable_*`)에서 몬스터 이름으로 바꿨다: `goblin`, `goblin_thief`, `orc`, `wolf_rider`, `orc_axe_thrower`, `orc_warrior`, `orc_veteran`, `orc_berserker`, `warg_rider`, `orc_warchief`(보스). 유물 `Relic_ArchmageCrown`의 `bossId`도 `breakable_stage10` → `orc_warchief`로 함께 고쳤다. `docs/hoon/Relic.md`에 옛 id가 남아 있으면 바꿔 달라. 또 어드레서블을 `UI`·`Audio`·`Prefab`·`Data`·`Data_Enemy`·`Data_Loot`·`Data_Item`·`Data_Skill` 그룹으로 나눴다 (주소·라벨은 그대로, 전리품만 주소가 `Data/Loot/<이름>`). 새 에셋을 등록할 때 맞는 그룹에 넣어 달라
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
 
+### [hoon → biotite] 비동기 PvP 서버 준비됨, PrepState에 연결 부탁 (2026-12-17)
+- 내용: 12-16 "비동기 PvP용 배치 올리기·상대 받기" 요청에 대한 답. 서버는 **Firebase**(Firestore 데이터베이스 + 익명 로그인)로 정했다. "같은 버전·판의 남의 배치 무작위 1개" 검색을 데이터베이스가 바로 해 주고 웹 콘솔에서 배치를 표로 볼 수 있어서다. PC 빌드라 Firebase SDK(데스크톱 베타) 대신 `UnityWebRequest`로 직접 부른다. 무료 요금제(하루 대결 약 1만 번). 구현·실서버 확인 끝남 (754cc91f). 쓰는 법:
+  - `Pvp.PvpServer.Upload(string json, int round, int trophies)` — 매칭을 누를 때 `JsonUtility.ToJson(snapshot)`을 넘긴다. 게임 버전(`Application.version`)·로그인은 hoon이 처리. 플레이어마다 버전·판당 한 줄만 남고 다시 올리면 덮어쓴다. 실패해도 조용히 넘어간다 (경고 로그만).
+  - `Pvp.PvpServer.FindOpponent(int round, Action<string> found)` — 남의 배치 JSON 문자열을 준다. 같은 판 → ±1판 → ±2판 순서로 찾고, 실패·3초 초과·상대 없음이면 `null`. 콜백은 메인 스레드. JSON → `WagonSnapshot` 변환과 null일 때 `EnemyMatcher`(EnemyWagons.json)로 대신하는 것은 biotite가 해 달라. 로그인은 게임 시작 때 자동으로 미리 한다 (`RuntimeInitializeOnLoadMethod`, biotite 코드 수정 필요 없음).
+  - 검토 의견: (1) 버전이 정확히 같은 배치만 매칭하므로 기물 id·수치를 바꾸면 `Application.version`(지금 0.1.0)을 올려야 옛 배치가 안 섞인다. (2) JSON은 해석하지 않고 그대로 저장, 크기 제한 32KB(지금 배치 최대 3.2KB). 고친 배치를 올리는 조작은 아직 못 막아서 출시 전에 검사를 넣는다. (3) 판 번호는 JSON 안의 `Round`가 아니라 넘긴 `round` 값을 기준으로 쓴다. (4) 트로피는 지금은 저장만 하고 매칭엔 안 쓴다 (사람이 많아지면 반영). (5) 서버 배치는 `Restore`에서 기물이 빠질 수 있으니(없는 id) 빠진 수가 많으면 로컬 배치로 대신하는 게 안전하다.
+  - 제안: 밸런스용으로 대결 결과(승패)도 서버에 남기면 hoon이 기물별 승률 통계를 만들 수 있다. 원하면 대결 끝에 부를 함수를 하나 더 만든다.
+- 관련 파일: `hoon/Pvp/PvpServer.cs`, `biotite/Gameplay/Run/States/PrepState.cs`, `biotite/Gameplay/Run/EnemyMatcher.cs`, `biotite/Gameplay/Wagon/WagonSnapshot.cs`
+
 ## 완료
 
 ### [hoon → biotite] 전리품 에셋에 Addressables DATA 라벨 붙이기 (2026-12-12)
