@@ -20,7 +20,7 @@ namespace UISystem
         private static readonly Color UnselectedKing = new Color(0.45f, 0.45f, 0.5f, 1f);
 
         [SerializeField] private GameObject root;
-        [SerializeField] private List<FactionData> factions = new List<FactionData>();
+        private IReadOnlyList<FactionData> factions;
 
         [SerializeField] private RectTransform kingRow;   // 작은 왕을 늘어놓을 곳 (가로 레이아웃)
         [SerializeField] private Button kingTemplate;     // 꺼 둔 왕 칸 원본 (자식에 UISpriteAnimator 하나)
@@ -50,10 +50,11 @@ namespace UISystem
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
         public event Action OnBack;                  // 타이틀로 돌아감
 
-        /// <summary>왕 칸을 만들고 버튼을 잇는다.</summary>
-        private void Awake()
+        /// <summary>종족마다 왕 칸을 만든다.</summary>
+        /// <param name="list">고를 수 있는 종족, 보일 순서대로</param>
+        public void Init(IReadOnlyList<FactionData> list)
         {
-            kingTemplate.gameObject.SetActive(false);
+            factions = list;
             foreach (FactionData faction in factions)
             {
                 Button button = Instantiate(kingTemplate, kingRow);
@@ -66,6 +67,12 @@ namespace UISystem
                 kings.Add(king);
             }
             selectFrame.SetAsLastSibling();
+        }
+
+        /// <summary>왕 칸 원본을 숨기고 버튼을 잇는다.</summary>
+        private void Awake()
+        {
+            kingTemplate.gameObject.SetActive(false);
             confirmButton.onClick.AddListener(HandleConfirm);
             backButton.onClick.AddListener(HandleBack);
             bigKingRect = (RectTransform)bigKing.transform;
@@ -107,7 +114,11 @@ namespace UISystem
         {
             if (selected == faction) return;
             selected = faction;
-            int index = factions.IndexOf(faction);
+            int index = 0;
+            for (int i = 0; i < kingButtons.Count; i++)
+            {
+                if (factions[i] == faction) index = i;
+            }
             for (int i = 0; i < kingButtons.Count; i++)
             {
                 kingButtons[i].image.color = i == index ? Color.white : UnselectedPlate;

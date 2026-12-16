@@ -1636,14 +1636,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.FactionSelectUI
   root: {fileID: 691970375}
-  factions:
-  - {fileID: 11400000, guid: 37c6c05e5b6a87e48ac07e251e658b9d, type: 2}
-  - {fileID: 11400000, guid: 43f1dde5d274e8b4cb5a03279971c066, type: 2}
-  - {fileID: 11400000, guid: 33b3be3e387b79a4f92c72f1f625c6a8, type: 2}
-  - {fileID: 11400000, guid: 25b05e9630da3e04481230996dac3467, type: 2}
-  - {fileID: 11400000, guid: 895a71ebccae84c4fbaf6f37e843f991, type: 2}
-  - {fileID: 11400000, guid: 5514ea2b4217c734ca0e387696cb2d2b, type: 2}
-  - {fileID: 11400000, guid: b1867bb83daae554189d99f81629f4e0, type: 2}
   kingRow: {fileID: 1066028126}
   kingTemplate: {fileID: 1311359821}
   selectFrame: {fileID: 484593190}

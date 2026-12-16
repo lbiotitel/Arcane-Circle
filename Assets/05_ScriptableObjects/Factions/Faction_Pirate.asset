@@ -47,17 +47,7 @@ MonoBehaviour:
     targetsOne: 0
     effects:
     - rid: 5861278050403483982
-  pieces:
-  - {fileID: 11400000, guid: 51072f216f5e5bf46b94ebcca59034bf, type: 2}
-  - {fileID: 11400000, guid: fa8b691567191a64f89b4767d5f4a6ec, type: 2}
-  - {fileID: 11400000, guid: ca43c08e1934ed64f913c65fbf10935a, type: 2}
-  - {fileID: 11400000, guid: 68988bd4f4fc6a64aadc54739cf398ef, type: 2}
-  - {fileID: 11400000, guid: bed07bc2adbf0ac4fab6bc8648470627, type: 2}
-  - {fileID: 11400000, guid: 683360eaccc4d874fa2529545bd4716f, type: 2}
-  - {fileID: 11400000, guid: 8c3346eed0f66ac4b9963a0379230b92, type: 2}
-  - {fileID: 11400000, guid: 6fd95cf5bbdb62d498fc9c8f3ffc13ba, type: 2}
-  - {fileID: 11400000, guid: a66e6e093da3b4b4480a2c1b6b11e996, type: 2}
-  - {fileID: 11400000, guid: 5249a8199d3cb8a449ca5b89009f5e08, type: 2}
+  castle: {fileID: 11400000, guid: 51072f216f5e5bf46b94ebcca59034bf, type: 2}
   fortress: {fileID: 11400000, guid: 12534e3eb383e5f4a873939cbd48fdff, type: 2}
   references:
     version: 2

@@ -19,6 +19,7 @@ MonoBehaviour:
     m_Address: Prefab/EnemyDeathBlood
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - Prefab
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 

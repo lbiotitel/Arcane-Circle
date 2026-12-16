@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using RunSystem;
 using SceneSystem;
@@ -20,9 +21,12 @@ public class TitleController : MonoBehaviour
         factionSelect.OnBack += HandleBack;
     }
 
-    /// <summary>판에서 돌아왔으면 종족 선택을 바로 연다.</summary>
+    /// <summary>올라온 종족을 종족 선택에 넘기고, 판에서 돌아왔으면 바로 연다.</summary>
     private void Start()
     {
+        List<FactionData> factions = Managers.Resource.GetAll<FactionData>();
+        factions.Sort((a, b) => a.Faction.CompareTo(b.Faction));
+        factionSelect.Init(factions);
         if (Managers.Player.SelectedFaction.HasValue) OpenSelect();
     }
 
@@ -62,8 +66,10 @@ public class TitleController : MonoBehaviour
         Managers.Player.SelectedFaction = faction;
         Managers.Scene.NewTransition()
             .WithOverlay()
+            .LoadResources(Defines.Resource.Label.RUN_SCENE)
             .LoadScene(EScene.RunScene)
             .UnloadScene(EScene.Title)
+            .ReleaseResources(Defines.Resource.Label.TITLE)
             .RunAsync()
             .Forget();
     }

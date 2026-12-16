@@ -19,6 +19,8 @@ MonoBehaviour:
     m_Address: UI/PartTooltipUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
+    - RunScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -26,6 +28,7 @@ MonoBehaviour:
     m_Address: UI/SkillUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -33,6 +36,7 @@ MonoBehaviour:
     m_Address: UI/SkillTooltipUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -40,6 +44,7 @@ MonoBehaviour:
     m_Address: UI/RelicAcquirePopup
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -47,6 +52,7 @@ MonoBehaviour:
     m_Address: UI/BestiaryUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -54,6 +60,7 @@ MonoBehaviour:
     m_Address: UI/RelicInspectUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -61,6 +68,7 @@ MonoBehaviour:
     m_Address: UI/ItemTooltipUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -68,6 +76,7 @@ MonoBehaviour:
     m_Address: UI/OptionUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - GameScene
     - UI
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 

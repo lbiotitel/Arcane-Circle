@@ -13,9 +13,13 @@ public static class Defines
     // Addressables 주소
     public static class Resource
     {
-        // Addressables 라벨
+        // Addressables 라벨, 씬 이름과 같은 라벨은 그 씬에 들어갈 때 올리고 나갈 때 내린다
         public static class Label
         {
+            public const string TITLE = "Title";
+            public const string RUN_SCENE = "RunScene";
+
+            // 오두막(GameScene) 코드가 직접 올리는 종류별 라벨
             public const string DATA = "Data";
             public const string UI = "UI";
             public const string AUDIO = "Audio";
@@ -46,6 +50,9 @@ public static class Defines
         {
             public const string PLAYER_DATA = "Data/PlayerData";
             public const string DEFAULT_STATS = "Data/DefaultStats";
+            public const string RUN_MAP = "Data/Run/RunMap";               // 판 규칙
+            public const string WAGON_DATA = "Data/Run/WagonData";         // 요새 초기 스탯·격자 규격
+            public const string ENEMY_WAGONS = "Data/Run/EnemyWagons";     // 저장된 적 배치 (JSON)
             public const string DEFAULT_ENEMY_STATS = "Data/DefaultEnemyStats";   // 적 전용 기본 스탯
         }
     }
