@@ -1,0 +1,90 @@
+# 운명을 건 선장 (해적 지원 장치, 4칸) — 주사위 왕좌에 앉은 선장이 금화를 튕기고 탁자에 카드가 펼쳐졌다
+size 24 34 24
+levels 1
+piece fate_gambler_captain
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+
+# 갑판 무대
+1 box 1 2 1 22 3 22 hull
+1 box 2 4 3 21 4 21 deck
+1 box 0 2 0 2 6 2 gold
+1 box 21 2 0 23 6 2 gold
+1 box 0 2 21 2 6 23 gold
+1 box 21 2 21 23 6 23 gold
+
+# 주사위 왕좌
+1 box 5 5 12 18 10 20 cloth_white
+1 box 6 11 18 17 25 20 wood_dark
+1 box 7 12 17 16 24 17 cloth_red
+1 box 5 26 17 18 27 21 gold
+1 box 4 11 12 6 14 19 cloth_white
+1 box 17 11 12 19 14 19 cloth_white
+1 box 4 15 12 6 15 19 gold
+1 box 17 15 12 19 15 19 gold
+1 box 4 12 11 5 13 11 cloth_red
+1 box 18 12 11 19 13 11 cloth_red
+1 box 4 7 14 4 8 15 window
+1 box 4 7 17 4 8 18 window
+1 box 9 29 18 14 33 21 bone
+1 box 10 27 18 13 28 20 bone
+1 box 10 30 18 10 31 18 glow_gold
+1 box 13 30 18 13 31 18 glow_gold
+1 box 11 29 18 12 29 18 window
+1 box 11 27 18 11 27 18 window
+
+# 선장
+1 box 8 11 10 15 18 16 cloth_teal
+1 box 11 11 9 12 18 9 cloth_white
+1 box 10 12 9 10 17 9 gold
+1 box 13 12 9 13 17 9 gold
+1 box 8 5 8 10 10 11 cloth_black
+1 box 13 5 8 15 10 11 cloth_black
+1 box 8 5 6 10 6 7 coal
+1 box 13 5 6 15 6 7 coal
+1 box 6 15 11 7 18 14 cloth_teal
+1 box 16 15 11 17 18 14 cloth_teal
+1 box 9 19 10 14 24 15 bone
+1 box 10 22 9 10 22 9 window
+1 box 12 21 9 14 23 9 cloth_black
+1 box 10 18 9 13 19 9 rust
+1 box 6 25 9 17 25 16 cloth_black
+1 box 8 26 10 15 28 15 cloth_black
+1 box 11 26 9 12 27 9 gold
+1 box 15 27 12 17 31 13 cloth_red
+
+# 튕기는 금화와 팔
+1 box 4 14 7 6 16 10 cloth_teal
+1 box 3 17 6 5 18 8 bone
+1 box 3 19 6 4 19 7 gold
+1 box 2 20 6 5 20 7 gold
+1 box 1 21 6 6 22 7 gold
+1 box 2 23 6 5 23 7 gold
+1 box 3 24 6 4 24 7 gold
+1 box 3 21 5 4 22 5 glow_gold
+1 box 4 19 7 4 19 7 gold
+1 box 17 14 7 18 16 10 cloth_teal
+1 box 18 12 5 19 14 7 bone
+
+# 앞 도박 탁자
+1 box 7 5 2 16 8 5 hull
+1 box 6 9 1 17 9 6 gold
+1 box 7 10 2 16 10 5 leaf_deep
+1 box 8 11 2 8 11 3 cloth_white
+1 box 10 11 2 10 11 3 cloth_white
+1 box 12 11 2 12 11 3 cloth_white
+1 box 13 11 2 15 13 4 cloth_red
+1 box 14 12 1 14 12 1 cloth_white
+1 box 8 11 5 10 12 5 gold
+
+# 금화 자루
+1 box 2 5 4 4 8 6 leather
+1 box 19 5 4 21 8 6 leather
+1 box 3 9 5 3 10 5 gold
+1 box 20 9 5 20 10 5 gold
+1 box 3 4 2 4 5 3 gold
+1 box 19 4 2 20 5 3 gold

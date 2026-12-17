@@ -1,0 +1,56 @@
+# 동전 던지기 총 (해적 포탑, 1칸) — 앞뒤가 다른 큰 금화를 빙글 돌리는 나팔총 포탑
+size 12 22 12
+levels 1
+piece coinflip_gun
+head 6 7 6
+muzzle 6 11.5 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 받침
+1 cyl 6 6 2 3 4.8 dock
+1 cyl 6 6 4 5 3 hull
+1 cyl 6 6 6 6 3.8 gold
+1 box 3 2 0 8 4 1 hull
+1 box 4 3 0 7 3 0 gold
+1 box 0 2 8 1 5 10 gold
+1 box 10 2 8 11 5 10 gold
+1 box 0 6 9 0 6 9 glow_gold
+1 box 11 6 9 11 6 9 glow_gold
+
+# 머리: 나팔총
+1 head box 4 7 3 7 9 8 wood
+1 head box 5 8 0 6 10 3 wood_dark
+1 head box 4 10 3 7 12 7 brass
+1 head box 4 9 8 7 10 9 brass
+1 head box 3 11 8 8 11 9 brass
+1 head box 4 12 8 7 13 9 brass
+1 head box 4 8 10 7 8 11 gold
+1 head box 3 9 10 8 10 11 gold
+1 head box 2 11 10 9 11 11 gold
+1 head box 3 12 10 8 13 11 gold
+1 head box 4 14 10 7 14 11 gold
+1 head box 5 9 11 6 9 11 window
+1 head box 4 10 11 7 12 11 window
+1 head box 5 13 11 6 13 11 window
+
+# 도는 금화
+1 head box 5 14 4 6 14 7 iron
+1 head box 4 14 5 7 14 6 gold
+1 head box 3 15 5 8 15 6 gold
+1 head box 2 16 5 9 19 6 gold
+1 head box 3 20 5 8 20 6 gold
+1 head box 4 21 5 7 21 6 gold
+1 head box 5 15 4 6 15 4 brass
+1 head box 4 16 4 7 16 4 brass
+1 head box 3 17 4 8 18 4 brass
+1 head box 4 19 4 7 19 4 brass
+1 head box 5 20 4 6 20 4 brass
+1 head box 5 17 3 6 20 3 bone
+1 head box 4 18 3 7 19 3 bone
+1 head box 4 18 3 4 18 3 window
+1 head box 7 18 3 7 18 3 window
+1 head box 4 16 7 7 19 7 glow_gold
+1 head box 1 11 4 3 12 6 cloth_red
+1 head box 8 11 4 10 12 6 cloth_red

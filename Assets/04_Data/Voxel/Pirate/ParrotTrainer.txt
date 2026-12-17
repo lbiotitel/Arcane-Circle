@@ -1,0 +1,51 @@
+# 앵무새 조련사 (해적 지원 장치, 1칸) — 횃대에 앉은 커다란 앵무새와 훈련용 고리
+size 12 26 12
+levels 1
+piece parrot_trainer
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 횃대 받침
+1 cyl 6 6 2 3 4.4 hull
+1 cyl 6 6 4 4 3 gold
+1 box 5 5 6 6 8 7 wood_dark
+1 box 1 9 6 10 10 7 wood
+1 box 0 9 5 1 10 8 gold
+1 box 10 9 5 11 10 8 gold
+
+# 앵무새 몸
+1 box 4 11 4 7 17 8 cloth_red
+1 box 4 12 3 7 15 3 gold
+1 box 4 18 3 7 22 7 cloth_red
+1 box 5 23 4 6 24 7 cloth_red
+1 box 5 24 6 6 25 8 gold
+1 box 4 19 2 4 21 3 cloth_white
+1 box 7 19 2 7 21 3 cloth_white
+1 box 4 20 2 4 20 2 window
+1 box 7 20 2 7 20 2 window
+1 box 5 18 1 6 20 2 bone
+1 box 5 17 1 6 17 1 coal
+1 box 2 12 5 3 17 8 cloth_blue
+1 box 8 12 5 9 17 8 cloth_blue
+1 box 2 16 4 3 17 7 gold
+1 box 8 16 4 9 17 7 gold
+1 box 2 10 7 2 11 8 leaf
+1 box 9 10 7 9 11 8 leaf
+1 box 5 6 8 6 12 9 cloth_blue
+1 box 4 4 9 7 7 10 leaf
+1 box 4 11 3 4 11 3 gold
+1 box 7 11 3 7 11 3 gold
+
+# 훈련 고리와 먹이
+1 box 8 2 1 9 2 1 gold
+1 box 7 3 1 10 3 1 gold
+1 box 6 4 1 11 5 1 gold
+1 box 7 6 1 10 6 1 gold
+1 box 8 7 1 9 7 1 gold
+1 box 8 4 1 9 5 1 window
+1 box 10 2 1 10 2 2 wood_dark
+1 box 0 2 1 3 3 3 copper
+1 box 1 4 1 2 4 2 hay
+1 box 0 2 9 1 4 11 wood
+1 box 0 5 10 1 5 10 cloth_red

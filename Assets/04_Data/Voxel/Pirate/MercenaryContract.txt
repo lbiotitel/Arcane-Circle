@@ -1,0 +1,44 @@
+# 용병 계약서 (해적 지원 장치, 1칸) — 단검과 금화 주머니로 눌러 둔 용병 계약서 탁자
+size 12 18 12
+levels 1
+piece mercenary_contract
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 술통 탁자
+1 cyl 6 6 2 6 4.2 hull
+1 cyl 6 6 3 3 4.5 iron
+1 cyl 6 6 6 6 4.5 iron
+1 cyl 6 6 7 7 5.4 deck
+
+# 계약서
+1 box 2 8 2 8 8 9 sail
+1 box 2 4 0 8 7 0 sail
+1 box 2 8 0 8 8 1 sail
+1 box 2 3 0 8 3 1 sail
+1 box 3 6 0 7 6 0 window
+1 box 3 5 0 5 5 0 window
+1 box 7 4 0 8 5 0 cloth_red
+1 box 3 9 8 7 9 8 cloth_black
+1 box 3 9 6 6 9 6 cloth_black
+
+# 꽂힌 단검과 금화 주머니
+1 box 4 9 4 5 12 4 steel
+1 box 3 13 4 6 13 4 gold
+1 box 4 14 4 5 16 4 leather
+1 box 4 17 4 5 17 4 gold
+1 box 8 8 3 10 11 5 leather
+1 box 8 12 4 10 12 5 rope
+1 box 9 13 4 9 13 4 gold
+1 box 9 8 1 10 8 2 gold
+1 box 10 9 2 10 9 2 glow_gold
+
+# 깃펜, 초, 의자에 건 칼
+1 box 8 8 8 9 9 9 cloth_black
+1 box 9 10 8 9 15 8 cloth_teal
+1 box 2 9 9 3 11 10 cloth_white
+1 box 2 12 9 2 13 9 fire
+1 box 10 2 0 10 9 0 steel
+1 box 9 3 0 11 3 0 gold
+1 box 0 2 0 1 2 2 gold

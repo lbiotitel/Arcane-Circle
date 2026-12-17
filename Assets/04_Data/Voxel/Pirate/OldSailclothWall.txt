@@ -1,0 +1,54 @@
+# 낡은 돛천 벽 (해적 장갑, 2칸) — 기운 자국투성이 돛천을 돛대 둘 사이에 친 벽
+size 24 22 12
+levels 1
+piece old_sailcloth_wall
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 기둥과 가로대
+1 box 1 2 5 3 19 7 wood_dark
+1 box 20 2 5 22 19 7 wood_dark
+1 box 0 2 4 4 4 8 hull
+1 box 19 2 4 23 4 8 hull
+1 box 1 20 5 3 21 7 gold
+1 box 20 20 5 22 21 7 gold
+1 box 0 17 5 23 18 7 wood
+1 box 3 4 6 20 5 7 wood
+
+# 돛천
+1 box 4 5 4 19 16 5 sail
+1 box 4 12 3 19 14 3 sail
+1 box 5 7 3 18 9 3 sail
+1 box 4 16 3 4 19 4 rope
+1 box 9 16 3 9 19 4 rope
+1 box 14 16 3 14 19 4 rope
+1 box 19 16 3 19 19 4 rope
+1 box 4 4 4 6 4 5 sail
+1 box 17 4 4 19 4 5 sail
+1 box 10 4 4 12 4 5 sail
+
+# 해골과 기운 천
+1 box 9 9 1 14 13 4 bone
+1 box 10 7 1 13 8 3 bone
+1 box 10 10 1 10 11 1 window
+1 box 13 10 1 13 11 1 window
+1 box 11 9 1 12 9 1 window
+1 box 11 7 1 11 7 1 window
+1 box 5 11 2 7 14 2 cloth_teal
+1 box 5 11 1 5 11 1 rope
+1 box 7 14 1 7 14 1 rope
+1 box 16 6 2 18 9 2 cloth_red
+1 box 16 12 2 17 13 2 window
+1 box 18 14 2 19 15 3 hide
+1 box 5 6 3 7 7 3 hide
+
+# 모래주머니와 통
+1 box 1 2 1 5 4 3 hide
+1 box 2 5 1 4 6 3 hide
+1 cyl 20 2.5 2 6 2.2 hull
+1 cyl 20 2.5 4 4 2.4 iron
+1 cyl 20 2.5 7 7 1.8 deck
+1 box 8 2 1 11 3 2 hide
+1 box 13 2 0 15 2 2 rope

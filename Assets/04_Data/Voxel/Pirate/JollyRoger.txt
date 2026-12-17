@@ -1,0 +1,47 @@
+# 해골 깃발 (해적 지원 장치, 1칸) — 뼈로 묶은 깃대에 크게 나부끼는 해골 깃발
+size 12 27 12
+levels 1
+piece jolly_roger
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 바위와 통 받침
+1 cyl 6 6 2 4 4.2 hull
+1 cyl 6 6 3 3 4.5 gold
+1 cyl 6 6 5 5 3.4 deck
+1 box 1 2 1 2 3 2 bone
+1 box 9 2 1 10 3 2 bone
+1 box 4 3 0 7 6 2 bone
+1 box 5 2 0 6 2 1 bone
+1 box 4 4 0 4 4 0 glow_red
+1 box 7 4 0 7 4 0 glow_red
+
+# 깃대
+1 box 10 5 6 11 24 7 wood_dark
+1 box 5 5 6 11 6 7 wood_dark
+1 box 10 25 6 11 26 7 gold
+1 box 2 23 6 10 23 7 wood
+
+# 깃발
+1 box 1 11 5 9 22 6 cloth_black
+1 box 0 13 4 0 21 5 cloth_black
+1 box 2 9 5 4 10 6 cloth_black
+1 box 7 9 5 8 10 6 cloth_black
+1 box 9 12 4 9 21 4 cloth_red
+1 box 2 16 2 7 20 5 bone
+1 box 3 14 2 6 15 4 bone
+1 box 3 17 2 3 18 2 glow_red
+1 box 6 17 2 6 18 2 glow_red
+1 box 4 16 2 5 16 2 window
+1 box 4 14 2 4 14 2 window
+1 box 1 12 4 2 13 4 bone
+1 box 7 12 4 8 13 4 bone
+1 box 3 12 4 6 12 4 bone
+1 box 2 21 4 7 21 4 cloth_red
+
+# 교차한 칼과 금화
+1 box 0 2 8 0 8 8 steel
+1 box 0 4 7 0 4 9 gold
+1 box 9 2 1 11 2 3 gold
+1 box 10 3 2 10 3 2 glow_gold

@@ -1,0 +1,61 @@
+# 선술집 (해적 지원 장치, 2칸) — 불 켜진 창과 맥주잔 간판이 달린 선술집, 문 앞에 술통이 쌓였다
+size 24 24 12
+levels 1
+piece tavern
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 건물
+1 box 2 2 4 21 9 10 hull
+1 box 1 2 3 2 10 4 wood_dark
+1 box 21 2 3 22 10 4 wood_dark
+1 box 1 2 10 2 10 11 wood_dark
+1 box 21 2 10 22 10 11 wood_dark
+1 box 1 10 3 22 10 11 deck
+1 gable 0 11 3 23 11 x roof_teal
+1 box 0 15 7 23 16 7 gold
+1 box 1 2 3 22 2 3 dock
+
+# 합각과 굴뚝
+1 box 8 11 3 15 14 5 plank
+1 gable 7 15 2 16 6 z roof_teal
+1 box 10 12 2 13 14 2 glow_gold
+1 box 11 12 1 12 14 1 wood_dark
+1 box 18 14 7 20 20 9 dock
+1 box 17 21 6 21 21 10 iron
+1 box 18 22 7 19 23 8 smoke
+
+# 문과 창
+1 box 9 2 2 14 8 3 wood_dark
+1 box 10 2 1 13 7 2 glow_gold
+1 box 10 3 1 11 6 1 wood
+1 box 8 9 1 15 9 3 gold
+1 box 4 4 3 7 8 3 glow_gold
+1 box 16 4 3 19 8 3 glow_gold
+1 box 5 4 2 5 8 2 wood_dark
+1 box 18 4 2 18 8 2 wood_dark
+1 box 4 6 2 7 6 2 wood_dark
+1 box 16 6 2 19 6 2 wood_dark
+1 box 3 3 2 8 3 2 deck
+1 box 15 3 2 20 3 2 deck
+1 box 1 5 6 1 8 8 glow_gold
+
+# 맥주잔 간판
+1 box 4 12 1 7 12 2 iron
+1 box 3 8 0 6 11 1 gold
+1 box 3 12 0 6 13 1 cloth_white
+1 box 2 9 0 2 10 0 wood_dark
+1 box 4 8 0 4 10 0 brass
+
+# 술통과 탁자, 럼주병
+1 cyl 18.5 2 2 5 1.9 wood
+1 cyl 18.5 2 3 3 2.1 gold
+1 cyl 21.5 3 2 4 1.4 wood_dark
+1 box 18 6 1 19 7 2 cloth_white
+1 box 1 2 0 4 4 2 plank
+1 box 1 5 0 1 7 0 leaf_deep
+1 box 3 5 1 4 6 2 gold
+1 box 3 7 1 4 7 2 cloth_white
+1 box 9 2 0 14 2 0 cloth_red

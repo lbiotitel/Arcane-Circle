@@ -1,0 +1,49 @@
+# 갈고리 사다리 (해적 지원 장치, 1칸) — 뱃전에 걸친 밧줄 사다리와 쇠갈고리
+size 12 25 12
+levels 1
+piece grapple_ladder
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 뱃전 벽
+1 box 1 2 6 10 14 9 hull
+1 box 0 15 5 11 16 10 gold
+1 box 1 4 5 10 4 5 wood_dark
+1 box 1 8 5 10 8 5 wood_dark
+1 box 1 12 5 10 12 5 wood_dark
+1 box 0 2 5 1 14 10 wood_dark
+1 box 10 2 5 11 14 10 wood_dark
+
+# 사다리
+1 box 3 2 2 3 17 3 rope
+1 box 8 2 2 8 17 3 rope
+1 box 3 3 1 8 3 3 wood
+1 box 3 6 1 8 6 3 wood
+1 box 3 9 1 8 9 3 wood
+1 box 3 12 1 8 12 3 wood
+1 box 3 15 1 8 15 3 wood
+1 box 3 17 3 3 18 8 rope
+1 box 8 17 3 8 18 8 rope
+
+# 큰 갈고리
+1 box 5 17 6 6 22 7 iron
+1 box 4 18 5 7 18 8 steel
+1 box 3 22 6 4 23 7 iron
+1 box 7 22 6 8 23 7 iron
+1 box 1 21 6 2 22 7 iron
+1 box 9 21 6 10 22 7 iron
+1 box 1 19 6 1 20 7 steel
+1 box 10 19 6 10 20 7 steel
+1 box 5 23 6 6 24 7 gold
+1 box 5 21 3 6 22 5 iron
+1 box 5 19 3 6 20 3 steel
+
+# 감긴 밧줄과 칼
+1 cyl 9.5 2.5 2 3 2 rope
+1 cyl 9.5 2.5 4 4 1.2 wood_dark
+1 box 0 2 1 1 3 2 gold
+1 box 0 4 1 0 9 1 steel
+1 box 0 5 0 1 5 2 gold
+1 box 4 9 4 4 11 4 cloth_teal
+1 box 7 9 4 7 11 4 cloth_teal

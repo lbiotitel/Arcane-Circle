@@ -1,0 +1,66 @@
+# 세 개의 해골 주사위 (해적 지원 장치, 3칸) — 해골 눈을 새긴 주사위 셋이 저주 탁자 위를 구른다
+size 24 19 24
+levels 1
+piece three_skull_dice
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+
+# 뒤 탁자
+1 box 1 2 13 22 5 22 hull
+1 box 0 6 12 23 7 23 wood_dark
+1 box 1 8 13 22 8 22 cloth_teal
+1 box 0 8 12 0 9 23 gold
+1 box 23 8 12 23 9 23 gold
+1 box 0 8 23 23 9 23 gold
+1 box 1 2 12 2 5 12 gold
+1 box 21 2 12 22 5 12 gold
+
+# 큰 주사위 둘
+1 box 2 9 14 9 16 21 cloth_white
+1 box 3 17 15 8 17 20 cloth_white
+1 box 3 12 12 8 16 15 bone
+1 box 4 10 12 7 11 14 bone
+1 box 4 13 12 4 14 12 glow_red
+1 box 7 13 12 7 14 12 glow_red
+1 box 5 12 12 6 12 12 window
+1 box 5 10 12 5 10 12 window
+1 box 1 11 16 1 12 17 cloth_red
+1 box 1 14 19 1 15 20 cloth_red
+1 box 14 18 16 15 18 17 window
+1 box 8 18 16 9 18 17 window
+1 box 13 9 14 20 16 21 cloth_black
+1 box 14 17 15 19 17 20 cloth_black
+1 box 14 12 12 19 16 15 bone
+1 box 15 10 12 18 11 14 bone
+1 box 15 13 12 15 14 12 glow_teal
+1 box 18 13 12 18 14 12 glow_teal
+1 box 16 12 12 17 12 12 window
+1 box 16 10 12 16 10 12 window
+1 box 16 18 17 17 18 18 glow_teal
+1 box 4 18 16 4 18 16 cloth_red
+1 box 7 18 19 7 18 19 cloth_red
+
+# 앞 주사위
+1 box 1 2 2 10 3 11 hull
+1 box 2 4 3 9 10 10 gold
+1 box 3 11 4 8 11 9 gold
+1 box 3 6 1 8 10 4 bone
+1 box 4 4 1 7 5 3 bone
+1 box 4 7 1 4 8 1 glow_green
+1 box 7 7 1 7 8 1 glow_green
+1 box 5 6 1 6 6 1 window
+1 box 5 4 1 5 4 1 window
+1 box 1 5 5 1 6 6 window
+1 box 1 8 8 1 9 9 window
+1 box 5 12 6 6 12 7 window
+
+# 금화와 초
+1 box 0 2 0 2 2 1 gold
+1 box 9 2 0 11 3 1 gold
+1 box 10 4 0 10 4 0 glow_gold
+1 box 21 9 13 22 11 14 cloth_white
+1 box 21 12 13 21 13 13 glow_red
+1 box 11 9 13 11 9 15 gold

@@ -1,0 +1,62 @@
+# 밀수품 상자 (해적 짐칸, 2칸) — 거적을 덮은 밀수 상자들 틈으로 금과 술병이 보인다
+size 24 19 12
+levels 1
+piece contraband_crate
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 큰 상자
+1 box 2 2 3 12 10 10 plank
+1 box 1 2 2 2 3 3 wood_dark
+1 box 21 2 2 22 3 3 wood_dark
+1 box 1 2 2 2 11 3 wood_dark
+1 box 12 2 2 13 11 3 wood_dark
+1 box 1 2 2 13 3 3 wood_dark
+1 box 1 10 2 13 11 11 wood_dark
+1 box 3 10 4 11 11 9 gold
+1 box 3 5 2 11 5 2 wood
+1 box 3 8 2 11 8 2 wood
+1 box 4 6 1 9 10 4 bone
+1 box 5 4 1 8 5 3 bone
+1 box 5 7 1 5 8 1 window
+1 box 8 7 1 8 8 1 window
+1 box 6 6 1 7 6 1 window
+1 box 6 4 1 6 4 1 window
+
+# 열린 틈의 물건
+1 box 4 12 5 5 15 6 leaf_deep
+1 box 7 12 5 8 15 6 leaf_deep
+1 box 10 12 5 11 15 6 leaf_deep
+1 box 4 16 5 4 17 5 deck
+1 box 7 16 5 7 17 5 deck
+1 box 10 16 5 10 17 5 deck
+1 box 3 12 7 11 12 9 gold
+1 box 6 13 8 8 13 9 glow_gold
+1 box 10 12 4 11 13 4 cloth_red
+
+# 기댄 뚜껑
+1 box 1 12 10 12 18 11 plank
+1 box 1 15 9 12 16 10 wood_dark
+
+# 작은 상자와 통
+1 box 15 2 5 21 7 10 wood
+1 box 14 2 4 15 8 5 wood_dark
+1 box 21 2 4 22 8 5 wood_dark
+1 box 14 8 4 22 8 11 wood_dark
+1 box 16 3 4 20 6 4 cloth_teal
+1 box 17 4 3 19 5 3 gold
+1 cyl 18.5 8 9 14 2.8 hull
+1 cyl 18.5 8 11 11 3.1 gold
+1 cyl 18.5 8 15 15 2.6 deck
+1 box 18 11 4 19 12 5 gold
+
+# 거적과 바닥 물건
+1 box 12 9 5 14 12 10 cloth_black
+1 box 13 6 4 14 8 9 cloth_black
+1 box 14 2 1 17 4 2 leather
+1 box 15 5 1 16 5 2 gold
+1 box 19 2 0 21 2 2 gold
+1 box 20 3 1 20 3 1 glow_gold
+1 box 5 2 0 8 2 0 rope

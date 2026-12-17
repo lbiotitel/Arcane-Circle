@@ -1,0 +1,79 @@
+# 약탈선 선단 (해적 막사, 4칸) — 갈고리를 앞세운 약탈선 세 척이 물살을 가른다
+size 24 35 24
+levels 1
+piece raider_fleet
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+
+# 물결
+1 box 1 2 1 22 2 22 cloth_teal
+1 box 2 3 2 4 3 2 cloth_white
+1 box 7 3 2 9 3 2 cloth_white
+1 box 12 3 2 14 3 2 cloth_white
+1 box 17 3 2 19 3 2 cloth_white
+1 box 1 3 20 3 3 21 cloth_white
+1 box 7 3 20 9 3 21 cloth_white
+1 box 13 3 20 15 3 21 cloth_white
+1 box 19 3 20 21 3 21 cloth_white
+1 box 0 2 0 1 4 1 gold
+1 box 22 2 0 23 4 1 gold
+
+# 큰 배
+1 box 8 3 7 15 4 21 hull
+1 box 7 5 6 16 8 22 hull
+1 box 9 4 4 14 8 5 hull
+1 box 10 6 2 13 9 3 hull
+1 box 7 9 6 16 9 22 gold
+1 box 8 10 7 15 10 21 deck
+1 box 8 10 17 15 14 21 hull
+1 box 7 15 16 16 15 22 gold
+1 box 9 12 16 14 13 16 glow_gold
+1 box 6 6 8 6 7 9 iron
+1 box 6 6 12 6 7 13 iron
+1 box 6 6 16 6 7 17 iron
+1 box 11 11 11 12 33 12 wood_dark
+1 box 4 30 11 19 30 12 wood
+1 box 5 19 9 18 29 10 sail
+1 box 5 19 9 18 20 9 cloth_red
+1 box 9 23 7 14 27 10 bone
+1 box 10 21 7 13 22 9 bone
+1 box 10 24 7 10 25 7 window
+1 box 13 24 7 13 25 7 window
+1 box 11 23 7 12 23 7 window
+1 box 11 21 7 11 21 7 window
+1 box 13 31 12 16 34 12 cloth_black
+1 box 11 34 11 12 34 12 gold
+1 box 10 8 0 13 11 2 bone
+1 box 11 7 0 12 7 1 bone
+1 box 10 9 0 10 9 0 glow_red
+1 box 13 9 0 13 9 0 glow_red
+
+# 양옆 작은 배
+1 box 2 3 5 5 4 15 wood_dark
+1 box 18 3 5 21 4 15 wood_dark
+1 box 1 5 4 6 7 16 hull
+1 box 17 5 4 22 7 16 hull
+1 box 2 5 2 5 8 3 hull
+1 box 18 5 2 21 8 3 hull
+1 box 1 8 4 6 8 16 rust
+1 box 17 8 4 22 8 16 rust
+1 box 3 9 9 4 21 10 wood_dark
+1 box 19 9 9 20 21 10 wood_dark
+1 box 1 18 8 6 18 8 wood
+1 box 17 18 8 22 18 8 wood
+1 box 1 12 8 6 17 8 cloth_teal
+1 box 17 12 8 22 17 8 cloth_teal
+1 box 3 14 7 4 15 7 bone
+1 box 19 14 7 20 15 7 bone
+1 box 3 22 9 4 23 10 gold
+1 box 19 22 9 20 23 10 gold
+
+# 뱃머리 갈고리
+1 box 3 8 0 4 9 2 iron
+1 box 19 8 0 20 9 2 iron
+1 box 3 5 0 4 7 0 steel
+1 box 19 5 0 20 7 0 steel

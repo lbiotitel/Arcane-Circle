@@ -1,0 +1,66 @@
+# 돌림판 (해적 지원 장치, 2칸) — 세 색으로 나뉜 커다란 돌림판과 금화를 건 탁자
+size 24 24 12
+levels 1
+piece fortune_wheel
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 틀
+1 box 2 2 5 15 4 9 hull
+1 box 4 2 8 5 3 10 wood_dark
+1 box 18 2 8 19 3 10 wood_dark
+1 box 8 5 7 9 12 9 wood_dark
+1 box 2 5 5 3 8 8 wood_dark
+1 box 14 5 5 15 8 8 wood_dark
+
+# 돌림판
+1 box 5 5 5 12 5 7 gold
+1 box 4 6 5 13 6 7 gold
+1 box 3 7 5 14 7 7 gold
+1 box 2 8 5 15 8 7 gold
+1 box 1 9 5 16 16 7 gold
+1 box 2 17 5 15 17 7 gold
+1 box 3 18 5 14 18 7 gold
+1 box 4 19 5 13 19 7 gold
+1 box 5 20 5 12 20 7 gold
+1 box 5 6 4 12 6 5 cloth_white
+1 box 4 7 4 13 7 5 cloth_white
+1 box 3 8 4 14 8 5 cloth_white
+1 box 2 9 4 15 16 5 cloth_white
+1 box 3 17 4 14 17 5 cloth_white
+1 box 4 18 4 13 18 5 cloth_white
+1 box 5 19 4 12 19 5 cloth_white
+1 box 3 14 3 8 19 3 cloth_teal
+1 box 9 14 3 14 19 3 cloth_red
+1 box 4 7 3 13 12 3 gold
+1 box 2 12 3 3 14 3 cloth_teal
+1 box 14 12 3 15 14 3 cloth_red
+1 box 8 6 3 8 20 3 wood_dark
+1 box 2 13 3 15 13 3 wood_dark
+1 box 7 11 2 10 14 3 gold
+1 box 8 12 1 9 13 2 glow_gold
+
+# 칸 그림과 화살
+1 box 5 16 2 6 18 2 glow_teal
+1 box 11 16 2 12 17 2 bone
+1 box 10 9 2 11 10 2 fire
+1 box 5 9 2 6 10 2 cloth_red
+1 box 8 21 3 9 23 5 cloth_black
+1 box 8 20 2 9 21 3 cloth_black
+1 box 1 2 2 1 2 2 gold
+1 box 22 2 2 22 2 2 gold
+
+# 금화 탁자
+1 box 18 2 3 21 5 8 hull
+1 box 17 6 2 22 6 9 cloth_teal
+1 box 18 7 3 19 9 4 gold
+1 box 20 7 3 21 8 4 gold
+1 box 18 7 6 20 9 8 cloth_white
+1 box 19 8 5 19 8 5 window
+1 box 21 7 6 21 8 7 gold
+1 box 18 10 3 18 10 3 glow_gold
+1 box 2 2 1 4 4 3 leather
+1 box 3 5 2 3 5 2 gold
+1 box 18 2 0 20 2 1 gold

@@ -1,0 +1,54 @@
+# 나무 주사위 (해적 지원 장치, 1칸) — 밧줄 그물에 올린 커다란 나무 주사위
+size 12 16 12
+levels 1
+piece wooden_die
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 받침과 밧줄
+1 box 1 2 1 10 3 10 hull
+1 box 1 4 1 2 6 2 rope
+1 box 9 4 1 10 6 2 rope
+1 box 1 4 9 2 6 10 rope
+1 box 9 4 9 10 6 10 rope
+1 box 2 4 2 9 4 9 rope
+1 box 0 2 0 0 5 0 gold
+1 box 11 2 0 11 5 0 gold
+1 box 0 2 11 0 5 11 gold
+1 box 11 2 11 11 5 11 gold
+
+# 주사위
+1 box 2 5 2 9 12 9 wood
+1 box 3 13 3 8 13 8 wood
+1 box 3 6 1 8 11 1 plank
+1 box 1 6 3 1 11 8 plank
+1 box 3 14 3 8 14 8 plank
+1 box 2 5 2 2 12 2 wood_dark
+1 box 9 5 2 9 12 2 wood_dark
+1 box 2 12 2 9 12 2 wood_dark
+1 box 2 12 2 2 12 9 wood_dark
+1 box 2 5 2 9 5 2 wood_dark
+
+# 눈: 앞 5, 옆 3, 위 6
+1 box 3 6 0 4 7 0 cloth_red
+1 box 7 6 0 8 7 0 cloth_red
+1 box 3 10 0 4 11 0 cloth_red
+1 box 7 10 0 8 11 0 cloth_red
+1 box 5 8 0 6 9 0 cloth_red
+1 box 0 6 3 0 7 4 window
+1 box 0 8 5 0 9 6 window
+1 box 0 10 7 0 11 8 window
+1 box 3 15 3 4 15 3 window
+1 box 7 15 3 8 15 3 window
+1 box 3 15 5 4 15 5 window
+1 box 7 15 5 8 15 5 window
+1 box 3 15 7 4 15 7 window
+1 box 7 15 7 8 15 7 window
+
+# 작은 주사위와 금화
+1 box 9 2 0 11 4 1 cloth_white
+1 box 10 3 0 10 3 0 window
+1 box 2 2 0 4 2 0 gold
+1 box 3 3 0 3 3 0 glow_gold
+1 box 10 13 4 10 15 5 gold

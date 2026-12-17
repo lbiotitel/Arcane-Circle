@@ -1,0 +1,54 @@
+# 앞머리 대포 (해적 포탑, 1칸) — 뱃머리 조각상 위에 얹은 긴 추격 대포
+size 12 22 12
+levels 1
+piece bow_chaser
+head 6 10 6
+muzzle 6 13.5 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 뱃머리
+1 box 2 2 3 9 7 10 hull
+1 box 3 3 1 8 7 2 hull
+1 box 1 8 2 10 8 11 gold
+1 box 2 8 3 9 9 10 deck
+1 box 1 4 4 1 5 9 gold
+1 box 10 4 4 10 5 9 gold
+1 box 4 2 0 7 3 1 cloth_teal
+1 box 0 2 8 1 4 10 rope
+1 box 10 2 8 11 4 10 rope
+
+# 조각상
+1 box 4 4 0 7 7 1 gold
+1 box 4 8 0 7 10 1 gold
+1 box 4 6 0 4 6 0 window
+1 box 7 6 0 7 6 0 window
+1 box 3 9 0 3 11 1 gold
+1 box 8 9 0 8 11 1 gold
+
+# 머리: 긴 대포
+1 head box 3 10 4 8 11 8 wood_dark
+1 head box 2 11 5 3 14 7 iron
+1 head box 8 11 5 9 14 7 iron
+1 head box 5 11 2 6 11 9 iron
+1 head box 4 12 2 7 14 9 iron
+1 head box 5 15 2 6 15 9 iron
+1 head box 4 11 1 7 11 2 brass
+1 head box 3 12 1 8 14 2 brass
+1 head box 4 15 1 7 15 2 brass
+1 head box 4 11 6 7 12 6 brass
+1 head box 3 13 6 8 13 6 brass
+1 head box 4 14 6 7 15 6 brass
+1 head box 4 11 10 7 11 11 brass
+1 head box 3 12 10 8 14 11 brass
+1 head box 4 15 10 7 15 11 brass
+1 head box 5 12 11 6 12 11 window
+1 head box 4 13 11 7 13 11 window
+1 head box 5 14 11 6 14 11 window
+1 head box 5 13 0 6 14 0 gold
+1 head box 5 16 3 6 17 3 rope
+1 head box 5 18 3 6 19 3 fire
+1 head box 4 16 7 7 17 8 cloth_teal
+1 head box 5 18 7 6 20 8 cloth_teal
+1 head box 5 20 8 5 21 8 gold

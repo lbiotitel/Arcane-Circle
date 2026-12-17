@@ -1,0 +1,102 @@
+# 대함대 사령부 (해적 지원 장치, 4칸) — 큰 배 뒷전 누각과 조타륜, 세 돛대에 해골 돛을 올린 함대 사령부
+size 24 37 24
+levels 1
+piece grand_fleet_command
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+
+# 선체
+1 box 2 2 3 21 4 21 hull
+1 box 1 5 2 22 8 22 hull
+1 box 0 9 1 23 9 22 gold
+1 box 1 10 2 22 10 21 deck
+1 box 0 10 1 0 11 22 hull
+1 box 23 10 1 23 11 22 hull
+1 box 1 6 1 2 7 1 window
+1 box 6 6 1 7 7 1 window
+1 box 11 6 1 12 7 1 window
+1 box 16 6 1 17 7 1 window
+1 box 21 6 1 22 7 1 window
+1 box 0 6 4 0 7 5 window
+1 box 0 6 8 0 7 9 window
+1 box 0 6 12 0 7 13 window
+1 box 0 6 16 0 7 17 window
+1 box 0 6 20 0 7 21 window
+1 box 0 5 4 0 5 5 gold
+1 box 0 5 8 0 5 9 gold
+1 box 0 5 12 0 5 13 gold
+1 box 0 5 16 0 5 17 gold
+1 box 0 5 20 0 5 21 gold
+
+# 앞 해골 문장과 문
+1 box 9 5 0 14 9 3 bone
+1 box 10 3 0 13 4 2 bone
+1 box 10 6 0 10 7 0 window
+1 box 13 6 0 13 7 0 window
+1 box 11 5 0 12 5 0 window
+1 box 11 3 0 11 3 0 window
+1 box 7 2 0 8 8 1 wood_dark
+1 box 15 2 0 16 8 1 wood_dark
+
+# 뒤 누각
+1 box 3 11 13 20 17 21 hull
+1 box 2 18 12 21 18 22 gold
+1 box 3 19 13 20 19 21 deck
+1 box 4 13 12 6 15 12 glow_gold
+1 box 8 13 12 10 15 12 glow_gold
+1 box 12 13 12 14 15 12 glow_gold
+1 box 16 13 12 18 15 12 glow_gold
+1 box 2 12 15 2 15 18 glow_gold
+1 box 2 11 12 21 11 12 gold
+1 box 2 19 12 2 21 21 hull
+1 box 21 19 12 21 21 21 hull
+1 box 2 21 21 21 21 22 gold
+
+# 조타륜
+1 box 11 11 8 12 12 9 wood_dark
+1 box 10 12 8 13 12 8 wood
+1 box 9 13 8 14 16 8 wood
+1 box 10 17 8 13 17 8 wood
+1 box 11 13 8 12 13 8 deck
+1 box 10 14 8 13 15 8 deck
+1 box 11 16 8 12 16 8 deck
+1 box 11 14 7 12 15 8 gold
+1 box 12 11 8 12 19 8 wood_dark
+1 box 8 15 8 15 15 8 wood_dark
+
+# 돛대 셋
+1 box 4 11 6 5 29 7 wood_dark
+1 box 18 11 6 19 29 7 wood_dark
+1 box 1 25 5 8 25 6 wood
+1 box 15 25 5 22 25 6 wood
+1 box 1 18 5 8 24 5 sail
+1 box 15 18 5 22 24 5 sail
+1 box 3 20 4 6 23 4 cloth_black
+1 box 17 20 4 20 23 4 cloth_black
+1 box 4 21 3 5 22 3 bone
+1 box 18 21 3 19 22 3 bone
+1 box 4 30 6 5 30 7 gold
+1 box 18 30 6 19 30 7 gold
+1 box 11 20 16 12 35 17 wood_dark
+1 box 5 31 15 18 31 16 wood
+1 box 6 23 15 17 30 15 sail
+1 box 8 24 14 15 29 14 cloth_teal
+1 box 9 25 13 14 29 16 bone
+1 box 10 23 13 13 24 15 bone
+1 box 10 26 13 10 27 13 window
+1 box 13 26 13 13 27 13 window
+1 box 11 25 13 12 25 13 window
+1 box 11 23 13 11 23 13 window
+1 box 11 36 16 12 36 17 gold
+1 box 13 33 16 17 35 16 cloth_black
+
+# 지도 탁자와 포
+1 box 1 11 3 3 12 4 iron
+1 box 20 11 3 22 12 4 iron
+1 box 14 11 2 18 13 4 wood_dark
+1 box 14 14 2 18 14 4 sail
+1 box 15 15 3 16 15 3 cloth_red
