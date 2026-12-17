@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretPirateCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7874021082201351653, guid: 6f2ad6d569e011c4cbeba95d84e78e34, type: 3}
-  scale: 0.4
+  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
+  scale: 0.48
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6297866208720560819, guid: 5c3380d5312f6cf4ca059cd013c49285, type: 3}
-  impactScale: 0.17
+  impactPrefab: {fileID: 3272001268993385073, guid: faf462e19bb572d489c00cda9b8066d6, type: 3}
+  impactScale: 0.2
   impactLifetime: 2

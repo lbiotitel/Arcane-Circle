@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretTwinTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 6382011135315678052, guid: b35f3ad063b42cb4c96f39b9a420d15a, type: 3}
-  scale: 0.42
+  prefab: {fileID: 5241365024741243329, guid: 0b2ceb7e8db4fa3439c57f98c78eb084, type: 3}
+  scale: 0.29
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 987855668175117273, guid: babb11f9c88f6084ca816b001af6845e, type: 3}
-  impactScale: 0.19
+  impactPrefab: {fileID: 6849081464812087545, guid: 08208c86c0e5f8045b701f198c9d5d88, type: 3}
+  impactScale: 0.13
   impactLifetime: 2

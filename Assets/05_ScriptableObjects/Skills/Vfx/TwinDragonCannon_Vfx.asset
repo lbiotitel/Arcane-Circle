@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TwinDragonCannon_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
+  scale: 0.5
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.45
+  lifetime: 1.45
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 1
+  range: 30
+  radius: 1
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 584826092403329405, guid: 80018886a279d35449b1cd8229ab2b66, type: 3}
+  impactScale: 0.22
+  impactLifetime: 2

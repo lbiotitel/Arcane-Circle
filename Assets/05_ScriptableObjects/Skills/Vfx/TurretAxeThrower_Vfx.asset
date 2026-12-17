@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretAxeThrower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5459003563206771896, guid: 084ea13581a261047962c3e9fc3c1b40, type: 3}
+  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
   scale: 0.32
   spawnOrigin: 0
   motionType: 1
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 749713110384698590, guid: 05c7fa56150691440beb1268dbc0fb63, type: 3}
+  impactPrefab: {fileID: 3011233550371498735, guid: 82e72634c4665cf4398e56a0ba250afe, type: 3}
   impactScale: 0.2
   impactLifetime: 2

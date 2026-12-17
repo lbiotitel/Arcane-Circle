@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretStarBowTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 3719979940016572564, guid: fa72797969f76ce44af9ae989726372a, type: 3}
+  prefab: {fileID: 59060143672753102, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
   scale: 0.23
   spawnOrigin: 0
   motionType: 0
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1650573065018064076, guid: 696b0ef5af390ac42a205f32110f432f, type: 3}
+  impactPrefab: {fileID: 5585556123750539541, guid: faa0631a83f4870449e1238bf8490412, type: 3}
   impactScale: 0.24
   impactLifetime: 2

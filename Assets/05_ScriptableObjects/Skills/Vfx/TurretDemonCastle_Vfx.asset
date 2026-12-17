@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretDemonCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 4671499369321817951, guid: 3d4fd4bc178d8944e83f7b7a0c76790e, type: 3}
+  prefab: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
   scale: 0.29
   spawnOrigin: 0
   motionType: 0
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 5016407015697012263, guid: ec6156973e91a4443a832cb4b0bd385b, type: 3}
+  impactPrefab: {fileID: 7062634796660905105, guid: fb88e9f2f7cf6234b81abe4188c2daac, type: 3}
   impactScale: 0.22
   impactLifetime: 2

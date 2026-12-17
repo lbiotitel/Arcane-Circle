@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Basic_StarfallObservatory
+  m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
+  id: skill_Basic_StarfallObservatory
+  displayName: "\uBCC4\uB625\uBCC4 \uAD00\uCE21\uD3EC \uACF5\uACA9"
+  description: "\uBA40\uB9AC\uC11C \uBCC4\uBE5B\uC744 \uC3D8\uC544 \uBCF4\uB0B8\uB2E4."
+  grade: 0
+  icon: {fileID: 21300000, guid: e07906b87e955e5458e9153e8465a171, type: 3}
+  element: 3
+  vfx: {fileID: 11400000, guid: d80c53248927f0c409a4167d843b06dc, type: 2}
+  castSfxKey: Audio/SFX/Skill/ArcaneBolt_Cast
+  hitSfxKey: Audio/SFX/Skill/ArcaneBolt_Hit
+  effects:
+  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  skillDamage: 1

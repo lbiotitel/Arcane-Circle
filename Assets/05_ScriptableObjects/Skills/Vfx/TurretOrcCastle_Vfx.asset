@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretOrcCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 3911607692338766742, guid: b5ff56c9ceed19048bcb472c1a956238, type: 3}
+  prefab: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
   scale: 0.6
   spawnOrigin: 0
   motionType: 0
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1565571907581138836, guid: 3c436a714fa1ce94bafd9e0d40fed9a8, type: 3}
+  impactPrefab: {fileID: 3817019537890429252, guid: a69bcb8141184754abfbc0ef5a5bec64, type: 3}
   impactScale: 0.22
   impactLifetime: 2

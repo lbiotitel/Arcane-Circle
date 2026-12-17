@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretKingCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 8186796939389846606, guid: 83ddaa4e15d1cfa41b1077cc2124a087, type: 3}
+  prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
   scale: 0.42
   spawnOrigin: 0
   motionType: 0
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1657088732113136180, guid: ca78e26a3bae5574a9438f22cae7eea2, type: 3}
+  impactPrefab: {fileID: 1412537938040655076, guid: f3d8dfd5f8553474fb37fa1a0dcc647a, type: 3}
   impactScale: 0.31
   impactLifetime: 2

@@ -68,7 +68,7 @@ MonoBehaviour:
   - {fileID: 619959988441344660, guid: 1a28b33b56361a4418dec41d9af464d8, type: 3}
   - {fileID: 8339798539402961453, guid: 3cb700e12049baf4f8f3fe3d392297fa, type: 3}
   - {fileID: 12898582745147712, guid: ec54ae9fa1ee9bb46aa1cbf5698f6206, type: 3}
-  attack: {fileID: 11400000, guid: e9e31e29b0a3c4f4194005c7de0f2141, type: 2}
+  attack: {fileID: 11400000, guid: ebec61e5cc2c05d4893eec642a7a1c72, type: 2}
   turretStats:
     stats:
     - type: 6
@@ -98,6 +98,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 0.4
+  isTower: 0
   references:
     version: 2
     RefIds:
