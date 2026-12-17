@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using EditorTools;
 using RunSystem;
+using Skills;
+using SkillEditor;
 using Stats;
 using UISystem;
 using UnityEditor;
@@ -28,6 +30,9 @@ namespace PieceEditor
         private const float PREVIEW_SIZE = 220f;
         private const float SHAPE_CELL = 22f;
         private const float LEVEL_COLUMN = 62f;
+        private const float VFX_PREVIEW_HEIGHT = 200f;
+        private const float VFX_DISTANCE = 3f;   // 미리보기에서 적까지 거리, 탄이 작아서 가깝게 본다
+        private const float VFX_LOOP_PAUSE = 0.5f;   // 반복 재생 사이 쉬는 시간 (초)
 
         private static readonly string[] typeNames = { "타워", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
@@ -49,6 +54,8 @@ namespace PieceEditor
         private int level = 1;
         private readonly AssetNameField nameField = new AssetNameField();
         private PieceModelPreview preview;
+        private SkillPreview vfxPreview;   // 포탑의 탄·폭발 미리보기
+        private double vfxStartTime;
         private readonly LinkedDataDrawer linkedData = new LinkedDataDrawer();   // 공격·연출 데이터를 펼쳐 고치는 칸
 
         private Vector2 listScroll;
@@ -65,7 +72,10 @@ namespace PieceEditor
         private void OnEnable()
         {
             preview = new PieceModelPreview();
+            vfxPreview = new SkillPreview { TargetDistance = VFX_DISTANCE };
+            vfxStartTime = EditorApplication.timeSinceStartup;
             Undo.undoRedoPerformed += HandleUndo;
+            EditorApplication.update += HandleEditorUpdate;
             Refresh();
             Select(selected);   // 재컴파일 뒤에도 고른 기물을 이어서 편집
         }
@@ -74,7 +84,15 @@ namespace PieceEditor
         private void OnDisable()
         {
             Undo.undoRedoPerformed -= HandleUndo;
+            EditorApplication.update -= HandleEditorUpdate;
             preview.Dispose();
+            vfxPreview.Dispose();
+        }
+
+        /// <summary>포탑을 골랐으면 탄·폭발 미리보기가 움직이도록 다시 그린다.</summary>
+        private void HandleEditorUpdate()
+        {
+            if (GetVfx() != null) Repaint();
         }
 
         /// <summary>프로젝트 에셋이 바뀌면 기물을 다시 읽는다.</summary>
@@ -194,6 +212,7 @@ namespace PieceEditor
             EditorGUILayout.LabelField(EquipmentText.PartSummary(selected), EditorStyles.wordWrappedLabel);
             EditorGUILayout.EndVertical();
             EditorGUILayout.EndHorizontal();
+            DrawVfxPreview();
             DrawIssues();
             DrawLevelTable();
             DrawFields();
@@ -225,6 +244,26 @@ namespace PieceEditor
             for (int i = 0; i < MAX_LEVEL; i++) levels[i] = $"Lv{i + 1}";
             level = GUILayout.Toolbar(level - 1, levels) + 1;
             EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>포탑이면 탄이 날아가 터지는 모습을 반복해서 그린다.</summary>
+        private void DrawVfxPreview()
+        {
+            SkillVfxData vfx = GetVfx();
+            if (vfx == null) return;
+            EditorGUILayout.LabelField("탄·폭발 미리보기", EditorStyles.boldLabel);
+            Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, VFX_PREVIEW_HEIGHT, GUILayout.ExpandWidth(true));
+            float loopLength = vfx.Duration + vfx.ImpactLifetime + VFX_LOOP_PAUSE;
+            float time = (float)((EditorApplication.timeSinceStartup - vfxStartTime) % loopLength);
+            vfxPreview.Draw(rect, vfx, time);
+        }
+
+        /// <summary>고른 기물이 포탑이면 쏘는 공격의 VFX 데이터를 찾는다.</summary>
+        /// <returns>VFX 데이터, 포탑이 아니거나 없으면 null</returns>
+        private SkillVfxData GetVfx()
+        {
+            if (!(selected is TurretPieceData turret) || turret.Attack == null) return null;
+            return turret.Attack.Vfx;
         }
 
         /// <summary>데이터 경고와 빠진 등록을 채우는 버튼을 그린다.</summary>
