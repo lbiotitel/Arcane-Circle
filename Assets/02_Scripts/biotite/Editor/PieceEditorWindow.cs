@@ -35,7 +35,7 @@ namespace PieceEditor
         private const float VFX_DISTANCE = 3f;   // 미리보기에서 적까지 거리, 탄이 작아서 가깝게 본다
         private const string BLAST_TYPE = "BlastEffect";   // 능력 폭발 효과의 클래스 이름
 
-        private static readonly string[] typeNames = { "타워", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
+        private static readonly EWagonPartKind[] kinds = (EWagonPartKind[])Enum.GetValues(typeof(EWagonPartKind));   // 거르기·정렬에 쓰는 기물 종류 순서
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
             "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
@@ -46,7 +46,7 @@ namespace PieceEditor
         private readonly List<FactionData> factions = new List<FactionData>();
         private readonly Dictionary<string, int> idCounts = new Dictionary<string, int>();   // id마다 쓰는 기물 수
 
-        private int typeFilter;     // 0 = 모든 종류, 그 뒤는 typeNames 번호 + 1
+        private int typeFilter;     // 0 = 모든 종류, 그 뒤는 kinds 번호 + 1
         private string search = string.Empty;
 
         private WagonPartData selected;
@@ -120,9 +120,9 @@ namespace PieceEditor
         private void DrawFilters()
         {
             EditorGUILayout.BeginHorizontal();
-            string[] options = new string[typeNames.Length + 1];
+            string[] options = new string[kinds.Length + 1];
             options[0] = "모든 종류";
-            typeNames.CopyTo(options, 1);
+            for (int i = 0; i < kinds.Length; i++) options[i + 1] = EquipmentText.KindName(kinds[i]);
             typeFilter = EditorGUILayout.Popup(typeFilter, options, GUILayout.Width(110f));
             search = EditorGUILayout.TextField(search, EditorStyles.toolbarSearchField);
             EditorGUILayout.EndHorizontal();
@@ -197,7 +197,7 @@ namespace PieceEditor
         private void DrawCounts()
         {
             string detail = string.Empty;
-            foreach (string typeName in typeNames) detail += $"   {typeName} {pieces.FindAll(piece => EquipmentText.PieceTypeName(piece) == typeName).Count}";
+            foreach (EWagonPartKind kind in kinds) detail += $"   {EquipmentText.KindName(kind)} {pieces.FindAll(piece => piece.Kind == kind).Count}";
             EditorGUILayout.LabelField($"기물 {pieces.Count}개{detail}", EditorStyles.boldLabel);
         }
 
@@ -552,7 +552,7 @@ namespace PieceEditor
         private bool IsVisible(WagonPartData piece)
         {
             if (piece == null) return false;
-            if (typeFilter > 0 && EquipmentText.PieceTypeName(piece) != typeNames[typeFilter - 1]) return false;
+            if (typeFilter > 0 && piece.Kind != kinds[typeFilter - 1]) return false;
             return string.IsNullOrEmpty(search) || Matches(piece.DisplayName) || Matches(piece.Id);
         }
 
@@ -589,10 +589,10 @@ namespace PieceEditor
 
         /// <summary>기물 종류의 보일 순서를 구한다.</summary>
         /// <param name="piece">기물</param>
-        /// <returns>typeNames 번호</returns>
+        /// <returns>kinds 번호</returns>
         private static int TypeIndex(WagonPartData piece)
         {
-            return Array.IndexOf(typeNames, EquipmentText.PieceTypeName(piece));
+            return Array.IndexOf(kinds, piece.Kind);
         }
 
         /// <summary>그 형식의 에셋을 모두 읽는다.</summary>
