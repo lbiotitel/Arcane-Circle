@@ -60,6 +60,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
   - 제안: 밸런스용으로 대결 결과(승패)도 서버에 남기면 hoon이 기물별 승률 통계를 만들 수 있다. 원하면 대결 끝에 부를 함수를 하나 더 만든다.
 - 관련 파일: `hoon/Pvp/PvpServer.cs`, `biotite/Gameplay/Run/States/PrepState.cs`, `biotite/Gameplay/Run/EnemyMatcher.cs`, `biotite/Gameplay/Wagon/WagonSnapshot.cs`
 
+### [hoon → biotite] 기물 전면 개편: 레벨 폐지·골드 축소·종족별 상점·합체 조합 (2026-12-17)
+- 내용: 기물 시트의 `기물 개편안` 탭을 새로 짰다 (종족마다 50개 + 공용 60개 = 410개, 종족 타워 7개는 그대로). 바꾸기 전 내용은 `기물 개편안 (이전)` 탭에 있다. 수치는 모두 시험 전 시작값이다. 게임과 기획서에 반영을 부탁한다. (1) **레벨 폐지**: 같은 기물을 합쳐 레벨을 올리는 기능을 없앤다. 능력 수치와 N번마다 횟수는 시트에 적힌 값 그대로 쓴다. 시트 `규칙` 탭과 기획서 15장의 레벨 설명도 지워 달라. (2) **골드를 한 자리 단위로**: 노말 2 / 레어 4 / 유니크 6 / 레전드 8 / 신화 10, 다시 뽑기 1, 위로금 2, 되팔기는 산 가격의 절반. 판마다 받는 골드와 판자 가격은 `기물 개편안` 탭 아래 "골드 규칙"에 있다. (3) **종족별 상점**: 상점에는 고른 종족의 기물과 공용 기물만 나온다. 제안은 종족 65%·공용 35%로 먼저 정한 뒤 등급을 뽑는 것이다. (4) **합체 조합**: 레벨 대신 쓰는 성장 방식이다. 재료 기물(2~3개)이 서로 이어져 맞닿은 채 대결을 마치면 결과 기물 하나로 합쳐진다. 조합 207개는 새 `합체 조합` 탭에 있고, 재료 가격 합이 결과 가격과 같다. 모양이 안 맞으면 보관함으로 보낸다. (5) **의견 요청**: 독·회피·흡혈·작은 포탑(빈 칸에 세우는 임시 포탑)·적 능력 복사처럼 새로 필요한 효과 가운데 만들기 어려운 것이 있으면 알려 달라. 그 기물은 hoon이 효과를 바꾸겠다
+- 관련 파일: [기물 시트](https://docs.google.com/spreadsheets/d/17gJ0b2jvDhaFSWDnVmgCD8-xcN_q_CNQc1D3kPj8zUU/edit?gid=1003#gid=1003), `docs/GameDesign.md` 15장, `biotite/Gameplay/Run/RunShop.cs`, `biotite/Gameplay/Run/RunMapData.cs`, `biotite/Gameplay/Wagon/PlacedPart.cs`, `biotite/Gameplay/Wagon/WagonLayout.cs`
+
 ## 완료
 
 ### [hoon → biotite] 전리품 에셋에 Addressables DATA 라벨 붙이기 (2026-12-12)
