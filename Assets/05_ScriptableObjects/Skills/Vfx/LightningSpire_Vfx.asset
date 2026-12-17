@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: LightningSpire_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 344632182575518230, guid: d4cff8d923ba58547897e7c8f9eb2795, type: 3}
-  scale: 0.27
+  prefab: {fileID: 991721430914735036, guid: 93c6d496ed5bae747a559021258b93a4, type: 3}
+  scale: 0.62
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 121187220513802984, guid: 7669b0e31981f684081795d90f28f2ac, type: 3}
-  impactScale: 0.2
+  impactPrefab: {fileID: 3107847312669526960, guid: 35541d74fe0df074588f75a6becb6108, type: 3}
+  impactScale: 0.33
   impactLifetime: 2

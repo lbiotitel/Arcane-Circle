@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: SkyPiercer_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
-  scale: 0.37
+  prefab: {fileID: 7400925908221153666, guid: 34de3358e634e2a4bb27d1e0ffec5351, type: 3}
+  scale: 1.5
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1676593046681096133, guid: f9f506ae5597e3e499df1b4f9596370f, type: 3}
-  impactScale: 0.38
+  impactPrefab: {fileID: 1570872226364829990, guid: c1a29e57fbc3a0240a2c37cf316a2238, type: 3}
+  impactScale: 0.27
   impactLifetime: 2

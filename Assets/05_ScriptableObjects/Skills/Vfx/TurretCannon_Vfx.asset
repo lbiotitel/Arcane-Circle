@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretCannon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 4066511904316814235, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
-  scale: 0.22
+  prefab: {fileID: 975233065086066640, guid: c0079aeee0b9183468a4f40e67c1f95b, type: 3}
+  scale: 1
   spawnOrigin: 0
   motionType: 1
   duration: 0.5
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 174608546852848589, guid: 044a8f298c499374ea78204ac80ea30d, type: 3}
-  impactScale: 0.12
+  impactPrefab: {fileID: 8943498632981806492, guid: 6e41884fe23250e40a503b27ff634502, type: 3}
+  impactScale: 0.71
   impactLifetime: 2

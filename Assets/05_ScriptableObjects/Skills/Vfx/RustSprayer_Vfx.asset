@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: RustSprayer_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7944873210756044932, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
-  scale: 0.36
+  prefab: {fileID: 3260385576940821322, guid: 0ddf0370d40badf4da58f005efa3627b, type: 3}
+  scale: 0.88
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 6144085527322314076, guid: 23409335517f28943b65a2c27a92af75, type: 3}
-  impactScale: 0.17
+  impactScale: 0.32
   impactLifetime: 2

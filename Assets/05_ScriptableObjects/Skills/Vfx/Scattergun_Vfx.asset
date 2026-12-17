@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Scattergun_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.15
+  scale: 1.16
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 3042878965240394866, guid: 0dcae828fcfbeea48a40dacd328bd265, type: 3}
-  impactScale: 0.09
+  impactScale: 0.86
   impactLifetime: 2

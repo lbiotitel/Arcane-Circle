@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: ArrowBox_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.36
+  prefab: {fileID: 7294588270708227984, guid: 942594f8745696649a92532536ad5dcb, type: 3}
+  scale: 0.96
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 701876006405899356, guid: 3441db818ac82b642a02ee06d3522420, type: 3}
-  impactScale: 0.16
+  impactPrefab: {fileID: 8091913548195163175, guid: d2c428ae45bd3f54593aa794aeb4d23e, type: 3}
+  impactScale: 0.45
   impactLifetime: 2

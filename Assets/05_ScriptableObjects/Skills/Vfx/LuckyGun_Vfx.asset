@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: LuckyGun_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 59060143672753102, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
-  scale: 0.25
+  prefab: {fileID: 6923126830113081469, guid: 7089827425baace449481421038ae9bd, type: 3}
+  scale: 0.48
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 2711851705607895968, guid: bfb4e1da093db6f438d8c9ffb9e04158, type: 3}
-  impactScale: 0.16
+  impactPrefab: {fileID: 8433509188572832687, guid: 5ca7b7459ca1b9148a8ac5d7f1bfd109, type: 3}
+  impactScale: 0.32
   impactLifetime: 2

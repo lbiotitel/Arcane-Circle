@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretCrossbowTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.48
+  prefab: {fileID: 7420127023590948032, guid: 9024f89832ad87a478a29454ab3f6116, type: 3}
+  scale: 1.47
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 7034645240139102089, guid: 857ea6729020dcc45a6ebccdc8832c22, type: 3}
-  impactScale: 0.21
+  impactPrefab: {fileID: 5627402125419773176, guid: 5567adfb3bd0fd14180e380e0bba7ead, type: 3}
+  impactScale: 0.34
   impactLifetime: 2

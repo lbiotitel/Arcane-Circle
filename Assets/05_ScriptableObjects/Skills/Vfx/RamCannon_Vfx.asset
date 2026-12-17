@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: RamCannon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 4066511904316814235, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
-  scale: 0.3
+  prefab: {fileID: 2860880750202125553, guid: 0a679af99b2c00b498cdf7ab681a8222, type: 3}
+  scale: 1.44
   spawnOrigin: 0
   motionType: 1
   duration: 0.5
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4312026359363621793, guid: e43eb1775b060dc49a736907b4353711, type: 3}
-  impactScale: 0.16
+  impactPrefab: {fileID: 5741126187209887343, guid: 8d8c1676b1e5dca46b3c777afd3f7e39, type: 3}
+  impactScale: 0.49
   impactLifetime: 2

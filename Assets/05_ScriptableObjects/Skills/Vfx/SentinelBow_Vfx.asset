@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SentinelBow_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 59060143672753102, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
-  scale: 0.48
+  scale: 0.47
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 7974204378257634511, guid: 1fc5a2fb9ef89974f9679bfb33a84ccc, type: 3}
-  impactScale: 0.21
+  impactScale: 0.4
   impactLifetime: 2

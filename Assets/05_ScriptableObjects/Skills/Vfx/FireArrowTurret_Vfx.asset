@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FireArrowTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
-  scale: 0.33
+  scale: 0.99
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4374370317186983222, guid: 45c94e769ce2b854b8117ae90d091a3e, type: 3}
-  impactScale: 0.14
+  impactPrefab: {fileID: 6885766525796233788, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
+  impactScale: 0.37
   impactLifetime: 2

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretRepeaterTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
-  scale: 0.17
+  prefab: {fileID: 3834063061977093646, guid: 330e1805ea1b44b4aae8f695ca01d3b2, type: 3}
+  scale: 0.73
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 701876006405899356, guid: 3441db818ac82b642a02ee06d3522420, type: 3}
-  impactScale: 0.1
+  impactPrefab: {fileID: 6890425677728525888, guid: 35a40844e58ca1c478c876455978ce9c, type: 3}
+  impactScale: 0.51
   impactLifetime: 2

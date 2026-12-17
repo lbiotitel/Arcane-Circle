@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: LogLauncher_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.96
+  prefab: {fileID: 8601187952082302602, guid: 828de894279395d44a1ae9d0dfb4107c, type: 3}
+  scale: 0.99
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 8650307192047467184, guid: 1546d71ab18e373479331577b507ac6c, type: 3}
-  impactScale: 0.42
+  impactPrefab: {fileID: 2255632572835796183, guid: 9b0fc9f9fd77cb14590612d0f3e0191f, type: 3}
+  impactScale: 0.07
   impactLifetime: 2

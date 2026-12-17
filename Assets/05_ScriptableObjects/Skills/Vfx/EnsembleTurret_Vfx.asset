@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: EnsembleTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 59060143672753102, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
-  scale: 0.24
+  prefab: {fileID: 6760537038287467808, guid: 48cdbde9b606cbe498c3da5aae3546b0, type: 3}
+  scale: 0.72
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1973751526497920137, guid: 82c43f49a775e2b47bcd74e790696427, type: 3}
-  impactScale: 0.18
+  impactPrefab: {fileID: 3940943440653273734, guid: bcc02425dd625764f805f28f57c499bb, type: 3}
+  impactScale: 0.35
   impactLifetime: 2

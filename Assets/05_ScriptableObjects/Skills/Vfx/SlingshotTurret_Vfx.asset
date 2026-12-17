@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: SlingshotTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.3
+  prefab: {fileID: 7420127023590948032, guid: 9024f89832ad87a478a29454ab3f6116, type: 3}
+  scale: 2
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 7838044710684390130, guid: 8e31972f52181b347bd34751e214887e, type: 3}
-  impactScale: 0.13
+  impactScale: 0.61
   impactLifetime: 2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretFireTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
-  scale: 0.5
+  scale: 0.78
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 5230979889734717594, guid: 4aefb0945b95d34458dbdedbfced52b9, type: 3}
-  impactScale: 0.22
+  impactScale: 0.29
   impactLifetime: 2

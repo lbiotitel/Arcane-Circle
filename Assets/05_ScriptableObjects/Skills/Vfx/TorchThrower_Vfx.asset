@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TorchThrower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
-  scale: 0.38
+  prefab: {fileID: 5858066977584720510, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+  scale: 0.94
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 8584720611345912240, guid: 6b8b33246cbd8d3409a15b22a5db120c, type: 3}
-  impactScale: 0.17
+  impactScale: 0.41
   impactLifetime: 2

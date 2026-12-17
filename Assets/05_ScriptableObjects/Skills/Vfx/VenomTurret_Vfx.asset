@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: VenomTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7944873210756044932, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
-  scale: 0.48
+  prefab: {fileID: 3260385576940821322, guid: 0ddf0370d40badf4da58f005efa3627b, type: 3}
+  scale: 1
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 190977125545363565, guid: f2fc3fd7a9e17524e90129a815d4495f, type: 3}
-  impactScale: 0.23
+  impactPrefab: {fileID: 962637631272231507, guid: 0c506ffd7c995cb4daee9084c8499b43, type: 3}
+  impactScale: 0.33
   impactLifetime: 2

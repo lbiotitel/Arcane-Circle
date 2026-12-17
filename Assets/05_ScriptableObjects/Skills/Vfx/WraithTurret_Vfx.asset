@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: WraithTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.24
+  prefab: {fileID: 437769674007439996, guid: ba4d88fda243a524584d84df894b63d4, type: 3}
+  scale: 0.6
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 7380436595467382618, guid: 4b6c1f9340994704e86bc5834b2d32d8, type: 3}
-  impactScale: 0.18
+  impactPrefab: {fileID: 4840211767313866835, guid: 9ac5c3555aaa6f944becc8399d581672, type: 3}
+  impactScale: 0.42
   impactLifetime: 2

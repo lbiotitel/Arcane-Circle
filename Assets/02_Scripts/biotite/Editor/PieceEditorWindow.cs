@@ -19,6 +19,7 @@ namespace PieceEditor
     {
         private const string DECK_PATH = "Assets/03_Prefabs/Wagon/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
+        private const string DUMMY_PATH = "Assets/03_Prefabs/Wagon/Common/TrainingDummy_Lv1.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
 
         private const int MAX_LEVEL = WagonLayout.MAX_LEVEL;
         private const double LEVEL_STEP = 0.5d;   // PlacedPart.LevelScale과 같은 레벨당 증가율
@@ -32,7 +33,7 @@ namespace PieceEditor
         private const float LEVEL_COLUMN = 62f;
         private const float VFX_PREVIEW_HEIGHT = 200f;
         private const float VFX_DISTANCE = 3f;   // 미리보기에서 적까지 거리, 탄이 작아서 가깝게 본다
-        private const float VFX_LOOP_PAUSE = 0.5f;   // 반복 재생 사이 쉬는 시간 (초)
+        private const string BLAST_TYPE = "BlastEffect";   // 능력 폭발 효과의 클래스 이름
 
         private static readonly string[] typeNames = { "타워", "건물", "유닛" };   // EquipmentText.PieceTypeName과 같은 이름
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
@@ -56,6 +57,8 @@ namespace PieceEditor
         private PieceModelPreview preview;
         private SkillPreview vfxPreview;   // 포탑의 탄·폭발 미리보기
         private double vfxStartTime;
+        private int shotCount = 1;   // 미리보기 연사 수
+        private bool showBlast;      // 미리보기에서 능력 폭발도 보일지
         private readonly LinkedDataDrawer linkedData = new LinkedDataDrawer();   // 공격·연출 데이터를 펼쳐 고치는 칸
 
         private Vector2 listScroll;
@@ -253,9 +256,40 @@ namespace PieceEditor
             if (vfx == null) return;
             EditorGUILayout.LabelField("탄·폭발 미리보기", EditorStyles.boldLabel);
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, VFX_PREVIEW_HEIGHT, GUILayout.ExpandWidth(true));
-            float loopLength = vfx.Duration + vfx.ImpactLifetime + VFX_LOOP_PAUSE;
-            float time = (float)((EditorApplication.timeSinceStartup - vfxStartTime) % loopLength);
+            bool hasBlast = FindBlast(out GameObject blastPrefab, out float blastScale, out float blastRadius);
+            EditorGUILayout.BeginHorizontal();
+            shotCount = EditorGUILayout.IntSlider("연사 수", shotCount, 1, 10);
+            if (hasBlast) showBlast = EditorGUILayout.ToggleLeft("능력 폭발 보기", showBlast, GUILayout.Width(110f));
+            EditorGUILayout.EndHorizontal();
+            vfxPreview.ShotCount = shotCount;
+            vfxPreview.SetBlast(hasBlast && showBlast ? blastPrefab : null, blastScale, blastRadius);
+            vfxPreview.SetActors(selected.GetModel(level), AssetDatabase.LoadAssetAtPath<GameObject>(DUMMY_PATH));
+            float time = (float)((EditorApplication.timeSinceStartup - vfxStartTime) % vfxPreview.GetLoopLength(vfx));
             vfxPreview.Draw(rect, vfx, time);
+        }
+
+        /// <summary>고른 기물의 능력 중 첫 폭발 효과의 VFX·크기·반경을 찾는다.</summary>
+        /// <param name="prefab">폭발 VFX 프리팹</param>
+        /// <param name="scale">VFX 크기 배율</param>
+        /// <param name="radius">폭발 반경 (m)</param>
+        /// <returns>폭발 효과가 있는지</returns>
+        private bool FindBlast(out GameObject prefab, out float scale, out float radius)
+        {
+            prefab = null;
+            scale = 1f;
+            radius = 0f;
+            SerializedProperty property = serialized.FindProperty("abilities");
+            if (property == null) return false;
+            SerializedProperty end = property.GetEndProperty();
+            for (bool enter = true; property.Next(enter) && !SerializedProperty.EqualContents(property, end); enter = true)
+            {
+                if (property.propertyType != SerializedPropertyType.ManagedReference || !property.managedReferenceFullTypename.EndsWith(BLAST_TYPE, StringComparison.Ordinal)) continue;
+                prefab = property.FindPropertyRelative("vfxPrefab").objectReferenceValue as GameObject;
+                scale = property.FindPropertyRelative("vfxScale").floatValue;
+                radius = property.FindPropertyRelative("radius").floatValue;
+                return prefab != null;
+            }
+            return false;
         }
 
         /// <summary>고른 기물이 포탑이면 쏘는 공격의 VFX 데이터를 찾는다.</summary>

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: MatchlockTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.21
+  prefab: {fileID: 7556759809137686651, guid: 6bd8228afdec6be42b1db8fe12836037, type: 3}
+  scale: 1.59
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 4272751150312261545, guid: 211671ba61914844eb789f9835bd31bf, type: 3}
-  impactScale: 0.13
+  impactScale: 0.28
   impactLifetime: 2

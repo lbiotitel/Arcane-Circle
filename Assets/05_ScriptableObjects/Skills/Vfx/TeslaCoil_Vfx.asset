@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TeslaCoil_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 344632182575518230, guid: d4cff8d923ba58547897e7c8f9eb2795, type: 3}
-  scale: 0.19
+  prefab: {fileID: 991721430914735036, guid: 93c6d496ed5bae747a559021258b93a4, type: 3}
+  scale: 0.54
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 3730880801553202668, guid: 1ddef9566717f9943a9ddfced434d6a3, type: 3}
-  impactScale: 0.14
+  impactPrefab: {fileID: 6275196997387888742, guid: 69db682fcfc28ea4c81ca9c6552580da, type: 3}
+  impactScale: 0.35
   impactLifetime: 2

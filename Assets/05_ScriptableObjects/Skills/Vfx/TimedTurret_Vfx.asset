@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TimedTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.16
+  prefab: {fileID: 2017221903251626902, guid: f545037bd8f1ad44981d0d4d86a98c96, type: 3}
+  scale: 0.48
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 7785096727524055749, guid: 35a3e10cd83ea38489f2ea747c16029d, type: 3}
-  impactScale: 0.17
+  impactPrefab: {fileID: 2173928053778699509, guid: 459741f30ba94f54a8ddac4459a30486, type: 3}
+  impactScale: 0.2
   impactLifetime: 2

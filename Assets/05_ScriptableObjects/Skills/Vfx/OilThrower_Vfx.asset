@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: OilThrower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
-  scale: 0.55
+  prefab: {fileID: 3763654004567220391, guid: 555b2701e90e7b842ae6cbe64e7458ac, type: 3}
+  scale: 1.03
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 1980542181445401082, guid: b54ca32ab38750442b9a40c0acd506d9, type: 3}
-  impactScale: 0.24
+  impactScale: 0.29
   impactLifetime: 2

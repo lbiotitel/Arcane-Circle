@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StarfallObservatory_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 59060143672753102, guid: 734bd74e1d9c2354c91adebb5d9c4591, type: 3}
-  scale: 0.32
+  scale: 0.73
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4752643617784586771, guid: 6c228e22b1a32c84cafd43444fd327a6, type: 3}
-  impactScale: 0.34
+  impactPrefab: {fileID: 7331280274064094030, guid: c155ad3f7baa2b144ad07116acaa8756, type: 3}
+  impactScale: 0.26
   impactLifetime: 2

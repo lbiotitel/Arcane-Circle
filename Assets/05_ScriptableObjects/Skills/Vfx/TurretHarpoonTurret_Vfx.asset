@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretHarpoonTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
-  scale: 0.72
+  prefab: {fileID: 2661269240583873728, guid: cb32a8dd7924e93408dee617a7f634ed, type: 3}
+  scale: 0.87
   spawnOrigin: 0
   motionType: 0
   duration: 0.35
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 3474034429146523878, guid: b0f0eee860404c647814335db4d031d5, type: 3}
-  impactScale: 0.26
+  impactPrefab: {fileID: 2118702519383834262, guid: 796801fe6eba45443ada5a859a8dcbbe, type: 3}
+  impactScale: 0.24
   impactLifetime: 2

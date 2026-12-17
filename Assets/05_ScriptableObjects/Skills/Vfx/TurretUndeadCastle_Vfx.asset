@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretUndeadCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.3
+  scale: 0.36
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6623623784934275705, guid: 6abd3d1503dc401479eb6b5c34bb9694, type: 3}
-  impactScale: 0.24
+  impactPrefab: {fileID: 8006176424177079038, guid: 1c5413252b1d58444849b6a1a8c58028, type: 3}
+  impactScale: 0.26
   impactLifetime: 2

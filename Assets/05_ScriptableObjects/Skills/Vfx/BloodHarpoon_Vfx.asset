@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: BloodHarpoon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
-  scale: 0.78
+  prefab: {fileID: 5858066977584720510, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+  scale: 1.09
   spawnOrigin: 0
   motionType: 0
   duration: 0.35
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6849081464812087545, guid: 08208c86c0e5f8045b701f198c9d5d88, type: 3}
-  impactScale: 0.29
+  impactPrefab: {fileID: 342600164705676393, guid: 3ed3db726b28c774880f81c6e6b2f91a, type: 3}
+  impactScale: 0.41
   impactLifetime: 2

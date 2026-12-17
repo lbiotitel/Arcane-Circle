@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StoneThrower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4066511904316814235, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
-  scale: 0.14
+  scale: 0.41
   spawnOrigin: 0
   motionType: 1
   duration: 0.9
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 2255632572835796183, guid: 9b0fc9f9fd77cb14590612d0f3e0191f, type: 3}
-  impactScale: 0.09
+  impactPrefab: {fileID: 2773179911997602487, guid: cdc62a622ed01634199bfdfe6b13d277, type: 3}
+  impactScale: 0.08
   impactLifetime: 2

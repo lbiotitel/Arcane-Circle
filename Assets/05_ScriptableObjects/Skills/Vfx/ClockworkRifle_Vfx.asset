@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: ClockworkRifle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
-  scale: 0.21
+  prefab: {fileID: 4274130986221186517, guid: bd61b47698c79df47bd8f10f9b009332, type: 3}
+  scale: 1.06
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1429051815527586051, guid: 97a38e16bb408094d9ad80b8c86c6680, type: 3}
-  impactScale: 0.13
+  impactPrefab: {fileID: 5648998358455704132, guid: c72bb9f9fa3d87a43aa3366aacacf84b, type: 3}
+  impactScale: 0.28
   impactLifetime: 2

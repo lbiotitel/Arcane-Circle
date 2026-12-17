@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: SpikeShooter_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
-  scale: 0.42
+  prefab: {fileID: 7294588270708227984, guid: 942594f8745696649a92532536ad5dcb, type: 3}
+  scale: 1.19
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 3843342379001177884, guid: fa3783cf0ca135243beb4b3b22aef725, type: 3}
-  impactScale: 0.18
+  impactPrefab: {fileID: 6159446689826667016, guid: e28de347ee14cd947b0b4d5f55f42117, type: 3}
+  impactScale: 0.48
   impactLifetime: 2

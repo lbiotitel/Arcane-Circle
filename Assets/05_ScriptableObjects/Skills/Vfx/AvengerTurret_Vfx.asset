@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: AvengerTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.35
+  prefab: {fileID: 437769674007439996, guid: ba4d88fda243a524584d84df894b63d4, type: 3}
+  scale: 0.71
   spawnOrigin: 0
   motionType: 1
   duration: 0.7
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1410645606595578238, guid: d3ba390439e887c4aa3c852d483fc495, type: 3}
-  impactScale: 0.13
+  impactPrefab: {fileID: 5629602492193098048, guid: 265bf097dd85fb144b689a6ac2211310, type: 3}
+  impactScale: 0.31
   impactLifetime: 2

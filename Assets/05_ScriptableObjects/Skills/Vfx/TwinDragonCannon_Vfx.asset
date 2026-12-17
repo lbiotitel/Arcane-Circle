@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TwinDragonCannon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
-  scale: 0.5
+  scale: 1.11
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 584826092403329405, guid: 80018886a279d35449b1cd8229ab2b66, type: 3}
-  impactScale: 0.22
+  impactScale: 0.54
   impactLifetime: 2

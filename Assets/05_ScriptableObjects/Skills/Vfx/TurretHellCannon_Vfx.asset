@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretHellCannon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
-  scale: 0.38
+  prefab: {fileID: 7988400165450268169, guid: 695ff5769341f3947beb1d9b1c2504e9, type: 3}
+  scale: 0.64
   spawnOrigin: 0
   motionType: 1
   duration: 0.7
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 5016998266582488991, guid: 8fd7fe1a5b649a64da7ee474153dd7b3, type: 3}
-  impactScale: 0.14
+  impactPrefab: {fileID: 45326011306906974, guid: 9507580f4e8eeb3438e6d2fb6ec884ae, type: 3}
+  impactScale: 0.5
   impactLifetime: 2

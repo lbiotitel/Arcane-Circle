@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: FrostSprayer_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2374901705010446669, guid: be15969a4d6e1c44bbe7a583269bf5e5, type: 3}
-  scale: 0.33
+  prefab: {fileID: 2124518414040098603, guid: dc79be8793174a148bb054db60f028ad, type: 3}
+  scale: 1.8
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 7889401017342203591, guid: cfaf67d3192d9c2478c3fa6468f7954f, type: 3}
-  impactScale: 0.14
+  impactPrefab: {fileID: 4011251727955164085, guid: 011166512bd46c64ca8c123c04893048, type: 3}
+  impactScale: 0.36
   impactLifetime: 2

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: FireworkLauncher_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 9037635112748754124, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
-  scale: 0.3
+  prefab: {fileID: 5036570544896545795, guid: 91097670d7cfa2640bea6f2f0378682c, type: 3}
+  scale: 0.47
   spawnOrigin: 0
   motionType: 1
   duration: 0.5
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 6298402584087639780, guid: 2b02eb6835bd524448d33d379963020c, type: 3}
-  impactScale: 0.16
+  impactScale: 0.24
   impactLifetime: 2

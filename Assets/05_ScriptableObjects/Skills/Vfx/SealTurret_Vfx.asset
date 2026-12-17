@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: SealTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.22
+  prefab: {fileID: 3776072734102312214, guid: b9c5a252fd380b641bccdddf9d9ae7fa, type: 3}
+  scale: 1.23
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6694416953034831266, guid: 6506aee9ad33a9248853179e4ce5759d, type: 3}
-  impactScale: 0.16
+  impactPrefab: {fileID: 1932111870559364056, guid: 1880e536e40a9d44d93c7f5bb436a042, type: 3}
+  impactScale: 1.16
   impactLifetime: 2

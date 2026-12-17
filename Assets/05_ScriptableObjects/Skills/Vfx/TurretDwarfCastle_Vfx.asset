@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretDwarfCastle_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 9037635112748754124, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
-  scale: 0.6
+  scale: 0.88
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 2255632572835796183, guid: 9b0fc9f9fd77cb14590612d0f3e0191f, type: 3}
-  impactScale: 0.16
+  impactPrefab: {fileID: 2773179911997602487, guid: cdc62a622ed01634199bfdfe6b13d277, type: 3}
+  impactScale: 0.05
   impactLifetime: 2

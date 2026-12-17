@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: SignalGun_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 9037635112748754124, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
-  scale: 0.21
+  prefab: {fileID: 975233065086066640, guid: c0079aeee0b9183468a4f40e67c1f95b, type: 3}
+  scale: 1.14
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4769301455962345268, guid: f3b2ff03bd7ab1f45b73c20fcdec0ac8, type: 3}
-  impactScale: 0.13
+  impactPrefab: {fileID: 7955178065219229848, guid: 8ba49ec2673fe6041893f52fa9344163, type: 3}
+  impactScale: 0.17
   impactLifetime: 2

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretBoneCatapult_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 4066511904316814235, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
-  scale: 0.16
+  prefab: {fileID: 4768800438850487136, guid: 04b343103be1ca548bcdeb6ed914f40d, type: 3}
+  scale: 0.87
   spawnOrigin: 0
   motionType: 1
   duration: 0.9
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 8650307192047467184, guid: 1546d71ab18e373479331577b507ac6c, type: 3}
-  impactScale: 0.11
+  impactScale: 0.16
   impactLifetime: 2

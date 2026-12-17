@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SpearLauncher_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2927756574603854705, guid: 7843700abd7ab90439ea7166a1eed21f, type: 3}
-  scale: 0.84
+  scale: 1.03
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 3011233550371498735, guid: 82e72634c4665cf4398e56a0ba250afe, type: 3}
-  impactScale: 0.36
+  impactPrefab: {fileID: 7706945536487327614, guid: 7f4813004f880e946a3bb3db2c4e8642, type: 3}
+  impactScale: 0.47
   impactLifetime: 2

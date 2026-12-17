@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WinterEnd_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2374901705010446669, guid: be15969a4d6e1c44bbe7a583269bf5e5, type: 3}
-  scale: 0.88
+  scale: 1.62
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -26,5 +26,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 2629488882398217668, guid: 3dfa8946a131b1c4e808505b53a7bcc3, type: 3}
-  impactScale: 0.38
+  impactScale: 0.27
   impactLifetime: 2

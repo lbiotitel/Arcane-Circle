@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mortar_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4066511904316814235, guid: feac7b8acf09f5e4085e66fd706de922, type: 3}
-  scale: 0.18
+  scale: 0.49
   spawnOrigin: 0
   motionType: 1
   duration: 0.5
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4272751150312261545, guid: 211671ba61914844eb789f9835bd31bf, type: 3}
-  impactScale: 0.1
+  impactPrefab: {fileID: 3272001268993385073, guid: faf462e19bb572d489c00cda9b8066d6, type: 3}
+  impactScale: 0.59
   impactLifetime: 2

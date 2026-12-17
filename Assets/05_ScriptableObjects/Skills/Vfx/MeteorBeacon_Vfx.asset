@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: MeteorBeacon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 770957790943482614, guid: 4f4ad36f43c73f8478a98c870d0fa885, type: 3}
-  scale: 0.49
+  prefab: {fileID: 4079424525502581209, guid: 485235351b2fcec4eb9092f84e4671d8, type: 3}
+  scale: 0.8
   spawnOrigin: 0
   motionType: 1
   duration: 0.7
@@ -25,6 +25,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4585269556650207140, guid: 03318b7ae6eedcb46bb4c5c85c8e868d, type: 3}
-  impactScale: 0.18
+  impactPrefab: {fileID: 6922611425693921659, guid: 686f75b1a9233ca49a865cdb87330e19, type: 3}
+  impactScale: 0.48
   impactLifetime: 2
