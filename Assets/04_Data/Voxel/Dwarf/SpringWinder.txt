@@ -1,0 +1,68 @@
+# 태엽 감개 (드워프 지원 장치, 1칸) — 큰 태엽 통에 나비 손잡이를 꽂아 감는 장치
+size 12 20 12
+levels 1
+piece spring_winder
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 받침
+1 box 1 2 3 10 4 10 granite
+1 box 2 2 2 9 3 2 granite_dark
+1 box 1 5 5 2 7 9 copper
+1 box 9 5 5 10 7 9 copper
+
+# 태엽 통
+1 box 4 5 4 7 5 9 brass
+1 box 2 6 4 9 7 9 brass
+1 box 1 8 4 10 11 9 brass
+1 box 2 12 4 9 13 9 brass
+1 box 4 14 4 7 14 9 brass
+1 box 4 5 3 7 5 3 copper
+1 box 2 6 3 9 7 3 copper
+1 box 1 8 3 10 11 3 copper
+1 box 2 12 3 9 13 3 copper
+1 box 4 14 3 7 14 3 copper
+1 box 4 6 3 7 6 3 granite_dark
+1 box 3 7 3 8 7 3 granite_dark
+1 box 2 8 3 9 11 3 granite_dark
+1 box 3 12 3 8 12 3 granite_dark
+1 box 4 13 3 7 13 3 granite_dark
+
+# 감긴 태엽
+1 box 5 6 3 6 6 3 steel
+1 box 3 7 3 8 8 3 steel
+1 box 2 9 3 9 10 3 steel
+1 box 3 11 3 8 12 3 steel
+1 box 5 13 3 6 13 3 steel
+1 box 5 7 3 6 7 3 granite_dark
+1 box 4 8 3 7 8 3 granite_dark
+1 box 3 9 3 8 10 3 granite_dark
+1 box 4 11 3 7 11 3 granite_dark
+1 box 5 12 3 6 12 3 granite_dark
+1 box 5 8 3 6 8 3 steel
+1 box 4 9 3 7 10 3 steel
+1 box 5 11 3 6 11 3 steel
+1 box 2 10 3 3 10 3 steel
+1 box 8 9 3 8 10 3 steel
+
+# 나비 손잡이
+1 box 5 9 0 6 10 3 copper
+1 box 1 9 0 3 11 1 brass
+1 box 8 9 0 10 11 1 brass
+1 box 4 9 0 7 10 1 brass
+1 box 2 10 0 2 10 1 granite_dark
+1 box 9 10 0 9 10 1 granite_dark
+
+# 위 톱니와 종
+1 cyl 6 7 15 16 2.4 copper
+1 box 5 15 9 6 16 9 copper
+1 box 5 15 4 6 16 4 copper
+1 box 8 15 6 8 16 7 copper
+1 box 3 15 6 3 16 7 copper
+1 box 3 15 4 4 16 5 copper
+1 box 3 15 8 4 16 9 copper
+1 box 7 15 4 8 16 5 copper
+1 box 7 15 8 8 16 9 copper
+1 cyl 6 7 17 18 1.2 steel
+1 box 5 19 6 6 19 7 glow_amber

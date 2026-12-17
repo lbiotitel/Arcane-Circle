@@ -1,0 +1,73 @@
+# 땅굴 광부대 (드워프 막사, 2칸) — 바위굴 입구에서 보석을 실은 광차가 나온다
+size 24 19 12
+levels 1
+piece tunnel_miners
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 바위 언덕
+1 box 1 2 5 22 9 11 granite_dark
+1 box 0 2 6 23 6 11 granite_dark
+1 box 2 10 5 20 13 11 granite
+1 box 4 14 6 17 16 11 granite_dark
+1 box 7 17 7 14 18 10 granite
+1 box 1 2 4 5 5 5 granite
+1 box 18 2 4 22 7 5 granite
+
+# 굴 입구
+1 box 7 2 3 16 12 6 wood
+1 box 9 2 3 14 9 8 window
+1 box 6 11 2 17 12 4 wood_dark
+1 box 7 2 2 8 10 3 wood_dark
+1 box 15 2 2 16 10 3 wood_dark
+1 box 11 13 3 12 14 4 steel
+1 box 11 9 3 12 10 3 glow_amber
+1 box 11 11 2 12 11 2 glow_amber
+1 box 8 13 3 15 15 4 cloth_orange
+1 box 9 14 3 10 14 3 steel
+1 box 13 14 3 14 14 3 steel
+1 box 11 12 2 12 15 2 wood_dark
+1 box 9 15 2 14 15 2 steel
+
+# 철길
+1 box 10 2 0 10 2 8 steel
+1 box 13 2 0 13 2 8 steel
+1 box 9 2 0 14 2 0 wood_dark
+1 box 9 2 2 14 2 2 wood_dark
+1 box 10 2 0 10 2 2 steel
+1 box 13 2 0 13 2 2 steel
+
+# 광차
+1 box 9 4 0 14 6 5 iron
+1 box 9 7 0 14 7 5 brass
+1 box 10 7 1 13 7 4 coal
+1 box 9 3 1 10 3 1 iron
+1 box 13 3 1 14 3 1 iron
+1 box 9 3 4 10 3 4 iron
+1 box 13 3 4 14 3 4 iron
+1 box 10 8 1 11 8 2 glow_blue
+1 box 12 8 2 13 9 3 glow_jade
+1 box 10 8 3 11 9 4 glow_red
+
+# 광부와 보석
+1 box 2 2 2 5 3 3 leather
+1 box 2 4 2 5 6 3 cloth_orange
+1 box 2 7 2 5 8 3 hay
+1 box 2 5 1 5 7 1 copper
+1 box 3 4 1 4 4 1 copper
+1 box 2 8 1 2 8 1 window
+1 box 5 8 1 5 8 1 window
+1 box 3 8 1 4 8 1 hay
+1 box 2 9 1 5 9 3 brass
+1 box 3 10 2 4 10 3 brass
+1 box 3 9 1 3 9 1 glow_amber
+1 box 1 2 2 1 8 2 wood
+1 box 0 9 2 2 9 2 steel
+1 box 0 8 2 0 8 2 steel
+1 box 18 2 1 21 3 3 wood
+1 box 18 4 1 19 4 2 glow_jade
+1 box 20 4 2 21 5 3 glow_blue
+1 box 19 10 4 20 11 5 glow_amber
+1 box 5 11 4 5 12 5 glow_jade

@@ -1,0 +1,55 @@
+# 나무 큰방패 (인간 장갑, 2칸) — 널을 세로로 이어 쇠테를 두른 키 큰 방패가 옆을 막고 선다
+size 12 21 24
+levels 1
+piece wooden_tower_shield
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+
+# 방패 널판
+1 box 4 2 2 6 17 21 wood
+1 box 4 18 4 6 18 19 wood
+1 box 4 19 7 6 19 16 wood
+1 box 4 2 4 6 17 4 wood_dark
+1 box 4 2 9 6 17 9 wood_dark
+1 box 4 2 14 6 17 14 wood_dark
+1 box 4 2 19 6 17 19 wood_dark
+
+# 쇠테와 금 윗단
+1 box 3 2 1 7 3 22 iron
+1 box 3 4 1 7 16 2 iron
+1 box 3 4 21 7 16 22 iron
+1 box 3 17 2 7 18 4 iron
+1 box 3 17 19 7 18 21 iron
+1 box 3 19 4 7 19 7 iron
+1 box 3 19 16 7 19 19 iron
+1 box 3 20 7 7 20 16 gold
+1 box 3 6 2 3 6 21 iron
+1 box 3 15 2 3 15 21 iron
+
+# 가운데 문장
+1 box 3 7 8 3 14 15 cloth_blue
+1 box 3 10 8 3 11 15 cloth_white
+1 box 2 8 11 2 8 12 gold
+1 box 2 9 10 2 9 13 gold
+1 box 2 10 9 2 11 14 gold
+1 box 2 12 10 2 12 13 gold
+1 box 2 13 11 2 13 12 gold
+1 box 1 10 11 1 11 12 gold
+1 box 2 5 4 2 5 4 gold
+1 box 2 5 19 2 5 19 gold
+1 box 2 15 4 2 15 4 gold
+1 box 2 15 19 2 15 19 gold
+
+# 앞 모서리 깃발
+1 box 4 6 0 6 13 0 cloth_blue
+1 box 4 13 0 6 13 0 gold
+1 box 5 8 0 5 10 0 cloth_white
+
+# 뒤 버팀목
+1 box 8 2 5 9 10 6 wood_dark
+1 box 8 2 17 9 10 18 wood_dark
+1 box 10 2 5 10 6 6 wood_dark
+1 box 10 2 17 10 6 18 wood_dark
+1 box 8 8 5 8 9 18 wood

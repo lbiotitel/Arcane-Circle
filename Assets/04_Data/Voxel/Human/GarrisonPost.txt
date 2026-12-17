@@ -1,0 +1,57 @@
+# 수비대 초소 (인간 막사, 2칸) — 돌 망루와 숙소, 파란 줄무늬 차단봉이 있는 초소
+size 24 23 12
+levels 1
+piece garrison_post
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 돌 망루
+1 box 1 2 3 8 13 10 stone
+1 box 1 2 3 8 3 10 stone_dark
+1 box 0 14 2 9 14 11 stone_dark
+1 box 1 11 3 8 11 10 gold
+1 box 0 15 2 1 16 3 stone
+1 box 4 15 2 5 16 3 stone
+1 box 8 15 2 9 16 3 stone
+1 box 0 15 10 1 16 11 stone
+1 box 4 15 10 5 16 11 stone
+1 box 8 15 10 9 16 11 stone
+1 box 0 15 6 1 16 7 stone
+1 box 8 15 6 9 16 7 stone
+1 box 3 2 2 6 7 2 gold
+1 box 4 2 1 5 6 2 wood_dark
+1 box 4 9 2 5 10 2 window
+1 box 0 6 5 0 10 8 cloth_blue
+1 box 0 7 6 0 9 7 gold
+1 box 4 15 6 5 21 6 wood_dark
+1 box 6 18 6 9 21 6 cloth_blue
+1 box 7 19 6 8 20 6 cloth_white
+1 box 4 22 6 5 22 6 gold
+
+# 숙소
+1 box 11 2 4 22 8 10 wood
+1 box 11 2 4 22 3 10 stone
+1 box 10 9 3 23 9 11 gold
+1 gable 10 10 3 23 11 x roof_blue
+1 box 10 14 7 23 14 7 gold
+1 box 12 5 3 14 7 4 window
+1 box 19 5 3 21 7 4 window
+1 box 16 2 3 17 7 3 wood_dark
+
+# 차단봉
+1 box 10 2 0 11 7 1 iron
+1 box 12 5 0 13 6 1 cloth_white
+1 box 16 5 0 17 6 1 cloth_white
+1 box 20 5 0 21 6 1 cloth_white
+1 box 14 5 0 15 6 1 cloth_blue
+1 box 18 5 0 19 6 1 cloth_blue
+1 box 22 2 0 23 7 1 wood_dark
+1 box 10 8 0 11 8 1 gold
+
+# 횃불과 창
+1 box 1 2 1 1 7 1 wood_dark
+1 box 1 8 1 1 9 1 fire
+1 box 8 2 1 8 12 1 wood
+1 box 8 13 1 8 14 1 steel

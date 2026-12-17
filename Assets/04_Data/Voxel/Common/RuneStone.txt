@@ -1,48 +1,35 @@
 # 룬석 (공용 룬석, 1칸) — 빛나는 글자를 새긴 이끼 낀 선돌
 size 12 19 12
+levels 1
 piece rune_stone
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 선돌
-1 box 3 1 4 8 10 8 stone_dark
-2 box 3 1 4 8 11 8 stone_dark
-2 box 4 12 4 7 12 8 stone_dark
-3-5 box 2 2 4 9 13 9 stone_dark
-3-5 box 3 14 4 8 15 9 stone_dark
-3-5 box 4 16 5 7 16 8 stone_dark
-1-5 box 2 1 3 2 2 5 moss
-1-5 box 9 1 3 9 2 5 moss
-1-5 box 8 2 4 9 3 8 moss
-3-5 box 2 12 4 3 13 6 moss
-3-5 box 7 16 5 8 16 8 moss
+1 box 2 2 4 9 13 9 stone_dark
+1 box 3 14 4 8 15 9 stone_dark
+1 box 4 16 5 7 16 8 stone_dark
+1 box 2 1 3 2 2 5 moss
+1 box 9 1 3 9 2 5 moss
+1 box 8 2 4 9 3 8 moss
+1 box 2 12 4 3 13 6 moss
+1 box 7 16 5 8 16 8 moss
 
 # 룬 글자
-1-2 box 5 3 3 5 9 3 glow_blue
-1-2 box 6 8 3 7 8 3 glow_blue
-1-2 box 6 6 3 6 6 3 glow_blue
-1-2 box 7 5 3 7 5 3 glow_blue
-3-5 box 4 5 3 4 13 3 glow_blue
-3-5 box 5 12 3 5 12 3 glow_blue
-3-5 box 6 11 3 6 11 3 glow_blue
-3-5 box 7 10 3 7 10 3 glow_blue
-3-5 box 6 9 3 6 9 3 glow_blue
-3-5 box 5 8 3 5 8 3 glow_blue
-3-5 box 6 7 3 6 7 3 glow_blue
-3-5 box 7 5 3 7 6 3 glow_blue
+1 box 4 5 3 4 13 3 glow_blue
+1 box 5 12 3 5 12 3 glow_blue
+1 box 6 11 3 6 11 3 glow_blue
+1 box 7 10 3 7 10 3 glow_blue
+1 box 6 9 3 6 9 3 glow_blue
+1 box 5 8 3 5 8 3 glow_blue
+1 box 6 7 3 6 7 3 glow_blue
+1 box 7 5 3 7 6 3 glow_blue
 
 # 둘레 작은 돌과 금 테
-2-5 box 1 1 1 2 3 2 cobble
-2-5 box 9 1 1 10 2 2 cobble
-3-5 box 1 2 1 2 5 2 stone
-3-5 box 9 2 1 10 4 2 stone
-4-5 box 2 3 3 9 3 9 gold
-4-5 box 1 4 0 1 4 0 glow_blue
-5 box 1 6 1 2 6 2 glow_blue
-5 box 9 5 1 10 5 2 glow_blue
-5 box 5 17 6 6 18 7 glow_ice
+1 box 1 1 1 2 3 2 cobble
+1 box 9 1 1 10 2 2 cobble
+1 box 1 2 1 2 5 2 stone
+1 box 9 2 1 10 4 2 stone
+1 box 2 3 3 9 3 9 gold
+1 box 1 4 0 1 4 0 glow_blue

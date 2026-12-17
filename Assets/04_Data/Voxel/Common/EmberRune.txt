@@ -1,51 +1,37 @@
 # 불씨 룬석 (공용 룬석, 1칸) — 검게 탄 돌 틈에서 불꽃 문양이 이글거린다
 size 12 22 12
+levels 1
 piece ember_rune
 
 # 바닥
-1 box 1 0 1 10 0 10 basalt
-2 box 0 0 0 11 0 11 basalt
-3 box 0 0 0 11 1 11 basalt
-4-5 box 0 0 0 11 1 11 basalt_lava
-5 box 0 1 0 11 1 0 glow_red
-1-2 box 3 1 4 8 10 8 basalt
-1-2 box 4 11 4 7 11 8 basalt
-3-5 box 2 2 4 9 13 9 basalt
-3-5 box 3 14 4 8 15 9 basalt
-1-2 box 5 7 3 5 7 3 fire
-1-2 box 5 6 3 6 6 3 fire
-1-2 box 4 5 3 7 5 3 fire
-1-2 box 4 4 3 7 4 3 fire
-1-2 box 5 3 3 6 3 3 fire
-1-2 cone 6 6 12 3 1.6 fire
-3-5 box 4 16 5 7 16 8 obsidian
-3-5 box 2 8 4 2 10 9 lava
-3-5 box 9 4 4 9 6 9 lava
-3-5 box 5 10 3 5 10 3 fire
-3-5 box 5 9 3 6 9 3 fire
-3-5 box 4 8 3 6 8 3 fire
-3-5 box 4 7 3 7 7 3 fire
-3-5 box 3 6 3 8 6 3 fire
-3-5 box 3 5 3 8 5 3 fire
-3-5 box 3 4 3 8 4 3 fire
-3-5 box 4 3 3 7 3 3 fire
-3-5 box 5 7 2 5 7 2 glow_gold
-3-5 box 5 6 2 6 6 2 glow_gold
-3-5 box 4 5 2 6 5 2 glow_gold
-3-5 box 4 4 2 7 4 2 glow_gold
-3-5 box 5 3 2 6 3 2 glow_gold
-3-5 cone 6 6.5 16 6 2.4 fire
-2-5 box 1 1 1 2 2 2 coal
-2-5 box 9 1 1 10 2 2 coal
-3-5 box 0 2 1 2 3 3 coal
-3-5 box 9 2 1 11 3 3 coal
-3-5 box 1 4 2 1 4 2 fire
-3-5 box 10 4 2 10 4 2 fire
-3-5 box 4 2 1 7 2 2 coal
-3-5 box 5 3 1 5 3 1 fire
-4-5 box 2 13 3 9 13 3 horn
-4-5 cone 2 8 14 5 1.4 horn
-4-5 cone 10 8 14 5 1.4 horn
-5 cone 6 6.5 16 8 1.4 glow_gold
-5 box 1 4 1 2 5 2 fire
-5 box 9 4 1 10 5 2 fire
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 2 2 4 9 13 9 basalt
+1 box 3 14 4 8 15 9 basalt
+1 box 4 16 5 7 16 8 obsidian
+1 box 2 8 4 2 10 9 lava
+1 box 9 4 4 9 6 9 lava
+1 box 5 10 3 5 10 3 fire
+1 box 5 9 3 6 9 3 fire
+1 box 4 8 3 6 8 3 fire
+1 box 4 7 3 7 7 3 fire
+1 box 3 6 3 8 6 3 fire
+1 box 3 5 3 8 5 3 fire
+1 box 3 4 3 8 4 3 fire
+1 box 4 3 3 7 3 3 fire
+1 box 5 7 2 5 7 2 glow_gold
+1 box 5 6 2 6 6 2 glow_gold
+1 box 4 5 2 6 5 2 glow_gold
+1 box 4 4 2 7 4 2 glow_gold
+1 box 5 3 2 6 3 2 glow_gold
+1 cone 6 6.5 16 6 2.4 fire
+1 box 1 1 1 2 2 2 coal
+1 box 9 1 1 10 2 2 coal
+1 box 0 2 1 2 3 3 coal
+1 box 9 2 1 11 3 3 coal
+1 box 1 4 2 1 4 2 fire
+1 box 10 4 2 10 4 2 fire
+1 box 4 2 1 7 2 2 coal
+1 box 5 3 1 5 3 1 fire
+1 box 2 13 3 9 13 3 horn
+1 cone 2 8 14 5 1.4 horn
+1 cone 10 8 14 5 1.4 horn

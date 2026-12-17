@@ -1,67 +1,35 @@
 # 서리 룬석 (공용 룬석, 1칸) — 눈꽃이 새겨진 얼음 결정 선돌
 size 12 22 12
+levels 1
 piece frost_rune
 
 # 바닥
-1 box 1 0 1 10 0 10 cloth_white
-2 box 0 0 0 11 0 11 cloth_white
-3 box 0 0 0 11 1 11 elf_stone
-4-5 box 0 0 0 11 1 11 elf_stone_gold
-5 box 0 1 0 11 1 0 glow_ice
-1-2 box 3 1 4 8 9 8 crystal
-1-2 box 4 10 4 7 11 7 crystal
-1-2 box 3 8 3 3 8 3 cloth_white
-1-2 box 5 8 3 5 8 3 cloth_white
-1-2 box 7 8 3 7 8 3 cloth_white
-1-2 box 4 7 3 6 7 3 cloth_white
-1-2 box 3 6 3 7 6 3 cloth_white
-1-2 box 4 5 3 6 5 3 cloth_white
-1-2 box 3 4 3 3 4 3 cloth_white
-1-2 box 5 4 3 5 4 3 cloth_white
-1-2 box 7 4 3 7 4 3 cloth_white
-3-5 box 2 2 4 9 13 9 crystal
-3-5 box 3 14 4 8 16 8 crystal
-3-5 box 4 17 5 7 18 7 crystal
-3-5 box 5 19 5 6 20 6 crystal
-3-5 box 5 11 3 5 11 3 cloth_white
-3-5 box 2 10 3 2 10 3 cloth_white
-3-5 box 5 10 3 5 10 3 cloth_white
-3-5 box 8 10 3 8 10 3 cloth_white
-3-5 box 3 9 3 3 9 3 cloth_white
-3-5 box 5 9 3 5 9 3 cloth_white
-3-5 box 7 9 3 7 9 3 cloth_white
-3-5 box 4 8 3 6 8 3 cloth_white
-3-5 box 3 7 3 3 7 3 cloth_white
-3-5 box 5 7 3 5 7 3 cloth_white
-3-5 box 7 7 3 7 7 3 cloth_white
-3-5 box 2 6 3 2 6 3 cloth_white
-3-5 box 5 6 3 5 6 3 cloth_white
-3-5 box 8 6 3 8 6 3 cloth_white
-3-5 box 5 5 3 5 5 3 cloth_white
-5 box 5 11 3 5 11 3 glow_ice
-5 box 2 10 3 2 10 3 glow_ice
-5 box 5 10 3 5 10 3 glow_ice
-5 box 8 10 3 8 10 3 glow_ice
-5 box 3 9 3 3 9 3 glow_ice
-5 box 5 9 3 5 9 3 glow_ice
-5 box 7 9 3 7 9 3 glow_ice
-5 box 4 8 3 6 8 3 glow_ice
-5 box 3 7 3 3 7 3 glow_ice
-5 box 5 7 3 5 7 3 glow_ice
-5 box 7 7 3 7 7 3 glow_ice
-5 box 2 6 3 2 6 3 glow_ice
-5 box 5 6 3 5 6 3 glow_ice
-5 box 8 6 3 8 6 3 glow_ice
-5 box 5 5 3 5 5 3 glow_ice
-2-5 cone 2 3 1 5 1.6 crystal
-2-5 cone 10 3 1 5 1.6 crystal
-3-5 cone 2 2.5 2 6 1.9 crystal
-3-5 cone 10 2.5 2 6 1.9 crystal
-3-5 cone 10 9 2 10 1.8 crystal
-3-5 cone 2 9 2 7 1.8 crystal
-3-5 box 2 14 5 3 14 8 cloth_white
-3-5 box 8 16 4 9 16 8 cloth_white
-4-5 box 2 2 3 9 3 9 elf_stone_gold
-5 box 5 19 5 6 21 6 glow_ice
-5 cone 2 2.5 2 7 1.2 glow_ice
-5 cone 10 2.5 2 7 1.2 glow_ice
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 2 2 4 9 13 9 crystal
+1 box 3 14 4 8 16 8 crystal
+1 box 4 17 5 7 18 7 crystal
+1 box 5 19 5 6 20 6 crystal
+1 box 5 11 3 5 11 3 cloth_white
+1 box 2 10 3 2 10 3 cloth_white
+1 box 5 10 3 5 10 3 cloth_white
+1 box 8 10 3 8 10 3 cloth_white
+1 box 3 9 3 3 9 3 cloth_white
+1 box 5 9 3 5 9 3 cloth_white
+1 box 7 9 3 7 9 3 cloth_white
+1 box 4 8 3 6 8 3 cloth_white
+1 box 3 7 3 3 7 3 cloth_white
+1 box 5 7 3 5 7 3 cloth_white
+1 box 7 7 3 7 7 3 cloth_white
+1 box 2 6 3 2 6 3 cloth_white
+1 box 5 6 3 5 6 3 cloth_white
+1 box 8 6 3 8 6 3 cloth_white
+1 box 5 5 3 5 5 3 cloth_white
+1 cone 2 3 1 5 1.6 crystal
+1 cone 10 3 1 5 1.6 crystal
+1 cone 2 2.5 2 6 1.9 crystal
+1 cone 10 2.5 2 6 1.9 crystal
+1 cone 10 9 2 10 1.8 crystal
+1 cone 2 9 2 7 1.8 crystal
+1 box 2 14 5 3 14 8 cloth_white
+1 box 8 16 4 9 16 8 cloth_white
+1 box 2 2 3 9 3 9 elf_stone_gold

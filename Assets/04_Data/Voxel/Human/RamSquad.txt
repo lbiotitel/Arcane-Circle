@@ -1,0 +1,63 @@
+# 파성추 부대 (인간 막사, 2칸) — 지붕 씌운 바퀴 수레에 매단 쇠머리 파성추
+size 24 20 12
+levels 1
+piece ram_squad
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 틀
+1 box 3 5 2 21 6 3 wood
+1 box 3 5 8 21 6 9 wood
+1 box 3 7 2 4 14 3 wood
+1 box 11 7 2 12 14 3 wood
+1 box 19 7 2 20 14 3 wood
+1 box 3 7 8 4 14 9 wood
+1 box 11 7 8 12 14 9 wood
+1 box 19 7 8 20 14 9 wood
+1 box 3 5 4 4 5 7 wood_dark
+1 box 20 5 4 21 5 7 wood_dark
+
+# 바퀴
+1 box 4 2 1 7 2 1 wood_dark
+1 box 3 3 1 8 6 1 wood_dark
+1 box 4 7 1 7 7 1 wood_dark
+1 box 16 2 1 19 2 1 wood_dark
+1 box 15 3 1 20 6 1 wood_dark
+1 box 16 7 1 19 7 1 wood_dark
+1 box 5 4 0 6 5 0 gold
+1 box 17 4 0 18 5 0 gold
+1 box 4 2 10 7 2 10 wood_dark
+1 box 3 3 10 8 6 10 wood_dark
+1 box 4 7 10 7 7 10 wood_dark
+1 box 16 2 10 19 2 10 wood_dark
+1 box 15 3 10 20 6 10 wood_dark
+1 box 16 7 10 19 7 10 wood_dark
+
+# 매단 통나무와 쇠머리
+1 box 3 8 4 22 11 7 bark
+1 box 7 8 4 7 11 7 iron
+1 box 13 8 4 13 11 7 iron
+1 box 19 8 4 19 11 7 iron
+1 box 0 7 3 3 12 8 iron
+1 box 0 8 4 0 11 7 steel
+1 box 1 12 2 3 13 3 gold
+1 box 1 12 8 3 13 9 gold
+1 box 0 13 2 1 14 2 gold
+1 box 0 13 9 1 14 9 gold
+1 box 7 12 5 7 14 6 rope
+1 box 13 12 5 13 14 6 rope
+1 box 19 12 5 19 14 6 rope
+
+# 파란 지붕
+1 gable 3 15 1 22 10 x roof_blue
+1 box 3 19 5 22 19 6 gold
+1 box 3 14 1 22 14 1 gold
+1 box 3 14 10 22 14 10 gold
+
+# 깃발
+1 box 7 11 1 8 13 1 cloth_blue
+1 box 15 11 1 16 13 1 cloth_blue
+1 box 7 11 1 8 11 1 cloth_white
+1 box 15 11 1 16 11 1 cloth_white

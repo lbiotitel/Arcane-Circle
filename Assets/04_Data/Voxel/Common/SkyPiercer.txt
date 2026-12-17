@@ -1,130 +1,56 @@
 # 하늘을 가르는 빛 (공용 포탑, 세로 4칸) — 수정 렌즈를 줄지어 세운 초장거리 광선포
 size 12 25 48
+levels 1
 piece sky_piercer
-head 6 4 24 1
-head 6 6 24 2
-head 6 8 24 3
-head 6 10 24 4-5
-muzzle 6 9 47 1
-muzzle 6 11 47 2
-muzzle 6 13 47 3
-muzzle 6 15 47 4-5
+head 6 10 24
+muzzle 6 15 47
 
 # 바닥
-1 box 0 0 36 11 0 47 bark_pale
-1 box 0 0 24 11 0 35 bark_pale
-1 box 0 0 12 11 0 23 bark_pale
-1 box 0 0 0 11 0 11 bark_pale
-2 box 0 0 36 11 0 47 bark_pale
-3 box 0 0 36 11 1 47 elf_stone
-4-5 box 0 0 36 11 1 47 elf_stone_gold
-2 box 0 0 24 11 0 35 bark_pale
-3 box 0 0 24 11 1 35 elf_stone
-4-5 box 0 0 24 11 1 35 elf_stone_gold
-2 box 0 0 12 11 0 23 bark_pale
-3 box 0 0 12 11 1 23 elf_stone
-4-5 box 0 0 12 11 1 23 elf_stone_gold
-2 box 0 0 0 11 0 11 bark_pale
-3 box 0 0 0 11 1 11 elf_stone
-4-5 box 0 0 0 11 1 11 elf_stone_gold
-5 box 0 1 0 11 1 0 glow_jade
+1 box 0 0 36 11 1 47 elf_stone_gold
+1 box 0 0 24 11 1 35 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 0 0 0 11 1 11 elf_stone_gold
 
 # 앞뒤 렌즈 기둥
-1-2 box 2 1 3 9 3 8 elf_stone
-1-2 box 2 1 39 9 3 44 elf_stone
-3-5 box 1 2 2 10 5 9 elf_stone
-3-5 box 1 2 38 10 5 45 elf_stone
-4-5 box 1 5 2 10 5 9 gold
-4-5 box 1 5 38 10 5 45 gold
-1-5 cone 6 5.5 4 5 2 crystal
-1-5 cone 6 42.5 4 5 2 crystal
-3-5 cone 6 5.5 6 9 2.6 crystal
-3-5 cone 6 42.5 6 9 2.6 crystal
-5 cone 6 5.5 6 9 1.8 glow_blue
-5 cone 6 42.5 6 9 1.8 glow_blue
+1 box 1 2 2 10 5 9 elf_stone
+1 box 1 2 38 10 5 45 elf_stone
+1 box 1 5 2 10 5 9 gold
+1 box 1 5 38 10 5 45 gold
+1 cone 6 5.5 4 5 2 crystal
+1 cone 6 42.5 4 5 2 crystal
+1 cone 6 5.5 6 9 2.6 crystal
+1 cone 6 42.5 6 9 2.6 crystal
 
 # 본체
-1-2 cyl 6 24 1 5 5 elf_stone
-3-5 cyl 6 24 2 9 5.6 elf_stone
-2 cyl 6 24 5 6 4.6 elf_stone
-3-5 cyl 6 24 6 6 5.9 gold
-3-5 box 5 4 18 6 7 18 glow_jade
-1-5 box 4 1 12 7 2 35 elf_stone
-5 box 5 3 11 6 3 17 glow_jade
-5 box 5 3 31 6 3 36 glow_jade
-1 head box 3 4 13 8 5 35 elf_stone
-2 head box 3 6 13 8 7 35 elf_stone
-3 head box 3 8 13 8 9 35 elf_stone
-4-5 head box 3 10 13 8 11 35 elf_stone
-1 head box 5 8 10 6 9 40 glow_gold
-2 head box 5 10 10 6 11 40 glow_gold
-3 head box 5 12 10 6 13 40 glow_gold
-4-5 head box 5 14 10 6 15 40 glow_gold
-1 head box 2 6 13 9 11 15 cloth_white
-2 head box 2 8 13 9 13 15 cloth_white
-3 head box 2 10 13 9 15 15 cloth_white
-4-5 head box 2 12 13 9 17 15 cloth_white
-1 head box 4 7 13 7 10 15 crystal
-2 head box 4 9 13 7 12 15 crystal
-3 head box 4 11 13 7 14 15 crystal
-4-5 head box 4 13 13 7 16 15 crystal
-1 head box 2 6 23 3 11 24 gold
-2 head box 2 8 23 3 13 24 gold
-3 head box 2 10 23 3 15 24 gold
-4-5 head box 2 12 23 3 17 24 gold
-1 head box 8 6 23 9 11 24 gold
-2 head box 8 8 23 9 13 24 gold
-3 head box 8 10 23 9 15 24 gold
-4-5 head box 8 12 23 9 17 24 gold
-1 head box 3 11 23 8 12 24 gold
-2 head box 3 13 23 8 14 24 gold
-3 head box 3 15 23 8 16 24 gold
-4-5 head box 3 17 23 8 18 24 gold
-1 head box 2 6 32 3 11 33 gold
-2 head box 2 8 32 3 13 33 gold
-3 head box 2 10 32 3 15 33 gold
-4-5 head box 2 12 32 3 17 33 gold
-1 head box 8 6 32 9 11 33 gold
-2 head box 8 8 32 9 13 33 gold
-3 head box 8 10 32 9 15 33 gold
-4-5 head box 8 12 32 9 17 33 gold
-1 head box 3 11 32 8 12 33 gold
-2 head box 3 13 32 8 14 33 gold
-3 head box 3 15 32 8 16 33 gold
-4-5 head box 3 17 32 8 18 33 gold
-1 head box 4 7 36 7 10 38 crystal
-2 head box 4 9 36 7 12 38 crystal
-3 head box 4 11 36 7 14 38 crystal
-4-5 head box 4 13 36 7 16 38 crystal
-3 head box 1 9 11 10 17 16 elf_stone
-4-5 head box 1 11 11 10 19 16 elf_stone
-3 head box 3 11 10 8 15 12 glow_ice
-4-5 head box 3 13 10 8 17 12 glow_ice
-3 head box 1 9 22 2 16 25 gold
-4-5 head box 1 11 22 2 18 25 gold
-3 head box 9 9 22 10 16 25 gold
-4-5 head box 9 11 22 10 18 25 gold
-3 head box 2 17 22 9 18 25 gold
-4-5 head box 2 19 22 9 20 25 gold
-3 head box 4 11 23 7 15 24 crystal
-4-5 head box 4 13 23 7 17 24 crystal
-3 head box 1 9 31 2 16 34 gold
-4-5 head box 1 11 31 2 18 34 gold
-3 head box 9 9 31 10 16 34 gold
-4-5 head box 9 11 31 10 18 34 gold
-3 head box 2 17 31 9 18 34 gold
-4-5 head box 2 19 31 9 20 34 gold
-3 head box 4 11 32 7 15 33 crystal
-4-5 head box 4 13 32 7 17 33 crystal
-3 head box 4 12 17 7 14 42 glow_gold
-4-5 head box 4 14 17 7 16 42 glow_gold
-3 head box 4 11 40 7 15 43 crystal
-4-5 head box 4 13 40 7 17 43 crystal
-4-5 head box 0 14 11 0 22 12 leaf_jade
-4-5 head box 11 14 11 11 22 12 leaf_jade
-4-5 head box 0 23 11 0 24 11 gold
-4-5 head box 11 23 11 11 24 11 gold
-4-5 head box 4 20 12 7 21 15 gold
-5 head box 5 14 43 6 16 47 glow_gold
-5 head box 5 21 22 6 23 25 glow_jade
-5 head box 5 21 31 6 23 34 glow_jade
+1 cyl 6 24 2 9 5.6 elf_stone
+1 cyl 6 24 6 6 5.9 gold
+1 box 5 4 18 6 7 18 glow_jade
+1 box 4 1 12 7 2 35 elf_stone
+1 head box 3 10 13 8 11 35 elf_stone
+1 head box 5 14 10 6 15 40 glow_gold
+1 head box 2 12 13 9 17 15 cloth_white
+1 head box 4 13 13 7 16 15 crystal
+1 head box 2 12 23 3 17 24 gold
+1 head box 8 12 23 9 17 24 gold
+1 head box 3 17 23 8 18 24 gold
+1 head box 2 12 32 3 17 33 gold
+1 head box 8 12 32 9 17 33 gold
+1 head box 3 17 32 8 18 33 gold
+1 head box 4 13 36 7 16 38 crystal
+1 head box 1 11 11 10 19 16 elf_stone
+1 head box 3 13 10 8 17 12 glow_ice
+1 head box 1 11 22 2 18 25 gold
+1 head box 9 11 22 10 18 25 gold
+1 head box 2 19 22 9 20 25 gold
+1 head box 4 13 23 7 17 24 crystal
+1 head box 1 11 31 2 18 34 gold
+1 head box 9 11 31 10 18 34 gold
+1 head box 2 19 31 9 20 34 gold
+1 head box 4 13 32 7 17 33 crystal
+1 head box 4 14 17 7 16 42 glow_gold
+1 head box 4 13 40 7 17 43 crystal
+1 head box 0 14 11 0 22 12 leaf_jade
+1 head box 11 14 11 11 22 12 leaf_jade
+1 head box 0 23 11 0 24 11 gold
+1 head box 11 23 11 11 24 11 gold
+1 head box 4 20 12 7 21 15 gold

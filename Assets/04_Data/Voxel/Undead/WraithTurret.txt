@@ -1,0 +1,43 @@
+# 망령 포탑 (공용 포탑, 1칸) — 묘비 사이에 뜬 두건 망령이 손에서 혼불을 쏜다
+size 12 21 12
+levels 1
+piece wraith_turret
+head 6 10 6
+muzzle 6 14 11
+
+# 바닥
+1 box 0 0 0 11 1 11 grave_bone
+
+# 받침
+1 box 2 2 2 9 9 9 grave
+1 box 1 2 1 2 8 2 grave
+1 box 1 2 9 2 8 10 grave
+1 box 9 2 1 10 8 2 grave
+1 box 9 2 9 10 8 10 grave
+1 box 1 9 1 10 9 10 bone
+1 box 5 3 1 6 5 1 window
+
+# 머리와 몸
+1 head box 4 10 4 7 11 6 cloth_purple
+1 head box 3 12 3 8 15 7 cloth_purple
+1 head box 4 16 3 7 18 7 roof_purple
+1 head box 4 16 8 7 17 8 window
+1 head box 4 16 8 4 16 8 glow_soul
+1 head box 7 16 8 7 16 8 glow_soul
+1 head box 2 13 6 2 15 9 roof_purple
+1 head box 9 13 6 9 15 9 roof_purple
+1 head box 5 13 8 6 15 9 cloth_purple
+1 head box 5 13 10 6 15 11 glow_soul
+1 head box 5 19 4 6 19 6 roof_purple
+1 head box 4 12 2 7 17 2 roof_purple
+1 head box 5 10 2 6 11 2 cloth_purple
+1 head box 1 14 4 1 16 6 grave_bone
+1 head box 10 14 4 10 16 6 grave_bone
+1 head box 3 10 4 3 11 5 roof_purple
+1 head box 8 10 4 8 11 5 roof_purple
+1 head box 4 12 10 7 16 11 glow_soul
+1 head box 5 14 1 6 15 1 bone
+1 head box 1 17 5 1 18 5 bone
+1 head box 10 17 5 10 18 5 bone
+1 box 0 1 0 1 4 1 grave
+1 box 10 1 0 11 4 1 grave

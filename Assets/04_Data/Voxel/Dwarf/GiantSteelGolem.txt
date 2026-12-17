@@ -1,0 +1,87 @@
+# 거대 강철 골렘 (드워프 막사, 4칸) — 가슴에 화로를 품은 거대한 강철 골렘이 주먹을 짚고 섰다
+size 24 35 24
+levels 1
+piece giant_steel_golem
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 발과 다리
+1 box 3 2 8 9 4 16 iron
+1 box 14 2 8 20 4 16 iron
+1 box 3 2 7 9 3 7 brass
+1 box 14 2 7 20 3 7 brass
+1 box 4 5 9 8 10 14 granite_dark
+1 box 15 5 9 19 10 14 granite_dark
+1 box 3 7 8 9 8 15 steel
+1 box 14 7 8 20 8 15 steel
+
+# 몸통
+1 box 5 11 7 18 14 16 iron
+1 box 3 15 6 20 24 17 steel
+1 box 3 15 6 20 15 17 brass
+1 box 3 24 6 20 24 17 brass
+1 box 5 25 8 18 25 16 iron
+
+# 가슴 화로
+1 box 10 16 4 13 16 5 brass
+1 box 9 17 4 14 17 5 brass
+1 box 8 18 4 15 20 5 brass
+1 box 9 21 4 14 21 5 brass
+1 box 10 22 4 13 22 5 brass
+1 box 10 17 3 13 17 4 lava
+1 box 9 18 3 14 20 4 lava
+1 box 10 21 3 13 21 4 lava
+1 box 11 18 3 12 18 3 glow_amber
+1 box 10 19 3 13 19 3 glow_amber
+1 box 11 20 3 12 20 3 glow_amber
+1 box 9 17 3 9 21 3 iron
+1 box 11 17 3 11 21 3 iron
+1 box 13 17 3 13 21 3 iron
+
+# 머리
+1 box 8 25 6 15 30 13 iron
+1 box 7 29 5 16 31 14 steel
+1 box 9 32 7 14 32 12 brass
+1 box 11 32 5 12 34 12 cloth_orange
+1 box 8 27 5 15 28 5 window
+1 box 9 27 4 10 28 5 glow_amber
+1 box 13 27 4 14 28 5 glow_amber
+1 box 9 23 4 14 26 5 copper
+1 box 10 21 5 13 22 5 copper
+1 box 6 29 8 6 33 10 bone
+1 box 17 29 8 17 33 10 bone
+
+# 어깨와 팔
+1 box 0 20 7 3 26 16 iron
+1 box 20 20 7 23 26 16 iron
+1 box 0 26 8 3 27 15 brass
+1 box 20 26 8 23 27 15 brass
+1 box 0 23 6 3 24 6 copper
+1 box 20 23 6 23 24 6 copper
+1 box 0 11 8 3 19 14 granite_dark
+1 box 20 11 8 23 19 14 granite_dark
+1 box 0 14 7 3 15 15 brass
+1 box 20 14 7 23 15 15 brass
+
+# 주먹
+1 box 0 4 4 4 11 13 steel
+1 box 19 4 4 23 11 13 steel
+1 box 0 8 3 4 9 13 brass
+1 box 19 8 3 23 9 13 brass
+1 box 0 5 3 1 7 3 iron
+1 box 22 5 3 23 7 3 iron
+1 box 2 5 3 3 7 3 iron
+1 box 20 5 3 21 7 3 iron
+
+# 등 굴뚝
+1 box 6 22 17 8 30 19 granite_dark
+1 box 15 22 17 17 30 19 granite_dark
+1 box 5 31 17 8 31 19 brass
+1 box 15 31 17 18 31 19 brass
+1 box 6 32 18 7 33 18 smoke
+1 box 16 32 18 17 33 18 smoke
+1 box 9 12 17 14 22 18 copper

@@ -1,0 +1,70 @@
+# 포탄 손수레 (인간 지원 장치, 1칸) — 쇠 포탄을 가득 쌓은 두 바퀴 손수레
+size 12 20 12
+levels 1
+piece shell_handcart
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 수레
+1 box 2 5 2 9 6 11 wood
+1 box 2 7 2 2 8 11 plank
+1 box 9 7 2 9 8 11 plank
+1 box 2 7 11 9 9 11 plank
+1 box 2 7 2 9 7 2 plank
+1 box 3 4 6 8 4 7 iron
+1 box 2 8 2 2 8 2 gold
+1 box 9 8 2 9 8 2 gold
+1 box 3 5 0 3 5 1 wood_dark
+1 box 8 5 0 8 5 1 wood_dark
+1 box 3 6 0 8 6 0 wood_dark
+1 box 3 2 2 3 4 2 wood_dark
+1 box 8 2 2 8 4 2 wood_dark
+
+# 바퀴
+1 box 0 2 5 1 2 8 wood_dark
+1 box 10 2 5 11 2 8 wood_dark
+1 box 0 3 4 1 4 9 wood_dark
+1 box 10 3 4 11 4 9 wood_dark
+1 box 0 5 3 1 5 10 wood_dark
+1 box 10 5 3 11 5 10 wood_dark
+1 box 0 6 4 1 7 9 wood_dark
+1 box 10 6 4 11 7 9 wood_dark
+1 box 0 8 5 1 8 8 wood_dark
+1 box 10 8 5 11 8 8 wood_dark
+1 box 0 3 6 0 3 7 wood
+1 box 11 3 6 11 3 7 wood
+1 box 0 4 5 0 6 8 wood
+1 box 11 4 5 11 6 8 wood
+1 box 0 7 6 0 7 7 wood
+1 box 11 7 6 11 7 7 wood
+1 box 0 5 6 0 5 7 gold
+1 box 11 5 6 11 5 7 gold
+
+# 포탄
+1 cyl 4.5 4.5 7 7 1.37 iron
+1 cyl 7.5 4.5 7 7 1.37 iron
+1 cyl 4.5 4.5 8 8 1.70 iron
+1 cyl 7.5 4.5 8 8 1.70 iron
+1 cyl 4.5 4.5 9 9 1.37 iron
+1 cyl 7.5 4.5 9 9 1.37 iron
+1 cyl 4.5 8.5 7 7 1.37 iron
+1 cyl 7.5 8.5 7 7 1.37 iron
+1 cyl 4.5 8.5 8 8 1.70 iron
+1 cyl 7.5 8.5 8 8 1.70 iron
+1 cyl 4.5 8.5 9 9 1.37 iron
+1 cyl 7.5 8.5 9 9 1.37 iron
+1 cyl 6 6.5 10 10 1.50 iron
+1 cyl 6 6.5 11 11 1.80 iron
+1 cyl 6 6.5 12 12 1.50 iron
+1 box 4 9 3 4 9 3 steel
+1 box 7 9 3 7 9 3 steel
+1 box 5 12 5 5 12 5 steel
+
+# 깃발과 기름 주머니
+1 box 9 10 11 9 18 11 wood_dark
+1 box 5 14 11 8 17 11 cloth_blue
+1 box 6 15 11 7 16 11 gold
+1 box 9 19 11 9 19 11 gold
+1 box 9 2 1 11 3 3 leather
+1 box 10 4 2 10 4 2 rope

@@ -63,11 +63,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 880932973756438265, guid: 6e7227ca517577942b077881f4ec772d, type: 3}
-  - {fileID: 2027220208527152917, guid: 4f88184b28daefa458ee07d0f5ff5985, type: 3}
-  - {fileID: 1051432154734423971, guid: 45c00cd34165eba419f150cc3ed19617, type: 3}
   - {fileID: 8917611643807217735, guid: 6c67d4c4991b2b540bf8fd055fb93808, type: 3}
-  - {fileID: 7529506274174015930, guid: 7b1e7926b3a576f41957654ed89b5296, type: 3}
   unitAttack: {fileID: 11400000, guid: 57328bcba6fdb5843bc2373fe95cb309, type: 2}
   unitSquad: 6
   unitCooldown: 10
@@ -75,6 +71,7 @@ MonoBehaviour:
   unitLifetime: 18
   unitRange: 6
   unitAnimator: {fileID: 22100000, guid: 3397bc59e777c5242b38892ae7410e4e, type: 2}
+  unitMove: 0
   unitScale: 1
   unitHpScale: 1
   references:

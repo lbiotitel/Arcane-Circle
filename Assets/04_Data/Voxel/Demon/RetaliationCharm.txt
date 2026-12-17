@@ -1,0 +1,36 @@
+# 되갚음의 부적 (공용 지원 장치, 1칸) — 부러진 칼을 꿰맨 짚 인형에 붉은 부적을 붙였다
+size 12 23 12
+levels 1
+piece retaliation_charm
+
+# 바닥
+1 box 0 0 0 11 1 11 stone_gold
+1 box 2 2 3 9 3 9 wood_dark
+1 box 3 4 4 8 9 8 hay
+1 box 0 7 5 2 9 7 hay
+1 box 9 7 5 11 9 7 hay
+1 box 1 7 5 1 9 7 rope
+1 box 10 7 5 10 9 7 rope
+1 box 2 10 3 9 16 8 hay
+1 box 3 17 4 8 17 7 hay
+1 box 3 10 3 8 10 8 rope
+1 box 3 15 2 3 15 2 coal
+1 box 5 15 2 5 15 2 coal
+1 box 4 14 2 4 14 2 coal
+1 box 3 13 2 3 13 2 coal
+1 box 5 13 2 5 13 2 coal
+1 box 7 13 2 8 14 2 cloth_red
+1 box 4 11 2 7 11 2 coal
+
+# 부적과 부러진 칼
+1 box 4 4 2 7 9 3 sail
+1 box 5 8 1 6 8 1 cloth_red
+1 box 4 7 1 4 7 1 cloth_red
+1 box 7 7 1 7 7 1 cloth_red
+1 box 5 6 1 6 6 1 cloth_red
+1 box 5 5 1 6 5 1 cloth_red
+1 box 9 12 4 10 12 4 steel
+1 box 5 18 5 6 21 6 steel
+1 box 4 18 5 7 18 6 brass
+1 box 10 10 6 10 14 6 steel
+1 box 2 4 3 9 4 9 gold

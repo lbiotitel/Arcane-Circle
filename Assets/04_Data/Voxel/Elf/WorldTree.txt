@@ -1,0 +1,185 @@
+# 세계수 (엘프 룬석, 5칸) — 하늘을 받친 세계수, 네 갈래 뿌리 끝마다 빛이 맺힌다
+size 36 40 36
+levels 1
+piece world_tree
+
+# 받침
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+1 box 12 0 12 23 1 23 elf_stone_gold
+1 box 12 0 24 23 1 35 elf_stone_gold
+1 box 24 0 12 35 1 23 elf_stone_gold
+
+# 풀밭과 샘
+1 cyl 18 18 2 2 8.4 leaf_deep
+1 box 1 2 13 11 2 22 leaf_jade
+1 box 24 2 13 34 2 22 leaf_jade
+1 box 13 2 1 22 2 11 leaf_jade
+1 box 13 2 24 22 2 34 leaf_jade
+
+# 뿌리
+1 box 4 2 16 13 4 19 bark
+1 box 22 2 16 31 4 19 bark
+1 box 8 5 16 13 7 19 bark
+1 box 22 5 16 27 7 19 bark
+1 box 2 2 15 5 3 17 bark
+1 box 30 2 15 33 3 17 bark
+1 box 16 2 4 19 4 13 bark
+1 box 16 2 22 19 4 31 bark
+1 box 16 5 8 19 7 13 bark
+1 box 16 5 22 19 7 27 bark
+1 box 18 2 2 20 3 5 bark
+1 box 18 2 30 20 3 33 bark
+1 box 13 3 13 15 6 15 bark_pale
+1 box 20 3 13 22 6 15 bark_pale
+1 box 13 3 20 15 6 22 bark_pale
+1 box 20 3 20 22 6 22 bark_pale
+
+# 줄기
+1 cyl 18 18 3 8 5.2 bark
+1 cyl 18 18 9 16 3.9 bark
+1 cyl 18 18 17 21 3.2 bark
+1 box 17 8 12 18 13 14 glow_jade
+1 box 16 4 12 19 7 13 gold
+1 box 17 4 12 18 6 12 glow_jade
+1 box 13 10 17 14 14 18 glow_jade
+1 box 11 20 17 13 21 19 bark
+1 box 22 20 17 24 21 19 bark
+1 box 12 19 17 14 20 19 bark
+1 box 21 19 17 23 20 19 bark
+1 box 13 18 17 15 19 19 bark
+1 box 20 18 17 22 19 19 bark
+1 box 14 17 17 16 18 19 bark
+1 box 19 17 17 21 18 19 bark
+1 box 17 20 11 19 21 13 bark
+1 box 17 20 22 19 21 24 bark
+1 box 17 19 12 19 20 14 bark
+1 box 17 19 21 19 20 23 bark
+1 box 17 18 13 19 19 15 bark
+1 box 17 18 20 19 19 22 bark
+1 box 17 17 14 19 18 16 bark
+1 box 17 17 19 19 18 21 bark
+
+# 큰 잎
+1 cyl 18 18 19 19 3.78 leaf_jade
+1 cyl 18 18 20 20 5.32 leaf_jade
+1 cyl 18 18 21 21 6.35 leaf_jade
+1 cyl 18 18 22 22 7.09 leaf_jade
+1 cyl 18 18 23 23 7.64 leaf_jade
+1 cyl 18 18 24 24 8.02 leaf_jade
+1 cyl 18 18 25 25 8.26 leaf_jade
+1 cyl 18 18 26 26 8.39 leaf_jade
+1 cyl 18 18 27 27 8.39 leaf_jade
+1 cyl 18 18 28 28 8.26 leaf_jade
+1 cyl 18 18 29 29 8.02 leaf_jade
+1 cyl 18 18 30 30 7.64 leaf_jade
+1 cyl 18 18 31 31 7.09 leaf_jade
+1 cyl 18 18 32 32 6.35 leaf_jade
+1 cyl 18 18 33 33 5.32 leaf_jade
+1 cyl 18 18 34 34 3.78 leaf_jade
+1 cyl 10 18 19 19 2.18 leaf_deep
+1 cyl 26 18 19 19 2.18 leaf_deep
+1 cyl 10 18 20 20 3.57 leaf_deep
+1 cyl 26 18 20 20 3.57 leaf_deep
+1 cyl 10 18 21 21 4.33 leaf_deep
+1 cyl 26 18 21 21 4.33 leaf_deep
+1 cyl 10 18 22 22 4.77 leaf_deep
+1 cyl 26 18 22 22 4.77 leaf_deep
+1 cyl 10 18 23 23 4.97 leaf_deep
+1 cyl 26 18 23 23 4.97 leaf_deep
+1 cyl 10 18 24 24 4.97 leaf_deep
+1 cyl 26 18 24 24 4.97 leaf_deep
+1 cyl 10 18 25 25 4.77 leaf_deep
+1 cyl 26 18 25 25 4.77 leaf_deep
+1 cyl 10 18 26 26 4.33 leaf_deep
+1 cyl 26 18 26 26 4.33 leaf_deep
+1 cyl 10 18 27 27 3.57 leaf_deep
+1 cyl 26 18 27 27 3.57 leaf_deep
+1 cyl 10 18 28 28 2.18 leaf_deep
+1 cyl 26 18 28 28 2.18 leaf_deep
+1 cyl 18 10 19 19 2.18 leaf_deep
+1 cyl 18 26 19 19 2.18 leaf_deep
+1 cyl 18 10 20 20 3.57 leaf_deep
+1 cyl 18 26 20 20 3.57 leaf_deep
+1 cyl 18 10 21 21 4.33 leaf_deep
+1 cyl 18 26 21 21 4.33 leaf_deep
+1 cyl 18 10 22 22 4.77 leaf_deep
+1 cyl 18 26 22 22 4.77 leaf_deep
+1 cyl 18 10 23 23 4.97 leaf_deep
+1 cyl 18 26 23 23 4.97 leaf_deep
+1 cyl 18 10 24 24 4.97 leaf_deep
+1 cyl 18 26 24 24 4.97 leaf_deep
+1 cyl 18 10 25 25 4.77 leaf_deep
+1 cyl 18 26 25 25 4.77 leaf_deep
+1 cyl 18 10 26 26 4.33 leaf_deep
+1 cyl 18 26 26 26 4.33 leaf_deep
+1 cyl 18 10 27 27 3.57 leaf_deep
+1 cyl 18 26 27 27 3.57 leaf_deep
+1 cyl 18 10 28 28 2.18 leaf_deep
+1 cyl 18 26 28 28 2.18 leaf_deep
+1 cyl 18 18 27 27 1.05 leaf_jade
+1 cyl 18 18 28 28 3.33 leaf_jade
+1 cyl 18 18 29 29 4.37 leaf_jade
+1 cyl 18 18 30 30 5.01 leaf_jade
+1 cyl 18 18 31 31 5.40 leaf_jade
+1 cyl 18 18 32 32 5.58 leaf_jade
+1 cyl 18 18 33 33 5.58 leaf_jade
+1 cyl 18 18 34 34 5.40 leaf_jade
+1 cyl 18 18 35 35 5.01 leaf_jade
+1 cyl 18 18 36 36 4.37 leaf_jade
+1 cyl 18 18 37 37 3.33 leaf_jade
+1 cyl 18 18 38 38 1.05 leaf_jade
+1 cyl 14 14 26 26 1.47 leaf_deep
+1 cyl 22 14 26 26 1.47 leaf_deep
+1 cyl 14 22 26 26 1.47 leaf_deep
+1 cyl 22 22 26 26 1.47 leaf_deep
+1 cyl 14 14 27 27 2.48 leaf_deep
+1 cyl 22 14 27 27 2.48 leaf_deep
+1 cyl 14 22 27 27 2.48 leaf_deep
+1 cyl 22 22 27 27 2.48 leaf_deep
+1 cyl 14 14 28 28 2.86 leaf_deep
+1 cyl 22 14 28 28 2.86 leaf_deep
+1 cyl 14 22 28 28 2.86 leaf_deep
+1 cyl 22 22 28 28 2.86 leaf_deep
+1 cyl 14 14 29 29 2.86 leaf_deep
+1 cyl 22 14 29 29 2.86 leaf_deep
+1 cyl 14 22 29 29 2.86 leaf_deep
+1 cyl 22 22 29 29 2.86 leaf_deep
+1 cyl 14 14 30 30 2.48 leaf_deep
+1 cyl 22 14 30 30 2.48 leaf_deep
+1 cyl 14 22 30 30 2.48 leaf_deep
+1 cyl 22 22 30 30 2.48 leaf_deep
+1 cyl 14 14 31 31 1.47 leaf_deep
+1 cyl 22 14 31 31 1.47 leaf_deep
+1 cyl 14 22 31 31 1.47 leaf_deep
+1 cyl 22 22 31 31 1.47 leaf_deep
+1 cyl 18 18 34 34 0.71 cloth_jade
+1 cyl 18 18 35 35 2.12 cloth_jade
+1 cyl 18 18 36 36 2.55 cloth_jade
+1 cyl 18 18 37 37 2.55 cloth_jade
+1 cyl 18 18 38 38 2.12 cloth_jade
+1 cyl 18 18 39 39 0.71 cloth_jade
+
+# 열매와 빛
+1 box 12 24 7 13 25 8 glow_gold
+1 box 20 22 5 21 23 6 glow_jade
+1 box 15 28 8 16 29 9 glow_gold
+1 box 9 26 13 10 27 14 glow_jade
+1 box 22 27 9 23 28 10 glow_gold
+1 box 5 23 16 6 24 17 glow_jade
+1 box 13 33 13 14 34 14 glow_gold
+1 box 18 35 12 19 36 14 glow_jade
+1 box 27 25 14 28 26 14 glow_gold
+
+# 네 끝 룬돌
+1 box 1 3 19 3 8 21 elf_stone
+1 box 32 3 19 34 8 21 elf_stone
+1 box 1 9 19 3 9 21 gold
+1 box 32 9 19 34 9 21 gold
+1 box 2 4 18 2 7 18 glow_jade
+1 box 33 4 18 33 7 18 glow_jade
+1 box 14 3 1 16 8 3 elf_stone
+1 box 14 9 1 16 9 3 gold
+1 box 15 4 0 15 7 1 glow_jade
+1 box 20 3 33 22 8 34 elf_stone
+1 box 20 9 33 22 9 34 gold

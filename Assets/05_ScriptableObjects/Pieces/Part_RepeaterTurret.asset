@@ -59,11 +59,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 5180609700462609410, guid: 2c3fa503b5c0cb04598a191f29d49ff4, type: 3}
-  - {fileID: 4483995875286345334, guid: 5dd72be1ef14e50429c81e2bb467898d, type: 3}
-  - {fileID: 3119990023950366937, guid: 010f86b9b6489aa46bd140907856de5c, type: 3}
   - {fileID: 7654184727977032987, guid: 36153a16b9fc88244871b830fb65cd05, type: 3}
-  - {fileID: 9190242752543691281, guid: 6eb037b5ff441604f9427e52c88a46e3, type: 3}
   attack: {fileID: 11400000, guid: e9e31e29b0a3c4f4194005c7de0f2141, type: 2}
   turretStats:
     stats:
@@ -94,6 +90,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 0.4
+  isTower: 0
   references:
     version: 2
     RefIds:

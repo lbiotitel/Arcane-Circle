@@ -1,0 +1,41 @@
+# 기름칠한 활시위 (엘프 지원 장치, 1칸) — 틀에 팽팽히 건 활시위와 기름 단지
+size 12 20 12
+levels 1
+piece oiled_bowstring
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 틀
+1 box 1 2 5 10 3 9 bark
+1 box 1 4 6 2 16 8 bark
+1 box 9 4 6 10 16 8 bark
+1 box 0 17 6 11 18 8 bark_pale
+1 box 0 19 6 1 19 8 gold
+1 box 10 19 6 11 19 8 gold
+1 box 1 10 5 2 11 5 gold
+1 box 9 10 5 10 11 5 gold
+
+# 시위 셋
+1 box 4 4 7 4 16 7 cloth_white
+1 box 6 4 7 6 16 7 glow_gold
+1 box 8 4 7 8 16 7 cloth_white
+1 box 3 8 6 9 9 6 gold
+1 box 5 7 5 7 10 5 cloth_jade
+
+# 기름 단지와 솔
+1 cyl 3 2.5 2 4 2 leather
+1 cyl 3 2.5 5 5 2.4 gold
+1 cyl 3 2.5 5 5 1.6 glow_amber
+1 box 3 6 2 3 9 2 bark_pale
+1 box 2 2 0 4 2 0 glow_amber
+
+# 감아 둔 시위
+1 cyl 8.8 2.5 2 3 2.2 cloth_white
+1 cyl 8.8 2.5 2 3 1 bark
+1 box 8 4 2 9 5 2 bark
+
+# 흐르는 기름
+1 box 6 12 6 6 14 6 glow_amber
+1 box 4 13 6 4 14 6 glow_amber
+1 box 8 11 6 8 13 6 glow_amber

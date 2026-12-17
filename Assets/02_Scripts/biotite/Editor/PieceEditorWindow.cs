@@ -19,7 +19,7 @@ namespace PieceEditor
     {
         private const string DECK_PATH = "Assets/03_Prefabs/Wagon/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
-        private const string DUMMY_PATH = "Assets/03_Prefabs/Wagon/Common/TrainingDummy_Lv1.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
+        private const string DUMMY_PATH = "Assets/03_Prefabs/Wagon/Common/TrainingDummy.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
 
         private const int MAX_LEVEL = WagonLayout.MAX_LEVEL;
         private const double LEVEL_STEP = 0.5d;   // PlacedPart.LevelScale과 같은 레벨당 증가율
@@ -34,8 +34,16 @@ namespace PieceEditor
         private const float VFX_PREVIEW_HEIGHT = 200f;
         private const float VFX_DISTANCE = 3f;   // 미리보기에서 적까지 거리, 탄이 작아서 가깝게 본다
         private const string BLAST_TYPE = "BlastEffect";   // 능력 폭발 효과의 클래스 이름
+        private const float UNIT_PREVIEW_SIZE = 96f;
+
+        private static readonly string[] unitClipKeys = { "Idle", "Walk", "Attack" };   // 병사 클립 이름 끝
+        private static readonly string[] unitClipNames = { "대기", "걷기", "공격" };
 
         private static readonly EWagonPartKind[] kinds = (EWagonPartKind[])Enum.GetValues(typeof(EWagonPartKind));   // 거르기·정렬에 쓰는 기물 종류 순서
+        private static readonly EFaction[] races =      // 거르기·정렬에 쓰는 종족 순서 (기물 시트와 같음)
+        {
+            EFaction.Human, EFaction.Dwarf, EFaction.Elf, EFaction.Orc, EFaction.Pirate, EFaction.Undead, EFaction.Demon, EFaction.Common,
+        };
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
             "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
@@ -46,6 +54,7 @@ namespace PieceEditor
         private readonly List<FactionData> factions = new List<FactionData>();
         private readonly Dictionary<string, int> idCounts = new Dictionary<string, int>();   // id마다 쓰는 기물 수
 
+        private int raceFilter;     // 0 = 모든 종족, 그 뒤는 races 번호 + 1
         private int typeFilter;     // 0 = 모든 종류, 그 뒤는 kinds 번호 + 1
         private string search = string.Empty;
 
@@ -58,6 +67,7 @@ namespace PieceEditor
         private SkillPreview vfxPreview;   // 포탑의 탄·폭발 미리보기
         private double vfxStartTime;
         private int shotCount = 1;   // 미리보기 연사 수
+        private int unitClip = 2;    // 소환 병사 미리보기에서 보는 동작 (unitClipKeys 번호)
         private bool showBlast;      // 미리보기에서 능력 폭발도 보일지
         private readonly LinkedDataDrawer linkedData = new LinkedDataDrawer();   // 공격·연출 데이터를 펼쳐 고치는 칸
 
@@ -92,10 +102,10 @@ namespace PieceEditor
             vfxPreview.Dispose();
         }
 
-        /// <summary>포탑을 골랐으면 탄·폭발 미리보기가 움직이도록 다시 그린다.</summary>
+        /// <summary>포탑이나 막사를 골랐으면 미리보기가 움직이도록 다시 그린다.</summary>
         private void HandleEditorUpdate()
         {
-            if (GetVfx() != null) Repaint();
+            if (GetVfx() != null || selected is BarracksPieceData) Repaint();
         }
 
         /// <summary>프로젝트 에셋이 바뀌면 기물을 다시 읽는다.</summary>
@@ -116,9 +126,15 @@ namespace PieceEditor
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>종류와 검색칸을 그린다.</summary>
+        /// <summary>종족 버튼 줄과 종류·검색칸을 그린다.</summary>
         private void DrawFilters()
         {
+            string[] raceNames = new string[races.Length + 1];
+            raceNames[0] = "전체";
+            for (int i = 0; i < races.Length; i++) raceNames[i + 1] = EquipmentText.FactionName(races[i]);
+            int picked = GUILayout.Toolbar(raceFilter, raceNames);
+            if (picked != raceFilter) listScroll = Vector2.zero;   // 종족을 바꾸면 목록 맨 위부터 보인다
+            raceFilter = picked;
             EditorGUILayout.BeginHorizontal();
             string[] options = new string[kinds.Length + 1];
             options[0] = "모든 종류";
@@ -176,16 +192,17 @@ namespace PieceEditor
             GUI.DrawTextureWithTexCoords(fit, texture, uv);
         }
 
-        /// <summary>기물 한 칸(등급 색 띠, 그림, 이름, 가격, 경고)을 그리고 누르면 고른다.</summary>
+        /// <summary>기물 한 칸(등급·종족 색 띠, 그림, 이름, 종족·등급·가격, 경고)을 그리고 누르면 고른다.</summary>
         /// <param name="cell">그릴 영역</param>
         /// <param name="piece">기물</param>
         private void DrawCell(Rect cell, WagonPartData piece)
         {
             EditorGUI.DrawRect(cell, piece == selected ? new Color(0.25f, 0.42f, 0.6f) : new Color(0.17f, 0.17f, 0.17f));
             EditorGUI.DrawRect(new Rect(cell.x, cell.y, cell.width, 4f), GradeStyle.GetColor(piece.Grade));
+            EditorGUI.DrawRect(new Rect(cell.x, cell.y + 4f, 4f, cell.height - 4f), FactionStyle.GetColor(piece.Faction));
             DrawSprite(new Rect(cell.x + 10f, cell.y + 8f, cell.width - 20f, 64f), piece.Icon);
             GUI.Label(new Rect(cell.x, cell.y + 72f, cell.width, 18f), piece.DisplayName, EditorStyles.centeredGreyMiniLabel);
-            GUI.Label(new Rect(cell.x, cell.y + 88f, cell.width, 18f), $"{GradeStyle.GetName(piece.Grade)} · {piece.Price}G", EditorStyles.centeredGreyMiniLabel);
+            GUI.Label(new Rect(cell.x, cell.y + 88f, cell.width, 18f), $"{EquipmentText.FactionName(piece.Faction)} · {GradeStyle.GetName(piece.Grade)} · {piece.Price}G", EditorStyles.centeredGreyMiniLabel);
             List<string> issues = GetIssues(piece);
             if (SharesAttack(piece)) issues.Add("다른 기물과 같은 공격 데이터를 씀");
             string tooltip = string.Join("\n", issues);
@@ -193,12 +210,13 @@ namespace PieceEditor
             if (GUI.Button(cell, new GUIContent(string.Empty, tooltip), GUIStyle.none)) Select(piece);
         }
 
-        /// <summary>전체 기물 수와 종류별 개수를 그린다.</summary>
+        /// <summary>고른 종족의 기물 수와 종류별 개수를 그린다.</summary>
         private void DrawCounts()
         {
+            List<WagonPartData> counted = pieces.FindAll(IsRaceShown);
             string detail = string.Empty;
-            foreach (EWagonPartKind kind in kinds) detail += $"   {EquipmentText.KindName(kind)} {pieces.FindAll(piece => piece.Kind == kind).Count}";
-            EditorGUILayout.LabelField($"기물 {pieces.Count}개{detail}", EditorStyles.boldLabel);
+            foreach (EWagonPartKind kind in kinds) detail += $"   {EquipmentText.KindName(kind)} {counted.FindAll(piece => piece.Kind == kind).Count}";
+            EditorGUILayout.LabelField($"{(raceFilter > 0 ? EquipmentText.FactionName(races[raceFilter - 1]) : "전체")} 기물 {counted.Count}개{detail}", EditorStyles.boldLabel);
         }
 
         /// <summary>고른 기물의 모형, 설명, 레벨별 값, 경고, 편집칸을 그린다.</summary>
@@ -216,6 +234,7 @@ namespace PieceEditor
             EditorGUILayout.EndVertical();
             EditorGUILayout.EndHorizontal();
             DrawVfxPreview();
+            DrawUnitPreview();
             DrawIssues();
             DrawLevelTable();
             DrawFields();
@@ -266,6 +285,54 @@ namespace PieceEditor
             vfxPreview.SetActors(selected.GetModel(level), AssetDatabase.LoadAssetAtPath<GameObject>(DUMMY_PATH));
             float time = (float)((EditorApplication.timeSinceStartup - vfxStartTime) % vfxPreview.GetLoopLength(vfx));
             vfxPreview.Draw(rect, vfx, time);
+        }
+
+        /// <summary>막사를 골랐으면 소환 병사의 움직이는 그림과 정보를 그린다.</summary>
+        private void DrawUnitPreview()
+        {
+            if (!(selected is BarracksPieceData barracks)) return;
+            EditorGUILayout.LabelField("소환 병사", EditorStyles.boldLabel);
+            RuntimeAnimatorController controller = barracks.UnitAnimator;
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.BeginVertical(GUILayout.Width(UNIT_PREVIEW_SIZE * 2f));
+            Rect rect = GUILayoutUtility.GetRect(UNIT_PREVIEW_SIZE * 2f, UNIT_PREVIEW_SIZE, GUILayout.ExpandWidth(false));
+            EditorGUI.DrawRect(rect, new Color(0.22f, 0.22f, 0.25f));
+            AnimationClip clip = null;
+            if (controller != null)
+            {
+                foreach (AnimationClip candidate in controller.animationClips)
+                {
+                    if (candidate.name.EndsWith(unitClipKeys[unitClip], StringComparison.Ordinal)) clip = candidate;
+                }
+            }
+            Sprite sprite = clip != null ? GetFrame(clip, (float)(EditorApplication.timeSinceStartup % Mathf.Max(clip.length, 0.01f))) : null;
+            if (sprite != null) DrawSprite(rect, sprite);
+            else GUI.Label(rect, "병사 그림 없음", EditorStyles.centeredGreyMiniLabel);
+            unitClip = GUILayout.Toolbar(unitClip, unitClipNames);
+            EditorGUILayout.EndVertical();
+            string move = barracks.UnitMove == EUnitMove.Ground ? "걷는 병사" : "나는 병사";
+            string info = $"{(controller != null ? controller.name : "-")}\n{move} · Lv{level} {barracks.SquadSize(level)}명\n"
+                + $"{barracks.UnitCooldown:0.#}초마다 · {barracks.UnitLifetime:0.#}초 싸움 · 사거리 {barracks.UnitRange:0.#}m\n"
+                + $"크기 ×{barracks.UnitScale:0.##} · 체력 ×{barracks.UnitHpScale:0.##}";
+            EditorGUILayout.LabelField(info, EditorStyles.wordWrappedLabel);
+            EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>스프라이트 클립에서 그 시간에 보이는 프레임을 찾는다.</summary>
+        /// <param name="clip">스프라이트 클립</param>
+        /// <param name="time">클립 안 시간 (초)</param>
+        /// <returns>프레임 스프라이트, 없으면 null</returns>
+        private static Sprite GetFrame(AnimationClip clip, float time)
+        {
+            EditorCurveBinding[] bindings = AnimationUtility.GetObjectReferenceCurveBindings(clip);
+            if (bindings.Length == 0) return null;
+            ObjectReferenceKeyframe[] keys = AnimationUtility.GetObjectReferenceCurve(clip, bindings[0]);
+            Sprite frame = null;
+            foreach (ObjectReferenceKeyframe key in keys)
+            {
+                if (key.time <= time || frame == null) frame = key.value as Sprite;
+            }
+            return frame;
         }
 
         /// <summary>고른 기물의 능력 중 첫 폭발 효과의 VFX·크기·반경을 찾는다.</summary>
@@ -374,8 +441,7 @@ namespace PieceEditor
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
-            foreach (string field in new[] { "id", "displayName", "grade", "price", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
-            if (selected.IsTower) EditorGUILayout.PropertyField(serialized.FindProperty("faction"));   // 종족은 타워만 고른다
+            foreach (string field in new[] { "id", "displayName", "faction", "grade", "price", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
             EditorGUILayout.Space();
             DrawShape();
             EditorGUILayout.Space();
@@ -551,9 +617,17 @@ namespace PieceEditor
         /// <returns>보일지</returns>
         private bool IsVisible(WagonPartData piece)
         {
-            if (piece == null) return false;
+            if (piece == null || !IsRaceShown(piece)) return false;
             if (typeFilter > 0 && piece.Kind != kinds[typeFilter - 1]) return false;
             return string.IsNullOrEmpty(search) || Matches(piece.DisplayName) || Matches(piece.Id);
+        }
+
+        /// <summary>고른 종족의 기물인지 확인한다.</summary>
+        /// <param name="piece">볼 기물</param>
+        /// <returns>모든 종족을 보거나 종족이 같은지</returns>
+        private bool IsRaceShown(WagonPartData piece)
+        {
+            return piece != null && (raceFilter == 0 || piece.Faction == races[raceFilter - 1]);
         }
 
         /// <summary>글에 검색어가 들어 있는지 대소문자 없이 확인한다.</summary>
@@ -572,14 +646,15 @@ namespace PieceEditor
             return 1d + LEVEL_STEP * (lv - 1);
         }
 
-        /// <summary>기물과 종족 데이터를 다시 읽고 종류·등급·가격순으로 놓는다.</summary>
+        /// <summary>기물과 종족 데이터를 다시 읽고 종족·종류·등급·가격순으로 놓는다.</summary>
         private void Refresh()
         {
             LoadAll(pieces);
             LoadAll(factions);
             pieces.Sort((a, b) =>
             {
-                int order = TypeIndex(a).CompareTo(TypeIndex(b));
+                int order = Array.IndexOf(races, a.Faction).CompareTo(Array.IndexOf(races, b.Faction));
+                if (order == 0) order = TypeIndex(a).CompareTo(TypeIndex(b));
                 if (order == 0) order = a.Grade.CompareTo(b.Grade);
                 if (order == 0) order = a.Price.CompareTo(b.Price);
                 return order != 0 ? order : string.CompareOrdinal(a.name, b.name);

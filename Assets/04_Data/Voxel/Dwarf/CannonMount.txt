@@ -1,0 +1,43 @@
+# 중포 받침대 (공용 지원 장치, 가로 2칸) — 쐐기 달린 육중한 포가와 완충 실린더, 지지 발
+size 24 16 12
+levels 1
+piece heavy_mount
+
+# 바닥
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 3 2 3 20 5 10 iron
+1 box 4 6 4 19 6 9 steel
+1 box 5 7 3 8 12 10 iron
+1 box 15 7 3 18 12 10 iron
+1 box 5 13 5 8 14 8 iron
+1 box 15 13 5 18 14 8 iron
+1 box 6 9 2 7 10 2 brass
+1 box 16 9 2 17 10 2 brass
+1 box 9 9 6 14 9 6 steel
+1 box 9 10 5 14 11 7 steel
+1 box 9 12 6 14 12 6 steel
+1 box 9 7 3 14 8 10 air
+1 box 11 7 2 12 7 10 copper
+1 box 10 8 2 13 9 10 copper
+1 box 11 10 2 12 10 10 copper
+
+# 지지 발과 쐐기
+1 box 0 2 1 2 4 4 granite_dark
+1 box 21 2 1 23 4 4 granite_dark
+1 box 0 2 8 2 4 11 granite_dark
+1 box 21 2 8 23 4 11 granite_dark
+1 box 1 5 2 4 6 3 steel
+1 box 19 5 2 22 6 3 steel
+1 box 1 5 9 4 6 10 steel
+1 box 19 5 9 22 6 10 steel
+1 box 1 5 5 3 9 7 cloth_orange
+1 box 20 5 5 22 9 7 cloth_orange
+1 box 10 2 1 13 4 2 wood
+1 box 5 4 2 5 4 2 coal
+1 box 8 4 2 8 4 2 coal
+1 box 15 4 2 15 4 2 coal
+1 box 18 4 2 18 4 2 coal
+1 box 5 15 5 8 15 8 brass
+1 box 15 15 5 18 15 8 brass
+1 box 3 5 2 20 5 2 brass

@@ -1,0 +1,77 @@
+# 심연의 문 (공용 막사, 3x2칸) — 거대한 뿔 문틀 안에서 심연이 소용돌이친다
+size 36 32 24
+levels 1
+piece abyss_gate
+
+# 바닥
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 12 0 12 23 1 23 basalt_lava
+1 box 24 0 12 35 1 23 basalt_lava
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+1 box 24 0 0 35 1 11 basalt_lava
+
+# 계단
+1 box 8 1 1 27 2 22 basalt
+1 box 10 3 4 25 4 20 obsidian
+1 box 6 2 0 29 3 23 basalt
+1 box 9 4 3 26 5 21 obsidian
+
+# 문기둥
+1 box 4 4 9 10 23 16 obsidian
+1 box 25 4 9 31 23 16 obsidian
+1 box 3 4 8 11 7 17 basalt
+1 box 24 4 8 32 7 17 basalt
+1 box 3 14 8 11 15 17 basalt_lava
+1 box 24 14 8 32 15 17 basalt_lava
+1 box 6 24 9 29 27 16 obsidian
+1 box 14 26 8 21 28 17 basalt_lava
+
+# 심연
+1 box 11 6 12 24 23 13 window
+1 box 16 7 11 19 7 13 roof_purple
+1 box 14 8 11 21 8 13 roof_purple
+1 box 13 9 11 22 9 13 roof_purple
+1 box 12 10 11 23 11 13 roof_purple
+1 box 11 12 11 24 15 13 roof_purple
+1 box 12 16 11 23 17 13 roof_purple
+1 box 13 18 11 22 18 13 roof_purple
+1 box 14 19 11 21 19 13 roof_purple
+1 box 16 20 11 19 20 13 roof_purple
+1 box 16 9 10 19 9 12 cloth_crimson
+1 box 14 10 10 21 11 12 cloth_crimson
+1 box 13 12 10 22 15 12 cloth_crimson
+1 box 14 16 10 21 17 12 cloth_crimson
+1 box 16 18 10 19 18 12 cloth_crimson
+1 box 16 11 9 19 11 11 glow_red
+1 box 15 12 9 20 15 11 glow_red
+1 box 16 16 9 19 16 11 glow_red
+1 box 17 13 8 18 14 10 fire
+
+# 거대 뿔과 눈
+1 box 2 22 11 5 25 14 horn
+1 box 30 22 11 33 25 14 horn
+1 box 1 25 11 3 29 14 horn
+1 box 32 25 11 34 29 14 horn
+1 box 2 29 12 4 31 13 horn
+1 box 31 29 12 33 31 13 horn
+1 box 13 25 8 15 26 8 glow_red
+1 box 20 25 8 22 26 8 glow_red
+1 box 5 9 8 6 11 8 glow_red
+1 box 29 9 8 30 11 8 glow_red
+1 box 8 18 8 9 20 8 glow_red
+1 box 26 18 8 27 20 8 glow_red
+
+# 사슬과 불기둥
+1 cyl 4 4 1 4 2.4 basalt
+1 cyl 32 4 1 4 2.4 basalt
+1 cone 4 4 5 4 2 lava
+1 cone 32 4 5 4 2 lava
+1 cyl 4 4 2 6 3 basalt
+1 cyl 32 4 2 6 3 basalt
+1 cone 4 4 7 6 2.6 lava
+1 cone 32 4 7 6 2.6 lava
+1 box 11 10 11 13 11 11 iron
+1 box 22 10 11 24 11 11 iron
+1 box 12 19 11 14 20 11 iron
+1 box 21 19 11 23 20 11 iron

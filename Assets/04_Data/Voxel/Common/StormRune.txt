@@ -1,52 +1,32 @@
 # 폭풍 룬석 (공용 룬석, 1칸) — 먹구름을 인 푸른 선돌에 번개가 내리친다
 size 12 20 12
+levels 1
 piece storm_rune
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 3 1 4 8 8 8 roof_blue
-1-2 cyl 6 6 9 10 4.4 smoke
-1-2 cyl 6 6 11 11 3 cloth_white
-1-2 box 6 6 3 7 6 3 glow_gold
-1-2 box 5 5 3 6 5 3 glow_gold
-1-2 box 4 4 3 7 4 3 glow_gold
-1-2 box 5 3 3 6 3 3 glow_gold
-1-2 box 5 2 3 5 2 3 glow_gold
-3-5 box 2 2 4 9 13 9 roof_blue
-3-5 box 2 2 4 9 3 9 stone_dark
-3-5 cyl 6 6 14 16 5.6 smoke
-3-5 cyl 5 5.5 17 18 4 cloth_white
-3-5 cyl 9 7 17 17 2.4 smoke
-3-5 cyl 5 6 19 19 2.4 cloth_white
-3-5 box 6 11 3 7 11 3 glow_gold
-3-5 box 5 10 3 6 10 3 glow_gold
-3-5 box 4 9 3 5 9 3 glow_gold
-3-5 box 3 8 3 7 8 3 glow_gold
-3-5 box 6 7 3 7 7 3 glow_gold
-3-5 box 5 6 3 6 6 3 glow_gold
-3-5 box 4 5 3 5 5 3 glow_gold
-3-5 box 4 4 3 4 4 3 glow_gold
-5 box 5 10 2 5 10 2 glow_gold
-5 box 4 9 2 4 9 2 glow_gold
-5 box 4 8 2 6 8 2 glow_gold
-5 box 6 7 2 6 7 2 glow_gold
-5 box 5 6 2 5 6 2 glow_gold
-5 box 4 5 2 4 5 2 glow_gold
-3-5 box 1 10 5 1 13 5 glow_blue
-3-5 box 10 10 5 10 13 5 glow_blue
-3-5 box 0 8 5 1 9 5 glow_blue
-3-5 box 10 8 5 11 9 5 glow_blue
-3-5 box 1 6 5 1 8 5 glow_blue
-3-5 box 10 6 5 10 8 5 glow_blue
-2-5 box 1 1 2 2 2 3 stone_dark
-3-5 box 9 2 1 10 4 2 stone_dark
-4-5 box 2 2 3 2 3 9 gold
-4-5 box 9 2 3 9 3 9 gold
-4-5 box 2 4 4 9 4 9 gold
-5 box 5 2 1 6 3 2 glow_blue
-5 box 0 14 5 0 16 6 glow_ice
-5 box 11 14 5 11 16 6 glow_ice
+1 box 0 0 0 11 1 11 stone_gold
+1 box 2 2 4 9 13 9 roof_blue
+1 box 2 2 4 9 3 9 stone_dark
+1 cyl 6 6 14 16 5.6 smoke
+1 cyl 5 5.5 17 18 4 cloth_white
+1 cyl 9 7 17 17 2.4 smoke
+1 cyl 5 6 19 19 2.4 cloth_white
+1 box 6 11 3 7 11 3 glow_gold
+1 box 5 10 3 6 10 3 glow_gold
+1 box 4 9 3 5 9 3 glow_gold
+1 box 3 8 3 7 8 3 glow_gold
+1 box 6 7 3 7 7 3 glow_gold
+1 box 5 6 3 6 6 3 glow_gold
+1 box 4 5 3 5 5 3 glow_gold
+1 box 4 4 3 4 4 3 glow_gold
+1 box 1 10 5 1 13 5 glow_blue
+1 box 10 10 5 10 13 5 glow_blue
+1 box 0 8 5 1 9 5 glow_blue
+1 box 10 8 5 11 9 5 glow_blue
+1 box 1 6 5 1 8 5 glow_blue
+1 box 10 6 5 10 8 5 glow_blue
+1 box 1 1 2 2 2 3 stone_dark
+1 box 9 2 1 10 4 2 stone_dark
+1 box 2 2 3 2 3 9 gold
+1 box 9 2 3 9 3 9 gold
+1 box 2 4 4 9 4 9 gold

@@ -1,51 +1,39 @@
 # 수리 장치 (공용 장갑, 1칸) — 공구 상자 뒤로 큰 톱니와 망치가 선다
 size 12 16 12
+levels 1
 piece repair
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 큰 톱니
-1-2 box 4 2 7 7 2 8 iron
-1-2 box 3 3 7 8 3 8 iron
-1-2 box 2 4 7 9 7 8 iron
-1-2 box 3 8 7 8 8 8 iron
-1-2 box 4 9 7 7 9 8 iron
-1-2 box 5 1 7 6 11 8 iron
-1-2 box 1 5 7 10 6 8 iron
-1-2 box 5 5 7 6 6 8 wood_dark
-3-5 box 4 2 7 7 3 9 iron
-3-5 box 4 4 7 7 4 9 brass
-3-5 box 2 5 7 9 6 9 brass
-3-5 box 1 7 7 10 10 9 brass
-3-5 box 2 11 7 9 12 9 brass
-3-5 box 4 13 7 7 13 9 brass
-3-5 box 5 3 7 6 15 9 brass
-3-5 box 0 8 7 11 9 9 brass
-3-5 box 1 12 7 2 13 9 brass
-3-5 box 9 12 7 10 13 9 brass
-3-5 box 1 4 7 2 5 9 brass
-3-5 box 9 4 7 10 5 9 brass
-3-5 box 4 7 6 7 10 9 iron
-4-5 box 5 8 6 6 9 6 gold
-5 box 5 8 6 6 9 6 glow_gold
+1 box 4 2 7 7 3 9 iron
+1 box 4 4 7 7 4 9 brass
+1 box 2 5 7 9 6 9 brass
+1 box 1 7 7 10 10 9 brass
+1 box 2 11 7 9 12 9 brass
+1 box 4 13 7 7 13 9 brass
+1 box 5 3 7 6 15 9 brass
+1 box 0 8 7 11 9 9 brass
+1 box 1 12 7 2 13 9 brass
+1 box 9 12 7 10 13 9 brass
+1 box 1 4 7 2 5 9 brass
+1 box 9 4 7 10 5 9 brass
+1 box 4 7 6 7 10 9 iron
+1 box 5 8 6 6 9 6 gold
 
 # 공구 상자
-1-5 box 2 1 2 9 3 5 cloth_red
-1-5 box 2 4 2 9 4 5 iron
-1-5 box 5 3 1 6 4 1 steel
-2-5 box 4 5 3 4 6 3 steel
-2-5 box 7 5 3 7 6 3 steel
-2-5 box 4 7 3 7 7 3 steel
+1 box 2 1 2 9 3 5 cloth_red
+1 box 2 4 2 9 4 5 iron
+1 box 5 3 1 6 4 1 steel
+1 box 4 5 3 4 6 3 steel
+1 box 7 5 3 7 6 3 steel
+1 box 4 7 3 7 7 3 steel
 
 # 망치와 렌치
-2-5 box 10 1 2 10 7 2 wood
-2-5 box 9 7 1 11 9 3 steel
-3-5 box 1 2 2 1 8 2 steel
-3-5 box 0 8 2 2 9 2 steel
-4-5 box 0 10 2 0 10 2 steel
-4-5 box 2 10 2 2 10 2 steel
+1 box 10 1 2 10 7 2 wood
+1 box 9 7 1 11 9 3 steel
+1 box 1 2 2 1 8 2 steel
+1 box 0 8 2 2 9 2 steel
+1 box 0 10 2 0 10 2 steel
+1 box 2 10 2 2 10 2 steel

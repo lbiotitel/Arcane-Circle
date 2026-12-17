@@ -1,0 +1,68 @@
+# 장인의 작업대 (드워프 지원 장치, 2칸) — 공구 벽과 바이스, 만들던 왕관이 놓인 장인의 작업대
+size 24 20 12
+levels 1
+piece master_workbench
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 공구 벽
+1 box 1 2 9 22 17 11 wood_dark
+1 box 0 18 9 23 19 11 brass
+1 box 0 2 9 1 17 11 granite
+1 box 22 2 9 23 17 11 granite
+1 box 2 9 8 21 16 8 wood
+1 box 3 11 7 3 15 7 wood_dark
+1 box 2 14 7 5 15 7 steel
+1 box 7 10 7 7 15 7 steel
+1 box 6 14 7 8 15 7 steel
+1 box 6 10 7 8 10 7 copper
+1 box 10 11 7 13 14 7 cloth_blue
+1 box 11 12 7 12 13 7 cloth_white
+1 box 16 10 7 16 15 7 iron
+1 box 15 10 7 17 10 7 cloth_orange
+1 box 19 12 7 20 13 7 brass
+1 box 19 14 7 20 14 7 brass
+1 box 19 11 7 20 11 7 brass
+1 box 21 12 7 21 13 7 brass
+1 box 18 12 7 18 13 7 brass
+1 box 17 10 7 18 11 7 brass
+1 box 17 14 7 18 15 7 brass
+1 box 21 10 7 22 11 7 brass
+1 box 21 14 7 22 15 7 brass
+
+# 작업대
+1 box 1 7 2 22 8 8 plank
+1 box 1 7 2 22 7 2 brass
+1 box 1 2 3 3 6 7 wood
+1 box 20 2 3 22 6 7 wood
+1 box 9 2 3 14 6 7 wood
+1 box 10 3 2 13 4 2 iron
+1 box 11 4 1 12 4 1 brass
+
+# 바이스와 달군 쇠
+1 box 3 9 4 4 11 6 iron
+1 box 6 9 4 7 11 6 iron
+1 box 5 9 5 5 12 5 fire
+1 box 1 10 5 2 10 5 steel
+
+# 만들던 왕관
+1 box 10 9 3 13 9 6 cloth_red
+1 cyl 12 5 10 11 2.1 gold
+1 box 10 12 3 10 12 3 gold
+1 box 13 12 3 13 12 3 gold
+1 box 10 12 6 10 12 6 gold
+1 box 13 12 6 13 12 6 gold
+1 box 11 10 3 12 11 3 glow_red
+
+# 등불과 망치
+1 box 19 9 5 20 9 6 brass
+1 box 19 10 5 20 12 6 glow_amber
+1 box 19 13 5 20 13 6 brass
+1 box 16 9 3 16 9 6 wood
+1 box 15 9 3 17 10 4 steel
+
+# 걸상
+1 box 10 2 0 13 4 1 wood_dark
+1 box 10 5 0 13 5 1 cloth_orange

@@ -1,0 +1,73 @@
+# 덩굴 울타리 (엘프 장갑, 2칸) — 덩굴과 꽃이 휘감은 나무 울타리
+size 24 17 12
+levels 1
+piece vine_fence
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 말뚝과 가로대
+1 box 1 2 5 2 13 7 bark
+1 box 5 2 5 6 13 7 bark
+1 box 9 2 5 10 13 7 bark
+1 box 13 2 5 14 13 7 bark
+1 box 17 2 5 18 13 7 bark
+1 box 21 2 5 22 13 7 bark
+1 box 1 14 6 2 15 6 bark
+1 box 5 14 6 6 15 6 bark
+1 box 9 14 6 10 15 6 bark
+1 box 13 14 6 14 15 6 bark
+1 box 17 14 6 18 15 6 bark
+1 box 21 14 6 22 15 6 bark
+1 box 0 5 6 23 6 7 bark_pale
+1 box 0 10 6 23 11 7 bark_pale
+1 box 0 2 4 2 15 8 elf_stone
+1 box 21 2 4 23 15 8 elf_stone
+1 box 0 16 4 2 16 8 gold
+1 box 21 16 4 23 16 8 gold
+
+# 덩굴
+1 box 2 3 4 3 5 4 leaf_jade
+1 box 10 3 4 11 5 4 leaf_jade
+1 box 18 3 4 19 5 4 leaf_jade
+1 box 3 5 4 5 6 4 leaf_jade
+1 box 11 5 4 13 6 4 leaf_jade
+1 box 19 5 4 21 6 4 leaf_jade
+1 box 5 7 4 6 9 4 leaf_deep
+1 box 13 7 4 14 9 4 leaf_deep
+1 box 21 7 4 22 9 4 leaf_deep
+1 box 6 9 4 8 11 4 leaf_jade
+1 box 14 9 4 16 11 4 leaf_jade
+1 box 22 9 4 23 11 4 leaf_jade
+1 box 8 11 4 10 12 4 leaf_deep
+1 box 16 11 4 18 12 4 leaf_deep
+1 box 3 12 4 5 14 6 leaf_jade
+1 box 11 12 4 13 14 6 leaf_jade
+1 box 19 12 4 21 14 6 leaf_jade
+1 box 0 8 4 1 9 4 leaf_jade
+1 box 8 8 4 9 9 4 leaf_jade
+1 box 16 8 4 17 9 4 leaf_jade
+
+# 꽃과 가시
+1 box 4 6 3 5 7 3 cloth_red
+1 box 13 8 3 14 9 3 cloth_white
+1 box 20 6 3 21 7 3 cloth_red
+1 box 11 13 3 12 14 3 gold
+1 box 3 13 3 4 14 3 cloth_white
+1 box 19 13 3 20 14 3 cloth_red
+1 box 3 10 3 3 10 4 steel
+1 box 8 10 3 8 10 4 steel
+1 box 13 10 3 13 10 4 steel
+1 box 18 10 3 18 10 4 steel
+1 box 5 4 3 5 4 4 steel
+1 box 10 4 3 10 4 4 steel
+1 box 15 4 3 15 4 4 steel
+1 box 20 4 3 20 4 4 steel
+
+# 밑 덤불
+1 box 3 2 2 8 3 4 leaf_deep
+1 box 14 2 2 20 3 4 leaf_deep
+1 box 5 4 2 5 4 2 gold
+1 box 17 4 2 17 4 2 cloth_white
+1 box 10 2 1 12 2 2 leaf_jade

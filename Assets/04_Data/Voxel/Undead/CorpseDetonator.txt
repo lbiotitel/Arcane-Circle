@@ -1,0 +1,55 @@
+# 시체 폭파 장치 (언데드 지원 장치, 1칸) — 부푼 시체 주머니에 관과 기폭 손잡이가 달려 있다
+size 12 20 12
+levels 1
+piece corpse_detonator
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+
+# 부푼 시체
+1 cyl 6 7 2 2 2.27 moss
+1 cyl 6 7 3 3 3.49 moss
+1 cyl 6 7 4 4 4.14 moss
+1 cyl 6 7 5 5 4.49 moss
+1 cyl 6 7 6 6 4.60 moss
+1 cyl 6 7 7 7 4.49 moss
+1 cyl 6 7 8 8 4.14 moss
+1 cyl 6 7 9 9 3.49 moss
+1 cyl 6 7 10 10 2.27 moss
+1 box 4 6 2 7 9 3 leaf
+1 box 5 5 2 6 10 2 glow_green
+1 box 2 8 3 3 9 4 glow_green
+1 box 8 8 3 9 9 4 glow_green
+1 box 3 3 2 8 3 4 leaf_deep
+1 box 4 5 1 7 5 1 bone
+1 box 4 7 1 7 7 1 bone
+1 box 4 9 1 7 9 1 bone
+1 box 1 2 4 2 5 6 moss
+1 box 9 2 4 10 5 6 moss
+1 box 1 2 3 2 3 3 bone
+1 box 9 2 3 10 3 3 bone
+
+# 머리와 심지
+1 box 4 12 4 7 15 6 bone
+1 box 5 11 4 6 11 5 bone
+1 box 4 13 4 4 13 4 glow_green
+1 box 7 13 4 7 13 4 glow_green
+1 box 5 16 5 6 17 6 rope
+1 box 5 18 5 6 19 6 fire
+1 box 4 14 7 7 15 8 leaf_deep
+
+# 기폭 장치
+1 box 8 2 0 11 5 2 wood_dark
+1 box 8 4 0 11 4 0 iron
+1 box 9 6 1 10 8 1 iron
+1 box 8 9 1 11 9 1 cloth_red
+1 box 9 3 0 10 3 0 glow_red
+
+# 관과 독통
+1 box 9 6 2 9 8 4 copper
+1 box 0 2 0 2 5 2 iron
+1 box 0 6 0 2 6 2 glow_green
+1 box 1 7 1 1 9 1 copper
+1 box 1 9 2 1 9 4 copper
+1 box 10 2 9 11 7 11 bone
+1 box 10 8 9 10 9 10 bone

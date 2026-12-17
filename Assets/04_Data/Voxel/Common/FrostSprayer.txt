@@ -1,94 +1,45 @@
 # 서리 분사기 (공용 포탑, 가로 2칸) — 냉기 탱크와 이어진 노즐이 서리를 뿜는다
 size 24 20 12
+levels 1
 piece frost_sprayer
-head 6 4 6 1
-head 6 6 6 2
-head 6 8 6 3
-head 6 10 6 4-5
-muzzle 6 7 11 1
-muzzle 6 9 11 2
-muzzle 6 11 11 3
-muzzle 6 13 11 4-5
+head 6 10 6
+muzzle 6 13 11
 
 # 바닥
-1 box 0 0 0 11 0 11 plank
-1 box 12 0 0 23 0 11 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-2 box 12 0 0 23 0 11 plank
-3 box 12 0 0 23 1 11 stone_dark
-4-5 box 12 0 0 23 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-5 box 12 1 0 23 1 0 glow_gold
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
 
 # 받침
-1 cyl 6 6 1 3 2.2 wood
-2 cyl 6 6 1 1 4 wood
-2 cyl 6 6 2 5 2.6 wood
-3 cyl 6 6 2 2 4.8 stone
-3 cyl 6 6 3 6 3.2 stone
-3 cyl 6 6 7 7 4.2 gold
-4-5 cyl 6 6 2 3 5 stone
-4-5 cyl 6 6 4 8 3.4 stone
-4-5 cyl 6 6 6 6 3.8 gold
-4-5 cyl 6 6 9 9 4.6 gold
-5 cyl 6 6 5 5 3.8 glow_gold
+1 cyl 6 6 2 3 5 stone
+1 cyl 6 6 4 8 3.4 stone
+1 cyl 6 6 6 6 3.8 gold
+1 cyl 6 6 9 9 4.6 gold
 
 # 머리와 몸
-1 head box 3 4 2 8 8 6 steel
-2 head box 3 6 2 8 10 6 steel
-3 head box 3 8 2 8 12 6 steel
-4-5 head box 3 10 2 8 14 6 steel
-1 head box 4 5 7 7 7 8 iron
-2 head box 4 7 7 7 9 8 iron
-3 head box 4 9 7 7 11 8 iron
-4-5 head box 4 11 7 7 13 8 iron
-1 head box 3 4 9 8 8 9 elf_stone
-2 head box 3 6 9 8 10 9 elf_stone
-3 head box 3 8 9 8 12 9 elf_stone
-4-5 head box 3 10 9 8 14 9 elf_stone
-1 head box 4 5 10 7 7 10 glow_ice
-2 head box 4 7 10 7 9 10 glow_ice
-3 head box 4 9 10 7 11 10 glow_ice
-4-5 head box 4 11 10 7 13 10 glow_ice
-1 head box 5 6 11 6 6 11 cloth_white
-2 head box 5 8 11 6 8 11 cloth_white
-3 head box 5 10 11 6 10 11 cloth_white
-4-5 head box 5 12 11 6 12 11 cloth_white
-1 head box 4 6 1 7 7 1 glow_blue
-2 head box 4 8 1 7 9 1 glow_blue
-3 head box 4 10 1 7 11 1 glow_blue
-4-5 head box 4 12 1 7 13 1 glow_blue
-3 head box 2 8 3 9 13 6 steel
-4-5 head box 2 10 3 9 15 6 steel
-3 head box 2 8 9 9 13 10 elf_stone
-4-5 head box 2 10 9 9 15 10 elf_stone
-3 head box 3 9 11 8 12 11 glow_ice
-4-5 head box 3 11 11 8 14 11 glow_ice
-3 head cone 3.5 4.5 14 4 1.4 crystal
-4-5 head cone 3.5 4.5 16 4 1.4 crystal
-3 head cone 8.5 4.5 14 4 1.4 crystal
-4-5 head cone 8.5 4.5 16 4 1.4 crystal
-4-5 head box 2 15 3 9 15 3 gold
-5 head box 5 16 4 6 19 5 glow_ice
+1 head box 3 10 2 8 14 6 steel
+1 head box 4 11 7 7 13 8 iron
+1 head box 3 10 9 8 14 9 elf_stone
+1 head box 4 11 10 7 13 10 glow_ice
+1 head box 5 12 11 6 12 11 cloth_white
+1 head box 4 12 1 7 13 1 glow_blue
+1 head box 2 10 3 9 15 6 steel
+1 head box 2 10 9 9 15 10 elf_stone
+1 head box 3 11 11 8 14 11 glow_ice
+1 head cone 3.5 4.5 16 4 1.4 crystal
+1 head cone 8.5 4.5 16 4 1.4 crystal
+1 head box 2 15 3 9 15 3 gold
 
 # 냉기 탱크
-1-2 cyl 18 6 1 7 3.8 steel
-1-2 cyl 18 6 8 8 2.6 steel
-1-2 cyl 18 6 3 3 4 glow_ice
-3-5 cyl 18 6 2 11 4.6 steel
-3-5 cyl 18 6 12 12 3.4 steel
-3-5 cyl 18 6 4 4 4.9 iron
-3-5 cyl 18 6 10 10 4.9 iron
-3-5 box 17 5 1 18 9 1 glow_ice
-4-5 cyl 18 6 13 14 1.6 gold
-1-2 box 9 4 5 14 5 6 iron
-3-5 box 9 6 5 14 7 6 copper
+1 cyl 18 6 2 11 4.6 steel
+1 cyl 18 6 12 12 3.4 steel
+1 cyl 18 6 4 4 4.9 iron
+1 cyl 18 6 10 10 4.9 iron
+1 box 17 5 1 18 9 1 glow_ice
+1 cyl 18 6 13 14 1.6 gold
+1 box 9 6 5 14 7 6 copper
 
 # 성에와 고드름
-1-5 box 14 1 2 21 1 3 cloth_white
-3-5 box 14 2 1 22 2 2 cloth_white
-3-5 cone 22.5 2 2 5 1.4 crystal
-3-5 cone 13.5 10 2 6 1.4 crystal
-5 cone 13.5 2 2 6 1.4 glow_ice
+1 box 14 1 2 21 1 3 cloth_white
+1 box 14 2 1 22 2 2 cloth_white
+1 cone 22.5 2 2 5 1.4 crystal
+1 cone 13.5 10 2 6 1.4 crystal

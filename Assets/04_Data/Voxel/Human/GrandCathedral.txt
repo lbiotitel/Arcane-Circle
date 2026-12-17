@@ -1,0 +1,91 @@
+# 대성당 (인간 지원 장치, 4칸) — 장미창과 쌍둥이 종탑, 긴 본당이 있는 왕국의 대성당
+size 36 40 24
+levels 1
+piece grand_cathedral
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 24 0 0 35 1 11 stone_gold
+
+# 쌍둥이 종탑
+1 box 1 2 1 9 19 10 stone
+1 box 26 2 1 34 19 10 stone
+1 box 1 2 1 9 4 10 stone_dark
+1 box 26 2 1 34 4 10 stone_dark
+1 box 0 12 0 10 12 11 gold
+1 box 25 12 0 35 12 11 gold
+1 box 0 20 0 10 20 11 gold
+1 box 25 20 0 35 20 11 gold
+1 cone 5.5 6 21 9 5.4 roof_blue
+1 cone 30.5 6 21 9 5.4 roof_blue
+1 box 5 30 5 5 33 6 gold
+1 box 30 30 5 30 33 6 gold
+1 box 4 31 5 6 31 6 gold
+1 box 29 31 5 31 31 6 gold
+1 box 0 21 0 1 23 1 cloth_white
+1 box 34 21 0 35 23 1 cloth_white
+1 box 9 21 0 10 23 1 cloth_white
+1 box 25 21 0 26 23 1 cloth_white
+1 box 0 24 0 1 24 1 gold
+1 box 34 24 0 35 24 1 gold
+1 box 9 24 0 10 24 1 gold
+1 box 25 24 0 26 24 1 gold
+1 box 0 21 10 1 23 11 cloth_white
+1 box 0 24 10 1 24 11 gold
+1 box 3 14 0 7 18 1 gold
+1 box 28 14 0 32 18 1 gold
+1 box 4 14 0 6 17 0 glow_blue
+1 box 29 14 0 31 17 0 glow_blue
+1 box 3 6 0 7 11 0 gold
+1 box 28 6 0 32 11 0 gold
+1 box 4 6 0 6 10 0 glow_blue
+1 box 29 6 0 31 10 0 glow_blue
+1 box 5 6 0 5 10 0 glow_gold
+1 box 30 6 0 30 10 0 glow_gold
+1 box 0 14 5 0 17 6 glow_blue
+1 box 0 6 5 0 10 6 glow_blue
+
+# 본당
+1 box 12 2 2 23 16 22 stone
+1 box 12 2 2 23 3 22 stone_dark
+1 box 12 17 1 23 17 23 gold
+1 gable 12 18 1 23 23 z roof_blue
+1 gable 13 18 1 22 1 z stone
+1 box 17 23 1 18 24 23 gold
+1 box 12 6 13 12 13 14 glow_blue
+1 box 12 6 17 12 13 18 glow_blue
+1 box 12 6 20 12 13 21 glow_blue
+
+# 장미창
+1 box 17 9 1 18 9 1 gold
+1 box 15 10 1 20 10 1 gold
+1 box 14 11 1 21 12 1 gold
+1 box 13 13 1 22 14 1 gold
+1 box 14 15 1 21 16 1 gold
+1 box 15 17 1 20 17 1 gold
+1 box 17 18 1 18 18 1 gold
+1 box 17 10 0 18 10 1 glow_blue
+1 box 15 11 0 20 12 1 glow_blue
+1 box 14 13 0 21 14 1 glow_blue
+1 box 15 15 0 20 16 1 glow_blue
+1 box 17 17 0 18 17 1 glow_blue
+1 box 16 12 0 19 15 0 cloth_red
+1 box 17 13 0 18 14 0 glow_gold
+
+# 세 문
+1 box 14 2 1 21 8 1 gold
+1 box 15 2 0 20 7 1 wood_dark
+1 box 17 2 0 18 7 0 gold
+1 box 12 2 0 13 9 1 cloth_white
+1 box 22 2 0 23 9 1 cloth_white
+
+# 십자 탑
+1 box 15 22 15 20 27 20 cloth_white
+1 box 14 28 14 21 28 21 gold
+1 cone 18 18 29 6 4 roof_blue
+1 box 17 34 17 18 39 18 gold
+1 box 15 37 17 20 37 18 gold
+1 box 17 24 14 18 26 15 glow_gold
+1 box 14 24 17 15 26 18 glow_gold

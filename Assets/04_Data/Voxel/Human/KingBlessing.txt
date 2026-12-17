@@ -1,59 +1,42 @@
 # 왕의 축복 (인간 지원, 1칸) — 기둥 위 방석에 왕관을 모셨다
 size 12 18 12
+levels 1
 piece kingblessing
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 기둥
-1-2 cyl 6 6 1 1 4 stone
-1-2 cyl 6 6 2 6 2.6 stone
-3-5 cyl 6 6 2 2 5 stone
-3-5 cyl 6 6 3 8 3 cloth_white
-3-5 cyl 6 6 9 9 4.4 stone
-4-5 cyl 6 6 3 3 4 gold
-4-5 cyl 6 6 8 8 3.6 gold
+1 cyl 6 6 2 2 5 stone
+1 cyl 6 6 3 8 3 cloth_white
+1 cyl 6 6 9 9 4.4 stone
+1 cyl 6 6 3 3 4 gold
+1 cyl 6 6 8 8 3.6 gold
 
 # 방석
-1-2 box 3 7 3 8 7 8 cloth_blue
-3-5 box 2 10 2 9 11 9 cloth_crimson
-3-5 box 1 10 1 2 10 2 gold
-3-5 box 9 10 1 10 10 2 gold
-3-5 box 1 10 9 2 10 10 gold
-3-5 box 9 10 9 10 10 10 gold
+1 box 2 10 2 9 11 9 cloth_crimson
+1 box 1 10 1 2 10 2 gold
+1 box 9 10 1 10 10 2 gold
+1 box 1 10 9 2 10 10 gold
+1 box 9 10 9 10 10 10 gold
 
 # 왕관
-1-2 box 4 8 4 7 9 7 gold
-1-2 box 4 10 4 4 10 4 gold
-1-2 box 7 10 4 7 10 4 gold
-1-2 box 4 10 7 4 10 7 gold
-1-2 box 7 10 7 7 10 7 gold
-1-2 box 5 8 5 6 9 6 air
-3-5 box 3 12 3 8 14 8 gold
-3-5 box 4 12 4 7 14 7 air
-3-5 box 3 15 3 3 16 3 gold
-3-5 box 8 15 3 8 16 3 gold
-3-5 box 3 15 8 3 16 8 gold
-3-5 box 8 15 8 8 16 8 gold
-3-5 box 5 15 3 5 15 3 gold
-3-5 box 6 15 3 6 15 3 gold
-3-5 box 5 15 8 5 15 8 gold
-3-5 box 6 15 8 6 15 8 gold
-3-5 box 5 13 2 6 13 2 cloth_red
-3-5 box 3 13 2 3 13 2 cloth_blue
-3-5 box 8 13 2 8 13 2 cloth_blue
-4-5 box 4 12 4 7 14 7 cloth_crimson
-5 box 5 15 5 6 17 6 glow_gold
-5 box 3 17 3 3 17 3 glow_gold
-5 box 8 17 3 8 17 3 glow_gold
-5 box 3 17 8 3 17 8 glow_gold
-5 box 8 17 8 8 17 8 glow_gold
+1 box 3 12 3 8 14 8 gold
+1 box 4 12 4 7 14 7 air
+1 box 3 15 3 3 16 3 gold
+1 box 8 15 3 8 16 3 gold
+1 box 3 15 8 3 16 8 gold
+1 box 8 15 8 8 16 8 gold
+1 box 5 15 3 5 15 3 gold
+1 box 6 15 3 6 15 3 gold
+1 box 5 15 8 5 15 8 gold
+1 box 6 15 8 6 15 8 gold
+1 box 5 13 2 6 13 2 cloth_red
+1 box 3 13 2 3 13 2 cloth_blue
+1 box 8 13 2 8 13 2 cloth_blue
+1 box 4 12 4 7 14 7 cloth_crimson
 
 # 늘어진 천
-3-5 box 4 5 2 7 9 2 cloth_blue
-3-5 box 5 4 2 6 4 2 cloth_blue
-4-5 box 5 6 1 6 8 1 gold
+1 box 4 5 2 7 9 2 cloth_blue
+1 box 5 4 2 6 4 2 cloth_blue
+1 box 5 6 1 6 8 1 gold

@@ -1,0 +1,80 @@
+# 비명의 탑 (언데드 포탑, 3칸) — 비명 지르는 해골 셋이 쌓인 탑, 앞뒤로 영혼 우리가 이어진다
+size 12 36 36
+levels 1
+piece screaming_tower
+head 6 22 18
+muzzle 6 26 25
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 0 0 12 11 1 23 grave_bone
+1 box 0 0 24 11 1 35 grave_bone
+
+# 탑
+1 box 1 2 12 10 11 23 grave
+1 box 0 2 11 11 3 24 grave_dark
+1 box 0 12 11 11 13 24 bone
+1 box 1 14 13 10 19 22 grave_dark
+1 box 0 20 12 11 21 23 bone
+1 box 0 5 14 0 10 21 bone
+1 box 0 6 15 0 8 16 glow_soul
+1 box 0 6 19 0 8 20 glow_soul
+1 box 0 5 17 0 6 18 window
+1 box 2 5 11 9 11 11 bone
+1 box 3 8 10 4 10 10 glow_soul
+1 box 7 8 10 8 10 10 glow_soul
+1 box 4 4 10 7 6 10 window
+1 box 2 14 12 9 19 12 bone
+1 box 3 17 12 4 18 12 glow_soul
+1 box 7 17 12 8 18 12 glow_soul
+1 box 5 14 12 6 15 12 window
+1 box 0 15 15 0 18 20 bone
+1 box 0 17 16 0 17 16 glow_soul
+1 box 0 17 19 0 17 19 glow_soul
+
+# 앞 우리
+1 box 2 2 1 9 3 9 grave_dark
+1 box 3 4 2 8 8 8 glow_soul
+1 box 2 4 2 2 9 2 iron
+1 box 9 4 2 9 9 2 iron
+1 box 2 4 5 2 9 5 iron
+1 box 9 4 5 9 9 5 iron
+1 box 2 4 8 2 9 8 iron
+1 box 9 4 8 9 9 8 iron
+1 box 4 4 1 4 9 1 iron
+1 box 7 4 1 7 9 1 iron
+1 box 1 10 1 10 10 9 iron
+1 box 3 11 3 8 12 7 roof_purple
+1 box 4 14 3 7 17 5 bone
+1 box 5 13 3 6 13 4 bone
+1 box 4 15 3 4 15 3 glow_purple
+1 box 7 15 3 7 15 3 glow_purple
+1 box 4 6 1 5 7 1 window
+1 box 6 6 1 7 7 1 window
+
+# 뒤 계단과 묘비
+1 box 2 2 25 9 5 30 grave
+1 box 2 6 25 9 8 27 grave
+1 box 3 2 31 8 3 33 grave_dark
+1 box 4 4 33 7 9 34 grave
+1 box 5 6 32 6 8 32 bone
+1 box 1 2 32 1 6 33 bone
+1 box 10 2 32 10 6 33 bone
+1 box 1 7 32 1 8 32 glow_soul
+1 box 10 7 32 10 8 32 glow_soul
+
+# 머리: 비명 해골
+1 head box 2 22 14 9 23 21 grave_dark
+1 head box 2 24 14 9 31 21 bone
+1 head box 3 32 15 8 32 20 bone
+1 head box 3 25 22 8 27 22 window
+1 head box 3 29 22 4 30 22 glow_soul
+1 head box 7 29 22 8 30 22 glow_soul
+1 head box 4 25 23 7 26 24 glow_soul
+1 head box 3 28 13 4 30 13 glow_soul
+1 head box 7 28 13 8 30 13 glow_soul
+1 head box 4 24 13 7 26 13 window
+1 head box 1 28 17 1 30 18 glow_soul
+1 head box 2 33 17 3 35 18 horn
+1 head box 8 33 17 9 35 18 horn
+1 head box 4 33 17 7 34 18 glow_soul

@@ -1,0 +1,50 @@
+# 신기루 벽 (엘프 장갑, 2칸) — 흰 벽이 오른쪽으로 갈수록 빛 조각으로 흩어지는 신기루
+size 24 22 12
+levels 1
+piece mirage_wall
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 온전한 벽
+1 box 1 2 4 12 15 8 elf_stone
+1 box 1 2 4 12 3 8 gold
+1 box 1 14 4 11 15 8 gold
+1 box 1 16 4 2 17 8 elf_stone
+1 box 5 16 4 6 17 8 elf_stone
+1 box 9 16 4 10 17 8 elf_stone
+1 box 4 2 3 8 10 8 gold
+1 box 5 2 3 7 9 8 cloth_jade
+1 box 6 10 3 6 12 3 crystal
+
+# 흩어지는 조각
+1 box 13 2 4 14 12 8 elf_stone
+1 box 13 13 4 14 14 8 crystal
+1 box 15 2 4 16 5 8 elf_stone
+1 box 15 6 4 16 10 8 crystal
+1 box 15 11 4 15 12 7 glow_ice
+1 box 17 2 5 18 3 8 elf_stone
+1 box 17 4 5 18 8 7 crystal
+1 box 18 9 5 18 10 6 glow_ice
+1 box 19 3 5 20 6 7 glow_ice
+1 box 19 2 4 21 2 8 crystal
+1 box 20 7 5 20 8 6 crystal
+1 box 21 5 6 22 6 7 glow_ice
+1 box 21 3 5 21 4 6 crystal
+1 box 17 11 5 17 13 6 crystal
+1 box 16 13 5 16 15 6 glow_ice
+1 box 15 16 5 15 17 6 crystal
+1 box 14 15 5 14 17 6 glow_ice
+
+# 앞에 비친 벽 그림자
+1 box 13 2 1 22 2 2 crystal
+1 box 14 3 1 15 4 1 glow_ice
+1 box 17 3 1 18 4 1 glow_ice
+1 box 20 3 1 21 4 1 glow_ice
+
+# 왼쪽 기둥
+1 box 0 2 3 1 18 9 elf_stone
+1 box 0 19 3 1 19 9 gold
+1 cone 1 6 20 3 1.4 crystal
+1 box 0 8 5 0 12 7 cloth_jade

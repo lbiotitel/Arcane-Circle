@@ -1,0 +1,57 @@
+# 저주 인형 (언데드 지원 장치, 1칸) — 바늘이 꽂힌 꿰맨 인형이 저주 원 위에 앉아 있다
+size 12 24 12
+levels 1
+piece voodoo_doll
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+
+# 저주 원
+1 cyl 6 6 2 2 5.4 grave_dark
+1 cyl 6 6 2 2 4.4 glow_purple
+1 cyl 6 6 2 3 3.4 roof_purple
+
+# 인형 몸
+1 box 3 4 4 8 9 7 hay
+1 box 1 8 4 2 10 6 hay
+1 box 0 10 4 1 12 6 hay
+1 box 9 7 4 11 8 6 hay
+1 box 2 3 1 4 5 4 hay
+1 box 7 3 1 9 5 4 hay
+1 box 2 4 0 4 4 0 rope
+1 box 7 4 0 9 4 0 rope
+1 box 3 9 3 8 9 8 rope
+
+# 머리
+1 box 2 10 3 9 17 8 hay
+1 box 3 18 4 8 18 7 hay
+1 box 3 14 2 4 15 2 window
+1 box 7 13 2 8 15 2 cloth_crimson
+1 box 4 11 2 7 11 2 window
+1 box 3 10 2 3 11 2 window
+1 box 8 11 2 8 12 2 window
+1 box 5 16 2 5 18 3 cloth_purple
+1 box 4 17 2 6 17 2 bone
+1 box 4 19 5 4 20 6 rope
+1 box 6 19 5 6 20 6 rope
+1 box 8 19 5 8 20 6 rope
+
+# 심장과 바늘
+1 box 4 6 3 7 8 3 cloth_crimson
+1 box 5 5 3 6 5 3 cloth_crimson
+1 box 5 7 0 5 7 2 steel
+1 box 5 7 0 5 7 0 gold
+1 box 9 15 5 11 15 5 steel
+1 box 11 15 5 11 16 5 glow_red
+1 box 6 19 3 6 22 3 steel
+1 box 6 22 3 6 23 3 glow_purple
+1 box 0 6 5 2 6 5 steel
+1 box 0 6 5 0 6 5 gold
+
+# 초 셋
+1 box 0 2 0 1 4 1 cloth_black
+1 box 0 5 0 0 6 0 glow_purple
+1 box 10 2 0 11 5 1 cloth_black
+1 box 10 6 0 10 7 0 glow_purple
+1 box 10 2 10 11 6 11 cloth_black
+1 box 10 7 10 10 8 10 glow_purple

@@ -1,0 +1,68 @@
+# 성광 첨탑 (인간 포탑, 2칸) — 흰 첨탑 끝 빛의 수정이 성광을 쏜다
+size 12 27 24
+levels 1
+piece holy_light_spire
+head 6 21 17
+muzzle 6 23.5 21
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+
+# 첨탑
+1 box 1 2 12 10 4 22 stone
+1 cyl 6 17 5 11 4.4 cloth_white
+1 cyl 6 17 12 12 5 gold
+1 cyl 6 17 13 17 3.4 cloth_white
+1 cyl 6 17 18 18 4 gold
+1 cyl 6 17 19 20 2.4 roof_blue
+1 box 1 5 12 2 9 13 cloth_white
+1 box 9 5 12 10 9 13 cloth_white
+1 box 1 5 21 2 9 22 cloth_white
+1 box 9 5 21 10 9 22 cloth_white
+1 box 1 10 12 2 10 13 gold
+1 box 9 10 12 10 10 13 gold
+1 box 1 10 21 2 10 22 gold
+1 box 9 10 21 10 10 22 gold
+1 cone 2 13 11 4 1.6 roof_blue
+1 cone 10 13 11 4 1.6 roof_blue
+1 cone 2 22 11 4 1.6 roof_blue
+1 cone 10 22 11 4 1.6 roof_blue
+1 box 5 6 12 6 10 13 glow_gold
+1 box 4 6 12 4 10 13 gold
+1 box 7 6 12 7 10 13 gold
+1 box 5 14 13 6 16 14 glow_gold
+1 box 2 14 16 2 16 17 glow_gold
+1 box 1 6 16 1 9 17 glow_gold
+
+# 앞 칸 계단
+1 box 2 2 6 9 4 11 stone
+1 box 2 2 4 9 3 5 stone
+1 box 2 2 2 9 2 3 stone
+1 box 5 3 2 6 3 3 cloth_blue
+1 box 5 4 4 6 4 5 cloth_blue
+1 box 5 5 6 6 5 11 cloth_blue
+
+# 촛대
+1 box 0 2 1 1 6 2 cloth_white
+1 box 10 2 1 11 6 2 cloth_white
+1 box 0 7 1 1 7 2 gold
+1 box 10 7 1 11 7 2 gold
+1 box 0 8 1 1 9 2 fire
+1 box 10 8 1 11 9 2 fire
+1 box 0 2 7 1 6 8 cloth_white
+1 box 10 2 7 11 6 8 cloth_white
+1 box 0 7 7 1 7 8 gold
+1 box 10 7 7 11 7 8 gold
+1 box 0 8 7 1 9 8 fire
+1 box 10 8 7 11 9 8 fire
+
+# 머리: 빛의 수정
+1 head cyl 6 17 21 21 2.6 gold
+1 head cyl 6 17 22 24 1.8 glow_gold
+1 head cone 6 17 25 3 1.8 glow_gold
+1 head box 2 22 16 3 23 17 gold
+1 head box 8 22 16 9 23 17 gold
+1 head box 1 24 16 2 26 17 gold
+1 head box 9 24 16 10 26 17 gold
+1 head box 5 22 19 6 23 20 glow_gold

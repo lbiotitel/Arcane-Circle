@@ -1,48 +1,29 @@
 # 바람의 축복 (엘프 지원, 1칸) — 바람개비가 돌고 옥빛 천이 나부낀다
 size 12 19 12
+levels 1
 piece windblessing
 
 # 바닥
-1 box 1 0 1 10 0 10 bark_pale
-2 box 0 0 0 11 0 11 bark_pale
-3 box 0 0 0 11 1 11 elf_stone
-4-5 box 0 0 0 11 1 11 elf_stone_gold
-5 box 0 1 0 11 1 0 glow_jade
+1 box 0 0 0 11 1 11 elf_stone_gold
 
 # 기둥
-1-2 box 5 1 6 6 9 7 bark
-3-5 cyl 6 6.5 2 3 3.4 elf_stone
-3-5 box 5 4 6 6 13 7 bark_pale
-4-5 cyl 6 6.5 4 4 2.6 gold
-
-# 바람개비 날개 (1-2레벨)
-1-2 box 5 10 4 6 13 4 cloth_jade
-1-2 box 7 13 4 7 13 4 cloth_jade
-1-2 box 5 4 4 6 7 4 cloth_jade
-1-2 box 4 4 4 4 4 4 cloth_jade
-1-2 box 7 8 4 10 9 4 cloth_white
-1-2 box 10 7 4 10 7 4 cloth_white
-1-2 box 1 8 4 4 9 4 cloth_white
-1-2 box 1 10 4 1 10 4 cloth_white
-1-2 box 5 8 3 6 9 5 gold
+1 cyl 6 6.5 2 3 3.4 elf_stone
+1 box 5 4 6 6 13 7 bark_pale
+1 cyl 6 6.5 4 4 2.6 gold
 
 # 큰 바람개비
-3-5 box 5 14 3 6 18 3 cloth_jade
-3-5 box 7 15 3 8 18 3 cloth_jade
-3-5 box 5 7 3 6 11 3 cloth_jade
-3-5 box 3 7 3 4 10 3 cloth_jade
-3-5 box 7 12 3 11 13 3 cloth_white
-3-5 box 8 10 3 11 11 3 cloth_white
-3-5 box 0 12 3 4 13 3 cloth_white
-3-5 box 0 14 3 3 15 3 cloth_white
-3-5 box 5 12 2 6 13 5 gold
-5 box 5 12 1 6 13 1 glow_jade
+1 box 5 14 3 6 18 3 cloth_jade
+1 box 7 15 3 8 18 3 cloth_jade
+1 box 5 7 3 6 11 3 cloth_jade
+1 box 3 7 3 4 10 3 cloth_jade
+1 box 7 12 3 11 13 3 cloth_white
+1 box 8 10 3 11 11 3 cloth_white
+1 box 0 12 3 4 13 3 cloth_white
+1 box 0 14 3 3 15 3 cloth_white
+1 box 5 12 2 6 13 5 gold
 
 # 나부끼는 천과 바람 고리
-2-5 box 7 5 7 9 6 7 cloth_jade
-2-5 box 9 4 7 11 5 7 cloth_jade
-3-5 box 2 6 7 4 7 7 leaf_jade
-3-5 box 0 5 7 2 6 7 leaf_jade
-5 cyl 6 6.5 5 5 5.4 glow_jade
-5 cyl 6 6.5 5 5 4.4 air
-5 box 5 5 6 6 5 7 bark_pale
+1 box 7 5 7 9 6 7 cloth_jade
+1 box 9 4 7 11 5 7 cloth_jade
+1 box 2 6 7 4 7 7 leaf_jade
+1 box 0 5 7 2 6 7 leaf_jade

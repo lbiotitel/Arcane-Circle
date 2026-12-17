@@ -1,75 +1,49 @@
 # 맥동 엔진 (공용 엔진, 가로 2칸) — 푸른 맥박이 관을 타고 흐르는 심장 박동 엔진
 size 24 24 12
+levels 1
 piece pulse_engine
 
 # 바닥
-1 box 0 0 0 11 0 11 plank
-1 box 12 0 0 23 0 11 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-2 box 12 0 0 23 0 11 plank
-3 box 12 0 0 23 1 11 stone_dark
-4-5 box 12 0 0 23 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-5 box 12 1 0 23 1 0 glow_gold
-1-2 box 2 1 4 21 3 9 iron
-1-2 cyl 12 6.5 3 3 1.48 roof_blue
-1-2 cyl 12 6.5 4 4 2.86 roof_blue
-1-2 cyl 12 6.5 5 5 3.49 roof_blue
-1-2 cyl 12 6.5 6 6 3.77 roof_blue
-1-2 cyl 12 6.5 7 7 3.77 roof_blue
-1-2 cyl 12 6.5 8 8 3.49 roof_blue
-1-2 cyl 12 6.5 9 9 2.86 roof_blue
-1-2 cyl 12 6.5 10 10 1.48 roof_blue
-1-2 box 9 6 2 14 7 3 glow_blue
-1-2 box 3 4 5 5 7 8 steel
-1-2 box 18 4 5 20 7 8 steel
-1-2 box 5 5 6 9 6 7 crystal
-1-2 box 14 5 6 18 6 7 crystal
-3-5 box 1 2 3 22 5 10 iron
-3-5 box 1 5 2 22 5 10 steel
-3-5 cyl 12 6.5 5 5 1.05 roof_blue
-3-5 cyl 12 6.5 6 6 3.33 roof_blue
-3-5 cyl 12 6.5 7 7 4.37 roof_blue
-3-5 cyl 12 6.5 8 8 5.01 roof_blue
-3-5 cyl 12 6.5 9 9 5.4 roof_blue
-3-5 cyl 12 6.5 10 10 5.58 roof_blue
-3-5 cyl 12 6.5 11 11 5.58 roof_blue
-3-5 cyl 12 6.5 12 12 5.4 roof_blue
-3-5 cyl 12 6.5 13 13 5.01 roof_blue
-3-5 cyl 12 6.5 14 14 4.37 roof_blue
-3-5 cyl 12 6.5 15 15 3.33 roof_blue
-3-5 cyl 12 6.5 16 16 1.05 roof_blue
-3-5 cyl 12 6.5 10 11 5.9 steel
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 1 2 3 22 5 10 iron
+1 box 1 5 2 22 5 10 steel
+1 cyl 12 6.5 5 5 1.05 roof_blue
+1 cyl 12 6.5 6 6 3.33 roof_blue
+1 cyl 12 6.5 7 7 4.37 roof_blue
+1 cyl 12 6.5 8 8 5.01 roof_blue
+1 cyl 12 6.5 9 9 5.4 roof_blue
+1 cyl 12 6.5 10 10 5.58 roof_blue
+1 cyl 12 6.5 11 11 5.58 roof_blue
+1 cyl 12 6.5 12 12 5.4 roof_blue
+1 cyl 12 6.5 13 13 5.01 roof_blue
+1 cyl 12 6.5 14 14 4.37 roof_blue
+1 cyl 12 6.5 15 15 3.33 roof_blue
+1 cyl 12 6.5 16 16 1.05 roof_blue
+1 cyl 12 6.5 10 11 5.9 steel
 
 # 심전도 화면
-3-5 box 7 7 1 16 14 2 coal
-3-5 box 11 13 0 11 13 0 glow_blue
-3-5 box 11 12 0 11 12 0 glow_blue
-3-5 box 10 11 0 11 11 0 glow_blue
-3-5 box 8 10 0 10 10 0 glow_blue
-3-5 box 12 10 0 12 10 0 glow_blue
-3-5 box 14 10 0 15 10 0 glow_blue
-3-5 box 12 9 0 13 9 0 glow_blue
-3-5 box 12 8 0 12 8 0 glow_blue
-3-5 box 2 6 4 5 12 9 steel
-3-5 box 18 6 4 21 12 9 steel
-3-5 box 2 9 3 5 10 10 glow_blue
-3-5 box 18 9 3 21 10 10 glow_blue
-3-5 box 2 13 5 5 14 8 copper
-3-5 box 18 13 5 21 14 8 copper
-3-5 box 3 15 6 4 17 7 iron
-3-5 box 19 15 6 20 17 7 iron
-3-5 box 3 18 6 9 19 7 crystal
-3-5 box 14 18 6 20 19 7 crystal
-3-5 box 10 16 5 13 19 8 iron
-4-5 box 1 6 2 2 6 10 gold
-4-5 box 21 6 2 22 6 10 gold
-4-5 box 7 15 1 16 15 2 gold
-4-5 box 9 20 4 14 20 9 gold
-5 box 11 21 6 12 23 7 glow_blue
-5 box 3 18 5 9 19 5 glow_ice
-5 box 14 18 5 20 19 5 glow_ice
-5 box 2 3 2 6 4 2 glow_blue
-5 box 17 3 2 21 4 2 glow_blue
+1 box 7 7 1 16 14 2 coal
+1 box 11 13 0 11 13 0 glow_blue
+1 box 11 12 0 11 12 0 glow_blue
+1 box 10 11 0 11 11 0 glow_blue
+1 box 8 10 0 10 10 0 glow_blue
+1 box 12 10 0 12 10 0 glow_blue
+1 box 14 10 0 15 10 0 glow_blue
+1 box 12 9 0 13 9 0 glow_blue
+1 box 12 8 0 12 8 0 glow_blue
+1 box 2 6 4 5 12 9 steel
+1 box 18 6 4 21 12 9 steel
+1 box 2 9 3 5 10 10 glow_blue
+1 box 18 9 3 21 10 10 glow_blue
+1 box 2 13 5 5 14 8 copper
+1 box 18 13 5 21 14 8 copper
+1 box 3 15 6 4 17 7 iron
+1 box 19 15 6 20 17 7 iron
+1 box 3 18 6 9 19 7 crystal
+1 box 14 18 6 20 19 7 crystal
+1 box 10 16 5 13 19 8 iron
+1 box 1 6 2 2 6 10 gold
+1 box 21 6 2 22 6 10 gold
+1 box 7 15 1 16 15 2 gold
+1 box 9 20 4 14 20 9 gold

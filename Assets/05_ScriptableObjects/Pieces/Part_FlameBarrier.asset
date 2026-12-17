@@ -60,11 +60,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 2251072068090724130, guid: 20fc1ef032815da4bbb204a9eb72bad1, type: 3}
-  - {fileID: 3695010393388014678, guid: 6d3848ad2372ff249bc543a2e64df092, type: 3}
-  - {fileID: 6909642326506220055, guid: d328787d52bda6147ae208808cb6476b, type: 3}
   - {fileID: 1816392484512929606, guid: 0dd692551504c7246a3a018b074ebd5b, type: 3}
-  - {fileID: 6309499727949196987, guid: 974d3a36307961b4189f1c0d0a43e58a, type: 3}
   references:
     version: 2
     RefIds:

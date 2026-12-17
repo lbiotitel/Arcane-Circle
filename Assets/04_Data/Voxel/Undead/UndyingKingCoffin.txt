@@ -1,0 +1,96 @@
+# 죽지 않는 왕의 관 (언데드 지원 장치, 4칸) — 왕관 쓴 해골 왕이 거대한 금관을 열고 몸을 일으킨다
+size 24 31 24
+levels 1
+piece undying_king_coffin
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+
+# 단
+1 box 1 2 1 22 3 22 grave_dark
+1 box 2 4 4 21 5 21 grave
+1 box 2 5 4 21 5 4 bone
+1 box 9 2 0 14 4 3 cloth_purple
+1 box 8 2 0 8 4 3 gold
+1 box 15 2 0 15 4 3 gold
+
+# 관 몸통
+1 box 5 6 7 18 11 20 wood_dark
+1 box 6 11 8 17 11 19 cloth_purple
+1 box 4 12 6 19 12 7 gold
+1 box 4 12 20 19 12 21 gold
+1 box 4 12 6 5 12 21 gold
+1 box 18 12 6 19 12 21 gold
+1 box 5 6 7 5 11 7 gold
+1 box 18 6 7 18 11 7 gold
+1 box 5 6 16 5 11 16 gold
+1 box 18 6 16 18 11 16 gold
+1 box 9 7 6 14 10 6 gold
+1 box 9 7 4 14 11 7 bone
+1 box 10 5 4 13 6 6 bone
+1 box 10 8 4 10 9 4 glow_soul
+1 box 13 8 4 13 9 4 glow_soul
+1 box 11 7 4 12 7 4 window
+1 box 11 5 4 11 5 4 window
+1 box 4 8 10 4 10 17 roof_purple
+1 box 19 8 10 19 10 17 roof_purple
+1 box 4 9 12 4 9 15 glow_soul
+1 box 19 9 12 19 9 15 glow_soul
+
+# 뒤에 세운 뚜껑
+1 box 5 12 19 18 26 21 wood_dark
+1 box 7 27 19 16 29 21 wood_dark
+1 box 6 13 18 17 25 18 roof_purple
+1 box 8 26 18 15 28 18 roof_purple
+1 box 11 14 17 12 28 17 gold
+1 box 8 22 17 15 23 17 gold
+1 box 4 14 19 4 25 21 gold
+1 box 19 14 19 19 25 21 gold
+1 box 9 30 19 14 30 21 gold
+
+# 왕
+1 box 8 12 11 15 17 15 cloth_purple
+1 box 9 13 10 14 16 10 bone
+1 box 9 14 10 14 14 10 window
+1 box 9 16 10 14 16 10 window
+1 box 6 15 11 7 17 15 gold
+1 box 16 15 11 17 17 15 gold
+1 box 9 18 10 14 23 15 bone
+1 box 10 17 10 13 18 12 bone
+1 box 10 20 10 10 21 10 glow_soul
+1 box 13 20 10 13 21 10 glow_soul
+1 box 11 19 10 12 19 10 window
+1 box 10 17 10 10 17 10 window
+1 box 12 17 10 12 17 10 window
+1 box 8 24 9 15 24 16 gold
+1 box 8 25 9 9 26 9 gold
+1 box 11 25 9 12 26 9 gold
+1 box 14 25 9 15 26 9 gold
+1 box 8 25 12 8 26 13 gold
+1 box 15 25 12 15 26 13 gold
+1 box 11 25 9 12 25 9 glow_purple
+1 box 5 13 8 6 15 11 bone
+1 box 17 13 8 18 15 11 bone
+1 box 5 13 6 6 13 8 bone
+1 box 17 13 6 18 13 8 bone
+
+# 귀퉁이 영혼 불과 보물
+1 box 1 4 2 3 9 4 grave
+1 box 20 4 2 22 9 4 grave
+1 box 0 10 1 4 10 5 bone
+1 box 19 10 1 23 10 5 bone
+1 box 1 11 2 3 13 4 glow_soul
+1 box 20 11 2 22 13 4 glow_soul
+1 box 2 14 3 2 16 3 glow_soul
+1 box 21 14 3 21 16 3 glow_soul
+1 box 1 4 19 3 12 21 grave
+1 box 20 4 19 22 12 21 grave
+1 box 1 13 19 3 14 21 glow_soul
+1 box 20 13 19 22 14 21 glow_soul
+1 box 5 4 2 7 4 3 gold
+1 box 16 4 2 18 4 3 gold
+1 box 6 5 2 6 5 2 glow_gold
+1 box 17 5 2 17 5 2 glow_gold

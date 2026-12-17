@@ -1,0 +1,68 @@
+# 겨울 마녀의 탑 (엘프 막사, 3칸) — 눈 덮인 길 끝에 마녀 모자를 쓴 기울어진 얼음 탑
+size 12 32 36
+levels 1
+piece winter_witch_tower
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 0 0 24 11 1 35 elf_stone_gold
+
+# 탑
+1 cyl 6 30 2 4 5.5 elf_stone
+1 cyl 6 30 5 13 4.3 elf_stone
+1 cyl 6 30 9 9 4.8 crystal
+1 cyl 6 30 14 15 5 bark_pale
+1 cyl 6 30 16 18 4.4 elf_stone
+1 cyl 6 30 19 19 5.9 roof_blue
+1 cyl 6 30 20 20 5.2 gold
+1 cone 6 30 21 5 5 roof_blue
+1 box 4 25 29 7 27 32 roof_blue
+1 box 4 28 30 6 30 33 roof_blue
+1 box 3 30 32 4 31 34 roof_blue
+1 box 2 30 33 3 31 34 glow_ice
+1 box 5 16 25 6 17 26 glow_ice
+1 box 1 16 29 1 17 30 glow_ice
+1 box 4 2 24 7 8 26 crystal
+1 box 5 2 24 6 7 25 bark
+1 box 5 11 25 6 12 26 glow_ice
+1 cone 1.6 25.6 2 7 1.5 crystal
+1 cone 10.4 25.6 2 7 1.5 crystal
+1 cone 1.6 34.4 2 6 1.5 crystal
+1 cone 10.4 34.4 2 6 1.5 crystal
+
+# 얼음 길
+1 box 3 2 1 8 2 23 crystal
+1 box 4 2 1 7 2 23 cloth_white
+1 box 1 2 2 1 6 3 crystal
+1 box 10 2 2 10 6 3 crystal
+1 box 1 2 8 1 6 9 crystal
+1 box 10 2 8 10 6 9 crystal
+1 box 1 2 14 1 6 15 crystal
+1 box 10 2 14 10 6 15 crystal
+1 box 1 2 20 1 6 21 crystal
+1 box 10 2 20 10 6 21 crystal
+1 box 1 7 2 1 7 3 glow_ice
+1 box 10 7 2 10 7 3 glow_ice
+1 box 1 7 8 1 7 9 glow_ice
+1 box 10 7 8 10 7 9 glow_ice
+1 box 1 7 14 1 7 15 glow_ice
+1 box 10 7 14 10 7 15 glow_ice
+1 box 1 7 20 1 7 21 glow_ice
+1 box 10 7 20 10 7 21 glow_ice
+
+# 언 나무와 가마솥
+1 cyl 2.8 17 2 8 0.8 bark_pale
+1 cyl 2.8 17 8 8 2.00 cloth_white
+1 cyl 2.8 17 9 9 2.45 cloth_white
+1 cyl 2.8 17 10 10 2.45 cloth_white
+1 cyl 2.8 17 11 11 2.00 cloth_white
+1 cyl 9.3 11 2 7 0.8 bark_pale
+1 cyl 9.3 11 7 7 1.90 crystal
+1 cyl 9.3 11 8 8 2.28 crystal
+1 cyl 9.3 11 9 9 2.19 crystal
+1 cyl 9.3 11 10 10 1.55 crystal
+1 cyl 6 7 3 3 1.8 iron
+1 cyl 6 7 4 5 2.4 iron
+1 cyl 6 7 6 6 2 glow_ice
+1 box 5 7 6 5 8 6 cloth_white

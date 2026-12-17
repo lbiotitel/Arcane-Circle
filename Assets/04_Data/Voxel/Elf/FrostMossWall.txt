@@ -1,0 +1,48 @@
+# 서리 이끼벽 (엘프 장갑, 2칸) — 이끼 낀 돌벽 위로 서리와 얼음 가시가 돋았다
+size 24 20 12
+levels 1
+piece frost_moss_wall
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 돌벽
+1 box 1 2 4 22 11 9 elf_stone
+1 box 0 2 3 23 4 10 elf_stone
+1 box 1 12 4 4 14 9 elf_stone
+1 box 7 12 4 10 14 9 elf_stone
+1 box 13 12 4 16 14 9 elf_stone
+1 box 19 12 4 22 14 9 elf_stone
+
+# 이끼
+1 box 1 11 3 8 12 4 leaf_jade
+1 box 2 8 3 5 10 3 leaf_jade
+1 box 3 6 3 4 7 3 leaf_deep
+1 box 12 11 3 18 12 4 leaf_deep
+1 box 14 7 3 16 10 3 leaf_jade
+1 box 15 5 2 15 6 3 leaf_jade
+1 box 0 3 2 4 4 3 leaf_deep
+1 box 9 2 2 13 3 2 leaf_jade
+1 box 18 3 2 23 5 2 leaf_deep
+1 box 0 7 5 0 11 8 leaf_jade
+1 box 1 15 5 4 15 8 leaf_jade
+1 box 7 15 5 10 15 8 leaf_jade
+1 box 13 15 5 16 15 8 leaf_jade
+1 box 19 15 5 22 15 8 leaf_jade
+
+# 서리와 얼음 가시
+1 cone 3 6.5 16 5 1.6 crystal
+1 cone 9 6.5 16 5 1.6 crystal
+1 cone 15 6.5 16 5 1.6 crystal
+1 cone 21 6.5 16 5 1.6 crystal
+1 box 6 12 5 6 13 8 cloth_white
+1 box 12 12 5 12 13 8 cloth_white
+1 box 18 12 5 18 13 8 cloth_white
+1 box 7 8 1 8 9 3 crystal
+1 box 10 6 1 11 7 3 glow_ice
+1 box 19 8 1 20 9 3 crystal
+1 box 6 4 1 7 5 3 glow_ice
+1 box 17 5 1 17 6 3 crystal
+1 cone 11 1.8 4 3 1.2 crystal
+1 box 10 9 2 11 10 3 gold

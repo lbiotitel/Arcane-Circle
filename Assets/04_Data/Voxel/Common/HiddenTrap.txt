@@ -1,61 +1,39 @@
 # 숨은 덫 (공용 지원 장치, 1칸) — 낙엽 속에 이빨을 벌린 쇠덫
 size 12 12 12
+levels 1
 piece hidden_trap
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 cyl 6 6 1 1 4.8 leaf_deep
-1-2 cyl 6 6 2 2 4 iron
-1-2 cyl 6 6 2 2 2.6 leaf
-1-2 box 2 3 5 2 4 5 steel
-1-2 box 3 3 3 3 4 3 steel
-1-2 box 5 3 2 5 4 2 steel
-1-2 box 7 3 2 7 4 2 steel
-1-2 box 9 3 4 9 4 4 steel
-1-2 box 9 3 7 9 4 7 steel
-1-2 box 7 3 9 7 4 9 steel
-1-2 box 4 3 9 4 4 9 steel
-1-2 box 2 3 7 2 4 7 steel
-3-5 cyl 6 6 2 2 5.8 leaf_deep
-3-5 cyl 6 6 3 3 5.2 iron
-3-5 cyl 6 6 3 3 3.6 moss
-3-5 cyl 6 6 4 4 1.6 brass
+1 box 0 0 0 11 1 11 stone_gold
+1 cyl 6 6 2 2 5.8 leaf_deep
+1 cyl 6 6 3 3 5.2 iron
+1 cyl 6 6 3 3 3.6 moss
+1 cyl 6 6 4 4 1.6 brass
 
 # 세운 두 턱
-3-5 box 1 4 2 2 7 9 iron
-3-5 box 9 4 2 10 7 9 iron
-3-5 box 2 8 2 2 10 3 steel
-3-5 box 2 8 5 2 10 6 steel
-3-5 box 2 8 8 2 10 9 steel
-3-5 box 9 8 2 9 10 3 steel
-3-5 box 9 8 5 9 10 6 steel
-3-5 box 9 8 8 9 10 9 steel
-3-5 box 3 10 2 3 11 2 steel
-3-5 box 3 10 5 3 11 5 steel
-3-5 box 3 10 8 3 11 8 steel
-3-5 box 8 10 2 8 11 2 steel
-3-5 box 8 10 5 8 11 5 steel
-3-5 box 8 10 8 8 11 8 steel
-3-5 box 0 5 5 0 6 6 steel
-3-5 box 11 5 5 11 6 6 steel
+1 box 1 4 2 2 7 9 iron
+1 box 9 4 2 10 7 9 iron
+1 box 2 8 2 2 10 3 steel
+1 box 2 8 5 2 10 6 steel
+1 box 2 8 8 2 10 9 steel
+1 box 9 8 2 9 10 3 steel
+1 box 9 8 5 9 10 6 steel
+1 box 9 8 8 9 10 9 steel
+1 box 3 10 2 3 11 2 steel
+1 box 3 10 5 3 11 5 steel
+1 box 3 10 8 3 11 8 steel
+1 box 8 10 2 8 11 2 steel
+1 box 8 10 5 8 11 5 steel
+1 box 8 10 8 8 11 8 steel
+1 box 0 5 5 0 6 6 steel
+1 box 11 5 5 11 6 6 steel
 
 # 낙엽과 사슬
-3-5 box 4 3 1 6 4 2 leaf
-3-5 box 7 3 8 9 4 10 cloth_orange
-3-5 box 3 3 9 5 4 10 leaf
-3-5 box 7 4 2 8 4 3 cloth_orange
-3-5 box 5 2 0 6 3 0 iron
-3-5 box 8 2 0 9 3 0 iron
-4-5 box 1 4 5 1 8 6 gold
-4-5 box 10 4 5 10 8 6 gold
-5 cyl 6 6 4 4 1.6 glow_red
-5 box 3 11 2 3 11 2 glow_red
-5 box 3 11 5 3 11 5 glow_red
-5 box 3 11 8 3 11 8 glow_red
-5 box 8 11 2 8 11 2 glow_red
-5 box 8 11 5 8 11 5 glow_red
-5 box 8 11 8 8 11 8 glow_red
+1 box 4 3 1 6 4 2 leaf
+1 box 7 3 8 9 4 10 cloth_orange
+1 box 3 3 9 5 4 10 leaf
+1 box 7 4 2 8 4 3 cloth_orange
+1 box 5 2 0 6 3 0 iron
+1 box 8 2 0 9 3 0 iron
+1 box 1 4 5 1 8 6 gold
+1 box 10 4 5 10 8 6 gold

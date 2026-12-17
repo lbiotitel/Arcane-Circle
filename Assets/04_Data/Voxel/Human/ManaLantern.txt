@@ -1,0 +1,40 @@
+# 마나 초롱 (인간 지원 장치, 1칸) — 푸른 마나가 타오르는 큰 초롱
+size 12 24 12
+levels 1
+piece mana_lantern
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 돌 받침
+1 cyl 6 6 2 3 4.9 stone
+1 cyl 6 6 4 4 3.5 stone_dark
+1 cone 1.5 1.5 2 4 1.5 crystal
+1 cone 10.5 1.5 2 4 1.5 crystal
+1 cone 1.5 10.5 2 4 1.5 crystal
+1 cone 10.5 10.5 2 4 1.5 crystal
+
+# 초롱 틀
+1 cyl 6 6 5 6 4.2 gold
+1 box 2 7 2 2 14 2 gold
+1 box 9 7 2 9 14 2 gold
+1 box 2 7 9 2 14 9 gold
+1 box 9 7 9 9 14 9 gold
+1 box 2 15 2 9 15 9 gold
+1 box 2 7 2 9 7 9 gold
+
+# 마나 불꽃
+1 cyl 6 6 8 9 2.6 glow_blue
+1 cyl 6 6 10 12 1.9 glow_blue
+1 cyl 6 6 13 14 1 glow_ice
+
+# 지붕과 고리
+1 cone 6 6 16 4 5 roof_blue
+1 box 5 20 5 6 20 6 gold
+1 box 4 21 5 4 22 6 gold
+1 box 7 21 5 7 22 6 gold
+1 box 4 23 5 7 23 6 gold
+
+# 앞 리본
+1 box 4 2 0 7 4 1 cloth_blue
+1 box 5 3 0 6 3 0 gold

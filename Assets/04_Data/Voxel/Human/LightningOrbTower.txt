@@ -1,0 +1,67 @@
+# 번개 구체탑 (인간 포탑, 2칸) — 구리 코일이 모은 전기를 탑 위 번개 구체가 쏜다
+size 12 25 24
+levels 1
+piece lightning_orb_tower
+head 6 15 17
+muzzle 6 19 22
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+
+# 돌탑
+1 cyl 6 17 2 11 4.6 stone
+1 cyl 6 17 2 3 5.3 stone_dark
+1 cyl 6 17 7 7 4.9 gold
+1 cyl 6 17 12 12 5.6 stone_dark
+1 cyl 6 17 13 14 4.2 copper
+1 box 1 8 16 1 10 17 window
+
+# 앞 칸 코일
+1 cyl 6 5.5 2 3 4.6 stone
+1 cyl 6 5.5 4 10 1.7 copper
+1 cyl 6 5.5 5 5 2.9 copper
+1 cyl 6 5.5 7 7 2.9 copper
+1 cyl 6 5.5 9 9 2.9 copper
+1 cyl 6 5.5 11 11 1.6 gold
+1 cyl 6 5.5 11 11 1.14 glow_blue
+1 cyl 6 5.5 12 12 2.07 glow_blue
+1 cyl 6 5.5 13 13 2.30 glow_blue
+1 cyl 6 5.5 14 14 2.07 glow_blue
+1 cyl 6 5.5 15 15 1.14 glow_blue
+1 box 1 2 1 2 6 2 stone_dark
+1 box 9 2 1 10 6 2 stone_dark
+1 box 1 7 1 2 8 2 crystal
+1 box 9 7 1 10 8 2 crystal
+1 box 1 9 1 1 9 1 glow_blue
+1 box 10 9 1 10 9 1 glow_blue
+
+# 구리 전선
+1 box 5 4 8 6 4 13 copper
+1 box 3 2 10 3 3 12 copper
+1 box 8 2 10 8 3 12 copper
+
+# 번개 무늬
+1 box 6 10 12 7 11 12 glow_gold
+1 box 5 8 12 6 9 12 glow_gold
+1 box 6 6 12 7 7 12 glow_gold
+1 box 5 5 12 6 5 12 glow_gold
+
+# 머리: 번개 구체
+1 head cyl 6 17 15 15 3.4 gold
+1 head cyl 6 17 16 16 2.30 glow_blue
+1 head cyl 6 17 17 17 3.05 glow_blue
+1 head cyl 6 17 18 18 3.36 glow_blue
+1 head cyl 6 17 19 19 3.36 glow_blue
+1 head cyl 6 17 20 20 3.05 glow_blue
+1 head cyl 6 17 21 21 2.30 glow_blue
+1 head box 1 15 16 2 20 17 gold
+1 head box 9 15 16 10 20 17 gold
+1 head box 2 21 16 2 22 17 gold
+1 head box 9 21 16 9 22 17 gold
+1 head box 5 22 16 6 24 17 gold
+1 head box 5 18 20 6 19 21 glow_ice
+1 head box 3 20 14 4 20 14 glow_gold
+1 head box 4 19 13 5 19 13 glow_gold
+1 head box 5 18 13 7 18 13 glow_gold
+1 head box 7 17 14 8 17 14 glow_gold

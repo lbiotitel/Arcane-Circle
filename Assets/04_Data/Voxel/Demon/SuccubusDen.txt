@@ -1,0 +1,72 @@
+# 서큐버스 거처 (데몬 막사, 2칸) — 하트 창과 붉은 휘장이 달린 침실, 지붕에 박쥐 날개가 펼쳐졌다
+size 24 23 12
+levels 1
+piece succubus_den
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+
+# 벽
+1 box 2 2 4 21 10 10 obsidian
+1 box 1 2 3 22 3 11 basalt
+1 box 1 2 3 2 12 4 basalt
+1 box 21 2 3 22 12 4 basalt
+1 box 1 11 3 22 11 11 gold
+
+# 지붕
+1 gable 1 12 3 22 11 x roof_crimson
+1 box 1 16 7 22 16 7 gold
+1 box 0 16 6 1 18 8 horn
+1 box 22 16 6 23 18 8 horn
+1 box 0 19 7 0 20 7 horn
+1 box 23 19 7 23 20 7 horn
+
+# 날개
+1 box 6 17 7 8 18 7 horn
+1 box 15 17 7 17 18 7 horn
+1 box 4 18 7 6 20 7 horn
+1 box 17 18 7 19 20 7 horn
+1 box 3 20 7 4 22 7 horn
+1 box 19 20 7 20 22 7 horn
+1 box 5 17 7 5 17 7 cloth_crimson
+1 box 18 17 7 18 17 7 cloth_crimson
+1 box 7 19 7 9 19 7 cloth_crimson
+1 box 14 19 7 16 19 7 cloth_crimson
+1 box 5 21 7 8 21 7 cloth_crimson
+1 box 15 21 7 18 21 7 cloth_crimson
+1 box 7 20 7 8 20 7 cloth_crimson
+1 box 15 20 7 16 20 7 cloth_crimson
+
+# 지붕 앞 하트
+1 box 9 14 3 11 16 4 glow_red
+1 box 12 14 3 14 16 4 glow_red
+1 box 10 13 2 13 14 3 glow_red
+1 box 11 12 2 12 13 3 glow_red
+1 box 11 16 3 12 16 4 roof_crimson
+
+# 휘장 문과 안쪽 불빛
+1 box 9 2 2 14 9 3 cloth_purple
+1 box 10 2 1 13 8 2 glow_purple
+1 box 8 2 1 9 9 2 cloth_crimson
+1 box 14 2 1 15 9 2 cloth_crimson
+1 box 10 7 1 10 8 1 cloth_crimson
+1 box 13 7 1 13 8 1 cloth_crimson
+1 box 8 10 1 15 10 2 gold
+1 box 9 2 0 14 2 1 cloth_crimson
+
+# 창과 초
+1 box 4 5 3 6 8 3 glow_gold
+1 box 17 5 3 19 8 3 glow_gold
+1 box 4 9 3 6 9 3 gold
+1 box 17 9 3 19 9 3 gold
+1 box 5 5 3 5 8 3 iron
+1 box 18 5 3 18 8 3 iron
+1 box 1 5 6 1 8 8 glow_red
+1 box 22 5 6 22 8 8 glow_red
+1 box 4 2 1 5 4 2 bone
+1 box 18 2 1 19 4 2 bone
+1 box 4 5 1 4 5 1 fire
+1 box 19 5 1 19 5 1 fire
+1 box 2 2 1 2 3 1 cloth_crimson
+1 box 21 2 1 21 3 1 cloth_crimson

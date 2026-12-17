@@ -1,0 +1,27 @@
+# 영혼 그릇 (공용 지원 장치, 1칸) — 해골 손이 떠받친 그릇에 푸른 혼불이 고였다
+size 12 20 12
+levels 1
+piece soul_vessel
+
+# 바닥
+1 box 0 0 0 11 1 11 grave_bone
+1 cyl 6 6 2 3 4 grave
+1 box 4 4 4 7 7 7 bone
+1 box 2 7 3 3 10 4 bone
+1 box 8 7 3 9 10 4 bone
+1 box 1 8 6 2 11 7 bone
+1 box 9 8 6 10 11 7 bone
+1 box 5 7 2 6 10 2 bone
+1 cyl 6 6 8 8 2.6 grave_dark
+1 cyl 6 6 9 10 4.2 grave_dark
+1 cyl 6 6 11 12 5 grave_dark
+1 cyl 6 6 12 12 4 glow_soul
+1 cone 6 6 13 7 2.6 glow_soul
+1 box 5 9 1 6 11 1 bone
+1 box 2 9 2 2 11 2 bone
+1 box 9 9 2 9 11 2 bone
+1 box 4 14 3 4 14 3 window
+1 box 7 14 3 7 14 3 window
+1 box 1 2 1 2 3 2 grave_bone
+1 box 9 2 1 10 3 2 grave_bone
+1 cyl 6 6 11 11 5.2 gold

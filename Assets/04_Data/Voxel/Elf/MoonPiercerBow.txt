@@ -1,0 +1,82 @@
+# 달을 쏜 활 (엘프 포탑, 4칸) — 네 칸을 가로지르는 거대한 활이 앞에 뜬 보름달을 겨눈다
+size 12 30 48
+levels 1
+piece moon_piercer_bow
+head 6 9 18
+muzzle 6 14 40
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 0 0 24 11 1 35 elf_stone_gold
+1 box 0 0 36 11 1 47 elf_stone_gold
+
+# 긴 단
+1 box 2 2 4 9 4 34 elf_stone
+1 box 2 4 4 9 4 34 gold
+1 box 3 4 5 8 4 33 elf_stone
+1 box 1 2 7 10 5 9 elf_stone
+1 box 1 2 17 10 5 19 elf_stone
+1 box 1 2 27 10 5 29 elf_stone
+1 box 1 6 7 10 6 9 gold
+1 box 1 6 17 10 6 19 gold
+1 box 1 6 27 10 6 29 gold
+1 cyl 6 18 5 7 4.4 bark
+1 cyl 6 18 8 8 4.8 gold
+1 box 4 2 1 7 5 3 elf_stone
+1 box 5 3 0 6 5 1 cloth_jade
+1 box 1 4 15 1 4 20 cloth_jade
+
+# 앞 보름달
+1 box 4 2 42 7 5 45 elf_stone
+1 box 3 6 42 8 6 45 gold
+1 box 3 7 43 8 7 44 glow_gold
+1 box 2 8 43 9 8 44 glow_gold
+1 box 1 9 43 10 14 44 glow_gold
+1 box 2 15 43 9 15 44 glow_gold
+1 box 3 16 43 8 16 44 glow_gold
+1 box 5 11 43 6 12 44 air
+1 box 3 14 42 4 15 42 gold
+1 box 8 9 42 8 10 42 gold
+
+# 머리: 활대 (위아래로 벌어짐)
+1 head box 4 9 15 7 12 21 bark
+1 head box 5 12 17 6 16 20 gold
+1 head box 5 17 20 6 20 21 leaf_jade
+1 head box 5 21 19 6 23 20 bark_pale
+1 head box 5 24 17 6 26 19 leaf_jade
+1 head box 5 27 15 6 28 17 bark_pale
+1 head box 5 29 13 6 29 15 gold
+1 head box 4 10 21 7 12 22 leaf_jade
+1 head box 3 11 19 3 13 23 leaf_jade
+1 head box 8 11 19 8 13 23 leaf_jade
+1 head box 1 12 16 2 14 20 bark_pale
+1 head box 9 12 16 10 14 20 bark_pale
+1 head box 0 13 13 1 15 16 gold
+1 head box 10 13 13 11 15 16 gold
+
+# 머리: 시위와 긴 화살
+1 head box 5 28 14 6 28 14 cloth_white
+1 head box 5 27 13 6 27 13 cloth_white
+1 head box 5 26 12 6 26 12 cloth_white
+1 head box 5 25 11 6 25 11 cloth_white
+1 head box 5 24 10 6 24 10 cloth_white
+1 head box 5 23 9 6 23 9 cloth_white
+1 head box 5 22 8 6 22 8 cloth_white
+1 head box 5 21 7 6 21 7 cloth_white
+1 head box 5 20 6 6 20 6 cloth_white
+1 head box 5 19 5 6 19 5 cloth_white
+1 head box 5 18 4 6 18 4 cloth_white
+1 head box 5 17 3 6 17 3 cloth_white
+1 head box 5 16 2 6 16 2 cloth_white
+1 head box 5 15 1 6 15 1 cloth_white
+1 head box 5 14 1 6 15 1 cloth_white
+1 head box 5 14 1 6 14 38 bark_pale
+1 head box 4 13 34 7 15 37 glow_ice
+1 head box 5 13 38 6 15 40 crystal
+1 head box 5 12 1 6 16 5 cloth_jade
+1 head box 4 14 1 7 14 5 cloth_white
+1 head box 4 13 8 7 15 8 gold
+1 head box 4 13 16 7 15 16 gold
+1 head box 4 13 24 7 15 24 gold
+1 head box 4 13 32 7 15 32 gold

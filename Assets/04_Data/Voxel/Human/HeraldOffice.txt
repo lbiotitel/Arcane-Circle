@@ -1,0 +1,57 @@
+# 전령 본부 (인간 지원 장치, 2칸) — 황금 나팔 간판을 단 전령 본부와 비둘기 탑
+size 24 27 12
+levels 1
+piece herald_office
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 비둘기 탑
+1 box 4 2 4 6 11 7 wood_dark
+1 box 2 2 2 8 3 9 stone
+1 box 1 12 2 9 18 9 wood
+1 box 1 12 2 9 12 9 gold
+1 box 1 15 2 9 15 9 wood_dark
+1 box 0 19 1 10 19 10 roof_blue
+1 cone 5.5 6 20 5 5.4 roof_blue
+1 box 5 25 5 5 26 6 gold
+1 box 3 13 1 4 14 2 window
+1 box 6 13 1 7 14 2 window
+1 box 3 16 1 4 17 2 window
+1 box 6 16 1 7 17 2 window
+1 box 1 13 4 1 14 5 window
+1 box 1 16 6 1 17 7 window
+1 box 2 12 1 8 12 1 plank
+1 box 3 13 0 4 14 1 cloth_white
+1 box 3 15 0 4 15 0 cloth_white
+1 box 3 14 0 3 14 0 fire
+1 box 0 16 6 0 17 7 cloth_white
+1 box 8 20 1 9 21 2 cloth_white
+1 box 8 22 1 8 22 1 cloth_white
+
+# 본부 건물
+1 box 11 2 3 22 10 10 stone
+1 box 11 2 3 22 3 10 stone_dark
+1 box 10 11 2 23 11 11 gold
+1 gable 10 12 2 23 11 x roof_blue
+1 box 10 16 6 23 16 7 gold
+1 box 18 2 2 21 6 3 gold
+1 box 19 2 2 20 5 2 wood_dark
+1 box 12 4 2 14 6 3 window
+
+# 황금 나팔 간판
+1 box 12 9 1 18 10 2 gold
+1 box 19 8 1 19 11 2 gold
+1 box 20 7 1 21 12 2 gold
+1 box 11 9 1 11 10 2 steel
+1 box 14 5 1 17 8 1 cloth_blue
+1 box 15 6 0 16 7 1 gold
+1 box 14 4 1 17 4 1 cloth_white
+
+# 우편함과 편지
+1 box 11 2 0 12 4 1 wood
+1 box 10 5 0 13 7 1 cloth_red
+1 box 11 6 0 12 6 0 cloth_white
+1 box 16 2 0 18 2 1 hay
+1 box 17 3 0 17 3 1 cloth_white

@@ -20,7 +20,7 @@ MonoBehaviour:
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
-  faction: 0
+  faction: 7
   icon: {fileID: 21300000, guid: b4e4c987720961645ab1a75e5f48b283, type: 3}
   blockIcon: {fileID: 21300000, guid: d511cc3ec76d1fa44a0f993782fa0a92, type: 3}
   color: {r: 0.72, g: 0.44, b: 0.88, a: 1}
@@ -59,11 +59,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 5299171177780348617, guid: cf7d7fa4f536419488838445cde3d68a, type: 3}
-  - {fileID: 267895596733697601, guid: 2f8487bbe98d0884eaba62198d69cc9d, type: 3}
-  - {fileID: 7849036326239780928, guid: 0ed7b132700f9134f876ff8877926dcd, type: 3}
   - {fileID: 8788379675467745190, guid: 1e1257791fb9e884da9b8f998fb3a106, type: 3}
-  - {fileID: 6403759901846240246, guid: b1462d4a51d658d409eb8dd4337fd0eb, type: 3}
   attack: {fileID: 11400000, guid: 2f92e4caa66a7f94789adbd4c5130ab5, type: 2}
   turretStats:
     stats:

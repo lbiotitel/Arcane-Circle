@@ -1,0 +1,58 @@
+# 유골 탄약통 (언데드 지원 장치, 1칸) — 유골 가루를 채운 탄약통, 해골 탄환이 띠로 늘어져 있다
+size 12 18 12
+levels 1
+piece ashes_ammo_box
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+
+# 상자
+1 box 1 2 3 10 8 10 wood_dark
+1 box 1 4 2 10 4 10 iron
+1 box 1 8 2 10 9 10 grave_dark
+1 box 1 2 3 1 9 3 iron
+1 box 10 2 3 10 9 3 iron
+1 box 1 2 8 1 9 8 iron
+1 box 10 2 8 10 9 8 iron
+1 box 2 9 4 9 10 9 smoke
+1 box 3 11 5 7 11 8 smoke
+1 box 4 4 0 7 7 2 bone
+1 box 5 3 0 6 3 1 bone
+1 box 4 5 0 4 5 0 glow_soul
+1 box 7 5 0 7 5 0 glow_soul
+
+# 열린 뚜껑
+1 box 1 10 10 10 16 11 wood_dark
+1 box 1 12 9 10 12 10 iron
+1 box 4 13 9 7 15 10 bone
+1 box 4 14 9 4 14 9 window
+1 box 7 14 9 7 14 9 window
+1 box 1 17 10 10 17 11 iron
+
+# 꽂힌 탄환
+1 box 2 10 5 3 13 6 brass
+1 box 5 10 5 6 13 6 brass
+1 box 8 10 5 9 13 6 brass
+1 box 2 14 5 3 15 6 bone
+1 box 5 14 5 6 15 6 bone
+1 box 8 14 5 9 15 6 bone
+1 box 2 16 5 2 16 5 glow_soul
+1 box 5 16 5 5 16 5 glow_soul
+1 box 8 16 5 8 16 5 glow_soul
+
+# 늘어진 탄띠
+1 box 9 8 1 11 8 2 bone
+1 box 9 6 1 11 6 2 bone
+1 box 9 4 1 11 4 2 bone
+1 box 9 7 1 10 7 2 brass
+1 box 9 5 1 10 5 2 brass
+1 box 9 3 1 10 3 2 brass
+1 box 8 2 0 11 2 2 brass
+1 box 11 3 1 11 3 2 bone
+
+# 유골함과 뼈
+1 box 0 2 0 2 4 2 grave
+1 box 0 5 0 2 5 2 gold
+1 box 1 6 1 1 7 1 glow_soul
+1 box 0 2 5 0 3 9 bone
+1 box 3 2 1 3 2 1 smoke

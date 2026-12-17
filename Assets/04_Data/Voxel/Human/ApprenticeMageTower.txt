@@ -1,0 +1,52 @@
+# 견습 마법사 탑 (인간 포탑, 1칸) — 뾰족한 파란 지붕 위에서 마력 구슬이 도는 작은 탑
+size 12 26 12
+levels 1
+piece apprentice_mage_tower
+head 6 20 6
+muzzle 6 22.5 10
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 돌 아랫단과 문
+1 cyl 6 6 2 8 4.4 stone
+1 cyl 6 6 2 3 4.9 stone_dark
+1 box 4 2 0 7 7 1 gold
+1 box 5 2 0 6 6 0 wood_dark
+
+# 넓어지는 윗방
+1 cyl 6 6 9 9 5.3 gold
+1 cyl 6 6 10 14 4.9 cloth_white
+1 box 2 10 2 2 14 2 wood
+1 box 9 10 2 9 14 2 wood
+1 box 2 10 9 2 14 9 wood
+1 box 9 10 9 9 14 9 wood
+1 box 4 10 1 7 13 1 wood
+1 box 5 11 1 6 12 1 glow_blue
+1 box 1 10 4 1 13 7 wood
+1 box 1 11 5 1 12 6 glow_blue
+
+# 고깔 지붕
+1 cyl 6 6 15 15 6 roof_blue
+1 cone 6 6 16 5 5.2 roof_blue
+1 box 3 16 1 4 16 1 gold
+1 box 1 16 7 1 16 8 gold
+1 box 7 17 2 7 17 2 gold
+
+# 쌓아 둔 책
+1 box 0 2 0 2 2 2 cloth_red
+1 box 0 3 0 2 3 1 cloth_blue
+1 box 9 2 0 11 3 1 leather
+1 box 10 4 0 10 4 1 cloth_white
+
+# 머리: 마력 구슬
+1 head cyl 6 6 19 19 2.4 gold
+1 head box 5 20 5 6 20 6 gold
+1 head cyl 6 6 21 21 1.87 glow_blue
+1 head cyl 6 6 22 22 2.35 glow_blue
+1 head cyl 6 6 23 23 2.35 glow_blue
+1 head cyl 6 6 24 24 1.87 glow_blue
+1 head box 3 20 5 3 24 6 gold
+1 head box 8 20 5 8 24 6 gold
+1 head box 5 22 8 6 23 9 crystal
+1 head box 5 25 5 6 25 6 gold

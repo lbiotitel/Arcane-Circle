@@ -1,0 +1,81 @@
+# 전동 벨트 (드워프 지원 장치, 2칸) — 가죽 벨트가 두 바퀴를 감아 돌리는 전동 장치
+size 24 21 12
+levels 1
+piece drive_belt
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 받침 기둥
+1 box 3 2 6 8 4 10 granite
+1 box 15 2 6 20 4 10 granite
+1 box 4 5 8 7 9 10 granite_dark
+1 box 16 5 8 19 9 10 granite_dark
+1 box 9 2 6 14 3 10 granite
+
+# 벨트
+1 box 4 5 4 7 5 7 leather
+1 box 2 6 4 9 7 7 leather
+1 box 1 8 4 10 11 7 leather
+1 box 2 12 4 9 13 7 leather
+1 box 4 14 4 7 14 7 leather
+1 box 16 5 4 19 5 7 leather
+1 box 14 6 4 21 7 7 leather
+1 box 13 8 4 22 11 7 leather
+1 box 14 12 4 21 13 7 leather
+1 box 16 14 4 19 14 7 leather
+1 box 6 5 4 17 14 7 leather
+1 box 6 6 4 17 13 7 air
+1 box 7 14 4 7 14 7 rope
+1 box 10 14 4 10 14 7 rope
+1 box 13 14 4 13 14 7 rope
+1 box 16 14 4 16 14 7 rope
+1 box 8 5 4 8 5 7 rope
+1 box 11 5 4 11 5 7 rope
+1 box 14 5 4 14 5 7 rope
+1 box 17 5 4 17 5 7 rope
+
+# 두 바퀴
+1 box 4 6 3 7 6 8 brass
+1 box 16 6 3 19 6 8 brass
+1 box 3 7 3 8 7 8 brass
+1 box 15 7 3 20 7 8 brass
+1 box 2 8 3 9 11 8 brass
+1 box 14 8 3 21 11 8 brass
+1 box 3 12 3 8 12 8 brass
+1 box 15 12 3 20 12 8 brass
+1 box 4 13 3 7 13 8 brass
+1 box 16 13 3 19 13 8 brass
+1 box 4 7 3 7 7 3 copper
+1 box 16 7 3 19 7 3 copper
+1 box 3 8 3 8 11 3 copper
+1 box 15 8 3 20 11 3 copper
+1 box 4 12 3 7 12 3 copper
+1 box 16 12 3 19 12 3 copper
+1 box 5 8 2 6 8 2 steel
+1 box 17 8 2 18 8 2 steel
+1 box 4 9 2 7 10 2 steel
+1 box 16 9 2 19 10 2 steel
+1 box 5 11 2 6 11 2 steel
+1 box 17 11 2 18 11 2 steel
+1 box 5 7 3 6 12 3 brass
+1 box 17 7 3 18 12 3 brass
+1 box 3 9 3 8 10 3 brass
+1 box 15 9 3 20 10 3 brass
+1 box 5 9 1 6 10 9 iron
+1 box 17 9 1 18 10 9 iron
+
+# 가운데 증기 모터
+1 box 10 4 4 13 9 8 copper
+1 box 10 10 5 13 10 7 brass
+1 box 11 6 3 12 7 3 glow_amber
+1 cyl 12 9.5 4 17 1.6 iron
+1 cyl 12 9.5 17 18 2.1 brass
+1 cyl 12 9.5 19 20 1.2 smoke
+
+# 앞 렌치와 기름통
+1 box 1 2 1 5 2 1 steel
+1 box 5 2 0 6 2 2 steel
+1 cyl 21 2.5 2 4 1.5 iron
+1 box 20 5 2 20 6 2 copper

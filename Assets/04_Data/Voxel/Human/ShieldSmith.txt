@@ -1,0 +1,40 @@
+# 방패 대장장이 (공용 지원 장치, 가로 2칸) — 달군 방패가 놓인 모루와 화덕, 걸린 완성 방패
+size 24 25 12
+levels 1
+piece shield_smith
+
+# 바닥
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 화덕
+1 box 0 2 4 10 9 11 cobble
+1 box 2 3 2 8 7 4 coal
+1 box 3 3 2 7 5 3 fire
+1 box 1 8 3 9 8 4 stone_dark
+1 box 2 10 5 8 13 10 cobble
+1 box 3 14 6 7 20 10 stone_dark
+1 box 2 21 5 8 21 11 stone
+
+# 모루와 달군 방패
+1 box 14 2 3 18 4 6 wood_dark
+1 box 13 5 2 19 7 7 iron
+1 box 11 6 4 12 7 5 iron
+1 cyl 16 4.5 8 8 3.4 fire
+1 cyl 16 4.5 9 9 1.4 steel
+1 box 20 8 2 21 14 3 wood
+1 box 19 13 1 22 15 4 steel
+
+# 걸린 방패
+1 box 11 2 10 23 14 11 wood
+1 box 12 9 8 15 9 9 cloth_red
+1 box 11 10 8 16 13 9 cloth_red
+1 box 12 14 8 15 14 9 cloth_red
+1 box 13 11 7 14 12 7 gold
+1 box 18 8 8 21 8 9 cloth_blue
+1 box 17 9 8 22 12 9 cloth_blue
+1 box 18 13 8 21 13 9 cloth_blue
+1 box 19 10 7 20 11 7 gold
+1 box 11 15 10 23 15 11 wood_dark
+1 box 1 8 2 9 8 2 gold
+1 box 11 16 10 23 16 11 gold

@@ -1,72 +1,52 @@
 # 도르래 (공용 지원 장치, 세로 2칸) — 높은 나무 기둥의 쌍도르래로 포탄 짐을 끌어올린다
 size 12 24 24
+levels 1
 piece pulley
 
 # 바닥
-1 box 0 0 12 11 0 23 plank
-1 box 0 0 0 11 0 11 plank
-2 box 0 0 12 11 0 23 plank
-3 box 0 0 12 11 1 23 stone_dark
-4-5 box 0 0 12 11 1 23 stone_gold
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 2 1 14 3 12 16 wood
-1-2 box 8 1 14 9 12 16 wood
-1-2 box 1 12 5 10 13 16 wood_dark
-1-2 box 5 8 5 6 8 6 iron
-1-2 box 4 9 5 7 10 6 iron
-1-2 box 5 11 5 6 11 6 iron
-1-2 box 5 5 5 5 8 5 rope
-1-2 box 4 2 4 7 4 7 plank
-3-5 box 1 2 16 3 18 19 wood
-3-5 box 8 2 16 10 18 19 wood
-3-5 box 0 2 13 11 3 22 wood_dark
-3-5 box 1 4 20 2 12 21 wood
-3-5 box 9 4 20 10 12 21 wood
-3-5 box 1 18 12 10 20 21 wood_dark
-3-5 box 4 18 3 7 20 11 wood_dark
-3-5 box 2 13 12 3 18 15 wood
-3-5 box 8 13 12 9 18 15 wood
+1 box 0 0 12 11 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
+1 box 1 2 16 3 18 19 wood
+1 box 8 2 16 10 18 19 wood
+1 box 0 2 13 11 3 22 wood_dark
+1 box 1 4 20 2 12 21 wood
+1 box 9 4 20 10 12 21 wood
+1 box 1 18 12 10 20 21 wood_dark
+1 box 4 18 3 7 20 11 wood_dark
+1 box 2 13 12 3 18 15 wood
+1 box 8 13 12 9 18 15 wood
 
 # 쌍도르래
-3-5 box 4 13 5 7 13 6 brass
-3-5 box 3 14 5 8 17 6 brass
-3-5 box 4 18 5 7 18 6 brass
-3-5 box 5 15 4 6 16 7 iron
-3-5 box 5 11 12 6 11 15 brass
-3-5 box 5 12 11 6 15 16 brass
-3-5 box 5 16 12 6 16 15 brass
-3-5 box 4 13 13 7 14 14 iron
-3-5 box 3 8 5 3 16 6 rope
-3-5 box 8 8 5 8 16 6 rope
-3-5 box 5 4 16 6 14 17 rope
-3-5 box 3 3 17 8 3 18 rope
-3-5 box 3 4 16 8 4 19 rope
-3-5 box 3 5 15 8 6 20 rope
-3-5 box 3 7 16 8 7 19 rope
-3-5 box 3 8 17 8 8 18 rope
+1 box 4 13 5 7 13 6 brass
+1 box 3 14 5 8 17 6 brass
+1 box 4 18 5 7 18 6 brass
+1 box 5 15 4 6 16 7 iron
+1 box 5 11 12 6 11 15 brass
+1 box 5 12 11 6 15 16 brass
+1 box 5 16 12 6 16 15 brass
+1 box 4 13 13 7 14 14 iron
+1 box 3 8 5 3 16 6 rope
+1 box 8 8 5 8 16 6 rope
+1 box 5 4 16 6 14 17 rope
+1 box 3 3 17 8 3 18 rope
+1 box 3 4 16 8 4 19 rope
+1 box 3 5 15 8 6 20 rope
+1 box 3 7 16 8 7 19 rope
+1 box 3 8 17 8 8 18 rope
 
 # 끌어올리는 짐
-3-5 box 2 4 3 9 7 9 plank
-3-5 box 2 5 2 9 6 9 iron
-3-5 box 3 8 4 8 8 8 rope
-3-5 box 5 8 5 6 12 6 iron
-3-5 cyl 4 7 7 7 0.99 coal
-3-5 cyl 4 7 8 8 1.73 coal
-3-5 cyl 4 7 9 9 1.73 coal
-3-5 cyl 4 7 10 10 0.99 coal
-3-5 cyl 8 7 7 7 0.99 coal
-3-5 cyl 8 7 8 8 1.73 coal
-3-5 cyl 8 7 9 9 1.73 coal
-3-5 cyl 8 7 10 10 0.99 coal
-3-5 box 5 2 4 6 3 7 rope
-4-5 box 1 21 12 10 21 21 gold
-4-5 box 4 21 3 7 21 11 gold
-5 box 5 15 3 6 16 3 glow_gold
-5 box 4 13 4 7 13 4 gold
-5 box 3 14 4 8 17 4 gold
-5 box 4 18 4 7 18 4 gold
-5 box 5 22 4 6 23 5 glow_gold
-5 box 5 5 1 6 6 1 glow_amber
+1 box 2 4 3 9 7 9 plank
+1 box 2 5 2 9 6 9 iron
+1 box 3 8 4 8 8 8 rope
+1 box 5 8 5 6 12 6 iron
+1 cyl 4 7 7 7 0.99 coal
+1 cyl 4 7 8 8 1.73 coal
+1 cyl 4 7 9 9 1.73 coal
+1 cyl 4 7 10 10 0.99 coal
+1 cyl 8 7 7 7 0.99 coal
+1 cyl 8 7 8 8 1.73 coal
+1 cyl 8 7 9 9 1.73 coal
+1 cyl 8 7 10 10 0.99 coal
+1 box 5 2 4 6 3 7 rope
+1 box 1 21 12 10 21 21 gold
+1 box 4 21 3 7 21 11 gold

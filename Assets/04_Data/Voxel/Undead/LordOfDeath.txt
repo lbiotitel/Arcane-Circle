@@ -1,0 +1,98 @@
+# 죽음의 군주 (언데드 막사, 6칸) — 해골 군마를 탄 죽음의 군주 상이 왕릉 지붕에 서 있다
+size 36 39 24
+levels 1
+piece lord_of_death
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+1 box 24 0 0 35 1 11 grave_bone
+1 box 24 0 12 35 1 23 grave_bone
+
+# 왕릉
+1 box 2 2 5 33 10 21 grave
+1 box 1 2 4 34 3 22 grave_dark
+1 box 1 11 4 34 12 22 grave_dark
+1 box 3 13 6 32 13 20 roof_purple
+1 box 5 14 8 30 14 18 roof_purple
+1 box 3 2 3 4 10 4 bone
+1 box 31 2 3 32 10 4 bone
+1 box 8 2 3 9 10 4 bone
+1 box 26 2 3 27 10 4 bone
+1 box 5 5 4 6 9 4 cloth_purple
+1 box 29 5 4 30 9 4 cloth_purple
+1 box 5 6 3 6 7 3 glow_soul
+1 box 29 6 3 30 7 3 glow_soul
+1 box 3 10 3 10 10 3 bone
+1 box 25 10 3 32 10 3 bone
+
+# 입구와 계단
+1 box 13 2 2 22 10 6 grave_dark
+1 box 15 2 1 20 8 3 window
+1 box 16 2 1 19 6 1 glow_soul
+1 box 13 9 1 22 10 2 bone
+1 box 15 2 0 20 2 0 bone
+1 box 13 2 0 14 8 2 grave
+1 box 21 2 0 22 8 2 grave
+1 box 13 2 0 14 2 0 bone
+1 box 21 2 0 22 2 0 bone
+1 box 15 13 1 20 17 4 bone
+1 box 16 11 1 19 12 3 bone
+1 box 16 14 1 16 15 1 glow_soul
+1 box 19 14 1 19 15 1 glow_soul
+1 box 17 13 1 18 13 1 window
+1 box 17 11 1 17 11 1 window
+
+# 귀퉁이 첨탑
+1 box 1 13 17 5 18 21 grave_dark
+1 box 30 13 17 34 18 21 grave_dark
+1 cone 3.5 19.5 19 5 3 roof_purple
+1 cone 32.5 19.5 19 5 3 roof_purple
+1 box 3 24 19 3 25 19 bone
+1 box 32 24 19 32 25 19 bone
+1 box 1 13 4 4 15 7 grave_dark
+1 box 31 13 4 34 15 7 grave_dark
+1 box 2 16 5 3 18 6 glow_soul
+1 box 32 16 5 33 18 6 glow_soul
+
+# 군마
+1 box 11 18 9 24 22 14 bone
+1 box 12 18 8 12 21 8 grave_dark
+1 box 15 18 8 15 21 8 grave_dark
+1 box 18 18 8 18 21 8 grave_dark
+1 box 21 18 8 21 21 8 grave_dark
+1 box 12 15 9 13 18 10 bone
+1 box 12 15 13 13 18 14 bone
+1 box 22 15 9 23 18 10 bone
+1 box 22 15 13 23 18 14 bone
+1 box 8 22 10 12 26 13 bone
+1 box 4 25 10 9 28 13 bone
+1 box 3 24 10 5 26 13 bone
+1 box 5 27 9 6 27 9 glow_soul
+1 box 9 27 10 13 29 13 cloth_purple
+1 box 25 18 11 26 23 12 cloth_purple
+1 box 13 22 8 21 23 15 cloth_purple
+
+# 군주
+1 box 15 24 9 20 30 14 iron
+1 box 14 29 9 21 30 14 grave_dark
+1 box 16 31 9 19 35 13 bone
+1 box 16 33 9 16 33 9 glow_soul
+1 box 19 33 9 19 33 9 glow_soul
+1 box 17 31 9 18 31 9 window
+1 box 15 36 8 20 36 14 gold
+1 box 15 37 8 15 38 8 gold
+1 box 17 37 8 17 38 8 gold
+1 box 19 37 8 19 38 8 gold
+1 box 20 20 14 24 30 16 cloth_purple
+1 box 15 22 15 20 31 16 cloth_purple
+1 box 15 20 7 16 24 9 iron
+
+# 큰 낫
+1 box 12 27 7 14 28 10 iron
+1 box 12 15 7 12 35 7 wood_dark
+1 box 6 35 7 13 36 7 steel
+1 box 4 33 7 7 35 7 steel
+1 box 3 31 7 4 33 7 steel

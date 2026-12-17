@@ -1,0 +1,55 @@
+# 산왕의 걸작 (드워프 룬석, 3칸) — 산왕이 벼려 낸 거대한 룬 망치가 보석 박힌 산 앞에 서 있다
+size 24 29 24
+levels 1
+piece mountain_king_masterpiece
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 뒤 산
+1 box 1 2 13 22 7 22 granite_dark
+1 box 2 8 14 20 12 22 granite
+1 box 10 13 15 21 17 22 granite_dark
+1 box 12 18 16 20 21 21 granite
+1 box 14 22 17 19 24 20 granite_dark
+1 box 15 25 18 18 26 19 cloth_white
+1 box 14 22 17 19 22 17 cloth_white
+1 box 2 13 16 7 15 21 granite_dark
+1 box 3 16 17 6 17 20 cloth_white
+
+# 산에 박힌 보석
+1 box 13 14 14 14 16 14 glow_jade
+1 box 18 10 13 19 12 13 glow_red
+1 box 14 4 12 15 6 12 glow_blue
+1 box 17 18 15 18 20 15 glow_amber
+1 box 20 3 12 21 5 12 glow_amber
+1 box 1 9 17 1 11 18 glow_jade
+1 box 5 10 13 6 12 13 glow_blue
+
+# 산문
+1 box 16 2 12 19 8 12 brass
+1 box 17 2 12 18 7 12 lava
+
+# 망치 받침
+1 box 1 2 1 10 4 10 granite
+1 box 1 4 1 10 4 10 brass
+1 box 2 5 2 9 6 9 granite_dark
+1 box 1 2 1 1 2 1 granite
+1 box 4 2 0 7 3 0 cloth_orange
+1 box 5 3 0 6 3 0 steel
+
+# 거대한 망치
+1 box 5 7 5 6 17 6 wood_dark
+1 box 5 9 5 6 10 6 brass
+1 box 5 13 5 6 14 6 brass
+1 box 1 18 3 10 24 8 steel
+1 box 0 17 2 2 25 9 gold
+1 box 9 17 2 11 25 9 gold
+1 box 4 17 2 7 25 9 brass
+1 box 5 19 2 6 23 2 glow_amber
+1 box 4 21 2 7 21 2 glow_amber
+1 box 5 26 5 6 28 6 gold
+1 box 4 27 4 7 27 7 glow_amber
+1 box 0 20 4 0 22 7 glow_red

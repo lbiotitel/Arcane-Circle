@@ -1,0 +1,63 @@
+# 성기사 회당 (인간 막사, 3칸) — 금테 회당 앞에 빛나는 망치를 든 성기사 석상이 서 있다
+size 24 24 24
+levels 1
+piece paladin_hall
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+
+# 회당
+1 box 1 2 14 22 12 22 cloth_white
+1 box 1 2 14 22 4 22 stone
+1 box 0 13 13 23 13 23 gold
+1 gable 0 14 13 23 23 x roof_blue
+1 box 0 19 18 23 19 18 gold
+1 box 0 2 13 2 12 14 stone
+1 box 7 2 13 9 12 14 stone
+1 box 14 2 13 16 12 14 stone
+1 box 21 2 13 23 12 14 stone
+1 box 0 12 12 2 13 13 gold
+1 box 7 12 12 9 13 13 gold
+1 box 14 12 12 16 13 13 gold
+1 box 21 12 12 23 13 13 gold
+1 box 15 2 13 19 8 13 gold
+1 box 16 2 12 18 7 13 wood_dark
+1 box 10 6 13 13 11 13 gold
+1 box 11 6 13 12 10 13 glow_gold
+1 box 3 6 13 6 11 13 gold
+1 box 4 6 13 5 10 13 glow_gold
+1 box 0 6 17 1 10 18 glow_gold
+1 box 14 14 12 20 18 14 cloth_white
+1 gable 13 19 12 21 14 z roof_blue
+1 box 16 15 12 18 18 12 gold
+1 box 15 16 12 19 17 12 gold
+
+# 석상 받침
+1 box 2 2 2 9 4 9 stone
+1 box 2 4 2 9 4 9 gold
+1 box 4 2 1 7 3 1 cloth_blue
+
+# 성기사 석상
+1 box 3 5 4 5 8 6 steel
+1 box 6 5 4 8 8 6 steel
+1 box 3 9 4 8 14 7 steel
+1 box 4 9 3 7 13 4 cloth_blue
+1 box 5 10 3 6 12 3 gold
+1 box 2 13 4 3 15 7 gold
+1 box 8 13 4 9 15 7 gold
+1 box 4 15 4 7 18 7 steel
+1 box 4 16 3 7 16 4 window
+1 box 5 19 4 6 20 7 cloth_blue
+1 box 3 5 8 8 14 8 cloth_white
+
+# 방패와 빛 망치
+1 box 0 7 3 2 13 4 cloth_blue
+1 box 0 6 3 1 6 4 cloth_blue
+1 box 1 8 2 1 12 3 gold
+1 box 0 10 2 2 10 3 gold
+1 box 10 5 4 10 17 4 wood
+1 box 9 9 4 10 10 5 steel
+1 box 9 17 3 11 20 6 gold
+1 box 9 18 2 11 19 7 glow_gold

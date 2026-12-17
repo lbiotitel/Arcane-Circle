@@ -1,244 +1,93 @@
 # 태풍 기관포 (공용 포탑, 2x2칸) — 소용돌이 바람 고리를 두른 다연장 기관포
 size 24 21 24
+levels 1
 piece typhoon_gun
-head 12 4 12 1
-head 12 6 12 2
-head 12 8 12 3
-head 12 10 12 4-5
-muzzle 12 9 23 1
-muzzle 12 11 23 2
-muzzle 12 13 23 3
-muzzle 12 15 23 4-5
+head 12 10 12
+muzzle 12 15 23
 
 # 바닥
-1 box 0 0 12 11 0 23 plank
-1 box 12 0 12 23 0 23 plank
-1 box 0 0 0 11 0 11 plank
-1 box 12 0 0 23 0 11 plank
-2 box 0 0 12 11 0 23 plank
-3 box 0 0 12 11 1 23 stone_dark
-4-5 box 0 0 12 11 1 23 stone_gold
-2 box 12 0 12 23 0 23 plank
-3 box 12 0 12 23 1 23 stone_dark
-4-5 box 12 0 12 23 1 23 stone_gold
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-2 box 12 0 0 23 0 11 plank
-3 box 12 0 0 23 1 11 stone_dark
-4-5 box 12 0 0 23 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-5 box 12 1 0 23 1 0 glow_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
 
 # 받침
-1 cyl 12 12 1 3 8 wood
-1 cyl 12 12 2 2 8.4 iron
-2 cyl 12 12 1 5 8.4 wood
-2 cyl 12 12 2 2 8.8 iron
-2 cyl 12 12 5 5 8.8 iron
-3 cyl 12 12 2 7 8.6 stone
-3 cyl 12 12 2 3 9 stone_dark
-3 cyl 12 12 7 7 9 gold
-4-5 cyl 12 12 2 9 8.6 stone
-4-5 cyl 12 12 2 3 9 stone_dark
-4-5 cyl 12 12 6 6 9 gold
-4-5 cyl 12 12 9 9 9 gold
-5 cyl 12 12 5 5 9 glow_gold
+1 cyl 12 12 2 9 8.6 stone
+1 cyl 12 12 2 3 9 stone_dark
+1 cyl 12 12 6 6 9 gold
+1 cyl 12 12 9 9 9 gold
 
 # 머리와 몸
-1 head box 8 4 4 15 12 10 iron
-2 head box 8 6 4 15 14 10 iron
-3 head box 8 8 4 15 16 10 iron
-4-5 head box 8 10 4 15 18 10 iron
-1 head box 11 4 10 12 4 11 brass
-2 head box 11 6 10 12 6 11 brass
-3 head box 11 8 10 12 8 11 brass
-4-5 head box 11 10 10 12 10 11 brass
-1 head box 9 5 10 14 5 11 brass
-2 head box 9 7 10 14 7 11 brass
-3 head box 9 9 10 14 9 11 brass
-4-5 head box 9 11 10 14 11 11 brass
-1 head box 8 6 10 15 7 11 brass
-2 head box 8 8 10 15 9 11 brass
-3 head box 8 10 10 15 11 11 brass
-4-5 head box 8 12 10 15 13 11 brass
-1 head box 7 8 10 16 9 11 brass
-2 head box 7 10 10 16 11 11 brass
-3 head box 7 12 10 16 13 11 brass
-4-5 head box 7 14 10 16 15 11 brass
-1 head box 8 10 10 15 11 11 brass
-2 head box 8 12 10 15 13 11 brass
-3 head box 8 14 10 15 15 11 brass
-4-5 head box 8 16 10 15 17 11 brass
-1 head box 9 12 10 14 12 11 brass
-2 head box 9 14 10 14 14 11 brass
-3 head box 9 16 10 14 16 11 brass
-4-5 head box 9 18 10 14 18 11 brass
-1 head box 11 13 10 12 13 11 brass
-2 head box 11 15 10 12 15 11 brass
-3 head box 11 17 10 12 17 11 brass
-4-5 head box 11 19 10 12 19 11 brass
-1 head box 11 11 12 12 12 21 steel
-2 head box 11 13 12 12 14 21 steel
-3 head box 11 15 12 12 16 21 steel
-4-5 head box 11 17 12 12 18 21 steel
-1 head box 11 6 12 12 7 21 steel
-2 head box 11 8 12 12 9 21 steel
-3 head box 11 10 12 12 11 21 steel
-4-5 head box 11 12 12 12 13 21 steel
-1 head box 8 8 12 9 9 21 steel
-2 head box 8 10 12 9 11 21 steel
-3 head box 8 12 12 9 13 21 steel
-4-5 head box 8 14 12 9 15 21 steel
-1 head box 14 8 12 15 9 21 steel
-2 head box 14 10 12 15 11 21 steel
-3 head box 14 12 12 15 13 21 steel
-4-5 head box 14 14 12 15 15 21 steel
-1 head box 10 5 17 13 5 17 brass
-2 head box 10 7 17 13 7 17 brass
-3 head box 10 9 17 13 9 17 brass
-4-5 head box 10 11 17 13 11 17 brass
-1 head box 9 6 17 14 6 17 brass
-2 head box 9 8 17 14 8 17 brass
-3 head box 9 10 17 14 10 17 brass
-4-5 head box 9 12 17 14 12 17 brass
-1 head box 8 7 17 15 10 17 brass
-2 head box 8 9 17 15 12 17 brass
-3 head box 8 11 17 15 14 17 brass
-4-5 head box 8 13 17 15 16 17 brass
-1 head box 9 11 17 14 11 17 brass
-2 head box 9 13 17 14 13 17 brass
-3 head box 9 15 17 14 15 17 brass
-4-5 head box 9 17 17 14 17 17 brass
-1 head box 10 12 17 13 12 17 brass
-2 head box 10 14 17 13 14 17 brass
-3 head box 10 16 17 13 16 17 brass
-4-5 head box 10 18 17 13 18 17 brass
-1 head box 11 8 12 12 9 19 coal
-2 head box 11 10 12 12 11 19 coal
-3 head box 11 12 12 12 13 19 coal
-4-5 head box 11 14 12 12 15 19 coal
-3 head box 11 7 10 12 7 11 brass
-4-5 head box 11 9 10 12 9 11 brass
-3 head box 9 8 10 14 8 11 brass
-4-5 head box 9 10 10 14 10 11 brass
-3 head box 8 9 10 15 9 11 brass
-4-5 head box 8 11 10 15 11 11 brass
-3 head box 7 10 10 16 11 11 brass
-4-5 head box 7 12 10 16 13 11 brass
-3 head box 6 12 10 17 13 11 brass
-4-5 head box 6 14 10 17 15 11 brass
-3 head box 7 14 10 16 15 11 brass
-4-5 head box 7 16 10 16 17 11 brass
-3 head box 8 16 10 15 16 11 brass
-4-5 head box 8 18 10 15 18 11 brass
-3 head box 9 17 10 14 17 11 brass
-4-5 head box 9 19 10 14 19 11 brass
-3 head box 11 18 10 12 18 11 brass
-4-5 head box 11 20 10 12 20 11 brass
-3 head box 8 15 12 9 16 22 steel
-4-5 head box 8 17 12 9 18 22 steel
-3 head box 14 15 12 15 16 22 steel
-4-5 head box 14 17 12 15 18 22 steel
-3 head box 8 9 12 9 10 22 steel
-4-5 head box 8 11 12 9 12 22 steel
-3 head box 14 9 12 15 10 22 steel
-4-5 head box 14 11 12 15 12 22 steel
-3 head box 11 16 12 12 17 22 steel
-4-5 head box 11 18 12 12 19 22 steel
-3 head box 11 8 12 12 9 22 steel
-4-5 head box 11 10 12 12 11 22 steel
-3 head box 7 12 12 8 13 22 steel
-4-5 head box 7 14 12 8 15 22 steel
-3 head box 15 12 12 16 13 22 steel
-4-5 head box 15 14 12 16 15 22 steel
-3 head box 9 8 16 14 8 17 brass
-4-5 head box 9 10 16 14 10 17 brass
-3 head box 8 9 16 15 9 17 brass
-4-5 head box 8 11 16 15 11 17 brass
-3 head box 7 10 16 16 15 17 brass
-4-5 head box 7 12 16 16 17 17 brass
-3 head box 8 16 16 15 16 17 brass
-4-5 head box 8 18 16 15 18 17 brass
-3 head box 9 17 16 14 17 17 brass
-4-5 head box 9 19 16 14 19 17 brass
-3 head box 10 17 4 13 18 9 cloth_teal
-4-5 head box 10 19 4 13 20 9 cloth_teal
+1 head box 8 10 4 15 18 10 iron
+1 head box 11 10 10 12 10 11 brass
+1 head box 9 11 10 14 11 11 brass
+1 head box 8 12 10 15 13 11 brass
+1 head box 7 14 10 16 15 11 brass
+1 head box 8 16 10 15 17 11 brass
+1 head box 9 18 10 14 18 11 brass
+1 head box 11 19 10 12 19 11 brass
+1 head box 11 17 12 12 18 21 steel
+1 head box 11 12 12 12 13 21 steel
+1 head box 8 14 12 9 15 21 steel
+1 head box 14 14 12 15 15 21 steel
+1 head box 10 11 17 13 11 17 brass
+1 head box 9 12 17 14 12 17 brass
+1 head box 8 13 17 15 16 17 brass
+1 head box 9 17 17 14 17 17 brass
+1 head box 10 18 17 13 18 17 brass
+1 head box 11 14 12 12 15 19 coal
+1 head box 11 9 10 12 9 11 brass
+1 head box 9 10 10 14 10 11 brass
+1 head box 8 11 10 15 11 11 brass
+1 head box 7 12 10 16 13 11 brass
+1 head box 6 14 10 17 15 11 brass
+1 head box 7 16 10 16 17 11 brass
+1 head box 8 18 10 15 18 11 brass
+1 head box 9 19 10 14 19 11 brass
+1 head box 11 20 10 12 20 11 brass
+1 head box 8 17 12 9 18 22 steel
+1 head box 14 17 12 15 18 22 steel
+1 head box 8 11 12 9 12 22 steel
+1 head box 14 11 12 15 12 22 steel
+1 head box 11 18 12 12 19 22 steel
+1 head box 11 10 12 12 11 22 steel
+1 head box 7 14 12 8 15 22 steel
+1 head box 15 14 12 16 15 22 steel
+1 head box 9 10 16 14 10 17 brass
+1 head box 8 11 16 15 11 17 brass
+1 head box 7 12 16 16 17 17 brass
+1 head box 8 18 16 15 18 17 brass
+1 head box 9 19 16 14 19 17 brass
+1 head box 10 19 4 13 20 9 cloth_teal
 
 # 바람개비 흡입구
-1 head box 10 5 3 13 5 3 cloth_white
-2 head box 10 7 3 13 7 3 cloth_white
-3 head box 10 9 3 13 9 3 cloth_white
-4-5 head box 10 11 3 13 11 3 cloth_white
-1 head box 9 6 3 14 7 3 cloth_white
-2 head box 9 8 3 14 9 3 cloth_white
-3 head box 9 10 3 14 11 3 cloth_white
-4-5 head box 9 12 3 14 13 3 cloth_white
-1 head box 8 8 3 15 8 3 cloth_white
-2 head box 8 10 3 15 10 3 cloth_white
-3 head box 8 12 3 15 12 3 cloth_white
-4-5 head box 8 14 3 15 14 3 cloth_white
-1 head box 9 9 3 14 10 3 cloth_white
-2 head box 9 11 3 14 12 3 cloth_white
-3 head box 9 13 3 14 14 3 cloth_white
-4-5 head box 9 15 3 14 16 3 cloth_white
 1 head box 10 11 3 13 11 3 cloth_white
-2 head box 10 13 3 13 13 3 cloth_white
-3 head box 10 15 3 13 15 3 cloth_white
-4-5 head box 10 17 3 13 17 3 cloth_white
-1 head box 11 5 2 12 11 2 cloth_teal
-2 head box 11 7 2 12 13 2 cloth_teal
-3 head box 11 9 2 12 15 2 cloth_teal
-4-5 head box 11 11 2 12 17 2 cloth_teal
-1 head box 9 8 2 14 8 2 cloth_teal
-2 head box 9 10 2 14 10 2 cloth_teal
-3 head box 9 12 2 14 12 2 cloth_teal
-4-5 head box 9 14 2 14 14 2 cloth_teal
-3 head box 10 8 2 13 8 3 cloth_white
-4-5 head box 10 10 2 13 10 3 cloth_white
-3 head box 9 9 2 14 9 3 cloth_white
-4-5 head box 9 11 2 14 11 3 cloth_white
-3 head box 8 10 2 15 11 3 cloth_white
-4-5 head box 8 12 2 15 13 3 cloth_white
-3 head box 7 12 2 16 12 3 cloth_white
-4-5 head box 7 14 2 16 14 3 cloth_white
-3 head box 8 13 2 15 14 3 cloth_white
-4-5 head box 8 15 2 15 16 3 cloth_white
-3 head box 9 15 2 14 15 3 cloth_white
-4-5 head box 9 17 2 14 17 3 cloth_white
-3 head box 10 16 2 13 16 3 cloth_white
-4-5 head box 10 18 2 13 18 3 cloth_white
-3 head box 11 8 1 12 16 1 cloth_teal
-4-5 head box 11 10 1 12 18 1 cloth_teal
-3 head box 8 12 1 15 13 1 cloth_teal
-4-5 head box 8 14 1 15 15 1 cloth_teal
-4-5 head box 11 9 13 12 9 13 gold
-4-5 head box 9 10 13 14 10 13 gold
-4-5 head box 8 11 13 15 11 13 gold
-4-5 head box 7 12 13 16 13 13 gold
-4-5 head box 6 14 13 17 15 13 gold
-4-5 head box 7 16 13 16 17 13 gold
-4-5 head box 8 18 13 15 18 13 gold
-4-5 head box 9 19 13 14 19 13 gold
-4-5 head box 11 20 13 12 20 13 gold
-5 head box 11 14 0 12 15 0 glow_teal
-5 head box 9 10 20 14 10 20 glow_teal
-5 head box 8 11 20 15 11 20 glow_teal
-5 head box 7 12 20 16 17 20 glow_teal
-5 head box 8 18 20 15 18 20 glow_teal
-5 head box 9 19 20 14 19 20 glow_teal
-5 head box 11 11 20 12 11 20 air
-5 head box 9 12 20 14 13 20 air
-5 head box 8 14 20 15 15 20 air
-5 head box 9 16 20 14 17 20 air
-5 head box 11 18 20 12 18 20 air
-5 head box 11 14 20 12 19 20 steel
-5 head box 11 10 20 12 11 20 steel
+1 head box 9 12 3 14 13 3 cloth_white
+1 head box 8 14 3 15 14 3 cloth_white
+1 head box 9 15 3 14 16 3 cloth_white
+1 head box 10 17 3 13 17 3 cloth_white
+1 head box 11 11 2 12 17 2 cloth_teal
+1 head box 9 14 2 14 14 2 cloth_teal
+1 head box 10 10 2 13 10 3 cloth_white
+1 head box 9 11 2 14 11 3 cloth_white
+1 head box 8 12 2 15 13 3 cloth_white
+1 head box 7 14 2 16 14 3 cloth_white
+1 head box 8 15 2 15 16 3 cloth_white
+1 head box 9 17 2 14 17 3 cloth_white
+1 head box 10 18 2 13 18 3 cloth_white
+1 head box 11 10 1 12 18 1 cloth_teal
+1 head box 8 14 1 15 15 1 cloth_teal
+1 head box 11 9 13 12 9 13 gold
+1 head box 9 10 13 14 10 13 gold
+1 head box 8 11 13 15 11 13 gold
+1 head box 7 12 13 16 13 13 gold
+1 head box 6 14 13 17 15 13 gold
+1 head box 7 16 13 16 17 13 gold
+1 head box 8 18 13 15 18 13 gold
+1 head box 9 19 13 14 19 13 gold
+1 head box 11 20 13 12 20 13 gold
 
 # 바닥을 도는 바람
-3-5 cyl 12 12 4 4 11 cloth_white
-3-5 cyl 12 12 4 4 10 air
-3-5 cyl 12 12 4 4 9 iron
-5 cyl 12 12 6 6 11.4 glow_teal
-5 cyl 12 12 6 6 10.4 air
-5 cyl 12 12 6 6 9 iron
+1 cyl 12 12 4 4 11 cloth_white
+1 cyl 12 12 4 4 10 air
+1 cyl 12 12 4 4 9 iron

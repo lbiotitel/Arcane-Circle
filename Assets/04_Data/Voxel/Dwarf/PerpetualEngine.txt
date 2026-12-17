@@ -1,0 +1,112 @@
+# 영구 기관 (공용 엔진, 2x3칸) — 멈추지 않는 거대한 고리 바퀴 속에 빛나는 핵이 떠 있다
+size 24 29 36
+levels 1
+piece perpetual_engine
+
+# 바닥
+1 box 0 0 24 11 1 35 granite_brass
+1 box 12 0 24 23 1 35 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 받침과 앞뒤 장치
+1 box 2 2 3 21 4 32 iron
+1 box 1 2 2 22 2 33 granite_dark
+1 box 4 5 11 19 6 24 steel
+1 box 2 5 3 21 5 32 brass
+1 box 4 5 4 19 5 31 iron
+
+# 큰 고리
+1 box 9 5 15 14 5 20 brass
+1 box 6 6 15 17 6 20 brass
+1 box 5 7 15 18 7 20 brass
+1 box 4 8 15 19 8 20 brass
+1 box 3 9 15 20 9 20 brass
+1 box 2 10 15 21 10 20 brass
+1 box 1 11 15 22 13 20 brass
+1 box 0 14 15 23 19 20 brass
+1 box 1 20 15 22 22 20 brass
+1 box 2 23 15 21 23 20 brass
+1 box 3 24 15 20 24 20 brass
+1 box 4 25 15 19 25 20 brass
+1 box 5 26 15 18 26 20 brass
+1 box 6 27 15 17 27 20 brass
+1 box 9 28 15 14 28 20 brass
+1 box 8 8 15 15 8 20 air
+1 box 6 9 15 17 9 20 air
+1 box 5 10 15 18 10 20 air
+1 box 4 11 15 19 12 20 air
+1 box 3 13 15 20 20 20 air
+1 box 4 21 15 19 22 20 air
+1 box 5 23 15 18 23 20 air
+1 box 6 24 15 17 24 20 air
+1 box 8 25 15 15 25 20 air
+1 box 9 9 17 14 9 18 steel
+1 box 7 10 17 16 10 18 steel
+1 box 6 11 17 17 11 18 steel
+1 box 5 12 17 18 13 18 steel
+1 box 4 14 17 19 19 18 steel
+1 box 5 20 17 18 21 18 steel
+1 box 6 22 17 17 22 18 steel
+1 box 7 23 17 16 23 18 steel
+1 box 9 24 17 14 24 18 steel
+1 box 9 11 17 14 11 18 air
+1 box 7 12 17 16 13 18 air
+1 box 6 14 17 17 19 18 air
+1 box 7 20 17 16 21 18 air
+1 box 9 22 17 14 22 18 air
+1 box 11 5 17 12 28 18 iron
+1 box 0 16 17 23 17 18 iron
+1 cyl 12 18 13 13 1.94 glow_blue
+1 cyl 12 18 14 14 3.12 glow_blue
+1 cyl 12 18 15 15 3.71 glow_blue
+1 cyl 12 18 16 16 3.97 glow_blue
+1 cyl 12 18 17 17 3.97 glow_blue
+1 cyl 12 18 18 18 3.71 glow_blue
+1 cyl 12 18 19 19 3.12 glow_blue
+1 cyl 12 18 20 20 1.94 glow_blue
+1 box 10 5 15 13 8 20 iron
+1 box 1 16 14 2 17 21 brass
+1 box 21 16 14 22 17 21 brass
+1 box 11 27 14 12 28 21 brass
+1 box 11 5 14 12 7 14 brass
+
+# 앞 태엽과 톱니
+1 box 6 5 6 7 5 8 copper
+1 box 4 6 6 9 7 8 copper
+1 box 3 8 6 10 9 8 copper
+1 box 4 10 6 9 11 8 copper
+1 box 6 12 6 7 12 8 copper
+1 box 6 5 6 7 12 8 copper
+1 box 3 8 6 10 9 8 copper
+1 box 3 5 6 3 5 8 copper
+1 box 3 12 6 3 12 8 copper
+1 box 10 5 6 10 5 8 copper
+1 box 10 12 6 10 12 8 copper
+1 box 6 8 5 7 9 6 brass
+1 box 15 5 5 16 5 7 steel
+1 box 13 6 5 18 7 7 steel
+1 box 12 8 5 19 9 7 steel
+1 box 13 10 5 18 11 7 steel
+1 box 15 12 5 16 12 7 steel
+1 box 15 5 5 16 12 7 steel
+1 box 12 8 5 19 9 7 steel
+1 box 12 5 5 12 5 7 steel
+1 box 12 12 5 12 12 7 steel
+1 box 19 5 5 19 5 7 steel
+1 box 19 12 5 19 12 7 steel
+1 box 15 8 4 16 9 5 brass
+1 box 10 5 5 13 8 10 iron
+1 box 5 5 6 18 5 9 iron
+1 cyl 5 28 6 12 2.8 crystal
+1 cyl 19 28 6 12 2.8 crystal
+1 cyl 5 28 6 6 3.2 brass
+1 cyl 19 28 6 6 3.2 brass
+1 cyl 5 28 13 14 3.2 brass
+1 cyl 19 28 13 14 3.2 brass
+1 cyl 5 28 15 16 1.6 brass
+1 cyl 19 28 15 16 1.6 brass
+1 box 1 3 2 2 7 4 brass
+1 box 21 3 2 22 7 4 brass

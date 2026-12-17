@@ -1,0 +1,113 @@
+# 불타는 지옥문 (데몬 지원 장치, 5칸) — 두 해골 탑 사이에서 불길이 치솟는 거대한 지옥문
+size 36 33 24
+levels 1
+piece burning_hellgate
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 12 0 12 23 1 23 basalt_lava
+1 box 24 0 0 35 1 11 basalt_lava
+1 box 24 0 12 35 1 23 basalt_lava
+
+# 뒤 성벽과 문
+1 box 1 2 16 34 15 21 obsidian
+1 box 1 16 15 34 16 22 basalt_lava
+1 box 1 17 15 2 18 16 basalt
+1 box 5 17 15 6 18 16 basalt
+1 box 9 17 15 10 18 16 basalt
+1 box 13 17 15 14 18 16 basalt
+1 box 17 17 15 18 18 16 basalt
+1 box 21 17 15 22 18 16 basalt
+1 box 25 17 15 26 18 16 basalt
+1 box 29 17 15 30 18 16 basalt
+1 box 33 17 15 34 18 16 basalt
+1 box 1 17 21 2 18 22 basalt
+1 box 5 17 21 6 18 22 basalt
+1 box 9 17 21 10 18 22 basalt
+1 box 13 17 21 14 18 22 basalt
+1 box 17 17 21 18 18 22 basalt
+1 box 21 17 21 22 18 22 basalt
+1 box 25 17 21 26 18 22 basalt
+1 box 29 17 21 30 18 22 basalt
+1 box 33 17 21 34 18 22 basalt
+1 box 11 2 14 24 21 22 obsidian
+1 box 13 2 13 22 17 14 lava
+1 box 14 2 12 21 15 13 fire
+1 box 16 2 12 19 12 12 glow_gold
+1 box 12 2 12 12 18 14 basalt
+1 box 23 2 12 23 18 14 basalt
+1 box 12 18 12 23 20 14 basalt
+1 box 10 22 13 25 23 22 basalt_lava
+1 box 11 24 14 13 26 16 horn
+1 box 22 24 14 24 26 16 horn
+1 box 11 27 14 12 30 15 horn
+1 box 23 27 14 24 30 15 horn
+
+# 문 위 큰 악마 해골
+1 box 14 20 12 21 26 16 bone
+1 box 15 17 12 20 19 14 bone
+1 box 15 22 12 16 23 12 lava
+1 box 19 22 12 20 23 12 lava
+1 box 17 20 12 18 21 12 window
+1 box 15 17 12 15 17 12 window
+1 box 17 17 12 17 17 12 window
+1 box 19 17 12 19 17 12 window
+1 box 11 25 13 13 27 15 horn
+1 box 22 25 13 24 27 15 horn
+1 box 10 27 13 11 31 14 horn
+1 box 24 27 13 25 31 14 horn
+1 box 16 27 13 19 28 15 fire
+1 box 17 29 13 18 31 14 fire
+1 box 17 32 14 17 32 14 glow_gold
+
+# 앞으로 나온 두 탑
+1 box 1 2 2 10 14 11 basalt
+1 box 25 2 2 34 14 11 basalt
+1 box 0 2 1 11 4 12 obsidian
+1 box 24 2 1 35 4 12 obsidian
+1 box 0 15 1 11 16 12 obsidian
+1 box 24 15 1 35 16 12 obsidian
+1 box 0 17 1 2 19 2 horn
+1 box 33 17 1 35 19 2 horn
+1 box 0 17 21 2 19 22 horn
+1 box 33 17 21 35 19 22 horn
+1 box 1 17 1 2 19 3 horn
+1 box 33 17 1 34 19 3 horn
+1 box 9 17 1 10 19 3 horn
+1 box 25 17 1 26 19 3 horn
+1 box 1 20 1 1 22 2 horn
+1 box 34 20 1 34 22 2 horn
+1 box 9 20 1 9 22 2 horn
+1 box 26 20 1 26 22 2 horn
+1 box 1 17 9 2 19 11 horn
+1 box 33 17 9 34 19 11 horn
+1 box 9 17 9 10 19 11 horn
+1 box 25 17 9 26 19 11 horn
+1 box 3 17 4 8 18 9 iron
+1 box 27 17 4 32 18 9 iron
+1 box 3 19 4 8 21 9 fire
+1 box 27 19 4 32 21 9 fire
+1 box 4 22 5 7 24 8 fire
+1 box 28 22 5 31 24 8 fire
+1 box 5 25 6 6 26 7 glow_gold
+1 box 29 25 6 30 26 7 glow_gold
+
+# 탑 앞 해골 문장과 용암 창
+1 box 3 7 0 8 12 1 bone
+1 box 27 7 0 32 12 1 bone
+1 box 4 5 0 7 6 1 bone
+1 box 28 5 0 31 6 1 bone
+1 box 4 9 0 4 10 0 lava
+1 box 31 9 0 31 10 0 lava
+1 box 7 9 0 7 10 0 lava
+1 box 28 9 0 28 10 0 lava
+1 box 5 5 0 5 5 0 window
+1 box 30 5 0 30 5 0 window
+1 box 0 6 5 0 12 8 lava
+1 box 35 6 5 35 12 8 lava
+1 box 4 2 0 7 3 0 lava
+1 box 28 2 0 31 3 0 lava
+
+# 문에서 흘러나온 용암
+1 box 13 2 12 22 2 12 lava

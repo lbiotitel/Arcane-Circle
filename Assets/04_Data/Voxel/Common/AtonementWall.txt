@@ -1,90 +1,63 @@
 # 속죄의 벽 (공용 장갑, 2x2칸) — 무릎 꿇은 석상이 사슬에 묶인 채 벽을 등에 진다
 size 24 21 24
+levels 1
 piece atonement_wall
 
 # 바닥
-1 box 0 0 12 11 0 23 dirt
-1 box 12 0 12 23 0 23 dirt
-1 box 0 0 0 11 0 11 dirt
-1 box 12 0 0 23 0 11 dirt
-2 box 0 0 12 11 0 23 dirt
-3 box 0 0 12 11 1 23 grave
-4-5 box 0 0 12 11 1 23 grave_bone
-2 box 12 0 12 23 0 23 dirt
-3 box 12 0 12 23 1 23 grave
-4-5 box 12 0 12 23 1 23 grave_bone
-2 box 0 0 0 11 0 11 dirt
-3 box 0 0 0 11 1 11 grave
-4-5 box 0 0 0 11 1 11 grave_bone
-2 box 12 0 0 23 0 11 dirt
-3 box 12 0 0 23 1 11 grave
-4-5 box 12 0 0 23 1 11 grave_bone
-5 box 0 1 0 11 1 0 glow_soul
-5 box 12 1 0 23 1 0 glow_soul
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+1 box 0 0 0 11 1 11 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
 
 # 등에 진 벽
-1-2 box 1 1 14 22 11 18 grave
-1-2 box 1 10 13 22 11 18 grave_dark
-3-5 box 0 2 13 23 17 20 grave
-3-5 box 0 2 12 23 3 21 grave_dark
-3-5 box 0 16 11 23 18 21 grave_dark
-3-5 box 0 19 11 2 20 21 grave
-3-5 box 5 19 11 7 20 21 grave
-3-5 box 10 19 11 12 20 21 grave
-3-5 box 15 19 11 17 20 21 grave
-3-5 box 20 19 11 22 20 21 grave
-3-5 box 2 6 12 3 13 12 cloth_purple
-3-5 box 20 6 12 21 13 12 cloth_purple
-3-5 box 2 8 11 3 9 11 bone
-3-5 box 20 8 11 21 9 11 bone
+1 box 0 2 13 23 17 20 grave
+1 box 0 2 12 23 3 21 grave_dark
+1 box 0 16 11 23 18 21 grave_dark
+1 box 0 19 11 2 20 21 grave
+1 box 5 19 11 7 20 21 grave
+1 box 10 19 11 12 20 21 grave
+1 box 15 19 11 17 20 21 grave
+1 box 20 19 11 22 20 21 grave
+1 box 2 6 12 3 13 12 cloth_purple
+1 box 20 6 12 21 13 12 cloth_purple
+1 box 2 8 11 3 9 11 bone
+1 box 20 8 11 21 9 11 bone
 
 # 무릎 꿇은 석상
-1-2 box 9 1 5 14 3 11 cloth_white
-1-2 box 9 4 8 14 8 12 cloth_white
-1-2 box 10 8 6 13 11 9 stone
-1-2 box 7 5 8 8 11 10 stone
-1-2 box 15 5 8 16 11 10 stone
-3-5 box 7 2 3 16 5 11 cloth_white
-3-5 box 7 6 7 16 12 12 cloth_white
-3-5 box 8 12 5 15 14 10 cloth_white
-3-5 box 9 12 2 14 17 7 stone
-3-5 box 8 15 3 15 18 8 cloth_white
-3-5 box 9 13 2 14 16 2 stone
-3-5 box 10 15 1 10 15 1 window
-3-5 box 13 15 1 13 15 1 window
-3-5 box 4 7 7 6 13 10 cloth_white
-3-5 box 17 7 7 19 13 10 cloth_white
-3-5 box 4 13 8 5 16 10 stone
-3-5 box 18 13 8 19 16 10 stone
-3-5 box 8 7 4 10 9 7 cloth_white
-3-5 box 13 7 4 15 9 7 cloth_white
-3-5 box 10 7 2 13 10 4 stone
-3-5 box 11 4 2 12 6 2 cloth_purple
+1 box 7 2 3 16 5 11 cloth_white
+1 box 7 6 7 16 12 12 cloth_white
+1 box 8 12 5 15 14 10 cloth_white
+1 box 9 12 2 14 17 7 stone
+1 box 8 15 3 15 18 8 cloth_white
+1 box 9 13 2 14 16 2 stone
+1 box 10 15 1 10 15 1 window
+1 box 13 15 1 13 15 1 window
+1 box 4 7 7 6 13 10 cloth_white
+1 box 17 7 7 19 13 10 cloth_white
+1 box 4 13 8 5 16 10 stone
+1 box 18 13 8 19 16 10 stone
+1 box 8 7 4 10 9 7 cloth_white
+1 box 13 7 4 15 9 7 cloth_white
+1 box 10 7 2 13 10 4 stone
+1 box 11 4 2 12 6 2 cloth_purple
 
 # 사슬
-1-5 box 5 3 4 6 3 5 iron
-1-5 box 17 3 4 18 3 5 iron
-1-5 box 4 1 3 4 3 4 iron
-1-5 box 19 1 3 19 3 4 iron
-3-5 box 3 11 6 6 12 6 steel
-3-5 box 17 11 6 20 12 6 steel
-3-5 box 2 9 7 3 10 7 steel
-3-5 box 20 9 7 21 10 7 steel
-3-5 box 1 5 8 2 8 8 steel
-3-5 box 21 5 8 22 8 8 steel
-3-5 box 1 2 6 1 5 7 steel
-3-5 box 22 2 6 22 5 7 steel
-3-5 box 4 2 2 6 3 2 steel
-3-5 box 17 2 2 19 3 2 steel
-3-5 box 0 2 1 3 4 4 iron
-3-5 box 20 2 1 23 4 4 iron
-4-5 box 10 15 1 10 15 1 glow_soul
-4-5 box 13 15 1 13 15 1 glow_soul
-4-5 box 9 18 4 14 18 8 gold
-5 box 10 13 1 10 14 1 glow_ice
-5 box 13 13 1 13 14 1 glow_ice
-5 cyl 12 8 20 20 4 glow_gold
-5 cyl 12 8 20 20 3 air
-5 box 11 19 8 12 20 8 glow_gold
-5 box 2 8 11 3 9 11 glow_purple
-5 box 20 8 11 21 9 11 glow_purple
+1 box 5 3 4 6 3 5 iron
+1 box 17 3 4 18 3 5 iron
+1 box 4 1 3 4 3 4 iron
+1 box 19 1 3 19 3 4 iron
+1 box 3 11 6 6 12 6 steel
+1 box 17 11 6 20 12 6 steel
+1 box 2 9 7 3 10 7 steel
+1 box 20 9 7 21 10 7 steel
+1 box 1 5 8 2 8 8 steel
+1 box 21 5 8 22 8 8 steel
+1 box 1 2 6 1 5 7 steel
+1 box 22 2 6 22 5 7 steel
+1 box 4 2 2 6 3 2 steel
+1 box 17 2 2 19 3 2 steel
+1 box 0 2 1 3 4 4 iron
+1 box 20 2 1 23 4 4 iron
+1 box 10 15 1 10 15 1 glow_soul
+1 box 13 15 1 13 15 1 glow_soul
+1 box 9 18 4 14 18 8 gold

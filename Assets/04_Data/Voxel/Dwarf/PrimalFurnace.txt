@@ -1,0 +1,75 @@
+# 태초의 용광로 (드워프 엔진, 4칸) — 산만 한 선조의 얼굴이 입 안에 태초의 불을 품고 있다
+size 24 32 24
+levels 1
+piece primal_furnace
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 몸통
+1 box 1 2 4 22 18 22 granite_dark
+1 box 2 19 5 21 21 21 granite
+1 box 4 22 7 19 23 19 granite_dark
+1 box 1 8 4 22 8 22 brass
+
+# 어깨 기둥과 불
+1 cyl 3 4 2 12 2.8 granite
+1 cyl 21 4 2 12 2.8 granite
+1 cyl 3 4 6 6 3.1 brass
+1 cyl 21 4 6 6 3.1 brass
+1 cyl 3 4 13 13 3.2 brass
+1 cyl 21 4 13 13 3.2 brass
+1 cone 3 4 14 5 2.4 fire
+1 cone 21 4 14 5 2.4 fire
+1 cyl 3 20 2 24 2.6 granite_dark
+1 cyl 21 20 2 24 2.6 granite_dark
+1 cyl 3 20 25 25 3 brass
+1 cyl 21 20 25 25 3 brass
+1 cone 3 20 26 4 2 fire
+1 cone 21 20 26 4 2 fire
+
+# 얼굴: 눈, 코, 눈썹
+1 box 7 13 3 16 19 4 hay
+1 box 7 16 2 9 17 3 glow_amber
+1 box 14 16 2 16 17 3 glow_amber
+1 box 11 13 1 12 17 3 hay
+1 box 7 18 2 10 18 3 copper
+1 box 13 18 2 16 18 3 copper
+1 box 6 19 2 17 21 5 brass
+1 box 8 22 3 15 24 8 steel
+1 box 11 20 1 12 23 2 glow_amber
+1 box 5 20 3 5 25 6 bone
+1 box 18 20 3 18 25 6 bone
+1 box 4 24 4 4 27 6 bone
+1 box 19 24 4 19 27 6 bone
+
+# 수염과 불타는 입
+1 box 6 2 1 17 12 4 copper
+1 box 7 2 0 8 10 1 copper
+1 box 10 2 0 11 10 1 copper
+1 box 13 2 0 14 10 1 copper
+1 box 16 2 0 17 10 1 copper
+1 box 5 4 3 5 13 4 copper
+1 box 18 4 3 18 13 4 copper
+1 box 8 5 0 15 11 3 brass
+1 box 9 6 0 14 10 2 fire
+1 box 10 7 0 13 9 1 glow_amber
+1 box 9 2 0 14 2 1 lava
+1 box 11 3 0 12 5 0 lava
+
+# 옆 룬과 관
+1 box 0 10 8 0 15 9 glow_amber
+1 box 0 12 10 0 13 11 glow_amber
+1 box 0 10 15 0 15 16 glow_amber
+1 box 0 15 13 0 15 14 glow_amber
+1 box 0 4 8 0 5 18 copper
+1 box 23 4 8 23 5 18 copper
+
+# 꼭대기 불꽃
+1 cyl 12 13 24 25 4.6 brass
+1 cyl 12 13 25 25 3.6 lava
+1 cone 12 13 26 7 3.2 fire
+1 cone 12 13 26 4 2 glow_amber

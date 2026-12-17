@@ -1,108 +1,50 @@
 # 봉쇄 포탑 (공용 포탑, 1칸) — 자물쇠 모양 포탑에 사슬과 부적을 둘렀다
 size 12 21 12
+levels 1
 piece seal_turret
-head 6 4 6 1
-head 6 6 6 2
-head 6 8 6 3
-head 6 10 6 4-5
-muzzle 6 6 11 1
-muzzle 6 8 11 2
-muzzle 6 10 11 3
-muzzle 6 12 11 4-5
+head 6 10 6
+muzzle 6 12 11
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 받침
-1 box 3 1 3 8 3 8 wood
-2 box 2 1 2 9 5 9 wood
-2 box 1 1 1 1 5 1 wood_dark
-2 box 1 1 10 1 5 10 wood_dark
-2 box 10 1 1 10 5 1 wood_dark
-2 box 10 1 10 10 5 10 wood_dark
-3 box 2 2 2 9 7 9 stone
-3 box 1 2 1 2 6 2 stone_dark
-3 box 1 2 9 2 6 10 stone_dark
-3 box 9 2 1 10 6 2 stone_dark
-3 box 9 2 9 10 6 10 stone_dark
-3 box 1 7 1 10 7 10 wood
-4-5 box 2 2 2 9 9 9 stone
-4-5 box 1 2 1 2 8 2 stone_dark
-4-5 box 1 2 9 2 8 10 stone_dark
-4-5 box 9 2 1 10 8 2 stone_dark
-4-5 box 9 2 9 10 8 10 stone_dark
-4-5 box 1 9 1 10 9 10 gold
-3-5 box 5 3 1 6 5 1 window
-5 box 5 3 1 6 5 1 glow_gold
-
-# 머리와 몸
+1 box 2 2 2 9 9 9 stone
+1 box 1 2 1 2 8 2 stone_dark
+1 box 1 2 9 2 8 10 stone_dark
+1 box 9 2 1 10 8 2 stone_dark
+1 box 9 2 9 10 8 10 stone_dark
+1 box 1 9 1 10 9 10 gold
+1 box 5 3 1 6 5 1 window
 
 # 자물쇠
-1 head box 2 4 3 9 9 8 brass
-2 head box 2 6 3 9 11 8 brass
-3 head box 2 8 3 9 13 8 brass
-4-5 head box 2 10 3 9 15 8 brass
-1 head box 3 10 5 3 12 6 steel
-2 head box 3 12 5 3 14 6 steel
-3 head box 3 14 5 3 16 6 steel
-4-5 head box 3 16 5 3 18 6 steel
-1 head box 8 10 5 8 12 6 steel
-2 head box 8 12 5 8 14 6 steel
-3 head box 8 14 5 8 16 6 steel
-4-5 head box 8 16 5 8 18 6 steel
-1 head box 3 13 5 8 13 6 steel
-2 head box 3 15 5 8 15 6 steel
-3 head box 3 17 5 8 17 6 steel
-4-5 head box 3 19 5 8 19 6 steel
-1 head box 5 7 2 6 8 2 coal
-2 head box 5 9 2 6 10 2 coal
-3 head box 5 11 2 6 12 2 coal
-4-5 head box 5 13 2 6 14 2 coal
-1 head box 5 5 2 6 6 2 window
-2 head box 5 7 2 6 8 2 window
-3 head box 5 9 2 6 10 2 window
-4-5 head box 5 11 2 6 12 2 window
-1 head box 4 5 9 7 8 10 iron
-2 head box 4 7 9 7 10 10 iron
-3 head box 4 9 9 7 12 10 iron
-4-5 head box 4 11 9 7 14 10 iron
-1 head box 5 6 11 6 7 11 glow_purple
-2 head box 5 8 11 6 9 11 glow_purple
-3 head box 5 10 11 6 11 11 glow_purple
-4-5 head box 5 12 11 6 13 11 glow_purple
-3 head box 1 8 2 10 14 8 brass
-4-5 head box 1 10 2 10 16 8 brass
-3 head box 2 15 5 3 17 6 steel
-4-5 head box 2 17 5 3 19 6 steel
-3 head box 8 15 5 9 17 6 steel
-4-5 head box 8 17 5 9 19 6 steel
-3 head box 2 18 5 9 18 6 steel
-4-5 head box 2 20 5 9 20 6 steel
-3 head box 3 14 5 8 17 6 air
-4-5 head box 3 16 5 8 19 6 air
-3 head box 1 14 2 10 14 8 brass
-4-5 head box 1 16 2 10 16 8 brass
-3 head box 4 11 1 7 13 1 coal
-4-5 head box 4 13 1 7 15 1 coal
-3 head box 5 9 1 6 10 1 coal
-4-5 head box 5 11 1 6 12 1 coal
-4-5 head box 1 10 2 10 10 8 gold
-4-5 head box 1 16 2 10 16 2 gold
-5 head box 4 13 0 7 15 0 glow_purple
-5 head box 5 11 0 6 12 0 glow_purple
+1 head box 2 10 3 9 15 8 brass
+1 head box 3 16 5 3 18 6 steel
+1 head box 8 16 5 8 18 6 steel
+1 head box 3 19 5 8 19 6 steel
+1 head box 5 13 2 6 14 2 coal
+1 head box 5 11 2 6 12 2 window
+1 head box 4 11 9 7 14 10 iron
+1 head box 5 12 11 6 13 11 glow_purple
+1 head box 1 10 2 10 16 8 brass
+1 head box 2 17 5 3 19 6 steel
+1 head box 8 17 5 9 19 6 steel
+1 head box 2 20 5 9 20 6 steel
+1 head box 3 16 5 8 19 6 air
+1 head box 1 16 2 10 16 8 brass
+1 head box 4 13 1 7 15 1 coal
+1 head box 5 11 1 6 12 1 coal
+1 head box 1 10 2 10 10 8 gold
+1 head box 1 16 2 10 16 2 gold
 
 # 사슬과 부적
-2-5 box 0 1 1 1 2 1 steel
-2-5 box 10 1 1 11 2 1 steel
-2-5 box 0 3 2 1 4 2 steel
-2-5 box 10 3 2 11 4 2 steel
-3-5 box 0 2 0 0 6 0 steel
-3-5 box 11 2 0 11 6 0 steel
-3-5 box 1 3 0 2 6 0 sail
-3-5 box 9 3 0 10 6 0 sail
-3-5 box 1 4 0 1 5 0 cloth_red
-3-5 box 10 4 0 10 5 0 cloth_red
+1 box 0 1 1 1 2 1 steel
+1 box 10 1 1 11 2 1 steel
+1 box 0 3 2 1 4 2 steel
+1 box 10 3 2 11 4 2 steel
+1 box 0 2 0 0 6 0 steel
+1 box 11 2 0 11 6 0 steel
+1 box 1 3 0 2 6 0 sail
+1 box 9 3 0 10 6 0 sail
+1 box 1 4 0 1 5 0 cloth_red
+1 box 10 4 0 10 5 0 cloth_red

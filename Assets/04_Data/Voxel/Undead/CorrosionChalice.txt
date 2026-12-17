@@ -1,0 +1,25 @@
+# 부식의 잔 (공용 지원 장치, 1칸) — 녹슬어 구멍 난 잔에서 초록 산이 흘러넘친다
+size 12 20 12
+levels 1
+piece corrosion_chalice
+
+# 바닥
+1 box 0 0 0 11 1 11 grave_bone
+1 cyl 6 6.5 2 2 4.4 rust
+1 cyl 6 6.5 3 3 3 rust
+1 cyl 6 6.5 4 7 1.6 copper
+1 cyl 6 6.5 6 6 2.4 rust
+1 cyl 6 6.5 8 8 3.2 rust
+1 cyl 6 6.5 9 13 4.6 rust
+1 cyl 6 6.5 14 14 5 copper
+1 cyl 6 6.5 13 14 3.8 glow_green
+1 box 3 10 2 4 12 2 cloth_green
+1 box 7 8 2 8 14 2 glow_green
+1 box 7 5 2 7 7 3 glow_green
+1 box 2 2 1 4 2 2 glow_green
+1 box 1 9 3 1 14 4 glow_green
+1 box 5 11 1 6 12 2 coal
+1 box 0 9 6 0 12 7 copper
+1 box 11 9 6 11 12 7 copper
+1 cyl 5 7 15 16 1.4 leaf
+1 cyl 6 6.5 11 11 4.9 grave_bone

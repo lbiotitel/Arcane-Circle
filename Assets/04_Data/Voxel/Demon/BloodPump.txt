@@ -1,0 +1,47 @@
+# 피의 펌프 (데몬 지원 장치, 1칸) — 심장이 달린 펌프가 유리관으로 피를 퍼 올린다
+size 12 21 12
+levels 1
+piece blood_pump
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 받침과 펌프 몸통
+1 box 1 2 1 10 3 10 obsidian
+1 cyl 7 7 4 5 3.6 iron
+1 cyl 7 7 6 12 2.8 glow_red
+1 cyl 7 7 13 14 3.6 iron
+1 box 4 4 4 4 13 4 iron
+1 box 7 4 4 7 13 4 iron
+1 box 4 4 7 4 13 7 iron
+1 box 7 4 7 7 13 7 iron
+1 box 9 4 4 9 13 4 iron
+1 box 9 4 9 9 13 9 iron
+1 cyl 7 7 8 8 3.1 cloth_crimson
+1 cyl 7 7 10 10 3.1 cloth_crimson
+
+# 손잡이
+1 box 6 15 6 7 17 7 iron
+1 box 2 18 6 10 19 7 rust
+1 box 1 16 6 2 18 7 rust
+1 box 1 14 6 2 15 7 horn
+1 box 6 20 6 7 20 7 horn
+
+# 앞에 달린 심장
+1 box 3 5 1 7 9 3 cloth_crimson
+1 box 4 4 1 6 4 3 roof_crimson
+1 box 3 10 2 4 11 3 roof_crimson
+1 box 6 10 2 7 10 3 roof_crimson
+1 box 4 7 0 5 8 0 glow_red
+1 box 5 5 0 6 6 0 roof_crimson
+1 box 3 12 2 3 13 4 copper
+1 box 3 13 4 5 13 5 copper
+
+# 피 주둥이와 웅덩이
+1 box 10 8 3 10 9 6 copper
+1 box 10 5 3 10 7 3 cloth_crimson
+1 box 9 4 1 11 4 3 iron
+1 box 10 4 2 10 4 2 glow_red
+1 box 1 4 2 2 4 5 cloth_crimson
+1 box 0 2 9 1 6 11 horn
+1 box 10 2 9 11 6 11 horn

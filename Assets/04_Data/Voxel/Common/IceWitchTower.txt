@@ -1,62 +1,45 @@
 # 얼음 마녀 탑 (공용 막사, 세로 3칸) — 휘어진 마녀 모자 지붕을 얹은 얼음 탑과 언 연못
 size 12 27 36
+levels 1
 piece ice_witch_tower
 
 # 바닥
-1 box 0 0 24 11 0 35 cloth_white
-1 box 0 0 12 11 0 23 cloth_white
-1 box 0 0 0 11 0 11 cloth_white
-2 box 0 0 24 11 0 35 cloth_white
-3 box 0 0 24 11 1 35 elf_stone
-4-5 box 0 0 24 11 1 35 elf_stone_gold
-2 box 0 0 12 11 0 23 cloth_white
-3 box 0 0 12 11 1 23 elf_stone
-4-5 box 0 0 12 11 1 23 elf_stone_gold
-2 box 0 0 0 11 0 11 cloth_white
-3 box 0 0 0 11 1 11 elf_stone
-4-5 box 0 0 0 11 1 11 elf_stone_gold
-5 box 0 1 0 11 1 0 glow_ice
+1 box 0 0 24 11 1 35 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 0 0 0 11 1 11 elf_stone_gold
 
 # 탑 (앞 칸)
-1-2 cyl 6 29 1 10 4 elf_stone
-1-2 cyl 6 29 5 5 4.4 crystal
-1-2 cyl 6 29 11 11 5.4 roof_blue
-1-2 cone 6 29 12 6 3.8 roof_blue
-3-5 cyl 6 29 2 4 5.8 crystal
-3-5 cyl 6 29 5 15 4.4 elf_stone
-3-5 cyl 6 29 10 10 4.8 crystal
-3-5 cyl 6 29 16 16 6 roof_blue
-3-5 cyl 6 29 17 18 4.6 roof_blue
-3-5 cyl 6 29 17 17 4.8 gold
-3-5 cyl 6 29 19 21 3.4 roof_blue
-3-5 cyl 6.5 28 22 23 2.2 roof_blue
-3-5 cyl 7.5 27 24 25 1.6 roof_blue
-3-5 box 8 25 25 9 26 26 roof_blue
-1-2 box 5 7 25 6 9 25 glow_ice
-3-5 box 5 11 24 6 14 24 glow_ice
-5 box 8 24 24 9 25 24 glow_ice
-3-5 cone 1.6 24.5 2 8 1.6 crystal
-3-5 cone 10.4 24.5 2 8 1.6 crystal
+1 cyl 6 29 2 4 5.8 crystal
+1 cyl 6 29 5 15 4.4 elf_stone
+1 cyl 6 29 10 10 4.8 crystal
+1 cyl 6 29 16 16 6 roof_blue
+1 cyl 6 29 17 18 4.6 roof_blue
+1 cyl 6 29 17 17 4.8 gold
+1 cyl 6 29 19 21 3.4 roof_blue
+1 cyl 6.5 28 22 23 2.2 roof_blue
+1 cyl 7.5 27 24 25 1.6 roof_blue
+1 box 8 25 25 9 26 26 roof_blue
+1 box 5 11 24 6 14 24 glow_ice
+1 cone 1.6 24.5 2 8 1.6 crystal
+1 cone 10.4 24.5 2 8 1.6 crystal
 
 # 가운데 얼음 계단 집
-1-5 box 3 1 15 8 4 24 elf_stone
-1-5 gable 2 5 14 9 25 z cloth_white
-3-5 box 2 2 14 9 6 25 elf_stone
-3-5 gable 1 7 13 10 25 z cloth_white
-1-5 box 5 2 14 6 3 15 window
-3-5 box 4 2 13 7 5 14 window
-4-5 box 5 8 12 6 9 12 glow_ice
+1 box 3 1 15 8 4 24 elf_stone
+1 gable 2 5 14 9 25 z cloth_white
+1 box 2 2 14 9 6 25 elf_stone
+1 gable 1 7 13 10 25 z cloth_white
+1 box 5 2 14 6 3 15 window
+1 box 4 2 13 7 5 14 window
+1 box 5 8 12 6 9 12 glow_ice
 
 # 언 연못과 얼음 지팡이
-1-5 cyl 6 6 1 1 4.8 crystal
-3-5 cyl 6 6 2 2 5.4 cloth_white
-3-5 cyl 6 6 2 2 4.6 crystal
-3-5 cyl 6 6 2 2 2 glow_ice
-2-5 cone 2 2.5 1 7 1.5 crystal
-3-5 cone 2 2.5 2 10 1.8 crystal
-3-5 cone 10 9 2 8 1.6 crystal
-3-5 box 9 2 3 9 10 3 bark_pale
-3-5 box 8 11 2 10 13 4 glow_blue
-4-5 box 9 14 3 9 14 3 gold
-5 cone 2 2.5 2 10 1.2 glow_ice
-5 cyl 6 6 2 2 3.4 glow_ice
+1 cyl 6 6 1 1 4.8 crystal
+1 cyl 6 6 2 2 5.4 cloth_white
+1 cyl 6 6 2 2 4.6 crystal
+1 cyl 6 6 2 2 2 glow_ice
+1 cone 2 2.5 1 7 1.5 crystal
+1 cone 2 2.5 2 10 1.8 crystal
+1 cone 10 9 2 8 1.6 crystal
+1 box 9 2 3 9 10 3 bark_pale
+1 box 8 11 2 10 13 4 glow_blue
+1 box 9 14 3 9 14 3 gold

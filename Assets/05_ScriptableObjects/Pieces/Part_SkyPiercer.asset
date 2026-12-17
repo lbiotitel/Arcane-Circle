@@ -63,11 +63,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 4295646593548788623, guid: aa8c140d5af349146bd977c6801e172f, type: 3}
-  - {fileID: 8951324196451087571, guid: 998c69b3b5883f84dbd143b48b86c09d, type: 3}
-  - {fileID: 4076404093527662012, guid: 3d287a715e8e69c4a9fe58c37590ffba, type: 3}
   - {fileID: 814020884419119724, guid: 2fde838eb8b73c0488cf80e97ed63c86, type: 3}
-  - {fileID: 772363498728899126, guid: a8c705e134ae8fa4abe4dc9cb1d45665, type: 3}
   attack: {fileID: 11400000, guid: 038884a9012b9c24bac291215ce728d0, type: 2}
   turretStats:
     stats:

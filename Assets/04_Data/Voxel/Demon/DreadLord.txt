@@ -1,0 +1,123 @@
+# 공포의 군주 (데몬 막사, 6칸) — 뿔 투구를 쓴 거대한 공포의 군주 상이 성문 위로 몸을 내민다
+size 36 36 24
+levels 1
+piece dread_lord
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+1 box 12 0 12 23 1 23 basalt_lava
+1 box 24 0 0 35 1 11 basalt_lava
+1 box 24 0 12 35 1 23 basalt_lava
+
+# 성채
+1 box 2 2 8 33 10 21 obsidian
+1 box 1 2 7 34 4 22 basalt
+1 box 1 11 7 34 12 22 basalt_lava
+1 box 1 13 7 2 14 8 basalt
+1 box 5 13 7 6 14 8 basalt
+1 box 9 13 7 10 14 8 basalt
+1 box 13 13 7 14 14 8 basalt
+1 box 17 13 7 18 14 8 basalt
+1 box 21 13 7 22 14 8 basalt
+1 box 25 13 7 26 14 8 basalt
+1 box 29 13 7 30 14 8 basalt
+1 box 33 13 7 34 14 8 basalt
+1 box 1 13 21 2 14 22 basalt
+1 box 5 13 21 6 14 22 basalt
+1 box 9 13 21 10 14 22 basalt
+1 box 13 13 21 14 14 22 basalt
+1 box 17 13 21 18 14 22 basalt
+1 box 21 13 21 22 14 22 basalt
+1 box 25 13 21 26 14 22 basalt
+1 box 29 13 21 30 14 22 basalt
+1 box 33 13 21 34 14 22 basalt
+
+# 네 탑
+1 box 1 2 4 8 16 11 basalt
+1 box 27 2 4 34 16 11 basalt
+1 box 0 17 3 9 18 12 obsidian
+1 box 26 17 3 35 18 12 obsidian
+1 box 1 19 4 2 21 5 horn
+1 box 33 19 4 34 21 5 horn
+1 box 7 19 4 8 21 5 horn
+1 box 27 19 4 28 21 5 horn
+1 box 3 19 6 6 21 9 fire
+1 box 29 19 6 32 21 9 fire
+1 box 4 22 7 5 24 8 fire
+1 box 30 22 7 31 24 8 fire
+1 box 3 8 3 6 13 3 cloth_purple
+1 box 29 8 3 32 13 3 cloth_purple
+1 box 4 10 2 5 11 2 glow_purple
+1 box 30 10 2 31 11 2 glow_purple
+1 box 3 7 3 6 7 3 gold
+1 box 29 7 3 32 7 3 gold
+1 box 2 13 17 6 19 21 basalt
+1 box 29 13 17 33 19 21 basalt
+1 box 1 20 16 7 20 22 obsidian
+1 box 28 20 16 34 20 22 obsidian
+1 box 3 21 18 5 24 20 horn
+1 box 30 21 18 32 24 20 horn
+
+# 군주의 몸통
+1 box 11 11 8 24 20 17 obsidian
+1 box 13 12 6 22 19 8 roof_purple
+1 box 14 14 5 15 17 5 gold
+1 box 20 14 5 21 17 5 gold
+1 box 16 13 5 19 17 5 glow_purple
+1 box 17 12 5 18 18 5 cloth_purple
+1 box 8 17 9 11 22 16 iron
+1 box 24 17 9 27 22 16 iron
+1 box 8 23 10 10 24 15 obsidian
+1 box 25 23 10 27 24 15 obsidian
+1 box 7 24 11 8 27 13 horn
+1 box 27 24 11 28 27 13 horn
+1 box 9 25 14 9 27 14 horn
+1 box 26 25 14 26 27 14 horn
+1 box 10 12 18 25 22 19 cloth_crimson
+1 box 11 23 17 24 24 18 cloth_crimson
+
+# 머리와 뿔
+1 box 14 21 8 21 28 15 obsidian
+1 box 15 22 7 20 25 7 window
+1 box 15 24 6 16 25 7 glow_red
+1 box 19 24 6 20 25 7 glow_red
+1 box 15 26 6 20 27 7 iron
+1 box 14 21 7 14 25 7 iron
+1 box 21 21 7 21 25 7 iron
+1 box 15 21 6 15 22 7 bone
+1 box 17 21 6 17 22 7 bone
+1 box 19 21 6 19 22 7 bone
+1 box 17 22 6 18 26 6 gold
+1 box 11 27 10 13 29 13 horn
+1 box 22 27 10 24 29 13 horn
+1 box 9 29 10 11 32 12 horn
+1 box 24 29 10 26 32 12 horn
+1 box 9 33 10 10 35 11 horn
+1 box 25 33 10 26 35 11 horn
+1 box 16 29 9 19 30 13 basalt
+1 box 17 31 10 18 32 12 glow_purple
+
+# 앞으로 뻗은 팔과 성문
+1 box 8 12 4 10 17 9 iron
+1 box 25 12 4 27 17 9 iron
+1 box 9 9 2 12 12 6 obsidian
+1 box 23 9 2 26 12 6 obsidian
+1 box 9 7 1 9 9 2 horn
+1 box 26 7 1 26 9 2 horn
+1 box 11 7 1 11 9 2 horn
+1 box 24 7 1 24 9 2 horn
+1 box 14 2 5 21 9 8 basalt
+1 box 15 2 4 20 8 6 lava
+1 box 16 2 3 19 7 4 glow_red
+1 box 13 10 4 22 10 8 gold
+1 box 13 2 4 14 9 5 obsidian
+1 box 21 2 4 22 9 5 obsidian
+1 box 15 2 0 20 2 3 cloth_crimson
+1 box 10 2 1 12 5 3 bone
+1 box 23 2 1 25 5 3 bone
+1 box 10 4 0 10 4 1 lava
+1 box 25 4 0 25 4 1 lava
+1 box 12 4 0 12 4 1 lava
+1 box 23 4 0 23 4 1 lava

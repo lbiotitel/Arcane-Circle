@@ -1,0 +1,50 @@
+# 폭죽 발사대 (공용 포탑, ㅗ자 4칸) — 앞줄 가운데에서 발사관 묶음이 돌고 양옆에 폭죽 상자를 둔다
+size 36 24 24
+levels 1
+piece firework_launcher
+head 18 7 18
+muzzle 18 14 24
+
+# 바닥
+1 box 0 0 12 35 1 23 stone_dark
+1 box 12 0 0 23 1 11 stone_dark
+
+# 회전 받침
+1 cyl 18 18 2 5 5.4 stone
+1 cyl 18 18 5 6 4.4 brass
+
+# 왼쪽 폭죽 상자
+1 box 2 2 14 9 6 21 wood
+1 box 2 4 14 9 4 21 wood_dark
+1 cyl 4 16 7 10 1.2 cloth_red
+1 cyl 7.5 19 7 10 1.2 cloth_blue
+1 cyl 4 20 7 11 1.2 cloth_green
+1 cyl 7.5 16 7 12 1.2 cloth_orange
+
+# 오른쪽 폭죽 상자
+1 box 26 2 14 33 6 21 wood
+1 box 26 4 14 33 4 21 wood_dark
+1 cyl 28 16 7 10 1.2 cloth_orange
+1 cyl 31.5 19 7 10 1.2 cloth_purple
+1 cyl 28 20 7 11 1.2 cloth_red
+1 cyl 31.5 16 7 12 1.2 cloth_teal
+
+# 뒤 칸 화약통과 깃발
+1 cyl 18 5 2 7 3.4 wood
+1 cyl 18 5 3 3 3.6 iron
+1 cyl 18 5 6 6 3.6 iron
+1 box 13 2 1 13 15 1 wood_dark
+1 box 14 11 1 17 15 1 cloth_red
+1 box 22 2 1 22 15 1 wood_dark
+1 box 18 11 1 21 15 1 cloth_orange
+
+# 발사관 묶음
+1 head box 15 11 12 16 12 22 cloth_red
+1 head box 19 11 12 20 12 22 cloth_blue
+1 head box 17 11 12 18 12 22 cloth_orange
+1 head box 14 7 12 21 10 21 iron
+1 head box 15 14 12 16 15 22 cloth_green
+1 head box 19 14 12 20 15 22 cloth_purple
+1 head box 17 14 12 18 15 23 cloth_red
+1 head box 13 8 14 13 16 19 brass
+1 head box 22 8 14 22 16 19 brass

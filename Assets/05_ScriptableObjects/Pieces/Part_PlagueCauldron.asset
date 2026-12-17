@@ -20,7 +20,7 @@ MonoBehaviour:
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
-  faction: 0
+  faction: 7
   icon: {fileID: 21300000, guid: aac0bb22d4bc8944084cffdbbabb60ec, type: 3}
   blockIcon: {fileID: 21300000, guid: 4cb0914f27e519449b5baa62b72ede02, type: 3}
   color: {r: 0.51, g: 0.88, b: 0.67, a: 1}
@@ -63,11 +63,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 4899282848075987750, guid: bfb7d064238d0dc4d92c0f89294cb68c, type: 3}
-  - {fileID: 2365643954189261035, guid: af83fbb31fe166c4f847d201d92ec256, type: 3}
-  - {fileID: 1318497900676473075, guid: dbf3fae36455a7444938ab93bfd5a2af, type: 3}
   - {fileID: 5456807665402770056, guid: 41442a041c4c73748b1812e7eb164562, type: 3}
-  - {fileID: 583863762364396234, guid: 75b12448d811da2408ddb53255aee3d7, type: 3}
   references:
     version: 2
     RefIds:

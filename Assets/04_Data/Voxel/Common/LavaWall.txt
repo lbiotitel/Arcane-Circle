@@ -1,49 +1,34 @@
 # 용암석 벽 (공용 장갑, 세로 2칸) — 갈라진 검은 바위 틈으로 용암이 흐른다
 size 12 20 24
+levels 1
 piece lava_wall
 
 # 바닥
-1 box 0 0 12 11 0 23 basalt
-1 box 0 0 0 11 0 11 basalt
-2 box 0 0 12 11 0 23 basalt
-3 box 0 0 12 11 1 23 basalt
-4-5 box 0 0 12 11 1 23 basalt_lava
-2 box 0 0 0 11 0 11 basalt
-3 box 0 0 0 11 1 11 basalt
-4-5 box 0 0 0 11 1 11 basalt_lava
-5 box 0 1 0 11 1 0 glow_red
-1-2 box 2 1 1 9 6 22 basalt
-1-2 box 3 7 4 8 8 18 basalt
-1-2 box 5 2 0 6 5 1 lava
-1-2 box 2 3 8 2 5 9 lava
-1-2 box 4 9 8 7 9 13 lava
-3-5 box 1 2 1 10 9 22 basalt
-3-5 box 2 10 2 9 12 21 obsidian
-3-5 box 3 13 6 8 14 17 basalt
-3-5 box 4 14 7 7 15 16 lava
-3-5 box 3 13 1 5 15 4 basalt
-3-5 box 6 13 19 9 16 22 basalt
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 1 2 1 10 9 22 basalt
+1 box 2 10 2 9 12 21 obsidian
+1 box 3 13 6 8 14 17 basalt
+1 box 4 14 7 7 15 16 lava
+1 box 3 13 1 5 15 4 basalt
+1 box 6 13 19 9 16 22 basalt
 
 # 흐르는 용암
-3-5 box 5 8 0 6 12 1 lava
-3-5 box 4 5 0 5 8 1 lava
-3-5 box 4 2 0 7 4 1 lava
-3-5 box 8 7 0 9 8 1 lava
-3-5 box 1 6 6 1 12 7 lava
-3-5 box 10 6 6 10 12 7 lava
-3-5 box 0 2 5 1 6 6 lava
-3-5 box 10 2 5 11 6 6 lava
-3-5 box 1 4 15 1 11 16 lava
-3-5 box 10 4 15 10 11 16 lava
-3-5 box 1 8 10 1 8 15 fire
-3-5 box 10 8 10 10 8 15 fire
-3-5 box 0 2 14 1 4 17 lava
-3-5 box 10 2 14 11 4 17 lava
-3-5 box 0 2 9 0 4 12 obsidian
-3-5 box 11 2 9 11 4 12 obsidian
-4-5 cone 4.5 3 16 3 1.6 fire
-4-5 cone 8 21 17 4 1.8 fire
-5 box 5 15 9 6 17 13 fire
-5 box 5 9 0 6 11 0 glow_gold
-5 box 2 2 0 2 4 0 glow_red
-5 box 9 2 0 9 4 0 glow_red
+1 box 5 8 0 6 12 1 lava
+1 box 4 5 0 5 8 1 lava
+1 box 4 2 0 7 4 1 lava
+1 box 8 7 0 9 8 1 lava
+1 box 1 6 6 1 12 7 lava
+1 box 10 6 6 10 12 7 lava
+1 box 0 2 5 1 6 6 lava
+1 box 10 2 5 11 6 6 lava
+1 box 1 4 15 1 11 16 lava
+1 box 10 4 15 10 11 16 lava
+1 box 1 8 10 1 8 15 fire
+1 box 10 8 10 10 8 15 fire
+1 box 0 2 14 1 4 17 lava
+1 box 10 2 14 11 4 17 lava
+1 box 0 2 9 0 4 12 obsidian
+1 box 11 2 9 11 4 12 obsidian
+1 cone 4.5 3 16 3 1.6 fire
+1 cone 8 21 17 4 1.8 fire

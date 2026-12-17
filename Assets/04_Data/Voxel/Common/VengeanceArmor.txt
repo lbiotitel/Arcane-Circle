@@ -1,69 +1,44 @@
 # 복수의 갑주 (공용 장갑, 가로 2칸) — 금 간 거대한 흉갑 속에서 분노의 불이 새어 나온다
 size 24 27 12
+levels 1
 piece vengeance_plate
 
 # 바닥
-1 box 0 0 0 11 0 11 plank
-1 box 12 0 0 23 0 11 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-2 box 12 0 0 23 0 11 plank
-3 box 12 0 0 23 1 11 stone_dark
-4-5 box 12 0 0 23 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-5 box 12 1 0 23 1 0 glow_gold
-1-2 box 6 1 3 17 8 8 iron
-1-2 box 8 9 4 15 9 7 iron
-1-2 box 2 5 3 5 9 8 steel
-1-2 box 18 5 3 21 9 8 steel
-1-2 box 11 3 2 12 7 2 fire
-1-2 box 3 1 4 5 4 7 coal
-1-2 box 18 1 4 20 4 7 coal
-3-5 box 5 2 3 18 13 9 iron
-3-5 box 7 2 2 16 12 2 steel
-3-5 box 8 14 4 15 14 8 iron
-3-5 box 0 8 2 5 14 9 steel
-3-5 box 18 8 2 23 14 9 steel
-3-5 box 1 15 3 4 15 8 steel
-3-5 box 19 15 3 22 15 8 steel
-3-5 box 1 2 4 4 7 7 coal
-3-5 box 19 2 4 22 7 7 coal
-3-5 box 0 8 1 5 8 9 rust
-3-5 box 18 8 1 23 8 9 rust
-3-5 cone 2.5 5.5 16 4 1.6 horn
-3-5 cone 21.5 5.5 16 4 1.6 horn
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 5 2 3 18 13 9 iron
+1 box 7 2 2 16 12 2 steel
+1 box 8 14 4 15 14 8 iron
+1 box 0 8 2 5 14 9 steel
+1 box 18 8 2 23 14 9 steel
+1 box 1 15 3 4 15 8 steel
+1 box 19 15 3 22 15 8 steel
+1 box 1 2 4 4 7 7 coal
+1 box 19 2 4 22 7 7 coal
+1 box 0 8 1 5 8 9 rust
+1 box 18 8 1 23 8 9 rust
+1 cone 2.5 5.5 16 4 1.6 horn
+1 cone 21.5 5.5 16 4 1.6 horn
 
 # 투구
-1-2 box 9 10 4 14 12 7 iron
-1-2 box 10 11 3 13 11 3 glow_red
-3-5 box 8 15 3 15 20 8 iron
-3-5 box 9 21 4 14 21 7 iron
-3-5 box 9 17 2 14 18 2 glow_red
-3-5 box 11 15 2 12 20 2 steel
-3-5 box 6 18 5 7 23 6 horn
-3-5 box 16 18 5 17 23 6 horn
-3-5 box 11 22 3 12 24 8 cloth_red
+1 box 8 15 3 15 20 8 iron
+1 box 9 21 4 14 21 7 iron
+1 box 9 17 2 14 18 2 glow_red
+1 box 11 15 2 12 20 2 steel
+1 box 6 18 5 7 23 6 horn
+1 box 16 18 5 17 23 6 horn
+1 box 11 22 3 12 24 8 cloth_red
 
 # 금과 불
-3-5 box 11 9 1 12 9 1 fire
-3-5 box 10 8 1 11 8 1 fire
-3-5 box 11 7 1 13 7 1 fire
-3-5 box 9 6 1 10 6 1 fire
-3-5 box 12 6 1 13 6 1 fire
-3-5 box 10 5 1 10 5 1 fire
-3-5 box 14 5 1 14 5 1 fire
-3-5 box 9 4 1 10 4 1 fire
-5 box 11 9 0 11 9 0 glow_gold
-5 box 10 8 0 10 8 0 glow_gold
-5 box 12 7 0 12 7 0 glow_gold
-5 box 10 6 0 10 6 0 glow_gold
-5 box 12 6 0 12 6 0 glow_gold
-5 box 10 4 0 10 4 0 glow_gold
-4-5 box 5 13 2 8 13 2 gold
-4-5 box 15 13 2 18 13 2 gold
-4-5 box 0 11 1 5 11 1 gold
-4-5 box 18 11 1 23 11 1 gold
-5 box 11 24 4 12 26 7 fire
-5 box 2 10 1 3 12 1 glow_red
-5 box 20 10 1 21 12 1 glow_red
+1 box 11 9 1 12 9 1 fire
+1 box 10 8 1 11 8 1 fire
+1 box 11 7 1 13 7 1 fire
+1 box 9 6 1 10 6 1 fire
+1 box 12 6 1 13 6 1 fire
+1 box 10 5 1 10 5 1 fire
+1 box 14 5 1 14 5 1 fire
+1 box 9 4 1 10 4 1 fire
+1 box 5 13 2 8 13 2 gold
+1 box 15 13 2 18 13 2 gold
+1 box 0 11 1 5 11 1 gold
+1 box 18 11 1 23 11 1 gold

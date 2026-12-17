@@ -1,0 +1,39 @@
+# 녹물 분사기 (공용 포탑, 1칸) — 녹슨 통에서 관을 타고 초록 녹물을 뿜는다
+size 12 20 12
+levels 1
+piece rust_sprayer
+head 6 10 6
+muzzle 6 13 11
+
+# 바닥
+1 box 0 0 0 11 1 11 stone_gold
+
+# 받침
+1 cyl 6 6 2 3 5 stone
+1 cyl 6 6 4 8 3.4 stone
+1 cyl 6 6 6 6 3.8 gold
+1 cyl 6 6 9 9 4.6 gold
+
+# 머리와 몸
+1 head cyl 6 4.5 10 14 3.2 rust
+1 head cyl 6 4.5 11 11 3.5 iron
+1 head cyl 6 4.5 14 14 3.5 iron
+1 head box 5 12 8 6 13 10 iron
+1 head box 4 11 10 7 14 10 rust
+1 head box 5 12 11 6 13 11 glow_green
+1 head box 5 12 1 6 13 1 glow_green
+1 head box 9 11 4 10 12 5 iron
+1 head box 9 13 4 9 15 5 iron
+1 head cyl 6 4.5 15 17 3 rust
+1 head cyl 6 4.5 17 17 3.3 iron
+1 head box 5 18 4 6 18 5 iron
+1 head box 4 11 11 7 14 11 rust
+1 head box 5 14 1 6 15 1 glow_green
+1 head box 4 19 4 7 19 5 cloth_red
+1 head cyl 6 4.5 14 14 3.7 brass
+
+# 흘린 녹물
+1 cyl 2.5 3 1 1 1.8 glow_green
+1 cyl 2.5 3 2 2 2 glow_green
+1 box 9 2 1 10 5 2 rust
+1 box 9 4 1 10 4 2 iron

@@ -1,132 +1,56 @@
 # 천둥 망치포 (공용 포탑, 2x2칸) — 번개를 두른 거대한 망치를 내리치는 포
 size 24 25 24
+levels 1
 piece thunder_hammer
-head 12 4 12 1
-head 12 6 12 2
-head 12 8 12 3
-head 12 10 12 4-5
-muzzle 12 12 23 1
-muzzle 12 14 23 2
-muzzle 12 16 23 3
-muzzle 12 18 23 4-5
+head 12 10 12
+muzzle 12 18 23
 
 # 바닥
-1 box 0 0 12 11 0 23 plank
-1 box 12 0 12 23 0 23 plank
-1 box 0 0 0 11 0 11 plank
-1 box 12 0 0 23 0 11 plank
-2 box 0 0 12 11 0 23 plank
-3 box 0 0 12 11 1 23 stone_dark
-4-5 box 0 0 12 11 1 23 stone_gold
-2 box 12 0 12 23 0 23 plank
-3 box 12 0 12 23 1 23 stone_dark
-4-5 box 12 0 12 23 1 23 stone_gold
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-2 box 12 0 0 23 0 11 plank
-3 box 12 0 0 23 1 11 stone_dark
-4-5 box 12 0 0 23 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-5 box 12 1 0 23 1 0 glow_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
 
 # 받침
-1 cyl 12 12 1 3 8.4 wood
-1 cyl 12 12 2 2 8.8 iron
-2 cyl 12 12 1 5 8.8 wood
-2 cyl 12 12 2 2 9.2 iron
-2 cyl 12 12 5 5 9.2 iron
-3 cyl 12 12 2 7 9 stone
-3 cyl 12 12 2 3 9.4 stone_dark
-3 cyl 12 12 7 7 9.4 gold
-4-5 cyl 12 12 2 9 9 stone
-4-5 cyl 12 12 2 3 9.4 stone_dark
-4-5 cyl 12 12 6 6 9.4 gold
-4-5 cyl 12 12 9 9 9.4 gold
-5 cyl 12 12 5 5 9.4 glow_gold
-
-# 머리와 몸
+1 cyl 12 12 2 9 9 stone
+1 cyl 12 12 2 3 9.4 stone_dark
+1 cyl 12 12 6 6 9.4 gold
+1 cyl 12 12 9 9 9.4 gold
 
 # 받침 팔
-1 head box 7 4 9 8 9 13 iron
-2 head box 7 6 9 8 11 13 iron
-3 head box 7 8 9 8 13 13 iron
-4-5 head box 7 10 9 8 15 13 iron
-1 head box 15 4 9 16 9 13 iron
-2 head box 15 6 9 16 11 13 iron
-3 head box 15 8 9 16 13 13 iron
-4-5 head box 15 10 9 16 15 13 iron
-1 head box 6 7 11 17 7 11 brass
-2 head box 6 9 11 17 9 11 brass
-3 head box 6 11 11 17 11 11 brass
-4-5 head box 6 13 11 17 13 11 brass
-1 head box 6 8 10 17 9 12 brass
-2 head box 6 10 10 17 11 12 brass
-3 head box 6 12 10 17 13 12 brass
-4-5 head box 6 14 10 17 15 12 brass
-1 head box 6 10 11 17 10 11 brass
-2 head box 6 12 11 17 12 11 brass
-3 head box 6 14 11 17 14 11 brass
-4-5 head box 6 16 11 17 16 11 brass
+1 head box 7 10 9 8 15 13 iron
+1 head box 15 10 9 16 15 13 iron
+1 head box 6 13 11 17 13 11 brass
+1 head box 6 14 10 17 15 12 brass
+1 head box 6 16 11 17 16 11 brass
 
 # 자루와 망치 머리
-1 head box 11 8 2 12 10 15 wood
-2 head box 11 10 2 12 12 15 wood
-3 head box 11 12 2 12 14 15 wood
-4-5 head box 11 14 2 12 16 15 wood
-1 head box 11 8 4 12 10 4 rope
-2 head box 11 10 4 12 12 4 rope
-3 head box 11 12 4 12 14 4 rope
-4-5 head box 11 14 4 12 16 4 rope
-1 head box 11 8 7 12 10 7 rope
-2 head box 11 10 7 12 12 7 rope
-3 head box 11 12 7 12 14 7 rope
-4-5 head box 11 14 7 12 16 7 rope
-1 head box 10 7 1 13 11 2 iron
-2 head box 10 9 1 13 13 2 iron
-3 head box 10 11 1 13 15 2 iron
-4-5 head box 10 13 1 13 17 2 iron
-1 head box 7 7 15 16 13 20 steel
-2 head box 7 9 15 16 15 20 steel
-1 head box 6 8 16 17 12 19 iron
-2 head box 6 10 16 17 14 19 iron
-1 head box 10 9 21 13 11 21 glow_gold
-2 head box 10 11 21 13 13 21 glow_gold
-3 head box 5 10 15 18 19 21 steel
-4-5 head box 5 12 15 18 21 21 steel
-3 head box 4 11 16 19 18 20 iron
-4-5 head box 4 13 16 19 20 20 iron
-3 head box 5 10 17 18 19 19 brass
-4-5 head box 5 12 17 18 21 19 brass
-3 head box 9 20 16 14 20 20 steel
-4-5 head box 9 22 16 14 22 20 steel
-3 head box 10 13 22 13 16 22 glow_gold
-4-5 head box 10 15 22 13 18 22 glow_gold
-3 head box 11 12 14 12 17 14 glow_gold
-4-5 head box 11 14 14 12 19 14 glow_gold
-3 head box 13 15 14 14 16 14 glow_gold
-4-5 head box 13 17 14 14 18 14 glow_gold
-3 head box 9 13 14 10 14 14 glow_gold
-4-5 head box 9 15 14 10 16 14 glow_gold
-4-5 head box 3 15 17 3 18 19 gold
-4-5 head box 20 15 17 20 18 19 gold
-4-5 head box 9 12 1 14 17 1 gold
-5 head box 6 22 16 7 23 17 glow_blue
-5 head box 16 22 16 17 23 17 glow_blue
-5 head box 11 23 18 12 24 18 glow_gold
-5 head box 2 16 18 2 20 18 glow_blue
-5 head box 21 16 18 21 20 18 glow_blue
+1 head box 11 14 2 12 16 15 wood
+1 head box 11 14 4 12 16 4 rope
+1 head box 11 14 7 12 16 7 rope
+1 head box 10 13 1 13 17 2 iron
+1 head box 5 12 15 18 21 21 steel
+1 head box 4 13 16 19 20 20 iron
+1 head box 5 12 17 18 21 19 brass
+1 head box 9 22 16 14 22 20 steel
+1 head box 10 15 22 13 18 22 glow_gold
+1 head box 11 14 14 12 19 14 glow_gold
+1 head box 13 17 14 14 18 14 glow_gold
+1 head box 9 15 14 10 16 14 glow_gold
+1 head box 3 15 17 3 18 19 gold
+1 head box 20 15 17 20 18 19 gold
+1 head box 9 12 1 14 17 1 gold
 
 # 네 귀 피뢰침
-2-5 box 1 1 1 2 4 2 iron
-2-5 box 21 1 1 22 4 2 iron
-2-5 box 1 1 21 2 4 22 iron
-2-5 box 21 1 21 22 4 22 iron
-3-5 box 1 5 1 2 8 2 copper
-3-5 box 21 5 1 22 8 2 copper
-3-5 box 1 5 21 2 8 22 copper
-3-5 box 21 5 21 22 8 22 copper
-4-5 box 1 9 1 2 10 2 glow_gold
-4-5 box 21 9 1 22 10 2 glow_gold
-4-5 box 1 9 21 2 10 22 glow_gold
-4-5 box 21 9 21 22 10 22 glow_gold
+1 box 1 1 1 2 4 2 iron
+1 box 21 1 1 22 4 2 iron
+1 box 1 1 21 2 4 22 iron
+1 box 21 1 21 22 4 22 iron
+1 box 1 5 1 2 8 2 copper
+1 box 21 5 1 22 8 2 copper
+1 box 1 5 21 2 8 22 copper
+1 box 21 5 21 22 8 22 copper
+1 box 1 9 1 2 10 2 glow_gold
+1 box 21 9 1 22 10 2 glow_gold
+1 box 1 9 21 2 10 22 glow_gold
+1 box 21 9 21 22 10 22 glow_gold

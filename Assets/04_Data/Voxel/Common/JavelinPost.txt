@@ -1,45 +1,37 @@
 # 투창병 초소 (공용 막사, 1칸) — 투창을 가득 꽂은 거치대와 초소
 size 12 15 12
+levels 1
 piece javelin_post
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 2 1 5 9 6 10 wood
-1-2 box 1 7 4 10 7 11 hay
-1-2 box 2 8 5 9 8 10 hay
-3-5 box 1 2 5 10 8 11 stone
-3-5 box 0 9 4 11 9 11 wood
-3-5 gable 0 10 4 11 11 x hay
-1-5 box 5 2 4 6 4 5 coal
-3-5 box 4 2 4 7 6 5 coal
+1 box 0 0 0 11 1 11 stone_gold
+1 box 1 2 5 10 8 11 stone
+1 box 0 9 4 11 9 11 wood
+1 gable 0 10 4 11 11 x hay
+1 box 5 2 4 6 4 5 coal
+1 box 4 2 4 7 6 5 coal
 
 # 투창 거치대
-1-5 box 1 1 2 10 1 2 wood_dark
-1-5 box 1 4 2 10 4 2 wood_dark
-1-5 box 1 1 1 1 8 1 plank
-1-5 box 10 1 1 10 8 1 plank
-1-5 box 1 9 1 1 10 1 steel
-1-5 box 10 9 1 10 10 1 steel
-1-5 box 3 1 1 3 7 1 plank
-1-5 box 8 1 1 8 7 1 plank
-1-5 box 3 8 1 3 9 1 steel
-1-5 box 8 8 1 8 9 1 steel
-3-5 box 1 1 1 1 11 1 plank
-3-5 box 10 1 1 10 11 1 plank
-3-5 box 1 12 1 1 14 1 steel
-3-5 box 10 12 1 10 14 1 steel
-3-5 box 3 2 1 3 9 1 plank
-3-5 box 8 2 1 8 9 1 plank
-3-5 box 3 10 1 3 12 1 steel
-3-5 box 8 10 1 8 12 1 steel
-3-5 box 1 10 1 1 10 1 cloth_red
-3-5 box 10 10 1 10 10 1 cloth_red
-4-5 box 3 9 1 3 9 1 gold
-4-5 box 8 9 1 8 9 1 gold
-4-5 box 4 7 3 7 9 3 cloth_orange
-5 box 1 13 1 1 14 1 glow_gold
-5 box 10 13 1 10 14 1 glow_gold
+1 box 1 1 2 10 1 2 wood_dark
+1 box 1 4 2 10 4 2 wood_dark
+1 box 1 1 1 1 8 1 plank
+1 box 10 1 1 10 8 1 plank
+1 box 1 9 1 1 10 1 steel
+1 box 10 9 1 10 10 1 steel
+1 box 3 1 1 3 7 1 plank
+1 box 8 1 1 8 7 1 plank
+1 box 3 8 1 3 9 1 steel
+1 box 8 8 1 8 9 1 steel
+1 box 1 1 1 1 11 1 plank
+1 box 10 1 1 10 11 1 plank
+1 box 1 12 1 1 14 1 steel
+1 box 10 12 1 10 14 1 steel
+1 box 3 2 1 3 9 1 plank
+1 box 8 2 1 8 9 1 plank
+1 box 3 10 1 3 12 1 steel
+1 box 8 10 1 8 12 1 steel
+1 box 1 10 1 1 10 1 cloth_red
+1 box 10 10 1 10 10 1 cloth_red
+1 box 3 9 1 3 9 1 gold
+1 box 8 9 1 8 9 1 gold
+1 box 4 7 3 7 9 3 cloth_orange

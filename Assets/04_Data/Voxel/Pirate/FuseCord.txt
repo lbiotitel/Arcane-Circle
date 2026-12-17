@@ -1,0 +1,51 @@
+# 도화선 (공용 지원 장치, 1칸) — 얼레에 감긴 긴 도화선 끝에서 불꽃이 탄다
+size 12 13 12
+levels 1
+piece fuse_line
+
+# 바닥
+1 box 0 0 0 11 1 11 stone_gold
+1 box 3 4 5 8 4 8 rope
+1 box 3 5 4 8 5 9 rope
+1 box 3 6 3 8 9 10 rope
+1 box 3 10 4 8 10 9 rope
+1 box 3 11 5 8 11 8 rope
+1 box 5 4 4 6 4 9 rope
+1 box 5 5 3 6 10 10 rope
+1 box 5 11 4 6 11 9 rope
+1 box 1 3 4 2 3 9 wood
+1 box 1 4 3 2 4 10 wood
+1 box 1 5 2 2 10 11 wood
+1 box 1 11 3 2 11 10 wood
+1 box 1 12 4 2 12 9 wood
+1 box 9 3 4 10 3 9 wood
+1 box 9 4 3 10 4 10 wood
+1 box 9 5 2 10 10 11 wood
+1 box 9 11 3 10 11 10 wood
+1 box 9 12 4 10 12 9 wood
+1 box 0 7 6 0 8 7 iron
+1 box 11 7 6 11 8 7 iron
+1 box 1 2 3 2 4 10 wood_dark
+1 box 9 2 3 10 4 10 wood_dark
+
+# 풀려 나온 줄과 불꽃
+1 box 5 1 1 6 1 3 rope
+1 box 2 1 1 5 1 1 rope
+1 box 5 2 1 6 6 2 rope
+1 box 2 2 0 6 2 1 rope
+1 box 2 3 0 3 6 1 rope
+1 box 1 7 0 3 8 1 fire
+1 box 2 9 0 2 10 1 fire
+1 box 1 3 4 1 3 9 gold
+1 box 1 4 3 1 4 10 gold
+1 box 1 5 2 1 10 11 gold
+1 box 1 11 3 1 11 10 gold
+1 box 1 12 4 1 12 9 gold
+1 box 1 4 4 1 4 9 wood
+1 box 1 5 3 1 10 10 wood
+1 box 1 11 4 1 11 9 wood
+1 box 10 3 4 10 3 9 gold
+1 box 10 4 3 10 4 10 gold
+1 box 10 5 2 10 10 11 gold
+1 box 10 11 3 10 11 10 gold
+1 box 10 12 4 10 12 9 gold

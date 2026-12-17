@@ -1,111 +1,39 @@
 # 룬 모루 (드워프 지원, 1칸) — 큰 모루에 새긴 룬, 망치와 화덕은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
+levels 1
 piece rune_anvil
 
-# 받침: Lv1 자갈 낀 거친 돌 → Lv2 화강암 → Lv3 두꺼운 화강암·황동 모서리 → Lv4 황동 징 화강암 → Lv5 황동 징 화강암과 호박 빛 선
-1 box 1 0 1 10 0 10 cobble
-1 box 1 0 7 3 0 10 coal
-1 box 8 0 1 10 0 2 coal
-2 box 0 0 0 11 0 11 granite
-3 box 0 0 0 11 1 11 granite
-3 box 0 1 0 0 1 0 brass
-3 box 0 1 11 0 1 11 brass
-3 box 11 1 0 11 1 0 brass
-3 box 11 1 11 11 1 11 brass
-4-5 box 0 0 0 11 1 11 granite_brass
-5 box 0 1 0 11 1 0 glow_amber
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
 
-# Lv1 통나무 위 작은 모루와 망치
-1 cyl 6 6 1 2 3 wood
-1 box 4 3 5 7 3 7 iron
-1 box 5 4 6 6 4 6 iron
-1 box 2 5 5 9 6 7 iron
-1 box 1 6 6 10 6 6 iron
-1 box 1 1 1 1 4 1 wood_dark
-1 box 1 5 1 2 6 2 iron
-1 box 9 1 1 10 1 2 coal
-
-# Lv2 돌단 위 모루, 세운 망치, 물통
-2 box 2 1 3 9 3 9 granite
-2 box 2 1 3 9 1 9 granite_dark
-2 box 4 4 4 7 4 8 iron
-2 box 5 5 5 6 5 7 iron
-2 box 2 6 4 9 7 8 iron
-2 box 1 7 5 10 7 7 iron
-2 box 4 8 6 4 11 6 wood_dark
-2 box 2 12 5 6 13 7 steel
-2 cyl 9.5 1.5 1 3 1.5 wood
-2 cyl 9.5 1.5 3 3 0.8 glow_blue
-2 box 1 1 0 3 1 1 coal
-2 box 2 2 1 2 2 1 fire
-
-# Lv3 황동 테 큰 모루, 룬 문양, 구리 화덕
-3 box 1 2 2 10 4 10 granite
-3 box 1 4 2 10 4 10 brass
-3 box 4 5 4 7 5 8 iron
-3 box 5 6 5 6 7 7 iron
-3 box 2 8 4 9 9 8 iron
-3 box 1 9 5 10 9 7 iron
-3 box 2 8 3 9 8 3 steel
-3 box 5 2 1 6 3 1 fire
-3 box 4 2 1 4 4 1 copper
-3 box 7 2 1 7 4 1 copper
-3 box 4 4 1 7 4 1 copper
-3 box 7 10 6 7 14 6 wood
-3 box 5 15 5 9 17 7 steel
-3 box 5 16 5 9 16 7 brass
-3 box 5 9 3 6 9 3 glow_amber
-3 box 4 8 3 4 8 3 glow_amber
-3 box 7 8 3 7 8 3 glow_amber
-3 box 0 2 0 1 5 1 granite_dark
-3 box 0 2 10 1 5 11 granite_dark
-3 box 10 2 0 11 5 1 granite_dark
-3 box 10 2 10 11 5 11 granite_dark
-3 box 0 6 0 1 6 1 copper
-3 box 0 6 10 1 6 11 copper
-3 box 10 6 0 11 6 1 copper
-3 box 10 6 10 11 6 11 copper
-
-# Lv4~ 2단 돌단, 아주 큰 룬 모루, 거대한 망치, 양옆 룬 돌
-4-5 box 1 2 1 10 4 10 granite_brass
-4-5 box 2 5 2 9 5 9 brass
-4-5 box 3 6 3 8 6 9 iron
-4-5 box 4 7 4 7 8 8 iron
-4-5 box 1 9 3 10 11 9 iron
-4-5 box 0 11 4 11 11 8 iron
-4-5 box 1 11 3 10 11 3 steel
-4-5 box 3 9 2 8 10 2 copper
-4-5 box 3 10 2 3 10 2 glow_amber
-4-5 box 5 10 2 6 10 2 glow_amber
-4-5 box 8 10 2 8 10 2 glow_amber
-4-5 box 4 9 2 4 9 2 glow_amber
-4-5 box 7 9 2 7 9 2 glow_amber
-4-5 box 7 12 6 8 15 7 wood_dark
-4-5 box 4 16 5 10 18 8 steel
-4-5 box 6 16 5 8 18 8 brass
-4-5 box 5 2 0 6 4 0 fire
-4-5 box 4 2 0 4 5 0 copper
-4-5 box 7 2 0 7 5 0 copper
-4-5 box 4 5 0 7 5 1 copper
-4-5 box 0 2 0 1 8 1 granite_dark
-4-5 box 10 2 0 11 8 1 granite_dark
-4-5 box 0 9 0 1 9 1 copper
-4-5 box 10 9 0 11 9 1 copper
-4-5 box 0 5 0 1 6 0 glow_amber
-4-5 box 10 5 0 11 6 0 glow_amber
-4-5 box 0 2 5 0 6 8 granite_dark
-4-5 box 11 2 5 11 6 8 granite_dark
-4-5 box 0 4 6 0 5 7 glow_amber
-4-5 box 11 4 6 11 5 7 glow_amber
-
-# Lv5 달아오른 모루 위 쇳물과 빛나는 망치, 불꽃
-5 box 2 12 4 5 12 8 fire
-5 box 3 13 5 4 13 6 glow_amber
-5 box 6 17 4 8 17 4 glow_amber
-5 box 5 17 5 5 17 5 glow_amber
-5 box 9 17 5 9 17 5 glow_amber
-5 box 0 10 0 0 11 0 fire
-5 box 11 10 0 11 11 0 fire
-5 box 6 19 6 8 19 7 brass
-5 box 1 10 4 1 10 8 glow_amber
-5 box 10 10 4 10 10 8 glow_amber
+# 2단 돌단, 아주 큰 룬 모루, 거대한 망치, 양옆 룬 돌
+1 box 1 2 1 10 4 10 granite_brass
+1 box 2 5 2 9 5 9 brass
+1 box 3 6 3 8 6 9 iron
+1 box 4 7 4 7 8 8 iron
+1 box 1 9 3 10 11 9 iron
+1 box 0 11 4 11 11 8 iron
+1 box 1 11 3 10 11 3 steel
+1 box 3 9 2 8 10 2 copper
+1 box 3 10 2 3 10 2 glow_amber
+1 box 5 10 2 6 10 2 glow_amber
+1 box 8 10 2 8 10 2 glow_amber
+1 box 4 9 2 4 9 2 glow_amber
+1 box 7 9 2 7 9 2 glow_amber
+1 box 7 12 6 8 15 7 wood_dark
+1 box 4 16 5 10 18 8 steel
+1 box 6 16 5 8 18 8 brass
+1 box 5 2 0 6 4 0 fire
+1 box 4 2 0 4 5 0 copper
+1 box 7 2 0 7 5 0 copper
+1 box 4 5 0 7 5 1 copper
+1 box 0 2 0 1 8 1 granite_dark
+1 box 10 2 0 11 8 1 granite_dark
+1 box 0 9 0 1 9 1 copper
+1 box 10 9 0 11 9 1 copper
+1 box 0 5 0 1 6 0 glow_amber
+1 box 10 5 0 11 6 0 glow_amber
+1 box 0 2 5 0 6 8 granite_dark
+1 box 11 2 5 11 6 8 granite_dark
+1 box 0 4 6 0 5 7 glow_amber
+1 box 11 4 6 11 5 7 glow_amber

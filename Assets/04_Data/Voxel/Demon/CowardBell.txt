@@ -1,0 +1,48 @@
+# 겁쟁이의 종 (데몬 지원 장치, 1칸) — 떨고 있는 작은 악마가 줄에 매달려 깨진 종을 친다
+size 12 22 12
+levels 1
+piece coward_bell
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 종틀
+1 box 1 2 5 2 16 8 obsidian
+1 box 9 2 5 10 16 8 obsidian
+1 box 0 2 4 3 3 9 basalt
+1 box 8 2 4 11 3 9 basalt
+1 box 0 17 5 11 18 8 obsidian
+1 box 0 19 6 1 21 7 horn
+1 box 10 19 6 11 21 7 horn
+1 box 3 19 5 8 19 8 roof_crimson
+1 box 5 20 6 6 20 7 gold
+
+# 종
+1 box 5 16 6 6 16 7 iron
+1 cyl 6 7 14 15 2 brass
+1 cyl 6 7 10 13 2.8 gold
+1 cyl 6 7 8 9 3.4 brass
+1 box 5 6 6 6 7 7 iron
+1 box 4 9 3 4 12 4 window
+1 box 5 8 3 5 10 3 window
+
+# 종 앞의 겁먹은 악마
+1 box 4 2 1 7 4 3 cloth_crimson
+1 box 3 5 0 8 7 3 cloth_crimson
+1 box 4 6 0 4 7 0 cloth_white
+1 box 7 6 0 7 7 0 cloth_white
+1 box 5 5 0 6 5 0 window
+1 box 2 7 1 3 8 1 horn
+1 box 8 7 1 9 8 1 horn
+1 box 3 3 0 3 4 0 roof_crimson
+1 box 8 3 0 8 4 0 roof_crimson
+
+# 당기는 줄과 해골
+1 box 9 4 2 9 16 3 rope
+1 box 8 4 2 9 4 2 cloth_crimson
+1 box 9 3 1 10 3 3 rope
+1 box 0 4 1 2 6 3 bone
+1 box 0 5 1 0 5 1 lava
+1 box 2 5 1 2 5 1 lava
+1 box 0 2 1 2 3 3 basalt
+1 box 9 2 0 11 2 2 bone

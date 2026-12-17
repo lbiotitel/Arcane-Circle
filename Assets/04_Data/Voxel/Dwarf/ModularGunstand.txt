@@ -1,0 +1,55 @@
+# 조립식 총대 (드워프 포탑, 1칸) — 삼각대 위에 부품을 끼워 맞춘 조립식 총
+size 12 15 12
+levels 1
+piece modular_gunstand
+head 6 9 6
+muzzle 6 11.5 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 삼각대
+1 cyl 6 6 6 7 2.2 iron
+1 cyl 6 6 8 8 3 brass
+1 box 2 2 2 2 3 2 iron
+1 box 9 2 2 9 3 2 iron
+1 box 2 2 9 2 3 9 iron
+1 box 9 2 9 9 3 9 iron
+1 box 3 3 3 3 5 3 iron
+1 box 8 3 3 8 5 3 iron
+1 box 3 3 8 3 5 8 iron
+1 box 8 3 8 8 5 8 iron
+1 box 4 5 4 4 7 4 iron
+1 box 7 5 4 7 7 4 iron
+1 box 4 5 7 4 7 7 iron
+1 box 7 5 7 7 7 7 iron
+1 box 1 2 1 2 2 2 copper
+1 box 9 2 1 10 2 2 copper
+1 box 1 2 9 2 2 10 copper
+1 box 9 2 9 10 2 10 copper
+1 box 4 2 4 7 4 7 granite
+1 box 5 5 5 6 5 6 granite_dark
+
+# 남은 부품
+1 box 9 2 4 11 4 7 wood
+1 box 9 4 4 11 4 7 iron
+1 box 10 5 5 10 6 5 steel
+1 cyl 1.5 6 2 4 1.4 copper
+1 box 4 2 0 7 2 1 steel
+1 box 3 2 0 3 3 1 brass
+1 box 8 2 0 8 3 1 brass
+
+# 머리: 몸통과 총열
+1 head box 4 9 2 7 12 7 iron
+1 head box 4 9 4 7 12 4 brass
+1 head box 5 10 8 6 11 10 steel
+1 head box 4 10 10 7 12 11 copper
+1 head box 5 11 11 6 11 11 coal
+
+# 머리: 옆 탄창, 위 조준경, 개머리판
+1 head box 1 9 4 3 13 6 cloth_orange
+1 head box 1 14 4 3 14 6 brass
+1 head box 8 10 4 9 11 6 copper
+1 head box 5 13 3 6 14 7 brass
+1 head box 5 14 7 6 14 7 glow_amber
+1 head box 5 9 0 6 11 1 wood

@@ -1,183 +1,61 @@
 # 도끼 투척대 (오크 포탑, 1칸) — 통나무 대 위에서 쌍도끼 던지개가 돈다, 해골은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
+levels 1
 piece axe_thrower
-head 6 5 6 1
-head 6 7 6 2
-head 6 10 6 3
-head 6 13 6 4-5
-muzzle 6 6.5 10 1
-muzzle 6 8.5 10 2
-muzzle 6 12 10 3
-muzzle 6 15 11 4-5
+head 6 13 6
+muzzle 6 15 11
 
-# 받침: Lv1 이끼 낀 흙 → Lv2 누런 돌 → Lv3 두꺼운 돌·뼈 모서리 → Lv4 쇠 징 돌 → Lv5 쇠 징 돌과 초록 빛 선
-1 box 1 0 1 10 0 10 soil
-1 box 1 0 7 3 0 10 moss
-1 box 8 0 1 10 0 2 moss
-2 box 0 0 0 11 0 11 orc_stone
-3 box 0 0 0 11 1 11 orc_stone
-3 box 0 1 0 0 1 0 bone
-3 box 0 1 11 0 1 11 bone
-3 box 11 1 0 11 1 0 bone
-3 box 11 1 11 11 1 11 bone
-4-5 box 0 0 0 11 1 11 orc_stone_iron
-5 box 0 1 0 11 1 0 glow_green
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
 
-# Lv1 그루터기 대와 가죽 바닥, 꽂힌 도끼
-1 cyl 6 6 1 3 3 wood_crude
-1 cyl 6 6 4 4 4 hide
-1 box 1 1 1 1 4 1 wood_dark
-1 box 1 3 2 1 4 2 steel
-1 box 9 1 1 10 2 2 wood_crude
+# 쇠 징 돌 몸통, 쇠 띠, 큰 해골, 붉은 깃발, 옆 도끼 걸이
+1 box 1 2 1 10 8 10 orc_stone_iron
+1 box 1 8 1 10 8 10 iron
+1 box 1 9 1 10 11 10 wood_crude
+1 box 0 12 0 11 12 11 hide
+1 box 0 2 0 1 11 1 wood_dark
+1 box 0 2 10 1 11 11 wood_dark
+1 box 10 2 0 11 11 1 wood_dark
+1 box 10 2 10 11 11 11 wood_dark
+1 box 0 8 0 1 8 1 iron
+1 box 0 8 10 1 8 11 iron
+1 box 10 8 0 11 8 1 iron
+1 box 10 8 10 11 8 11 iron
+1 box 0 13 0 0 15 0 bone
+1 box 0 13 11 0 15 11 bone
+1 box 11 13 0 11 15 0 bone
+1 box 11 13 11 11 15 11 bone
+1 box 5 2 0 6 4 1 window
+1 box 4 2 0 4 4 0 rust
+1 box 7 2 0 7 4 0 rust
+1 box 3 7 0 8 8 0 bone
+1 box 4 6 0 7 9 0 bone
+1 box 4 7 0 4 7 0 window
+1 box 7 7 0 7 7 0 window
+1 box 4 5 0 4 5 0 bone
+1 box 7 5 0 7 5 0 bone
+1 box 5 5 0 6 5 0 bone
+1 box 5 6 0 6 6 0 window
+1 box 2 4 0 2 11 0 cloth_red
+1 box 9 4 0 9 11 0 cloth_red
+1 box 0 4 5 0 10 5 wood_dark
+1 box 11 4 5 11 10 5 wood_dark
+1 box 0 8 6 0 10 7 steel
+1 box 11 8 6 11 10 7 steel
+1 box 0 9 4 0 9 4 steel
+1 box 11 9 4 11 9 4 steel
 
-# Lv2 통나무 대와 녹슨 띠, 모서리 뼈, 방패
-2 box 2 1 2 9 5 9 wood_crude
-2 box 2 3 2 9 3 9 rust
-2 box 1 6 1 10 6 10 hide
-2 box 1 1 1 1 5 1 wood_dark
-2 box 1 1 10 1 5 10 wood_dark
-2 box 10 1 1 10 5 1 wood_dark
-2 box 10 1 10 10 5 10 wood_dark
-2 box 4 2 1 7 4 1 cloth_green
-2 box 5 3 0 6 3 0 bone
-2 box 5 1 1 6 1 1 bone
-2 box 10 1 4 11 3 4 wood_dark
-2 box 11 3 5 11 4 6 steel
-
-# Lv3 돌 아랫단, 통나무 윗단, 모서리 기둥과 뼈 끝, 문 위 해골
-3 box 1 2 1 10 5 10 orc_stone
-3 box 1 6 1 10 8 10 wood_crude
-3 box 1 9 1 10 9 10 hide
-3 box 0 2 0 1 9 1 wood_dark
-3 box 0 2 10 1 9 11 wood_dark
-3 box 10 2 0 11 9 1 wood_dark
-3 box 10 2 10 11 9 11 wood_dark
-3 box 0 10 0 0 12 0 bone
-3 box 0 10 11 0 12 11 bone
-3 box 11 10 0 11 12 0 bone
-3 box 11 10 11 11 12 11 bone
-3 box 5 2 0 6 4 1 window
-3 box 4 2 0 4 4 0 wood_dark
-3 box 7 2 0 7 4 0 wood_dark
-3 box 4 5 0 7 7 0 bone
-3 box 4 6 0 4 6 0 window
-3 box 7 6 0 7 6 0 window
-3 box 2 5 0 2 8 0 cloth_green
-3 box 9 5 0 9 8 0 cloth_green
-3 box 0 4 4 0 7 7 hide
-3 box 11 4 4 11 7 7 hide
-3 box 0 5 5 0 6 6 rust
-3 box 11 5 5 11 6 6 rust
-
-# Lv4~ 쇠 징 돌 몸통, 쇠 띠, 큰 해골, 붉은 깃발, 옆 도끼 걸이
-4-5 box 1 2 1 10 8 10 orc_stone_iron
-4-5 box 1 8 1 10 8 10 iron
-4-5 box 1 9 1 10 11 10 wood_crude
-4-5 box 0 12 0 11 12 11 hide
-4-5 box 0 2 0 1 11 1 wood_dark
-4-5 box 0 2 10 1 11 11 wood_dark
-4-5 box 10 2 0 11 11 1 wood_dark
-4-5 box 10 2 10 11 11 11 wood_dark
-4-5 box 0 8 0 1 8 1 iron
-4-5 box 0 8 10 1 8 11 iron
-4-5 box 10 8 0 11 8 1 iron
-4-5 box 10 8 10 11 8 11 iron
-4-5 box 0 13 0 0 15 0 bone
-4-5 box 0 13 11 0 15 11 bone
-4-5 box 11 13 0 11 15 0 bone
-4-5 box 11 13 11 11 15 11 bone
-4-5 box 5 2 0 6 4 1 window
-4-5 box 4 2 0 4 4 0 rust
-4-5 box 7 2 0 7 4 0 rust
-4 box 3 7 0 8 8 0 bone
-4 box 4 6 0 7 9 0 bone
-4 box 4 7 0 4 7 0 window
-4 box 7 7 0 7 7 0 window
-4 box 4 5 0 4 5 0 bone
-4 box 7 5 0 7 5 0 bone
-4 box 5 5 0 6 5 0 bone
-4 box 5 6 0 6 6 0 window
-5 box 3 7 0 8 8 0 bone
-5 box 4 6 0 7 9 0 bone
-5 box 4 7 0 4 7 0 glow_green
-5 box 7 7 0 7 7 0 glow_green
-5 box 4 5 0 4 5 0 bone
-5 box 7 5 0 7 5 0 bone
-5 box 5 5 0 6 5 0 bone
-5 box 5 6 0 6 6 0 window
-4-5 box 2 4 0 2 11 0 cloth_red
-4-5 box 9 4 0 9 11 0 cloth_red
-4-5 box 0 4 5 0 10 5 wood_dark
-4-5 box 11 4 5 11 10 5 wood_dark
-4-5 box 0 8 6 0 10 7 steel
-4-5 box 11 8 6 11 10 7 steel
-4-5 box 0 9 4 0 9 4 steel
-4-5 box 11 9 4 11 9 4 steel
-
-# Lv5 모서리 횃불과 초록 부적
-5 box 0 13 0 0 14 0 iron
-5 box 0 13 11 0 14 11 iron
-5 box 11 13 0 11 14 0 iron
-5 box 11 13 11 11 14 11 iron
-5 box 0 15 0 0 16 0 fire
-5 box 0 15 11 0 16 11 fire
-5 box 11 15 0 11 16 0 fire
-5 box 11 15 11 11 16 11 fire
-5 box 0 3 3 0 4 3 glow_green
-5 box 11 3 3 11 4 3 glow_green
-5 box 0 3 8 0 4 8 glow_green
-5 box 11 3 8 11 4 8 glow_green
-
-# 머리 Lv1: 나무 틀과 손도끼 둘
-1 head box 4 5 4 7 5 7 wood_crude
-1 head box 4 6 3 4 6 9 wood_dark
-1 head box 7 6 3 7 6 9 wood_dark
-1 head box 3 6 7 3 6 9 steel
-1 head box 8 6 7 8 6 9 steel
-1 head box 5 6 5 6 6 6 rust
-
-# 머리 Lv2: 가죽 감은 쌍도끼
-2 head box 4 7 4 7 7 7 wood_crude
-2 head box 4 8 3 4 8 9 wood_dark
-2 head box 7 8 3 7 8 9 wood_dark
-2 head box 3 8 7 3 8 9 steel
-2 head box 8 8 7 8 8 9 steel
-2 head box 5 8 5 6 8 6 rust
-2 head box 2 8 8 2 8 9 steel
-2 head box 9 8 8 9 8 9 steel
-2 head box 4 9 4 7 9 5 hide
-2 head box 4 8 2 4 8 2 bone
-2 head box 7 8 2 7 8 2 bone
-
-# 머리 Lv3: 쇠 축에 건 큰 쌍도끼
-3 head box 4 10 3 7 10 8 wood_crude
-3 head box 4 11 4 7 11 6 rust
-3 head box 4 12 2 4 12 9 wood_dark
-3 head box 7 12 2 7 12 9 wood_dark
-3 head box 2 12 7 3 12 9 steel
-3 head box 8 12 7 9 12 9 steel
-3 head box 3 12 6 3 12 6 steel
-3 head box 8 12 6 8 12 6 steel
-3 head box 5 12 4 6 12 6 iron
-3 head box 4 13 4 4 13 5 hide
-3 head box 7 13 4 7 13 5 hide
-3 head box 4 12 1 4 12 1 bone
-3 head box 7 12 1 7 12 1 bone
-
-# 머리 Lv4~: 네 자루 전쟁 도끼와 엄니 틀, Lv5 빛나는 날
-4-5 head box 4 13 3 7 13 8 wood_crude
-4-5 head box 4 14 3 7 14 7 iron
-4-5 head box 4 15 2 4 15 10 wood_dark
-4-5 head box 7 15 2 7 15 10 wood_dark
-4-5 head box 2 15 7 3 15 10 steel
-4-5 head box 8 15 7 9 15 10 steel
-4-5 head box 3 15 6 3 15 6 steel
-4-5 head box 8 15 6 8 15 6 steel
-4-5 head box 5 15 3 6 16 6 rust
-4-5 head box 5 16 6 6 16 9 wood_dark
-4-5 head box 5 17 7 6 18 9 steel
-4-5 head box 3 15 3 3 17 3 bone
-4-5 head box 8 15 3 8 17 3 bone
-5 head box 2 15 10 3 15 10 glow_green
-5 head box 8 15 10 9 15 10 glow_green
-5 head box 5 18 9 6 18 9 glow_green
+# 머리 네 자루 전쟁 도끼와 엄니 틀, 빛나는 날
+1 head box 4 13 3 7 13 8 wood_crude
+1 head box 4 14 3 7 14 7 iron
+1 head box 4 15 2 4 15 10 wood_dark
+1 head box 7 15 2 7 15 10 wood_dark
+1 head box 2 15 7 3 15 10 steel
+1 head box 8 15 7 9 15 10 steel
+1 head box 3 15 6 3 15 6 steel
+1 head box 8 15 6 8 15 6 steel
+1 head box 5 15 3 6 16 6 rust
+1 head box 5 16 6 6 16 9 wood_dark
+1 head box 5 17 7 6 18 9 steel
+1 head box 3 15 3 3 17 3 bone
+1 head box 8 15 3 8 17 3 bone

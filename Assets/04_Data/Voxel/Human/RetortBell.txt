@@ -1,0 +1,45 @@
+# 되받아치는 종 (인간 지원 장치, 1칸) — 방패를 단 나무 틀에 매달린 금빛 종
+size 12 23 12
+levels 1
+piece retort_bell
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 돌 단
+1 box 1 2 1 10 3 10 stone
+1 box 2 4 2 9 4 9 stone_dark
+1 box 4 2 0 7 3 0 cloth_blue
+1 box 5 2 0 6 3 0 gold
+
+# 나무 틀
+1 box 1 4 5 2 16 6 wood_dark
+1 box 9 4 5 10 16 6 wood_dark
+1 box 1 4 3 2 6 8 wood
+1 box 9 4 3 10 6 8 wood
+1 box 0 17 4 11 18 7 wood
+1 gable 0 19 2 11 9 x roof_blue
+1 box 0 22 5 11 22 6 gold
+
+# 종
+1 cyl 6 6 7 7 4 gold
+1 cyl 6 6 8 9 3.4 gold
+1 cyl 6 6 10 13 2.7 gold
+1 cyl 6 6 14 14 1.8 gold
+1 box 5 15 5 6 16 6 iron
+1 box 5 5 5 6 6 6 steel
+1 cyl 6 6 11 11 3 cloth_blue
+
+# 옆 방패
+1 box 0 7 3 0 13 8 steel
+1 box 11 7 3 11 13 8 steel
+1 box 0 8 4 0 12 7 cloth_blue
+1 box 11 8 4 11 12 7 cloth_blue
+1 box 0 10 5 0 10 6 gold
+1 box 11 10 5 11 10 6 gold
+
+# 튕겨 나온 화살
+1 box 3 10 0 3 10 3 wood
+1 box 3 11 0 3 11 0 cloth_white
+1 box 8 8 0 8 8 3 wood
+1 box 8 9 0 8 9 0 cloth_white

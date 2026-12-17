@@ -1,0 +1,43 @@
+# 사슬 갈고리 (공용 포탑, 1칸) — 사슬 감개에 큰 쇠갈고리를 걸어 던진다
+size 12 18 12
+levels 1
+piece chain_hook
+head 6 10 6
+muzzle 6 13 11
+
+# 바닥
+1 box 0 0 0 11 1 11 stone_gold
+
+# 받침
+1 cyl 6 6 2 3 5 stone
+1 cyl 6 6 4 8 3.4 stone
+1 cyl 6 6 6 6 3.8 gold
+1 cyl 6 6 9 9 4.6 gold
+
+# 머리와 몸
+1 head box 2 10 2 9 10 7 wood_dark
+1 head box 2 10 2 2 15 7 wood
+1 head box 9 10 2 9 15 7 wood
+1 head box 4 12 9 4 14 10 iron
+1 head box 7 12 9 7 14 10 iron
+1 head box 3 11 3 8 14 5 steel
+1 head box 5 11 3 6 14 5 iron
+1 head box 1 12 4 1 13 5 iron
+1 head box 10 12 4 10 13 5 iron
+1 head box 5 12 6 6 12 9 steel
+1 head box 5 12 10 6 14 10 iron
+1 head box 3 14 10 4 14 11 iron
+1 head box 7 14 10 8 14 11 iron
+1 head box 3 13 9 3 14 9 iron
+1 head box 8 13 9 8 14 9 iron
+1 head box 2 15 9 3 15 11 iron
+1 head box 8 15 9 9 15 11 iron
+1 head box 2 16 2 2 16 7 brass
+1 head box 9 16 2 9 16 7 brass
+1 head box 5 15 10 6 17 11 iron
+1 head box 1 11 3 1 14 6 gold
+1 head box 10 11 3 10 14 6 gold
+1 cyl 2 2 2 2 1.6 steel
+1 cyl 10 2 2 2 1.6 steel
+1 box 9 3 1 10 3 1 iron
+1 box 9 4 2 9 5 2 iron

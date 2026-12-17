@@ -1,40 +1,26 @@
 # 서리 수정 (공용 지원 장치, 1칸) — 은 발톱 받침이 쥔 큰 얼음 수정
 size 12 20 12
+levels 1
 piece frost_crystal
 
 # 바닥
-1 box 1 0 1 10 0 10 cloth_white
-2 box 0 0 0 11 0 11 cloth_white
-3 box 0 0 0 11 1 11 elf_stone
-4-5 box 0 0 0 11 1 11 elf_stone_gold
-5 box 0 1 0 11 1 0 glow_ice
-1-2 cyl 6 6 1 2 3.2 elf_stone
-1-2 cone 6 6 3 7 2.4 crystal
-1-2 box 2 2 5 3 4 6 steel
-1-2 box 8 2 5 9 4 6 steel
-3-5 cyl 6 6 2 3 4.8 elf_stone
-3-5 cyl 6 6 4 4 3.6 steel
-3-5 box 2 4 2 3 8 3 steel
-3-5 box 8 4 2 9 8 3 steel
-3-5 box 2 4 8 3 8 9 steel
-3-5 box 8 4 8 9 8 9 steel
-3-5 box 3 8 3 3 9 3 steel
-3-5 box 8 8 3 8 9 3 steel
-3-5 box 3 8 8 3 9 8 steel
-3-5 box 8 8 8 8 9 8 steel
-3-5 cyl 6 6 5 5 2 crystal
-3-5 cyl 6 6 6 7 3 crystal
-3-5 cyl 6 6 8 12 3.8 crystal
-3-5 cone 6 6 13 7 3.4 crystal
-3-5 box 4 8 2 4 12 2 cloth_white
-3-5 box 7 10 2 7 13 2 cloth_white
-3-5 cone 10 2.5 2 6 1.5 crystal
-3-5 cone 2 10 2 5 1.4 crystal
-4-5 cyl 6 6 3 3 5 roof_blue
-5 box 4 8 2 4 12 2 glow_ice
-5 box 7 10 2 7 13 2 glow_ice
-5 cone 6 6 14 8 2 glow_ice
-5 box 2 9 2 2 10 2 glow_blue
-5 box 9 9 2 9 10 2 glow_blue
-5 box 2 9 9 2 10 9 glow_blue
-5 box 9 9 9 9 10 9 glow_blue
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 cyl 6 6 2 3 4.8 elf_stone
+1 cyl 6 6 4 4 3.6 steel
+1 box 2 4 2 3 8 3 steel
+1 box 8 4 2 9 8 3 steel
+1 box 2 4 8 3 8 9 steel
+1 box 8 4 8 9 8 9 steel
+1 box 3 8 3 3 9 3 steel
+1 box 8 8 3 8 9 3 steel
+1 box 3 8 8 3 9 8 steel
+1 box 8 8 8 8 9 8 steel
+1 cyl 6 6 5 5 2 crystal
+1 cyl 6 6 6 7 3 crystal
+1 cyl 6 6 8 12 3.8 crystal
+1 cone 6 6 13 7 3.4 crystal
+1 box 4 8 2 4 12 2 cloth_white
+1 box 7 10 2 7 13 2 cloth_white
+1 cone 10 2.5 2 6 1.5 crystal
+1 cone 2 10 2 5 1.4 crystal
+1 cyl 6 6 3 3 5 roof_blue

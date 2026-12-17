@@ -1,58 +1,38 @@
 # 가시 왕관 (공용 지원 장치, 1칸) — 붉은 방석 위에 쇠가시로 엮은 왕관
 size 12 22 12
+levels 1
 piece thorn_crown
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 2 1 2 9 2 9 cloth_crimson
-1-2 cyl 6 6 3 5 3.6 iron
-1-2 cyl 6 6 3 5 2.4 air
-1-2 cyl 6 6 3 3 2.4 cloth_red
-1-2 box 3 6 3 3 8 3 steel
-1-2 box 8 6 3 8 8 3 steel
-1-2 box 3 6 8 3 8 8 steel
-1-2 box 8 6 8 8 8 8 steel
-1-2 box 5 6 2 6 8 2 steel
-3-5 box 1 2 1 10 5 10 stone_dark
-3-5 box 0 6 0 11 8 11 cloth_crimson
-3-5 box 1 9 1 10 9 10 cloth_crimson
-3-5 box 0 6 0 0 7 0 gold
-3-5 box 11 6 0 11 7 0 gold
-3-5 box 0 6 11 0 7 11 gold
-3-5 box 11 6 11 11 7 11 gold
-3-5 cyl 6 6 10 13 4.8 iron
-3-5 cyl 6 6 11 11 5.2 steel
-3-5 cyl 6 6 10 13 3.4 air
-3-5 cyl 6 6 10 10 3.4 cloth_red
-3-5 box 2 14 2 3 16 3 iron
-3-5 box 8 14 2 9 16 3 iron
-3-5 box 2 14 8 3 16 9 iron
-3-5 box 8 14 8 9 16 9 iron
-3-5 box 2 17 2 2 18 2 steel
-3-5 box 9 17 2 9 18 2 steel
-3-5 box 2 17 9 2 18 9 steel
-3-5 box 9 17 9 9 18 9 steel
-3-5 box 5 14 1 6 18 2 iron
-3-5 box 5 19 1 6 20 1 steel
-3-5 box 5 14 9 6 18 10 iron
-3-5 box 1 14 5 2 17 6 iron
-3-5 box 9 14 5 10 17 6 iron
-3-5 box 0 12 3 0 12 3 steel
-3-5 box 11 12 3 11 12 3 steel
-3-5 box 3 12 0 3 12 1 steel
-3-5 box 8 11 0 8 11 1 steel
-3-5 box 5 11 0 6 12 1 cloth_red
-4-5 cyl 6 6 13 13 5 gold
-4-5 cyl 6 6 13 13 3.4 air
-5 box 5 11 0 6 12 1 glow_red
-5 box 2 19 2 2 19 2 glow_red
-5 box 9 19 2 9 19 2 glow_red
-5 box 2 19 9 2 19 9 glow_red
-5 box 9 19 9 9 19 9 glow_red
-5 box 5 21 1 6 21 1 glow_red
-5 box 0 11 5 0 12 6 glow_red
-5 box 11 11 5 11 12 6 glow_red
+1 box 0 0 0 11 1 11 stone_gold
+1 box 1 2 1 10 5 10 stone_dark
+1 box 0 6 0 11 8 11 cloth_crimson
+1 box 1 9 1 10 9 10 cloth_crimson
+1 box 0 6 0 0 7 0 gold
+1 box 11 6 0 11 7 0 gold
+1 box 0 6 11 0 7 11 gold
+1 box 11 6 11 11 7 11 gold
+1 cyl 6 6 10 13 4.8 iron
+1 cyl 6 6 11 11 5.2 steel
+1 cyl 6 6 10 13 3.4 air
+1 cyl 6 6 10 10 3.4 cloth_red
+1 box 2 14 2 3 16 3 iron
+1 box 8 14 2 9 16 3 iron
+1 box 2 14 8 3 16 9 iron
+1 box 8 14 8 9 16 9 iron
+1 box 2 17 2 2 18 2 steel
+1 box 9 17 2 9 18 2 steel
+1 box 2 17 9 2 18 9 steel
+1 box 9 17 9 9 18 9 steel
+1 box 5 14 1 6 18 2 iron
+1 box 5 19 1 6 20 1 steel
+1 box 5 14 9 6 18 10 iron
+1 box 1 14 5 2 17 6 iron
+1 box 9 14 5 10 17 6 iron
+1 box 0 12 3 0 12 3 steel
+1 box 11 12 3 11 12 3 steel
+1 box 3 12 0 3 12 1 steel
+1 box 8 11 0 8 11 1 steel
+1 box 5 11 0 6 12 1 cloth_red
+1 cyl 6 6 13 13 5 gold
+1 cyl 6 6 13 13 3.4 air

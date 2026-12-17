@@ -1,0 +1,94 @@
+# 데몬 킹의 옥좌 (데몬 막사, 4칸) — 용암 계단 위, 뿔과 해골로 만든 마왕의 거대한 옥좌
+size 24 34 24
+levels 1
+piece demon_king_throne
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+1 box 12 0 12 23 1 23 basalt_lava
+
+# 세 단 받침과 용암 계단
+1 box 1 2 4 22 3 22 basalt
+1 box 3 4 7 20 5 22 obsidian
+1 box 5 6 10 18 7 21 basalt_lava
+1 box 8 2 1 15 2 3 obsidian
+1 box 9 3 3 14 3 5 cloth_crimson
+1 box 9 5 5 14 5 8 cloth_crimson
+1 box 9 4 4 14 4 6 cloth_crimson
+1 box 9 7 8 14 7 11 cloth_crimson
+1 box 8 3 2 8 4 5 gold
+1 box 15 3 2 15 4 5 gold
+
+# 옥좌
+1 box 7 8 12 16 10 19 obsidian
+1 box 8 11 12 15 11 17 cloth_crimson
+1 box 6 8 11 7 13 18 basalt
+1 box 16 8 11 17 13 18 basalt
+1 box 6 14 11 7 14 18 gold
+1 box 16 14 11 17 14 18 gold
+1 box 6 12 10 7 14 11 bone
+1 box 16 12 10 17 14 11 bone
+1 box 6 13 10 6 13 10 lava
+1 box 17 13 10 17 13 10 lava
+1 box 7 11 18 16 24 20 obsidian
+1 box 9 12 17 14 21 17 roof_crimson
+1 box 7 12 17 8 22 17 gold
+1 box 15 12 17 16 22 17 gold
+1 box 8 25 18 15 26 20 basalt
+1 box 10 27 18 13 28 20 obsidian
+
+# 등받이 해골
+1 box 9 21 15 14 26 18 bone
+1 box 10 19 15 13 20 17 bone
+1 box 10 23 15 10 24 15 lava
+1 box 13 23 15 13 24 15 lava
+1 box 11 22 15 12 22 15 window
+1 box 10 19 15 10 19 15 window
+1 box 13 19 15 13 19 15 window
+1 box 10 27 16 13 27 18 gold
+1 box 10 28 16 10 29 16 gold
+1 box 13 28 16 13 29 16 gold
+1 box 11 28 16 12 31 16 gold
+1 box 11 29 15 12 29 15 glow_red
+
+# 큰 뿔
+1 box 5 22 18 7 24 20 horn
+1 box 16 22 18 18 24 20 horn
+1 box 3 23 18 5 26 20 horn
+1 box 18 23 18 20 26 20 horn
+1 box 2 26 18 3 30 19 horn
+1 box 20 26 18 21 30 19 horn
+1 box 3 31 18 4 33 19 horn
+1 box 19 31 18 20 33 19 horn
+
+# 네 귀퉁이 불기둥
+1 box 1 4 19 4 14 22 obsidian
+1 box 19 4 19 22 14 22 obsidian
+1 box 0 15 18 5 15 23 basalt_lava
+1 box 18 15 18 23 15 23 basalt_lava
+1 box 1 16 19 4 18 22 fire
+1 box 19 16 19 22 18 22 fire
+1 box 2 19 20 3 21 21 fire
+1 box 20 19 20 21 21 21 fire
+1 box 2 22 20 2 22 20 glow_gold
+1 box 21 22 20 21 22 20 glow_gold
+1 box 1 2 1 4 7 4 obsidian
+1 box 19 2 1 22 7 4 obsidian
+1 box 0 8 0 5 8 5 iron
+1 box 18 8 0 23 8 5 iron
+1 box 1 9 1 4 10 4 fire
+1 box 19 9 1 22 10 4 fire
+1 box 2 11 2 3 12 3 fire
+1 box 20 11 2 21 12 3 fire
+1 box 2 13 2 2 13 2 glow_gold
+1 box 21 13 2 21 13 2 glow_gold
+1 box 2 4 0 3 6 0 lava
+1 box 20 4 0 21 6 0 lava
+1 box 1 4 9 3 6 11 bone
+1 box 20 4 9 22 6 11 bone
+1 box 1 5 9 1 5 9 lava
+1 box 22 5 9 22 5 9 lava
+1 box 3 5 9 3 5 9 lava
+1 box 20 5 9 20 5 9 lava

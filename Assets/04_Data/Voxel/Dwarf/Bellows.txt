@@ -1,0 +1,44 @@
+# 풀무 (드워프 지원 장치, 1칸) — 가죽 주름이 부푼 큰 풀무가 숯불에 바람을 넣는다
+size 12 19 12
+levels 1
+piece bellows
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 받침
+1 box 1 2 5 2 6 10 granite
+1 box 9 2 5 10 6 10 granite
+1 box 3 2 5 8 4 10 granite_dark
+
+# 풀무 (아래 판, 주름, 위 판)
+1 box 1 7 3 10 7 11 wood
+1 box 2 8 4 9 8 10 leather
+1 box 1 9 5 10 9 11 leather
+1 box 2 10 5 9 10 10 leather
+1 box 1 11 6 10 11 11 leather
+1 box 2 12 6 9 12 10 leather
+1 box 1 13 6 10 13 11 leather
+1 box 1 14 5 10 14 11 wood
+1 box 2 15 6 9 15 10 wood_dark
+1 box 1 9 11 1 9 11 brass
+1 box 10 9 11 10 9 11 brass
+1 box 1 11 11 1 11 11 brass
+1 box 10 11 11 10 11 11 brass
+1 box 1 13 11 1 13 11 brass
+1 box 10 13 11 10 13 11 brass
+1 box 5 14 4 6 16 11 brass
+1 box 5 17 9 6 18 11 copper
+1 box 3 18 10 8 18 10 wood
+
+# 주둥이
+1 box 4 8 2 7 11 4 copper
+1 box 5 7 1 6 9 2 brass
+1 box 5 6 1 6 7 1 iron
+
+# 숯불
+1 box 3 2 0 8 3 3 granite
+1 box 4 3 1 7 4 2 coal
+1 box 4 4 0 5 5 1 fire
+1 box 6 4 1 7 4 2 lava
+1 box 5 5 1 6 5 1 fire

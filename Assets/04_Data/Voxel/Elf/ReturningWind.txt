@@ -1,0 +1,42 @@
+# 되돌이 바람 (엘프 포탑, 1칸) — 던지면 돌아오는 초승달 날이 바람을 타고 돈다
+size 12 15 12
+levels 1
+piece returning_wind
+head 6 11 6
+muzzle 6 12.5 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 바람 기둥
+1 cyl 6 6 2 3 4.8 elf_stone
+1 cyl 6 6 4 4 3.4 gold
+1 cyl 6 6 5 9 1.8 bark_pale
+1 box 3 5 3 3 7 3 cloth_jade
+1 box 2 6 4 3 6 8 cloth_jade
+1 box 4 8 3 8 8 3 cloth_jade
+1 box 8 7 4 9 7 8 leaf_jade
+1 box 4 6 9 8 6 9 leaf_jade
+1 box 1 2 1 2 4 2 leaf_deep
+1 box 9 2 1 10 4 2 leaf_deep
+1 box 1 2 9 2 4 10 leaf_deep
+1 box 9 2 9 10 4 10 leaf_deep
+1 box 1 5 1 1 5 1 glow_jade
+1 box 10 5 1 10 5 1 glow_jade
+1 box 1 5 10 1 5 10 glow_jade
+1 box 10 5 10 10 5 10 glow_jade
+
+# 머리: 되돌아오는 날
+1 head cyl 6 6 10 10 2.6 gold
+1 head cyl 6 6 11 13 5.8 air
+1 head cyl 6 5 11 12 5.2 cloth_jade
+1 head cyl 6 8 11 12 4 air
+1 head box 5 11 4 6 12 8 gold
+1 head cyl 6 5 13 13 1.6 gold
+1 head box 0 11 4 1 12 7 steel
+1 head box 10 11 4 11 12 7 steel
+1 head box 1 11 8 1 12 9 steel
+1 head box 10 11 8 10 12 9 steel
+1 head box 4 11 0 7 12 0 steel
+1 head box 5 14 4 6 14 5 glow_jade
+1 head box 5 11 9 6 12 10 glow_jade

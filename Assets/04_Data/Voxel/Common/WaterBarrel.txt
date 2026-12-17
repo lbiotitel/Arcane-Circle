@@ -1,31 +1,21 @@
 # 물통 (공용 지원 장치, 1칸) — 물이 찰랑이는 나무통에 꼭지와 바가지
 size 12 15 12
+levels 1
 piece water_barrel
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 cyl 6 6 1 6 3.6 wood
-1-2 cyl 6 6 2 2 3.9 iron
-1-2 cyl 6 6 5 5 3.9 iron
-1-2 cyl 6 6 6 6 2.8 crystal
-3-5 cyl 6 6.5 2 11 4.6 wood
-3-5 cyl 6 6.5 3 4 5 iron
-3-5 cyl 6 6.5 9 10 5 iron
-3-5 cyl 6 6.5 11 11 3.8 roof_blue
-3-5 cyl 5 6 11 11 1.8 crystal
-3-5 box 5 5 1 6 6 2 brass
-3-5 box 5 7 1 6 7 1 cloth_red
-3-5 box 5 4 0 6 5 1 brass
-3-5 box 5 2 0 6 3 0 crystal
-3-5 box 4 2 0 7 2 1 crystal
-3-5 box 8 11 5 9 14 6 wood_dark
-3-5 box 7 12 3 10 13 5 wood_dark
-4-5 cyl 6 6.5 3 4 5.2 gold
-4-5 cyl 6 6.5 9 10 5.2 gold
-5 cyl 6 6.5 11 11 3.8 glow_blue
-5 box 8 11 5 9 14 6 wood_dark
-5 box 5 2 0 6 3 0 glow_ice
+1 box 0 0 0 11 1 11 stone_gold
+1 cyl 6 6.5 2 11 4.6 wood
+1 cyl 6 6.5 3 4 5 iron
+1 cyl 6 6.5 9 10 5 iron
+1 cyl 6 6.5 11 11 3.8 roof_blue
+1 cyl 5 6 11 11 1.8 crystal
+1 box 5 5 1 6 6 2 brass
+1 box 5 7 1 6 7 1 cloth_red
+1 box 5 4 0 6 5 1 brass
+1 box 5 2 0 6 3 0 crystal
+1 box 4 2 0 7 2 1 crystal
+1 box 8 11 5 9 14 6 wood_dark
+1 box 7 12 3 10 13 5 wood_dark
+1 cyl 6 6.5 3 4 5.2 gold
+1 cyl 6 6.5 9 10 5.2 gold

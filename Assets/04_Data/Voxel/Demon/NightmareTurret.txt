@@ -1,0 +1,59 @@
+# 악몽 포탑 (데몬 포탑, 1칸) — 보랏빛 안개 침대에서 깬 외눈 악몽이 촉수로 적을 노린다
+size 12 23 12
+levels 1
+piece nightmare_turret
+head 6 10 6
+muzzle 6 14 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 안개와 받침
+1 cyl 6 6 2 2 5.4 cloth_purple
+1 cyl 6 6 3 4 4.2 roof_purple
+1 cyl 6 6 5 8 3 obsidian
+1 cyl 6 6 9 9 3.8 iron
+1 cyl 2 2 2 2 1.37 cloth_purple
+1 cyl 10 2 2 2 1.37 cloth_purple
+1 cyl 2 2 3 3 1.70 cloth_purple
+1 cyl 10 2 3 3 1.70 cloth_purple
+1 cyl 2 2 4 4 1.37 cloth_purple
+1 cyl 10 2 4 4 1.37 cloth_purple
+1 box 9 3 8 11 5 10 cloth_purple
+1 box 0 3 7 1 4 9 cloth_purple
+1 box 1 2 1 1 6 1 horn
+1 box 10 2 1 10 6 1 horn
+1 box 1 2 10 1 6 10 horn
+1 box 10 2 10 10 6 10 horn
+1 box 4 4 1 7 7 2 bone
+1 box 4 5 1 4 6 1 glow_purple
+1 box 7 5 1 7 6 1 glow_purple
+1 box 5 4 1 6 4 1 window
+
+# 머리
+1 head cyl 6 6 10 10 3 obsidian
+1 head cyl 6 6 10 10 2.32 roof_purple
+1 head cyl 6 6 11 11 3.37 roof_purple
+1 head cyl 6 6 12 12 3.92 roof_purple
+1 head cyl 6 6 13 13 4.17 roof_purple
+1 head cyl 6 6 14 14 4.17 roof_purple
+1 head cyl 6 6 15 15 3.92 roof_purple
+1 head cyl 6 6 16 16 3.37 roof_purple
+1 head cyl 6 6 17 17 2.32 roof_purple
+1 head box 4 13 9 7 16 10 cloth_white
+1 head box 5 13 11 6 15 11 glow_purple
+1 head box 4 17 9 7 17 10 obsidian
+1 head box 2 17 4 3 19 5 horn
+1 head box 8 17 4 9 19 5 horn
+1 head box 1 19 3 2 22 4 horn
+1 head box 9 19 3 10 22 4 horn
+1 head box 5 18 4 6 20 7 cloth_purple
+1 head box 5 21 5 6 21 6 glow_purple
+1 head box 0 13 5 2 14 6 cloth_purple
+1 head box 9 13 5 11 14 6 cloth_purple
+1 head box 0 11 4 0 12 5 cloth_purple
+1 head box 11 11 4 11 12 5 cloth_purple
+1 head box 3 13 1 8 16 2 cloth_white
+1 head box 4 13 1 7 16 1 glow_purple
+1 head box 5 13 0 6 16 0 window
+1 head box 3 17 1 8 17 2 obsidian

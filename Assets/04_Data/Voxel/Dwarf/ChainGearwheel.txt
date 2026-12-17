@@ -1,0 +1,94 @@
+# 연쇄 톱니바퀴 (드워프 지원 장치, 3칸) — 크기가 다른 톱니 셋이 사슬로 맞물려 차례로 돈다
+size 24 18 24
+levels 1
+piece chain_gearwheel
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 뒤 오른쪽 큰 톱니
+1 box 13 2 17 22 4 22 granite
+1 box 15 5 19 20 16 21 granite_dark
+1 box 16 7 16 19 7 18 brass
+1 box 14 8 16 21 9 18 brass
+1 box 13 10 16 22 13 18 brass
+1 box 14 14 16 21 15 18 brass
+1 box 16 16 16 19 16 18 brass
+1 box 17 17 16 18 17 18 brass
+1 box 17 6 16 18 6 18 brass
+1 box 23 11 16 23 12 18 brass
+1 box 12 11 16 12 12 18 brass
+1 box 13 7 16 14 8 18 brass
+1 box 13 15 16 14 16 18 brass
+1 box 21 7 16 22 8 18 brass
+1 box 21 15 16 22 16 18 brass
+1 box 17 8 15 18 8 15 copper
+1 box 15 9 15 20 10 15 copper
+1 box 14 11 15 21 12 15 copper
+1 box 15 13 15 20 14 15 copper
+1 box 17 15 15 18 15 15 copper
+1 box 17 9 15 18 9 15 granite_dark
+1 box 16 10 15 19 10 15 granite_dark
+1 box 15 11 15 20 12 15 granite_dark
+1 box 16 13 15 19 13 15 granite_dark
+1 box 17 14 15 18 14 15 granite_dark
+1 box 17 11 14 18 12 15 steel
+1 box 17 8 15 18 15 15 brass
+1 box 14 11 15 21 12 15 brass
+
+# 앞 오른쪽 눕힌 톱니
+1 cyl 18 6 2 4 3 granite
+1 cyl 18 6 5 6 4 copper
+1 box 17 5 10 18 6 10 copper
+1 box 17 5 1 18 6 1 copper
+1 box 22 5 5 22 6 6 copper
+1 box 13 5 5 13 6 6 copper
+1 box 14 5 2 15 6 3 copper
+1 box 14 5 8 15 6 9 copper
+1 box 20 5 2 21 6 3 copper
+1 box 20 5 8 21 6 9 copper
+1 cyl 18 6 7 7 2.6 brass
+1 cyl 18 6 8 10 1.2 steel
+1 box 17 11 5 18 11 6 glow_amber
+
+# 앞 왼쪽 세운 톱니
+1 box 2 2 4 9 3 10 granite
+1 box 4 4 8 7 12 10 granite_dark
+1 box 4 5 5 7 5 7 steel
+1 box 3 6 5 8 6 7 steel
+1 box 2 7 5 9 10 7 steel
+1 box 3 11 5 8 11 7 steel
+1 box 4 12 5 7 12 7 steel
+1 box 5 13 5 6 13 7 steel
+1 box 5 4 5 6 4 7 steel
+1 box 10 8 5 10 9 7 steel
+1 box 1 8 5 1 9 7 steel
+1 box 2 5 5 3 6 7 steel
+1 box 2 11 5 3 12 7 steel
+1 box 8 5 5 9 6 7 steel
+1 box 8 11 5 9 12 7 steel
+1 box 5 6 4 6 6 4 brass
+1 box 4 7 4 7 7 4 brass
+1 box 3 8 4 8 9 4 brass
+1 box 4 10 4 7 10 4 brass
+1 box 5 11 4 6 11 4 brass
+1 box 5 8 3 6 9 4 copper
+
+# 잇는 사슬
+1 box 9 13 6 9 13 6 iron
+1 box 11 13 6 11 13 6 iron
+1 box 13 13 6 13 13 6 iron
+1 box 15 13 6 15 13 6 iron
+1 box 10 13 6 10 13 6 steel
+1 box 12 13 6 12 13 6 steel
+1 box 14 13 6 14 13 6 steel
+1 box 16 13 6 16 13 6 steel
+1 box 6 13 6 8 13 6 iron
+1 box 17 7 6 18 13 6 iron
+1 box 17 13 6 17 13 14 iron
+1 box 17 13 7 17 13 7 steel
+1 box 17 13 9 17 13 9 steel
+1 box 17 13 11 17 13 11 steel
+1 box 17 13 13 17 13 13 steel

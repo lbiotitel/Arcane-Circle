@@ -1,0 +1,47 @@
+# 피의 잔 (언데드 지원 장치, 1칸) — 해골 손이 피가 넘치는 은잔을 떠받친다
+size 12 22 12
+levels 1
+piece blood_chalice
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+
+# 받침과 손
+1 cyl 6 6 2 3 4.4 grave_dark
+1 box 4 4 4 7 8 7 bone
+1 box 3 4 4 8 4 7 gold
+1 box 3 9 3 8 10 8 bone
+1 box 3 11 2 3 13 3 bone
+1 box 5 11 2 5 13 3 bone
+1 box 7 11 2 7 13 3 bone
+1 box 2 11 5 2 13 6 bone
+1 box 9 11 5 9 13 6 bone
+
+# 잔
+1 cyl 6 6 11 11 2.4 steel
+1 cyl 6 6 12 12 3.6 steel
+1 cyl 6 6 13 17 4.5 steel
+1 cyl 6 6 15 15 4.8 gold
+1 cyl 6 6 18 18 5 gold
+1 cyl 6 6 18 18 4 glow_red
+1 box 5 14 1 6 16 1 cloth_crimson
+1 box 5 15 0 6 15 0 glow_red
+1 box 1 14 5 1 16 6 cloth_crimson
+
+# 넘친 피
+1 box 3 12 1 3 18 2 cloth_crimson
+1 box 8 9 1 8 18 2 cloth_crimson
+1 box 0 10 4 1 18 4 cloth_crimson
+1 box 8 2 0 10 2 2 cloth_crimson
+1 box 3 2 0 3 2 1 cloth_crimson
+1 box 5 19 5 6 20 6 cloth_crimson
+1 box 6 21 5 6 21 5 glow_red
+
+# 장미와 초
+1 box 0 2 0 1 3 1 leaf_deep
+1 box 0 4 0 1 5 1 cloth_crimson
+1 box 10 2 9 11 6 10 bone
+1 box 10 7 9 10 8 9 glow_purple
+1 box 0 2 9 1 4 10 bone
+1 box 0 5 9 0 6 9 glow_purple
+1 box 4 3 1 7 3 1 gold

@@ -1,0 +1,54 @@
+# 서리 활탑 (엘프 포탑, 1칸) — 고드름이 매달린 얼음 탑에서 서리 활이 돈다
+size 12 21 12
+levels 1
+piece frost_bow_tower
+head 6 14 6
+muzzle 6 16.5 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 얼음 탑
+1 cyl 6 6 2 4 4.8 elf_stone
+1 cyl 6 6 5 11 3.8 crystal
+1 cyl 6 6 8 8 4.2 cloth_white
+1 cyl 6 6 12 12 4.9 gold
+1 cyl 6 6 13 13 4.4 cloth_white
+1 cone 1.5 1.5 2 6 1.5 crystal
+1 cone 10.5 1.5 2 6 1.5 crystal
+1 cone 1.5 10.5 2 6 1.5 crystal
+1 cone 10.5 10.5 2 6 1.5 crystal
+1 box 5 5 1 6 8 2 glow_ice
+1 box 4 2 1 7 4 1 gold
+1 box 5 2 0 6 3 1 bark
+1 box 2 10 2 2 11 2 glow_ice
+1 box 9 10 2 9 11 2 glow_ice
+1 box 4 10 1 4 11 2 crystal
+1 box 7 10 1 7 11 2 crystal
+1 box 1 10 5 1 11 5 crystal
+1 box 1 9 7 1 11 7 glow_ice
+
+# 머리: 서리 활
+1 head cyl 6 6 14 14 2.6 gold
+1 head box 5 15 3 6 15 8 bark_pale
+1 head box 4 15 4 7 17 6 cloth_white
+1 head box 5 16 8 6 17 8 gold
+1 head box 4 16 8 4 17 8 crystal
+1 head box 7 16 8 7 17 8 crystal
+1 head box 3 16 8 3 17 8 crystal
+1 head box 8 16 8 8 17 8 crystal
+1 head box 2 16 7 2 17 8 crystal
+1 head box 9 16 7 9 17 8 crystal
+1 head box 1 16 6 1 17 7 crystal
+1 head box 10 16 6 10 17 7 crystal
+1 head box 0 16 5 0 17 6 crystal
+1 head box 11 16 5 11 17 6 crystal
+1 head box 0 17 5 11 17 5 cloth_white
+1 head box 0 16 5 0 17 5 gold
+1 head box 11 16 5 11 17 5 gold
+1 head box 5 17 4 6 17 9 bark_pale
+1 head box 5 17 10 6 18 11 glow_ice
+1 head box 5 18 4 6 18 5 cloth_jade
+1 head box 5 18 4 6 20 5 crystal
+1 head box 2 18 7 2 18 7 glow_ice
+1 head box 9 18 7 9 18 7 glow_ice

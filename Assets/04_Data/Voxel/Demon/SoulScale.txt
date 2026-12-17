@@ -1,0 +1,46 @@
+# 영혼 저울 (데몬 지원 장치, 1칸) — 해골 기둥 저울이 붉은 영혼과 금화를 달고 있다
+size 12 24 12
+levels 1
+piece soul_scale
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 받침과 기둥
+1 cyl 6 6 2 3 4.4 obsidian
+1 cyl 6 6 4 4 3.2 iron
+1 box 5 5 5 6 14 6 basalt
+1 box 4 8 4 7 8 7 gold
+1 box 4 2 1 7 4 1 cloth_crimson
+1 box 5 3 0 6 3 0 gold
+
+# 저울대
+1 box 0 15 5 11 16 6 gold
+1 box 4 14 4 7 17 7 iron
+1 box 0 17 5 0 18 6 horn
+1 box 11 17 5 11 18 6 horn
+
+# 꼭대기 해골
+1 box 4 18 3 7 21 6 bone
+1 box 4 19 3 4 20 3 lava
+1 box 7 19 3 7 20 3 lava
+1 box 5 18 3 5 18 3 window
+1 box 3 21 4 3 23 5 horn
+1 box 8 21 4 8 23 5 horn
+
+# 왼쪽 접시: 영혼
+1 box 1 9 5 1 14 5 iron
+1 cyl 2 5 8 8 2 brass
+1 box 1 9 3 2 11 5 glow_red
+1 box 1 12 4 1 12 4 fire
+1 box 1 10 2 1 10 3 glow_red
+
+# 오른쪽 접시: 금화
+1 box 10 11 5 10 14 5 iron
+1 cyl 10 5 10 10 2 brass
+1 box 9 11 3 10 11 5 gold
+1 box 9 12 4 9 12 4 glow_gold
+1 box 0 2 9 1 4 10 bone
+1 box 10 2 9 11 4 10 bone
+1 box 0 5 10 0 5 10 fire
+1 box 11 5 10 11 5 10 fire

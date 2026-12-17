@@ -1,0 +1,43 @@
+# 은빛 화살촉 (엘프 지원 장치, 1칸) — 은빛으로 벼린 큰 화살촉이 곧게 서 있다
+size 12 23 12
+levels 1
+piece silver_arrowhead
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 받침
+1 cyl 6 6 2 2 4.6 elf_stone
+1 cyl 6 6 3 4 3 elf_stone
+1 cyl 6 6 5 5 3.5 gold
+1 box 1 2 1 1 4 1 leaf_deep
+1 box 10 2 1 10 4 1 leaf_deep
+1 box 1 2 10 1 4 10 leaf_deep
+1 box 10 2 10 10 4 10 leaf_deep
+1 box 1 5 1 1 5 1 glow_jade
+1 box 10 5 1 10 5 1 glow_jade
+1 box 1 5 10 1 5 10 glow_jade
+1 box 10 5 10 10 5 10 glow_jade
+
+# 화살대
+1 box 5 6 5 6 9 6 bark_pale
+1 box 4 8 4 7 9 7 gold
+
+# 화살촉
+1 box 2 10 5 9 11 6 steel
+1 box 1 9 5 2 10 6 steel
+1 box 9 9 5 10 10 6 steel
+1 box 2 12 5 9 13 6 steel
+1 box 3 14 5 8 16 6 steel
+1 box 4 17 5 7 19 6 steel
+1 box 5 20 5 6 22 6 steel
+
+# 가운데 날과 룬
+1 box 5 10 4 6 20 7 cloth_white
+1 box 5 12 3 6 13 4 glow_jade
+1 box 5 15 4 6 16 4 glow_jade
+1 box 4 10 4 7 10 7 gold
+
+# 반짝임
+1 box 9 17 5 9 19 5 glow_ice
+1 box 8 18 5 10 18 5 glow_ice

@@ -1,0 +1,102 @@
+# 원탁의 기사들 (인간 막사, 6칸) — 성배가 놓인 원탁을 기사의 자리와 깃발이 둘러쌌다
+size 36 25 24
+levels 1
+piece round_table_knights
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 24 0 0 35 1 11 stone_gold
+1 box 24 0 12 35 1 23 stone_gold
+
+# 바닥 문양
+1 cyl 18 11 2 2 10.4 stone_dark
+1 cyl 18 11 2 2 9.4 cloth_blue
+1 cyl 18 11 2 2 8.2 stone
+
+# 원탁
+1 cyl 18 11 3 4 3 wood_dark
+1 cyl 18 11 5 6 6.6 wood
+1 cyl 18 11 7 7 6.8 gold
+1 cyl 18 11 7 7 6 plank
+1 box 17 7 6 18 7 15 cloth_white
+1 box 13 7 10 22 7 11 cloth_white
+
+# 성배
+1 cyl 18 11 8 8 1.6 gold
+1 box 17 9 10 18 9 11 gold
+1 cyl 18 11 10 12 1.9 gold
+1 cyl 18 11 12 12 1.2 glow_gold
+1 box 17 13 10 18 14 11 glow_gold
+
+# 양옆 기사의 자리
+1 box 6 3 6 8 5 9 wood_dark
+1 box 27 3 6 29 5 9 wood_dark
+1 box 5 3 6 5 10 9 cloth_blue
+1 box 30 3 6 30 10 9 cloth_blue
+1 box 5 11 6 5 11 9 gold
+1 box 30 11 6 30 11 9 gold
+1 box 6 3 13 8 5 16 wood_dark
+1 box 27 3 13 29 5 16 wood_dark
+1 box 5 3 13 5 10 16 cloth_red
+1 box 30 3 13 30 10 16 cloth_red
+1 box 5 11 13 5 11 16 gold
+1 box 30 11 13 30 11 16 gold
+
+# 앞 자리
+1 box 11 3 1 14 5 2 wood_dark
+1 box 21 3 1 24 5 2 wood_dark
+1 box 11 3 0 14 8 0 cloth_blue
+1 box 21 3 0 24 8 0 cloth_blue
+1 box 11 9 0 14 9 0 gold
+1 box 21 9 0 24 9 0 gold
+
+# 뒤 왕좌
+1 box 15 3 18 20 6 20 wood_dark
+1 box 15 7 20 20 15 21 gold
+1 box 16 7 19 19 14 20 cloth_red
+1 box 15 16 20 15 17 21 gold
+1 box 20 16 20 20 17 21 gold
+1 box 17 16 20 18 18 21 gold
+
+# 뒷벽과 깃발
+1 box 1 2 22 34 14 23 stone
+1 box 0 15 21 35 15 23 gold
+1 box 15 16 20 20 17 21 gold
+1 box 1 16 22 2 17 23 stone
+1 box 5 16 22 6 17 23 stone
+1 box 9 16 22 10 17 23 stone
+1 box 13 16 22 14 17 23 stone
+1 box 17 16 22 18 17 23 stone
+1 box 21 16 22 22 17 23 stone
+1 box 25 16 22 26 17 23 stone
+1 box 29 16 22 30 17 23 stone
+1 box 33 16 22 34 17 23 stone
+1 box 5 5 21 8 13 21 cloth_blue
+1 box 27 5 21 30 13 21 cloth_blue
+1 box 6 8 20 7 10 21 gold
+1 box 28 8 20 29 10 21 gold
+1 box 10 5 21 13 13 21 cloth_red
+1 box 22 5 21 25 13 21 cloth_red
+1 box 11 8 20 12 10 21 gold
+1 box 23 8 20 24 10 21 gold
+
+# 모서리 탑
+1 cyl 2.5 20.5 2 18 2.5 stone
+1 cyl 33.5 20.5 2 18 2.5 stone
+1 cone 2.5 20.5 19 5 3 roof_blue
+1 cone 33.5 20.5 19 5 3 roof_blue
+1 box 2 24 20 2 24 20 gold
+1 box 33 24 20 33 24 20 gold
+
+# 꽂힌 검
+1 box 2 2 2 4 3 4 stone
+1 box 31 2 2 33 3 4 stone
+1 box 3 4 3 3 10 3 steel
+1 box 32 4 3 32 10 3 steel
+1 box 2 11 3 4 11 3 gold
+1 box 31 11 3 33 11 3 gold
+1 box 3 12 3 3 13 3 cloth_blue
+1 box 32 12 3 32 13 3 cloth_blue

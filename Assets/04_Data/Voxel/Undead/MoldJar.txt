@@ -1,0 +1,50 @@
+# 곰팡이 항아리 (언데드 지원 장치, 1칸) — 뚜껑이 들린 독항아리에서 곰팡이와 버섯이 자라 넘친다
+size 12 20 12
+levels 1
+piece mold_jar
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+
+# 항아리
+1 cyl 6 6 2 2 3 grave_dark
+1 cyl 6 6 3 4 4.2 grave
+1 cyl 6 6 5 9 5.2 grave
+1 cyl 6 6 10 11 4.4 grave
+1 cyl 6 6 12 12 3.6 grave_dark
+1 cyl 6 6 13 13 4.5 bone
+1 cyl 6 6 13 13 3.4 glow_green
+
+# 앞 얼굴과 금
+1 box 4 6 0 7 9 1 grave_dark
+1 box 4 8 0 4 8 0 glow_green
+1 box 7 8 0 7 8 0 glow_green
+1 box 5 6 0 6 6 0 glow_green
+1 box 9 5 1 9 9 2 window
+1 box 0 6 4 1 8 7 moss
+
+# 넘친 곰팡이
+1 box 2 9 1 3 13 2 moss
+1 box 1 10 3 1 13 5 leaf
+1 box 8 11 1 9 13 2 leaf
+1 box 10 10 5 11 13 7 moss
+1 box 2 6 1 2 8 1 glow_green
+1 cyl 6 7 14 14 3 moss
+
+# 버섯
+1 box 4 15 6 5 17 7 bone
+1 cyl 5 7 18 18 2.8 cloth_purple
+1 cyl 5 7 19 19 1.8 cloth_purple
+1 box 4 18 4 4 18 4 glow_green
+1 box 8 15 4 8 16 4 bone
+1 box 7 17 3 9 17 5 leaf_jade
+1 box 8 18 4 8 18 4 leaf_jade
+1 box 1 2 1 1 4 1 bone
+1 box 0 5 0 2 5 2 cloth_purple
+1 box 10 2 0 10 3 0 bone
+1 box 9 4 0 11 4 1 leaf_jade
+
+# 기운 뚜껑
+1 box 9 14 7 10 15 10 bone
+1 box 10 16 7 11 18 10 bone
+1 box 11 17 8 11 17 9 gold

@@ -1,0 +1,66 @@
+# 공병대 막사 (드워프 막사, 3칸) — 공병대 건물 앞에 다이너마이트와 작은 포탑이 놓여 있다
+size 24 25 24
+levels 1
+piece engineer_barracks
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 뒤 건물
+1 box 1 2 14 22 11 22 granite
+1 box 1 2 14 22 3 22 granite_dark
+1 box 0 2 13 2 12 14 granite_dark
+1 box 7 2 13 9 12 14 granite_dark
+1 box 14 2 13 16 12 14 granite_dark
+1 box 21 2 13 23 12 14 granite_dark
+1 box 0 12 13 23 12 23 brass
+1 gable 0 13 13 23 23 x copper
+1 box 0 18 18 23 18 18 brass
+1 box 15 2 13 20 9 13 brass
+1 box 16 2 13 19 8 13 iron
+1 box 16 5 12 19 5 13 steel
+1 box 10 6 13 13 9 13 window
+1 box 3 6 13 6 9 13 window
+1 box 10 5 13 13 5 13 brass
+1 box 0 6 17 0 9 19 glow_amber
+
+# 폭탄 간판
+1 box 17 11 12 18 11 13 coal
+1 box 16 12 12 19 12 13 coal
+1 box 15 13 12 20 14 13 coal
+1 box 16 15 12 19 15 13 coal
+1 box 17 16 12 18 16 13 coal
+1 box 17 17 12 18 17 12 copper
+1 box 18 18 12 19 18 12 fire
+1 box 17 13 12 18 14 12 brass
+
+# 굴뚝
+1 box 3 16 19 5 21 21 granite_dark
+1 box 3 22 19 5 22 21 brass
+1 box 4 23 20 4 24 20 smoke
+
+# 앞마당 다이너마이트
+1 box 1 2 7 2 6 8 cloth_red
+1 box 3 2 7 4 6 8 cloth_red
+1 box 5 2 7 6 6 8 cloth_red
+1 box 1 4 6 6 4 9 rope
+1 box 1 7 7 1 7 7 rope
+1 box 3 7 7 3 7 7 rope
+1 box 5 7 7 5 7 7 rope
+1 box 3 8 7 4 8 8 coal
+1 box 3 9 7 3 9 7 fire
+
+# 작은 포탑
+1 cyl 8.5 4 2 3 2.6 granite_dark
+1 box 7 4 3 9 6 5 iron
+1 box 8 5 0 8 5 2 steel
+1 box 7 7 3 9 7 5 brass
+
+# 공구와 기폭 상자
+1 box 1 2 1 4 4 3 wood
+1 box 1 4 1 4 4 3 iron
+1 box 2 5 2 2 7 2 steel
+1 box 1 8 2 4 8 2 cloth_orange
+1 box 10 2 9 11 3 11 hay

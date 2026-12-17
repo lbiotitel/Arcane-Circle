@@ -1,0 +1,66 @@
+# 눈꽃 수정 (엘프 지원 장치, 1칸) — 여섯 갈래로 뻗은 커다란 눈꽃 수정
+size 12 23 12
+levels 1
+piece snowflake_crystal
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 받침
+1 cyl 6 6 2 2 4.4 elf_stone
+1 cyl 6 6 3 3 3.2 gold
+1 box 5 4 5 6 5 6 crystal
+
+# 세로 가지
+1 box 5 5 5 6 21 6 crystal
+1 box 4 18 5 4 19 6 glow_ice
+1 box 7 18 5 7 19 6 glow_ice
+1 box 3 19 5 3 20 6 glow_ice
+1 box 8 19 5 8 20 6 glow_ice
+1 box 4 7 5 4 8 6 glow_ice
+1 box 7 7 5 7 8 6 glow_ice
+1 box 3 6 5 3 7 6 glow_ice
+1 box 8 6 5 8 7 6 glow_ice
+
+# 빗긴 가지 네 개
+1 box 4 14 5 4 15 6 crystal
+1 box 7 14 5 7 15 6 crystal
+1 box 3 15 5 3 16 6 crystal
+1 box 8 15 5 8 16 6 crystal
+1 box 2 16 5 2 17 6 crystal
+1 box 9 16 5 9 17 6 crystal
+1 box 1 17 5 1 18 6 crystal
+1 box 10 17 5 10 18 6 crystal
+1 box 0 18 5 0 19 6 crystal
+1 box 11 18 5 11 19 6 crystal
+1 box 4 11 5 4 12 6 crystal
+1 box 7 11 5 7 12 6 crystal
+1 box 3 10 5 3 11 6 crystal
+1 box 8 10 5 8 11 6 crystal
+1 box 2 9 5 2 10 6 crystal
+1 box 9 9 5 9 10 6 crystal
+1 box 1 8 5 1 9 6 crystal
+1 box 10 8 5 10 9 6 crystal
+1 box 0 7 5 0 8 6 crystal
+1 box 11 7 5 11 8 6 crystal
+1 box 1 15 5 1 15 6 glow_ice
+1 box 10 15 5 10 15 6 glow_ice
+1 box 2 18 5 2 18 6 glow_ice
+1 box 9 18 5 9 18 6 glow_ice
+1 box 1 11 5 1 11 6 glow_ice
+1 box 10 11 5 10 11 6 glow_ice
+1 box 2 8 5 2 8 6 glow_ice
+1 box 9 8 5 9 8 6 glow_ice
+
+# 가운데 심
+1 box 5 11 4 6 11 7 cloth_white
+1 box 4 12 4 7 13 7 cloth_white
+1 box 5 14 4 6 14 7 cloth_white
+1 box 5 12 3 6 13 3 glow_ice
+1 box 5 22 5 6 22 6 gold
+
+# 밑동 얼음
+1 cone 2 3 2 4 1.5 crystal
+1 cone 10 3 2 4 1.5 crystal
+1 cone 2 9 2 5 1.5 crystal
+1 cone 10 9 2 5 1.5 crystal

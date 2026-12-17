@@ -1,0 +1,51 @@
+# 포탑 조립소 (드워프 지원 장치, 2칸) — 기중기가 포탑 머리를 들어 받침에 얹는 조립소
+size 24 23 12
+levels 1
+piece turret_assembly
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 작업대와 만들던 포탑
+1 box 1 2 2 11 4 10 granite
+1 box 1 5 2 11 5 10 iron
+1 box 1 5 2 11 5 2 brass
+1 cyl 6 6.5 6 7 3 granite_dark
+1 cyl 6 6.5 8 8 3.6 brass
+1 box 4 11 4 7 14 8 iron
+1 box 5 12 1 6 13 3 steel
+1 box 4 13 4 7 13 8 copper
+1 box 3 12 5 8 12 7 brass
+
+# 기중기
+1 box 13 2 5 16 4 9 granite_dark
+1 box 14 5 6 15 19 8 iron
+1 box 14 6 5 15 6 8 brass
+1 box 14 10 5 15 10 8 brass
+1 box 14 14 5 15 14 8 brass
+1 box 14 18 5 15 18 8 brass
+1 box 4 20 6 18 21 8 copper
+1 box 4 22 7 18 22 7 brass
+1 box 5 15 6 6 19 6 rope
+1 box 4 15 5 7 15 7 steel
+1 box 16 17 6 20 19 8 granite
+1 box 17 18 5 19 18 5 brass
+
+# 부품 선반
+1 box 17 2 3 22 2 10 wood_dark
+1 box 17 2 9 22 12 10 wood_dark
+1 box 17 4 6 22 4 10 plank
+1 box 17 8 6 22 8 10 plank
+1 box 17 12 6 22 12 10 plank
+1 box 17 5 7 18 7 8 steel
+1 box 20 5 7 21 6 8 copper
+1 box 17 9 7 19 10 8 iron
+1 box 21 9 7 22 11 8 brass
+1 box 18 13 7 21 14 9 cloth_orange
+
+# 설계도와 공구
+1 box 17 2 1 21 2 2 cloth_blue
+1 box 18 3 1 20 3 1 cloth_white
+1 box 13 2 1 14 3 2 wood
+1 box 13 4 1 13 5 1 steel

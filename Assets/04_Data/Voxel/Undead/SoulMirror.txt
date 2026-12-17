@@ -1,0 +1,32 @@
+# 영혼 거울 (공용 지원 장치, 1칸) — 뼈 테두리 거울 속에서 유령 얼굴이 들여다본다
+size 12 23 12
+levels 1
+piece soul_mirror
+
+# 바닥
+1 box 0 0 0 11 1 11 grave_bone
+1 box 1 2 4 10 3 9 grave_dark
+1 box 1 4 5 10 18 7 bone
+1 box 2 19 5 9 19 7 bone
+1 box 2 5 4 9 17 4 cloth_purple
+1 box 3 6 4 8 16 4 window
+
+# 거울 속 유령
+1 box 3 6 3 8 12 3 glow_soul
+1 box 4 13 3 7 15 3 glow_soul
+1 box 4 12 2 4 13 2 coal
+1 box 7 12 2 7 13 2 coal
+1 box 5 9 2 6 10 2 coal
+1 box 4 6 3 4 6 3 window
+1 box 7 6 3 7 6 3 window
+1 box 0 8 5 0 10 6 bone
+1 box 11 8 5 11 10 6 bone
+1 box 0 14 5 0 17 6 horn
+1 box 11 14 5 11 17 6 horn
+1 box 4 20 5 7 22 7 bone
+1 box 4 21 4 4 21 5 window
+1 box 7 21 4 7 21 5 window
+1 box 1 1 1 2 2 2 grave_bone
+1 box 9 1 1 10 2 2 grave_bone
+1 box 1 4 4 1 18 4 gold
+1 box 10 4 4 10 18 4 gold

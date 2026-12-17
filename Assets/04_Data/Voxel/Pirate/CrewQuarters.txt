@@ -1,123 +1,45 @@
 # 선원 막사 (해적 유닛, 1칸) — 문과 조타륜은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 21 12
+levels 1
 piece crewquarters
 
-# 받침: Lv1 젖은 널과 모래 → Lv2 부두 널 → Lv3 두꺼운 부두 널·금 모서리 → Lv4 금 징 널 → Lv5 금 징 널과 청록 빛 선
-1 box 1 0 1 10 0 10 dock
-1 box 1 0 7 3 0 10 rope
-1 box 8 0 1 10 0 2 rope
-2 box 0 0 0 11 0 11 dock
-3 box 0 0 0 11 1 11 dock
-3 box 0 1 0 0 1 0 gold
-3 box 0 1 11 0 1 11 gold
-3 box 11 1 0 11 1 0 gold
-3 box 11 1 11 11 1 11 gold
-4-5 box 0 0 0 11 1 11 dock_brass
-5 box 0 1 0 11 1 0 glow_teal
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
 
-# Lv1 뒤집은 조각배 쉼터, 노, 물통
-1 gable 1 2 3 8 10 z hull
-1 box 1 1 3 1 1 10 wood_dark
-1 box 10 1 3 10 1 10 wood_dark
-1 box 8 1 3 8 1 10 wood_dark
-1 gable 1 2 6 8 6 z deck
-1 box 4 1 3 5 3 3 window
-1 box 4 5 2 5 5 11 wood_dark
-1 cyl 10 2 1 3 1.4 hull
-1 cyl 10 2 2 2 1.4 iron
-1 box 1 1 1 1 6 1 deck
-1 box 1 6 1 2 7 1 deck
+# 널 선실 1층, 금 문틀, 술통과 밧줄
+1 box 1 2 2 10 6 10 hull
+1 box 1 4 2 10 4 10 deck
+1 box 5 2 1 6 4 1 window
+1 box 4 2 1 4 5 1 gold
+1 box 7 2 1 7 5 1 gold
+1 box 4 5 1 7 5 1 gold
+1 cyl 10 1.5 2 4 1.5 hull
+1 cyl 10 1.5 3 3 1.5 iron
+1 box 1 2 0 2 3 1 rope
 
-# Lv2 벽 위 뒤집은 배 지붕, 문, 노와 술통
-2 box 1 1 2 10 4 10 dock
-2 box 1 1 2 10 1 10 hull
-2 gable 0 5 1 11 11 z hull
-2 gable 0 5 4 11 4 z deck
-2 gable 0 5 8 11 8 z deck
-2 box 5 10 0 6 11 11 wood_dark
-2 box 5 1 1 6 3 2 window
-2 box 4 1 1 4 4 1 deck
-2 box 7 1 1 7 4 1 deck
-2 box 4 4 1 7 4 1 deck
-2 cyl 10 1.5 1 3 1.5 hull
-2 cyl 10 1.5 2 2 1.5 iron
-2 box 1 1 1 1 7 1 deck
-2 box 1 7 1 2 8 1 deck
-
-# Lv3~ 널 선실 1층, 금 문틀, 술통과 밧줄
-3-5 box 1 2 2 10 6 10 hull
-3-5 box 1 4 2 10 4 10 deck
-3-5 box 5 2 1 6 4 1 window
-3 box 4 2 1 4 5 1 deck
-3 box 7 2 1 7 5 1 deck
-3 box 4 5 1 7 5 1 deck
-4-5 box 4 2 1 4 5 1 gold
-4-5 box 7 2 1 7 5 1 gold
-4-5 box 4 5 1 7 5 1 gold
-3-5 cyl 10 1.5 2 4 1.5 hull
-3-5 cyl 10 1.5 3 3 1.5 iron
-3-5 box 1 2 0 2 3 1 rope
-
-# Lv3 청록 박공지붕, 조타륜 간판, 지붕 돛대
-3 gable 0 7 1 11 11 z roof_teal
-3 box 1 7 2 10 7 10 hull
-3 box 5 13 1 6 13 11 rope
-3 box 6 6 0 5 6 0 deck
-3 box 6 9 0 5 9 0 deck
-3 box 4 8 0 4 7 0 deck
-3 box 7 8 0 7 7 0 deck
-3 box 5 7 0 6 8 0 gold
-3 box 6 13 6 6 19 6 wood_dark
-3 box 7 16 6 10 19 6 cloth_black
-3 box 8 17 6 9 18 6 bone
-
-# Lv4~ 2층 선실과 발코니, 청록 지붕, 큰 조타륜, 망루 돛대와 해골 깃발
-4-5 box 0 7 0 11 7 11 deck
-4-5 box 1 8 3 10 10 10 hull
-4-5 box 1 10 3 10 10 10 cloth_teal
-4-5 box 0 8 0 0 9 0 gold
-4-5 box 11 8 0 11 9 0 gold
-4-5 box 0 9 1 0 9 11 rope
-4-5 box 11 9 1 11 9 11 rope
-4-5 box 1 9 0 3 9 0 rope
-4-5 box 8 9 0 10 9 0 rope
-4-5 gable 0 11 2 11 11 z roof_teal
-4-5 box 5 16 2 6 16 11 gold
-4 box 2 8 3 3 9 3 window
-4 box 8 8 3 9 9 3 window
-4 box 1 5 5 1 6 7 window
-4 box 10 5 5 10 6 7 window
-4 box 2 3 2 2 5 2 window
-4 box 9 3 2 9 5 2 window
-5 box 2 8 3 3 9 3 glow_gold
-5 box 8 8 3 9 9 3 glow_gold
-5 box 1 5 5 1 6 7 glow_gold
-5 box 10 5 5 10 6 7 glow_gold
-5 box 2 3 2 2 5 2 glow_gold
-5 box 9 3 2 9 5 2 glow_gold
-4-5 box 4 10 1 4 10 1 deck
-4-5 box 7 10 1 7 10 1 deck
-4-5 box 5 6 1 6 11 1 deck
-4-5 box 3 8 1 8 9 1 deck
-4-5 box 5 8 1 6 9 1 gold
-4 box 5 16 8 6 20 8 wood_dark
-4 box 7 17 8 10 20 8 cloth_black
-4 box 8 18 8 9 19 8 bone
-
-# Lv5 돛 펼친 돛대와 망루, 빛나는 등불과 조타륜 축
-5 box 5 16 8 6 20 8 wood_dark
-5 box 1 17 8 10 20 8 sail
-5 box 1 20 8 10 20 8 wood_dark
-5 box 3 17 7 8 20 7 cloth_black
-5 box 4 18 7 7 19 7 bone
-5 box 5 17 7 6 17 7 bone
-5 box 4 18 7 4 18 7 glow_teal
-5 box 7 18 7 7 18 7 glow_teal
-5 box 5 8 1 6 9 1 glow_teal
-5 box 0 10 0 0 11 0 glow_gold
-5 box 11 10 0 11 11 0 glow_gold
-5 box 5 12 1 6 13 1 glow_teal
-5 box 0 3 5 0 6 7 cloth_teal
-5 box 11 3 5 11 6 7 cloth_teal
-5 box 0 3 5 0 3 7 gold
-5 box 11 3 5 11 3 7 gold
+# 2층 선실과 발코니, 청록 지붕, 큰 조타륜, 망루 돛대와 해골 깃발
+1 box 0 7 0 11 7 11 deck
+1 box 1 8 3 10 10 10 hull
+1 box 1 10 3 10 10 10 cloth_teal
+1 box 0 8 0 0 9 0 gold
+1 box 11 8 0 11 9 0 gold
+1 box 0 9 1 0 9 11 rope
+1 box 11 9 1 11 9 11 rope
+1 box 1 9 0 3 9 0 rope
+1 box 8 9 0 10 9 0 rope
+1 gable 0 11 2 11 11 z roof_teal
+1 box 5 16 2 6 16 11 gold
+1 box 2 8 3 3 9 3 window
+1 box 8 8 3 9 9 3 window
+1 box 1 5 5 1 6 7 window
+1 box 10 5 5 10 6 7 window
+1 box 2 3 2 2 5 2 window
+1 box 9 3 2 9 5 2 window
+1 box 4 10 1 4 10 1 deck
+1 box 7 10 1 7 10 1 deck
+1 box 5 6 1 6 11 1 deck
+1 box 3 8 1 8 9 1 deck
+1 box 5 8 1 6 9 1 gold
+1 box 5 16 8 6 20 8 wood_dark
+1 box 7 17 8 10 20 8 cloth_black
+1 box 8 18 8 9 19 8 bone

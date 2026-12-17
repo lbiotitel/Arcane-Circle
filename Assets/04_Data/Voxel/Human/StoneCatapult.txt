@@ -1,0 +1,81 @@
+# 돌 투석기 (인간 포탑, 2칸) — 바퀴 달린 틀에서 돌을 담은 팔이 뒤로 젖혀져 있다
+size 12 19 24
+levels 1
+piece stone_catapult
+head 6 8 13
+muzzle 6 17 17
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+
+# 틀
+1 box 1 5 1 2 7 22 wood
+1 box 9 5 1 10 7 22 wood
+1 box 3 5 1 8 6 2 wood_dark
+1 box 3 5 21 8 6 22 wood_dark
+1 box 3 5 10 8 7 16 wood_dark
+1 box 1 7 1 2 7 2 iron
+1 box 9 7 1 10 7 2 iron
+1 box 1 7 21 2 7 22 iron
+1 box 9 7 21 10 7 22 iron
+1 box 4 2 10 7 4 15 stone
+
+# 바퀴
+1 box 0 2 3 0 2 6 wood_dark
+1 box 11 2 3 11 2 6 wood_dark
+1 box 0 3 2 0 6 7 wood_dark
+1 box 11 3 2 11 6 7 wood_dark
+1 box 0 7 3 0 7 6 wood_dark
+1 box 11 7 3 11 7 6 wood_dark
+1 box 0 4 4 0 5 5 gold
+1 box 11 4 4 11 5 5 gold
+1 box 0 2 17 0 2 20 wood_dark
+1 box 11 2 17 11 2 20 wood_dark
+1 box 0 3 16 0 6 21 wood_dark
+1 box 11 3 16 11 6 21 wood_dark
+1 box 0 7 17 0 7 20 wood_dark
+1 box 11 7 17 11 7 20 wood_dark
+1 box 0 4 18 0 5 19 gold
+1 box 11 4 18 11 5 19 gold
+
+# 쌓아 둔 돌
+1 cyl 4 5.5 2 2 1.62 cobble
+1 cyl 4 5.5 3 3 1.90 cobble
+1 cyl 4 5.5 4 4 1.62 cobble
+1 cyl 8 5.5 2 2 1.62 cobble
+1 cyl 8 5.5 3 3 1.90 cobble
+1 cyl 8 5.5 4 4 1.62 cobble
+1 cyl 6 18.5 2 2 1.62 cobble
+1 cyl 6 18.5 3 3 1.90 cobble
+1 cyl 6 18.5 4 4 1.62 cobble
+
+# 앞 문장
+1 box 4 4 0 7 7 0 cloth_blue
+1 box 5 5 0 6 6 0 gold
+
+# 머리: 받침 틀과 던지는 팔
+1 head box 3 8 11 8 8 15 iron
+1 head box 2 8 12 3 16 14 wood
+1 head box 8 8 12 9 16 14 wood
+1 head box 2 17 12 9 18 14 wood_dark
+1 head box 2 17 12 2 18 14 gold
+1 head box 9 17 12 9 18 14 gold
+1 head box 5 8 4 6 9 5 wood
+1 head box 5 9 5 6 10 6 wood
+1 head box 5 10 6 6 11 7 wood
+1 head box 5 11 7 6 12 8 wood
+1 head box 5 12 8 6 13 9 wood
+1 head box 5 13 9 6 14 10 wood
+1 head box 5 14 10 6 15 11 wood
+1 head box 5 15 11 6 16 12 wood
+1 head box 5 16 12 6 17 13 wood
+1 head box 4 13 10 7 14 11 iron
+1 head box 3 8 0 8 8 5 wood_dark
+1 head box 3 9 0 3 10 5 wood_dark
+1 head box 8 9 0 8 10 5 wood_dark
+1 head box 4 9 0 7 10 0 wood_dark
+1 head cyl 6 3 9 9 1.87 cobble
+1 head cyl 6 3 10 10 2.35 cobble
+1 head cyl 6 3 11 11 2.35 cobble
+1 head cyl 6 3 12 12 1.87 cobble

@@ -1,0 +1,40 @@
+# 화약 정량기 (드워프 지원 장치, 1칸) — 깔때기에서 화약을 재어 저울에 덜어 내는 정량기
+size 12 20 12
+levels 1
+piece powder_measure
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 탁자
+1 box 1 2 2 10 5 10 wood_dark
+1 box 0 6 1 11 6 11 plank
+1 box 0 6 1 11 6 1 brass
+
+# 깔때기와 틀
+1 box 1 7 8 2 18 9 copper
+1 box 9 7 8 10 18 9 copper
+1 box 1 18 7 10 18 10 brass
+1 cyl 6 8 16 19 3.6 brass
+1 cyl 6 8 19 19 2.8 coal
+1 cyl 6 8 14 15 2.6 brass
+1 cyl 6 8 12 13 1.6 brass
+1 box 5 10 7 6 11 8 coal
+1 cyl 6 8 7 8 2.2 iron
+1 cyl 6 8 9 9 1.4 coal
+
+# 저울
+1 box 2 7 3 3 7 4 brass
+1 box 2 8 3 2 12 3 brass
+1 box 0 12 3 5 12 3 brass
+1 box 0 10 2 1 10 4 copper
+1 box 0 11 3 0 11 3 steel
+1 box 4 9 2 5 9 4 copper
+1 box 5 10 3 5 11 3 steel
+1 box 4 10 3 4 10 3 coal
+
+# 화약 자루와 불조심 판
+1 box 8 7 2 10 9 4 leather
+1 box 8 10 3 10 10 3 rope
+1 box 4 2 1 7 5 1 cloth_red
+1 box 5 3 0 6 4 0 fire

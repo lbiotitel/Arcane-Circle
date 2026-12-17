@@ -1,102 +1,69 @@
 # 가시 여왕의 문 (공용 장갑, 2x2칸) — 가시덩굴이 감은 문 위에 왕관 쓴 여왕의 얼굴이 있다
 size 24 28 24
+levels 1
 piece thorn_queen_gate
 
 # 바닥
-1 box 0 0 12 11 0 23 bark_pale
-1 box 12 0 12 23 0 23 bark_pale
-1 box 0 0 0 11 0 11 bark_pale
-1 box 12 0 0 23 0 11 bark_pale
-2 box 0 0 12 11 0 23 bark_pale
-3 box 0 0 12 11 1 23 elf_stone
-4-5 box 0 0 12 11 1 23 elf_stone_gold
-2 box 12 0 12 23 0 23 bark_pale
-3 box 12 0 12 23 1 23 elf_stone
-4-5 box 12 0 12 23 1 23 elf_stone_gold
-2 box 0 0 0 11 0 11 bark_pale
-3 box 0 0 0 11 1 11 elf_stone
-4-5 box 0 0 0 11 1 11 elf_stone_gold
-2 box 12 0 0 23 0 11 bark_pale
-3 box 12 0 0 23 1 11 elf_stone
-4-5 box 12 0 0 23 1 11 elf_stone_gold
-5 box 0 1 0 11 1 0 glow_jade
-5 box 12 1 0 23 1 0 glow_jade
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 12 0 12 23 1 23 elf_stone_gold
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
 
 # 문
-1-2 box 1 1 13 22 10 18 bark
-1-2 box 8 1 12 15 7 14 wood_dark
-1-2 box 3 11 14 20 11 17 leaf_deep
-3-5 box 0 2 12 23 14 20 bark
-3-5 box 7 2 11 16 10 14 leaf_deep
-3-5 box 8 2 10 15 9 11 wood_dark
-3-5 box 11 2 9 12 9 10 brass
-3-5 box 1 15 13 22 16 19 leaf_deep
-3-5 cyl 3.5 15 2 17 3.6 bark
-3-5 cyl 20.5 15 2 17 3.6 bark
-3-5 cone 3.5 15 18 7 3.6 leaf_deep
-3-5 cone 20.5 15 18 7 3.6 leaf_deep
+1 box 0 2 12 23 14 20 bark
+1 box 7 2 11 16 10 14 leaf_deep
+1 box 8 2 10 15 9 11 wood_dark
+1 box 11 2 9 12 9 10 brass
+1 box 1 15 13 22 16 19 leaf_deep
+1 cyl 3.5 15 2 17 3.6 bark
+1 cyl 20.5 15 2 17 3.6 bark
+1 cone 3.5 15 18 7 3.6 leaf_deep
+1 cone 20.5 15 18 7 3.6 leaf_deep
 
 # 여왕의 얼굴과 왕관
-1-2 box 9 8 11 14 12 13 elf_stone
-1-2 box 10 10 10 10 10 10 glow_jade
-1-2 box 13 10 10 13 10 10 glow_jade
-1-2 cone 8 13 12 4 1.3 horn
-1-2 cone 16 13 12 4 1.3 horn
-1-2 cone 12 13 13 5 1.6 cloth_red
-3-5 box 8 11 9 15 19 12 elf_stone
-3-5 box 9 10 9 14 10 12 elf_stone
-3-5 box 9 15 8 10 15 8 glow_jade
-3-5 box 13 15 8 14 15 8 glow_jade
-3-5 box 11 11 8 12 11 8 cloth_red
-3-5 box 11 13 8 12 14 8 elf_stone
-3-5 box 6 12 9 7 19 12 cloth_red
-3-5 box 16 12 9 17 19 12 cloth_red
-3-5 box 7 20 8 16 21 13 gold
-3-5 box 7 23 9 7 23 9 gold
-3-5 box 11 23 9 12 23 9 gold
-3-5 box 16 23 9 16 23 9 gold
-3-5 box 7 22 9 8 22 9 gold
-3-5 box 10 22 9 13 22 9 gold
-3-5 box 15 22 9 16 22 9 gold
-3-5 cone 5 11 20 6 1.6 horn
-3-5 cone 19 11 20 6 1.6 horn
-3-5 box 11 20 7 12 21 7 cloth_red
-5 box 11 20 7 12 21 7 glow_red
+1 box 8 11 9 15 19 12 elf_stone
+1 box 9 10 9 14 10 12 elf_stone
+1 box 9 15 8 10 15 8 glow_jade
+1 box 13 15 8 14 15 8 glow_jade
+1 box 11 11 8 12 11 8 cloth_red
+1 box 11 13 8 12 14 8 elf_stone
+1 box 6 12 9 7 19 12 cloth_red
+1 box 16 12 9 17 19 12 cloth_red
+1 box 7 20 8 16 21 13 gold
+1 box 7 23 9 7 23 9 gold
+1 box 11 23 9 12 23 9 gold
+1 box 16 23 9 16 23 9 gold
+1 box 7 22 9 8 22 9 gold
+1 box 10 22 9 13 22 9 gold
+1 box 15 22 9 16 22 9 gold
+1 cone 5 11 20 6 1.6 horn
+1 cone 19 11 20 6 1.6 horn
+1 box 11 20 7 12 21 7 cloth_red
 
 # 가시덩굴
-1-2 box 2 2 11 5 3 12 leaf_deep
-1-2 box 18 2 11 21 3 12 leaf_deep
-1-2 box 3 4 12 4 7 12 leaf_deep
-1-2 box 19 4 12 20 7 12 leaf_deep
-1-2 cone 4.5 8 1 5 1.6 leaf_deep
-1-2 cone 19.5 8 1 5 1.6 leaf_deep
-1-5 box 1 3 10 1 4 11 horn
-1-5 box 22 3 10 22 4 11 horn
-3-5 box 1 2 8 3 4 11 leaf_deep
-3-5 box 20 2 8 22 4 11 leaf_deep
-3-5 box 3 2 3 5 6 8 leaf_deep
-3-5 box 18 2 3 20 6 8 leaf_deep
-3-5 box 5 5 2 7 8 4 leaf_deep
-3-5 box 16 5 2 18 8 4 leaf_deep
-3-5 box 6 8 3 7 10 5 leaf
-3-5 box 16 8 3 17 10 5 leaf
-3-5 box 0 5 9 2 10 11 leaf
-3-5 box 21 5 9 23 10 11 leaf
-3-5 box 2 7 5 2 8 5 horn
-3-5 box 21 7 5 21 8 5 horn
-3-5 box 4 7 4 4 9 4 horn
-3-5 box 19 7 4 19 9 4 horn
-3-5 box 8 6 2 9 6 2 horn
-3-5 box 14 6 2 15 6 2 horn
-3-5 box 5 3 1 5 3 2 horn
-3-5 box 18 3 1 18 3 2 horn
-3-5 box 7 11 4 7 12 4 horn
-3-5 box 16 11 4 16 12 4 horn
-3-5 box 0 11 10 0 13 10 horn
-3-5 box 23 11 10 23 13 10 horn
-4-5 box 2 2 3 2 4 5 horn
-4-5 box 21 2 3 21 4 5 horn
-5 box 6 11 3 6 11 5 glow_jade
-5 box 17 11 3 17 11 5 glow_jade
-5 box 3 25 14 4 27 15 glow_jade
-5 box 19 25 14 20 27 15 glow_jade
+1 box 1 3 10 1 4 11 horn
+1 box 22 3 10 22 4 11 horn
+1 box 1 2 8 3 4 11 leaf_deep
+1 box 20 2 8 22 4 11 leaf_deep
+1 box 3 2 3 5 6 8 leaf_deep
+1 box 18 2 3 20 6 8 leaf_deep
+1 box 5 5 2 7 8 4 leaf_deep
+1 box 16 5 2 18 8 4 leaf_deep
+1 box 6 8 3 7 10 5 leaf
+1 box 16 8 3 17 10 5 leaf
+1 box 0 5 9 2 10 11 leaf
+1 box 21 5 9 23 10 11 leaf
+1 box 2 7 5 2 8 5 horn
+1 box 21 7 5 21 8 5 horn
+1 box 4 7 4 4 9 4 horn
+1 box 19 7 4 19 9 4 horn
+1 box 8 6 2 9 6 2 horn
+1 box 14 6 2 15 6 2 horn
+1 box 5 3 1 5 3 2 horn
+1 box 18 3 1 18 3 2 horn
+1 box 7 11 4 7 12 4 horn
+1 box 16 11 4 16 12 4 horn
+1 box 0 11 10 0 13 10 horn
+1 box 23 11 10 23 13 10 horn
+1 box 2 2 3 2 4 5 horn
+1 box 21 2 3 21 4 5 horn

@@ -1,0 +1,100 @@
+# 맥주 저장고 (드워프 지원 장치, 2칸) — 돌 아치 아래 큰 맥주 통이 누워 있고 거품 넘치는 잔이 놓여 있다
+size 24 20 12
+levels 1
+piece ale_cellar
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 돌 아치
+1 box 0 2 7 23 16 11 granite
+1 box 0 2 7 23 3 11 granite_dark
+1 box 0 2 4 1 17 11 granite_dark
+1 box 22 2 4 23 17 11 granite_dark
+1 box 11 2 4 12 17 11 granite_dark
+1 box 0 17 4 23 18 11 brass
+1 box 0 19 6 23 19 11 granite_dark
+
+# 누운 큰 통
+1 box 4 5 3 8 5 8 wood
+1 box 15 5 3 19 5 8 wood
+1 box 3 6 3 9 6 8 wood
+1 box 14 6 3 20 6 8 wood
+1 box 2 7 3 10 10 8 wood
+1 box 13 7 3 21 10 8 wood
+1 box 3 11 3 9 11 8 wood
+1 box 14 11 3 20 11 8 wood
+1 box 4 12 3 8 12 8 wood
+1 box 15 12 3 19 12 8 wood
+1 box 5 4 4 7 4 4 iron
+1 box 16 4 4 18 4 4 iron
+1 box 3 5 4 9 5 4 iron
+1 box 14 5 4 20 5 4 iron
+1 box 2 6 4 10 11 4 iron
+1 box 13 6 4 21 11 4 iron
+1 box 3 12 4 9 12 4 iron
+1 box 14 12 4 20 12 4 iron
+1 box 5 13 4 7 13 4 iron
+1 box 16 13 4 18 13 4 iron
+1 box 5 4 7 7 4 7 iron
+1 box 16 4 7 18 4 7 iron
+1 box 3 5 7 9 5 7 iron
+1 box 14 5 7 20 5 7 iron
+1 box 2 6 7 10 11 7 iron
+1 box 13 6 7 21 11 7 iron
+1 box 3 12 7 9 12 7 iron
+1 box 14 12 7 20 12 7 iron
+1 box 5 13 7 7 13 7 iron
+1 box 16 13 7 18 13 7 iron
+1 box 4 5 2 8 5 2 wood_dark
+1 box 15 5 2 19 5 2 wood_dark
+1 box 3 6 2 9 7 2 wood_dark
+1 box 14 6 2 20 7 2 wood_dark
+1 box 2 8 2 10 9 2 wood_dark
+1 box 13 8 2 21 9 2 wood_dark
+1 box 3 10 2 9 11 2 wood_dark
+1 box 14 10 2 20 11 2 wood_dark
+1 box 4 12 2 8 12 2 wood_dark
+1 box 15 12 2 19 12 2 wood_dark
+1 box 5 6 2 7 6 2 plank
+1 box 16 6 2 18 6 2 plank
+1 box 4 7 2 8 7 2 plank
+1 box 15 7 2 19 7 2 plank
+1 box 3 8 2 9 9 2 plank
+1 box 14 8 2 20 9 2 plank
+1 box 4 10 2 8 10 2 plank
+1 box 15 10 2 19 10 2 plank
+1 box 5 11 2 7 11 2 plank
+1 box 16 11 2 18 11 2 plank
+1 box 6 5 2 6 12 2 wood_dark
+1 box 17 5 2 17 12 2 wood_dark
+1 box 3 2 3 9 4 8 wood_dark
+1 box 14 2 3 20 4 8 wood_dark
+
+# 꼭지와 흐르는 맥주
+1 box 6 6 0 6 7 1 brass
+1 box 17 6 0 17 7 1 brass
+1 box 6 8 1 6 9 1 copper
+1 box 17 8 1 17 9 1 copper
+1 box 6 3 0 6 5 0 glow_amber
+1 box 17 3 0 17 5 0 glow_amber
+
+# 잔
+1 cyl 6.5 1.5 2 3 1.4 wood
+1 cyl 17.5 1.5 2 3 1.4 wood
+1 box 5 4 0 7 4 2 cloth_white
+1 box 16 4 0 18 4 2 cloth_white
+1 box 6 5 1 7 5 1 cloth_white
+1 box 16 5 1 17 5 1 cloth_white
+
+# 쌓은 작은 통과 문장
+1 box 10 2 1 13 5 3 wood
+1 box 10 3 1 13 3 3 iron
+1 box 11 6 1 12 8 2 wood
+1 box 11 7 1 12 7 2 iron
+1 box 11 9 1 12 9 2 cloth_white
+1 box 9 11 3 14 16 3 cloth_orange
+1 box 10 12 2 13 15 2 wood
+1 box 10 15 2 13 15 2 cloth_white
+1 box 14 13 2 14 14 2 wood

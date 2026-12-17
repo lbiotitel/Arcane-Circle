@@ -1,0 +1,66 @@
+# 역병 쥐 굴 (언데드 막사, 2칸) — 썩은 치즈 더미에 뚫린 쥐구멍마다 붉은 눈이 반짝인다
+size 24 19 12
+levels 1
+piece plague_rat_burrow
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+
+# 흙 언덕
+1 box 1 2 4 22 6 11 dirt
+1 box 2 7 5 21 9 11 dirt
+1 box 4 10 6 18 12 10 moss
+1 box 7 13 7 15 14 10 dirt
+1 box 1 7 6 1 8 9 moss
+1 box 22 7 7 22 8 10 moss
+
+# 굴 세 개
+1 box 2 2 3 6 6 4 grave_dark
+1 box 3 2 2 5 5 4 window
+1 box 9 2 3 15 8 4 grave_dark
+1 box 10 2 2 14 7 4 window
+1 box 18 2 3 22 6 4 grave_dark
+1 box 19 2 2 21 5 4 window
+
+# 가운데 큰 쥐
+1 box 10 2 0 14 5 2 smoke
+1 box 11 3 0 13 4 0 grave
+1 box 10 5 0 10 5 0 glow_red
+1 box 14 5 0 14 5 0 glow_red
+1 box 12 3 0 12 3 0 cloth_crimson
+1 box 9 6 1 10 8 1 grave
+1 box 14 6 1 15 8 1 grave
+1 box 9 7 1 9 7 1 cloth_crimson
+1 box 15 7 1 15 7 1 cloth_crimson
+1 box 12 2 0 12 2 0 bone
+
+# 작은 쥐와 눈
+1 box 3 4 1 3 4 2 glow_red
+1 box 5 4 1 5 4 2 glow_red
+1 box 19 2 1 21 4 2 grave
+1 box 19 4 1 19 4 1 glow_red
+1 box 21 4 1 21 4 1 glow_red
+1 box 18 5 2 18 6 2 grave
+1 box 22 5 2 22 6 2 grave
+
+# 언덕 위 쥐와 치즈
+1 box 8 15 8 12 17 10 grave
+1 box 6 15 8 8 16 9 smoke
+1 box 6 16 8 6 16 8 glow_red
+1 box 8 17 8 8 18 8 smoke
+1 box 13 15 9 16 15 9 cloth_crimson
+1 box 16 13 9 17 14 9 cloth_crimson
+1 box 2 10 6 5 12 9 gold
+1 box 2 13 8 5 13 9 gold
+1 box 3 11 6 3 11 6 brass
+1 box 2 11 8 2 12 8 brass
+
+# 독통과 뼈
+1 box 18 10 7 21 13 10 wood_dark
+1 box 18 11 7 21 11 10 iron
+1 box 19 14 8 20 14 9 glow_green
+1 box 20 8 5 20 13 6 glow_green
+1 box 0 2 0 2 2 1 bone
+1 box 7 2 1 8 3 1 glow_green
+1 box 16 2 0 17 2 1 glow_green

@@ -20,7 +20,7 @@ MonoBehaviour:
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
-  faction: 0
+  faction: 1
   icon: {fileID: 21300000, guid: ddc8412e3caadba4291c2d7ac17fa0e1, type: 3}
   blockIcon: {fileID: 21300000, guid: f971bb3f2b2aa60488aa7bf763ac8a97, type: 3}
   color: {r: 0.63, g: 0.63, b: 0.61, a: 1}
@@ -39,11 +39,7 @@ MonoBehaviour:
   goldNeedsIntact: 0
   notSold: 0
   levelModels:
-  - {fileID: 6070712255149046164, guid: 32f41fc8570bfbb41b9c75804fd91633, type: 3}
-  - {fileID: 1709393486292751372, guid: 906465b157dde284d9bf84393f3ed106, type: 3}
-  - {fileID: 2979554339031277766, guid: a5a972ecdefc3ee46b71797a0f42f7d2, type: 3}
   - {fileID: 2307666384822708257, guid: bf17ed18228976749ba5392ab263d390, type: 3}
-  - {fileID: 6978571542016684425, guid: 23ce005028b633a4f807850020c34dc9, type: 3}
   unitAttack: {fileID: 11400000, guid: 706502a98a3b7774e8db809c8a2baa98, type: 2}
   unitSquad: 4
   unitCooldown: 8
@@ -51,6 +47,7 @@ MonoBehaviour:
   unitLifetime: 18
   unitRange: 2
   unitAnimator: {fileID: 22100000, guid: f8ccc2efbbb1ead49975a0b9a58bfcae, type: 2}
+  unitMove: 0
   unitScale: 1
   unitHpScale: 1
   references:

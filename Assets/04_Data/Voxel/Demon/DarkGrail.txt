@@ -1,0 +1,30 @@
+# 암흑 성배 (공용 지원 장치, 1칸) — 뿔과 해골로 장식한 검은 성배에 핏빛 어둠이 출렁인다
+size 12 22 12
+levels 1
+piece dark_grail
+
+# 바닥
+1 box 0 0 0 11 1 11 basalt_lava
+1 cyl 6 6.5 2 3 4.6 obsidian
+1 cyl 6 6.5 4 4 3 gold
+1 cyl 6 6.5 5 7 1.8 obsidian
+1 cyl 6 6.5 6 6 2.4 gold
+1 cyl 6 6.5 8 8 3.4 obsidian
+1 cyl 6 6.5 9 14 5 obsidian
+1 cyl 6 6.5 15 15 5.4 gold
+1 cyl 6 6.5 15 15 4.4 glow_red
+1 box 4 12 1 7 12 1 bone
+1 box 4 11 1 4 11 1 bone
+1 box 5 11 1 6 11 1 window
+1 box 7 11 1 7 11 1 bone
+1 box 4 10 1 7 10 1 bone
+1 box 5 9 1 6 9 1 bone
+1 box 0 11 5 0 16 6 horn
+1 box 11 11 5 11 16 6 horn
+1 box 0 17 5 1 19 6 horn
+1 box 10 17 5 11 19 6 horn
+1 cyl 6 6.5 16 16 2 cloth_crimson
+1 box 8 10 1 8 15 1 glow_red
+1 box 1 4 1 2 4 2 bone
+1 box 9 4 1 10 4 2 bone
+1 cyl 6 6.5 3 3 4.8 horn

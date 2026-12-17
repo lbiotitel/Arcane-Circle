@@ -1,0 +1,47 @@
+# 꽃의 샘 (엘프 지원 장치, 1칸) — 커다란 꽃 한가운데서 맑은 물이 솟는 샘
+size 12 19 12
+levels 1
+piece flower_spring
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 샘
+1 cyl 6 6 2 3 5.6 elf_stone
+1 cyl 6 6 3 3 4.6 glow_blue
+1 cyl 6 6 4 4 5.7 gold
+1 cyl 6 6 4 4 4.8 air
+
+# 꽃 받침과 꽃잎
+1 cyl 6 6 3 8 1.2 leaf_jade
+1 cyl 6 6 9 9 2.4 leaf_deep
+1 cyl 6 6 10 10 3.4 cloth_red
+1 box 1 10 1 3 12 3 cloth_red
+1 box 8 10 1 10 12 3 cloth_red
+1 box 1 10 8 3 12 10 cloth_red
+1 box 8 10 8 10 12 10 cloth_red
+1 box 0 11 5 2 13 6 cloth_white
+1 box 9 11 5 11 13 6 cloth_white
+1 box 5 11 0 6 13 2 cloth_white
+1 box 5 11 9 6 13 11 cloth_white
+1 cyl 6 6 11 11 2.6 cloth_white
+1 cyl 6 6 12 12 1.8 gold
+
+# 솟는 물
+1 box 5 12 5 6 17 6 glow_blue
+1 box 4 16 5 4 17 6 glow_ice
+1 box 7 16 5 7 17 6 glow_ice
+1 box 5 18 5 6 18 6 glow_ice
+1 box 3 14 5 3 16 5 glow_ice
+1 box 8 14 5 8 16 5 glow_ice
+1 box 4 4 4 4 9 4 glow_ice
+1 box 7 4 4 7 9 4 glow_ice
+
+# 둘레 풀꽃
+1 box 0 2 0 1 3 1 leaf_jade
+1 box 10 2 0 11 3 1 leaf_jade
+1 box 0 2 10 1 3 11 leaf_jade
+1 box 10 2 10 11 3 11 leaf_jade
+1 box 0 4 0 0 4 0 gold
+1 box 11 4 0 11 4 0 gold
+1 box 5 2 0 6 3 0 cloth_jade

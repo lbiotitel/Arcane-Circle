@@ -1,0 +1,48 @@
+# 피의 흡수관 (언데드 포탑, 1칸) — 피를 채운 유리통에서 뻗은 쌍바늘이 적을 겨눈다
+size 12 21 12
+levels 1
+piece blood_siphon
+head 6 10 6
+muzzle 6 14 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+
+# 받침과 피통
+1 cyl 6 6 2 3 4.8 grave_dark
+1 cyl 6 6 4 7 3.4 glow_red
+1 cyl 6 6 8 8 4.2 iron
+1 box 2 4 2 2 8 2 bone
+1 box 9 4 2 9 8 2 bone
+1 box 2 4 9 2 8 9 bone
+1 box 9 4 9 9 8 9 bone
+1 cyl 6 6 4 4 4 gold
+1 box 4 4 1 7 7 2 bone
+1 box 4 5 0 4 6 0 cloth_crimson
+1 box 7 5 0 7 6 0 cloth_crimson
+1 box 5 4 1 6 4 1 window
+1 box 0 2 4 1 8 6 copper
+1 box 1 8 4 2 9 6 copper
+1 box 10 2 0 11 4 1 cloth_crimson
+1 box 10 5 0 10 5 0 iron
+1 box 0 2 0 1 2 2 cloth_crimson
+
+# 머리: 주사 포
+1 head cyl 6 6 9 9 3.4 iron
+1 head box 3 10 3 8 11 8 grave_dark
+1 head box 3 12 2 8 16 8 glow_red
+1 head box 2 12 4 9 17 4 bone
+1 head box 2 12 8 9 17 8 bone
+1 head box 3 17 3 8 17 8 gold
+1 head box 4 12 9 7 15 9 iron
+1 head box 4 13 10 4 14 11 steel
+1 head box 7 13 10 7 14 11 steel
+1 head box 4 11 1 7 16 1 iron
+1 head box 5 13 0 6 14 0 gold
+1 head box 1 13 5 2 15 7 cloth_crimson
+1 head box 9 13 5 10 15 7 cloth_crimson
+1 head box 0 15 5 1 19 6 roof_crimson
+1 head box 10 15 5 11 19 6 roof_crimson
+1 head box 0 20 5 0 20 5 bone
+1 head box 11 20 5 11 20 5 bone
+1 head box 5 18 5 6 19 6 glow_red

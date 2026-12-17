@@ -1,0 +1,83 @@
+# 안개 장막 (엘프 지원 장치, 2칸) — 향로 둘이 뿜은 안개가 나무 사이로 낮게 깔린다
+size 24 16 12
+levels 1
+piece mist_veil
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 뒤 나무
+1 cyl 5 8.5 2 9 1.1 bark
+1 cyl 5 8.5 9 9 2.37 leaf_deep
+1 cyl 5 8.5 10 10 3.03 leaf_deep
+1 cyl 5 8.5 11 11 3.29 leaf_deep
+1 cyl 5 8.5 12 12 3.22 leaf_deep
+1 cyl 5 8.5 13 13 2.83 leaf_deep
+1 cyl 5 8.5 14 14 1.90 leaf_deep
+1 cyl 18.5 9 2 11 1.1 bark
+1 cyl 18.5 9 11 11 2.19 leaf_jade
+1 cyl 18.5 9 12 12 2.76 leaf_jade
+1 cyl 18.5 9 13 13 2.90 leaf_jade
+1 cyl 18.5 9 14 14 2.68 leaf_jade
+1 cyl 18.5 9 15 15 2.00 leaf_jade
+1 cyl 12 9 2 8 1.1 bark
+1 cyl 12 9 8 8 2.05 leaf_deep
+1 cyl 12 9 9 9 2.53 leaf_deep
+1 cyl 12 9 10 10 2.57 leaf_deep
+1 cyl 12 9 11 11 2.19 leaf_deep
+1 cyl 12 9 12 12 1.00 leaf_deep
+
+# 향로
+1 cyl 3.5 3 2 2 2.2 elf_stone
+1 cyl 20.5 3 2 2 2.2 elf_stone
+1 cyl 3.5 3 3 5 1.2 gold
+1 cyl 20.5 3 3 5 1.2 gold
+1 cyl 3.5 3 6 7 2 gold
+1 cyl 20.5 3 6 7 2 gold
+1 cyl 3.5 3 8 8 1.4 glow_jade
+1 cyl 20.5 3 8 8 1.4 glow_jade
+1 box 3 9 2 3 11 3 smoke
+1 box 20 9 2 20 11 3 smoke
+1 box 4 12 2 4 13 3 cloth_white
+1 box 19 12 2 19 13 3 cloth_white
+1 box 3 14 3 3 15 3 smoke
+1 box 20 14 3 20 15 3 smoke
+
+# 깔린 안개
+1 cyl 8.5 5 2 2 1.87 cloth_white
+1 cyl 8.5 5 3 3 2.35 cloth_white
+1 cyl 8.5 5 4 4 2.35 cloth_white
+1 cyl 8.5 5 5 5 1.87 cloth_white
+1 cyl 12.5 4.5 2 2 1.66 cloth_white
+1 cyl 12.5 4.5 3 3 2.60 cloth_white
+1 cyl 12.5 4.5 4 4 2.96 cloth_white
+1 cyl 12.5 4.5 5 5 2.96 cloth_white
+1 cyl 12.5 4.5 6 6 2.60 cloth_white
+1 cyl 12.5 4.5 7 7 1.66 cloth_white
+1 cyl 16 5.5 2 2 1.87 cloth_white
+1 cyl 16 5.5 3 3 2.35 cloth_white
+1 cyl 16 5.5 4 4 2.35 cloth_white
+1 cyl 16 5.5 5 5 1.87 cloth_white
+1 cyl 11 2.5 2 2 1.62 smoke
+1 cyl 11 2.5 3 3 1.90 smoke
+1 cyl 11 2.5 4 4 1.62 smoke
+1 cyl 15 2.5 2 2 1.37 cloth_white
+1 cyl 15 2.5 3 3 1.70 cloth_white
+1 cyl 15 2.5 4 4 1.37 cloth_white
+1 cyl 21 7 2 2 1.73 cloth_white
+1 cyl 21 7 3 3 2.00 cloth_white
+1 cyl 21 7 4 4 1.73 cloth_white
+1 cyl 2.5 8 2 2 1.73 cloth_white
+1 cyl 2.5 8 3 3 2.00 cloth_white
+1 cyl 2.5 8 4 4 1.73 cloth_white
+1 cyl 9 9 3 3 1.62 smoke
+1 cyl 9 9 4 4 1.90 smoke
+1 cyl 9 9 5 5 1.62 smoke
+1 cyl 15 9 3 3 1.62 smoke
+1 cyl 15 9 4 4 1.90 smoke
+1 cyl 15 9 5 5 1.62 smoke
+
+# 안개 속 눈빛
+1 box 11 6 1 11 6 2 glow_jade
+1 box 14 6 1 14 6 2 glow_jade

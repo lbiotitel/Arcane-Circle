@@ -1,0 +1,67 @@
+# 깃털 망토 (엘프 지원 장치, 1칸) — 옥빛 깃털을 겹겹이 단 망토를 걸어 둔 옷걸이
+size 12 21 12
+levels 1
+piece feather_cloak
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 받침
+1 cyl 6 6 2 2 4.2 elf_stone
+1 cyl 6 6 3 3 2.4 gold
+1 box 5 4 6 6 18 7 bark
+
+# 겹겹이 깃털
+1 box 1 4 5 10 6 9 leaf_deep
+1 box 1 3 4 1 5 4 cloth_white
+1 box 3 3 4 3 5 4 cloth_white
+1 box 5 3 4 5 5 4 cloth_white
+1 box 7 3 4 7 5 4 cloth_white
+1 box 9 3 4 9 5 4 cloth_white
+1 box 2 4 4 2 6 4 leaf_deep
+1 box 4 4 4 4 6 4 leaf_deep
+1 box 6 4 4 6 6 4 leaf_deep
+1 box 8 4 4 8 6 4 leaf_deep
+1 box 10 4 4 10 6 4 leaf_deep
+1 box 1 7 5 10 9 9 leaf_jade
+1 box 2 6 4 2 8 4 cloth_white
+1 box 4 6 4 4 8 4 cloth_white
+1 box 6 6 4 6 8 4 cloth_white
+1 box 8 6 4 8 8 4 cloth_white
+1 box 10 6 4 10 8 4 cloth_white
+1 box 1 7 4 1 9 4 leaf_jade
+1 box 3 7 4 3 9 4 leaf_jade
+1 box 5 7 4 5 9 4 leaf_jade
+1 box 7 7 4 7 9 4 leaf_jade
+1 box 9 7 4 9 9 4 leaf_jade
+1 box 2 10 5 9 12 8 cloth_jade
+1 box 2 9 4 2 11 4 cloth_white
+1 box 4 9 4 4 11 4 cloth_white
+1 box 6 9 4 6 11 4 cloth_white
+1 box 8 9 4 8 11 4 cloth_white
+1 box 3 10 4 3 12 4 cloth_jade
+1 box 5 10 4 5 12 4 cloth_jade
+1 box 7 10 4 7 12 4 cloth_jade
+1 box 9 10 4 9 12 4 cloth_jade
+1 box 2 13 5 9 15 8 leaf_jade
+1 box 3 12 4 3 14 4 cloth_white
+1 box 5 12 4 5 14 4 cloth_white
+1 box 7 12 4 7 14 4 cloth_white
+1 box 9 12 4 9 14 4 cloth_white
+1 box 2 13 4 2 15 4 leaf_jade
+1 box 4 13 4 4 15 4 leaf_jade
+1 box 6 13 4 6 15 4 leaf_jade
+1 box 8 13 4 8 15 4 leaf_jade
+
+# 깃과 여밈
+1 box 3 16 5 8 17 8 cloth_white
+1 box 4 18 5 7 18 8 gold
+1 box 1 15 5 2 17 8 gold
+1 box 9 15 5 10 17 8 gold
+1 box 5 14 3 6 16 4 gold
+1 box 5 15 2 6 15 3 glow_jade
+1 box 5 19 6 6 20 7 gold
+
+# 떨어진 깃털
+1 box 1 2 1 2 2 1 cloth_white
+1 box 8 2 1 10 2 1 cloth_jade

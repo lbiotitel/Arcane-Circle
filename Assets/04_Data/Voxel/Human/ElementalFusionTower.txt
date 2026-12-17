@@ -1,0 +1,62 @@
+# 원소 융합탑 (인간 포탑, 2칸) — 불·얼음·번개 제단의 힘이 탑 꼭대기에서 하나로 섞인다
+size 12 26 24
+levels 1
+piece elemental_fusion_tower
+head 6 17 17
+muzzle 6 21 22
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+
+# 흰 탑과 세 원소 띠
+1 cyl 6 17 2 15 4.3 cloth_white
+1 cyl 6 17 2 3 5.3 stone
+1 cyl 6 17 5 5 4.8 fire
+1 cyl 6 17 8 8 4.8 glow_ice
+1 cyl 6 17 11 11 4.8 glow_gold
+1 cyl 6 17 14 15 5.2 gold
+1 cyl 6 17 16 16 4 stone_dark
+
+# 앞 칸 불 제단
+1 cyl 2.5 3 2 4 2 stone
+1 cyl 2.5 3 5 5 2.4 gold
+1 cone 2.5 3 6 5 2 fire
+
+# 얼음 제단
+1 cyl 9.5 3 2 4 2 stone
+1 cyl 9.5 3 5 5 2.4 gold
+1 cone 9.5 3 6 5 2 crystal
+1 box 9 7 2 9 9 2 glow_ice
+
+# 번개 제단
+1 cyl 6 8 2 7 2 stone
+1 cyl 6 8 8 8 2.4 gold
+1 cyl 6 8 9 9 1.32 glow_gold
+1 cyl 6 8 10 10 1.94 glow_gold
+1 cyl 6 8 11 11 1.94 glow_gold
+1 cyl 6 8 12 12 1.32 glow_gold
+
+# 흐르는 원소 줄
+1 box 2 2 6 2 2 11 fire
+1 box 9 2 6 9 2 11 glow_ice
+1 box 5 2 10 6 2 12 glow_gold
+
+# 머리: 반은 불, 반은 얼음인 구슬
+1 head cyl 7 17 18 18 2.00 glow_ice
+1 head cyl 7 17 19 19 2.83 glow_ice
+1 head cyl 7 17 20 20 3.16 glow_ice
+1 head cyl 7 17 21 21 3.16 glow_ice
+1 head cyl 7 17 22 22 2.83 glow_ice
+1 head cyl 7 17 23 23 2.00 glow_ice
+1 head cyl 5 17 18 18 2.00 fire
+1 head cyl 5 17 19 19 2.83 fire
+1 head cyl 5 17 20 20 3.16 fire
+1 head cyl 5 17 21 21 3.16 fire
+1 head cyl 5 17 22 22 2.83 fire
+1 head cyl 5 17 23 23 2.00 fire
+1 head cyl 6 17 17 17 3 gold
+1 head cyl 6 17 20 21 4.7 gold
+1 head cyl 6 17 24 24 1.5 gold
+1 head cone 6 17 25 2 1.4 glow_gold
+1 head box 5 20 21 6 21 22 glow_gold

@@ -1,0 +1,53 @@
+# 역병 가마솥 (공용 지원 장치, 2x2칸) — 초록 독이 끓어 넘치는 큰 가마솥과 해골
+size 24 25 24
+levels 1
+piece plague_cauldron
+
+# 바닥
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+1 box 0 0 0 11 1 11 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+1 cyl 12 12 2 2 9 cobble
+1 cyl 12 12 3 4 7.6 fire
+1 cyl 12 12 5 5 8 iron
+1 cyl 12 12 6 13 10 iron
+1 cyl 12 12 9 9 10.4 rust
+1 cyl 12 12 14 15 10.8 coal
+1 cyl 12 12 15 15 9 glow_green
+1 box 4 2 4 6 5 6 stone_dark
+1 box 17 2 4 19 5 6 stone_dark
+1 box 4 2 17 6 5 19 stone_dark
+1 box 17 2 17 19 5 19 stone_dark
+
+# 넘치는 독과 거품
+1 box 7 11 1 9 14 2 glow_green
+1 box 8 8 1 8 10 1 glow_green
+1 box 14 12 1 15 14 2 glow_green
+1 box 0 11 11 1 14 13 glow_green
+1 cyl 8 9 16 17 2 leaf
+1 cyl 15 15 16 18 2.4 leaf
+1 cyl 16 9 16 16 1.6 cloth_green
+1 box 11 16 11 11 23 12 wood
+1 box 10 23 11 12 24 12 bone
+1 box 11 12 0 13 12 1 bone
+1 box 10 11 0 14 11 1 bone
+1 box 10 10 0 10 10 1 bone
+1 box 11 10 0 11 10 1 window
+1 box 12 10 0 12 10 1 bone
+1 box 13 10 0 13 10 1 window
+1 box 14 10 0 14 10 1 bone
+1 box 10 9 0 11 9 1 bone
+1 box 13 9 0 14 9 1 bone
+1 box 11 8 0 13 8 1 bone
+1 box 2 1 2 3 2 3 bone
+1 box 20 1 2 21 2 3 bone
+1 box 1 2 1 3 4 3 bone
+1 box 20 2 1 22 4 3 bone
+1 box 1 3 0 1 3 1 window
+1 box 22 3 0 22 3 1 window
+1 box 3 3 0 3 3 1 window
+1 box 20 3 0 20 3 1 window
+1 box 0 13 9 1 14 9 bone
+1 box 22 13 9 23 14 9 bone
+1 cyl 12 12 14 14 11 grave_bone

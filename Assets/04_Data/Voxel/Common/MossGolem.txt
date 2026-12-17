@@ -1,49 +1,34 @@
 # 이끼 골렘 (공용 장갑, 1칸) — 이끼 룬석이 깨어나 일어선 돌 골렘, 머리에 새싹이 돋았다
 size 12 23 12
+levels 1
 piece moss_golem
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 3 1 5 4 3 7 cobble
-1-2 box 7 1 5 8 3 7 cobble
-1-2 box 2 4 4 9 8 8 cobble
-1-2 box 3 9 4 8 11 7 moss
-1-2 box 4 9 3 4 9 3 glow_green
-1-2 box 7 9 3 7 9 3 glow_green
-1-2 box 0 3 5 1 7 7 cobble
-1-2 box 10 3 5 11 7 7 cobble
-3-5 box 2 2 4 4 5 8 cobble
-3-5 box 7 2 4 9 5 8 cobble
-3-5 box 1 6 3 10 12 9 cobble
-3-5 box 2 6 2 9 8 9 stone_dark
-3-5 box 0 4 3 1 13 7 cobble
-3-5 box 10 4 3 11 13 7 cobble
-3-5 box 0 2 1 1 5 5 stone
-3-5 box 10 2 1 11 5 5 stone
-3-5 box 3 12 2 8 16 7 cobble
-3-5 box 3 13 1 8 13 2 stone_dark
-3-5 box 4 14 1 4 15 2 glow_green
-3-5 box 7 14 1 7 15 2 glow_green
-3-5 box 5 14 1 5 14 2 coal
-3-5 box 6 14 1 6 14 2 coal
+1 box 0 0 0 11 1 11 stone_gold
+1 box 2 2 4 4 5 8 cobble
+1 box 7 2 4 9 5 8 cobble
+1 box 1 6 3 10 12 9 cobble
+1 box 2 6 2 9 8 9 stone_dark
+1 box 0 4 3 1 13 7 cobble
+1 box 10 4 3 11 13 7 cobble
+1 box 0 2 1 1 5 5 stone
+1 box 10 2 1 11 5 5 stone
+1 box 3 12 2 8 16 7 cobble
+1 box 3 13 1 8 13 2 stone_dark
+1 box 4 14 1 4 15 2 glow_green
+1 box 7 14 1 7 15 2 glow_green
+1 box 5 14 1 5 14 2 coal
+1 box 6 14 1 6 14 2 coal
 
 # 이끼와 새싹
-3-5 box 3 17 2 8 17 7 moss
-3-5 box 0 14 3 2 14 8 moss
-3-5 box 8 13 8 11 14 9 moss
-3-5 box 1 11 2 3 12 2 moss
-3-5 box 8 9 2 9 11 2 moss
-3-5 box 5 18 4 5 20 4 leaf
-3-5 box 6 20 4 8 21 5 leaf
-3-5 box 3 20 4 4 21 5 leaf
-3-5 box 5 9 2 6 10 2 glow_green
-4-5 box 8 18 5 8 18 5 cloth_white
-4-5 box 4 8 1 7 11 2 stone_gold
-5 box 5 9 1 6 10 1 glow_green
-5 box 5 21 4 5 22 4 glow_green
-5 box 0 5 0 1 5 1 glow_green
-5 box 10 5 0 11 5 1 glow_green
+1 box 3 17 2 8 17 7 moss
+1 box 0 14 3 2 14 8 moss
+1 box 8 13 8 11 14 9 moss
+1 box 1 11 2 3 12 2 moss
+1 box 8 9 2 9 11 2 moss
+1 box 5 18 4 5 20 4 leaf
+1 box 6 20 4 8 21 5 leaf
+1 box 3 20 4 4 21 5 leaf
+1 box 5 9 2 6 10 2 glow_green
+1 box 8 18 5 8 18 5 cloth_white
+1 box 4 8 1 7 11 2 stone_gold

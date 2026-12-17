@@ -1,0 +1,103 @@
+# 트레뷰셋 (인간 포탑, 3칸) — 높은 세모 틀에서 쇠추를 단 긴 팔이 돌을 쏘아 올린다
+size 24 24 24
+levels 1
+piece trebuchet
+head 6 4 13
+muzzle 6 20 17
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+
+# 왼쪽 두 칸 받침 틀
+1 box 1 2 1 2 3 22 wood
+1 box 9 2 1 10 3 22 wood
+1 box 1 2 1 10 3 2 wood_dark
+1 box 1 2 21 10 3 22 wood_dark
+1 cyl 6 13 2 3 4 stone
+1 box 0 2 0 2 4 2 iron
+1 box 9 2 0 11 4 2 iron
+1 box 4 2 0 7 4 0 cloth_blue
+1 box 5 3 0 6 3 0 gold
+
+# 오른쪽 칸 돌더미
+1 box 13 2 12 22 3 22 wood
+1 cyl 15.5 15 3 3 1.47 cobble
+1 cyl 15.5 15 4 4 2.04 cobble
+1 cyl 15.5 15 5 5 2.04 cobble
+1 cyl 15.5 15 6 6 1.47 cobble
+1 cyl 20 15 3 3 1.47 cobble
+1 cyl 20 15 4 4 2.04 cobble
+1 cyl 20 15 5 5 2.04 cobble
+1 cyl 20 15 6 6 1.47 cobble
+1 cyl 15.5 19.5 3 3 1.47 cobble
+1 cyl 15.5 19.5 4 4 2.04 cobble
+1 cyl 15.5 19.5 5 5 2.04 cobble
+1 cyl 15.5 19.5 6 6 1.47 cobble
+1 cyl 20 19.5 3 3 1.47 cobble
+1 cyl 20 19.5 4 4 2.04 cobble
+1 cyl 20 19.5 5 5 2.04 cobble
+1 cyl 20 19.5 6 6 1.47 cobble
+1 cyl 17.8 17.2 6 6 1.08 cobble
+1 cyl 17.8 17.2 7 7 1.94 cobble
+1 cyl 17.8 17.2 8 8 2.09 cobble
+1 cyl 17.8 17.2 9 9 1.72 cobble
+1 box 13 4 12 13 5 12 gold
+1 box 22 4 12 22 5 12 gold
+1 box 16 2 11 19 3 12 air
+1 box 16 2 12 19 3 12 cloth_blue
+1 box 17 2 12 18 3 12 gold
+
+# 머리: 세모 틀
+1 head cyl 6 13 4 4 4.2 iron
+1 head box 1 4 8 2 5 18 wood_dark
+1 head box 9 4 8 10 5 18 wood_dark
+1 head box 1 5 8 2 8 9 wood
+1 head box 1 8 9 2 11 10 wood
+1 head box 1 11 10 2 14 11 wood
+1 head box 1 14 11 2 17 12 wood
+1 head box 9 5 8 10 8 9 wood
+1 head box 9 8 9 10 11 10 wood
+1 head box 9 11 10 10 14 11 wood
+1 head box 9 14 11 10 17 12 wood
+1 head box 1 5 17 2 8 18 wood
+1 head box 1 8 16 2 11 17 wood
+1 head box 1 11 15 2 14 16 wood
+1 head box 1 14 14 2 17 15 wood
+1 head box 9 5 17 10 8 18 wood
+1 head box 9 8 16 10 11 17 wood
+1 head box 9 11 15 10 14 16 wood
+1 head box 9 14 14 10 17 15 wood
+1 head box 1 16 12 10 18 14 wood_dark
+1 head box 1 17 11 2 18 15 gold
+1 head box 9 17 11 10 18 15 gold
+
+# 머리: 긴 팔과 쇠추
+1 head box 5 8 3 6 9 4 wood
+1 head box 5 9 4 6 10 5 wood
+1 head box 5 10 5 6 11 6 wood
+1 head box 5 11 6 6 12 7 wood
+1 head box 5 12 7 6 13 8 wood
+1 head box 5 13 8 6 14 9 wood
+1 head box 5 14 9 6 15 10 wood
+1 head box 5 15 10 6 16 11 wood
+1 head box 5 16 11 6 17 12 wood
+1 head box 5 17 12 6 18 13 wood
+1 head box 5 18 13 6 19 14 wood
+1 head box 5 19 14 6 20 15 wood
+1 head box 5 20 15 6 21 16 wood
+1 head box 5 21 16 6 22 17 wood
+1 head box 5 22 17 6 23 18 wood
+1 head box 4 16 12 7 18 14 iron
+1 head box 5 8 2 6 8 3 gold
+1 head box 3 17 17 8 22 21 iron
+1 head box 3 19 17 8 19 21 gold
+1 head box 4 20 16 7 22 16 cloth_blue
+1 head box 3 23 17 8 23 21 steel
+1 head box 5 6 1 6 7 2 rope
+1 head box 4 5 0 7 5 4 leather
+1 head cyl 6 2 5 5 0.80 cobble
+1 head cyl 6 2 6 6 1.62 cobble
+1 head cyl 6 2 7 7 1.62 cobble
+1 head cyl 6 2 8 8 0.80 cobble

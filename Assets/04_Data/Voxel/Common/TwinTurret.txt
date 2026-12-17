@@ -1,180 +1,64 @@
 # 쌍포탑 (공용 포탑, 세로 2칸) — 바퀴 포가 위에서 나란한 두 포신이 돈다
 size 12 17 24
+levels 1
 piece twin_turret
-head 6 4 12 1
-head 6 6 12 2
-head 6 8 12 3
-head 6 10 12 4-5
-muzzle 6 7 23 1
-muzzle 6 9 23 2
-muzzle 6 11 23 3
-muzzle 6 13 23 4-5
+head 6 10 12
+muzzle 6 13 23
 
 # 바닥
-1 box 0 0 12 11 0 23 plank
-1 box 0 0 0 11 0 11 plank
-2 box 0 0 12 11 0 23 plank
-3 box 0 0 12 11 1 23 stone_dark
-4-5 box 0 0 12 11 1 23 stone_gold
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 받침
-1 box 3 1 4 8 3 19 wood
-2 box 2 2 3 9 5 20 wood
-3 box 2 2 2 9 7 21 wood
-4-5 box 2 2 2 9 9 21 wood
-2 box 2 3 3 9 3 20 wood_dark
-3 box 2 4 2 9 4 21 iron
-4-5 box 2 4 2 9 4 21 gold
-4-5 box 2 8 2 9 8 21 gold
-1 box 1 1 5 1 3 7 wood_dark
-1 box 1 1 6 1 2 6 iron
-2 box 1 1 5 1 4 7 wood_dark
-2 box 1 2 4 1 3 8 wood_dark
-2 box 1 2 6 1 3 6 iron
-3 box 1 1 4 1 6 8 wood_dark
-3 box 1 2 3 1 5 9 wood_dark
-3 box 1 3 6 1 4 6 gold
-4-5 box 1 1 4 1 6 8 wood_dark
-4-5 box 1 2 3 1 5 9 wood_dark
-4-5 box 1 3 6 1 4 6 gold
-1 box 10 1 5 10 3 7 wood_dark
-1 box 10 1 6 10 2 6 iron
-2 box 10 1 5 10 4 7 wood_dark
-2 box 10 2 4 10 3 8 wood_dark
-2 box 10 2 6 10 3 6 iron
-3 box 10 1 4 10 6 8 wood_dark
-3 box 10 2 3 10 5 9 wood_dark
-3 box 10 3 6 10 4 6 gold
-4-5 box 10 1 4 10 6 8 wood_dark
-4-5 box 10 2 3 10 5 9 wood_dark
-4-5 box 10 3 6 10 4 6 gold
-1 box 1 1 16 1 3 18 wood_dark
-1 box 1 1 17 1 2 17 iron
-2 box 1 1 16 1 4 18 wood_dark
-2 box 1 2 15 1 3 19 wood_dark
-2 box 1 2 17 1 3 17 iron
-3 box 1 1 15 1 6 19 wood_dark
-3 box 1 2 14 1 5 20 wood_dark
-3 box 1 3 17 1 4 17 gold
-4-5 box 1 1 15 1 6 19 wood_dark
-4-5 box 1 2 14 1 5 20 wood_dark
-4-5 box 1 3 17 1 4 17 gold
-1 box 10 1 16 10 3 18 wood_dark
-1 box 10 1 17 10 2 17 iron
-2 box 10 1 16 10 4 18 wood_dark
-2 box 10 2 15 10 3 19 wood_dark
-2 box 10 2 17 10 3 17 iron
-3 box 10 1 15 10 6 19 wood_dark
-3 box 10 2 14 10 5 20 wood_dark
-3 box 10 3 17 10 4 17 gold
-4-5 box 10 1 15 10 6 19 wood_dark
-4-5 box 10 2 14 10 5 20 wood_dark
-4-5 box 10 3 17 10 4 17 gold
-1 cyl 6 12 3 3 3 wood_dark
-2 cyl 6 12 5 5 3.6 iron
-3 cyl 6 12 7 7 4 iron
-4-5 cyl 6 12 9 9 4.4 gold
-5 box 2 6 2 9 6 2 glow_gold
+1 box 2 2 2 9 9 21 wood
+1 box 2 4 2 9 4 21 gold
+1 box 2 8 2 9 8 21 gold
+1 box 1 1 4 1 6 8 wood_dark
+1 box 1 2 3 1 5 9 wood_dark
+1 box 1 3 6 1 4 6 gold
+1 box 10 1 4 10 6 8 wood_dark
+1 box 10 2 3 10 5 9 wood_dark
+1 box 10 3 6 10 4 6 gold
+1 box 1 1 15 1 6 19 wood_dark
+1 box 1 2 14 1 5 20 wood_dark
+1 box 1 3 17 1 4 17 gold
+1 box 10 1 15 10 6 19 wood_dark
+1 box 10 2 14 10 5 20 wood_dark
+1 box 10 3 17 10 4 17 gold
+1 cyl 6 12 9 9 4.4 gold
 
 # 머리와 몸
-1 head box 2 4 7 9 7 14 iron
-2 head box 2 6 7 9 9 14 iron
-3 head box 2 8 7 9 11 14 iron
-4-5 head box 2 10 7 9 13 14 iron
-1 head box 3 8 8 8 8 13 wood
-2 head box 3 10 8 8 10 13 wood
-3 head box 3 12 8 8 12 13 wood
-4-5 head box 3 14 8 8 14 13 wood
-1 head box 2 4 4 3 4 20 steel
-2 head box 2 6 4 3 6 20 steel
-3 head box 2 8 4 3 8 20 steel
-4-5 head box 2 10 4 3 10 20 steel
-1 head box 1 5 4 4 6 20 steel
-2 head box 1 7 4 4 8 20 steel
-3 head box 1 9 4 4 10 20 steel
-4-5 head box 1 11 4 4 12 20 steel
-1 head box 2 7 4 3 7 20 steel
-2 head box 2 9 4 3 9 20 steel
-3 head box 2 11 4 3 11 20 steel
-4-5 head box 2 13 4 3 13 20 steel
-1 head box 8 4 4 9 4 20 steel
-2 head box 8 6 4 9 6 20 steel
-3 head box 8 8 4 9 8 20 steel
-4-5 head box 8 10 4 9 10 20 steel
-1 head box 7 5 4 10 6 20 steel
-2 head box 7 7 4 10 8 20 steel
-3 head box 7 9 4 10 10 20 steel
-4-5 head box 7 11 4 10 12 20 steel
-1 head box 8 7 4 9 7 20 steel
-2 head box 8 9 4 9 9 20 steel
-3 head box 8 11 4 9 11 20 steel
-4-5 head box 8 13 4 9 13 20 steel
-1 head box 1 5 12 4 7 12 iron
-2 head box 1 7 12 4 9 12 iron
-3 head box 1 9 12 4 11 12 iron
-4-5 head box 1 11 12 4 13 12 iron
-1 head box 7 5 12 10 7 12 iron
-2 head box 7 7 12 10 9 12 iron
-3 head box 7 9 12 10 11 12 iron
-4-5 head box 7 11 12 10 13 12 iron
-1 head box 2 5 20 3 6 20 coal
-2 head box 2 7 20 3 8 20 coal
-3 head box 2 9 20 3 10 20 coal
-4-5 head box 2 11 20 3 12 20 coal
-1 head box 8 5 20 9 6 20 coal
-2 head box 8 7 20 9 8 20 coal
-3 head box 8 9 20 9 10 20 coal
-4-5 head box 8 11 20 9 12 20 coal
-2 head box 2 6 19 3 6 21 iron
-3 head box 2 8 19 3 8 21 iron
-4-5 head box 2 10 19 3 10 21 iron
-2 head box 1 7 19 4 8 21 iron
-3 head box 1 9 19 4 10 21 iron
-4-5 head box 1 11 19 4 12 21 iron
-2 head box 2 9 19 3 9 21 iron
-3 head box 2 11 19 3 11 21 iron
-4-5 head box 2 13 19 3 13 21 iron
-2 head box 8 6 19 9 6 21 iron
-3 head box 8 8 19 9 8 21 iron
-4-5 head box 8 10 19 9 10 21 iron
-2 head box 7 7 19 10 8 21 iron
-3 head box 7 9 19 10 10 21 iron
-4-5 head box 7 11 19 10 12 21 iron
-2 head box 8 9 19 9 9 21 iron
-3 head box 8 11 19 9 11 21 iron
-4-5 head box 8 13 19 9 13 21 iron
-2 head box 2 7 21 3 8 21 coal
-3 head box 2 9 21 3 10 21 coal
-4-5 head box 2 11 21 3 12 21 coal
-2 head box 8 7 21 9 8 21 coal
-3 head box 8 9 21 9 10 21 coal
-4-5 head box 8 11 21 9 12 21 coal
-3 head box 2 8 15 3 8 16 brass
-4-5 head box 2 10 15 3 10 16 brass
-3 head box 1 9 15 4 10 16 brass
-4-5 head box 1 11 15 4 12 16 brass
-3 head box 2 11 15 3 11 16 brass
-4-5 head box 2 13 15 3 13 16 brass
-3 head box 8 8 15 9 8 16 brass
-4-5 head box 8 10 15 9 10 16 brass
-3 head box 7 9 15 10 10 16 brass
-4-5 head box 7 11 15 10 12 16 brass
-3 head box 8 11 15 9 11 16 brass
-4-5 head box 8 13 15 9 13 16 brass
-3 head box 4 12 7 7 14 11 roof_blue
-4-5 head box 4 14 7 7 16 11 roof_blue
-4-5 head box 2 10 4 3 10 5 gold
-4-5 head box 1 11 4 4 12 5 gold
-4-5 head box 2 13 4 3 13 5 gold
-4-5 head box 8 10 4 9 10 5 gold
-4-5 head box 7 11 4 10 12 5 gold
-4-5 head box 8 13 4 9 13 5 gold
-4-5 head box 5 14 6 6 15 6 gold
-5 head box 2 11 22 3 12 22 fire
-5 head box 8 11 22 9 12 22 fire
-5 head box 2 11 3 3 12 3 glow_gold
-5 head box 8 11 3 9 12 3 glow_gold
+1 head box 2 10 7 9 13 14 iron
+1 head box 3 14 8 8 14 13 wood
+1 head box 2 10 4 3 10 20 steel
+1 head box 1 11 4 4 12 20 steel
+1 head box 2 13 4 3 13 20 steel
+1 head box 8 10 4 9 10 20 steel
+1 head box 7 11 4 10 12 20 steel
+1 head box 8 13 4 9 13 20 steel
+1 head box 1 11 12 4 13 12 iron
+1 head box 7 11 12 10 13 12 iron
+1 head box 2 11 20 3 12 20 coal
+1 head box 8 11 20 9 12 20 coal
+1 head box 2 10 19 3 10 21 iron
+1 head box 1 11 19 4 12 21 iron
+1 head box 2 13 19 3 13 21 iron
+1 head box 8 10 19 9 10 21 iron
+1 head box 7 11 19 10 12 21 iron
+1 head box 8 13 19 9 13 21 iron
+1 head box 2 11 21 3 12 21 coal
+1 head box 8 11 21 9 12 21 coal
+1 head box 2 10 15 3 10 16 brass
+1 head box 1 11 15 4 12 16 brass
+1 head box 2 13 15 3 13 16 brass
+1 head box 8 10 15 9 10 16 brass
+1 head box 7 11 15 10 12 16 brass
+1 head box 8 13 15 9 13 16 brass
+1 head box 4 14 7 7 16 11 roof_blue
+1 head box 2 10 4 3 10 5 gold
+1 head box 1 11 4 4 12 5 gold
+1 head box 2 13 4 3 13 5 gold
+1 head box 8 10 4 9 10 5 gold
+1 head box 7 11 4 10 12 5 gold
+1 head box 8 13 4 9 13 5 gold
+1 head box 5 14 6 6 15 6 gold

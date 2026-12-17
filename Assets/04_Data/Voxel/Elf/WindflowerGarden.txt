@@ -1,0 +1,82 @@
+# 바람꽃 화원 (엘프 지원 장치, 2칸) — 바람에 기운 꽃들이 핀 화원과 흰 아치
+size 24 19 12
+levels 1
+piece windflower_garden
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 꽃밭 틀
+1 box 0 2 0 23 3 11 elf_stone
+1 box 1 3 1 22 3 10 soil
+1 box 0 4 0 23 4 0 bark_pale
+1 box 0 4 11 23 4 11 bark_pale
+1 box 0 4 0 0 4 11 bark_pale
+1 box 23 4 0 23 4 11 bark_pale
+1 box 0 5 0 0 5 0 gold
+1 box 23 5 0 23 5 0 gold
+1 box 0 5 11 0 5 11 gold
+1 box 23 5 11 23 5 11 gold
+
+# 아치
+1 box 7 4 7 8 14 8 cloth_white
+1 box 15 4 7 16 14 8 cloth_white
+1 box 8 15 7 15 16 8 cloth_white
+1 box 10 17 7 13 17 8 cloth_white
+1 box 7 10 6 8 12 6 leaf_jade
+1 box 15 10 6 16 12 6 leaf_jade
+1 box 9 15 6 12 16 6 leaf_jade
+1 box 14 16 6 15 17 6 leaf_jade
+1 box 11 17 6 12 18 7 gold
+1 box 8 13 6 8 13 6 cloth_red
+1 box 13 15 6 13 15 6 cloth_red
+
+# 길
+1 box 10 3 1 13 3 10 elf_stone
+1 box 11 4 4 12 5 5 gold
+1 box 11 6 4 12 7 5 glow_jade
+
+# 바람꽃
+1 box 2 4 2 2 7 2 leaf_jade
+1 box 2 8 2 3 8 3 cloth_red
+1 box 3 9 2 4 9 3 cloth_red
+1 box 3 8 2 3 8 2 gold
+1 box 4 4 5 4 9 5 leaf_jade
+1 box 4 10 5 5 10 6 cloth_white
+1 box 5 11 5 6 11 6 cloth_white
+1 box 5 10 5 5 10 5 gold
+1 box 2 4 8 2 10 8 leaf_jade
+1 box 2 11 8 3 11 9 cloth_jade
+1 box 3 12 8 4 12 9 cloth_jade
+1 box 3 11 8 3 11 8 gold
+1 box 6 4 2 6 6 2 leaf_jade
+1 box 6 7 2 7 7 3 gold
+1 box 7 8 2 8 8 3 gold
+1 box 7 7 2 7 7 2 gold
+1 box 15 4 2 15 7 2 leaf_jade
+1 box 15 8 2 16 8 3 cloth_white
+1 box 16 9 2 17 9 3 cloth_white
+1 box 16 8 2 16 8 2 gold
+1 box 18 4 4 18 9 4 leaf_jade
+1 box 18 10 4 19 10 5 cloth_red
+1 box 19 11 4 20 11 5 cloth_red
+1 box 19 10 4 19 10 4 gold
+1 box 20 4 2 20 6 2 leaf_jade
+1 box 20 7 2 21 7 3 cloth_jade
+1 box 21 8 2 22 8 3 cloth_jade
+1 box 21 7 2 21 7 2 gold
+1 box 16 4 9 16 10 9 leaf_jade
+1 box 16 11 9 17 11 10 gold
+1 box 17 12 9 18 12 10 gold
+1 box 17 11 9 17 11 9 gold
+1 box 20 4 8 20 10 8 leaf_jade
+1 box 20 11 8 21 11 9 cloth_white
+1 box 21 12 8 22 12 9 cloth_white
+1 box 21 11 8 21 11 8 gold
+
+# 덤불
+1 box 3 4 3 6 4 4 leaf_deep
+1 box 16 4 6 21 5 7 leaf_deep
+1 box 1 4 6 3 5 7 leaf_deep
+1 box 15 4 4 17 4 5 leaf_jade

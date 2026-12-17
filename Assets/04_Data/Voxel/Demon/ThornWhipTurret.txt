@@ -1,0 +1,54 @@
+# 가시 채찍 포탑 (데몬 포탑, 1칸) — 살덩이 뿌리에서 뻗은 가시 채찍이 휘어져 적을 노린다
+size 12 22 12
+levels 1
+piece thorn_whip_turret
+head 6 9 6
+muzzle 6 15 11.5
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 뿌리와 가시 울
+1 cyl 6 6 2 3 4.8 basalt
+1 cyl 6 6 4 6 3.8 roof_crimson
+1 cyl 6 6 7 7 3 cloth_crimson
+1 box 1 2 1 2 7 2 horn
+1 box 9 2 1 10 7 2 horn
+1 box 1 2 9 2 7 10 horn
+1 box 9 2 9 10 7 10 horn
+1 box 2 8 2 2 9 2 horn
+1 box 9 8 2 9 9 2 horn
+1 box 2 8 9 2 9 9 horn
+1 box 9 8 9 9 9 9 horn
+1 box 0 4 5 2 5 6 horn
+1 box 9 4 5 11 5 6 horn
+1 box 5 4 0 6 5 2 horn
+1 box 4 5 2 4 6 2 glow_red
+1 box 7 5 2 7 6 2 glow_red
+1 box 5 2 1 6 3 1 lava
+
+# 머리: 채찍 줄기
+1 head cyl 6 6 8 8 3.2 obsidian
+1 head box 4 9 3 7 12 6 roof_crimson
+1 head box 4 13 2 7 16 4 roof_crimson
+1 head box 4 17 3 7 19 6 cloth_crimson
+1 head box 4 17 7 7 19 8 roof_crimson
+1 head box 5 15 8 6 18 9 cloth_crimson
+1 head box 5 14 9 6 16 10 cloth_crimson
+1 head box 5 15 11 6 15 11 steel
+
+# 가시
+1 head box 2 11 4 3 11 4 horn
+1 head box 8 11 4 9 11 4 horn
+1 head box 2 15 3 3 15 3 horn
+1 head box 8 15 3 9 15 3 horn
+1 head box 3 18 5 3 18 5 horn
+1 head box 8 18 5 8 18 5 horn
+1 head box 3 18 8 3 18 8 horn
+1 head box 8 18 8 8 18 8 horn
+1 head box 5 20 4 6 21 4 horn
+1 head box 5 20 7 6 20 7 horn
+1 head box 5 14 0 6 14 1 horn
+1 head box 5 10 1 6 10 2 horn
+1 head box 4 16 9 4 16 9 horn
+1 head box 7 16 9 7 16 9 horn

@@ -1,0 +1,76 @@
+# 핏빛 무도회 (언데드 지원 장치, 2칸) — 샹들리에 아래 피의 무도회장에서 드레스와 망토가 춤춘다
+size 24 21 12
+levels 1
+piece crimson_ball
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+
+# 무대와 뒷벽
+1 box 1 2 1 22 3 10 grave_dark
+1 box 2 4 1 3 4 9 cloth_crimson
+1 box 6 4 1 7 4 9 cloth_crimson
+1 box 10 4 1 11 4 9 cloth_crimson
+1 box 14 4 1 15 4 9 cloth_crimson
+1 box 18 4 1 19 4 9 cloth_crimson
+1 box 4 4 1 5 4 9 cloth_white
+1 box 8 4 1 9 4 9 cloth_white
+1 box 12 4 1 13 4 9 cloth_white
+1 box 16 4 1 17 4 9 cloth_white
+1 box 20 4 1 21 4 9 cloth_white
+1 box 1 4 10 22 14 11 grave
+1 box 1 15 9 22 16 11 bone
+1 box 3 5 9 8 14 9 roof_crimson
+1 box 15 5 9 20 14 9 roof_crimson
+1 box 9 5 9 14 13 9 glow_red
+1 box 11 5 9 12 13 9 iron
+1 box 9 14 9 14 14 9 gold
+1 box 0 2 8 1 17 11 grave_dark
+1 box 22 2 8 23 17 11 grave_dark
+1 box 0 18 9 1 20 10 bone
+1 box 22 18 9 23 20 10 bone
+1 box 3 5 8 3 14 8 gold
+1 box 20 5 8 20 14 8 gold
+1 box 8 5 8 8 14 8 gold
+1 box 15 5 8 15 14 8 gold
+
+# 샹들리에
+1 box 11 19 4 12 19 10 iron
+1 box 11 15 4 12 18 5 gold
+1 box 7 14 4 16 14 5 gold
+1 box 11 14 1 12 14 8 gold
+1 box 7 15 4 7 16 4 glow_red
+1 box 10 15 4 10 16 4 glow_red
+1 box 13 15 4 13 16 4 glow_red
+1 box 16 15 4 16 16 4 glow_red
+1 box 11 15 1 11 16 1 glow_red
+1 box 11 13 4 12 13 5 glow_red
+
+# 춤추는 둘
+1 cyl 9 4 5 6 2.6 cloth_crimson
+1 cyl 9 4 7 7 1.8 cloth_crimson
+1 box 8 8 3 9 9 4 cloth_crimson
+1 box 8 10 3 9 11 4 bone
+1 box 8 11 2 9 12 4 coal
+1 box 8 10 2 8 10 2 glow_red
+1 box 13 5 3 14 9 4 cloth_black
+1 box 12 5 5 15 9 5 roof_crimson
+1 box 13 10 3 14 11 4 bone
+1 box 13 12 3 14 12 5 coal
+1 box 14 10 2 14 10 2 glow_red
+1 box 10 8 3 12 8 3 bone
+
+# 피아노와 잔
+1 box 17 5 2 21 7 5 coal
+1 box 17 7 1 21 7 1 cloth_white
+1 box 18 8 5 21 10 5 coal
+1 box 18 5 1 18 6 1 coal
+1 box 2 5 2 4 6 4 wood_dark
+1 box 3 7 3 3 8 3 steel
+1 box 3 9 3 3 9 3 glow_red
+1 box 9 2 0 14 2 0 cloth_crimson
+1 box 2 2 0 3 4 0 bone
+1 box 20 2 0 21 4 0 bone
+1 box 2 5 0 2 5 0 glow_red
+1 box 21 5 0 21 5 0 glow_red

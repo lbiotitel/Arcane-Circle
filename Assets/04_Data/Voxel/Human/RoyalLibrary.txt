@@ -1,0 +1,80 @@
+# 왕립 도서관 (인간 지원 장치, 2칸) — 기둥 사이 책장이 가득한 왕립 도서관, 지붕 앞에 펼친 책 간판
+size 24 19 12
+levels 1
+piece royal_library
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 본채
+1 box 1 2 2 22 11 10 stone
+1 box 1 2 2 22 2 10 stone_dark
+
+# 책장
+1 box 3 3 1 8 11 2 wood_dark
+1 box 15 3 1 20 11 2 wood_dark
+1 box 3 3 1 8 3 1 wood
+1 box 15 3 1 20 3 1 wood
+1 box 3 6 1 8 6 1 wood
+1 box 15 6 1 20 6 1 wood
+1 box 3 9 1 8 9 1 wood
+1 box 15 9 1 20 9 1 wood
+1 box 3 4 1 3 5 1 cloth_red
+1 box 3 7 1 3 8 1 cloth_red
+1 box 3 10 1 3 11 1 cloth_red
+1 box 5 4 1 5 5 1 cloth_blue
+1 box 5 7 1 5 8 1 cloth_blue
+1 box 5 10 1 5 11 1 cloth_blue
+1 box 6 4 1 6 4 1 gold
+1 box 6 7 1 6 7 1 gold
+1 box 6 10 1 6 10 1 gold
+1 box 8 4 1 8 5 1 leaf
+1 box 8 7 1 8 8 1 leaf
+1 box 8 10 1 8 11 1 leaf
+1 box 15 4 1 15 5 1 cloth_blue
+1 box 15 7 1 15 8 1 cloth_blue
+1 box 15 10 1 15 11 1 cloth_blue
+1 box 17 4 1 17 5 1 gold
+1 box 17 7 1 17 8 1 gold
+1 box 17 10 1 17 11 1 gold
+1 box 18 4 1 18 5 1 cloth_red
+1 box 18 7 1 18 8 1 cloth_red
+1 box 18 10 1 18 11 1 cloth_red
+1 box 20 4 1 20 4 1 cloth_white
+1 box 20 7 1 20 7 1 cloth_white
+1 box 20 10 1 20 10 1 cloth_white
+
+# 기둥
+1 box 1 2 0 2 11 1 cloth_white
+1 box 21 2 0 22 11 1 cloth_white
+1 box 9 2 0 9 11 1 cloth_white
+1 box 14 2 0 14 11 1 cloth_white
+
+# 문
+1 box 10 2 1 13 9 1 gold
+1 box 11 2 0 12 7 1 wood_dark
+1 box 10 2 0 13 2 0 stone
+
+# 처마와 지붕
+1 box 0 12 0 23 12 11 gold
+1 gable 0 13 0 23 11 x roof_blue
+1 box 0 18 5 23 18 6 gold
+
+# 옆 창
+1 box 1 5 4 1 8 5 window
+1 box 1 5 7 1 8 8 window
+
+# 펼친 책 간판
+1 box 6 13 0 17 13 1 cloth_red
+1 box 7 14 0 11 18 1 cloth_white
+1 box 12 14 0 16 18 1 cloth_white
+1 box 11 14 0 12 18 0 wood
+1 box 8 15 0 10 15 0 cloth_blue
+1 box 13 15 0 15 15 0 cloth_blue
+1 box 8 17 0 10 17 0 cloth_blue
+1 box 13 17 0 15 17 0 cloth_blue
+1 box 6 14 0 6 18 1 cloth_red
+1 box 17 14 0 17 18 1 cloth_red
+1 box 8 14 2 9 15 3 wood_dark
+1 box 14 14 2 15 15 3 wood_dark

@@ -1,0 +1,58 @@
+# 바람 장막 (엘프 장갑, 2칸) — 두 기둥 사이에서 옥빛 바람이 천처럼 물결친다
+size 12 24 24
+levels 1
+piece wind_veil
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+
+# 기둥
+1 box 4 2 1 7 3 3 elf_stone
+1 box 4 2 20 7 3 22 elf_stone
+1 box 5 4 1 6 19 2 bark_pale
+1 box 5 4 21 6 19 22 bark_pale
+1 box 4 20 0 7 20 3 gold
+1 box 4 20 20 7 20 23 gold
+1 cone 6 2 21 4 1.7 crystal
+1 cone 6 22 21 4 1.7 crystal
+1 box 4 8 1 7 8 2 gold
+1 box 4 8 21 7 8 22 gold
+
+# 윗줄
+1 box 5 18 3 6 18 20 gold
+
+# 물결치는 바람
+1 box 6 4 3 7 17 3 cloth_white
+1 box 5 3 4 6 17 4 leaf_jade
+1 box 4 3 5 5 17 5 leaf_jade
+1 box 3 6 5 3 10 6 glow_jade
+1 box 3 4 6 4 17 6 cloth_jade
+1 box 4 3 7 5 17 7 cloth_jade
+1 box 5 3 8 6 17 8 cloth_white
+1 box 6 4 9 7 17 9 cloth_white
+1 box 5 10 9 5 14 10 glow_jade
+1 box 7 3 10 8 17 10 leaf_jade
+1 box 6 3 11 7 17 11 leaf_jade
+1 box 6 4 12 7 17 12 cloth_jade
+1 box 4 3 13 5 17 13 cloth_jade
+1 box 3 9 13 3 13 14 glow_jade
+1 box 4 3 14 5 17 14 cloth_white
+1 box 3 4 15 4 17 15 cloth_white
+1 box 4 3 16 5 17 16 leaf_jade
+1 box 5 3 17 6 17 17 leaf_jade
+1 box 4 8 17 4 12 18 glow_jade
+1 box 6 4 18 7 17 18 cloth_jade
+1 box 7 3 19 8 17 19 cloth_jade
+1 box 6 3 20 7 17 20 cloth_white
+
+# 밑동 잎과 소용돌이
+1 box 3 2 5 8 2 18 leaf_deep
+1 box 1 2 7 2 3 8 leaf_jade
+1 box 9 2 13 10 3 14 leaf_jade
+1 box 1 5 10 1 8 10 glow_jade
+1 box 1 8 11 1 8 13 glow_jade
+1 box 1 6 13 1 7 13 glow_jade
+1 box 1 6 12 1 6 12 glow_jade
+1 box 2 6 10 3 6 10 glow_jade
+1 box 2 6 13 3 6 13 glow_jade

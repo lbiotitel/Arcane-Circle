@@ -1,97 +1,39 @@
 # 농장 (인간 지원, 1칸) — 마차 위 텃밭 상자, 헛간·풍차는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 18 12
+levels 1
 piece farm
 
-# 받침: Lv1 이끼 낀 돌 → Lv2 거친 돌 → Lv3 두꺼운 돌·금 모서리 → Lv4 금 징 돌 → Lv5 금 징 돌과 파란 빛 선
-1 box 1 0 1 10 0 10 cobble
-1 box 1 0 1 2 0 4 moss
-1 box 8 0 9 10 0 10 moss
-2 box 0 0 0 11 0 11 cobble
-3 box 0 0 0 11 1 11 cobble
-3 box 0 1 0 0 1 0 gold
-3 box 11 1 0 11 1 0 gold
-3 box 0 1 11 0 1 11 gold
-3 box 11 1 11 11 1 11 gold
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_blue
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
 
-# Lv1 작은 나무 텃밭과 새싹
-1 box 2 1 2 9 2 9 wood
-1 box 3 2 3 8 2 8 soil
-1 box 4 3 4 4 3 4 leaf
-1 box 6 3 5 6 3 5 leaf
-1 box 7 3 7 7 3 7 leaf
-1 box 4 3 7 4 3 7 leaf
-1 box 7 3 3 7 3 3 leaf
+# 돌 텃밭과 흙
+1 box 1 2 1 10 3 10 stone
+1 box 2 3 2 9 3 9 soil
 
-# Lv2 넓은 텃밭, 밀 이랑, 건초 더미
-2 box 1 1 1 10 2 10 wood
-2 box 2 2 2 9 2 9 soil
-2 box 3 3 3 3 3 9 leaf
-2 box 5 3 3 5 3 9 leaf
-2 box 7 3 5 7 3 9 leaf
-2 box 9 3 5 9 3 9 leaf
-2 box 3 4 3 3 5 9 wheat
-2 box 5 4 3 5 5 9 wheat
-2 box 7 4 5 7 5 9 wheat
-2 box 9 4 5 9 5 9 wheat
-2 box 7 3 2 9 4 3 hay
-2 box 7 4 2 9 4 2 wheat
+# 밀 이랑
+1 box 3 4 5 3 4 9 leaf
+1 box 5 4 2 5 4 9 leaf
+1 box 7 4 2 7 4 9 leaf
+1 box 9 4 5 9 4 9 leaf
+1 box 3 5 5 3 7 9 wheat
+1 box 5 5 2 5 7 9 wheat
+1 box 7 5 2 7 7 9 wheat
+1 box 9 5 5 9 7 9 wheat
 
-# Lv3~ 돌 텃밭과 흙
-3-5 box 1 2 1 10 3 10 stone
-3-5 box 2 3 2 9 3 9 soil
+# 왼쪽 앞 헛간과 허수아비
+1 box 1 4 1 4 7 3 wood
+1 box 2 4 1 3 6 1 wood_dark
+1 gable 0 8 0 5 4 x roof_blue
+1 box 6 4 3 6 9 3 wood_dark
+1 box 5 7 3 7 7 3 wood
+1 box 6 10 3 6 10 3 hay
+1 box 5 11 3 7 11 3 cloth_blue
 
-# Lv3~ 밀 이랑 (Lv4 더 높게, Lv5 황금빛)
-3-5 box 3 4 5 3 4 9 leaf
-3-5 box 5 4 2 5 4 9 leaf
-3-5 box 7 4 2 7 4 9 leaf
-3-5 box 9 4 5 9 4 9 leaf
-3 box 3 5 5 3 6 9 wheat
-3 box 5 5 2 5 6 9 wheat
-3 box 7 5 2 7 6 9 wheat
-3 box 9 5 5 9 6 9 wheat
-4 box 3 5 5 3 7 9 wheat
-4 box 5 5 2 5 7 9 wheat
-4 box 7 5 2 7 7 9 wheat
-4 box 9 5 5 9 7 9 wheat
-5 box 3 5 5 3 7 9 gold
-5 box 5 5 2 5 7 9 gold
-5 box 7 5 2 7 7 9 gold
-5 box 9 5 5 9 7 9 gold
-
-# Lv3~ 왼쪽 앞 헛간과 허수아비
-3-5 box 1 4 1 4 7 3 wood
-3-5 box 2 4 1 3 6 1 wood_dark
-3-5 gable 0 8 0 5 4 x roof_blue
-3-5 box 6 4 3 6 9 3 wood_dark
-3-5 box 5 7 3 7 7 3 wood
-3-5 box 6 10 3 6 10 3 hay
-3-5 box 5 11 3 7 11 3 cloth_blue
-
-# Lv4~ 헛간 금 용마루, 오른쪽 앞 풍차
-4-5 box 0 10 2 5 10 2 gold
-4 cyl 9.5 2.5 4 11 1.6 stone
-4 cone 9.5 2.5 12 3 2.2 roof_blue
-4 box 6 9 0 11 9 0 cloth_white
-4 box 9 6 0 9 12 0 cloth_white
-4 box 9 9 0 9 9 0 wood_dark
-4 box 9 5 1 9 6 1 wood_dark
-
-# Lv5 높은 풍차와 파란 날개, 금 축, 수확 빛
-5 cyl 9.5 2.5 4 13 1.6 stone_gold
-5 cyl 9.5 2.5 9 9 1.6 gold
-5 cone 9.5 2.5 14 3 2.2 roof_blue
-5 box 9 17 2 9 17 2 glow_gold
-5 box 6 11 0 11 11 0 cloth_blue
-5 box 9 7 0 9 15 0 cloth_blue
-5 box 6 11 0 6 11 0 cloth_white
-5 box 11 11 0 11 11 0 cloth_white
-5 box 9 7 0 9 7 0 cloth_white
-5 box 9 15 0 9 15 0 cloth_white
-5 box 9 11 0 9 11 0 gold
-5 box 9 5 1 9 6 1 glow_gold
-5 box 2 5 1 3 5 1 glow_gold
-5 box 6 8 6 6 8 6 glow_gold
-5 box 8 8 8 8 8 8 glow_gold
-5 box 10 8 5 10 8 5 glow_gold
+# 헛간 금 용마루, 오른쪽 앞 풍차
+1 box 0 10 2 5 10 2 gold
+1 cyl 9.5 2.5 4 11 1.6 stone
+1 cone 9.5 2.5 12 3 2.2 roof_blue
+1 box 6 9 0 11 9 0 cloth_white
+1 box 9 6 0 9 12 0 cloth_white
+1 box 9 9 0 9 9 0 wood_dark
+1 box 9 5 1 9 6 1 wood_dark

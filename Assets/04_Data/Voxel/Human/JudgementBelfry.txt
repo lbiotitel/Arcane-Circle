@@ -1,0 +1,84 @@
+# 심판의 종탑 (인간 포탑, 3칸) — 긴 회당 끝 높은 종탑에서 심판의 종이 빛을 내린다
+size 12 35 36
+levels 1
+piece judgement_belfry
+head 6 22 29
+muzzle 6 26 34.5
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 0 0 24 11 1 35 stone_gold
+
+# 종탑
+1 box 1 2 24 10 18 34 stone
+1 box 1 2 24 10 4 34 stone_dark
+1 box 1 12 24 10 12 34 gold
+1 box 0 19 23 11 20 35 stone_dark
+1 box 1 21 24 10 21 34 gold
+1 box 0 21 23 1 23 24 stone
+1 box 10 21 23 11 23 24 stone
+1 box 0 21 34 1 23 35 stone
+1 box 10 21 34 11 23 35 stone
+1 box 0 24 23 1 24 24 gold
+1 box 10 24 23 11 24 24 gold
+1 box 0 24 34 1 24 35 gold
+1 box 10 24 34 11 24 35 gold
+1 box 0 14 28 0 17 30 gold
+1 box 0 14 29 0 16 29 glow_gold
+1 box 4 15 23 7 18 23 gold
+1 box 5 15 23 6 17 23 glow_gold
+1 box 0 5 28 0 10 30 cloth_blue
+1 box 11 5 28 11 10 30 cloth_blue
+
+# 가운데 회당
+1 box 2 2 10 9 8 23 stone
+1 box 2 2 10 9 3 23 stone_dark
+1 box 1 9 10 10 9 23 gold
+1 gable 1 10 10 10 23 z roof_blue
+1 box 1 2 10 1 8 11 cloth_white
+1 box 10 2 10 10 8 11 cloth_white
+1 box 1 2 14 1 8 15 cloth_white
+1 box 10 2 14 10 8 15 cloth_white
+1 box 1 2 18 1 8 19 cloth_white
+1 box 10 2 18 10 8 19 cloth_white
+1 box 1 2 22 1 8 23 cloth_white
+1 box 10 2 22 10 8 23 cloth_white
+1 box 1 4 12 1 7 13 glow_blue
+1 box 10 4 12 10 7 13 glow_blue
+1 box 1 4 16 1 7 17 glow_blue
+1 box 10 4 16 10 7 17 glow_blue
+1 box 1 4 20 1 7 21 glow_blue
+1 box 10 4 20 10 7 21 glow_blue
+
+# 앞 벽과 문
+1 box 2 2 8 9 9 9 stone
+1 box 3 10 8 8 11 9 stone
+1 box 4 12 8 7 13 9 stone
+1 box 5 14 8 6 15 9 gold
+1 box 4 2 7 7 7 8 gold
+1 box 5 2 7 6 6 7 wood_dark
+1 box 5 9 7 6 10 7 glow_gold
+
+# 심판의 저울
+1 box 3 2 2 8 3 5 stone_dark
+1 box 5 4 3 6 11 3 gold
+1 box 1 10 3 10 10 3 gold
+1 box 5 12 3 6 12 3 glow_gold
+1 box 1 7 3 1 9 3 steel
+1 box 10 7 3 10 9 3 steel
+1 box 0 6 2 2 6 4 gold
+1 box 9 6 2 11 6 4 gold
+
+# 머리: 심판의 종
+1 head cyl 6 29 22 22 3.2 stone_dark
+1 head cyl 6 29 23 24 4.4 gold
+1 head cyl 6 29 25 27 3.8 gold
+1 head cyl 6 29 28 30 3 gold
+1 head cyl 6 29 31 31 2 gold
+1 head box 5 32 28 6 34 29 gold
+1 head cyl 6 29 26 26 4 cloth_blue
+1 head box 4 25 32 7 26 33 glow_gold
+1 head box 5 24 32 6 27 33 glow_gold
+1 head box 5 24 24 6 27 25 glow_gold
+1 head box 4 25 24 7 26 25 glow_gold

@@ -1,129 +1,44 @@
 # 영혼 화로 (데몬 룬석, 1칸) — 갇힌 영혼이 타는 화로, 화구는 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
+levels 1
 piece soul_furnace
 
-# 받침: Lv1 그을린 흙 → Lv2 현무암 → Lv3 두꺼운 현무암·뿔 모서리 → Lv4 용암 징 현무암 → Lv5 용암 징 현무암과 용암 선
-1 box 1 0 1 10 0 10 soil
-1 box 1 0 7 3 0 10 obsidian
-1 box 8 0 1 10 0 2 obsidian
-2 box 0 0 0 11 0 11 basalt
-3 box 0 0 0 11 1 11 basalt
-3 box 0 1 0 0 1 0 horn
-3 box 0 1 11 0 1 11 horn
-3 box 11 1 0 11 1 0 horn
-3 box 11 1 11 11 1 11 horn
-4-5 box 0 0 0 11 1 11 basalt_lava
-5 box 0 1 0 11 1 0 lava
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
 
-# Lv1 작은 현무암 화로
-1 cyl 6 6 1 4 3.4 basalt
-1 cyl 6 6 5 5 3.8 obsidian
-1 box 5 2 2 6 3 3 lava
-1 box 5 5 5 6 7 6 glow_soul
-1 box 1 1 1 2 2 2 basalt
-1 box 9 1 9 10 1 10 obsidian
-
-# Lv2 쇠 띠 화로와 불길, 뿔 다리
-2 cyl 6 6 1 7 4.2 basalt
-2 cyl 6 6 4 4 4.4 iron
-2 cyl 6 6 8 8 4.4 obsidian
-2 box 4 2 1 7 5 2 obsidian
-2 box 5 2 1 6 4 1 lava
-2 cyl 6 6 9 9 2.6 lava
-2 box 5 10 5 6 11 6 glow_soul
-2 box 5 12 6 5 12 6 glow_soul
-2 box 1 1 1 2 3 2 horn
-2 box 1 1 9 2 3 10 horn
-2 box 9 1 1 10 3 2 horn
-2 box 9 1 9 10 3 10 horn
-2 box 1 4 1 1 5 1 horn
-2 box 1 4 10 1 5 10 horn
-2 box 10 4 1 10 5 1 horn
-2 box 10 4 10 10 5 10 horn
-
-# Lv3 쇠창살 화로와 떠오르는 영혼, 굴뚝 뿔
-3 box 1 2 2 10 8 10 basalt
-3 box 1 9 2 10 9 10 obsidian
-3 box 3 3 1 8 7 1 obsidian
-3 box 3 2 1 8 2 1 obsidian
-3 box 4 3 1 7 6 1 glow_soul
-3 box 5 3 0 5 6 0 iron
-3 box 7 3 0 7 6 0 iron
-3 box 4 2 0 8 2 0 iron
-3 cyl 6 6 10 11 3 basalt
-3 cyl 6 6 11 11 2 lava
-3 box 5 12 5 6 14 6 glow_soul
-3 box 4 15 5 5 15 5 glow_soul
-3 box 1 10 2 1 12 2 horn
-3 box 1 10 9 1 12 9 horn
-3 box 10 10 2 10 12 2 horn
-3 box 10 10 9 10 12 9 horn
-3 box 0 4 5 0 7 7 horn
-3 box 11 4 5 11 7 7 horn
-3 box 0 5 6 0 6 6 lava
-3 box 11 5 6 11 6 6 lava
-
-# Lv4~ 용암 징 큰 화로, 해골 화구, 영혼 유리 탑, 굽은 뿔
-4-5 box 1 2 2 10 8 10 basalt_lava
-4-5 box 1 9 2 10 9 10 obsidian
-4-5 box 2 2 1 9 8 1 obsidian
-4-5 box 3 2 0 8 7 0 obsidian
-4-5 box 4 2 0 7 5 0 glow_soul
-4-5 box 4 5 0 4 5 0 obsidian
-4-5 box 7 5 0 7 5 0 obsidian
-4-5 box 5 3 0 5 4 0 iron
-4-5 box 4 10 4 7 16 8 glow_soul
-4-5 box 3 10 3 3 16 3 iron
-4-5 box 3 10 8 3 16 8 iron
-4-5 box 8 10 3 8 16 3 iron
-4-5 box 8 10 8 8 16 8 iron
-4-5 box 3 13 3 8 13 8 iron
-4-5 box 3 17 3 8 17 8 obsidian
-4-5 box 5 18 5 6 18 6 horn
-4-5 box 0 2 1 1 9 2 obsidian
-4-5 box 0 2 9 1 9 10 obsidian
-4-5 box 10 2 1 11 9 2 obsidian
-4-5 box 10 2 9 11 9 10 obsidian
-4-5 box 0 10 1 0 13 1 horn
-4-5 box 0 10 10 0 13 10 horn
-4-5 box 11 10 1 11 13 1 horn
-4-5 box 11 10 10 11 13 10 horn
-4-5 box 1 13 2 1 14 2 horn
-4-5 box 1 13 9 1 14 9 horn
-4-5 box 10 13 2 10 14 2 horn
-4-5 box 10 13 9 10 14 9 horn
-4 box 4 9 1 7 11 1 bone
-4 box 4 10 1 4 10 1 glow_soul
-4 box 7 10 1 7 10 1 glow_soul
-4-5 box 0 3 5 0 7 7 cloth_crimson
-4-5 box 11 3 5 11 7 7 cloth_crimson
-4-5 box 0 4 6 0 6 6 glow_soul
-4-5 box 11 4 6 11 6 6 glow_soul
-
-# Lv5 큰 해골과 빛나는 눈, 탑 위 영혼 불, 갇힌 얼굴
-5 box 3 10 0 8 11 0 bone
-5 box 4 9 0 7 12 0 bone
-5 box 4 10 0 4 10 0 glow_soul
-5 box 7 10 0 7 10 0 glow_soul
-5 box 4 8 0 4 8 0 bone
-5 box 7 8 0 7 8 0 bone
-5 box 5 8 0 6 8 0 bone
-5 box 5 9 0 6 9 0 window
-5 box 5 18 5 6 19 6 glow_soul
-5 box 3 18 3 3 18 3 horn
-5 box 8 18 3 8 18 3 horn
-5 box 3 18 8 3 18 8 horn
-5 box 8 18 8 8 18 8 horn
-5 box 4 15 4 4 15 4 window
-5 box 7 15 4 7 15 4 window
-5 box 5 14 4 6 14 4 window
-5 box 0 14 1 0 14 1 glow_soul
-5 box 0 14 10 0 14 10 glow_soul
-5 box 11 14 1 11 14 1 glow_soul
-5 box 11 14 10 11 14 10 glow_soul
-5 box 1 10 5 1 11 7 fire
-5 box 10 10 5 10 11 7 fire
-5 box 1 3 4 1 7 4 lava
-5 box 10 3 4 10 7 4 lava
-5 box 1 3 8 1 7 8 lava
-5 box 10 3 8 10 7 8 lava
+# 용암 징 큰 화로, 해골 화구, 영혼 유리 탑, 굽은 뿔
+1 box 1 2 2 10 8 10 basalt_lava
+1 box 1 9 2 10 9 10 obsidian
+1 box 2 2 1 9 8 1 obsidian
+1 box 3 2 0 8 7 0 obsidian
+1 box 4 2 0 7 5 0 glow_soul
+1 box 4 5 0 4 5 0 obsidian
+1 box 7 5 0 7 5 0 obsidian
+1 box 5 3 0 5 4 0 iron
+1 box 4 10 4 7 16 8 glow_soul
+1 box 3 10 3 3 16 3 iron
+1 box 3 10 8 3 16 8 iron
+1 box 8 10 3 8 16 3 iron
+1 box 8 10 8 8 16 8 iron
+1 box 3 13 3 8 13 8 iron
+1 box 3 17 3 8 17 8 obsidian
+1 box 5 18 5 6 18 6 horn
+1 box 0 2 1 1 9 2 obsidian
+1 box 0 2 9 1 9 10 obsidian
+1 box 10 2 1 11 9 2 obsidian
+1 box 10 2 9 11 9 10 obsidian
+1 box 0 10 1 0 13 1 horn
+1 box 0 10 10 0 13 10 horn
+1 box 11 10 1 11 13 1 horn
+1 box 11 10 10 11 13 10 horn
+1 box 1 13 2 1 14 2 horn
+1 box 1 13 9 1 14 9 horn
+1 box 10 13 2 10 14 2 horn
+1 box 10 13 9 10 14 9 horn
+1 box 4 9 1 7 11 1 bone
+1 box 4 10 1 4 10 1 glow_soul
+1 box 7 10 1 7 10 1 glow_soul
+1 box 0 3 5 0 7 7 cloth_crimson
+1 box 11 3 5 11 7 7 cloth_crimson
+1 box 0 4 6 0 6 6 glow_soul
+1 box 11 4 6 11 6 6 glow_soul

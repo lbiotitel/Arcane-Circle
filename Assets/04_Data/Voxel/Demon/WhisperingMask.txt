@@ -1,0 +1,48 @@
+# 속삭이는 가면 (데몬 지원 장치, 1칸) — 뿔 받침대에 걸린 반쪽 웃는 가면, 입에서 보랏빛 속삭임이 샌다
+size 12 22 12
+levels 1
+piece whispering_mask
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 받침대
+1 cyl 6 7 2 3 4.2 obsidian
+1 box 5 4 7 6 14 9 basalt
+1 box 3 4 6 8 4 9 iron
+1 box 2 13 7 9 14 8 obsidian
+
+# 가면 왼쪽(흰)과 오른쪽(붉은)
+1 box 2 8 3 5 17 5 bone
+1 box 6 8 3 9 17 5 cloth_crimson
+1 box 3 6 3 5 7 5 bone
+1 box 6 6 3 8 7 5 cloth_crimson
+1 box 3 18 4 5 18 5 bone
+1 box 6 18 4 8 18 5 cloth_crimson
+1 box 3 13 2 4 14 3 window
+1 box 7 13 2 8 14 3 glow_purple
+1 box 5 10 2 6 12 2 gold
+1 box 2 15 2 4 15 2 gold
+1 box 7 15 2 9 15 2 obsidian
+1 box 3 8 2 8 8 2 window
+1 box 3 9 2 3 9 2 window
+1 box 8 7 2 8 7 2 window
+1 box 5 8 1 6 8 1 glow_purple
+
+# 새어 나온 속삭임
+1 box 5 6 0 6 7 1 cloth_purple
+1 box 3 5 0 5 5 1 cloth_purple
+1 box 2 3 0 3 4 1 glow_purple
+1 box 1 2 0 2 2 1 cloth_purple
+1 box 7 2 1 10 2 2 cloth_purple
+
+# 뿔과 금 장식, 늘어진 천
+1 box 0 15 5 1 17 7 horn
+1 box 10 15 5 11 17 7 horn
+1 box 0 18 5 0 21 6 horn
+1 box 11 18 5 11 21 6 horn
+1 box 5 19 4 6 20 5 gold
+1 box 1 6 7 2 13 8 roof_purple
+1 box 9 6 7 10 13 8 roof_purple
+1 box 1 5 7 1 5 8 gold
+1 box 10 5 7 10 5 8 gold

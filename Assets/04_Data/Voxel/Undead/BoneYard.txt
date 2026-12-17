@@ -1,136 +1,44 @@
 # 해골 막사 (언데드 유닛, 1칸) — 무덤과 납골당 문은 카메라가 보는 뒤쪽(z 낮은 쪽)
 size 12 20 12
+levels 1
 piece boneyard
 
-# 받침: Lv1 무덤 흙 → Lv2 묘석 → Lv3 두꺼운 묘석·뼈 모서리 → Lv4 뼈 징 묘석 → Lv5 뼈 징 묘석과 보라 빛 선
-1 box 1 0 1 10 0 10 dirt
-1 box 1 0 7 3 0 10 moss
-1 box 8 0 1 10 0 2 moss
-2 box 0 0 0 11 0 11 grave
-3 box 0 0 0 11 1 11 grave
-3 box 0 1 0 0 1 0 bone
-3 box 0 1 11 0 1 11 bone
-3 box 11 1 0 11 1 0 bone
-3 box 11 1 11 11 1 11 bone
-4-5 box 0 0 0 11 1 11 grave_bone
-5 box 0 1 0 11 1 0 glow_purple
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
 
-# Lv1 무덤 두 개와 비석, 솟은 뼈 손
-1 box 2 1 2 4 1 7 dirt
-1 box 7 1 2 9 1 7 dirt
-1 box 2 1 8 4 3 8 grave
-1 box 3 4 8 3 4 8 grave
-1 box 7 1 8 9 4 8 grave_dark
-1 box 8 5 8 8 5 8 grave_dark
-1 box 3 2 4 3 3 4 bone
-1 box 2 4 4 2 4 4 bone
-1 box 4 4 4 4 4 4 bone
-1 box 8 2 3 8 2 5 bone
+# 묘석 납골당과 어두운 문, 앞 비석과 흙무덤
+1 box 2 2 4 9 7 10 grave
+1 box 1 2 3 10 2 11 grave_dark
+1 box 1 2 3 10 7 11 grave_bone
+1 box 5 2 3 6 5 4 window
+1 box 4 2 2 4 6 3 bone
+1 box 7 2 2 7 6 3 bone
+1 box 4 6 2 7 6 3 bone
+1 box 0 2 0 2 2 2 dirt
+1 box 9 2 0 11 2 2 dirt
+1 box 1 3 1 1 4 1 bone
+1 box 10 3 1 10 4 1 bone
 
-# Lv2 비석 넷, 죽은 나무, 쇠 울타리, 열린 관
-2 box 1 1 2 3 1 5 dirt
-2 box 5 1 2 7 2 6 wood_dark
-2 box 5 2 3 7 2 5 bone
-2 box 6 2 2 6 2 6 bone
-2 box 1 1 6 3 4 6 grave
-2 box 2 5 6 2 5 6 grave
-2 box 5 1 8 7 5 8 grave_dark
-2 box 6 6 8 6 6 8 grave_dark
-2 box 8 1 4 10 3 4 grave
-2 box 9 4 4 9 4 4 grave
-2 box 9 1 9 9 8 9 bark
-2 box 8 6 9 8 7 9 bark
-2 box 7 7 9 7 9 9 bark
-2 box 10 5 9 10 6 9 bark
-2 box 11 6 9 11 8 9 bark
-2 box 2 2 4 2 3 4 bone
-2 box 0 1 0 0 3 0 iron
-2 box 3 1 0 3 3 0 iron
-2 box 8 1 0 8 3 0 iron
-2 box 11 1 0 11 3 0 iron
-2 box 0 2 0 3 2 0 iron
-2 box 8 2 0 11 2 0 iron
-2 box 0 2 0 0 2 11 iron
-2 box 11 2 0 11 2 11 iron
-2 box 0 1 5 0 3 5 iron
-2 box 11 1 5 11 3 5 iron
-2 box 0 1 11 0 3 11 iron
-2 box 11 1 11 11 3 11 iron
-
-# Lv3~ 묘석 납골당과 어두운 문, 앞 비석과 흙무덤
-3-5 box 2 2 4 9 7 10 grave
-3-5 box 1 2 3 10 2 11 grave_dark
-4-5 box 1 2 3 10 7 11 grave_bone
-3-5 box 5 2 3 6 5 4 window
-3-5 box 4 2 2 4 6 3 bone
-3-5 box 7 2 2 7 6 3 bone
-3-5 box 4 6 2 7 6 3 bone
-3-5 box 0 2 0 2 2 2 dirt
-3-5 box 9 2 0 11 2 2 dirt
-3-5 box 1 3 1 1 4 1 bone
-3-5 box 10 3 1 10 4 1 bone
-
-# Lv3 보라 박공지붕과 뼈 용마루, 지붕 앞 해골
-3 box 1 8 3 10 8 11 grave_dark
-3 gable 1 9 3 10 11 z roof_purple
-3 box 5 13 3 6 14 11 bone
-3 box 4 9 2 7 11 2 bone
-3 box 4 10 2 4 10 2 window
-3 box 7 10 2 7 10 2 window
-3 box 0 2 4 0 4 4 iron
-3 box 11 2 4 11 4 4 iron
-3 box 0 3 4 0 3 11 iron
-3 box 11 3 4 11 3 11 iron
-3 box 0 2 11 0 4 11 iron
-3 box 11 2 11 11 4 11 iron
-
-# Lv4~ 2단 납골당, 뼈 띠, 모서리 뼈 첨탑, 보라 지붕과 갈비뼈 장식
-4-5 box 1 8 3 10 8 11 bone
-4-5 box 2 9 4 9 11 10 grave
-4-5 box 1 12 3 10 12 11 grave_dark
-4-5 gable 1 13 3 10 11 z roof_purple
-4-5 box 5 17 3 6 17 11 bone
-4-5 box 0 2 3 1 10 4 grave_dark
-4-5 box 10 2 3 11 10 4 grave_dark
-4-5 box 0 11 3 0 14 3 bone
-4-5 box 11 11 3 11 14 3 bone
-4-5 box 0 2 10 1 10 11 grave_dark
-4-5 box 10 2 10 11 10 11 grave_dark
-4-5 box 0 11 11 0 13 11 bone
-4-5 box 11 11 11 11 13 11 bone
-4-5 box 0 3 6 0 7 6 bone
-4-5 box 11 3 6 11 7 6 bone
-4-5 box 0 3 8 0 7 8 bone
-4-5 box 11 3 8 11 7 8 bone
-4 box 4 8 2 7 10 2 bone
-4 box 4 9 2 4 9 2 window
-4 box 7 9 2 7 9 2 window
-4 box 3 10 3 3 11 4 window
-4 box 8 10 3 8 11 4 window
-
-# Lv5 큰 해골 문장과 영혼 불, 빛나는 문과 창, 무덤에서 솟는 빛
-5 box 3 10 2 8 11 2 bone
-5 box 4 9 2 7 12 2 bone
-5 box 4 10 2 4 10 2 glow_purple
-5 box 7 10 2 7 10 2 glow_purple
-5 box 4 8 2 4 8 2 bone
-5 box 7 8 2 7 8 2 bone
-5 box 5 8 2 6 8 2 bone
-5 box 5 9 2 6 9 2 window
-5 box 5 2 3 6 5 4 glow_soul
-5 box 0 15 3 0 15 3 glow_purple
-5 box 11 15 3 11 15 3 glow_purple
-5 box 0 5 3 0 7 3 glow_purple
-5 box 11 5 3 11 7 3 glow_purple
-5 box 2 10 6 2 11 8 glow_purple
-5 box 9 10 6 9 11 8 glow_purple
-5 box 1 5 1 1 6 1 glow_soul
-5 box 10 5 1 10 6 1 glow_soul
-5 box 5 18 3 5 18 3 glow_purple
-5 box 6 18 3 6 18 3 glow_purple
-5 box 3 14 3 3 14 3 bone
-5 box 8 14 3 8 14 3 bone
-5 box 2 3 1 2 3 1 bone
-5 box 9 3 1 9 3 1 bone
-5 box 0 3 1 0 3 1 bone
-5 box 11 3 1 11 3 1 bone
+# 2단 납골당, 뼈 띠, 모서리 뼈 첨탑, 보라 지붕과 갈비뼈 장식
+1 box 1 8 3 10 8 11 bone
+1 box 2 9 4 9 11 10 grave
+1 box 1 12 3 10 12 11 grave_dark
+1 gable 1 13 3 10 11 z roof_purple
+1 box 5 17 3 6 17 11 bone
+1 box 0 2 3 1 10 4 grave_dark
+1 box 10 2 3 11 10 4 grave_dark
+1 box 0 11 3 0 14 3 bone
+1 box 11 11 3 11 14 3 bone
+1 box 0 2 10 1 10 11 grave_dark
+1 box 10 2 10 11 10 11 grave_dark
+1 box 0 11 11 0 13 11 bone
+1 box 11 11 11 11 13 11 bone
+1 box 0 3 6 0 7 6 bone
+1 box 11 3 6 11 7 6 bone
+1 box 0 3 8 0 7 8 bone
+1 box 11 3 8 11 7 8 bone
+1 box 4 8 2 7 10 2 bone
+1 box 4 9 2 4 9 2 window
+1 box 7 9 2 7 9 2 window
+1 box 3 10 3 3 11 4 window
+1 box 8 10 3 8 11 4 window

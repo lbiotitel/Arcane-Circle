@@ -1,104 +1,56 @@
 # 박격포 (공용 포탑, ㄱ자 3칸) — 하늘을 보는 짧고 굵은 포와 쌓아 둔 포탄
 size 24 19 24
+levels 1
 piece mortar
-head 6 4 18 1
-head 6 6 18 2
-head 6 8 18 3
-head 6 10 18 4-5
-muzzle 6 12 20 1
-muzzle 6 14 20 2
-muzzle 6 16 20 3
-muzzle 6 18 20 4-5
+head 6 10 18
+muzzle 6 18 20
 
 # 바닥
-1 box 0 0 12 11 0 23 plank
-1 box 12 0 12 23 0 23 plank
-1 box 0 0 0 11 0 11 plank
-2 box 0 0 12 11 0 23 plank
-3 box 0 0 12 11 1 23 stone_dark
-4-5 box 0 0 12 11 1 23 stone_gold
-2 box 12 0 12 23 0 23 plank
-3 box 12 0 12 23 1 23 stone_dark
-4-5 box 12 0 12 23 1 23 stone_gold
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 12 1 12 23 1 12 glow_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 받침
-1 cyl 6 18 1 3 2.2 wood
-2 cyl 6 18 1 1 4 wood
-2 cyl 6 18 2 5 2.6 wood
-3 cyl 6 18 2 2 4.8 stone
-3 cyl 6 18 3 6 3.2 stone
-3 cyl 6 18 7 7 4.2 gold
-4-5 cyl 6 18 2 3 5 stone
-4-5 cyl 6 18 4 8 3.4 stone
-4-5 cyl 6 18 6 6 3.8 gold
-4-5 cyl 6 18 9 9 4.6 gold
-5 cyl 6 18 5 5 3.8 glow_gold
+1 cyl 6 18 2 3 5 stone
+1 cyl 6 18 4 8 3.4 stone
+1 cyl 6 18 6 6 3.8 gold
+1 cyl 6 18 9 9 4.6 gold
 
 # 머리와 몸
-1 head cyl 6 18 4 5 4.6 wood_dark
-2 head cyl 6 18 6 7 4.6 wood_dark
-3 head cyl 6 18 8 9 4.6 wood_dark
-4-5 head cyl 6 18 10 11 4.6 wood_dark
-1 head box 1 5 16 2 8 19 iron
-2 head box 1 7 16 2 10 19 iron
-3 head box 1 9 16 2 12 19 iron
-4-5 head box 1 11 16 2 14 19 iron
-1 head box 9 5 16 10 8 19 iron
-2 head box 9 7 16 10 10 19 iron
-3 head box 9 9 16 10 12 19 iron
-4-5 head box 9 11 16 10 14 19 iron
-1 head cyl 6 18 5 9 3.4 iron
-2 head cyl 6 18 7 11 3.4 iron
-3 head cyl 6 18 9 13 3.4 iron
-4-5 head cyl 6 18 11 15 3.4 iron
-1 head cyl 6 18 10 11 4 iron
-2 head cyl 6 18 12 13 4 iron
-3 head cyl 6 18 14 15 4 iron
-4-5 head cyl 6 18 16 17 4 iron
-1 head cyl 6 18 11 11 2.4 coal
-2 head cyl 6 18 13 13 2.4 coal
-3 head cyl 6 18 15 15 2.4 coal
-4-5 head cyl 6 18 17 17 2.4 coal
-3 head cyl 6 18 9 14 4 iron
-4-5 head cyl 6 18 11 16 4 iron
-3 head cyl 6 18 11 11 4.4 brass
-4-5 head cyl 6 18 13 13 4.4 brass
-3 head cyl 6 18 15 16 4.8 steel
-4-5 head cyl 6 18 17 18 4.8 steel
-3 head cyl 6 18 16 16 3 coal
-4-5 head cyl 6 18 18 18 3 coal
-4-5 head box 0 11 16 1 15 19 gold
-4-5 head box 10 11 16 11 15 19 gold
-4-5 head cyl 6 18 17 17 5 gold
-5 head cyl 6 18 18 18 3 fire
-5 head cyl 6 18 14 14 4.3 glow_amber
+1 head cyl 6 18 10 11 4.6 wood_dark
+1 head box 1 11 16 2 14 19 iron
+1 head box 9 11 16 10 14 19 iron
+1 head cyl 6 18 11 15 3.4 iron
+1 head cyl 6 18 16 17 4 iron
+1 head cyl 6 18 17 17 2.4 coal
+1 head cyl 6 18 11 16 4 iron
+1 head cyl 6 18 13 13 4.4 brass
+1 head cyl 6 18 17 18 4.8 steel
+1 head cyl 6 18 18 18 3 coal
+1 head box 0 11 16 1 15 19 gold
+1 head box 10 11 16 11 15 19 gold
+1 head cyl 6 18 17 17 5 gold
 
 # 옆 칸 포탄 더미
-1-5 cyl 15.5 15.5 1 3 1.9 iron
-1-5 cyl 20 15.5 1 3 1.9 iron
-1-5 cyl 15.5 20 1 3 1.9 iron
-1-5 cyl 20 20 1 3 1.9 iron
-2-5 cyl 18 18 4 6 1.9 iron
-3-5 cyl 15.5 15.5 2 4 2.2 iron
-3-5 cyl 20.5 15.5 2 4 2.2 iron
-3-5 cyl 15.5 20.5 2 4 2.2 iron
-3-5 cyl 20.5 20.5 2 4 2.2 iron
-3-5 cyl 18 18 5 8 2.2 iron
-4-5 cyl 18 18 9 9 1 gold
-5 cyl 18 18 9 10 1 fire
+1 cyl 15.5 15.5 1 3 1.9 iron
+1 cyl 20 15.5 1 3 1.9 iron
+1 cyl 15.5 20 1 3 1.9 iron
+1 cyl 20 20 1 3 1.9 iron
+1 cyl 18 18 4 6 1.9 iron
+1 cyl 15.5 15.5 2 4 2.2 iron
+1 cyl 20.5 15.5 2 4 2.2 iron
+1 cyl 15.5 20.5 2 4 2.2 iron
+1 cyl 20.5 20.5 2 4 2.2 iron
+1 cyl 18 18 5 8 2.2 iron
+1 cyl 18 18 9 9 1 gold
 
 # 뒤 칸 화약통과 모래주머니
-1-5 cyl 4 6 1 5 2.6 wood
-1-5 cyl 4 6 3 3 2.8 iron
-1-5 box 7 1 2 10 2 8 hay
-2-5 box 7 3 3 10 3 7 hay
-3-5 cyl 4 6 2 7 3 wood
-3-5 cyl 4 6 4 4 3.2 iron
-3-5 box 7 2 2 10 4 9 hay
-3-5 box 7 5 3 10 6 8 leather
-3-5 box 2 5 2 5 5 2 cloth_red
+1 cyl 4 6 1 5 2.6 wood
+1 cyl 4 6 3 3 2.8 iron
+1 box 7 1 2 10 2 8 hay
+1 box 7 3 3 10 3 7 hay
+1 cyl 4 6 2 7 3 wood
+1 cyl 4 6 4 4 3.2 iron
+1 box 7 2 2 10 4 9 hay
+1 box 7 5 3 10 6 8 leather
+1 box 2 5 2 5 5 2 cloth_red

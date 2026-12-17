@@ -1,0 +1,47 @@
+# 방패 정비공 (인간 지원 장치, 1칸) — 작업대에 방패를 눕혀 놓고 고치는 작은 공방
+size 12 17 12
+levels 1
+piece shield_tinker
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 뒷벽과 차양
+1 box 1 2 10 10 14 11 wood
+1 box 0 2 10 0 15 11 wood_dark
+1 box 11 2 10 11 15 11 wood_dark
+1 box 0 2 5 0 13 6 wood_dark
+1 box 11 2 5 11 13 6 wood_dark
+1 box 0 14 5 11 14 8 roof_blue
+1 box 0 15 7 11 15 10 roof_blue
+1 box 0 16 9 11 16 11 roof_blue
+1 box 0 14 4 11 14 4 gold
+
+# 벽에 건 흰 방패
+1 box 3 8 9 8 12 9 cloth_white
+1 box 4 7 9 7 7 9 cloth_white
+1 box 5 7 9 6 12 9 cloth_blue
+1 box 3 10 9 8 10 9 cloth_blue
+1 box 5 10 8 6 10 8 gold
+
+# 작업대
+1 box 1 5 2 10 5 8 plank
+1 box 2 2 3 3 4 3 wood_dark
+1 box 8 2 3 9 4 3 wood_dark
+1 box 2 2 8 3 4 8 wood_dark
+1 box 8 2 8 9 4 8 wood_dark
+1 box 2 3 4 9 3 7 wood
+
+# 고치는 방패와 망치
+1 cyl 5 5.5 6 6 3.3 steel
+1 cyl 5 5.5 7 7 2.5 cloth_blue
+1 cyl 5 5.5 8 8 1.2 gold
+1 box 9 6 3 9 8 3 wood
+1 box 8 9 3 10 10 3 steel
+1 box 9 6 6 10 7 7 iron
+
+# 앞에 기댄 방패와 쇠조각
+1 box 1 2 0 4 4 1 steel
+1 box 2 2 0 3 4 0 cloth_red
+1 box 8 2 0 9 2 1 iron
+1 box 9 3 1 9 3 1 steel

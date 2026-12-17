@@ -1,40 +1,29 @@
 # 경보 방패 (공용 장갑, 1칸) — 방패 한가운데 놋쇠 종을 달고 붉은 줄을 둘렀다
 size 12 17 12
+levels 1
 piece alert_shield
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 1 2 4 10 8 6 wood
-1-2 box 3 1 4 8 9 6 wood
-1-2 box 2 8 3 9 8 3 iron
-1-2 box 5 5 2 6 5 3 brass
-1-2 box 4 3 1 7 4 3 brass
-3-5 box 0 5 4 11 12 7 wood
-3-5 box 1 3 4 10 13 7 wood
-3-5 box 3 2 4 8 14 7 wood
-3-5 box 0 11 3 11 12 3 iron
-3-5 box 0 5 3 1 10 3 iron
-3-5 box 10 5 3 11 10 3 iron
-3-5 box 1 3 3 3 4 3 iron
-3-5 box 8 3 3 10 4 3 iron
-3-5 box 2 5 3 2 10 3 cloth_red
-3-5 box 9 5 3 9 10 3 cloth_red
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 5 4 11 12 7 wood
+1 box 1 3 4 10 13 7 wood
+1 box 3 2 4 8 14 7 wood
+1 box 0 11 3 11 12 3 iron
+1 box 0 5 3 1 10 3 iron
+1 box 10 5 3 11 10 3 iron
+1 box 1 3 3 3 4 3 iron
+1 box 8 3 3 10 4 3 iron
+1 box 2 5 3 2 10 3 cloth_red
+1 box 9 5 3 9 10 3 cloth_red
 
 # 종
-3-5 box 5 10 1 6 11 3 iron
-3-5 cyl 6 2.5 9 9 1.6 brass
-3-5 cyl 6 2.5 6 8 2.2 brass
-3-5 cyl 6 2.5 5 5 2.8 brass
-3-5 box 5 4 1 6 4 2 coal
-1-5 box 4 1 8 7 6 9 wood_dark
-4-5 box 2 15 5 3 16 6 brass
-4-5 box 8 15 5 9 16 6 brass
-3-5 box 3 15 5 8 15 6 iron
-4-5 cyl 6 2.5 5 5 3 gold
-5 box 5 4 1 6 4 2 glow_gold
-5 box 2 5 3 2 10 3 glow_red
-5 box 9 5 3 9 10 3 glow_red
+1 box 5 10 1 6 11 3 iron
+1 cyl 6 2.5 9 9 1.6 brass
+1 cyl 6 2.5 6 8 2.2 brass
+1 cyl 6 2.5 5 5 2.8 brass
+1 box 5 4 1 6 4 2 coal
+1 box 4 1 8 7 6 9 wood_dark
+1 box 2 15 5 3 16 6 brass
+1 box 8 15 5 9 16 6 brass
+1 box 3 15 5 8 15 6 iron
+1 cyl 6 2.5 5 5 3 gold

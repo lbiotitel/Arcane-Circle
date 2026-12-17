@@ -1,0 +1,51 @@
+# 불안정한 수정 (데몬 지원 장치, 1칸) — 금이 간 붉은 수정이 쇠고리 안에서 터지려 한다
+size 12 19 12
+levels 1
+piece unstable_crystal
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 받침 고리
+1 cyl 6 6 2 3 5 obsidian
+1 cyl 6 6 4 4 4.2 iron
+1 cyl 6 6 4 4 3.2 lava
+1 box 1 2 1 2 8 2 basalt
+1 box 9 2 1 10 8 2 basalt
+1 box 1 2 9 2 8 10 basalt
+1 box 9 2 9 10 8 10 basalt
+1 box 1 9 1 2 9 2 iron
+1 box 9 9 1 10 9 2 iron
+1 box 1 9 9 2 9 10 iron
+1 box 9 9 9 10 9 10 iron
+1 box 2 10 2 2 12 2 horn
+1 box 9 10 2 9 12 2 horn
+1 box 2 10 9 2 12 9 horn
+1 box 9 10 9 9 12 9 horn
+
+# 큰 수정
+1 cyl 6 6 5 6 2.2 glow_red
+1 cyl 6 6 7 12 3.2 cloth_crimson
+1 cyl 6 6 13 15 2.5 cloth_crimson
+1 cone 6 6 16 4 2.2 glow_red
+
+# 금과 새는 빛
+1 box 4 7 3 4 9 3 glow_gold
+1 box 5 10 2 5 12 2 glow_gold
+1 box 6 13 3 6 15 3 glow_gold
+1 box 7 11 3 7 11 3 glow_gold
+1 box 2 9 5 3 10 5 lava
+1 box 2 11 6 3 13 6 lava
+
+# 떨어져 나온 조각
+1 box 9 13 1 10 15 2 cloth_crimson
+1 box 9 10 2 9 12 2 iron
+1 box 0 2 5 0 4 6 cloth_crimson
+1 box 5 2 0 6 4 0 cloth_crimson
+1 box 5 5 0 5 5 0 glow_red
+
+# 쇠고리
+1 cyl 6 6 9 9 4.4 iron
+1 cyl 6 6 9 9 3.4 cloth_crimson
+1 box 5 8 1 6 10 1 iron
+1 box 1 8 5 1 10 6 iron

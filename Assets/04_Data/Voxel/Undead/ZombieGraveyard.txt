@@ -1,0 +1,69 @@
+# 좀비 묘지 (언데드 막사, 2칸) — 무덤 셋에서 초록 좀비들이 흙을 뚫고 기어 나온다
+size 24 18 12
+levels 1
+piece zombie_graveyard
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+
+# 흙과 묘비
+1 box 1 2 2 6 3 9 dirt
+1 box 9 2 2 14 3 9 dirt
+1 box 17 2 2 22 3 9 dirt
+1 box 1 4 9 5 12 10 grave
+1 box 2 13 9 4 13 10 grave
+1 box 9 4 9 14 15 10 grave_dark
+1 box 10 16 9 13 17 10 grave_dark
+1 box 18 4 9 22 11 10 grave
+1 box 19 12 9 21 12 10 grave
+1 box 3 7 8 3 11 8 bone
+1 box 2 9 8 4 9 8 bone
+1 box 10 11 7 13 14 9 bone
+1 box 11 10 7 12 10 8 bone
+1 box 10 12 7 10 12 7 glow_soul
+1 box 13 12 7 13 12 7 glow_soul
+1 box 20 6 8 20 10 8 bone
+1 box 19 8 8 21 8 8 bone
+
+# 가운데 좀비
+1 box 9 4 4 14 8 6 cloth_purple
+1 box 10 9 3 13 13 6 leaf
+1 box 10 11 3 10 11 3 glow_green
+1 box 13 11 3 13 11 3 window
+1 box 11 9 3 12 9 3 window
+1 box 10 13 4 12 14 6 leaf_deep
+1 box 8 6 1 9 7 5 leaf
+1 box 14 6 1 15 7 5 leaf
+1 box 8 8 1 8 9 1 leaf
+1 box 15 8 1 15 9 1 leaf
+
+# 왼쪽 좀비
+1 box 2 4 4 5 6 6 hide
+1 box 2 7 3 5 10 6 moss
+1 box 2 9 3 2 9 3 glow_green
+1 box 5 9 3 5 9 3 glow_green
+1 box 3 7 3 4 7 3 window
+1 box 1 4 2 1 7 3 moss
+1 box 6 4 2 6 5 3 moss
+
+# 오른쪽 손과 해골
+1 box 18 4 4 19 8 5 moss
+1 box 17 9 4 17 10 4 moss
+1 box 19 9 4 19 10 4 moss
+1 box 18 9 5 18 11 5 moss
+1 box 21 4 3 22 6 4 moss
+1 box 21 7 3 21 8 3 moss
+1 box 18 3 0 21 6 2 bone
+1 box 19 2 0 20 2 1 bone
+1 box 18 4 0 18 4 0 window
+1 box 21 4 0 21 4 0 window
+
+# 부러진 울타리
+1 box 0 2 0 0 8 1 wood_dark
+1 box 23 2 0 23 8 1 wood_dark
+1 box 0 2 11 0 10 11 wood_dark
+1 box 23 2 11 23 10 11 wood_dark
+1 box 0 6 2 0 6 5 wood_dark
+1 box 23 6 2 23 6 5 wood_dark
+1 box 4 2 0 8 2 1 bone

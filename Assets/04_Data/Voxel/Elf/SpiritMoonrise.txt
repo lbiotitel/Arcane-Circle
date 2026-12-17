@@ -1,0 +1,87 @@
+# 정령의 달맞이 (엘프 지원 장치, 3칸) — 달 고리 제단 앞으로 정령들이 모여 달맞이를 한다
+size 24 25 24
+levels 1
+piece spirit_moonrise
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 12 0 12 23 1 23 elf_stone_gold
+
+# 뒤 단
+1 box 1 2 14 22 3 22 elf_stone
+1 box 4 4 15 19 5 21 elf_stone
+1 box 4 5 15 19 5 15 gold
+
+# 달 고리와 보름달
+1 box 8 7 17 15 7 19 bark_pale
+1 box 7 8 17 16 8 19 bark_pale
+1 box 6 9 17 17 9 19 bark_pale
+1 box 5 10 17 18 10 19 bark_pale
+1 box 4 11 17 19 18 19 bark_pale
+1 box 5 19 17 18 19 19 bark_pale
+1 box 6 20 17 17 20 19 bark_pale
+1 box 7 21 17 16 21 19 bark_pale
+1 box 8 22 17 15 22 19 bark_pale
+1 box 9 8 17 14 8 19 air
+1 box 8 9 17 15 9 19 air
+1 box 7 10 17 16 10 19 air
+1 box 6 11 17 17 11 19 air
+1 box 5 12 17 18 17 19 air
+1 box 6 18 17 17 18 19 air
+1 box 7 19 17 16 19 19 air
+1 box 8 20 17 15 20 19 air
+1 box 9 21 17 14 21 19 air
+1 box 10 10 17 13 10 19 glow_gold
+1 box 8 11 17 15 12 19 glow_gold
+1 box 7 13 17 16 16 19 glow_gold
+1 box 8 17 17 15 18 19 glow_gold
+1 box 10 19 17 13 19 19 glow_gold
+1 box 11 6 17 12 10 19 gold
+1 box 11 19 17 12 22 19 gold
+1 box 4 14 17 7 15 19 gold
+1 box 16 14 17 19 15 19 gold
+1 box 9 16 16 10 17 16 gold
+1 box 13 12 16 14 13 16 gold
+1 box 11 23 17 12 24 18 crystal
+1 cyl 5 17.5 7 7 1.61 leaf_jade
+1 cyl 19 17.5 7 7 1.61 leaf_jade
+1 cyl 5 17.5 8 8 2.14 leaf_jade
+1 cyl 19 17.5 8 8 2.14 leaf_jade
+1 cyl 5 17.5 9 9 2.14 leaf_jade
+1 cyl 19 17.5 9 9 2.14 leaf_jade
+1 cyl 5 17.5 10 10 1.61 leaf_jade
+1 cyl 19 17.5 10 10 1.61 leaf_jade
+1 cyl 6.5 18 20 20 1.73 leaf_jade
+1 cyl 17.5 18 20 20 1.73 leaf_jade
+1 cyl 6.5 18 21 21 2.00 leaf_jade
+1 cyl 17.5 18 21 21 2.00 leaf_jade
+1 cyl 6.5 18 22 22 1.73 leaf_jade
+1 cyl 17.5 18 22 22 1.73 leaf_jade
+
+# 양옆 기둥
+1 box 1 4 18 2 11 19 elf_stone
+1 box 21 4 18 22 11 19 elf_stone
+1 cone 2 19 12 4 1.6 crystal
+1 cone 22 19 12 4 1.6 crystal
+
+# 앞 칸 제단 길과 정령
+1 box 4 2 1 7 2 13 elf_stone
+1 cyl 6 5.5 3 3 2.6 gold
+1 cyl 6 5.5 4 5 1.2 gold
+1 cyl 6 5.5 5 5 1.32 glow_jade
+1 cyl 6 5.5 6 6 1.94 glow_jade
+1 cyl 6 5.5 7 7 1.94 glow_jade
+1 cyl 6 5.5 8 8 1.32 glow_jade
+1 box 5 9 5 6 10 5 glow_jade
+1 box 5 7 3 5 7 3 window
+1 box 6 7 3 6 7 3 window
+1 box 2 5 2 2 8 3 glow_ice
+1 box 2 2 2 2 4 3 leaf_jade
+1 box 9 6 8 10 8 9 glow_ice
+1 box 9 2 8 10 5 9 leaf_jade
+1 box 13 4 14 14 6 14 glow_jade
+1 box 9 4 14 10 6 14 glow_jade
+1 box 1 2 8 2 3 9 leaf_deep
+1 box 9 2 1 10 3 2 leaf_deep
+1 box 10 4 1 10 4 1 cloth_red

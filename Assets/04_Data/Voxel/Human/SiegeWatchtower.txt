@@ -1,0 +1,123 @@
+# 공성 망루 (인간 포탑, 2칸) — 계단이 딸린 바퀴 달린 공성탑 위에서 큰 석궁이 돈다
+size 12 23 24
+levels 1
+piece siege_watchtower
+head 6 18 17
+muzzle 6 21.5 22
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+
+# 나무 탑
+1 box 1 4 12 10 16 22 wood
+1 box 1 6 12 10 6 22 wood_dark
+1 box 1 11 12 10 11 22 wood_dark
+1 box 1 16 12 10 16 22 wood_dark
+1 box 1 4 12 1 16 12 wood_dark
+1 box 10 4 12 10 16 12 wood_dark
+1 box 1 4 22 1 16 22 wood_dark
+1 box 10 4 22 10 16 22 wood_dark
+1 box 0 8 14 0 14 20 hide
+1 box 0 9 16 0 13 18 cloth_blue
+1 box 0 10 17 0 12 17 gold
+1 box 11 8 14 11 14 20 hide
+1 box 4 12 11 7 15 12 gold
+1 box 5 12 11 6 14 11 window
+
+# 바퀴
+1 box 0 2 12 0 3 15 wood_dark
+1 box 11 2 12 11 3 15 wood_dark
+1 box 0 4 11 0 4 16 wood_dark
+1 box 11 4 11 11 4 16 wood_dark
+1 box 0 5 12 0 6 15 wood_dark
+1 box 11 5 12 11 6 15 wood_dark
+1 box 0 2 18 0 3 21 wood_dark
+1 box 11 2 18 11 3 21 wood_dark
+1 box 0 4 17 0 4 22 wood_dark
+1 box 11 4 17 11 4 22 wood_dark
+1 box 0 5 18 0 6 21 wood_dark
+1 box 11 5 18 11 6 21 wood_dark
+1 box 0 3 13 0 5 14 gold
+1 box 11 3 13 11 5 14 gold
+1 box 0 3 19 0 5 20 gold
+1 box 11 3 19 11 5 20 gold
+1 box 2 2 13 9 3 21 wood_dark
+
+# 꼭대기 흉벽
+1 box 0 17 11 11 17 23 plank
+1 box 0 18 11 0 18 11 wood
+1 box 11 18 11 11 18 11 wood
+1 box 0 18 15 0 18 15 wood
+1 box 11 18 15 11 18 15 wood
+1 box 0 18 19 0 18 19 wood
+1 box 11 18 19 11 18 19 wood
+1 box 0 18 23 0 18 23 wood
+1 box 11 18 23 11 18 23 wood
+1 box 1 18 11 2 18 11 wood
+1 box 5 18 11 6 18 11 wood
+1 box 9 18 11 10 18 11 wood
+1 box 1 18 23 2 18 23 wood
+1 box 5 18 23 6 18 23 wood
+1 box 9 18 23 10 18 23 wood
+
+# 앞 칸 오르는 계단
+1 box 3 2 2 8 2 11 wood_dark
+1 box 3 3 3 8 3 12 wood_dark
+1 box 3 4 4 8 4 13 wood_dark
+1 box 3 5 5 8 5 14 wood_dark
+1 box 3 6 6 8 6 15 wood_dark
+1 box 3 7 7 8 7 16 wood_dark
+1 box 3 8 8 8 8 17 wood_dark
+1 box 3 9 9 8 9 18 wood_dark
+1 box 3 10 10 8 10 19 wood_dark
+1 box 3 11 11 8 11 20 wood_dark
+1 box 3 2 1 8 2 1 plank
+1 box 3 3 2 8 3 2 plank
+1 box 3 4 3 8 4 3 plank
+1 box 3 5 4 8 5 4 plank
+1 box 3 6 5 8 6 5 plank
+1 box 3 7 6 8 7 6 plank
+1 box 3 8 7 8 8 7 plank
+1 box 3 9 8 8 9 8 plank
+1 box 3 10 9 8 10 9 plank
+1 box 3 11 10 8 11 10 plank
+1 box 2 2 1 2 4 1 wood
+1 box 9 2 1 9 4 1 wood
+1 box 2 3 2 2 5 2 wood
+1 box 9 3 2 9 5 2 wood
+1 box 2 4 3 2 6 3 wood
+1 box 9 4 3 9 6 3 wood
+1 box 2 5 4 2 7 4 wood
+1 box 9 5 4 9 7 4 wood
+1 box 2 6 5 2 8 5 wood
+1 box 9 6 5 9 8 5 wood
+1 box 2 7 6 2 9 6 wood
+1 box 9 7 6 9 9 6 wood
+1 box 2 8 7 2 10 7 wood
+1 box 9 8 7 9 10 7 wood
+1 box 2 9 8 2 11 8 wood
+1 box 9 9 8 9 11 8 wood
+1 box 2 10 9 2 12 9 wood
+1 box 9 10 9 9 12 9 wood
+1 box 2 11 10 2 13 10 wood
+1 box 9 11 10 9 13 10 wood
+
+# 앞 칸 짐
+1 box 0 2 6 0 5 9 cloth_blue
+1 box 0 3 7 0 4 8 gold
+1 box 10 2 1 11 4 3 wood
+1 box 10 3 1 11 3 3 iron
+1 box 10 2 6 11 3 8 leather
+
+# 머리: 큰 석궁
+1 head box 4 18 15 7 18 18 iron
+1 head box 5 19 13 6 20 20 wood
+1 head box 5 19 13 6 20 14 gold
+1 head box 1 20 19 10 21 19 iron
+1 head box 1 20 18 1 21 18 iron
+1 head box 10 20 18 10 21 18 iron
+1 head box 1 20 17 1 20 17 steel
+1 head box 10 20 17 10 20 17 steel
+1 head box 5 21 14 6 21 21 steel
+1 head box 5 21 18 6 22 19 gold

@@ -1,0 +1,63 @@
+# 화산 용광로 (드워프 지원 장치, 4칸) — 화산을 깎아 만든 용광로에서 쇳물이 흘러내린다
+size 24 25 24
+levels 1
+piece volcano_furnace
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 화산
+1 cyl 12 13 2 4 10.4 granite_dark
+1 cyl 12 13 5 7 9.2 basalt
+1 cyl 12 13 8 10 8 granite_dark
+1 cyl 12 13 11 13 6.8 basalt
+1 cyl 12 13 14 16 5.6 granite_dark
+1 cyl 12 13 17 18 4.8 basalt
+1 cyl 12 13 18 18 3.6 lava
+1 cyl 12 13 19 20 2 fire
+1 cyl 12 13 21 22 1.1 fire
+1 box 12 23 12 13 24 13 smoke
+
+# 흘러내리는 쇳물
+1 box 4 14 6 6 18 8 lava
+1 box 3 8 5 5 13 7 lava
+1 box 3 4 3 5 7 5 lava
+1 box 19 11 8 20 16 10 lava
+1 box 20 5 6 21 10 8 lava
+
+# 화로 문
+1 box 7 2 1 16 11 6 granite
+1 box 8 2 1 15 9 1 brass
+1 box 9 2 0 14 8 1 lava
+1 box 9 2 0 9 8 0 iron
+1 box 11 2 0 11 8 0 iron
+1 box 13 2 0 13 8 0 iron
+1 box 7 11 1 16 12 5 brass
+1 box 9 14 1 14 15 1 copper
+1 box 10 13 1 13 13 1 copper
+1 box 11 12 1 12 12 1 copper
+1 box 9 16 1 14 16 1 hay
+1 box 10 16 1 10 16 1 window
+1 box 13 16 1 13 16 1 window
+1 box 9 17 1 14 17 1 brass
+1 box 10 18 1 13 18 1 steel
+1 box 8 12 2 15 18 6 granite
+
+# 쇳물 홈과 거푸집
+1 box 1 2 1 4 3 4 iron
+1 box 2 3 2 3 3 3 fire
+1 box 19 2 1 22 3 4 iron
+1 box 20 3 2 21 3 3 fire
+
+# 네 귀 굴뚝
+1 box 1 2 20 3 12 22 granite
+1 box 20 2 20 22 12 22 granite
+1 box 1 13 20 3 13 22 brass
+1 box 20 13 20 22 13 22 brass
+1 box 2 14 21 2 15 21 fire
+1 box 21 14 21 21 15 21 fire
+1 box 1 14 19 3 14 22 iron
+1 box 20 14 19 22 14 22 iron

@@ -1,0 +1,38 @@
+# 힘의 룬석 (드워프 룬석, 1칸) — 불끈 쥔 주먹 같은 굵은 돌에 붉은 힘의 룬이 탄다
+size 12 19 12
+levels 1
+piece power_runestone
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 단
+1 box 2 2 3 9 3 9 granite_dark
+1 box 1 2 2 10 2 10 granite
+
+# 돌
+1 box 2 4 4 9 14 8 granite
+1 box 1 6 4 10 12 8 granite
+1 box 3 15 4 8 16 8 granite
+1 box 1 9 3 2 10 9 brass
+1 box 9 9 3 10 10 9 brass
+1 box 3 17 5 8 17 7 brass
+1 box 2 15 5 2 18 6 iron
+1 box 9 15 5 9 18 6 iron
+
+# 새긴 룬
+1 box 3 6 3 3 14 3 glow_red
+1 box 8 6 3 8 14 3 glow_red
+1 box 4 10 3 7 10 3 glow_red
+1 box 4 13 3 4 14 3 glow_red
+1 box 7 13 3 7 14 3 glow_red
+1 box 4 6 3 4 7 3 glow_red
+1 box 7 6 3 7 7 3 glow_red
+1 box 5 9 3 6 11 3 glow_amber
+
+# 둘레 장식
+1 cone 1.5 1.5 2 4 1.4 fire
+1 cone 10.5 1.5 2 4 1.4 fire
+1 box 4 2 1 7 4 1 iron
+1 box 5 3 0 6 3 0 glow_red
+1 box 1 8 5 1 10 6 glow_red

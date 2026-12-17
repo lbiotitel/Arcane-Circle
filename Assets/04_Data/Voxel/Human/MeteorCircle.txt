@@ -1,0 +1,84 @@
+# 유성 소환진 (인간 포탑, 5칸) — 십자 마법진 위로 불붙은 유성을 끌어내린다
+size 36 27 36
+levels 1
+piece meteor_circle
+head 18 14 18
+muzzle 18 17 25
+
+# 받침
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 12 0 24 23 1 35 stone_gold
+1 box 24 0 12 35 1 23 stone_gold
+
+# 마법진
+1 cyl 18 18 2 2 8.4 stone_dark
+1 cyl 18 18 3 3 8 glow_blue
+1 cyl 18 18 3 3 7 stone_dark
+1 cyl 18 18 3 3 4.6 glow_blue
+1 cyl 18 18 3 3 3.6 stone
+1 box 1 2 17 10 2 18 glow_blue
+1 box 25 2 17 34 2 18 glow_blue
+1 box 17 2 1 18 2 10 glow_blue
+1 box 17 2 25 18 2 34 glow_blue
+1 box 10 3 17 13 3 18 glow_gold
+1 box 22 3 17 25 3 18 glow_gold
+1 box 17 3 10 18 3 13 glow_gold
+1 box 17 3 22 18 3 25 glow_gold
+
+# 네 끝 오벨리스크
+1 box 2 2 15 7 3 20 stone
+1 box 28 2 15 33 3 20 stone
+1 box 3 4 16 6 12 19 stone
+1 box 29 4 16 32 12 19 stone
+1 box 3 8 16 6 8 19 gold
+1 box 29 8 16 32 8 19 gold
+1 cone 5 18 13 5 2.8 crystal
+1 cone 31 18 13 5 2.8 crystal
+1 box 3 5 15 6 7 15 cloth_blue
+1 box 29 5 15 32 7 15 cloth_blue
+1 box 15 2 2 20 3 7 stone
+1 box 15 2 28 20 3 33 stone
+1 box 16 4 3 19 12 6 stone
+1 box 16 4 29 19 12 32 stone
+1 box 16 8 3 19 8 6 gold
+1 box 16 8 29 19 8 32 gold
+1 cone 18 5 13 5 2.8 crystal
+1 cone 18 31 13 5 2.8 crystal
+1 box 17 5 2 18 11 2 glow_blue
+
+# 유성을 받치는 빛기둥
+1 cyl 18 18 4 11 1.5 glow_blue
+1 box 13 3 13 14 8 14 stone
+1 box 21 3 13 22 8 14 stone
+1 box 13 3 21 14 8 22 stone
+1 box 21 3 21 22 8 22 stone
+1 box 13 9 13 14 10 14 glow_gold
+1 box 21 9 13 22 10 14 glow_gold
+1 box 13 9 21 14 10 22 glow_gold
+1 box 21 9 21 22 10 22 glow_gold
+
+# 머리: 유성
+1 head cyl 18 18 11 11 1.05 cobble
+1 head cyl 18 18 12 12 3.33 cobble
+1 head cyl 18 18 13 13 4.37 cobble
+1 head cyl 18 18 14 14 5.01 cobble
+1 head cyl 18 18 15 15 5.40 cobble
+1 head cyl 18 18 16 16 5.58 cobble
+1 head cyl 18 18 17 17 5.58 cobble
+1 head cyl 18 18 18 18 5.40 cobble
+1 head cyl 18 18 19 19 5.01 cobble
+1 head cyl 18 18 20 20 4.37 cobble
+1 head cyl 18 18 21 21 3.33 cobble
+1 head cyl 18 18 22 22 1.05 cobble
+1 head cyl 18 18 11 12 3.4 fire
+1 head cyl 18 18 13 13 4.6 fire
+1 head box 16 19 13 18 20 13 fire
+1 head box 15 17 12 16 18 13 lava
+1 head box 12 15 17 13 16 19 fire
+1 head box 13 18 15 14 19 16 lava
+1 head box 19 14 12 20 15 13 lava
+1 head cone 18 18 22 4 3.6 fire
+1 head cone 19 19 22 7 2.4 fire
+1 head box 15 22 18 16 24 19 glow_amber

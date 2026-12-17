@@ -1,0 +1,65 @@
+# 대마법사의 서고 (인간 지원 장치, 3칸) — 높은 탑과 책 전당, 앞 칸에는 빛나는 마법서가 펼쳐져 있다
+size 24 31 24
+levels 1
+piece archmage_library
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+
+# 둥근 탑
+1 cyl 6 18 2 17 4.9 stone
+1 cyl 6 18 2 3 5.5 stone_dark
+1 cyl 6 18 11 11 5.2 gold
+1 cyl 6 18 18 18 5.8 gold
+1 cone 6 18 19 8 6 roof_blue
+1 box 5 27 17 6 28 18 gold
+1 cyl 6 18 29 29 1.41 glow_blue
+1 cyl 6 18 30 30 1.41 glow_blue
+1 box 5 13 12 6 16 13 glow_blue
+1 box 4 13 12 4 16 13 gold
+1 box 7 13 12 7 16 13 gold
+1 box 1 13 17 1 16 18 glow_blue
+1 box 1 5 17 1 8 18 window
+1 box 4 2 12 7 8 13 gold
+1 box 5 2 12 6 7 12 wood_dark
+
+# 책 전당
+1 box 11 2 14 22 10 22 stone
+1 box 11 2 14 22 2 22 stone_dark
+1 box 10 11 13 23 11 23 gold
+1 gable 10 12 13 23 23 x roof_blue
+1 box 10 17 18 23 17 18 gold
+1 box 13 3 13 21 10 14 wood_dark
+1 box 13 6 13 21 6 13 wood
+1 box 13 9 13 21 9 13 wood
+1 box 13 4 13 13 5 13 cloth_red
+1 box 13 7 13 13 8 13 cloth_red
+1 box 15 4 13 15 5 13 cloth_blue
+1 box 15 7 13 15 8 13 cloth_blue
+1 box 16 4 13 16 4 13 gold
+1 box 16 7 13 16 7 13 gold
+1 box 18 4 13 18 5 13 cloth_white
+1 box 18 7 13 18 8 13 cloth_white
+1 box 20 4 13 20 5 13 cloth_purple
+1 box 20 7 13 20 8 13 cloth_purple
+1 box 22 2 13 22 10 13 cloth_white
+1 box 12 2 13 12 10 13 cloth_white
+
+# 앞 칸 큰 마법서
+1 cyl 6 6 2 2 5.6 stone_dark
+1 box 4 3 5 7 5 8 gold
+1 box 0 6 2 11 6 9 cloth_blue
+1 box 1 7 3 10 7 9 cloth_white
+1 box 2 8 3 4 8 9 cloth_white
+1 box 7 8 3 9 8 9 cloth_white
+1 box 5 7 2 6 7 9 gold
+1 box 2 8 4 4 8 4 glow_blue
+1 box 2 8 6 4 8 6 glow_blue
+1 box 2 8 8 4 8 8 glow_blue
+1 box 7 8 4 9 8 4 glow_blue
+1 box 7 8 6 9 8 6 glow_blue
+1 box 7 8 8 9 8 8 glow_blue
+1 cyl 6 6 8 9 1.2 glow_blue
+1 box 5 10 5 6 11 6 glow_ice

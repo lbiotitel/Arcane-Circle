@@ -1,0 +1,41 @@
+# 질주의 룬석 (드워프 룬석, 1칸) — 앞으로 기운 날렵한 돌에 초록빛 질주의 룬이 달린다
+size 12 21 12
+levels 1
+piece swift_runestone
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 단
+1 box 2 2 3 9 3 9 granite_dark
+1 box 1 2 2 10 2 10 granite
+
+# 돌
+1 box 2 4 5 7 5 8 granite
+1 box 2 6 5 8 8 8 granite
+1 box 3 9 5 9 11 8 granite
+1 box 4 12 5 10 14 8 granite
+1 box 5 15 5 11 17 8 granite
+1 box 7 18 5 11 19 8 granite
+1 box 9 20 5 11 20 8 brass
+1 box 1 4 4 8 4 9 brass
+
+# 새긴 룬
+1 box 3 6 4 6 6 4 glow_jade
+1 box 4 7 4 7 8 4 glow_jade
+1 box 3 9 4 5 9 4 glow_jade
+1 box 5 10 4 8 11 4 glow_jade
+1 box 6 12 4 9 13 4 glow_jade
+1 box 7 14 4 8 15 4 glow_jade
+1 box 8 16 4 9 17 4 glow_jade
+
+# 둘레 장식
+1 box 0 8 6 1 8 7 brass
+1 box 0 12 6 3 12 7 brass
+1 box 1 16 6 4 16 7 brass
+1 box 0 8 7 0 8 7 glow_jade
+1 box 0 12 6 0 12 6 glow_jade
+1 box 1 2 0 2 3 1 granite_dark
+1 box 9 2 0 10 3 1 granite_dark
+1 box 1 4 0 1 4 1 glow_jade
+1 box 10 4 0 10 4 1 glow_jade

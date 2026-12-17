@@ -1,0 +1,46 @@
+# 포가 받침 (드워프 지원 장치, 1칸) — 큰 바퀴 사이에 포신을 얹을 빈 홈이 파인 포가
+size 12 13 12
+levels 1
+piece gun_carriage
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 포가 틀과 빈 홈
+1 box 3 5 2 8 6 10 wood
+1 box 2 7 3 3 11 9 wood
+1 box 8 7 3 9 11 9 wood
+1 box 2 12 3 3 12 9 brass
+1 box 8 12 3 9 12 9 brass
+1 box 4 7 3 7 7 9 iron
+1 box 4 8 3 4 8 9 iron
+1 box 7 8 3 7 8 9 iron
+1 box 4 10 5 4 11 6 copper
+1 box 7 10 5 7 11 6 copper
+1 box 2 9 2 3 10 2 copper
+1 box 8 9 2 9 10 2 copper
+1 box 3 3 5 8 4 7 iron
+
+# 바퀴
+1 box 0 2 4 1 2 7 wood_dark
+1 box 10 2 4 11 2 7 wood_dark
+1 box 0 3 3 1 6 8 wood_dark
+1 box 10 3 3 11 6 8 wood_dark
+1 box 0 7 4 1 7 7 wood_dark
+1 box 10 7 4 11 7 7 wood_dark
+1 box 0 3 4 0 6 7 wood
+1 box 11 3 4 11 6 7 wood
+1 box 0 4 5 0 5 6 brass
+1 box 11 4 5 11 5 6 brass
+
+# 끌채와 쐐기
+1 box 5 4 1 6 5 2 wood_dark
+1 box 5 3 0 6 4 1 wood_dark
+1 box 4 2 0 7 2 0 iron
+1 box 5 8 8 6 9 9 cloth_orange
+
+# 앞 포탄
+1 cyl 10 1.8 2 2 0.98 iron
+1 cyl 10 1.8 3 3 1.40 iron
+1 cyl 10 1.8 4 4 0.98 iron
+1 box 1 2 0 2 3 1 copper

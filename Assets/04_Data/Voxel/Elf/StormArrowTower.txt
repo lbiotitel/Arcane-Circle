@@ -1,0 +1,99 @@
+# 폭풍 화살탑 (엘프 포탑, 3칸) — 먹구름을 두른 높은 탑에서 번개 화살이 쏟아진다
+size 12 29 36
+levels 1
+piece storm_arrow_tower
+head 6 23 18
+muzzle 6 25.5 24
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 0 0 24 11 1 35 elf_stone_gold
+
+# 탑
+1 cyl 6 18 2 4 5.6 elf_stone
+1 cyl 6 18 5 16 4.2 elf_stone
+1 cyl 6 18 10 10 4.7 gold
+1 cyl 6 18 17 18 5 bark_pale
+1 cyl 6 18 19 19 5.8 gold
+1 cyl 6 18 20 21 3.6 leaf_jade
+1 cyl 6 18 22 22 2.6 gold
+1 box 5 12 13 6 15 13 glow_ice
+1 box 1 6 17 1 8 18 glow_ice
+1 box 4 2 12 7 8 13 gold
+1 box 5 2 12 6 7 12 bark
+
+# 먹구름과 번개
+1 cyl 2.5 14 10 10 1.74 smoke
+1 cyl 2.5 14 11 11 2.24 smoke
+1 cyl 2.5 14 12 12 2.24 smoke
+1 cyl 2.5 14 13 13 1.74 smoke
+1 cyl 9.5 14.5 12 12 1.61 cloth_white
+1 cyl 9.5 14.5 13 13 2.14 cloth_white
+1 cyl 9.5 14.5 14 14 2.14 cloth_white
+1 cyl 9.5 14.5 15 15 1.61 cloth_white
+1 cyl 2.5 22 13 13 1.74 cloth_white
+1 cyl 2.5 22 14 14 2.24 cloth_white
+1 cyl 2.5 22 15 15 2.24 cloth_white
+1 cyl 2.5 22 16 16 1.74 cloth_white
+1 cyl 9.5 22 9 9 1.74 smoke
+1 cyl 9.5 22 10 10 2.24 smoke
+1 cyl 9.5 22 11 11 2.24 smoke
+1 cyl 9.5 22 12 12 1.74 smoke
+1 box 2 8 13 2 10 13 glow_gold
+1 box 1 6 13 1 8 13 glow_gold
+1 box 9 9 13 9 12 13 glow_gold
+
+# 앞 화살 거치대
+1 box 2 2 3 9 3 8 elf_stone
+1 box 1 2 5 2 9 6 bark
+1 box 9 2 5 10 9 6 bark
+1 box 1 8 5 10 8 6 gold
+1 box 2 3 4 3 11 4 bark_pale
+1 box 4 3 4 5 11 4 bark_pale
+1 box 6 3 4 7 11 4 bark_pale
+1 box 8 3 4 9 11 4 bark_pale
+1 box 2 12 4 2 14 4 cloth_jade
+1 box 4 12 4 4 14 4 cloth_jade
+1 box 6 12 4 6 14 4 cloth_jade
+1 box 8 12 4 8 14 4 cloth_jade
+1 box 4 9 7 4 13 7 crystal
+1 box 6 9 7 6 13 7 crystal
+1 box 8 9 7 8 13 7 crystal
+1 box 4 2 1 7 3 2 cloth_jade
+1 box 5 2 0 6 4 1 gold
+
+# 뒤 번개 깃대
+1 box 2 2 27 9 3 33 elf_stone
+1 box 5 4 30 6 14 31 bark_pale
+1 box 3 11 30 4 12 31 gold
+1 box 7 11 30 8 12 31 gold
+1 cyl 6 31 14 14 1.32 glow_gold
+1 cyl 6 31 15 15 1.94 glow_gold
+1 cyl 6 31 16 16 1.94 glow_gold
+1 cyl 6 31 17 17 1.32 glow_gold
+1 cone 2.5 33 2 5 1.6 crystal
+1 cone 9.5 33 2 5 1.6 crystal
+
+# 머리: 번개 활
+1 head cyl 6 18 23 23 2.8 gold
+1 head box 5 24 14 6 24 20 bark
+1 head box 4 24 16 7 26 17 bark_pale
+1 head box 5 25 20 6 26 20 gold
+1 head box 4 25 20 4 26 20 glow_gold
+1 head box 7 25 20 7 26 20 glow_gold
+1 head box 3 25 20 3 26 20 glow_gold
+1 head box 8 25 20 8 26 20 glow_gold
+1 head box 2 25 19 2 26 20 glow_gold
+1 head box 9 25 19 9 26 20 glow_gold
+1 head box 1 25 18 1 26 19 glow_gold
+1 head box 10 25 18 10 26 19 glow_gold
+1 head box 0 25 17 0 26 18 glow_gold
+1 head box 11 25 17 11 26 18 glow_gold
+1 head box 0 26 17 11 26 17 cloth_white
+1 head box 0 25 17 0 26 17 gold
+1 head box 11 25 17 11 26 17 gold
+1 head box 5 26 16 6 26 21 bark_pale
+1 head box 5 26 22 6 27 23 glow_ice
+1 head box 5 27 16 6 27 17 cloth_jade
+1 head box 5 27 16 6 28 17 gold

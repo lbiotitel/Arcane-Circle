@@ -1,0 +1,63 @@
+# 왕의 예언서 (데몬 지원 장치, 2칸) — 뿔 달린 독서대에 펼친 큰 검은 책에서 불타는 글자가 떠오른다
+size 24 20 12
+levels 1
+piece king_prophecy
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+
+# 독서대
+1 box 8 2 5 15 5 10 obsidian
+1 box 7 6 4 16 7 10 basalt_lava
+1 box 9 2 4 14 4 4 cloth_crimson
+1 box 11 2 3 12 3 4 gold
+
+# 펼친 책
+1 box 3 8 3 20 8 11 leather
+1 box 4 9 3 11 9 10 cloth_white
+1 box 12 9 3 19 9 10 cloth_white
+1 box 4 10 5 10 10 10 cloth_white
+1 box 13 10 5 19 10 10 cloth_white
+1 box 11 8 2 12 10 11 cloth_crimson
+1 box 3 9 3 3 9 3 gold
+1 box 20 9 3 20 9 3 gold
+1 box 3 9 8 3 9 8 gold
+1 box 20 9 8 20 9 8 gold
+
+# 글자
+1 box 5 11 5 9 11 5 cloth_crimson
+1 box 5 11 7 9 11 7 cloth_crimson
+1 box 5 11 9 9 11 9 cloth_crimson
+1 box 14 11 5 18 11 5 cloth_crimson
+1 box 14 11 7 18 11 7 cloth_crimson
+1 box 14 11 9 18 11 9 cloth_crimson
+
+# 떠오르는 왕의 표식
+1 box 10 11 7 13 13 8 lava
+1 box 9 14 7 14 16 8 fire
+1 box 10 17 7 10 19 8 fire
+1 box 13 17 7 13 19 8 fire
+1 box 11 17 7 12 18 8 glow_gold
+1 box 10 15 6 10 15 6 window
+1 box 13 15 6 13 15 6 window
+
+# 양옆 뿔 기둥과 초
+1 box 1 2 6 3 11 9 basalt
+1 box 20 2 6 22 11 9 basalt
+1 box 1 12 6 3 12 9 gold
+1 box 20 12 6 22 12 9 gold
+1 box 1 13 7 2 16 8 horn
+1 box 21 13 7 22 16 8 horn
+1 box 0 17 7 1 19 8 horn
+1 box 22 17 7 23 19 8 horn
+1 box 2 6 5 2 9 5 lava
+1 box 21 6 5 21 9 5 lava
+1 box 3 2 1 4 5 2 bone
+1 box 19 2 1 20 5 2 bone
+1 box 3 6 1 3 6 1 fire
+1 box 20 6 1 20 6 1 fire
+1 box 6 2 2 6 3 3 bone
+1 box 17 2 2 17 3 3 bone
+1 box 6 4 2 6 4 2 fire
+1 box 17 4 2 17 4 2 fire

@@ -1,47 +1,33 @@
 # 붕대 꾸러미 (공용 지원 장치, 1칸) — 큰 붕대 두루마리와 붉은 십자, 약병
 size 12 17 12
+levels 1
 piece bandage_bundle
 
 # 바닥
-1 box 1 0 1 10 0 10 plank
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
-1-2 box 2 1 4 9 1 7 cloth_white
-1-2 box 2 2 3 9 5 8 cloth_white
-1-2 box 2 6 4 9 6 7 cloth_white
-1-2 box 1 2 5 1 2 6 sail
-1-2 box 1 3 4 1 4 7 sail
-1-2 box 1 5 5 1 5 6 sail
-1-2 box 5 3 2 6 6 3 cloth_red
-1-2 box 4 1 1 9 1 4 cloth_white
-3-5 box 1 2 5 10 2 8 cloth_white
-3-5 box 1 3 4 10 3 9 cloth_white
-3-5 box 1 4 3 10 7 10 cloth_white
-3-5 box 1 8 4 10 8 9 cloth_white
-3-5 box 1 9 5 10 9 8 cloth_white
-3-5 box 0 4 6 0 4 7 sail
-3-5 box 0 5 5 0 6 8 sail
-3-5 box 0 7 6 0 7 7 sail
-3-5 box 11 4 6 11 4 7 sail
-3-5 box 11 5 5 11 6 8 sail
-3-5 box 11 7 6 11 7 7 sail
-3-5 box 2 9 6 8 9 6 cloth_white
-3-5 box 2 10 4 8 13 8 cloth_white
-3-5 box 2 14 6 8 14 6 cloth_white
-3-5 box 1 11 5 1 12 7 sail
-3-5 box 9 11 5 9 12 7 sail
-3-5 box 5 4 2 6 9 3 cloth_red
-3-5 box 3 6 2 8 7 3 cloth_red
-3-5 box 4 2 0 8 2 4 cloth_white
-3-5 box 4 2 0 8 3 0 cloth_white
-3-5 box 0 2 1 2 4 3 crystal
-3-5 box 1 5 2 1 5 2 wood
-3-5 box 10 2 1 11 4 2 cloth_green
-3-5 box 10 5 1 11 5 2 wood
-3-5 box 5 9 4 6 15 8 rope
-4-5 box 5 15 5 6 16 7 gold
-5 box 5 4 2 6 9 2 glow_red
-5 box 3 6 2 8 7 2 glow_red
-5 box 0 2 1 2 4 3 glow_green
+1 box 0 0 0 11 1 11 stone_gold
+1 box 1 2 5 10 2 8 cloth_white
+1 box 1 3 4 10 3 9 cloth_white
+1 box 1 4 3 10 7 10 cloth_white
+1 box 1 8 4 10 8 9 cloth_white
+1 box 1 9 5 10 9 8 cloth_white
+1 box 0 4 6 0 4 7 sail
+1 box 0 5 5 0 6 8 sail
+1 box 0 7 6 0 7 7 sail
+1 box 11 4 6 11 4 7 sail
+1 box 11 5 5 11 6 8 sail
+1 box 11 7 6 11 7 7 sail
+1 box 2 9 6 8 9 6 cloth_white
+1 box 2 10 4 8 13 8 cloth_white
+1 box 2 14 6 8 14 6 cloth_white
+1 box 1 11 5 1 12 7 sail
+1 box 9 11 5 9 12 7 sail
+1 box 5 4 2 6 9 3 cloth_red
+1 box 3 6 2 8 7 3 cloth_red
+1 box 4 2 0 8 2 4 cloth_white
+1 box 4 2 0 8 3 0 cloth_white
+1 box 0 2 1 2 4 3 crystal
+1 box 1 5 2 1 5 2 wood
+1 box 10 2 1 11 4 2 cloth_green
+1 box 10 5 1 11 5 2 wood
+1 box 5 9 4 6 15 8 rope
+1 box 5 15 5 6 16 7 gold

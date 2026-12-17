@@ -1,0 +1,103 @@
+# 밤의 여왕 (언데드 막사, 5칸) — 거대한 박쥐 날개를 편 여왕이 초승달 앞 왕좌에 떠 있다
+size 36 35 24
+levels 1
+piece queen_of_night
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+1 box 24 0 0 35 1 11 grave_bone
+1 box 24 0 12 35 1 23 grave_bone
+
+# 뒤 성벽
+1 box 1 2 15 34 12 21 grave_dark
+1 box 1 13 14 34 14 22 bone
+1 box 1 15 14 2 16 15 grave
+1 box 5 15 14 6 16 15 grave
+1 box 9 15 14 10 16 15 grave
+1 box 13 15 14 14 16 15 grave
+1 box 17 15 14 18 16 15 grave
+1 box 21 15 14 22 16 15 grave
+1 box 25 15 14 26 16 15 grave
+1 box 29 15 14 30 16 15 grave
+1 box 33 15 14 34 16 15 grave
+1 box 4 5 14 5 10 14 glow_red
+1 box 10 5 14 11 10 14 glow_red
+1 box 16 5 14 17 10 14 glow_red
+1 box 22 5 14 23 10 14 glow_red
+1 box 28 5 14 29 10 14 glow_red
+1 box 13 2 13 22 14 15 roof_purple
+1 box 12 2 13 13 15 14 gold
+1 box 22 2 13 23 15 14 gold
+
+# 앞 두 탑
+1 box 2 2 2 9 13 12 grave
+1 box 26 2 2 33 13 12 grave
+1 box 1 14 1 10 15 13 bone
+1 box 25 14 1 34 15 13 bone
+1 cone 6 7 16 8 5 roof_purple
+1 cone 30 7 16 8 5 roof_purple
+1 box 5 22 6 6 26 7 gold
+1 box 29 22 6 30 26 7 gold
+1 box 4 7 1 7 11 1 glow_red
+1 box 28 7 1 31 11 1 glow_red
+1 box 5 7 0 6 11 0 iron
+1 box 29 7 0 30 11 0 iron
+1 box 4 2 1 7 5 1 wood_dark
+1 box 28 2 1 31 5 1 wood_dark
+1 box 1 7 5 1 11 8 glow_red
+
+# 초승달
+1 box 14 16 18 21 16 19 glow_gold
+1 box 12 17 18 23 17 19 glow_gold
+1 box 11 18 18 24 18 19 glow_gold
+1 box 10 19 18 25 20 19 glow_gold
+1 box 9 21 18 26 28 19 glow_gold
+1 box 10 29 18 25 30 19 glow_gold
+1 box 11 31 18 24 31 19 glow_gold
+1 box 12 32 18 23 32 19 glow_gold
+1 box 14 33 18 21 33 19 glow_gold
+1 box 16 14 18 19 16 19 gold
+
+# 여왕의 날개
+1 box 12 20 15 14 23 16 cloth_black
+1 box 21 20 15 23 23 16 cloth_black
+1 box 8 22 15 11 28 16 roof_purple
+1 box 24 22 15 27 28 16 roof_purple
+1 box 5 25 15 7 31 16 roof_purple
+1 box 28 25 15 30 31 16 roof_purple
+1 box 3 28 15 4 33 16 cloth_black
+1 box 31 28 15 32 33 16 cloth_black
+1 box 8 29 15 10 30 16 cloth_black
+1 box 25 29 15 27 30 16 cloth_black
+1 box 10 19 15 11 21 16 roof_purple
+1 box 24 19 15 25 21 16 roof_purple
+1 box 6 21 15 7 24 16 roof_purple
+1 box 28 21 15 29 24 16 roof_purple
+1 box 5 32 15 6 32 16 bone
+1 box 29 32 15 30 32 16 bone
+
+# 여왕의 드레스
+1 box 14 15 12 21 17 17 cloth_crimson
+1 box 15 18 13 20 20 17 cloth_crimson
+1 box 16 21 13 19 25 16 cloth_black
+1 box 17 18 12 18 24 12 cloth_crimson
+1 box 14 23 13 15 25 15 cloth_purple
+1 box 20 23 13 21 25 15 cloth_purple
+1 box 13 21 12 14 22 13 bone
+1 box 21 21 12 22 22 13 bone
+1 box 16 26 12 19 29 15 bone
+1 box 15 28 13 20 30 16 coal
+1 box 15 24 16 20 29 17 coal
+1 box 16 27 12 16 27 12 glow_red
+1 box 19 27 12 19 27 12 glow_red
+1 box 17 26 12 18 26 12 cloth_crimson
+1 box 15 31 13 20 31 15 gold
+1 box 15 32 13 15 33 13 gold
+1 box 17 32 13 17 33 13 gold
+1 box 19 32 13 19 33 13 gold
+1 box 17 32 13 18 34 13 glow_red
+
+# 계단
+1 box 13 2 12 22 3 12 cloth_crimson

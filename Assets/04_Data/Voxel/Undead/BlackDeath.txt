@@ -1,0 +1,98 @@
+# 검은 죽음 (언데드 지원 장치, 4칸) — 까마귀 가면을 쓴 거대한 역병의 상이 독 안개를 뿜는다
+size 24 33 24
+levels 1
+piece black_death
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+
+# 독 웅덩이와 단
+1 cyl 12 12 2 2 11.5 grave_dark
+1 cyl 12 12 3 3 10.5 glow_green
+1 cyl 12 13 3 5 8 grave_dark
+1 cyl 12 13 6 6 8.4 bone
+
+# 검은 망토
+1 cyl 12 13 7 11 7 cloth_black
+1 cyl 12 13 12 16 6 cloth_black
+1 cyl 12 13 17 20 4.8 cloth_black
+1 box 10 7 5 13 17 7 cloth_purple
+1 box 11 8 4 12 16 5 glow_green
+1 box 6 7 8 7 19 9 coal
+1 box 16 7 8 17 19 9 coal
+
+# 어깨 깃과 망토 소매
+1 box 4 17 9 8 20 17 cloth_black
+1 box 15 17 9 19 20 17 cloth_black
+1 box 3 19 11 5 21 15 cloth_purple
+1 box 18 19 11 20 21 15 cloth_purple
+1 box 3 12 5 6 16 10 cloth_black
+1 box 17 12 5 20 16 10 cloth_black
+1 box 4 13 3 5 14 5 bone
+1 box 18 13 3 19 14 5 bone
+
+# 까마귀 가면과 모자
+1 box 9 20 8 14 25 16 bone
+1 box 10 21 4 13 23 8 bone
+1 box 10 20 2 13 22 4 bone
+1 box 11 19 1 12 20 2 bone
+1 box 9 23 7 10 24 8 glow_green
+1 box 13 23 7 14 24 8 glow_green
+1 box 9 22 5 9 22 5 window
+1 box 14 22 5 14 22 5 window
+1 cyl 12 12.5 26 26 6.8 coal
+1 cyl 12 12.5 27 31 3.8 coal
+1 cyl 12 12.5 27 27 4 cloth_purple
+1 cyl 12 12.5 32 32 2.8 coal
+1 box 11 27 8 12 28 8 gold
+
+# 향로와 지팡이
+1 box 3 2 3 3 25 4 wood_dark
+1 box 1 25 3 5 26 4 gold
+1 box 1 20 3 1 25 3 iron
+1 box 0 16 2 2 19 4 brass
+1 box 0 17 2 2 18 4 glow_green
+1 box 18 5 1 23 9 4 bone
+1 box 19 3 1 22 4 3 bone
+1 box 19 6 1 19 7 1 glow_green
+1 box 22 6 1 22 7 1 glow_green
+1 box 20 5 1 21 5 1 window
+1 box 20 3 1 20 3 1 window
+1 box 19 12 4 19 13 5 iron
+1 box 18 9 3 20 11 5 brass
+1 box 19 14 5 19 14 5 iron
+1 box 19 10 2 19 10 3 glow_green
+
+# 역병 구름과 묘비
+1 cyl 3.5 20 2 2 1.33 leaf
+1 cyl 20.5 20 2 2 1.33 leaf
+1 cyl 3.5 20 3 3 2.18 leaf
+1 cyl 20.5 20 3 3 2.18 leaf
+1 cyl 3.5 20 4 4 2.40 leaf
+1 cyl 20.5 20 4 4 2.40 leaf
+1 cyl 3.5 20 5 5 2.18 leaf
+1 cyl 20.5 20 5 5 2.18 leaf
+1 cyl 3.5 20 6 6 1.33 leaf
+1 cyl 20.5 20 6 6 1.33 leaf
+1 cyl 6 21 6 6 1.32 moss
+1 cyl 18 21 6 6 1.32 moss
+1 cyl 6 21 7 7 1.94 moss
+1 cyl 18 21 7 7 1.94 moss
+1 cyl 6 21 8 8 1.94 moss
+1 cyl 18 21 8 8 1.94 moss
+1 cyl 6 21 9 9 1.32 moss
+1 cyl 18 21 9 9 1.32 moss
+1 box 1 2 8 2 8 11 grave
+1 box 1 5 7 2 6 7 bone
+1 box 21 2 10 22 7 13 grave
+1 box 6 4 0 9 7 2 bone
+1 box 7 3 0 8 3 1 bone
+1 box 6 5 0 6 5 0 window
+1 box 9 5 0 9 5 0 window
+1 box 11 3 0 14 6 2 bone
+1 box 12 2 0 13 2 1 bone
+1 box 11 4 0 11 4 0 glow_green
+1 box 14 4 0 14 4 0 glow_green

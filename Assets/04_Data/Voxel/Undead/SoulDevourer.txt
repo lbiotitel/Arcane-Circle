@@ -1,0 +1,75 @@
+# 영혼 포식자 (공용 룬석, ㄱ자 3칸) — 이빨 달린 선돌이 입을 벌려 푸른 혼불을 빨아들인다
+size 24 28 24
+levels 1
+piece soul_devourer
+
+# 바닥
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+1 box 0 0 0 11 1 11 grave_bone
+
+# 이빨 선돌
+1 box 0 2 14 11 20 22 grave_dark
+1 box 1 21 15 10 23 21 grave_dark
+1 box 0 14 11 11 20 14 grave_dark
+1 box 0 2 10 11 5 14 grave_dark
+1 box 1 6 13 10 13 14 cloth_purple
+1 box 3 8 12 8 11 13 glow_soul
+1 box 0 11 11 0 13 12 bone
+1 box 2 11 11 2 13 12 bone
+1 box 4 11 11 4 13 12 bone
+1 box 7 11 11 7 13 12 bone
+1 box 9 11 11 9 13 12 bone
+1 box 11 11 11 11 13 12 bone
+1 box 0 6 10 0 8 11 bone
+1 box 2 6 10 2 8 11 bone
+1 box 4 6 10 4 8 11 bone
+1 box 7 6 10 7 8 11 bone
+1 box 9 6 10 9 8 11 bone
+1 box 11 6 10 11 8 11 bone
+1 box 1 17 10 4 18 10 glow_soul
+1 box 7 17 10 10 18 10 glow_soul
+1 box 1 19 10 3 19 10 bone
+1 box 8 19 10 10 19 10 bone
+1 box 0 21 15 1 27 17 horn
+1 box 10 21 15 11 27 17 horn
+
+# 빨려 드는 혼불
+1 cyl 6 5 2 2 3.6 grave
+1 box 4 3 3 7 5 6 glow_soul
+1 box 5 5 6 6 7 9 glow_soul
+1 box 5 6 9 6 9 12 glow_soul
+
+# 쌓인 해골과 혼 항아리
+1 box 13 6 14 15 6 18 bone
+1 box 12 5 14 16 5 18 bone
+1 box 12 4 14 12 4 18 bone
+1 box 13 4 14 13 4 18 window
+1 box 14 4 14 14 4 18 bone
+1 box 15 4 14 15 4 18 window
+1 box 16 4 14 16 4 18 bone
+1 box 12 3 14 13 3 18 bone
+1 box 15 3 14 16 3 18 bone
+1 box 13 2 14 15 2 18 bone
+1 box 19 6 15 21 6 19 bone
+1 box 18 5 15 22 5 19 bone
+1 box 18 4 15 18 4 19 bone
+1 box 19 4 15 19 4 19 window
+1 box 20 4 15 20 4 19 bone
+1 box 21 4 15 21 4 19 window
+1 box 22 4 15 22 4 19 bone
+1 box 18 3 15 19 3 19 bone
+1 box 21 3 15 22 3 19 bone
+1 box 19 2 15 21 2 19 bone
+1 box 16 11 15 18 11 19 bone
+1 box 15 10 15 19 10 19 bone
+1 box 15 9 15 15 9 19 bone
+1 box 16 9 15 16 9 19 window
+1 box 17 9 15 17 9 19 bone
+1 box 18 9 15 18 9 19 window
+1 box 19 9 15 19 9 19 bone
+1 box 15 8 15 16 8 19 bone
+1 box 18 8 15 19 8 19 bone
+1 box 16 7 15 18 7 19 bone
+1 box 20 8 18 21 13 19 grave_bone
+1 box 16 12 16 18 12 18 gold

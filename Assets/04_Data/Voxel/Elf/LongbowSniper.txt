@@ -1,0 +1,69 @@
+# 장궁 저격탑 (엘프 포탑, 2칸) — 가느다란 흰 탑 위에 사람 키보다 긴 활이 놓여 있다
+size 12 26 24
+levels 1
+piece longbow_sniper
+head 6 20 17
+muzzle 6 22.5 23.5
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 0 0 12 11 1 23 elf_stone_gold
+
+# 흰 탑
+1 cyl 6 17 2 4 5.2 elf_stone
+1 cyl 6 17 5 15 3.2 elf_stone
+1 cyl 6 17 9 9 3.7 gold
+1 cyl 6 17 16 16 4.2 gold
+1 cyl 6 17 17 18 5 bark_pale
+1 cyl 6 17 19 19 3.4 gold
+1 box 2 5 13 2 13 13 air
+1 box 9 5 13 9 13 13 air
+1 box 2 5 10 2 13 10 air
+1 box 9 5 10 9 13 10 air
+1 box 2 5 13 3 12 14 leaf_jade
+1 box 8 5 13 9 12 14 leaf_jade
+1 cone 3 13.5 13 3 1.2 crystal
+1 cone 9 13.5 13 3 1.2 crystal
+1 box 5 11 13 6 14 13 glow_ice
+1 box 2 6 17 2 8 17 glow_ice
+1 box 4 2 11 7 7 13 gold
+1 box 5 2 11 6 6 12 bark
+
+# 앞 길과 표적
+1 box 4 2 2 7 2 10 elf_stone
+1 box 3 2 1 8 3 2 elf_stone
+1 box 5 4 1 6 8 1 bark
+1 box 4 8 1 7 8 2 cloth_white
+1 box 3 9 1 8 12 2 cloth_white
+1 box 4 13 1 7 13 2 cloth_white
+1 box 4 9 1 7 12 1 cloth_jade
+1 box 5 10 0 6 11 1 gold
+1 box 1 2 5 2 4 7 leaf_deep
+1 box 9 2 5 10 4 7 leaf_deep
+1 box 1 5 5 1 5 6 leaf_jade
+1 box 10 5 5 10 5 6 leaf_jade
+
+# 머리: 긴 활
+1 head cyl 6 17 20 20 2.4 bark
+1 head box 5 21 11 6 21 20 bark
+1 head box 4 21 14 7 23 15 bark_pale
+1 head box 5 24 13 6 24 17 gold
+1 head box 5 24 18 6 24 18 glow_red
+1 head box 5 22 20 6 23 20 gold
+1 head box 4 22 20 4 23 20 elf_stone
+1 head box 7 22 20 7 23 20 elf_stone
+1 head box 3 22 19 3 23 20 elf_stone
+1 head box 8 22 19 8 23 20 elf_stone
+1 head box 2 22 18 2 23 19 elf_stone
+1 head box 9 22 18 9 23 19 elf_stone
+1 head box 1 22 17 1 23 18 elf_stone
+1 head box 10 22 17 10 23 18 elf_stone
+1 head box 0 22 15 0 23 17 elf_stone
+1 head box 11 22 15 11 23 17 elf_stone
+1 head box 0 23 15 11 23 15 cloth_white
+1 head box 0 22 15 0 23 15 gold
+1 head box 11 22 15 11 23 15 gold
+1 head box 5 23 11 6 23 21 bark_pale
+1 head box 5 23 22 6 24 23 glow_jade
+1 head box 5 24 11 6 24 12 cloth_jade
+1 head box 5 23 9 6 25 11 cloth_jade

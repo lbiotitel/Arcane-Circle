@@ -1,95 +1,47 @@
 # 번개 첨탑 (공용 포탑, 세로 3칸) — 구리 고리를 쌓은 첨탑 끝에서 번개 구슬이 번쩍인다
 size 12 25 36
+levels 1
 piece lightning_spire
-head 6 9 18 1
-head 6 11 18 2
-head 6 14 18 3
-head 6 16 18 4-5
-muzzle 6 11 21 1
-muzzle 6 13 21 2
-muzzle 6 16 21 3
-muzzle 6 18 21 4-5
+head 6 16 18
+muzzle 6 18 21
 
 # 바닥
-1 box 0 0 24 11 0 35 plank
-1 box 0 0 12 11 0 23 plank
-1 box 0 0 0 11 0 11 plank
-2 box 0 0 24 11 0 35 plank
-3 box 0 0 24 11 1 35 stone_dark
-4-5 box 0 0 24 11 1 35 stone_gold
-2 box 0 0 12 11 0 23 plank
-3 box 0 0 12 11 1 23 stone_dark
-4-5 box 0 0 12 11 1 23 stone_gold
-2 box 0 0 0 11 0 11 plank
-3 box 0 0 0 11 1 11 stone_dark
-4-5 box 0 0 0 11 1 11 stone_gold
-5 box 0 1 0 11 1 0 glow_gold
+1 box 0 0 24 11 1 35 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
 
 # 앞뒤 축전 기둥
-1-2 box 3 1 3 8 4 8 stone
-1-2 box 3 1 27 8 4 32 stone
-3-5 box 2 2 2 9 6 9 stone
-3-5 box 2 2 26 9 6 33 stone
-1-2 cyl 6 6 5 7 1.6 copper
-1-2 cyl 6 30 5 7 1.6 copper
-3-5 cyl 6 6 7 11 2 iron
-3-5 cyl 6 30 7 11 2 iron
-3-5 cyl 6 6 8 8 3 copper
-3-5 cyl 6 30 8 8 3 copper
-3-5 cyl 6 6 10 10 3 copper
-3-5 cyl 6 30 10 10 3 copper
-1-2 cyl 6 6 8 8 1.4 glow_blue
-1-2 cyl 6 30 8 8 1.4 glow_blue
-3-5 cyl 6 6 12 13 1.8 glow_blue
-3-5 cyl 6 30 12 13 1.8 glow_blue
-4-5 cyl 6 6 6 6 4 gold
-4-5 cyl 6 30 6 6 4 gold
+1 box 2 2 2 9 6 9 stone
+1 box 2 2 26 9 6 33 stone
+1 cyl 6 6 7 11 2 iron
+1 cyl 6 30 7 11 2 iron
+1 cyl 6 6 8 8 3 copper
+1 cyl 6 30 8 8 3 copper
+1 cyl 6 6 10 10 3 copper
+1 cyl 6 30 10 10 3 copper
+1 cyl 6 6 12 13 1.8 glow_blue
+1 cyl 6 30 12 13 1.8 glow_blue
+1 cyl 6 6 6 6 4 gold
+1 cyl 6 30 6 6 4 gold
 
 # 가운데 탑
-1-2 cyl 6 18 1 4 5 stone
-3-5 cyl 6 18 2 5 5.8 stone
-1 cyl 6 18 5 8 2 iron
-1 cyl 6 18 6 6 3.2 copper
-2 cyl 6 18 5 10 2 iron
-2 cyl 6 18 6 6 3.4 copper
-2 cyl 6 18 8 8 3 copper
-3 cyl 6 18 6 13 2.2 iron
-4-5 cyl 6 18 6 15 2.2 iron
-3-5 cyl 6 18 7 7 4.4 copper
-3-5 cyl 6 18 9 9 4 copper
-3-5 cyl 6 18 11 11 3.6 copper
-4-5 cyl 6 18 13 13 3.2 copper
-4-5 cyl 6 18 5 5 5 gold
+1 cyl 6 18 2 5 5.8 stone
+1 cyl 6 18 6 15 2.2 iron
+1 cyl 6 18 7 7 4.4 copper
+1 cyl 6 18 9 9 4 copper
+1 cyl 6 18 11 11 3.6 copper
+1 cyl 6 18 13 13 3.2 copper
+1 cyl 6 18 5 5 5 gold
 
 # 전선
-3-5 box 5 4 9 6 4 27 copper
-5 box 5 5 9 6 5 13 glow_blue
-5 box 5 5 23 6 5 27 glow_blue
+1 box 5 4 9 6 4 27 copper
 
 # 번개 구슬 (머리)
-1 head cyl 6 18 9 9 1.6 gold
-2 head cyl 6 18 11 11 1.6 gold
-3 head cyl 6 18 14 14 1.6 gold
-4-5 head cyl 6 18 16 16 1.6 gold
-1 head cyl 6 18 10 12 1.8 glow_blue
-2 head cyl 6 18 12 14 1.8 glow_blue
-3 head cyl 6 18 15 15 2 glow_blue
-4-5 head cyl 6 18 17 17 2 glow_blue
-3 head cyl 6 18 16 17 2.8 glow_blue
-4-5 head cyl 6 18 18 19 2.8 glow_blue
-3 head cyl 6 18 18 18 2 glow_blue
-4-5 head cyl 6 18 20 20 2 glow_blue
-1 head box 5 10 20 6 11 21 steel
-2 head box 5 12 20 6 13 21 steel
-3 head box 5 15 20 6 16 21 steel
-4-5 head box 5 17 20 6 18 21 steel
-3 head box 2 16 17 2 16 18 glow_gold
-4-5 head box 2 18 17 2 18 18 glow_gold
-3 head box 9 16 17 9 16 18 glow_gold
-4-5 head box 9 18 17 9 18 18 glow_gold
-4-5 head box 5 21 17 6 23 18 steel
-5 head box 5 24 17 6 24 18 glow_gold
-5 head box 1 19 17 1 21 18 glow_gold
-5 head box 10 19 17 10 21 18 glow_gold
-5 head box 0 21 17 0 23 18 glow_gold
-5 head box 11 21 17 11 23 18 glow_gold
+1 head cyl 6 18 16 16 1.6 gold
+1 head cyl 6 18 17 17 2 glow_blue
+1 head cyl 6 18 18 19 2.8 glow_blue
+1 head cyl 6 18 20 20 2 glow_blue
+1 head box 5 17 20 6 18 21 steel
+1 head box 2 18 17 2 18 18 glow_gold
+1 head box 9 18 17 9 18 18 glow_gold
+1 head box 5 21 17 6 23 18 steel

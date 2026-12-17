@@ -1,0 +1,42 @@
+# 보호의 룬석 (드워프 룬석, 1칸) — 방패 모양으로 깎은 돌에 푸른 보호의 룬이 빛난다
+size 12 21 12
+levels 1
+piece ward_runestone
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 단
+1 box 2 2 3 9 3 9 granite_dark
+1 box 1 2 2 10 2 10 granite
+
+# 돌
+1 box 2 7 4 9 17 7 granite
+1 box 3 5 4 8 6 7 granite
+1 box 4 4 4 7 4 7 granite
+1 box 2 18 4 9 18 7 brass
+1 box 1 8 4 1 18 7 brass
+1 box 10 8 4 10 18 7 brass
+1 box 2 6 4 2 7 7 brass
+1 box 9 6 4 9 7 7 brass
+1 box 3 4 4 3 5 7 brass
+1 box 8 4 4 8 5 7 brass
+1 box 5 19 5 6 20 6 steel
+
+# 새긴 룬
+1 box 5 7 3 6 15 3 glow_blue
+1 box 3 12 3 8 13 3 glow_blue
+1 box 3 14 3 3 16 3 glow_blue
+1 box 8 14 3 8 16 3 glow_blue
+1 box 4 8 3 4 8 3 glow_blue
+1 box 7 8 3 7 8 3 glow_blue
+
+# 둘레 장식
+1 box 0 2 2 1 8 3 granite_dark
+1 box 10 2 2 11 8 3 granite_dark
+1 box 0 9 2 1 9 3 brass
+1 box 10 9 2 11 9 3 brass
+1 box 0 10 2 1 11 3 glow_blue
+1 box 10 10 2 11 11 3 glow_blue
+1 box 1 11 5 1 14 6 glow_blue
+1 box 4 2 1 7 3 1 steel

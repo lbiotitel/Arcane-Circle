@@ -1,0 +1,48 @@
+# 룬 각인사 (드워프 지원 장치, 1칸) — 드워프 장인이 정과 망치로 돌에 룬을 새긴다
+size 12 16 12
+levels 1
+piece rune_engraver
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 새기는 돌
+1 box 6 2 6 11 13 10 granite
+1 box 6 2 6 11 3 10 granite_dark
+1 box 6 14 6 11 14 10 brass
+1 box 7 5 5 7 11 5 glow_amber
+1 box 8 10 5 9 11 5 glow_amber
+1 box 10 5 5 10 9 5 glow_amber
+1 box 8 7 5 9 7 5 glow_amber
+
+# 장인
+1 box 1 2 5 4 3 6 leather
+1 box 1 4 5 4 6 6 cloth_orange
+1 box 1 7 5 4 8 6 hay
+1 box 1 5 4 4 7 4 copper
+1 box 2 4 4 3 4 4 copper
+1 box 1 8 4 1 8 4 window
+1 box 4 8 4 4 8 4 window
+1 box 2 8 4 3 8 4 hay
+1 box 1 9 4 4 9 6 copper
+1 box 2 10 5 3 10 6 copper
+
+# 정과 망치
+1 box 5 5 4 5 5 5 steel
+1 box 5 5 3 5 5 3 wood
+1 box 0 6 4 0 7 5 hay
+1 box 0 8 4 0 12 4 wood
+1 box 0 11 3 1 13 5 steel
+1 box 5 4 4 5 4 5 hay
+
+# 발판과 깨진 조각
+1 box 1 2 1 4 2 3 granite_dark
+1 box 8 2 1 9 2 2 granite
+1 box 10 2 3 10 2 3 glow_amber
+1 box 6 2 3 6 2 3 granite
+
+# 뒤 등불
+1 box 1 2 10 1 15 10 wood_dark
+1 box 1 15 8 1 15 10 wood_dark
+1 box 0 12 7 2 14 9 glow_amber
+1 box 0 11 7 2 11 9 brass
