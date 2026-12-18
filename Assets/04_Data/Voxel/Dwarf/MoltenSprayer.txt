@@ -5,6 +5,12 @@ piece molten_sprayer
 head 6 7 6
 muzzle 6 10 11.5
 
+# 발사 동작
+part nozzle 6 10.5 8
+part lava 6 16 5
+move nozzle pulse 1.2
+move lava pulse 2 y
+
 # 받침
 1 box 0 0 0 11 1 11 granite_brass
 
@@ -29,15 +35,15 @@ muzzle 6 10 11.5
 1 head cyl 6 5 13 13 4 brass
 1 head cyl 6 5 15 15 3.6 copper
 1 head cyl 6 5 15 15 2.6 lava
-1 head cyl 6 5 16 16 1.2 fire
+1 head.lava cyl 6 5 16 16 1.2 fire
 1 head box 5 9 1 6 12 1 lava
 1 head box 4 9 1 4 12 1 brass
 1 head box 7 9 1 7 12 1 brass
 
 # 머리: 분사구와 손잡이 관
-1 head box 5 9 8 6 10 9 copper
-1 head box 3 8 10 8 11 11 brass
-1 head box 4 9 11 7 10 11 lava
+1 head.nozzle box 5 9 8 6 10 9 copper
+1 head.nozzle box 3 8 10 8 11 11 brass
+1 head.nozzle box 4 9 11 7 10 11 lava
 1 head box 1 10 4 2 11 6 copper
 1 head box 9 10 4 10 11 6 copper
 1 head box 1 12 5 1 15 5 iron

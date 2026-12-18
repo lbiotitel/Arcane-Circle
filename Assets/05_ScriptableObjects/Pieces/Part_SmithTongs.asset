@@ -15,8 +15,10 @@ MonoBehaviour:
   id: smith_tongs
   displayName: "\uB300\uC7A5\uC7A5\uC774\uC758 \uC9D1\uAC8C"
   grade: 1
-  description: 
-  price: 35
+  description: "\uB9C8\uCC28\uC5D0 \uC774\uB984\uC774 \uAC19\uC740 \uAE30\uBB3C\uC774
+    2\uAC1C \uC774\uC0C1\uC774\uBA74: \uADF8 \uAE30\uBB3C\uB4E4\uC758 \uACF5\uACA9\uB825\xB7\uCD5C\uB300
+    \uCCB4\uB825 +15%"
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -31,31 +33,61 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278050403484092
+  - rid: 5861278098295095590
+  - rid: 5861278098295095591
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 6956783687983783462, guid: 792ed2371f1b204458449dc86f529cb1, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484092
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278098295095590
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
-        area: 4
+        area: 5
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 1
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
-        trait: 49
-        value: 0.15
-        max: 0
-        status: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.15
+        growing: 0
+        condition: 0
+    - rid: 5861278098295095591
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 1
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 23
+          modType: 1
+          value: 0.15
+        growing: 0
+        condition: 0

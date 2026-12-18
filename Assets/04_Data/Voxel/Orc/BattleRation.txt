@@ -1,0 +1,21 @@
+# 전투 식량 (오크 지원 장치, 1칸) — 고기 꿰미와 곡식 자루, 물 항아리
+size 12 12 12
+levels 1
+piece battle_ration
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 곡식 자루와 항아리
+1 box 1 2 6 5 6 10 wheat
+1 box 2 7 7 4 7 9 rope
+1 cyl 8.5 8.5 2 6 2 orc_stone
+1 cyl 8.5 8.5 7 7 1.2 cloth_blue
+
+# 고기 꿰미
+1 box 1 2 2 1 10 2 wood_dark
+1 box 10 2 2 10 10 2 wood_dark
+1 box 1 10 2 10 10 2 wood_dark
+1 box 3 6 2 4 9 2 cloth_red
+1 box 7 7 2 8 9 2 leather
+1 box 5 8 2 6 9 2 cloth_red

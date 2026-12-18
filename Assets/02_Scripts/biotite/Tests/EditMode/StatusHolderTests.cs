@@ -32,6 +32,21 @@ namespace RunSystem.Tests
             Assert.AreEqual(9d, TickAll(5f), 0.001d);
         }
 
+        // 화상과 독은 피해와 건 기물을 따로 돌려준다
+        [Test]
+        public void Tick_BurnAndPoison_AreSeparate()
+        {
+            object burner = new object();
+            object poisoner = new object();
+            holder.TryAdd(EStatus.Burn, 2d, burner);
+            holder.AddPoison(3, 1d, poisoner);
+            (double burn, double poison) = holder.Tick(1f);
+            Assert.AreEqual(2d, burn, 0.001d);
+            Assert.AreEqual(3d, poison, 0.001d);
+            Assert.AreSame(burner, holder.SourceOf(EStatus.Burn));
+            Assert.AreSame(poisoner, holder.SourceOf(EStatus.Poison));
+        }
+
         // 둔화는 느리게, 기절은 멈추게, 부식은 더 아프게 한다
         [Test]
         public void Rates_FollowActiveStatuses()
@@ -58,11 +73,80 @@ namespace RunSystem.Tests
             Assert.IsTrue(holder.TryAdd(EStatus.Stun, 0d, this));
         }
 
+        // 약화는 겹마다 주는 피해를 10% 줄이고 다섯 겹까지만 쌓인다
+        [Test]
+        public void DealtRate_Weaken_StacksUpToFive()
+        {
+            holder.TryAdd(EStatus.Weaken, 0d, this);
+            holder.TryAdd(EStatus.Weaken, 0d, this);
+            Assert.AreEqual(0.8d, holder.DealtRate, 0.001d);
+            for (int i = 0; i < 5; i++) holder.TryAdd(EStatus.Weaken, 0d, this);
+            Assert.AreEqual(0.5d, holder.DealtRate, 0.001d);
+        }
+
+        // 공포는 주는 피해를 줄이고, 봉인과 함께면 받는 피해를 늘린다
+        [Test]
+        public void Rates_FearWithSeal_TakesMoreDamage()
+        {
+            holder.TryAdd(EStatus.Fear, 0d, this);
+            Assert.AreEqual(0.8d, holder.DealtRate, 0.001d);
+            Assert.AreEqual(1d, holder.DamageRate, 0.001d);
+            holder.TryAdd(EStatus.Seal, 0d, this, 2f);
+            Assert.AreEqual(1.5d, holder.DamageRate, 0.001d);
+        }
+
+        // 지속 시간을 정해 걸면 그 시간만 남는다
+        [Test]
+        public void TryAdd_WithDuration_UsesGivenSeconds()
+        {
+            holder.TryAdd(EStatus.Seal, 0d, this, 1f);
+            TickAll(0.9f);
+            Assert.IsTrue(holder.Has(EStatus.Seal));
+            TickAll(0.2f);
+            Assert.IsFalse(holder.Has(EStatus.Seal));
+        }
+
+        // 기절·봉인·실명·표식은 데이터의 동작 플래그로 판정된다
+        [Test]
+        public void HasFlag_FollowsStatusData()
+        {
+            holder.TryAdd(EStatus.Seal, 0d, this);
+            Assert.IsTrue(holder.HasFlag(EStatusFlag.BlocksAbility));
+            Assert.IsFalse(holder.HasFlag(EStatusFlag.StopsAction));
+            holder.TryAdd(EStatus.MarkTarget, 0d, this);
+            Assert.IsTrue(holder.HasFlag(EStatusFlag.Targeted));
+            Assert.AreEqual(0.2d, holder.CritTakenBonus, 0.001d);
+        }
+
+        // 모두 없앨 때 걸려 있던 것을 기억한다
+        [Test]
+        public void Clear_RemembersClearedStatuses()
+        {
+            holder.TryAdd(EStatus.Burn, 1d, this);
+            holder.TryAdd(EStatus.MarkBounty, 0d, this);
+            holder.Clear();
+            Assert.IsFalse(holder.Has(EStatus.Burn));
+            Assert.IsTrue(holder.WasCleared(EStatus.Burn));
+            Assert.IsTrue(holder.WasCleared(EStatus.MarkBounty));
+            Assert.IsFalse(holder.WasCleared(EStatus.Seal));
+        }
+
+        // 역병은 받는 회복을, 산성은 받는 독 피해를 바꾼다
+        [Test]
+        public void Rates_PlagueAndAcid_ChangeHealAndPoison()
+        {
+            holder.TryAdd(EStatus.Plague, 0d, this);
+            Assert.AreEqual(0.6d, holder.HealTakenRate, 0.001d);
+            holder.AddPoison(1, 1d, this);
+            holder.TryAdd(EStatus.Acid, 0d, this);
+            Assert.AreEqual(1.3d, holder.Tick(1f).poison, 0.001d);
+        }
+
         // 시간을 잘게 흘려보내고 받은 화상 피해를 더한다
         private double TickAll(float seconds)
         {
             double total = 0d;
-            for (float time = 0f; time < seconds; time += 0.05f) total += holder.Tick(0.05f);
+            for (float time = 0f; time < seconds; time += 0.05f) total += holder.Tick(0.05f).burn;
             return total;
         }
     }

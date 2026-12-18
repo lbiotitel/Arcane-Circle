@@ -1,0 +1,43 @@
+# 산을 먹은 자 (오크 막사, 6칸) — 바위산을 뜯어 먹는 거대 오우거와 발밑 뼈 무더기
+size 36 33 24
+levels 1
+piece mountain_eater
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 24 0 12 35 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+1 box 24 0 0 35 1 11 orc_stone_iron
+
+# 뜯긴 바위산 (뒤 줄)
+1 box 1 2 14 34 9 22 stone_dark
+1 box 3 10 15 14 18 21 stone
+1 box 22 10 15 33 22 21 stone
+1 box 25 23 16 31 27 20 stone_dark
+1 box 15 10 17 21 12 21 stone_dark
+1 box 26 28 17 30 28 19 moss
+
+# 거대 오우거 (앞 줄 가운데)
+1 box 12 2 4 17 11 10 leaf_deep
+1 box 18 2 4 23 11 10 leaf_deep
+1 box 9 12 3 26 23 11 leaf_deep
+1 box 9 12 3 26 14 11 hide
+1 box 6 14 4 8 23 10 leaf_deep
+1 box 27 14 4 29 23 10 leaf_deep
+1 box 14 24 4 21 31 10 leaf_deep
+1 box 15 27 3 15 27 3 glow_red
+1 box 20 27 3 20 27 3 glow_red
+1 box 14 24 3 14 25 3 bone
+1 box 21 24 3 21 25 3 bone
+1 box 24 22 3 29 26 8 stone
+
+# 발밑 뼈와 쇠사슬
+1 box 2 2 2 8 3 8 bone
+1 box 3 5 2 6 6 2 bone
+1 box 4 4 2 5 7 2 bone
+1 box 4 6 2 4 6 2 window
+1 box 5 6 2 5 6 2 window
+1 box 28 2 2 34 3 6 bone
+1 box 10 9 3 26 9 3 iron

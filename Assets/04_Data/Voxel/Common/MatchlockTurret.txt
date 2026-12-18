@@ -5,6 +5,10 @@ piece matchlock_turret
 head 6 10 6
 muzzle 6 14 11
 
+# 발사 동작
+part gun 6 14 6
+move gun slide -2
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -22,22 +26,22 @@ muzzle 6 14 11
 
 # 머리와 몸
 1 head box 5 10 5 6 12 7 iron
-1 head box 5 12 0 6 13 2 wood
-1 head box 5 11 0 6 11 1 wood
-1 head box 5 13 2 6 13 8 wood
-1 head box 5 14 3 6 14 11 iron
-1 head box 7 14 3 7 15 4 brass
-1 head box 7 16 3 7 16 3 fire
-1 head box 8 12 3 8 15 3 rope
-1 head box 4 11 0 7 14 1 wood
-1 head box 4 13 2 7 14 7 wood
-1 head box 5 15 2 6 15 11 iron
-1 head box 4 14 10 7 15 11 brass
-1 head box 4 13 5 7 15 5 brass
-1 head box 7 17 3 7 17 3 fire
-1 head box 4 11 0 7 11 1 gold
-1 head box 5 16 10 6 16 10 gold
-1 head box 3 12 2 3 14 4 brass
+1 head.gun box 5 12 0 6 13 2 wood
+1 head.gun box 5 11 0 6 11 1 wood
+1 head.gun box 5 13 2 6 13 8 wood
+1 head.gun box 5 14 3 6 14 11 iron
+1 head.gun box 7 14 3 7 15 4 brass
+1 head.gun box 7 16 3 7 16 3 fire
+1 head.gun box 8 12 3 8 15 3 rope
+1 head.gun box 4 11 0 7 14 1 wood
+1 head.gun box 4 13 2 7 14 7 wood
+1 head.gun box 5 15 2 6 15 11 iron
+1 head.gun box 4 14 10 7 15 11 brass
+1 head.gun box 4 13 5 7 15 5 brass
+1 head.gun box 7 17 3 7 17 3 fire
+1 head.gun box 4 11 0 7 11 1 gold
+1 head.gun box 5 16 10 6 16 10 gold
+1 head.gun box 3 12 2 3 14 4 brass
 
 # 화약 뿔과 납알
 1 box 1 1 1 2 3 2 horn

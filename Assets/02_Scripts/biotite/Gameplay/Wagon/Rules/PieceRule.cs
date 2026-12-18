@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Items;
 using UnityEngine;
 
@@ -13,6 +14,8 @@ namespace WagonSystem
         [SerializeField] private List<EWagonPartKind> kinds = new List<EWagonPartKind>();   // 비우면 전부
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
+        [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
+        [SerializeField] private bool duplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
         [SerializeField] private AmountScale per;                                           // 수치에 곱할 개수
 
         public ENeighborArea Area => area;
@@ -31,6 +34,8 @@ namespace WagonSystem
             WagonPartData data = receiver.Data;
             if (data.Kind == EWagonPartKind.Plank || (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags))) return false;
             if (grades.Count > 0 && !grades.Contains(data.Grade)) return false;
+            if (!string.IsNullOrEmpty(nameKey) && !data.DisplayName.Contains(nameKey)) return false;
+            if (duplicatesOnly && (receiver.Layout == null || receiver.Layout.Placed.Count(other => other.Data == data) < 2)) return false;
             return WagonLayout.IsInArea(giver, receiver, area);
         }
 
@@ -49,11 +54,12 @@ namespace WagonSystem
         {
             if (area == ENeighborArea.Self) return "항상";
             string grade = grades.Count == 0 ? string.Empty : $"{UISystem.GradeStyle.GetName(grades[0])}{(grades.Count > 1 ? " 이상" : string.Empty)} ";
-            return $"{EquipmentText.AreaName(area)} {grade}{PartFilter.Describe(kinds, tags)}";
+            if (duplicatesOnly) return "마차에 이름이 같은 기물이 2개 이상이면 그 기물들";
+            return $"{EquipmentText.AreaName(area)} {grade}{(string.IsNullOrEmpty(nameKey) ? PartFilter.Describe(kinds, tags) : nameKey)}";
         }
 
         /// <summary>규칙이 하는 일을 쓴다.</summary>
-        /// <param name="scale">레벨 배율</param>
+        /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
         public abstract string Describe(double scale);
     }

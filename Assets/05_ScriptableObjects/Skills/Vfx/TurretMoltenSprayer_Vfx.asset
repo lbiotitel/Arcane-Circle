@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TurretMoltenSprayer_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 8807703515871156470, guid: 2740cc0ea0ef5ac44a66bfb1baa34d39, type: 3}
+  scale: 0.9
+  spawnOrigin: 0
+  motionType: 3
+  duration: 0.5
+  lifetime: 1.1
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0
+  hitCount: 4
+  shotCount: 1
+  shotInterval: 0.05
+  range: 13
+  radius: 0.8
+  lineHalfWidth: 0.6
+  impactPrefab: {fileID: 1980542181445401082, guid: b54ca32ab38750442b9a40c0acd506d9, type: 3}
+  impactScale: 0.35
+  impactLifetime: 2

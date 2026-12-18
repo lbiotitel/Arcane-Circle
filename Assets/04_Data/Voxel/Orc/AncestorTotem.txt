@@ -1,0 +1,43 @@
+# 조상 토템 (오크 지원 장치, 세로 2칸) — 조상 얼굴을 새긴 높은 토템 둘과 제물 단
+size 12 19 24
+levels 1
+piece ancestor_totem
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 높은 토템 둘
+1 box 4 2 15 7 4 18 wood_crude
+1 box 5 3 15 5 3 15 glow_green
+1 box 6 3 15 6 3 15 glow_green
+1 box 4 5 15 7 7 18 orc_stone
+1 box 5 6 15 5 6 15 glow_green
+1 box 6 6 15 6 6 15 glow_green
+1 box 4 8 15 7 10 18 wood_crude
+1 box 5 9 15 5 9 15 glow_green
+1 box 6 9 15 6 9 15 glow_green
+1 box 4 11 15 7 13 18 cloth_green
+1 box 5 12 15 5 12 15 glow_green
+1 box 6 12 15 6 12 15 glow_green
+1 box 4 14 15 7 16 18 wood_crude
+1 box 5 15 15 5 15 15 glow_green
+1 box 6 15 15 6 15 15 glow_green
+1 box 2 15 16 9 15 17 bone
+1 box 5 17 16 6 17 17 glow_green
+1 box 1 2 4 4 4 7 orc_stone
+1 box 2 3 4 2 3 4 glow_green
+1 box 3 3 4 3 3 4 glow_green
+1 box 1 5 4 4 7 7 wood_crude
+1 box 2 6 4 2 6 4 glow_green
+1 box 3 6 4 3 6 4 glow_green
+1 box 1 8 4 4 10 7 orc_stone
+1 box 2 9 4 2 9 4 glow_green
+1 box 3 9 4 3 9 4 glow_green
+1 box -1 9 5 6 9 6 bone
+1 box 2 11 5 3 11 6 glow_green
+
+# 제물 단
+1 box 6 2 2 10 3 9 orc_stone
+1 box 7 4 3 9 4 4 bone
+1 box 7 4 6 9 5 8 wheat

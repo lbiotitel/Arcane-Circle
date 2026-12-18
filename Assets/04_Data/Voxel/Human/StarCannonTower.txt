@@ -1,0 +1,58 @@
+# 별의 대포탑 — 별빛을 모아 쏘는 망원경 대포와 둥근 관측 탑
+size 24 28 24
+levels 1
+piece star_cannon_tower
+head 12 10 12
+muzzle 12 17 23
+
+# 발사 동작
+part barrel 12 17 13.0
+part star 12 24 10
+move barrel slide -3
+move head slide -0.5
+move star pulse 1.5
+
+# 받침
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 관측 탑
+1 cyl 12 12 2 7 9.5 stone
+1 cyl 12 12 3 3 10 gold
+1 cyl 12 12 8 9 10 roof_blue
+1 box 10 2 1 13 6 2 wood_dark
+1 box 11 7 1 12 8 1 glow_gold
+1 box 1 2 1 2 9 2 stone
+1 box 1 10 1 2 12 2 roof_blue
+1 box 1 13 1 1 13 1 glow_gold
+1 box 21 2 1 22 9 2 stone
+1 box 21 10 1 22 12 2 roof_blue
+1 box 21 13 1 21 13 1 glow_gold
+1 box 1 2 21 2 9 22 stone
+1 box 1 10 21 2 12 22 roof_blue
+1 box 1 13 21 1 13 21 glow_gold
+1 box 21 2 21 22 9 22 stone
+1 box 21 10 21 22 12 22 roof_blue
+1 box 21 13 21 21 13 21 glow_gold
+1 head.barrel box 9 15 3 14 18 23 roof_blue
+1 head.barrel box 10 14 3 13 19 23 roof_blue
+1 head.barrel box 9 15 5 14 18 5 gold
+1 head.barrel box 10 14 5 13 19 5 gold
+1 head.barrel box 9 15 22 14 18 23 gold
+1 head.barrel box 10 14 22 13 19 23 gold
+1 head.barrel box 11 16 23 12 17 23 window
+1 head box 7 12 11 8 17 15 gold
+1 head box 15 12 11 16 17 15 gold
+1 head box 7 12 11 16 13 15 gold
+1 head.barrel box 10 16 0 13 17 2 gold
+1 head.barrel box 11 15 0 12 18 2 gold
+1 head.barrel box 11 16 0 12 17 0 glow_blue
+1 head.barrel box 9 15 12 14 18 13 glow_gold
+1 head.barrel box 10 14 12 13 19 13 glow_gold
+1 head box 9 10 10 14 13 14 gold
+1 head.star box 11 22 9 12 26 10 glow_gold
+1 head.star box 9 24 9 14 24 10 glow_gold
+1 head.star box 10 23 9 13 25 10 glow_gold
+1 head box 11 20 9 12 21 10 gold

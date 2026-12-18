@@ -5,6 +5,10 @@ piece spinning_bow
 head 12 8 6
 muzzle 12 10.5 11.5
 
+# 발사 동작
+part drum 12 8 6
+move drum spin 360 y
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 1 box 12 0 0 23 1 11 elf_stone_gold
@@ -24,46 +28,46 @@ muzzle 12 10.5 11.5
 1 box 11 2 0 12 4 1 gold
 
 # 머리: 도는 원통
-1 head cyl 12 6 8 14 2.8 bark_pale
+1 head.drum cyl 12 6 8 14 2.8 bark_pale
 1 head cyl 12 6 8 8 3.4 gold
-1 head cyl 12 6 12 12 3.2 gold
-1 head cyl 12 6 15 15 3.2 gold
-1 head cone 12 6 16 4 2.6 leaf_jade
-1 head box 11 19 5 12 21 6 glow_jade
-1 head box 6 9 5 9 10 6 bark
-1 head box 14 9 5 17 10 6 bark
-1 head box 5 13 5 9 13 6 bark
-1 head box 14 13 5 18 13 6 bark
-1 head box 5 10 8 6 11 8 gold
-1 head box 4 10 8 4 11 8 leaf_jade
-1 head box 7 10 8 7 11 8 leaf_jade
-1 head box 3 10 8 3 11 8 leaf_jade
-1 head box 8 10 8 8 11 8 leaf_jade
-1 head box 2 10 7 2 11 8 leaf_jade
-1 head box 9 10 7 9 11 8 leaf_jade
-1 head box 1 10 6 1 11 7 leaf_jade
-1 head box 10 10 6 10 11 7 leaf_jade
-1 head box 1 11 6 10 11 6 cloth_white
-1 head box 1 10 6 1 11 6 gold
-1 head box 10 10 6 10 11 6 gold
-1 head box 5 11 4 6 11 9 bark_pale
-1 head box 5 11 10 6 12 11 crystal
-1 head box 5 12 4 6 12 5 cloth_jade
-1 head box 17 10 8 18 11 8 gold
-1 head box 16 10 8 16 11 8 leaf_jade
-1 head box 19 10 8 19 11 8 leaf_jade
-1 head box 15 10 8 15 11 8 leaf_jade
-1 head box 20 10 8 20 11 8 leaf_jade
-1 head box 14 10 7 14 11 8 leaf_jade
-1 head box 21 10 7 21 11 8 leaf_jade
-1 head box 13 10 6 13 11 7 leaf_jade
-1 head box 22 10 6 22 11 7 leaf_jade
-1 head box 13 11 6 22 11 6 cloth_white
-1 head box 13 10 6 13 11 6 gold
-1 head box 22 10 6 22 11 6 gold
-1 head box 17 11 4 18 11 9 bark_pale
-1 head box 17 11 10 18 12 11 crystal
-1 head box 17 12 4 18 12 5 cloth_jade
-1 head box 11 10 8 12 11 10 crystal
-1 head box 5 14 5 6 15 6 gold
-1 head box 17 14 5 18 15 6 gold
+1 head.drum cyl 12 6 12 12 3.2 gold
+1 head.drum cyl 12 6 15 15 3.2 gold
+1 head.drum cone 12 6 16 4 2.6 leaf_jade
+1 head.drum box 11 19 5 12 21 6 glow_jade
+1 head.drum box 6 9 5 9 10 6 bark
+1 head.drum box 14 9 5 17 10 6 bark
+1 head.drum box 5 13 5 9 13 6 bark
+1 head.drum box 14 13 5 18 13 6 bark
+1 head.drum box 5 10 8 6 11 8 gold
+1 head.drum box 4 10 8 4 11 8 leaf_jade
+1 head.drum box 7 10 8 7 11 8 leaf_jade
+1 head.drum box 3 10 8 3 11 8 leaf_jade
+1 head.drum box 8 10 8 8 11 8 leaf_jade
+1 head.drum box 2 10 7 2 11 8 leaf_jade
+1 head.drum box 9 10 7 9 11 8 leaf_jade
+1 head.drum box 1 10 6 1 11 7 leaf_jade
+1 head.drum box 10 10 6 10 11 7 leaf_jade
+1 head.drum box 1 11 6 10 11 6 cloth_white
+1 head.drum box 1 10 6 1 11 6 gold
+1 head.drum box 10 10 6 10 11 6 gold
+1 head.drum box 5 11 4 6 11 9 bark_pale
+1 head.drum box 5 11 10 6 12 11 crystal
+1 head.drum box 5 12 4 6 12 5 cloth_jade
+1 head.drum box 17 10 8 18 11 8 gold
+1 head.drum box 16 10 8 16 11 8 leaf_jade
+1 head.drum box 19 10 8 19 11 8 leaf_jade
+1 head.drum box 15 10 8 15 11 8 leaf_jade
+1 head.drum box 20 10 8 20 11 8 leaf_jade
+1 head.drum box 14 10 7 14 11 8 leaf_jade
+1 head.drum box 21 10 7 21 11 8 leaf_jade
+1 head.drum box 13 10 6 13 11 7 leaf_jade
+1 head.drum box 22 10 6 22 11 7 leaf_jade
+1 head.drum box 13 11 6 22 11 6 cloth_white
+1 head.drum box 13 10 6 13 11 6 gold
+1 head.drum box 22 10 6 22 11 6 gold
+1 head.drum box 17 11 4 18 11 9 bark_pale
+1 head.drum box 17 11 10 18 12 11 crystal
+1 head.drum box 17 12 4 18 12 5 cloth_jade
+1 head.drum box 11 10 8 12 11 10 crystal
+1 head.drum box 5 14 5 6 15 6 gold
+1 head.drum box 17 14 5 18 15 6 gold

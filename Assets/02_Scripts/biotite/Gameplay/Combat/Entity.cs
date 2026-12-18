@@ -46,7 +46,7 @@ namespace Combat
             DamageResult result = DamageCalculator.Calculate(context);
             double before = Hp;
             ApplyDamage(result.Amount * DamageTakenRate);
-            result = new DamageResult(before - Hp, result.IsCritical, result.IsKnockback, context.Attacker, context.IsStatus);
+            result = new DamageResult(before - Hp, result.IsCritical, result.IsKnockback, context.Attacker, context.IsStatus, context.Kind, context.HitWeight);
             PlayHitFeedback(result);
             OnDamaged?.Invoke(this, result);
             if (IsDead) OnDied?.Invoke(this);
@@ -57,6 +57,14 @@ namespace Combat
         protected virtual void ApplyDamage(double amount)
         {
             Stats.Decrease(EStatType.Hp, amount);
+        }
+
+        /// <summary>자기 공격이 그 적에게 피해를 주는지 확인한다, 노리는 상대가 정해진 자식은 바꾼다.</summary>
+        /// <param name="hit">공격이 닿은 적</param>
+        /// <returns>피해를 주는지</returns>
+        public virtual bool CanHit(IDamageable hit)
+        {
+            return true;
         }
 
         /// <summary>맞았을 때의 연출, 자식이 필요하면 바꾼다.</summary>

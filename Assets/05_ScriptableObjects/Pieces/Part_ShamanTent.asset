@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShamanTent
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: shaman_tent
+  displayName: "\uC8FC\uC220\uC0AC \uCC9C\uB9C9"
+  grade: 0
+  description: "3\uBC88\uC9F8 \uBA85\uC911\uB9C8\uB2E4: \uD654\uC0C1\uC744 \uAC74\uB2E4"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 1d9a416b25d0f3f43a9c171e9d98352f, type: 3}
+  blockIcon: {fileID: 21300000, guid: 4e83263edf04b0940af20f7fee06e1d2, type: 3}
+  color: {r: 0.75, g: 0.55, b: 0.44, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448679
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 6441549413540663603, guid: 11797b0b44a31f848903a42290fae60e, type: 3}
+  unitAttack: {fileID: 11400000, guid: d6728ce7acc15024580d92da2e05495c, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 2.700000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.7999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 13
+  energyCost: 4
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 3729cf921810e3343b4f6eb99127ac23, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 1872077467, guid: eadd08494b10d134b9dc5e742a87521a, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448679
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 0
+        place: 0
+        burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1

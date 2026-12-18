@@ -22,6 +22,7 @@ namespace UISystem
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text bodyText;
         [SerializeField] private TMP_Text valueText;   // 왼쪽 글과 줄을 맞춘 오른쪽 값
+        [SerializeField] private Image icon;           // 막사 병사 그림, 없으면 끈다
 
         /// <summary>구역 글을 쓰고 제목이 없으면 제목 줄을 끈다.</summary>
         /// <param name="block">구역 글</param>
@@ -36,6 +37,9 @@ namespace UISystem
             bodyText.text = ROW_HEIGHT + block.Body;
             bodyText.color = received ? ReceivedColor : block.Kind == ETooltipBlock.Effect ? BodyColor : StatNameColor;
             valueText.text = ROW_HEIGHT + block.Values;
+            if (icon == null) return;
+            icon.gameObject.SetActive(block.Icon != null);
+            icon.sprite = block.Icon;
         }
     }
 }

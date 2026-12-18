@@ -1,0 +1,56 @@
+# 바람 정찰대 — 잎 횃대 앞을 나는 날개 달린 정찰병 둘
+size 12 22 12
+levels 1
+piece wind_scouts
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 횃대
+1 box 5 2 8 6 15 9 bark_pale
+1 box 1 9 8 10 9 9 bark_pale
+1 cone 6 9 16 4 3.6 leaf_jade
+1 cyl 3 3 2 3 2.6 leaf_jade
+1 cyl 9 3 2 3 2.6 leaf_jade
+
+# 날개 정찰병
+1 box 1 4 3 1 5 4 wood_dark
+1 box 3 4 3 3 5 4 wood_dark
+1 box 1 6 3 3 8 4 cloth_jade
+1 box 0 7 3 0 8 4 cloth_jade
+1 box 4 7 3 4 8 4 cloth_jade
+1 box 0 6 3 0 6 3 horn
+1 box 4 6 3 4 6 3 horn
+1 box 1 9 3 3 11 4 horn
+1 box 1 10 3 1 10 3 window
+1 box 3 10 3 3 10 3 window
+1 box 1 11 3 3 12 4 leaf_deep
+1 box 1 9 4 3 11 4 leaf_deep
+1 box 2 13 4 2 13 4 leaf_deep
+1 box 4 5 2 4 14 2 bark_pale
+1 box 4 15 2 4 16 2 glow_jade
+1 box 0 8 5 0 15 6 cloth_white
+1 box 4 8 5 4 15 6 cloth_white
+1 box 1 7 5 3 12 6 cloth_white
+1 box 0 16 6 0 17 7 elf_stone
+1 box 4 16 6 4 17 7 elf_stone
+1 box 7 4 3 7 5 4 wood_dark
+1 box 9 4 3 9 5 4 wood_dark
+1 box 7 6 3 9 8 4 cloth_jade
+1 box 6 7 3 6 8 4 cloth_jade
+1 box 10 7 3 10 8 4 cloth_jade
+1 box 6 6 3 6 6 3 horn
+1 box 10 6 3 10 6 3 horn
+1 box 7 9 3 9 11 4 horn
+1 box 7 10 3 7 10 3 window
+1 box 9 10 3 9 10 3 window
+1 box 7 11 3 9 12 4 leaf_deep
+1 box 7 9 4 9 11 4 leaf_deep
+1 box 8 13 4 8 13 4 leaf_deep
+1 box 10 5 2 10 14 2 bark_pale
+1 box 10 15 2 10 16 2 glow_jade
+1 box 6 8 5 6 15 6 cloth_white
+1 box 10 8 5 10 15 6 cloth_white
+1 box 7 7 5 9 12 6 cloth_white
+1 box 6 16 6 6 17 7 elf_stone
+1 box 10 16 6 10 17 7 elf_stone

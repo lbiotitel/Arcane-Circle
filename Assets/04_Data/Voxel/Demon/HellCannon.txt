@@ -5,6 +5,9 @@ piece hell_cannon
 head 6 10 12
 muzzle 6 13 22
 
+# 발사 동작
+move head slide -2.5
+
 # 받침
 1 box 0 0 0 11 1 23 basalt_lava
 

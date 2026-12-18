@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uD3ED\uC8FC \uAE30\uAD00"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: d022b14a6c908fc4aacc84acfb93639b, type: 3}
   color: {r: 0.94, g: 0.32, b: 0.26, a: 1}
   kind: 3
-  tags: 04000000
+  tags: 0300000004000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}

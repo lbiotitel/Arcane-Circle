@@ -5,6 +5,11 @@ piece returning_wind
 head 6 11 6
 muzzle 6 12.5 11.5
 
+# 발사 동작
+part blade 6 12 6
+move blade spin 360 y
+move blade slide 4
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 
@@ -28,15 +33,15 @@ muzzle 6 12.5 11.5
 
 # 머리: 되돌아오는 날
 1 head cyl 6 6 10 10 2.6 gold
-1 head cyl 6 6 11 13 5.8 air
-1 head cyl 6 5 11 12 5.2 cloth_jade
-1 head cyl 6 8 11 12 4 air
-1 head box 5 11 4 6 12 8 gold
-1 head cyl 6 5 13 13 1.6 gold
-1 head box 0 11 4 1 12 7 steel
-1 head box 10 11 4 11 12 7 steel
-1 head box 1 11 8 1 12 9 steel
-1 head box 10 11 8 10 12 9 steel
-1 head box 4 11 0 7 12 0 steel
-1 head box 5 14 4 6 14 5 glow_jade
-1 head box 5 11 9 6 12 10 glow_jade
+1 head.blade cyl 6 6 11 13 5.8 air
+1 head.blade cyl 6 5 11 12 5.2 cloth_jade
+1 head.blade cyl 6 8 11 12 4 air
+1 head.blade box 5 11 4 6 12 8 gold
+1 head.blade cyl 6 5 13 13 1.6 gold
+1 head.blade box 0 11 4 1 12 7 steel
+1 head.blade box 10 11 4 11 12 7 steel
+1 head.blade box 1 11 8 1 12 9 steel
+1 head.blade box 10 11 8 10 12 9 steel
+1 head.blade box 4 11 0 7 12 0 steel
+1 head.blade box 5 14 4 6 14 5 glow_jade
+1 head.blade box 5 11 9 6 12 10 glow_jade

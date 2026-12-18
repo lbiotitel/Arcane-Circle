@@ -1,0 +1,49 @@
+# 해골 궁수탑 — 무너진 탑 위에서 해골 궁수가 활을 쏜다
+size 12 24 24
+levels 1
+piece skeleton_archer_tower
+head 6 11 15
+muzzle 6 16 21
+
+# 발사 동작
+part bow 4 16 19
+part arrow 4 16 19
+move bow pulse 1.15
+move arrow hide
+move head slide -0.6
+
+# 받침
+1 box 0 0 12 11 1 23 grave_bone
+1 box 0 0 0 11 1 11 grave_bone
+
+# 무너진 탑
+1 box 1 2 9 10 9 20 grave
+1 box 1 5 9 10 5 20 grave_bone
+1 box 0 10 8 11 10 21 grave_dark
+1 box 0 11 8 1 12 9 grave
+1 box 10 11 8 11 12 9 grave
+1 box 0 11 20 1 12 21 grave
+1 box 10 11 20 11 12 21 grave
+1 box 4 2 8 7 7 8 grave_dark
+1 box 5 2 7 6 6 7 window
+1 box 1 2 2 4 3 6 dirt
+1 box 2 4 5 3 7 5 grave
+1 box 7 2 2 10 3 6 dirt
+1 box 8 4 5 9 7 5 grave
+1 box 8 2 1 9 3 1 bone
+
+# 해골 궁수
+1 head box 4 11 14 4 13 15 bone
+1 head box 7 11 14 7 13 15 bone
+1 head box 4 14 14 7 17 15 roof_purple
+1 head box 4 16 16 7 16 16 bone
+1 head box 4 18 13 7 21 16 bone
+1 head box 4 19 17 4 19 17 glow_soul
+1 head box 7 19 17 7 19 17 glow_soul
+1 head box 3 21 12 8 22 15 roof_purple
+1 head box 3 15 15 3 16 18 bone
+1 head.bow box 3 12 19 3 20 19 bark
+1 head.bow box 3 11 18 3 12 18 bark
+1 head.bow box 3 20 18 3 21 18 bark
+1 head.arrow box 4 16 16 4 16 21 wood
+1 head.arrow box 4 16 22 4 16 22 glow_soul

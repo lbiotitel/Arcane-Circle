@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ParrotFlock
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: parrot_flock
+  displayName: "\uC575\uBB34\uC0C8 \uB5BC"
+  grade: 0
+  description: 
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: a3b81d417375f69468fadfa2264c07d8, type: 3}
+  blockIcon: {fileID: 21300000, guid: bd2e2d47cf7ff8c42b4a64d4bb16416d, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095893
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 7341571853202357571, guid: b5bc88544f93e3c4486ded2e1a3a6798, type: 3}
+  unitAttack: {fileID: 11400000, guid: afb5232234b884b4495276c395f462db, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.44999998807907104
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 9
+  energyCost: 3
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: d583bd1eee2a3d54fad55f1ebcee201a, type: 2}
+  unitMove: 2
+  unitScale: 1
+  unitIcon: {fileID: 6466025816348280103, guid: ef87f01aa5a4d25418f2064d6cf1583f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095893
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000}
+        unitName: "\uC575\uBB34\uC0C8"
+        count: 2
+        size: 1
+        strength: 1

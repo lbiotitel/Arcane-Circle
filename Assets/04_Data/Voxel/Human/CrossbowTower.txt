@@ -5,6 +5,13 @@ piece crossbow_tower
 head 6 15 6
 muzzle 6 18.5 11
 
+# 발사 동작
+part limb 6 17 8
+part bolt 6 18.5 4
+move limb slide 1
+move bolt hide
+move head slide -2
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -39,8 +46,8 @@ muzzle 6 18.5 11
 # 머리 넓은 두 겹 활과 금 장식
 1 head box 5 15 2 6 16 9 wood
 1 head box 5 16 2 6 16 3 gold
-1 head box 1 16 8 10 17 8 iron
-1 head box 1 16 7 1 17 7 iron
-1 head box 10 16 7 10 17 7 iron
+1 head.limb box 1 16 8 10 17 8 iron
+1 head.limb box 1 16 7 1 17 7 iron
+1 head.limb box 10 16 7 10 17 7 iron
 1 head box 5 17 8 6 17 8 gold
-1 head box 5 18 3 6 18 10 steel
+1 head.bolt box 5 18 3 6 18 10 steel

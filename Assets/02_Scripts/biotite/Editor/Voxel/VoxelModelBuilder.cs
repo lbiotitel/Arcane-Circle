@@ -66,11 +66,34 @@ namespace EditorTools.Voxel
                     Transform muzzle = new GameObject("Muzzle").transform;
                     muzzle.SetParent(head.transform, false);
                     muzzle.localPosition = (file.MuzzleAt(level) - pivot) * VOXEL_SIZE;
+                    Dictionary<string, Transform> parts = new Dictionary<string, Transform> { { VoxelModelFile.HEAD, head.transform } };
+                    foreach ((string partName, Vector3 partPivot) in file.Parts)
+                    {
+                        GameObject part = new GameObject(partName);
+                        part.transform.SetParent(head.transform, false);
+                        part.transform.localPosition = (partPivot - pivot) * VOXEL_SIZE;
+                        AddMesh(part, SaveMesh(VoxelMesher.Build(file.Rasterize(level, true, partName), palette, partPivot, VOXEL_SIZE, $"{levelName}_Head_{partName}"), MESH_ROOT + folder), material);
+                        parts.Add(partName, part.transform);
+                    }
+                    AddMotion(root, file, parts);
                 }
                 prefabs.Add(PrefabUtility.SaveAsPrefabAsset(root, EnsureFolder(PREFAB_ROOT + folder) + $"/{levelName}.prefab"));
                 Object.DestroyImmediate(root);
             }
             if (!string.IsNullOrEmpty(file.PieceId)) LinkPiece(file.PieceId, prefabs);
+        }
+
+        /// <summary>모형에 적힌 동작이 있으면 발사 동작을 붙인다.</summary>
+        /// <param name="root">모형 루트</param>
+        /// <param name="file">모형 파일</param>
+        /// <param name="parts">부위 이름별 오브젝트</param>
+        private static void AddMotion(GameObject root, VoxelModelFile file, Dictionary<string, Transform> parts)
+        {
+            if (file.Moves.Count == 0) return;
+            List<PartMove> moves = new List<PartMove>();
+            foreach ((string part, EPartMotion motion, float amount, Vector3 axis) in file.Moves)
+                moves.Add(new PartMove(parts[part], part == VoxelModelFile.HEAD, motion, axis, motion == EPartMotion.Slide ? amount * VOXEL_SIZE : amount));
+            root.AddComponent<TurretMotion>().SetMoves(moves);
         }
 
         /// <summary>메시를 에셋으로 저장한다 (이미 있으면 내용만 바꿔 GUID를 유지).</summary>

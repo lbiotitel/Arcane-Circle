@@ -5,6 +5,10 @@ piece judgement_belfry
 head 6 22 29
 muzzle 6 26 34.5
 
+# 발사 동작
+part bell 6 34 29.5
+move bell swing 20
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 1 box 0 0 12 11 1 23 stone_gold
@@ -71,14 +75,14 @@ muzzle 6 26 34.5
 1 box 9 6 2 11 6 4 gold
 
 # 머리: 심판의 종
-1 head cyl 6 29 22 22 3.2 stone_dark
-1 head cyl 6 29 23 24 4.4 gold
-1 head cyl 6 29 25 27 3.8 gold
-1 head cyl 6 29 28 30 3 gold
-1 head cyl 6 29 31 31 2 gold
+1 head.bell cyl 6 29 22 22 3.2 stone_dark
+1 head.bell cyl 6 29 23 24 4.4 gold
+1 head.bell cyl 6 29 25 27 3.8 gold
+1 head.bell cyl 6 29 28 30 3 gold
+1 head.bell cyl 6 29 31 31 2 gold
 1 head box 5 32 28 6 34 29 gold
-1 head cyl 6 29 26 26 4 cloth_blue
-1 head box 4 25 32 7 26 33 glow_gold
-1 head box 5 24 32 6 27 33 glow_gold
-1 head box 5 24 24 6 27 25 glow_gold
-1 head box 4 25 24 7 26 25 glow_gold
+1 head.bell cyl 6 29 26 26 4 cloth_blue
+1 head.bell box 4 25 32 7 26 33 glow_gold
+1 head.bell box 5 24 32 6 27 33 glow_gold
+1 head.bell box 5 24 24 6 27 25 glow_gold
+1 head.bell box 4 25 24 7 26 25 glow_gold

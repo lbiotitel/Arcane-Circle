@@ -1,0 +1,33 @@
+# 마력 수정구 — 금 받침에 뜬 푸른 수정구
+size 12 20 12
+levels 1
+piece mana_orb
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 금 받침
+1 cyl 6 6 2 3 4.6 stone
+1 cyl 6 6 4 5 3 roof_blue
+1 cyl 6 6 6 6 3.8 gold
+1 box 2 6 2 2 9 2 gold
+1 box 2 10 2 2 10 2 glow_gold
+1 box 9 6 2 9 9 2 gold
+1 box 9 10 2 9 10 2 glow_gold
+1 box 2 6 9 2 9 9 gold
+1 box 2 10 9 2 10 9 glow_gold
+1 box 9 6 9 9 9 9 gold
+1 box 9 10 9 9 10 9 glow_gold
+
+# 수정구
+1 cyl 6 6 8 8 2.09 crystal
+1 cyl 6 6 9 9 3.27 crystal
+1 cyl 6 6 10 10 3.86 crystal
+1 cyl 6 6 11 11 4.12 crystal
+1 cyl 6 6 12 12 4.12 crystal
+1 cyl 6 6 13 13 3.86 crystal
+1 cyl 6 6 14 14 3.27 crystal
+1 cyl 6 6 15 15 2.09 crystal
+1 box 4 10 2 7 13 2 glow_blue
+1 box 5 12 2 5 13 2 cloth_white
+1 box 5 17 5 6 18 6 glow_blue

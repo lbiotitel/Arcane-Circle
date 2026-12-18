@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_WarBannerTroop
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: war_banner_troop
+  displayName: "\uC804\uC7C1 \uAE43\uBC1C\uB300"
+  grade: 2
+  description: "\uBD80\uB300\uAC00 \uB098\uC62C \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0
+    \uB9C9\uC0AC \uACF5\uACA9 \uC18D\uB3C4 +10% (6\uCD08)"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 19488a905e2489743b2f19b8b0b029c5, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8e499d70c6532f64182649e931985fda, type: 3}
+  color: {r: 0.75, g: 0.55, b: 0.44, a: 1}
+  kind: 8
+  tags: 0000000004000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  hp: 45
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 08000000
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448649
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 5814807078689470770, guid: 1fdcd5580d1071c42b5154d76b10c630, type: 3}
+  unitAttack: {fileID: 11400000, guid: fa37f666e1d1fef49bc4bab19a661811, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.5299999713897705
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 7.900000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 13
+  energyCost: 6.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: a155cb82b5d8b8046895f8bd635dd661, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 19308735, guid: 6a3097366c5a5be479c42066422a46db, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448649
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.1
+        duration: 6
+        wholeRun: 0
+        max: 0

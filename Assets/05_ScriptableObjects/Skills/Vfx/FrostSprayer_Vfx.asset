@@ -12,19 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: FrostSprayer_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2124518414040098603, guid: dc79be8793174a148bb054db60f028ad, type: 3}
-  scale: 1.8
+  prefab: {fileID: 7916230145588192320, guid: 027a8a8b785914643a17f54569bee0a7, type: 3}
+  scale: 1.5
   spawnOrigin: 0
-  motionType: 0
-  duration: 0.45
-  lifetime: 1.45
+  motionType: 3
+  duration: 0.4
+  lifetime: 1
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
   spawnSpread: 0
-  hitCount: 1
-  range: 30
+  hitCount: 3
+  shotCount: 1
+  shotInterval: 0.08
+  range: 13
   radius: 1
-  lineHalfWidth: 0.3
+  lineHalfWidth: 0.6
   impactPrefab: {fileID: 4011251727955164085, guid: 011166512bd46c64ca8c123c04893048, type: 3}
   impactScale: 0.36
   impactLifetime: 2

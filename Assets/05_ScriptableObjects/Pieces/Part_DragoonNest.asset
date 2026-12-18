@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC6A9\uAE30\uBCD1 \uB465\uC9C0"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: dfe7e5c0a04d51a49a813f26d2003af8, type: 3}
   color: {r: 0.82, g: 0.35, b: 0.45, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 0000000005000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -37,58 +37,65 @@ MonoBehaviour:
     modType: 1
     value: 1.5
   rules: []
-  abilities:
-  - trigger: 4
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 0
-    triggerStatus: 0
-    every: 1
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403484015
+  abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2470305526422975666, guid: 539a849687594d34aa8af45468a8e2e4, type: 3}
-  unitAttack: {fileID: 11400000, guid: 80da6e1cf7348f441bce0cd996f92001, type: 2}
+  unitAttack: {fileID: 11400000, guid: 49689538f010bdd4794756384ed87fc5, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 2.069999933242798
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 16.600000381469727
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 2
   unitCooldown: 18
   energyCost: 8
   unitLifetime: 24
-  unitRange: 5
   unitAnimator: {fileID: 22100000, guid: ce77156c9a280d542826bfee9509aef8, type: 2}
   unitMove: 2
-  unitScale: 1
-  unitHpScale: 1
+  unitScale: 1.4
+  unitIcon: {fileID: 2063200274, guid: a4632af80666d4943ad365e6de1ef33b, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278050403484015
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        status: 0
-        place: 0
-        burnMultiplier: 0.4
+    RefIds: []

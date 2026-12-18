@@ -5,6 +5,12 @@ piece axe_thrower
 head 6 13 6
 muzzle 6 15 11
 
+# 발사 동작
+part arm 6 15 3
+part blade 6 15.5 8
+move arm swing 25
+move blade hide
+
 # 받침
 1 box 0 0 0 11 1 11 orc_stone_iron
 
@@ -48,14 +54,14 @@ muzzle 6 15 11
 # 머리 네 자루 전쟁 도끼와 엄니 틀, 빛나는 날
 1 head box 4 13 3 7 13 8 wood_crude
 1 head box 4 14 3 7 14 7 iron
-1 head box 4 15 2 4 15 10 wood_dark
-1 head box 7 15 2 7 15 10 wood_dark
-1 head box 2 15 7 3 15 10 steel
-1 head box 8 15 7 9 15 10 steel
-1 head box 3 15 6 3 15 6 steel
-1 head box 8 15 6 8 15 6 steel
-1 head box 5 15 3 6 16 6 rust
-1 head box 5 16 6 6 16 9 wood_dark
-1 head box 5 17 7 6 18 9 steel
+1 head.arm box 4 15 2 4 15 10 wood_dark
+1 head.arm box 7 15 2 7 15 10 wood_dark
+1 head.blade box 2 15 7 3 15 10 steel
+1 head.blade box 8 15 7 9 15 10 steel
+1 head.blade box 3 15 6 3 15 6 steel
+1 head.blade box 8 15 6 8 15 6 steel
+1 head.arm box 5 15 3 6 16 6 rust
+1 head.arm box 5 16 6 6 16 9 wood_dark
+1 head.arm box 5 17 7 6 18 9 steel
 1 head box 3 15 3 3 17 3 bone
 1 head box 8 15 3 8 17 3 bone

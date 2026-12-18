@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ClockworkBeetleDen
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: clockwork_beetle_den
+  displayName: "\uD0DC\uC5FD \uB531\uC815\uBC8C\uB808 \uAD74"
+  grade: 0
+  description: 
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 951ddfc2dffcf0446a72365bb85c25d0, type: 3}
+  blockIcon: {fileID: 21300000, guid: be4040b5b76d7d14db7774b211a96d4c, type: 3}
+  color: {r: 0.75, g: 0.55, b: 0.44, a: 1}
+  kind: 8
+  tags: 0000000002000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 25
+  stats: []
+  rules:
+  - rid: 5861278098295095868
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 231148349926625030, guid: c123262a133aed04ca77037ae87b7788, type: 3}
+  unitAttack: {fileID: 11400000, guid: 5d06965bb49b8f543a726f76b0ed2396, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 2.700000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 9
+  energyCost: 3
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: f1e34dc6f6e454349bb3a507a4535f3c, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: -2088761564492840212, guid: 3a61f4be7b35296448ce0a8e4da33061, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095868
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 60
+        value: 1.8
+        max: 0
+        status: 0

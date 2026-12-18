@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ThreeSkullDice
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: three_skull_dice
+  displayName: "\uC138 \uAC1C\uC758 \uD574\uACE8 \uC8FC\uC0AC\uC704"
+  grade: 3
+  description: "6\uCD08\uB9C8\uB2E4 \uC8FC\uC0AC\uC704 3\uAC1C\uB97C \uAD74\uB9B0\uB2E4:
+    \uD569\uC774 15 \uC774\uC0C1\uC774\uBA74 \uC801 \uC55E\uC904\uC5D0 \uD3ED\uBC1C
+    (\uD53C\uD574 1500%), \uC14B\uC774 \uAC19\uC73C\uBA74 10\uBC88 \uD3ED\uBC1C"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 9d8e4b39e42a8bb459ac54f52e49d6ff, type: 3}
+  blockIcon: {fileID: 21300000, guid: 920a37aa368a1234bb80d39d18c6fd1c, type: 3}
+  color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
+  kind: 5
+  tags: 02000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 40
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 6
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095607
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 236099871531178029, guid: 613b859866e6dd143b00c0e2ed5a320f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5861278098295095607
+      type: {class: DiceEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        perPip:
+          rid: -2
+        lowest:
+          rid: -2
+        highest:
+          rid: -2
+        faces: []
+        count: 3
+        sumAtLeast: 15
+        sumEffect:
+          rid: 5861278098295095608
+        tripleEffect:
+          rid: 5861278098295095609
+        tripleRepeat: 10
+    - rid: 5861278098295095608
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 15
+        radius: 2.5
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 1.14
+    - rid: 5861278098295095609
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 1
+        damageMultiplier: 15
+        radius: 2.5
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 1.14

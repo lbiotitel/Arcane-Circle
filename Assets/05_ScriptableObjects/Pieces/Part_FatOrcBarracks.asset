@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_FatOrcBarracks
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: fat_orc_barracks
+  displayName: "\uB6B1\uBCF4 \uC624\uD06C \uB9C9\uC0AC"
+  grade: 0
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uCD5C\uB300 \uCCB4\uB825 +60%,
+    \uC774\uB3D9 \uC18D\uB3C4 -20%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: cdad43663cce8064e9eda825aa625224, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9ac88e972bd8ef14dbfd086c1797f79b, type: 3}
+  color: {r: 0.75, g: 0.55, b: 0.44, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 35
+  stats: []
+  rules:
+  - rid: 5861278098295095445
+  - rid: 5861278098295095446
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 1813538205039996290, guid: 0bf27a4d94533694f9cd2b99bb7f658c, type: 3}
+  unitAttack: {fileID: 11400000, guid: f8dbe9c8fd1f2374f9507cf44fd45d93, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4699999988079071
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.600000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 13
+  energyCost: 3.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 671b05e039c40f24184596b11d1723fd, type: 2}
+  unitMove: 0
+  unitScale: 1.3
+  unitIcon: {fileID: 1849888984, guid: 0f94fa680cd5bea43b6f1ac4c302607f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095445
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 40
+        value: 0.6
+        max: 0
+        status: 0
+    - rid: 5861278098295095446
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 55
+        value: -0.2
+        max: 0
+        status: 0

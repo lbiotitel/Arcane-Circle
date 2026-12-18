@@ -1,0 +1,32 @@
+# 단검 투척기 (해적 포탑, 1칸) — 통 위에서 도는 단검 다발 발사대
+size 12 15 12
+levels 1
+piece dagger_thrower
+head 6 10 6
+muzzle 6 12 11
+
+# 발사 동작
+part dagger 6 12.5 4
+move dagger hide
+move head slide -1
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 통 받침
+1 cyl 6 6 2 8 4.4 hull
+1 cyl 6 6 3 3 4.4 iron
+1 cyl 6 6 7 7 4.4 iron
+1 box 1 9 1 10 9 10 deck
+
+# 단검 다발 (머리)
+1 head box 3 10 3 8 11 8 wood_dark
+1 head.dagger box 2 12 5 2 12 10 steel
+1 head.dagger box 2 12 4 2 12 4 gold
+1 head.dagger box 4 12 5 4 12 10 steel
+1 head.dagger box 4 12 4 4 12 4 gold
+1 head.dagger box 6 12 5 6 12 10 steel
+1 head.dagger box 6 12 4 6 12 4 gold
+1 head.dagger box 8 12 5 8 12 10 steel
+1 head.dagger box 8 12 4 8 12 4 gold
+1 head box 2 13 6 9 13 7 leather

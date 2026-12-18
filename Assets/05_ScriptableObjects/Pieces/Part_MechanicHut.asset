@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_MechanicHut
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: mechanic_hut
+  displayName: "\uC218\uB9AC\uACF5 \uC624\uB450\uB9C9"
+  grade: 0
+  description: "6\uCD08\uB9C8\uB2E4: \uC8FC\uBCC0 8\uCE78 \uD3EC\uD0D1 \uCCB4\uB825
+    4% \uD68C\uBCF5"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 04a89f55493d3414b953dfbd46b6db94, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2cc7ba28017f57b47a0215f7e33b8580, type: 3}
+  color: {r: 0.85, g: 0.3, b: 0.35, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 6
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 1
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448610
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 994761453095598435, guid: fec33bd707b187641b84b388f083352f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448610
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 2
+        ratio: 0

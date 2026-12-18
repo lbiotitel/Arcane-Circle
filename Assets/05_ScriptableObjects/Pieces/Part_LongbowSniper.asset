@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_LongbowSniper
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: longbow_sniper
+  displayName: "\uC7A5\uAD81 \uC800\uACA9\uD0D1"
+  grade: 1
+  description: "\uC0AC\uAC70\uB9AC +8 ; 3\uCD08 \uB3D9\uC548 \uC3D8\uC9C0 \uC54A\uC558\uC73C\uBA74:
+    \uB2E4\uC74C \uACF5\uACA9 \uD53C\uD574 +120%"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: bc6e0e9ccbe73cf47ad4c8c3fa98445a, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9852c56ffa3683e438f2d21c20e6eef3, type: 3}
+  color: {r: 0.45, g: 0.85, b: 0.55, a: 1}
+  kind: 1
+  tags: 0100000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 20
+  stats:
+  - type: 29
+    modType: 0
+    value: 8
+  rules:
+  - rid: 5861278098295095565
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 972663237289359674, guid: 8146d9fa01209d64589cb803dd7c13cf, type: 3}
+  attack: {fileID: 11400000, guid: 7c45c434a94c1a841b328712540e5f3e, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 28
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 2.5
+  role: 0
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095565
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 75
+        value: 1.2
+        max: 3
+        status: 0

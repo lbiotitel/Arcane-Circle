@@ -12,6 +12,7 @@ namespace RunSystem
     {
         public StateMachine Machine { get; set; }
         public EFaction Faction { get; set; }   // 고른 종족
+        public string PlayerName { get; set; } = "플레이어";   // 로그인이 생기면 계정 이름
         public IReadOnlyList<FactionData> Factions { get; set; }   // 종족 전체, 종족의 이동 요새와 패시브를 찾는다
         public RunRecord Record { get; } = new RunRecord();   // 판 수·하트·트로피
         public bool Won { get; set; }            // 방금 끝난 대결을 이겼는지
@@ -27,7 +28,7 @@ namespace RunSystem
         public Wagon WagonEntity { get; set; }   // 플레이어 마차 (체력·스탯)
         public float WalkSpeedScale { get; set; }   // 이동 속도 스탯에 곱할 배율
         public RunnerDuel Duel { get; set; }     // 마차 대결 (적 마차와 두 진영)
-        public EnemyMatcher Matcher { get; set; }   // 저장된 배치에서 상대를 찾는다
+        public PvpMatcher Matcher { get; set; }   // 서버에서 상대를 찾고, 못 찾으면 저장된 배치에서 찾는다
         public IReadOnlyList<WagonPartData> Pieces { get; set; }   // 공용·종족 기물 전체
         public WagonData WagonData { get; set; }   // 마차 초기 스탯·격자 규격
         public RunnerTreadmill Treadmill { get; set; }
@@ -45,6 +46,7 @@ namespace RunSystem
         public DuelClockUI ClockUI { get; set; }       // 대결 중 싸운 시간
         public EnemyHudUI EnemyHud { get; set; }       // 대결 중 적 마차 체력·행동력
         public DuelOutcomeUI OutcomeUI { get; set; }   // 대결 결과·정산 창
+        public MatchmakingUI MatchUI { get; set; }     // 매칭 기다림·매칭 완료 창
 
 
         /// <summary>이동 속도 스탯에 배율을 곱한 달리는 속도를 구한다.</summary>

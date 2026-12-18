@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC601\uD63C \uB4F1\uBD88"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -50,7 +50,7 @@ MonoBehaviour:
       goldCost: 0
     delay: 0
     targetArea: 5
-    targetKinds: 08000000
+    targetKinds: 0100000008000000
     targetTags: 
     targetsOne: 0
     effects:

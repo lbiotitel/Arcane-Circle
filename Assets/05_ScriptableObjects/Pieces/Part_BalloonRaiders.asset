@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_BalloonRaiders
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: balloon_raiders
+  displayName: "\uC5F4\uAE30\uAD6C \uD574\uC801\uB2E8"
+  grade: 2
+  description: 
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 8edb564f89de2d24dbe91fd66aae4a77, type: 3}
+  blockIcon: {fileID: 21300000, guid: 7916c2d1d9a9b1d4d85c209f33a3c68e, type: 3}
+  color: {r: 0.69803923, g: 0.8509804, b: 0.9019608, a: 1}
+  kind: 8
+  tags: 0000000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 40
+  stats: []
+  rules:
+  - rid: 5861278098295095899
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095900
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 8591708416646439908, guid: 1c3067356cbbc844ab2c0996daa608c2, type: 3}
+  unitAttack: {fileID: 11400000, guid: bf8e119ec17e5f0428bcf9bf4e140e39, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.9300000071525574
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 5.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 15
+  energyCost: 7
+  unitLifetime: 18
+  unitAnimator: {fileID: 22100000, guid: 568eedf1b2468114eafe2878ae365fae, type: 2}
+  unitMove: 2
+  unitScale: 1
+  unitIcon: {fileID: -8846850648663206933, guid: fff25659b310ac542bd12356524a79c8, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095899
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 69
+        value: 0.5
+        max: 0
+        status: 0
+    - rid: 5861278098295095900
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 3
+        radius: 1.2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
+        vfxScale: 0.3

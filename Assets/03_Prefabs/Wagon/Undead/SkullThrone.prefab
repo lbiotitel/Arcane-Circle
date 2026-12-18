@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 8306981250971983137}
   - component: {fileID: 4411552934251240220}
   - component: {fileID: 674431777790608}
+  - component: {fileID: 6632894021281146297}
   m_Layer: 0
   m_Name: SkullThrone
   m_TagString: Untagged
@@ -182,6 +183,29 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6632894021281146297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3449147019777860618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57368c206ebd33a47993f623dc5c4af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::WagonSystem.TurretMotion
+  moves:
+  - part: {fileID: 4512452858740858990}
+    turns: 1
+    motion: 1
+    axis: {x: 0, y: 0, z: 1}
+    amount: 0.0875
+  - part: {fileID: 4512452858740858990}
+    turns: 1
+    motion: 3
+    axis: {x: 1, y: 1, z: 1}
+    amount: 1.12
 --- !u!1 &6597858844754853798
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,6 +5,10 @@ piece dwarfcastle
 head 6 14 6
 muzzle 6 15.5 10
 
+# 발사 동작
+part barrel 6 16 6
+move barrel slide -1.5
+
 # 받침
 1 box 0 0 0 11 1 11 granite_brass
 
@@ -56,12 +60,12 @@ muzzle 6 15.5 10
 
 # 머리 굵은 황동 쌍포와 방패판, 빛나는 포구
 1 head box 4 14 4 7 14 7 granite_dark
-1 head box 3 15 3 4 16 9 iron
-1 head box 7 15 3 8 16 9 iron
+1 head.barrel box 3 15 3 4 16 9 iron
+1 head.barrel box 7 15 3 8 16 9 iron
 1 head box 5 15 3 6 16 6 granite_dark
-1 head box 3 15 5 4 16 5 brass
-1 head box 7 15 5 8 16 5 brass
-1 head box 3 15 9 4 16 9 brass
-1 head box 7 15 9 8 16 9 brass
+1 head.barrel box 3 15 5 4 16 5 brass
+1 head.barrel box 7 15 5 8 16 5 brass
+1 head.barrel box 3 15 9 4 16 9 brass
+1 head.barrel box 7 15 9 8 16 9 brass
 1 head box 4 17 3 7 17 6 copper
 1 head box 5 15 2 6 17 2 brass

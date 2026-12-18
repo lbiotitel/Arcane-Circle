@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC655\uC2E4 \uAE43\uBC1C"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -68,7 +68,7 @@ MonoBehaviour:
       type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
         area: 1
-        kinds: 08000000
+        kinds: 0100000008000000
         tags: 
         grades: 
         per:

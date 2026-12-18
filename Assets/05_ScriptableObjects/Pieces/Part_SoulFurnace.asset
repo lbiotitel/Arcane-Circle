@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: soul_furnace
   displayName: "\uC601\uD63C \uD654\uB85C"
-  grade: 2
+  grade: 1
   description: 
-  price: 55
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -50,7 +50,7 @@ MonoBehaviour:
       goldCost: 0
     delay: 0
     targetArea: 0
-    targetKinds: 01000000
+    targetKinds: 0100000008000000
     targetTags: 
     targetsOne: 0
     effects:
@@ -76,7 +76,7 @@ MonoBehaviour:
         stat:
           type: 6
           modType: 1
-          value: 0.03
+          value: 0.02
         duration: 0
         wholeRun: 1
         max: 0

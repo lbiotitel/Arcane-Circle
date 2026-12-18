@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_MercilessMoon
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: merciless_moon
+  displayName: "\uB0C9\uD639\uD55C \uB2EC"
+  grade: 3
+  description: "\uC6B0\uB9AC \uD3EC\uD0D1\uC774 \uB454\uD654\uB41C \uC801\uC744 10\uBC88
+    \uB9DE\uD790 \uB54C\uB9C8\uB2E4: \uD589\uB3D9\uB825 3 \uD68C\uBCF5, \uC801 \uD589\uB3D9\uB825
+    1 \uC81C\uAC70"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 9e1938844d8c74240807b7a15a82bbc5, type: 3}
+  blockIcon: {fileID: 21300000, guid: e458b8f755f4c744b935f4aeae80e10a, type: 3}
+  color: {r: 0.77, g: 0.79, b: 0.65, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 40
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 1
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448709
+    - rid: 5861278071001448710
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1080246163164943421, guid: e1eabbc6c0a845b428860465db6ecd17, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448709
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 3
+    - rid: 5861278071001448710
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 1
+        amount: 1

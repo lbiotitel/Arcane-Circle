@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uACE0\uBE14\uB9B0 \uB9C9\uC0AC"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,23 +53,68 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483970
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 4024673239279432114, guid: aae4f4f62f1d18749b10c46cc1c2c182, type: 3}
-  unitAttack: {fileID: 11400000, guid: 124918ca2decae1488e6835ce04b5dcd, type: 2}
+  unitAttack: {fileID: 11400000, guid: f2a6053533e88154c8033528db77dc17, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.3700000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.0999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 6
   unitCooldown: 10
   energyCost: 3
   unitLifetime: 18
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: be771db8dbd4d35409d4eccce73c62db, type: 2}
   unitMove: 0
-  unitScale: 1
-  unitHpScale: 1
+  unitScale: 0.8
+  unitIcon: {fileID: 679690125, guid: be141b76adf3fff47a94add4fcddb369, type: 3}
   references:
     version: 2
     RefIds:
@@ -81,6 +126,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         add: 1

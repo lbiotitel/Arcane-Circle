@@ -75,31 +75,93 @@ namespace RunSystem.Tests
             Assert.AreEqual(12d, body.Hp);
         }
 
-        // 기물의 가시 스탯은 레벨 배율만큼 커진다
-        [TestCase(1, 4d)]
-        [TestCase(3, 8d)]
-        public void RefreshRules_ThornsStat_ScalesWithLevel(int level, double expected)
+        // 기물의 가시 스탯은 적힌 값 그대로 걸린다
+        [Test]
+        public void RefreshRules_ThornsStat_AppliesWrittenValue()
         {
             WagonPartData piece = Piece();
             SetField(piece, "stats", new List<EquipmentStat> { new EquipmentStat(EStatType.Thorns, EStatModType.Flat, 4d) });
-            PlacedPart part = Place(piece, 2, 2, level);
+            PlacedPart part = Place(piece, 2, 2);
             layout.RefreshRules();
-            Assert.AreEqual(expected, part.Thorns, 0.0001d);
+            Assert.AreEqual(4d, part.Thorns, 0.0001d);
         }
 
-        // 맞닿은 두 재료는 하나로 합쳐지고 낮은 레벨을 따른다
+        // 맞닿은 두 재료는 하나로 합쳐진다
         [Test]
         public void Evolve_AdjacentMaterials_FuseIntoResult()
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
             WagonPartData result = Piece();
-            Place(first, 2, 2, 3);
-            Place(second, 3, 2, 2);
-            layout.Evolve(new[] { new FusionRecipe(first, second, result) }, null);
+            Place(first, 2, 2);
+            Place(second, 3, 2);
+            layout.Evolve(new[] { Recipe(result, first, second) }, null);
             Assert.AreEqual(1, layout.Placed.Count);
             Assert.AreEqual(result, layout.Placed[0].Data);
-            Assert.AreEqual(2, layout.Placed[0].Level);
+        }
+
+        // 맞닿은 범위가 넓어진 기물도 대각선 재료와는 합체하지 않는다
+        [Test]
+        public void Evolve_WideReachDiagonal_DoesNotFuse()
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            TraitRule wide = new TraitRule();
+            SetField(wide, "trait", ETrait.WideReach);
+            SetField(first, "rules", new System.Collections.Generic.List<PieceRule> { wide });
+            Place(first, 2, 2);
+            Place(second, 3, 3);
+            layout.RefreshRules();
+            Assert.IsTrue(layout.Placed[0].Traits.Has(ETrait.WideReach));
+            layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
+            Assert.AreEqual(2, layout.Placed.Count);
+        }
+
+        // 재료 셋이 한 줄로 이어져 있으면 양끝이 떨어져 있어도 합쳐진다
+        [Test]
+        public void Evolve_ThreeMaterialsInChain_FuseIntoResult()
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            WagonPartData third = Piece();
+            WagonPartData result = Piece();
+            Place(first, 2, 2);
+            Place(second, 3, 2);
+            Place(third, 4, 2);
+            layout.Evolve(new[] { Recipe(result, first, third, second) }, null);
+            Assert.AreEqual(1, layout.Placed.Count);
+            Assert.AreEqual(result, layout.Placed[0].Data);
+        }
+
+        // 합체로 생긴 기물은 그 판에 다시 합쳐지지 않고 다음 판에 합쳐진다
+        [Test]
+        public void Evolve_ChainRecipe_OneStepPerRound()
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            WagonPartData middle = Piece();
+            WagonPartData extra = Piece();
+            WagonPartData final = Piece();
+            Place(first, 3, 2);
+            Place(second, 2, 2);
+            Place(extra, 4, 2);
+            FusionRecipe[] recipes = { Recipe(middle, first, second), Recipe(final, middle, extra) };
+            layout.Evolve(recipes, null);
+            Assert.AreEqual(2, layout.Placed.Count);
+            layout.Evolve(recipes, null);
+            Assert.AreEqual(1, layout.Placed.Count);
+            Assert.AreEqual(final, layout.Placed[0].Data);
+        }
+
+        // 같은 기물은 재료 칸이 둘일 때만 서로 짝이다
+        [Test]
+        public void Matches_SamePiece_NeedsTwoSlots()
+        {
+            WagonPartData piece = Piece();
+            WagonPartData other = Piece();
+            Assert.IsFalse(Recipe(Piece(), piece, other).Matches(piece, piece));
+            Assert.IsTrue(Recipe(Piece(), piece, piece, other).Matches(piece, piece));
+            Assert.IsTrue(Recipe(Piece(), piece, other).Matches(other, piece));
         }
 
         // 떨어져 있거나 잠근 재료는 합쳐지지 않는다
@@ -112,8 +174,35 @@ namespace RunSystem.Tests
             PlacedPart part = Place(first, 2, 2);
             Place(second, x, 2);
             if (locked) layout.ToggleLock(part);
-            layout.Evolve(new[] { new FusionRecipe(first, second, Piece()) }, null);
+            layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
             Assert.AreEqual(2, layout.Placed.Count);
+        }
+
+        // 맞닿은 재료는 합체될 묶음으로 찾되 놓인 기물은 그대로 둔다
+        [Test]
+        public void GetFusionGroups_AdjacentMaterials_ReturnsGroupWithoutChanging()
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            PlacedPart a = Place(first, 2, 2);
+            PlacedPart b = Place(second, 3, 2);
+            List<List<PlacedPart>> groups = layout.GetFusionGroups(new[] { Recipe(Piece(), first, second) });
+            Assert.AreEqual(1, groups.Count);
+            CollectionAssert.AreEquivalent(new[] { a, b }, groups[0]);
+            Assert.AreEqual(2, layout.Placed.Count);
+        }
+
+        // 떨어져 있거나 잠근 재료는 합체될 묶음이 아니다
+        [TestCase(4, false)]
+        [TestCase(3, true)]
+        public void GetFusionGroups_FarOrLocked_ReturnsNone(int x, bool locked)
+        {
+            WagonPartData first = Piece();
+            WagonPartData second = Piece();
+            PlacedPart part = Place(first, 2, 2);
+            Place(second, x, 2);
+            if (locked) layout.ToggleLock(part);
+            Assert.AreEqual(0, layout.GetFusionGroups(new[] { Recipe(Piece(), first, second) }).Count);
         }
 
         // 정해진 판을 채우면 변하고 그전에는 그대로다
@@ -133,6 +222,12 @@ namespace RunSystem.Tests
                 layout.Evolve(Array.Empty<FusionRecipe>(), null);
             }
             Assert.AreEqual(result, layout.Placed[0].Data);
+        }
+
+        // 재료로 합체 하나를 만든다
+        private static FusionRecipe Recipe(WagonPartData result, params WagonPartData[] materials)
+        {
+            return new FusionRecipe(materials, result);
         }
 
         // 체력을 가득 채운 기물 몸을 만든다
@@ -156,9 +251,9 @@ namespace RunSystem.Tests
         }
 
         // 기물을 그 칸에 놓는다
-        private PlacedPart Place(WagonPartData data, int x, int y, int level = 1)
+        private PlacedPart Place(WagonPartData data, int x, int y)
         {
-            Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0, level));
+            Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0));
             return layout.Placed[layout.Placed.Count - 1];
         }
 

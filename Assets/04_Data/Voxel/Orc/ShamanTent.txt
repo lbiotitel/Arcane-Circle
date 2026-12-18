@@ -1,0 +1,24 @@
+# 주술사 천막 (오크 막사, 1칸) — 초록 무늬 천막과 해골 지팡이, 연기 나는 꼭대기
+size 12 18 12
+levels 1
+piece shaman_tent
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 천막
+1 gable 1 2 1 10 11 x hide
+1 gable 1 4 3 10 9 x cloth_green
+1 gable 1 5 4 10 8 x hide
+1 box 5 2 1 6 4 1 window
+1 box 5 8 6 6 10 6 wood_dark
+1 box 5 11 6 6 13 6 smoke
+
+# 해골 지팡이
+1 box 10 2 1 10 11 1 wood_dark
+1 box 9 13 1 12 14 1 bone
+1 box 10 12 1 11 15 1 bone
+1 box 10 14 1 10 14 1 window
+1 box 11 14 1 11 14 1 window
+1 box 10 16 1 10 16 1 glow_green
+1 box 1 2 0 2 3 1 cloth_green

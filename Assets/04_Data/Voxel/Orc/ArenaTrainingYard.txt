@@ -1,0 +1,34 @@
+# 투기장 훈련소 (오크 지원 장치, 가로 2칸) — 짚 허수아비와 무기 걸이, 모래 바닥
+size 24 14 12
+levels 1
+piece arena_training_yard
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 모래 바닥
+1 box 1 2 1 22 2 10 wheat
+
+# 허수아비 둘
+1 box 4 3 6 4 9 6 wood_dark
+1 box 3 7 6 5 10 7 hay
+1 box 1 8 6 7 8 6 wood_dark
+1 box 4 11 6 4 12 6 hay
+1 box 3 9 5 5 9 5 cloth_red
+1 box 10 3 6 10 9 6 wood_dark
+1 box 9 7 6 11 10 7 hay
+1 box 7 8 6 13 8 6 wood_dark
+1 box 10 11 6 10 12 6 hay
+1 box 9 9 5 11 9 5 cloth_red
+
+# 무기 걸이
+1 box 15 3 8 22 3 9 wood_dark
+1 box 16 4 8 16 10 8 wood_dark
+1 box 15 9 8 17 11 8 iron
+1 box 18 4 8 18 10 8 wood_dark
+1 box 17 9 8 19 11 8 rust
+1 box 20 4 8 20 10 8 wood_dark
+1 box 19 9 8 21 11 8 iron
+1 box 14 3 1 21 4 3 wood_crude
+1 box 15 5 2 16 6 2 steel

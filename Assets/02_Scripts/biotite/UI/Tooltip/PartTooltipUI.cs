@@ -3,7 +3,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 마차에 놓인 기물 툴팁, 레벨·강화·이웃 보너스가 모두 걸린 지금 능력치와 받는 효과를 그린다
+    // 마차에 놓인 기물 툴팁, 강화·이웃 보너스가 모두 걸린 지금 능력치와 받는 효과를 그린다
     public class PartTooltipUI : TooltipUI
     {
         [SerializeField] private PartTooltipBody body;
@@ -14,8 +14,7 @@ namespace UISystem
         /// <param name="wagon">전투 스탯을 읽을 마차 모형</param>
         public void OpenUI(WagonLayout layout, PlacedPart part, RunnerWagon wagon)
         {
-            string level = part.Data.Kind == EWagonPartKind.Plank ? string.Empty : $"레벨 {part.Level}/{WagonLayout.MAX_LEVEL} · ";
-            body.Show(part, $"{level}{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagon.GetCombatStats(part)));
+            body.Show(part, $"{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagon.GetCombatStats(part), wagon.EnergyRegen));
             Place();
         }
     }

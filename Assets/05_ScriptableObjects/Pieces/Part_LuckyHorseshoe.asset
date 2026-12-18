@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_LuckyHorseshoe
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: lucky_horseshoe
+  displayName: "\uD589\uC6B4\uC758 \uD3B8\uC790"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC758 \uD655\uB960 \uD6A8\uACFC:
+    \uD655\uB960 +10% ; \uC8FC\uC0AC\uC704\uAC00 1\uC774\uBA74: \uD55C \uBC88 \uB2E4\uC2DC
+    \uAD74\uB9B0\uB2E4"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: e1204833dbd9c5a4e9276f206a630619, type: 3}
+  blockIcon: {fileID: 21300000, guid: cda481fe4aa56c941a03094ff35e7a6f, type: 3}
+  color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278098295095611
+  - rid: 5861278098295095612
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 191617299566700228, guid: 197e956013a08554298f175de9fb3f79, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095611
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 82
+        value: 0.1
+        max: 0
+        status: 0
+    - rid: 5861278098295095612
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 81
+        value: 1
+        max: 0
+        status: 0

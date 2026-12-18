@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShadeHunterBarracks
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: shade_hunter_barracks
+  displayName: "\uADF8\uB298 \uC0AC\uB0E5\uAFBC \uB9C9\uC0AC"
+  grade: 1
+  description: 
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 523d211b69ffa09458c6f10c2857f717, type: 3}
+  blockIcon: {fileID: 21300000, guid: 971e19519ee63044387a4c74321cc491, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278098295095841
+  - rid: 5861278098295095842
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 3578739781265717083, guid: afd861efb72cbc54da5a5971b8598c73, type: 3}
+  unitAttack: {fileID: 11400000, guid: 90fd56386af843a4cb140e83035bc5c5, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.9900000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 4.300000190734863
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 13
+  energyCost: 5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 1e1ff149f7acb9f45950fa57c30a49bd, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 3152506942334855164, guid: 6e8f18391020b0b49b36a30f8e6b881c, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095841
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 33
+        value: 0
+        max: 0
+        status: 0
+    - rid: 5861278098295095842
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 30
+        value: 1
+        max: 0
+        status: 0

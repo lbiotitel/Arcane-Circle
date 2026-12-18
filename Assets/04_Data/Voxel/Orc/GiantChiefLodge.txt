@@ -1,0 +1,37 @@
+# 거인 족장의 막사 (오크 막사, 4칸) — 큰 통나무 전당, 엄니 지붕과 족장 해골 문장
+size 24 28 24
+levels 1
+piece giant_chief_lodge
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 통나무 전당
+1 box 1 2 2 22 11 22 wood_crude
+1 box 1 2 2 22 4 22 orc_stone
+1 box 9 2 1 14 8 1 window
+1 box 8 2 0 8 10 1 bone
+1 box 15 2 0 15 10 1 bone
+1 box 8 10 0 15 10 1 wood_dark
+1 gable 0 12 1 23 23 x hide
+1 box 0 12 12 23 12 12 cloth_red
+
+# 족장 해골과 엄니
+1 box 10 15 6 13 16 6 bone
+1 box 11 14 6 12 17 6 bone
+1 box 11 16 6 11 16 6 window
+1 box 12 16 6 12 16 6 window
+1 box 2 12 1 2 14 1 bone
+1 box 3 15 1 3 15 1 bone
+1 box 20 12 1 20 14 1 bone
+1 box 21 15 1 21 15 1 bone
+1 box 2 2 0 2 14 0 wood_dark
+1 box 3 10 0 5 13 0 cloth_red
+1 box 2 15 0 2 15 0 bone
+1 box 20 2 0 20 14 0 wood_dark
+1 box 21 10 0 23 13 0 cloth_red
+1 box 20 15 0 20 15 0 bone
+1 box 11 24 11 12 26 12 bone

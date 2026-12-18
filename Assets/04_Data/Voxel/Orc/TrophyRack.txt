@@ -1,0 +1,25 @@
+# 전리품 걸이 (오크 지원 장치, 1칸) — 나무 걸이에 매단 투구·방패·해골 전리품
+size 12 16 12
+levels 1
+piece trophy_rack
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 걸이 틀
+1 box 1 2 5 2 14 6 wood_crude
+1 box 9 2 5 10 14 6 wood_crude
+1 box 0 14 5 11 14 6 wood_dark
+
+# 전리품
+1 box 3 10 4 5 13 4 rope
+1 box 3 9 4 6 10 4 bone
+1 box 4 8 4 5 11 4 bone
+1 box 4 10 4 4 10 4 window
+1 box 5 10 4 5 10 4 window
+1 box 7 9 4 8 13 4 rope
+1 box 6 8 4 9 11 4 steel
+1 box 7 9 3 8 10 3 cloth_blue
+1 box 3 2 4 8 4 4 iron
+1 box 4 5 4 7 6 4 stone
+1 box 5 4 3 6 4 3 gold

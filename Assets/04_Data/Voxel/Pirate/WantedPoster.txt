@@ -1,0 +1,23 @@
+# 현상 수배서 (해적 지원 장치, 1칸) — 나무 게시판에 붙은 수배서와 단검
+size 12 17 12
+levels 1
+piece wanted_poster
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 게시판
+1 box 1 2 6 1 13 6 wood_dark
+1 box 10 2 6 10 13 6 wood_dark
+1 box 1 6 5 10 13 5 hull
+1 gable 0 14 4 11 7 x roof_teal
+
+# 수배서
+1 box 2 7 4 5 12 4 cloth_white
+1 box 3 9 4 4 11 4 leather
+1 box 3 8 4 4 8 4 cloth_black
+1 box 6 8 4 9 12 4 cloth_white
+1 box 7 10 4 8 11 4 leather
+1 box 7 9 4 8 9 4 gold
+1 box 4 12 3 4 12 1 steel
+1 box 4 12 0 4 12 0 gold

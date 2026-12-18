@@ -5,6 +5,10 @@ piece lightning_spire
 head 6 16 18
 muzzle 6 18 21
 
+# 발사 동작
+part orb 6 19 18
+move orb pulse 1.35
+
 # 바닥
 1 box 0 0 24 11 1 35 stone_gold
 1 box 0 0 12 11 1 23 stone_gold
@@ -38,10 +42,10 @@ muzzle 6 18 21
 
 # 번개 구슬 (머리)
 1 head cyl 6 18 16 16 1.6 gold
-1 head cyl 6 18 17 17 2 glow_blue
-1 head cyl 6 18 18 19 2.8 glow_blue
-1 head cyl 6 18 20 20 2 glow_blue
-1 head box 5 17 20 6 18 21 steel
+1 head.orb cyl 6 18 17 17 2 glow_blue
+1 head.orb cyl 6 18 18 19 2.8 glow_blue
+1 head.orb cyl 6 18 20 20 2 glow_blue
+1 head.orb box 5 17 20 6 18 21 steel
 1 head box 2 18 17 2 18 18 glow_gold
 1 head box 9 18 17 9 18 18 glow_gold
 1 head box 5 21 17 6 23 18 steel

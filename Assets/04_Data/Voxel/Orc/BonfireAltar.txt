@@ -1,0 +1,19 @@
+# 모닥불 제단 (오크 지원 장치, 1칸) — 돌 고리 안 큰 모닥불과 뼈 제단
+size 12 13 12
+levels 1
+piece bonfire_altar
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 돌 고리
+1 cyl 5.5 5.5 2 3 5 orc_stone
+1 cyl 5.5 5.5 3 3 3.6 basalt
+
+# 모닥불
+1 box 3 4 5 8 4 6 wood_crude
+1 box 5 4 3 6 4 8 wood_crude
+1 cone 5.5 5.5 5 7 3 fire
+1 cone 5.5 5.5 5 4 1.6 glow_amber
+1 box 1 4 1 2 6 2 bone
+1 box 9 4 9 10 6 10 bone

@@ -1,0 +1,80 @@
+# 지옥 기사단 — 검은 말을 탄 지옥 기사 둘
+size 24 26 24
+levels 1
+piece hell_knights
+
+# 받침
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 12 0 12 23 1 23 basalt_lava
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 흑요석 성채
+1 box 1 2 19 22 9 22 basalt
+1 box 0 10 18 23 11 23 roof_crimson
+1 box 3 2 18 8 8 19 lava
+1 box 0 12 18 1 14 19 obsidian
+1 box 8 12 18 9 14 19 obsidian
+1 box 15 12 18 16 14 19 obsidian
+1 box 22 12 18 23 14 19 obsidian
+1 box 3 12 21 3 21 21 wood_dark
+1 box 4 18 21 6 20 21 cloth_crimson
+1 box 3 22 21 3 22 21 gold
+
+# 지옥 기사
+1 box 16 2 15 16 4 15 coal
+1 box 19 2 15 19 4 15 coal
+1 box 16 2 18 16 4 18 coal
+1 box 19 2 18 19 4 18 coal
+1 box 16 4 14 19 7 19 obsidian
+1 box 16 6 12 19 9 15 obsidian
+1 box 17 6 11 18 7 11 coal
+1 box 16 8 12 16 8 12 glow_red
+1 box 19 8 12 19 8 12 glow_red
+1 box 16 10 14 16 10 15 coal
+1 box 19 10 14 19 10 15 coal
+1 box 17 7 20 18 8 21 obsidian
+1 box 16 6 15 19 7 18 cloth_crimson
+1 box 16 8 16 16 9 17 iron
+1 box 18 8 16 18 9 17 iron
+1 box 16 10 16 18 12 17 iron
+1 box 15 11 16 15 12 17 iron
+1 box 19 11 16 19 12 17 iron
+1 box 15 10 16 15 10 16 obsidian
+1 box 19 10 16 19 10 16 obsidian
+1 box 16 13 16 18 15 17 obsidian
+1 box 16 14 16 16 14 16 window
+1 box 18 14 16 18 14 16 window
+1 box 16 15 16 18 16 17 cloth_crimson
+1 box 15 16 16 15 17 16 bone
+1 box 19 16 16 19 17 16 bone
+1 box 19 10 15 19 10 15 gold
+1 box 19 11 15 19 16 15 lava
+1 box 18 11 15 20 11 15 gold
+1 box 5 2 5 5 4 5 coal
+1 box 8 2 5 8 4 5 coal
+1 box 5 2 8 5 4 8 coal
+1 box 8 2 8 8 4 8 coal
+1 box 5 4 4 8 7 9 obsidian
+1 box 5 6 2 8 9 5 obsidian
+1 box 6 6 1 7 7 1 coal
+1 box 5 8 2 5 8 2 glow_red
+1 box 8 8 2 8 8 2 glow_red
+1 box 5 10 4 5 10 5 coal
+1 box 8 10 4 8 10 5 coal
+1 box 6 7 10 7 8 11 obsidian
+1 box 5 6 5 8 7 8 cloth_crimson
+1 box 5 8 6 5 9 7 iron
+1 box 7 8 6 7 9 7 iron
+1 box 5 10 6 7 12 7 iron
+1 box 4 11 6 4 12 7 iron
+1 box 8 11 6 8 12 7 iron
+1 box 4 10 6 4 10 6 obsidian
+1 box 8 10 6 8 10 6 obsidian
+1 box 5 13 6 7 15 7 obsidian
+1 box 5 14 6 5 14 6 window
+1 box 7 14 6 7 14 6 window
+1 box 5 15 6 7 16 7 cloth_crimson
+1 box 4 16 6 4 17 6 bone
+1 box 8 16 6 8 17 6 bone
+1 box 8 9 5 8 18 5 gold
+1 box 8 19 5 8 20 5 lava

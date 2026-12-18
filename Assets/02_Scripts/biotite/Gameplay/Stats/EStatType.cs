@@ -61,5 +61,6 @@ namespace Stats
         // 기물
         Thorns = 34,            // 가시: 맞을 때마다 공격자에게 주는 피해
         BlastDamage = 35,       // 폭발 피해 배율
+        Evasion = 36,           // 회피: 직접 공격을 피할 확률 (0~1)
     }
 }

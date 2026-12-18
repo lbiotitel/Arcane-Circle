@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_BloodyAxeRack
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: bloody_axe_rack
+  displayName: "\uD53C \uBB3B\uC740 \uB3C4\uB07C\uB300"
+  grade: 0
+  description: "\uC790\uAE30 \uCCB4\uB825\uC774 50% \uC544\uB798\uBA74: \uACF5\uACA9
+    \uC18D\uB3C4 +40%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 5445031d6874ce44d8de503ef1f00ed7, type: 3}
+  blockIcon: {fileID: 21300000, guid: b84748476f343f6488aa275723dba7e2, type: 3}
+  color: {r: 0.6509804, g: 0.4509804, b: 0.23921569, a: 1}
+  kind: 1
+  tags: 0100000004000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 8
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 2
+      value: 0.5
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095433
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8801120662092197977, guid: 97d5f5db2a1d15547b881017a474896e, type: 3}
+  attack: {fileID: 11400000, guid: 35bd160e373f9c44b80dc6711acd894f, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 14
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1.1
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095433
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.4
+        duration: 0
+        wholeRun: 0
+        max: 0

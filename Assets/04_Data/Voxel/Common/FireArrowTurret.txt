@@ -5,6 +5,13 @@ piece fire_arrow_turret
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part string 6 13.5 3
+part arrow 6 13.5 2
+move string slide 2
+move arrow hide
+move head slide -1
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -19,21 +26,21 @@ muzzle 6 13 11
 
 # 머리와 몸
 1 head box 5 10 4 6 12 6 wood
-1 head box 5 13 2 6 13 9 hay
-1 head box 5 12 9 6 14 11 fire
-1 head box 4 13 10 7 13 10 fire
-1 head box 5 15 10 6 15 11 fire
+1 head.arrow box 5 13 2 6 13 9 hay
+1 head.arrow box 5 12 9 6 14 11 fire
+1 head.arrow box 4 13 10 7 13 10 fire
+1 head.arrow box 5 15 10 6 15 11 fire
 1 head box 3 12 7 4 14 8 wood_dark
 1 head box 7 12 7 8 14 8 wood_dark
 1 head box 1 12 5 2 14 7 wood_dark
 1 head box 9 12 5 10 14 7 wood_dark
 1 head box 0 13 4 0 13 5 wood_dark
 1 head box 11 13 4 11 13 5 wood_dark
-1 head box 1 13 3 2 13 3 cloth_white
-1 head box 9 13 3 10 13 3 cloth_white
-1 head box 3 13 2 4 13 2 cloth_white
-1 head box 7 13 2 8 13 2 cloth_white
-1 head box 5 14 1 6 14 3 cloth_orange
+1 head.string box 1 13 3 2 13 3 cloth_white
+1 head.string box 9 13 3 10 13 3 cloth_white
+1 head.string box 3 13 2 4 13 2 cloth_white
+1 head.string box 7 13 2 8 13 2 cloth_white
+1 head.arrow box 5 14 1 6 14 3 cloth_orange
 1 head box 1 15 5 2 15 6 iron
 1 head box 9 15 5 10 15 6 iron
 1 head box 0 13 4 0 14 5 gold

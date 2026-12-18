@@ -47,7 +47,7 @@ namespace WagonSystem
         }
 
         /// <summary>조건과 스탯을 쓴다.</summary>
-        /// <param name="scale">레벨 배율</param>
+        /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {

@@ -5,6 +5,11 @@ piece flame_staff_rack
 head 6 10 6
 muzzle 6 12 11.5
 
+# 발사 동작
+part flame 6 13 10
+move flame pulse 1.4
+move head slide -1.5
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -46,7 +51,7 @@ muzzle 6 12 11.5
 1 head box 4 9 8 7 12 9 gold
 1 head box 3 10 9 3 13 10 gold
 1 head box 8 10 9 8 13 10 gold
-1 head box 4 10 10 7 13 11 fire
-1 head box 4 13 8 7 14 10 fire
-1 head box 5 15 8 6 16 9 fire
-1 head box 5 14 9 6 14 10 glow_amber
+1 head.flame box 4 10 10 7 13 11 fire
+1 head.flame box 4 13 8 7 14 10 fire
+1 head.flame box 5 15 8 6 16 9 fire
+1 head.flame box 5 14 9 6 14 10 glow_amber

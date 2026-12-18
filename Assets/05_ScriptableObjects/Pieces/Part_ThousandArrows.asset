@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_ThousandArrows
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: thousand_arrows
+  displayName: "\uCC9C \uAC1C\uC758 \uD654\uC0B4"
+  grade: 4
+  description: "\uAC19\uC740 \uC801\uC744 \uC774\uC5B4\uC11C \uB9DE\uD790 \uB54C\uB9C8\uB2E4:
+    \uD53C\uD574 +5% (\uCD5C\uB300 +200%) ; \uC6B0\uB9AC \uD3EC\uD0D1\uC774 50\uBC88
+    \uACF5\uACA9\uD560 \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0 \uD3EC\uD0D1 \uACF5\uACA9
+    \uC18D\uB3C4 +50% (4\uCD08)"
+  price: 10
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 8d984c88f5fc7ca43a341d804425b3f8, type: 3}
+  blockIcon: {fileID: 21300000, guid: a5060259223afab4082372112326987e, type: 3}
+  color: {r: 0.45, g: 0.85, b: 0.55, a: 1}
+  kind: 1
+  tags: 010000000400000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 55
+  stats: []
+  rules:
+  - rid: 5861278071001448597
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 50
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448598
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2725454734327317430, guid: 93070d9a0feebd245ac91300fb911cb5, type: 3}
+  attack: {fileID: 11400000, guid: 3f70a9fce88fe3849b2ac4b8beb05e86, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 22
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.9
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448597
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 7
+        value: 0.05
+        max: 2
+        status: 0
+    - rid: 5861278071001448598
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.5
+        duration: 4
+        wholeRun: 0
+        max: 0

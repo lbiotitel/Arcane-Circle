@@ -1,0 +1,44 @@
+# 전쟁 깃발대 (오크 막사, 가로 3칸) — 큰 깃발 셋을 세운 행렬 대기소와 창 걸이
+size 36 24 12
+levels 1
+piece war_banner_troop
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+1 box 24 0 0 35 1 11 orc_stone_iron
+
+# 통나무 단
+1 box 1 2 3 34 3 9 wood_crude
+
+# 큰 깃발 셋
+1 box 5 4 6 5 20 6 wood_dark
+1 box 5 21 6 5 22 6 bone
+1 box 6 13 6 9 19 6 cloth_red
+1 box 7 15 6 8 17 6 bone
+1 box 6 12 6 6 12 6 cloth_red
+1 box 9 12 6 9 12 6 cloth_red
+1 box 17 4 6 17 20 6 wood_dark
+1 box 17 21 6 17 22 6 bone
+1 box 18 13 6 21 19 6 cloth_green
+1 box 19 15 6 20 17 6 bone
+1 box 18 12 6 18 12 6 cloth_green
+1 box 21 12 6 21 12 6 cloth_green
+1 box 29 4 6 29 20 6 wood_dark
+1 box 29 21 6 29 22 6 bone
+1 box 30 13 6 33 19 6 cloth_red
+1 box 31 15 6 32 17 6 bone
+1 box 30 12 6 30 12 6 cloth_red
+1 box 33 12 6 33 12 6 cloth_red
+
+# 창 걸이와 방패
+1 box 9 4 2 13 4 2 wood_dark
+1 box 9 4 1 9 10 1 wood_dark
+1 box 9 11 1 9 12 1 iron
+1 box 11 4 1 11 10 1 wood_dark
+1 box 11 11 1 11 12 1 iron
+1 box 13 4 1 13 10 1 wood_dark
+1 box 13 11 1 13 12 1 iron
+1 box 21 4 2 25 8 2 wood_crude
+1 box 22 5 1 24 7 1 cloth_red
+1 box 23 6 0 23 6 0 iron

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Prototype.Runner.WagonPartData
   id: firework_launcher
   displayName: "\uD3ED\uC8FD \uBC1C\uC0AC\uB300"
-  grade: 1
+  grade: 0
   description: 
-  price: 35
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -31,7 +31,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 2, y: 0}
   - {x: 1, y: 1}
-  hp: 35
+  hp: 30
   stats: []
   rules: []
   abilities:
@@ -67,12 +67,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 3
+      baseValue: 2
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 1
+      baseValue: 0.8999999761581421
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.2
+  energyCost: 1
   isTower: 0
   references:
     version: 2

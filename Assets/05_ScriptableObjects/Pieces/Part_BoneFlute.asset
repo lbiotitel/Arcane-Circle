@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_BoneFlute
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: bone_flute
+  displayName: "\uBF08 \uD53C\uB9AC"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC: \uC18C\uD658 \uB300\uAE30 \uC2DC\uAC04
+    -8%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 38ae237d2f3e3db4fb8b722ea82fd733, type: 3}
+  blockIcon: {fileID: 21300000, guid: 402c25cd9e980f9408d3dc8cd8fbc349, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278098295095566
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 6269240489926042557, guid: dcf89a3ba71b0df48b2bd0e1e7d68074, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095566
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 84
+        value: 0.08
+        max: 0
+        status: 0

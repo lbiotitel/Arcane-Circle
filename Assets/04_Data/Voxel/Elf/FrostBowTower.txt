@@ -5,6 +5,13 @@ piece frost_bow_tower
 head 6 14 6
 muzzle 6 16.5 11.5
 
+# 발사 동작
+part string 6 17.5 5
+part arrow 6 17.5 4.5
+move string slide 2
+move arrow hide
+move head slide -1
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 
@@ -43,12 +50,12 @@ muzzle 6 16.5 11.5
 1 head box 10 16 6 10 17 7 crystal
 1 head box 0 16 5 0 17 6 crystal
 1 head box 11 16 5 11 17 6 crystal
-1 head box 0 17 5 11 17 5 cloth_white
+1 head.string box 0 17 5 11 17 5 cloth_white
 1 head box 0 16 5 0 17 5 gold
 1 head box 11 16 5 11 17 5 gold
-1 head box 5 17 4 6 17 9 bark_pale
-1 head box 5 17 10 6 18 11 glow_ice
-1 head box 5 18 4 6 18 5 cloth_jade
-1 head box 5 18 4 6 20 5 crystal
+1 head.arrow box 5 17 4 6 17 9 bark_pale
+1 head.arrow box 5 17 10 6 18 11 glow_ice
+1 head.arrow box 5 18 4 6 18 5 cloth_jade
+1 head.arrow box 5 18 4 6 20 5 crystal
 1 head box 2 18 7 2 18 7 glow_ice
 1 head box 9 18 7 9 18 7 glow_ice

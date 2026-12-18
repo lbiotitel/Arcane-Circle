@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Unit_RapidArchers_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 7556759809137686651, guid: 6bd8228afdec6be42b1db8fe12836037, type: 3}
+  scale: 1.2
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.25
+  lifetime: 1.45
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0.1
+  hitCount: 1
+  shotCount: 2
+  shotInterval: 0.1
+  range: 30
+  radius: 1
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 1407408098065577345, guid: e98b262c8f2edef4d94cf4234f9ff426, type: 3}
+  impactScale: 0.35
+  impactLifetime: 2

@@ -1,0 +1,30 @@
+# 앵무새 조련사 (해적 지원 장치, 1칸) — 횃대에 앉은 붉은·청록 앵무새 둘과 모이 통
+size 12 21 12
+levels 1
+piece parrot_trainer
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 횃대
+1 box 4 2 4 7 3 7 deck
+1 box 5 4 5 6 13 6 wood_dark
+1 box 1 13 5 10 13 6 wood_dark
+
+# 앵무새 둘
+1 box 2 14 5 3 17 6 cloth_red
+1 box 2 18 5 3 19 6 cloth_red
+1 box 2 15 4 3 16 4 cloth_blue
+1 box 2 18 4 2 18 4 cloth_black
+1 box 3 18 4 3 18 4 gold
+1 box 2 12 6 3 12 7 cloth_red
+1 box 8 14 5 9 17 6 cloth_teal
+1 box 8 18 5 9 19 6 cloth_teal
+1 box 8 15 4 9 16 4 gold
+1 box 8 18 4 8 18 4 cloth_black
+1 box 9 18 4 9 18 4 gold
+1 box 8 12 6 9 12 7 cloth_teal
+
+# 모이 통
+1 cyl 9 9.5 2 3 1.5 wood
+1 box 9 4 9 9 4 9 wheat

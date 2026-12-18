@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 6845839477901564529}
   - component: {fileID: 3682595830770176834}
   - component: {fileID: 5604134230055977272}
+  - component: {fileID: 5422008684619336736}
   m_Layer: 0
   m_Name: Cannon
   m_TagString: Untagged
@@ -182,6 +183,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5422008684619336736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561040029253727408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57368c206ebd33a47993f623dc5c4af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::WagonSystem.TurretMotion
+  moves:
+  - part: {fileID: 6390739348518190204}
+    turns: 1
+    motion: 1
+    axis: {x: 0, y: 0, z: 1}
+    amount: -0.175
 --- !u!1 &5202740953412549652
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_SteamMachineGun
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: steam_machine_gun
+  displayName: "\uC99D\uAE30 \uAE30\uAD00\uCD1D"
+  grade: 1
+  description: 
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 1d8f8a8ebb2552440b9a4bbbfa2ee13c, type: 3}
+  blockIcon: {fileID: 21300000, guid: 77ab7cfeea56ee544a8c3fa1d9d9909e, type: 3}
+  color: {r: 0.55, g: 0.5, b: 0.45, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 18
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 8
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095869
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 6747565081229072084, guid: 8f3143fce1014e7469b7e6c80f1df109, type: 3}
+  attack: {fileID: 11400000, guid: a397f2920f102bf449870c52b4824ed4, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 16
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.9
+  role: 2
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095869
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 2
+        damageMultiplier: 1
+        stagger: 0

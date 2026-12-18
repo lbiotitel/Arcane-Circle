@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uACE0\uC2B4\uB3C4\uCE58 \uC131\uBB38"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -35,12 +35,31 @@ MonoBehaviour:
   - type: 34
     modType: 0
     value: 2
-  - type: 32
-    modType: 1
-    value: -0.2
-  rules:
-  - rid: 5861278050403483978
-  abilities: []
+  rules: []
+  abilities:
+  - trigger: 20
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 50
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 02000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448565
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -49,13 +68,9 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483978
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278071001448565
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 5
-        kinds: 
-        tags: 
-        grades: 
         per:
           source: 0
           kind: 0
@@ -65,7 +80,8 @@ MonoBehaviour:
           max: 0
         stat:
           type: 34
-          modType: 1
-          value: 0.3
-        growing: 0
-        condition: 0
+          modType: 0
+          value: 1
+        duration: 0
+        wholeRun: 0
+        max: 5

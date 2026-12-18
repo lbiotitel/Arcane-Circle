@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SmallDrum
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: small_drum
+  displayName: "\uC791\uC740 \uBD81"
+  grade: 0
+  description: "\uC6B0\uB9AC \uBD80\uB300\uAC00 3\uBC88 \uB098\uC62C \uB54C\uB9C8\uB2E4:
+    \uB9DE\uB2FF\uC740 \uB9C9\uC0AC \uACF5\uACA9 \uC18D\uB3C4 +15% (5\uCD08)"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 4f2ed65c6b271dd419b9d8a2221866f7, type: 3}
+  blockIcon: {fileID: 21300000, guid: 91d771153f3f82648ac1fbd6b4e3b23f, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 08000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448629
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8539626743400581743, guid: 11d40692a10d02b4ba0b3e368aa04bc6, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448629
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.15
+        duration: 5
+        wholeRun: 0
+        max: 0

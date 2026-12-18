@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC784\uD504 \uC18C\uD658\uC9C4"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,23 +53,68 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483871
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 259108564945540777, guid: 842be771e405d6f4392c1f1a5b04154c, type: 3}
-  unitAttack: {fileID: 11400000, guid: 80da6e1cf7348f441bce0cd996f92001, type: 2}
-  unitSquad: 5
+  unitAttack: {fileID: 11400000, guid: e962a5ba5e607f643920d4fe87006543, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 7
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 2.0999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
   unitCooldown: 8
-  energyCost: 2.5
+  energyCost: 3
   unitLifetime: 14
-  unitRange: 7
   unitAnimator: {fileID: 22100000, guid: d806623eb4a76604d84d67f13cbaa6d7, type: 2}
   unitMove: 1
-  unitScale: 1
-  unitHpScale: 1
+  unitScale: 0.8
+  unitIcon: {fileID: -425886720, guid: 56a366fd989ee724eb8e8ca58afe7421, type: 3}
   references:
     version: 2
     RefIds:
@@ -81,10 +126,11 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         unitPiece: {fileID: 11400000}
         unitName: "\uC784\uD504"
-        count: 10
+        count: 8
         size: 1
         strength: 1

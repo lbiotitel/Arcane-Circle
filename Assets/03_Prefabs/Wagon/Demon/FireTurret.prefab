@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6623177817102068331}
   - component: {fileID: 7076927058868296703}
   - component: {fileID: 4349192092967781432}
+  - component: {fileID: 7100513554621633673}
   m_Layer: 0
   m_Name: FireTurret
   m_TagString: Untagged
@@ -91,6 +92,29 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7100513554621633673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976153347817088079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57368c206ebd33a47993f623dc5c4af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::WagonSystem.TurretMotion
+  moves:
+  - part: {fileID: 7882424164637282067}
+    turns: 1
+    motion: 1
+    axis: {x: 0, y: 0, z: 1}
+    amount: 0.11666667
+  - part: {fileID: 7882424164637282067}
+    turns: 1
+    motion: 3
+    axis: {x: 1, y: 1, z: 1}
+    amount: 1.15
 --- !u!1 &3563253992343925586
 GameObject:
   m_ObjectHideFlags: 0

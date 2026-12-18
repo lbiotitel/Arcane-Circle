@@ -5,6 +5,12 @@ piece tesla_coil
 head 6 14 6
 muzzle 6 16 11
 
+# 발사 동작
+part orb 6 18 6
+part arc 6 16 4.5
+move orb pulse 1.5
+move arc pulse 1.4 y
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -31,13 +37,13 @@ muzzle 6 16 11
 
 # 전기 고리 (머리)
 1 head cyl 6 6 14 15 3.4 steel
-1 head cyl 6 6 16 17 1.6 glow_blue
+1 head.orb cyl 6 6 16 17 1.6 glow_blue
 1 head cyl 6 6 14 15 4.6 steel
 1 head cyl 6 6 16 16 3 steel
-1 head cyl 6 6 17 19 1.8 glow_blue
+1 head.orb cyl 6 6 17 19 1.8 glow_blue
 1 head box 5 14 9 6 15 11 copper
-1 head box 1 16 4 1 18 4 glow_blue
-1 head box 10 16 4 10 18 4 glow_blue
-1 head box 0 18 4 0 19 4 glow_blue
-1 head box 11 18 4 11 19 4 glow_blue
+1 head.arc box 1 16 4 1 18 4 glow_blue
+1 head.arc box 10 16 4 10 18 4 glow_blue
+1 head.arc box 0 18 4 0 19 4 glow_blue
+1 head.arc box 11 18 4 11 19 4 glow_blue
 1 head cyl 6 6 15 15 4.8 gold

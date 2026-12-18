@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_EyeOfDread
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: eye_of_dread
+  displayName: "\uACF5\uD3EC\uC758 \uB208"
+  grade: 1
+  description: "\uC0C1\uD0DC\uC774\uC0C1\uC774 \uAC78\uB9B0 \uC801\uC744 \uACF5\uACA9\uD560
+    \uB54C: \uD53C\uD574 +35% ; 5\uBC88\uC9F8 \uBA85\uC911\uB9C8\uB2E4: \uC801 \uD589\uB3D9\uB825
+    1 \uC81C\uAC70"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: f8b9f7c01af2c4f4c83719243ad65be7, type: 3}
+  blockIcon: {fileID: 21300000, guid: 01a0dffbb9143254daef4f8b63381aa8, type: 3}
+  color: {r: 0.85, g: 0.25, b: 0.3, a: 1}
+  kind: 1
+  tags: 0100000005000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278071001448719
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448720
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7302809314311858224, guid: 4b36bf9ad90027d45886e097762b5759, type: 3}
+  attack: {fileID: 11400000, guid: 0dc86130093c5234fa2fb5eebf00c767, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 20
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1.3
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448719
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 50
+        value: 0.35
+        max: 0
+        status: 0
+    - rid: 5861278071001448720
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 1
+        amount: 1

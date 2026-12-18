@@ -5,6 +5,12 @@ piece venom_fang_turret
 head 6 9 6
 muzzle 6 15 11.5
 
+# 발사 동작
+part snake 6 15 7
+part hood 6 15 3
+move snake slide 2.5
+move hood pulse 1.15 x
+
 # 받침
 1 box 0 0 0 11 1 11 grave_bone
 
@@ -28,20 +34,20 @@ muzzle 6 15 11.5
 1 head cyl 6 6 9 9 3 leaf
 1 head box 4 10 4 7 13 7 leaf
 1 head box 4 11 3 7 13 3 hay
-1 head box 2 12 2 9 18 4 leaf_deep
-1 head box 3 13 1 8 17 1 leaf
-1 head box 4 14 0 7 16 0 glow_green
-1 head box 5 14 0 6 16 0 window
-1 head box 3 15 5 8 18 10 leaf
-1 head box 4 13 5 7 14 10 moss
-1 head box 4 14 10 7 14 10 cloth_red
-1 head box 3 16 9 3 17 10 glow_gold
-1 head box 8 16 9 8 17 10 glow_gold
-1 head box 4 12 10 4 14 10 bone
-1 head box 7 12 10 7 14 10 bone
-1 head box 5 13 11 6 13 11 cloth_red
-1 head box 4 19 5 7 19 9 leaf_deep
-1 head box 2 19 3 3 20 3 moss
-1 head box 8 19 3 9 20 3 moss
-1 head box 1 13 3 1 16 3 moss
-1 head box 10 13 3 10 16 3 moss
+1 head.hood box 2 12 2 9 18 4 leaf_deep
+1 head.hood box 3 13 1 8 17 1 leaf
+1 head.hood box 4 14 0 7 16 0 glow_green
+1 head.hood box 5 14 0 6 16 0 window
+1 head.snake box 3 15 5 8 18 10 leaf
+1 head.snake box 4 13 5 7 14 10 moss
+1 head.snake box 4 14 10 7 14 10 cloth_red
+1 head.snake box 3 16 9 3 17 10 glow_gold
+1 head.snake box 8 16 9 8 17 10 glow_gold
+1 head.snake box 4 12 10 4 14 10 bone
+1 head.snake box 7 12 10 7 14 10 bone
+1 head.snake box 5 13 11 6 13 11 cloth_red
+1 head.snake box 4 19 5 7 19 9 leaf_deep
+1 head.hood box 2 19 3 3 20 3 moss
+1 head.hood box 8 19 3 9 20 3 moss
+1 head.hood box 1 13 3 1 16 3 moss
+1 head.hood box 10 13 3 10 16 3 moss

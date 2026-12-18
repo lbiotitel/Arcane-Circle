@@ -15,8 +15,9 @@ MonoBehaviour:
   id: archerpost
   displayName: "\uAD81\uC218 \uCD08\uC18C"
   grade: 0
-  description: 
-  price: 20
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960
+    +15%"
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +26,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 12652edfe2d200548b483eb59512a65b, type: 3}
   color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 0000000005000000
   shape:
   - {x: 0, y: 0}
   hp: 30
@@ -37,19 +38,62 @@ MonoBehaviour:
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7654142324114648927, guid: f5dc0dee7c77639498e3dcc04d787524, type: 3}
-  unitAttack: {fileID: 11400000, guid: 35ab9884b2f09ef48aae1b5c9933fef7, type: 2}
+  unitAttack: {fileID: 11400000, guid: 738e29deaf64d0546ae8586b2cf8b7fb, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.0999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 4
   unitCooldown: 12
   energyCost: 3.5
   unitLifetime: 20
-  unitRange: 9
-  unitAnimator: {fileID: 22100000, guid: 081c9f658624c454b8ed3119da387f1e, type: 2}
+  unitAnimator: {fileID: 22100000, guid: dacf79705132a094a99b68d9a06c3297, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: 1423302371, guid: 0727d9753e30edd4c9b03b62d53119fa, type: 3}
   references:
     version: 2
     RefIds: []

@@ -1,0 +1,29 @@
+# 피에 굶주린 우상 (오크 지원 장치, 세로 2칸) — 피 사발을 든 돌 우상과 붉은 눈
+size 12 26 24
+levels 1
+piece bloodthirst_idol
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 제단 계단
+1 box 1 2 1 10 3 22 orc_stone
+1 box 2 4 3 9 5 20 orc_stone_iron
+
+# 우상
+1 box 3 6 12 8 18 18 orc_stone
+1 box 2 13 11 9 15 12 orc_stone
+1 box 4 19 13 7 23 17 orc_stone
+1 box 4 21 12 4 21 12 glow_red
+1 box 7 21 12 7 21 12 glow_red
+1 box 3 19 12 3 21 12 bone
+1 box 4 22 12 4 22 12 bone
+1 box 8 19 12 8 21 12 bone
+1 box 9 22 12 9 22 12 bone
+1 box 3 24 14 8 24 16 bone
+
+# 피 사발
+1 cyl 5.5 7 6 7 2.5 bone
+1 cyl 5.5 7 7 7 1.8 lava
+1 box 4 6 4 7 6 5 cloth_red

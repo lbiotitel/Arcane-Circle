@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_HellKnights
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: hell_knights
+  displayName: "\uC9C0\uC625 \uAE30\uC0AC\uB2E8"
+  grade: 2
+  description: 
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: d557306c40b5e7249a1eb7e96d25e7a7, type: 3}
+  blockIcon: {fileID: 21300000, guid: af52bcc37e4a3ee4dba999b7aa04304b, type: 3}
+  color: {r: 0.45, g: 0.6, b: 1, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 45
+  stats: []
+  rules:
+  - rid: 5861278098295095861
+  abilities:
+  - trigger: 8
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 60
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 1
+    effects:
+    - rid: 5861278098295095862
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 572942923120005140, guid: e26aada788b95604e8dccd3eb5574eef, type: 3}
+  unitAttack: {fileID: 11400000, guid: 8d6aef126b9328e4da3e38bd72eec9e5, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.2799999713897705
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.3499999940395355
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 22.100000381469727
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.799999952316284
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 14
+  energyCost: 7
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 860107d2f90f7fe409ed1ab8e5c8903d, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 5894902550011672646, guid: bd8447191d8b286489de975220669f79, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095861
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 29
+        value: 0.8
+        max: 0
+        status: 0
+    - rid: 5861278098295095862
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

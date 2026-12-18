@@ -1,0 +1,31 @@
+# 갈고리 투척대 (오크 포탑, 1칸) — 밧줄 감개 위 쇠갈고리를 겨눈 투척대
+size 12 16 12
+levels 1
+piece hook_thrower
+head 6 9 6
+muzzle 6 12 11
+
+# 발사 동작
+part rope 6 12.5 6
+part hook 6 12.5 11
+move rope pulse 2 z
+move hook slide 5
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 통나무 몸통
+1 box 1 2 1 10 7 10 wood_crude
+1 box 1 6 1 10 6 10 iron
+1 box 0 8 0 11 8 11 orc_stone
+1 box 4 3 0 7 6 0 rope
+
+# 감개와 갈고리 (머리)
+1 head box 3 9 3 8 10 8 wood_dark
+1 head cyl 6 6 11 13 2 rope
+1 head.rope box 5 12 6 6 12 10 rope
+1 head.hook box 4 11 10 7 11 11 iron
+1 head.hook box 4 12 11 4 14 11 iron
+1 head.hook box 7 12 11 7 14 11 iron
+1 head.hook box 3 14 11 3 14 11 iron
+1 head.hook box 8 14 11 8 14 11 iron

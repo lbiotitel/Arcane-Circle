@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_FlameAnvil
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: flame_anvil
+  displayName: "\uBD88\uAF43 \uBAA8\uB8E8"
+  grade: 1
+  description: "\uC801\uC5D0\uAC8C \uD654\uC0C1\uC744 12\uBC88 \uAC78 \uB54C\uB9C8\uB2E4:
+    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825 +6% (\uB300\uACB0 \uB3D9\uC548)"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 84ebc96e49c3b934ebd1d544a6bd498b, type: 3}
+  blockIcon: {fileID: 21300000, guid: fbb193485d5d1724a9b965ab790bd527, type: 3}
+  color: {r: 0.85, g: 0.3, b: 0.35, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 5
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 0
+    every: 12
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448613
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1003863737152206911, guid: 14bcceea1adb73a49b1d45580c0988a6, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448613
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.06
+        duration: 0
+        wholeRun: 0
+        max: 0

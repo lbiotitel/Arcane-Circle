@@ -5,6 +5,14 @@ piece twin_archers
 head 12 6 6
 muzzle 12 12.5 11.5
 
+# 발사 동작
+part string 12 13.5 6
+part arrow_a 8 13.5 4
+part arrow_b 16 13.5 4
+move string slide 2
+move arrow_a hide
+move arrow_b hide
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 1 box 12 0 0 23 1 11 elf_stone_gold
@@ -54,12 +62,12 @@ muzzle 12 12.5 11.5
 1 head box 11 12 7 11 13 8 bark_pale
 1 head box 3 12 6 3 13 7 bark_pale
 1 head box 12 12 6 12 13 7 bark_pale
-1 head box 3 13 6 12 13 6 cloth_white
+1 head.string box 3 13 6 12 13 6 cloth_white
 1 head box 3 12 6 3 13 6 gold
 1 head box 12 12 6 12 13 6 gold
-1 head box 7 13 4 8 13 9 bark_pale
-1 head box 7 13 10 8 14 11 steel
-1 head box 7 14 4 8 14 5 cloth_jade
+1 head.arrow_a box 7 13 4 8 13 9 bark_pale
+1 head.arrow_a box 7 13 10 8 14 11 steel
+1 head.arrow_a box 7 14 4 8 14 5 cloth_jade
 1 head box 15 12 8 16 13 8 gold
 1 head box 14 12 8 14 13 8 bark_pale
 1 head box 17 12 8 17 13 8 bark_pale
@@ -69,11 +77,11 @@ muzzle 12 12.5 11.5
 1 head box 19 12 7 19 13 8 bark_pale
 1 head box 11 12 6 11 13 7 bark_pale
 1 head box 20 12 6 20 13 7 bark_pale
-1 head box 11 13 6 20 13 6 cloth_white
+1 head.string box 11 13 6 20 13 6 cloth_white
 1 head box 11 12 6 11 13 6 gold
 1 head box 20 12 6 20 13 6 gold
-1 head box 15 13 4 16 13 9 bark_pale
-1 head box 15 13 10 16 14 11 steel
-1 head box 15 14 4 16 14 5 cloth_jade
+1 head.arrow_b box 15 13 4 16 13 9 bark_pale
+1 head.arrow_b box 15 13 10 16 14 11 steel
+1 head.arrow_b box 15 14 4 16 14 5 cloth_jade
 1 head box 7 11 6 8 11 7 hay
 1 head box 15 11 6 16 11 7 hay

@@ -16,12 +16,14 @@ MonoBehaviour:
   scale: 0.96
   spawnOrigin: 0
   motionType: 0
-  duration: 0.25
+  duration: 0.15
   lifetime: 1.25
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
   spawnSpread: 0
   hitCount: 1
+  shotCount: 1
+  shotInterval: 0.08
   range: 30
   radius: 1
   lineHalfWidth: 0.3

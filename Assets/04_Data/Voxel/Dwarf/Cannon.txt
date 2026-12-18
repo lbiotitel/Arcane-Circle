@@ -5,6 +5,9 @@ piece cannon
 head 6 10 12
 muzzle 6 13 23
 
+# 발사 동작
+move head slide -3
+
 # 받침
 1 box 0 0 0 11 1 23 granite_brass
 

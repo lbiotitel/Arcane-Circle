@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uD574\uACE8 \uB9C9\uC0AC"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,23 +53,68 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403484041
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 4655490782101374902, guid: 0a3c62872af92ef4f858f3e59c06c82a, type: 3}
-  unitAttack: {fileID: 11400000, guid: ad5ae364e82daf54e8deba32f7a45b7b, type: 2}
-  unitSquad: 6
+  unitAttack: {fileID: 11400000, guid: 4a496bdbe74c97d48b7b4ea0e93adf64, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.15000000596046448
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 4.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 5
   unitCooldown: 7
-  energyCost: 2
+  energyCost: 2.5
   unitLifetime: 14
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: d250c0d8aecd53c4493498e39850e5b3, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: 680723154, guid: 92b731e04a3606b45bd44c2b752ace14, type: 3}
   references:
     version: 2
     RefIds:
@@ -81,6 +126,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         unitPiece: {fileID: 11400000}

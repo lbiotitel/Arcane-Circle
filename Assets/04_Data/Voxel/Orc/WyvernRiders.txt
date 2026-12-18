@@ -1,0 +1,71 @@
+# 와이번 기수 — 안장을 얹은 붉은 와이번과 오크 기수
+size 12 26 24
+levels 1
+piece wyvern_riders
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 뼈 둥지
+1 box 1 2 12 10 4 22 orc_stone
+1 box 0 5 11 11 5 22 wood_crude
+1 box 0 6 21 1 10 22 bone
+1 box 0 2 2 1 6 3 bone
+1 box 10 6 21 11 10 22 bone
+1 box 10 2 2 11 6 3 bone
+1 box 3 2 2 8 2 5 hide
+
+# 와이번
+1 box 3 8 10 8 13 17 rust
+1 box 4 7 10 7 8 16 hide
+1 box 2 6 10 3 9 12 rust
+1 box 2 6 9 3 6 9 bone
+1 box 2 6 15 3 9 17 rust
+1 box 8 6 10 9 9 12 rust
+1 box 8 6 9 9 6 9 bone
+1 box 8 6 15 9 9 17 rust
+1 box 4 12 8 7 16 11 rust
+1 box 4 15 6 7 19 9 rust
+1 box 5 12 7 6 16 7 hide
+1 box 4 17 4 7 20 7 rust
+1 box 4 17 2 7 18 3 rust
+1 box 4 17 2 4 17 2 bone
+1 box 7 17 2 7 17 2 bone
+1 box 4 19 4 4 19 4 glow_gold
+1 box 7 19 4 7 19 4 glow_gold
+1 box 4 21 7 4 22 8 bone
+1 box 7 21 7 7 22 8 bone
+1 box 2 14 11 2 14 18 cloth_red
+1 box 2 14 10 2 15 10 rust
+1 box 9 14 11 9 14 18 cloth_red
+1 box 9 14 10 9 15 10 rust
+1 box 1 15 11 1 15 18 cloth_red
+1 box 1 15 10 1 16 10 rust
+1 box 10 15 11 10 15 18 cloth_red
+1 box 10 15 10 10 16 10 rust
+1 box 5 10 18 6 11 18 rust
+1 box 5 10 19 6 11 19 rust
+1 box 5 9 20 6 10 20 rust
+1 box 5 9 21 6 10 21 rust
+1 box 5 8 22 6 9 22 rust
+1 box 1 14 10 1 19 18 cloth_red
+1 box 1 20 10 1 20 15 rust
+1 box 10 14 10 10 19 18 cloth_red
+1 box 10 20 10 10 20 15 rust
+1 box 3 14 11 8 14 14 leather
+1 box 5 15 12 5 16 13 wood_dark
+1 box 7 15 12 7 16 13 wood_dark
+1 box 5 17 12 7 19 13 hide
+1 box 4 18 12 4 19 13 hide
+1 box 8 18 12 8 19 13 hide
+1 box 4 17 12 4 17 12 cloth_green
+1 box 8 17 12 8 17 12 cloth_green
+1 box 5 20 12 7 22 13 cloth_green
+1 box 5 21 12 5 21 12 window
+1 box 7 21 12 7 21 12 window
+1 box 5 22 12 7 23 13 iron
+1 box 4 23 12 4 24 12 bone
+1 box 8 23 12 8 24 12 bone
+1 box 8 16 11 8 24 11 wood
+1 box 9 21 11 9 24 11 steel

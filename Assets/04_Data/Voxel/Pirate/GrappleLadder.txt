@@ -1,0 +1,27 @@
+# 갈고리 사다리 (해적 지원 장치, 1칸) — 밧줄 사다리 끝에 걸린 쇠갈고리
+size 12 21 12
+levels 1
+piece grapple_ladder
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 사다리 받침
+1 box 1 2 7 10 3 10 hull
+
+# 밧줄 사다리
+1 box 3 2 5 3 16 5 rope
+1 box 8 2 5 8 16 5 rope
+1 box 4 4 5 7 4 5 wood
+1 box 4 7 5 7 7 5 wood
+1 box 4 10 5 7 10 5 wood
+1 box 4 13 5 7 13 5 wood
+
+# 쇠갈고리
+1 box 5 17 5 6 19 5 iron
+1 box 2 19 5 9 19 5 iron
+1 box 2 18 5 2 18 5 iron
+1 box 9 18 5 9 18 5 iron
+1 box 5 19 3 6 19 7 iron
+1 box 5 18 3 6 18 3 iron
+1 box 5 18 7 6 18 7 iron

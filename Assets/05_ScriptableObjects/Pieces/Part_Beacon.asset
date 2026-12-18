@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC2E0\uD638\uAE30"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -48,32 +48,9 @@ MonoBehaviour:
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
-    delay: 0
-    targetArea: 0
-    targetKinds: 01000000
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403484035
-  - trigger: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 0
-    triggerStatus: 0
-    every: 1
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
     delay: 7
     targetArea: 0
-    targetKinds: 01000000
+    targetKinds: 0100000008000000
     targetTags: 
     targetsOne: 0
     effects:
@@ -86,23 +63,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484035
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 25
-          modType: 1
-          value: -0.1
-        duration: 7
-        wholeRun: 0
-        max: 0
     - rid: 5861278050403484036
       type: {class: BoostEffect, ns: WagonSystem, asm: Game}
       data:
@@ -116,7 +76,7 @@ MonoBehaviour:
         stat:
           type: 25
           modType: 1
-          value: 0.4
+          value: 0.25
         duration: 0
         wholeRun: 0
         max: 0

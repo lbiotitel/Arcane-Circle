@@ -1,0 +1,77 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Skills;
+using Stats;
+using UnityEditor;
+using UnityEngine;
+using WagonSystem;
+
+namespace EditorTools.PieceSheet
+{
+    // 병사 스탯 시트 CSV로 막사마다 병사 스탯을 쓰고, 평타를 다른 기물과 나눠 쓰면 새 에셋으로 떼어 낸다
+    public static class UnitSheetImporter
+    {
+        private const string CSV_PATH = "Assets/04_Data/UnitSheet.csv";
+
+        private static readonly (string column, EStatType type)[] columns =
+        {
+            ("공격력", EStatType.Attack),
+            ("공격 속도", EStatType.AttackSpeed),
+            ("사거리", EStatType.AttackRange),
+            ("치명타 확률", EStatType.CritChance),
+            ("치명타 피해", EStatType.CritDamage),
+            ("넉백 확률", EStatType.KnockbackChance),
+            ("체력", EStatType.MaxHp),
+            ("이동 속도", EStatType.MoveSpeed),
+        };
+
+        /// <summary>시트 CSV를 읽어 막사 병사 스탯에 반영한다.</summary>
+        [MenuItem("Tools/Arcane Circle/Import Unit Sheet")]
+        public static void Import()
+        {
+            List<List<string>> table = PieceSheetRow.ReadCsv(File.ReadAllText(CSV_PATH));
+            List<string> header = table[0].Select(cell => cell.Trim().TrimStart('\uFEFF')).ToList();
+            List<BarracksPieceData> barracks = AssetDatabase.FindAssets("t:BarracksPieceData").Select(guid => AssetDatabase.LoadAssetAtPath<BarracksPieceData>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
+            List<string> warnings = new List<string>();
+            int updated = 0;
+            foreach (List<string> row in table.Skip(1))
+            {
+                if (row.Count < header.Count || string.IsNullOrWhiteSpace(row[0])) continue;
+                BarracksPieceData piece = barracks.Find(item => item.name == row[0] || item.Id == row[0]);
+                if (piece == null)
+                {
+                    warnings.Add($"{row[0]}: 막사를 못 찾음");
+                    continue;
+                }
+                SerializedObject serialized = new SerializedObject(piece);
+                SerializedProperty list = serialized.FindProperty("unitStats.stats");
+                foreach ((string column, EStatType type) in columns)
+                {
+                    int index = header.IndexOf(column);
+                    if (index >= 0 && float.TryParse(row[index], out float value)) PieceSheetImporter.SetStat(list, type, value);
+                    else warnings.Add($"{row[0]}: '{column}' 값을 못 읽음");
+                }
+                SeparateAttack(serialized, piece, barracks);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(piece);
+                updated++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[UnitSheet] 막사 {updated}개 반영{(warnings.Count > 0 ? "\n" + string.Join("\n", warnings) : string.Empty)}");
+        }
+
+        /// <summary>평타가 비었거나 다른 막사와 같은 에셋이면 새 에셋으로 복사해 따로 갖게 한다.</summary>
+        /// <param name="serialized">막사 데이터</param>
+        /// <param name="piece">막사</param>
+        /// <param name="all">모든 막사</param>
+        private static void SeparateAttack(SerializedObject serialized, BarracksPieceData piece, List<BarracksPieceData> all)
+        {
+            SerializedProperty attack = serialized.FindProperty("unitAttack");
+            BasicAttackSkillData current = (BasicAttackSkillData)attack.objectReferenceValue;
+            if (current == null) return;
+            bool shared = all.Any(other => other != piece && other.UnitAttack == current) || !AssetDatabase.GetAssetPath(current).Contains("Unit_");
+            if (shared) attack.objectReferenceValue = SkillAssetCopier.Copy(current, "Unit_" + piece.name.Replace("Part_", string.Empty));
+        }
+    }
+}

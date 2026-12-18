@@ -17,5 +17,9 @@ namespace WagonSystem
         EventPrice,          // 사건을 일으킨 기물의 가격
         BlastCount,          // 이번 대결에서 우리 폭발이 터진 수
         EnemyStatusCount,    // 그 상태이상에 걸린 적 기물 수
+        DistinctKindCount,   // 우리 마차의 그 종류 기물 중 이름이 다른 것의 수
+        PartCount,           // 우리 마차의 기물 수 (판자 제외)
+        RowNameCount,        // 같은 줄에서 이름에 그 글자가 든 다른 기물 수
+        AdjacentAlone,       // 맞닿은 기물이 하나뿐이면 1
     }
 }

@@ -1,0 +1,49 @@
+# 태엽 벌 떼 — 황동 벌집에서 나오는 태엽 벌 셋
+size 12 22 12
+levels 1
+piece clockwork_bees
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 황동 벌집
+1 cyl 6 8 2 3 3.4 granite
+1 cyl 6 8 4 5 3.6 brass
+1 cyl 6 8 6 9 4 gold
+1 cyl 6 8 7 7 4.2 copper
+1 cyl 6 8 10 12 3.2 brass
+1 cyl 6 8 11 11 3.4 copper
+1 cyl 6 8 13 13 2 gold
+1 box 5 6 4 6 7 4 window
+
+# 태엽 벌
+1 box 1 4 2 2 5 5 gold
+1 box 1 4 3 2 5 3 coal
+1 box 1 4 5 2 5 5 coal
+1 box 1 4 1 2 5 1 brass
+1 box 1 5 1 1 5 1 glow_amber
+1 box 2 5 1 2 5 1 glow_amber
+1 box 0 6 2 0 7 4 steel
+1 box 3 6 2 3 7 4 steel
+1 box 1 4 6 1 4 6 iron
+1 box 1 6 4 2 7 4 copper
+1 box 8 8 2 9 9 5 gold
+1 box 8 8 3 9 9 3 coal
+1 box 8 8 5 9 9 5 coal
+1 box 8 8 1 9 9 1 brass
+1 box 8 9 1 8 9 1 glow_amber
+1 box 9 9 1 9 9 1 glow_amber
+1 box 7 10 2 7 11 4 steel
+1 box 10 10 2 10 11 4 steel
+1 box 8 8 6 8 8 6 iron
+1 box 8 10 4 9 11 4 copper
+1 box 4 15 6 5 16 9 gold
+1 box 4 15 7 5 16 7 coal
+1 box 4 15 9 5 16 9 coal
+1 box 4 15 5 5 16 5 brass
+1 box 4 16 5 4 16 5 glow_amber
+1 box 5 16 5 5 16 5 glow_amber
+1 box 3 17 6 3 18 8 steel
+1 box 6 17 6 6 18 8 steel
+1 box 4 15 10 4 15 10 iron
+1 box 4 17 8 5 18 8 copper

@@ -1,0 +1,50 @@
+# 룬 대포 — 포신에 새긴 룬이 빛나는 큰 대포
+size 24 22 24
+levels 1
+piece rune_cannon
+head 13 7 17
+muzzle 13 13 23
+
+# 발사 동작
+part barrel 13 13 17.5
+move barrel slide -2
+move head slide -0.5
+
+# 받침
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+1 box 0 0 0 11 1 11 granite_brass
+
+# 룬석 제단
+1 box 2 2 2 9 3 9 granite_dark
+1 box 4 4 4 7 11 7 granite
+1 box 5 5 3 6 9 3 glow_blue
+1 box 4 7 3 7 7 3 glow_blue
+1 box 4 12 4 7 12 7 brass
+1 cyl 13 18 2 3 5.8 granite
+1 cyl 13 18 4 5 4.2 granite
+1 cyl 13 18 4 4 5 brass
+1 cyl 13 18 6 6 5 brass
+1 box 20 2 13 22 7 15 granite
+1 box 20 4 12 22 5 12 glow_blue
+1 head.barrel box 10 11 12 15 14 23 granite_dark
+1 head.barrel box 11 10 12 14 15 23 granite_dark
+1 head.barrel box 10 11 14 15 14 14 brass
+1 head.barrel box 11 10 14 14 15 14 brass
+1 head.barrel box 10 11 22 15 14 23 brass
+1 head.barrel box 11 10 22 14 15 23 brass
+1 head.barrel box 12 12 23 13 13 23 window
+1 head box 8 8 15 9 13 19 granite
+1 head box 16 8 15 17 13 19 granite
+1 head box 8 8 15 17 9 19 granite
+1 head.barrel box 12 15 15 13 16 15 glow_blue
+1 head.barrel box 9 12 15 9 13 15 glow_blue
+1 head.barrel box 16 12 15 16 13 15 glow_blue
+1 head.barrel box 12 15 17 13 16 17 glow_blue
+1 head.barrel box 9 12 17 9 13 17 glow_blue
+1 head.barrel box 16 12 17 16 13 17 glow_blue
+1 head.barrel box 12 15 19 13 16 19 glow_blue
+1 head.barrel box 9 12 19 9 13 19 glow_blue
+1 head.barrel box 16 12 19 16 13 19 glow_blue
+1 head.barrel box 10 10 10 15 15 11 brass
+1 head.barrel box 12 12 9 13 13 9 glow_blue

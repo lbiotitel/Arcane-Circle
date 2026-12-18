@@ -1,0 +1,29 @@
+# 앞머리 대포 (해적 포탑, 1칸) — 뱃머리 조각을 단 받침 위 긴 추격포
+size 12 16 12
+levels 1
+piece bow_chaser
+head 6 9 6
+muzzle 6 12 11
+
+# 발사 동작
+part barrel 6 12 6
+move barrel slide -2
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 뱃머리 받침
+1 box 1 2 1 10 7 10 hull
+1 box 1 6 1 10 6 10 gold
+1 box 0 8 0 11 8 11 deck
+1 box 4 3 0 7 7 0 gold
+1 box 5 4 0 6 6 0 cloth_teal
+
+# 긴 추격포 (머리)
+1 head box 3 9 3 8 10 8 wood_dark
+1 head box 2 10 4 2 12 7 wood_dark
+1 head box 9 10 4 9 12 7 wood_dark
+1 head.barrel box 4 11 3 7 13 11 iron
+1 head.barrel box 4 11 11 7 13 11 gold
+1 head.barrel box 5 12 11 6 12 11 window
+1 head.barrel box 5 14 6 6 14 8 brass

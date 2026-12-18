@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBAA8\uD241\uC774 \uC131\uBCBD"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -55,10 +55,13 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403484027
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7836882239163833103, guid: 3430705e9188c114b850d888986531f5, type: 3}
@@ -73,6 +76,8 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
-        ratio: 0.2
+        amount: 8
+        ratio: 0

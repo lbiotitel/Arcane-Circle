@@ -15,6 +15,8 @@ namespace Combat
         public readonly double KnockbackChance;   // 넉백 확률 (0~1)
         public readonly object Attacker;          // 때린 개체나 기물, 모르면 null
         public readonly bool IsStatus;            // 화상처럼 상태이상이 준 피해인지 (명중으로 세지 않음)
+        public readonly EDamageKind Kind;         // 화상·독인지
+        public readonly int HitWeight;            // 명중으로 세는 무게, 보통 1이고 빔은 적마다 첫 타격이 타격 횟수, 나머지는 0
 
         /// <summary>공격 정보를 담아 만든다.</summary>
         /// <param name="attack">공격력</param>
@@ -27,7 +29,9 @@ namespace Combat
         /// <param name="knockbackChance">넉백 확률 (0~1)</param>
         /// <param name="attacker">때린 개체나 기물, 모르면 null</param>
         /// <param name="isStatus">상태이상이 준 피해인지</param>
-        public DamageContext(double attack, double skillMultiplier, EItemGrade grade, double damageRate, double multiplier, double critChance, double critDamage, double knockbackChance = 0d, object attacker = null, bool isStatus = false)
+        /// <param name="kind">화상·독인지</param>
+        /// <param name="hitWeight">명중으로 세는 무게</param>
+        public DamageContext(double attack, double skillMultiplier, EItemGrade grade, double damageRate, double multiplier, double critChance, double critDamage, double knockbackChance = 0d, object attacker = null, bool isStatus = false, EDamageKind kind = EDamageKind.Normal, int hitWeight = 1)
         {
             Attack = attack;
             SkillMultiplier = skillMultiplier;
@@ -39,6 +43,8 @@ namespace Combat
             KnockbackChance = knockbackChance;
             Attacker = attacker;
             IsStatus = isStatus;
+            Kind = kind;
+            HitWeight = hitWeight;
         }
     }
 }

@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_WantedPoster
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: wanted_poster
+  displayName: "\uD604\uC0C1 \uC218\uBC30\uC11C"
+  grade: 1
+  description: "\uB300\uACB0 \uC2DC\uC791 \uC2DC: \uAC00\uC7A5 \uBE44\uC2FC \uC801
+    \uAE30\uBB3C\uC5D0 \uD45C\uC2DD ; \uD45C\uC2DD\uC774 \uBD80\uC11C\uC9C0\uBA74:
+    \uACE8\uB4DC +1 (\uD310\uB9C8\uB2E4 1\uBC88), \uB9DE\uB2FF\uC740 \uD3EC\uD0D1
+    3\uBC88 \uC989\uC2DC \uBC1C\uB3D9"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 569c6cc54ad4e2743b8b92c3fc9a575f, type: 3}
+  blockIcon: {fileID: 21300000, guid: e26d59faa49e20b459525f8dcb9ad19d, type: 3}
+  color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095529
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 12
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095508
+    - rid: 5861278098295095509
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 196523975013411135, guid: e80eff9c92c7fec4195b4c57abb360d8, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095508
+      type: {class: GoldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        amount: 1
+        limit: 1
+    - rid: 5861278098295095509
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 3
+        damageMultiplier: 1
+        stagger: 0
+    - rid: 5861278098295095529
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 12
+        place: 4
+        burnMultiplier: 0.5
+        duration: 0
+        pick: 2
+        stacks: 1

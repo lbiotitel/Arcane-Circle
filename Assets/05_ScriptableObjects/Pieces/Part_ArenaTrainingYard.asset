@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ArenaTrainingYard
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: arena_training_yard
+  displayName: "\uD22C\uAE30\uC7A5 \uD6C8\uB828\uC18C"
+  grade: 2
+  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: 10\uCD08 \uB118\uAC8C
+    \uC0B4\uC544\uB0A8\uC73C\uBA74 \uC815\uC608\uAC00 \uB41C\uB2E4 (\uACF5\uACA9\uB825\xB7\uCCB4\uB825
+    2\uBC30)"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: c8041bafad3da6145b3a4834a2d9d833, type: 3}
+  blockIcon: {fileID: 21300000, guid: be2393f17134f5f48a709a841b838d47, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278098295095423
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1806680369308346383, guid: 05df47386c667764bb82307d10e052dc, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095423
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 31
+        value: 10
+        max: 0
+        status: 0

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBB18\uC9C0 \uC6B8\uD0C0\uB9AC"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}

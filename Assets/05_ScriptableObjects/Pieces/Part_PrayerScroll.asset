@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_PrayerScroll
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: prayer_scroll
+  displayName: "\uAE30\uB3C4\uBB38 \uB450\uB8E8\uB9C8\uB9AC"
+  grade: 0
+  description: 
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 5
+  icon: {fileID: 21300000, guid: 47deb1a97dfbfb54692e8bb4664be5e3, type: 3}
+  blockIcon: {fileID: 21300000, guid: 61b8395e520cc3c48bbf5edc61dd2cfe, type: 3}
+  color: {r: 0.4, g: 0.55, b: 1, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 8
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095880
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 6827512526746562876, guid: 010df4b53f3273e4cbf2a729d7018d22, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095880
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 1
+        ratio: 0

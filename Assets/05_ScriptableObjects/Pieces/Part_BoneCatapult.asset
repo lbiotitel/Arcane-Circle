@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.TurretCardData
   id: bone_catapult
   displayName: "\uBF08 \uD22C\uC11D\uAE30"
-  grade: 1
+  grade: 0
   description: 
-  price: 35
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: d16c0caaa64294e4986c058c36165d8b, type: 3}
   color: {r: 0.8509804, g: 0.8117647, b: 0.69803923, a: 1}
   kind: 1
-  tags: 01000000
+  tags: 0100000004000000
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
@@ -40,7 +40,7 @@ MonoBehaviour:
     triggerTags: 
     filtersStatus: 0
     triggerStatus: 0
-    every: 10
+    every: 8
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -54,31 +54,10 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483734
-  - trigger: 4
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 0
-    triggerStatus: 0
-    every: 1
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403483735
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -88,12 +67,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 4
+      baseValue: 6
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.6
+      baseValue: 0.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -113,7 +92,8 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.7
+  energyCost: 1.6
+  role: 1
   isTower: 0
   references:
     version: 2
@@ -129,18 +109,5 @@ MonoBehaviour:
           unit: 0
           max: 0
         count: 1
-        damageMultiplier: 3
+        damageMultiplier: 2
         stagger: 0
-    - rid: 5861278050403483735
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        status: 2
-        place: 0
-        burnMultiplier: 0

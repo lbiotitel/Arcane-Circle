@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_CrowNest
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: crow_nest
+  displayName: "\uAE4C\uB9C8\uADC0 \uB465\uC9C0"
+  grade: 0
+  description: 
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: d267fd3e9f4fad3488885d43f31a23ff, type: 3}
+  blockIcon: {fileID: 21300000, guid: 46a8fa22f1da41c41befed243d3f9aab, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095907
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 6108819134332294653, guid: 68689689f37adb8499fe0c8af420cf1e, type: 3}
+  unitAttack: {fileID: 11400000, guid: fd6d4fa6cf1606c4094f4d712c4cc24f, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.44999998807907104
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 9
+  energyCost: 3
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 5d41d6f372087cc41b5d91805b531681, type: 2}
+  unitMove: 2
+  unitScale: 1
+  unitIcon: {fileID: -8322678903496903539, guid: 2c8299d69ea151844bff95b03159b5f9, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095907
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 6
+        place: 0
+        burnMultiplier: 0.1
+        duration: 0
+        pick: 0
+        stacks: 1

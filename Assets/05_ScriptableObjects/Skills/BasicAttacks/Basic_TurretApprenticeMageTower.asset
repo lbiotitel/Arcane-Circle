@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Basic_TurretApprenticeMageTower
+  m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
+  id: skill_turret_apprentice_mage_tower
+  displayName: "\uACAC\uC2B5 \uB9C8\uBC95\uC0AC \uD0D1"
+  description: "\uACE7\uACE0 \uBE60\uB978 \uD654\uC0B4\uC744 \uC3DC\uB2E4."
+  grade: 0
+  icon: {fileID: 21300000, guid: a7b89d5b64680df4380a5412f97d1748, type: 3}
+  element: 4
+  vfx: {fileID: 11400000, guid: f5a55369cec947e4eab24cd10ba46223, type: 2}
+  castSfxKey: Audio/SFX/Skill/WindBlade_Cast
+  hitSfxKey: Audio/SFX/Skill/WindBlade_Hit
+  skillEffects:
+  - rid: 5861278098295095739
+  skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095739
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

@@ -1,0 +1,81 @@
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 상태이상 한 종류의 정의: 이름·색, 지속·겹·대기 시간, 도트, 빠르기·주는 피해·받는 피해 배율, 함께 걸린 상태이상과의 조합
+    [CreateAssetMenu(fileName = "Status_", menuName = "Arcane Circle/Status Data")]
+    public class StatusData : ScriptableObject
+    {
+        [SerializeField] private EStatus type;
+        [SerializeField] private string displayName;
+        [SerializeField] private Color color = Color.white;
+        [SerializeField] private int colorPriority;   // 여러 개 걸렸을 때 색을 고를 순서, 클수록 먼저
+
+        [SerializeField, Min(0.01f)] private float duration = 3f;   // 기본 지속 시간 (초)
+        [SerializeField, Min(0)] private int maxStacks = 1;         // 최대 겹, 0이면 제한 없음
+        [SerializeField, Min(0f)] private float cooldown;           // 걸린 뒤 다시 걸릴 때까지 (초)
+
+        [SerializeField] private bool dealsDamage;                      // 겹마다 초당 피해를 주는지
+        [SerializeField, Range(0f, 1f)] private float speedRate = 1f;   // 공격·이동 빠르기 배율
+        [SerializeField, Range(0f, 1f)] private float dealtCutPerStack; // 겹마다 주는 피해 감소
+        [SerializeField, Min(0f)] private float damageRate = 1f;        // 받는 피해 배율
+
+        [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
+        [SerializeField, Min(0f)] private float critTakenBonus;          // 나를 노리는 공격의 크리티컬 확률 증가
+        [SerializeField, Min(0f)] private float healTakenRate = 1f;      // 받는 회복 배율
+        [SerializeField, Min(0f)] private float poisonTakenRate = 1f;    // 받는 독 피해 배율
+        [SerializeField, Range(0f, 1f)] private float shareFromSource;   // 건 쪽 기물이 받는 피해 중 나눠 받는 비율
+
+        [SerializeField] private bool moveOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
+        [SerializeField] private EPick movePick;     // 옮겨 갈 기물을 고르는 기준
+
+        [SerializeField] private bool hasCombo;                       // 함께 걸린 상태이상이 있으면 받는 피해를 더 곱할지
+        [SerializeField] private EStatus comboWith;
+        [SerializeField, Min(0f)] private float comboDamageRate = 1f;
+
+        public EStatus Type => type;
+        public string DisplayName => displayName;
+        public Color Color => color;
+        public int ColorPriority => colorPriority;
+        public float Duration => duration;
+        public int MaxStacks => maxStacks;
+        public float Cooldown => cooldown;
+        public bool DealsDamage => dealsDamage;
+        public float SpeedRate => speedRate;
+        public float DealtCutPerStack => dealtCutPerStack;
+        public float DamageRate => damageRate;
+        public EStatusFlag Flags => flags;
+        public float CritTakenBonus => critTakenBonus;
+        public float HealTakenRate => healTakenRate;
+        public float PoisonTakenRate => poisonTakenRate;
+        public float ShareFromSource => shareFromSource;
+        public bool MoveOnBreak => moveOnBreak;
+        public EPick MovePick => movePick;
+        public bool HasCombo => hasCombo;
+        public EStatus ComboWith => comboWith;
+        public float ComboDamageRate => comboDamageRate;
+
+        /// <summary>정의를 문구로 쓴다 (화상·독 피해는 거는 쪽이 따로 쓴다).</summary>
+        /// <param name="seconds">지속 시간 (초)</param>
+        /// <returns>예: "능력을 못 씀, 3초"</returns>
+        public string Describe(float seconds)
+        {
+            System.Collections.Generic.List<string> parts = new System.Collections.Generic.List<string>();
+            if ((flags & EStatusFlag.StopsAction) != 0) parts.Add("행동을 멈춤");
+            if ((flags & EStatusFlag.BlocksAbility) != 0) parts.Add("능력을 못 씀");
+            if ((flags & EStatusFlag.Misses) != 0) parts.Add("공격이 빗나감");
+            if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
+            if (speedRate < 1f && (flags & EStatusFlag.StopsAction) == 0) parts.Add($"속도 -{(1f - speedRate) * 100f:0}%");
+            if (dealtCutPerStack > 0f) parts.Add(maxStacks > 1 ? $"겹마다 주는 피해 -{dealtCutPerStack * 100f:0}% (최대 {maxStacks}겹)" : $"주는 피해 -{dealtCutPerStack * 100f:0}%");
+            if (damageRate != 1f) parts.Add($"받는 피해 {(damageRate - 1f) * 100f:+0;-0}%");
+            if (critTakenBonus > 0f) parts.Add($"노리는 포탑 크리티컬 확률 +{critTakenBonus * 100f:0}%");
+            if (healTakenRate != 1f) parts.Add($"받는 회복 {(healTakenRate - 1f) * 100f:+0;-0}%");
+            if (poisonTakenRate != 1f) parts.Add($"받는 독 피해 {(poisonTakenRate - 1f) * 100f:+0;-0}%");
+            if (shareFromSource > 0f) parts.Add($"건 쪽 마차가 받는 피해의 {shareFromSource * 100f:0}%를 같이 받음");
+            if (hasCombo) parts.Add($"{StatusTable.Default.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
+            if (moveOnBreak) parts.Add("부서지면 다음 기물로");
+            parts.Add(seconds >= 999f ? "대결 끝까지" : $"{seconds:0.#}초");
+            return string.Join(", ", parts);
+        }
+    }
+}

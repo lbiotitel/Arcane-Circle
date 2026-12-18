@@ -1,0 +1,40 @@
+# 빛의 방벽 — 빛나는 십자 방패 셋을 세운 흰 성벽
+size 36 22 12
+levels 1
+piece light_wall
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 24 0 0 35 1 11 stone_gold
+
+# 흰 성벽
+1 box 0 2 5 35 10 9 cloth_white
+1 box 0 2 4 35 3 10 stone
+1 box 0 11 4 35 11 10 gold
+1 box 1 12 5 3 14 9 cloth_white
+1 box 7 12 5 9 14 9 cloth_white
+1 box 13 12 5 15 14 9 cloth_white
+1 box 19 12 5 21 14 9 cloth_white
+1 box 25 12 5 27 14 9 cloth_white
+1 box 31 12 5 33 14 9 cloth_white
+
+# 빛 방패
+1 box 2 4 2 9 12 3 cloth_blue
+1 box 3 3 2 8 3 3 cloth_blue
+1 box 2 12 2 9 13 3 gold
+1 box 5 4 1 6 12 2 glow_gold
+1 box 3 8 1 8 9 2 glow_gold
+1 box 5 14 2 6 16 3 glow_gold
+1 box 14 4 2 21 12 3 cloth_blue
+1 box 15 3 2 20 3 3 cloth_blue
+1 box 14 12 2 21 13 3 gold
+1 box 17 4 1 18 12 2 glow_gold
+1 box 15 8 1 20 9 2 glow_gold
+1 box 17 14 2 18 16 3 glow_gold
+1 box 26 4 2 33 12 3 cloth_blue
+1 box 27 3 2 32 3 3 cloth_blue
+1 box 26 12 2 33 13 3 gold
+1 box 29 4 1 30 12 2 glow_gold
+1 box 27 8 1 32 9 2 glow_gold
+1 box 29 14 2 30 16 3 glow_gold

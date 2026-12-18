@@ -1,0 +1,65 @@
+# 작살꾼 선실 — 매단 큰 물고기 앞의 작살꾼 셋
+size 24 20 12
+levels 1
+piece harpooner_cabin
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 선실과 물고기
+1 box 3 2 7 20 6 10 hull
+1 box 3 2 7 20 2 10 deck
+1 box 2 7 6 21 7 11 deck
+1 gable 2 8 6 21 11 x roof_teal
+1 box 11 2 6 12 5 6 wood_dark
+1 box 1 2 5 1 17 5 wood
+1 box 22 2 5 22 17 5 wood
+1 box 1 17 5 22 17 5 wood
+1 box 7 13 4 15 15 5 cloth_teal
+1 box 16 12 4 17 16 5 cloth_teal
+1 box 8 16 5 8 16 5 rope
+1 box 14 16 5 14 16 5 rope
+1 box 8 14 3 8 14 3 window
+1 box 8 13 4 14 13 5 cloth_white
+
+# 작살꾼
+1 box 3 2 2 3 3 3 cloth_black
+1 box 5 2 2 5 3 3 cloth_black
+1 box 3 4 2 5 6 3 cloth_teal
+1 box 2 5 2 2 6 3 cloth_teal
+1 box 6 5 2 6 6 3 cloth_teal
+1 box 2 4 2 2 4 2 horn
+1 box 6 4 2 6 4 2 horn
+1 box 3 7 2 5 9 3 horn
+1 box 3 8 2 3 8 2 window
+1 box 5 8 2 5 8 2 window
+1 box 3 9 2 5 9 3 cloth_red
+1 box 6 3 1 6 12 1 wood
+1 box 6 13 1 6 14 1 steel
+1 box 10 2 2 10 3 3 cloth_black
+1 box 12 2 2 12 3 3 cloth_black
+1 box 10 4 2 12 6 3 cloth_teal
+1 box 9 5 2 9 6 3 cloth_teal
+1 box 13 5 2 13 6 3 cloth_teal
+1 box 9 4 2 9 4 2 horn
+1 box 13 4 2 13 4 2 horn
+1 box 10 7 2 12 9 3 horn
+1 box 10 8 2 10 8 2 window
+1 box 12 8 2 12 8 2 window
+1 box 10 9 2 12 9 3 cloth_red
+1 box 13 3 1 13 12 1 wood
+1 box 13 13 1 13 14 1 steel
+1 box 17 2 2 17 3 3 cloth_black
+1 box 19 2 2 19 3 3 cloth_black
+1 box 17 4 2 19 6 3 cloth_teal
+1 box 16 5 2 16 6 3 cloth_teal
+1 box 20 5 2 20 6 3 cloth_teal
+1 box 16 4 2 16 4 2 horn
+1 box 20 4 2 20 4 2 horn
+1 box 17 7 2 19 9 3 horn
+1 box 17 8 2 17 8 2 window
+1 box 19 8 2 19 8 2 window
+1 box 17 9 2 19 9 3 cloth_red
+1 box 20 3 1 20 12 1 wood
+1 box 20 13 1 20 14 1 steel

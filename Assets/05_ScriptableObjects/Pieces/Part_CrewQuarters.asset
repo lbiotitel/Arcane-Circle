@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC120\uC6D0 \uB9C9\uC0AC"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -39,7 +39,7 @@ MonoBehaviour:
     triggerTags: 
     filtersStatus: 0
     triggerStatus: 0
-    every: 10
+    every: 15
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -53,23 +53,68 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483894
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 8816024765909269333, guid: 56c9a2ca9b4ded9449e94d311d4117df, type: 3}
-  unitAttack: {fileID: 11400000, guid: 57328bcba6fdb5843bc2373fe95cb309, type: 2}
+  unitAttack: {fileID: 11400000, guid: 6cc53755cead2684bb27b5a0fc7aaf24, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.15000000596046448
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 4.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 5
   unitCooldown: 10
   energyCost: 3
   unitLifetime: 18
-  unitRange: 6
   unitAnimator: {fileID: 22100000, guid: 4af41900d8ad3b74b9906686582b2401, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: -482390344, guid: 8acaaae48e58bb344a06f07954f3727c, type: 3}
   references:
     version: 2
     RefIds:
@@ -81,7 +126,8 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         amount: 1
-        limit: 5
+        limit: 1

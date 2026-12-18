@@ -5,6 +5,11 @@ piece gust_turret
 head 6 14 6
 muzzle 6 16.5 11
 
+# 발사 동작
+part horn 6 16.5 6
+move horn pulse 1.2
+move head slide -1
+
 # 받침
 1 box 0 0 0 11 1 11 dock_brass
 
@@ -49,13 +54,13 @@ muzzle 6 16.5 11
 1 head box 4 14 2 7 17 5 cloth_teal
 1 head box 4 14 4 7 17 4 gold
 1 head box 5 15 6 6 17 7 wood_dark
-1 head box 5 15 8 6 18 8 sail
-1 head box 4 16 8 7 17 8 sail
-1 head box 4 14 9 7 19 9 sail
-1 head box 3 15 9 8 18 9 sail
-1 head box 4 14 10 7 19 10 gold
-1 head box 3 15 10 8 18 10 gold
-1 head box 4 15 10 7 18 10 cloth_teal
+1 head.horn box 5 15 8 6 18 8 sail
+1 head.horn box 4 16 8 7 17 8 sail
+1 head.horn box 4 14 9 7 19 9 sail
+1 head.horn box 3 15 9 8 18 9 sail
+1 head.horn box 4 14 10 7 19 10 gold
+1 head.horn box 3 15 10 8 18 10 gold
+1 head.horn box 4 15 10 7 18 10 cloth_teal
 1 head box 5 18 2 6 19 4 sail
 1 head box 3 15 2 3 16 4 sail
 1 head box 8 15 2 8 16 4 sail

@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 8554913038604464030}
   - component: {fileID: 7719339389368657902}
   - component: {fileID: 2646301304536173202}
+  - component: {fileID: 5685391849448004512}
   m_Layer: 0
   m_Name: MeteorCircle
   m_TagString: Untagged
@@ -122,6 +123,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5685391849448004512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3922210184509249283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57368c206ebd33a47993f623dc5c4af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::WagonSystem.TurretMotion
+  moves:
+  - part: {fileID: 7640484359025016642}
+    turns: 1
+    motion: 3
+    axis: {x: 1, y: 1, z: 1}
+    amount: 1.2
 --- !u!1 &7391905964350314724
 GameObject:
   m_ObjectHideFlags: 0

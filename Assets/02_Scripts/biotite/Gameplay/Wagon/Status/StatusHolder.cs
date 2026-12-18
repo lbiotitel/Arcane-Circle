@@ -1,107 +1,232 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WagonSystem
 {
-    // 병사나 기물 하나에 걸린 상태이상: 남은 시간을 재고 빠르기·받는 피해 배율·화상 피해를 알려 준다
+    // 병사나 기물 하나에 걸린 상태이상 모음: 걸린 인스턴스를 들고 빠르기·주는 피해·받는 피해 배율과 도트 피해를 모아 준다
     public class StatusHolder
     {
-        private const float BURN_DURATION = 3f;
-        private const float SLOW_DURATION = 3f;
-        private const float CORRODE_DURATION = 4f;
-        private const float STUN_DURATION = 1f;
-        private const float SEAL_DURATION = 3f;
-        private const float BLIND_DURATION = 4f;
+        private const float DOT_INTERVAL = 0.5f;   // 도트 피해를 주는 간격 (초)
 
-        private const int MAX_BURN_STACKS = 3;       // 화상이 쌓이는 최대 횟수
-        private const float BURN_INTERVAL = 0.5f;    // 화상 피해를 주는 간격 (초)
-        private int burnStacks;
-        private double burnPerSecond;   // 화상 1중첩의 초당 피해
+        private readonly List<StatusInstance> instances = new List<StatusInstance>();   // 한 번이라도 걸린 종류마다 하나
+        private readonly Dictionary<EStatus, float> cooldowns = new Dictionary<EStatus, float>();
         private double burnPending;     // 아직 주지 않은 화상 피해
-        private float burnWait;
+        private double poisonPending;   // 아직 주지 않은 독 피해
+        private float dotWait;
 
-        private const float SLOW_RATE = 0.7f;        // 둔화 때 공격·이동 빠르기
-        private const double CORRODE_RATE = 1.2d;    // 부식 때 받는 피해 배율
+        public int LastPoison { get; private set; }        // 마지막으로 모두 없앨 때 쌓여 있던 독 겹 수
+        private readonly List<(StatusData data, object source)> lastCleared = new List<(StatusData, object)>();
+        public IReadOnlyList<(StatusData data, object source)> LastCleared => lastCleared;   // 마지막으로 모두 없앨 때 걸려 있던 것
 
-        private const float STUN_COOLDOWN = 5f;      // 기절이 다시 걸릴 때까지 시간 (초)
-        private float stunWait;
+        public double CritTakenBonus => Sum(instance => instance.Data.CritTakenBonus);     // 나를 노리는 공격의 크리티컬 확률 증가
+        public double ShareRatio => Sum(instance => instance.Data.ShareFromSource);        // 건 쪽이 받는 피해 중 나눠 받는 비율
+        public double HealTakenRate => Product(instance => instance.Data.HealTakenRate);   // 받는 회복 배율
+        public double PoisonTakenRate => Product(instance => instance.Data.PoisonTakenRate);   // 받는 독 피해 배율
 
-        private readonly float[] remaining = new float[Enum.GetValues(typeof(EStatus)).Length];   // EStatus 순서 남은 시간 (초)
+        public float SpeedRate   // 공격·이동 빠르기 배율 (가장 느린 것)
+        {
+            get
+            {
+                float rate = 1f;
+                foreach (StatusInstance instance in instances) rate = Math.Min(rate, instance.SpeedRate);
+                return rate;
+            }
+        }
 
-        public object BurnAttacker { get; private set; }   // 화상을 마지막으로 건 기물
-        public float SpeedRate => Has(EStatus.Stun) ? 0f : Has(EStatus.Slow) ? SLOW_RATE : 1f;   // 공격·이동 빠르기 배율
-        public double DamageRate => Has(EStatus.Corrode) ? CORRODE_RATE : 1d;                    // 받는 피해 배율
+        public double DealtRate   // 주는 피해 배율 (걸린 것을 모두 곱함)
+        {
+            get
+            {
+                double rate = 1d;
+                foreach (StatusInstance instance in instances) rate *= instance.DealtRate;
+                return rate;
+            }
+        }
 
-        /// <summary>상태이상이 걸려 있는지 본다.</summary>
+        public double DamageRate   // 받는 피해 배율 (걸린 것을 모두 곱함)
+        {
+            get
+            {
+                double rate = 1d;
+                foreach (StatusInstance instance in instances) rate *= instance.DamageRate(this);
+                return rate;
+            }
+        }
+
+        /// <summary>그 상태이상이 걸려 있는지 확인한다.</summary>
         /// <param name="status">상태이상 종류</param>
         /// <returns>걸려 있는지</returns>
         public bool Has(EStatus status)
         {
-            return remaining[(int)status] > 0f;
+            StatusInstance instance = Find(status);
+            return instance != null && instance.IsActive;
         }
 
-        /// <summary>상태이상을 걸거나 시간을 다시 채운다, 화상은 한 겹 쌓고 기절은 쉬는 시간이면 걸리지 않는다.</summary>
+        /// <summary>그 상태이상의 겹 수를 구한다.</summary>
         /// <param name="status">상태이상 종류</param>
-        /// <param name="damagePerSecond">화상 1중첩의 초당 피해</param>
-        /// <param name="attacker">건 기물</param>
-        /// <returns>걸렸는지</returns>
-        public bool TryAdd(EStatus status, double damagePerSecond, object attacker)
+        /// <returns>겹 수, 안 걸렸으면 0</returns>
+        public int Stacks(EStatus status)
         {
-            if (status == EStatus.Stun)
-            {
-                if (stunWait > 0f) return false;
-                stunWait = STUN_COOLDOWN;
-            }
-            if (status == EStatus.Burn)
-            {
-                burnPerSecond = Has(EStatus.Burn) ? Math.Max(burnPerSecond, damagePerSecond) : damagePerSecond;
-                burnStacks = Mathf.Min(MAX_BURN_STACKS, burnStacks + 1);
-                BurnAttacker = attacker;
-            }
-            remaining[(int)status] = GetDuration(status);
+            StatusInstance instance = Find(status);
+            return instance != null && instance.IsActive ? instance.Stacks : 0;
+        }
+
+        /// <summary>그 상태이상을 마지막으로 건 기물을 찾는다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>건 기물, 걸린 적이 없으면 null</returns>
+        public object SourceOf(EStatus status)
+        {
+            return Find(status)?.Source;
+        }
+
+        /// <summary>걸린 것 중 그 동작을 막거나 바꾸는 것이 있는지 확인한다.</summary>
+        /// <param name="flag">동작</param>
+        /// <returns>있는지</returns>
+        public bool HasFlag(EStatusFlag flag)
+        {
+            foreach (StatusInstance instance in instances) if (instance.IsActive && (instance.Data.Flags & flag) != 0) return true;
+            return false;
+        }
+
+        /// <summary>마지막으로 모두 없앨 때 그 상태이상이 걸려 있었는지 확인한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>걸려 있었는지</returns>
+        public bool WasCleared(EStatus status)
+        {
+            foreach ((StatusData data, object _) in lastCleared) if (data.Type == status) return true;
+            return false;
+        }
+
+        /// <summary>걸려 있는 상태이상 가짓수를 센다.</summary>
+        /// <returns>가짓수</returns>
+        public int Count()
+        {
+            int count = 0;
+            foreach (StatusInstance instance in instances) if (instance.IsActive) count++;
+            return count;
+        }
+
+        /// <summary>걸린 것 중 색 순서가 가장 앞선 데이터를 찾는다.</summary>
+        /// <returns>데이터, 없으면 null</returns>
+        public StatusData FindTop()
+        {
+            StatusData top = null;
+            foreach (StatusInstance instance in instances) if (instance.IsActive && (top == null || instance.Data.ColorPriority > top.ColorPriority)) top = instance.Data;
+            return top;
+        }
+
+        /// <summary>독을 여러 겹 한꺼번에 건다.</summary>
+        /// <param name="stacks">더할 겹</param>
+        /// <param name="damagePerSecond">독 1겹의 초당 피해</param>
+        /// <param name="attacker">건 기물</param>
+        public void AddPoison(int stacks, double damagePerSecond, object attacker)
+        {
+            if (stacks <= 0) return;
+            Apply(EStatus.Poison, stacks, damagePerSecond, attacker, -1f);
+        }
+
+        /// <summary>상태이상을 건다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <param name="damagePerSecond">도트 1겹의 초당 피해</param>
+        /// <param name="attacker">건 기물</param>
+        /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
+        /// <returns>걸렸는지</returns>
+        public bool TryAdd(EStatus status, double damagePerSecond, object attacker, float duration = -1f)
+        {
+            if (cooldowns.TryGetValue(status, out float wait) && wait > 0f) return false;
+            Apply(status, 1, damagePerSecond, attacker, duration);
             return true;
         }
 
-        /// <summary>남은 시간을 줄이고 지금 줄 화상 피해를 준다.</summary>
-        /// <param name="deltaTime">지난 시간 (초)</param>
-        /// <returns>화상 피해, 줄 때가 아니면 0</returns>
-        public double Tick(float deltaTime)
+        /// <summary>인스턴스에 겹을 더하고 대기 시간을 남긴다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <param name="stacks">더할 겹</param>
+        /// <param name="damagePerSecond">도트 1겹의 초당 피해</param>
+        /// <param name="attacker">건 기물</param>
+        /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
+        private void Apply(EStatus status, int stacks, double damagePerSecond, object attacker, float duration)
         {
-            stunWait -= deltaTime;
-            burnPending += burnPerSecond * burnStacks * Mathf.Min(deltaTime, Mathf.Max(0f, remaining[(int)EStatus.Burn]));
-            for (int i = 0; i < remaining.Length; i++) if (remaining[i] > 0f) remaining[i] -= deltaTime;
-            if (!Has(EStatus.Burn)) burnStacks = 0;
-            burnWait -= deltaTime;
-            if (burnPending <= 0d || (burnWait > 0f && Has(EStatus.Burn))) return 0d;
-            double due = burnPending;
+            StatusInstance instance = Find(status);
+            if (instance == null)
+            {
+                instance = new StatusInstance(StatusTable.Default.Get(status));
+                instances.Add(instance);
+            }
+            instance.Add(stacks, damagePerSecond, attacker, duration);
+            if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
+        }
+
+        /// <summary>시간을 흘려보내고 간격마다 모인 화상·독 피해를 나눠 돌려준다.</summary>
+        /// <param name="deltaTime">흐른 시간 (초)</param>
+        /// <returns>이번에 줄 피해, 없으면 0</returns>
+        public (double burn, double poison) Tick(float deltaTime)
+        {
+            bool dotting = false;
+            foreach (StatusInstance instance in instances)
+            {
+                double dealt = instance.Tick(deltaTime);
+                if (instance.Data.Type == EStatus.Poison) poisonPending += dealt * PoisonTakenRate;
+                else burnPending += dealt;
+                dotting |= instance.Data.DealsDamage && instance.IsActive;
+            }
+            if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
+            dotWait -= deltaTime;
+            if (burnPending + poisonPending <= 0d || (dotWait > 0f && dotting)) return default;
+            (double burn, double poison) due = (burnPending, poisonPending);
             burnPending = 0d;
-            burnWait = BURN_INTERVAL;
+            poisonPending = 0d;
+            dotWait = DOT_INTERVAL;
             return due;
         }
 
-        /// <summary>걸린 것을 모두 없앤다.</summary>
+        /// <summary>걸린 것을 모두 없앤다 (독 겹 수는 남겨 둔다).</summary>
         public void Clear()
         {
-            Array.Clear(remaining, 0, remaining.Length);
-            burnStacks = 0;
+            LastPoison = Stacks(EStatus.Poison);
+            lastCleared.Clear();
+            foreach (StatusInstance instance in instances) if (instance.IsActive) lastCleared.Add((instance.Data, instance.Source));
+            foreach (StatusInstance instance in instances) instance.Clear();
+            cooldowns.Clear();
             burnPending = 0d;
-            stunWait = 0f;
+            poisonPending = 0d;
         }
 
-        /// <summary>상태이상이 이어지는 시간을 준다.</summary>
+        /// <summary>상태이상의 기본 지속 시간을 구한다.</summary>
         /// <param name="status">상태이상 종류</param>
-        /// <returns>시간 (초)</returns>
+        /// <returns>지속 시간 (초)</returns>
         public static float GetDuration(EStatus status)
         {
-            return status switch
-            {
-                EStatus.Burn => BURN_DURATION,
-                EStatus.Slow => SLOW_DURATION,
-                EStatus.Corrode => CORRODE_DURATION,
-                EStatus.Seal => SEAL_DURATION,
-                EStatus.Blind => BLIND_DURATION,
-                _ => STUN_DURATION,
-            };
+            return StatusTable.Default.Get(status).Duration;
+        }
+
+        /// <summary>걸린 것마다 값을 더한다.</summary>
+        /// <param name="value">인스턴스에서 읽을 값</param>
+        /// <returns>합</returns>
+        private double Sum(Func<StatusInstance, float> value)
+        {
+            double sum = 0d;
+            foreach (StatusInstance instance in instances) if (instance.IsActive) sum += value(instance);
+            return sum;
+        }
+
+        /// <summary>걸린 것마다 값을 곱한다.</summary>
+        /// <param name="value">인스턴스에서 읽을 값</param>
+        /// <returns>곱</returns>
+        private double Product(Func<StatusInstance, float> value)
+        {
+            double rate = 1d;
+            foreach (StatusInstance instance in instances) if (instance.IsActive) rate *= value(instance);
+            return rate;
+        }
+
+        /// <summary>걸린 인스턴스를 찾는다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>인스턴스, 한 번도 안 걸렸으면 null</returns>
+        private StatusInstance Find(EStatus status)
+        {
+            foreach (StatusInstance instance in instances) if (instance.Data.Type == status) return instance;
+            return null;
         }
     }
 }

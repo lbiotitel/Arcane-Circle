@@ -1,0 +1,28 @@
+# 검은 장막 (해적 지원 장치, 가로 2칸) — 돛대 사이에 드리운 검은 장막
+size 24 19 12
+levels 1
+piece black_curtain
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 돛대 둘
+1 box 1 2 5 1 16 6 wood_dark
+1 box 1 17 5 1 17 6 gold
+1 box 22 2 5 22 16 6 wood_dark
+1 box 22 17 5 22 17 6 gold
+1 box 1 16 5 22 16 6 wood_dark
+
+# 장막
+1 box 2 4 5 21 15 5 cloth_black
+1 box 4 4 4 4 15 4 cloth_black
+1 box 9 4 4 9 15 4 cloth_black
+1 box 14 4 4 14 15 4 cloth_black
+1 box 19 4 4 19 15 4 cloth_black
+1 box 10 9 4 13 12 4 cloth_purple
+1 box 10 10 3 13 11 3 bone
+1 box 11 9 3 12 12 3 bone
+1 box 11 11 3 11 11 3 cloth_black
+1 box 12 11 3 12 11 3 cloth_black
+1 box 2 2 3 21 3 7 rope

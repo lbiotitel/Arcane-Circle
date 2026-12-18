@@ -17,6 +17,7 @@ namespace Skills
         private double critChance = -1d;   // 다음 평타의 크리티컬 확률, 음수면 시전자 스탯
 
         public bool IsReady => wait <= 0f;
+        public float Interval => interval;
 
         public override float CooldownRatio => interval > 0f ? Mathf.Clamp01(wait / interval) : 0f;
 

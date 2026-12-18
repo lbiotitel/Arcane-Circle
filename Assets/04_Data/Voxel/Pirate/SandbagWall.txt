@@ -1,0 +1,58 @@
+# 모래주머니 벽 — 어긋나게 쌓은 모래주머니와 꽂힌 깃발
+size 24 20 12
+levels 1
+piece sandbag_wall
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 모래주머니
+1 box 0 2 3 4 4 9 rope
+1 box 0 3 2 4 3 2 rope
+1 box 5 2 4 5 3 8 leather
+1 box 6 2 3 10 4 9 sail
+1 box 6 3 2 10 3 2 sail
+1 box 11 2 4 11 3 8 leather
+1 box 12 2 3 16 4 9 hay
+1 box 12 3 2 16 3 2 hay
+1 box 17 2 4 17 3 8 leather
+1 box 18 2 3 22 4 9 rope
+1 box 18 3 2 22 3 2 rope
+1 box 23 2 4 23 3 8 leather
+1 box 0 5 3 1 7 9 rope
+1 box 0 6 2 1 6 2 rope
+1 box 2 5 4 2 6 8 leather
+1 box 3 5 3 7 7 9 sail
+1 box 3 6 2 7 6 2 sail
+1 box 8 5 4 8 6 8 leather
+1 box 9 5 3 13 7 9 hay
+1 box 9 6 2 13 6 2 hay
+1 box 14 5 4 14 6 8 leather
+1 box 15 5 3 19 7 9 rope
+1 box 15 6 2 19 6 2 rope
+1 box 20 5 4 20 6 8 leather
+1 box 21 5 3 23 7 9 sail
+1 box 21 6 2 23 6 2 sail
+1 box 23 5 4 23 6 8 leather
+1 box 0 8 4 4 10 8 sail
+1 box 0 9 3 4 9 3 sail
+1 box 5 8 4 5 9 8 leather
+1 box 6 8 4 10 10 8 hay
+1 box 6 9 3 10 9 3 hay
+1 box 11 8 4 11 9 8 leather
+1 box 12 8 4 16 10 8 rope
+1 box 12 9 3 16 9 3 rope
+1 box 17 8 4 17 9 8 leather
+1 box 18 8 4 22 10 8 sail
+1 box 18 9 3 22 9 3 sail
+1 box 23 8 4 23 9 8 leather
+1 box 20 11 7 20 18 7 wood_dark
+1 box 19 15 7 17 17 7 cloth_black
+1 box 20 19 7 20 19 7 gold
+1 box 2 11 4 6 12 7 iron
+1 box 3 11 2 4 12 3 iron
+1 cyl 12 6 11 11 1.47 iron
+1 cyl 12 6 12 12 2.09 iron
+1 cyl 12 6 13 13 2.09 iron
+1 cyl 12 6 14 14 1.47 iron

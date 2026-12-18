@@ -1,0 +1,49 @@
+# 묘비 파쇄포 — 묘비를 포탄으로 쏘는 무덤 대포
+size 24 22 24
+levels 1
+piece tombstone_crusher
+head 12 7 17
+muzzle 12 13 23
+
+# 발사 동작
+part barrel 12 13 16.5
+part stone 12 13 22
+move barrel slide -2
+move head slide -0.5
+move stone hide
+
+# 받침
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+1 box 0 0 0 11 1 11 grave_bone
+
+# 묘비 더미
+1 box 1 2 1 10 3 10 dirt
+1 box 2 4 3 4 8 4 grave
+1 box 3 5 2 3 7 2 bone
+1 box 7 4 3 9 9 4 grave
+1 box 8 5 2 8 8 2 bone
+1 box 4 4 8 6 7 9 grave
+1 box 5 5 7 5 6 7 bone
+1 cyl 12 18 2 3 5.8 grave
+1 cyl 12 18 4 5 4.2 grave
+1 cyl 12 18 4 4 5 roof_purple
+1 cyl 12 18 6 6 5 roof_purple
+1 box 20 2 13 22 9 14 grave
+1 box 21 4 12 21 8 12 bone
+1 box 20 7 12 22 7 12 bone
+1 head.barrel box 9 11 12 14 14 21 grave_dark
+1 head.barrel box 10 10 12 13 15 21 grave_dark
+1 head.barrel box 9 11 14 14 14 14 bone
+1 head.barrel box 10 10 14 13 15 14 bone
+1 head.barrel box 9 11 20 14 14 21 bone
+1 head.barrel box 10 10 20 13 15 21 bone
+1 head.barrel box 11 12 21 12 13 21 window
+1 head box 7 8 14 8 13 18 roof_purple
+1 head box 15 8 14 16 13 18 roof_purple
+1 head box 7 8 14 16 9 18 roof_purple
+1 head.stone box 10 11 21 13 15 23 grave
+1 head.stone box 11 12 23 12 15 23 bone
+1 head box 9 16 12 14 18 15 bone
+1 head box 10 17 11 10 17 11 glow_soul
+1 head box 13 17 11 13 17 11 glow_soul

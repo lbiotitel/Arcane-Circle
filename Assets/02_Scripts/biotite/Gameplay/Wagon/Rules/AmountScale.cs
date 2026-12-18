@@ -11,6 +11,7 @@ namespace WagonSystem
         [SerializeField] private EWagonPartKind kind;
         [SerializeField] private EPieceTag tag;
         [SerializeField] private EStatus status;
+        [SerializeField] private string nameKey;        // 이름에 이 글자가 든 기물만 센다 (같은 줄 이름 세기)
         [SerializeField, Min(0f)] private float unit;   // 이만큼마다 1로 센다, 0이면 1
         [SerializeField, Min(0f)] private float max;    // 셀 수 있는 최대, 0이면 제한 없음
 
@@ -35,9 +36,32 @@ namespace WagonSystem
         {
             if (source == EAmountSource.One) return 1d;
             if (source == EAmountSource.Rounds) return Convert(owner.Growth - 1);
+            if (source == EAmountSource.DistinctKindCount) return Convert(CountDistinct(layout));
+            if (source == EAmountSource.AdjacentAlone) return CountAdjacent(layout, owner) == 1 ? 1d : 0d;
             double raw = 0d;
             foreach (PlacedPart part in layout.Placed) raw += CountPart(part, owner);
             return Convert(raw);
+        }
+
+        /// <summary>맞닿은 기물을 센다 (판자 제외).</summary>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="owner">가운데 기물</param>
+        /// <returns>기물 수</returns>
+        private static int CountAdjacent(WagonLayout layout, PlacedPart owner)
+        {
+            int count = 0;
+            foreach (PlacedPart part in layout.Placed) if (part != owner && !part.IsBroken && part.Data.Kind != EWagonPartKind.Plank && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
+            return count;
+        }
+
+        /// <summary>그 종류 기물 중 이름이 다른 것을 센다.</summary>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <returns>이름 가짓수</returns>
+        private int CountDistinct(WagonLayout layout)
+        {
+            System.Collections.Generic.HashSet<WagonPartData> names = new System.Collections.Generic.HashSet<WagonPartData>();
+            foreach (PlacedPart part in layout.Placed) if (!part.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
+            return names.Count;
         }
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
@@ -67,8 +91,12 @@ namespace WagonSystem
                     return part.Data.Kind == kind && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
                 case EAmountSource.AdjacentTagCount:
                     return part.Data.HasTag(tag) && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
+                case EAmountSource.PartCount:
+                    return part.Data.Kind != EWagonPartKind.Plank ? 1d : 0d;
+                case EAmountSource.RowNameCount:
+                    return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && WagonLayout.IsInArea(owner, part, ENeighborArea.Row) ? 1d : 0d;
                 case EAmountSource.AdjacentAttack:
-                    return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) * part.LevelScale : 0d;
+                    return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
                 default:
                     return 0d;
             }
@@ -93,9 +121,14 @@ namespace WagonSystem
                 EAmountSource.EventPower => "그 위력만큼",
                 EAmountSource.EventPrice => "그 기물 가격만큼",
                 EAmountSource.BlastCount => "터진 폭발당",
+                EAmountSource.DistinctKindCount => $"이름이 다른 {EquipmentText.KindName(kind)}당",
+                EAmountSource.PartCount => "마차의 기물당",
+                EAmountSource.RowNameCount => $"같은 줄 {nameKey}당",
+                EAmountSource.AdjacentAlone => "맞닿은 기물이 하나뿐이면",
                 _ => $"{StatusStyle.GetName(status)} 걸린 적 기물당",
             };
             if (text.Length == 0) return text;
+            if (unit > 1f && max == 1f && text.EndsWith("당")) return $"{text.Substring(0, text.Length - 1)} {unit:0}개 이상이면 ";
             return max > 1f ? $"{text} (최대 {max:0.#}번) " : $"{text} ";
         }
     }

@@ -1,0 +1,44 @@
+# 매머드 사냥꾼 (오크 막사, 4칸 ㄱ자) — 매머드 엄니 문과 가죽 천막, 앞 칸에 말리는 고기
+size 36 17 24
+levels 1
+piece mammoth_hunter_camp
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 24 0 12 35 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 가죽 천막 둘 (뒤 줄)
+1 gable 1 2 13 10 23 x hide
+1 gable 1 4 15 10 21 x cloth_red
+1 gable 1 5 16 10 20 x hide
+1 box 5 2 13 6 4 13 window
+1 box 5 8 18 6 10 18 bone
+1 gable 25 2 13 34 23 x hide
+1 gable 25 4 15 34 21 x leather
+1 gable 25 5 16 34 20 x hide
+1 box 29 2 13 30 4 13 window
+1 box 29 8 18 30 10 18 bone
+
+# 매머드 엄니 문 (뒤 줄 가운데)
+1 box 13 2 18 22 4 22 hide
+1 box 13 2 13 14 12 14 bone
+1 box 21 2 13 22 12 14 bone
+1 box 14 13 13 15 14 14 bone
+1 box 20 13 13 21 14 14 bone
+1 box 16 15 13 19 15 14 bone
+1 box 16 9 13 19 10 13 bone
+1 box 17 8 13 18 11 13 bone
+1 box 17 10 13 17 10 13 window
+1 box 18 10 13 18 10 13 window
+
+# 말리는 고기 (앞 칸)
+1 box 1 2 3 1 9 3 wood_dark
+1 box 10 2 3 10 9 3 wood_dark
+1 box 1 9 3 10 9 3 rope
+1 box 3 6 3 4 8 3 cloth_red
+1 box 5 6 3 6 8 3 cloth_red
+1 box 7 6 3 8 8 3 cloth_red
+1 box 3 2 6 8 3 9 stone_dark
+1 box 4 4 7 7 4 8 fire

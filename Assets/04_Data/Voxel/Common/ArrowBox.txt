@@ -5,6 +5,11 @@ piece arrow_box
 head 6 10 6
 muzzle 6 14 11
 
+# 발사 동작
+part arrow 6 14 9
+move arrow hide
+move head slide -1
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 1 box 12 0 0 23 1 11 stone_gold
@@ -19,14 +24,14 @@ muzzle 6 14 11
 1 head box 1 10 1 10 15 8 wood
 1 head box 1 10 8 10 15 8 wood_dark
 1 head box 1 12 1 10 12 8 wood_dark
-1 head box 2 11 9 2 11 10 cloth_white
-1 head box 9 11 9 9 11 10 cloth_white
-1 head box 4 11 9 4 11 10 cloth_white
-1 head box 7 11 9 7 11 10 cloth_white
-1 head box 2 14 9 2 14 10 cloth_white
-1 head box 9 14 9 9 14 10 cloth_white
-1 head box 4 14 9 4 14 10 cloth_white
-1 head box 7 14 9 7 14 10 cloth_white
+1 head.arrow box 2 11 9 2 11 10 cloth_white
+1 head.arrow box 9 11 9 9 11 10 cloth_white
+1 head.arrow box 4 11 9 4 11 10 cloth_white
+1 head.arrow box 7 11 9 7 11 10 cloth_white
+1 head.arrow box 2 14 9 2 14 10 cloth_white
+1 head.arrow box 9 14 9 9 14 10 cloth_white
+1 head.arrow box 4 14 9 4 14 10 cloth_white
+1 head.arrow box 7 14 9 7 14 10 cloth_white
 1 head box 2 11 0 2 11 0 cloth_red
 1 head box 9 11 0 9 11 0 cloth_red
 1 head box 4 11 0 4 11 0 cloth_red
@@ -35,19 +40,19 @@ muzzle 6 14 11
 1 head box 9 14 0 9 14 0 cloth_red
 1 head box 4 14 0 4 14 0 cloth_red
 1 head box 7 14 0 7 14 0 cloth_red
-1 head box 2 11 11 2 11 11 steel
-1 head box 9 11 11 9 11 11 steel
-1 head box 4 14 11 4 14 11 steel
-1 head box 7 14 11 7 14 11 steel
+1 head.arrow box 2 11 11 2 11 11 steel
+1 head.arrow box 9 11 11 9 11 11 steel
+1 head.arrow box 4 14 11 4 14 11 steel
+1 head.arrow box 7 14 11 7 14 11 steel
 1 head box 1 16 1 10 18 8 wood
 1 head box 2 17 0 2 17 0 cloth_blue
 1 head box 9 17 0 9 17 0 cloth_blue
 1 head box 4 17 0 4 17 0 cloth_blue
 1 head box 7 17 0 7 17 0 cloth_blue
-1 head box 2 17 9 2 17 11 steel
-1 head box 9 17 9 9 17 11 steel
-1 head box 4 17 9 4 17 11 steel
-1 head box 7 17 9 7 17 11 steel
+1 head.arrow box 2 17 9 2 17 11 steel
+1 head.arrow box 9 17 9 9 17 11 steel
+1 head.arrow box 4 17 9 4 17 11 steel
+1 head.arrow box 7 17 9 7 17 11 steel
 1 head box 0 10 2 0 18 2 gold
 1 head box 11 10 2 11 18 2 gold
 1 head box 0 10 7 0 18 7 gold

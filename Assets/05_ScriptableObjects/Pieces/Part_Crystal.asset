@@ -15,8 +15,8 @@ MonoBehaviour:
   id: crystal
   displayName: "\uB9C8\uB825 \uC218\uC815"
   grade: 0
-  description: 
-  price: 20
+  description: "\uCD5C\uB300 \uD589\uB3D9\uB825 +3"
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -32,7 +32,7 @@ MonoBehaviour:
   stats:
   - type: 31
     modType: 0
-    value: 5
+    value: 3
   rules: []
   abilities: []
   roundGold: 0

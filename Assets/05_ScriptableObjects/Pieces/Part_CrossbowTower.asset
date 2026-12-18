@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC11D\uAD81\uD0D1"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,12 +25,13 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 72e9d89fa0692fc4c932a8bbfbb31c88, type: 3}
   color: {r: 0.4, g: 0.55, b: 1, a: 1}
   kind: 1
-  tags: 01000000
+  tags: 0100000004000000
   shape:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules: []
+  rules:
+  - rid: 5861278098295095468
   abilities:
   - trigger: 1
     triggerSide: 0
@@ -53,6 +54,8 @@ MonoBehaviour:
     targetKinds: 01000000
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483727
   roundGold: 0
@@ -64,12 +67,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 3
+      baseValue: 4.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.7
+      baseValue: 0.699999988079071
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -90,6 +93,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.2
+  role: 2
   isTower: 0
   references:
     version: 2
@@ -107,3 +111,21 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278098295095468
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 70
+        value: 0.5
+        max: 0
+        status: 0

@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ChargeHorn
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: charge_horn
+  displayName: "\uB3CC\uACA9 \uBFD4\uD53C\uB9AC"
+  grade: 1
+  description: "\uC6B0\uB9AC \uBCD1\uC0AC 15\uBA85\uC774 \uB098\uC62C \uB54C\uB9C8\uB2E4:
+    \uB9DE\uB2FF\uC740 \uB9C9\uC0AC \uC989\uC2DC \uBC1C\uB3D9"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: f79e8f22174a98a46a0e6bd030e1cd95, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2f093d564dd09c44b8442b778f57f4af, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 16
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 15
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 08000000
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448642
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3890467643830132977, guid: f5b63efde607fa543bd6d410c7554ad0, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448642
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

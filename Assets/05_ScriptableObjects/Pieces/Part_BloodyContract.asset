@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_BloodyContract
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: bloody_contract
+  displayName: "\uD53C \uBB3B\uC740 \uACC4\uC57D\uC11C"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uACF5\uACA9\uB825
+    +20% ; \uB300\uACB0 \uC2DC\uC791 \uC2DC: \uB9DE\uB2FF\uC740 \uAE30\uBB3C \uCCB4\uB825
+    10% \uC783\uC74C"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: b2e4516d09e7d8249b761de582ed495e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 921836ace9d3e24439df62143e9ebdcb, type: 3}
+  color: {r: 0.6509804, g: 0.12156863, b: 0.14901961, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278071001448651
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448652
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5707769889562761892, guid: 27a83c581b0503a4f9f10813fafbc2bb, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448651
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 0100000008000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.2
+        growing: 0
+        condition: 0
+    - rid: 5861278071001448652
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: -0.1

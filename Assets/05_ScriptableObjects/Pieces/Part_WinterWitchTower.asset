@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_WinterWitchTower
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: winter_witch_tower
+  displayName: "\uACA8\uC6B8 \uB9C8\uB140\uC758 \uD0D1"
+  grade: 2
+  description: "2\uBC88\uC9F8 \uBA85\uC911\uB9C8\uB2E4: \uB454\uD654\uB97C \uAC74\uB2E4
+    ; \uB454\uD654\uB41C \uC801\uC744 5\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4: \uAE30\uC808\uC744
+    \uAC74\uB2E4"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 0dfb512bee617cd4888b0bff1d5544ac, type: 3}
+  blockIcon: {fileID: 21300000, guid: 9bf8262d5c62b9c408fa154e480aca69, type: 3}
+  color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  hp: 40
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 2
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448668
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 1
+    triggerStatus: 1
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448669
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 1151269034224424328, guid: 03214496bd3e4d84c8ce88839c2847c1, type: 3}
+  unitAttack: {fileID: 11400000, guid: 2fb8f82676be568479aa5564f3f5a420, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.9300000071525574
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 7.300000190734863
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 15
+  energyCost: 7.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: f00e15f7e7a5e3b49a1ab52d972f39d8, type: 2}
+  unitMove: 1
+  unitScale: 1
+  unitIcon: {fileID: -1145396817, guid: b3692de9f526d6843922a26eda6fc2ff, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448668
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0
+        duration: 0
+        pick: 0
+        stacks: 1
+    - rid: 5861278071001448669
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 3
+        place: 0
+        burnMultiplier: 0
+        duration: 0
+        pick: 0
+        stacks: 1

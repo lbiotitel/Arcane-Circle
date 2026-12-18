@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC655\uC2E4 \uADFC\uC704\uB300"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -38,19 +38,62 @@ MonoBehaviour:
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 4575507077286172438, guid: 06fc1dfc1bff314488519594d665fdd9, type: 3}
-  unitAttack: {fileID: 11400000, guid: e2dd54c9aec77ac468f702289c2fc5ac, type: 2}
+  unitAttack: {fileID: 11400000, guid: fca46769a0dc8f94aa62db73f474449a, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 20.700000762939453
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.600000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 4
   unitCooldown: 14
   energyCost: 8
   unitLifetime: 24
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: de94e10ee231d284a886c4f0dfcc8272, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: -1578168246, guid: 8b2901d9ebc1f6245922a1de397ed3cf, type: 3}
   references:
     version: 2
     RefIds:
@@ -61,11 +104,14 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 28
@@ -79,11 +125,14 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 1
           kind: 2
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 40

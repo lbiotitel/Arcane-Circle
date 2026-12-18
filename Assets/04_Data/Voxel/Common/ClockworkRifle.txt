@@ -5,6 +5,12 @@ piece clockwork_rifle
 head 6 10 6
 muzzle 6 14 11
 
+# 발사 동작
+part barrel 6 15 6
+part key 6 13 0.5
+move barrel slide -2
+move key spin 180
+
 # 바닥
 1 box 0 0 0 11 1 11 granite_brass
 
@@ -23,7 +29,7 @@ muzzle 6 14 11
 # 머리와 몸
 1 head box 5 10 5 6 10 6 iron
 1 head box 5 11 2 6 13 7 wood
-1 head box 5 14 3 6 14 11 steel
+1 head.barrel box 5 14 3 6 14 11 steel
 1 head box 4 12 4 7 14 6 brass
 1 head box 5 16 4 6 16 8 brass
 1 head box 5 15 5 6 15 6 iron
@@ -31,9 +37,9 @@ muzzle 6 14 11
 
 # 태엽 열쇠
 1 head box 5 12 1 6 12 1 steel
-1 head box 3 11 0 8 13 0 gold
-1 head box 4 12 0 4 12 0 wood_dark
-1 head box 7 12 0 7 12 0 wood_dark
+1 head.key box 3 11 0 8 13 0 gold
+1 head.key box 4 12 0 4 12 0 wood_dark
+1 head.key box 7 12 0 7 12 0 wood_dark
 
 # 옆 톱니
 1 head box 3 12 4 3 15 7 copper
@@ -45,11 +51,11 @@ muzzle 6 14 11
 1 head box 1 13 5 1 14 6 gold
 1 head box 10 13 5 10 14 6 gold
 1 head box 4 13 2 7 15 8 brass
-1 head box 5 14 9 6 15 11 steel
+1 head.barrel box 5 14 9 6 15 11 steel
 1 head box 4 17 3 7 18 8 brass
 1 head box 5 17 2 6 18 2 glow_blue
 1 head box 5 16 4 6 16 7 iron
-1 head box 2 11 0 9 14 0 gold
-1 head box 3 12 0 4 13 0 wood_dark
-1 head box 7 12 0 8 13 0 wood_dark
-1 head box 4 14 10 7 15 10 gold
+1 head.key box 2 11 0 9 14 0 gold
+1 head.key box 3 12 0 4 13 0 wood_dark
+1 head.key box 7 12 0 8 13 0 wood_dark
+1 head.barrel box 4 14 10 7 15 10 gold

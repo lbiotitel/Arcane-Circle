@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_FireSpiritDen
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: fire_spirit_den
+  displayName: "\uD654\uC5FC \uC815\uB839 \uAD74"
+  grade: 1
+  description: 
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 3ff5262fa7a2b34488297ec84ac0a53a, type: 3}
+  blockIcon: {fileID: 21300000, guid: b07872f5e9cb65144ae131d33cc8f657, type: 3}
+  color: {r: 0.9, g: 0.4, b: 0.3, a: 1}
+  kind: 8
+  tags: 0000000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 3
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095857
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095858
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 1157018519918551808, guid: 713b5e1d495b39d4b90a55bdab12feb2, type: 3}
+  unitAttack: {fileID: 11400000, guid: 13fac89f2c455ce409bd22381a2cb2f4, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.7200000286102295
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 7
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 2.799999952316284
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 12
+  energyCost: 5
+  unitLifetime: 14
+  unitAnimator: {fileID: 22100000, guid: 7153621e50a8ac14fa85d8b7a14a49d7, type: 2}
+  unitMove: 2
+  unitScale: 1
+  unitIcon: {fileID: 383353495319024430, guid: 80d209d2193d5aa488a0d2c25f19bc73, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095857
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 0
+        place: 0
+        burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1
+    - rid: 5861278098295095858
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 2
+        radius: 1.2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
+        vfxScale: 0.3

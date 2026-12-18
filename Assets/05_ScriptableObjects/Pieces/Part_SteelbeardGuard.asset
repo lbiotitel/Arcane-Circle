@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SteelbeardGuard
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: steelbeard_guard
+  displayName: "\uAC15\uCCA0 \uC218\uC5FC \uADFC\uC704\uB300"
+  grade: 2
+  description: 
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: f69db8e98894e0d4f92555ddf7387521, type: 3}
+  blockIcon: {fileID: 21300000, guid: 5293d18fe53a19543bbc3c76545d30c7, type: 3}
+  color: {r: 0.6, g: 0.55, b: 0.4, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 45
+  stats: []
+  rules:
+  - rid: 5861278098295095874
+  - rid: 5861278098295095875
+  abilities:
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095876
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 6651475857501908059, guid: 0842891e825b1f14ba109d91a931b88e, type: 3}
+  unitAttack: {fileID: 11400000, guid: c95d0493f0d041a4fbcca882fd8b783b, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.6100000143051147
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 15.800000190734863
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.600000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 14
+  energyCost: 7
+  unitLifetime: 24
+  unitAnimator: {fileID: 22100000, guid: eb3f594f649ef0f4d87fb0cb89219805, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: -300886625066585176, guid: ad6637595c2e8154497216994643d090, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095874
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 61
+        value: 0
+        max: 0
+        status: 0
+    - rid: 5861278098295095875
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 62
+        value: 0.3
+        max: 0
+        status: 0
+    - rid: 5861278098295095876
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 6
+        toSource: 0

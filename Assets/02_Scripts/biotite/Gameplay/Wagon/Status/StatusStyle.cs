@@ -2,53 +2,35 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 상태이상의 이름과 걸린 대상에 입힐 색
+    // 상태이상의 이름과 걸린 대상에 입힐 색 (데이터를 읽는다)
     public static class StatusStyle
     {
-        private static readonly Color burnColor = new Color(1f, 0.5f, 0.25f);
-        private static readonly Color slowColor = new Color(0.45f, 0.75f, 1f);
-        private static readonly Color corrodeColor = new Color(0.55f, 0.95f, 0.35f);
         private static readonly Color shieldColor = new Color(0.65f, 0.85f, 1f);
-        private static readonly Color sealColor = new Color(0.75f, 0.5f, 1f);
-        private static readonly Color blindColor = new Color(0.55f, 0.55f, 0.6f);
-        private static readonly Color stunColor = new Color(1f, 0.9f, 0.3f);
 
-        /// <summary>상태이상의 이름을 준다.</summary>
+        /// <summary>상태이상의 이름을 데이터에서 읽는다.</summary>
         /// <param name="status">상태이상 종류</param>
         /// <returns>이름</returns>
         public static string GetName(EStatus status)
         {
-            return status switch
-            {
-                EStatus.Burn => "화상",
-                EStatus.Slow => "둔화",
-                EStatus.Corrode => "부식",
-                EStatus.Seal => "봉인",
-                EStatus.Blind => "실명",
-                _ => "기절",
-            };
+            return StatusTable.Default.Get(status).DisplayName;
         }
 
-        /// <summary>기물에 입힐 색을 고른다 (상태이상이 없으면 보호막 색).</summary>
-        /// <param name="part">기물의 몸</param>
-        /// <returns>모형에 곱할 색</returns>
+        /// <summary>기물에 입힐 색을 구한다 (상태이상이 없고 보호막·무적이면 보호막 색).</summary>
+        /// <param name="part">기물</param>
+        /// <returns>색</returns>
         public static Color GetColor(RunnerPart part)
         {
             Color color = GetColor(part.Status);
             return color == Color.white && (part.Shield > 0d || part.IsInvincible) ? shieldColor : color;
         }
 
-        /// <summary>걸린 것 중 가장 중요한 상태이상의 색을 준다.</summary>
-        /// <param name="holder">걸린 상태이상</param>
-        /// <returns>입힐 색, 없으면 흰색</returns>
+        /// <summary>걸린 상태이상 중 색 순서가 가장 앞선 것의 색을 구한다.</summary>
+        /// <param name="holder">상태이상 모음</param>
+        /// <returns>색, 없으면 흰색</returns>
         public static Color GetColor(StatusHolder holder)
         {
-            if (holder.Has(EStatus.Stun)) return stunColor;
-            if (holder.Has(EStatus.Seal)) return sealColor;
-            if (holder.Has(EStatus.Blind)) return blindColor;
-            if (holder.Has(EStatus.Burn)) return burnColor;
-            if (holder.Has(EStatus.Corrode)) return corrodeColor;
-            return holder.Has(EStatus.Slow) ? slowColor : Color.white;
+            StatusData top = holder.FindTop();
+            return top != null ? top.Color : Color.white;
         }
     }
 }

@@ -5,6 +5,11 @@ piece thousand_arrows
 head 12 8 12
 muzzle 12 17 23.5
 
+# 발사 동작
+part arrow 12 18 19
+move arrow hide
+move head slide -1
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 1 box 0 0 12 11 1 23 elf_stone_gold
@@ -57,36 +62,36 @@ muzzle 12 17 23.5
 1 head box 4 10 4 19 18 5 gold
 1 head box 4 12 10 19 19 10 gold
 1 head box 4 14 17 19 22 18 gold
-1 head box 5 15 19 6 16 21 bark_pale
-1 head box 8 15 19 9 16 21 bark_pale
-1 head box 11 15 19 12 16 21 bark_pale
-1 head box 14 15 19 15 16 21 bark_pale
-1 head box 17 15 19 18 16 21 bark_pale
-1 head box 5 18 19 6 19 21 bark_pale
-1 head box 8 18 19 9 19 21 bark_pale
-1 head box 11 18 19 12 19 21 bark_pale
-1 head box 14 18 19 15 19 21 bark_pale
-1 head box 17 18 19 18 19 21 bark_pale
-1 head box 5 21 19 6 21 21 bark_pale
-1 head box 8 21 19 9 21 21 bark_pale
-1 head box 11 21 19 12 21 21 bark_pale
-1 head box 14 21 19 15 21 21 bark_pale
-1 head box 17 21 19 18 21 21 bark_pale
-1 head box 5 15 22 6 16 23 crystal
-1 head box 8 15 22 9 16 23 crystal
-1 head box 11 15 22 12 16 23 crystal
-1 head box 14 15 22 15 16 23 crystal
-1 head box 17 15 22 18 16 23 crystal
-1 head box 5 18 22 6 19 23 crystal
-1 head box 8 18 22 9 19 23 crystal
-1 head box 11 18 22 12 19 23 crystal
-1 head box 14 18 22 15 19 23 crystal
-1 head box 17 18 22 18 19 23 crystal
-1 head box 5 21 22 6 21 23 crystal
-1 head box 8 21 22 9 21 23 crystal
-1 head box 11 21 22 12 21 23 crystal
-1 head box 14 21 22 15 21 23 crystal
-1 head box 17 21 22 18 21 23 crystal
+1 head.arrow box 5 15 19 6 16 21 bark_pale
+1 head.arrow box 8 15 19 9 16 21 bark_pale
+1 head.arrow box 11 15 19 12 16 21 bark_pale
+1 head.arrow box 14 15 19 15 16 21 bark_pale
+1 head.arrow box 17 15 19 18 16 21 bark_pale
+1 head.arrow box 5 18 19 6 19 21 bark_pale
+1 head.arrow box 8 18 19 9 19 21 bark_pale
+1 head.arrow box 11 18 19 12 19 21 bark_pale
+1 head.arrow box 14 18 19 15 19 21 bark_pale
+1 head.arrow box 17 18 19 18 19 21 bark_pale
+1 head.arrow box 5 21 19 6 21 21 bark_pale
+1 head.arrow box 8 21 19 9 21 21 bark_pale
+1 head.arrow box 11 21 19 12 21 21 bark_pale
+1 head.arrow box 14 21 19 15 21 21 bark_pale
+1 head.arrow box 17 21 19 18 21 21 bark_pale
+1 head.arrow box 5 15 22 6 16 23 crystal
+1 head.arrow box 8 15 22 9 16 23 crystal
+1 head.arrow box 11 15 22 12 16 23 crystal
+1 head.arrow box 14 15 22 15 16 23 crystal
+1 head.arrow box 17 15 22 18 16 23 crystal
+1 head.arrow box 5 18 22 6 19 23 crystal
+1 head.arrow box 8 18 22 9 19 23 crystal
+1 head.arrow box 11 18 22 12 19 23 crystal
+1 head.arrow box 14 18 22 15 19 23 crystal
+1 head.arrow box 17 18 22 18 19 23 crystal
+1 head.arrow box 5 21 22 6 21 23 crystal
+1 head.arrow box 8 21 22 9 21 23 crystal
+1 head.arrow box 11 21 22 12 21 23 crystal
+1 head.arrow box 14 21 22 15 21 23 crystal
+1 head.arrow box 17 21 22 18 21 23 crystal
 1 head box 5 11 2 6 12 3 cloth_jade
 1 head box 8 11 2 9 12 3 cloth_jade
 1 head box 11 11 2 12 12 3 cloth_jade

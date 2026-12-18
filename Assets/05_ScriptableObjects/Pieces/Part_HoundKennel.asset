@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
   id: hound_kennel
   displayName: "\uC0AC\uB0E5\uAC1C \uC6B0\uB9AC"
-  grade: 1
+  grade: 0
   description: 
-  price: 35
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: f971bb3f2b2aa60488aa7bf763ac8a97, type: 3}
   color: {r: 0.63, g: 0.63, b: 0.61, a: 1}
   kind: 8
-  tags: 0000000004000000
+  tags: 00000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -33,23 +33,65 @@ MonoBehaviour:
   stats: []
   rules:
   - rid: 5861278050403483907
-  - rid: 5861278050403483908
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2307666384822708257, guid: bf17ed18228976749ba5392ab263d390, type: 3}
-  unitAttack: {fileID: 11400000, guid: 706502a98a3b7774e8db809c8a2baa98, type: 2}
-  unitSquad: 4
+  unitAttack: {fileID: 11400000, guid: ab846ac1669aa674b96d49f4eb88f378, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.7300000190734863
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.0999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
   unitCooldown: 8
-  energyCost: 3
+  energyCost: 2.5
   unitLifetime: 18
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: f8ccc2efbbb1ead49975a0b9a58bfcae, type: 2}
   unitMove: 0
-  unitScale: 1
-  unitHpScale: 1
+  unitScale: 1.2
+  unitIcon: {fileID: -291207040, guid: 34ba39b46c4a4f0448fcb48a34bf80cf, type: 3}
   references:
     version: 2
     RefIds:
@@ -60,32 +102,17 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 36
         value: 0.4
-        max: 0
-        status: 0
-    - rid: 5861278050403483908
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        trait: 37
-        value: 1
         max: 0
         status: 0

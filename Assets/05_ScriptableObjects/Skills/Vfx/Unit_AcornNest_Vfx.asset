@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: Unit_AcornNest_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 7944873210756044932, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
+  scale: 0.73
+  spawnOrigin: 0
+  motionType: 0
+  duration: 0.4
+  lifetime: 1.4
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 0
+  spawnSpread: 0.3
+  hitCount: 1
+  shotCount: 3
+  shotInterval: 0.07
+  range: 30
+  radius: 1
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 5554749187172601788, guid: 001202e266689954e810f8c8bd4135bf, type: 3}
+  impactScale: 0.26
+  impactLifetime: 2

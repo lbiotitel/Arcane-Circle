@@ -18,7 +18,7 @@ namespace WagonSystem
         public EItemGrade RandomGrade => randomGrade;
 
         /// <summary>언제 무엇으로 변하는지 쓴다.</summary>
-        /// <param name="scale">레벨 배율</param>
+        /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {

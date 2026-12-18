@@ -1,0 +1,44 @@
+# 저주 화살대 — 보랏빛 저주가 서린 화살을 매긴 뿔 쇠뇌
+size 12 20 12
+levels 1
+piece cursed_arrow_stand
+head 6 8 6
+muzzle 6 11 11
+
+# 발사 동작
+part string 6 11 5.5
+part bolt 6 11.5 6
+move string slide 3
+move bolt hide
+move head slide -1
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 흑요석 대
+1 cyl 6 6 2 3 4.8 obsidian
+1 cyl 6 6 4 6 3.2 obsidian
+1 cyl 6 6 4 4 4 roof_crimson
+1 cyl 6 6 7 7 4 roof_crimson
+1 box 1 2 1 1 6 1 horn
+1 box 1 7 1 1 7 1 glow_purple
+1 box 10 2 1 10 6 1 horn
+1 box 10 7 1 10 7 1 glow_purple
+1 box 1 2 10 1 6 10 horn
+1 box 1 7 10 1 7 10 glow_purple
+1 box 10 2 10 10 6 10 horn
+1 box 10 7 10 10 7 10 glow_purple
+1 head box 5 9 1 6 10 10 horn
+1 head box 4 9 7 7 11 8 obsidian
+1 head box 4 8 5 7 9 7 obsidian
+1 head box 3 10 7 3 11 8 horn
+1 head box 8 10 7 8 11 8 horn
+1 head box 2 10 7 2 11 8 horn
+1 head box 9 10 7 9 11 8 horn
+1 head box 1 10 6 1 11 7 horn
+1 head box 10 10 6 10 11 7 horn
+1 head.string box 1 11 5 10 11 5 rope
+1 head.bolt box 5 11 3 6 12 10 obsidian
+1 head.bolt box 5 11 11 6 12 11 glow_purple
+1 head box 3 9 2 3 13 2 glow_purple
+1 head box 8 9 2 8 13 2 glow_purple

@@ -5,6 +5,10 @@ piece piratecastle
 head 6 13 6
 muzzle 6 15.5 11
 
+# 발사 동작
+part barrel 6 16 6
+move barrel slide -1.5
+
 # 받침
 1 box 0 0 0 11 1 11 dock_brass
 
@@ -53,13 +57,13 @@ muzzle 6 15.5 11
 
 # 머리 큰 함포와 금 고리, 빛나는 고리
 1 head box 4 13 3 7 13 7 wood_dark
-1 head box 5 14 3 6 17 10 iron
-1 head box 4 15 3 7 16 10 iron
-1 head box 5 14 10 6 17 10 gold
-1 head box 4 15 10 7 16 10 gold
-1 head box 5 15 2 6 16 2 gold
-1 head box 4 14 3 7 17 5 iron
-1 head box 5 14 7 6 17 7 gold
-1 head box 4 15 7 7 16 7 gold
+1 head.barrel box 5 14 3 6 17 10 iron
+1 head.barrel box 4 15 3 7 16 10 iron
+1 head.barrel box 5 14 10 6 17 10 gold
+1 head.barrel box 4 15 10 7 16 10 gold
+1 head.barrel box 5 15 2 6 16 2 gold
+1 head.barrel box 4 14 3 7 17 5 iron
+1 head.barrel box 5 14 7 6 17 7 gold
+1 head.barrel box 4 15 7 7 16 7 gold
 1 head box 3 13 4 3 14 6 wood
 1 head box 8 13 4 8 14 6 wood

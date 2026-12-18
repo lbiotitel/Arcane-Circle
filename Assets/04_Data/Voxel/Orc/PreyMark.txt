@@ -1,0 +1,21 @@
+# 사냥감 표식 (오크 지원 장치, 1칸) — 붉은 표식을 칠한 과녁 판과 꽂힌 창
+size 12 14 12
+levels 1
+piece prey_mark
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 받침과 과녁
+1 box 5 2 7 6 12 8 wood_dark
+1 cyl 5.5 6 4 12 4.4 air
+1 box 1 4 6 10 12 6 hide
+1 box 3 6 5 8 10 5 cloth_red
+1 box 4 7 4 7 9 4 hide
+1 box 5 8 3 6 8 3 cloth_red
+
+# 꽂힌 창
+1 box 7 9 1 7 9 5 wood_dark
+1 box 7 9 0 7 9 0 iron
+1 box 3 6 0 3 6 4 wood_dark
+1 box 2 6 0 2 6 0 bone

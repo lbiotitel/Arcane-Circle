@@ -5,6 +5,15 @@ piece hellfire_dragon
 head 18 10 6
 muzzle 18 15 11
 
+# 발사 동작
+part wing_a 13 14 4
+part wing_b 23 14 4
+part snout 18 17 6
+move wing_a swing -20 z
+move wing_b swing 20 z
+move snout slide 1.5
+move snout pulse 1.1
+
 # 바닥
 1 box 0 0 0 11 1 11 basalt_lava
 1 box 12 0 0 23 1 11 basalt_lava
@@ -19,41 +28,41 @@ muzzle 18 15 11
 # 몸과 머리
 1 head box 14 10 2 21 14 7 cloth_crimson
 1 head box 15 10 3 20 11 8 wheat
-1 head box 15 15 4 20 19 8 cloth_crimson
-1 head box 15 15 9 20 15 11 cloth_crimson
-1 head box 15 17 9 20 18 11 cloth_crimson
-1 head box 16 16 9 19 16 11 fire
-1 head box 15 16 11 15 16 11 bone
-1 head box 20 16 11 20 16 11 bone
-1 head box 15 19 8 15 19 9 glow_gold
-1 head box 20 19 8 20 19 9 glow_gold
-1 head box 15 20 4 15 22 5 horn
-1 head box 20 20 4 20 22 5 horn
-1 head box 17 15 2 18 20 3 horn
+1 head.snout box 15 15 4 20 19 8 cloth_crimson
+1 head.snout box 15 15 9 20 15 11 cloth_crimson
+1 head.snout box 15 17 9 20 18 11 cloth_crimson
+1 head.snout box 16 16 9 19 16 11 fire
+1 head.snout box 15 16 11 15 16 11 bone
+1 head.snout box 20 16 11 20 16 11 bone
+1 head.snout box 15 19 8 15 19 9 glow_gold
+1 head.snout box 20 19 8 20 19 9 glow_gold
+1 head.snout box 15 20 4 15 22 5 horn
+1 head.snout box 20 20 4 20 22 5 horn
+1 head.snout box 17 15 2 18 20 3 horn
 1 head box 17 11 0 18 13 1 cloth_crimson
 
 # 날개
-1 head box 9 13 3 13 14 4 cloth_crimson
-1 head box 22 13 3 26 14 4 cloth_crimson
-1 head box 6 14 3 10 18 3 cloth_red
-1 head box 25 14 3 29 18 3 cloth_red
-1 head box 9 15 4 9 19 4 horn
-1 head box 26 15 4 26 19 4 horn
-1 head box 2 15 3 8 21 3 cloth_red
-1 head box 27 15 3 33 21 3 cloth_red
-1 head box 2 15 3 3 16 3 air
-1 head box 32 15 3 33 16 3 air
-1 head box 5 15 3 6 15 3 air
-1 head box 29 15 3 30 15 3 air
-1 head box 2 21 3 9 22 4 horn
-1 head box 26 21 3 33 22 4 horn
-1 head box 1 20 3 1 23 4 horn
-1 head box 34 20 3 34 23 4 horn
-1 head box 5 16 4 5 21 4 horn
-1 head box 30 16 4 30 21 4 horn
-1 head box 14 21 3 15 23 4 horn
-1 head box 20 21 3 21 23 4 horn
-1 head box 17 20 4 18 21 7 horn
+1 head.wing_a box 9 13 3 13 14 4 cloth_crimson
+1 head.wing_b box 22 13 3 26 14 4 cloth_crimson
+1 head.wing_a box 6 14 3 10 18 3 cloth_red
+1 head.wing_b box 25 14 3 29 18 3 cloth_red
+1 head.wing_a box 9 15 4 9 19 4 horn
+1 head.wing_b box 26 15 4 26 19 4 horn
+1 head.wing_a box 2 15 3 8 21 3 cloth_red
+1 head.wing_b box 27 15 3 33 21 3 cloth_red
+1 head.wing_a box 2 15 3 3 16 3 air
+1 head.wing_b box 32 15 3 33 16 3 air
+1 head.wing_a box 5 15 3 6 15 3 air
+1 head.wing_b box 29 15 3 30 15 3 air
+1 head.wing_a box 2 21 3 9 22 4 horn
+1 head.wing_b box 26 21 3 33 22 4 horn
+1 head.wing_a box 1 20 3 1 23 4 horn
+1 head.wing_b box 34 20 3 34 23 4 horn
+1 head.wing_a box 5 16 4 5 21 4 horn
+1 head.wing_b box 30 16 4 30 21 4 horn
+1 head.snout box 14 21 3 15 23 4 horn
+1 head.snout box 20 21 3 21 23 4 horn
+1 head.snout box 17 20 4 18 21 7 horn
 1 head box 15 12 1 20 13 1 gold
 1 head box 13 12 2 13 15 3 gold
 1 head box 22 12 2 22 15 3 gold

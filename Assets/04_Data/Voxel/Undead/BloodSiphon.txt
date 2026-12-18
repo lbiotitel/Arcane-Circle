@@ -5,6 +5,12 @@ piece blood_siphon
 head 6 10 6
 muzzle 6 14 11.5
 
+# 발사 동작
+part needle 6 14 9
+part blood 6 14.5 5.5
+move needle slide -1.5
+move blood pulse 1.1
+
 # 받침
 1 box 0 0 0 11 1 11 grave_bone
 
@@ -30,13 +36,13 @@ muzzle 6 14 11.5
 # 머리: 주사 포
 1 head cyl 6 6 9 9 3.4 iron
 1 head box 3 10 3 8 11 8 grave_dark
-1 head box 3 12 2 8 16 8 glow_red
+1 head.blood box 3 12 2 8 16 8 glow_red
 1 head box 2 12 4 9 17 4 bone
 1 head box 2 12 8 9 17 8 bone
 1 head box 3 17 3 8 17 8 gold
-1 head box 4 12 9 7 15 9 iron
-1 head box 4 13 10 4 14 11 steel
-1 head box 7 13 10 7 14 11 steel
+1 head.needle box 4 12 9 7 15 9 iron
+1 head.needle box 4 13 10 4 14 11 steel
+1 head.needle box 7 13 10 7 14 11 steel
 1 head box 4 11 1 7 16 1 iron
 1 head box 5 13 0 6 14 0 gold
 1 head box 1 13 5 2 15 7 cloth_crimson

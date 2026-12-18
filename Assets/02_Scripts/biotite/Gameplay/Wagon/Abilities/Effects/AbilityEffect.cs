@@ -30,7 +30,7 @@ namespace WagonSystem
         }
 
         /// <summary>개수마다인지까지 붙여 효과를 쓴다.</summary>
-        /// <param name="scale">레벨 배율</param>
+        /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
         public string Line(double scale)
         {
@@ -42,7 +42,7 @@ namespace WagonSystem
         public abstract void Apply(AbilityContext context);
 
         /// <summary>기물에 쓸 효과 문구를 만든다.</summary>
-        /// <param name="scale">레벨 배율</param>
+        /// <param name="scale">수치 배율</param>
         /// <returns>예: "공격력 +5%"</returns>
         public abstract string Describe(double scale);
 

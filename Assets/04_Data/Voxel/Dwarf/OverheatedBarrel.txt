@@ -5,6 +5,10 @@ piece overheated_barrel
 head 12 7 6
 muzzle 12 10.5 11.5
 
+# 발사 동작
+part barrel 12 10.5 6
+move barrel slide -2
+
 # 받침
 1 box 0 0 0 11 1 11 granite_brass
 1 box 12 0 0 23 1 11 granite_brass
@@ -42,24 +46,24 @@ muzzle 12 10.5 11.5
 1 head box 11 9 0 12 11 0 fire
 
 # 머리: 총열
-1 head box 5 8 6 8 9 10 iron
-1 head box 10 8 6 13 9 10 iron
-1 head box 15 8 6 18 9 10 iron
-1 head box 5 11 6 8 12 10 iron
-1 head box 10 11 6 13 12 10 iron
-1 head box 15 11 6 18 12 10 iron
-1 head box 6 8 8 7 9 11 lava
-1 head box 11 8 8 12 9 11 lava
-1 head box 16 8 8 17 9 11 lava
-1 head box 6 11 8 7 12 11 lava
-1 head box 11 11 8 12 12 11 lava
-1 head box 16 11 8 17 12 11 lava
-1 head box 6 8 11 7 12 11 fire
-1 head box 11 8 11 12 12 11 fire
-1 head box 16 8 11 17 12 11 fire
-1 head box 6 10 8 7 10 10 coal
-1 head box 11 10 8 12 10 10 coal
-1 head box 16 10 8 17 10 10 coal
+1 head.barrel box 5 8 6 8 9 10 iron
+1 head.barrel box 10 8 6 13 9 10 iron
+1 head.barrel box 15 8 6 18 9 10 iron
+1 head.barrel box 5 11 6 8 12 10 iron
+1 head.barrel box 10 11 6 13 12 10 iron
+1 head.barrel box 15 11 6 18 12 10 iron
+1 head.barrel box 6 8 8 7 9 11 lava
+1 head.barrel box 11 8 8 12 9 11 lava
+1 head.barrel box 16 8 8 17 9 11 lava
+1 head.barrel box 6 11 8 7 12 11 lava
+1 head.barrel box 11 11 8 12 12 11 lava
+1 head.barrel box 16 11 8 17 12 11 lava
+1 head.barrel box 6 8 11 7 12 11 fire
+1 head.barrel box 11 8 11 12 12 11 fire
+1 head.barrel box 16 8 11 17 12 11 fire
+1 head.barrel box 6 10 8 7 10 10 coal
+1 head.barrel box 11 10 8 12 10 10 coal
+1 head.barrel box 16 10 8 17 10 10 coal
 1 head box 4 10 8 19 10 8 brass
 
 # 머리: 김 빠지는 구멍과 탄띠

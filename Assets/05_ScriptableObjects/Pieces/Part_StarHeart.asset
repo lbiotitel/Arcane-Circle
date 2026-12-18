@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBCC4\uC758 \uC2EC\uC7A5"
   grade: 4
   description: 
-  price: 120
+  price: 10
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 8220690fffac6c44db263515c9e687eb, type: 3}
   color: {r: 0.64, g: 0.7, b: 0.7, a: 1}
   kind: 5
-  tags: 0100000004000000
+  tags: 02000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}

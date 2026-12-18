@@ -1,0 +1,34 @@
+# 고블린 폭탄병 (오크 막사, 가로 2칸) — 초록 판잣집과 쌓인 검은 폭탄, 불붙은 심지
+size 24 14 12
+levels 1
+piece goblin_bomber_den
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 판잣집
+1 box 1 2 2 10 6 10 wood_crude
+1 box 1 2 2 10 3 10 orc_stone
+1 box 5 2 1 6 5 1 window
+1 box 4 2 1 4 6 1 rust
+1 box 7 2 1 7 6 1 rust
+1 box 4 6 1 7 6 1 wood_dark
+1 gable 0 7 1 11 11 x cloth_green
+1 box 2 4 1 3 5 1 window
+
+# 폭탄 더미
+1 cyl 15 4 2 4 1.8 coal
+1 box 15 5 4 15 5 4 rope
+1 cyl 19 4 2 4 1.8 coal
+1 box 19 5 4 19 5 4 rope
+1 cyl 17 8 2 4 1.8 coal
+1 box 17 5 8 17 5 8 rope
+1 cyl 17 5 5 7 1.8 coal
+1 box 17 8 5 17 8 5 rope
+1 box 17 9 5 17 9 5 fire
+1 box 20 2 8 22 4 10 wood_crude
+1 box 20 2 8 22 2 10 rust
+1 box 20 4 8 22 4 10 rust
+1 box 20 2 8 20 4 8 rust
+1 box 22 2 8 22 4 8 rust

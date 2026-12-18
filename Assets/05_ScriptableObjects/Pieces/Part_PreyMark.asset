@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_PreyMark
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: prey_mark
+  displayName: "\uC0AC\uB0E5\uAC10 \uD45C\uC2DD"
+  grade: 2
+  description: "\uCCB4\uB825\uC774 \uAC00\uC7A5 \uB0AE\uC740 \uC801 \uAE30\uBB3C\uC5D0
+    \uD45C\uC2DD ; \uC6B0\uB9AC \uD3EC\uD0D1\xB7\uBCD1\uC0AC: \uD45C\uC2DD\uC5D0
+    \uD53C\uD574 +25%"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 09de7595bb8e5ae4896e10eba4f5c09c, type: 3}
+  blockIcon: {fileID: 21300000, guid: 5fa8ae5f2ab0bae4587288d4d4d2525f, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095530
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 916407667501185786, guid: 97230789d485d35479fc3af956a3c1ad, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095530
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 10
+        place: 4
+        burnMultiplier: 0.5
+        duration: 0
+        pick: 1
+        stacks: 1

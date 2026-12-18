@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_PoisonedWhetstone
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: poisoned_whetstone
+  displayName: "\uB3C5 \uBC14\uB978 \uC22B\uB3CC"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uD06C\uB9AC\uD2F0\uCEEC
+    \uD655\uB960 +8% ; \uCE58\uBA85\uD0C0\uAC00 \uB0A0 \uB54C\uB9C8\uB2E4: \uBD80\uC2DD\uC744
+    \uAC74\uB2E4"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 8709d03df329fed45b87501e5d1eb17f, type: 3}
+  blockIcon: {fileID: 21300000, guid: 16cb7cb99af18a24db3640aff7564353, type: 3}
+  color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278071001448639
+  abilities:
+  - trigger: 9
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 0100000008000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448640
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1086294394962721289, guid: cd448ea45b265834fbe0939c8ab3395e, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448639
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 0100000008000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 8
+          modType: 0
+          value: 0.08
+        growing: 0
+        condition: 0
+    - rid: 5861278071001448640
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 2
+        place: 0
+        burnMultiplier: 0

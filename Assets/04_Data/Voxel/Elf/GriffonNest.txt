@@ -1,0 +1,81 @@
+# 그리폰 둥지 — 높은 둥지에서 날개를 편 그리폰
+size 24 26 24
+levels 1
+piece griffon_nest
+
+# 받침
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 12 0 12 23 1 23 elf_stone_gold
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 절벽 둥지
+1 box 1 2 13 22 5 22 stone
+1 box 2 6 13 21 6 22 moss
+1 cyl 12 17 7 7 5 bark
+1 cyl 5.5 6 2 3 4.6 bark
+1 cyl 5.5 6 3 3 3.4 hay
+1 cyl 4 5 3 3 1.31 elf_stone
+1 cyl 4 5 4 4 1.75 elf_stone
+1 cyl 4 5 5 5 1.47 elf_stone
+1 cyl 7.5 7 3 3 1.31 gold
+1 cyl 7.5 7 4 4 1.75 gold
+1 cyl 7.5 7 5 5 1.47 gold
+
+# 그리폰
+1 box 9 9 13 14 14 20 hide
+1 box 10 8 13 13 9 19 cloth_white
+1 box 8 7 13 9 10 15 hide
+1 box 8 7 12 9 7 12 gold
+1 box 8 7 18 9 10 20 hide
+1 box 14 7 13 15 10 15 hide
+1 box 14 7 12 15 7 12 gold
+1 box 14 7 18 15 10 20 hide
+1 box 10 13 11 13 17 14 hide
+1 box 10 16 9 13 20 12 hide
+1 box 11 13 10 12 17 10 cloth_white
+1 box 10 18 7 13 21 10 hide
+1 box 11 18 5 12 19 6 gold
+1 box 10 20 7 10 20 7 window
+1 box 13 20 7 13 20 7 window
+1 box 10 22 10 10 23 11 gold
+1 box 13 22 10 13 23 11 gold
+1 box 8 15 14 8 15 21 bark_pale
+1 box 8 15 13 8 16 13 hide
+1 box 15 15 14 15 15 21 bark_pale
+1 box 15 15 13 15 16 13 hide
+1 box 7 16 14 7 16 21 bark_pale
+1 box 7 16 13 7 17 13 hide
+1 box 16 16 14 16 16 21 bark_pale
+1 box 16 16 13 16 17 13 hide
+1 box 6 16 14 6 16 19 bark_pale
+1 box 6 16 13 6 17 13 hide
+1 box 17 16 14 17 16 19 bark_pale
+1 box 17 16 13 17 17 13 hide
+1 box 5 17 14 5 17 20 bark_pale
+1 box 5 17 13 5 18 13 hide
+1 box 18 17 14 18 17 20 bark_pale
+1 box 18 17 13 18 18 13 hide
+1 box 4 17 14 4 17 19 bark_pale
+1 box 4 17 13 4 18 13 hide
+1 box 19 17 14 19 17 19 bark_pale
+1 box 19 17 13 19 18 13 hide
+1 box 3 17 14 3 17 18 bark_pale
+1 box 3 17 13 3 18 13 hide
+1 box 20 17 14 20 17 18 bark_pale
+1 box 20 17 13 20 18 13 hide
+1 box 2 17 14 2 17 18 bark_pale
+1 box 2 17 13 2 18 13 hide
+1 box 21 17 14 21 17 18 bark_pale
+1 box 21 17 13 21 18 13 hide
+1 box 1 17 14 1 17 18 bark_pale
+1 box 1 17 13 1 18 13 hide
+1 box 22 17 14 22 17 18 bark_pale
+1 box 22 17 13 22 18 13 hide
+1 box 11 11 21 12 12 21 hide
+1 box 11 11 22 12 12 22 hide
+1 box 11 10 23 12 11 23 hide
+1 box 11 10 24 12 11 24 hide
+1 box 11 9 25 12 10 25 hide
+1 box 10 16 9 13 20 12 cloth_white
+1 box 10 18 8 10 18 8 window
+1 box 13 18 8 13 18 8 window

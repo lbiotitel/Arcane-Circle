@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uB291\uB300 \uAE30\uC218 \uC6B0\uB9AC"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: a3eaa0866a9088045a3cd35c8ee1114c, type: 3}
   color: {r: 0.5019608, g: 0.5019608, b: 0.36078432, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 000000000400000005000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -36,14 +36,14 @@ MonoBehaviour:
     value: 0.4
   rules: []
   abilities:
-  - trigger: 3
-    triggerSide: 0
-    triggerArea: 5
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     filtersStatus: 0
     triggerStatus: 0
-    every: 5
+    every: 1
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -57,23 +57,68 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483873
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 6122360059835220500, guid: be8d83d91cd91b14891dcf7172f03ddb, type: 3}
-  unitAttack: {fileID: 11400000, guid: 706502a98a3b7774e8db809c8a2baa98, type: 2}
+  unitAttack: {fileID: 11400000, guid: 44bd70cb6d4ff9b4e8255a93acf10efd, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.9900000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.3499999940395355
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 8.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.799999952316284
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 3
   unitCooldown: 12
   energyCost: 5
   unitLifetime: 18
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: a5f129636311ef945b178eb21aad82d3, type: 2}
   unitMove: 0
-  unitScale: 1
-  unitHpScale: 1
+  unitScale: 1.2
+  unitIcon: {fileID: 9543099, guid: 4f7ac8d50b407a748bfa53a216a795d3, type: 3}
   references:
     version: 2
     RefIds:
@@ -85,12 +130,13 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
           type: 25
           modType: 1
-          value: 0.1
+          value: 0.2
         duration: 0
         wholeRun: 0
         max: 0

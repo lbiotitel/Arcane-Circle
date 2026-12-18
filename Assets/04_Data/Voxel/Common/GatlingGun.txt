@@ -5,6 +5,13 @@ piece gatling_gun
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part barrel 6 13 6
+part crank 1 12.5 1.5
+move barrel spin 180
+move crank spin 360 x
+move head slide -0.6
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 1 box 12 0 0 23 1 11 stone_gold
@@ -23,38 +30,38 @@ muzzle 6 13 11
 
 # 머리와 몸
 1 head box 3 10 1 8 15 4 iron
-1 head box 5 10 5 6 10 5 brass
-1 head box 4 11 5 7 11 5 brass
-1 head box 3 12 5 8 13 5 brass
-1 head box 4 14 5 7 14 5 brass
-1 head box 5 15 5 6 15 5 brass
-1 head box 5 11 6 5 11 11 steel
-1 head box 6 11 6 6 11 11 steel
-1 head box 5 14 6 5 14 11 steel
-1 head box 6 14 6 6 14 11 steel
-1 head box 3 12 6 4 13 11 steel
-1 head box 7 12 6 8 13 11 steel
-1 head box 5 12 6 6 13 10 coal
-1 head box 5 10 9 6 10 9 iron
-1 head box 4 11 9 7 11 9 iron
-1 head box 3 12 9 8 13 9 iron
-1 head box 4 14 9 7 14 9 iron
-1 head box 5 15 9 6 15 9 iron
+1 head.barrel box 5 10 5 6 10 5 brass
+1 head.barrel box 4 11 5 7 11 5 brass
+1 head.barrel box 3 12 5 8 13 5 brass
+1 head.barrel box 4 14 5 7 14 5 brass
+1 head.barrel box 5 15 5 6 15 5 brass
+1 head.barrel box 5 11 6 5 11 11 steel
+1 head.barrel box 6 11 6 6 11 11 steel
+1 head.barrel box 5 14 6 5 14 11 steel
+1 head.barrel box 6 14 6 6 14 11 steel
+1 head.barrel box 3 12 6 4 13 11 steel
+1 head.barrel box 7 12 6 8 13 11 steel
+1 head.barrel box 5 12 6 6 13 10 coal
+1 head.barrel box 5 10 9 6 10 9 iron
+1 head.barrel box 4 11 9 7 11 9 iron
+1 head.barrel box 3 12 9 8 13 9 iron
+1 head.barrel box 4 14 9 7 14 9 iron
+1 head.barrel box 5 15 9 6 15 9 iron
 1 head box 2 10 1 9 16 4 iron
-1 head box 4 10 5 7 10 5 brass
-1 head box 3 11 5 8 14 5 brass
-1 head box 4 15 5 7 15 5 brass
-1 head box 4 10 6 5 11 11 steel
-1 head box 6 10 6 7 11 11 steel
-1 head box 4 14 6 5 15 11 steel
-1 head box 6 14 6 7 15 11 steel
-1 head box 2 12 6 3 13 11 steel
-1 head box 8 12 6 9 13 11 steel
-1 head box 4 10 9 7 10 9 brass
-1 head box 3 11 9 8 14 9 brass
-1 head box 4 15 9 7 15 9 brass
-1 head box 1 12 1 2 12 2 iron
-1 head box 0 12 1 0 14 1 wood
+1 head.barrel box 4 10 5 7 10 5 brass
+1 head.barrel box 3 11 5 8 14 5 brass
+1 head.barrel box 4 15 5 7 15 5 brass
+1 head.barrel box 4 10 6 5 11 11 steel
+1 head.barrel box 6 10 6 7 11 11 steel
+1 head.barrel box 4 14 6 5 15 11 steel
+1 head.barrel box 6 14 6 7 15 11 steel
+1 head.barrel box 2 12 6 3 13 11 steel
+1 head.barrel box 8 12 6 9 13 11 steel
+1 head.barrel box 4 10 9 7 10 9 brass
+1 head.barrel box 3 11 9 8 14 9 brass
+1 head.barrel box 4 15 9 7 15 9 brass
+1 head.crank box 1 12 1 2 12 2 iron
+1 head.crank box 0 12 1 0 14 1 wood
 1 head box 4 17 1 7 17 3 wood
 1 head box 2 16 1 9 16 4 gold
 

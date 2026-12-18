@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_TribalCouncil
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: tribal_council
+  displayName: "\uBD80\uC871 \uD68C\uC758\uC7A5"
+  grade: 2
+  description: "\uB9C8\uCC28\uC5D0 \uC774\uB984\uC774 \uB2E4\uB978 \uB9C9\uC0AC \uD558\uB098\uB9C8\uB2E4:
+    \uBAA8\uB4E0 \uB9C9\uC0AC \uACF5\uACA9\uB825 +4%"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: eaa97c6b014ddc840a8c55223464796c, type: 3}
+  blockIcon: {fileID: 21300000, guid: d970bf768045f9a4da1d5474baf27c73, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 35
+  stats: []
+  rules:
+  - rid: 5861278098295095553
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6973685428260471915, guid: ce7e480b7bf590b4fac222c7fd035114, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095553
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        per:
+          source: 14
+          kind: 8
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.04
+        growing: 0
+        condition: 0

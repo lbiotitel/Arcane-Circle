@@ -5,6 +5,10 @@ piece holy_light_spire
 head 6 21 17
 muzzle 6 23.5 21
 
+# 발사 동작
+part orb 6 23.5 17
+move orb pulse 1.35
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 1 box 0 0 12 11 1 23 stone_gold
@@ -59,10 +63,10 @@ muzzle 6 23.5 21
 
 # 머리: 빛의 수정
 1 head cyl 6 17 21 21 2.6 gold
-1 head cyl 6 17 22 24 1.8 glow_gold
-1 head cone 6 17 25 3 1.8 glow_gold
+1 head.orb cyl 6 17 22 24 1.8 glow_gold
+1 head.orb cone 6 17 25 3 1.8 glow_gold
 1 head box 2 22 16 3 23 17 gold
 1 head box 8 22 16 9 23 17 gold
 1 head box 1 24 16 2 26 17 gold
 1 head box 9 24 16 10 26 17 gold
-1 head box 5 22 19 6 23 20 glow_gold
+1 head.orb box 5 22 19 6 23 20 glow_gold

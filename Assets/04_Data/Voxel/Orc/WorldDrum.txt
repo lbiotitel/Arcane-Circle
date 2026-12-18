@@ -1,0 +1,37 @@
+# 세계를 울리는 북 (오크 지원 장치, 5칸 십자) — 가운데 산만 한 전쟁 북과 네 방향 북채 기둥
+size 36 21 36
+levels 1
+piece world_drum
+
+# 받침
+1 box 12 0 24 23 1 35 orc_stone_iron
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 24 0 12 35 1 23 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 가운데 거대 북
+1 cyl 17.5 17.5 2 4 6 orc_stone_iron
+1 cyl 17.5 17.5 5 15 5.4 wood_crude
+1 cyl 17.5 17.5 5 5 5.4 rust
+1 cyl 17.5 17.5 15 15 5.4 rust
+1 cyl 17.5 17.5 16 16 4.8 hide
+1 cyl 17.5 17.5 9 9 5.4 bone
+1 cyl 17.5 17.5 12 12 5.4 cloth_red
+
+# 네 방향 북채와 해골
+1 box 16 2 26 18 10 28 wood_crude
+1 box 16 11 26 18 13 28 bone
+1 box 16 2 5 18 10 7 wood_crude
+1 box 16 11 5 18 13 7 bone
+1 box 5 2 16 7 10 18 wood_crude
+1 box 5 11 16 7 13 18 bone
+1 box 27 2 16 29 10 18 wood_crude
+1 box 27 11 16 29 13 18 bone
+1 box 14 17 17 21 17 18 bone
+1 box 13 18 17 13 19 18 bone
+1 box 22 18 17 22 19 18 bone
+1 box 16 7 11 19 8 11 bone
+1 box 17 6 11 18 9 11 bone
+1 box 17 8 11 17 8 11 window
+1 box 18 8 11 18 8 11 window

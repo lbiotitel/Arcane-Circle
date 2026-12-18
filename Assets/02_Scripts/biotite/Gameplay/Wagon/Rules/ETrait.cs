@@ -53,12 +53,58 @@ namespace WagonSystem
         // 판·조립
         Mimic,             // 맞닿은 가장 비싼 기물을 따라 함
         WideReach,         // 맞닿은 범위가 주변 8칸이 됨
-        LevelUp,           // 레벨이 높은 것처럼 작동
+        LevelUp,           // 폐지 (레벨 삭제), 저장된 번호를 지키려고 자리만 남김
         QuickCount,        // N번마다의 N이 줄어듦
         PowerUp,           // 능력 수치 증가
         RoundGold,         // 매 판 골드
         FreeReroll,        // 다시 뽑기 무료
         SellGrow,          // 판마다 판매 가격 증가
-        MergeLuck,         // 합칠 때 레벨이 하나 더 오를 확률
+        MergeLuck,         // 폐지 (레벨 삭제), 저장된 번호를 지키려고 자리만 남김
+
+        // 상태이상·대상 조건
+        DamageVsAnyStatus,     // 상태이상에 걸린 적에게 피해 증가
+        CritDamageVsStatus,    // 상태이상에 걸린 적에게 크리티컬 데미지 증가
+        DamageVsMultiStatus,   // 상태이상이 최대값 가지 이상 걸린 적에게 피해 증가
+        DamageVsArmor,         // 적 장갑에게 피해 증가
+        PoisonFrailty,         // 독이 최대값 겹 이상 쌓인 적 기물이 받는 피해 증가
+
+        // 병사 (추가)
+        UnitSpeed,         // 병사 이동 속도 증감
+        UnitEvasion,       // 병사가 직접 공격을 피할 확률
+        UnitLeech,         // 병사가 준 피해만큼 자기 체력 회복
+        UnitRegen,         // 병사가 1초마다 최대 체력 비율만큼 회복
+        LastStand,         // 쓰러질 피해를 한 번 체력 1로 버티고 공격력 증가
+        SelfDestruct,      // 처음 닿은 적에게 자폭
+        UnitGuard,         // 우리 요새 앞을 지키며 공중군도 막음
+        UnitArmor,         // 병사가 받는 피해 감소
+        FirstStrike,       // 병사의 첫 공격 피해 증가
+        FirstStun,         // 병사의 첫 공격이 기절을 걺
+        SpawnGuard,        // 나온 뒤 몇 초 동안 피해를 받지 않음
+        HpStrike,          // 최대 체력 비율만큼 공격 피해 추가
+        GiantSlayer,       // 자기보다 체력이 많은 적에게 피해 증가
+        FullHpPower,       // 체력이 가득하면 피해 증가
+        PartDamage,        // 병사가 기물에 주는 피해 증가
+
+        // 공중군
+        AirCostCut,        // 떠 있는 공중군을 쏠 때 행동력 소모 감소
+        AirPull,           // 맞힌 공중군을 몇 초 동안 땅으로 끌어내림
+
+        // 기운
+        DreadAura,         // 본 병사가 살아 있는 동안 적 기물·병사에 공포를 건다
+
+        // 남은 기물
+        SquadSize,         // 막사 부대 크기 증감
+        FirstShots,        // 처음 몇 번 공격의 피해 증가
+        Rested,            // 몇 초 동안 쏘지 않았으면 다음 공격 피해 증가
+        CoinFlip,          // 공격마다 반반 확률로 피해 2배 또는 절반
+        BackRow,           // 적 뒷줄 기물을 먼저 노림
+        ShieldThorns,      // 자기 보호막이 있는 동안 가시 증가
+        DeathDouble,       // 대결이 몇 초 지나면 우리 병사가 죽을 때 2명으로 셈
+        DiceAdvantage,     // 우리 주사위를 2번 굴려 높은 쪽을 씀
+        DiceReroll,        // 우리 주사위가 1이면 한 번 다시 굴림
+        ChanceUp,          // 확률 효과의 확률 증가
+        Execute,           // 병사가 체력이 낮은 적 기물을 한 번에 부숨
+        SpawnHaste,        // 막사 소환 대기 시간 감소 비율
+        ArmorPierce,       // 보호막을 무시하고 넘친 피해가 뒤 기물로 이어짐
     }
 }

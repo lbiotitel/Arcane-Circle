@@ -1,0 +1,45 @@
+# 회전 기총 — 뱃전에 얹어 돌리며 쏘는 여러 총열 기총
+size 12 20 24
+levels 1
+piece swivel_gun
+head 6 9 14
+muzzle 6 14 23
+
+# 발사 동작
+part barrel 6 14 18
+move barrel spin 120
+move head slide -0.7
+
+# 받침
+1 box 0 0 12 11 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+
+# 뱃전과 탄 상자
+1 box 0 2 14 11 5 16 hull
+1 box 0 6 14 11 6 16 deck
+1 box 1 2 2 10 5 8 hull
+1 box 1 4 2 10 4 8 gold
+1 box 3 6 3 8 6 7 iron
+1 cyl 6 15 2 3 4.2 hull
+1 cyl 6 15 4 7 2.5999999999999996 hull
+1 cyl 6 15 4 4 3.4 gold
+1 cyl 6 15 8 8 3.4 gold
+1 box 0 2 20 2 6 22 rope
+
+# 기총
+1 head box 3 10 10 8 11 16 iron
+1 head box 2 10 12 2 15 14 gold
+1 head box 9 10 12 9 15 14 gold
+1 head box 4 12 8 7 16 13 hull
+1 head.barrel box 4 13 14 7 14 21 iron
+1 head.barrel box 5 12 14 6 15 21 iron
+1 head.barrel box 3 12 16 8 15 16 gold
+1 head.barrel box 4 11 16 7 16 16 gold
+1 head.barrel box 3 12 20 8 15 20 gold
+1 head.barrel box 4 11 20 7 16 20 gold
+1 head.barrel box 4 13 22 4 13 23 iron
+1 head.barrel box 7 13 22 7 13 23 iron
+1 head.barrel box 5 15 22 5 15 23 iron
+1 head.barrel box 6 12 22 6 12 23 iron
+1 head box 5 13 5 6 14 7 gold
+1 head box 7 15 5 7 17 5 hull

@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_BowChaser
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: bow_chaser
+  displayName: "\uC55E\uBA38\uB9AC \uB300\uD3EC"
+  grade: 0
+  description: "\uC5B4\uB290 \uD3B8\uC774\uB4E0 \uAE30\uBB3C\uC774 \uBD80\uC11C\uC9C8
+    \uB54C\uB9C8\uB2E4: \uC989\uC2DC \uBC1C\uB3D9"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: a241ada5d81284f4a9f11578cbfc6314, type: 3}
+  blockIcon: {fileID: 21300000, guid: 54217f5e62113a543a4227c870fd922f, type: 3}
+  color: {r: 0.41, g: 0.4, b: 0.59, a: 1}
+  kind: 1
+  tags: 0100000004000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 2
+    triggerSide: 2
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448584
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7310074542524386159, guid: 8c0c468a0b237414087b01ece7a183f3, type: 3}
+  attack: {fileID: 11400000, guid: d397ee6e3ba67bd45acd044867547ae7, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 18
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1.2
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448584
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

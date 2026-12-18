@@ -5,6 +5,13 @@ piece starbow_tower
 head 6 15 6
 muzzle 6 16.5 12
 
+# 발사 동작
+part string 6 16.5 4
+part arrow 6 16.5 4
+move string slide 2
+move arrow hide
+move head slide -1
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 
@@ -59,9 +66,9 @@ muzzle 6 16.5 12
 1 head box 8 17 6 9 17 6 gold
 1 head box 1 17 4 1 17 5 crystal
 1 head box 10 17 4 10 17 5 crystal
-1 head box 2 16 4 4 16 4 cloth_white
-1 head box 7 16 4 9 16 4 cloth_white
-1 head box 5 16 4 6 16 11 crystal
+1 head.string box 2 16 4 4 16 4 cloth_white
+1 head.string box 7 16 4 9 16 4 cloth_white
+1 head.arrow box 5 16 4 6 16 11 crystal
 1 head box 1 18 3 1 18 4 crystal
 1 head box 10 18 3 10 18 4 crystal
-1 head box 5 17 3 6 18 5 gold
+1 head.arrow box 5 17 3 6 18 5 gold

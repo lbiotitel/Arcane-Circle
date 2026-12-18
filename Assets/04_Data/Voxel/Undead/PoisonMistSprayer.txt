@@ -1,0 +1,44 @@
+# 독안개 분무기 — 독이 끓는 통에서 해골 입으로 안개를 뿜는다
+size 24 20 12
+levels 1
+piece poison_mist_sprayer
+head 17 6 6
+muzzle 17 10 11
+
+# 발사 동작
+part nozzle 17 10 9
+part mist 17 17 4
+move nozzle slide -1.5
+move mist pulse 1.6
+move head slide -0.5
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 12 0 0 23 1 11 grave_bone
+
+# 독 탱크
+1 cyl 5 6 2 10 4.2 grave_dark
+1 cyl 5 6 4 8 4.4 glow_soul
+1 cyl 5 6 11 11 3.4 bone
+1 box 0 4 5 0 8 6 iron
+1 box 4 3 1 5 9 1 iron
+1 box 4 12 5 5 14 6 iron
+1 box 4 15 5 6 15 6 iron
+1 box 9 5 5 13 6 6 iron
+1 cyl 17 6 2 3 4.8 grave
+1 cyl 17 6 4 4 3.2 grave
+1 cyl 17 6 4 4 4 roof_purple
+1 cyl 17 6 5 5 4 roof_purple
+
+# 해골 분사구
+1 head box 14 7 1 19 8 8 roof_purple
+1 head box 13 9 1 20 15 7 bone
+1 head box 14 16 2 19 16 6 bone
+1 head box 14 12 8 15 13 8 glow_soul
+1 head box 18 12 8 19 13 8 glow_soul
+1 head box 14 11 0 19 14 0 roof_purple
+1 head box 16 12 0 17 13 0 glow_soul
+1 head.nozzle box 15 9 7 18 10 10 iron
+1 head.nozzle box 16 8 7 17 11 10 iron
+1 head.nozzle box 16 9 11 17 10 11 glow_soul
+1 head.mist box 16 17 3 17 18 4 glow_soul

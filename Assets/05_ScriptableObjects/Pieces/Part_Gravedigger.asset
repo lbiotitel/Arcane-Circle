@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_Gravedigger
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: gravedigger
+  displayName: "\uBB34\uB364 \uD30C\uB294 \uC790"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC: \uBD80\uB300 +1\uBA85, \uBCD1\uC0AC
+    \uCD5C\uB300 \uCCB4\uB825 -10%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 58f13fb82a99bea4f950e74436990b21, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0c0619dd6c8d24742b2cd53d581ff5aa, type: 3}
+  color: {r: 0.8, g: 0.78, b: 0.7, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278098295095567
+  - rid: 5861278098295095568
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 5543064993899521794, guid: 32a1e2b26cd19e9429a9a751a6794b0e, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095567
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 73
+        value: 1
+        max: 0
+        status: 0
+    - rid: 5861278098295095568
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 40
+        value: -0.1
+        max: 0
+        status: 0

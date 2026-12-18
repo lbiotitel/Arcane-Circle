@@ -15,8 +15,10 @@ MonoBehaviour:
   id: undying_tomb
   displayName: "\uBD88\uC0AC \uAD70\uB2E8 \uBB18\uC5ED"
   grade: 3
-  description: 
-  price: 80
+  description: "\uB418\uC0B4\uC544\uB09C \uBCD1\uC0AC: \uACF5\uACA9\uB825\xB7\uCCB4\uB825
+    +50% ; \uC6B0\uB9AC \uBCD1\uC0AC\uAC00 \uB418\uC0B4\uC544\uB0A0 \uB54C 30% \uD655\uB960\uB85C:
+    1\uBA85 \uB354 \uC18C\uD658"
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +27,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: b5a55ba6d53e5ac468ce57f51958a3fd, type: 3}
   color: {r: 0.45, g: 0.55, b: 0.45, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 000000000300000005000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -34,98 +36,65 @@ MonoBehaviour:
   hp: 50
   stats: []
   rules: []
-  abilities:
-  - trigger: 3
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 0
-    triggerStatus: 0
-    every: 1
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0.4
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403484094
-  - trigger: 3
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 0
-    triggerStatus: 0
-    every: 20
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403484095
+  abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7295049525089075650, guid: cb2f89bd89300574a87778d283e1f4dc, type: 3}
-  unitAttack: {fileID: 11400000, guid: ad5ae364e82daf54e8deba32f7a45b7b, type: 2}
+  unitAttack: {fileID: 11400000, guid: 940510cacb4e4864ebb750c56c14507f, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.9200000166893005
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.15000000596046448
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 10.300000190734863
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 5
   unitCooldown: 12
   energyCost: 7
   unitLifetime: 18
-  unitRange: 2
-  unitAnimator: {fileID: 22100000, guid: 00b577eb5b9b2ec49bd7100236ae6850, type: 2}
+  unitAnimator: {fileID: 22100000, guid: 29bd702271923ac4c92b9f511626325c, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: -141586298, guid: 8325b69882469be47a3ee9589a461c15, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278050403484094
-      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        unitPiece: {fileID: 11400000}
-        unitName: "\uBD88\uC0AC \uBCD1\uC0AC"
-        count: 1
-        size: 1
-        strength: 1
-    - rid: 5861278050403484095
-      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        unitPiece: {fileID: 11400000, guid: c0e5de59a2cf84c4f8fb4980182c00d5, type: 2}
-        unitName: "\uB9AC\uCE58"
-        count: 1
-        size: 1
-        strength: 1
+    RefIds: []

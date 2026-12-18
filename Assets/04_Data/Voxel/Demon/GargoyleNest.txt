@@ -1,0 +1,49 @@
+# 가고일 둥지 — 첨탑 위에 웅크린 돌 가고일 둘
+size 24 24 12
+levels 1
+piece gargoyle_nest
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+
+# 첨탑
+1 box 2 2 5 8 9 10 obsidian
+1 box 1 10 4 9 10 11 roof_crimson
+1 box 4 4 4 6 7 4 lava
+1 box 15 2 5 21 9 10 obsidian
+1 box 14 10 4 22 10 11 roof_crimson
+1 box 17 4 4 19 7 4 lava
+1 box 9 2 7 14 6 9 basalt
+1 box 11 2 6 12 4 6 window
+1 box 9 7 7 14 7 9 roof_crimson
+
+# 가고일
+1 box 4 11 6 6 14 8 stone
+1 box 3 11 5 3 12 6 stone_dark
+1 box 7 11 5 7 12 6 stone_dark
+1 box 4 15 4 6 17 6 stone
+1 box 4 16 4 4 16 4 glow_red
+1 box 6 16 4 6 16 4 glow_red
+1 box 4 18 5 4 19 5 horn
+1 box 6 18 5 6 19 5 horn
+1 box 3 12 8 3 15 8 stone_dark
+1 box 7 12 8 7 15 8 stone_dark
+1 box 2 14 8 2 17 8 stone_dark
+1 box 8 14 8 8 17 8 stone_dark
+1 box 1 15 8 1 18 8 stone_dark
+1 box 9 15 8 9 18 8 stone_dark
+1 box 17 11 6 19 14 8 stone
+1 box 16 11 5 16 12 6 stone_dark
+1 box 20 11 5 20 12 6 stone_dark
+1 box 17 15 4 19 17 6 stone
+1 box 17 16 4 17 16 4 glow_red
+1 box 19 16 4 19 16 4 glow_red
+1 box 17 18 5 17 19 5 horn
+1 box 19 18 5 19 19 5 horn
+1 box 16 12 8 16 15 8 stone_dark
+1 box 20 12 8 20 15 8 stone_dark
+1 box 15 14 8 15 17 8 stone_dark
+1 box 21 14 8 21 17 8 stone_dark
+1 box 14 15 8 14 18 8 stone_dark
+1 box 22 15 8 22 18 8 stone_dark

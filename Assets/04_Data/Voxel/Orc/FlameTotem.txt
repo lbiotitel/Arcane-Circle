@@ -1,0 +1,60 @@
+# 화염 토템 — 세 얼굴을 새긴 토템이 입으로 불을 토한다
+size 12 26 24
+levels 1
+piece flame_totem
+head 6 6 15
+muzzle 6 13 21
+
+# 발사 동작
+part flame 6 21 15.5
+part mouth 6 12.5 20
+move flame pulse 1.4
+move mouth pulse 1.6
+move head slide -0.6
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 받침 화로
+1 cyl 6 15 2 4 5.2 orc_stone
+1 cyl 6 15 5 5 5.4 rust
+1 cyl 6 4 2 3 3.4 stone_dark
+1 cone 6 4 4 5 2.6 fire
+1 box 1 2 8 1 8 8 wood
+1 box 10 2 8 10 8 8 wood
+1 box 0 7 8 2 9 8 cloth_green
+1 box 9 7 8 11 9 8 cloth_green
+
+# 토템 얼굴
+1 head box 3 6 12 8 10 18 wood_crude
+1 head box 3 10 12 8 10 18 cloth_red
+1 head box 4 9 11 4 9 11 fire
+1 head box 7 9 11 7 9 11 fire
+1 head box 4 7 11 7 7 11 bone
+1 head box 4 9 19 4 9 19 fire
+1 head box 7 9 19 7 9 19 fire
+1 head box 4 7 19 7 7 19 bone
+1 head box 3 11 12 8 15 18 hide
+1 head box 3 15 12 8 15 18 cloth_red
+1 head box 4 14 11 4 14 11 fire
+1 head box 7 14 11 7 14 11 fire
+1 head box 4 12 11 7 12 11 bone
+1 head box 4 14 19 4 14 19 fire
+1 head box 7 14 19 7 14 19 fire
+1 head box 4 12 19 7 12 19 bone
+1 head box 3 16 12 8 20 18 wood_crude
+1 head box 3 20 12 8 20 18 cloth_red
+1 head box 4 19 11 4 19 11 fire
+1 head box 7 19 11 7 19 11 fire
+1 head box 4 17 11 7 17 11 bone
+1 head box 4 19 19 4 19 19 fire
+1 head box 7 19 19 7 19 19 fire
+1 head box 4 17 19 7 17 19 bone
+1 head box 0 17 14 2 18 16 cloth_green
+1 head box 9 17 14 11 18 16 cloth_green
+1 head box 1 19 15 1 21 15 bone
+1 head box 10 19 15 10 21 15 bone
+1 head box 4 11 19 7 13 20 rust
+1 head.flame cone 6 15.5 21 4 2.8 fire
+1 head.mouth box 5 12 20 6 13 21 fire

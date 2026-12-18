@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_DemonKingThrone
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: demon_king_throne
+  displayName: "\uB370\uBAAC \uD0B9\uC758 \uC625\uC88C"
+  grade: 4
+  description: "\uB300\uACB0 \uC2DC\uC791 \uC2DC: \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC744
+    \uBAA8\uB450 \uBD80\uC21C\uB2E4 ; \uBD80\uC11C\uC9C4 \uAE30\uBB3C \uAC00\uACA9\uC758
+    \uD569\uB9CC\uD07C \uAC15\uD55C \uB370\uBAAC \uD0B9 1\uBA85 \uC18C\uD658, \uC6B0\uB9AC
+    \uAE30\uBB3C\uC774 \uB354 \uBD80\uC11C\uC9C8 \uB54C\uB9C8\uB2E4 \uB354 \uAC15\uD574\uC9C4\uB2E4"
+  price: 10
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 8c8dba014ec0aad4dbbaa468d103675a, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1a97d1d28bbf2d849929bc630300b21f, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 80
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 1
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448524
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 3664105214206049938, guid: e34c41f63c9ffef40845f8b978e7169c, type: 3}
+  unitAttack: {fileID: 11400000, guid: f292dbce335855f4d9ec482e1e7e4c9a, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 135
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.399999976158142
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 1
+  unitCooldown: 0
+  energyCost: 0
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 44e61ee074927ab4f9c943afc30f8ec0, type: 2}
+  unitMove: 0
+  unitScale: 3.2
+  unitIcon: {fileID: 2098128887, guid: 2acdb253aa7a9bd4c852d531ea1de7fa, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448524
+      type: {class: SacrificeSummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000}
+        unitName: "\uB370\uBAAC \uD0B9"
+        count: 1
+        size: 3
+        baseStrength: 10
+        strengthPerGold: 2

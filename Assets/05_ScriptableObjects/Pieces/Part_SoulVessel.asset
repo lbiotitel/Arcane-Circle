@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: soul_vessel
   displayName: "\uC601\uD63C \uADF8\uB987"
-  grade: 1
+  grade: 0
   description: 
-  price: 35
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}

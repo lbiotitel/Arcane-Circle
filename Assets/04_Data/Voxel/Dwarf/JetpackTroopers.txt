@@ -1,0 +1,86 @@
+# 제트팩 돌격병 — 발사대에서 불을 뿜으며 솟는 드워프 셋
+size 12 26 24
+levels 1
+piece jetpack_troopers
+
+# 받침
+1 box 0 0 12 11 1 23 granite_brass
+1 box 0 0 0 11 1 11 granite_brass
+
+# 발사대
+1 box 1 2 13 10 4 22 granite_dark
+1 box 2 5 14 9 5 21 iron
+1 cyl 6 18 5 5 2.6 lava
+1 box 1 2 2 10 2 9 iron
+1 box 0 2 22 1 14 23 brass
+1 box 10 2 22 11 14 23 brass
+1 box 0 13 22 11 14 23 copper
+1 box 5 13 21 6 14 21 glow_amber
+
+# 제트팩 드워프
+1 box 2 7 3 2 8 4 wood_dark
+1 box 4 7 3 4 8 4 wood_dark
+1 box 2 9 3 4 11 4 cloth_orange
+1 box 1 10 3 1 11 4 cloth_orange
+1 box 5 10 3 5 11 4 cloth_orange
+1 box 1 9 3 1 9 3 horn
+1 box 5 9 3 5 9 3 horn
+1 box 2 12 3 4 14 4 horn
+1 box 2 13 3 2 13 3 window
+1 box 4 13 3 4 13 3 window
+1 box 2 11 2 4 12 2 cloth_orange
+1 box 3 10 2 3 10 2 cloth_orange
+1 box 2 14 3 4 15 4 copper
+1 box 5 8 2 5 16 2 wood
+1 box 6 13 2 6 16 2 steel
+1 box 1 9 5 2 13 6 steel
+1 box 4 9 5 5 13 6 steel
+1 box 3 10 5 3 12 5 brass
+1 box 1 6 5 2 8 6 fire
+1 box 1 5 5 1 5 5 lava
+1 box 4 6 5 5 8 6 fire
+1 box 4 5 5 4 5 5 lava
+1 box 8 5 6 8 6 7 wood_dark
+1 box 10 5 6 10 6 7 wood_dark
+1 box 8 7 6 10 9 7 cloth_orange
+1 box 7 8 6 7 9 7 cloth_orange
+1 box 11 8 6 11 9 7 cloth_orange
+1 box 7 7 6 7 7 6 horn
+1 box 11 7 6 11 7 6 horn
+1 box 8 10 6 10 12 7 horn
+1 box 8 11 6 8 11 6 window
+1 box 10 11 6 10 11 6 window
+1 box 8 9 5 10 10 5 cloth_orange
+1 box 9 8 5 9 8 5 cloth_orange
+1 box 8 12 6 10 13 7 copper
+1 box 11 6 5 11 14 5 wood
+1 box 12 11 5 12 14 5 steel
+1 box 7 7 8 8 11 9 steel
+1 box 10 7 8 11 11 9 steel
+1 box 9 8 8 9 10 8 brass
+1 box 7 4 8 8 6 9 fire
+1 box 7 3 8 7 3 8 lava
+1 box 10 4 8 11 6 9 fire
+1 box 10 3 8 10 3 8 lava
+1 box 5 13 17 5 14 18 wood_dark
+1 box 7 13 17 7 14 18 wood_dark
+1 box 5 15 17 7 17 18 cloth_orange
+1 box 4 16 17 4 17 18 cloth_orange
+1 box 8 16 17 8 17 18 cloth_orange
+1 box 4 15 17 4 15 17 horn
+1 box 8 15 17 8 15 17 horn
+1 box 5 18 17 7 20 18 horn
+1 box 5 19 17 5 19 17 window
+1 box 7 19 17 7 19 17 window
+1 box 5 17 16 7 18 16 cloth_orange
+1 box 6 16 16 6 16 16 cloth_orange
+1 box 5 20 17 7 21 18 copper
+1 box 8 14 16 8 22 16 wood
+1 box 9 19 16 9 22 16 steel
+1 box 4 15 19 5 19 20 steel
+1 box 7 15 19 8 19 20 steel
+1 box 6 16 19 6 18 19 brass
+1 box 4 12 19 5 14 20 fire
+1 box 4 11 19 4 11 19 lava
+1 box 7 12 19 8 14 20 fire
+1 box 7 11 19 7 11 19 lava

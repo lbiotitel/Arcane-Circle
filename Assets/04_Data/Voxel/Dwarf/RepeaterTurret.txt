@@ -5,6 +5,11 @@ piece repeater_turret
 head 6 13 6
 muzzle 6 16 12
 
+# 발사 동작
+part barrel 6 16 7
+move barrel spin 90
+move head slide -0.6
+
 # 받침
 1 box 0 0 0 11 1 11 granite_brass
 
@@ -45,13 +50,13 @@ muzzle 6 16 12
 
 # 머리 굵은 회전 총열과 방패판, 탄통, 달아오른 총구
 1 head box 4 13 3 7 17 6 iron
-1 head box 4 13 7 7 18 11 steel
-1 head box 3 14 7 8 17 11 steel
-1 head box 4 13 8 7 18 8 brass
-1 head box 3 14 8 8 17 8 brass
-1 head box 4 13 10 7 18 10 brass
-1 head box 3 14 10 8 17 10 brass
-1 head box 5 15 9 6 16 11 coal
+1 head.barrel box 4 13 7 7 18 11 steel
+1 head.barrel box 3 14 7 8 17 11 steel
+1 head.barrel box 4 13 8 7 18 8 brass
+1 head.barrel box 3 14 8 8 17 8 brass
+1 head.barrel box 4 13 10 7 18 10 brass
+1 head.barrel box 3 14 10 8 17 10 brass
+1 head.barrel box 5 15 9 6 16 11 coal
 1 head box 3 14 3 8 16 6 copper
 1 head box 4 18 4 7 19 6 brass
 1 head box 5 14 2 6 15 2 brass

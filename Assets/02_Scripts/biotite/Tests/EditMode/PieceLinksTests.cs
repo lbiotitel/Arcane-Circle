@@ -99,7 +99,7 @@ namespace RunSystem.Tests
             created.Add(data);
             SetField(data, "kind", kind);
             SetField(data, "abilities", new List<PieceAbility>(abilities));
-            Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0, 1));
+            Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0));
             return layout.Placed[layout.Placed.Count - 1];
         }
 

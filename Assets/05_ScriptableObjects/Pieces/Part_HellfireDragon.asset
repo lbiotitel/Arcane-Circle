@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC9C0\uC625\uBD88 \uD654\uB8E1\uD3EC"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -55,6 +55,8 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483807
   - trigger: 2
@@ -62,7 +64,7 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    filtersStatus: 1
     triggerStatus: 0
     every: 1
     maxTimes: 0
@@ -78,8 +80,11 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483808
+    - rid: 5861278071001448563
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -115,6 +120,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.4
+  role: 0
   isTower: 0
   references:
     version: 2
@@ -132,6 +138,9 @@ MonoBehaviour:
         status: 0
         place: 0
         burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1
     - rid: 5861278050403483808
       type: {class: BlastEffect, ns: WagonSystem, asm: Game}
       data:
@@ -148,3 +157,19 @@ MonoBehaviour:
         knockbackChance: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 0.91
+    - rid: 5861278071001448563
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 0
+        place: 1
+        burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1

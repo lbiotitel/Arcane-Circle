@@ -15,16 +15,24 @@ namespace UISystem
             ("attack", "공격력", "한 번 맞힐 때 주는 피해", new[] { "공격력" }),
             ("damage", "피해", "공격으로 깎는 체력", new[] { "피해" }),
             ("speed", "공격 속도", "1초에 공격하는 횟수", new[] { "공격 속도" }),
+            ("cooldown", "소환 간격", "막사가 부대를 부르는 간격", new[] { "소환 간격" }),
             ("range", "사거리", "이 거리 안의 적을 공격한다", new[] { "사거리" }),
             ("hp", "체력", "다 잃으면 기물이 부서진다", new[] { "최대 체력", "체력" }),
             ("energy", "행동력", "공격과 소환에 쓴다. 모자라면 찰 때까지 기다린다", new[] { "행동력" }),
             ("crit", "치명타", "확률로 더 큰 피해를 준다", new[] { "치명타", "크리티컬" }),
             ("shield", "보호막", "체력보다 먼저 깎이고 대결이 끝나면 사라진다", new[] { "보호막" }),
             ("thorns", "가시", "맞을 때마다 공격자에게 피해를 돌려준다", new[] { "가시" }),
+            ("knockback", "넉백", "맞은 병사를 뒤로 밀어낸다", new[] { "넉백" }),
             ("burn", "화상", "시간이 지나며 피해를 입는다", new[] { "화상" }),
             ("slow", "둔화", "느려진다", new[] { "둔화" }),
             ("stun", "기절", "아무것도 하지 못한다", new[] { "기절" }),
             ("corrode", "부식", "받는 피해가 커진다", new[] { "부식" }),
+        };
+
+        private static readonly (string name, string info)[] actions =   // 아이콘 없이 글자 그대로 찾는 행동 낱말
+        {
+            ("즉시 발동", "기다리지 않고 바로 행동한다. 포탑은 바로 쏘고, 막사는 바로 부대를 내보낸다"),
+            ("즉시 출전", "소환 간격을 기다리지 않고 바로 부대를 내보낸다"),
         };
 
         private static readonly Regex wordPattern = BuildPattern();
@@ -62,6 +70,12 @@ namespace UISystem
                 if (!shown.Contains(icon)) continue;
                 if (lines.Length > 0) lines.Append('\n');
                 lines.Append($"{Icon(icon)} <color=#5CE0E6>{name}</color>  {info}{FindDetail(name, statuses)}");
+            }
+            foreach ((string name, string info) in actions)
+            {
+                if (!text.Contains(name)) continue;
+                if (lines.Length > 0) lines.Append('\n');
+                lines.Append($"<color=#5CE0E6>{name}</color>  {info}");
             }
             return lines.ToString();
         }

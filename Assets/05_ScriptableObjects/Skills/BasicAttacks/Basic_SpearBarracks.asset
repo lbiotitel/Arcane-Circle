@@ -21,6 +21,12 @@ MonoBehaviour:
   vfx: {fileID: 11400000, guid: 91f8768907c33db45a34a8913bedf921, type: 2}
   castSfxKey: 
   hitSfxKey: 
-  effects:
-  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  skillEffects:
+  - rid: 5861278098295095730
   skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095730
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

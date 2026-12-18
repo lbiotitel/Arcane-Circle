@@ -5,6 +5,12 @@ piece trebuchet
 head 6 4 13
 muzzle 6 20 17
 
+# 발사 동작
+part arm 6 17 13
+part ammo 6 7 2.5
+move arm swing 120
+move ammo hide
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 1 box 0 0 12 11 1 23 stone_gold
@@ -74,30 +80,30 @@ muzzle 6 20 17
 1 head box 9 17 11 10 18 15 gold
 
 # 머리: 긴 팔과 쇠추
-1 head box 5 8 3 6 9 4 wood
-1 head box 5 9 4 6 10 5 wood
-1 head box 5 10 5 6 11 6 wood
-1 head box 5 11 6 6 12 7 wood
-1 head box 5 12 7 6 13 8 wood
-1 head box 5 13 8 6 14 9 wood
-1 head box 5 14 9 6 15 10 wood
-1 head box 5 15 10 6 16 11 wood
-1 head box 5 16 11 6 17 12 wood
-1 head box 5 17 12 6 18 13 wood
-1 head box 5 18 13 6 19 14 wood
-1 head box 5 19 14 6 20 15 wood
-1 head box 5 20 15 6 21 16 wood
-1 head box 5 21 16 6 22 17 wood
-1 head box 5 22 17 6 23 18 wood
-1 head box 4 16 12 7 18 14 iron
-1 head box 5 8 2 6 8 3 gold
-1 head box 3 17 17 8 22 21 iron
-1 head box 3 19 17 8 19 21 gold
-1 head box 4 20 16 7 22 16 cloth_blue
-1 head box 3 23 17 8 23 21 steel
-1 head box 5 6 1 6 7 2 rope
-1 head box 4 5 0 7 5 4 leather
-1 head cyl 6 2 5 5 0.80 cobble
-1 head cyl 6 2 6 6 1.62 cobble
-1 head cyl 6 2 7 7 1.62 cobble
-1 head cyl 6 2 8 8 0.80 cobble
+1 head.arm box 5 8 3 6 9 4 wood
+1 head.arm box 5 9 4 6 10 5 wood
+1 head.arm box 5 10 5 6 11 6 wood
+1 head.arm box 5 11 6 6 12 7 wood
+1 head.arm box 5 12 7 6 13 8 wood
+1 head.arm box 5 13 8 6 14 9 wood
+1 head.arm box 5 14 9 6 15 10 wood
+1 head.arm box 5 15 10 6 16 11 wood
+1 head.arm box 5 16 11 6 17 12 wood
+1 head.arm box 5 17 12 6 18 13 wood
+1 head.arm box 5 18 13 6 19 14 wood
+1 head.arm box 5 19 14 6 20 15 wood
+1 head.arm box 5 20 15 6 21 16 wood
+1 head.arm box 5 21 16 6 22 17 wood
+1 head.arm box 5 22 17 6 23 18 wood
+1 head.arm box 4 16 12 7 18 14 iron
+1 head.arm box 5 8 2 6 8 3 gold
+1 head.arm box 3 17 17 8 22 21 iron
+1 head.arm box 3 19 17 8 19 21 gold
+1 head.arm box 4 20 16 7 22 16 cloth_blue
+1 head.arm box 3 23 17 8 23 21 steel
+1 head.arm box 5 6 1 6 7 2 rope
+1 head.arm box 4 5 0 7 5 4 leather
+1 head.ammo cyl 6 2 5 5 0.80 cobble
+1 head.ammo cyl 6 2 6 6 1.62 cobble
+1 head.ammo cyl 6 2 7 7 1.62 cobble
+1 head.ammo cyl 6 2 8 8 0.80 cobble

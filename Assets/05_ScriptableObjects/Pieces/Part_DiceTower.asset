@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_DiceTower
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: dice_tower
+  displayName: "\uC8FC\uC0AC\uC704 \uD0D1"
+  grade: 2
+  description: "\uC6B0\uB9AC \uC8FC\uC0AC\uC704\uC5D0\uC11C 6\uC774 \uB098\uC62C
+    \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0 \uD3EC\uD0D1 \uC989\uC2DC \uBC1C\uB3D9 ; 1\uC774
+    \uB098\uC62C \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9
+    5"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 6f4d57e9f80882e4eb2ea70fa86ab6c1, type: 3}
+  blockIcon: {fileID: 21300000, guid: 155007dd6d0605c43aac139c66ac69dc, type: 3}
+  color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
+  kind: 5
+  tags: 0300000004000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 28
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 8
+      value: 6
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 01000000
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095624
+  - trigger: 28
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 8
+      value: 1
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095625
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 4068747200454063207, guid: ded54763faa16c549aff48d7793ca9bf, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095624
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0
+    - rid: 5861278098295095625
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 5
+        toSource: 0

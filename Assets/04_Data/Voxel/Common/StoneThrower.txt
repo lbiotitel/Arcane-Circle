@@ -5,6 +5,12 @@ piece stone_thrower
 head 6 10 6
 muzzle 6 18 10
 
+# 발사 동작
+part arm 6 15.5 6
+part ammo 6 13 1.5
+move arm swing 100
+move ammo hide
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -26,15 +32,15 @@ muzzle 6 18 10
 1 head box 2 12 5 3 15 6 wood
 1 head box 8 12 5 9 15 6 wood
 1 head box 2 15 5 9 15 6 iron
-1 head box 5 12 1 6 12 3 wood_dark
-1 head box 5 13 3 6 14 5 wood_dark
-1 head box 5 15 5 6 16 7 wood_dark
-1 head box 4 12 0 7 12 2 wood_dark
-1 head box 4 13 0 7 15 2 cobble
-1 head box 3 13 0 8 15 1 cobble
-1 head box 4 16 0 7 16 2 cobble
-1 head box 4 11 8 7 14 10 stone_dark
-1 head box 3 14 8 8 16 10 stone_dark
+1 head.arm box 5 12 1 6 12 3 wood_dark
+1 head.arm box 5 13 3 6 14 5 wood_dark
+1 head.arm box 5 15 5 6 16 7 wood_dark
+1 head.arm box 4 12 0 7 12 2 wood_dark
+1 head.ammo box 4 13 0 7 15 2 cobble
+1 head.ammo box 3 13 0 8 15 1 cobble
+1 head.ammo box 4 16 0 7 16 2 cobble
+1 head.arm box 4 11 8 7 14 10 stone_dark
+1 head.arm box 3 14 8 8 16 10 stone_dark
 1 head box 1 15 5 1 15 6 brass
 1 head box 10 15 5 10 15 6 brass
 1 head box 2 16 5 3 16 6 gold

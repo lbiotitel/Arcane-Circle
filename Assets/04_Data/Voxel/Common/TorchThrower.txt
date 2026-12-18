@@ -5,6 +5,12 @@ piece torch_thrower
 head 6 10 6
 muzzle 6 18 9
 
+# 발사 동작
+part arm 6 12 6
+part ammo 6 17 1.5
+move arm swing 80
+move ammo hide
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -22,11 +28,11 @@ muzzle 6 18 9
 
 # 머리와 몸
 1 head box 3 10 3 8 11 9 wood
-1 head box 5 12 5 6 14 6 wood_dark
-1 head box 5 14 2 6 15 5 wood_dark
-1 head box 5 15 1 6 16 2 wood
-1 head box 4 17 0 7 18 2 fire
-1 head box 5 19 1 6 19 1 glow_gold
+1 head.arm box 5 12 5 6 14 6 wood_dark
+1 head.arm box 5 14 2 6 15 5 wood_dark
+1 head.arm box 5 15 1 6 16 2 wood
+1 head.ammo box 4 17 0 7 18 2 fire
+1 head.ammo box 5 19 1 6 19 1 glow_gold
 1 head box 3 12 8 3 15 8 wood
 1 head box 8 12 8 8 15 8 wood
 1 head box 3 16 8 3 17 8 fire

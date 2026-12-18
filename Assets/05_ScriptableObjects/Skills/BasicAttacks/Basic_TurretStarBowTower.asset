@@ -21,6 +21,12 @@ MonoBehaviour:
   vfx: {fileID: 11400000, guid: e529d7a8df784434e9204e7cc7b02fba, type: 2}
   castSfxKey: Audio/SFX/Skill/ArcaneBolt_Cast
   hitSfxKey: Audio/SFX/Skill/ArcaneBolt_Hit
-  effects:
-  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  skillEffects:
+  - rid: 5861278098295095792
   skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095792
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

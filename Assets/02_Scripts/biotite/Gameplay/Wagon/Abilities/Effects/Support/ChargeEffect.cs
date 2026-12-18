@@ -1,0 +1,28 @@
+using System;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 우리 편 그 종류 기물의 "N번마다" 횟수를 채운다
+    [Serializable]
+    public class ChargeEffect : AbilityEffect
+    {
+        [SerializeField] private EWagonPartKind kind = EWagonPartKind.Support;
+        [SerializeField, Min(0f)] private double amount = 5d;
+
+        /// <summary>횟수를 채운다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(AbilityContext context)
+        {
+            context.Runner.Charge(context.Team, kind, amount * context.Scale);
+        }
+
+        /// <summary>채울 대상과 양을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return $"모든 {EquipmentText.KindName(kind)}의 N번마다 횟수를 {amount * scale:0} 채운다";
+        }
+    }
+}

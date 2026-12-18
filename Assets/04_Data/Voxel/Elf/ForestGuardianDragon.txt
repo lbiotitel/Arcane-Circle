@@ -1,0 +1,88 @@
+# 숲의 수호룡 — 꽃 덮인 숲 터에 앉은 초록 수호룡
+size 24 28 24
+levels 1
+piece forest_guardian_dragon
+
+# 받침
+1 box 0 0 12 11 1 23 elf_stone_gold
+1 box 12 0 12 23 1 23 elf_stone_gold
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 숲 터
+1 cyl 12 13 2 3 10.4 moss
+1 box 2 2 21 2 7 21 bark
+1 cyl 2.5 21.5 8 11 2.6 leaf_jade
+1 box 21 2 21 21 7 21 bark
+1 cyl 21.5 21.5 8 11 2.6 leaf_jade
+1 box 2 2 2 2 7 2 bark
+1 cyl 2.5 2.5 8 11 2.6 leaf_jade
+1 box 20 2 3 20 3 3 leaf
+1 box 20 4 3 20 4 3 cloth_red
+1 box 21 4 4 21 4 4 gold
+1 box 6 2 2 6 3 2 leaf
+1 box 6 4 2 6 4 2 cloth_red
+1 box 7 4 3 7 4 3 gold
+1 box 17 2 20 17 3 20 leaf
+1 box 17 4 20 17 4 20 cloth_red
+1 box 18 4 21 18 4 21 gold
+
+# 수호룡
+1 box 9 6 9 14 11 16 leaf_jade
+1 box 10 5 9 13 6 15 elf_stone
+1 box 8 4 9 9 7 11 leaf_jade
+1 box 8 4 8 9 4 8 bark_pale
+1 box 8 4 14 9 7 16 leaf_jade
+1 box 14 4 9 15 7 11 leaf_jade
+1 box 14 4 8 15 4 8 bark_pale
+1 box 14 4 14 15 7 16 leaf_jade
+1 box 10 10 7 13 14 10 leaf_jade
+1 box 10 13 5 13 17 8 leaf_jade
+1 box 11 10 6 12 14 6 elf_stone
+1 box 10 15 3 13 18 6 leaf_jade
+1 box 10 15 1 13 16 2 leaf_jade
+1 box 10 15 1 10 15 1 bark_pale
+1 box 13 15 1 13 15 1 bark_pale
+1 box 10 17 3 10 17 3 glow_gold
+1 box 13 17 3 13 17 3 glow_gold
+1 box 10 19 6 10 20 7 bark_pale
+1 box 13 19 6 13 20 7 bark_pale
+1 box 8 12 10 8 12 17 leaf_deep
+1 box 8 12 9 8 13 9 leaf_jade
+1 box 15 12 10 15 12 17 leaf_deep
+1 box 15 12 9 15 13 9 leaf_jade
+1 box 7 13 10 7 13 17 leaf_deep
+1 box 7 13 9 7 14 9 leaf_jade
+1 box 16 13 10 16 13 17 leaf_deep
+1 box 16 13 9 16 14 9 leaf_jade
+1 box 6 13 10 6 13 15 leaf_deep
+1 box 6 13 9 6 14 9 leaf_jade
+1 box 17 13 10 17 13 15 leaf_deep
+1 box 17 13 9 17 14 9 leaf_jade
+1 box 5 14 10 5 14 16 leaf_deep
+1 box 5 14 9 5 15 9 leaf_jade
+1 box 18 14 10 18 14 16 leaf_deep
+1 box 18 14 9 18 15 9 leaf_jade
+1 box 4 14 10 4 14 15 leaf_deep
+1 box 4 14 9 4 15 9 leaf_jade
+1 box 19 14 10 19 14 15 leaf_deep
+1 box 19 14 9 19 15 9 leaf_jade
+1 box 3 14 10 3 14 14 leaf_deep
+1 box 3 14 9 3 15 9 leaf_jade
+1 box 20 14 10 20 14 14 leaf_deep
+1 box 20 14 9 20 15 9 leaf_jade
+1 box 2 14 10 2 14 14 leaf_deep
+1 box 2 14 9 2 15 9 leaf_jade
+1 box 21 14 10 21 14 14 leaf_deep
+1 box 21 14 9 21 15 9 leaf_jade
+1 box 1 14 10 1 14 14 leaf_deep
+1 box 1 14 9 1 15 9 leaf_jade
+1 box 22 14 10 22 14 14 leaf_deep
+1 box 22 14 9 22 15 9 leaf_jade
+1 box 11 8 17 12 9 17 leaf_jade
+1 box 11 8 18 12 9 18 leaf_jade
+1 box 11 7 19 12 8 19 leaf_jade
+1 box 11 7 20 12 8 20 leaf_jade
+1 box 11 6 21 12 7 21 leaf_jade
+1 box 11 12 11 12 13 12 gold
+1 box 11 12 14 12 13 15 gold

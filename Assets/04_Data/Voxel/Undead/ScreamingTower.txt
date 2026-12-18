@@ -5,6 +5,10 @@ piece screaming_tower
 head 6 22 18
 muzzle 6 26 25
 
+# 발사 동작
+move head slide 1.5
+move head pulse 1.12
+
 # 받침
 1 box 0 0 0 11 1 11 grave_bone
 1 box 0 0 12 11 1 23 grave_bone

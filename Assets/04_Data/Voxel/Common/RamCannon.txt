@@ -5,6 +5,10 @@ piece ram_cannon
 head 12 10 12
 muzzle 12 14 23
 
+# 발사 동작
+part ram 12 14 12
+move ram slide 7
+
 # 바닥
 1 box 0 0 12 11 1 23 stone_gold
 1 box 12 0 12 23 1 23 stone_gold
@@ -18,28 +22,28 @@ muzzle 12 14 23
 1 cyl 12 12 9 9 9 gold
 
 # 파성퇴
-1 head box 11 11 1 12 11 18 bark
-1 head box 10 12 1 13 12 18 bark
-1 head box 9 13 1 14 14 18 bark
-1 head box 10 15 1 13 15 18 bark
-1 head box 11 16 1 12 16 18 bark
-1 head box 11 12 1 12 12 1 plank
-1 head box 10 13 1 13 14 1 plank
-1 head box 11 15 1 12 15 1 plank
-1 head box 10 11 5 13 11 6 iron
-1 head box 9 12 5 14 15 6 iron
-1 head box 10 16 5 13 16 6 iron
-1 head box 10 11 12 13 11 13 iron
-1 head box 9 12 12 14 15 13 iron
-1 head box 10 16 12 13 16 13 iron
-1 head box 9 11 18 14 17 21 iron
-1 head box 10 12 22 13 15 23 steel
-1 head box 7 15 18 8 17 20 horn
-1 head box 15 15 18 16 17 20 horn
-1 head box 6 12 19 7 15 20 horn
-1 head box 16 12 19 17 15 20 horn
-1 head box 7 12 21 8 13 22 horn
-1 head box 15 12 21 16 13 22 horn
+1 head.ram box 11 11 1 12 11 18 bark
+1 head.ram box 10 12 1 13 12 18 bark
+1 head.ram box 9 13 1 14 14 18 bark
+1 head.ram box 10 15 1 13 15 18 bark
+1 head.ram box 11 16 1 12 16 18 bark
+1 head.ram box 11 12 1 12 12 1 plank
+1 head.ram box 10 13 1 13 14 1 plank
+1 head.ram box 11 15 1 12 15 1 plank
+1 head.ram box 10 11 5 13 11 6 iron
+1 head.ram box 9 12 5 14 15 6 iron
+1 head.ram box 10 16 5 13 16 6 iron
+1 head.ram box 10 11 12 13 11 13 iron
+1 head.ram box 9 12 12 14 15 13 iron
+1 head.ram box 10 16 12 13 16 13 iron
+1 head.ram box 9 11 18 14 17 21 iron
+1 head.ram box 10 12 22 13 15 23 steel
+1 head.ram box 7 15 18 8 17 20 horn
+1 head.ram box 15 15 18 16 17 20 horn
+1 head.ram box 6 12 19 7 15 20 horn
+1 head.ram box 16 12 19 17 15 20 horn
+1 head.ram box 7 12 21 8 13 22 horn
+1 head.ram box 15 12 21 16 13 22 horn
 
 # 틀
 1 head box 4 10 3 5 18 4 wood
@@ -55,11 +59,11 @@ muzzle 12 14 23
 1 head box 11 23 2 12 24 16 wood_dark
 1 head box 9 15 5 9 18 5 iron
 1 head box 14 15 5 14 18 5 iron
-1 head box 9 10 18 14 18 21 iron
-1 head box 10 16 22 10 16 22 glow_red
-1 head box 13 16 22 13 16 22 glow_red
+1 head.ram box 9 10 18 14 18 21 iron
+1 head.ram box 10 16 22 10 16 22 glow_red
+1 head.ram box 13 16 22 13 16 22 glow_red
 1 head box 3 12 4 3 16 13 iron
 1 head box 20 12 4 20 16 13 iron
 1 head box 3 14 5 3 14 12 gold
 1 head box 20 14 5 20 14 12 gold
-1 head box 9 18 19 14 18 20 gold
+1 head.ram box 9 18 19 14 18 20 gold

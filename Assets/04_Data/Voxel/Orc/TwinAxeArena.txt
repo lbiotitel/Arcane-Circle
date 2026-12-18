@@ -1,0 +1,36 @@
+# 쌍도끼 투기장 (오크 막사, 4칸) — 통나무 원형 투기장, 가운데 교차한 거대 쌍도끼
+size 24 20 24
+levels 1
+piece twin_axe_arena
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 통나무 담
+1 cyl 11.5 11.5 2 2 11 wheat
+1 cyl 11.5 11.5 2 7 11.4 wood_crude
+1 cyl 11.5 11.5 2 7 9.6 air
+1 cyl 11.5 11.5 2 2 9.6 soil
+1 cyl 11.5 11.5 7 7 11.4 rust
+1 box 9 3 0 14 6 2 window
+
+# 교차한 거대 쌍도끼
+1 box 8 3 11 8 17 12 wood_dark
+1 box 15 3 11 15 17 12 wood_dark
+1 box 5 13 10 10 18 13 iron
+1 box 13 13 10 18 18 13 iron
+1 box 5 15 10 5 16 13 cloth_red
+1 box 18 15 10 18 16 13 cloth_red
+1 box 1 8 11 1 12 11 wood_dark
+1 box 1 13 11 1 13 11 bone
+1 box 22 8 11 22 12 11 wood_dark
+1 box 22 13 11 22 13 11 bone
+1 box 11 8 22 11 12 22 wood_dark
+1 box 11 13 22 11 13 22 bone
+1 box 10 9 0 13 10 0 bone
+1 box 11 8 0 12 11 0 bone
+1 box 11 10 0 11 10 0 window
+1 box 12 10 0 12 10 0 window

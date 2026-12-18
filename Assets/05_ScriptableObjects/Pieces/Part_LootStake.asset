@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: loot_stake
   displayName: "\uC804\uB9AC\uD488 \uB9D0\uB69D"
-  grade: 2
+  grade: 1
   description: 
-  price: 55
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}

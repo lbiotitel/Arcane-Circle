@@ -5,6 +5,13 @@ piece orccastle
 head 6 14 6
 muzzle 6 16.5 10
 
+# 발사 동작
+part limb 6 16 6
+part spear 6 16.5 3
+move limb slide 1
+move spear hide
+move head slide -1.5
+
 # 받침
 1 box 0 0 0 11 1 11 orc_stone_iron
 
@@ -51,11 +58,11 @@ muzzle 6 16.5 10
 1 head box 5 14 2 6 15 8 wood_crude
 1 head box 4 14 3 7 15 4 hide
 1 head box 5 14 6 6 15 6 iron
-1 head box 2 15 7 4 16 7 bone
-1 head box 7 15 7 9 16 7 bone
-1 head box 2 15 5 2 16 6 bone
-1 head box 9 15 5 9 16 6 bone
-1 head box 3 15 7 3 16 7 rust
-1 head box 8 15 7 8 16 7 rust
-1 head box 5 16 2 6 16 9 wood_dark
-1 head box 5 16 8 6 17 9 steel
+1 head.limb box 2 15 7 4 16 7 bone
+1 head.limb box 7 15 7 9 16 7 bone
+1 head.limb box 2 15 5 2 16 6 bone
+1 head.limb box 9 15 5 9 16 6 bone
+1 head.limb box 3 15 7 3 16 7 rust
+1 head.limb box 8 15 7 8 16 7 rust
+1 head.spear box 5 16 2 6 16 9 wood_dark
+1 head.spear box 5 16 8 6 17 9 steel

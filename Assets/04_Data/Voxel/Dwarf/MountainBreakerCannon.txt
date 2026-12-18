@@ -5,6 +5,10 @@ piece mountain_breaker_cannon
 head 6 9 24
 muzzle 6 14 47.5
 
+# 발사 동작
+part barrel 6 14 24
+move barrel slide -3
+
 # 받침
 1 box 0 0 0 11 1 11 granite_brass
 1 box 0 0 12 11 1 23 granite_brass
@@ -60,67 +64,67 @@ muzzle 6 14 47.5
 1 head box 3 9 16 8 9 32 iron
 
 # 머리: 포신
-1 head box 5 9 6 6 9 20 iron
-1 head box 3 10 6 8 10 20 iron
-1 head box 2 11 6 9 12 20 iron
-1 head box 1 13 6 10 14 20 iron
-1 head box 2 15 6 9 16 20 iron
-1 head box 3 17 6 8 17 20 iron
-1 head box 5 18 6 6 18 20 iron
-1 head box 5 10 21 6 10 40 iron
-1 head box 3 11 21 8 12 40 iron
-1 head box 2 13 21 9 14 40 iron
-1 head box 3 15 21 8 16 40 iron
-1 head box 5 17 21 6 17 40 iron
-1 head box 5 9 41 6 9 46 brass
-1 head box 3 10 41 8 10 46 brass
-1 head box 2 11 41 9 12 46 brass
-1 head box 1 13 41 10 14 46 brass
-1 head box 2 15 41 9 16 46 brass
-1 head box 3 17 41 8 17 46 brass
-1 head box 5 18 41 6 18 46 brass
-1 head box 4 11 45 7 11 46 coal
-1 head box 3 12 45 8 15 46 coal
-1 head box 4 16 45 7 16 46 coal
-1 head box 5 12 45 6 12 45 glow_amber
-1 head box 4 13 45 7 14 45 glow_amber
-1 head box 5 15 45 6 15 45 glow_amber
-1 head box 3 9 6 8 9 7 brass
-1 head box 2 10 6 9 10 7 brass
-1 head box 1 11 6 10 16 7 brass
-1 head box 2 17 6 9 17 7 brass
-1 head box 3 18 6 8 18 7 brass
-1 head box 3 9 13 8 9 14 brass
-1 head box 2 10 13 9 10 14 brass
-1 head box 1 11 13 10 16 14 brass
-1 head box 2 17 13 9 17 14 brass
-1 head box 3 18 13 8 18 14 brass
-1 head box 3 9 20 8 9 21 brass
-1 head box 2 10 20 9 10 21 brass
-1 head box 1 11 20 10 16 21 brass
-1 head box 2 17 20 9 17 21 brass
-1 head box 3 18 20 8 18 21 brass
-1 head box 3 10 30 8 10 31 copper
-1 head box 2 11 30 9 16 31 copper
-1 head box 3 17 30 8 17 31 copper
-1 head box 3 10 36 8 10 36 steel
-1 head box 2 11 36 9 16 36 steel
-1 head box 3 17 36 8 17 36 steel
-1 head box 5 10 4 6 10 5 copper
-1 head box 3 11 4 8 12 5 copper
-1 head box 2 13 4 9 14 5 copper
-1 head box 3 15 4 8 16 5 copper
-1 head box 5 17 4 6 17 5 copper
-1 head box 5 12 2 6 12 3 steel
-1 head box 4 13 2 7 14 3 steel
-1 head box 5 15 2 6 15 3 steel
-1 head box 5 13 1 6 14 1 glow_amber
+1 head.barrel box 5 9 6 6 9 20 iron
+1 head.barrel box 3 10 6 8 10 20 iron
+1 head.barrel box 2 11 6 9 12 20 iron
+1 head.barrel box 1 13 6 10 14 20 iron
+1 head.barrel box 2 15 6 9 16 20 iron
+1 head.barrel box 3 17 6 8 17 20 iron
+1 head.barrel box 5 18 6 6 18 20 iron
+1 head.barrel box 5 10 21 6 10 40 iron
+1 head.barrel box 3 11 21 8 12 40 iron
+1 head.barrel box 2 13 21 9 14 40 iron
+1 head.barrel box 3 15 21 8 16 40 iron
+1 head.barrel box 5 17 21 6 17 40 iron
+1 head.barrel box 5 9 41 6 9 46 brass
+1 head.barrel box 3 10 41 8 10 46 brass
+1 head.barrel box 2 11 41 9 12 46 brass
+1 head.barrel box 1 13 41 10 14 46 brass
+1 head.barrel box 2 15 41 9 16 46 brass
+1 head.barrel box 3 17 41 8 17 46 brass
+1 head.barrel box 5 18 41 6 18 46 brass
+1 head.barrel box 4 11 45 7 11 46 coal
+1 head.barrel box 3 12 45 8 15 46 coal
+1 head.barrel box 4 16 45 7 16 46 coal
+1 head.barrel box 5 12 45 6 12 45 glow_amber
+1 head.barrel box 4 13 45 7 14 45 glow_amber
+1 head.barrel box 5 15 45 6 15 45 glow_amber
+1 head.barrel box 3 9 6 8 9 7 brass
+1 head.barrel box 2 10 6 9 10 7 brass
+1 head.barrel box 1 11 6 10 16 7 brass
+1 head.barrel box 2 17 6 9 17 7 brass
+1 head.barrel box 3 18 6 8 18 7 brass
+1 head.barrel box 3 9 13 8 9 14 brass
+1 head.barrel box 2 10 13 9 10 14 brass
+1 head.barrel box 1 11 13 10 16 14 brass
+1 head.barrel box 2 17 13 9 17 14 brass
+1 head.barrel box 3 18 13 8 18 14 brass
+1 head.barrel box 3 9 20 8 9 21 brass
+1 head.barrel box 2 10 20 9 10 21 brass
+1 head.barrel box 1 11 20 10 16 21 brass
+1 head.barrel box 2 17 20 9 17 21 brass
+1 head.barrel box 3 18 20 8 18 21 brass
+1 head.barrel box 3 10 30 8 10 31 copper
+1 head.barrel box 2 11 30 9 16 31 copper
+1 head.barrel box 3 17 30 8 17 31 copper
+1 head.barrel box 3 10 36 8 10 36 steel
+1 head.barrel box 2 11 36 9 16 36 steel
+1 head.barrel box 3 17 36 8 17 36 steel
+1 head.barrel box 5 10 4 6 10 5 copper
+1 head.barrel box 3 11 4 8 12 5 copper
+1 head.barrel box 2 13 4 9 14 5 copper
+1 head.barrel box 3 15 4 8 16 5 copper
+1 head.barrel box 5 17 4 6 17 5 copper
+1 head.barrel box 5 12 2 6 12 3 steel
+1 head.barrel box 4 13 2 7 14 3 steel
+1 head.barrel box 5 15 2 6 15 3 steel
+1 head.barrel box 5 13 1 6 14 1 glow_amber
 
 # 머리: 포신 위 룬과 망치 문장
-1 head box 5 17 24 6 18 25 glow_amber
-1 head box 5 17 28 6 18 29 glow_amber
-1 head box 5 17 32 6 18 33 glow_amber
-1 head box 5 17 36 6 18 37 glow_amber
-1 head box 5 18 9 6 22 10 brass
-1 head box 3 22 8 8 24 11 steel
-1 head box 5 22 8 6 24 11 gold
+1 head.barrel box 5 17 24 6 18 25 glow_amber
+1 head.barrel box 5 17 28 6 18 29 glow_amber
+1 head.barrel box 5 17 32 6 18 33 glow_amber
+1 head.barrel box 5 17 36 6 18 37 glow_amber
+1 head.barrel box 5 18 9 6 22 10 brass
+1 head.barrel box 3 22 8 8 24 11 steel
+1 head.barrel box 5 22 8 6 24 11 gold

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uD669\uAE08 \uD310\uC790"
   grade: 3
   description: 
-  price: 80
+  price: 6
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -58,7 +58,7 @@ MonoBehaviour:
           status: 0
           unit: 0
           max: 0
-        trait: 43
-        value: 1
+        trait: 45
+        value: 0.5
         max: 0
         status: 0

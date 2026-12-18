@@ -69,16 +69,14 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, effect.Calls);
         }
 
-        // 레벨 3과 5에서 필요한 횟수가 1씩 줄고 1보다 작아지지 않는다
+        // 필요한 횟수는 적힌 값 그대로이고 1보다 작아지지 않는다
         [Test]
-        public void GetEvery_HigherLevel_ReducesButNotBelowOne()
+        public void Every_UsesWrittenValueButNotBelowOne()
         {
             PieceAbility five = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect);
-            PieceAbility one = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
-            Assert.AreEqual(5, five.GetEvery(2));
-            Assert.AreEqual(4, five.GetEvery(3));
-            Assert.AreEqual(3, five.GetEvery(5));
-            Assert.AreEqual(1, one.GetEvery(5));
+            PieceAbility zero = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 0, ENeighborArea.Self, effect);
+            Assert.AreEqual(5, five.Every);
+            Assert.AreEqual(1, zero.Every);
         }
 
         // 적 사건에 반응하는 능력은 우리 편 사건에 발동하지 않는다

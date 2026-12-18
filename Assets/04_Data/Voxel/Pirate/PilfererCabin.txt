@@ -1,0 +1,23 @@
+# 좀도둑 선실 (해적 막사, 1칸) — 좁은 선실과 창밖으로 늘어진 훔친 자루
+size 12 15 12
+levels 1
+piece pilferer_cabin
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 좁은 선실
+1 box 1 2 2 10 7 10 hull
+1 box 1 2 2 10 3 10 deck
+1 box 5 2 1 6 5 1 wood_dark
+1 box 4 2 1 4 6 1 rope
+1 box 7 2 1 7 6 1 rope
+1 box 4 6 1 7 6 1 wood_dark
+1 gable 0 8 1 11 11 x roof_teal
+
+# 훔친 자루
+1 box 9 4 0 11 7 1 leather
+1 box 10 8 0 10 8 0 rope
+1 box 0 2 0 2 4 2 leather
+1 box 1 5 1 1 5 1 gold
+1 box 2 6 1 3 7 1 window

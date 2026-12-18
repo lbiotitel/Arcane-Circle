@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Basic_PoisonMistSprayer
+  m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
+  id: PoisonMistSprayer
+  displayName: "\uB179\uBB3C \uBD84\uC0AC\uAE30 \uACF5\uACA9"
+  description: "\uD718\uB3C4\uB294 \uBC14\uB78C\uC744 \uC3DC\uB2E4."
+  grade: 0
+  icon: {fileID: 21300000, guid: 0648d17d4e8952b44af3b2f25bf560ef, type: 3}
+  element: 4
+  vfx: {fileID: 11400000, guid: 24915e62d75118a4ab1dbf500c933337, type: 2}
+  castSfxKey: Audio/SFX/Skill/WindBlade_Cast
+  hitSfxKey: Audio/SFX/Skill/WindBlade_Hit
+  skillEffects:
+  - rid: 5861278098295095719
+  skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095719
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

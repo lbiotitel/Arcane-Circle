@@ -23,41 +23,61 @@ namespace RunSystem.Tests
         public void Statuses_BurnTurret_ExplainsSeparately()
         {
             WagonPartData piece = Find("fire_turret");
-            Assert.AreEqual("명중\n[burn] 부여\n\n[burn] ×5\n즉시 발동", Write(PartTooltipText.Effects(piece, 1)));
-            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece, 1)));
+            Assert.AreEqual("명중\n[burn] 부여\n\n[burn] ×8\n즉시 발동", Write(PartTooltipText.Effects(piece)));
+            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece)));
         }
 
-        // 레벨이 오르면 그 레벨의 수치를 쓴다
+        // 기본 수치는 적힌 값 그대로 쓴다
         [Test]
-        public void BaseStats_HigherLevel_UsesLevelValues()
+        public void BaseStats_Engine_UsesWrittenHp()
         {
-            WagonPartData piece = Find("engine");
-            Assert.AreEqual("20", PartTooltipText.BaseStats(piece, 1).Values);
-            Assert.AreEqual("40", PartTooltipText.BaseStats(piece, 3).Values);
+            Assert.AreEqual("20", PartTooltipText.BaseStats(Find("engine")).Values);
         }
 
         // 이름과 값은 줄 수가 같다
         [Test]
         public void BaseStats_Turret_NamesMatchValues()
         {
-            TooltipBlock block = PartTooltipText.BaseStats(Find("turret"), 1);
+            TooltipBlock block = PartTooltipText.BaseStats(Find("turret"));
             Assert.AreEqual(block.Body.Split('\n').Length, block.Values.Split('\n').Length);
         }
 
-        // 병사를 주기로 뽑지 않는 용의 둥지는 체력만 쓴다
+        // 막사는 병사가 지상인지 공중인지, 포탑은 역할이 있으면 그 이름을 앞에 쓴다
         [Test]
-        public void BaseStats_DragonNest_ShowsOnlyHp()
+        public void SubLine_Roles_ShownBeforeKind()
         {
-            Assert.AreEqual("[hp] 체력 50", Rows(PartTooltipText.BaseStats(Find("dragon_nest"), 1)));
+            BarracksPieceData camp = (BarracksPieceData)Find("goblincamp");
+            StringAssert.EndsWith(camp.UnitMove == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
+            TurretPieceData turret = ScriptableObject.CreateInstance<TurretPieceData>();
+            SerializedObject serialized = new SerializedObject(turret);
+            serialized.FindProperty("kind").enumValueIndex = (int)EWagonPartKind.Turret;
+            serialized.FindProperty("role").enumValueIndex = (int)ETurretRole.Siege;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            StringAssert.EndsWith("공성 포탑", PartTooltipText.SubLine(turret));
+            Object.DestroyImmediate(turret);
+        }
+
+        // 포탑은 치명타가 0%여도 적는다
+        [Test]
+        public void BaseStats_Turret_AlwaysShowsCrit()
+        {
+            StringAssert.Contains("[crit] 치명타 0%", Rows(PartTooltipText.BaseStats(Find("fire_turret"))));
+        }
+
+        // 병사를 주기로 뽑지 않는 데몬 킹의 옥좌는 체력만 쓴다
+        [Test]
+        public void BaseStats_DemonKingThrone_ShowsOnlyHp()
+        {
+            Assert.AreEqual("[hp] 체력 80", Rows(PartTooltipText.BaseStats(Find("demon_king_throne"))));
         }
 
         // 포탑은 한 발, 막사는 부대 하나의 행동력을 쓰고 타워는 쓰지 않는다
         [Test]
         public void BaseStats_FightingPieces_ShowEnergyExceptTower()
         {
-            StringAssert.Contains("[energy] 행동력 소모 0.8", Rows(PartTooltipText.BaseStats(Find("turret"), 1)));
-            StringAssert.Contains("[energy] 행동력 소모 3", Rows(PartTooltipText.BaseStats(Find("goblincamp"), 1)));
-            StringAssert.DoesNotContain("[energy]", Rows(PartTooltipText.BaseStats(Find("kingcastle"), 1)));
+            StringAssert.Contains("[energy] 행동력 소모 0.8", Rows(PartTooltipText.BaseStats(Find("turret"))));
+            StringAssert.Contains("[energy] 행동력 소모 3", Rows(PartTooltipText.BaseStats(Find("goblincamp"))));
+            StringAssert.DoesNotContain("[energy]", Rows(PartTooltipText.BaseStats(Find("kingcastle"))));
         }
 
         // 모든 포탑과 막사에는 행동력 소모가 적혀 있다
@@ -68,8 +88,17 @@ namespace RunSystem.Tests
             {
                 WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (piece.Kind == EWagonPartKind.Turret && !piece.IsTower) Assert.Greater(((TurretPieceData)piece).EnergyCost, 0f, piece.Id);
-                if (piece.Kind == EWagonPartKind.Barracks) Assert.Greater(((BarracksPieceData)piece).EnergyCost, 0f, piece.Id);
+                if (piece.Kind == EWagonPartKind.Barracks && ((BarracksPieceData)piece).CallsSquads) Assert.Greater(((BarracksPieceData)piece).EnergyCost, 0f, piece.Id);
             }
+        }
+
+        // 막사가 자기에게 거는 즉시 발동은 부대 즉시 출전으로 쓰고 설명을 붙인다
+        [Test]
+        public void Blocks_BarracksSelfActivate_SaysSquadDeploy()
+        {
+            string text = string.Join("\n", PartTooltipText.Blocks(Find("militia_tent")).Select(block => block.Title + block.Body));
+            StringAssert.Contains("부대 즉시 출전", text);
+            StringAssert.Contains("소환 간격을 기다리지 않고", text);
         }
 
         // 글에 나온 아이콘만 설명하고 상태이상은 수치를 덧붙인다
@@ -77,9 +106,10 @@ namespace RunSystem.Tests
         public void Explain_BurnTurret_ListsOnlyShownIcons()
         {
             WagonPartData piece = Find("fire_turret");
-            List<TooltipBlock> blocks = PartTooltipText.Blocks(piece, 1);
+            List<TooltipBlock> blocks = PartTooltipText.Blocks(piece);
             string text = Plain(blocks[blocks.Count - 1].Body);
-            Assert.AreEqual("[burn] 화상  시간이 지나며 피해를 입는다 (초당 피해 40%)", text);
+            StringAssert.StartsWith("[burn] 화상  시간이 지나며 피해를 입는다 (초당 피해 40%)", text);
+            StringAssert.DoesNotContain("[attack]", text);
         }
 
         // 이웃이 주는 보너스는 준 기물 이름과 함께 쓴다
@@ -87,10 +117,34 @@ namespace RunSystem.Tests
         public void Blocks_PlacedNextToGiver_ListsReceived()
         {
             WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4));
-            Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0, 1));
-            Assert.IsTrue(layout.TryRestore(Find("cursed_coin"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0, 1));
-            TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null).First(block => block.Kind == ETooltipBlock.Received);
+            Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0));
+            Assert.IsTrue(layout.TryRestore(Find("cursed_coin"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0));
+            TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null, 3d).First(block => block.Kind == ETooltipBlock.Received);
             StringAssert.Contains("[attack] +50%", Plain(received.Body));
+        }
+
+        // 맞닿은 기물이 능력으로 주는 회복도 받는 효과에 쓴다
+        [Test]
+        public void Blocks_PlacedNextToAbilityGiver_ListsReceivedAbility()
+        {
+            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4));
+            Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0));
+            Assert.IsTrue(layout.TryRestore(Find("pilgrim_tent"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0));
+            TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null, 3d).First(block => block.Kind == ETooltipBlock.Received);
+            StringAssert.Contains("순례자 천막", Plain(received.Body));
+            StringAssert.Contains("회복", Plain(received.Body));
+        }
+
+        // 맞닿은 기물이 부서지면 되살리는 능력도 받는 효과에 쓴다
+        [Test]
+        public void Blocks_PlacedNextToReviver_ListsRevive()
+        {
+            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4));
+            Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0));
+            Assert.IsTrue(layout.TryRestore(Find("undying_curse"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0));
+            TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null, 3d).First(block => block.Kind == ETooltipBlock.Received);
+            StringAssert.Contains("불사의 저주", Plain(received.Body));
+            StringAssert.Contains("되살림", Plain(received.Body));
         }
 
         // 구역을 "제목 줄바꿈 글"로 잇고 사이를 한 줄 띄운다

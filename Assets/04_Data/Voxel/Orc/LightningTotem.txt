@@ -1,0 +1,33 @@
+# 번개 토템 (오크 포탑, 1칸) — 쇠 뿔을 단 토템 꼭대기에서 번개를 쏜다
+size 12 19 12
+levels 1
+piece lightning_totem
+head 6 12 6
+muzzle 6 15 11
+
+# 발사 동작
+part core 6 15.5 6
+move core pulse 1.4
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 토템 몸통
+1 box 4 2 4 7 4 7 orc_stone
+1 box 5 3 4 5 3 4 glow_blue
+1 box 6 3 4 6 3 4 glow_blue
+1 box 4 5 4 7 7 7 cloth_blue
+1 box 5 6 4 5 6 4 glow_blue
+1 box 6 6 4 6 6 4 glow_blue
+1 box 4 8 4 7 10 7 orc_stone
+1 box 5 9 4 5 9 4 glow_blue
+1 box 6 9 4 6 9 4 glow_blue
+1 box 2 9 5 9 9 6 iron
+1 box 5 11 5 6 11 6 glow_blue
+
+# 번개 뿔 (머리)
+1 head box 4 12 4 7 13 7 iron
+1 head box 3 14 5 3 17 6 iron
+1 head box 8 14 5 8 17 6 iron
+1 head.core box 5 14 5 6 16 6 glow_blue
+1 head.core box 5 15 7 6 15 11 glow_ice

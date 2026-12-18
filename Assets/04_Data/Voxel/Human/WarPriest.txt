@@ -1,0 +1,41 @@
+# 전쟁 신관 — 전쟁 제단 앞에 성스러운 철퇴를 든 신관
+size 24 20 12
+levels 1
+piece war_priest
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 전쟁 제단
+1 box 13 2 4 22 5 10 stone
+1 box 12 6 3 23 6 11 gold
+1 box 17 7 7 18 15 8 glow_gold
+1 box 15 12 7 20 13 8 glow_gold
+1 box 14 7 5 14 9 5 cloth_white
+1 box 14 10 5 14 10 5 fire
+1 box 21 7 5 21 9 5 cloth_white
+1 box 21 10 5 21 10 5 fire
+1 box 16 2 3 19 5 3 cloth_red
+1 box 17 3 2 18 4 2 gold
+1 box 1 2 9 1 16 9 wood_dark
+1 box 2 13 9 4 15 9 cloth_red
+1 box 1 17 9 1 17 9 gold
+
+# 신관
+1 box 5 2 4 5 3 5 cloth_white
+1 box 7 2 4 7 3 5 cloth_white
+1 box 5 4 4 7 6 5 cloth_white
+1 box 4 5 4 4 6 5 cloth_white
+1 box 8 5 4 8 6 5 cloth_white
+1 box 4 4 4 4 4 4 horn
+1 box 8 4 4 8 4 4 horn
+1 box 5 7 4 7 9 5 horn
+1 box 5 8 4 5 8 4 window
+1 box 7 8 4 7 8 4 window
+1 box 5 9 4 7 10 5 gold
+1 box 8 4 3 8 9 3 wood
+1 box 7 10 2 9 12 4 glow_gold
+1 box 3 3 3 5 7 3 cloth_red
+1 box 4 5 3 4 5 3 gold
+1 box 4 4 6 8 8 6 cloth_red

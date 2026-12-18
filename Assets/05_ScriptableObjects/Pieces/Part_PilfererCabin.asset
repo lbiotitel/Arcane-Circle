@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_PilfererCabin
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: pilferer_cabin
+  displayName: "\uC880\uB3C4\uB451 \uC120\uC2E4"
+  grade: 0
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC\uAC00 \uC801 \uAE30\uBB3C\uC744 20\uBC88
+    \uB9DE\uD788\uBA74: \uACE8\uB4DC 1\uC744 \uD6D4\uCE5C\uB2E4 (\uD310\uB9C8\uB2E4
+    1\uBC88)"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: ab1d72c6e0b027d4f904538ed7969255, type: 3}
+  blockIcon: {fileID: 21300000, guid: f40d7ce3a36182d40aa39ca4f899cad8, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 20
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 5
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095415
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 4305708212174396258, guid: c694fc3112754df46a30b353f4600030, type: 3}
+  unitAttack: {fileID: 11400000, guid: 9b7711d17953866499b0c372c2a749a8, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.550000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.0999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 10
+  energyCost: 3
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 95a41911ab8a4fa488878e9a4fdc2f1f, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: -1973440924, guid: d8719002b687aff4fafc1475d36ce276, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095415
+      type: {class: GoldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 1
+        limit: 1

@@ -1,0 +1,36 @@
+# 산탄 나팔총 — 주둥이가 나팔처럼 벌어진 큰 산탄총
+size 12 20 12
+levels 1
+piece blunderbuss_turret
+head 6 7 6
+muzzle 6 10 11
+
+# 발사 동작
+part barrel 6 10 6
+move barrel slide -2.5
+move head slide -1
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 밧줄 감은 통
+1 cyl 6 6 2 6 4.2 hull
+1 cyl 6 6 3 3 4.5 rope
+1 cyl 6 6 6 6 4.5 iron
+1 cyl 1.5 1.5 2 2 1.12 iron
+1 cyl 1.5 1.5 3 3 1.31 iron
+1 cyl 10.5 1.5 2 2 1.12 iron
+1 cyl 10.5 1.5 3 3 1.31 iron
+1 box 1 2 10 2 4 11 gold
+
+# 나팔총
+1 head box 5 7 5 6 8 6 iron
+1 head box 4 8 0 7 9 3 hull
+1 head box 5 10 1 6 11 3 gold
+1 head.barrel box 4 9 3 7 10 7 gold
+1 head.barrel box 5 8 3 6 11 7 gold
+1 head.barrel box 3 8 8 8 11 9 gold
+1 head.barrel box 4 7 8 7 12 9 gold
+1 head.barrel box 2 7 10 9 12 11 gold
+1 head.barrel box 3 6 10 8 13 11 gold
+1 head.barrel box 3 8 11 8 11 11 window

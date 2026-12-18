@@ -5,6 +5,9 @@ piece meteor_circle
 head 18 14 18
 muzzle 18 17 25
 
+# 발사 동작
+move head pulse 1.2
+
 # 받침
 1 box 0 0 12 11 1 23 stone_gold
 1 box 12 0 0 23 1 11 stone_gold

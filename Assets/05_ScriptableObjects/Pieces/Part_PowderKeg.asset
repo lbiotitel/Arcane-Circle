@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uD654\uC57D\uD1B5"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 78f0201a5acd4f942b8c67480ced5b78, type: 3}
   color: {r: 0.5, g: 0.35, b: 0.2, a: 1}
   kind: 5
-  tags: 02000000
+  tags: 0200000004000000
   shape:
   - {x: 0, y: 0}
   hp: 20
@@ -78,29 +78,6 @@ MonoBehaviour:
     targetsOne: 0
     effects:
     - rid: 5861278050403484114
-  - trigger: 2
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 0
-    triggerStatus: 0
-    every: 1
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 0
-    targetKinds: 
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403484115
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -135,17 +112,6 @@ MonoBehaviour:
           status: 0
           unit: 0
           max: 0
-        count: 1
+        count: 3
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278050403484115
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        ratio: -0.3

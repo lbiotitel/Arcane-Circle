@@ -5,6 +5,9 @@ piece scattergun
 head 18 10 18
 muzzle 18 13 23
 
+# 발사 동작
+move head slide -2.5
+
 # 바닥
 1 box 0 0 12 11 1 23 stone_gold
 1 box 12 0 12 23 1 23 stone_gold

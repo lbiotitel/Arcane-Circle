@@ -1,0 +1,33 @@
+# 얼굴 없는 선장 (해적 막사, 4칸) — 선장실 선루 앞에 선 두건 쓴 얼굴 없는 선장 석상
+size 24 25 24
+levels 1
+piece faceless_captain
+
+# 받침
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 선장실 선루 (뒤 줄)
+1 box 1 2 13 22 11 22 hull
+1 box 0 12 12 23 12 23 deck
+1 box 0 13 12 23 13 12 gold
+1 box 3 6 12 4 9 12 window
+1 box 9 6 12 10 9 12 window
+1 box 15 6 12 16 9 12 window
+1 box 19 6 12 20 9 12 window
+1 gable 1 14 14 22 22 x cloth_black
+
+# 두건 쓴 선장 석상 (앞 줄)
+1 box 8 2 2 15 4 9 stone_dark
+1 box 9 5 4 14 15 8 cloth_black
+1 box 8 9 4 15 13 8 cloth_black
+1 box 10 16 4 13 20 8 cloth_black
+1 box 11 17 3 12 19 3 obsidian
+1 box 8 21 3 15 21 9 cloth_black
+1 box 10 22 4 13 23 8 cloth_black
+1 box 11 18 2 11 18 2 glow_purple
+1 box 12 18 2 12 18 2 glow_purple
+1 box 15 10 3 15 14 3 steel
+1 box 15 15 3 15 15 3 gold

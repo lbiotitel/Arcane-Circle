@@ -1,0 +1,90 @@
+# 페가수스 기사단 — 흰 날개 말을 탄 기사 둘과 하늘 마구간
+size 24 26 24
+levels 1
+piece pegasus_knights
+
+# 받침
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+1 box 0 0 0 11 1 11 stone_gold
+
+# 하늘 마구간
+1 box 1 2 19 22 8 22 stone
+1 box 0 9 18 23 9 23 gold
+1 gable 0 10 18 23 23 x roof_blue
+1 box 3 2 18 8 7 19 window
+1 box 15 2 18 20 7 19 window
+1 cyl 5.5 6 2 2 4.8 cloth_white
+1 box 14 2 13 21 2 17 cloth_white
+
+# 페가수스와 기사
+1 box 16 3 14 16 5 14 smoke
+1 box 19 3 14 19 5 14 smoke
+1 box 16 3 17 16 5 17 smoke
+1 box 19 3 17 19 5 17 smoke
+1 box 16 5 13 19 8 18 cloth_white
+1 box 16 7 11 19 10 14 cloth_white
+1 box 17 7 10 18 8 10 smoke
+1 box 16 9 11 16 9 11 window
+1 box 19 9 11 19 9 11 window
+1 box 16 11 13 16 11 14 smoke
+1 box 19 11 13 19 11 14 smoke
+1 box 17 8 19 18 9 20 cloth_white
+1 box 16 11 12 19 12 12 gold
+1 box 15 8 15 15 9 19 cloth_white
+1 box 20 8 15 20 9 19 cloth_white
+1 box 14 10 15 14 11 18 cloth_white
+1 box 21 10 15 21 11 18 cloth_white
+1 box 13 12 15 13 13 18 cloth_white
+1 box 22 12 15 22 13 18 cloth_white
+1 box 12 14 15 12 15 17 cloth_white
+1 box 23 14 15 23 15 17 cloth_white
+1 box 16 9 15 16 10 16 steel
+1 box 18 9 15 18 10 16 steel
+1 box 16 11 15 18 13 16 cloth_blue
+1 box 15 12 15 15 13 16 cloth_blue
+1 box 19 12 15 19 13 16 cloth_blue
+1 box 15 11 15 15 11 15 horn
+1 box 19 11 15 19 11 15 horn
+1 box 16 14 15 18 16 16 horn
+1 box 16 15 15 16 15 15 window
+1 box 18 15 15 18 15 15 window
+1 box 16 16 15 18 17 16 steel
+1 box 17 18 15 17 19 16 cloth_red
+1 box 19 10 14 19 19 14 gold
+1 box 19 20 14 19 21 14 steel
+1 box 4 3 5 4 5 5 smoke
+1 box 7 3 5 7 5 5 smoke
+1 box 4 3 8 4 5 8 smoke
+1 box 7 3 8 7 5 8 smoke
+1 box 4 5 4 7 8 9 cloth_white
+1 box 4 7 2 7 10 5 cloth_white
+1 box 5 7 1 6 8 1 smoke
+1 box 4 9 2 4 9 2 window
+1 box 7 9 2 7 9 2 window
+1 box 4 11 4 4 11 5 smoke
+1 box 7 11 4 7 11 5 smoke
+1 box 5 8 10 6 9 11 cloth_white
+1 box 4 11 3 7 12 3 gold
+1 box 3 8 6 3 9 10 cloth_white
+1 box 8 8 6 8 9 10 cloth_white
+1 box 2 10 6 2 11 9 cloth_white
+1 box 9 10 6 9 11 9 cloth_white
+1 box 1 12 6 1 13 9 cloth_white
+1 box 10 12 6 10 13 9 cloth_white
+1 box 0 14 6 0 15 8 cloth_white
+1 box 11 14 6 11 15 8 cloth_white
+1 box 4 9 6 4 10 7 steel
+1 box 6 9 6 6 10 7 steel
+1 box 4 11 6 6 13 7 cloth_blue
+1 box 3 12 6 3 13 7 cloth_blue
+1 box 7 12 6 7 13 7 cloth_blue
+1 box 3 11 6 3 11 6 horn
+1 box 7 11 6 7 11 6 horn
+1 box 4 14 6 6 16 7 horn
+1 box 4 15 6 4 15 6 window
+1 box 6 15 6 6 15 6 window
+1 box 4 16 6 6 17 7 steel
+1 box 5 18 6 5 19 7 cloth_red
+1 box 7 10 5 7 19 5 gold
+1 box 7 20 5 7 21 5 steel

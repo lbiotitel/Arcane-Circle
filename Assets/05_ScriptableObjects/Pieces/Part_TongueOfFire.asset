@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_TongueOfFire
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: tongue_of_fire
+  displayName: "\uBD88\uC758 \uD600"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uD654\uC0C1 \uAC78\uB9B0 \uC801\uC5D0\uAC8C
+    \uD53C\uD574 +15%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 1ca7c2ff28b457c44aac8618f5278150, type: 3}
+  blockIcon: {fileID: 21300000, guid: 89ae915fd92269649b8b9d82a09ba091, type: 3}
+  color: {r: 0.6509804, g: 0.12156863, b: 0.14901961, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278071001448575
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 758983358679631339, guid: a09aa2267a07ba149953d272953352c4, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448575
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 4
+        value: 0.15
+        max: 0
+        status: 0

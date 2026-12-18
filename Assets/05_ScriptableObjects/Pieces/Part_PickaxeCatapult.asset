@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_PickaxeCatapult
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: pickaxe_catapult
+  displayName: "\uACE1\uAD2D\uC774 \uD22C\uC11D\uAE30"
+  grade: 0
+  description: 
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 10c50e33abef4a24ca730f48bc5b378c, type: 3}
+  blockIcon: {fileID: 21300000, guid: fdfd28177e7b0f2408ea64014c2cd5d7, type: 3}
+  color: {r: 0.55, g: 0.5, b: 0.45, a: 1}
+  kind: 1
+  tags: 01000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules:
+  - rid: 5861278098295095866
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 8536544452556136089, guid: 9f987967b3aeab24da4d0799aa252d83, type: 3}
+  attack: {fileID: 11400000, guid: 620c85e998f5dd64fb51540ec2442a6f, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 21
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1.6
+  role: 1
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095866
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 53
+        value: 0.5
+        max: 0
+        status: 0

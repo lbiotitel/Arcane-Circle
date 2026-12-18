@@ -22,6 +22,12 @@ MonoBehaviour:
   vfx: {fileID: 11400000, guid: 6bd74234a78124444882277f8927cdac, type: 2}
   castSfxKey: Audio/SFX/Skill/Fireball_Cast
   hitSfxKey: Audio/SFX/Skill/Fireball_Hit
-  effects:
-  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  skillEffects:
+  - rid: 5861278098295095683
   skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095683
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

@@ -1,0 +1,23 @@
+# 뼈 피리 (오크 지원 장치, 1칸) — 뼈 받침대 위 구멍 뚫린 큰 뼈 피리
+size 12 15 12
+levels 1
+piece bone_flute
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 받침
+1 box 2 2 2 9 3 9 orc_stone
+1 box 1 4 1 10 4 10 hide
+1 box 2 5 5 2 11 6 bone
+1 box 9 5 5 9 11 6 bone
+
+# 뼈 피리
+1 box 1 11 5 10 12 6 bone
+1 box 0 11 5 0 13 6 bone
+1 box 11 10 5 11 13 6 bone
+1 box 3 12 5 3 12 5 window
+1 box 5 12 5 5 12 5 window
+1 box 7 12 5 7 12 5 window
+1 box 4 10 5 4 10 6 cloth_red
+1 box 4 8 5 4 9 5 cloth_red

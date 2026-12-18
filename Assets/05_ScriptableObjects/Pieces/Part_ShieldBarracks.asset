@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBC29\uD328\uBCD1 \uB9C9\uC0AC"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -32,22 +32,66 @@ MonoBehaviour:
   stats: []
   rules:
   - rid: 5861278050403483906
+  - rid: 5861278098295095459
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 5257949744000505559, guid: 35103f32133e47143814d2a7a94ef9a0, type: 3}
-  unitAttack: {fileID: 11400000, guid: 8921c7e86ca7f7e4a8b4639ca39f26ff, type: 2}
+  unitAttack: {fileID: 11400000, guid: a6b66d5718133e540b985f2af91b3d98, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.3499999940395355
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.600000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 4
   unitCooldown: 12
   energyCost: 3.5
   unitLifetime: 24
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: 1511c312c74e4034da91ee93164bfd65, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: -444838036, guid: 825e8cfe0684af24eb8016c6d5cdcf1e, type: 3}
   references:
     version: 2
     RefIds:
@@ -58,14 +102,38 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 28
         value: 0.3
+        max: 0
+        status: 0
+    - rid: 5861278098295095459
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 61
+        value: 0
         max: 0
         status: 0

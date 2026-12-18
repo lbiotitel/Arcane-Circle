@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_DemonBlacksmith
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: demon_blacksmith
+  displayName: "\uC545\uB9C8 \uB300\uC7A5\uC7A5\uC774"
+  grade: 1
+  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +15%, \uC0C1\uD0DC\uC774\uC0C1\uC5D0
+    \uAC78\uB9B0 \uC801\uC5D0\uAC8C +30%"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 4532ddf80c6b65849adc1d68a870097c, type: 3}
+  blockIcon: {fileID: 21300000, guid: ab2d94f426dd6a4449480dc985f57440, type: 3}
+  color: {r: 0.6509804, g: 0.12156863, b: 0.14901961, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278071001448727
+  - rid: 5861278071001448728
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7023155484484140478, guid: 0891e3e3b56490042b9d755f1beac918, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448727
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.15
+        growing: 0
+        condition: 0
+    - rid: 5861278071001448728
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 50
+        value: 0.3
+        max: 0
+        status: 0

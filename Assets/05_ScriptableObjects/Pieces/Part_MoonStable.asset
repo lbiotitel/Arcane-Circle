@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uB2EC\uBE5B \uAE30\uBCD1 \uB9C8\uAD6C\uAC04"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -30,28 +30,69 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   hp: 30
-  stats:
-  - type: 8
-    modType: 0
-    value: 0.2
+  stats: []
   rules:
   - rid: 5861278050403483872
+  - rid: 5861278098295095463
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 5057000615472713064, guid: a03aaf9bb84bd7a41968439bb63ba50d, type: 3}
-  unitAttack: {fileID: 11400000, guid: 40420d9912a74ab4c9c4db16016f3df9, type: 2}
+  unitAttack: {fileID: 11400000, guid: aaa1c0922b90e2a45b78a2a3af279103, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.8100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 3
   unitCooldown: 12
   energyCost: 5
   unitLifetime: 18
-  unitRange: 2
-  unitAnimator: {fileID: 22100000, guid: a023f2a3703c20947a553d19692795af, type: 2}
-  unitMove: 1
-  unitScale: 1
-  unitHpScale: 1
+  unitAnimator: {fileID: 22100000, guid: 7bd0e13ddfbfed54dbc7c4601989603e, type: 2}
+  unitMove: 2
+  unitScale: 1.2
+  unitIcon: {fileID: 836576351, guid: b4db3656105f8cb429635c285490f7b0, type: 3}
   references:
     version: 2
     RefIds:
@@ -62,14 +103,38 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 30
         value: 1
+        max: 0
+        status: 0
+    - rid: 5861278098295095463
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 56
+        value: 0.2
         max: 0
         status: 0

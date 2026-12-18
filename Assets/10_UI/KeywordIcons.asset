@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Name: attack
   - m_ElementType: 2
     m_Unicode: 65534
-    m_GlyphIndex: 1
+    m_GlyphIndex: 14
     m_Scale: 1.1
     m_Name: speed
   - m_ElementType: 2
@@ -145,6 +145,21 @@ MonoBehaviour:
     m_GlyphIndex: 12
     m_Scale: 1.1
     m_Name: damage
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 13
+    m_Scale: 1.1
+    m_Name: knockback
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 1
+    m_Scale: 1
+    m_Name: cooldown
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 15
+    m_Scale: 1
+    m_Name: squad
   m_GlyphTable:
   - m_Index: 0
     m_Metrics:
@@ -348,6 +363,54 @@ MonoBehaviour:
     m_GlyphRect:
       m_X: 144
       m_Y: 848
+      m_Width: 16
+      m_Height: 16
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 0}
+  - m_Index: 13
+    m_Metrics:
+      m_Width: 16
+      m_Height: 16
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 13
+      m_HorizontalAdvance: 17
+    m_GlyphRect:
+      m_X: 64
+      m_Y: 784
+      m_Width: 16
+      m_Height: 16
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 0}
+  - m_Index: 14
+    m_Metrics:
+      m_Width: 16
+      m_Height: 16
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 13
+      m_HorizontalAdvance: 17
+    m_GlyphRect:
+      m_X: 192
+      m_Y: 848
+      m_Width: 16
+      m_Height: 16
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 0}
+  - m_Index: 15
+    m_Metrics:
+      m_Width: 16
+      m_Height: 16
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 13
+      m_HorizontalAdvance: 17
+    m_GlyphRect:
+      m_X: 80
+      m_Y: 784
       m_Width: 16
       m_Height: 16
     m_Scale: 1

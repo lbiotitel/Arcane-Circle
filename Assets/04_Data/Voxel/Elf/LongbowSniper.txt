@@ -5,6 +5,13 @@ piece longbow_sniper
 head 6 20 17
 muzzle 6 22.5 23.5
 
+# 발사 동작
+part string 6 23.5 15
+part arrow 6 23.5 10
+move string slide 2
+move arrow hide
+move head slide -1.5
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 1 box 0 0 12 11 1 23 elf_stone_gold
@@ -60,10 +67,10 @@ muzzle 6 22.5 23.5
 1 head box 10 22 17 10 23 18 elf_stone
 1 head box 0 22 15 0 23 17 elf_stone
 1 head box 11 22 15 11 23 17 elf_stone
-1 head box 0 23 15 11 23 15 cloth_white
+1 head.string box 0 23 15 11 23 15 cloth_white
 1 head box 0 22 15 0 23 15 gold
 1 head box 11 22 15 11 23 15 gold
-1 head box 5 23 11 6 23 21 bark_pale
-1 head box 5 23 22 6 24 23 glow_jade
-1 head box 5 24 11 6 24 12 cloth_jade
-1 head box 5 23 9 6 25 11 cloth_jade
+1 head.arrow box 5 23 11 6 23 21 bark_pale
+1 head.arrow box 5 23 22 6 24 23 glow_jade
+1 head.arrow box 5 24 11 6 24 12 cloth_jade
+1 head.arrow box 5 23 9 6 25 11 cloth_jade

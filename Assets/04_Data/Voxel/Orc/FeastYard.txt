@@ -1,0 +1,31 @@
+# 잔치 마당 (오크 지원 장치, 3칸) — 긴 식탁과 통구이 꼬치, 앞 칸 술통
+size 24 11 24
+levels 1
+piece feast_yard
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 긴 식탁 (뒤 두 칸)
+1 box 2 2 16 21 4 19 wood_crude
+1 box 1 5 15 22 5 20 wood_dark
+1 box 4 6 16 6 7 18 cloth_red
+1 box 9 6 17 10 6 18 bone
+1 box 13 6 16 15 7 18 cloth_red
+1 box 18 6 16 19 7 17 wheat
+1 box 2 2 13 21 3 13 wood_dark
+1 box 2 2 22 21 3 22 wood_dark
+
+# 통구이 꼬치 (앞 오른쪽 칸)
+1 box 13 2 5 13 8 5 wood_dark
+1 box 22 2 5 22 8 5 wood_dark
+1 box 13 8 5 22 8 5 iron
+1 box 15 6 4 20 9 6 leather
+1 box 14 7 5 14 8 5 bone
+1 box 15 2 3 20 2 7 stone_dark
+1 box 16 3 4 19 4 6 fire
+1 cyl 21 9.5 2 5 1.4 wood_crude
+1 cyl 21 9.5 3 3 1.4 rust
+1 cyl 21 9.5 4 4 1.4 rust

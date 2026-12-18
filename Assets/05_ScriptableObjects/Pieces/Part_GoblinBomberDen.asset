@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_GoblinBomberDen
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: goblin_bomber_den
+  displayName: "\uACE0\uBE14\uB9B0 \uD3ED\uD0C4\uBCD1"
+  grade: 1
+  description: "\uC774\uACF3\uC758 \uBCD1\uC0AC\uAC00 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
+    \uADF8 \uC790\uB9AC\uC5D0 \uD3ED\uBC1C (\uD53C\uD574 200%)"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: b95bba7e1b7b2e34f8b209a1bf1e58a3, type: 3}
+  blockIcon: {fileID: 21300000, guid: a3c7645f6842d384389742f3fce1fd73, type: 3}
+  color: {r: 0.75, g: 0.55, b: 0.44, a: 1}
+  kind: 8
+  tags: 0000000002000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448663
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 2214283006976971311, guid: 5728b30963b4d5240921d02bc77fad9c, type: 3}
+  unitAttack: {fileID: 11400000, guid: 081b3077d62fe79478f1096d24ef713d, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.2200000286102295
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 10
+  energyCost: 4
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: aa3809c17117b764fb203d975392fcb8, type: 2}
+  unitMove: 0
+  unitScale: 0.8
+  unitIcon: {fileID: -2094543583, guid: a29fd49e86e0bbf46ae16c7caad784e4, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448663
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 2
+        radius: 1.2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
+        vfxScale: 0.3

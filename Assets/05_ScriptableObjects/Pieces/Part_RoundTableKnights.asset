@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_RoundTableKnights
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: round_table_knights
+  displayName: "\uC6D0\uD0C1\uC758 \uAE30\uC0AC\uB4E4"
+  grade: 4
+  description: "\uBD80\uB300\uB9C8\uB2E4 \uC11C\uB85C \uB2E4\uB978 \uC601\uC6C5 3\uBA85
+    \uC18C\uD658 ; \uB9C8\uCC28\uC5D0 \uC774\uB984\uC774 \uB2E4\uB978 \uB9C9\uC0AC
+    \uD558\uB098\uB9C8\uB2E4: \uC601\uC6C5 \uACF5\uACA9\uB825 +20%"
+  price: 10
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 5
+  icon: {fileID: 21300000, guid: ef2ec7bfb6f613b48a7e4ee96ce9874e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8927600cc812f844a8bf9b6302b3995b, type: 3}
+  color: {r: 0.45, g: 0.6, b: 1, a: 1}
+  kind: 8
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 80
+  stats: []
+  rules:
+  - rid: 5861278098295095551
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 8815971416543146433, guid: 95533abe5c0723e4d9c59585e2ed968b, type: 3}
+  unitAttack: {fileID: 11400000, guid: 413fba9fd81aac14d9ae0554645aaada, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 2.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.3499999940395355
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 75.5999984741211
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.799999952316284
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 20
+  energyCost: 8
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 27932c374aca70044b1f1c0a69c532af, type: 2}
+  unitMove: 0
+  unitScale: 1.2
+  unitIcon: {fileID: 2035293822, guid: c517ae656746fb842a422182dddaf63f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095551
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 14
+          kind: 8
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.2
+        growing: 0
+        condition: 0

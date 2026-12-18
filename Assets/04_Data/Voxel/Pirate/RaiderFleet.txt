@@ -1,0 +1,38 @@
+# 약탈선 선단 (해적 막사, 4칸) — 돛대를 세운 작은 약탈선 두 척이 나란히 정박
+size 24 27 24
+levels 1
+piece raider_fleet
+
+# 받침
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 뒤 약탈선
+1 box 2 2 15 19 3 20 hull
+1 box 1 4 14 20 6 21 hull
+1 box 21 4 15 21 6 20 hull
+1 box 22 5 16 22 6 19 hull
+1 box 1 6 14 20 6 21 gold
+1 box 2 6 15 19 6 20 deck
+1 box 1 7 14 3 8 21 hull
+1 box 10 7 17 10 23 17 wood_dark
+1 box 7 15 17 13 20 17 sail
+1 box 8 13 17 12 14 17 sail
+1 box 10 24 17 12 25 17 cloth_black
+1 box 18 7 15 20 8 20 cloth_red
+
+# 앞 약탈선
+1 box 2 2 3 19 3 8 hull
+1 box 1 4 2 20 6 9 hull
+1 box 21 4 3 21 6 8 hull
+1 box 22 5 4 22 6 7 hull
+1 box 1 6 2 20 6 9 iron
+1 box 2 6 3 19 6 8 deck
+1 box 1 7 2 3 8 9 hull
+1 box 12 7 5 12 20 5 wood_dark
+1 box 9 12 5 15 17 5 cloth_white
+1 box 10 10 5 14 11 5 cloth_white
+1 box 12 21 5 14 22 5 cloth_red
+1 box 3 7 3 5 9 8 hull

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Combat;
+using Stats;
 using UnityEngine;
 
 namespace Skills
@@ -9,6 +10,8 @@ namespace Skills
     {
         private const float HIT_HEIGHT = 0.6f;    // 직선 판정 높이 (바닥 위 m)
         private const float AREA_HEIGHT = 2f;     // 원 판정 기둥 높이 (m)
+        private const float BEAM_BELOW = 2f;     // 빔 판정이 총구·끝보다 아래로 내려가는 깊이 (m)
+        private const float BEAM_ABOVE = 0.5f;   // 빔 판정이 총구·끝보다 위로 올라가는 높이 (m)
         private static readonly Collider[] Overlaps = new Collider[64];
 
         private readonly Vector3 selfPosition;     // 시전 순간의 시전 위치 (손이 있으면 손, 없으면 발밑)
@@ -20,6 +23,9 @@ namespace Skills
         private readonly ParticleSystem particle;  // 도착 때 방출을 멈출 파티클 (자식 포함)
         private readonly Vector3 jitter;           // 발마다 다른 시작 위치 흔들림
 
+        private readonly float duration;           // 날거나 뿜는 시간 (초), 빔은 평타 간격을 넘지 않는다
+        private readonly float lifetime;           // 풀에 돌려줄 때까지의 시간 (초)
+        private readonly HashSet<IDamageable> struck = new HashSet<IDamageable>();   // 이번 시전에 이미 맞은 적
         private int hitsDone;                      // 빔이 지금까지 때린 횟수
         private float elapsed;
         private bool arrived;
@@ -27,24 +33,29 @@ namespace Skills
         public SkillContext Context { get; }
         public GameObject Instance { get; }   // 풀에서 꺼낸 VFX
         public GameObject Prefab { get; }     // 돌려줄 풀의 키
+        public Vector3 EndPosition => endPosition;
+        public bool IsBeaming => !arrived && Context.Data.Vfx.MotionType == ESkillMotionType.Beam;   // 빔을 뿜는 중인지
 
         /// <summary>시전 정보와 풀에서 꺼낸 VFX로 만들고 시작 위치에서 파티클을 처음부터 재생한다.</summary>
         /// <param name="context">시전 정보</param>
         /// <param name="instance">VFX 인스턴스</param>
         /// <param name="prefab">VFX 프리팹 (풀 키)</param>
         /// <param name="hitMask">판정할 적 레이어</param>
-        public Projectile(SkillContext context, GameObject instance, GameObject prefab, LayerMask hitMask)
+        /// <param name="beamLimit">빔을 뿜을 최대 시간 (초)</param>
+        public Projectile(SkillContext context, GameObject instance, GameObject prefab, LayerMask hitMask, float beamLimit)
         {
             Context = context;
             Instance = instance;
             Prefab = prefab;
             this.hitMask = hitMask;
             SkillVfxData vfx = context.Data.Vfx;
+            duration = vfx.MotionType == ESkillMotionType.Beam ? Mathf.Min(vfx.Duration, beamLimit) : vfx.Duration;
+            lifetime = vfx.Lifetime - vfx.Duration + duration;
             fromHand = context.Self.CastPoint != null;
             followsHand = fromHand && vfx.SpawnOrigin == ESpawnOrigin.Self && vfx.MotionType == ESkillMotionType.Impact;
             selfPosition = GetCastPosition(context.Self);
             target = context.AimTarget;
-            endPosition = GetEndPosition(vfx, selfPosition, context.AimPoint, target);
+            endPosition = FindEnd(vfx, context.AimPoint);
             jitter = Random.insideUnitSphere * vfx.SpawnSpread;
             Instance.transform.position = SkillMotion.Evaluate(vfx, selfPosition, endPosition, 0f, jitter, !fromHand);
             if (vfx.MotionType == ESkillMotionType.Beam) FaceEnd();
@@ -66,20 +77,20 @@ namespace Skills
             SkillVfxData vfx = Context.Data.Vfx;
             elapsed += deltaTime;
             if (followsHand) Instance.transform.position = Context.Self.CastPoint.position + jitter;
-            if (arrived) return elapsed >= vfx.Lifetime;
+            if (arrived) return elapsed >= lifetime;
             Vector3 previous = Instance.transform.position;
             if (target != null && !target.IsTargetable) target = null;   // 죽거나 풀에 돌아가면 대상을 버리고 마지막 위치까지 날며 닿은 적을 맞힌다
-            if (target != null) endPosition = GetEndPosition(vfx, selfPosition, target.Position, target);
+            if (target != null) endPosition = FindEnd(vfx, target.Position);
             Move(vfx);
             if (vfx.MotionType == ESkillMotionType.Beam)
             {
                 int total = vfx.HitsPerCast;
-                int due = elapsed >= vfx.Duration ? total : Mathf.FloorToInt(elapsed / vfx.Duration * total);
+                int due = elapsed >= duration ? total : Mathf.FloorToInt(elapsed / duration * total);
                 for (; hitsDone < due; hitsDone++) Strike(vfx, hits, impacts);
             }
             else if (vfx.IsLine && target != null)
             {
-                if (elapsed >= vfx.Duration) HitTarget(hits, impacts);
+                if (elapsed >= duration) HitTarget(hits, impacts);
             }
             else if (vfx.IsLine)
             {
@@ -91,12 +102,12 @@ namespace Skills
                     return false;
                 }
             }
-            else if (elapsed >= vfx.Duration)
+            else if (elapsed >= duration)
             {
                 Strike(vfx, hits, impacts);
             }
-            if (elapsed >= vfx.Duration) Arrive();
-            return elapsed >= vfx.Lifetime;
+            if (elapsed >= duration) Arrive();
+            return elapsed >= lifetime;
         }
 
         /// <summary>VFX 없이 바로 한 번 판정한다 (대상 직선은 그 대상, 그 밖의 직선은 범위 전부, 원은 중심의 적 전부).</summary>
@@ -139,13 +150,34 @@ namespace Skills
             return new Vector3(self.x, aim.y + HIT_HEIGHT, self.z) + direction.normalized * vfx.Range;
         }
 
-        /// <summary>범위 모양에 맞춰 한 번 때린다 (직선 빔은 맞은 적마다, 원은 중심에 도착 VFX).</summary>
+        /// <summary>날아갈 끝을 구한다, 빔은 총구에서 대상 쪽으로 시전자 사거리까지 (대상이 더 멀면 대상까지) 뻗는다.</summary>
+        /// <param name="vfx">범위 데이터</param>
+        /// <param name="aim">대상이나 조준점의 위치</param>
+        /// <returns>끝 위치</returns>
+        private Vector3 FindEnd(SkillVfxData vfx, Vector3 aim)
+        {
+            Vector3 end = GetEndPosition(vfx, selfPosition, aim, target);
+            if (vfx.MotionType != ESkillMotionType.Beam || !vfx.IsLine) return end;
+            Vector3 start = new Vector3(selfPosition.x, end.y, selfPosition.z);
+            float reach = Mathf.Max((float)Context.Self.Stats.GetValue(EStatType.AttackRange), Vector3.Distance(new Vector3(aim.x, end.y, aim.z), start));
+            return start + (end - start).normalized * reach;
+        }
+
+        /// <summary>이번 명중을 세는 무게를 구한다: 적마다 첫 타격은 한 번에 때리는 횟수, 그 뒤는 0.</summary>
+        /// <param name="hit">맞은 적</param>
+        /// <returns>명중으로 세는 무게</returns>
+        public int TakeHitWeight(IDamageable hit)
+        {
+            return struck.Add(hit) ? Context.Data.Vfx.HitsPerCast : 0;
+        }
+
+        /// <summary>범위 모양에 맞춰 한 번 때린다 (직선 빔은 처음 맞은 적마다, 원은 중심에 도착 VFX).</summary>
         /// <param name="vfx">범위 데이터</param>
         /// <param name="hits">맞은 적을 채울 목록</param>
         /// <param name="impacts">도착 VFX 위치를 채울 목록</param>
         private void Strike(SkillVfxData vfx, List<IDamageable> hits, List<Vector3> impacts)
         {
-            if (vfx.IsLine) CollectLine(new Vector3(selfPosition.x, endPosition.y, selfPosition.z), endPosition, vfx.LineHalfWidth, hitMask, hits, impacts);
+            if (vfx.IsLine) CollectBeam(vfx.LineHalfWidth, hits, impacts);
             else CollectCircle(endPosition, vfx.Radius, hitMask, hits, impacts);
         }
 
@@ -160,6 +192,23 @@ namespace Skills
             int count = Physics.OverlapCapsuleNonAlloc(center, center + Vector3.up * AREA_HEIGHT, radius, Overlaps, mask, QueryTriggerInteraction.Ignore);
             AddTargets(count, hits, null);
             impacts.Add(center);
+        }
+
+        /// <summary>위에서 볼 때 불길과 같은 직선 상자 안의 적을 모두 넣고 처음 맞은 적에게만 도착 VFX를 둔다.</summary>
+        /// <param name="halfWidth">판정 반폭 (m)</param>
+        /// <param name="hits">맞은 적을 채울 목록</param>
+        /// <param name="impacts">도착 VFX 위치를 채울 목록</param>
+        private void CollectBeam(float halfWidth, List<IDamageable> hits, List<Vector3> impacts)
+        {
+            float bottom = Mathf.Min(selfPosition.y, endPosition.y) - BEAM_BELOW;
+            float top = Mathf.Max(selfPosition.y, endPosition.y) + BEAM_ABOVE;
+            Vector3 along = new Vector3(endPosition.x - selfPosition.x, 0f, endPosition.z - selfPosition.z);
+            Vector3 center = new Vector3((selfPosition.x + endPosition.x) * 0.5f, (bottom + top) * 0.5f, (selfPosition.z + endPosition.z) * 0.5f);
+            Vector3 half = new Vector3(halfWidth, (top - bottom) * 0.5f, along.magnitude * 0.5f);
+            int count = Physics.OverlapBoxNonAlloc(center, half, Overlaps, Quaternion.LookRotation(along), hitMask, QueryTriggerInteraction.Ignore);
+            int first = hits.Count;
+            AddTargets(count, hits, null);
+            for (int i = first; i < hits.Count; i++) if (!struck.Contains(hits[i]) && Context.Self.CanHit(hits[i]) && hits[i] is ITargetable body) impacts.Add(body.TargetPoint.position);
         }
 
         /// <summary>직선 캡슐 안의 적을 모두 넣고 맞은 적마다 도착 VFX를 둔다.</summary>
@@ -240,7 +289,7 @@ namespace Skills
         }
 
         /// <summary>도착 처리: 판정을 끝내고 방출을 멈춘 뒤, 날아온 탄이면 핵 입자만 지운다 (남은 꼬리는 자연스럽게 사라진다).</summary>
-        private void Arrive()
+        public void Arrive()
         {
             arrived = true;
             if (particle == null) return;
@@ -262,7 +311,7 @@ namespace Skills
                 return;
             }
             Vector3 previous = Instance.transform.position;
-            Vector3 next = SkillMotion.Evaluate(vfx, selfPosition, endPosition, elapsed / vfx.Duration, jitter, !fromHand);
+            Vector3 next = SkillMotion.Evaluate(vfx, selfPosition, endPosition, elapsed / duration, jitter, !fromHand);
             Instance.transform.position = next;
             if ((next - previous).sqrMagnitude > 0.000001f) Instance.transform.rotation = Quaternion.LookRotation(next - previous);
         }

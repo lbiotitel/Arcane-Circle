@@ -15,7 +15,6 @@ namespace EditorTools.Voxel
         private const string BLOCK_FOLDER = "PieceBlockIcons";
         private const string BLOCK_ROOT = PARENT_FOLDER + "/" + BLOCK_FOLDER;
 
-        private const int MODEL_LEVEL = 3;    // 기물 그림에 쓸 모형 레벨
         private const int ICON_SIZE = 256;    // 저장 크기 (픽셀)
         private const int SUPER_SAMPLE = 4;   // 크게 찍어 줄이는 배율
         private const int BLOCK_CELL_SIZE = 128;   // 블록 그림의 격자 한 칸 크기 (픽셀)
@@ -71,7 +70,7 @@ namespace EditorTools.Voxel
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
             {
                 WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece != null && piece.GetModel(MODEL_LEVEL) != null) pieces.Add(piece);
+                if (piece != null && piece.Model != null) pieces.Add(piece);
             }
             return pieces;
         }
@@ -104,7 +103,7 @@ namespace EditorTools.Voxel
         {
             Vector2Int size = forBlock ? (piece.GetSize(0) + Vector2Int.up) * BLOCK_CELL_SIZE : Vector2Int.one * ICON_SIZE;
             RenderTexture target = new RenderTexture(size.x * SUPER_SAMPLE, size.y * SUPER_SAMPLE, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            GameObject model = preview.InstantiatePrefabInScene(piece.GetModel(MODEL_LEVEL));
+            GameObject model = preview.InstantiatePrefabInScene(piece.Model);
             model.transform.position = Vector3.zero;
             if (forBlock) FrameCells(preview.camera, piece.GetSize(0));
             else FrameModel(preview.camera, model);

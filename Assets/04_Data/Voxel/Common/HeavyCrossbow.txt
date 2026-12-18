@@ -5,6 +5,13 @@ piece heavy_crossbow
 head 6 10 12
 muzzle 6 12 23
 
+# 발사 동작
+part string 6 12.5 14
+part bolt 6 12.5 8
+move string pulse 0.15 z
+move bolt hide
+move head slide -1.5
+
 # 바닥
 1 box 0 0 12 11 1 23 stone_gold
 1 box 0 0 0 11 1 11 stone_gold
@@ -29,20 +36,20 @@ muzzle 6 12 23
 
 # 머리와 몸
 1 head box 4 10 2 7 11 20 wood
-1 head box 5 12 6 6 12 21 hay
-1 head box 5 12 21 6 12 23 steel
+1 head.bolt box 5 12 6 6 12 21 hay
+1 head.bolt box 5 12 21 6 12 23 steel
 1 head box 2 11 17 4 12 19 wood_dark
 1 head box 7 11 17 9 12 19 wood_dark
 1 head box 0 11 14 2 12 17 wood_dark
 1 head box 9 11 14 11 12 17 wood_dark
-1 head box 1 12 11 1 12 13 rope
-1 head box 10 12 11 10 12 13 rope
-1 head box 2 12 9 2 12 11 rope
-1 head box 9 12 9 9 12 11 rope
-1 head box 3 12 7 4 12 8 rope
-1 head box 7 12 7 8 12 8 rope
-1 head box 5 13 6 5 13 8 cloth_red
-1 head box 6 13 6 6 13 8 cloth_red
+1 head.string box 1 12 11 1 12 13 rope
+1 head.string box 10 12 11 10 12 13 rope
+1 head.string box 2 12 9 2 12 11 rope
+1 head.string box 9 12 9 9 12 11 rope
+1 head.string box 3 12 7 4 12 8 rope
+1 head.string box 7 12 7 8 12 8 rope
+1 head.bolt box 5 13 6 5 13 8 cloth_red
+1 head.bolt box 6 13 6 6 13 8 cloth_red
 1 head box 1 10 3 10 10 3 iron
 1 head box 1 11 2 10 11 4 iron
 1 head box 1 12 3 10 12 3 iron

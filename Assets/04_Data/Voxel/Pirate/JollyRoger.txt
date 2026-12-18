@@ -1,0 +1,21 @@
+# 해골 깃발 (해적 지원 장치, 1칸) — 높은 깃대에 휘날리는 검은 해골 깃발
+size 12 25 12
+levels 1
+piece jolly_roger
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 받침과 깃대
+1 box 3 2 4 8 3 9 hull
+1 box 5 4 6 5 22 6 wood_dark
+1 box 5 23 6 5 23 6 gold
+
+# 깃발
+1 box 6 14 6 11 21 6 cloth_black
+1 box 7 18 5 10 19 5 bone
+1 box 8 17 5 9 20 5 bone
+1 box 8 19 5 8 19 5 cloth_black
+1 box 9 19 5 9 19 5 cloth_black
+1 box 7 15 5 10 15 5 bone
+1 box 8 16 5 9 16 5 bone

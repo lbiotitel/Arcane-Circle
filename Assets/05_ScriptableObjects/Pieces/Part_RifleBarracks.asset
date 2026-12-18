@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC18C\uCD1D\uC218 \uB9C9\uC0AC"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,23 +53,68 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483891
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7192495688414476809, guid: d528f12fbbfe0974a93b2c21feb1ff7e, type: 3}
-  unitAttack: {fileID: 11400000, guid: c7c38ba8dce9ab045b33b4c082f85337, type: 2}
+  unitAttack: {fileID: 11400000, guid: 7385f8ff2e45d2d4eac40bd279c6c290, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.0999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 4
   unitCooldown: 13
   energyCost: 4
   unitLifetime: 20
-  unitRange: 9
   unitAnimator: {fileID: 22100000, guid: fd0a8956a31947e4f93e82fc46aee1e1, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: 768730114, guid: c7a3735baeb3caf49a2931badffd05b2, type: 3}
   references:
     version: 2
     RefIds:
@@ -81,6 +126,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         unitPiece: {fileID: 11400000}

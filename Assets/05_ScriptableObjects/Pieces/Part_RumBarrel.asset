@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uB7FC\uC8FC \uD55C \uD1B5"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -75,7 +75,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        amount: 10
+        amount: 8
     - rid: 5861278050403483976
       type: {class: BoostEffect, ns: WagonSystem, asm: Game}
       data:
@@ -90,6 +90,6 @@ MonoBehaviour:
           type: 25
           modType: 1
           value: 0.6
-        duration: 10
+        duration: 6
         wholeRun: 0
         max: 0

@@ -1,0 +1,49 @@
+# 파멸의 눈동자 — 뿔 기둥 사이에 뜬 큰 눈이 저주를 쏜다
+size 24 22 12
+levels 1
+piece eye_of_doom
+head 12 6 6
+muzzle 12 12 11
+
+# 발사 동작
+part eye 12 12 6
+move eye pulse 1.18
+move head slide -0.5
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+
+# 뿔 기둥 단
+1 cyl 12 6 2 3 5.6 obsidian
+1 cyl 12 6 4 5 4 roof_crimson
+1 box 2 2 4 3 9 7 obsidian
+1 box 2 10 5 3 14 6 horn
+1 box 3 15 5 4 18 6 horn
+1 box 4 19 5 5 20 6 bone
+1 box 2 6 3 3 7 3 glow_red
+1 box 20 2 4 21 9 7 obsidian
+1 box 20 10 5 21 14 6 horn
+1 box 19 15 5 20 18 6 horn
+1 box 18 19 5 19 20 6 bone
+1 box 20 6 3 21 7 3 glow_red
+
+# 눈
+1 head.eye cyl 12 6 7 7 2.33 cloth_white
+1 head.eye cyl 12 6 8 8 3.72 cloth_white
+1 head.eye cyl 12 6 9 9 4.48 cloth_white
+1 head.eye cyl 12 6 10 10 4.92 cloth_white
+1 head.eye cyl 12 6 11 11 5.12 cloth_white
+1 head.eye cyl 12 6 12 12 5.12 cloth_white
+1 head.eye cyl 12 6 13 13 4.92 cloth_white
+1 head.eye cyl 12 6 14 14 4.48 cloth_white
+1 head.eye cyl 12 6 15 15 3.72 cloth_white
+1 head.eye cyl 12 6 16 16 2.33 cloth_white
+1 head.eye box 9 9 10 14 14 10 roof_crimson
+1 head.eye box 10 10 11 13 13 11 glow_red
+1 head.eye box 11 10 11 12 13 11 window
+1 head.eye box 9 9 1 14 14 1 roof_crimson
+1 head.eye box 10 10 0 13 13 0 glow_red
+1 head.eye box 11 10 0 12 13 0 window
+1 head box 9 6 5 14 6 7 obsidian
+1 head box 8 17 4 15 18 7 roof_crimson

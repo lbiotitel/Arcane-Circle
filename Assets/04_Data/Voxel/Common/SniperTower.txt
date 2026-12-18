@@ -5,6 +5,10 @@ piece sniper_tower
 head 6 16 12
 muzzle 6 20 23
 
+# 발사 동작
+part gun 6 20 12
+move gun slide -3
+
 # 바닥
 1 box 0 0 12 11 1 23 stone_gold
 1 box 0 0 0 11 1 11 stone_gold
@@ -48,14 +52,14 @@ muzzle 6 20 23
 
 # 긴 총
 1 head box 5 16 11 6 18 12 iron
-1 head box 5 18 5 6 20 9 wood
-1 head box 5 19 9 6 20 15 wood
-1 head box 5 20 14 6 20 22 steel
-1 head box 5 22 9 6 22 13 brass
-1 head box 5 21 11 6 21 11 iron
-1 head box 5 22 8 6 22 8 glow_blue
-1 head box 4 18 5 7 20 8 wood
-1 head box 4 22 9 7 23 13 brass
-1 head box 5 22 8 6 23 8 glow_blue
-1 head box 4 19 21 7 21 23 iron
-1 head box 4 20 15 7 20 15 gold
+1 head.gun box 5 18 5 6 20 9 wood
+1 head.gun box 5 19 9 6 20 15 wood
+1 head.gun box 5 20 14 6 20 22 steel
+1 head.gun box 5 22 9 6 22 13 brass
+1 head.gun box 5 21 11 6 21 11 iron
+1 head.gun box 5 22 8 6 22 8 glow_blue
+1 head.gun box 4 18 5 7 20 8 wood
+1 head.gun box 4 22 9 7 23 13 brass
+1 head.gun box 5 22 8 6 23 8 glow_blue
+1 head.gun box 4 19 21 7 21 23 iron
+1 head.gun box 4 20 15 7 20 15 gold

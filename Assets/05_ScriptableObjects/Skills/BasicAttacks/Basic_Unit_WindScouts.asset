@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Basic_Unit_WindScouts
+  m_EditorClassIdentifier: Game::Skills.BasicAttackSkillData
+  id: Unit_WindScouts
+  displayName: "\uB2EC\uBE5B \uAE30\uBCD1 \uB9C8\uAD6C\uAC04 \uACF5\uACA9"
+  description: 
+  grade: 0
+  icon: {fileID: 0}
+  element: 0
+  vfx: {fileID: 11400000, guid: 95c0033e21fe4334fa8255762c937f45, type: 2}
+  castSfxKey: 
+  hitSfxKey: 
+  skillEffects:
+  - rid: 5861278098295095711
+  skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095711
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

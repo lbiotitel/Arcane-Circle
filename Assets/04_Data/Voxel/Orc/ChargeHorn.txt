@@ -1,0 +1,28 @@
+# 돌격 뿔피리 (오크 지원 장치, 가로 2칸) — 나무 틀에 걸린 거대한 굽은 뿔피리
+size 24 15 12
+levels 1
+piece charge_horn
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 나무 틀
+1 box 2 2 4 3 12 7 wood_crude
+1 box 2 13 4 3 13 7 bone
+1 box 20 2 4 21 12 7 wood_crude
+1 box 20 13 4 21 13 7 bone
+1 box 2 12 5 21 12 6 wood_dark
+
+# 굽은 뿔피리
+1 box 4 7 4 15 9 7 horn
+1 box 16 6 3 18 10 8 horn
+1 box 19 5 2 19 11 9 horn
+1 box 19 6 3 19 10 8 window
+1 box 2 8 5 3 8 6 bone
+1 box 8 7 4 8 9 7 gold
+1 box 13 7 4 13 9 7 gold
+1 box 10 9 4 11 11 4 rope
+1 box 1 2 0 1 11 0 wood_dark
+1 box 2 7 0 4 10 0 cloth_red
+1 box 1 12 0 1 12 0 bone

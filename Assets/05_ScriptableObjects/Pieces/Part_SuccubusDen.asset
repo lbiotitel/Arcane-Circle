@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SuccubusDen
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: succubus_den
+  displayName: "\uC11C\uD050\uBC84\uC2A4 \uAC70\uCC98"
+  grade: 1
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: 5\uBC88\uC9F8 \uBA85\uC911\uB9C8\uB2E4
+    \uC801 \uBCD1\uC0AC 1\uBA85\uC744 3\uCD08 \uB3D9\uC548 \uC6B0\uB9AC \uD3B8\uC73C\uB85C
+    \uB9CC\uB4E0\uB2E4"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 6cc9f9016f8cfff45b588b95421466bd, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8982ebe8205a85149a19588ed5bbe311, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 7320888846311269015, guid: 8a16b477aa94f944684fa3f507486d2d, type: 3}
+  unitAttack: {fileID: 11400000, guid: 6b16895cb53d5e3408aee17c8f3ca989, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.6200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.7999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 2
+  unitCooldown: 14
+  energyCost: 5.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: cf26acf7347c90742a2351259ddf07e1, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: -740531375, guid: 5f687ba5677c0bd43931250db0fce98d, type: 3}
+  references:
+    version: 2
+    RefIds: []

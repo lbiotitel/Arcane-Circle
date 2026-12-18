@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_GrappleLadder
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: grapple_ladder
+  displayName: "\uAC08\uACE0\uB9AC \uC0AC\uB2E4\uB9AC"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9
+    \uC18D\uB3C4 +30% ; \uC801 \uAE30\uBB3C\uC744 5\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4:
+    \uD589\uB3D9\uB825 1 \uD68C\uBCF5"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 9274d7f98ce694446942f4716f430e4c, type: 3}
+  blockIcon: {fileID: 21300000, guid: 640d4a82d3d37dc49abc7908d16f5d58, type: 3}
+  color: {r: 0.76862746, g: 0.6039216, b: 0.38431373, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278098295095456
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 08000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 5
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095457
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 7177492059364127670, guid: 540b7505e769c7e45baec9572c478115, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095456
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 55
+        value: 0.3
+        max: 0
+        status: 0
+    - rid: 5861278098295095457
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 1

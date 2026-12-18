@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC554\uC0B4\uB2E8 \uC9C0\uBD80"
   grade: 2
   description: 
-  price: 55
+  price: 6
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 1c24b3e76c770914b94c977937a3f0a7, type: 3}
   color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 0000000005000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -40,19 +40,62 @@ MonoBehaviour:
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7135594931848201723, guid: 559d49bf7a4d3e040b6c9301a9001c1b, type: 3}
-  unitAttack: {fileID: 11400000, guid: 6287d0839b19f7246b2b5981acf77e60, type: 2}
+  unitAttack: {fileID: 11400000, guid: c40009c7932a09d448cfed17ea9b999f, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.2799999713897705
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 5.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 3
   unitCooldown: 13
   energyCost: 6.5
   unitLifetime: 18
-  unitRange: 2
   unitAnimator: {fileID: 22100000, guid: 95aeb10a06515b4408afc18787020319, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: -271962912, guid: dce70a0a43842ad46a35280a54ab629a, type: 3}
   references:
     version: 2
     RefIds:
@@ -63,11 +106,14 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 33
@@ -81,11 +127,14 @@ MonoBehaviour:
         kinds: 
         tags: 
         grades: 
+        nameKey: 
+        duplicatesOnly: 0
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         trait: 30

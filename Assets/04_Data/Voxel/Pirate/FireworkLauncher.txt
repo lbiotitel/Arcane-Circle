@@ -5,6 +5,10 @@ piece firework_launcher
 head 18 7 18
 muzzle 18 14 24
 
+# 발사 동작
+part tube 18 13 12
+move tube slide -2
+
 # 바닥
 1 box 0 0 12 35 1 23 stone_dark
 1 box 12 0 0 23 1 11 stone_dark
@@ -39,12 +43,12 @@ muzzle 18 14 24
 1 box 18 11 1 21 15 1 cloth_orange
 
 # 발사관 묶음
-1 head box 15 11 12 16 12 22 cloth_red
-1 head box 19 11 12 20 12 22 cloth_blue
-1 head box 17 11 12 18 12 22 cloth_orange
+1 head.tube box 15 11 12 16 12 22 cloth_red
+1 head.tube box 19 11 12 20 12 22 cloth_blue
+1 head.tube box 17 11 12 18 12 22 cloth_orange
 1 head box 14 7 12 21 10 21 iron
-1 head box 15 14 12 16 15 22 cloth_green
-1 head box 19 14 12 20 15 22 cloth_purple
-1 head box 17 14 12 18 15 23 cloth_red
+1 head.tube box 15 14 12 16 15 22 cloth_green
+1 head.tube box 19 14 12 20 15 22 cloth_purple
+1 head.tube box 17 14 12 18 15 23 cloth_red
 1 head box 13 8 14 13 16 19 brass
 1 head box 22 8 14 22 16 19 brass

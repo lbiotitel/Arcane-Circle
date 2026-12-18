@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC601\uAD6C \uAE30\uAD00"
   grade: 4
   description: 
-  price: 120
+  price: 10
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: f0c186576f8597142847e6ff7a633cef, type: 3}
   color: {r: 0.65, g: 0.37, b: 0.41, a: 1}
   kind: 3
-  tags: 0400000003000000
+  tags: 03000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -37,17 +37,17 @@ MonoBehaviour:
   stats:
   - type: 32
     modType: 0
-    value: 3
+    value: 2
   rules: []
   abilities:
-  - trigger: 18
+  - trigger: 1
     triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
+    triggerArea: 5
+    triggerKinds: 01000000
     triggerTags: 
     filtersStatus: 0
     triggerStatus: 0
-    every: 60
+    every: 30
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -57,29 +57,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 5
+    targetArea: 4
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
-    - rid: 5861278050403483904
+    - rid: 5861278098295095576
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 4235642486599440333, guid: 385d47b4c876db345acd6a28fc301125, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483904
-      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278098295095576
+      type: {class: ChargeEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
-        amount: 10
-        toSource: 0
+        kind: 5
+        amount: 5

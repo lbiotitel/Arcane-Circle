@@ -5,6 +5,13 @@ piece shortbow_turret
 head 6 9 6
 muzzle 6 11 11.5
 
+# 발사 동작
+part string 6 11.5 6
+part arrow 6 11.5 4
+move string slide 2
+move arrow hide
+move head slide -1
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 
@@ -38,9 +45,9 @@ muzzle 6 11 11.5
 1 head box 9 10 7 9 11 8 leaf_jade
 1 head box 1 10 6 1 11 7 leaf_jade
 1 head box 10 10 6 10 11 7 leaf_jade
-1 head box 1 11 6 10 11 6 cloth_white
+1 head.string box 1 11 6 10 11 6 cloth_white
 1 head box 1 10 6 1 11 6 gold
 1 head box 10 10 6 10 11 6 gold
-1 head box 5 11 4 6 11 9 bark_pale
-1 head box 5 11 10 6 12 11 steel
-1 head box 5 12 4 6 12 5 cloth_jade
+1 head.arrow box 5 11 4 6 11 9 bark_pale
+1 head.arrow box 5 11 10 6 12 11 steel
+1 head.arrow box 5 12 4 6 12 5 cloth_jade

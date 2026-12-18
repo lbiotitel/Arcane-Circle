@@ -1,0 +1,21 @@
+# 나무 주사위 (해적 지원 장치, 1칸) — 술통 위 커다란 나무 주사위
+size 12 15 12
+levels 1
+piece wooden_die
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 술통
+1 cyl 6 6 2 6 4.4 hull
+1 cyl 6 6 3 3 4.4 iron
+1 cyl 6 6 5 5 4.4 iron
+
+# 주사위
+1 box 3 7 3 8 12 8 wood
+1 box 3 7 3 8 7 8 wood_dark
+1 box 4 8 2 4 8 2 cloth_black
+1 box 7 11 2 7 11 2 cloth_black
+1 box 5 10 2 5 10 2 cloth_black
+1 box 6 9 2 6 9 2 cloth_black
+1 box 5 13 5 6 13 6 cloth_red

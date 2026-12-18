@@ -21,6 +21,12 @@ MonoBehaviour:
   vfx: {fileID: 11400000, guid: a7b9e8cd34b2ebc4f89a61519876c1f2, type: 2}
   castSfxKey: Audio/SFX/Skill/IceSpear_Cast
   hitSfxKey: Audio/SFX/Skill/IceSpear_Hit
-  effects:
-  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  skillEffects:
+  - rid: 5861278098295095761
   skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095761
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

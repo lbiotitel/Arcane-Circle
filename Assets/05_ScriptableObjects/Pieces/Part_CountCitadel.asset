@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_CountCitadel
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: count_citadel
+  displayName: "\uBC31\uC791\uC758 \uC131\uCC44"
+  grade: 3
+  description: "\uBAA8\uB4E0 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uC900 \uD53C\uD574\uC758
+    6%\uB9CC\uD07C \uD68C\uBCF5 ; \uB118\uCE5C \uD68C\uBCF5: \uBCF4\uD638\uB9C9\uC774
+    \uB41C\uB2E4 (\uCD5C\uB300 \uCCB4\uB825\uC758 30%\uAE4C\uC9C0)"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: e65f0df2ed392b244b3dc08ef125967d, type: 3}
+  blockIcon: {fileID: 21300000, guid: d21e5c5f9a06fcd45aecfce1fd553efe, type: 3}
+  color: {r: 0.8, g: 0.78, b: 0.7, a: 1}
+  kind: 5
+  tags: 03000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 50
+  stats: []
+  rules:
+  - rid: 5861278098295095604
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 0100000008000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095605
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 8665765331902934491, guid: ea736c8ee4c91b64cbdbbaaadd54b4db, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095604
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 26
+        value: 1
+        max: 0
+        status: 0
+    - rid: 5861278098295095605
+      type: {class: LifestealEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        ratio: 0.06
+        toWagon: 1

@@ -1,0 +1,31 @@
+# 돌림판 (해적 지원 장치, 가로 2칸) — 색 칸을 칠한 큰 돌림판과 화살 바늘
+size 24 24 12
+levels 1
+piece fortune_wheel
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 받침 틀
+1 box 2 2 6 21 3 9 hull
+1 box 5 4 7 6 10 8 wood_dark
+1 box 17 4 7 18 10 8 wood_dark
+
+# 돌림판
+1 box 6 5 6 7 20 6 cloth_red
+1 box 8 5 6 9 20 6 gold
+1 box 10 5 6 11 20 6 cloth_teal
+1 box 12 5 6 13 20 6 cloth_black
+1 box 14 5 6 15 20 6 cloth_red
+1 box 16 5 6 17 20 6 gold
+1 box 5 9 6 18 16 6 cloth_white
+1 box 7 6 6 16 19 6 air
+1 box 7 6 6 9 19 6 cloth_red
+1 box 10 6 6 13 19 6 gold
+1 box 14 6 6 16 19 6 cloth_teal
+1 box 5 8 6 6 17 6 cloth_black
+1 box 17 8 6 18 17 6 cloth_black
+1 box 11 12 5 12 13 5 brass
+1 box 11 21 5 12 22 6 gold
+1 box 11 20 5 12 20 5 glow_gold

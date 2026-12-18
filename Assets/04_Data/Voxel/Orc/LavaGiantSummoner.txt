@@ -1,0 +1,39 @@
+# 용암 거인 소환사 (오크 막사, 5칸) — 용암 웅덩이에서 솟는 거인과 앞 칸 주술사 단
+size 24 26 36
+levels 1
+piece lava_giant_summoner
+
+# 받침
+1 box 0 0 24 11 1 35 orc_stone_iron
+1 box 12 0 24 23 1 35 orc_stone_iron
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 용암 웅덩이 (뒤 네 칸)
+1 box 1 2 13 22 3 34 basalt
+1 box 3 3 15 20 3 32 lava
+
+# 솟는 용암 거인
+1 box 8 4 22 11 10 26 basalt_lava
+1 box 12 4 22 15 10 26 basalt_lava
+1 box 6 11 21 17 18 27 basalt_lava
+1 box 6 11 21 17 12 27 basalt
+1 box 4 12 22 5 18 26 basalt_lava
+1 box 18 12 22 19 18 26 basalt_lava
+1 box 9 19 22 14 24 26 basalt_lava
+1 box 10 21 21 10 21 21 glow_amber
+1 box 13 21 21 13 21 21 glow_amber
+1 box 9 19 21 9 20 21 obsidian
+1 box 14 19 21 14 20 21 obsidian
+1 box 4 4 20 19 5 30 lava
+
+# 주술사 단 (앞 오른쪽 칸)
+1 box 14 2 2 21 4 9 orc_stone
+1 box 17 5 5 18 12 6 wood_dark
+1 box 16 14 5 19 15 5 bone
+1 box 17 13 5 18 16 5 bone
+1 box 17 15 5 17 15 5 window
+1 box 18 15 5 18 15 5 window
+1 box 17 17 5 17 17 5 glow_amber
+1 box 15 5 3 16 6 4 fire

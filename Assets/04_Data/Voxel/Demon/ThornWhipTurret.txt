@@ -5,6 +5,10 @@ piece thorn_whip_turret
 head 6 9 6
 muzzle 6 15 11.5
 
+# 발사 동작
+part whip 6 9 5
+move whip swing 28
+
 # 받침
 1 box 0 0 0 11 1 11 basalt_lava
 
@@ -29,26 +33,26 @@ muzzle 6 15 11.5
 
 # 머리: 채찍 줄기
 1 head cyl 6 6 8 8 3.2 obsidian
-1 head box 4 9 3 7 12 6 roof_crimson
-1 head box 4 13 2 7 16 4 roof_crimson
-1 head box 4 17 3 7 19 6 cloth_crimson
-1 head box 4 17 7 7 19 8 roof_crimson
-1 head box 5 15 8 6 18 9 cloth_crimson
-1 head box 5 14 9 6 16 10 cloth_crimson
-1 head box 5 15 11 6 15 11 steel
+1 head.whip box 4 9 3 7 12 6 roof_crimson
+1 head.whip box 4 13 2 7 16 4 roof_crimson
+1 head.whip box 4 17 3 7 19 6 cloth_crimson
+1 head.whip box 4 17 7 7 19 8 roof_crimson
+1 head.whip box 5 15 8 6 18 9 cloth_crimson
+1 head.whip box 5 14 9 6 16 10 cloth_crimson
+1 head.whip box 5 15 11 6 15 11 steel
 
 # 가시
-1 head box 2 11 4 3 11 4 horn
-1 head box 8 11 4 9 11 4 horn
-1 head box 2 15 3 3 15 3 horn
-1 head box 8 15 3 9 15 3 horn
-1 head box 3 18 5 3 18 5 horn
-1 head box 8 18 5 8 18 5 horn
-1 head box 3 18 8 3 18 8 horn
-1 head box 8 18 8 8 18 8 horn
-1 head box 5 20 4 6 21 4 horn
-1 head box 5 20 7 6 20 7 horn
-1 head box 5 14 0 6 14 1 horn
-1 head box 5 10 1 6 10 2 horn
-1 head box 4 16 9 4 16 9 horn
-1 head box 7 16 9 7 16 9 horn
+1 head.whip box 2 11 4 3 11 4 horn
+1 head.whip box 8 11 4 9 11 4 horn
+1 head.whip box 2 15 3 3 15 3 horn
+1 head.whip box 8 15 3 9 15 3 horn
+1 head.whip box 3 18 5 3 18 5 horn
+1 head.whip box 8 18 5 8 18 5 horn
+1 head.whip box 3 18 8 3 18 8 horn
+1 head.whip box 8 18 8 8 18 8 horn
+1 head.whip box 5 20 4 6 21 4 horn
+1 head.whip box 5 20 7 6 20 7 horn
+1 head.whip box 5 14 0 6 14 1 horn
+1 head.whip box 5 10 1 6 10 2 horn
+1 head.whip box 4 16 9 4 16 9 horn
+1 head.whip box 7 16 9 7 16 9 horn

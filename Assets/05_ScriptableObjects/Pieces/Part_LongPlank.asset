@@ -15,8 +15,8 @@ MonoBehaviour:
   id: long_plank
   displayName: "\uAE34 \uD310\uC790"
   grade: 0
-  description: 
-  price: 25
+  description: "\uB9C8\uCC28 \uBC14\uB2E5\uC744 \uB113\uD78C\uB2E4 (2\uCE78)"
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}

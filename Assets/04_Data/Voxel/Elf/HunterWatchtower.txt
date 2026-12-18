@@ -5,6 +5,13 @@ piece hunter_watchtower
 head 6 16 17
 muzzle 6 18.5 23
 
+# 발사 동작
+part string 6 18.5 16
+part arrow 6 18.5 15
+move string slide 2
+move arrow hide
+move head slide -1
+
 # 받침
 1 box 0 0 0 11 1 11 elf_stone_gold
 1 box 0 0 12 11 1 23 elf_stone_gold
@@ -97,10 +104,10 @@ muzzle 6 18.5 23
 1 head box 10 17 17 10 18 18 bark
 1 head box 0 17 16 0 18 17 bark
 1 head box 11 17 16 11 18 17 bark
-1 head box 0 18 16 11 18 16 cloth_white
+1 head.string box 0 18 16 11 18 16 cloth_white
 1 head box 0 17 16 0 18 16 gold
 1 head box 11 17 16 11 18 16 gold
-1 head box 5 18 15 6 18 20 bark_pale
-1 head box 5 18 21 6 19 22 steel
-1 head box 5 19 15 6 19 16 cloth_jade
-1 head box 5 19 15 6 20 16 cloth_jade
+1 head.arrow box 5 18 15 6 18 20 bark_pale
+1 head.arrow box 5 18 21 6 19 22 steel
+1 head.arrow box 5 19 15 6 19 16 cloth_jade
+1 head.arrow box 5 19 15 6 20 16 cloth_jade

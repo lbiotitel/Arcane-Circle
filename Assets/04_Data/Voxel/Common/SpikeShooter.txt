@@ -5,6 +5,11 @@ piece spike_shooter
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part spike 6 13.5 9
+move spike hide
+move head pulse 1.15
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -20,7 +25,7 @@ muzzle 6 13 11
 1 head cyl 6 6 10 10 2.6 leaf_deep
 1 head cyl 6 6 11 15 3.8 leaf_deep
 1 head cyl 6 6 16 16 2.8 leaf_deep
-1 head box 5 13 9 6 13 11 steel
+1 head.spike box 5 13 9 6 13 11 steel
 1 head box 5 13 0 6 13 2 steel
 1 head box 0 13 5 2 13 6 steel
 1 head box 9 13 5 11 13 6 steel

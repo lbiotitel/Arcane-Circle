@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SwiftRunestone
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: swift_runestone
+  displayName: "\uC9C8\uC8FC\uC758 \uB8EC\uC11D"
+  grade: 1
+  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9 \uC18D\uB3C4 +1.5%
+    (\uD310\uB9C8\uB2E4 \uB204\uC801)"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 01d9db7888d067e43b9c9463d0621b5b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 177cbdfc68a542d4792f1642932dd0c8, type: 3}
+  color: {r: 0.85, g: 0.3, b: 0.35, a: 1}
+  kind: 6
+  tags: 04000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278071001448616
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 8849528035499911197, guid: a5e568849e3736e44916318895cada91, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448616
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.015
+        growing: 1
+        condition: 0

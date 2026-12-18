@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShadowCabin
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: shadow_cabin
+  displayName: "\uADF8\uB9BC\uC790 \uC120\uC2E4"
+  grade: 1
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uB098\uC628 \uB4A4 3\uCD08 \uB3D9\uC548
+    \uACF5\uACA9\uBC1B\uC9C0 \uC54A\uB294\uB2E4, \uCCAB \uACF5\uACA9\uC740 \uBC18\uB4DC\uC2DC
+    \uCE58\uBA85\uD0C0"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 0adddfa78e5133b49a53e6bb5d56a818, type: 3}
+  blockIcon: {fileID: 21300000, guid: bdd3524c6cf78c54b90f566304cb6b6d, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats: []
+  rules:
+  - rid: 5861278098295095461
+  - rid: 5861278098295095462
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 2476518098186165764, guid: e0593b7e7b6656740aaa5f7b4e570b81, type: 3}
+  unitAttack: {fileID: 11400000, guid: a312b790af6fc6646a3730251b8003a3, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.9900000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 4.300000190734863
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 12
+  energyCost: 5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 331a6d2e570940745a2f006fcbecf365, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 101272651, guid: 4f3c9f6f14d454f4089ac9ac4f8c09d1, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095461
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 65
+        value: 3
+        max: 0
+        status: 0
+    - rid: 5861278098295095462
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 30
+        value: 0
+        max: 0
+        status: 0

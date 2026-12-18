@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_GhoulDen
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: ghoul_den
+  displayName: "\uAD6C\uC6B8 \uAD74"
+  grade: 1
+  description: 
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: c8e5d349e9f62ca42938fdda85342863, type: 3}
+  blockIcon: {fileID: 21300000, guid: 878a840073d497949ae87d4921d3d53f, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 35
+  stats: []
+  rules:
+  - rid: 5861278098295095911
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 5767648693861676566, guid: 19cdc7ac75ebeff41a3935192d20c214, type: 3}
+  unitAttack: {fileID: 11400000, guid: a3ff57d4dab576b4592b02209398bfa0, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.6800000071525574
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.15000000596046448
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 6.099999904632568
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 11
+  energyCost: 5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: e6774ba5e8087db47a191e78f1d02713, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 8328986434990361055, guid: 49a6087285c55d7429bd2ceeca3dbf64, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095911
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 37
+        value: 1
+        max: 0
+        status: 0

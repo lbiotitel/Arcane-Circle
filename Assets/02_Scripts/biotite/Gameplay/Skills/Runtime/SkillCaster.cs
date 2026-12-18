@@ -18,10 +18,21 @@ namespace Skills
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
         private readonly List<IDamageable> hitBuffer = new List<IDamageable>();   // 한 번 판정에서 맞은 적
         private readonly List<Vector3> impactBuffer = new List<Vector3>();        // 한 번 판정에서 도착 VFX를 낼 위치
+        private readonly List<(SkillContext context, int left, float wait)> bursts = new List<(SkillContext context, int left, float wait)>();   // 연발로 남은 발 수와 다음 발까지 시간
+        private readonly HashSet<Projectile> followUps = new HashSet<Projectile>();   // 연발의 뒷발, 피해 없이 보여 주기만 한다
+        private float rate = 1f;     // 지금 평타 간격이 흐르는 빠르기
         private bool dirty = true;   // 목록이 바뀌어 다시 만들어야 하는지
 
         public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
         public bool IsBasicAttackReady => basicAttack != null && basicAttack.IsReady;   // 평타 간격이 지났는지
+        public Vector3? BeamPoint   // 뿜는 중인 빔이 향한 곳, 없으면 null
+        {
+            get
+            {
+                foreach (Projectile projectile in projectiles) if (projectile.IsBeaming) return projectile.EndPosition;
+                return null;
+            }
+        }
         public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
         /// <summary>시전자를 받아 만든다.</summary>
@@ -82,7 +93,9 @@ namespace Skills
         /// <param name="attackRate">평타 간격이 흐르는 빠르기 (투사체는 그대로)</param>
         public void Tick(float deltaTime, float attackRate = 1f)
         {
+            rate = attackRate;
             basicAttack?.Tick(deltaTime * attackRate, self);
+            TickBursts(deltaTime);
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 if (i >= projectiles.Count) continue;   // 앞선 판정에서 Stop이 불려 목록이 줄었으면 건너뛴다
@@ -90,11 +103,13 @@ namespace Skills
                 hitBuffer.Clear();
                 impactBuffer.Clear();
                 bool finished = projectile.Tick(deltaTime, hitBuffer, impactBuffer);
-                ApplyStrike(projectile.Context);
+                if (followUps.Contains(projectile)) hitBuffer.Clear();   // 연발 뒷발은 도착 VFX만 낸다
+                ApplyStrike(projectile.Context, projectile);
                 if (i >= projectiles.Count || projectiles[i] != projectile) continue;   // 맞힌 결과로 Stop이 불려 이미 정리됨
                 if (finished)
                 {
                     projectiles.RemoveAt(i);
+                    followUps.Remove(projectile);
                     pools[projectile.Prefab].Release(projectile.Instance);
                 }
             }
@@ -112,26 +127,74 @@ namespace Skills
             }
         }
 
-        /// <summary>시전 효과음을 내고, VFX 프리팹이 있으면 풀에서 꺼내 투사체로 날리고 없으면 바로 판정한다.</summary>
+        /// <summary>첫 발을 쏘고, 연발이면 남은 발을 간격마다 쏘도록 맡긴다 (피해와 명중은 첫 발에만 있다).</summary>
         /// <param name="context">시전 정보</param>
         public void Launch(SkillContext context)
+        {
+            LaunchShot(context);
+            int shots = context.Data.Vfx.ShotsPerCast;
+            if (shots > 1) bursts.Add((context, shots - 1, context.Data.Vfx.ShotInterval));
+        }
+
+        /// <summary>연발로 남은 발을 간격이 될 때마다 쏜다.</summary>
+        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
+        private void TickBursts(float deltaTime)
+        {
+            for (int i = bursts.Count - 1; i >= 0; i--)
+            {
+                (SkillContext context, int left, float wait) burst = bursts[i];
+                burst.wait -= deltaTime;
+                if (burst.wait > 0f)
+                {
+                    bursts[i] = burst;
+                    continue;
+                }
+                bursts.RemoveAt(i);
+                if (burst.context.Self == null || burst.context.Self.IsDead) continue;
+                Projectile followUp = LaunchShot(burst.context);
+                if (followUp != null) followUps.Add(followUp);
+                if (burst.left > 1) bursts.Add((burst.context, burst.left - 1, burst.context.Data.Vfx.ShotInterval));
+            }
+        }
+
+        /// <summary>시전 효과음을 내고, VFX 프리팹이 있으면 풀에서 꺼내 투사체로 날리고 없으면 바로 판정한다.</summary>
+        /// <param name="context">시전 정보</param>
+        /// <returns>날린 투사체, 바로 판정했으면 null</returns>
+        private Projectile LaunchShot(SkillContext context)
         {
             PlaySfx(context.Data.CastSfxKey);
             GameObject prefab = context.Data.Vfx.Prefab;
             if (prefab != null)
             {
-                projectiles.Add(new Projectile(context, GetPool(prefab, context.Data.Vfx.Scale).Get(), prefab, self.TargetMask));
-                return;
+                Projectile projectile = new Projectile(context, GetPool(prefab, context.Data.Vfx.Scale).Get(), prefab, self.TargetMask, GetBeamLimit());
+                projectiles.Add(projectile);
+                return projectile;
             }
             hitBuffer.Clear();
             impactBuffer.Clear();
             Projectile.StrikeInstant(context, self.TargetMask, hitBuffer, impactBuffer);
-            ApplyStrike(context);
+            ApplyStrike(context, null);
+            return null;
         }
 
-        /// <summary>날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
+        /// <summary>빔이 다음 평타와 겹치지 않을 최대 시간을 구한다.</summary>
+        /// <returns>지금 평타 간격 (초)</returns>
+        private float GetBeamLimit()
+        {
+            return basicAttack != null && basicAttack.Interval > 0f && rate > 0f ? basicAttack.Interval / rate : float.MaxValue;
+        }
+
+        /// <summary>뿜던 빔의 판정과 방출을 바로 끝낸다 (남은 불길은 자연스럽게 사라진다).</summary>
+        public void StopBeams()
+        {
+            foreach (Projectile projectile in projectiles) if (projectile.IsBeaming) projectile.Arrive();
+        }
+
+        /// <summary>남은 연발을 버리고 날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
         public void Stop()
         {
+            bursts.Clear();
+            followUps.Clear();
             foreach (Projectile projectile in projectiles)
             {
                 if (projectile.Instance != null) pools[projectile.Prefab].Release(projectile.Instance);
@@ -147,6 +210,8 @@ namespace Skills
         /// <summary>풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
         public void Dispose()
         {
+            bursts.Clear();
+            followUps.Clear();
             foreach (Projectile projectile in projectiles)
             {
                 if (projectile.Instance != null)
@@ -193,7 +258,8 @@ namespace Skills
 
         /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
         /// <param name="context">시전 정보</param>
-        private void ApplyStrike(SkillContext context)
+        /// <param name="projectile">때린 투사체, 바로 판정했으면 null</param>
+        private void ApplyStrike(SkillContext context, Projectile projectile)
         {
             if (impactBuffer.Count == 0 && hitBuffer.Count == 0) return;
             foreach (Vector3 position in impactBuffer) SpawnImpact(context.Data.Vfx, position);
@@ -201,7 +267,8 @@ namespace Skills
             double perHit = context.SkillDamage / context.Data.Vfx.HitsPerCast;
             foreach (IDamageable target in hitBuffer)
             {
-                SkillContext hit = context.WithHit(target, perHit);
+                if (!self.CanHit(target)) continue;
+                SkillContext hit = context.WithHit(target, perHit, projectile != null ? projectile.TakeHitWeight(target) : 1);
                 foreach (SkillEffect effect in context.Data.Effects)
                     if (effect != null) effect.Apply(hit);
             }

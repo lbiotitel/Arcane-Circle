@@ -1,0 +1,27 @@
+# 주사위 탑 (해적 지원 장치, 세로 2칸) — 주사위를 굴려 내리는 나무 탑과 앞 칸 주사위 판
+size 12 28 24
+levels 1
+piece dice_tower
+
+# 받침
+1 box 0 0 12 11 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+
+# 나무 탑 (뒤 칸)
+1 box 2 2 14 9 20 21 hull
+1 box 2 10 14 9 10 21 gold
+1 box 1 21 13 10 21 22 deck
+1 gable 1 22 13 10 22 x roof_teal
+1 box 4 2 13 7 5 13 window
+
+# 주사위 판 (앞 칸)
+1 box 1 2 1 10 3 11 cloth_teal
+1 box 1 2 1 10 2 11 gold
+1 box 2 4 3 4 6 5 cloth_white
+1 box 3 5 2 3 5 2 cloth_black
+1 box 3 6 4 3 6 4 cloth_black
+1 box 3 6 4 3 6 4 cloth_black
+1 box 6 4 6 8 6 8 cloth_red
+1 box 7 5 5 7 5 5 cloth_white
+1 box 7 6 7 7 6 7 cloth_white
+1 box 7 6 7 7 6 7 cloth_white

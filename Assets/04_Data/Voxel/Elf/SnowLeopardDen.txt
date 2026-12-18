@@ -1,0 +1,53 @@
+# 눈표범 우리 — 눈 덮인 바위굴 앞의 눈표범 두 마리
+size 24 20 12
+levels 1
+piece snow_leopard_den
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 눈 바위굴
+1 box 2 2 8 21 9 11 stone
+1 box 3 10 8 20 11 11 cloth_white
+1 box 6 12 9 17 13 11 cloth_white
+1 box 8 2 7 15 7 8 window
+1 box 1 2 9 1 7 10 crystal
+1 box 22 2 9 22 6 10 crystal
+1 box 4 9 7 19 9 7 glow_ice
+
+# 눈표범
+1 box 4 2 4 4 4 4 smoke
+1 box 7 2 4 7 4 4 smoke
+1 box 4 2 6 4 4 6 smoke
+1 box 7 2 6 7 4 6 smoke
+1 box 4 4 3 7 7 7 cloth_white
+1 box 4 6 1 7 9 4 cloth_white
+1 box 5 6 0 6 7 0 smoke
+1 box 4 8 1 4 8 1 glow_ice
+1 box 7 8 1 7 8 1 glow_ice
+1 box 4 10 3 4 10 4 smoke
+1 box 7 10 3 7 10 4 smoke
+1 box 5 7 8 6 8 9 cloth_white
+1 box 4 5 5 4 5 5 iron
+1 box 7 4 4 7 4 4 iron
+1 box 5 7 3 5 7 3 iron
+1 box 6 7 2 6 7 2 iron
+1 box 5 5 6 5 5 6 iron
+1 box 16 2 4 16 4 4 smoke
+1 box 19 2 4 19 4 4 smoke
+1 box 16 2 6 16 4 6 smoke
+1 box 19 2 6 19 4 6 smoke
+1 box 16 4 3 19 7 7 cloth_white
+1 box 16 6 1 19 9 4 cloth_white
+1 box 17 6 0 18 7 0 smoke
+1 box 16 8 1 16 8 1 glow_ice
+1 box 19 8 1 19 8 1 glow_ice
+1 box 16 10 3 16 10 4 smoke
+1 box 19 10 3 19 10 4 smoke
+1 box 17 7 8 18 8 9 cloth_white
+1 box 16 5 5 16 5 5 iron
+1 box 19 4 4 19 4 4 iron
+1 box 17 7 3 17 7 3 iron
+1 box 18 7 2 18 7 2 iron
+1 box 17 5 6 17 5 6 iron

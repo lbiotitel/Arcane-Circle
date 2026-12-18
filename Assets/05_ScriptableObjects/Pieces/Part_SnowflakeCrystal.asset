@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_SnowflakeCrystal
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: snowflake_crystal
+  displayName: "\uB208\uAF43 \uC218\uC815"
+  grade: 1
+  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC774 4\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4:
+    \uB454\uD654\uB97C \uAC74\uB2E4"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 9e1f4864081b11c4891d406449d164fe, type: 3}
+  blockIcon: {fileID: 21300000, guid: 679075bc9aa7ed7408ebd88ef55cee39, type: 3}
+  color: {r: 0.77, g: 0.79, b: 0.65, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 4
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    effects:
+    - rid: 5861278071001448645
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 3555833150887704240, guid: 1440b203f25b7c846a5e186d0f9f53a0, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448645
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 1
+        place: 0
+        burnMultiplier: 0

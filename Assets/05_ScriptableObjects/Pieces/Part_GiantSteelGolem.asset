@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_GiantSteelGolem
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: giant_steel_golem
+  displayName: "\uAC70\uB300 \uAC15\uCCA0 \uACE8\uB818"
+  grade: 3
+  description: "20\uCD08\uB9C8\uB2E4 \uACE8\uB818 1\uBA85 \uC18C\uD658 ; \uC6B0\uB9AC
+    \uD3EC\uD0D1\uC774 25\uBC88 \uACF5\uACA9\uD560 \uB54C\uB9C8\uB2E4: \uACE8\uB818
+    \uACF5\uACA9\uB825 +15%, \uCCB4\uB825 20% \uD68C\uBCF5"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: f4ee56d5c8d911043854f505d94e8f49, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1fba2137b1dd9e944905b8450d9d6b01, type: 3}
+  color: {r: 0.7490196, g: 0.47843137, b: 0.3019608, a: 1}
+  kind: 8
+  tags: 000000000300000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 60
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 01000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 25
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095569
+    - rid: 5861278098295095570
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 4275366092781256085, guid: 0149c3c78cd9f784c87a3e06bdd5aec4, type: 3}
+  unitAttack: {fileID: 11400000, guid: 9ef411c8c3682b5429b1265bf63db60d, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 4.599999904632568
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 93.0999984741211
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.399999976158142
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 1
+  unitCooldown: 20
+  energyCost: 8
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 6f7b6061288838145b546508520ecc37, type: 2}
+  unitMove: 0
+  unitScale: 2
+  unitIcon: {fileID: -1643567430, guid: cf85f40e7e77ffe40aa8bb3f8ec263bc, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095569
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.15
+        duration: 0
+        wholeRun: 0
+        max: 0
+    - rid: 5861278098295095570
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 8
+        ratio: 0

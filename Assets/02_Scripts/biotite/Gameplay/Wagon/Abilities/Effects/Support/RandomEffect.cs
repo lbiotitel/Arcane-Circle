@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 여러 효과 가운데 무작위로 하나를 낸다
+    [Serializable]
+    public class RandomEffect : AbilityEffect
+    {
+        [SerializeReference] private List<AbilityEffect> options = new List<AbilityEffect>();
+
+        /// <summary>효과 하나를 골라 낸다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(AbilityContext context)
+        {
+            if (options.Count > 0) options[UnityEngine.Random.Range(0, options.Count)]?.Run(context);
+        }
+
+        /// <summary>고를 효과들을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            List<string> lines = options.ConvertAll(option => option != null ? option.Line(scale) : string.Empty);
+            return $"{options.Count}개 중 하나: {string.Join(" / ", lines)}";
+        }
+    }
+}

@@ -1,0 +1,34 @@
+# 오우거 동굴 (오크 막사, 3칸 ㄱ자) — 바위 언덕의 큰 동굴 입구와 앞 칸 모닥불
+size 24 20 24
+levels 1
+piece ogre_cave
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 바위 언덕 (뒤 두 칸)
+1 box 1 2 13 22 10 22 stone_dark
+1 box 3 11 14 20 15 21 stone
+1 box 6 16 15 17 18 20 stone_dark
+1 box 4 2 12 11 9 12 stone
+1 box 5 2 12 10 8 12 window
+1 box 5 9 12 10 9 12 bone
+1 box 4 5 11 4 7 11 bone
+1 box 5 8 11 5 8 11 bone
+1 box 11 5 11 11 7 11 bone
+1 box 12 8 11 12 8 11 bone
+1 box 14 2 12 20 6 12 moss
+1 box 15 12 13 18 13 13 bone
+1 box 16 11 13 17 14 13 bone
+1 box 16 13 13 16 13 13 window
+1 box 17 13 13 17 13 13 window
+
+# 앞 칸 모닥불과 뼈 무더기
+1 box 3 2 3 8 2 8 stone_dark
+1 box 4 3 4 7 3 7 wood_crude
+1 cone 5.5 5.5 4 4 2.2 fire
+1 box 5 4 5 6 5 6 glow_amber
+1 box 1 2 9 3 3 10 bone
+1 box 8 2 1 10 3 2 bone

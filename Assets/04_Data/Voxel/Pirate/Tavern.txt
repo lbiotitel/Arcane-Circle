@@ -1,0 +1,34 @@
+# 선술집 (해적 지원 장치, 가로 2칸) — 술통 간판을 단 2층 선술집과 바깥 술통
+size 24 22 12
+levels 1
+piece tavern
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 선술집
+1 box 1 2 3 22 9 10 hull
+1 box 1 2 3 22 3 10 stone_dark
+1 box 0 10 2 23 10 11 deck
+1 box 2 11 4 21 15 10 wood
+1 gable 0 16 3 23 11 x roof_teal
+1 box 10 2 2 13 7 2 window
+1 box 9 2 2 9 8 2 gold
+1 box 14 2 2 14 8 2 gold
+1 box 3 5 2 5 7 2 glow_amber
+1 box 3 12 3 5 14 3 window
+1 box 17 5 2 19 7 2 glow_amber
+1 box 17 12 3 19 14 3 window
+
+# 술통 간판과 바깥 술통
+1 box 11 11 2 12 11 2 iron
+1 cyl 11.5 1 12 14 1.4 wood
+1 cyl 11.5 1 13 13 1.4 gold
+1 cyl 11.5 1 13 13 1.4 gold
+1 cyl 3 1.5 2 5 1.4 hull
+1 cyl 3 1.5 3 3 1.4 iron
+1 cyl 3 1.5 4 4 1.4 iron
+1 cyl 20 1.5 2 5 1.4 hull
+1 cyl 20 1.5 3 3 1.4 iron
+1 cyl 20 1.5 4 4 1.4 iron

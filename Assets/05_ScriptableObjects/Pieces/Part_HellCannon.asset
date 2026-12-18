@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC9C0\uC625 \uD3EC\uBB38"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 21bbe0f9efe76954ea58a0f0de772f67, type: 3}
   color: {r: 0.8, g: 0.2, b: 0.12156863, a: 1}
   kind: 1
-  tags: 01000000
+  tags: 0100000004000000
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
@@ -54,6 +54,8 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483738
   roundGold: 0
@@ -65,12 +67,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 5
+      baseValue: 7.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.6
+      baseValue: 0.6000000238418579
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -91,6 +93,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.9
+  role: 1
   isTower: 0
   references:
     version: 2

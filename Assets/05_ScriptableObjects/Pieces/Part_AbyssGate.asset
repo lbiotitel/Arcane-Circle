@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
   id: abyss_gate
   displayName: "\uC2EC\uC5F0\uC758 \uBB38"
-  grade: 4
-  description: 
-  price: 120
+  grade: 3
+  description: "\uAC15\uD55C \uC545\uB9C8 1\uBA85 \uC18C\uD658 ; \uC6B0\uB9AC \uAE30\uBB3C\uC774
+    \uBD80\uC11C\uC9C8 \uB54C\uB9C8\uB2E4: \uC18C\uD658 \uB300\uAE30 \uC2DC\uAC04
+    2\uCD08 \uB2E8\uCD95"
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +27,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 02921ed4b6dcefc4da2c7359199b9e42, type: 3}
   color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 0000000004000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -33,28 +35,106 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 1, y: 1}
   - {x: 2, y: 1}
-  hp: 80
-  stats:
-  - type: 6
-    modType: 1
-    value: 5
+  hp: 70
+  stats: []
   rules: []
-  abilities: []
+  abilities:
+  - trigger: 2
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448602
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2986266367945554289, guid: 2fe9b6d87e9a05940976cdabb02eeb26, type: 3}
-  unitAttack: {fileID: 11400000, guid: e0b3661419f54754eb6683692cf7900e, type: 2}
+  unitAttack: {fileID: 11400000, guid: 956b47a360139d144ab6ad2f37fed76c, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 4.139999866485596
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 55.20000076293945
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 1
   unitCooldown: 20
   energyCost: 8
   unitLifetime: 40
-  unitRange: 2
-  unitAnimator: {fileID: 22100000, guid: a8a035b8959a12a4fa8fb9330f287a2d, type: 2}
-  unitMove: 1
-  unitScale: 2.4
-  unitHpScale: 15
+  unitAnimator: {fileID: 22100000, guid: 6940ef64af460c74f9fc4e4a00a21544, type: 2}
+  unitMove: 2
+  unitScale: 2
+  unitIcon: {fileID: 231256849, guid: ce7ee8e5044b5a54083eea6529ea22af, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5861278071001448602
+      type: {class: HastenEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        seconds: 2
+        onEnemy: 0

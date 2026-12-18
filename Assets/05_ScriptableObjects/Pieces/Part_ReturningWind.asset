@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_ReturningWind
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: returning_wind
+  displayName: "\uB418\uB3CC\uC774 \uBC14\uB78C"
+  grade: 1
+  description: "\uC6B0\uB9AC \uAE30\uBB3C\uC774 5\uBC88 \uD68C\uD53C\uD560 \uB54C\uB9C8\uB2E4:
+    2\uBC88 \uC989\uC2DC \uBC1C\uB3D9"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 6f51a765bbcf09a47864815729496ad9, type: 3}
+  blockIcon: {fileID: 21300000, guid: fe20ff22cc6620447a9d04cf56f22252, type: 3}
+  color: {r: 0.45, g: 0.85, b: 0.55, a: 1}
+  kind: 1
+  tags: 0100000004000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 22
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448738
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5448225700691392231, guid: 9ab9e03d3a5505040bf5d7662095290e, type: 3}
+  attack: {fileID: 11400000, guid: 043b1e41160ab624f810c8aeca635245, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 18
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 1
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448738
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        count: 2
+        damageMultiplier: 1
+        stagger: 0

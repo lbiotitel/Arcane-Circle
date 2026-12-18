@@ -1,0 +1,44 @@
+# 피의 낫 포탑 — 망토 두른 해골이 피 묻은 큰 낫을 돌린다
+size 12 24 24
+levels 1
+piece blood_scythe_turret
+head 6 9 14
+muzzle 6 14 22
+
+# 발사 동작
+part scythe 6 21.5 14
+move scythe spin 360 y
+move head slide 1
+
+# 받침
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 피의 단
+1 cyl 6 14 2 3 5.0 obsidian
+1 cyl 6 14 4 7 3.4000000000000004 obsidian
+1 cyl 6 14 4 4 4.2 roof_crimson
+1 cyl 6 14 8 8 4.2 roof_crimson
+1 box 1 2 2 10 3 7 basalt
+1 box 2 4 3 9 4 6 cloth_crimson
+1 box 0 2 1 1 7 2 horn
+1 box 10 2 1 11 7 2 horn
+1 box 5 5 4 6 6 5 bone
+
+# 망토 두른 해골과 낫
+1 head box 4 9 12 7 14 16 cloth_crimson
+1 head box 3 9 12 8 11 16 roof_crimson
+1 head box 4 15 13 7 18 16 bone
+1 head box 4 16 17 4 17 17 glow_red
+1 head box 7 16 17 7 17 17 glow_red
+1 head box 3 18 12 8 19 15 roof_crimson
+1 head box 4 15 12 7 17 12 roof_crimson
+1 head box 5 20 13 6 20 14 iron
+1 head.scythe box 0 21 13 11 22 14 horn
+1 head.scythe box 5 21 13 6 23 14 iron
+1 head.scythe box 0 21 8 1 22 12 steel
+1 head.scythe box 2 21 6 4 22 8 steel
+1 head.scythe box 5 21 5 6 22 6 cloth_crimson
+1 head.scythe box 10 21 15 11 22 19 steel
+1 head.scythe box 7 21 19 9 22 21 steel
+1 head.scythe box 5 21 21 6 22 22 cloth_crimson

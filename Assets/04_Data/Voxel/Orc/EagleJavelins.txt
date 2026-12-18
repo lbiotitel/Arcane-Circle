@@ -1,0 +1,72 @@
+# 독수리 투창병 — 바위 횃대에서 날아오르는 독수리와 투창 오크 둘
+size 24 28 12
+levels 1
+piece eagle_javelins
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 바위 횃대
+1 box 1 2 5 10 4 11 stone
+1 box 13 2 5 22 6 11 stone
+1 box 2 5 7 9 5 11 moss
+1 box 14 7 7 21 7 11 moss
+1 box 11 2 8 12 12 9 wood_crude
+1 box 10 11 8 13 12 9 bone
+
+# 독수리와 투창병
+1 box 4 7 4 7 10 9 leather
+1 box 5 10 2 6 12 5 cloth_white
+1 box 5 10 1 6 11 1 gold
+1 box 5 12 2 5 12 2 window
+1 box 6 12 2 6 12 2 window
+1 box 5 8 10 6 8 11 wood_crude
+1 box 5 6 5 5 6 6 gold
+1 box 6 6 5 6 6 6 gold
+1 box 3 10 5 3 10 9 wood_crude
+1 box 8 10 5 8 10 9 wood_crude
+1 box 2 11 5 2 11 8 wood_crude
+1 box 9 11 5 9 11 8 wood_crude
+1 box 1 12 5 1 12 7 wood_crude
+1 box 10 12 5 10 12 7 wood_crude
+1 box 5 10 5 5 11 6 wood_dark
+1 box 7 10 5 7 11 6 wood_dark
+1 box 5 12 5 7 14 6 hide
+1 box 4 13 5 4 14 6 hide
+1 box 8 13 5 8 14 6 hide
+1 box 4 12 5 4 12 5 cloth_green
+1 box 8 12 5 8 12 5 cloth_green
+1 box 5 15 5 7 17 6 cloth_green
+1 box 5 16 5 5 16 5 window
+1 box 7 16 5 7 16 5 window
+1 box 5 17 5 7 17 6 cloth_red
+1 box 8 11 4 8 20 4 wood
+1 box 8 21 4 8 22 4 bone
+1 box 16 9 4 19 12 9 leather
+1 box 17 12 2 18 14 5 cloth_white
+1 box 17 12 1 18 13 1 gold
+1 box 17 14 2 17 14 2 window
+1 box 18 14 2 18 14 2 window
+1 box 17 10 10 18 10 11 wood_crude
+1 box 17 8 5 17 8 6 gold
+1 box 18 8 5 18 8 6 gold
+1 box 15 12 5 15 12 9 wood_crude
+1 box 20 12 5 20 12 9 wood_crude
+1 box 14 13 5 14 13 8 wood_crude
+1 box 21 13 5 21 13 8 wood_crude
+1 box 13 14 5 13 14 7 wood_crude
+1 box 22 14 5 22 14 7 wood_crude
+1 box 17 12 5 17 13 6 wood_dark
+1 box 19 12 5 19 13 6 wood_dark
+1 box 17 14 5 19 16 6 hide
+1 box 16 15 5 16 16 6 hide
+1 box 20 15 5 20 16 6 hide
+1 box 16 14 5 16 14 5 cloth_green
+1 box 20 14 5 20 14 5 cloth_green
+1 box 17 17 5 19 19 6 cloth_green
+1 box 17 18 5 17 18 5 window
+1 box 19 18 5 19 18 5 window
+1 box 17 19 5 19 19 6 cloth_red
+1 box 20 13 4 20 22 4 wood
+1 box 20 23 4 20 24 4 bone

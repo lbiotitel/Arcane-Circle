@@ -5,6 +5,11 @@ piece rust_sprayer
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part nozzle 6 13 8
+move nozzle pulse 1.2
+move head slide -1
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -18,16 +23,16 @@ muzzle 6 13 11
 1 head cyl 6 4.5 10 14 3.2 rust
 1 head cyl 6 4.5 11 11 3.5 iron
 1 head cyl 6 4.5 14 14 3.5 iron
-1 head box 5 12 8 6 13 10 iron
-1 head box 4 11 10 7 14 10 rust
-1 head box 5 12 11 6 13 11 glow_green
+1 head.nozzle box 5 12 8 6 13 10 iron
+1 head.nozzle box 4 11 10 7 14 10 rust
+1 head.nozzle box 5 12 11 6 13 11 glow_green
 1 head box 5 12 1 6 13 1 glow_green
 1 head box 9 11 4 10 12 5 iron
 1 head box 9 13 4 9 15 5 iron
 1 head cyl 6 4.5 15 17 3 rust
 1 head cyl 6 4.5 17 17 3.3 iron
 1 head box 5 18 4 6 18 5 iron
-1 head box 4 11 11 7 14 11 rust
+1 head.nozzle box 4 11 11 7 14 11 rust
 1 head box 5 14 1 6 15 1 glow_green
 1 head box 4 19 4 7 19 5 cloth_red
 1 head cyl 6 4.5 14 14 3.7 brass

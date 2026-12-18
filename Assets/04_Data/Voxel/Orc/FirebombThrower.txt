@@ -1,0 +1,53 @@
+# 화염병 투척대 — 병목에 불 붙은 화염병을 팔로 던진다
+size 12 20 12
+levels 1
+piece firebomb_thrower
+head 6 6 7
+muzzle 6 15 10
+
+# 발사 동작
+part arm 6 14.5 7.5
+part ammo 6 10 2.5
+move arm swing 100
+move ammo hide
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 돌 받침과 화염병
+1 cyl 6 6 2 3 4.8 orc_stone
+1 cyl 6 6 4 4 3.2 orc_stone
+1 cyl 6 6 4 4 4 rust
+1 cyl 6 6 5 5 4 rust
+1 cyl 1.5 1.5 2 4 1.2 cloth_green
+1 box 1 5 1 1 5 1 fire
+1 cyl 10.5 1.5 2 4 1.2 cloth_green
+1 box 10 5 1 10 5 1 fire
+1 cyl 1.5 10.5 2 4 1.2 cloth_green
+1 box 1 5 10 1 5 10 fire
+1 head box 1 6 1 2 7 11 wood_crude
+1 head box 9 6 1 10 7 11 wood_crude
+1 head box 3 6 6 8 6 8 rust
+1 head box 1 8 6 2 14 8 wood_crude
+1 head box 1 14 6 2 15 8 rust
+1 head box 9 8 6 10 14 8 wood_crude
+1 head box 9 14 6 10 15 8 rust
+1 head box 3 14 7 8 14 7 rust
+1 head.arm box 5 8 3 6 9 3 wood_crude
+1 head.arm box 5 9 4 6 10 4 wood_crude
+1 head.arm box 5 10 5 6 11 5 wood_crude
+1 head.arm box 5 12 6 6 13 6 wood_crude
+1 head.arm box 5 13 7 6 14 7 wood_crude
+1 head.arm box 3 7 0 8 7 4 wood_crude
+1 head.arm box 3 8 0 3 8 4 rust
+1 head.arm box 8 8 0 8 8 4 rust
+
+# 화염병
+1 head.ammo box 5 8 1 6 10 2 glow_green
+1 head.ammo box 5 11 1 6 11 2 hide
+1 head.ammo box 5 12 1 6 13 1 fire
+1 head.arm box 5 8 3 6 9 3 wood_crude
+1 head.arm box 5 9 4 6 10 4 wood_crude
+1 head.arm box 5 10 5 6 11 5 wood_crude
+1 head.arm box 5 12 6 6 13 6 wood_crude
+1 head.arm box 5 13 7 6 14 7 wood_crude

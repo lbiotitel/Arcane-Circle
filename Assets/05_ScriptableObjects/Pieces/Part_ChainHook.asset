@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
   id: chain_hook
   displayName: "\uC0AC\uC2AC \uAC08\uACE0\uB9AC"
-  grade: 1
+  grade: 0
   description: 
-  price: 35
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -69,7 +69,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 1
+      baseValue: 0.8999999761581421
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -89,7 +89,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1
+  energyCost: 0.9
   isTower: 0
   references:
     version: 2
@@ -105,4 +105,4 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 2
-        amount: 2
+        amount: 1

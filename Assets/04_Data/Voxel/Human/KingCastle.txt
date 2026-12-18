@@ -5,6 +5,13 @@ piece kingcastle
 head 6 15 6
 muzzle 6 17.5 10
 
+# 발사 동작
+part limb 6 16 7
+part bolt 6 17.5 5
+move limb slide 1
+move bolt hide
+move head slide -1.5
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -51,7 +58,7 @@ muzzle 6 17.5 10
 # 머리 두 겹 쇠 활과 금 장식, 빛나는 볼트
 1 head box 5 15 3 6 16 8 wood
 1 head box 5 15 3 6 15 4 gold
-1 head box 2 15 7 9 16 7 iron
-1 head box 2 15 6 2 16 6 iron
-1 head box 9 15 6 9 16 6 iron
-1 head box 5 17 4 6 17 9 steel
+1 head.limb box 2 15 7 9 16 7 iron
+1 head.limb box 2 15 6 2 16 6 iron
+1 head.limb box 9 15 6 9 16 6 iron
+1 head.bolt box 5 17 4 6 17 9 steel

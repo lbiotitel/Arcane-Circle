@@ -1,0 +1,26 @@
+# 대지 토템 (오크 지원 장치, 1칸) — 바위를 쌓은 이끼 토템과 땅에서 솟은 돌
+size 12 15 12
+levels 1
+piece earth_totem
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 솟은 돌
+1 box 1 2 1 2 5 2 stone
+1 box 9 2 2 10 6 3 stone_dark
+1 box 2 2 9 3 4 10 stone
+
+# 토템
+1 box 4 2 4 7 4 7 stone_dark
+1 box 5 3 4 5 3 4 glow_green
+1 box 6 3 4 6 3 4 glow_green
+1 box 4 5 4 7 7 7 orc_stone
+1 box 5 6 4 5 6 4 glow_green
+1 box 6 6 4 6 6 4 glow_green
+1 box 4 8 4 7 10 7 moss
+1 box 5 9 4 5 9 4 glow_green
+1 box 6 9 4 6 9 4 glow_green
+1 box 2 9 5 9 9 6 stone
+1 box 5 11 5 6 11 6 glow_green
+1 box 4 12 4 7 13 7 moss

@@ -1,0 +1,36 @@
+# 자이로콥터 격납고 — 둥근 격납고 앞과 위의 자이로콥터 두 대
+size 24 24 12
+levels 1
+piece gyrocopter_hangar
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 격납고
+1 box 1 2 7 22 7 11 granite
+1 box 2 8 7 21 9 11 copper
+1 box 4 10 7 19 10 11 copper
+1 box 5 2 6 18 7 8 window
+1 box 0 2 6 1 8 7 brass
+1 box 22 2 6 23 8 7 brass
+1 box 4 8 6 19 8 6 brass
+1 box 16 11 7 17 12 8 granite_dark
+
+# 자이로콥터
+1 box 4 4 1 7 7 5 copper
+1 box 4 5 0 7 6 0 glow_amber
+1 box 5 5 6 6 6 8 brass
+1 box 5 8 3 6 9 3 iron
+1 box 1 10 3 10 10 3 steel
+1 box 5 10 0 6 10 7 steel
+1 box 4 3 2 4 3 5 iron
+1 box 7 3 2 7 3 5 iron
+1 box 15 14 3 18 17 7 copper
+1 box 15 15 2 18 16 2 glow_amber
+1 box 16 15 8 17 16 10 brass
+1 box 16 18 5 17 19 5 iron
+1 box 12 20 5 21 20 5 steel
+1 box 16 20 1 17 20 9 steel
+1 box 15 13 4 15 13 7 iron
+1 box 18 13 4 18 13 7 iron

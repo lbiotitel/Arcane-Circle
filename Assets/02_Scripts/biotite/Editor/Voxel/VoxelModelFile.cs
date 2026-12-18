@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
+using WagonSystem;
 
 namespace EditorTools.Voxel
 {
@@ -9,6 +10,7 @@ namespace EditorTools.Voxel
     public class VoxelModelFile
     {
         public const int EMPTY = -1;
+        public const string HEAD = "head";   // 머리 도형·머리 자신을 가리키는 이름, 나뉜 부위는 head.이름
         private const string AIR = "air";
 
         private class Shape
@@ -16,6 +18,7 @@ namespace EditorTools.Voxel
             public int minLevel;
             public int maxLevel;
             public bool head;     // 포탑 머리에 속하는 도형
+            public string part;   // 머리에서 나뉜 부위 이름, 머리 자신이면 null
             public string kind;   // box·cyl·cone·gable (gable: x0 y0 z0 x1 z1 축)
             public float[] args;
             public string axis;   // gable 용마루 방향 (x·z)
@@ -33,6 +36,11 @@ namespace EditorTools.Voxel
 
         private readonly List<LevelPoint> headPivots = new List<LevelPoint>();   // 머리가 도는 중심 (복셀 좌표), 뒤 줄이 덮어씀
         private readonly List<LevelPoint> muzzles = new List<LevelPoint>();      // 투사체가 나가는 곳 (복셀 좌표), 뒤 줄이 덮어씀
+
+        private readonly List<(string name, Vector3 pivot)> parts = new List<(string name, Vector3 pivot)>();   // 머리에서 나뉘어 움직이는 부위와 중심 (복셀 좌표)
+        private readonly List<(string part, EPartMotion motion, float amount, Vector3 axis)> moves = new List<(string part, EPartMotion motion, float amount, Vector3 axis)>();   // 쏠 때의 부위별 동작
+        public IReadOnlyList<(string name, Vector3 pivot)> Parts => parts;
+        public IReadOnlyList<(string part, EPartMotion motion, float amount, Vector3 axis)> Moves => moves;
 
         public Vector3Int Size { get; private set; }
         public string PieceId { get; private set; }
@@ -84,8 +92,9 @@ namespace EditorTools.Voxel
         /// <summary>그 레벨에 해당하는 도형을 순서대로 칠한 격자를 만든다 (뒤 도형이 덮어씀).</summary>
         /// <param name="level">기물 레벨</param>
         /// <param name="head">true면 머리 도형만, false면 몸통 도형만</param>
+        /// <param name="part">머리에서 나뉜 부위 이름, null이면 나뉘지 않은 나머지</param>
         /// <returns>팔레트 색 번호 격자, 빈 칸은 EMPTY</returns>
-        public int[,,] Rasterize(int level, bool head)
+        public int[,,] Rasterize(int level, bool head, string part = null)
         {
             int[,,] grid = new int[Size.x, Size.y, Size.z];
             for (int x = 0; x < Size.x; x++)
@@ -95,7 +104,7 @@ namespace EditorTools.Voxel
             foreach (Shape shape in shapes)
             {
                 if (shape.head != head || level < shape.minLevel || level > shape.maxLevel) continue;
-                Paint(grid, shape);
+                Paint(grid, shape, shape.part == part ? shape.color : EMPTY);   // 다른 부위가 덮은 칸은 비워 겹치지 않게 한다
             }
             return grid;
         }
@@ -122,13 +131,20 @@ namespace EditorTools.Voxel
                 case "muzzle":
                     muzzles.Add(ParsePoint(tokens));
                     return;
+                case "part":
+                    parts.Add((tokens[1], new Vector3(ToFloat(tokens[2]), ToFloat(tokens[3]), ToFloat(tokens[4]))));
+                    return;
+                case "move":
+                    ParseMove(tokens);
+                    return;
             }
             Shape shape = new Shape();
             ParseRange(tokens[0], out shape.minLevel, out shape.maxLevel);
             int next = 1;
-            if (tokens[next] == "head")
+            if (tokens[next] == HEAD || tokens[next].StartsWith(HEAD + "."))
             {
                 shape.head = true;
+                if (tokens[next] != HEAD) shape.part = CheckPart(tokens[next].Substring(HEAD.Length + 1));
                 next++;
             }
             shape.kind = tokens[next++];
@@ -140,6 +156,48 @@ namespace EditorTools.Voxel
             string colorName = tokens[next];
             shape.color = colorName == AIR ? EMPTY : palette.GetIndex(colorName);
             shapes.Add(shape);
+        }
+
+        /// <summary>move 줄(부위 동작 [세기] [축])을 읽는다, 축이 없으면 동작의 기본 축.</summary>
+        /// <param name="tokens">공백으로 나눈 낱말</param>
+        private void ParseMove(string[] tokens)
+        {
+            string part = tokens[1] == HEAD ? HEAD : CheckPart(tokens[1]);
+            EPartMotion motion = (EPartMotion)Enum.Parse(typeof(EPartMotion), tokens[2], true);
+            float amount = tokens.Length > 3 ? ToFloat(tokens[3]) : 0f;
+            moves.Add((part, motion, amount, tokens.Length > 4 ? ParseAxis(tokens[4]) : GetDefaultAxis(motion)));
+        }
+
+        /// <summary>part 줄로 정한 부위인지 확인한다.</summary>
+        /// <param name="name">부위 이름</param>
+        /// <returns>같은 이름</returns>
+        private string CheckPart(string name)
+        {
+            foreach ((string known, Vector3 pivot) in parts) if (known == name) return name;
+            throw new FormatException($"part 줄에 없는 부위 '{name}'");
+        }
+
+        /// <summary>축 이름을 방향으로 바꾼다.</summary>
+        /// <param name="token">x·y·z</param>
+        /// <returns>축 방향</returns>
+        private static Vector3 ParseAxis(string token)
+        {
+            switch (token)
+            {
+                case "x": return Vector3.right;
+                case "y": return Vector3.up;
+                case "z": return Vector3.forward;
+                default: throw new FormatException($"모르는 축 '{token}'");
+            }
+        }
+
+        /// <summary>축을 적지 않은 동작의 축을 정한다.</summary>
+        /// <param name="motion">동작</param>
+        /// <returns>휘두름은 x, 크기는 모든 방향, 나머지는 앞(z)</returns>
+        private static Vector3 GetDefaultAxis(EPartMotion motion)
+        {
+            if (motion == EPartMotion.Swing) return Vector3.right;
+            return motion == EPartMotion.Pulse ? Vector3.one : Vector3.forward;
         }
 
         /// <summary>head·muzzle 줄(x y z [레벨범위])을 읽는다, 범위가 없으면 모든 레벨.</summary>
@@ -179,20 +237,21 @@ namespace EditorTools.Voxel
         /// <summary>도형이 덮는 칸에 색을 칠한다.</summary>
         /// <param name="grid">칠할 격자</param>
         /// <param name="shape">도형</param>
-        private void Paint(int[,,] grid, Shape shape)
+        /// <param name="color">칠할 색 번호</param>
+        private void Paint(int[,,] grid, Shape shape, int color)
         {
             float[] a = shape.args;
             switch (shape.kind)
             {
                 case "box":
-                    Fill(grid, (int)a[0], (int)a[1], (int)a[2], (int)a[3], (int)a[4], (int)a[5], shape.color);
+                    Fill(grid, (int)a[0], (int)a[1], (int)a[2], (int)a[3], (int)a[4], (int)a[5], color);
                     break;
                 case "cyl":
-                    for (int y = (int)a[2]; y <= (int)a[3]; y++) FillDisc(grid, a[0], a[1], y, a[4], shape.color);
+                    for (int y = (int)a[2]; y <= (int)a[3]; y++) FillDisc(grid, a[0], a[1], y, a[4], color);
                     break;
                 case "cone":
                     int height = (int)a[3];
-                    for (int i = 0; i < height; i++) FillDisc(grid, a[0], a[1], (int)a[2] + i, a[4] * (height - i) / height, shape.color);
+                    for (int i = 0; i < height; i++) FillDisc(grid, a[0], a[1], (int)a[2] + i, a[4] * (height - i) / height, color);
                     break;
                 case "gable":
                     for (int i = 0; ; i++)
@@ -201,8 +260,8 @@ namespace EditorTools.Voxel
                         int low = (int)(alongZ ? a[0] : a[2]) + i, high = (int)(alongZ ? a[3] : a[4]) - i;
                         if (low > high) break;
                         int y = (int)a[1] + i;
-                        if (alongZ) Fill(grid, low, y, (int)a[2], high, y, (int)a[4], shape.color);
-                        else Fill(grid, (int)a[0], y, low, (int)a[3], y, high, shape.color);
+                        if (alongZ) Fill(grid, low, y, (int)a[2], high, y, (int)a[4], color);
+                        else Fill(grid, (int)a[0], y, low, (int)a[3], y, high, color);
                     }
                     break;
             }

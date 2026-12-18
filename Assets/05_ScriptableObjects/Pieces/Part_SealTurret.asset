@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBD09\uC1C4 \uD3EC\uD0D1"
   grade: 2
   description: 
-  price: 55
+  price: 6
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -69,7 +69,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 1.2
+      baseValue: 1.2000000476837158
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

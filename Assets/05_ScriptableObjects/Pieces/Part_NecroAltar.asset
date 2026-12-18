@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uAC15\uB839\uC220 \uC81C\uB2E8"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -39,7 +39,7 @@ MonoBehaviour:
     triggerTags: 
     filtersStatus: 0
     triggerStatus: 0
-    every: 5
+    every: 10
     maxTimes: 0
     timesPerPart: 0
     condition:

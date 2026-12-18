@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_VampireManor
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: vampire_manor
+  displayName: "\uBC40\uD30C\uC774\uC5B4 \uC800\uD0DD"
+  grade: 1
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uC900 \uD53C\uD574\uC758 40%\uB9CC\uD07C
+    \uD68C\uBCF5 ; \uCCB4\uB825\uC774 \uAC00\uB4DD\uD558\uBA74: \uACF5\uACA9\uB825
+    +40%"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 9db0831fb14a4de498678796275c8e8a, type: 3}
+  blockIcon: {fileID: 21300000, guid: 53963b05799092a4d85ad7a5fd3905ac, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 000000000300000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 35
+  stats: []
+  rules:
+  - rid: 5861278098295095450
+  - rid: 5861278098295095451
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 5072150833319519846, guid: d0c718480f55b754787f25d18fd8478a, type: 3}
+  unitAttack: {fileID: 11400000, guid: e64239cca6b702c4ab2192eb668fb9af, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.4900000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.2999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.25
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 6.400000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 2
+  unitCooldown: 14
+  energyCost: 5.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 474de90b6cc4d7f479f3cba5803066c6, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: 585893521, guid: 5f7b2db29b0f3f84893f8dc9ab42cba6, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095450
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 57
+        value: 0.4
+        max: 0
+        status: 0
+    - rid: 5861278098295095451
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 68
+        value: 0.4
+        max: 0
+        status: 0

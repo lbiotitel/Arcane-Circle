@@ -1,0 +1,28 @@
+# 뚱보 오크 막사 (오크 막사, 1칸) — 넓적한 가죽 움막과 문 앞 커다란 고기 통
+size 12 15 12
+levels 1
+piece fat_orc_barracks
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 넓은 움막
+1 box 1 2 2 10 7 10 wood_crude
+1 box 1 2 2 10 3 10 orc_stone
+1 box 5 2 1 6 5 1 window
+1 box 4 2 1 4 6 1 bone
+1 box 7 2 1 7 6 1 bone
+1 box 4 6 1 7 6 1 wood_dark
+1 gable 0 8 1 11 11 x hide
+1 box 4 10 1 7 11 1 bone
+1 box 5 9 1 6 12 1 bone
+1 box 5 11 1 5 11 1 window
+1 box 6 11 1 6 11 1 window
+
+# 고기 통과 뼈
+1 cyl 2 1.5 2 5 1.4 wood_crude
+1 cyl 2 1.5 3 3 1.4 rust
+1 cyl 2 1.5 4 4 1.4 rust
+1 box 1 6 1 3 6 2 cloth_red
+1 box 2 7 1 2 8 1 bone
+1 box 9 2 0 10 3 1 cloth_red

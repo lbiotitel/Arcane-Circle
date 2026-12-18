@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
+  m_Name: TurretMeteorCircle_Vfx
+  m_EditorClassIdentifier: Game::Skills.SkillVfxData
+  prefab: {fileID: 4079424525502581209, guid: 485235351b2fcec4eb9092f84e4671d8, type: 3}
+  scale: 1.4
+  spawnOrigin: 0
+  motionType: 1
+  duration: 1.2
+  lifetime: 1.7
+  spawnOffset: {x: 0, y: 0, z: 0}
+  curveHeight: 8
+  spawnSpread: 0
+  hitCount: 1
+  shotCount: 1
+  shotInterval: 0.08
+  range: 30
+  radius: 1
+  lineHalfWidth: 0.3
+  impactPrefab: {fileID: 3817019537890429252, guid: a69bcb8141184754abfbc0ef5a5bec64, type: 3}
+  impactScale: 0.7
+  impactLifetime: 2

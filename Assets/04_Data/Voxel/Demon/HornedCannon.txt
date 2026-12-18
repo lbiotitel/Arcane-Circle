@@ -1,0 +1,51 @@
+# 뿔 달린 대포 — 황소 뿔이 난 용암 대포와 달군 포탄
+size 24 20 12
+levels 1
+piece horned_cannon
+head 16 6 6
+muzzle 16 11 11
+
+# 발사 동작
+part barrel 16 11 5.5
+move barrel slide -2
+move head slide -0.5
+
+# 받침
+1 box 0 0 0 11 1 11 basalt_lava
+1 box 12 0 0 23 1 11 basalt_lava
+
+# 달군 포탄
+1 box 0 2 1 8 3 10 basalt
+1 cyl 3 4 4 4 1.47 lava
+1 cyl 3 4 5 5 2.09 lava
+1 cyl 3 4 6 6 2.09 lava
+1 cyl 3 4 7 7 1.47 lava
+1 cyl 6 8 4 4 1.47 obsidian
+1 cyl 6 8 5 5 2.09 obsidian
+1 cyl 6 8 6 6 2.09 obsidian
+1 cyl 6 8 7 7 1.47 obsidian
+1 cyl 3 8 4 4 1.31 obsidian
+1 cyl 3 8 5 5 1.75 obsidian
+1 cyl 3 8 6 6 1.47 obsidian
+1 cyl 16 6 2 3 5.2 obsidian
+1 cyl 16 6 4 4 3.6000000000000005 obsidian
+1 cyl 16 6 4 4 4.4 roof_crimson
+1 cyl 16 6 5 5 4.4 roof_crimson
+1 head.barrel box 13 9 0 18 12 11 basalt
+1 head.barrel box 14 8 0 17 13 11 basalt
+1 head.barrel box 13 9 2 18 12 2 lava
+1 head.barrel box 14 8 2 17 13 2 lava
+1 head.barrel box 13 9 10 18 12 11 lava
+1 head.barrel box 14 8 10 17 13 11 lava
+1 head.barrel box 15 10 11 16 11 11 window
+1 head box 11 6 3 12 11 7 roof_crimson
+1 head box 19 6 3 20 11 7 roof_crimson
+1 head box 11 6 3 20 7 7 roof_crimson
+1 head box 12 13 2 12 14 3 horn
+1 head box 11 14 2 11 16 3 horn
+1 head box 10 16 2 10 18 2 bone
+1 head box 19 13 2 19 14 3 horn
+1 head box 20 14 2 20 16 3 horn
+1 head box 21 16 2 21 18 2 bone
+1 head box 14 14 4 14 14 5 glow_red
+1 head box 17 14 4 17 14 5 glow_red

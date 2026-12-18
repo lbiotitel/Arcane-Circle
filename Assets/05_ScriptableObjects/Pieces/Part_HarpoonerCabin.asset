@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_HarpoonerCabin
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: harpooner_cabin
+  displayName: "\uC791\uC0B4\uAFBC \uC120\uC2E4"
+  grade: 0
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960
+    +15%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 2c7bab3292cc2874b9626f22f602a4a3, type: 3}
+  blockIcon: {fileID: 21300000, guid: 01685c37af61df0458d7b92e6d111257, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 30
+  stats:
+  - type: 8
+    modType: 0
+    value: 0.15
+  rules: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 8948116157283136528, guid: 6b3ff71a5baa47340bd0278e4d0a1fa7, type: 3}
+  unitAttack: {fileID: 11400000, guid: 320b65d9a48e43e4da86bb120d9b1257, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.5299999713897705
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 3.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 3
+  unitCooldown: 12
+  energyCost: 3.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: cc6b457ea581b6b4ca9a08cbbd003a5a, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: -2710959238791423419, guid: cb18ebeb8c546e341b9da0c3d6d12ae3, type: 3}
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_LordOfDeath
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: lord_of_death
+  displayName: "\uC8FD\uC74C\uC758 \uAD70\uC8FC"
+  grade: 4
+  description: "\uC6B0\uB9AC \uBCD1\uC0AC 30\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
+    \uC8FD\uC74C\uC758 \uAE30\uC0AC 1\uBA85 \uC18C\uD658 ; \uC8FD\uC74C\uC758 \uAE30\uC0AC\uAC00
+    \uC4F0\uB7EC\uB728\uB9B0 \uC801 \uBCD1\uC0AC: \uC6B0\uB9AC \uD3B8 \uD574\uACE8\uC774
+    \uB41C\uB2E4"
+  price: 10
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: ca54ef8bcb097be489d9900b03510534, type: 3}
+  blockIcon: {fileID: 21300000, guid: 4936c21421248fe4f869c0fba56bd536, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  hp: 80
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 30
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095581
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 706386131094574026, guid: 8419d65fdb578ff4a9351121acac55d5, type: 3}
+  unitAttack: {fileID: 11400000, guid: 860ab3accfd44c5469083b34d0cfb8e7, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.2000000476837158
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 8.100000381469727
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.7999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 6
+  unitCooldown: 14
+  energyCost: 8
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 00b577eb5b9b2ec49bd7100236ae6850, type: 2}
+  unitMove: 0
+  unitScale: 1.2
+  unitIcon: {fileID: 655380501, guid: af245ad0cf7d81146a641a1f4492b39d, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095581
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000}
+        unitName: "\uC8FD\uC74C\uC758 \uAE30\uC0AC"
+        count: 1
+        size: 1.6
+        strength: 4

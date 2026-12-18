@@ -109,11 +109,10 @@ namespace RunSystem.Tests
             WagonPartData tower = FindTower();
             WagonLayout layout = LoadWagonData().CreateLayout();
             EquipmentStat boost = new EquipmentStat(EStatType.Damage, EStatModType.Flat, 2.5d);
-            Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 2, 5, 30d, new[] { boost }));
+            Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 5, 30d, new[] { boost }));
             WagonSnapshot saved = new WagonSnapshot();
             saved.Capture(layout);
             PlacedPart restored = RestoreTower(JsonUtility.ToJson(saved), tower);
-            Assert.AreEqual(2, restored.Level);
             Assert.AreEqual(5, restored.Growth);
             Assert.AreEqual(30d, restored.KeptShield);
             Assert.AreEqual(1, restored.Boosts.Run.Count);
@@ -169,11 +168,11 @@ namespace RunSystem.Tests
             return null;
         }
 
-        // 적힌 기물·자리·회전·레벨 그대로 놓인 기물이 있는지 본다
+        // 적힌 기물·자리·회전 그대로 놓인 기물이 있는지 본다
         private static bool Exists(WagonLayout layout, PartSnapshot saved)
         {
             foreach (PlacedPart part in layout.Placed)
-                if (part.Data.Id == saved.PieceId && part.Position == saved.Position && part.Rotation == saved.Rotation && part.Level == saved.Level) return true;
+                if (part.Data.Id == saved.PieceId && part.Position == saved.Position && part.Rotation == saved.Rotation) return true;
             return false;
         }
 

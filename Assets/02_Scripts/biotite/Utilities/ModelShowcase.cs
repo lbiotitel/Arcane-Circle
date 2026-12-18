@@ -1,0 +1,182 @@
+using System;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using ResourceSystem;
+using RunSystem;
+using Stats;
+using TMPro;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 모델 씬: 기물 데이터를 모두 불러와 종족마다 한 줄로 늘어놓고, 막사 옆에는 병사를, 포탑 앞에는 과녁을 둔다
+    public class ModelShowcase : MonoBehaviour
+    {
+        private const float SLOT_MIN = 2.6f;        // 기물 한 자리의 최소 폭 (m)
+        private const float SLOT_GAP = 1.2f;        // 기물 사이 여백 (m)
+        private const float ROW_GAP = 8f;           // 종족 줄 사이 (m)
+        private const float UNIT_GAP = 0.9f;        // 막사 옆 병사까지 거리 (m)
+        private const float AIR_HEIGHT = 2.5f;      // 공중군을 띄울 높이 (m)
+        private const float TARGET_DISTANCE = 3f;   // 포탑 뒤 과녁까지 거리 (m)
+        private const float LABEL_SIZE = 2.2f;      // 이름 글자 크기
+        private const string MODEL_HEAD = "Head";
+        private const string MODEL_MUZZLE = "Muzzle";
+        private const string MODEL_SPRITE = "Model";   // 병사 프리팹의 그림 자식 이름
+
+        private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
+
+        [SerializeField] private TMP_FontAsset labelFont;
+        [SerializeField] private GameObject escortPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
+
+        private readonly ResourceTable resources = new ResourceTable(new ResourceLoader());
+        private bool loaded;
+
+        /// <summary>기물을 불러와 늘어놓기 시작한다.</summary>
+        private void Start()
+        {
+            LoadAsync().Forget();
+        }
+
+        /// <summary>불러온 기물을 내린다.</summary>
+        private void OnDestroy()
+        {
+            if (loaded) resources.Unload(Defines.Resource.Label.PIECE_BOOK);
+        }
+
+        /// <summary>도감 라벨로 기물을 모두 불러와 늘어놓는다.</summary>
+        /// <returns>작업</returns>
+        private async UniTaskVoid LoadAsync()
+        {
+            await resources.LoadAsync(Defines.Resource.Label.PIECE_BOOK);
+            loaded = true;
+            if (this == null) return;
+            Layout(resources.GetAll<WagonPartData>());
+        }
+
+        /// <summary>상점 기물과 타워를 종족마다 한 줄, 줄 안은 타워 → 종류 → 등급 순으로 놓는다.</summary>
+        /// <param name="pieces">불러온 기물</param>
+        private void Layout(List<WagonPartData> pieces)
+        {
+            pieces.RemoveAll(piece => piece.NotSold && !piece.IsTower);
+            pieces.Sort(Compare);
+            int row = -1;
+            EFaction? faction = null;
+            float x = 0f;
+            foreach (WagonPartData piece in pieces)
+            {
+                if (piece.Faction != faction)
+                {
+                    faction = piece.Faction;
+                    row++;
+                    x = 0f;
+                    Label(transform, new Vector3(-3f, 0f, row * ROW_GAP), EquipmentText.FactionName(piece.Faction), LABEL_SIZE * 2f);
+                }
+                Vector2Int size = piece.GetSize(0);
+                float width = size.x * RunnerWagon.CELL_SIZE;
+                float slot = Mathf.Max(SLOT_MIN, width + (piece is BarracksPieceData ? UNIT_GAP * 2f : 0f));
+                PlacePiece(piece, new Vector3(x + slot * 0.5f, 0f, row * ROW_GAP), width);
+                x += slot + SLOT_GAP;
+            }
+        }
+
+        /// <summary>종족 → 타워 먼저 → 종류 → 등급 → 이름 순으로 견준다.</summary>
+        /// <param name="a">기물</param>
+        /// <param name="b">기물</param>
+        /// <returns>순서</returns>
+        private static int Compare(WagonPartData a, WagonPartData b)
+        {
+            int order = a.Faction.CompareTo(b.Faction);
+            if (order == 0) order = b.IsTower.CompareTo(a.IsTower);
+            if (order == 0) order = Array.IndexOf(KindOrder, a.Kind).CompareTo(Array.IndexOf(KindOrder, b.Kind));
+            if (order == 0) order = a.Grade.CompareTo(b.Grade);
+            return order != 0 ? order : string.CompareOrdinal(a.Id, b.Id);
+        }
+
+        /// <summary>기물 모형과 이름을 놓고, 막사면 병사를, 포탑이면 과녁과 쏘는 연출을 붙인다.</summary>
+        /// <param name="piece">기물</param>
+        /// <param name="position">기물 가운데 자리</param>
+        /// <param name="width">기물 좌우 폭 (m)</param>
+        private void PlacePiece(WagonPartData piece, Vector3 position, float width)
+        {
+            Transform root = new GameObject(piece.Id).transform;
+            root.SetParent(transform, false);
+            root.localPosition = position;
+            Transform model = piece.Model != null ? Instantiate(piece.Model, root).transform : Placeholder(root, piece, width);
+            string name = piece.Model != null ? piece.DisplayName : $"{piece.DisplayName}\n<size=70%>(모형 없음)</size>";
+            Label(root, new Vector3(0f, 0f, -piece.GetSize(0).y * RunnerWagon.CELL_SIZE * 0.5f - 0.6f), name, LABEL_SIZE);
+            if (piece is BarracksPieceData barracks) PlaceUnit(root, barracks, width);
+            if (piece is TurretPieceData turret) PlaceTurret(root, turret, model);
+        }
+
+        /// <summary>모형이 없는 기물 자리에 기물 색 상자를 놓는다.</summary>
+        /// <param name="root">기물 루트</param>
+        /// <param name="piece">기물</param>
+        /// <param name="width">좌우 폭 (m)</param>
+        /// <returns>상자</returns>
+        private static Transform Placeholder(Transform root, WagonPartData piece, float width)
+        {
+            Transform box = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
+            box.SetParent(root, false);
+            box.localScale = new Vector3(width * 0.9f, 0.6f, piece.GetSize(0).y * RunnerWagon.CELL_SIZE * 0.9f);
+            box.localPosition = Vector3.up * 0.3f;
+            box.GetComponent<Renderer>().material.color = piece.Color;
+            return box;
+        }
+
+        /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세운다, 공중군은 하늘에 띄우고 날개를 단다.</summary>
+        /// <param name="root">막사 루트</param>
+        /// <param name="barracks">막사 기물</param>
+        /// <param name="width">막사 좌우 폭 (m)</param>
+        private void PlaceUnit(Transform root, BarracksPieceData barracks, float width)
+        {
+            if (escortPrefab == null) return;
+            bool airborne = barracks.UnitMove != EUnitMove.Ground;
+            Transform unit = new GameObject("Unit").transform;
+            unit.SetParent(root, false);
+            unit.localPosition = new Vector3(width * 0.5f + UNIT_GAP, airborne ? AIR_HEIGHT : 0f, 0f);
+            unit.localScale = escortPrefab.transform.localScale * barracks.UnitScale;
+            Transform model = Instantiate(escortPrefab.transform.Find(MODEL_SPRITE), unit, false);
+            Animator animator = model.GetComponent<Animator>();
+            animator.runtimeAnimatorController = barracks.UnitAnimator;
+            model.GetComponent<SpriteRenderer>().sprite = barracks.UnitIcon;
+            UnitWings wings = model.GetComponentInChildren<UnitWings>(true);
+            wings.SetFaction(barracks.Faction);
+            wings.gameObject.SetActive(barracks.UnitMove == EUnitMove.Flying);
+        }
+
+        /// <summary>포탑 뒤에 과녁을 세우고 모형의 머리·포구로 쏘는 연출을 붙인다.</summary>
+        /// <param name="root">포탑 루트</param>
+        /// <param name="turret">포탑 기물</param>
+        /// <param name="model">놓은 모형</param>
+        private static void PlaceTurret(Transform root, TurretPieceData turret, Transform model)
+        {
+            Transform target = GameObject.CreatePrimitive(PrimitiveType.Cylinder).transform;
+            target.name = "Target";
+            target.SetParent(root, false);
+            target.localPosition = new Vector3(0f, 0.4f, TARGET_DISTANCE);
+            target.localScale = new Vector3(0.35f, 0.4f, 0.35f);
+            Transform head = model.Find(MODEL_HEAD);
+            Transform muzzle = head != null ? head.Find(MODEL_MUZZLE) : null;
+            float speed = (float)turret.TurretStats.GetBaseValue(EStatType.AttackSpeed);
+            root.gameObject.AddComponent<ShowcaseTurret>().Init(turret.Attack, head, muzzle != null ? muzzle : model, target, speed);
+        }
+
+        /// <summary>바닥에 눕혀 카메라 쪽으로 기운 이름 글자를 놓는다.</summary>
+        /// <param name="parent">부모</param>
+        /// <param name="position">부모 기준 자리</param>
+        /// <param name="text">글</param>
+        /// <param name="size">글자 크기</param>
+        private void Label(Transform parent, Vector3 position, string text, float size)
+        {
+            TextMeshPro label = new GameObject("Label").AddComponent<TextMeshPro>();
+            label.transform.SetParent(parent, false);
+            label.transform.localPosition = position + Vector3.up * 0.05f;
+            label.transform.localRotation = Quaternion.Euler(50f, 0f, 0f);
+            label.rectTransform.sizeDelta = new Vector2(SLOT_MIN + SLOT_GAP, 1.5f);
+            if (labelFont != null) label.font = labelFont;
+            label.fontSize = size;
+            label.alignment = TextAlignmentOptions.Top;
+            label.text = text;
+        }
+    }
+}

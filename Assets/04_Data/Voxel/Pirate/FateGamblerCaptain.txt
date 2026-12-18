@@ -1,0 +1,35 @@
+# 운명을 건 선장 (해적 지원 장치, 4칸) — 선장 탁자에 쌓인 금화와 카드, 뒤에 커다란 선장 의자
+size 24 22 24
+levels 1
+piece fate_gambler_captain
+
+# 받침
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 선장 의자 (뒤 줄)
+1 box 6 2 16 17 6 21 hull
+1 box 6 7 19 17 20 21 cloth_crimson
+1 box 6 7 19 17 7 21 gold
+1 box 5 2 16 5 12 21 gold
+1 box 18 2 16 18 12 21 gold
+1 box 10 16 18 13 17 18 gold
+1 box 11 15 18 12 18 18 gold
+1 box 11 17 18 11 17 18 cloth_black
+1 box 12 17 18 12 17 18 cloth_black
+
+# 도박 탁자 (앞 줄)
+1 box 3 2 3 20 5 12 wood_dark
+1 box 2 6 2 21 6 13 cloth_teal
+1 box 4 7 4 7 9 6 gold
+1 box 5 10 5 6 10 5 glow_gold
+1 box 16 7 8 19 10 11 gold
+1 box 9 7 6 10 7 9 cloth_white
+1 box 11 7 6 12 7 9 cloth_red
+1 box 13 7 6 14 7 9 cloth_white
+1 box 15 7 3 16 8 4 bone
+1 box 16 8 2 16 8 2 cloth_black
+1 box 16 8 4 16 8 4 cloth_black
+1 box 15 8 3 15 8 3 cloth_black

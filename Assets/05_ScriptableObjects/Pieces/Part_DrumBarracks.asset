@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
   id: drum_barracks
   displayName: "\uBD81\uC18C\uB9AC \uB9C9\uC0AC"
-  grade: 0
+  grade: 1
   description: 
-  price: 20
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,23 +53,68 @@ MonoBehaviour:
     targetKinds: 08000000
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403484129
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 8226183026001308292, guid: 82e8a2ede55301047b8707496ea054d6, type: 3}
-  unitAttack: {fileID: 11400000, guid: f60a80a268d68fa42ac57e53cee6a5ec, type: 2}
+  unitAttack: {fileID: 11400000, guid: 59ba4bb1eb15eea4c9265075657e1a07, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4099999964237213
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 6.099999904632568
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 4
-  unitCooldown: 12
-  energyCost: 3.5
+  unitCooldown: 10
+  energyCost: 4
   unitLifetime: 18
-  unitRange: 3
-  unitAnimator: {fileID: 22100000, guid: b7759a814ad55dc47b16b4b6b6cab282, type: 2}
+  unitAnimator: {fileID: 22100000, guid: 4ea67e2bfe325eb48bb5aaef0e87ac7d, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: -1813923542, guid: 9e9b93f14a132244b9f0818daf7d1b94, type: 3}
   references:
     version: 2
     RefIds:
@@ -81,6 +126,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:

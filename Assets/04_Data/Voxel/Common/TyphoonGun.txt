@@ -5,6 +5,11 @@ piece typhoon_gun
 head 12 10 12
 muzzle 12 15 23
 
+# 발사 동작
+part barrel 12 15 12
+move barrel spin 180
+move head slide -0.6
+
 # 바닥
 1 box 0 0 12 11 1 23 stone_gold
 1 box 12 0 12 23 1 23 stone_gold
@@ -26,16 +31,16 @@ muzzle 12 15 23
 1 head box 8 16 10 15 17 11 brass
 1 head box 9 18 10 14 18 11 brass
 1 head box 11 19 10 12 19 11 brass
-1 head box 11 17 12 12 18 21 steel
-1 head box 11 12 12 12 13 21 steel
-1 head box 8 14 12 9 15 21 steel
-1 head box 14 14 12 15 15 21 steel
-1 head box 10 11 17 13 11 17 brass
-1 head box 9 12 17 14 12 17 brass
-1 head box 8 13 17 15 16 17 brass
-1 head box 9 17 17 14 17 17 brass
-1 head box 10 18 17 13 18 17 brass
-1 head box 11 14 12 12 15 19 coal
+1 head.barrel box 11 17 12 12 18 21 steel
+1 head.barrel box 11 12 12 12 13 21 steel
+1 head.barrel box 8 14 12 9 15 21 steel
+1 head.barrel box 14 14 12 15 15 21 steel
+1 head.barrel box 10 11 17 13 11 17 brass
+1 head.barrel box 9 12 17 14 12 17 brass
+1 head.barrel box 8 13 17 15 16 17 brass
+1 head.barrel box 9 17 17 14 17 17 brass
+1 head.barrel box 10 18 17 13 18 17 brass
+1 head.barrel box 11 14 12 12 15 19 coal
 1 head box 11 9 10 12 9 11 brass
 1 head box 9 10 10 14 10 11 brass
 1 head box 8 11 10 15 11 11 brass
@@ -45,19 +50,19 @@ muzzle 12 15 23
 1 head box 8 18 10 15 18 11 brass
 1 head box 9 19 10 14 19 11 brass
 1 head box 11 20 10 12 20 11 brass
-1 head box 8 17 12 9 18 22 steel
-1 head box 14 17 12 15 18 22 steel
-1 head box 8 11 12 9 12 22 steel
-1 head box 14 11 12 15 12 22 steel
-1 head box 11 18 12 12 19 22 steel
-1 head box 11 10 12 12 11 22 steel
-1 head box 7 14 12 8 15 22 steel
-1 head box 15 14 12 16 15 22 steel
-1 head box 9 10 16 14 10 17 brass
-1 head box 8 11 16 15 11 17 brass
-1 head box 7 12 16 16 17 17 brass
-1 head box 8 18 16 15 18 17 brass
-1 head box 9 19 16 14 19 17 brass
+1 head.barrel box 8 17 12 9 18 22 steel
+1 head.barrel box 14 17 12 15 18 22 steel
+1 head.barrel box 8 11 12 9 12 22 steel
+1 head.barrel box 14 11 12 15 12 22 steel
+1 head.barrel box 11 18 12 12 19 22 steel
+1 head.barrel box 11 10 12 12 11 22 steel
+1 head.barrel box 7 14 12 8 15 22 steel
+1 head.barrel box 15 14 12 16 15 22 steel
+1 head.barrel box 9 10 16 14 10 17 brass
+1 head.barrel box 8 11 16 15 11 17 brass
+1 head.barrel box 7 12 16 16 17 17 brass
+1 head.barrel box 8 18 16 15 18 17 brass
+1 head.barrel box 9 19 16 14 19 17 brass
 1 head box 10 19 4 13 20 9 cloth_teal
 
 # 바람개비 흡입구

@@ -16,7 +16,7 @@ namespace WagonSystem
 
         /// <summary>특수 동작을 건다.</summary>
         /// <param name="rule">규칙</param>
-        /// <param name="value">레벨·개수를 반영한 값</param>
+        /// <param name="value">수치 배율·개수를 반영한 값</param>
         /// <param name="giver">규칙을 가진 기물</param>
         public void Add(TraitRule rule, double value, PlacedPart giver)
         {

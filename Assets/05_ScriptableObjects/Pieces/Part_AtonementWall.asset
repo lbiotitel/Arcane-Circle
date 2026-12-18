@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC18D\uC8C4\uC758 \uBCBD"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -58,7 +58,7 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     effects:
-    - rid: 5861278050403483848
+    - rid: 5861278071001448562
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -85,8 +85,8 @@ MonoBehaviour:
         value: 0.5
         max: 0
         status: 0
-    - rid: 5861278050403483848
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278071001448562
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -95,10 +95,5 @@ MonoBehaviour:
           status: 0
           unit: 0
           max: 0
-        stat:
-          type: 34
-          modType: 0
-          value: 1
-        duration: 0
-        wholeRun: 0
-        max: 0
+        amount: 10
+        toSource: 0

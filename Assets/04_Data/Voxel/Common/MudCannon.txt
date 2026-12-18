@@ -5,6 +5,11 @@ piece mud_cannon
 head 6 10 6
 muzzle 6 14 11
 
+# 발사 동작
+part barrel 6 13 6
+move barrel slide -1.5
+move barrel pulse 1.12
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -14,46 +19,46 @@ muzzle 6 14 11
 1 cyl 6 6 7 7 4.9 gold
 
 # 머리와 몸
-1 head box 4 10 2 7 10 9 leather
-1 head box 3 11 2 8 14 9 leather
-1 head box 4 15 2 7 15 9 leather
-1 head box 5 11 1 6 11 1 leather
-1 head box 4 12 1 7 13 1 leather
-1 head box 5 14 1 6 14 1 leather
-1 head box 5 9 9 6 9 10 wood_dark
-1 head box 3 10 9 8 11 10 wood_dark
-1 head box 2 12 9 9 13 10 wood_dark
-1 head box 3 14 9 8 15 10 wood_dark
-1 head box 5 16 9 6 16 10 wood_dark
-1 head box 5 10 10 6 10 11 soil
-1 head box 4 11 10 7 11 11 soil
-1 head box 3 12 10 8 13 11 soil
-1 head box 4 14 10 7 14 11 soil
-1 head box 5 15 10 6 15 11 soil
-1 head box 5 9 5 6 9 5 rope
-1 head box 3 10 5 8 11 5 rope
-1 head box 2 12 5 9 13 5 rope
-1 head box 3 14 5 8 15 5 rope
-1 head box 5 16 5 6 16 5 rope
-1 head box 4 10 11 5 12 11 soil
-1 head box 5 9 2 6 9 8 leather
-1 head box 3 10 2 8 11 8 leather
-1 head box 2 12 2 9 13 8 leather
-1 head box 3 14 2 8 15 8 leather
-1 head box 5 16 2 6 16 8 leather
-1 head box 4 9 5 7 9 5 iron
-1 head box 3 10 5 8 10 5 iron
-1 head box 2 11 5 9 14 5 iron
-1 head box 3 15 5 8 15 5 iron
-1 head box 4 16 5 7 16 5 iron
-1 head box 3 16 3 6 17 7 soil
-1 head box 7 15 3 9 16 5 soil
-1 head box 9 12 4 10 15 5 soil
+1 head.barrel box 4 10 2 7 10 9 leather
+1 head.barrel box 3 11 2 8 14 9 leather
+1 head.barrel box 4 15 2 7 15 9 leather
+1 head.barrel box 5 11 1 6 11 1 leather
+1 head.barrel box 4 12 1 7 13 1 leather
+1 head.barrel box 5 14 1 6 14 1 leather
+1 head.barrel box 5 9 9 6 9 10 wood_dark
+1 head.barrel box 3 10 9 8 11 10 wood_dark
+1 head.barrel box 2 12 9 9 13 10 wood_dark
+1 head.barrel box 3 14 9 8 15 10 wood_dark
+1 head.barrel box 5 16 9 6 16 10 wood_dark
+1 head.barrel box 5 10 10 6 10 11 soil
+1 head.barrel box 4 11 10 7 11 11 soil
+1 head.barrel box 3 12 10 8 13 11 soil
+1 head.barrel box 4 14 10 7 14 11 soil
+1 head.barrel box 5 15 10 6 15 11 soil
+1 head.barrel box 5 9 5 6 9 5 rope
+1 head.barrel box 3 10 5 8 11 5 rope
+1 head.barrel box 2 12 5 9 13 5 rope
+1 head.barrel box 3 14 5 8 15 5 rope
+1 head.barrel box 5 16 5 6 16 5 rope
+1 head.barrel box 4 10 11 5 12 11 soil
+1 head.barrel box 5 9 2 6 9 8 leather
+1 head.barrel box 3 10 2 8 11 8 leather
+1 head.barrel box 2 12 2 9 13 8 leather
+1 head.barrel box 3 14 2 8 15 8 leather
+1 head.barrel box 5 16 2 6 16 8 leather
+1 head.barrel box 4 9 5 7 9 5 iron
+1 head.barrel box 3 10 5 8 10 5 iron
+1 head.barrel box 2 11 5 9 14 5 iron
+1 head.barrel box 3 15 5 8 15 5 iron
+1 head.barrel box 4 16 5 7 16 5 iron
+1 head.barrel box 3 16 3 6 17 7 soil
+1 head.barrel box 7 15 3 9 16 5 soil
+1 head.barrel box 9 12 4 10 15 5 soil
 1 head box 1 11 6 1 15 7 gold
 1 head box 10 11 6 10 15 7 gold
-1 head box 3 9 9 8 9 9 gold
-1 head box 2 10 9 9 15 9 gold
-1 head box 3 16 9 8 16 9 gold
+1 head.barrel box 3 9 9 8 9 9 gold
+1 head.barrel box 2 10 9 9 15 9 gold
+1 head.barrel box 3 16 9 8 16 9 gold
 
 # 흘러내린 진흙과 양동이
 1 cyl 2.5 2.5 1 1 2.4 soil

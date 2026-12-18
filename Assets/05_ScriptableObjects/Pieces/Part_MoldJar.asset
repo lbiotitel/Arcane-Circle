@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_MoldJar
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: mold_jar
+  displayName: "\uACF0\uD321\uC774 \uD56D\uC544\uB9AC"
+  grade: 0
+  description: "5\uCD08\uB9C8\uB2E4: \uC801 \uC55E\uC904\uC5D0 \uB3C5 1\uC744 \uAC74\uB2E4"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 8632918fd8b8185449bb9862ebb92afe, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0c05381b348c31b46a86b8bf7878c337, type: 3}
+  color: {r: 0.8, g: 0.78, b: 0.7, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448743
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2131919669162345782, guid: 3618763cc5c263c40bb2d50b33dceaf2, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448743
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 6
+        place: 1
+        burnMultiplier: 0.1

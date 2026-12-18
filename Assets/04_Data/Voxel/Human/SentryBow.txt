@@ -1,0 +1,40 @@
+# 보초 활대 — 지붕 아래 자동 활을 얹은 작은 초소
+size 12 20 12
+levels 1
+piece sentry_bow
+head 6 8 6
+muzzle 6 11 11
+
+# 발사 동작
+part string 6 11 5.5
+part bolt 6 11.5 6
+move string slide 3
+move bolt hide
+move head slide -1
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+
+# 초소
+1 box 2 2 2 9 5 9 stone
+1 box 2 6 2 9 7 9 wood
+1 box 5 2 1 6 5 1 wood_dark
+1 box 0 2 0 1 5 1 wood
+1 box 0 6 0 0 8 0 cloth_white
+1 box 8 3 1 10 5 1 cloth_blue
+1 box 9 4 0 9 4 0 gold
+1 head box 5 9 1 6 10 10 wood
+1 head box 4 9 7 7 11 8 gold
+1 head box 4 8 5 7 9 7 gold
+1 head box 3 10 7 3 11 8 wood
+1 head box 8 10 7 8 11 8 wood
+1 head box 2 10 7 2 11 8 wood
+1 head box 9 10 7 9 11 8 wood
+1 head box 1 10 6 1 11 7 wood
+1 head box 10 10 6 10 11 7 wood
+1 head.string box 1 11 5 10 11 5 rope
+1 head.bolt box 5 11 3 6 12 10 plank
+1 head.bolt box 5 11 11 6 12 11 steel
+1 head box 3 9 3 3 14 3 wood_dark
+1 head box 8 9 3 8 14 3 wood_dark
+1 head gable 1 15 1 10 5 z roof_blue

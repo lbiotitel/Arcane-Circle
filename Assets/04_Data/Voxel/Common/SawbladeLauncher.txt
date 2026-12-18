@@ -5,6 +5,11 @@ piece sawblade_launcher
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part blade 6 13 7
+move blade spin 360 y
+move blade slide 3
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -21,23 +26,23 @@ muzzle 6 13 11
 1 head box 2 10 1 3 12 8 iron
 1 head box 8 10 1 9 12 8 iron
 1 head box 3 10 1 8 10 8 wood_dark
-1 head cyl 6 7 12 12 3.4 steel
-1 head box 5 12 3 6 12 11 steel
-1 head box 2 12 6 9 12 7 steel
-1 head cyl 6 7 13 13 1.2 iron
+1 head.blade cyl 6 7 12 12 3.4 steel
+1 head.blade box 5 12 3 6 12 11 steel
+1 head.blade box 2 12 6 9 12 7 steel
+1 head.blade cyl 6 7 13 13 1.2 iron
 1 head box 4 11 1 7 14 2 wood
-1 head cyl 6 7 12 13 4.4 steel
-1 head cyl 6 7 13 13 3 iron
-1 head box 5 13 2 6 13 11 steel
-1 head box 1 13 6 10 13 7 steel
-1 head box 2 13 3 2 13 4 steel
-1 head box 9 13 3 9 13 4 steel
-1 head box 2 13 9 2 13 10 steel
-1 head box 9 13 9 9 13 10 steel
-1 head cyl 6 7 14 15 1.4 brass
+1 head.blade cyl 6 7 12 13 4.4 steel
+1 head.blade cyl 6 7 13 13 3 iron
+1 head.blade box 5 13 2 6 13 11 steel
+1 head.blade box 1 13 6 10 13 7 steel
+1 head.blade box 2 13 3 2 13 4 steel
+1 head.blade box 9 13 3 9 13 4 steel
+1 head.blade box 2 13 9 2 13 10 steel
+1 head.blade box 9 13 9 9 13 10 steel
+1 head.blade cyl 6 7 14 15 1.4 brass
 1 head box 2 14 1 2 15 2 iron
 1 head box 9 14 1 9 15 2 iron
-1 head cyl 6 7 14 14 2.4 gold
+1 head.blade cyl 6 7 14 14 2.4 gold
 
 # 여분 톱날
 1 box 0 1 3 0 4 6 steel

@@ -1,0 +1,25 @@
+# 낡은 돛천 벽 (해적 장갑, 가로 2칸) — 기운 돛천을 덧대 세운 널빤지 벽
+size 24 15 12
+levels 1
+piece old_sailcloth_wall
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 널빤지 벽
+1 box 0 2 5 23 11 7 hull
+1 box 0 2 4 0 13 4 wood_dark
+1 box 6 2 4 6 13 4 wood_dark
+1 box 12 2 4 12 13 4 wood_dark
+1 box 18 2 4 18 13 4 wood_dark
+1 box 23 2 4 23 13 4 wood_dark
+1 box 0 12 6 23 12 6 rope
+
+# 덧댄 돛천
+1 box 1 5 3 5 11 3 sail
+1 box 2 7 3 3 8 3 cloth_white
+1 box 8 3 3 15 9 3 sail
+1 box 11 4 3 13 5 3 leather
+1 box 17 6 3 22 12 3 sail
+1 box 19 9 3 19 9 3 rope

@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_ThornWhipTurret
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: thorn_whip_turret
+  displayName: "\uAC00\uC2DC \uCC44\uCC0D \uD3EC\uD0D1"
+  grade: 0
+  description: "\uACF5\uACA9\uD560 \uB54C\uB9C8\uB2E4: \uC790\uAE30 \uCCB4\uB825
+    1% \uC783\uC74C, \uC783\uC740 \uCCB4\uB825\uB9CC\uD07C \uACF5\uACA9\uB825 \uC99D\uAC00
+    (\uCD5C\uB300 +60%)"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 845790a20899ccb4cbd6b4526c80d636, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2349976ec307c7644a1280caf6346787, type: 3}
+  color: {r: 0.85, g: 0.25, b: 0.3, a: 1}
+  kind: 1
+  tags: 0100000005000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095431
+    - rid: 5861278098295095432
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 4676347325912777828, guid: 98c926399944e42408a57e08a3354592, type: 3}
+  attack: {fileID: 11400000, guid: a093313f232fdb349afa0995c146cd22, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 14
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.8
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095431
+      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        ratio: -0.01
+    - rid: 5861278098295095432
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.01
+        duration: 0
+        wholeRun: 0
+        max: 0.6

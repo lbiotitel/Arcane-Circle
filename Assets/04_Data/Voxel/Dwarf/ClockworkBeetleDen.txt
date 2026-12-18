@@ -1,0 +1,47 @@
+# 태엽 딱정벌레 굴 — 굴에서 나온 황동 태엽 딱정벌레 셋
+size 12 20 12
+levels 1
+piece clockwork_beetle_den
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 굴과 태엽
+1 box 1 2 7 10 8 11 granite
+1 box 3 2 6 8 6 7 window
+1 box 2 9 8 9 9 11 granite_dark
+1 box 5 10 10 6 13 11 copper
+1 box 3 13 10 8 17 11 steel
+1 box 5 14 10 6 16 11 window
+
+# 딱정벌레
+1 box 1 3 1 4 5 4 brass
+1 box 2 6 2 3 6 3 copper
+1 box 2 3 0 3 4 0 coal
+1 box 1 4 1 1 4 1 glow_amber
+1 box 4 4 1 4 4 1 glow_amber
+1 box 1 2 1 1 2 1 iron
+1 box 4 2 1 4 2 1 iron
+1 box 1 2 4 1 2 4 iron
+1 box 4 2 4 4 2 4 iron
+1 box 2 7 3 3 7 3 steel
+1 box 7 3 2 10 5 5 brass
+1 box 8 6 3 9 6 4 copper
+1 box 8 3 1 9 4 1 coal
+1 box 7 4 2 7 4 2 glow_amber
+1 box 10 4 2 10 4 2 glow_amber
+1 box 7 2 2 7 2 2 iron
+1 box 10 2 2 10 2 2 iron
+1 box 7 2 5 7 2 5 iron
+1 box 10 2 5 10 2 5 iron
+1 box 8 7 4 9 7 4 steel
+1 box 4 11 6 7 13 9 brass
+1 box 5 14 7 6 14 8 copper
+1 box 5 11 5 6 12 5 coal
+1 box 4 12 6 4 12 6 glow_amber
+1 box 7 12 6 7 12 6 glow_amber
+1 box 4 10 6 4 10 6 iron
+1 box 7 10 6 7 10 6 iron
+1 box 4 10 9 4 10 9 iron
+1 box 7 10 9 7 10 9 iron
+1 box 5 15 8 6 15 8 steel

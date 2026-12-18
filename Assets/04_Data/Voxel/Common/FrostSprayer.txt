@@ -5,6 +5,11 @@ piece frost_sprayer
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part nozzle 6 13 9
+move nozzle pulse 1.15
+move head slide -1
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 1 box 12 0 0 23 1 11 stone_gold
@@ -17,14 +22,14 @@ muzzle 6 13 11
 
 # 머리와 몸
 1 head box 3 10 2 8 14 6 steel
-1 head box 4 11 7 7 13 8 iron
-1 head box 3 10 9 8 14 9 elf_stone
-1 head box 4 11 10 7 13 10 glow_ice
-1 head box 5 12 11 6 12 11 cloth_white
+1 head.nozzle box 4 11 7 7 13 8 iron
+1 head.nozzle box 3 10 9 8 14 9 elf_stone
+1 head.nozzle box 4 11 10 7 13 10 glow_ice
+1 head.nozzle box 5 12 11 6 12 11 cloth_white
 1 head box 4 12 1 7 13 1 glow_blue
 1 head box 2 10 3 9 15 6 steel
-1 head box 2 10 9 9 15 10 elf_stone
-1 head box 3 11 11 8 14 11 glow_ice
+1 head.nozzle box 2 10 9 9 15 10 elf_stone
+1 head.nozzle box 3 11 11 8 14 11 glow_ice
 1 head cone 3.5 4.5 16 4 1.4 crystal
 1 head cone 8.5 4.5 16 4 1.4 crystal
 1 head box 2 15 3 9 15 3 gold

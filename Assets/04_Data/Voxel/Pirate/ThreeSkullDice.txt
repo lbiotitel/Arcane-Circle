@@ -1,0 +1,35 @@
+# 세 개의 해골 주사위 (해적 지원 장치, 3칸 ㄱ자) — 해골을 새긴 뼈 주사위 셋이 굴러간 도박판
+size 24 13 24
+levels 1
+piece three_skull_dice
+
+# 받침
+1 box 0 0 12 11 1 23 dock_brass
+1 box 12 0 12 23 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+
+# 도박판
+1 box 1 2 13 22 3 22 cloth_teal
+1 box 1 2 1 10 3 12 cloth_teal
+1 box 0 2 12 23 4 12 gold
+
+# 뼈 주사위 셋
+1 box 3 4 15 8 9 20 bone
+1 box 4 6 14 7 7 14 cloth_black
+1 box 5 5 14 6 8 14 cloth_black
+1 box 5 7 14 5 7 14 bone
+1 box 6 7 14 6 7 14 bone
+1 box 5 10 17 6 10 18 cloth_black
+1 box 14 4 14 19 9 19 bone
+1 box 15 6 13 18 7 13 cloth_black
+1 box 16 5 13 17 8 13 cloth_black
+1 box 16 7 13 16 7 13 bone
+1 box 17 7 13 17 7 13 bone
+1 box 16 10 16 17 10 17 cloth_black
+1 box 3 4 3 8 9 8 bone
+1 box 4 6 2 7 7 2 cloth_black
+1 box 5 5 2 6 8 2 cloth_black
+1 box 5 7 2 5 7 2 bone
+1 box 6 7 2 6 7 2 bone
+1 box 5 10 5 6 10 6 cloth_black
+1 box 16 10 16 17 11 17 glow_purple

@@ -5,6 +5,10 @@ piece shield_turret
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part barrel 6 13 6
+move barrel slide -2
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -18,13 +22,13 @@ muzzle 6 13 11
 1 box 5 3 1 6 5 1 window
 
 # 머리와 몸
-1 head box 4 11 2 7 14 8 iron
-1 head box 5 12 9 6 13 11 steel
+1 head.barrel box 4 11 2 7 14 8 iron
+1 head.barrel box 5 12 9 6 13 11 steel
 1 head box 2 10 8 9 16 9 cloth_blue
 1 head box 2 10 8 2 16 9 steel
 1 head box 9 10 8 9 16 9 steel
 1 head box 2 16 8 9 16 9 steel
-1 head box 5 12 1 6 13 1 copper
+1 head.barrel box 5 12 1 6 13 1 copper
 1 head box 1 10 8 10 18 9 cloth_blue
 1 head box 1 10 8 1 18 9 steel
 1 head box 10 10 8 10 18 9 steel

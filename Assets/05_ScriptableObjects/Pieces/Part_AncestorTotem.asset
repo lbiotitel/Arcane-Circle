@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_AncestorTotem
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: ancestor_totem
+  displayName: "\uC870\uC0C1 \uD1A0\uD15C"
+  grade: 3
+  description: "\uAC19\uC740 \uC904 \uD1A0\uD15C: \uB2A5\uB825 \uC218\uCE58 +60%
+    ; \uC6B0\uB9AC \uBCD1\uC0AC 20\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uC870\uC0C1
+    \uC815\uB839 2\uBA85 \uC18C\uD658"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: 208e603ee5fd3d142a9e6cef45b0286b, type: 3}
+  blockIcon: {fileID: 21300000, guid: df54ec37fa9ef9c4e8e7488c15e4c0c4, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 40
+  stats: []
+  rules:
+  - rid: 5861278098295095552
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5029876373952516214, guid: 4e1ca8987157c1141b311bcf6ef6ee1f, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095552
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 2
+        kinds: 
+        tags: 
+        grades: 
+        nameKey: "\uD1A0\uD15C"
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 45
+        value: 0.6
+        max: 0
+        status: 0

@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 1841228431387543390}
   - component: {fileID: 3276145787022210870}
   - component: {fileID: 4070115616849943152}
+  - component: {fileID: 626528707797884334}
   m_Layer: 0
   m_Name: FlameAltar
   m_TagString: Untagged
@@ -213,3 +214,26 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &626528707797884334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6833964264553793339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57368c206ebd33a47993f623dc5c4af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::WagonSystem.TurretMotion
+  moves:
+  - part: {fileID: 2777286679004116734}
+    turns: 1
+    motion: 1
+    axis: {x: 0, y: 0, z: 1}
+    amount: 0.0875
+  - part: {fileID: 2777286679004116734}
+    turns: 1
+    motion: 3
+    axis: {x: 1, y: 1, z: 1}
+    amount: 1.12

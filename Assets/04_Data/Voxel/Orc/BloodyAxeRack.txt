@@ -1,0 +1,36 @@
+# 피 묻은 도끼대 (오크 포탑, 1칸) — 돌 몸통 위 붉게 물든 도끼 세 자루를 던지는 회전대
+size 12 19 12
+levels 1
+piece bloody_axe_rack
+head 6 10 6
+muzzle 6 16 11
+
+# 발사 동작
+part axe 6 11 6.5
+move axe swing 75
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 돌 몸통과 쇠 띠
+1 box 1 2 1 10 8 10 orc_stone
+1 box 1 7 1 10 7 10 rust
+1 box 0 9 0 11 9 11 wood_crude
+1 box 4 4 0 7 5 0 bone
+1 box 5 3 0 6 6 0 bone
+1 box 5 5 0 5 5 0 window
+1 box 6 5 0 6 5 0 window
+1 box 2 2 0 2 8 0 cloth_red
+1 box 9 2 0 9 8 0 cloth_red
+
+# 도끼 회전대 (머리)
+1 head box 3 10 3 8 10 8 wood_dark
+1 head.axe box 2 11 6 2 16 6 wood_dark
+1 head.axe box 1 15 6 3 17 8 iron
+1 head.axe box 1 15 8 3 16 8 cloth_red
+1 head.axe box 5 11 6 5 16 6 wood_dark
+1 head.axe box 4 15 6 6 17 8 iron
+1 head.axe box 4 15 8 6 16 8 cloth_red
+1 head.axe box 8 11 6 8 16 6 wood_dark
+1 head.axe box 7 15 6 9 17 8 iron
+1 head.axe box 7 15 8 9 16 8 cloth_red

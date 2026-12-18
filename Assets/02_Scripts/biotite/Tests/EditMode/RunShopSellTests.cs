@@ -37,13 +37,11 @@ namespace RunSystem.Tests
             Object.DestroyImmediate(plank);
         }
 
-        // 파는 값은 가격 × 레벨의 절반이고 소수점을 버린다
-        [TestCase(1, 17d)]
-        [TestCase(2, 35d)]
-        [TestCase(3, 52d)]
-        public void GetSellPrice_HalfOfPriceTimesLevel(int level, double expected)
+        // 파는 값은 가격의 절반이고 소수점을 버린다
+        [Test]
+        public void GetSellPrice_HalfOfPrice()
         {
-            Assert.AreEqual(expected, RunShop.GetSellPrice(piece, level));
+            Assert.AreEqual(17d, RunShop.GetSellPrice(piece));
         }
 
         // 창고 기물을 팔면 창고에서 빠지고 골드를 받는다
@@ -57,23 +55,23 @@ namespace RunSystem.Tests
             Assert.AreEqual(17d, wallet.Get(ECurrencyType.Gold));
         }
 
-        // 놓인 기물을 팔면 창고를 거치지 않고 빠지고 레벨만큼 골드를 받는다
+        // 놓인 기물을 팔면 창고를 거치지 않고 빠지고 가격의 절반을 받는다
         [Test]
-        public void TrySell_RemovesAndPaysByLevel()
+        public void TrySell_RemovesAndPaysHalf()
         {
-            Assert.IsTrue(layout.TryRestore(piece, new Vector2Int(2, 2), 0, 3));
+            Assert.IsTrue(layout.TryRestore(piece, new Vector2Int(2, 2), 0));
 
             Assert.IsTrue(shop.TrySell(layout.Placed[0]));
             Assert.AreEqual(0, layout.Placed.Count);
             Assert.AreEqual(0, layout.Storage.Count);
-            Assert.AreEqual(52d, wallet.Get(ECurrencyType.Gold));
+            Assert.AreEqual(17d, wallet.Get(ECurrencyType.Gold));
         }
 
         // 타워는 마차에서도 창고에서도 팔 수 없다
         [Test]
         public void TrySell_Tower_ReturnsFalse()
         {
-            Assert.IsTrue(layout.TryRestore(tower, new Vector2Int(3, 3), 0, 1));
+            Assert.IsTrue(layout.TryRestore(tower, new Vector2Int(3, 3), 0));
             layout.AddToStorage(tower);
 
             Assert.IsFalse(shop.TrySell(layout.Placed[0]));
@@ -85,9 +83,9 @@ namespace RunSystem.Tests
         [Test]
         public void TrySell_PlankUnderPiece_ReturnsFalse()
         {
-            Assert.IsTrue(layout.TryRestore(plank, new Vector2Int(5, 3), 0, 1));
+            Assert.IsTrue(layout.TryRestore(plank, new Vector2Int(5, 3), 0));
             PlacedPart placedPlank = layout.Placed[0];
-            Assert.IsTrue(layout.TryRestore(piece, new Vector2Int(5, 3), 0, 1));
+            Assert.IsTrue(layout.TryRestore(piece, new Vector2Int(5, 3), 0));
 
             Assert.IsFalse(shop.TrySell(placedPlank));
             Assert.AreEqual(2, layout.Placed.Count);

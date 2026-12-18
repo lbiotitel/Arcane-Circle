@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_RuneEngraver
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: rune_engraver
+  displayName: "\uB8EC \uAC01\uC778\uC0AC"
+  grade: 1
+  description: "\uB9DE\uB2FF\uC740 \uB8EC\uC11D\uC774 3\uAC1C \uC774\uC0C1\uC774\uBA74:
+    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825\xB7\uACF5\uACA9 \uC18D\uB3C4
+    +25%"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 53ac5550d117a304a976691bde151980, type: 3}
+  blockIcon: {fileID: 21300000, guid: a60a5d072c5bb10409f3f7c36554f72d, type: 3}
+  color: {r: 0.85, g: 0.3, b: 0.35, a: 1}
+  kind: 5
+  tags: 0400000005000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278098295095556
+  - rid: 5861278098295095557
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5130720147493845774, guid: 8e3e272b4622db74c84854b9f94630d2, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095556
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        nameKey: 
+        per:
+          source: 3
+          kind: 6
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 3
+          max: 1
+        stat:
+          type: 6
+          modType: 1
+          value: 0.25
+        growing: 0
+        condition: 0
+    - rid: 5861278098295095557
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 01000000
+        tags: 
+        grades: 
+        nameKey: 
+        per:
+          source: 3
+          kind: 6
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 3
+          max: 1
+        stat:
+          type: 25
+          modType: 1
+          value: 0.25
+        growing: 0
+        condition: 0

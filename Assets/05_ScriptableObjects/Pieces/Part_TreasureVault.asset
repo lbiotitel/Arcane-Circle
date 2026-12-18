@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBCF4\uBB3C \uCC3D\uACE0"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -34,7 +34,7 @@ MonoBehaviour:
   rules:
   - rid: 5861278050403483921
   abilities: []
-  roundGold: 12
+  roundGold: 1
   goldNeedsIntact: 1
   notSold: 0
   levelModels:

@@ -1,0 +1,55 @@
+# 앵무새 떼 — 돛대 횃대에 앉은 색색 앵무새 넷
+size 12 24 12
+levels 1
+piece parrot_flock
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 횃대
+1 box 5 2 7 6 17 8 hull
+1 box 1 8 7 10 8 8 wood
+1 box 1 15 7 10 15 8 wood
+1 cyl 6 8 2 3 3.6 deck
+1 cyl 2.5 2.5 2 5 2 hull
+1 cyl 2.5 2.5 3 3 2.2 iron
+1 cyl 2.5 2.5 4 4 2.2 iron
+1 box 8 2 1 10 3 3 gold
+
+# 앵무새
+1 box 2 9 6 3 11 7 cloth_red
+1 box 2 12 5 3 13 7 cloth_red
+1 box 2 12 4 3 12 4 horn
+1 box 2 13 5 2 13 5 window
+1 box 3 13 5 3 13 5 window
+1 box 1 10 6 1 12 8 cloth_blue
+1 box 4 10 6 4 12 8 cloth_blue
+1 box 2 8 9 3 10 9 cloth_blue
+1 box 2 14 6 3 14 6 cloth_blue
+1 box 8 9 6 9 11 7 cloth_green
+1 box 8 12 5 9 13 7 cloth_green
+1 box 8 12 4 9 12 4 horn
+1 box 8 13 5 8 13 5 window
+1 box 9 13 5 9 13 5 window
+1 box 7 10 6 7 12 8 gold
+1 box 10 10 6 10 12 8 gold
+1 box 8 8 9 9 10 9 gold
+1 box 8 14 6 9 14 6 gold
+1 box 2 16 6 3 18 7 gold
+1 box 2 19 5 3 20 7 gold
+1 box 2 19 4 3 19 4 horn
+1 box 2 20 5 2 20 5 window
+1 box 3 20 5 3 20 5 window
+1 box 1 17 6 1 19 8 cloth_green
+1 box 4 17 6 4 19 8 cloth_green
+1 box 2 15 9 3 17 9 cloth_green
+1 box 2 21 6 3 21 6 cloth_green
+1 box 8 16 6 9 18 7 cloth_teal
+1 box 8 19 5 9 20 7 cloth_teal
+1 box 8 19 4 9 19 4 horn
+1 box 8 20 5 8 20 5 window
+1 box 9 20 5 9 20 5 window
+1 box 7 17 6 7 19 8 cloth_red
+1 box 10 17 6 10 19 8 cloth_red
+1 box 8 15 9 9 17 9 cloth_red
+1 box 8 21 6 9 21 6 cloth_red

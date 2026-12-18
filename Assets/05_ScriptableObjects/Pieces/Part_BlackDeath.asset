@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_BlackDeath
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: black_death
+  displayName: "\uAC80\uC740 \uC8FD\uC74C"
+  grade: 4
+  description: "\uC801 \uAE30\uBB3C\uC774 \uBD80\uC11C\uC9C8 \uB54C\uB9C8\uB2E4:
+    \uAC78\uB824 \uC788\uB358 \uB3C5\uC744 \uC8FC\uBCC0 \uAE30\uBB3C\uC5D0 \uBAA8\uB450
+    \uC62E\uAE34\uB2E4 ; \uB3C5\uC774 20 \uC313\uC778 \uC801 \uAE30\uBB3C: \uBC1B\uB294
+    \uD53C\uD574 +50%"
+  price: 10
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 9eb0cb1f27a696c4f9a63c9c7963211b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 5ac49230be52d7b4495f57ec69966136, type: 3}
+  color: {r: 0.8, g: 0.78, b: 0.7, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 60
+  stats: []
+  rules:
+  - rid: 5861278071001448759
+  abilities:
+  - trigger: 2
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278071001448760
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 1945514936899074210, guid: 6cef28da7dd54e04c90e187bdc698f42, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278071001448759
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 4
+        kinds: 
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 54
+        value: 0.5
+        max: 20
+        status: 0
+    - rid: 5861278071001448760
+      type: {class: SpreadPoisonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        damageMultiplier: 0.1

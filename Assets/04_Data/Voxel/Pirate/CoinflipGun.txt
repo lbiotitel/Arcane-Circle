@@ -1,0 +1,32 @@
+# 동전 던지기 총 (해적 포탑, 1칸) — 금화 더미 위 앞뒤가 금·은인 나팔총
+size 12 15 12
+levels 1
+piece coinflip_gun
+head 6 8 6
+muzzle 6 11 11
+
+# 발사 동작
+part barrel 6 11 6
+part coin 6 12.5 6
+move barrel slide -2
+move coin slide 4 y
+move coin spin 360 x
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 금화 더미 받침
+1 box 1 2 1 10 6 10 hull
+1 box 1 5 1 10 5 10 gold
+1 box 0 7 0 11 7 11 deck
+1 box 1 2 0 4 3 1 gold
+1 box 8 2 0 10 2 1 gold
+
+# 나팔총 (머리)
+1 head box 3 8 3 8 9 8 wood_dark
+1 head.barrel box 5 10 2 6 11 9 wood
+1 head.barrel box 4 10 9 7 12 9 brass
+1 head.barrel box 3 9 10 8 13 11 brass
+1 head.barrel box 4 10 11 7 12 11 window
+1 head.coin cyl 3 6 12 12 1.3 gold
+1 head.coin cyl 8.5 6 12 12 1.3 steel

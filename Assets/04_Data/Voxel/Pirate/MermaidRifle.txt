@@ -1,0 +1,49 @@
+# 인어 저격총 — 뱃머리 인어상이 긴 총을 겨눈다
+size 12 24 36
+levels 1
+piece mermaid_rifle
+head 6 7 15
+muzzle 6 14 35
+
+# 발사 동작
+part rifle 8 14 24
+move rifle slide -3
+move head slide -0.5
+
+# 받침
+1 box 0 0 24 11 1 35 dock_brass
+1 box 0 0 12 11 1 23 dock_brass
+1 box 0 0 0 11 1 11 dock_brass
+
+# 물결 받침
+1 cyl 6 15 2 3 5.0 dock
+1 cyl 6 15 4 5 3.4000000000000004 dock
+1 cyl 6 15 4 4 4.2 gold
+1 cyl 6 15 6 6 4.2 gold
+1 box 1 2 2 10 3 8 cloth_teal
+1 box 2 4 4 9 4 7 glow_teal
+1 box 0 2 28 2 4 31 dock
+1 box 9 2 28 11 4 31 dock
+1 box 1 5 29 1 7 30 cloth_crimson
+1 box 10 5 29 10 8 30 cloth_crimson
+
+# 인어
+1 head box 3 7 12 8 10 17 roof_teal
+1 head box 4 9 8 7 10 12 roof_teal
+1 head box 4 10 5 7 12 8 cloth_teal
+1 head box 1 12 3 4 14 5 glow_teal
+1 head box 7 12 3 10 14 5 glow_teal
+1 head box 4 11 13 7 15 16 horn
+1 head box 3 14 13 8 15 14 gold
+1 head box 4 16 13 7 19 16 horn
+1 head box 3 16 11 8 20 13 cloth_red
+1 head box 3 19 11 8 20 16 cloth_red
+1 head box 4 17 17 4 17 17 window
+1 head box 7 17 17 7 17 17 window
+1 head box 9 13 16 9 14 20 horn
+1 head.rifle box 7 12 14 8 13 20 hull
+1 head.rifle box 7 14 17 8 15 33 iron
+1 head.rifle box 7 14 20 8 15 20 gold
+1 head.rifle box 7 14 28 8 15 28 gold
+1 head.rifle box 7 16 19 8 17 23 gold
+1 head.rifle box 7 14 33 8 15 34 gold

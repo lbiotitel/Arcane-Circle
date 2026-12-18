@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC120\uC7A5\uC2E4"
   grade: 0
   description: 
-  price: 90
+  price: 10
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -29,11 +29,9 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   hp: 50
-  stats:
-  - type: 9
-    modType: 0
-    value: 0.5
-  rules: []
+  stats: []
+  rules:
+  - rid: 5861278098295095404
   abilities:
   - trigger: 2
     triggerSide: 2
@@ -56,6 +54,8 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483751
   roundGold: 0
@@ -110,3 +110,23 @@ MonoBehaviour:
         count: 3
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278098295095404
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 01000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 9
+          modType: 0
+          value: 0.5
+        growing: 0
+        condition: 0

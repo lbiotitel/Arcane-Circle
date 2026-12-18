@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_AncestralTablet
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: ancestral_tablet
+  displayName: "\uC120\uC870\uC758 \uC11D\uD310"
+  grade: 3
+  description: "\uB9C8\uCC28\uC758 \uB8EC\uC11D \uD558\uB098\uB9C8\uB2E4: \uBAA8\uB4E0
+    \uD3EC\uD0D1 \uACF5\uACA9\uB825 +5% ; \uD310\uB9C8\uB2E4: \uBB34\uC791\uC704
+    \uB8EC\uC11D\uC758 \uB204\uC801\uC744 1 \uB354\uD55C\uB2E4"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 013f4f9e6db6ebc44a733a67d59eb2ee, type: 3}
+  blockIcon: {fileID: 21300000, guid: 32d8a0ff89a61b142993934da7eeaabc, type: 3}
+  color: {r: 0.85, g: 0.3, b: 0.35, a: 1}
+  kind: 6
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  hp: 40
+  stats: []
+  rules:
+  - rid: 5861278098295095558
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 5379315326532885757, guid: 50ec0df8ba5556c4ea26c19e03114dfb, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095558
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 5
+        kinds: 01000000
+        tags: 
+        grades: 
+        nameKey: 
+        per:
+          source: 1
+          kind: 6
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.05
+        growing: 0
+        condition: 0

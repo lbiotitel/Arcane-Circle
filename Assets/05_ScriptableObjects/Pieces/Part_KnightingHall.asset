@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_KnightingHall
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: knighting_hall
+  displayName: "\uAE30\uC0AC \uC11C\uC784\uC2DD"
+  grade: 1
+  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC: \uBD80\uB300 \uD06C\uAE30 -1\uBA85,
+    \uC18C\uD658\uD55C \uBCD1\uC0AC \uACF5\uACA9\uB825\xB7\uCCB4\uB825 +50%"
+  price: 4
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 5
+  icon: {fileID: 21300000, guid: 32eb44d6cb679014288bb92cb93525d8, type: 3}
+  blockIcon: {fileID: 21300000, guid: 2288ad3fad37e924fb6fb3f2740093f9, type: 3}
+  color: {r: 0.4, g: 0.55, b: 1, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 25
+  stats: []
+  rules:
+  - rid: 5861278098295095584
+  - rid: 5861278098295095585
+  - rid: 5861278098295095586
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 676192162949063180, guid: 231c376b2c378ec40854f8fb914c2fb9, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095584
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 73
+        value: -1
+        max: 0
+        status: 0
+    - rid: 5861278098295095585
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.5
+        growing: 0
+        condition: 0
+    - rid: 5861278098295095586
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        nameKey: 
+        duplicatesOnly: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        trait: 40
+        value: 0.5
+        max: 0
+        status: 0

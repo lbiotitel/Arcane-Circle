@@ -26,37 +26,23 @@ namespace RunSystem.Tests
             Object.DestroyImmediate(piece);
         }
 
-        // 꺼낸 기물은 레벨·성장·강화를 지킨 채 다시 놓인다
+        // 꺼낸 기물은 성장·강화를 지킨 채 다시 놓인다
         [Test]
-        public void TryInstall_AfterUninstall_KeepsLevelGrowthAndBoosts()
+        public void TryInstall_AfterUninstall_KeepsGrowthAndBoosts()
         {
-            PlacedPart part = Place(new Vector2Int(2, 2), 3);
+            PlacedPart part = Place(new Vector2Int(2, 2));
             for (int i = 0; i < 3; i++) layout.Grow();
             part.Boosts.AddRun(new EquipmentStat(EStatType.Attack, EStatModType.Flat, 5d));
 
             Assert.IsTrue(layout.TryUninstall(part));
-            Assert.AreEqual(3, layout.Storage[0].Level);
             Assert.IsTrue(layout.TryInstall(0, new Vector2Int(3, 3), 1));
 
             PlacedPart again = layout.Placed[0];
-            Assert.AreEqual(3, again.Level);
             Assert.AreEqual(4, again.Growth);
             Assert.AreEqual(5d, again.Boosts.Run[0].Value);
             Assert.AreEqual(0, layout.Storage.Count);
         }
 
-        // 창고의 레벨 기물을 겹치면 레벨이 더해지고 최대 레벨에서 멈춘다
-        [TestCase(1, 2, 3)]
-        [TestCase(4, 3, 5)]
-        public void TryMergeFromStorage_AddsStoredLevel(int targetLevel, int storedLevel, int expected)
-        {
-            PlacedPart stored = Place(new Vector2Int(2, 2), storedLevel);
-            PlacedPart target = Place(new Vector2Int(3, 3), targetLevel);
-            layout.TryUninstall(stored);
-
-            Assert.IsTrue(layout.TryMergeFromStorage(0, target));
-            Assert.AreEqual(expected, target.Level);
-        }
 
         // 바닥에 한 칸이라도 걸치면 바닥 밖이 아니다
         [TestCase(0, 0, true)]
@@ -66,22 +52,24 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, layout.IsOffDeck(piece, new Vector2Int(x, y), 0));
         }
 
-        // 같은 기물이라도 레벨이 다르면 창고에서 따로 묶는다
+        // 같은 기물이라도 성장 횟수가 다르면 창고에서 따로 묶는다
         [Test]
-        public void IsSame_DifferentLevel_ReturnsFalse()
+        public void IsSame_DifferentGrowth_ReturnsFalse()
         {
             layout.AddToStorage(piece);
             layout.AddToStorage(piece);
-            layout.TryUninstall(Place(new Vector2Int(2, 2), 2));
+            PlacedPart grown = Place(new Vector2Int(2, 2));
+            layout.Grow();
+            layout.TryUninstall(grown);
 
             Assert.IsTrue(layout.Storage[0].IsSame(layout.Storage[1]));
             Assert.IsFalse(layout.Storage[0].IsSame(layout.Storage[2]));
         }
 
-        // 그 자리에 그 레벨로 기물을 놓는다
-        private PlacedPart Place(Vector2Int cell, int level)
+        // 그 자리에 기물을 놓는다
+        private PlacedPart Place(Vector2Int cell)
         {
-            Assert.IsTrue(layout.TryRestore(piece, cell, 0, level));
+            Assert.IsTrue(layout.TryRestore(piece, cell, 0));
             return layout.GetTopAt(cell);
         }
 

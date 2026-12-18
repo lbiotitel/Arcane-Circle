@@ -5,6 +5,12 @@ piece sentinel_bow
 head 6 10 6
 muzzle 6 14 11
 
+# 발사 동작
+part bow 4 14 9
+part arrow 6 14.5 8
+move bow slide 1.5
+move arrow hide
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -25,12 +31,12 @@ muzzle 6 14 11
 1 head box 4 10 3 7 13 3 cloth_blue
 1 head box 3 13 5 3 14 9 stone
 1 head box 8 13 5 8 14 9 stone
-1 head box 5 14 8 6 14 11 hay
-1 head box 5 14 11 6 14 11 steel
-1 head box 3 13 10 3 15 10 wood_dark
-1 head box 3 16 9 3 18 9 wood_dark
-1 head box 3 10 9 3 12 9 wood_dark
-1 head box 3 19 8 3 19 8 gold
+1 head.arrow box 5 14 8 6 14 11 hay
+1 head.arrow box 5 14 11 6 14 11 steel
+1 head.bow box 3 13 10 3 15 10 wood_dark
+1 head.bow box 3 16 9 3 18 9 wood_dark
+1 head.bow box 3 10 9 3 12 9 wood_dark
+1 head.bow box 3 19 8 3 19 8 gold
 1 head box 2 14 4 3 15 7 steel
 1 head box 8 14 4 9 15 7 steel
 1 head box 5 19 4 6 19 7 roof_blue

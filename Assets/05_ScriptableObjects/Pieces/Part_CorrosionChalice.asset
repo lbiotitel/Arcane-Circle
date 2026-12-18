@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBD80\uC2DD\uC758 \uC794"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,8 +53,11 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403484074
+    - rid: 5861278098295095532
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -76,3 +79,22 @@ MonoBehaviour:
         status: 2
         place: 0
         burnMultiplier: 0
+        duration: 0
+        pick: 0
+        stacks: 1
+    - rid: 5861278098295095532
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 15
+        place: 0
+        burnMultiplier: 0.5
+        duration: 0
+        pick: 0
+        stacks: 1

@@ -21,6 +21,12 @@ MonoBehaviour:
   vfx: {fileID: 11400000, guid: e7961d391f74bab44ad713fdf9f5e17c, type: 2}
   castSfxKey: Audio/SFX/Skill/WindBlade_Cast
   hitSfxKey: 
-  effects:
-  - {fileID: 11400000, guid: 9fdf442fd088e434a92ce259f1dff7da, type: 2}
+  skillEffects:
+  - rid: 5861278098295095716
   skillDamage: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095716
+      type: {class: DamageEffect, ns: Skills, asm: Game}
+      data: 

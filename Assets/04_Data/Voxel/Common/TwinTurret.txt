@@ -5,6 +5,10 @@ piece twin_turret
 head 6 10 12
 muzzle 6 13 23
 
+# 발사 동작
+part barrel 6 12 12
+move barrel slide -3
+
 # 바닥
 1 box 0 0 12 11 1 23 stone_gold
 1 box 0 0 0 11 1 11 stone_gold
@@ -30,35 +34,35 @@ muzzle 6 13 23
 # 머리와 몸
 1 head box 2 10 7 9 13 14 iron
 1 head box 3 14 8 8 14 13 wood
-1 head box 2 10 4 3 10 20 steel
-1 head box 1 11 4 4 12 20 steel
-1 head box 2 13 4 3 13 20 steel
-1 head box 8 10 4 9 10 20 steel
-1 head box 7 11 4 10 12 20 steel
-1 head box 8 13 4 9 13 20 steel
-1 head box 1 11 12 4 13 12 iron
-1 head box 7 11 12 10 13 12 iron
-1 head box 2 11 20 3 12 20 coal
-1 head box 8 11 20 9 12 20 coal
-1 head box 2 10 19 3 10 21 iron
-1 head box 1 11 19 4 12 21 iron
-1 head box 2 13 19 3 13 21 iron
-1 head box 8 10 19 9 10 21 iron
-1 head box 7 11 19 10 12 21 iron
-1 head box 8 13 19 9 13 21 iron
-1 head box 2 11 21 3 12 21 coal
-1 head box 8 11 21 9 12 21 coal
-1 head box 2 10 15 3 10 16 brass
-1 head box 1 11 15 4 12 16 brass
-1 head box 2 13 15 3 13 16 brass
-1 head box 8 10 15 9 10 16 brass
-1 head box 7 11 15 10 12 16 brass
-1 head box 8 13 15 9 13 16 brass
+1 head.barrel box 2 10 4 3 10 20 steel
+1 head.barrel box 1 11 4 4 12 20 steel
+1 head.barrel box 2 13 4 3 13 20 steel
+1 head.barrel box 8 10 4 9 10 20 steel
+1 head.barrel box 7 11 4 10 12 20 steel
+1 head.barrel box 8 13 4 9 13 20 steel
+1 head.barrel box 1 11 12 4 13 12 iron
+1 head.barrel box 7 11 12 10 13 12 iron
+1 head.barrel box 2 11 20 3 12 20 coal
+1 head.barrel box 8 11 20 9 12 20 coal
+1 head.barrel box 2 10 19 3 10 21 iron
+1 head.barrel box 1 11 19 4 12 21 iron
+1 head.barrel box 2 13 19 3 13 21 iron
+1 head.barrel box 8 10 19 9 10 21 iron
+1 head.barrel box 7 11 19 10 12 21 iron
+1 head.barrel box 8 13 19 9 13 21 iron
+1 head.barrel box 2 11 21 3 12 21 coal
+1 head.barrel box 8 11 21 9 12 21 coal
+1 head.barrel box 2 10 15 3 10 16 brass
+1 head.barrel box 1 11 15 4 12 16 brass
+1 head.barrel box 2 13 15 3 13 16 brass
+1 head.barrel box 8 10 15 9 10 16 brass
+1 head.barrel box 7 11 15 10 12 16 brass
+1 head.barrel box 8 13 15 9 13 16 brass
 1 head box 4 14 7 7 16 11 roof_blue
-1 head box 2 10 4 3 10 5 gold
-1 head box 1 11 4 4 12 5 gold
-1 head box 2 13 4 3 13 5 gold
-1 head box 8 10 4 9 10 5 gold
-1 head box 7 11 4 10 12 5 gold
-1 head box 8 13 4 9 13 5 gold
+1 head.barrel box 2 10 4 3 10 5 gold
+1 head.barrel box 1 11 4 4 12 5 gold
+1 head.barrel box 2 13 4 3 13 5 gold
+1 head.barrel box 8 10 4 9 10 5 gold
+1 head.barrel box 7 11 4 10 12 5 gold
+1 head.barrel box 8 13 4 9 13 5 gold
 1 head box 5 14 6 6 15 6 gold

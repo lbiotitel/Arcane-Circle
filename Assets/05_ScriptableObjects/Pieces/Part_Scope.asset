@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC870\uC900\uAE30"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -32,30 +32,7 @@ MonoBehaviour:
   stats: []
   rules:
   - rid: 5861278050403483987
-  abilities:
-  - trigger: 5
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    filtersStatus: 1
-    triggerStatus: 0
-    every: 15
-    maxTimes: 0
-    timesPerPart: 0
-    condition:
-      check: 0
-      value: 0
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 3
-    targetKinds: 01000000
-    targetTags: 
-    targetsOne: 0
-    effects:
-    - rid: 5861278050403483988
+  abilities: []
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -84,14 +61,3 @@ MonoBehaviour:
           value: 0.1
         growing: 0
         condition: 0
-    - rid: 5861278050403483988
-      type: {class: CritShotsEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        count: 3

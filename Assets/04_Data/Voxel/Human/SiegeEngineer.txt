@@ -1,0 +1,44 @@
+# 공성 기술자 — 설계도 탁자와 톱니 간판, 망치를 든 기술자
+size 24 20 12
+levels 1
+piece siege_engineer
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+
+# 작업대
+1 box 10 5 4 22 6 10 plank
+1 box 10 2 4 11 4 5 wood
+1 box 10 2 9 11 4 10 wood
+1 box 21 2 4 22 4 5 wood
+1 box 21 2 9 22 4 10 wood
+1 box 11 7 5 17 7 9 cloth_blue
+1 box 12 7 6 16 7 6 cloth_white
+1 box 14 7 5 14 7 9 cloth_white
+1 box 12 7 8 16 7 8 cloth_white
+1 box 19 7 7 21 9 9 cobble
+1 box 20 10 8 20 12 8 wood
+1 box 13 11 10 18 16 10 gold
+1 box 14 10 10 17 17 10 gold
+1 box 12 13 10 19 14 10 gold
+1 box 15 13 10 16 14 10 window
+1 box 15 7 10 16 9 10 wood
+
+# 기술자
+1 box 4 2 3 4 3 4 wood_dark
+1 box 6 2 3 6 3 4 wood_dark
+1 box 4 4 3 6 6 4 leather
+1 box 3 5 3 3 6 4 leather
+1 box 7 5 3 7 6 4 leather
+1 box 3 4 3 3 4 3 horn
+1 box 7 4 3 7 4 3 horn
+1 box 4 7 3 6 9 4 horn
+1 box 4 8 3 4 8 3 window
+1 box 6 8 3 6 8 3 window
+1 box 3 10 3 7 10 4 wood_dark
+1 box 4 11 3 6 11 4 wood_dark
+1 box 7 4 2 7 9 2 wood
+1 box 6 10 1 8 12 3 steel
+1 box 0 2 8 5 7 11 wood
+1 box 0 5 8 5 5 11 iron

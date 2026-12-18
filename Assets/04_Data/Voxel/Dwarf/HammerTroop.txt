@@ -1,0 +1,65 @@
+# 망치 돌격대 — 공방 앞에 큰 망치를 든 드워프 셋
+size 24 20 12
+levels 1
+piece hammer_troop
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+
+# 공방
+1 box 3 2 6 20 6 10 granite
+1 box 3 2 6 20 2 10 brass
+1 box 2 7 5 21 7 11 brass
+1 gable 2 8 5 21 11 x granite_dark
+1 box 11 2 5 12 5 5 wood_dark
+1 box 5 4 5 7 5 5 glow_amber
+1 box 16 4 5 18 5 5 glow_amber
+1 box 17 11 8 19 15 9 copper
+
+# 망치병
+1 box 3 2 2 3 3 3 wood_dark
+1 box 5 2 2 5 3 3 wood_dark
+1 box 3 4 2 5 6 3 cloth_orange
+1 box 2 5 2 2 6 3 cloth_orange
+1 box 6 5 2 6 6 3 cloth_orange
+1 box 2 4 2 2 4 2 horn
+1 box 6 4 2 6 4 2 horn
+1 box 3 7 2 5 9 3 horn
+1 box 3 8 2 3 8 2 window
+1 box 5 8 2 5 8 2 window
+1 box 3 6 1 5 7 1 cloth_orange
+1 box 4 5 1 4 5 1 cloth_orange
+1 box 3 9 2 5 10 3 steel
+1 box 6 4 1 6 9 1 wood
+1 box 5 10 0 7 12 2 steel
+1 box 10 2 2 10 3 3 wood_dark
+1 box 12 2 2 12 3 3 wood_dark
+1 box 10 4 2 12 6 3 cloth_orange
+1 box 9 5 2 9 6 3 cloth_orange
+1 box 13 5 2 13 6 3 cloth_orange
+1 box 9 4 2 9 4 2 horn
+1 box 13 4 2 13 4 2 horn
+1 box 10 7 2 12 9 3 horn
+1 box 10 8 2 10 8 2 window
+1 box 12 8 2 12 8 2 window
+1 box 10 6 1 12 7 1 cloth_orange
+1 box 11 5 1 11 5 1 cloth_orange
+1 box 10 9 2 12 10 3 steel
+1 box 13 4 1 13 9 1 wood
+1 box 12 10 0 14 12 2 steel
+1 box 17 2 2 17 3 3 wood_dark
+1 box 19 2 2 19 3 3 wood_dark
+1 box 17 4 2 19 6 3 cloth_orange
+1 box 16 5 2 16 6 3 cloth_orange
+1 box 20 5 2 20 6 3 cloth_orange
+1 box 16 4 2 16 4 2 horn
+1 box 20 4 2 20 4 2 horn
+1 box 17 7 2 19 9 3 horn
+1 box 17 8 2 17 8 2 window
+1 box 19 8 2 19 8 2 window
+1 box 17 6 1 19 7 1 cloth_orange
+1 box 18 5 1 18 5 1 cloth_orange
+1 box 17 9 2 19 10 3 steel
+1 box 20 4 1 20 9 1 wood
+1 box 19 10 0 21 12 2 steel

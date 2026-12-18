@@ -1,0 +1,24 @@
+# 동전 궤짝 (해적 짐칸, 1칸) — 금 테 두른 궤짝에서 넘치는 금화
+size 12 13 12
+levels 1
+piece coin_chest
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 궤짝
+1 box 1 2 2 10 7 9 hull
+1 box 1 2 2 10 2 9 gold
+1 box 1 7 2 10 7 9 gold
+1 box 1 2 2 1 7 2 gold
+1 box 10 2 2 10 7 2 gold
+1 box 5 5 1 6 6 1 iron
+1 box 1 8 9 10 11 10 hull
+1 box 1 11 9 10 11 10 gold
+
+# 넘치는 금화
+1 box 2 8 3 9 8 8 gold
+1 box 3 9 4 8 9 7 gold
+1 box 5 10 5 6 10 6 glow_gold
+1 box 0 2 0 1 2 1 gold
+1 box 10 2 0 11 2 0 gold

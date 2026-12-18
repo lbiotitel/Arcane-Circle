@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Combat;
 using Currencies;
 using Cysharp.Threading.Tasks;
+using Pvp;
 using RunStates;
 using SceneSystem;
 using StateMachineSystem;
@@ -45,7 +46,8 @@ namespace RunSystem
         [SerializeField] private DuelClockUI clockUI;             // 대결 중 싸운 시간
         [SerializeField] private EnemyHudUI enemyHud;             // 대결 중 적 마차 체력·행동력
 
-        [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 배속 버튼
+        [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 멈춤·재생·빠르게 버튼
+        [SerializeField] private MatchmakingUI matchUI;           // 매칭 기다림·매칭 완료 창
 
         private WagonHUDPresenter hudPresenter;
 
@@ -101,7 +103,8 @@ namespace RunSystem
         {
             context.Map = map;
             context.Deck = new RunDeck(allPieces, map);
-            context.Matcher = new EnemyMatcher(JsonUtility.FromJson<WagonSnapshotBook>(enemyWagons.text).Wagons);
+            EnemyMatcher localMatcher = new EnemyMatcher(JsonUtility.FromJson<WagonSnapshotBook>(enemyWagons.text).Wagons);
+            context.Matcher = new PvpMatcher(localMatcher, allPieces, PvpServer.Upload, PvpServer.FindOpponent);
             context.Pieces = allPieces;
             context.WagonData = wagonData;
             context.Layout = layout;
@@ -123,6 +126,7 @@ namespace RunSystem
             context.SpeedUI = speedUI;
             context.EnemyHud = enemyHud;
             context.ClockUI = clockUI;
+            context.MatchUI = matchUI;
         }
 
         /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>

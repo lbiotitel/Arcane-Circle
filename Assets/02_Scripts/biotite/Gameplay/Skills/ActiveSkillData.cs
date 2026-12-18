@@ -9,11 +9,11 @@ namespace Skills
         [SerializeField] private SkillVfxData vfx;
         [SerializeField] private string castSfxKey;   // 시전할 때 효과음 주소, 비우면 무음
         [SerializeField] private string hitSfxKey;    // 도착할 때 효과음 주소, 비우면 무음
-        [SerializeField] private List<SkillEffect> effects = new List<SkillEffect>();   // 모션이 끝난 뒤 차례로 실행
+        [SerializeReference] private List<SkillEffect> skillEffects = new List<SkillEffect>();   // 모션이 끝난 뒤 차례로 실행, 스킬마다 따로 갖는다
 
         public SkillVfxData Vfx => vfx;
         public string CastSfxKey => castSfxKey;
         public string HitSfxKey => hitSfxKey;
-        public IReadOnlyList<SkillEffect> Effects => effects;
+        public IReadOnlyList<SkillEffect> Effects => skillEffects;
     }
 }

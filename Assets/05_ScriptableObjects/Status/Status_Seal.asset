@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c580dfdf93187a0488c63bf0f3f9bc37, type: 3}
+  m_Name: Status_Seal
+  m_EditorClassIdentifier: Game::WagonSystem.StatusData
+  type: 4
+  displayName: "\uBD09\uC778"
+  color: {r: 0.75, g: 0.5, b: 1, a: 1}
+  colorPriority: 6
+  duration: 3
+  maxStacks: 1
+  cooldown: 0
+  dealsDamage: 0
+  speedRate: 1
+  dealtCutPerStack: 0
+  damageRate: 1
+  flags: 2
+  critTakenBonus: 0
+  healTakenRate: 1
+  poisonTakenRate: 1
+  shareFromSource: 0
+  moveOnBreak: 0
+  movePick: 0
+  hasCombo: 0
+  comboWith: 0
+  comboDamageRate: 1

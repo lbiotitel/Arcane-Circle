@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0b4929c751b248a1b14c1b748f2bf, type: 3}
+  m_Name: Part_StormArrowTower
+  m_EditorClassIdentifier: Game::WagonSystem.TurretPieceData
+  id: storm_arrow_tower
+  displayName: "\uD3ED\uD48D \uD654\uC0B4\uD0D1"
+  grade: 3
+  description: "\uC790\uAE30 \uACF5\uACA9 \uC18D\uB3C4\uAC00 2\uBC30\uAC00 \uB418\uBA74:
+    \uD654\uC0B4\uC774 \uC801 2\uCE78\uC5D0 \uB098\uB258\uC5B4 \uAF42\uD78C\uB2E4
+    ; 10\uBC88\uC9F8 \uACF5\uACA9\uB9C8\uB2E4: \uD589\uB3D9\uB825 2 \uD68C\uBCF5"
+  price: 8
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 032c16bfa1d35ac4abb8b64c5cccf1cb, type: 3}
+  blockIcon: {fileID: 21300000, guid: 96ddbe5d77d7545499d573c308733642, type: 3}
+  color: {r: 0.45, g: 0.85, b: 0.55, a: 1}
+  kind: 1
+  tags: 0100000004000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  hp: 40
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095614
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 124168736478590136, guid: dfb30c169089c184faca0fc3dd64b7a3, type: 3}
+  attack: {fileID: 11400000, guid: 83f25f9674332c245b223e89372c9f4d, type: 2}
+  turretStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 3.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 20
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  energyCost: 0.4
+  role: 0
+  isTower: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095614
+      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        mode: 0
+        amount: 2

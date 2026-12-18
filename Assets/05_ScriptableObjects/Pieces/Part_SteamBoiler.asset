@@ -15,8 +15,8 @@ MonoBehaviour:
   id: steam_boiler
   displayName: "\uC99D\uAE30 \uBCF4\uC77C\uB7EC"
   grade: 1
-  description: 
-  price: 35
+  description: "\uCD08\uB2F9 \uD589\uB3D9\uB825 \uD68C\uBCF5 +1"
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: c2efb9e12207cb64e8e788cf21698a74, type: 3}
   color: {r: 0.5, g: 0.75, b: 0.57, a: 1}
   kind: 5
-  tags: 01000000
+  tags: 03000000
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}

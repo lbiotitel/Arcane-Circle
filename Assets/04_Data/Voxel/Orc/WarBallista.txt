@@ -1,0 +1,48 @@
+# 전쟁 발리스타 — 뼈와 쇠로 엮은 큰 쇠뇌, 앞에 큰 엄니가 났다
+size 12 20 24
+levels 1
+piece war_ballista
+head 6 8 12
+muzzle 6 11 23
+
+# 발사 동작
+part string 6 11 16.5
+part bolt 6 11.5 12
+move string slide 3
+move bolt hide
+move head slide -1
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 전쟁 받침
+1 cyl 6 12 2 3 5.0 orc_stone
+1 cyl 6 12 4 6 3.4000000000000004 orc_stone
+1 cyl 6 12 4 4 4.2 rust
+1 cyl 6 12 7 7 4.2 rust
+1 box 0 2 1 1 7 2 wood_crude
+1 box 10 2 1 11 7 2 wood_crude
+1 box 0 8 1 1 10 1 bone
+1 box 10 8 1 11 10 1 bone
+1 box 3 2 1 8 6 1 cloth_red
+1 box 5 3 0 6 5 0 bone
+1 box 0 2 21 2 5 23 stone_dark
+1 box 9 2 21 11 5 23 stone_dark
+1 head box 5 9 3 6 10 21 wood_crude
+1 head box 4 9 18 7 11 19 rust
+1 head box 4 8 11 7 9 13 rust
+1 head box 3 10 18 3 11 19 wood_crude
+1 head box 8 10 18 8 11 19 wood_crude
+1 head box 2 10 18 2 11 19 wood_crude
+1 head box 9 10 18 9 11 19 wood_crude
+1 head box 1 10 18 1 11 19 wood_crude
+1 head box 10 10 18 10 11 19 wood_crude
+1 head box 0 10 17 0 11 18 wood_crude
+1 head box 11 10 17 11 11 18 wood_crude
+1 head.string box 0 11 16 11 11 16 rope
+1 head.bolt box 5 11 5 6 12 21 wood
+1 head.bolt box 5 11 22 6 12 23 bone
+1 head box 2 8 9 9 12 10 rust
+1 head box 3 13 9 3 15 9 bone
+1 head box 8 13 9 8 15 9 bone

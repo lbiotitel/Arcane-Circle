@@ -5,6 +5,10 @@ piece fire_turret
 head 6 14 6
 muzzle 6 15.5 12
 
+# 발사 동작
+move head slide 2
+move head pulse 1.15
+
 # 받침
 1 box 0 0 0 11 1 11 basalt_lava
 

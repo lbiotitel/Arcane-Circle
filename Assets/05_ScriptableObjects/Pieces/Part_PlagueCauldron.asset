@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC5ED\uBCD1 \uAC00\uB9C8\uC1A5"
   grade: 3
   description: 
-  price: 80
+  price: 8
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 4cb0914f27e519449b5baa62b72ede02, type: 3}
   color: {r: 0.51, g: 0.88, b: 0.67, a: 1}
   kind: 5
-  tags: 05000000
+  tags: 03000000
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -57,8 +57,11 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
-    - rid: 5861278050403483824
+    - rid: 5861278098295095525
+    - rid: 5861278098295095526
   roundGold: 0
   goldNeedsIntact: 0
   notSold: 0
@@ -85,7 +88,7 @@ MonoBehaviour:
         value: 0.1
         max: 0
         status: 0
-    - rid: 5861278050403483824
+    - rid: 5861278098295095525
       type: {class: StatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -95,6 +98,25 @@ MonoBehaviour:
           status: 0
           unit: 0
           max: 0
-        status: 2
+        status: 6
         place: 1
-        burnMultiplier: 0
+        burnMultiplier: 0.1
+        duration: 0
+        pick: 0
+        stacks: 2
+    - rid: 5861278098295095526
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        status: 14
+        place: 1
+        burnMultiplier: 0.5
+        duration: 0
+        pick: 0
+        stacks: 1

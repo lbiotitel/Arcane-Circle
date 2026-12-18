@@ -2,6 +2,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.TestTools.TestRunner.Api;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 [assembly: PrebuildSetup(typeof(BootstrapPlayModeStarter.TestRunGuard))]
@@ -14,6 +15,7 @@ public static class BootstrapPlayModeStarter
     private const string PREF_KEY = "ArcaneCircle.StartFromBootstrap";
     private const string TEST_RUN_KEY = "ArcaneCircle.StartFromBootstrap.TestRun";
     private const string BOOTSTRAP_SCENE_PATH = "Assets/01_Scenes/Bootstrap.unity";
+    private const string MODEL_SCENE_PATH = "Assets/01_Scenes/ModelScene.unity";   // 혼자 도는 확인용 씬, 열려 있으면 그 씬부터 시작
 
     public static bool IsEnabled => EditorPrefs.GetBool(PREF_KEY, true);
 
@@ -29,6 +31,7 @@ public static class BootstrapPlayModeStarter
     {
         ScriptableObject.CreateInstance<TestRunnerApi>().RegisterCallbacks(new TestRunCallbacks());
         EditorApplication.playModeStateChanged += HandlePlayModeStateChanged;
+        EditorSceneManager.activeSceneChangedInEditMode += HandleActiveSceneChanged;
         EditorApplication.delayCall += Apply;
     }
 
@@ -75,14 +78,23 @@ public static class BootstrapPlayModeStarter
         return true;
     }
 
-    /// <summary>에디트 모드일 때 설정과 테스트 실행 여부에 맞춰 플레이 시작 씬을 지정한다.</summary>
+    /// <summary>에디트 모드일 때 설정과 테스트 실행 여부에 맞춰 플레이 시작 씬을 지정한다 (모델 씬이 열려 있으면 그 씬부터).</summary>
     private static void Apply()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
         {
             return;
         }
-        EditorSceneManager.playModeStartScene = ResolveStartScene(IsEnabled, IsTestRunning);
+        bool modelScene = SceneManager.GetActiveScene().path == MODEL_SCENE_PATH;
+        EditorSceneManager.playModeStartScene = modelScene ? null : ResolveStartScene(IsEnabled, IsTestRunning);
+    }
+
+    /// <summary>열린 씬이 바뀌면 시작 씬을 다시 정한다.</summary>
+    /// <param name="previous">닫힌 씬</param>
+    /// <param name="next">새로 연 씬</param>
+    private static void HandleActiveSceneChanged(Scene previous, Scene next)
+    {
+        Apply();
     }
 
     /// <summary>에디트 모드로 돌아오면 설정을 다시 적용한다.</summary>

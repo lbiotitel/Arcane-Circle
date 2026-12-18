@@ -5,6 +5,12 @@ piece slingshot_turret
 head 6 10 6
 muzzle 6 16 10
 
+# 발사 동작
+part band 6 16.5 6
+part stone 6 16.5 1
+move band pulse -0.6 z
+move stone hide
+
 # 바닥
 1 box 0 0 0 11 1 11 stone_gold
 
@@ -23,16 +29,16 @@ muzzle 6 16 10
 1 head box 9 16 6 10 18 7 bark
 1 head box 1 19 6 2 19 7 bark
 1 head box 9 19 6 10 19 7 bark
-1 head box 1 17 5 2 17 5 cloth_red
-1 head box 9 17 5 10 17 5 cloth_red
-1 head box 2 17 4 2 17 4 cloth_red
-1 head box 9 17 4 9 17 4 cloth_red
-1 head box 3 16 3 3 16 3 cloth_red
-1 head box 8 16 3 8 16 3 cloth_red
-1 head box 4 15 2 7 17 2 leather
-1 head box 5 16 1 6 17 1 cobble
-1 head box 4 15 1 7 17 1 cobble
-1 head box 5 15 0 6 17 0 cobble
+1 head.band box 1 17 5 2 17 5 cloth_red
+1 head.band box 9 17 5 10 17 5 cloth_red
+1 head.band box 2 17 4 2 17 4 cloth_red
+1 head.band box 9 17 4 9 17 4 cloth_red
+1 head.band box 3 16 3 3 16 3 cloth_red
+1 head.band box 8 16 3 8 16 3 cloth_red
+1 head.band box 4 15 2 7 17 2 leather
+1 head.stone box 5 16 1 6 17 1 cobble
+1 head.stone box 4 15 1 7 17 1 cobble
+1 head.stone box 5 15 0 6 17 0 cobble
 1 head box 1 15 6 2 15 7 rope
 1 head box 9 15 6 10 15 7 rope
 1 head box 1 20 6 2 20 7 gold

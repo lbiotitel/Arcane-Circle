@@ -19,9 +19,11 @@ MonoBehaviour:
   duration: 0.5
   lifetime: 1.5
   spawnOffset: {x: 0, y: 0, z: 0}
-  curveHeight: 0.8
+  curveHeight: 1.5
   spawnSpread: 0
   hitCount: 1
+  shotCount: 1
+  shotInterval: 0.08
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3

@@ -12,19 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: TurretFireTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
-  scale: 0.78
+  prefab: {fileID: 8807703515871156470, guid: 2740cc0ea0ef5ac44a66bfb1baa34d39, type: 3}
+  scale: 1
   spawnOrigin: 0
-  motionType: 0
-  duration: 0.45
-  lifetime: 1.45
+  motionType: 3
+  duration: 0.7
+  lifetime: 1.3
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
   spawnSpread: 0
-  hitCount: 1
-  range: 30
+  hitCount: 5
+  shotCount: 1
+  shotInterval: 0.06
+  range: 15
   radius: 1
-  lineHalfWidth: 0.3
+  lineHalfWidth: 0.6
   impactPrefab: {fileID: 5230979889734717594, guid: 4aefb0945b95d34458dbdedbfced52b9, type: 3}
   impactScale: 0.29
   impactLifetime: 2

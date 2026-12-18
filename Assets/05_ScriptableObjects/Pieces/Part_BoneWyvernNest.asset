@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_BoneWyvernNest
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: bone_wyvern_nest
+  displayName: "\uBF08 \uBE44\uB8E1 \uB465\uC9C0"
+  grade: 2
+  description: 
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 1b9764ffdd1846c44908723dd6ce9e42, type: 3}
+  blockIcon: {fileID: 21300000, guid: 833485ec2cd609b449edce84a8d9c182, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 45
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 12
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095913
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 2026174533445798757, guid: 7f5ebe4155db1314e81a08bc800a0d04, type: 3}
+  unitAttack: {fileID: 11400000, guid: 3eebc5a02fec24e468e715d2b72c4d72, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.5800000429153442
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 12.600000381469727
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 2
+  unitCooldown: 16
+  energyCost: 7
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: e06908e2637b7ae42bf870fd5c4b4ba1, type: 2}
+  unitMove: 2
+  unitScale: 1.4
+  unitIcon: {fileID: -1488828439992353363, guid: 89501dd1404c24948be80588bfd8a52e, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095913
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        unitPiece: {fileID: 11400000}
+        unitName: "\uBF08 \uBE44\uB8E1"
+        count: 1
+        size: 1
+        strength: 1

@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_EngineerBarracks
+  m_EditorClassIdentifier: Game::WagonSystem.BarracksPieceData
+  id: engineer_barracks
+  displayName: "\uACF5\uBCD1\uB300 \uB9C9\uC0AC"
+  grade: 2
+  description: "\uC774\uACF3\uC758 \uBCD1\uC0AC\uAC00 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
+    \uADF8 \uC790\uB9AC\uC5D0 5\uCD08 \uB3D9\uC548 \uC3D8\uB294 \uC791\uC740 \uD3EC\uD0D1\uC744
+    \uB0A8\uAE34\uB2E4"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 2f02ff73a3ef10b4bbaebdd4ba6da31f, type: 3}
+  blockIcon: {fileID: 21300000, guid: cb96510f79da6a9459770d76d9168ddb, type: 3}
+  color: {r: 0.7490196, g: 0.47843137, b: 0.3019608, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  hp: 45
+  stats: []
+  rules: []
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  goldEvery: 1
+  notSold: 0
+  levelModels:
+  - {fileID: 3469327856819336511, guid: f3c7a50cd5b1048459215c368ed9b0a0, type: 3}
+  unitAttack: {fileID: 11400000, guid: 54a7f2b28e4b9b64b91236520efd6c7d, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.699999988079071
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 6
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 5.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  unitCooldown: 13
+  energyCost: 6.5
+  unitLifetime: 20
+  unitAnimator: {fileID: 22100000, guid: 1e20d13791f13d948a91a3a871faac91, type: 2}
+  unitMove: 0
+  unitScale: 1
+  unitIcon: {fileID: -1605728767, guid: 942f86d4d39c67444aff4499244661cf, type: 3}
+  references:
+    version: 2
+    RefIds: []

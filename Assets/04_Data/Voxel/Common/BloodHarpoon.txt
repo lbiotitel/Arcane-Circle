@@ -5,6 +5,11 @@ piece blood_harpoon
 head 6 10 6
 muzzle 6 13 11
 
+# 발사 동작
+part harpoon 6 13 8
+move harpoon hide
+move head slide -2
+
 # 바닥
 1 box 0 0 0 11 1 11 basalt_lava
 
@@ -17,9 +22,9 @@ muzzle 6 13 11
 # 머리와 몸
 1 head box 4 11 3 7 14 7 cloth_crimson
 1 head box 4 11 5 7 14 5 iron
-1 head box 5 12 8 6 13 10 bone
-1 head box 4 12 9 7 13 9 bone
-1 head box 5 12 11 6 13 11 glow_red
+1 head.harpoon box 5 12 8 6 13 10 bone
+1 head.harpoon box 4 12 9 7 13 9 bone
+1 head.harpoon box 5 12 11 6 13 11 glow_red
 1 head box 2 10 3 3 14 4 glow_red
 1 head box 8 10 3 9 14 4 glow_red
 1 head box 2 15 3 3 15 4 iron
@@ -33,10 +38,10 @@ muzzle 6 13 11
 1 head box 9 11 2 9 15 3 glow_red
 1 head box 2 17 2 3 17 4 horn
 1 head box 8 17 2 9 17 4 horn
-1 head box 3 15 9 3 15 10 bone
-1 head box 8 15 9 8 15 10 bone
-1 head box 3 11 9 3 14 9 bone
-1 head box 8 11 9 8 14 9 bone
+1 head.harpoon box 3 15 9 3 15 10 bone
+1 head.harpoon box 8 15 9 8 15 10 bone
+1 head.harpoon box 3 11 9 3 14 9 bone
+1 head.harpoon box 8 11 9 8 14 9 bone
 1 head box 5 15 3 6 17 4 horn
 1 head box 5 15 5 6 16 7 horn
 1 head box 1 13 2 1 18 3 horn

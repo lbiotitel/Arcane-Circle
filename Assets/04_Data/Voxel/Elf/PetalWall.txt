@@ -1,0 +1,37 @@
+# 꽃잎 방벽 — 큰 꽃 세 송이가 잎으로 감싼 방벽
+size 24 20 12
+levels 1
+piece petal_wall
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+1 box 12 0 0 23 1 11 elf_stone_gold
+
+# 덩굴 울타리
+1 box 0 2 5 23 7 8 leaf_deep
+1 box 0 8 5 23 8 8 leaf_jade
+1 box 0 3 4 23 3 4 bark_pale
+1 box 0 6 4 23 6 4 bark_pale
+
+# 꽃
+1 box 3 2 5 4 9 6 leaf_jade
+1 box 1 8 3 6 9 4 cloth_red
+1 box 3 6 3 4 11 4 cloth_red
+1 box 2 7 3 5 10 4 cloth_red
+1 box 3 8 2 4 9 3 glow_gold
+1 box 0 5 4 2 6 5 leaf_jade
+1 box 5 5 4 7 6 5 leaf_jade
+1 box 11 2 5 12 12 6 leaf_jade
+1 box 9 11 3 14 12 4 cloth_white
+1 box 11 9 3 12 14 4 cloth_white
+1 box 10 10 3 13 13 4 cloth_white
+1 box 11 11 2 12 12 3 glow_gold
+1 box 8 8 4 10 9 5 leaf_jade
+1 box 13 8 4 15 9 5 leaf_jade
+1 box 19 2 5 20 9 6 leaf_jade
+1 box 17 8 3 22 9 4 cloth_red
+1 box 19 6 3 20 11 4 cloth_red
+1 box 18 7 3 21 10 4 cloth_red
+1 box 19 8 2 20 9 3 glow_gold
+1 box 16 5 4 18 6 5 leaf_jade
+1 box 21 5 4 23 6 5 leaf_jade

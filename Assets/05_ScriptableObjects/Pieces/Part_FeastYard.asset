@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_FeastYard
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: feast_yard
+  displayName: "\uC794\uCE58 \uB9C8\uB2F9"
+  grade: 2
+  description: "\uC6B0\uB9AC \uBCD1\uC0AC 10\uBA85\uC774 \uB098\uC62C \uB54C\uB9C8\uB2E4:
+    \uBAA8\uB4E0 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC \uCD5C\uB300 \uCCB4\uB825 +4% (\uB300\uACB0
+    \uB3D9\uC548)"
+  price: 6
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 1
+  icon: {fileID: 21300000, guid: b25cee7c6f3d57349a03a03bada8c8cb, type: 3}
+  blockIcon: {fileID: 21300000, guid: 231fcb479b693cb4694e469b5500defc, type: 3}
+  color: {r: 0.7019608, g: 0.6, b: 0.4, a: 1}
+  kind: 5
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 1, y: 1}
+  hp: 30
+  stats: []
+  rules: []
+  abilities:
+  - trigger: 16
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 10
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 08000000
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278098295095418
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 2299958647830774983, guid: 38d1c3e4517616347a81a8b9d5936617, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095418
+      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        stat:
+          type: 23
+          modType: 1
+          value: 0.04
+        duration: 0
+        wholeRun: 0
+        max: 0

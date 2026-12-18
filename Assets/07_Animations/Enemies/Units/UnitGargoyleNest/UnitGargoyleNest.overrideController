@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UnitGargoyleNest
+  m_Controller: {fileID: 9100000, guid: 6a414ed2a727525458cf47bd33b6d9ec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f2de29f024527384fbaf770d631bfeb9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 919e12d770aede5439cd70cb0ac58804, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 27903bf9c270b0e4abdc1fd800f2aa3b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a384004bf3457b6438ca344aea5abc64, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1752492efffa81d44b941e0f6e27e4f4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 42ea151c98fe83e449af7898c1034bcd, type: 2}

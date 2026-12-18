@@ -1,0 +1,40 @@
+# 밀수품 상자 (해적 짐칸, 가로 2칸) — 그물로 덮은 상자와 술통 더미
+size 24 15 12
+levels 1
+piece contraband_crate
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+1 box 12 0 0 23 1 11 dock_brass
+
+# 상자와 술통
+1 box 1 2 2 6 7 7 hull
+1 box 1 2 2 6 2 7 wood_dark
+1 box 1 7 2 6 7 7 wood_dark
+1 box 1 2 2 1 7 2 wood_dark
+1 box 6 2 2 6 7 2 wood_dark
+1 box 7 2 3 11 6 7 wood
+1 box 7 2 3 11 2 7 iron
+1 box 7 6 3 11 6 7 iron
+1 box 7 2 3 7 6 3 iron
+1 box 11 2 3 11 6 3 iron
+1 box 2 8 3 5 11 6 wood
+1 box 2 8 3 5 8 6 wood_dark
+1 box 2 11 3 5 11 6 wood_dark
+1 box 2 8 3 2 11 3 wood_dark
+1 box 5 8 3 5 11 3 wood_dark
+1 cyl 16 4 2 7 2 hull
+1 cyl 16 4 3 3 2 iron
+1 cyl 16 4 6 6 2 iron
+1 cyl 20 7 2 7 2 hull
+1 cyl 20 7 3 3 2 iron
+1 cyl 20 7 6 6 2 iron
+1 cyl 17.5 8.5 2 6 1.6 wood
+1 cyl 17.5 8.5 3 3 1.6 gold
+1 cyl 17.5 8.5 5 5 1.6 gold
+
+# 덮은 그물
+1 box 1 12 2 11 12 9 rope
+1 box 1 6 2 1 12 2 rope
+1 box 4 13 5 4 13 5 cloth_black
+1 box 15 8 3 21 8 3 rope

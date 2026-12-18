@@ -1,0 +1,35 @@
+# 피의 작살대 (오크 포탑, 세로 2칸) — 붉은 작살을 메긴 큰 쇠뇌
+size 12 14 24
+levels 1
+piece blood_harpoon_rack
+head 6 7 11
+muzzle 6 11 23
+
+# 발사 동작
+part limb 6 10.5 16
+part harpoon 6 11.5 6
+move limb slide 1
+move harpoon hide
+move head slide -2
+
+# 받침
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 0 0 0 11 1 11 orc_stone_iron
+
+# 통나무 받침
+1 box 1 2 1 10 6 22 wood_crude
+1 box 1 6 1 10 6 22 rust
+1 box 4 3 0 7 4 0 bone
+1 box 5 2 0 6 5 0 bone
+1 box 5 4 0 5 4 0 window
+1 box 6 4 0 6 4 0 window
+1 box 2 7 2 9 7 6 bone
+
+# 큰 쇠뇌 (머리)
+1 head box 3 7 9 8 8 14 wood_dark
+1 head box 5 9 4 6 10 23 wood_crude
+1 head.limb box 0 10 16 11 10 17 wood_dark
+1 head.limb box 0 10 15 0 10 15 rope
+1 head.limb box 11 10 15 11 10 15 rope
+1 head.harpoon box 5 11 6 6 11 23 cloth_red
+1 head.harpoon box 4 11 22 7 12 23 iron

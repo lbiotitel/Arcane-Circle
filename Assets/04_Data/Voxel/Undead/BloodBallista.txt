@@ -1,0 +1,52 @@
+# 피의 발리스타 — 박쥐 날개 활에 피 화살을 건 쇠뇌
+size 12 22 24
+levels 1
+piece blood_ballista
+head 6 8 14
+muzzle 6 11 23
+
+# 발사 동작
+part string 6 11 16.5
+part bolt 6 11.5 14
+move string slide 3
+move bolt hide
+move head slide -1
+
+# 받침
+1 box 0 0 12 11 1 23 grave_bone
+1 box 0 0 0 11 1 11 grave_bone
+
+# 피의 분수대
+1 cyl 6 14 2 3 5.0 grave
+1 cyl 6 14 4 6 3.4000000000000004 grave
+1 cyl 6 14 4 4 4.2 cloth_crimson
+1 cyl 6 14 7 7 4.2 cloth_crimson
+1 cyl 6 4 2 4 3.8 grave_dark
+1 cyl 6 4 4 4 2.8 cloth_crimson
+1 box 5 5 3 6 7 4 bone
+1 box 5 8 3 6 8 4 glow_red
+1 head box 5 9 5 6 10 21 cloth_crimson
+1 head box 4 9 18 7 11 19 obsidian
+1 head box 4 8 13 7 9 15 obsidian
+1 head box 3 10 18 3 11 19 cloth_crimson
+1 head box 8 10 18 8 11 19 cloth_crimson
+1 head box 2 10 18 2 11 19 cloth_crimson
+1 head box 9 10 18 9 11 19 cloth_crimson
+1 head box 1 10 18 1 11 19 cloth_crimson
+1 head box 10 10 18 10 11 19 cloth_crimson
+1 head box 0 10 17 0 11 18 cloth_crimson
+1 head box 11 10 17 11 11 18 cloth_crimson
+1 head.string box 0 11 16 11 11 16 rope
+1 head.bolt box 5 11 7 6 12 21 cloth_red
+1 head.bolt box 5 11 22 6 12 23 glow_red
+1 head box 2 12 17 2 14 19 obsidian
+1 head box 1 13 16 1 16 18 cloth_crimson
+1 head box 0 15 15 0 17 17 obsidian
+1 head box 9 12 17 9 14 19 obsidian
+1 head box 10 13 16 10 16 18 cloth_crimson
+1 head box 11 15 15 11 17 17 obsidian
+1 head box 4 13 6 7 16 9 obsidian
+1 head box 4 14 5 4 15 5 glow_red
+1 head box 7 14 5 7 15 5 glow_red
+1 head box 4 17 8 4 18 8 obsidian
+1 head box 7 17 8 7 18 8 obsidian

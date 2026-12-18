@@ -5,6 +5,10 @@ piece wall_breaker
 head 12 8 12
 muzzle 12 14.5 23.5
 
+# 발사 동작
+part barrel 12 14.5 12
+move barrel slide -2.5
+
 # 받침
 1 box 0 0 0 11 1 11 stone_gold
 1 box 0 0 12 11 1 23 stone_gold
@@ -42,60 +46,60 @@ muzzle 12 14.5 23.5
 1 head box 7 9 8 16 9 16 wood_dark
 
 # 머리: 포신
-1 head box 9 10 3 14 10 18 iron
-1 head box 8 11 3 15 12 18 iron
-1 head box 7 13 3 16 15 18 iron
-1 head box 8 16 3 15 17 18 iron
-1 head box 9 18 3 14 18 18 iron
-1 head box 10 9 2 13 9 4 gold
-1 head box 8 10 2 15 11 4 gold
-1 head box 7 12 2 16 16 4 gold
-1 head box 8 17 2 15 18 4 gold
-1 head box 10 19 2 13 19 4 gold
-1 head box 10 9 9 13 9 10 steel
-1 head box 8 10 9 15 11 10 steel
-1 head box 7 12 9 16 16 10 steel
-1 head box 8 17 9 15 18 10 steel
-1 head box 10 19 9 13 19 10 steel
-1 head box 10 9 15 13 9 16 steel
-1 head box 8 10 15 15 11 16 steel
-1 head box 7 12 15 16 16 16 steel
-1 head box 8 17 15 15 18 16 steel
-1 head box 10 19 15 13 19 16 steel
-1 head box 9 9 18 14 9 22 gold
-1 head box 8 10 18 15 10 22 gold
-1 head box 7 11 18 16 12 22 gold
-1 head box 6 13 18 17 15 22 gold
-1 head box 7 16 18 16 17 22 gold
-1 head box 8 18 18 15 18 22 gold
-1 head box 9 19 18 14 19 22 gold
-1 head box 10 11 21 13 11 22 coal
-1 head box 9 12 21 14 13 22 coal
-1 head box 8 14 21 15 14 22 coal
-1 head box 9 15 21 14 16 22 coal
-1 head box 10 17 21 13 17 22 coal
-1 head box 10 13 21 13 15 21 glow_gold
+1 head.barrel box 9 10 3 14 10 18 iron
+1 head.barrel box 8 11 3 15 12 18 iron
+1 head.barrel box 7 13 3 16 15 18 iron
+1 head.barrel box 8 16 3 15 17 18 iron
+1 head.barrel box 9 18 3 14 18 18 iron
+1 head.barrel box 10 9 2 13 9 4 gold
+1 head.barrel box 8 10 2 15 11 4 gold
+1 head.barrel box 7 12 2 16 16 4 gold
+1 head.barrel box 8 17 2 15 18 4 gold
+1 head.barrel box 10 19 2 13 19 4 gold
+1 head.barrel box 10 9 9 13 9 10 steel
+1 head.barrel box 8 10 9 15 11 10 steel
+1 head.barrel box 7 12 9 16 16 10 steel
+1 head.barrel box 8 17 9 15 18 10 steel
+1 head.barrel box 10 19 9 13 19 10 steel
+1 head.barrel box 10 9 15 13 9 16 steel
+1 head.barrel box 8 10 15 15 11 16 steel
+1 head.barrel box 7 12 15 16 16 16 steel
+1 head.barrel box 8 17 15 15 18 16 steel
+1 head.barrel box 10 19 15 13 19 16 steel
+1 head.barrel box 9 9 18 14 9 22 gold
+1 head.barrel box 8 10 18 15 10 22 gold
+1 head.barrel box 7 11 18 16 12 22 gold
+1 head.barrel box 6 13 18 17 15 22 gold
+1 head.barrel box 7 16 18 16 17 22 gold
+1 head.barrel box 8 18 18 15 18 22 gold
+1 head.barrel box 9 19 18 14 19 22 gold
+1 head.barrel box 10 11 21 13 11 22 coal
+1 head.barrel box 9 12 21 14 13 22 coal
+1 head.barrel box 8 14 21 15 14 22 coal
+1 head.barrel box 9 15 21 14 16 22 coal
+1 head.barrel box 10 17 21 13 17 22 coal
+1 head.barrel box 10 13 21 13 15 21 glow_gold
 
 # 머리: 숫양 뿔
-1 head box 6 18 17 8 21 20 bone
-1 head box 15 18 17 17 21 20 bone
-1 head box 4 20 14 6 23 18 bone
-1 head box 17 20 14 19 23 18 bone
-1 head box 3 19 12 5 22 15 bone
-1 head box 18 19 12 20 22 15 bone
-1 head box 3 17 11 4 20 13 bone
-1 head box 19 17 11 20 20 13 bone
-1 head box 3 16 12 4 17 15 bone
-1 head box 19 16 12 20 17 15 bone
+1 head.barrel box 6 18 17 8 21 20 bone
+1 head.barrel box 15 18 17 17 21 20 bone
+1 head.barrel box 4 20 14 6 23 18 bone
+1 head.barrel box 17 20 14 19 23 18 bone
+1 head.barrel box 3 19 12 5 22 15 bone
+1 head.barrel box 18 19 12 20 22 15 bone
+1 head.barrel box 3 17 11 4 20 13 bone
+1 head.barrel box 19 17 11 20 20 13 bone
+1 head.barrel box 3 16 12 4 17 15 bone
+1 head.barrel box 19 16 12 20 17 15 bone
 
 # 머리: 뒤 문장과 조준 장식
-1 head box 10 11 1 13 11 1 cloth_blue
-1 head box 9 12 1 14 13 1 cloth_blue
-1 head box 8 14 1 15 14 1 cloth_blue
-1 head box 9 15 1 14 16 1 cloth_blue
-1 head box 10 17 1 13 17 1 cloth_blue
-1 head box 11 13 0 12 13 0 gold
-1 head box 10 14 0 13 14 0 gold
-1 head box 11 15 0 12 15 0 gold
-1 head box 11 20 4 12 21 7 gold
-1 head box 11 20 10 12 20 14 cloth_blue
+1 head.barrel box 10 11 1 13 11 1 cloth_blue
+1 head.barrel box 9 12 1 14 13 1 cloth_blue
+1 head.barrel box 8 14 1 15 14 1 cloth_blue
+1 head.barrel box 9 15 1 14 16 1 cloth_blue
+1 head.barrel box 10 17 1 13 17 1 cloth_blue
+1 head.barrel box 11 13 0 12 13 0 gold
+1 head.barrel box 10 14 0 13 14 0 gold
+1 head.barrel box 11 15 0 12 15 0 gold
+1 head.barrel box 11 20 4 12 21 7 gold
+1 head.barrel box 11 20 10 12 20 14 cloth_blue

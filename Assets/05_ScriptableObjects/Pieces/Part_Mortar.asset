@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBC15\uACA9\uD3EC"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -55,6 +55,8 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483775
   roundGold: 0
@@ -66,12 +68,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 5
+      baseValue: 7.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.4
+      baseValue: 0.4000000059604645
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -92,6 +94,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 2.4
+  role: 1
   isTower: 0
   references:
     version: 2

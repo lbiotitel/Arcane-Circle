@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uBD95\uB300 \uAFB8\uB7EC\uBBF8"
   grade: 0
   description: 
-  price: 20
+  price: 2
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -53,10 +53,13 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483911
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2957468548682416067, guid: 94e3030993409ca4e98ddaae082358c0, type: 3}
@@ -71,6 +74,8 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
-        ratio: 0.05
+        amount: 2
+        ratio: 0

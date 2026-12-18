@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC6A9\uBCD1 \uB9C9\uC0AC"
   grade: 2
   description: 
-  price: 55
+  price: 6
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -25,7 +25,7 @@ MonoBehaviour:
   blockIcon: {fileID: 21300000, guid: 242155229535fc940be7b1249efbc021, type: 3}
   color: {r: 0.7, g: 0.45, b: 0.25, a: 1}
   kind: 8
-  tags: 00000000
+  tags: 0000000005000000
   shape:
   - {x: 0, y: 0}
   - {x: 2, y: 0}
@@ -54,29 +54,74 @@ MonoBehaviour:
       value: 0
       chance: 0
       chancePerNeighbor: 0
-      goldCost: 5
+      goldCost: 1
     delay: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483822
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 4013751197262846120, guid: 132f7fb725a4d2a47a22f76a0f6a2997, type: 3}
-  unitAttack: {fileID: 11400000, guid: f60a80a268d68fa42ac57e53cee6a5ec, type: 2}
+  unitAttack: {fileID: 11400000, guid: b731dde0694f60247905bc10a1fddaa1, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.4399999976158142
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0.15000000596046448
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 7.900000095367432
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
   unitSquad: 8
   unitCooldown: 14
   energyCost: 7
   unitLifetime: 18
-  unitRange: 3
   unitAnimator: {fileID: 22100000, guid: c1987b8728eaf2e4fb51114d93511001, type: 2}
   unitMove: 0
   unitScale: 1
-  unitHpScale: 1
+  unitIcon: {fileID: 1228955090, guid: 739042591c08ab1469248e378cb4def8, type: 3}
   references:
     version: 2
     RefIds:
@@ -88,6 +133,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         add: 1

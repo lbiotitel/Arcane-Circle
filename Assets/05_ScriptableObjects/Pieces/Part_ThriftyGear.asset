@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC808\uC57D \uD1B1\uB2C8"
   grade: 1
   description: 
-  price: 35
+  price: 4
   prefab: {fileID: 0}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
@@ -58,6 +58,6 @@ MonoBehaviour:
         stat:
           type: 33
           modType: 1
-          value: -0.25
+          value: -0.2
         growing: 0
         condition: 0

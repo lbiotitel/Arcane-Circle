@@ -1,0 +1,48 @@
+# 사슬 철퇴포 — 사슬에 달린 가시 철퇴를 쏘아 휘두른다
+size 24 20 12
+levels 1
+piece chain_mace_turret
+head 17 7 6
+muzzle 17 11 11
+
+# 발사 동작
+part mace 17 14.5 7.5
+move mace slide 5
+move head slide -1
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+
+# 사슬 감개
+1 box 1 2 2 9 3 10 wood_crude
+1 box 3 4 4 7 9 8 rust
+1 box 3 5 3 7 8 9 rust
+1 box 1 4 5 1 9 7 wood_crude
+1 box 9 4 5 9 9 7 wood_crude
+1 box 4 5 2 4 8 10 stone
+1 box 4 10 4 4 10 8 stone
+1 box 6 5 2 6 8 10 stone
+1 box 6 10 4 6 10 8 stone
+1 cyl 17 6 2 3 4.8 orc_stone
+1 cyl 17 6 4 5 3.2 orc_stone
+1 cyl 17 6 4 4 4 rust
+1 cyl 17 6 6 6 4 rust
+
+# 포신과 철퇴
+1 head box 13 7 2 20 8 8 wood_crude
+1 head box 14 9 0 19 11 7 rust
+1 head box 14 9 3 19 11 3 iron
+1 head box 13 9 6 13 13 9 wood_crude
+1 head box 20 9 6 20 13 9 wood_crude
+1 head.mace cyl 17 7.5 11 11 1.81 iron
+1 head.mace cyl 17 7.5 12 12 2.75 iron
+1 head.mace cyl 17 7.5 13 13 3.11 iron
+1 head.mace cyl 17 7.5 14 14 3.11 iron
+1 head.mace cyl 17 7.5 15 15 2.75 iron
+1 head.mace cyl 17 7.5 16 16 1.81 iron
+1 head.mace box 13 13 7 20 14 8 steel
+1 head.mace box 16 10 7 17 18 8 steel
+1 head.mace box 16 13 3 17 14 11 steel
+1 head.mace box 16 12 0 17 13 0 stone_dark
+1 head.mace box 16 12 2 17 13 2 stone_dark

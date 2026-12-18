@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_WarhorseStable
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: warhorse_stable
+  displayName: "\uAD70\uB9C8 \uB9C8\uAD6C\uAC04"
+  grade: 0
+  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9
+    \uC18D\uB3C4 +30%, \uCCAB \uACF5\uACA9 \uD53C\uD574 +50%"
+  price: 2
+  prefab: {fileID: 0}
+  holdPosition: {x: 0, y: 0, z: 0}
+  holdRotation: {x: 0, y: 0, z: 0}
+  faction: 5
+  icon: {fileID: 21300000, guid: bf981d02d700c984b9fee168f11ff63b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 497e72f727bd99d4c9072d2568450dfc, type: 3}
+  color: {r: 0.4, g: 0.55, b: 1, a: 1}
+  kind: 5
+  tags: 05000000
+  shape:
+  - {x: 0, y: 0}
+  hp: 20
+  stats: []
+  rules:
+  - rid: 5861278098295095466
+  - rid: 5861278098295095467
+  abilities: []
+  roundGold: 0
+  goldNeedsIntact: 0
+  notSold: 0
+  levelModels:
+  - {fileID: 6568010557169801845, guid: 2876e3ba0213a6b489d8524c028b5873, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278098295095466
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 55
+        value: 0.3
+        max: 0
+        status: 0
+    - rid: 5861278098295095467
+      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+      data:
+        area: 0
+        kinds: 08000000
+        tags: 
+        grades: 
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          unit: 0
+          max: 0
+        trait: 63
+        value: 0.5
+        max: 0
+        status: 0

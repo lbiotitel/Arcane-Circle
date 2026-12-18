@@ -5,6 +5,10 @@ piece starfall_observatory
 head 18 10 14
 muzzle 18 21 23
 
+# 발사 동작
+part scope 18 17 14
+move scope slide -2
+
 # 바닥
 1 box 12 0 12 23 1 23 stone_gold
 1 box 0 0 0 11 1 11 stone_gold
@@ -42,18 +46,18 @@ muzzle 18 21 23
 # 머리와 몸
 1 head box 14 10 12 14 15 15 brass
 1 head box 21 10 12 21 15 15 brass
-1 head box 16 11 8 19 14 11 roof_blue
-1 head box 16 13 11 19 16 15 roof_blue
-1 head box 16 15 15 19 18 18 roof_blue
-1 head box 15 17 18 20 21 21 brass
-1 head box 16 18 22 19 20 22 glow_ice
-1 head box 17 10 6 18 12 8 brass
-1 head box 17 11 5 18 11 5 glow_ice
-1 head box 15 10 8 20 14 11 roof_blue
-1 head box 15 12 11 20 17 15 roof_blue
-1 head box 15 15 15 20 19 18 roof_blue
-1 head box 14 17 18 21 23 21 brass
-1 head box 15 18 22 20 22 22 glow_ice
-1 head box 15 11 11 20 18 11 gold
-1 head box 15 14 15 20 20 15 gold
-1 head box 13 19 19 22 21 20 gold
+1 head.scope box 16 11 8 19 14 11 roof_blue
+1 head.scope box 16 13 11 19 16 15 roof_blue
+1 head.scope box 16 15 15 19 18 18 roof_blue
+1 head.scope box 15 17 18 20 21 21 brass
+1 head.scope box 16 18 22 19 20 22 glow_ice
+1 head.scope box 17 10 6 18 12 8 brass
+1 head.scope box 17 11 5 18 11 5 glow_ice
+1 head.scope box 15 10 8 20 14 11 roof_blue
+1 head.scope box 15 12 11 20 17 15 roof_blue
+1 head.scope box 15 15 15 20 19 18 roof_blue
+1 head.scope box 14 17 18 21 23 21 brass
+1 head.scope box 15 18 22 20 22 22 glow_ice
+1 head.scope box 15 11 11 20 18 11 gold
+1 head.scope box 15 14 15 20 20 15 gold
+1 head.scope box 13 19 19 22 21 20 gold
