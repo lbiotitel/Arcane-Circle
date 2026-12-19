@@ -48,7 +48,7 @@ namespace WagonSystem
             Vector3 jitter = Random.insideUnitSphere * vfx.SpawnSpread;
             GameObject shot = SkillCaster.CreateVfx(vfx.Prefab, vfx.Scale);
             shot.transform.position = SkillMotion.Evaluate(vfx, from, to, 0f, jitter, false);
-            if (vfx.MotionType != ESkillMotionType.Impact) shot.transform.rotation = Quaternion.LookRotation(to - from);   // 빔은 움직이지 않으니 처음부터 과녁을 본다
+            shot.transform.rotation = Quaternion.LookRotation(to - from);   // 빔과 근접은 움직이지 않으니 처음부터 과녁을 본다
             Destroy(shot, vfx.Lifetime);
             for (float time = 0f; time < vfx.Duration && shot != null; time += Time.deltaTime)
             {

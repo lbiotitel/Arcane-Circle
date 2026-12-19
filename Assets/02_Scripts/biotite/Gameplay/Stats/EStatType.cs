@@ -61,5 +61,14 @@ namespace Stats
         Thorns = 34,            // 가시: 맞을 때마다 공격자에게 주는 피해
         BlastDamage = 35,       // 폭발 피해 배율
         Evasion = 36,           // 회피: 직접 공격을 피할 확률 (0~1)
+
+        // 상태이상이 바꾸는 기물·병사 몸의 배율 (기본 1, 아래 둘은 기본 0)
+        ActionSpeed = 37,       // 행동 빠르기: 공격·이동·소환의 시간이 흐르는 배율
+        DamageDealt = 38,       // 주는 피해 배율
+        DamageTaken = 39,       // 받는 피해 배율
+        HealTaken = 40,         // 받는 회복 배율
+        PoisonTaken = 41,       // 받는 독 피해 배율
+        CritTaken = 42,         // 나를 노리는 공격의 크리티컬 확률 증가
+        DamageShare = 43,       // 건 쪽이 받는 피해 중 나눠 받는 비율
     }
 }

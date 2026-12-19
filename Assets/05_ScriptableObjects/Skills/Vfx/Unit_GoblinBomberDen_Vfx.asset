@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_GoblinBomberDen_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1716267852863993140, guid: 4feec3a98e914f24fab81d4d4c7811af, type: 3}
-  scale: 0.083
+  prefab: {fileID: 81518004230754956, guid: 3311fdaff73044a439144a9bfce9f4e1, type: 3}
+  scale: 0.096
   spawnOrigin: 0
   motionType: 2
   duration: 0.25

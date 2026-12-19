@@ -75,6 +75,44 @@ namespace RunSystem.Tests
             Assert.AreEqual(12d, body.Hp);
         }
 
+        // 보호막이 남아 있는 동안만 보호막 상태가 걸린다
+        [Test]
+        public void Shield_GainedAndSpent_TogglesStatus()
+        {
+            RunnerPart body = Body(20d);
+            body.AddShield(5d);
+            body.Absorb(3d);
+            Assert.IsTrue(body.Status.Has(EStatus.Shield));
+            body.Absorb(2d);
+            Assert.IsFalse(body.Status.Has(EStatus.Shield));
+        }
+
+        // 무적이면 피해를 막고 시간이 다 되면 다시 맞는다
+        [Test]
+        public void Invincible_UntilExpired_BlocksDamage()
+        {
+            RunnerPart body = Body(20d);
+            body.MakeInvincible(2f);
+            body.Absorb(8d);
+            Assert.AreEqual(20d, body.Hp);
+            body.Status.Tick(2.1f);
+            body.Absorb(8d);
+            Assert.AreEqual(12d, body.Hp);
+        }
+
+        // 고치면 보호막과 무적이 함께 사라진다
+        [Test]
+        public void Repair_WithShieldAndInvincible_ClearsBoth()
+        {
+            RunnerPart body = Body(20d);
+            body.AddShield(5d);
+            body.MakeInvincible(2f);
+            body.Repair(20d);
+            Assert.AreEqual(0d, body.Shield);
+            Assert.IsFalse(body.Status.Has(EStatus.Shield));
+            Assert.IsFalse(body.IsInvincible);
+        }
+
         // 기물의 가시 스탯은 적힌 값 그대로 걸린다
         [Test]
         public void RefreshRules_ThornsStat_AppliesWrittenValue()
@@ -237,6 +275,7 @@ namespace RunSystem.Tests
             created.Add(item);
             RunnerPart body = item.AddComponent<RunnerPart>();
             typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
+            typeof(RunnerPart).GetProperty(nameof(RunnerPart.Stats)).SetValue(body, TestStats.Create());
             body.Repair(hp);
             return body;
         }

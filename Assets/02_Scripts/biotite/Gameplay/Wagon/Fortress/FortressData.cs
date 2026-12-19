@@ -13,6 +13,10 @@ namespace WagonSystem
         [SerializeField] private GameObject backModel;    // 바닥 뒤 끝에 붙는 장식 (꼬리·휘장), 비워도 됨
         [SerializeField, Min(0.1f)] private float deckTop = 1.5f;   // 바닥 윗면 높이 (m)
 
+        [SerializeField] private GameObject gateModel;       // 옆문 문틀과 어두운 입구 (z 앞쪽이 바깥)
+        [SerializeField] private GameObject gateDoorModel;   // 문틀과 같은 격자에 그린 문짝
+        [SerializeField] private GameObject gateRampModel;   // 땅으로 내미는 발판 (z 앞쪽이 바깥, 길이를 늘려 쓴다)
+
         [SerializeField] private GameObject shoulderModel;     // 바닥 옆에 붙어 다리·바퀴를 잡는 어깨
         [SerializeField] private GameObject beamModel;         // 어깨끼리 잇는 들보 (y축 길이를 늘려 쓴다)
         [SerializeField] private GameObject postModel;         // 맨 뒤 어깨에 서는 기둥 (굴뚝·등불·깃발), 비워도 됨
@@ -46,6 +50,10 @@ namespace WagonSystem
         public GameObject FrontModel => frontModel;
         public GameObject BackModel => backModel;
         public float DeckTop => deckTop;
+
+        public GameObject GateModel => gateModel;
+        public GameObject GateDoorModel => gateDoorModel;
+        public GameObject GateRampModel => gateRampModel;
 
         public GameObject ShoulderModel => shoulderModel;
         public GameObject BeamModel => beamModel;

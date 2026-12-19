@@ -1,0 +1,19 @@
+# 드워프 요새 옆문 — 리벳 박은 황동 아궁이 테, 증기관
+levels 1
+size 18 9 8
+1 box 0 0 0 17 8 6 brass
+1 box 1 8 0 16 8 7 copper
+1 box 0 0 0 1 7 7 iron
+1 box 16 0 0 17 7 7 iron
+1 box 2 0 4 15 6 6 air
+1 box 2 0 4 15 6 4 lava
+1 box 2 6 5 3 6 6 brass
+1 box 14 6 5 15 6 6 brass
+1 box 0 2 7 0 2 7 steel
+1 box 0 5 7 0 5 7 steel
+1 box 17 2 7 17 2 7 steel
+1 box 17 5 7 17 5 7 steel
+1 box 4 7 7 4 7 7 steel
+1 box 7 7 7 7 7 7 steel
+1 box 10 7 7 10 7 7 steel
+1 box 13 7 7 13 7 7 steel

@@ -78,6 +78,13 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 962945c21519b084d8d4e79b51bcf45b
+    m_Address: Data/Status/Shield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 96f6bc6adf40ce14d9f1a458953cb231
     m_Address: Data/Status/Blind
     m_ReadOnly: 0
@@ -101,6 +108,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: c56489c824c40bb4883dab5fcee7be0f
     m_Address: Data/Status/MarkPrey
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d4752c295f596934ab0d3d1890ff9d9f
+    m_Address: Data/Status/Invincible
     m_ReadOnly: 0
     m_SerializedLabels:
     - Status

@@ -15,20 +15,18 @@ MonoBehaviour:
   type: 10
   displayName: "\uC0AC\uB0E5\uAC10 \uD45C\uC2DD"
   icon: {fileID: 21300000, guid: d5af648bbc67936408d45520813739f3, type: 3}
+  vfxPrefab: {fileID: 0}
   color: {r: 1, g: 0.45, b: 0.2, a: 1}
   colorPriority: 9
   duration: 9999
   maxStacks: 1
   cooldown: 0
   dealsDamage: 0
-  speedRate: 1
-  dealtCutPerStack: 0
-  damageRate: 1.25
+  modifiers:
+  - type: 39
+    modType: 2
+    value: 0.25
   flags: 8
-  critTakenBonus: 0
-  healTakenRate: 1
-  poisonTakenRate: 1
-  shareFromSource: 0
   moveOnBreak: 1
   movePick: 1
   hasCombo: 0

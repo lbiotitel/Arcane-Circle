@@ -24,7 +24,7 @@ MonoBehaviour:
   hitCount: 5
   shotCount: 1
   shotInterval: 0.06
-  range: 18
+  range: 8.02
   radius: 1
   lineHalfWidth: 0.6
   impactPrefab: {fileID: 7133298800578810401, guid: 1eb899d11cb9cc942933e65f220fd41c, type: 3}

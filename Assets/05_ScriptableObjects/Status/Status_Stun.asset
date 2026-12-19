@@ -22,14 +22,11 @@ MonoBehaviour:
   maxStacks: 1
   cooldown: 5
   dealsDamage: 0
-  speedRate: 0
-  dealtCutPerStack: 0
-  damageRate: 1
+  modifiers:
+  - type: 37
+    modType: 2
+    value: -1
   flags: 1
-  critTakenBonus: 0
-  healTakenRate: 1
-  poisonTakenRate: 1
-  shareFromSource: 0
   moveOnBreak: 0
   movePick: 0
   hasCombo: 0

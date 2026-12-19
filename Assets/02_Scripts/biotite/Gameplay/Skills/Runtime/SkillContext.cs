@@ -6,7 +6,7 @@ namespace Skills
     // 스킬 한 번의 시전 정보, 투사체를 거쳐 효과까지 전달된다
     public readonly struct SkillContext
     {
-        public readonly Entity Self;
+        public readonly ISkillUser Self;
         public readonly ActiveSkillData Data;
         public readonly double SkillDamage;   // 마법서 배율
         public readonly Vector3 AimPoint;     // 조준한 지점 (노린 대상이 없을 때 쓴다)
@@ -24,7 +24,7 @@ namespace Skills
         /// <param name="target">맞은 적, 판정 전이면 null</param>
         /// <param name="critChance">크리티컬 확률, 음수면 시전자 스탯</param>
         /// <param name="hitWeight">명중으로 세는 무게</param>
-        public SkillContext(Entity self, ActiveSkillData data, double skillDamage, Vector3 aimPoint, ITargetable aimTarget, IDamageable target = null, double critChance = -1d, int hitWeight = 1)
+        public SkillContext(ISkillUser self, ActiveSkillData data, double skillDamage, Vector3 aimPoint, ITargetable aimTarget, IDamageable target = null, double critChance = -1d, int hitWeight = 1)
         {
             Self = self;
             Data = data;

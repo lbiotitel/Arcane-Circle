@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // JSON으로 저장하는 마차 배치 하나: 종족, 만나는 판, 놓인 기물 (플레이어처럼 왼쪽 열이 상대 쪽)
+    // JSON으로 저장하는 마차 배치 하나: 종족, 만나는 판, 놓인 기물 (적으로 선 모습 그대로라 왼쪽 열이 상대 쪽)
     [Serializable]
     public class WagonSnapshot
     {
@@ -30,7 +30,7 @@ namespace WagonSystem
         /// <summary>빈 조립 모델에 적힌 기물을 놓는다 (바닥이 되는 판자부터, 이어진 순서대로).</summary>
         /// <param name="layout">기본 차대만 있는 조립 모델</param>
         /// <param name="pieces">기물 전체</param>
-        /// <param name="mirrored">적으로 세우려 좌우를 뒤집을지 (오른쪽 열이 상대 쪽이 된다)</param>
+        /// <param name="mirrored">좌우를 뒤집을지 (오른쪽 열이 앞인 플레이어 배치를 적으로 세울 때)</param>
         /// <returns>없어진 기물이나 놓을 수 없는 자리라 빠진 기물 수</returns>
         public int Restore(WagonLayout layout, IReadOnlyList<WagonPartData> pieces, bool mirrored = false)
         {

@@ -33,7 +33,33 @@ MonoBehaviour:
   stats: []
   rules:
   - rid: 5861278098295095460
-  abilities: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 9
+    energyCost: 2.5
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278118620168450
   roundGold: 0
   goldNeedsIntact: 0
   goldEvery: 1
@@ -85,8 +111,6 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 3
-  unitCooldown: 9
-  energyCost: 2.5
   unitLifetime: 20
   unitAnimator: {fileID: 22100000, guid: 7229e3be6143b5d40b0225d9f68456f7, type: 2}
   unitMove: 1
@@ -116,3 +140,17 @@ MonoBehaviour:
         value: 1.8
         max: 0
         status: 0
+    - rid: 5861278118620168450
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

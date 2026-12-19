@@ -15,7 +15,7 @@ namespace WagonSystem
         public override void Apply(AbilityContext context)
         {
             RunnerPart broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
-            int stacks = broken != null ? broken.Status.LastPoison : 0;
+            int stacks = broken != null ? broken.Status.ClearedStacks(EStatus.Poison) : 0;
             if (stacks <= 0) return;
             StatContainer stats = context.Wagon.WagonEntity.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
@@ -23,7 +23,7 @@ namespace WagonSystem
             foreach (RunnerPart body in context.Rival.Bodies)
             {
                 if (body == broken || body.Part.IsBroken || !WagonLayout.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
-                body.Status.AddPoison(stacks, damage, context.Owner);
+                body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
                 context.Runner.Raise(new DuelEvent(ETrigger.StatusApplied, side, context.Owner, body.Position, body, 1d, EStatus.Poison));
             }
         }

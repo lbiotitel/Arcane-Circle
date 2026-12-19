@@ -10,7 +10,7 @@ namespace Skills
     // 받은 평타 데이터로 평타를 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 데이터가 바뀌었을 때만 다시 만든다
     public class SkillCaster : IDisposable
     {
-        private readonly Entity self;
+        private readonly ISkillUser self;
         private BasicAttackSkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
         private BasicAttackSkill basicAttack;
         private readonly List<Projectile> projectiles = new List<Projectile>();
@@ -38,7 +38,7 @@ namespace Skills
 
         /// <summary>시전자를 받아 만든다.</summary>
         /// <param name="self">시전자</param>
-        public SkillCaster(Entity self)
+        public SkillCaster(ISkillUser self)
         {
             this.self = self;
         }

@@ -1,0 +1,26 @@
+# 언데드 요새 옆문 — 무덤 돌과 안으로 굽은 갈비뼈, 해골
+levels 1
+size 18 16 8
+1 box 0 0 0 17 12 5 grave
+1 box 0 0 0 2 2 7 grave_dark
+1 box 15 0 0 17 2 7 grave_dark
+1 box 3 0 4 14 10 6 air
+1 box 3 0 4 14 10 4 window
+1 box 0 3 5 1 5 7 bone
+1 box 1 5 5 2 8 7 bone
+1 box 2 8 5 3 10 7 bone
+1 box 3 10 5 5 11 7 bone
+1 box 5 11 5 12 12 6 bone
+1 box 16 3 5 17 5 7 bone
+1 box 15 5 5 16 8 7 bone
+1 box 14 8 5 15 10 7 bone
+1 box 12 10 5 14 11 7 bone
+1 box 3 3 6 3 4 6 bone
+1 box 14 3 6 14 4 6 bone
+1 box 7 11 7 10 14 7 bone
+1 box 7 12 4 10 15 6 bone
+1 box 7 13 7 7 13 7 glow_soul
+1 box 10 13 7 10 13 7 glow_soul
+1 box 8 11 7 8 11 7 grave_dark
+1 box 0 13 0 2 14 4 grave_bone
+1 box 15 13 0 17 14 4 grave_bone

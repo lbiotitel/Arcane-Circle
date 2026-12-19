@@ -32,7 +32,7 @@ namespace Skills
         /// <summary>다음 평타까지 남은 시간을 줄인다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         /// <param name="self">시전자</param>
-        public override void Tick(float deltaTime, Entity self)
+        public override void Tick(float deltaTime, ISkillUser self)
         {
             if (wait > 0f) wait -= deltaTime;
         }
@@ -42,7 +42,7 @@ namespace Skills
         /// <param name="target">노린 대상, 없으면 null</param>
         /// <param name="aimPoint">대상이 없을 때 쏠 조준점</param>
         /// <returns>쳤는지</returns>
-        public override bool TryCast(Entity self, ITargetable target, Vector3 aimPoint)
+        public override bool TryCast(ISkillUser self, ITargetable target, Vector3 aimPoint)
         {
             if (wait > 0f || data.Vfx == null) return false;
             Skip(self);
@@ -61,7 +61,7 @@ namespace Skills
 
         /// <summary>쏘지 않고 다음 평타까지 기다리게 한다.</summary>
         /// <param name="self">시전자</param>
-        public void Skip(Entity self)
+        public void Skip(ISkillUser self)
         {
             interval = GetInterval(self.Stats);
             wait = interval;

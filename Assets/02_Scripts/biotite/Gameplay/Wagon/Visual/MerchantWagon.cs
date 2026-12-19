@@ -135,7 +135,7 @@ namespace WagonSystem
         /// <returns>한 칸의 크기 (m)</returns>
         public float CellSizeOf(int index)
         {
-            return RunnerWagon.CELL_SIZE * slots[index].localScale.x;
+            return WagonGrid.CELL_SIZE * slots[index].localScale.x;
         }
 
         /// <summary>등딱지를 놓고 아래에 배, 앞뒤에 머리와 꼬리, 위에 짐, 양옆에 다리를 단다.</summary>
@@ -143,7 +143,7 @@ namespace WagonSystem
         {
             float deckBottom = fortress.DeckTop - FortressData.HeightOf(fortress.DeckModel);
             float hullBottom = deckBottom - FortressData.HeightOf(fortress.HullModel);
-            Vector2 half = (Vector2)deckSize * (RunnerWagon.CELL_SIZE * 0.5f);
+            Vector2 half = (Vector2)deckSize * (WagonGrid.CELL_SIZE * 0.5f);
             Spawn(fortress.DeckModel, Vector3.up * deckBottom);
             Spawn(fortress.HullModel, Vector3.up * hullBottom);
             Spawn(fortress.FrontModel, new Vector3(0f, hullBottom, half.y - FortressData.BoundsOf(fortress.FrontModel).min.z));
@@ -189,7 +189,7 @@ namespace WagonSystem
         {
             Vector2Int size = piece.GetSize(0);
             slot.localScale = Vector3.one * (Mathf.Max(size.x, size.y) <= SMALL_CELLS ? SMALL_SCALE : LARGE_SCALE);
-            BuildMat(slot, (Vector2)size * RunnerWagon.CELL_SIZE, GradeStyle.GetColor(piece.Grade));
+            BuildMat(slot, (Vector2)size * WagonGrid.CELL_SIZE, GradeStyle.GetColor(piece.Grade));
             GameObject model = piece.Model;
             if (model != null)
             {
@@ -199,8 +199,8 @@ namespace WagonSystem
             Vector2 center = (Vector2)(size - Vector2Int.one) * 0.5f;
             foreach (Vector2Int cell in piece.GetCells(0))
             {
-                Vector3 position = new Vector3((cell.x - center.x) * RunnerWagon.CELL_SIZE, MAT_HEIGHT + PLATE_HEIGHT * 0.5f, (center.y - cell.y) * RunnerWagon.CELL_SIZE);
-                CreateBox(slot, position, new Vector3(RunnerWagon.CELL_SIZE, PLATE_HEIGHT, RunnerWagon.CELL_SIZE), piece.Color);
+                Vector3 position = new Vector3((cell.x - center.x) * WagonGrid.CELL_SIZE, MAT_HEIGHT + PLATE_HEIGHT * 0.5f, (center.y - cell.y) * WagonGrid.CELL_SIZE);
+                CreateBox(slot, position, new Vector3(WagonGrid.CELL_SIZE, PLATE_HEIGHT, WagonGrid.CELL_SIZE), piece.Color);
             }
         }
 

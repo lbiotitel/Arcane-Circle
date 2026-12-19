@@ -1,0 +1,14 @@
+# 데몬 요새 문짝 — 틈으로 용암이 새는 맞물린 이빨
+levels 1
+size 18 8 8
+1 box 1 0 5 16 5 5 basalt
+1 box 1 2 5 3 2 5 lava
+1 box 4 3 5 6 3 5 lava
+1 box 7 2 5 10 2 5 lava
+1 box 11 3 5 13 3 5 lava
+1 box 14 2 5 16 2 5 lava
+1 box 4 0 6 5 1 6 horn
+1 box 8 0 6 9 1 6 horn
+1 box 12 0 6 13 1 6 horn
+1 box 4 2 6 4 2 6 horn
+1 box 13 2 6 13 2 6 horn

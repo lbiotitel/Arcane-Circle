@@ -18,6 +18,9 @@ MonoBehaviour:
   frontModel: {fileID: 7017201490593998843, guid: c2f3df90b1a00264b8c02e09a5396910, type: 3}
   backModel: {fileID: 8313057253870109284, guid: e51e8ab4f00ed6741b61ccc7dce93b8f, type: 3}
   deckTop: 1.4
+  gateModel: {fileID: 4781518586830031345, guid: 26111616eeea2184eb2c3fae00a26964, type: 3}
+  gateDoorModel: {fileID: 8516211514803787326, guid: fcec8502ea4b3d14faf17eb9ea479c60, type: 3}
+  gateRampModel: {fileID: 2702183779212866779, guid: 906c2f139f5b08f42a38de6b7ae29abc, type: 3}
   shoulderModel: {fileID: 7395147921159567548, guid: 4ca926f154665eb4a9aa00a2df7685a7, type: 3}
   beamModel: {fileID: 193863610304092321, guid: 3439b2c77cca4a14db162e430dd3a3db, type: 3}
   postModel: {fileID: 5185591822534956227, guid: 1b4bf9abc30f83943bc35ad83874e1c9, type: 3}
@@ -26,6 +29,7 @@ MonoBehaviour:
   shoulderInset: 0.35
   hipHeight: 0.95
   wheelModel: {fileID: 0}
+  crystalModel: {fileID: 0}
   thighModel: {fileID: 2178981863904176811, guid: eb2ba258decb83a41b87051e59358fa1, type: 3}
   shinModel: {fileID: 5598114523079450648, guid: ed85669971e28524e8c0c8de92fb3829, type: 3}
   footModel: {fileID: 7629852533924023663, guid: 0163ee33fe615e3419ad55cd56fe723f, type: 3}

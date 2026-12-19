@@ -211,7 +211,8 @@ namespace PieceEditor
             if (EditorGUI.EndChangeCheck()) SetUnsaved(true);
             DrawAutoFill();
             if (lost > 0) EditorGUILayout.HelpBox($"없어진 기물이나 놓을 수 없는 자리라 기물 {lost}개가 빠졌습니다. 배치를 고치면 빠진 채로 저장됩니다.", MessageType.Warning);
-            EditorGUILayout.LabelField(brush != null ? $"놓기: {brush.DisplayName} · 왼쪽 클릭 놓기, 오른쪽 클릭 떼기, R 회전, Esc 그만" : "왼쪽 클릭 기물 고르기, 오른쪽 클릭 떼기 · 왼쪽 열이 상대 쪽(먼저 맞음), 위가 마차 앞", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField(brush != null ? $"놓기: {brush.DisplayName} · 왼쪽 클릭 놓기, 오른쪽 클릭 떼기, R 회전, Esc 그만" : "왼쪽 클릭 기물 고르기, 오른쪽 클릭 떼기 · 위가 마차 앞", EditorStyles.miniLabel);
+            DrawDirection();
             boardScroll = EditorGUILayout.BeginScrollView(boardScroll);
             DrawBoard();
             EditorGUILayout.EndScrollView();
@@ -234,6 +235,32 @@ namespace PieceEditor
                 Commit();
             }
             EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>격자 위에 상대가 있는 쪽을 크게 쓰고 좌우를 뒤집는 버튼을 그린다.</summary>
+        private void DrawDirection()
+        {
+            float width = layout.GridSize.x * CELL;
+            EditorGUILayout.BeginHorizontal(GUILayout.Width(width));
+            EditorGUILayout.LabelField("◀ 플레이어 쪽 (먼저 맞음)", EditorStyles.boldLabel, GUILayout.Width(width - 170f));
+            if (GUILayout.Button("좌우 뒤집기", GUILayout.Width(90f))) Flip();
+            EditorGUILayout.LabelField("뒤쪽 ▶", EditorStyles.boldLabel, GUILayout.Width(60f));
+            EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>배치의 좌우를 뒤집고, 놓지 못하는 기물이 생기면 그대로 둔다.</summary>
+        private void Flip()
+        {
+            WagonLayout flipped = wagonData.CreateLayout();
+            int failed = selected.Restore(flipped, pieces, true);
+            if (failed > 0)
+            {
+                EditorUtility.DisplayDialog("좌우 뒤집기", $"기물 {failed}개를 놓을 수 없어 뒤집지 않았습니다.", "확인");
+                return;
+            }
+            layout = flipped;
+            picked = null;
+            Commit();
         }
 
         /// <summary>격자와 놓인 기물, 놓을 자리 미리보기를 그리고 클릭을 처리한다.</summary>

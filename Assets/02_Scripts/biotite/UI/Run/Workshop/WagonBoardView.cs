@@ -58,8 +58,8 @@ namespace UISystem
             {
                 for (int x = 0; x < layout.GridSize.x; x++)
                 {
-                    Vector3 position = RunnerWagon.CellToLocal(layout, new Vector2(x, y), wagon.DeckTop + TILE_HEIGHT);
-                    tiles.Add(CreateBox(tileRoot, position, new Vector3(RunnerWagon.CELL_SIZE * 0.9f, TILE_HEIGHT, RunnerWagon.CELL_SIZE * 0.9f)));
+                    Vector3 position = WagonGrid.CellToLocal(layout, new Vector2(x, y), wagon.DeckTop + TILE_HEIGHT);
+                    tiles.Add(CreateBox(tileRoot, position, new Vector3(WagonGrid.CELL_SIZE * 0.9f, TILE_HEIGHT, WagonGrid.CELL_SIZE * 0.9f)));
                 }
             }
             SetVisible(false);
@@ -176,7 +176,7 @@ namespace UISystem
         public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
         {
             cell = default;
-            if (!wagon.TryGetCellPoint(layout, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
+            if (!WagonGrid.TryGetCellPoint(layout, wagon.Body, wagon.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }
@@ -195,12 +195,12 @@ namespace UISystem
             {
                 if (ghostCells.Count <= i) ghostCells.Add(CreateBox(ghostRoot, Vector3.zero, Vector3.one));
                 ghostCells[i].gameObject.SetActive(true);
-                ghostCells[i].transform.localScale = new Vector3(RunnerWagon.CELL_SIZE * 0.92f, height, RunnerWagon.CELL_SIZE * 0.92f);
-                ghostCells[i].transform.localPosition = RunnerWagon.CellToLocal(layout, position + cells[i], wagon.DeckTop + height * 0.5f);
+                ghostCells[i].transform.localScale = new Vector3(WagonGrid.CELL_SIZE * 0.92f, height, WagonGrid.CELL_SIZE * 0.92f);
+                ghostCells[i].transform.localPosition = WagonGrid.CellToLocal(layout, position + cells[i], wagon.DeckTop + height * 0.5f);
                 Paint(ghostCells[i], valid ? validColor : invalidColor);
             }
             for (int i = cells.Count; i < ghostCells.Count; i++) ghostCells[i].gameObject.SetActive(false);
-            ShowModel(model, RunnerWagon.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagon.DeckTop), rotation, valid);
+            ShowModel(model, WagonGrid.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagon.DeckTop), rotation, valid);
         }
 
         /// <summary>격자 밖에서도 든 기물을 포인터 아래에 띄운다 (모형이 없으면 상자).</summary>
@@ -220,7 +220,7 @@ namespace UISystem
             IReadOnlyList<Vector2Int> cells = data.GetCells(rotation);
             Vector2 center = (Vector2)(data.GetSize(rotation) - Vector2Int.one) * 0.5f;
             ShowGhost(cells, Vector2Int.zero, true);
-            for (int i = 0; i < cells.Count; i++) ghostCells[i].transform.localPosition = point + RunnerWagon.CellToLocal(layout, cells[i], 0f) - RunnerWagon.CellToLocal(layout, center, 0f);
+            for (int i = 0; i < cells.Count; i++) ghostCells[i].transform.localPosition = point + WagonGrid.CellToLocal(layout, cells[i], 0f) - WagonGrid.CellToLocal(layout, center, 0f);
         }
 
         /// <summary>띄운 모형을 떼어 내준다 (판 기물을 상인이 가져간다).</summary>

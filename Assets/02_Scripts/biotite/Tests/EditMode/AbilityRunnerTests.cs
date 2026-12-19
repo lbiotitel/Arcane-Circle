@@ -255,6 +255,67 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, effect.Calls);
         }
 
+        // 본 행동은 대결이 시작되자마자 한 번, 그 뒤 정한 초마다 발동한다
+        [Test]
+        public void Tick_Action_FiresAtStartAndEveryInterval()
+        {
+            PlaceBarracks(2f);
+            Begin();
+            Assert.AreEqual(1, effect.Calls);
+            for (int i = 0; i < 45; i++) runner.Tick(0.1f);
+            Assert.AreEqual(3, effect.Calls);
+        }
+
+        // 본 행동은 능력 발동에 반응하는 기물이 세지 않는다
+        [Test]
+        public void Tick_Action_NotCountedAsActivation()
+        {
+            PlaceBarracks(2f);
+            RecordEffect reaction = new RecordEffect();
+            Place(player, 3, 3, new PieceAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, reaction));
+            Begin();
+            for (int i = 0; i < 10; i++) runner.Tick(0.1f);
+            Assert.AreEqual(1, effect.Calls);
+            Assert.AreEqual(0, reaction.Calls);
+        }
+
+        // 부서진 막사는 멈추고 되살아나면 바로 본 행동을 한다
+        [Test]
+        public void Tick_ActionOwnerBroken_StopsThenFiresOnRevive()
+        {
+            PlacedPart camp = PlaceBarracks(2f);
+            Begin();
+            SetBroken(camp);
+            for (int i = 0; i < 50; i++) runner.Tick(0.1f);
+            Assert.AreEqual(1, effect.Calls);
+            typeof(PlacedPart).GetProperty(nameof(PlacedPart.IsBroken)).SetValue(camp, false);
+            runner.Tick(0.1f);
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 기다린 시간을 더하면 본 행동이 그만큼 빨라진다
+        [Test]
+        public void Hasten_Action_FiresEarlier()
+        {
+            PlacedPart camp = PlaceBarracks(10f);
+            Begin();
+            runner.Hasten(camp, 9.95d);
+            runner.Tick(0.1f);
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 본 행동을 가진 막사를 만들어 놓는다
+        private PlacedPart PlaceBarracks(float interval)
+        {
+            BarracksPieceData data = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(data);
+            SetField(data, "kind", EWagonPartKind.Barracks);
+            SetField(data, "abilities", new List<PieceAbility> { new PieceAbility(interval, 1f, effect) });
+            PlacedPart part = new PlacedPart(data, new Vector2Int(1, 1), 0);
+            ((List<PlacedPart>)player.Placed).Add(part);
+            return part;
+        }
+
         // 조립 모델의 기물마다 몸을 만들어 한쪽을 준비한다
         private DuelTeam Team(WagonLayout layout, params PieceAbility[] passives)
         {
@@ -265,6 +326,7 @@ namespace RunSystem.Tests
                 created.Add(item);
                 RunnerPart body = item.AddComponent<RunnerPart>();
                 typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, part);
+                typeof(RunnerPart).GetProperty(nameof(RunnerPart.Stats)).SetValue(body, TestStats.Create());
                 bodies.Add(body);
             }
             return new DuelTeam(layout, null, bodies, passives);

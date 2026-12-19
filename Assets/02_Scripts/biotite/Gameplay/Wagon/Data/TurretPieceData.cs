@@ -1,3 +1,4 @@
+
 using Skills;
 using Stats;
 using UnityEngine;
@@ -18,8 +19,18 @@ namespace WagonSystem
 
         public BasicAttackSkillData Attack => attack;
         public StatBlock TurretStats => turretStats;
+        public override StatBlock BodyStats => turretStats;
         public float EnergyCost => energyCost;
         public ETurretRole Role => role;
         public override bool IsTower => isTower;
+
+        /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
+        /// <param name="body">기물의 몸</param>
+        /// <param name="owner">기물을 실은 마차</param>
+        /// <returns>행동, 없으면 null</returns>
+        public override IPartAction CreateAction(RunnerPart body, RunnerWagon owner)
+        {
+            return new Turret(body, this, owner);
+        }
     }
 }

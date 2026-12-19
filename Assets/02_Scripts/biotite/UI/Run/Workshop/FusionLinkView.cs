@@ -80,7 +80,7 @@ namespace UISystem
         private Vector3 CenterOf(WagonLayout layout, PlacedPart part)
         {
             Vector2 center = part.Position + (Vector2)(part.Size - Vector2Int.one) * 0.5f;
-            return RunnerWagon.CellToLocal(layout, center, wagon.DeckTop + LINK_HEIGHT);
+            return WagonGrid.CellToLocal(layout, center, wagon.DeckTop + LINK_HEIGHT);
         }
 
         /// <summary>호 위의 한 점을 구한다 (가운데가 가장 높다).</summary>

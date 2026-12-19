@@ -1,0 +1,19 @@
+# 오크 요새 발판 — 뼈로 엮은 통나무
+levels 1
+size 12 3 20
+1 box 0 0 0 11 0 1 wood_crude
+1 box 0 0 2 11 0 2 leather
+1 box 0 0 3 11 0 5 wood_crude
+1 box 0 0 6 11 0 6 leather
+1 box 0 0 7 11 0 9 wood_crude
+1 box 0 0 10 11 0 10 leather
+1 box 0 0 11 11 0 13 wood_crude
+1 box 0 0 14 11 0 14 leather
+1 box 0 0 15 11 0 17 wood_crude
+1 box 0 0 18 11 0 19 rust
+1 box 1 1 0 1 1 17 bone
+1 box 10 1 0 10 1 17 bone
+1 box 0 1 4 0 2 4 bone
+1 box 11 1 4 11 2 4 bone
+1 box 0 1 12 0 2 12 bone
+1 box 11 1 12 11 2 12 bone

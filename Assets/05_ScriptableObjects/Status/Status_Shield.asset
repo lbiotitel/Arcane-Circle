@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c580dfdf93187a0488c63bf0f3f9bc37, type: 3}
+  m_Name: Status_Shield
+  m_EditorClassIdentifier: Game::WagonSystem.StatusData
+  type: 16
+  displayName: "\uBCF4\uD638\uB9C9"
+  isBuff: 1
+  icon: {fileID: 474915347, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  vfxPrefab: {fileID: 0}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  colorPriority: 20
+  duration: 9999
+  maxStacks: 1
+  cooldown: 0
+  dealsDamage: 0
+  modifiers: []
+  flags: 0
+  moveOnBreak: 0
+  movePick: 0
+  hasCombo: 0
+  comboWith: 0
+  comboDamageRate: 1

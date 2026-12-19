@@ -17,7 +17,7 @@ namespace WagonSystem
         {
             foreach (RunnerPart body in context.Targets)
             {
-                if (body.Barracks == null) continue;
+                if (!(body.Action is Barracks)) continue;
                 int bonus = body.Part.SquadBonus + (doubles ? body.Part.UnitPiece.SquadSize : (int)(add * context.Scale));
                 body.Part.SquadBonus = max > 0 ? Mathf.Min(max, bonus) : bonus;
             }

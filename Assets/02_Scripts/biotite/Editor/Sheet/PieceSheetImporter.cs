@@ -123,7 +123,7 @@ namespace EditorTools.PieceSheet
             SetList(serialized.FindProperty("tags"), row.Tags.Count, (element, i) => element.intValue = (int)row.Tags[i]);
             SetList(serialized.FindProperty("shape"), row.Shape.Count, (element, i) => element.vector2IntValue = row.Shape[i]);
             if (stats.Hp.HasValue) serialized.FindProperty("hp").floatValue = stats.Hp.Value;
-            if (piece.Abilities.Count == 0 && piece.Rules.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
+            if (piece.Abilities.Count == (piece.Action != null ? 1 : 0) && piece.Rules.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else if (row.Kind != EWagonPartKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
             WagonPartData sample = FindSample(samples, row.Faction, piece.GetType(), null);
@@ -163,10 +163,9 @@ namespace EditorTools.PieceSheet
         /// <param name="warnings">못 맞춘 것을 적을 목록</param>
         private static void ApplyBarracks(SerializedObject serialized, PieceSheetRow row, PieceStats stats, List<WagonPartData> samples, List<string> warnings)
         {
-            serialized.FindProperty("unitCooldown").floatValue = stats.UnitCooldown ?? 0f;   // "N초마다"가 없으면 능력으로만 부른다
+            SetAction(serialized.FindProperty("abilities"), stats.UnitCooldown, row.Energy);
             if (stats.UnitSquad.HasValue) serialized.FindProperty("unitSquad").intValue = stats.UnitSquad.Value;
             serialized.FindProperty("unitScale").floatValue = stats.UnitScale ?? 1f;
-            serialized.FindProperty("energyCost").floatValue = row.Energy;
             SerializedProperty move = serialized.FindProperty("unitMove");
             if (!row.Flying) move.intValue = (int)EUnitMove.Ground;
             else if (move.intValue == (int)EUnitMove.Ground) move.intValue = (int)EUnitMove.Flying;
@@ -177,6 +176,23 @@ namespace EditorTools.PieceSheet
             if (sample == null) return;
             if (attack.objectReferenceValue == null) attack.objectReferenceValue = SkillAssetCopier.Copy(sample.UnitAttack, "Unit_" + serialized.targetObject.name.Replace("Part_", string.Empty));   // 빌리지 않고 복사한다
             if (animator.objectReferenceValue == null) animator.objectReferenceValue = sample.UnitAnimator;
+        }
+
+        /// <summary>막사의 본 행동(소환) 능력을 새 간격과 행동력으로 바꾼다.</summary>
+        /// <param name="abilities">능력 목록</param>
+        /// <param name="interval">시트의 "N초마다", 없으면 다른 능력으로만 부르게 소환을 뺀다</param>
+        /// <param name="energy">준비하는 동안 나눠 쓸 행동력</param>
+        private static void SetAction(SerializedProperty abilities, float? interval, float energy)
+        {
+            int index = 0;
+            while (index < abilities.arraySize && !((PieceAbility)abilities.GetArrayElementAtIndex(index).boxedValue).IsAction) index++;
+            if (!interval.HasValue)
+            {
+                if (index < abilities.arraySize) abilities.DeleteArrayElementAtIndex(index);
+                return;
+            }
+            if (index == abilities.arraySize) abilities.InsertArrayElementAtIndex(index);
+            abilities.GetArrayElementAtIndex(index).boxedValue = new PieceAbility(interval.Value, energy, new ActivateEffect());
         }
 
         /// <summary>빌려 올 기물을 같은 종족에서 먼저, 없으면 아무 종족에서 찾는다.</summary>

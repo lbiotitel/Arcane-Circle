@@ -1,0 +1,21 @@
+# 해적 요새 옆문 — 금띠 두른 선체와 배 이름판, 밧줄
+levels 1
+size 18 16 8
+1 box 0 0 0 17 13 6 hull
+1 box 0 3 0 17 3 6 wood_dark
+1 box 0 7 0 17 7 6 wood_dark
+1 box 0 14 0 17 14 7 gold
+1 box 1 15 1 16 15 6 hull
+1 box 0 0 0 1 13 7 dock_brass
+1 box 16 0 0 17 13 7 dock_brass
+1 box 3 0 4 14 10 6 air
+1 box 4 11 4 13 11 6 air
+1 box 3 0 4 14 11 4 window
+1 box 2 0 7 2 11 7 gold
+1 box 15 0 7 15 11 7 gold
+1 box 3 12 7 14 12 7 gold
+1 box 2 12 7 2 12 7 gold
+1 box 15 12 7 15 12 7 gold
+1 box 5 13 7 12 13 7 cloth_teal
+1 box 0 10 7 0 11 7 glow_gold
+1 box 17 10 7 17 11 7 glow_gold

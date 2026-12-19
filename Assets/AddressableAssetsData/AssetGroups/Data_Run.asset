@@ -58,6 +58,13 @@ MonoBehaviour:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 94ab9bbb1f9dee0428880fcec741a24e
+    m_Address: Data/Run/WagonVisual
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9eae8c170b716b144be50174431b7a33
     m_Address: Data/Run/EnemyWagons
     m_ReadOnly: 0

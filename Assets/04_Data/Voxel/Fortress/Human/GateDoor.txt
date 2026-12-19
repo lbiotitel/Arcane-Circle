@@ -1,0 +1,13 @@
+# 인간 요새 문짝 — 내리닫이 쇠창살
+levels 1
+size 18 17 8
+1 box 3 0 5 3 11 5 iron
+1 box 5 0 5 5 11 5 iron
+1 box 7 0 5 7 11 5 iron
+1 box 10 0 5 10 11 5 iron
+1 box 12 0 5 12 11 5 iron
+1 box 14 0 5 14 11 5 iron
+1 box 3 2 5 14 2 5 iron
+1 box 3 5 5 14 5 5 steel
+1 box 3 8 5 14 8 5 iron
+1 box 3 11 5 14 11 5 iron

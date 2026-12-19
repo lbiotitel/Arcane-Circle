@@ -1,0 +1,18 @@
+# 엘프 요새 발판 — 옥빛 문양이 흐르는 나무껍질과 잎 난간
+levels 1
+size 12 3 20
+1 box 1 0 0 10 0 19 bark_pale
+1 box 0 0 1 0 0 6 bark
+1 box 0 0 9 0 0 17 bark
+1 box 11 0 2 11 0 10 bark
+1 box 11 0 13 11 0 18 bark
+1 box 5 0 2 6 0 4 glow_jade
+1 box 4 0 7 4 0 8 glow_jade
+1 box 7 0 7 7 0 8 glow_jade
+1 box 5 0 9 6 0 9 glow_jade
+1 box 5 0 12 6 0 14 glow_jade
+1 box 4 0 17 7 0 17 glow_jade
+1 box 0 1 2 0 1 5 leaf_jade
+1 box 0 1 11 0 2 13 leaf_jade
+1 box 11 1 6 11 2 8 leaf_deep
+1 box 11 1 15 11 1 17 leaf_jade

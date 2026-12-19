@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2b764021093d0948b5173465b53f20d, type: 3}
+  m_Name: WagonVisual
+  m_EditorClassIdentifier: Game::WagonSystem.WagonVisualData
+  buildMaterial: {fileID: 2100000, guid: 9466319cda41b144ca4a41e516a983f1, type: 2}
+  smokePrefab: {fileID: 3546135185393187754, guid: 9f340f0899d9cff42b3f4d9566cc390e, type: 3}
+  explosionPrefab: {fileID: 4312026359363621793, guid: 886f848ad1588c4439b197b8e8e33d69, type: 3}
+  hitSparkPrefab: {fileID: 7713291749102403802, guid: 55f4f8a6d71e2ad4394a8e98dcdbeedf, type: 3}
+  escortPrefab: {fileID: 1382145594927426121, guid: ab54d095ca790c845824fd8dbdc2bbe9, type: 3}

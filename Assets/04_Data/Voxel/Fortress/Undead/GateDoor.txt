@@ -1,0 +1,12 @@
+# 언데드 요새 문짝 — 금 간 틈으로 영혼 불이 새는 묘비
+levels 1
+size 18 16 8
+1 box 3 0 5 14 9 5 grave_bone
+1 box 4 10 5 13 10 5 grave_bone
+1 box 8 2 6 9 8 6 grave_dark
+1 box 6 6 6 11 7 6 grave_dark
+1 box 5 0 5 5 2 5 glow_soul
+1 box 6 3 5 6 4 5 glow_soul
+1 box 12 8 5 12 9 5 glow_soul
+1 box 11 5 5 11 5 5 glow_soul
+1 box 12 1 5 12 4 5 glow_soul

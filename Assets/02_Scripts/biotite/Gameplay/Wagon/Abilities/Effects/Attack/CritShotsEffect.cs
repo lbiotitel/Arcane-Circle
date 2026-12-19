@@ -13,7 +13,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            foreach (RunnerPart body in context.Targets) if (body.Turret != null) body.Turret.AddSureCrits((int)(count * context.Scale));
+            foreach (RunnerPart body in context.Targets) if (body.Action is Turret turret) turret.AddSureCrits((int)(count * context.Scale));
         }
 
         /// <summary>횟수를 쓴다.</summary>

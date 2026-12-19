@@ -1,0 +1,17 @@
+# 해적 요새 문짝 — 해골과 뼈를 새긴 뚜껑문
+levels 1
+size 18 16 8
+1 box 3 0 5 14 11 5 deck
+1 box 3 2 5 14 2 5 wood_dark
+1 box 3 11 5 14 11 5 wood_dark
+1 box 6 0 5 6 11 5 dock
+1 box 11 0 5 11 11 5 dock
+1 box 5 3 6 12 10 6 cloth_black
+1 box 7 6 7 10 9 7 sail
+1 box 8 5 7 9 5 7 sail
+1 box 7 7 7 7 7 7 cloth_black
+1 box 10 7 7 10 7 7 cloth_black
+1 box 6 4 7 6 4 7 sail
+1 box 11 4 7 11 4 7 sail
+1 box 7 4 7 7 4 7 sail
+1 box 10 4 7 10 4 7 sail

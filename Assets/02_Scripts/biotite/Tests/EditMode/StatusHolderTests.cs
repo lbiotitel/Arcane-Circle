@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using Stats;
 using WagonSystem;
 
 namespace RunSystem.Tests
@@ -7,12 +8,65 @@ namespace RunSystem.Tests
     public class StatusHolderTests
     {
         private StatusHolder holder;
+        private StatContainer stats;   // 상태이상이 바꾸는 스탯
 
         // 빈 상태를 준비한다
         [SetUp]
         public void SetUp()
         {
             holder = new StatusHolder();
+            stats = TestStats.Create();
+            _ = new StatusStatApplier(holder, stats);
+        }
+
+        // 이미 걸려 있던 것도 걸고, 정리한 뒤에는 더 바꾸지 않는다
+        [Test]
+        public void Applier_LateStartAndDispose_AppliesOnlyWhileAlive()
+        {
+            holder.TryAdd(EStatus.Corrode, 0d, this);
+            StatContainer late = TestStats.Create();
+            StatusStatApplier applier = new StatusStatApplier(holder, late);
+            Assert.AreEqual(1.2d, late.GetValue(EStatType.DamageTaken), 0.001d);
+            applier.Dispose();
+            holder.Clear();
+            Assert.AreEqual(1.2d, late.GetValue(EStatType.DamageTaken), 0.001d);
+            Assert.AreEqual(1d, stats.GetValue(EStatType.DamageTaken), 0.001d);
+        }
+
+        // 보호막·무적처럼 이로운 것은 걸린 가짓수로 세지 않는다
+        [Test]
+        public void Count_WithBuffs_CountsOnlyHarmful()
+        {
+            holder.TryAdd(EStatus.Shield, 0d, this);
+            holder.TryAdd(EStatus.Invincible, 0d, this);
+            Assert.AreEqual(0, holder.Count());
+            holder.TryAdd(EStatus.Slow, 0d, this);
+            Assert.AreEqual(1, holder.Count());
+        }
+
+        // 하나만 없애면 그것만 풀리고 한 번만 알린다
+        [Test]
+        public void Remove_OneStatus_KeepsOthersAndNotifiesOnce()
+        {
+            int removed = 0;
+            holder.OnRemoved += _ => removed++;
+            holder.TryAdd(EStatus.Shield, 0d, this);
+            holder.TryAdd(EStatus.Slow, 0d, this);
+            holder.Remove(EStatus.Shield);
+            holder.Remove(EStatus.Shield);
+            Assert.IsFalse(holder.Has(EStatus.Shield));
+            Assert.IsTrue(holder.Has(EStatus.Slow));
+            Assert.AreEqual(1, removed);
+        }
+
+        // 시간이 다 되면 스탯이 저절로 돌아온다
+        [Test]
+        public void Applier_Expired_RestoresStat()
+        {
+            holder.TryAdd(EStatus.Slow, 0d, this);
+            Assert.AreEqual(0.7d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+            TickAll(5f);
+            Assert.AreEqual(1d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
         }
 
         // 화상 한 번은 3초 동안 초당 피해만큼 준다
@@ -39,7 +93,7 @@ namespace RunSystem.Tests
             object burner = new object();
             object poisoner = new object();
             holder.TryAdd(EStatus.Burn, 2d, burner);
-            holder.AddPoison(3, 1d, poisoner);
+            holder.TryAdd(EStatus.Poison, 1d, poisoner, stacks: 3);
             (double burn, double poison) = holder.Tick(1f);
             Assert.AreEqual(2d, burn, 0.001d);
             Assert.AreEqual(3d, poison, 0.001d);
@@ -53,13 +107,13 @@ namespace RunSystem.Tests
         {
             holder.TryAdd(EStatus.Slow, 0d, this);
             holder.TryAdd(EStatus.Corrode, 0d, this);
-            Assert.AreEqual(0.7f, holder.SpeedRate, 0.001f);
-            Assert.AreEqual(1.2d, holder.DamageRate, 0.001d);
+            Assert.AreEqual(0.7f, stats.GetValue(EStatType.ActionSpeed), 0.001f);
+            Assert.AreEqual(1.2d, stats.GetValue(EStatType.DamageTaken), 0.001d);
             holder.TryAdd(EStatus.Stun, 0d, this);
-            Assert.AreEqual(0f, holder.SpeedRate);
+            Assert.AreEqual(0f, stats.GetValue(EStatType.ActionSpeed));
             holder.Clear();
-            Assert.AreEqual(1f, holder.SpeedRate);
-            Assert.AreEqual(1d, holder.DamageRate);
+            Assert.AreEqual(1f, stats.GetValue(EStatType.ActionSpeed));
+            Assert.AreEqual(1d, stats.GetValue(EStatType.DamageTaken));
         }
 
         // 기절은 5초가 지나야 다시 걸린다
@@ -79,9 +133,9 @@ namespace RunSystem.Tests
         {
             holder.TryAdd(EStatus.Weaken, 0d, this);
             holder.TryAdd(EStatus.Weaken, 0d, this);
-            Assert.AreEqual(0.8d, holder.DealtRate, 0.001d);
+            Assert.AreEqual(0.8d, stats.GetValue(EStatType.DamageDealt), 0.001d);
             for (int i = 0; i < 5; i++) holder.TryAdd(EStatus.Weaken, 0d, this);
-            Assert.AreEqual(0.5d, holder.DealtRate, 0.001d);
+            Assert.AreEqual(0.5d, stats.GetValue(EStatType.DamageDealt), 0.001d);
         }
 
         // 공포는 주는 피해를 줄이고, 봉인과 함께면 받는 피해를 늘린다
@@ -89,10 +143,10 @@ namespace RunSystem.Tests
         public void Rates_FearWithSeal_TakesMoreDamage()
         {
             holder.TryAdd(EStatus.Fear, 0d, this);
-            Assert.AreEqual(0.8d, holder.DealtRate, 0.001d);
-            Assert.AreEqual(1d, holder.DamageRate, 0.001d);
+            Assert.AreEqual(0.8d, stats.GetValue(EStatType.DamageDealt), 0.001d);
+            Assert.AreEqual(1d, stats.GetValue(EStatType.DamageTaken), 0.001d);
             holder.TryAdd(EStatus.Seal, 0d, this, 2f);
-            Assert.AreEqual(1.5d, holder.DamageRate, 0.001d);
+            Assert.AreEqual(1.5d, stats.GetValue(EStatType.DamageTaken), 0.001d);
         }
 
         // 지속 시간을 정해 걸면 그 시간만 남는다
@@ -115,7 +169,7 @@ namespace RunSystem.Tests
             Assert.IsFalse(holder.HasFlag(EStatusFlag.StopsAction));
             holder.TryAdd(EStatus.MarkTarget, 0d, this);
             Assert.IsTrue(holder.HasFlag(EStatusFlag.Targeted));
-            Assert.AreEqual(0.2d, holder.CritTakenBonus, 0.001d);
+            Assert.AreEqual(0.2d, stats.GetValue(EStatType.CritTaken), 0.001d);
         }
 
         // 모두 없앨 때 걸려 있던 것을 기억한다
@@ -136,10 +190,35 @@ namespace RunSystem.Tests
         public void Rates_PlagueAndAcid_ChangeHealAndPoison()
         {
             holder.TryAdd(EStatus.Plague, 0d, this);
-            Assert.AreEqual(0.6d, holder.HealTakenRate, 0.001d);
-            holder.AddPoison(1, 1d, this);
+            Assert.AreEqual(0.6d, stats.GetValue(EStatType.HealTaken), 0.001d);
+            holder.TryAdd(EStatus.Poison, 1d, this);
             holder.TryAdd(EStatus.Acid, 0d, this);
-            Assert.AreEqual(1.3d, holder.Tick(1f).poison, 0.001d);
+            Assert.AreEqual(1.3d, holder.Tick(1f).poison * stats.GetValue(EStatType.PoisonTaken), 0.001d);
+        }
+
+        // 한 번에 건 겹은 데이터의 최대 겹까지만 쌓인다
+        [Test]
+        public void TryAdd_ManyStacksAtOnce_FollowsMaxStacks()
+        {
+            holder.TryAdd(EStatus.Burn, 1d, this, stacks: 10);
+            holder.TryAdd(EStatus.Poison, 1d, this, stacks: 10);
+            holder.TryAdd(EStatus.Slow, 0d, this, stacks: 10);
+            Assert.AreEqual(3, holder.Stacks(EStatus.Burn));
+            Assert.AreEqual(10, holder.Stacks(EStatus.Poison));
+            Assert.AreEqual(1, holder.Stacks(EStatus.Slow));
+        }
+
+        // 모두 없앤 뒤에도 걸려 있던 겹 수를 알 수 있다
+        [Test]
+        public void Clear_Stacked_KeepsClearedStacks()
+        {
+            holder.TryAdd(EStatus.Poison, 1d, this, stacks: 4);
+            holder.TryAdd(EStatus.Weaken, 0d, this, stacks: 2);
+            holder.Clear();
+            Assert.AreEqual(4, holder.ClearedStacks(EStatus.Poison));
+            Assert.AreEqual(2, holder.ClearedStacks(EStatus.Weaken));
+            Assert.AreEqual(0, holder.ClearedStacks(EStatus.Burn));
+            Assert.AreEqual(0, holder.Stacks(EStatus.Poison));
         }
 
         // 처음 걸릴 때만 알리고 겹이 늘 때는 알리지 않는다
