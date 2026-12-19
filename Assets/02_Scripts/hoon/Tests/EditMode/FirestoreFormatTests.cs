@@ -85,5 +85,53 @@ namespace Pvp.Tests
         {
             Assert.AreEqual(0, FirestoreFormat.ParseQuery(response).Count);
         }
+
+        // 이름표 문서는 키·번호(정수)·이름·주인을 담는다
+        [Test]
+        public void ToNicknameDocument_UsesFirestoreTypes()
+        {
+            string json = FirestoreFormat.ToNicknameDocument("abc", 3, "Abc", "uid1");
+
+            StringAssert.Contains("\"key\":{\"stringValue\":\"abc\"}", json);
+            StringAssert.Contains("\"tag\":{\"integerValue\":\"3\"}", json);
+            StringAssert.Contains("\"name\":{\"stringValue\":\"Abc\"}", json);
+            StringAssert.Contains("\"uid\":{\"stringValue\":\"uid1\"}", json);
+        }
+
+        // 번호 검색은 이름표 표에서 같은 키만, 번호 필드만 받는다
+        [Test]
+        public void ToTagQuery_FiltersKeyAndSelectsTag()
+        {
+            string json = FirestoreFormat.ToTagQuery("abc");
+
+            StringAssert.Contains("\"collectionId\":\"nicknames\"", json);
+            StringAssert.Contains("\"select\":{\"fields\":[{\"fieldPath\":\"tag\"}]}", json);
+            StringAssert.Contains("\"fieldPath\":\"key\"},\"op\":\"EQUAL\",\"value\":{\"stringValue\":\"abc\"}", json);
+        }
+
+        // 번호 응답에서 번호들을 읽는다
+        [Test]
+        public void ParseTags_Documents_ReturnsTags()
+        {
+            string response = "[{\"document\":{\"fields\":{\"tag\":{\"integerValue\":\"1\"}}}},{\"document\":{\"fields\":{\"tag\":{\"integerValue\":\"3\"}}}}]";
+
+            CollectionAssert.AreEqual(new[] { 1, 3 }, FirestoreFormat.ParseTags(response));
+        }
+
+        // 결과가 없으면(readTime만) 빈 목록
+        [Test]
+        public void ParseTags_NoDocument_Empty()
+        {
+            CollectionAssert.IsEmpty(FirestoreFormat.ParseTags("[{\"readTime\":\"t\"}]"));
+        }
+
+        // 응답이 없거나 깨졌으면 실패(null)
+        [TestCase("")]
+        [TestCase("not json")]
+        [TestCase(null)]
+        public void ParseTags_Broken_Null(string response)
+        {
+            Assert.IsNull(FirestoreFormat.ParseTags(response));
+        }
     }
 }

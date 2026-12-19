@@ -9,6 +9,7 @@ namespace Pvp
     public static class FirestoreFormat
     {
         public const string COLLECTION = "wagons";   // 배치를 쌓는 표 이름
+        public const string NICKNAME_COLLECTION = "nicknames";   // 이름#번호 이름표 표, 문서 이름이 키#번호
 
         /// <summary>배치 한 줄을 Firestore 문서 JSON으로 바꾼다.</summary>
         /// <param name="entry">배치 한 줄</param>
@@ -89,6 +90,68 @@ namespace Pvp
             return entries;
         }
 
+        /// <summary>이름표 문서 JSON을 만든다.</summary>
+        /// <param name="key">소문자 등록 키</param>
+        /// <param name="tag">번호</param>
+        /// <param name="name">보여 줄 이름</param>
+        /// <param name="uid">주인 플레이어 아이디</param>
+        /// <returns>문서 JSON</returns>
+        public static string ToNicknameDocument(string key, int tag, string name, string uid)
+        {
+            NicknameDocument document = new NicknameDocument
+            {
+                fields = new NicknameFields
+                {
+                    key = new StringField { stringValue = key },
+                    tag = Integer(tag),
+                    name = new StringField { stringValue = name },
+                    uid = new StringField { stringValue = uid }
+                }
+            };
+            return JsonUtility.ToJson(document);
+        }
+
+        /// <summary>같은 키의 이름표 번호만 받는 검색 JSON을 만든다.</summary>
+        /// <param name="key">소문자 등록 키</param>
+        /// <returns>runQuery 요청 JSON</returns>
+        public static string ToTagQuery(string key)
+        {
+            return "{\"structuredQuery\":{"
+                + "\"from\":[{\"collectionId\":\"" + NICKNAME_COLLECTION + "\"}],"
+                + "\"select\":{\"fields\":[{\"fieldPath\":\"tag\"}]},"
+                + "\"where\":" + Filter("key", "EQUAL", JsonUtility.ToJson(new StringField { stringValue = key }))
+                + "}}";
+        }
+
+        /// <summary>번호 검색 응답에서 번호들을 읽는다.</summary>
+        /// <param name="response">응답 JSON</param>
+        /// <returns>번호 목록, 응답이 없거나 읽을 수 없으면 null</returns>
+        public static List<int> ParseTags(string response)
+        {
+            if (string.IsNullOrEmpty(response))
+            {
+                return null;
+            }
+            TagResponse parsed;
+            try
+            {
+                parsed = JsonUtility.FromJson<TagResponse>("{\"items\":" + response + "}");
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
+            List<int> tags = new List<int>();
+            foreach (TagItem item in parsed.items)
+            {
+                if (item.document.fields?.tag != null && int.TryParse(item.document.fields.tag.integerValue, out int tag))
+                {
+                    tags.Add(tag);
+                }
+            }
+            return tags;
+        }
+
         /// <summary>정수를 Firestore 정수 값(문자열)으로 만든다.</summary>
         /// <param name="value">정수</param>
         /// <returns>정수 값</returns>
@@ -154,6 +217,33 @@ namespace Pvp
         private class QueryResponse
         {
             public QueryItem[] items;
+        }
+
+        [Serializable]
+        private class NicknameFields
+        {
+            public StringField key;
+            public IntegerField tag;
+            public StringField name;
+            public StringField uid;
+        }
+
+        [Serializable]
+        private class NicknameDocument
+        {
+            public NicknameFields fields;
+        }
+
+        [Serializable]
+        private class TagItem
+        {
+            public NicknameDocument document;
+        }
+
+        [Serializable]
+        private class TagResponse
+        {
+            public TagItem[] items;
         }
     }
 }

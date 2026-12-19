@@ -14,7 +14,7 @@ namespace Pvp
         /// <summary>요청을 보내고 응답 글자를 받는다.</summary>
         /// <param name="url">주소</param>
         /// <param name="method">HTTP 메서드</param>
-        /// <param name="body">보낼 내용</param>
+        /// <param name="body">보낼 내용, 없으면 null</param>
         /// <param name="contentType">내용 형식</param>
         /// <param name="idToken">붙일 출입증, 없으면 null</param>
         /// <param name="token">취소 토큰</param>
@@ -23,7 +23,10 @@ namespace Pvp
         {
             using (UnityWebRequest request = new UnityWebRequest(url, method))
             {
-                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body));
+                if (body != null)
+                {
+                    request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body));
+                }
                 request.downloadHandler = new DownloadHandlerBuffer();
                 request.timeout = REQUEST_TIMEOUT;
                 request.SetRequestHeader("Content-Type", contentType);
