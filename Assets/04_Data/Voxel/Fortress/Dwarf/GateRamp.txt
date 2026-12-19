@@ -1,0 +1,19 @@
+# 드워프 요새 발판 — 화로 불빛이 새는 강철 격자
+levels 1
+size 12 3 20
+1 box 0 0 0 11 0 19 iron
+1 box 2 0 1 9 0 2 glow_amber
+1 box 2 0 5 9 0 6 glow_amber
+1 box 2 0 9 9 0 10 glow_amber
+1 box 2 0 13 9 0 14 glow_amber
+1 box 2 0 17 9 0 18 glow_amber
+1 box 4 0 0 4 0 19 iron
+1 box 7 0 0 7 0 19 iron
+1 box 0 1 0 0 1 19 brass
+1 box 11 1 0 11 1 19 brass
+1 box 0 2 3 0 2 3 steel
+1 box 11 2 3 11 2 3 steel
+1 box 0 2 9 0 2 9 steel
+1 box 11 2 9 11 2 9 steel
+1 box 0 2 15 0 2 15 steel
+1 box 11 2 15 11 2 15 steel

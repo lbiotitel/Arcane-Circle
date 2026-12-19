@@ -21,6 +21,7 @@ namespace WagonSystem
 
         public PlacedPart Part { get; private set; }
         public IPartAction Action { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
+        public Transform Model { get; private set; }
         public StatusHolder Status => Part.Status;
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
@@ -30,14 +31,12 @@ namespace WagonSystem
         public double MaxHp { get; private set; }
         public float HpRatio => MaxHp > 0d ? (float)(Hp / MaxHp) : 0f;
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
-        private float invincibleLeft;                          // 남은 무적 시간 (초)
         private int freeHits;                                  // 피해 없이 맞은 횟수
-        public bool IsInvincible => invincibleLeft > 0f;
+        public bool IsInvincible => Status.HasFlag(EStatusFlag.Invincible);
 
         public event Action<RunnerPart, double> OnHpChanged;     // 회복으로 체력이 바뀜 (회복한 양)
         public event Action<RunnerPart> OnShieldChanged;         // 보호막 양이 바뀜
         public event Action<RunnerPart, double> OnShielded;      // 보호막을 얻음 (얻은 양)
-        public event Action<RunnerPart> OnInvincibleChanged;     // 무적이 시작되거나 끝남 (무적인 채 부서져도 알린다)
 
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
         public float HalfDepth { get; private set; }   // 앞뒤 절반 폭 (m)
@@ -45,18 +44,19 @@ namespace WagonSystem
         public Vector3 Position => transform.position;
         public bool IsTargetable => Hp > 0d && bodies.Count > 0 && bodies[0].enabled && wagon.IsTargetable;
 
-        /// <summary>기물과 마차를 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
+        /// <summary>기물과 마차, 모형을 받아 스탯과 행동, 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
-        /// <param name="owner">피해를 넘길 마차</param>
-        public void Init(PlacedPart part, Wagon owner)
+        /// <param name="owner">기물을 실은 마차</param>
+        /// <param name="model">기물 모형</param>
+        public void Init(PlacedPart part, RunnerWagon owner, Transform model)
         {
             Part = part;
-            wagon = owner;
+            wagon = owner.WagonEntity;
+            Model = model;
             gameObject.layer = owner.gameObject.layer;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
             statusStats = new StatusStatApplier(Status, Stats);
-            Action = GetComponentInChildren<IPartAction>();
-            if (Action is RunnerTurret turret) turret.SetBody(this);
+            Action = part.Data.CreateAction(this, owner);
             Vector2 size = (Vector2)part.Size * RunnerWagon.CELL_SIZE;
             HalfWidth = size.x * 0.5f;
             HalfDepth = size.y * 0.5f;
@@ -98,18 +98,19 @@ namespace WagonSystem
             return transform.TransformPoint(best);
         }
 
-        /// <summary>무적·상태이상의 시간을 재고 화상·독 피해를 받는다.</summary>
+        /// <summary>상태이상의 시간을 재고 화상·독 피해를 받은 뒤 행동을 돌린다.</summary>
         private void Update()
         {
-            SetInvincible(invincibleLeft - Time.deltaTime);
             (double burn, double poison) = Status.Tick(Time.deltaTime);
             TakeDot(burn, EStatus.Burn, EDamageKind.Burn);
             TakeDot(poison * Stats.GetValue(EStatType.PoisonTaken), EStatus.Poison, EDamageKind.Poison);
+            Action?.Tick(Time.deltaTime);
         }
 
-        /// <summary>조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
+        /// <summary>행동을 정리하고, 조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
         private void OnDestroy()
         {
+            Action?.Dispose();
             statusStats?.Dispose();
             Stats?.Dispose();
         }
@@ -130,7 +131,7 @@ namespace WagonSystem
             MaxHp = maxHp;
             Hp = maxHp;
             Part.IsBroken = maxHp <= 0d;
-            SetInvincible(0f);
+            Status.Remove(EStatus.Invincible);
             freeHits = 0;
             SetShield(0d);
         }
@@ -204,7 +205,6 @@ namespace WagonSystem
                 Part.IsBroken = true;
                 Status.Clear();
                 SetShield(0d);
-                if (IsInvincible) OnInvincibleChanged?.Invoke(this);
             }
             return amount - taken;
         }
@@ -251,11 +251,11 @@ namespace WagonSystem
             OnShielded?.Invoke(this, amount);
         }
 
-        /// <summary>정해진 시간 동안 피해를 받지 않는다.</summary>
+        /// <summary>남아 있으면 정해진 시간 동안 피해를 받지 않는다.</summary>
         /// <param name="seconds">시간 (초)</param>
         public void MakeInvincible(float seconds)
         {
-            SetInvincible(Mathf.Max(invincibleLeft, seconds));
+            if (Hp > 0d) Status.TryAdd(EStatus.Invincible, 0d, Part, seconds);
         }
 
         /// <summary>남은 보호막 중 다음 대결로 가져갈 만큼 적어 둔다.</summary>
@@ -273,19 +273,12 @@ namespace WagonSystem
             Action?.Activate(count, multiplier, wait);
         }
 
-        /// <summary>남은 무적 시간을 바꾸고, 무적이 시작되거나 끝나면 알린다.</summary>
-        /// <param name="seconds">남은 시간 (초)</param>
-        private void SetInvincible(float seconds)
-        {
-            bool before = IsInvincible;
-            invincibleLeft = seconds;
-            if (before != IsInvincible) OnInvincibleChanged?.Invoke(this);
-        }
-
-        /// <summary>보호막 양을 바꾸고 알린다.</summary>
+        /// <summary>보호막 양을 바꾸고, 있고 없음에 맞춰 보호막 상태를 걸거나 푼다.</summary>
         /// <param name="amount">보호막 양</param>
         private void SetShield(double amount)
         {
+            if (amount <= 0d) Status.Remove(EStatus.Shield);
+            else if (!Status.Has(EStatus.Shield)) Status.TryAdd(EStatus.Shield, 0d, Part);
             if (Shield == amount) return;
             Shield = amount;
             OnShieldChanged?.Invoke(this);

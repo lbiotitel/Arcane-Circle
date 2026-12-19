@@ -13,7 +13,7 @@ namespace SkillEditor
         private const float FALLBACK_SCALE = 0.3f;   // 프리팹이 없을 때 쓰는 구체 크기
         private const float STEP = 1f / 60f;         // 파티클을 이어서 돌리는 한 칸 (초)
         private const int MAX_STEPS = 300;           // 한 번에 크게 건너뛸 때 나누는 최대 칸 수
-        private const float SHOT_INTERVAL = 0.1f;    // 연사 간격 (초), RunnerTurret의 이어 쏘는 간격과 같다
+        private const float SHOT_INTERVAL = 0.1f;    // 연사 간격 (초), Turret의 이어 쏘는 간격과 같다
         private const int MAX_SHOTS = 10;
         private const float BLAST_LIFETIME = 2f;     // 능력 폭발 VFX를 보여 줄 시간 (초), BlastEffect와 같다
         private const float LOOP_PAUSE = 0.5f;       // 반복 재생 사이 쉬는 시간 (초)
@@ -254,7 +254,7 @@ namespace SkillEditor
             }
         }
 
-        /// <summary>RunnerTurret처럼 포탑 머리를 적 쪽으로 수평으로 돌린다.</summary>
+        /// <summary>Turret처럼 포탑 머리를 적 쪽으로 수평으로 돌린다.</summary>
         private void FaceHead()
         {
             if (head == null)

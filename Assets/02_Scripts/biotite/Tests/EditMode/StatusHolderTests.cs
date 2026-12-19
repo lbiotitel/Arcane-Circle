@@ -33,6 +33,32 @@ namespace RunSystem.Tests
             Assert.AreEqual(1d, stats.GetValue(EStatType.DamageTaken), 0.001d);
         }
 
+        // 보호막·무적처럼 이로운 것은 걸린 가짓수로 세지 않는다
+        [Test]
+        public void Count_WithBuffs_CountsOnlyHarmful()
+        {
+            holder.TryAdd(EStatus.Shield, 0d, this);
+            holder.TryAdd(EStatus.Invincible, 0d, this);
+            Assert.AreEqual(0, holder.Count());
+            holder.TryAdd(EStatus.Slow, 0d, this);
+            Assert.AreEqual(1, holder.Count());
+        }
+
+        // 하나만 없애면 그것만 풀리고 한 번만 알린다
+        [Test]
+        public void Remove_OneStatus_KeepsOthersAndNotifiesOnce()
+        {
+            int removed = 0;
+            holder.OnRemoved += _ => removed++;
+            holder.TryAdd(EStatus.Shield, 0d, this);
+            holder.TryAdd(EStatus.Slow, 0d, this);
+            holder.Remove(EStatus.Shield);
+            holder.Remove(EStatus.Shield);
+            Assert.IsFalse(holder.Has(EStatus.Shield));
+            Assert.IsTrue(holder.Has(EStatus.Slow));
+            Assert.AreEqual(1, removed);
+        }
+
         // 시간이 다 되면 스탯이 저절로 돌아온다
         [Test]
         public void Applier_Expired_RestoresStat()

@@ -18,7 +18,7 @@ namespace WagonSystem
 
         public event Action OnChanged;               // 걸리거나 풀리거나 겹·시간이 바뀜 (걸림·풀림보다 먼저 알린다)
         public event Action<StatusData> OnAdded;     // 없던 상태이상이 걸림 (겹이나 시간만 늘면 알리지 않는다)
-        public event Action<StatusData> OnRemoved;   // 걸린 상태이상이 풀림 (시간이 다 되거나 모두 없앰)
+        public event Action<StatusData> OnRemoved;   // 걸린 상태이상이 풀림 (시간이 다 되거나 없앰)
 
         private readonly List<(StatusData data, object source, int stacks)> lastCleared = new List<(StatusData, object, int)>();
         public IReadOnlyList<(StatusData data, object source, int stacks)> LastCleared => lastCleared;   // 마지막으로 모두 없앨 때 걸려 있던 것
@@ -75,12 +75,12 @@ namespace WagonSystem
             return 0;
         }
 
-        /// <summary>걸려 있는 상태이상 가짓수를 센다.</summary>
+        /// <summary>걸려 있는 해로운 상태이상 가짓수를 센다.</summary>
         /// <returns>가짓수</returns>
         public int Count()
         {
             int count = 0;
-            foreach (StatusInstance instance in instances) if (instance.IsActive) count++;
+            foreach (StatusInstance instance in instances) if (instance.IsActive && !instance.Data.IsBuff) count++;
             return count;
         }
 
@@ -155,6 +155,17 @@ namespace WagonSystem
             poisonPending = 0d;
             dotWait = DOT_INTERVAL;
             return due;
+        }
+
+        /// <summary>걸려 있으면 그 상태이상만 없앤다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        public void Remove(EStatus status)
+        {
+            StatusInstance instance = Find(status);
+            if (instance == null || !instance.IsActive) return;
+            instance.Clear();
+            OnChanged?.Invoke();
+            OnRemoved?.Invoke(instance.Data);
         }
 
         /// <summary>걸린 것을 모두 없애고 무엇이 몇 겹 걸려 있었는지 남겨 둔다.</summary>

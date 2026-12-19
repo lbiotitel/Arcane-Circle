@@ -1,8 +1,17 @@
+using System;
+using UnityEngine;
+
 namespace WagonSystem
 {
-    // 대결 중 기물이 직접 하는 행동 (포탑은 쏘고 막사는 부대를 부른다), 기물마다 많아야 하나
-    public interface IPartAction
+    // 대결 중 기물이 직접 하는 행동 (포탑은 쏘고 막사는 부대를 부른다), 기물의 몸이 많아야 하나를 들고 매 프레임 돌린다
+    public interface IPartAction : IDisposable
     {
+        public event Action<ETrigger, PlacedPart, Vector3> OnActed;   // 행동함 (능력이 반응할 사건, 기물, 자리)
+
+        /// <summary>한 프레임 행동한다.</summary>
+        /// <param name="deltaTime">프레임 시간 (초)</param>
+        public void Tick(float deltaTime);
+
         /// <summary>행동을 켜거나 끄고 이번 대결에 쌓인 것을 비운다.</summary>
         /// <param name="on">행동할지</param>
         public void SetActive(bool on);

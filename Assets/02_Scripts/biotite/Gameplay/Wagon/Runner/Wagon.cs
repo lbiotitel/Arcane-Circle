@@ -204,7 +204,7 @@ namespace WagonSystem
                 OnReflected?.Invoke(part, context);
                 return;
             }
-            if ((context.Attacker is RunnerTurret || context.Attacker is RunnerEscort) && UnityEngine.Random.value < part.Part.Evasion)
+            if ((context.Attacker is Turret || context.Attacker is RunnerEscort) && UnityEngine.Random.value < part.Part.Evasion)
             {
                 OnEvaded?.Invoke(part);
                 return;

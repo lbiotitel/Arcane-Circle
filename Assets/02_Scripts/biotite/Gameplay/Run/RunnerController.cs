@@ -174,7 +174,7 @@ namespace RunSystem
         private void RefreshStats()
         {
             statApplier.Apply(layout);
-            wagon.ConfigureTurrets(layout, wagonEntity);
+            wagon.ConfigureTurrets(layout);
             wagonEntity.Refill();
         }
 

@@ -18,6 +18,9 @@ MonoBehaviour:
   frontModel: {fileID: 3899328430796622826, guid: 7add1f02a2abcce4e8bb7b0cc8385d16, type: 3}
   backModel: {fileID: 8116045696475833589, guid: 116810399e5894b4a936e3b3035d4bcd, type: 3}
   deckTop: 2
+  gateModel: {fileID: 8902203543992168439, guid: 7eefb88c6cee6204bbec153c089921b0, type: 3}
+  gateDoorModel: {fileID: 4870650733433597231, guid: 9d24cf17fdeced64ab21767fd7088f65, type: 3}
+  gateRampModel: {fileID: 1016915043415184438, guid: 2c60fd2bd86bfe744ac08fa771dc6b51, type: 3}
   shoulderModel: {fileID: 953857416889378457, guid: 7d77b6ba208b744439d7e7fde06c7cfd, type: 3}
   beamModel: {fileID: 1837508824453106990, guid: 09ed41df5e550854fbb4ef672cedba49, type: 3}
   postModel: {fileID: 6262540372533539079, guid: 441deb1c8609e784d956f4f0c1fd86a4, type: 3}

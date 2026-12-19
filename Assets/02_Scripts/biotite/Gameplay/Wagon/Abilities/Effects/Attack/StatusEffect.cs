@@ -47,7 +47,7 @@ namespace WagonSystem
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
             else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.WagonEntity.Pick(pick));
             else if (place == EStatusPlace.EnemyAll) foreach (RunnerPart body in context.Rival.Bodies) targets.Add(body);
-            else foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is RunnerTurret) targets.Add(body);
+            else foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is Turret) targets.Add(body);
             return targets;
         }
 

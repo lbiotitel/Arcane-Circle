@@ -53,6 +53,15 @@ namespace WagonSystem
         public virtual StatBlock BodyStats => new StatBlock();   // 기물 몸의 기본 스탯, 빠진 스탯은 공용 기본값
         public virtual bool IsTower => false;   // 종족이 갖고 시작하는 타워인지
 
+        /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
+        /// <param name="body">기물의 몸</param>
+        /// <param name="owner">기물을 실은 마차</param>
+        /// <returns>행동, 없으면 null</returns>
+        public virtual IPartAction CreateAction(RunnerPart body, RunnerWagon owner)
+        {
+            return null;
+        }
+
         /// <summary>그 태그가 있는지 확인한다.</summary>
         /// <param name="tag">역할 태그</param>
         /// <returns>있는지</returns>

@@ -17,7 +17,7 @@ namespace WagonSystem
             if (onEnemy)
             {
                 System.Collections.Generic.List<RunnerPart> foes = new System.Collections.Generic.List<RunnerPart>();
-                foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is RunnerBarracks && body.Hp > 0d) foes.Add(body);
+                foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is Barracks && body.Hp > 0d) foes.Add(body);
                 if (foes.Count > 0) context.Runner.Hasten(foes[UnityEngine.Random.Range(0, foes.Count)].Part, -seconds * context.Scale);
                 return;
             }

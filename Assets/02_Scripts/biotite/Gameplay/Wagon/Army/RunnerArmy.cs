@@ -75,7 +75,7 @@ namespace WagonSystem
             RunnerEscort escort = Object.Instantiate(prefab, position + offset, rotation);
             if (walks) escort.SetGrounded(wagon.Position.y, gated ? Gate.Exit + offset : escort.transform.position);
             escort.SetLook(piece, size, move);
-            escort.Init(owner, piece, hostiles, isMain, strength);
+            escort.Init(wagon, owner, piece, hostiles, isMain, strength);
             escort.OwnerBody = wagon.FindPart(owner);
             CollectStats(escort);
             escort.Configure(stats);

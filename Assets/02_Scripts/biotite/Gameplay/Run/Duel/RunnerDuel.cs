@@ -181,7 +181,7 @@ namespace RunSystem
             enemyWagon.SetFortress(faction.Fortress);
             enemyWagon.Rebuild(layout, playerSide, enemySide, false);
             new WagonStatApplier(enemyEntity.Stats).Apply(layout);
-            enemyWagon.ConfigureTurrets(layout, enemyEntity);
+            enemyWagon.ConfigureTurrets(layout);
             enemyEntity.Refill();
             enemySide.Add(enemyEntity);
         }
@@ -309,7 +309,7 @@ namespace RunSystem
             EDuelSide hurtSide = side == EDuelSide.Player ? EDuelSide.Enemy : EDuelSide.Player;
             RunnerPart body = target as RunnerPart;
             IPartAttacker attacker = result.Attacker as IPartAttacker;
-            IStatusTarget striker = attacker is RunnerTurret turret ? turret.Body : attacker as RunnerEscort;
+            IStatusTarget striker = attacker is Turret turret ? turret.Body : attacker as RunnerEscort;
             bool counted = result.HitWeight > 0;
             double dealt = result.Amount * result.HitWeight;   // 빔은 첫 타격에서 한 번 뿜는 피해를 모두 센다
             if (body != null && dealt > 0d) abilities.Raise(new DuelEvent(ETrigger.Hurt, hurtSide, body.Part, body.Position, striker, dealt));
@@ -320,7 +320,7 @@ namespace RunSystem
             {
                 float pull = (float)attacker.Part.Traits.Sum(ETrait.AirPull);
                 if (killed) abilities.Raise(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target));
-                else if (counted && attacker is RunnerTurret && pull > 0f) flyer.PullDown(pull);
+                else if (counted && attacker is Turret && pull > 0f) flyer.PullDown(pull);
             }
             if (counted && body != null) abilities.Raise(new DuelEvent(ETrigger.Struck, hurtSide, body.Part, body.Position, striker));
             if (killed && attacker is RunnerEscort killer && killer.Part.Traits.Has(ETrait.KillHeal)) killer.Refill();
@@ -368,7 +368,7 @@ namespace RunSystem
         /// <param name="context">막은 공격</param>
         private void HandleReflected(RunnerPart part, DamageContext context)
         {
-            IDamageable striker = context.Attacker is RunnerTurret turret ? turret.Body : context.Attacker as RunnerEscort;
+            IDamageable striker = context.Attacker is Turret turret ? turret.Body : context.Attacker as RunnerEscort;
             if (striker == null) return;
             striker.TakeDamage(new DamageContext(context.Attack, context.SkillMultiplier, context.Grade, context.DamageRate, context.Multiplier, context.CritChance, context.CritDamage, 0d, part.Part, true));
         }

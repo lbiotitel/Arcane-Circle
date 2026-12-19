@@ -266,9 +266,9 @@ namespace Skills
         /// <summary>시전자의 손 위치를, 손이 없으면 발밑을 반환한다.</summary>
         /// <param name="self">시전자</param>
         /// <returns>시전 위치</returns>
-        private static Vector3 GetCastPosition(Entity self)
+        private static Vector3 GetCastPosition(ISkillUser self)
         {
-            return self.CastPoint != null ? self.CastPoint.position : self.transform.position;
+            return self.CastPoint != null ? self.CastPoint.position : self.Position;
         }
 
         /// <summary>대상이 있을 때 그 대상만 맞히는 단일 직선 투사체인지 (빔은 제외).</summary>

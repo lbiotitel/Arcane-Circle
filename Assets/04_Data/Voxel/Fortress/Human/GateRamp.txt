@@ -1,0 +1,17 @@
+# 인간 요새 발판 — 쇠띠 두른 도개교와 쇠사슬
+levels 1
+size 12 4 20
+1 box 0 0 0 11 0 19 wood
+1 box 2 0 0 2 0 19 wood_dark
+1 box 5 0 0 5 0 19 wood_dark
+1 box 8 0 0 8 0 19 wood_dark
+1 box 0 0 4 11 1 4 iron
+1 box 0 0 10 11 1 10 iron
+1 box 0 0 16 11 1 16 iron
+1 box 0 1 17 0 1 18 steel
+1 box 11 1 17 11 1 18 steel
+1 box 0 2 13 0 2 15 steel
+1 box 11 2 13 11 2 15 steel
+1 box 0 3 9 0 3 11 steel
+1 box 11 3 9 11 3 11 steel
+1 box 0 0 19 11 0 19 gold

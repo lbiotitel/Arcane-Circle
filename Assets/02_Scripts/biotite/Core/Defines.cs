@@ -39,6 +39,7 @@ public static class Defines
             public const string RUN_MAP = "Data/Run/RunMap";               // 판 규칙
             public const string FUSION_TABLE = "Data/Run/FusionTable";     // 합체 조합 목록
             public const string WAGON_DATA = "Data/Run/WagonData";         // 요새 초기 스탯·격자 규격
+            public const string WAGON_VISUAL = "Data/Run/WagonVisual";     // 요새가 함께 쓰는 연출·병사 프리팹
             public const string ENEMY_WAGONS = "Data/Run/EnemyWagons";     // 저장된 적 배치 (JSON)
         }
     }

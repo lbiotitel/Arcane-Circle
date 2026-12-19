@@ -9,6 +9,7 @@ namespace WagonSystem
     {
         [SerializeField] private EStatus type;
         [SerializeField] private string displayName;
+        [SerializeField] private bool isBuff;                  // 이로운 것인지, 켜면 걸린 상태이상 가짓수로 세지 않는다
         [SerializeField] private Sprite icon;                  // 걸린 기물 머리 위에 띄울 그림
         [SerializeField] private ParticleSystem vfxPrefab;     // 걸려 있는 동안 기물에서 나올 파티클, 비우면 없음
         [SerializeField] private Color color = Color.white;   // 걸린 병사에게 입힐 색
@@ -31,6 +32,7 @@ namespace WagonSystem
 
         public EStatus Type => type;
         public string DisplayName => displayName;
+        public bool IsBuff => isBuff;
         public Sprite Icon => icon;
         public ParticleSystem VfxPrefab => vfxPrefab;
         public Color Color => color;
@@ -57,6 +59,7 @@ namespace WagonSystem
             if ((flags & EStatusFlag.BlocksAbility) != 0) parts.Add("능력을 못 씀");
             if ((flags & EStatusFlag.Misses) != 0) parts.Add("공격이 빗나감");
             if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
+            if ((flags & EStatusFlag.Invincible) != 0) parts.Add("피해를 받지 않음");
             foreach (EquipmentStat stat in modifiers)
                 if (stat.Type != Stats.EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
             if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");

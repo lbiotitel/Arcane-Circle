@@ -134,14 +134,17 @@ namespace WagonSystem
             push?.Kill();
         }
 
-        /// <summary>막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
+        /// <summary>내보낸 마차의 편이 되고, 막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
+        /// <param name="owner">내보낸 마차</param>
         /// <param name="part">내보낸 기물</param>
         /// <param name="piece">병사 정보를 가진 막사 기물</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="strength">공격력·체력 배율</param>
-        public void Init(PlacedPart part, BarracksPieceData piece, IReadOnlyList<Entity> targets, bool isMain, double strength)
+        public void Init(Wagon owner, PlacedPart part, BarracksPieceData piece, IReadOnlyList<Entity> targets, bool isMain, double strength)
         {
+            gameObject.layer = owner.gameObject.layer;
+            TargetMask = owner.TargetMask;
             Part = part;
             Piece = piece;
             hostiles = targets;
@@ -464,7 +467,7 @@ namespace WagonSystem
             push = animator.transform.DOPunchPosition(away * PUSH_DISTANCE, PUNCH_DURATION, 1, 0f);
             hitSpark.Play();
             flash?.Kill();
-            flash = DOVirtual.Float(1f, 0f, FLASH_DURATION, SetFlash);
+            flash = DOVirtual.Float(1f, 0f, FLASH_DURATION, SetFlash).SetLink(gameObject);   // 쓰러진 뒤 시작돼도 사라질 때 함께 멈춘다
             if (result.IsKnockback && knockbackVelocity == Vector3.zero) knockbackVelocity = KnockbackDirection() * (2f * KNOCKBACK_DISTANCE / KNOCKBACK_DURATION);
         }
 
