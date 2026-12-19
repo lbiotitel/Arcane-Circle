@@ -7,9 +7,9 @@ namespace WagonSystem
     [Serializable]
     public class StatRule : PieceRule
     {
-        [SerializeField] private EquipmentStat stat;
-        [SerializeField] private bool growing;
-        [SerializeField] private EStatCondition condition;
+        [SerializeField] private EquipmentStat stat;   // 범위 안 기물에 올려 줄 스탯과 값
+        [SerializeField] private bool growing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
+        [SerializeField] private EStatCondition condition;   // 스탯이 켜지는 조립 조건, Always면 항상
 
         public EquipmentStat Stat => stat;
         public bool Growing => growing;

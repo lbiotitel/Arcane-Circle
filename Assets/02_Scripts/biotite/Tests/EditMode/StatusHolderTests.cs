@@ -142,6 +142,47 @@ namespace RunSystem.Tests
             Assert.AreEqual(1.3d, holder.Tick(1f).poison, 0.001d);
         }
 
+        // 처음 걸릴 때만 알리고 겹이 늘 때는 알리지 않는다
+        [Test]
+        public void OnAdded_StackedBurn_RaisesOnce()
+        {
+            int added = 0;
+            holder.OnAdded += data => added += data.Type == EStatus.Burn ? 1 : 100;
+            holder.TryAdd(EStatus.Burn, 1d, this);
+            holder.TryAdd(EStatus.Burn, 1d, this);
+            Assert.AreEqual(1, added);
+        }
+
+        // 시간이 다 되면 한 번 알리고, 다시 걸리면 또 알린다
+        [Test]
+        public void OnRemoved_Expired_RaisesOnceAndAddsAgain()
+        {
+            int added = 0;
+            int removed = 0;
+            holder.OnAdded += data => added++;
+            holder.OnRemoved += data => removed++;
+            holder.TryAdd(EStatus.Burn, 1d, this);
+            TickAll(5f);
+            Assert.AreEqual(1, removed);
+            holder.TryAdd(EStatus.Burn, 1d, this);
+            Assert.AreEqual(2, added);
+        }
+
+        // 모두 없애면 걸려 있던 것만 한 번씩 알린다
+        [Test]
+        public void OnRemoved_Clear_RaisesForActiveOnly()
+        {
+            int removed = 0;
+            holder.TryAdd(EStatus.Burn, 1d, this);
+            TickAll(5f);
+            holder.TryAdd(EStatus.Slow, 0d, this);
+            holder.TryAdd(EStatus.Seal, 0d, this);
+            holder.OnRemoved += data => removed++;
+            holder.Clear();
+            holder.Clear();
+            Assert.AreEqual(2, removed);
+        }
+
         // 시간을 잘게 흘려보내고 받은 화상 피해를 더한다
         private double TickAll(float seconds)
         {

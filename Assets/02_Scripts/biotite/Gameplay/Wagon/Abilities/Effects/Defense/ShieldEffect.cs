@@ -7,7 +7,7 @@ namespace WagonSystem
     [Serializable]
     public class ShieldEffect : AbilityEffect
     {
-        [SerializeField, Min(0f)] private double amount = 10d;
+        [SerializeField, Min(0f)] private double amount = 10d;   // 줄 보호막 양 (개수를 곱하면 하나마다의 양)
         [SerializeField] private bool toSource;   // 대상 대신 사건을 일으킨 기물에 줄지
 
         /// <summary>보호막을 준다.</summary>

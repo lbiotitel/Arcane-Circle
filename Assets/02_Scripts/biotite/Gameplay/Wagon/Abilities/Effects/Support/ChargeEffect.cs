@@ -7,8 +7,8 @@ namespace WagonSystem
     [Serializable]
     public class ChargeEffect : AbilityEffect
     {
-        [SerializeField] private EWagonPartKind kind = EWagonPartKind.Support;
-        [SerializeField, Min(0f)] private double amount = 5d;
+        [SerializeField] private EWagonPartKind kind = EWagonPartKind.Support;   // 횟수를 채워 줄 기물 종류
+        [SerializeField, Min(0f)] private double amount = 5d;   // 채울 횟수
 
         /// <summary>횟수를 채운다.</summary>
         /// <param name="context">발동 정보</param>

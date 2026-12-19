@@ -8,28 +8,31 @@ namespace WagonSystem
     [Serializable]
     public class PieceAbility
     {
-        [SerializeField] private ETrigger trigger;
-        [SerializeField] private ETriggerSide triggerSide;
+        [SerializeField] private ETrigger trigger;   // 반응할 대결 사건 (발사·명중·파괴·시간 등)
+        [SerializeField] private ETriggerSide triggerSide;   // 누구의 사건에 반응할지 (우리·적·둘 다)
         [SerializeField] private ENeighborArea triggerArea = ENeighborArea.Self;   // 우리 편 사건 중 반응할 범위
         [SerializeField] private List<EWagonPartKind> triggerKinds = new List<EWagonPartKind>();   // 사건을 일으킬 기물 종류, 비우면 전부
         [SerializeField] private List<EPieceTag> triggerTags = new List<EPieceTag>();              // 사건을 일으킬 기물 태그, 비우면 전부
         [SerializeField] private bool filtersStatus;   // 아래 상태이상일 때만 셀지 (건 상태이상이나 대상에 걸린 것)
-        [SerializeField] private EStatus triggerStatus;
+        [ShowIf(nameof(filtersStatus), true)]
+        [SerializeField] private EStatus triggerStatus;   // filtersStatus를 켰을 때 볼 상태이상 종류
 
         [SerializeField, Min(0.1f)] private float every = 1f;   // 몇 번째 사건마다 발동할지 (시간·행동력·보호막은 양)
         [SerializeField, Min(0)] private int maxTimes;          // 대결마다 발동할 수 있는 횟수, 0이면 제한 없음
+        [ShowIf(nameof(maxTimes), 0, Not = true)]
         [SerializeField] private bool timesPerPart;             // 횟수 제한을 사건을 일으킨 기물마다 따로 셀지
-        [SerializeField] private AbilityCondition condition;
+        [SerializeField] private AbilityCondition condition;   // 사건이 일어나도 이것이 맞아야 발동하는 추가 조건 (상태·확률·골드)
         [SerializeField, Min(0f)] private float delay;          // 조건이 맞고 효과가 나올 때까지 (초)
 
-        [SerializeField] private ENeighborArea targetArea = ENeighborArea.Self;
+        [SerializeField] private ENeighborArea targetArea = ENeighborArea.Self;   // 효과를 받을 우리 기물의 범위
         [SerializeField] private List<EWagonPartKind> targetKinds = new List<EWagonPartKind>();   // 효과를 받을 종류, 비우면 전부
         [SerializeField] private List<EPieceTag> targetTags = new List<EPieceTag>();              // 효과를 받을 태그, 비우면 전부
         [SerializeField] private bool targetsOne;                                                 // 그중 무작위 하나만 받을지
         [SerializeField] private bool targetsSource;                                              // 사건을 일으킨 그 기물만 받을지
+        [ShowIf(nameof(trigger), ETrigger.Hurt, ETrigger.Leeched, ETrigger.Restored, ETrigger.Drained, ETrigger.DiceRolled)]
         [SerializeField] private bool countsAmount;                                               // 체력 손실·회복·흡혈을 횟수가 아니라 양으로 셀지
 
-        [SerializeReference] private List<AbilityEffect> effects = new List<AbilityEffect>();
+        [SerializeReference] private List<AbilityEffect> effects = new List<AbilityEffect>();   // 발동하면 차례로 내는 효과들
 
         public ETrigger Trigger => trigger;
         public ETriggerSide TriggerSide => triggerSide;

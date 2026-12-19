@@ -16,8 +16,8 @@ namespace WagonSystem
             Empty,   // 우리 행동력을 모두 씀
         }
 
-        [SerializeField] private EMode mode;
-        [SerializeField, Min(0f)] private double amount = 1d;
+        [SerializeField] private EMode mode;   // 행동력을 채울지, 없앨지, 빼앗을지, 모두 쓸지
+        [SerializeField, Min(0f)] private double amount = 1d;   // 바꿀 행동력 양 (모두 쓸 때는 안 봄)
 
         /// <summary>행동력을 바꾼다.</summary>
         /// <param name="context">발동 정보</param>

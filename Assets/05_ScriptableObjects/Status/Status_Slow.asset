@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.StatusData
   type: 1
   displayName: "\uB454\uD654"
+  icon: {fileID: 965721073, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  vfxPrefab: {fileID: 6545458353188108791, guid: a02fdcd07a56f4e4a8518a49c2247836, type: 3}
   color: {r: 0.45, g: 0.75, b: 1, a: 1}
   colorPriority: 1
   duration: 3
@@ -23,6 +25,13 @@ MonoBehaviour:
   speedRate: 0.7
   dealtCutPerStack: 0
   damageRate: 1
+  flags: 0
+  critTakenBonus: 0
+  healTakenRate: 1
+  poisonTakenRate: 1
+  shareFromSource: 0
+  moveOnBreak: 0
+  movePick: 0
   hasCombo: 0
   comboWith: 0
   comboDamageRate: 1

@@ -9,7 +9,7 @@ namespace WagonSystem
     {
         [SerializeField] private BarracksPieceData unitPiece;   // 부를 병사의 모습·공격을 가진 막사 기물, 비우면 쓰러진 병사
         [SerializeField] private string unitName;             // 기물 문구에 쓸 병사 이름
-        [SerializeField, Min(1)] private int count = 1;
+        [SerializeField, Min(1)] private int count = 1;   // 부를 병사 수
         [SerializeField, Min(0.1f)] private float size = 1f;       // 병사 크기 배율
         [SerializeField, Min(0.01f)] private float strength = 1f;  // 병사 공격력·체력 배율
 

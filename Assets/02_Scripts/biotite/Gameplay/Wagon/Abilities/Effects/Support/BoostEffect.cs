@@ -7,7 +7,7 @@ namespace WagonSystem
     [Serializable]
     public class BoostEffect : AbilityEffect
     {
-        [SerializeField] private EquipmentStat stat;
+        [SerializeField] private EquipmentStat stat;   // 대상 기물에 올려 줄 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
         [SerializeField] private bool wholeRun;             // 판이 끝날 때까지 남는지
         [SerializeField, Min(0f)] private double max;       // 한 대결에서 쌓을 수 있는 최대, 0이면 제한 없음

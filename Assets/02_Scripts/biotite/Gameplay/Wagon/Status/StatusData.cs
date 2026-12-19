@@ -8,8 +8,10 @@ namespace WagonSystem
     {
         [SerializeField] private EStatus type;
         [SerializeField] private string displayName;
-        [SerializeField] private Color color = Color.white;
-        [SerializeField] private int colorPriority;   // 여러 개 걸렸을 때 색을 고를 순서, 클수록 먼저
+        [SerializeField] private Sprite icon;                  // 걸린 기물 머리 위에 띄울 그림
+        [SerializeField] private ParticleSystem vfxPrefab;     // 걸려 있는 동안 기물에서 나올 파티클, 비우면 없음
+        [SerializeField] private Color color = Color.white;   // 걸린 병사에게 입힐 색
+        [SerializeField] private int colorPriority;           // 여러 개 걸렸을 때 그림을 놓고 색을 고를 순서, 클수록 먼저
 
         [SerializeField, Min(0.01f)] private float duration = 3f;   // 기본 지속 시간 (초)
         [SerializeField, Min(0)] private int maxStacks = 1;         // 최대 겹, 0이면 제한 없음
@@ -35,6 +37,8 @@ namespace WagonSystem
 
         public EStatus Type => type;
         public string DisplayName => displayName;
+        public Sprite Icon => icon;
+        public ParticleSystem VfxPrefab => vfxPrefab;
         public Color Color => color;
         public int ColorPriority => colorPriority;
         public float Duration => duration;
@@ -72,7 +76,7 @@ namespace WagonSystem
             if (healTakenRate != 1f) parts.Add($"받는 회복 {(healTakenRate - 1f) * 100f:+0;-0}%");
             if (poisonTakenRate != 1f) parts.Add($"받는 독 피해 {(poisonTakenRate - 1f) * 100f:+0;-0}%");
             if (shareFromSource > 0f) parts.Add($"건 쪽 마차가 받는 피해의 {shareFromSource * 100f:0}%를 같이 받음");
-            if (hasCombo) parts.Add($"{StatusTable.Default.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
+            if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
             if (moveOnBreak) parts.Add("부서지면 다음 기물로");
             parts.Add(seconds >= 999f ? "대결 끝까지" : $"{seconds:0.#}초");
             return string.Join(", ", parts);

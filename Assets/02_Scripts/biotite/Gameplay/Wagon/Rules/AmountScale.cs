@@ -7,12 +7,18 @@ namespace WagonSystem
     [Serializable]
     public struct AmountScale
     {
-        [SerializeField] private EAmountSource source;
-        [SerializeField] private EWagonPartKind kind;
-        [SerializeField] private EPieceTag tag;
-        [SerializeField] private EStatus status;
+        [SerializeField] private EAmountSource source;   // 무엇을 세어 수치에 곱할지, One이면 곱하지 않음
+        [ShowIf(nameof(source), EAmountSource.KindCount, EAmountSource.AdjacentKindCount, EAmountSource.DistinctKindCount)]
+        [SerializeField] private EWagonPartKind kind;   // 셀 기물 종류
+        [ShowIf(nameof(source), EAmountSource.TagCount, EAmountSource.AdjacentTagCount)]
+        [SerializeField] private EPieceTag tag;   // 셀 기물 태그
+        [ShowIf(nameof(source), EAmountSource.EnemyStatusCount)]
+        [SerializeField] private EStatus status;   // 셀 적 기물에 걸린 상태이상
+        [ShowIf(nameof(source), EAmountSource.RowNameCount)]
         [SerializeField] private string nameKey;        // 이름에 이 글자가 든 기물만 센다 (같은 줄 이름 세기)
+        [ShowIf(nameof(source), EAmountSource.One, EAmountSource.AdjacentAlone, Not = true)]
         [SerializeField, Min(0f)] private float unit;   // 이만큼마다 1로 센다, 0이면 1
+        [ShowIf(nameof(source), EAmountSource.One, EAmountSource.AdjacentAlone, Not = true)]
         [SerializeField, Min(0f)] private float max;    // 셀 수 있는 최대, 0이면 제한 없음
 
         public EAmountSource Source => source;

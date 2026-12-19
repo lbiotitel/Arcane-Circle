@@ -8,7 +8,7 @@ namespace WagonSystem
     [Serializable]
     public class RandomEffect : AbilityEffect
     {
-        [SerializeReference] private List<AbilityEffect> options = new List<AbilityEffect>();
+        [SerializeReference] private List<AbilityEffect> options = new List<AbilityEffect>();   // 이 중 무작위로 하나를 내는 효과 후보
 
         /// <summary>효과 하나를 골라 낸다.</summary>
         /// <param name="context">발동 정보</param>

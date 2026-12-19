@@ -18,7 +18,7 @@ namespace WagonSystem
 
         [SerializeField, Min(1)] private int count = 1;            // 한 번에 굴리는 주사위 수
         [SerializeField, Min(0)] private int sumAtLeast;           // 합이 이 값 이상이면 sumEffect, 0이면 안 봄
-        [SerializeReference] private AbilityEffect sumEffect;
+        [SerializeReference] private AbilityEffect sumEffect;   // 눈의 합이 sumAtLeast 이상이면 내는 효과
         [SerializeReference] private AbilityEffect tripleEffect;   // 모두 같은 눈이면 내는 효과
         [SerializeField, Min(1)] private int tripleRepeat = 1;     // 모두 같을 때 몇 번 낼지
 

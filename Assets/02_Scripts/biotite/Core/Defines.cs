@@ -19,6 +19,7 @@ public static class Defines
             public const string TITLE = "Title";
             public const string RUN_SCENE = "RunScene";
             public const string PIECE_BOOK = "PieceBook";   // 타이틀에서 도감을 연 동안만 올리는 기물
+            public const string STATUS = "Status";          // 첫 씬 전에 올리고 내리지 않는 상태이상 데이터
         }
 
         // 오디오 클립 주소

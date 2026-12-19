@@ -19,8 +19,6 @@ namespace WagonSystem
         private readonly Dictionary<Transform, Tween> flashes = new Dictionary<Transform, Tween>();   // 묶음마다 도는 번쩍임
         private readonly Dictionary<Transform, float> scorches = new Dictionary<Transform, float>();   // 기물 루트마다 칠한 밝기
         private readonly Dictionary<Renderer, float> shades = new Dictionary<Renderer, float>();       // 렌더러마다 그을린 밝기 (없으면 1)
-        private readonly Dictionary<Transform, Color> rootTints = new Dictionary<Transform, Color>();   // 기물 루트마다 입힌 상태이상 색
-        private readonly Dictionary<Renderer, Color> tints = new Dictionary<Renderer, Color>();         // 렌더러마다 입힌 색 (없으면 흰색)
         private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
         private Tween punch;
 
@@ -43,8 +41,6 @@ namespace WagonSystem
             foreach (RunnerPart piece in pieces) groups[piece.transform] = new List<(Renderer renderer, Color color)>();
             scorches.Clear();
             shades.Clear();
-            rootTints.Clear();
-            tints.Clear();
             foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
             {
                 if (renderer.sharedMaterial == null || !renderer.sharedMaterial.HasProperty(BaseColorId)) continue;
@@ -62,18 +58,6 @@ namespace WagonSystem
             if (scorches.TryGetValue(root, out float before) && Mathf.Approximately(before, brightness)) return;
             scorches[root] = brightness;
             foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true)) shades[renderer] = brightness;
-            Repaint(root);
-        }
-
-        /// <summary>기물 하나에 상태이상 색을 입힌다, 색이 바뀔 때만 다시 칠한다.</summary>
-        /// <param name="root">기물 루트</param>
-        /// <param name="color">입힐 색, 흰색이면 원래대로</param>
-        public void SetTint(Transform root, Color color)
-        {
-            Color before = rootTints.TryGetValue(root, out Color found) ? found : Color.white;
-            if (before == color) return;
-            rootTints[root] = color;
-            foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true)) tints[renderer] = color;
             Repaint(root);
         }
 
@@ -125,9 +109,8 @@ namespace WagonSystem
             {
                 if (renderer == null) continue;
                 float light = shades.TryGetValue(renderer, out float shade) ? brightness * shade : brightness;
-                Color tint = tints.TryGetValue(renderer, out Color found) ? found : Color.white;
                 renderer.GetPropertyBlock(block);
-                block.SetColor(BaseColorId, new Color(color.r * light * tint.r, color.g * light * tint.g, color.b * light * tint.b, color.a));
+                block.SetColor(BaseColorId, new Color(color.r * light, color.g * light, color.b * light, color.a));
                 renderer.SetPropertyBlock(block);
             }
         }

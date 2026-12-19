@@ -74,6 +74,8 @@ namespace WagonSystem
         [SerializeField] private ParticleSystem hitSparkPrefab;   // 맞은 기물의 겉면에서 튀는 불꽃
         private ParticleSystem hitSpark;
 
+        [SerializeField] private Sprite shieldIcon;   // 보호막·무적인 기물 머리 위에 띄울 그림
+
         private PartBuildEffect buildEffect;
         private WagonHitEffect hitEffect;
         private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation)>();   // 직전에 만든 기물 상태, 바뀐 기물을 찾는다
@@ -238,6 +240,8 @@ namespace WagonSystem
                 partBody.OnHpChanged += HandlePartHealed;
                 partBody.OnShielded += HandleShielded;
                 bodies.Add(partBody);
+                PartStatusIcons.Create(partBody, shieldIcon);
+                PartStatusVfx.Create(partBody);
                 if (playEffects) PlayBuildEffect(part, root);
             }
             built.Clear();
@@ -528,7 +532,6 @@ namespace WagonSystem
         private void Update()
         {
             army?.Tick();
-            foreach (RunnerPart part in bodies) hitEffect.SetTint(part.transform, StatusStyle.GetColor(part));
             if (gate != null) gate.SetOpen(seated && seat >= 1f);
             if (seated || gate == null || gate.IsClosed) seat = Mathf.MoveTowards(seat, seated ? 1f : 0f, Time.deltaTime / SIT_TIME);
             sway = Mathf.MoveTowards(sway, steady || seated ? 0f : 1f, Time.deltaTime / STEADY_TIME);

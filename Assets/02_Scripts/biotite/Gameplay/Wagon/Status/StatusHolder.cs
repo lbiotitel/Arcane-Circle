@@ -15,6 +15,9 @@ namespace WagonSystem
         private double poisonPending;   // 아직 주지 않은 독 피해
         private float dotWait;
 
+        public event Action<StatusData> OnAdded;     // 없던 상태이상이 걸림 (겹이나 시간만 늘면 알리지 않는다)
+        public event Action<StatusData> OnRemoved;   // 걸린 상태이상이 풀림 (시간이 다 되거나 모두 없앰)
+
         public int LastPoison { get; private set; }        // 마지막으로 모두 없앨 때 쌓여 있던 독 겹 수
         private readonly List<(StatusData data, object source)> lastCleared = new List<(StatusData, object)>();
         public IReadOnlyList<(StatusData data, object source)> LastCleared => lastCleared;   // 마지막으로 모두 없앨 때 걸려 있던 것
@@ -107,6 +110,19 @@ namespace WagonSystem
             return count;
         }
 
+        /// <summary>걸려 있는 상태이상을 순서가 앞선 것부터 모은다.</summary>
+        /// <param name="result">비우고 담을 목록</param>
+        public void CollectActive(List<StatusData> result)
+        {
+            result.Clear();
+            foreach (StatusInstance instance in instances)
+            {
+                if (!instance.IsActive) continue;
+                int index = result.FindIndex(data => data.ColorPriority < instance.Data.ColorPriority);
+                result.Insert(index < 0 ? result.Count : index, instance.Data);
+            }
+        }
+
         /// <summary>걸린 것 중 색 순서가 가장 앞선 데이터를 찾는다.</summary>
         /// <returns>데이터, 없으면 null</returns>
         public StatusData FindTop()
@@ -150,11 +166,13 @@ namespace WagonSystem
             StatusInstance instance = Find(status);
             if (instance == null)
             {
-                instance = new StatusInstance(StatusTable.Default.Get(status));
+                instance = StatusFactory.Create(status);
                 instances.Add(instance);
             }
+            bool added = !instance.IsActive;
             instance.Add(stacks, damagePerSecond, attacker, duration);
             if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
+            if (added) OnAdded?.Invoke(instance.Data);
         }
 
         /// <summary>시간을 흘려보내고 간격마다 모인 화상·독 피해를 나눠 돌려준다.</summary>
@@ -165,10 +183,12 @@ namespace WagonSystem
             bool dotting = false;
             foreach (StatusInstance instance in instances)
             {
+                bool active = instance.IsActive;
                 double dealt = instance.Tick(deltaTime);
                 if (instance.Data.Type == EStatus.Poison) poisonPending += dealt * PoisonTakenRate;
                 else burnPending += dealt;
                 dotting |= instance.Data.DealsDamage && instance.IsActive;
+                if (active && !instance.IsActive) OnRemoved?.Invoke(instance.Data);
             }
             if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
             dotWait -= deltaTime;
@@ -190,14 +210,7 @@ namespace WagonSystem
             cooldowns.Clear();
             burnPending = 0d;
             poisonPending = 0d;
-        }
-
-        /// <summary>상태이상의 기본 지속 시간을 구한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>지속 시간 (초)</returns>
-        public static float GetDuration(EStatus status)
-        {
-            return StatusTable.Default.Get(status).Duration;
+            foreach ((StatusData data, object _) in lastCleared) OnRemoved?.Invoke(data);
         }
 
         /// <summary>걸린 것마다 값을 더한다.</summary>

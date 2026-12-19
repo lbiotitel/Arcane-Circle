@@ -47,6 +47,7 @@ namespace WagonSystem
         /// <returns>작업</returns>
         private async UniTaskVoid LoadAsync()
         {
+            await StatusFactory.LoadAsync();
             await resources.LoadAsync(Defines.Resource.Label.PIECE_BOOK);
             loaded = true;
             if (this == null) return;

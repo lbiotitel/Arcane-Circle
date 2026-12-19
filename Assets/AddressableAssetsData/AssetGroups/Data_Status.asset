@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Data_Status
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Data_Status
+  m_GUID: 54d5a5d899aa8004dbccd70f2d71f73c
+  m_SerializeEntries:
+  - m_GUID: 06623345f326fbc49aff449f39942e56
+    m_Address: Data/Status/Seal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 100b044df77d72b49b4c2b4056845271
+    m_Address: Data/Status/Fear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1aba12a3e71f5be4dbd5d49dd665625c
+    m_Address: Data/Status/Plague
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 307c66607e39cf44496a7c65ce252490
+    m_Address: Data/Status/Acid
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 549c5314f803c0d42a08b246bda72b00
+    m_Address: Data/Status/Burn
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 668712714bf9dda4cbb1b6290c833434
+    m_Address: Data/Status/MarkBounty
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 678a5cf233227d64996b545167a949a7
+    m_Address: Data/Status/Poison
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 68d81459eb01e8649a77c4534d7bb5b0
+    m_Address: Data/Status/Slow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7b0fd6977768f624b8edff1aa70d1fed
+    m_Address: Data/Status/Weaken
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96f6bc6adf40ce14d9f1a458953cb231
+    m_Address: Data/Status/Blind
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a59f5e8d5fbfcac44b23334defabf048
+    m_Address: Data/Status/Linked
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b7ae71d6776503147b0e80cbe49f8522
+    m_Address: Data/Status/Corrode
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c56489c824c40bb4883dab5fcee7be0f
+    m_Address: Data/Status/MarkPrey
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: da2a1b02752b6bd48901a9452dd27184
+    m_Address: Data/Status/Mark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dda03ac5183356f47afaaef02924177f
+    m_Address: Data/Status/Stun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fadede30be08db04980daee1ca9597e0
+    m_Address: Data/Status/MarkTarget
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 7dde037de4ad890438c15f23b81abfb1, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e0a106d170b7eb840a0944da685b5486, type: 2}
+    - {fileID: 11400000, guid: a70757b25c018b647b661c65357e6f46, type: 2}
+    m_SchemaDisplayOrder:
+    - Data_Status_BundledAssetGroupSchema
+    - Data_Status_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

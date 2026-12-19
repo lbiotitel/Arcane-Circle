@@ -9,9 +9,11 @@ namespace WagonSystem
     [Serializable]
     public struct AbilityCondition
     {
-        [SerializeField] private EAbilityCheck check;
-        [SerializeField] private float value;
+        [SerializeField] private EAbilityCheck check;   // 발동하기 전에 확인할 상태 (체력·행동력·시간 등), None이면 안 봄
+        [ShowIf(nameof(check), EAbilityCheck.WagonHpBelow, EAbilityCheck.OwnerHpBelow, EAbilityCheck.EnergyBelow, EAbilityCheck.EnergyAtLeast, EAbilityCheck.TimeOver, EAbilityCheck.RollIs)]
+        [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 주사위는 눈)
         [SerializeField, Range(0f, 1f)] private float chance;              // 발동할 확률, 0이면 항상
+        [ShowIf(nameof(chance), 0f, Not = true)]
         [SerializeField, Range(0f, 1f)] private float chancePerNeighbor;   // 맞닿은 기물마다 더할 확률
         [SerializeField, Min(0f)] private float goldCost;                  // 발동할 때 낼 골드
 
