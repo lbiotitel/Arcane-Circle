@@ -21,7 +21,7 @@ namespace UISystem
             gameObject.SetActive(true);
             hpBar.Snap(enemy.Hp, enemy.MaxHp);
             hpBar.SetShield(enemy.Shield);
-            energyBar.Show(enemy.Energy);
+            energyBar.Show(enemy);
             enemy.Stats.OnStatChanged += HandleStatChanged;
             enemy.OnShieldChanged += DrawShield;
         }

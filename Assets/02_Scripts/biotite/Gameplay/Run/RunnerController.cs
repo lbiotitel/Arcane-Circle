@@ -44,6 +44,7 @@ namespace RunSystem
 
         [SerializeField] private EnergyBarUI energyBar;           // 우리 마차 행동력
         [SerializeField] private DuelClockUI clockUI;             // 대결 중 싸운 시간
+        [SerializeField] private DuelLogUI logUI;                 // 대결 중 발동한 우리 기물
         [SerializeField] private EnemyHudUI enemyHud;             // 대결 중 적 마차 체력·행동력
 
         [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 멈춤·재생·빠르게 버튼
@@ -72,7 +73,7 @@ namespace RunSystem
             duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet);
 
             hudPresenter = new WagonHUDPresenter(wagonEntity, context.Wallet, playerHUD);
-            energyBar.Show(wagonEntity.Energy);
+            energyBar.Show(wagonEntity);
             statApplier = new WagonStatApplier(wagonEntity.Stats);
             layout = wagonData.CreateLayout();
             layout.OnChanged += HandleLayoutChanged;
@@ -126,6 +127,7 @@ namespace RunSystem
             context.SpeedUI = speedUI;
             context.EnemyHud = enemyHud;
             context.ClockUI = clockUI;
+            context.LogUI = logUI;
             context.MatchUI = matchUI;
         }
 

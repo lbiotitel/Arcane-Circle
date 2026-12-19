@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_ArcherPost_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7556759809137686651, guid: 6bd8228afdec6be42b1db8fe12836037, type: 3}
-  scale: 1.2
+  scale: 1.102
   spawnOrigin: 0
   motionType: 0
   duration: 0.25

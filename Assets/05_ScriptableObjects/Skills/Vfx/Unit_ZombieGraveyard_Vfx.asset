@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_ZombieGraveyard_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 81518004230754956, guid: 6014c8e1e38c5ff47b96097e29621b83, type: 3}
-  scale: 0.12
+  prefab: {fileID: 7164147463025880654, guid: 22f3128ee17a22e47b2fe33c035e5461, type: 3}
+  scale: 0.211
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 190977125545363565, guid: f2fc3fd7a9e17524e90129a815d4495f, type: 3}
+  impactScale: 0.115
   impactLifetime: 2

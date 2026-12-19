@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_QueenOfNight_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 437769674007439996, guid: ba4d88fda243a524584d84df894b63d4, type: 3}
-  scale: 0.6
+  scale: 0.407
   spawnOrigin: 0
   motionType: 0
   duration: 0.6
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4840211767313866835, guid: 9ac5c3555aaa6f944becc8399d581672, type: 3}
-  impactScale: 0.42
+  impactPrefab: {fileID: 6581929814701111924, guid: aadbe9e2ca9766d4da85b7f8d9e0bd9b, type: 3}
+  impactScale: 0.519
   impactLifetime: 2

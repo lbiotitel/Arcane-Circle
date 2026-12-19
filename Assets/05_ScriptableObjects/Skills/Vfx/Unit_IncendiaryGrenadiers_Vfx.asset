@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_IncendiaryGrenadiers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 4274130986221186517, guid: bd61b47698c79df47bd8f10f9b009332, type: 3}
-  scale: 1
+  prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
+  scale: 0.5
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 701876006405899356, guid: 3441db818ac82b642a02ee06d3522420, type: 3}
-  impactScale: 0.5
+  impactPrefab: {fileID: 6885766525796233788, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
+  impactScale: 0.126
   impactLifetime: 2

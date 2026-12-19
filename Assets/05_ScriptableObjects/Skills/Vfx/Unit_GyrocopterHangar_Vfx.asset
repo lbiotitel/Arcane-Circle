@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_GyrocopterHangar_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2054454546943616397, guid: 9d67515593ded8242a4821f2dba63d73, type: 3}
-  scale: 0.18
+  prefab: {fileID: 8417597062870594224, guid: b2c681ffa9151b546a5cc771798a4a6c, type: 3}
+  scale: 0.254
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 7034645240139102089, guid: 857ea6729020dcc45a6ebccdc8832c22, type: 3}
+  impactScale: 0.267
   impactLifetime: 2

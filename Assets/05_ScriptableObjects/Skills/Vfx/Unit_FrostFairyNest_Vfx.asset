@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_FrostFairyNest_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2374901705010446669, guid: be15969a4d6e1c44bbe7a583269bf5e5, type: 3}
-  scale: 0.8
+  scale: 0.716
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4011251727955164085, guid: 011166512bd46c64ca8c123c04893048, type: 3}
-  impactScale: 0.3
+  impactPrefab: {fileID: 4011251727955164085, guid: 981b50525365d7749b79c6a972953dcd, type: 3}
+  impactScale: 0.077
   impactLifetime: 2

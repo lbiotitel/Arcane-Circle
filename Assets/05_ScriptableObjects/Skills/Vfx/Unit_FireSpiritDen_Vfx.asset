@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_FireSpiritDen_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5858066977584720510, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
-  scale: 0.7
+  scale: 0.508
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 6885766525796233788, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
-  impactScale: 0.3
+  impactScale: 0.096
   impactLifetime: 2

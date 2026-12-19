@@ -7,7 +7,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 왼쪽 위에 우리 요새의 종족 얼굴·이름·골드·체력·행동력과 초당 행동력 사용량을 보인다 (PrepState가 직접 부른다)
+    // 준비 화면 왼쪽 위에 우리 요새의 종족 얼굴·이름·골드·체력·행동력과 초당 행동력 회복·사용량을 보인다 (PrepState가 직접 부른다)
     public class FortressInfoUI : MonoBehaviour
     {
         [SerializeField] private Image factionFace;
@@ -76,12 +76,12 @@ namespace UISystem
             if (type == ECurrencyType.Gold) Refresh();
         }
 
-        /// <summary>골드·체력·행동력과 초당 사용량을 다시 쓴다.</summary>
+        /// <summary>골드·체력·행동력과 초당 회복·사용량을 다시 쓴다.</summary>
         private void Refresh()
         {
             goldText.text = $"{wallet.Get(ECurrencyType.Gold):0}";
             hpText.text = $"{entity.MaxHp:0}";
-            energyText.text = $"{entity.Energy.Max:0.#}";
+            energyText.text = $"{entity.Energy.Max:0.#} (+{wagon.EnergyRegen:0.##}/초)";
             useText.text = $"초당 {wagon.GetEnergyUse():0.#}";
         }
     }

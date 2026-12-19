@@ -288,7 +288,7 @@ namespace Skills
         /// <param name="prefab">VFX 프리팹</param>
         /// <param name="scale">크기 배율</param>
         /// <returns>만든 VFX</returns>
-        private static GameObject CreateVfx(GameObject prefab, float scale)
+        public static GameObject CreateVfx(GameObject prefab, float scale)
         {
             GameObject instance = Object.Instantiate(prefab);
             if (Mathf.Approximately(scale, 1f)) return instance;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_ForestWardenLodge_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4626685070299834812, guid: 0c2cbd3dfcedac94aa1a3fa2e554962f, type: 3}
-  scale: 0.9
+  scale: 0.58
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 7030722994723745602, guid: d6c22137657afbc4594b1a588dcad5f3, type: 3}
-  impactScale: 0.35
+  impactScale: 0.104
   impactLifetime: 2

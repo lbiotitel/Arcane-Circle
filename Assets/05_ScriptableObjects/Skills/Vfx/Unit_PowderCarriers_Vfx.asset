@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_PowderCarriers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5892535414623248769, guid: 7d69132bfc621db4c87f82f69e48768f, type: 3}
-  scale: 0.165
+  prefab: {fileID: 6209972863228401158, guid: 346845f5ec84256469525d334ac20d56, type: 3}
+  scale: 0.115
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 4312026359363621793, guid: e43eb1775b060dc49a736907b4353711, type: 3}
+  impactScale: 0.071
   impactLifetime: 2

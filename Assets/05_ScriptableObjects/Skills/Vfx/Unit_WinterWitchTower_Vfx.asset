@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_WinterWitchTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2374901705010446669, guid: be15969a4d6e1c44bbe7a583269bf5e5, type: 3}
-  scale: 0.8
+  scale: 0.641
   spawnOrigin: 0
   motionType: 0
   duration: 0.3
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 4011251727955164085, guid: 011166512bd46c64ca8c123c04893048, type: 3}
-  impactScale: 0.3
+  impactPrefab: {fileID: 6045399657050261118, guid: 7da54f5ab098f2343a319cb9af7c188c, type: 3}
+  impactScale: 0.069
   impactLifetime: 2

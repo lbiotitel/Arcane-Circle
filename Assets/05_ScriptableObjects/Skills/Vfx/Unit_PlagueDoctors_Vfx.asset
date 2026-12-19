@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_PlagueDoctors_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 3260385576940821322, guid: 0ddf0370d40badf4da58f005efa3627b, type: 3}
-  scale: 0.9
+  scale: 0.593
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 962637631272231507, guid: 0c506ffd7c995cb4daee9084c8499b43, type: 3}
-  impactScale: 0.35
+  impactScale: 0.057
   impactLifetime: 2

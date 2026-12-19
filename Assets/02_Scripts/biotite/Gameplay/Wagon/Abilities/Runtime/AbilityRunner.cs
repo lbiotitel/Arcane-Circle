@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
@@ -31,6 +33,8 @@ namespace WagonSystem
         private readonly List<(Entry entry, DuelEvent duelEvent, int depth, float due)> delayed = new List<(Entry entry, DuelEvent duelEvent, int depth, float due)>();   // 늦게 나올 효과
         private int applyingDepth = -1;   // 지금 적용 중인 효과의 단계, 적용 중이 아니면 -1
         private bool active;
+
+        public event Action<EDuelSide, PlacedPart, PieceAbility> OnFired;   // 기물 능력이 발동함 (진영, 기물, 능력)
 
         public float Clock { get; private set; }   // 대결이 시작되고 지난 시간 (초)
 
@@ -332,6 +336,7 @@ namespace WagonSystem
             if (context.Owner == null) return;
             CollectTargets(entry.Ability, context.Team, context.Owner, duelEvent.Part, targets);
             if (context.Wagon != null && entry.Owner != null && duelEvent.Trigger != ETrigger.Hit) context.Wagon.PlayTrigger(entry.Owner);
+            if (entry.Owner != null) OnFired?.Invoke(entry.Side, entry.Owner, entry.Ability);
             int previousDepth = applyingDepth;
             applyingDepth = depth;
             foreach (AbilityEffect effect in entry.Ability.Effects) if (active) effect.Run(context);

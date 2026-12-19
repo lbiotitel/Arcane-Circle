@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_RoundTableKnights_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5892535414623248769, guid: 7d69132bfc621db4c87f82f69e48768f, type: 3}
-  scale: 0.165
+  prefab: {fileID: 5335015756365855274, guid: b023100ee3c22c547a78863af7c159bf, type: 3}
+  scale: 0.115
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 1412537938040655076, guid: f3d8dfd5f8553474fb37fa1a0dcc647a, type: 3}
+  impactScale: 0.191
   impactLifetime: 2

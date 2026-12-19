@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 6209972863228401158, guid: 346845f5ec84256469525d334ac20d56, type: 3}
-  impactScale: 0.56
+  impactScale: 0.146
   impactLifetime: 2
