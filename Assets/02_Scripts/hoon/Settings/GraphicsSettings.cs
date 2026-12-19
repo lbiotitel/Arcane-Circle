@@ -37,11 +37,14 @@ namespace SettingsSystem
         private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
         private readonly Dictionary<CanvasScaler, Vector2> baseResolutions = new Dictionary<CanvasScaler, Vector2>();   // 캔버스별 원래 기준 해상도
         private UniversalRenderPipelineAsset pipeline;
-        private float baseShadowDistance;
+        // 원래 값은 처음 한 번만 기억한다 (Managers를 다시 만들면 이미 바뀐 값을 원래 값으로 알게 되므로)
+        private static bool originalSaved;
+        private static float baseShadowDistance;
 #if UNITY_EDITOR
-        private float originalRenderScale;
-        private int originalMsaa;
-        private int originalShadowResolution;
+        private static UniversalRenderPipelineAsset originalPipeline;
+        private static float originalRenderScale;
+        private static int originalMsaa;
+        private static int originalShadowResolution;
 #endif
 
         public FullScreenMode ScreenMode { get; private set; }
@@ -318,7 +321,7 @@ namespace SettingsSystem
             }
         }
 
-        /// <summary>쓰고 있는 URP 에셋을 찾아 원래 그림자 거리를 기억한다 (에디터에서는 끝날 때 원래 값으로 돌린다).</summary>
+        /// <summary>쓰고 있는 URP 에셋을 찾고, 처음이면 원래 그림자 거리를 기억한다 (에디터에서는 끝날 때 원래 값으로 돌린다).</summary>
         private void FindPipeline()
         {
             if (pipeline != null)
@@ -331,8 +334,14 @@ namespace SettingsSystem
                 Debug.LogWarning("[GraphicsSettings] URP 에셋을 찾지 못해 품질 설정을 적용하지 않음");
                 return;
             }
+            if (originalSaved)
+            {
+                return;
+            }
+            originalSaved = true;
             baseShadowDistance = pipeline.shadowDistance;
 #if UNITY_EDITOR
+            originalPipeline = pipeline;
             originalRenderScale = pipeline.renderScale;
             originalMsaa = pipeline.msaaSampleCount;
             originalShadowResolution = pipeline.mainLightShadowmapResolution;
@@ -342,13 +351,14 @@ namespace SettingsSystem
 
 #if UNITY_EDITOR
         /// <summary>Play를 끝낼 때 URP 에셋을 원래 값으로 돌려 에셋 파일이 바뀌지 않게 한다.</summary>
-        private void RestorePipeline()
+        private static void RestorePipeline()
         {
             Application.quitting -= RestorePipeline;
-            pipeline.renderScale = originalRenderScale;
-            pipeline.msaaSampleCount = originalMsaa;
-            pipeline.shadowDistance = baseShadowDistance;
-            pipeline.mainLightShadowmapResolution = originalShadowResolution;
+            originalSaved = false;
+            originalPipeline.renderScale = originalRenderScale;
+            originalPipeline.msaaSampleCount = originalMsaa;
+            originalPipeline.shadowDistance = baseShadowDistance;
+            originalPipeline.mainLightShadowmapResolution = originalShadowResolution;
         }
 #endif
 
