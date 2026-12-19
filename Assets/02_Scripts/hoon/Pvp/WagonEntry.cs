@@ -4,6 +4,7 @@ namespace Pvp
     public class WagonEntry
     {
         public string PlayerId { get; }
+        public string Nickname { get; }   // 올린 플레이어 닉네임, 정하지 않았으면 빈 문자열
         public string Version { get; }
         public int Round { get; }
         public int Trophies { get; }
@@ -12,14 +13,16 @@ namespace Pvp
 
         /// <summary>배치 한 줄을 만든다.</summary>
         /// <param name="playerId">올린 플레이어 아이디</param>
+        /// <param name="nickname">닉네임</param>
         /// <param name="version">게임 버전</param>
         /// <param name="round">판 번호</param>
         /// <param name="trophies">트로피 수</param>
         /// <param name="rand">0~1 무작위 값</param>
         /// <param name="json">배치 JSON</param>
-        public WagonEntry(string playerId, string version, int round, int trophies, float rand, string json)
+        public WagonEntry(string playerId, string nickname, string version, int round, int trophies, float rand, string json)
         {
             PlayerId = playerId;
+            Nickname = nickname ?? "";
             Version = version;
             Round = round;
             Trophies = trophies;

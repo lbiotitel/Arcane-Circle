@@ -10,12 +10,13 @@ namespace Pvp.Tests
         [Test]
         public void ToDocument_ParseBack_SameValues()
         {
-            WagonEntry entry = new WagonEntry("abc", "0.1.0", 3, 4, 0.72f, "{\"name\":\"성 \\\"A\\\"\",\"parts\":[]}");
+            WagonEntry entry = new WagonEntry("abc", "닉", "0.1.0", 3, 4, 0.72f, "{\"name\":\"성 \\\"A\\\"\",\"parts\":[]}");
 
             List<WagonEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + FirestoreFormat.ToDocument(entry) + ",\"readTime\":\"t\"}]");
 
             Assert.AreEqual(1, parsed.Count);
             Assert.AreEqual("abc", parsed[0].PlayerId);
+            Assert.AreEqual("닉", parsed[0].Nickname);
             Assert.AreEqual("0.1.0", parsed[0].Version);
             Assert.AreEqual(3, parsed[0].Round);
             Assert.AreEqual(4, parsed[0].Trophies);
@@ -27,7 +28,7 @@ namespace Pvp.Tests
         [Test]
         public void ToDocument_Entry_UsesFirestoreTypes()
         {
-            string json = FirestoreFormat.ToDocument(new WagonEntry("abc", "0.1.0", 3, 4, 0.5f, "{}"));
+            string json = FirestoreFormat.ToDocument(new WagonEntry("abc", "닉", "0.1.0", 3, 4, 0.5f, "{}"));
 
             StringAssert.Contains("\"round\":{\"integerValue\":\"3\"}", json);
             StringAssert.Contains("\"trophies\":{\"integerValue\":\"4\"}", json);
@@ -54,6 +55,19 @@ namespace Pvp.Tests
         public void ToQuery_QuoteInVersion_Escaped()
         {
             StringAssert.Contains("{\"stringValue\":\"a\\\"b\"}", FirestoreFormat.ToQuery("a\"b", 1, 0f, 5));
+        }
+
+        // 닉네임이 없는 옛 문서는 닉네임을 빈 문자열로 읽는다
+        [Test]
+        public void ParseQuery_NoNickname_Empty()
+        {
+            string document = "{\"fields\":{\"playerId\":{\"stringValue\":\"abc\"},\"version\":{\"stringValue\":\"0.1.0\"},"
+                + "\"round\":{\"integerValue\":\"1\"},\"trophies\":{\"integerValue\":\"0\"},\"rand\":{\"doubleValue\":0.5},\"json\":{\"stringValue\":\"{}\"}}}";
+
+            List<WagonEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + document + "}]");
+
+            Assert.AreEqual(1, parsed.Count);
+            Assert.AreEqual("", parsed[0].Nickname);
         }
 
         // 결과가 없는 응답(readTime만 있음)은 빈 목록

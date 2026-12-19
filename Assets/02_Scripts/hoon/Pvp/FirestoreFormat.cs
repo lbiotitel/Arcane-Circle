@@ -20,6 +20,7 @@ namespace Pvp
                 fields = new Fields
                 {
                     playerId = new StringField { stringValue = entry.PlayerId },
+                    nickname = new StringField { stringValue = entry.Nickname },
                     version = new StringField { stringValue = entry.Version },
                     round = Integer(entry.Round),
                     trophies = Integer(entry.Trophies),
@@ -83,7 +84,7 @@ namespace Pvp
                 {
                     continue;
                 }
-                entries.Add(new WagonEntry(fields.playerId.stringValue, fields.version.stringValue, round, trophies, (float)fields.rand.doubleValue, fields.json.stringValue));
+                entries.Add(new WagonEntry(fields.playerId.stringValue, fields.nickname?.stringValue, fields.version.stringValue, round, trophies, (float)fields.rand.doubleValue, fields.json.stringValue));
             }
             return entries;
         }
@@ -129,6 +130,7 @@ namespace Pvp
         private class Fields
         {
             public StringField playerId;
+            public StringField nickname;
             public StringField version;
             public IntegerField round;
             public IntegerField trophies;

@@ -71,7 +71,7 @@ namespace Pvp.Tests
         /// <returns>배치 줄</returns>
         private static WagonEntry Entry(string playerId)
         {
-            return new WagonEntry(playerId, "0.1.0", 1, 0, 0.5f, "{}");
+            return new WagonEntry(playerId, "", "0.1.0", 1, 0, 0.5f, "{}");
         }
     }
 }
