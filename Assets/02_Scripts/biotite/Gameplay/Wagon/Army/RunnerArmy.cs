@@ -76,7 +76,7 @@ namespace WagonSystem
             if (walks) escort.SetGrounded(wagon.Position.y, gated ? Gate.Exit + offset : escort.transform.position);
             escort.SetLook(piece, size, move);
             escort.Init(owner, piece, hostiles, isMain, strength);
-            escort.OwnerStatus = wagon.FindPart(owner)?.Status;
+            escort.OwnerBody = wagon.FindPart(owner);
             CollectStats(escort);
             escort.Configure(stats);
             escort.Refill();

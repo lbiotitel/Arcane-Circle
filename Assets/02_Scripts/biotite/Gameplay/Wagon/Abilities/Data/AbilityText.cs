@@ -54,6 +54,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         private static string EffectText(PieceAbility ability, AbilityEffect effect, double scale, WagonPartData owner)
         {
+            if (ability.IsAction) return "부대 출전";
             if (effect is ActivateEffect && ability.TargetArea == ENeighborArea.Self && !ability.TargetsSource && owner is BarracksPieceData { CallsSquads: true }) return effect.Line(scale).Replace("즉시 발동", "부대 즉시 출전");   // 막사가 자기에게 걸면 부대를 부른다
             if (effect is StatusEffect status) return $"{effect.CountText}{(status.HitsTarget && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty)}{status.Short()}";
             return $"{(HitsParts(effect) ? TargetText(ability) : string.Empty)}{effect.Line(scale)}";

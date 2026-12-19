@@ -18,6 +18,8 @@ namespace WagonSystem
         [SerializeField] private EStatus triggerStatus;   // filtersStatus를 켰을 때 볼 상태이상 종류
 
         [SerializeField, Min(0.1f)] private float every = 1f;   // 몇 번째 사건마다 발동할지 (시간·행동력·보호막은 양)
+        [ShowIf(nameof(trigger), ETrigger.Timer)]
+        [SerializeField, Min(0f)] private float energyCost;     // 기다리는 동안 나눠 쓰는 행동력, 0보다 크면 기물의 본 행동(소환)이다
         [SerializeField, Min(0)] private int maxTimes;          // 대결마다 발동할 수 있는 횟수, 0이면 제한 없음
         [ShowIf(nameof(maxTimes), 0, Not = true)]
         [SerializeField] private bool timesPerPart;             // 횟수 제한을 사건을 일으킨 기물마다 따로 셀지
@@ -41,6 +43,8 @@ namespace WagonSystem
         public IReadOnlyList<EPieceTag> TriggerTags => triggerTags;
         public bool FiltersStatus => filtersStatus;
         public EStatus TriggerStatus => triggerStatus;
+        public float EnergyCost => energyCost;
+        public bool IsAction => trigger == ETrigger.Timer && energyCost > 0f;   // 본 행동인지 (대결 시작에 바로 한 번 하고, 봉인되지 않고, 능력 발동으로 세지 않는다)
         public int MaxTimes => maxTimes;
         public bool TimesPerPart => timesPerPart;
         public AbilityCondition Condition => condition;
@@ -75,6 +79,15 @@ namespace WagonSystem
             this.targetArea = targetArea;
             effects.Add(effect);
             this.maxTimes = maxTimes;
+        }
+
+        /// <summary>행동력을 내며 정한 초마다 자기에게 효과를 내는 본 행동을 만든다.</summary>
+        /// <param name="interval">간격 (초)</param>
+        /// <param name="energyCost">기다리는 동안 나눠 쓸 행동력</param>
+        /// <param name="effect">효과</param>
+        public PieceAbility(float interval, float energyCost, AbilityEffect effect) : this(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, interval, ENeighborArea.Self, effect)
+        {
+            this.energyCost = energyCost;
         }
 
         public float Every => CountsAmount ? every : Mathf.Max(1f, every);   // 발동에 필요한 사건 수나 양 (횟수면 1 이상)

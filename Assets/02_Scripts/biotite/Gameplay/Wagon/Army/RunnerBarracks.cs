@@ -5,8 +5,8 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 막사 기물 하나, 싸우는 중이면 행동력을 나눠 내며 쿨타임마다(능력이 부르면 바로) 부대를 불러 병사를 하나씩 줄지어 내보낸다
-    public class RunnerBarracks : MonoBehaviour
+    // 막사 기물 하나, 능력이 부를 때마다 부대를 불러 병사를 하나씩 줄지어 내보낸다 (언제 부를지는 막사의 본 행동 능력이 정한다)
+    public class RunnerBarracks : MonoBehaviour, IPartAction
     {
         private const float SPAWN_PUNCH = 0.15f;      // 병사가 나올 때 막사가 들썩이는 비율
         private const float SPAWN_DURATION = 0.3f;    // 들썩이는 시간 (초)
@@ -21,7 +21,6 @@ namespace WagonSystem
         private Wagon wagon;       // 행동력을 같이 쓰는 우리 마차
 
         private bool active;
-        private float cooldown;
 
         public event Action<PlacedPart, Vector3> OnSquadCalled;   // 부대를 부름 (막사, 자리)
 
@@ -41,14 +40,21 @@ namespace WagonSystem
         public void SetActive(bool on)
         {
             active = on;
-            cooldown = 0f;
             pending = 0;
         }
 
-        /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
-        public void CallSquad()
+        /// <summary>싸우는 중이면 그 횟수만큼 바로 부대를 부른다.</summary>
+        /// <param name="count">횟수</param>
+        /// <param name="multiplier">쓰지 않음</param>
+        /// <param name="wait">쓰지 않음</param>
+        public void Activate(int count, double multiplier, float wait)
         {
-            if (!active) return;
+            if (active) for (int i = 0; i < count; i++) CallSquad();
+        }
+
+        /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
+        private void CallSquad()
+        {
             pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.SquadBonus + (int)part.Traits.Sum(ETrait.SquadSize)));
             Transform building = transform.parent;
             building.DOKill(true);
@@ -56,24 +62,10 @@ namespace WagonSystem
             OnSquadCalled?.Invoke(part, transform.position);
         }
 
-        /// <summary>다음 부대까지 남은 시간을 줄인다.</summary>
-        /// <param name="seconds">줄일 시간 (초)</param>
-        public void Hasten(float seconds)
-        {
-            cooldown -= seconds;
-        }
-
-        /// <summary>싸우는 중이면 행동력을 낸 만큼 쿨타임을 줄여 부대를 부르고, 진영에 자리가 남는 만큼 하나씩 내보낸다.</summary>
+        /// <summary>싸우는 중이면 부른 병사를 진영에 자리가 남는 만큼 하나씩 내보낸다.</summary>
         private void Update()
         {
             if (!active || !part.UnitPiece.CallsSquads) return;
-            float step = Time.deltaTime * part.Status.SpeedRate;
-            if (TryPay(step)) cooldown -= step;
-            if (cooldown <= 0f)
-            {
-                cooldown = part.UnitPiece.UnitCooldown * Mathf.Max(0.2f, 1f - (float)part.Traits.Sum(ETrait.SpawnHaste));
-                CallSquad();
-            }
             spawnWait -= Time.deltaTime;
             if (pending == 0 || spawnWait > 0f || !army.HasRoom) return;
             spawnWait = SPAWN_INTERVAL;
@@ -87,15 +79,6 @@ namespace WagonSystem
         {
             if (!part.UnitPiece.CallsSquads) return 0d;
             return part.UnitPiece.EnergyCost / part.UnitPiece.UnitCooldown * wagon.Stats.GetValue(EStatType.EnergyCost);
-        }
-
-        /// <summary>쿨타임이 줄 만큼 행동력을 나눠 낸다.</summary>
-        /// <param name="step">줄일 쿨타임 (초)</param>
-        /// <returns>냈는지 (모자라면 쿨타임이 멈춘다)</returns>
-        private bool TryPay(float step)
-        {
-            if (cooldown <= 0f) return true;
-            return wagon.Energy.TrySpend(GetEnergyUse() * step);
         }
     }
 }

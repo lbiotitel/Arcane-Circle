@@ -237,6 +237,7 @@ namespace RunSystem.Tests
             created.Add(item);
             RunnerPart body = item.AddComponent<RunnerPart>();
             typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
+            typeof(RunnerPart).GetProperty(nameof(RunnerPart.Stats)).SetValue(body, TestStats.Create());
             body.Repair(hp);
             return body;
         }

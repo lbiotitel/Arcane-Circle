@@ -17,11 +17,11 @@ namespace WagonSystem
             if (onEnemy)
             {
                 System.Collections.Generic.List<RunnerPart> foes = new System.Collections.Generic.List<RunnerPart>();
-                foreach (RunnerPart body in context.Rival.Bodies) if (body.Barracks != null && body.Hp > 0d) foes.Add(body);
-                if (foes.Count > 0) foes[UnityEngine.Random.Range(0, foes.Count)].Barracks.Hasten(-seconds * (float)context.Scale);
+                foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is RunnerBarracks && body.Hp > 0d) foes.Add(body);
+                if (foes.Count > 0) context.Runner.Hasten(foes[UnityEngine.Random.Range(0, foes.Count)].Part, -seconds * context.Scale);
                 return;
             }
-            foreach (RunnerPart body in context.Targets) if (body.Barracks != null) body.Barracks.Hasten(seconds * (float)context.Scale);
+            foreach (RunnerPart body in context.Targets) context.Runner.Hasten(body.Part, seconds * context.Scale);
         }
 
         /// <summary>줄이는 시간을 쓴다.</summary>

@@ -31,8 +31,7 @@ namespace WagonSystem
             foreach (IStatusTarget target in CollectTargets(context))
             {
                 IStatusTarget taker = Redirect(context.Rival, target);
-                if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration)) continue;
-                for (int i = 1; i < stacks; i++) taker.Status.TryAdd(status, damage, context.Owner, duration);
+                if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks)) continue;
                 context.Runner.Raise(new DuelEvent(ETrigger.StatusApplied, context.Runner.SideOf(context.Team), context.Owner, taker.Position, taker, 1d, status));
             }
         }
@@ -48,7 +47,7 @@ namespace WagonSystem
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
             else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.WagonEntity.Pick(pick));
             else if (place == EStatusPlace.EnemyAll) foreach (RunnerPart body in context.Rival.Bodies) targets.Add(body);
-            else foreach (RunnerPart body in context.Rival.Bodies) if (body.Turret != null) targets.Add(body);
+            else foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is RunnerTurret) targets.Add(body);
             return targets;
         }
 
@@ -99,9 +98,9 @@ namespace WagonSystem
         {
             StatusData data = StatusFactory.Get(status);
             float seconds = duration > 0f ? duration : data.Duration;
-            if (status == EStatus.Burn) return $"초당 피해 {burnMultiplier * scale * 100d:0}%";
-            if (status == EStatus.Poison) return $"겹마다 초당 피해 {burnMultiplier * scale * 100d:0}%, 대결 끝까지";
-            return data.Describe(seconds);
+            if (!data.DealsDamage) return data.Describe(seconds);
+            string text = $"{(data.MaxStacks == 0 ? "겹마다 " : string.Empty)}초당 피해 {burnMultiplier * scale * 100d:0}%";
+            return seconds >= 999f ? $"{text}, 대결 끝까지" : text;
         }
     }
 }

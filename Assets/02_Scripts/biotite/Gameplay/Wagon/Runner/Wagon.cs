@@ -31,7 +31,7 @@ namespace WagonSystem
         private double strikeRate = 1d;  // 이번 피해에 곱할 배율 (독 취약)
         public RunnerPart Struck => struck;   // 피해 알림 중에만 값이 있다
         public bool BrokeStruck { get; private set; }   // 이번 피해로 맞은 기물이 부서졌는지, 피해 알림 중에만 쓴다
-        protected override double DamageTakenRate => draining || wearing ? 1d : DamageScale * strikeRate * (struck != null ? struck.Status.DamageRate : 1d);
+        protected override double DamageTakenRate => draining || wearing ? 1d : DamageScale * strikeRate * (struck != null ? struck.Stats.GetValue(EStatType.DamageTaken) : 1d);
         public double DamageScale { get; set; } = 1d;   // 대결이 길어질수록 커지는 받는 피해 배율
 
         private RunnerPart taunter;   // 적의 공격을 끌어오는 기물
@@ -377,7 +377,7 @@ namespace WagonSystem
         /// <param name="broken">부서진 기물</param>
         public void MoveStatuses(RunnerPart broken)
         {
-            foreach ((StatusData data, object source) in broken.Status.LastCleared)
+            foreach ((StatusData data, object source, int _) in broken.Status.LastCleared)
             {
                 if (!data.MoveOnBreak) continue;
                 RunnerPart next = Pick(data.MovePick);

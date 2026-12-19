@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Items;
 using RunSystem;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -44,10 +45,12 @@ namespace WagonSystem
         public IReadOnlyList<EquipmentStat> Stats => stats;
         public IReadOnlyList<PieceRule> Rules => rules;
         public IReadOnlyList<PieceAbility> Abilities => abilities;
+        public PieceAbility Action => abilities.Find(ability => ability.IsAction);   // 행동력을 내는 본 행동(막사 소환), 없으면 null
         public float RoundGold => roundGold;
         public bool GoldNeedsIntact => goldNeedsIntact;
         public int GoldEvery => Mathf.Max(1, goldEvery);
         public bool NotSold => notSold;
+        public virtual StatBlock BodyStats => new StatBlock();   // 기물 몸의 기본 스탯, 빠진 스탯은 공용 기본값
         public virtual bool IsTower => false;   // 종족이 갖고 시작하는 타워인지
 
         /// <summary>그 태그가 있는지 확인한다.</summary>

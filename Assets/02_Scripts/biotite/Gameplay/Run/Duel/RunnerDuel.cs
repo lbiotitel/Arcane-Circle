@@ -10,7 +10,7 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 매칭된 적 마차를 왼쪽에 세워 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄우고 준 피해를 모은다
+    // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 매칭된 적 마차를 오른쪽에 세워 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄우고 준 피해를 모은다
     public class RunnerDuel : MonoBehaviour
     {
         [SerializeField] private RunnerWagon enemyWagon;    // 적 마차 모형·포탑·막사
@@ -66,7 +66,7 @@ namespace RunSystem
         public float Clock => abilities.Clock;   // 싸우기 시작하고 지난 시간 (초)
 
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
-        public event Action<PlacedPart, PieceAbility> OnPartActed;   // 우리 기물이 발동함 (기물, 능력), 포탑 공격이나 부대 출전이면 능력은 null
+        public event Action<PlacedPart, PieceAbility> OnPartActed;   // 우리 기물의 능력이 발동함 (기물, 능력)
 
         /// <summary>플레이어 마차와 공용 스탯·맵 규칙을 받아 진영을 만들고 적 마차를 치워 둔다.</summary>
         /// <param name="wagon">플레이어 마차 모형</param>
@@ -274,7 +274,7 @@ namespace RunSystem
         /// <param name="result">받은 피해</param>
         private void HandleEnemyDamaged(Entity entity, DamageResult result)
         {
-            Record(result);
+            Record(result, false);
             RaiseHit(EDuelSide.Player, enemyEntity.Struck, result, enemyEntity.BrokeStruck);
             PlayHit(enemyWagon, enemyEntity, result);
         }
@@ -284,7 +284,7 @@ namespace RunSystem
         /// <param name="result">받은 피해</param>
         private void HandleEnemyUnitDamaged(Entity unit, DamageResult result)
         {
-            Record(result);
+            Record(result, true);
             RaiseHit(EDuelSide.Player, unit as IStatusTarget, result, unit.IsDead);
             if (result.Amount > 0d) damageText.Show(unit.TargetPoint.position, result, small: true);
         }
@@ -343,7 +343,7 @@ namespace RunSystem
             sharing = true;
             foreach (RunnerPart linked in other.Parts)
             {
-                double ratio = linked.Status.ShareRatio;
+                double ratio = linked.Stats.GetValue(EStatType.DamageShare);
                 if (linked.Hp > 0d && ratio > 0d) linked.TakeDamage(new DamageContext(amount * ratio, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
             }
             sharing = false;
@@ -375,9 +375,10 @@ namespace RunSystem
 
         /// <summary>우리 기물이 준 피해면 그 기물 몫으로 더한다.</summary>
         /// <param name="result">적이 받은 피해</param>
-        private void Record(DamageResult result)
+        /// <param name="toUnit">적 병사가 받은 피해인지</param>
+        private void Record(DamageResult result, bool toUnit)
         {
-            if (result.Attacker is IPartAttacker attacker) tally.Add(attacker.Part, result.Amount);
+            if (result.Attacker is IPartAttacker attacker) tally.Add(attacker.Part, result.Amount, toUnit);
         }
 
         /// <summary>맞은 기물이나 요새에 맞은 연출을 틀고 맞는 소리를 낸다.</summary>
@@ -397,8 +398,6 @@ namespace RunSystem
         private void HandlePlayerTriggered(DuelEvent duelEvent)
         {
             if (duelEvent.Trigger == ETrigger.Broken && enemyWagon.Layout.Rival != null) enemyWagon.RefreshStats();
-            bool acted = duelEvent.Trigger == ETrigger.SquadOut || (duelEvent.Trigger == ETrigger.Fired && duelEvent.Part.Data.Kind == EWagonPartKind.Turret);   // 병사의 공격은 뺀다
-            if (fighting && acted) OnPartActed?.Invoke(duelEvent.Part, null);
             abilities.Raise(duelEvent.On(EDuelSide.Player));
         }
 

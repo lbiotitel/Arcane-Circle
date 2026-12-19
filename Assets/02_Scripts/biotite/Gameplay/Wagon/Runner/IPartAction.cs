@@ -1,0 +1,20 @@
+namespace WagonSystem
+{
+    // 대결 중 기물이 직접 하는 행동 (포탑은 쏘고 막사는 부대를 부른다), 기물마다 많아야 하나
+    public interface IPartAction
+    {
+        /// <summary>행동을 켜거나 끄고 이번 대결에 쌓인 것을 비운다.</summary>
+        /// <param name="on">행동할지</param>
+        public void SetActive(bool on);
+
+        /// <summary>기다리지 않고 바로 행동한다.</summary>
+        /// <param name="count">횟수</param>
+        /// <param name="multiplier">피해 배율 (피해를 주는 행동만)</param>
+        /// <param name="wait">첫 행동을 늦출 시간 (초)</param>
+        public void Activate(int count, double multiplier, float wait);
+
+        /// <summary>쉬지 않고 행동할 때 1초에 쓰는 행동력을 구한다.</summary>
+        /// <returns>초당 행동력</returns>
+        public double GetEnergyUse();
+    }
+}

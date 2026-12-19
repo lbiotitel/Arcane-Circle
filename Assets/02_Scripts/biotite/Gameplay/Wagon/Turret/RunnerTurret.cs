@@ -9,7 +9,7 @@ using Random = UnityEngine.Random;
 namespace WagonSystem
 {
     // 마차 포탑, 기물 스탯으로 만든 자기 스탯으로 행동력을 써서 사거리 안 가장 가까운 상대를 쏜다 (마차면 상대 쪽 줄의 기물부터, 타워는 행동력을 쓰지 않는다)
-    public class RunnerTurret : Entity, IPartAttacker
+    public class RunnerTurret : Entity, IPartAttacker, IPartAction
     {
 
         private Transform head;     // 적을 향해 도는 머리
@@ -49,7 +49,7 @@ namespace WagonSystem
         private PartTraits Traits => Part.Traits;
         private ETurretRole Role => ((TurretPieceData)Part.Data).Role;   // 노리는 상대
 
-        /// <summary>기물 스탯·평타로 포탑을 준비한다.</summary>
+        /// <summary>포탑 모형과 노릴 상대를 받는다 (스탯은 기물의 몸이 준비되면 받는다).</summary>
         /// <param name="part">포탑 기물</param>
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="headTransform">도는 머리</param>
@@ -62,11 +62,7 @@ namespace WagonSystem
             head = headTransform;
             muzzle = muzzleTransform;
             motion = GetComponentInChildren<TurretMotion>();
-            InitStats(piece.TurretStats);
-            Stats.Increase(EStatType.Hp, MaxHp);   // 죽은 개체로 보이지 않게
             baseCost = piece.EnergyCost;
-            Caster.SetBasicAttack(piece.Attack);
-            Caster.BuildIfDirty();
         }
 
         /// <summary>대인 포탑이면 병사만 맞힌다.</summary>
@@ -77,11 +73,15 @@ namespace WagonSystem
             return Role != ETurretRole.AntiUnit || hit is RunnerEscort;
         }
 
-        /// <summary>이 포탑을 단 기물의 몸을 받는다.</summary>
+        /// <summary>이 포탑을 단 기물의 몸을 받아 그 스탯을 함께 쓰고 평타를 준비한다.</summary>
         /// <param name="part">기물의 몸</param>
         public void SetBody(RunnerPart part)
         {
             body = part;
+            ShareStats(part.Stats);
+            Stats.Increase(EStatType.Hp, MaxHp);   // 죽은 개체로 보이지 않게
+            Caster.SetBasicAttack(((TurretPieceData)Part.Data).Attack);
+            Caster.BuildIfDirty();
         }
 
         /// <summary>기물 스탯·보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
@@ -108,7 +108,7 @@ namespace WagonSystem
 
         /// <summary>쏠지 정하고 이번 대결에 쌓인 것을 비운다.</summary>
         /// <param name="on">쏠지</param>
-        public void SetFiring(bool on)
+        public void SetActive(bool on)
         {
             firing = on;
             if (!on) Caster?.StopBeams();
@@ -128,7 +128,7 @@ namespace WagonSystem
         /// <param name="count">쏠 횟수</param>
         /// <param name="multiplier">피해 배율</param>
         /// <param name="wait">첫 발을 늦출 시간 (초)</param>
-        public void FireNow(int count, double multiplier, float wait = 0f)
+        public void Activate(int count, double multiplier, float wait)
         {
             ITargetable target = CanShoot() ? FindTarget() : null;
             if (target == null) return;
@@ -151,7 +151,7 @@ namespace WagonSystem
         private void Update()
         {
             double hungry = wagon != null && wagon.Energy.Current < HUNGRY_ENERGY ? Traits.Sum(ETrait.Hungry) : 0d;
-            float speedRate = Part.Status.SpeedRate * (float)(1d + heat + hungry);
+            float speedRate = (float)(Stats.GetValue(EStatType.ActionSpeed) * (1d + heat + hungry));
             attackRate = (float)Stats.GetValue(EStatType.AttackSpeed) * speedRate;
             Caster.Tick(Time.deltaTime, speedRate);
             extraWait -= Time.deltaTime;
@@ -243,7 +243,7 @@ namespace WagonSystem
             int nth = (int)Traits.Sum(ETrait.NthCrit);
             if (sureCrits > 0 || (nth > 0 && (shots + 1) % nth == 0)) return true;
             double chance = Stats.GetValue(EStatType.CritChance) + critBuildup;
-            if (target is IStatusTarget holder) chance += Traits.SumVersus(ETrait.CritVsStatus, holder.Status) + holder.Status.CritTakenBonus;
+            if (target is IStatusTarget holder) chance += Traits.SumVersus(ETrait.CritVsStatus, holder.Status) + holder.Stats.GetValue(EStatType.CritTaken);
             return Random.value < chance;
         }
 
@@ -276,8 +276,7 @@ namespace WagonSystem
             lastShotTime = Time.time;
             if (Traits.Has(ETrait.CoinFlip)) bonus *= Random.value < 0.5f ? 2d : 0.5d;
             if (critical && target is IStatusTarget afflicted && afflicted.Status.Count() > 0) bonus *= CritDamageRate();
-            if (body != null) bonus *= body.Status.DealtRate;
-            return bonus;
+            return bonus * Stats.GetValue(EStatType.DamageDealt);
         }
 
         /// <summary>상태이상에 걸린 적에게 더할 크리티컬 데미지를 치명타 배율에 대한 비율로 구한다.</summary>

@@ -1,4 +1,5 @@
 using Combat;
+using Stats;
 
 namespace WagonSystem
 {
@@ -6,5 +7,6 @@ namespace WagonSystem
     public interface IStatusTarget : ITargetable
     {
         public StatusHolder Status { get; }   // 걸린 상태이상
+        public StatContainer Stats { get; }   // 상태이상이 바꾸는 스탯
     }
 }

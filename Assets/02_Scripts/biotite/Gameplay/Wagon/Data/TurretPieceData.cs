@@ -1,3 +1,4 @@
+
 using Skills;
 using Stats;
 using UnityEngine;
@@ -18,6 +19,7 @@ namespace WagonSystem
 
         public BasicAttackSkillData Attack => attack;
         public StatBlock TurretStats => turretStats;
+        public override StatBlock BodyStats => turretStats;
         public float EnergyCost => energyCost;
         public ETurretRole Role => role;
         public override bool IsTower => isTower;

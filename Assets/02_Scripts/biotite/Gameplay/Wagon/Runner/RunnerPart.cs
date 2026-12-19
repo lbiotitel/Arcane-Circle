@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Combat;
 using Items;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -19,9 +20,11 @@ namespace WagonSystem
         private Transform center;
 
         public PlacedPart Part { get; private set; }
-        public RunnerTurret Turret { get; private set; }       // 포탑·성이면 쏘는 부분
-        public RunnerBarracks Barracks { get; private set; }   // 막사면 부대를 부르는 부분
+        public IPartAction Action { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
         public StatusHolder Status => Part.Status;
+
+        public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
+        private StatusStatApplier statusStats;
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
@@ -42,7 +45,7 @@ namespace WagonSystem
         public Vector3 Position => transform.position;
         public bool IsTargetable => Hp > 0d && bodies.Count > 0 && bodies[0].enabled && wagon.IsTargetable;
 
-        /// <summary>기물과 마차를 받아 차지 칸 크기의 판정 상자와 노릴 지점을 만든다.</summary>
+        /// <summary>기물과 마차를 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="owner">피해를 넘길 마차</param>
         public void Init(PlacedPart part, Wagon owner)
@@ -50,9 +53,10 @@ namespace WagonSystem
             Part = part;
             wagon = owner;
             gameObject.layer = owner.gameObject.layer;
-            Turret = GetComponentInChildren<RunnerTurret>();
-            Barracks = GetComponentInChildren<RunnerBarracks>();
-            if (Turret != null) Turret.SetBody(this);
+            Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
+            statusStats = new StatusStatApplier(Status, Stats);
+            Action = GetComponentInChildren<IPartAction>();
+            if (Action is RunnerTurret turret) turret.SetBody(this);
             Vector2 size = (Vector2)part.Size * RunnerWagon.CELL_SIZE;
             HalfWidth = size.x * 0.5f;
             HalfDepth = size.y * 0.5f;
@@ -100,7 +104,14 @@ namespace WagonSystem
             SetInvincible(invincibleLeft - Time.deltaTime);
             (double burn, double poison) = Status.Tick(Time.deltaTime);
             TakeDot(burn, EStatus.Burn, EDamageKind.Burn);
-            TakeDot(poison, EStatus.Poison, EDamageKind.Poison);
+            TakeDot(poison * Stats.GetValue(EStatType.PoisonTaken), EStatus.Poison, EDamageKind.Poison);
+        }
+
+        /// <summary>조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
+        private void OnDestroy()
+        {
+            statusStats?.Dispose();
+            Stats?.Dispose();
         }
 
         /// <summary>남아 있으면 화상·독 피해를 받는다.</summary>
@@ -214,7 +225,7 @@ namespace WagonSystem
         public double Restore(double amount)
         {
             if (Hp <= 0d) return amount;
-            amount *= Status.HealTakenRate;
+            amount *= Stats.GetValue(EStatType.HealTaken);
             if (Status.Has(EStatus.Corrode) && Part.Layout != null && Part.Layout.Rival != null) amount *= Math.Max(0d, 1d - Part.Layout.Rival.SumTrait(ETrait.Wither));
             double healed = Math.Min(MaxHp - Hp, amount);
             Hp += healed;
@@ -253,14 +264,13 @@ namespace WagonSystem
             Part.KeptShield = Shield * Math.Min(1d, Part.Traits.Sum(ETrait.ShieldKeep));
         }
 
-        /// <summary>포탑이면 이어 쏘고 막사면 부대를 부른다.</summary>
+        /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>
         /// <param name="count">횟수</param>
         /// <param name="multiplier">포탑 피해 배율</param>
         /// <param name="wait">늦출 시간 (초)</param>
         public void Activate(int count, double multiplier, float wait = 0f)
         {
-            if (Turret != null) Turret.FireNow(count, multiplier, wait);
-            if (Barracks != null) for (int i = 0; i < count; i++) Barracks.CallSquad();
+            Action?.Activate(count, multiplier, wait);
         }
 
         /// <summary>남은 무적 시간을 바꾸고, 무적이 시작되거나 끝나면 알린다.</summary>

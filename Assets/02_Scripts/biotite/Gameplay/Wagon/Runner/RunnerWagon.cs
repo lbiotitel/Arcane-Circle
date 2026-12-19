@@ -90,8 +90,6 @@ namespace WagonSystem
         private float rolled;                // 지금까지 구른 거리 (m)
         private float bounce;                // 가면서 튀어 오른 높이 (m)
         private float tilt;                  // 가면서 기운 각도 (도)
-        private readonly List<(RunnerTurret turret, PlacedPart part)> turrets = new List<(RunnerTurret turret, PlacedPart part)>();
-        private readonly List<(RunnerBarracks barracks, PlacedPart part)> barracksList = new List<(RunnerBarracks barracks, PlacedPart part)>();
         private readonly List<EquipmentStat> bonusBuffer = new List<EquipmentStat>();
         private RunnerArmy army;   // 이 마차의 병사 전부
         public RunnerArmy Army => army;
@@ -178,8 +176,7 @@ namespace WagonSystem
         /// <param name="part">부서진 기물</param>
         private void HandlePartBroken(RunnerPart part)
         {
-            foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part.Part) turret.SetFiring(false);
-            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part.Part) barracks.SetActive(false);
+            part.Action?.SetActive(false);
             RefreshStats();
             breakEffect.Play(part.transform, part.TargetPoint.position);
             Notify(ETrigger.Broken, part.Part, part.Position, part);
@@ -214,9 +211,7 @@ namespace WagonSystem
             if (generated != null) Destroy(generated.gameObject);
             generated = new GameObject("Generated").transform;
             generated.SetParent(body, false);
-            turrets.Clear();
             CreateArmy(hostiles, allies);
-            barracksList.Clear();
             bodies.Clear();
             List<Vector2Int> deck = new List<Vector2Int>(layout.Chassis);
             Color wood = woodMaterial.GetColor("_BaseColor");
@@ -287,8 +282,10 @@ namespace WagonSystem
         /// <param name="wagonEntity">성장분을 줄 마차</param>
         public void ConfigureTurrets(WagonLayout layout, Wagon wagonEntity)
         {
-            foreach ((RunnerTurret turret, PlacedPart part) in turrets)
+            foreach (RunnerPart body in bodies)
             {
+                if (!(body.Action is RunnerTurret turret)) continue;
+                PlacedPart part = body.Part;
                 if (part.Data.IsTower) bonusBuffer.Clear();
                 else layout.GetPieceStats(part, bonusBuffer);
                 layout.AppendBoostStats(part, bonusBuffer);
@@ -304,7 +301,7 @@ namespace WagonSystem
         /// <returns>전투 스탯, 싸우지 않는 기물이면 null</returns>
         public Stats.StatContainer GetCombatStats(PlacedPart part)
         {
-            foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part) return turret.Stats;
+            if (FindBody(part)?.Action is RunnerTurret turret) return turret.Stats;
             return part.Data.Kind == EWagonPartKind.Barracks ? army?.PreviewStats(part) : null;
         }
 
@@ -330,11 +327,10 @@ namespace WagonSystem
         public void SetFiring(bool on)
         {
             firing = on;
-            foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.SetFiring(on);
-            foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) barracks.SetActive(on);
+            foreach (RunnerPart part in bodies) part.Action?.SetActive(on);
             if (on) return;
             army?.Clear();
-            foreach ((RunnerTurret turret, PlacedPart _) in turrets) turret.Caster?.Stop();
+            foreach (RunnerPart part in bodies) if (part.Action is RunnerTurret turret) turret.Caster?.Stop();
         }
 
         /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
@@ -342,8 +338,7 @@ namespace WagonSystem
         public double GetEnergyUse()
         {
             double use = 0d;
-            foreach ((RunnerTurret turret, PlacedPart _) in turrets) use += turret.GetEnergyUse();
-            foreach ((RunnerBarracks barracks, PlacedPart _) in barracksList) use += barracks.GetEnergyUse();
+            foreach (RunnerPart part in bodies) use += part.Action?.GetEnergyUse() ?? 0d;
             return use;
         }
 
@@ -378,14 +373,14 @@ namespace WagonSystem
         public void Revive(PlacedPart part, double ratio)
         {
             if (!entity.TryRevivePart(part, ratio)) return;
-            breakEffect.Restore(FindBody(part).transform);
+            RunnerPart revived = FindBody(part);
+            breakEffect.Restore(revived.transform);
             RefreshScorch();
             hitEffect.Repaint();
-            foreach ((RunnerTurret turret, PlacedPart owner) in turrets) if (owner == part) turret.SetFiring(firing);
-            foreach ((RunnerBarracks barracks, PlacedPart owner) in barracksList) if (owner == part) barracks.SetActive(firing);
+            revived.Action?.SetActive(firing);
             RefreshStats();
             PlayTrigger(part);
-            Notify(ETrigger.Revived, part, FindBody(part).Position);
+            Notify(ETrigger.Revived, part, revived.Position);
         }
 
         /// <summary>끄느라 집어 든 기물의 모형을 자리에서 숨기고, 먼저 숨긴 것은 되돌린다.</summary>
@@ -611,7 +606,6 @@ namespace WagonSystem
             barracks.transform.SetParent(root, false);
             barracks.Init(part, army, entity);
             barracks.OnSquadCalled += HandleSquadCalled;
-            barracksList.Add((barracks, part));
         }
 
         /// <summary>막사의 병사가 맞았음을 알린다.</summary>
@@ -640,7 +634,6 @@ namespace WagonSystem
             if (head == null || muzzle == null) (head, muzzle) = BuildTurretHead(turret.transform, footprint, color);
             turret.Init(part, hostiles, head, muzzle);
             turret.OnFired += HandleFired;
-            turrets.Add((turret, part));
             return turret;
         }
 

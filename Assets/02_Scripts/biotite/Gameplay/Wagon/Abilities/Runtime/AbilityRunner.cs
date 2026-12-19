@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Stats;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -131,7 +132,7 @@ namespace WagonSystem
         /// <param name="multiplier">이어받은 능력의 배율</param>
         public void Inherit(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
         {
-            foreach (PieceAbility ability in from.Data.Abilities) AddEntry(SideOf(team), owner, ability, from.Power * multiplier);
+            foreach (PieceAbility ability in from.Data.Abilities) if (!ability.IsAction) AddEntry(SideOf(team), owner, ability, from.Power * multiplier);
         }
 
         /// <summary>그 편의 그 종류 기물이 가진 "N번마다" 능력의 횟수를 채운다.</summary>
@@ -142,6 +143,14 @@ namespace WagonSystem
         {
             EDuelSide side = SideOf(team);
             foreach (Entry entry in entries) if (entry.Side == side && entry.Owner != null && entry.Owner.Data.Kind == kind && entry.Ability.Trigger != ETrigger.Timer && !entry.Ability.CountsAmount) entry.Count += amount;
+        }
+
+        /// <summary>그 기물의 본 행동(막사 소환)을 기다린 시간을 더하거나 뺀다.</summary>
+        /// <param name="part">기물</param>
+        /// <param name="seconds">더할 시간 (초), 음수면 늦춘다</param>
+        public void Hasten(PlacedPart part, double seconds)
+        {
+            foreach (Entry entry in entries) if (entry.Owner == part && entry.Ability.IsAction) entry.Count += seconds;
         }
 
         /// <summary>사건 하나를 몇 번으로 셀지 구한다 (대결이 오래되면 우리 병사 죽음을 2명으로 세는 기물).</summary>
@@ -180,8 +189,10 @@ namespace WagonSystem
             if (team.Passives != null) foreach (PieceAbility passive in team.Passives) AddEntry(side, null, passive, 1d);
             foreach (PlacedPart part in team.Layout.Placed)
             {
-                foreach (PieceAbility ability in part.Data.Abilities) AddEntry(side, part, ability, part.Power);
-                if (part.Model != null) foreach (PieceAbility ability in part.Model.Data.Abilities) AddEntry(side, part, ability, part.Power);
+                foreach (PieceAbility ability in part.Data.Abilities) if (!ability.IsAction) AddEntry(side, part, ability, part.Power);
+                if (part.Model != null) foreach (PieceAbility ability in part.Model.Data.Abilities) if (!ability.IsAction) AddEntry(side, part, ability, part.Power);
+                PieceAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
+                if (action != null) AddEntry(side, part, action, part.Power);
                 if (part.Traits.Has(ETrait.ShareStatus)) AddSharedStatuses(side, team.Layout, part);
             }
         }
@@ -210,7 +221,7 @@ namespace WagonSystem
             if (ability.Effects.Count == 0) return;
             float every = ability.Every;
             if (owner != null && !ability.CountsAmount && every > 2f) every = Mathf.Max(2f, every - (float)owner.Traits.Sum(ETrait.QuickCount));
-            entries.Add(new Entry { Side = side, Owner = owner, Ability = ability, Every = every, Scale = scale });
+            entries.Add(new Entry { Side = side, Owner = owner, Ability = ability, Every = every, Scale = scale, Count = ability.IsAction ? every : 0d });   // 본 행동은 시작하자마자 한 번 한다
         }
 
         /// <summary>때가 된 늦은 효과를 낸다.</summary>
@@ -232,6 +243,11 @@ namespace WagonSystem
             for (int i = 0; i < entries.Count && active; i++)
             {
                 Entry entry = entries[i];
+                if (entry.Ability.IsAction)
+                {
+                    TickAction(entry, deltaTime);
+                    continue;
+                }
                 ETrigger trigger = entry.Ability.Trigger;
                 if (trigger != ETrigger.Timer && trigger != ETrigger.EnergyFull) continue;
                 if (IsSilent(entry) || IsSpent(entry, null)) continue;
@@ -246,6 +262,38 @@ namespace WagonSystem
                 RunnerPart body = entry.Owner != null ? teams[(int)entry.Side].FindBody(entry.Owner) : null;
                 TryFire(entry, new DuelEvent(trigger, entry.Side, entry.Owner, body != null ? body.Position : Vector3.zero), 0);
             }
+        }
+
+        /// <summary>행동력을 나눠 낸 만큼 본 행동을 준비하고 다 되면 발동한다 (부서진 동안은 되살아날 때 바로 하게 채워 둔다).</summary>
+        /// <param name="entry">본 행동</param>
+        /// <param name="deltaTime">지난 시간 (초)</param>
+        private void TickAction(Entry entry, float deltaTime)
+        {
+            if (entry.Owner.IsBroken)
+            {
+                entry.Count = entry.Every;
+                return;
+            }
+            DuelTeam team = teams[(int)entry.Side];
+            float interval = entry.Every * Mathf.Max(0.2f, 1f - (float)entry.Owner.Traits.Sum(ETrait.SpawnHaste));
+            RunnerPart body = team.FindBody(entry.Owner);
+            float step = body != null ? deltaTime * (float)body.Stats.GetValue(EStatType.ActionSpeed) : deltaTime;
+            if (entry.Count < interval && TryPay(team, entry, step)) entry.Count += step;
+            if (entry.Count < interval) return;
+            entry.Count = 0d;
+            TryFire(entry, new DuelEvent(ETrigger.Timer, entry.Side, entry.Owner, body != null ? body.Position : Vector3.zero), 0);
+        }
+
+        /// <summary>본 행동을 준비할 만큼 마차의 행동력을 나눠 낸다.</summary>
+        /// <param name="team">행동력을 낼 쪽, 마차 모형이 없으면 내지 않는다</param>
+        /// <param name="entry">본 행동</param>
+        /// <param name="step">준비할 시간 (초)</param>
+        /// <returns>냈는지 (모자라면 준비가 멈춘다)</returns>
+        private static bool TryPay(DuelTeam team, Entry entry, float step)
+        {
+            if (team.Wagon == null) return true;
+            Wagon wagon = team.Wagon.WagonEntity;
+            return wagon.Energy.TrySpend(entry.Ability.EnergyCost / entry.Every * wagon.Stats.GetValue(EStatType.EnergyCost) * step);
         }
 
         /// <summary>사건에 맞는 능력의 횟수를 세고 다 찬 것을 발동한다.</summary>
@@ -338,9 +386,9 @@ namespace WagonSystem
             if (context.Wagon != null && entry.Owner != null && duelEvent.Trigger != ETrigger.Hit) context.Wagon.PlayTrigger(entry.Owner);
             if (entry.Owner != null) OnFired?.Invoke(entry.Side, entry.Owner, entry.Ability);
             int previousDepth = applyingDepth;
-            applyingDepth = depth;
+            applyingDepth = entry.Ability.IsAction ? -1 : depth;   // 본 행동이 일으킨 사건은 연쇄로 치지 않는다
             foreach (AbilityEffect effect in entry.Ability.Effects) if (active) effect.Run(context);
-            if (active && entry.Owner != null && entry.Ability.Trigger != ETrigger.Activated) Raise(new DuelEvent(ETrigger.Activated, entry.Side, entry.Owner, duelEvent.Position));
+            if (active && entry.Owner != null && !entry.Ability.IsAction && entry.Ability.Trigger != ETrigger.Activated) Raise(new DuelEvent(ETrigger.Activated, entry.Side, entry.Owner, duelEvent.Position));
             applyingDepth = previousDepth;
         }
 

@@ -12,6 +12,7 @@ namespace Combat
         [SerializeField, FormerlySerializedAs("enemyMask"), FormerlySerializedAs("radarMask")] private LayerMask targetMask;   // 스킬로 맞힐 상대 레이어
 
         public StatContainer Stats { get; private set; }
+        private bool ownsStats;   // 스스로 만든 스탯인지, 빌린 스탯은 정리하지 않는다
         public SkillCaster Caster { get; private set; }
         public LayerMask TargetMask => targetMask;
         public double Hp => Stats != null ? Stats.GetValue(EStatType.Hp) : 0d;
@@ -35,6 +36,16 @@ namespace Combat
             DisposeStats();
             DefaultStats defaults = Managers.Resource.Get<DefaultStats>(DefaultStatsKey);
             Stats = block.CreateStats(defaults != null ? defaults.Stats : null);
+            ownsStats = true;
+            Caster ??= new SkillCaster(this);
+        }
+
+        /// <summary>남이 만든 스탯을 함께 쓰고, 시전기가 없으면 만든다 (정리는 만든 쪽이 한다).</summary>
+        /// <param name="shared">함께 쓸 스탯</param>
+        protected void ShareStats(StatContainer shared)
+        {
+            DisposeStats();
+            Stats = shared;
             Caster ??= new SkillCaster(this);
         }
 
@@ -87,10 +98,11 @@ namespace Combat
             DisposeStats();
         }
 
-        /// <summary>지금 스탯을 정리하고 비운다.</summary>
+        /// <summary>스스로 만든 스탯이면 정리하고 비운다.</summary>
         private void DisposeStats()
         {
-            Stats?.Dispose();
+            if (ownsStats) Stats?.Dispose();
+            ownsStats = false;
             Stats = null;
         }
     }

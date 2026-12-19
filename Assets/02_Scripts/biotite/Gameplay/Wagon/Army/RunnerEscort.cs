@@ -53,8 +53,8 @@ namespace WagonSystem
         public PlacedPart Part { get; private set; }         // 내보낸 기물
         public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
         public StatusHolder Status { get; } = new StatusHolder();
-        public StatusHolder OwnerStatus { private get; set; }   // 내보낸 막사 몸의 상태이상 (약화·공포가 병사 피해에도 걸린다)
-        protected override double DamageTakenRate => Status.DamageRate * System.Math.Max(0d, 1d - Part.Traits.Sum(ETrait.UnitArmor));
+        public RunnerPart OwnerBody { private get; set; }   // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
+        protected override double DamageTakenRate => Stats.GetValue(EStatType.DamageTaken) * System.Math.Max(0d, 1d - Part.Traits.Sum(ETrait.UnitArmor));
 
         public event Action<RunnerEscort, Vector3> OnAttacked;   // 공격함 (노린 자리)
         public event Action<RunnerEscort> OnPromoted;            // 오래 살아남아 정예가 됨
@@ -63,6 +63,7 @@ namespace WagonSystem
         public bool IsAirborne => !grounded && pulledLeft <= 0f;   // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
         public double Strength { get; private set; } = 1d;   // 공격력·체력 배율
         private float MoveSpeed => Stats.GetValue(EStatType.MoveSpeed) > 0d ? (float)Stats.GetValue(EStatType.MoveSpeed) : DEFAULT_MOVE_SPEED;   // 걷거나 날아가는 속도 (m/초)
+        private float ActionSpeed => (float)Stats.GetValue(EStatType.ActionSpeed);   // 상태이상에 걸려 느려지는 배율
         private const double ELITE_STRENGTH = 2d;      // 정예가 되면 곱할 배율
         private const float ELITE_SIZE = 1.3f;         // 정예의 크기 배율
         private bool elite;
@@ -149,6 +150,7 @@ namespace WagonSystem
             range = piece.UnitRange + (float)part.Traits.Sum(ETrait.UnitRange);
             lifeLeft = piece.UnitLifetime;
             InitStats(piece.UnitStats);
+            _ = new StatusStatApplier(Status, Stats);
             Caster.SetBasicAttack(piece.UnitAttack);
             Caster.BuildIfDirty();
         }
@@ -202,8 +204,7 @@ namespace WagonSystem
         /// <returns>병사가 나가면 가질 스탯</returns>
         public static StatContainer PreviewStats(BarracksPieceData piece, IReadOnlyList<EquipmentStat> bonuses)
         {
-            DefaultStats defaults = Managers.Resource.Get<DefaultStats>(Defines.Resource.Data.DEFAULT_STATS);
-            StatContainer preview = piece.UnitStats.CreateStats(defaults != null ? defaults.Stats : null);
+            StatContainer preview = DefaultStats.CreateContainer(piece.UnitStats);
             AddBonuses(preview, bonuses, preview);
             return preview;
         }
@@ -223,7 +224,7 @@ namespace WagonSystem
             float sprintRate = Part.Traits.Limit(ETrait.Sprint);
             float sprint = age < Part.Traits.Sum(ETrait.Sprint) ? sprintRate > 0f ? sprintRate : 2f : 1f;
             float frenzy = 1f + (float)(Part.Traits.Sum(ETrait.Frenzy) * (1d - Hp / System.Math.Max(1d, MaxHp)));
-            Caster.Tick(Time.deltaTime, Status.SpeedRate * sprint * frenzy);
+            Caster.Tick(Time.deltaTime, ActionSpeed * sprint * frenzy);
             TickStatus();
             double regen = Part.Traits.Sum(ETrait.UnitRegen);
             if (regen > 0d && !IsDead) Stats.Increase(EStatType.Hp, System.Math.Min(MaxHp - Hp, MaxHp * regen * Time.deltaTime));
@@ -280,7 +281,7 @@ namespace WagonSystem
             Vector3 facing = hull != null || fort != null ? toCenter : offset;   // 차체를 때리면 요새 가운데를 본다
             bool moving = offset.magnitude > stop + STOP_MARGIN;
             float speed = Mathf.Max(0.1f, 1f + (float)(Part.Traits.Sum(ETrait.Hunter) + Part.Traits.Sum(ETrait.UnitSpeed)));
-            if (moving) transform.position += offset.normalized * Mathf.Min(MoveSpeed * Status.SpeedRate * sprint * speed * Time.deltaTime, offset.magnitude - stop);
+            if (moving) transform.position += offset.normalized * Mathf.Min(MoveSpeed * ActionSpeed * sprint * speed * Time.deltaTime, offset.magnitude - stop);
             KeepLane();
             if (grounded) animator.SetBool(Defines.AnimatorParam.IsWalkingId, moving);
             if (facing.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(facing);
@@ -327,7 +328,7 @@ namespace WagonSystem
         {
             Vector3 offset = exit - transform.position;
             offset.y = 0f;
-            float step = MoveSpeed * Status.SpeedRate * sprint * Time.deltaTime;
+            float step = MoveSpeed * ActionSpeed * sprint * Time.deltaTime;
             emerged = offset.magnitude <= step;
             transform.position += Vector3.ClampMagnitude(offset, step);
             animator.SetBool(Defines.AnimatorParam.IsWalkingId, true);
@@ -395,7 +396,7 @@ namespace WagonSystem
             if (attack > 0d) bonus += traits.Sum(ETrait.HpStrike) * MaxHp / attack;
             if (target is RunnerPart) bonus += traits.Sum(ETrait.Siege) + traits.Sum(ETrait.PartDamage);
             if (target is RunnerPart weak && weak.HpRatio < traits.Sum(ETrait.Execute)) bonus += 1000d;   // 한 번에 부술 만큼
-            return bonus * Status.DealtRate * (OwnerStatus != null ? OwnerStatus.DealtRate : 1d);
+            return bonus * Stats.GetValue(EStatType.DamageDealt) * (OwnerBody != null ? OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d);
         }
 
         /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 보호막부터 깎고 남은 피해만 체력에서 뺀다.</summary>
@@ -423,7 +424,7 @@ namespace WagonSystem
             (double burn, double poison) = Status.Tick(Time.deltaTime);
             ignoringDefense = true;
             if (burn > 0d) TakeDamage(new DamageContext(burn, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, Status.SourceOf(EStatus.Burn), true, EDamageKind.Burn));
-            if (poison > 0d) TakeDamage(new DamageContext(poison, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, Status.SourceOf(EStatus.Poison), true, EDamageKind.Poison));
+            if (poison > 0d) TakeDamage(new DamageContext(poison * Stats.GetValue(EStatType.PoisonTaken), 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, Status.SourceOf(EStatus.Poison), true, EDamageKind.Poison));
             ignoringDefense = false;
             spriteRenderer.color = StatusStyle.GetColor(Status);
         }

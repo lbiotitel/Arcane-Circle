@@ -27,6 +27,13 @@ namespace WagonSystem
             { EStatType.Thorns, "가시" },
             { EStatType.BlastDamage, "폭발 피해" },
             { EStatType.Evasion, "회피" },
+            { EStatType.ActionSpeed, "속도" },
+            { EStatType.DamageDealt, "주는 피해" },
+            { EStatType.DamageTaken, "받는 피해" },
+            { EStatType.HealTaken, "받는 회복" },
+            { EStatType.PoisonTaken, "받는 독 피해" },
+            { EStatType.CritTaken, "노리는 포탑 크리티컬 확률" },
+            { EStatType.DamageShare, "피해 나눠 받기" },
         };
 
         /// <summary>스탯 한 줄을 "이름 값"으로 쓴다.</summary>
@@ -194,14 +201,14 @@ namespace WagonSystem
             foreach (EquipmentStat stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
             foreach (PieceRule rule in data.Rules) text.Append($"\n{rule.Header()}: {rule.Describe(1d)}");
-            foreach (PieceAbility ability in data.Abilities) text.Append($"\n{AbilityText.Line(ability, data)}");
+            foreach (PieceAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }
 
         /// <summary>스탯 한글 이름을 돌려준다.</summary>
         /// <param name="type">스탯</param>
         /// <returns>이름, 표에 없으면 enum 이름</returns>
-        private static string StatName(EStatType type)
+        public static string StatName(EStatType type)
         {
             return StatNames.TryGetValue(type, out string name) ? name : type.ToString();
         }

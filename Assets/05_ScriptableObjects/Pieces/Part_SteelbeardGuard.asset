@@ -44,6 +44,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -61,6 +62,32 @@ MonoBehaviour:
     countsAmount: 0
     effects:
     - rid: 5861278098295095876
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 14
+    energyCost: 7
+    maxTimes: 0
+    timesPerPart: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
+    effects:
+    - rid: 5861278118620168447
   roundGold: 0
   goldNeedsIntact: 0
   goldEvery: 1
@@ -112,8 +139,6 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 4
-  unitCooldown: 14
-  energyCost: 7
   unitLifetime: 24
   unitAnimator: {fileID: 22100000, guid: eb3f594f649ef0f4d87fb0cb89219805, type: 2}
   unitMove: 0
@@ -177,3 +202,17 @@ MonoBehaviour:
           max: 0
         amount: 6
         toSource: 0
+    - rid: 5861278118620168447
+      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

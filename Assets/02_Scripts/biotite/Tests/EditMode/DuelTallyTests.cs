@@ -34,19 +34,19 @@ namespace RunSystem.Tests
         [Test]
         public void Add_SamePartTwice_SumsIntoOneEntry()
         {
-            tally.Add(turret, 10d);
-            tally.Add(turret, 5d);
-            List<(PlacedPart part, double amount)> ranking = tally.GetRanking();
+            tally.Add(turret, 10d, false);
+            tally.Add(turret, 5d, false);
+            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
             Assert.AreEqual(1, ranking.Count);
-            Assert.AreEqual(15d, ranking[0].amount, 0.0001d);
+            Assert.AreEqual(15d, ranking[0].siege, 0.0001d);
         }
 
         // 합계는 모든 기물이 준 피해의 합이다
         [Test]
         public void Total_SeveralParts_IsSumOfAll()
         {
-            tally.Add(turret, 10d);
-            tally.Add(barracks, 7d);
+            tally.Add(turret, 10d, false);
+            tally.Add(barracks, 7d, false);
             Assert.AreEqual(17d, tally.Total, 0.0001d);
         }
 
@@ -54,18 +54,33 @@ namespace RunSystem.Tests
         [Test]
         public void GetRanking_SeveralParts_SortsByDamageDescending()
         {
-            tally.Add(turret, 3d);
-            tally.Add(barracks, 9d);
-            List<(PlacedPart part, double amount)> ranking = tally.GetRanking();
+            tally.Add(turret, 3d, false);
+            tally.Add(barracks, 9d, false);
+            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
             Assert.AreSame(barracks, ranking[0].part);
             Assert.AreSame(turret, ranking[1].part);
+        }
+
+        // 병사에게 준 피해와 기물에 준 피해를 나눠 세고 순위는 합으로 정한다
+        [Test]
+        public void Add_UnitAndSiege_KeptApartAndRankedBySum()
+        {
+            tally.Add(turret, 10d, false);
+            tally.Add(barracks, 4d, false);
+            tally.Add(barracks, 8d, true);
+            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
+            Assert.AreSame(barracks, ranking[0].part);
+            Assert.AreEqual(4d, ranking[0].siege, 0.0001d);
+            Assert.AreEqual(8d, ranking[0].unit, 0.0001d);
+            Assert.AreEqual(14d, tally.Siege, 0.0001d);
+            Assert.AreEqual(8d, tally.Unit, 0.0001d);
         }
 
         // 비우면 합계와 순위가 모두 사라진다
         [Test]
         public void Clear_AfterAdd_ResetsEverything()
         {
-            tally.Add(turret, 3d);
+            tally.Add(turret, 3d, false);
             tally.Clear();
             Assert.AreEqual(0d, tally.Total);
             Assert.AreEqual(0, tally.GetRanking().Count);

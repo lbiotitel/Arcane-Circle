@@ -69,10 +69,10 @@ namespace UISystem
 
         /// <summary>발동한 기물을 맨 아래 줄에 적는다, 조금 전에 같은 내용을 적었으면 그 줄의 횟수만 올린다.</summary>
         /// <param name="part">발동한 기물</param>
-        /// <param name="ability">발동한 능력, 포탑 공격이나 부대 출전이면 null</param>
+        /// <param name="ability">발동한 능력</param>
         private void HandlePartActed(PlacedPart part, PieceAbility ability)
         {
-            string text = $"<color=#{ColorUtility.ToHtmlStringRGB(GradeStyle.GetColor(part.Data.Grade))}>{part.Data.DisplayName}</color> 발동  {Describe(part.Data, ability)}";
+            string text = $"<color=#{ColorUtility.ToHtmlStringRGB(GradeStyle.GetColor(part.Data.Grade))}>{part.Data.DisplayName}</color> 발동  {KeywordText.WithIcons(AbilityText.ShortEffect(ability, part.Data))}";
             Row same = rows.Find(row => row.text == text && Time.time - row.start < mergeTime);
             if (same != null)
             {
@@ -87,16 +87,6 @@ namespace UISystem
             label.transform.SetAsLastSibling();
             label.gameObject.SetActive(true);
             rows.Add(new Row { label = label, text = text, start = Time.time, count = 1 });
-        }
-
-        /// <summary>발동한 효과를 쓴다.</summary>
-        /// <param name="data">기물</param>
-        /// <param name="ability">발동한 능력, 없으면 null</param>
-        /// <returns>키워드를 아이콘으로 바꾼 글</returns>
-        private static string Describe(WagonPartData data, PieceAbility ability)
-        {
-            if (ability != null) return KeywordText.WithIcons(AbilityText.ShortEffect(ability, data));
-            return data.Kind == EWagonPartKind.Turret ? "공격" : "부대 출전";
         }
 
         /// <summary>가장 먼저 적은 줄을 숨기고 다시 쓸 줄로 돌린다.</summary>

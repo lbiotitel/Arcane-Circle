@@ -17,13 +17,24 @@ namespace UISystem
         public void Show(DuelTally tally)
         {
             gameObject.SetActive(tally.Total > 0d);
-            totalText.text = $"{KeywordText.Icon("damage")} {tally.Total:N0}";
-            List<(PlacedPart part, double amount)> ranking = tally.GetRanking();
+            totalText.text = $"{KeywordText.Icon("damage")} {tally.Total:N0}  <size=60%>{Legend("공성", tally.Siege, rows[0].SiegeColor)} {Legend("대인", tally.Unit, rows[0].UnitColor)}</size>";
+            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
+            double most = ranking.Count > 0 ? ranking[0].siege + ranking[0].unit : 0d;
             for (int i = 0; i < rows.Count; i++)
             {
-                if (i < ranking.Count) rows[i].Show(ranking[i].part.Data, ranking[i].amount, (float)(ranking[i].amount / ranking[0].amount));
+                if (i < ranking.Count) rows[i].Show(ranking[i].part.Data, ranking[i].siege, ranking[i].unit, most);
                 else rows[i].gameObject.SetActive(false);
             }
+        }
+
+        /// <summary>막대와 같은 색으로 피해 종류와 합계를 쓴다.</summary>
+        /// <param name="name">피해 종류</param>
+        /// <param name="amount">합계</param>
+        /// <param name="color">막대 색</param>
+        /// <returns>색을 입힌 글</returns>
+        private static string Legend(string name, double amount, Color color)
+        {
+            return $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{name} {amount:N0}</color>";
         }
     }
 }
