@@ -55,7 +55,7 @@ namespace WagonSystem
                 for (int y = 0; y < DeckSize.y; y++)
                 {
                     Vector3 cell = new Vector3(x - center.x, 0f, y - center.y);
-                    Spawn(fortress.DeckModel, cell * RunnerWagon.CELL_SIZE + Vector3.up * bottom, 0f);
+                    Spawn(fortress.DeckModel, cell * WagonGrid.CELL_SIZE + Vector3.up * bottom, 0f);
                     if (fortress.RailModel == null) continue;
                     if (x == 0) SpawnRail(cell + Vector3.left * RAIL_INSET, 90f);
                     if (x == DeckSize.x - 1) SpawnRail(cell + Vector3.right * RAIL_INSET, 90f);
@@ -69,13 +69,13 @@ namespace WagonSystem
         /// <param name="angle">돌릴 각도 (도)</param>
         private void SpawnRail(Vector3 cell, float angle)
         {
-            Spawn(fortress.RailModel, cell * RunnerWagon.CELL_SIZE + Vector3.up * fortress.DeckTop, angle);
+            Spawn(fortress.RailModel, cell * WagonGrid.CELL_SIZE + Vector3.up * fortress.DeckTop, angle);
         }
 
         /// <summary>바닥 아래 몸통과 앞뒤 장식, 다리나 바퀴를 단다.</summary>
         private void BuildFortress()
         {
-            Vector2 half = (Vector2)DeckSize * (RunnerWagon.CELL_SIZE * 0.5f);
+            Vector2 half = (Vector2)DeckSize * (WagonGrid.CELL_SIZE * 0.5f);
             float bottom = fortress.DeckTop - FortressData.HeightOf(fortress.DeckModel) - FortressData.HeightOf(fortress.HullModel);
             Spawn(fortress.HullModel, Vector3.up * bottom, 0f);
             if (fortress.FrontModel != null) Spawn(fortress.FrontModel, new Vector3(0f, bottom, half.y - FortressData.BoundsOf(fortress.FrontModel).min.z), 0f);

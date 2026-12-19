@@ -44,7 +44,7 @@ namespace RunStates
         {
             if (decided)
             {
-                if (!leaving && context.Won && context.Wagon.IsSettled) Leave();
+                if (!leaving && context.Won && context.Wagon.Animation.IsSettled) Leave();
                 return;
             }
             if (fighting || !context.Duel.Approach(deltaTime)) return;
@@ -77,7 +77,7 @@ namespace RunStates
             context.Duel.SetFighting(false);
             context.WagonEntity.Refill();
             context.Duel.Collapse();
-            context.Wagon.SetSeated(false);
+            context.Wagon.Animation.SetSeated(false);
         }
 
         /// <summary>부서진 적을 두고 다시 걸으며, 적이 멀어지면 결과로 넘긴다.</summary>

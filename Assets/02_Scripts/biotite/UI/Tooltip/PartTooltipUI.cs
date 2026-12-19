@@ -16,7 +16,7 @@ namespace UISystem
         /// <param name="wagon">전투 스탯을 읽을 마차 모형</param>
         public void OpenUI(WagonLayout layout, PlacedPart part, RunnerWagon wagon)
         {
-            body.Show(part, $"{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagon.GetCombatStats(part), wagon.EnergyRegen));
+            body.Show(part, $"{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagon.FindBody(part)?.Action?.GetCombatStats(), wagon.EnergyRegen));
             Place();
         }
 

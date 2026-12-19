@@ -181,7 +181,7 @@ namespace RunSystem
             enemyWagon.SetFortress(faction.Fortress);
             enemyWagon.Rebuild(layout, playerSide, enemySide, false);
             new WagonStatApplier(enemyEntity.Stats).Apply(layout);
-            enemyWagon.ConfigureTurrets(layout);
+            enemyWagon.WagonStats.RefreshActions();
             enemyEntity.Refill();
             enemySide.Add(enemyEntity);
         }
@@ -199,9 +199,9 @@ namespace RunSystem
         /// <returns>둘 다 싸울 준비가 됐는지</returns>
         public bool SitDown()
         {
-            playerWagon.SetSeated(true);
-            enemyWagon.SetSeated(true);
-            return playerWagon.IsSettled && enemyWagon.IsSettled;
+            playerWagon.Animation.SetSeated(true);
+            enemyWagon.Animation.SetSeated(true);
+            return playerWagon.Animation.IsSettled && enemyWagon.Animation.IsSettled;
         }
 
         /// <summary>부서진 적 마차를 그 자리에서 기울인다.</summary>
@@ -388,7 +388,7 @@ namespace RunSystem
         private void PlayHit(RunnerWagon wagon, Wagon entity, DamageResult result)
         {
             RunnerPart struck = entity.Struck;
-            wagon.PlayHit(struck, result);
+            wagon.Animation.PlayHit(struck, result);
             if (result.Amount > 0d) damageText.Show((struck != null ? struck.TargetPoint : entity.TargetPoint).position, result, entity == playerEntity);
             if (result.HitWeight > 0) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
         }
@@ -397,7 +397,7 @@ namespace RunSystem
         /// <param name="duelEvent">일어난 사건</param>
         private void HandlePlayerTriggered(DuelEvent duelEvent)
         {
-            if (duelEvent.Trigger == ETrigger.Broken && enemyWagon.Layout.Rival != null) enemyWagon.RefreshStats();
+            if (duelEvent.Trigger == ETrigger.Broken && enemyWagon.Layout.Rival != null) enemyWagon.WagonStats.Refresh();
             abilities.Raise(duelEvent.On(EDuelSide.Player));
         }
 
@@ -414,7 +414,7 @@ namespace RunSystem
         /// <param name="duelEvent">일어난 사건</param>
         private void HandleEnemyTriggered(DuelEvent duelEvent)
         {
-            if (duelEvent.Trigger == ETrigger.Broken && playerWagon.Layout.Rival != null) playerWagon.RefreshStats();
+            if (duelEvent.Trigger == ETrigger.Broken && playerWagon.Layout.Rival != null) playerWagon.WagonStats.Refresh();
             abilities.Raise(duelEvent.On(EDuelSide.Enemy));
         }
 

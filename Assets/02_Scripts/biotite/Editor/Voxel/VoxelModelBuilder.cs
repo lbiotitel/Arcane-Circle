@@ -17,7 +17,7 @@ namespace EditorTools.Voxel
         private const string EMISSION_PATH = "Assets/06_Art/Textures/Voxel/VoxelPaletteEmission.png";
         private const string MATERIAL_PATH = "Assets/06_Art/Materials/Voxel.mat";
         private const int LEVEL_COUNT = 5;
-        private const float VOXEL_SIZE = RunnerWagon.CELL_SIZE / 12f;   // 격자 한 칸에 복셀 12개
+        private const float VOXEL_SIZE = WagonGrid.CELL_SIZE / 12f;   // 격자 한 칸에 복셀 12개
 
         /// <summary>모든 복셀 모형을 다시 굽는다.</summary>
         [MenuItem("Tools/Arcane Circle/Voxel/Bake All Models")]

@@ -1,4 +1,5 @@
 using System;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -25,5 +26,15 @@ namespace WagonSystem
         /// <summary>쉬지 않고 행동할 때 1초에 쓰는 행동력을 구한다.</summary>
         /// <returns>초당 행동력</returns>
         public double GetEnergyUse();
+
+        /// <summary>강화나 이웃 보너스가 바뀐 뒤 행동에 쓰는 스탯을 다시 건다.</summary>
+        public void RefreshStats();
+
+        /// <summary>실제로 싸울 때 쓰는 스탯을 구한다 (툴팁용).</summary>
+        /// <returns>전투 스탯</returns>
+        public StatContainer GetCombatStats();
+
+        /// <summary>대결이 끝나 이미 시작한 행동까지 치운다.</summary>
+        public void Cancel();
     }
 }

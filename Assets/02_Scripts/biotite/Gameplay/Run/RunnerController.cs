@@ -166,15 +166,15 @@ namespace RunSystem
             wagon.Rebuild(layout, duel.EnemySide, duel.PlayerSide, true);
             RefreshStats();
             viewCamera.Frame(wagon.Reach, wagon.DeckTop);
-            Vector2 grid = (Vector2)layout.GridSize * RunnerWagon.CELL_SIZE;
-            viewCamera.FramePrep(wagon.transform.TransformPoint(RunnerWagon.CellToLocal(layout, (Vector2)(layout.GridSize - Vector2Int.one) * 0.5f, wagon.DeckTop)), grid);
+            Vector2 grid = (Vector2)layout.GridSize * WagonGrid.CELL_SIZE;
+            viewCamera.FramePrep(wagon.transform.TransformPoint(WagonGrid.CellToLocal(layout, (Vector2)(layout.GridSize - Vector2Int.one) * 0.5f, wagon.DeckTop)), grid);
         }
 
         /// <summary>기물 스탯을 마차에 다시 걸고 포탑을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
         private void RefreshStats()
         {
             statApplier.Apply(layout);
-            wagon.ConfigureTurrets(layout);
+            wagon.WagonStats.RefreshActions();
             wagonEntity.Refill();
         }
 

@@ -126,9 +126,9 @@ namespace EditorTools.Voxel
         /// <param name="size">가로·세로 칸 수</param>
         private static void FrameCells(Camera camera, Vector2Int size)
         {
-            float cellHeight = RunnerWagon.CELL_SIZE * Mathf.Sin(BLOCK_PITCH * Mathf.Deg2Rad);   // 기울어 보이는 한 칸의 세로 길이
+            float cellHeight = WagonGrid.CELL_SIZE * Mathf.Sin(BLOCK_PITCH * Mathf.Deg2Rad);   // 기울어 보이는 한 칸의 세로 길이
             camera.orthographicSize = (size.y + 1) * cellHeight * 0.5f;
-            camera.aspect = size.x * RunnerWagon.CELL_SIZE / ((size.y + 1) * cellHeight);
+            camera.aspect = size.x * WagonGrid.CELL_SIZE / ((size.y + 1) * cellHeight);
             camera.transform.position = blockRotation * new Vector3(0f, cellHeight * 0.5f, -CAMERA_DISTANCE);
         }
 

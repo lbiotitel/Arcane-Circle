@@ -33,8 +33,8 @@ namespace RunStates
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
             context.Duel.Clear();
             context.WagonEntity.Refill();
-            context.Wagon.SetSteady(true);
-            context.Wagon.SetSeated(false);
+            context.Wagon.Animation.SetSteady(true);
+            context.Wagon.Animation.SetSeated(false);
             context.Treadmill.Speed = context.WalkSpeed();
             context.PlayerHUD.SetBattleVisible(false);
             context.InfoUI.Show(context.FactionOf(context.Faction), context.Wagon, context.WagonEntity, context.Layout, context.Wallet);
@@ -79,7 +79,7 @@ namespace RunStates
             context.InfoUI.Hide();
             context.RecordUI.Hide();
             context.PlayerHUD.SetBattleVisible(true);
-            context.Wagon.SetSteady(false);
+            context.Wagon.Animation.SetSteady(false);
             context.Camera.SetPrepView(false);
         }
 

@@ -19,8 +19,8 @@ namespace WagonSystem
             EquipmentStat scaled = new EquipmentStat(stat.Type, stat.ModType, stat.Value * context.Scale);
             RunnerWagon wagon = toEnemy ? context.Hostile : context.Wagon;
             if (wholeRun) context.Owner.Boosts.AddRun(scaled);
-            wagon.Boosts.AddDuel(scaled, duration, this);
-            wagon.RefreshStats();
+            wagon.WagonStats.Boosts.AddDuel(scaled, duration, this);
+            wagon.WagonStats.Refresh();
         }
 
         /// <summary>누구의 무슨 스탯인지 쓴다.</summary>

@@ -19,6 +19,8 @@ namespace WagonSystem
         private float attackRate;      // 지금 초당 공격 횟수
 
         private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
+        private readonly WagonLayout layout;   // 기물 스탯과 이웃 보너스를 읽을 조립 모델
+        private readonly List<EquipmentStat> bonuses = new List<EquipmentStat>();
         private readonly object statSource = new object();   // 기물 스탯·규칙·마차 성장분 수정자의 출처
         private bool firing;
 
@@ -66,6 +68,7 @@ namespace WagonSystem
             this.piece = piece;
             wagon = owner.WagonEntity;
             hostiles = owner.Hostiles;
+            layout = owner.Layout;
             head = body.Model.Find(MODEL_HEAD);
             muzzle = head.Find(MODEL_MUZZLE);
             motion = body.Model.GetComponentInChildren<TurretMotion>();
@@ -89,10 +92,10 @@ namespace WagonSystem
             return Role != ETurretRole.AntiUnit || hit is RunnerEscort;
         }
 
-        /// <summary>기물 스탯·보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
-        /// <param name="bonuses">기물·규칙 스탯</param>
-        public void Configure(IReadOnlyList<EquipmentStat> bonuses)
+        /// <summary>기물 스탯·강화·이웃 보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
+        public void RefreshStats()
         {
+            CollectBonuses();
             Stats.RemoveModifier(statSource);
             foreach (EquipmentStat stat in bonuses) Stats.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, statSource));
             foreach (EStatType type in Wagon.GrowthStats)
@@ -100,6 +103,29 @@ namespace WagonSystem
                 double growth = wagon.GetGrowth(type);
                 if (growth != 0d) Stats.AddModifier(type, new StatModifier(growth, EStatModType.Flat, statSource));
             }
+        }
+
+        /// <summary>기물 스탯(타워는 마차로 가서 뺀다)·강화·받은 이웃 보너스를 모은다.</summary>
+        private void CollectBonuses()
+        {
+            if (Part.Data.IsTower) bonuses.Clear();
+            else layout.GetPieceStats(Part, bonuses);
+            layout.AppendBoostStats(Part, bonuses);
+            layout.GetReceivedBonuses(Part, bonuses);
+            bonuses.RemoveAll(stat => WagonLayout.IsPartStat(stat.Type));
+        }
+
+        /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>
+        /// <returns>포탑 스탯</returns>
+        public StatContainer GetCombatStats()
+        {
+            return Stats;
+        }
+
+        /// <summary>쏘던 공격과 날아가던 투사체를 치운다.</summary>
+        public void Cancel()
+        {
+            Caster.Stop();
         }
 
         /// <summary>쉬지 않고 쏠 때 1초에 쓰는 행동력을 구한다.</summary>

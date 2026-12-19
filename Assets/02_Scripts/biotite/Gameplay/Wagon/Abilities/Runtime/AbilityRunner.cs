@@ -53,7 +53,7 @@ namespace WagonSystem
             enemy.Layout.SetRival(player.Layout);
             foreach (DuelTeam team in teams)
             {
-                if (team.Wagon != null) team.Wagon.RefreshStats();
+                if (team.Wagon != null) team.Wagon.WagonStats.Refresh();
                 foreach (RunnerPart body in team.Bodies)
                 {
                     double kept = body.Part.KeptShield;
@@ -79,7 +79,7 @@ namespace WagonSystem
                 if (teams[i] == null) continue;
                 foreach (RunnerPart body in teams[i].Bodies) body.KeepShield();
                 foreach (PlacedPart part in teams[i].Layout.Placed) part.ClearDuel();
-                if (teams[i].Wagon != null) teams[i].Wagon.Boosts.ClearDuel();
+                if (teams[i].Wagon != null) teams[i].Wagon.WagonStats.Boosts.ClearDuel();
                 teams[i].Layout.SetRival(null);
                 teams[i] = null;
             }
@@ -108,9 +108,9 @@ namespace WagonSystem
             TickTimers(deltaTime);
             for (int i = 0; i < teams.Length && active; i++)
             {
-                bool expired = teams[i].Wagon != null && teams[i].Wagon.Boosts.Tick(deltaTime);
+                bool expired = teams[i].Wagon != null && teams[i].Wagon.WagonStats.Boosts.Tick(deltaTime);
                 foreach (PlacedPart part in teams[i].Layout.Placed) expired |= part.Boosts.Tick(deltaTime);
-                if (expired && teams[i].Wagon != null) teams[i].Wagon.RefreshStats();
+                if (expired && teams[i].Wagon != null) teams[i].Wagon.WagonStats.Refresh();
             }
         }
 
@@ -383,7 +383,7 @@ namespace WagonSystem
             AbilityContext context = CreateContext(entry, duelEvent, targets);
             if (context.Owner == null) return;
             CollectTargets(entry.Ability, context.Team, context.Owner, duelEvent.Part, targets);
-            if (context.Wagon != null && entry.Owner != null && duelEvent.Trigger != ETrigger.Hit) context.Wagon.PlayTrigger(entry.Owner);
+            if (context.Wagon != null && entry.Owner != null && duelEvent.Trigger != ETrigger.Hit) context.Wagon.Animation.PlayTrigger(context.Wagon.FindBody(entry.Owner));
             if (entry.Owner != null) OnFired?.Invoke(entry.Side, entry.Owner, entry.Ability);
             int previousDepth = applyingDepth;
             applyingDepth = entry.Ability.IsAction ? -1 : depth;   // 본 행동이 일으킨 사건은 연쇄로 치지 않는다

@@ -22,7 +22,7 @@ namespace WagonSystem
                 if (wholeRun) body.Part.Boosts.AddRun(scaled);
                 else body.Part.Boosts.AddDuel(scaled, duration, this, max);
             }
-            context.Wagon.RefreshStats();
+            context.Wagon.WagonStats.Refresh();
         }
 
         /// <summary>올릴 스탯과 유지되는 동안을 쓴다.</summary>

@@ -74,6 +74,23 @@ namespace WagonSystem
             army.Spawn(part, part.UnitPiece, building.position, building.rotation, true);
         }
 
+        /// <summary>병사 스탯은 부대가 다시 걸어 할 일이 없다.</summary>
+        public void RefreshStats()
+        {
+        }
+
+        /// <summary>내보낼 병사의 스탯을 구한다.</summary>
+        /// <returns>병사 하나의 스탯</returns>
+        public StatContainer GetCombatStats()
+        {
+            return army.PreviewStats(part);
+        }
+
+        /// <summary>나간 병사는 마차가 부대째 치워 할 일이 없다.</summary>
+        public void Cancel()
+        {
+        }
+
         /// <summary>정리할 것이 없다.</summary>
         public void Dispose()
         {

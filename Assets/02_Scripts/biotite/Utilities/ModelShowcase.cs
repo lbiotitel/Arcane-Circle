@@ -76,7 +76,7 @@ namespace WagonSystem
                     Label(transform, new Vector3(-3f, 0f, row * ROW_GAP), EquipmentText.FactionName(piece.Faction), LABEL_SIZE * 2f);
                 }
                 Vector2Int size = piece.GetSize(0);
-                float width = size.x * RunnerWagon.CELL_SIZE;
+                float width = size.x * WagonGrid.CELL_SIZE;
                 float slot = Mathf.Max(SLOT_MIN, width + (piece is BarracksPieceData ? UNIT_GAP * 2f : 0f));
                 PlacePiece(piece, new Vector3(x + slot * 0.5f, 0f, row * ROW_GAP), width);
                 x += slot + SLOT_GAP + (piece is BarracksPieceData barracks ? GetUnitDistance(barracks) : 0f);   // 병사 옆 과녁 자리까지 비운다
@@ -107,7 +107,7 @@ namespace WagonSystem
             root.localPosition = position;
             Transform model = piece.Model != null ? Instantiate(piece.Model, root).transform : Placeholder(root, piece, width);
             string name = piece.Model != null ? piece.DisplayName : $"{piece.DisplayName}\n<size=70%>(모형 없음)</size>";
-            Label(root, new Vector3(0f, 0f, -piece.GetSize(0).y * RunnerWagon.CELL_SIZE * 0.5f - 0.6f), name, LABEL_SIZE);
+            Label(root, new Vector3(0f, 0f, -piece.GetSize(0).y * WagonGrid.CELL_SIZE * 0.5f - 0.6f), name, LABEL_SIZE);
             if (piece is BarracksPieceData barracks) PlaceUnit(root, barracks, width);
             if (piece is TurretPieceData turret) PlaceTurret(root, turret, model);
         }
@@ -121,7 +121,7 @@ namespace WagonSystem
         {
             Transform box = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
             box.SetParent(root, false);
-            box.localScale = new Vector3(width * 0.9f, 0.6f, piece.GetSize(0).y * RunnerWagon.CELL_SIZE * 0.9f);
+            box.localScale = new Vector3(width * 0.9f, 0.6f, piece.GetSize(0).y * WagonGrid.CELL_SIZE * 0.9f);
             box.localPosition = Vector3.up * 0.3f;
             box.GetComponent<Renderer>().material.color = piece.Color;
             return box;

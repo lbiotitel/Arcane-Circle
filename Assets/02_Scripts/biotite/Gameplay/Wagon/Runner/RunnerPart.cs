@@ -22,6 +22,7 @@ namespace WagonSystem
         public PlacedPart Part { get; private set; }
         public IPartAction Action { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
         public Transform Model { get; private set; }
+        private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 렌더러
         public StatusHolder Status => Part.Status;
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
@@ -57,14 +58,29 @@ namespace WagonSystem
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
             statusStats = new StatusStatApplier(Status, Stats);
             Action = part.Data.CreateAction(this, owner);
-            Vector2 size = (Vector2)part.Size * RunnerWagon.CELL_SIZE;
+            Vector2 size = (Vector2)part.Size * WagonGrid.CELL_SIZE;
             HalfWidth = size.x * 0.5f;
             HalfDepth = size.y * 0.5f;
             if (part.Cells.Count == part.Size.x * part.Size.y) AddBody(Vector2.zero, size);
-            else foreach (Vector2Int cell in part.Cells) AddBody(cell - (Vector2)(part.Size - Vector2Int.one) * 0.5f, Vector2.one * RunnerWagon.CELL_SIZE);
+            else foreach (Vector2Int cell in part.Cells) AddBody(cell - (Vector2)(part.Size - Vector2Int.one) * 0.5f, Vector2.one * WagonGrid.CELL_SIZE);
             center = new GameObject("AimPoint").transform;
             center.SetParent(transform, false);
             center.localPosition = Vector3.up * AIM_HEIGHT;
+        }
+
+        /// <summary>상점에서 집어 들면 자리의 모형을 숨기고, 놓으면 숨긴 것만 되돌린다.</summary>
+        /// <param name="on">집어 들었는지</param>
+        public void SetLifted(bool on)
+        {
+            foreach (Renderer hidden in liftedRenderers) if (hidden != null) hidden.enabled = true;
+            liftedRenderers.Clear();
+            if (!on) return;
+            foreach (Renderer shown in GetComponentsInChildren<Renderer>())
+            {
+                if (!shown.enabled) continue;
+                shown.enabled = false;
+                liftedRenderers.Add(shown);
+            }
         }
 
         /// <summary>판정 상자 하나를 단다.</summary>
@@ -73,7 +89,7 @@ namespace WagonSystem
         private void AddBody(Vector2 cellOffset, Vector2 size)
         {
             BoxCollider body = gameObject.AddComponent<BoxCollider>();
-            body.center = new Vector3(cellOffset.x * RunnerWagon.CELL_SIZE, BODY_HEIGHT * 0.5f, -cellOffset.y * RunnerWagon.CELL_SIZE);
+            body.center = new Vector3(cellOffset.x * WagonGrid.CELL_SIZE, BODY_HEIGHT * 0.5f, -cellOffset.y * WagonGrid.CELL_SIZE);
             body.size = new Vector3(size.x * BODY_INSET, BODY_HEIGHT, size.y * BODY_INSET);
             bodies.Add(body);
         }

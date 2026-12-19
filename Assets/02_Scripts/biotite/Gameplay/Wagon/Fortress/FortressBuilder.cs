@@ -6,7 +6,7 @@ namespace WagonSystem
     // 이동 요새를 만든다: 바닥·판자·난간을 깔고 몸통과 앞뒤 장식, 다리나 큰 바퀴, 옆문을 단다 (움직이지 않고 만든 것만 돌려준다)
     public class FortressBuilder
     {
-        private const float CELL_SIZE = RunnerWagon.CELL_SIZE;
+        private const float CELL_SIZE = WagonGrid.CELL_SIZE;
         private const float SIT_CLEARANCE = 0.03f;    // 앉았을 때 몸통과 땅 사이 틈 (m)
 
         private static readonly Vector2Int[] railSides = { Vector2Int.left, Vector2Int.right, Vector2Int.up };   // 난간을 놓을 변 (좌·우·뒤, 앞은 시야를 위해 비움)
@@ -190,7 +190,7 @@ namespace WagonSystem
         /// <returns>차체 로컬 위치</returns>
         private Vector3 CellToLocal(Vector2 cell, float height)
         {
-            return RunnerWagon.CellToLocal(layout, cell, height);
+            return WagonGrid.CellToLocal(layout, cell, height);
         }
     }
 }
