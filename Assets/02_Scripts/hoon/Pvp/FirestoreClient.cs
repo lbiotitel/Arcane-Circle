@@ -10,6 +10,7 @@ namespace Pvp
     public class FirestoreClient
     {
         public const int LIMIT = 10;   // 검색 한 번에 받을 최대 줄 수
+        public const int DUEL_LIMIT = 300;   // 대결 기록을 한 번에 받을 최대 줄 수
         private const string JSON = "application/json";
 
         private readonly string documentsUrl;
@@ -48,6 +49,16 @@ namespace Pvp
         {
             string write = FirestoreFormat.ToDuelWrite(Name(FirestoreFormat.DUEL_COLLECTION, Guid.NewGuid().ToString("N")), record, uid, opponentId, version);
             return await Commit(write, quotaId, idToken);
+        }
+
+        /// <summary>time이 after 이상인 대결 기록을 time 순으로 최대 300줄 받는다.</summary>
+        /// <param name="after">시작 서버 시각, 비우면 처음부터</param>
+        /// <param name="idToken">출입증</param>
+        /// <returns>대결 기록 목록, 실패면 null</returns>
+        public async UniTask<List<DuelRow>> QueryDuels(string after, string idToken)
+        {
+            string response = await PvpHttp.Send(documentsUrl + ":runQuery", UnityWebRequest.kHttpVerbPOST, FirestoreFormat.ToDuelQuery(after, DUEL_LIMIT), JSON, idToken, CancellationToken.None);
+            return FirestoreFormat.ParseDuels(response);
         }
 
         /// <summary>버전·판이 같고 트로피가 목록 안이며 rand가 from 이상인 줄을 rand 순으로 찾는다.</summary>

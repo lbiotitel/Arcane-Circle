@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "Game",
+        "Hoon.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
