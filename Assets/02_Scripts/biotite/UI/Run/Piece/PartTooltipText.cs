@@ -48,6 +48,44 @@ namespace UISystem
             return data.IsTower ? EquipmentText.TypeName(data) : $"{GradeStyle.GetName(data.Grade)} · {EquipmentText.TypeName(data)}";
         }
 
+        /// <summary>이 기물이 재료인 조합을 남은 재료와 결과로 한 줄씩 쓴다.</summary>
+        /// <param name="data">기물</param>
+        /// <param name="recipes">합체 목록</param>
+        /// <returns>예: "+ 군마 마구간 → 철갑 기병대", 없으면 빈 글</returns>
+        public static string Fusions(WagonPartData data, IReadOnlyList<FusionRecipe> recipes)
+        {
+            List<string> lines = new List<string>();
+            foreach (FusionRecipe recipe in recipes)
+            {
+                List<WagonPartData> others = new List<WagonPartData>(recipe.Materials);
+                if (!others.Remove(data)) continue;
+                string color = UnityEngine.ColorUtility.ToHtmlStringRGB(GradeStyle.GetColor(recipe.Result.Grade));
+                lines.Add($"+ {JoinNames(others)} → <color=#{color}>{recipe.Result.DisplayName}</color>");
+            }
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>이 기물이 결과인 조합의 재료를 한 줄씩 쓴다.</summary>
+        /// <param name="data">기물</param>
+        /// <param name="recipes">합체 목록</param>
+        /// <returns>예: "종자 막사 + 방패 정비공", 없으면 빈 글</returns>
+        public static string Sources(WagonPartData data, IReadOnlyList<FusionRecipe> recipes)
+        {
+            List<string> lines = new List<string>();
+            foreach (FusionRecipe recipe in recipes) if (recipe.Result == data) lines.Add(JoinNames(recipe.Materials));
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>기물 이름을 +로 잇는다.</summary>
+        /// <param name="pieces">기물들</param>
+        /// <returns>이은 글</returns>
+        private static string JoinNames(IReadOnlyList<WagonPartData> pieces)
+        {
+            List<string> names = new List<string>();
+            foreach (WagonPartData piece in pieces) names.Add(piece.DisplayName);
+            return string.Join(" + ", names);
+        }
+
         /// <summary>주는 스탯·골드·규칙·능력을 조건마다 한 구역으로 묶는다.</summary>
         /// <param name="data">기물</param>
         /// <param name="power">스탯과 규칙 수치에 곱할 배율</param>
