@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_RifleBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5069966196266193160, guid: 2b5baad0f497ab54b9ab208db4b6e58e, type: 3}
-  scale: 1.2
+  scale: 1.186
   spawnOrigin: 0
   motionType: 0
   duration: 0.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 3042878965240394866, guid: 0dcae828fcfbeea48a40dacd328bd265, type: 3}
-  impactScale: 0.5
+  impactScale: 0.202
   impactLifetime: 2

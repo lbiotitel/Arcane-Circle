@@ -3,25 +3,28 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using ResourceSystem;
 using RunSystem;
+using Skills;
 using Stats;
 using TMPro;
 using UnityEngine;
 
 namespace WagonSystem
 {
-    // 모델 씬: 기물 데이터를 모두 불러와 종족마다 한 줄로 늘어놓고, 막사 옆에는 병사를, 포탑 앞에는 과녁을 둔다
+    // 모델 씬: 기물 데이터를 모두 불러와 종족마다 한 줄로 늘어놓고, 막사 옆에는 과녁을 때리는 병사를, 포탑 앞에는 과녁을 둔다
     public class ModelShowcase : MonoBehaviour
     {
         private const float SLOT_MIN = 2.6f;        // 기물 한 자리의 최소 폭 (m)
         private const float SLOT_GAP = 1.2f;        // 기물 사이 여백 (m)
         private const float ROW_GAP = 8f;           // 종족 줄 사이 (m)
         private const float UNIT_GAP = 0.9f;        // 막사 옆 병사까지 거리 (m)
-        private const float AIR_HEIGHT = 2.5f;      // 공중군을 띄울 높이 (m)
-        private const float TARGET_DISTANCE = 3f;   // 포탑 뒤 과녁까지 거리 (m)
+        private const float AIR_HEIGHT = 1.4f;      // 공중군을 띄울 높이, 전투와 같다 (m)
+        private const float TARGET_DISTANCE = 3f;   // 포탑·원거리 병사와 과녁 사이 거리 (m)
+        private const float MELEE_DISTANCE = 0.6f;  // 근접 병사와 과녁 사이 거리 (m)
         private const float LABEL_SIZE = 2.2f;      // 이름 글자 크기
         private const string MODEL_HEAD = "Head";
         private const string MODEL_MUZZLE = "Muzzle";
         private const string MODEL_SPRITE = "Model";   // 병사 프리팹의 그림 자식 이름
+        private const string MODEL_HAND = "Hand";      // 병사 프리팹의 공격 VFX가 나오는 자식 이름
 
         private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
 
@@ -47,6 +50,7 @@ namespace WagonSystem
         /// <returns>작업</returns>
         private async UniTaskVoid LoadAsync()
         {
+            await StatusFactory.LoadAsync();
             await resources.LoadAsync(Defines.Resource.Label.PIECE_BOOK);
             loaded = true;
             if (this == null) return;
@@ -75,7 +79,7 @@ namespace WagonSystem
                 float width = size.x * RunnerWagon.CELL_SIZE;
                 float slot = Mathf.Max(SLOT_MIN, width + (piece is BarracksPieceData ? UNIT_GAP * 2f : 0f));
                 PlacePiece(piece, new Vector3(x + slot * 0.5f, 0f, row * ROW_GAP), width);
-                x += slot + SLOT_GAP;
+                x += slot + SLOT_GAP + (piece is BarracksPieceData barracks ? GetUnitDistance(barracks) : 0f);   // 병사 옆 과녁 자리까지 비운다
             }
         }
 
@@ -123,7 +127,7 @@ namespace WagonSystem
             return box;
         }
 
-        /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세운다, 공중군은 하늘에 띄우고 날개를 단다.</summary>
+        /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세우고 오른쪽 과녁을 공격하게 한다, 공중군은 하늘에 띄우고 날개를 단다.</summary>
         /// <param name="root">막사 루트</param>
         /// <param name="barracks">막사 기물</param>
         /// <param name="width">막사 좌우 폭 (m)</param>
@@ -142,6 +146,47 @@ namespace WagonSystem
             UnitWings wings = model.GetComponentInChildren<UnitWings>(true);
             wings.SetFaction(barracks.Faction);
             wings.gameObject.SetActive(barracks.UnitMove == EUnitMove.Flying);
+            SkillVfxData vfx = barracks.UnitAttack != null ? barracks.UnitAttack.Vfx : null;
+            if (vfx == null || vfx.Prefab == null) return;
+            Transform hand = new GameObject(MODEL_HAND).transform;
+            hand.SetParent(unit, false);
+            hand.localPosition = Quaternion.Euler(0f, 90f, 0f) * escortPrefab.transform.Find(MODEL_HAND).localPosition;   // 전투 병사는 앞(Z)을, 여기서는 오른쪽을 본다
+            Transform target = CreateTarget(root, new Vector3(unit.localPosition.x + GetUnitDistance(barracks), 0.25f, 0f), new Vector3(0.2f, 0.25f, 0.2f));
+            ShowcaseShooter shooter = unit.gameObject.AddComponent<ShowcaseShooter>();
+            shooter.Init(hand, target);
+            float speed = (float)barracks.UnitStats.GetBaseValue(EStatType.AttackSpeed);
+            unit.gameObject.AddComponent<ShowcaseUnit>().Init(vfx, shooter, animator, speed, airborne && !IsRanged(barracks));
+        }
+
+        /// <summary>병사가 과녁에서 떨어져 설 거리를 구한다.</summary>
+        /// <param name="barracks">막사 기물</param>
+        /// <returns>거리 (m)</returns>
+        private static float GetUnitDistance(BarracksPieceData barracks)
+        {
+            return IsRanged(barracks) ? TARGET_DISTANCE : MELEE_DISTANCE;
+        }
+
+        /// <summary>병사의 공격 VFX가 날아가는지 확인한다.</summary>
+        /// <param name="barracks">막사 기물</param>
+        /// <returns>원거리 공격인지</returns>
+        private static bool IsRanged(BarracksPieceData barracks)
+        {
+            return barracks.UnitAttack != null && barracks.UnitAttack.Vfx != null && barracks.UnitAttack.Vfx.MotionType != ESkillMotionType.Impact;
+        }
+
+        /// <summary>과녁 원기둥을 세운다.</summary>
+        /// <param name="root">기물 루트</param>
+        /// <param name="position">루트 기준 가운데 자리</param>
+        /// <param name="scale">크기</param>
+        /// <returns>과녁</returns>
+        private static Transform CreateTarget(Transform root, Vector3 position, Vector3 scale)
+        {
+            Transform target = GameObject.CreatePrimitive(PrimitiveType.Cylinder).transform;
+            target.name = "Target";
+            target.SetParent(root, false);
+            target.localPosition = position;
+            target.localScale = scale;
+            return target;
         }
 
         /// <summary>포탑 뒤에 과녁을 세우고 모형의 머리·포구로 쏘는 연출을 붙인다.</summary>
@@ -150,15 +195,13 @@ namespace WagonSystem
         /// <param name="model">놓은 모형</param>
         private static void PlaceTurret(Transform root, TurretPieceData turret, Transform model)
         {
-            Transform target = GameObject.CreatePrimitive(PrimitiveType.Cylinder).transform;
-            target.name = "Target";
-            target.SetParent(root, false);
-            target.localPosition = new Vector3(0f, 0.4f, TARGET_DISTANCE);
-            target.localScale = new Vector3(0.35f, 0.4f, 0.35f);
+            Transform target = CreateTarget(root, new Vector3(0f, 0.4f, TARGET_DISTANCE), new Vector3(0.35f, 0.4f, 0.35f));
             Transform head = model.Find(MODEL_HEAD);
             Transform muzzle = head != null ? head.Find(MODEL_MUZZLE) : null;
             float speed = (float)turret.TurretStats.GetBaseValue(EStatType.AttackSpeed);
-            root.gameObject.AddComponent<ShowcaseTurret>().Init(turret.Attack, head, muzzle != null ? muzzle : model, target, speed);
+            ShowcaseShooter shooter = root.gameObject.AddComponent<ShowcaseShooter>();
+            shooter.Init(muzzle != null ? muzzle : model, target);
+            root.gameObject.AddComponent<ShowcaseTurret>().Init(turret.Attack, head, shooter, target, speed);
         }
 
         /// <summary>바닥에 눕혀 카메라 쪽으로 기운 이름 글자를 놓는다.</summary>

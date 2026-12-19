@@ -7,7 +7,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 도감의 기물 한 칸, 그림·이름·등급 색 줄을 그리고 마우스 올림을 알린다
+    // 기물 한 칸 (도감과 종족 선택이 함께 쓴다), 그림·이름·등급 색 줄을 그리고 마우스 올림을 알린다
     public class PieceBookCell : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Image icon;

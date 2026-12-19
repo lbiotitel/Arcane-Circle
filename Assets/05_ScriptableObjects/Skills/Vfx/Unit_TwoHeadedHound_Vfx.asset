@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_TwoHeadedHound_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2109998142212410232, guid: 79a72aec277cd6b45916cbaa19a75d93, type: 3}
-  scale: 0.19
+  prefab: {fileID: 2054454546943616397, guid: ffd89c296473ef74380afa6108f4bde8, type: 3}
+  scale: 0.422
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 3817019537890429252, guid: a69bcb8141184754abfbc0ef5a5bec64, type: 3}
+  impactScale: 0.184
   impactLifetime: 2

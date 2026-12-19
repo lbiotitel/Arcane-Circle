@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_RapidArchers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7556759809137686651, guid: 6bd8228afdec6be42b1db8fe12836037, type: 3}
-  scale: 1.2
+  prefab: {fileID: 7294588270708227984, guid: 942594f8745696649a92532536ad5dcb, type: 3}
+  scale: 0.7
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1407408098065577345, guid: e98b262c8f2edef4d94cf4234f9ff426, type: 3}
-  impactScale: 0.35
+  impactPrefab: {fileID: 6890425677728525888, guid: 35a40844e58ca1c478c876455978ce9c, type: 3}
+  impactScale: 0.287
   impactLifetime: 2

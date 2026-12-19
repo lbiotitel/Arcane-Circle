@@ -8,7 +8,7 @@ namespace WagonSystem
     [Serializable]
     public class GoldEffect : AbilityEffect
     {
-        [SerializeField, Min(0f)] private double amount = 1d;
+        [SerializeField, Min(0f)] private double amount = 1d;   // 한 번에 얻는 골드
         [SerializeField, Min(0f)] private double limit = 5d;   // 대결마다 얻을 수 있는 최대
 
         /// <summary>남은 한도 안에서 골드를 얻는다.</summary>

@@ -10,10 +10,10 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·시작 기물·패시브를 보여 주며 계약·뒤로를 알린다
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·패시브·이동 요새·시작 기물을 보여 주며 계약·뒤로를 알린다
     public class FactionSelectUI : MonoBehaviour
     {
-        private const float PANEL_TINT = 0.45f;   // 왕 뒤 면에 섞을 종족색 비율
+        private const float PANEL_TINT = 0.45f;   // 왕과 요새 뒤 면에 섞을 종족색 비율
 
         private static readonly Color DarkBase = new Color(0.03f, 0.05f, 0.09f, 1f);
         private static readonly Color SelectedPlate = new Color(0.36f, 0.52f, 0.8f, 1f);
@@ -45,8 +45,11 @@ namespace UISystem
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button backButton;
 
-        [SerializeField] private List<PieceView> starterPieces = new List<PieceView>();   // 갖고 시작하는 기물, 첫째가 타워
         [SerializeField] private TMP_Text passiveText;
+        [SerializeField] private FactionFortressView fortressView;
+
+        [SerializeField] private List<PieceBookCell> starterPieces = new List<PieceBookCell>();   // 갖고 시작하는 기물, 첫째가 타워
+        [SerializeField] private PartInfoTooltip tooltip;
 
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
         public event Action OnBack;                  // 타이틀로 돌아감
@@ -76,6 +79,11 @@ namespace UISystem
             kingTemplate.gameObject.SetActive(false);
             confirmButton.onClick.AddListener(HandleConfirm);
             backButton.onClick.AddListener(HandleBack);
+            foreach (PieceBookCell piece in starterPieces)
+            {
+                piece.OnHoverEntered += ShowTooltip;
+                piece.OnHoverExited += tooltip.Hide;
+            }
             bigKingRect = (RectTransform)bigKing.transform;
             bigKingHome = bigKingRect.anchoredPosition;
             root.SetActive(false);
@@ -87,6 +95,11 @@ namespace UISystem
             foreach (Button button in kingButtons) button.onClick.RemoveAllListeners();
             confirmButton.onClick.RemoveListener(HandleConfirm);
             backButton.onClick.RemoveListener(HandleBack);
+            foreach (PieceBookCell piece in starterPieces)
+            {
+                piece.OnHoverEntered -= ShowTooltip;
+                piece.OnHoverExited -= tooltip.Hide;
+            }
             switchSequence?.Kill();
         }
 
@@ -103,13 +116,16 @@ namespace UISystem
             switchSequence?.Complete();
         }
 
-        /// <summary>창을 닫는다.</summary>
+        /// <summary>요새 촬영과 툴팁을 끄고 창을 닫는다.</summary>
         public void Hide()
         {
+            selected = null;   // 다시 열 때 요새를 새로 세운다
+            fortressView.Hide();
+            tooltip.Hide();
             root.SetActive(false);
         }
 
-        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·시작 기물·패시브를 바꾸고 고른 왕 칸만 밝힌다.</summary>
+        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·패시브·이동 요새·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
         private void Select(FactionData faction)
         {
@@ -130,7 +146,9 @@ namespace UISystem
             summaryText.text = faction.Summary;
             for (int i = 0; i < starterPieces.Count; i++) starterPieces[i].Show(faction.Starters[i]);
             passiveText.text = string.Join("\n", faction.Passives.Select(passive => AbilityText.Line(passive)));
-            PlaySwitch(FactionStyle.GetColor(faction.Faction), kingButtons[index].transform.localPosition);
+            Color color = FactionStyle.GetColor(faction.Faction);
+            fortressView.Show(faction, Color.Lerp(DarkBase, color, PANEL_TINT));
+            PlaySwitch(color, kingButtons[index].transform.localPosition);
         }
 
         /// <summary>큰 왕을 옆에서 밀어 넣고 괄호를 고른 칸으로 옮기며 종족색으로 물들인다.</summary>
@@ -145,6 +163,13 @@ namespace UISystem
                 .Join(selectFrame.DOLocalMove(framePosition, switchDuration).SetEase(Ease.OutCubic))
                 .Join(DOTween.To(() => accentPanel.color, value => accentPanel.color = value, Color.Lerp(DarkBase, color, PANEL_TINT), switchDuration))
                 .Join(DOTween.To(() => accentLine.color, value => accentLine.color = value, color, switchDuration));
+        }
+
+        /// <summary>마우스를 올린 기물의 설명을 사진 옆에 띄운다.</summary>
+        /// <param name="piece">마우스를 올린 기물</param>
+        private void ShowTooltip(PieceBookCell piece)
+        {
+            tooltip.Show((RectTransform)piece.transform, piece.Data, false);
         }
 
         /// <summary>고른 종족과 계약을 알린다.</summary>

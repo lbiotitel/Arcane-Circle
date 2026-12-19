@@ -1,0 +1,49 @@
+using System.Collections.Generic;
+using UnityEngine;
+using WagonSystem;
+
+namespace UISystem
+{
+    // 기물 툴팁 옆에 붙는 조합 상자, 이 기물로 하는 합체와 이 기물을 만드는 법을 늘어놓는다
+    public class FusionPanelView : MonoBehaviour
+    {
+        private const float GAP = 8f;   // 툴팁과 상자 사이 (UI 단위)
+
+        [SerializeField] private TooltipSection fusionSection;   // 이 기물이 재료인 조합
+        [SerializeField] private TooltipSection sourceSection;   // 이 기물이 결과인 조합
+
+        public Vector2 Size => gameObject.activeSelf ? ((RectTransform)transform).rect.size + new Vector2(GAP, 0f) : Vector2.zero;   // 툴팁 옆에 더 차지하는 크기
+
+        /// <summary>기물의 조합을 그리고 하나도 없으면 상자를 끈다.</summary>
+        /// <param name="data">기물</param>
+        public void Show(WagonPartData data)
+        {
+            IReadOnlyList<FusionRecipe> recipes = Managers.Resource.TryGet(Defines.Resource.Data.FUSION_TABLE, out FusionTable table) ? table.Recipes : System.Array.Empty<FusionRecipe>();
+            string fusions = PartTooltipText.Fusions(data, recipes);
+            string sources = PartTooltipText.Sources(data, recipes);
+            gameObject.SetActive(fusions.Length > 0 || sources.Length > 0);
+            ShowSection(fusionSection, "합체", fusions);
+            ShowSection(sourceSection, "만드는 법", sources);
+        }
+
+        /// <summary>툴팁의 왼쪽이나 오른쪽에 위를 맞춰 붙인다.</summary>
+        /// <param name="left">왼쪽에 붙일지</param>
+        public void SetSide(bool left)
+        {
+            RectTransform rect = (RectTransform)transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(left ? 0f : 1f, 1f);
+            rect.pivot = new Vector2(left ? 1f : 0f, 1f);
+            rect.anchoredPosition = new Vector2(left ? -GAP : GAP, 0f);
+        }
+
+        /// <summary>구역에 글을 쓰고 글이 없으면 끈다.</summary>
+        /// <param name="section">구역</param>
+        /// <param name="title">제목</param>
+        /// <param name="text">조합 글</param>
+        private static void ShowSection(TooltipSection section, string title, string text)
+        {
+            if (text.Length > 0) section.Show(new TooltipBlock(ETooltipBlock.Effect, title, text));
+            else section.gameObject.SetActive(false);
+        }
+    }
+}

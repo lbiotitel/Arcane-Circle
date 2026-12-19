@@ -8,6 +8,8 @@ namespace UISystem
     {
         [SerializeField] private PartTooltipBody body;
 
+        protected override Vector2 SideSize => body.SideSize;
+
         /// <summary>기물 정보를 그리고 마우스 옆에 놓는다.</summary>
         /// <param name="layout">기물이 놓인 마차 조립 모델</param>
         /// <param name="part">놓인 기물</param>
@@ -16,6 +18,13 @@ namespace UISystem
         {
             body.Show(part, $"{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagon.GetCombatStats(part), wagon.EnergyRegen));
             Place();
+        }
+
+        /// <summary>조합 상자를 본문의 왼쪽이나 오른쪽에 붙인다.</summary>
+        /// <param name="left">왼쪽에 붙일지</param>
+        protected override void SetSide(bool left)
+        {
+            body.SetSide(left);
         }
     }
 }

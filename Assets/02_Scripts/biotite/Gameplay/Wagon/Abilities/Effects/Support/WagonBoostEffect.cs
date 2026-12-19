@@ -7,10 +7,10 @@ namespace WagonSystem
     [Serializable]
     public class WagonBoostEffect : AbilityEffect
     {
-        [SerializeField] private EquipmentStat stat;
+        [SerializeField] private EquipmentStat stat;   // 마차에 걸 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
         [SerializeField] private bool wholeRun;             // 이 기물이 있는 동안 판이 끝날 때까지 남는지
-        [SerializeField] private bool toEnemy;
+        [SerializeField] private bool toEnemy;   // 우리 대신 적 마차에 걸지
 
         /// <summary>마차에 강화를 걸고 스탯을 다시 계산한다.</summary>
         /// <param name="context">발동 정보</param>

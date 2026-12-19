@@ -7,7 +7,7 @@ namespace WagonSystem
     [Serializable]
     public class StealShieldEffect : AbilityEffect
     {
-        [SerializeField, Min(0f)] private double amount = 10d;
+        [SerializeField, Min(0f)] private double amount = 10d;   // 빼앗을 보호막의 최대 양
 
         /// <summary>맞은 기물의 보호막을 빼앗아 자기에게 준다.</summary>
         /// <param name="context">발동 정보</param>

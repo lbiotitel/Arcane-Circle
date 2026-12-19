@@ -44,6 +44,7 @@ namespace RunSystem
         public RunRecordUI RecordUI { get; set; }   // 준비 화면 오른쪽 위 라운드·승리·생명
         public DuelSpeedUI SpeedUI { get; set; }       // 대결 중 배속 버튼
         public DuelClockUI ClockUI { get; set; }       // 대결 중 싸운 시간
+        public DuelLogUI LogUI { get; set; }           // 대결 중 발동한 우리 기물
         public EnemyHudUI EnemyHud { get; set; }       // 대결 중 적 마차 체력·행동력
         public DuelOutcomeUI OutcomeUI { get; set; }   // 대결 결과·정산 창
         public MatchmakingUI MatchUI { get; set; }     // 매칭 기다림·매칭 완료 창

@@ -35,6 +35,7 @@ namespace RunStates
             context.SpeedUI.Show();
             context.EnemyHud.Show(context.Duel.EnemyEntity);
             context.ClockUI.Show(context.Duel);
+            context.LogUI.Show(context.Duel);
         }
 
         /// <summary>적 요새가 나란해지면 멈춰 앉고 문이 열리면 싸움을 켜며, 이긴 뒤 다 일어서면 다시 걷는다.</summary>
@@ -63,6 +64,7 @@ namespace RunStates
             context.SpeedUI.Hide();
             context.EnemyHud.Hide();
             context.ClockUI.Hide();
+            context.LogUI.Hide();
         }
 
         /// <summary>이기면 늦게 온 투사체에 지지 않게 체력을 채우고 적을 무너뜨린 뒤 일어선다.</summary>

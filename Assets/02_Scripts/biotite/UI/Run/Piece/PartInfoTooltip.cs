@@ -39,10 +39,15 @@ namespace UISystem
             Vector2 max = parent.InverseTransformPoint(corners[2]);
             Vector2 half = rect.rect.size * 0.5f;
             Vector2 center = (min + max) * 0.5f;
-            if (above) center.y = max.y + GAP_ABOVE + half.y;
-            else center.x = max.x + GAP + rect.rect.width + MARGIN <= parent.rect.max.x ? max.x + GAP + half.x : min.x - GAP - half.x;
-            Vector2 limitMin = parent.rect.min + half + Vector2.one * MARGIN;
-            Vector2 limitMax = parent.rect.max - half - Vector2.one * MARGIN;
+            Vector2 side = body.SideSize;
+            float drop = Mathf.Max(0f, side.y - rect.rect.height);   // 조합 상자가 본문보다 아래로 내려오는 길이
+            float anchorRight = above ? center.x + half.x : max.x + GAP + rect.rect.width;
+            bool left = anchorRight + side.x + MARGIN > parent.rect.max.x;   // 조합 상자까지 오른쪽에 안 들어가면 왼쪽에 붙인다
+            if (above) center.y = max.y + GAP_ABOVE + drop + half.y;
+            else center.x = left ? min.x - GAP - half.x : max.x + GAP + half.x;
+            body.SetSide(left);
+            Vector2 limitMin = parent.rect.min + half + Vector2.one * MARGIN + new Vector2(left ? side.x : 0f, drop);
+            Vector2 limitMax = parent.rect.max - half - Vector2.one * MARGIN - new Vector2(left ? 0f : side.x, 0f);
             rect.localPosition = new Vector2(Mathf.Clamp(center.x, limitMin.x, limitMax.x), Mathf.Clamp(center.y, limitMin.y, limitMax.y));
         }
 

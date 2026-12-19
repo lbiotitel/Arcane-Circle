@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_TwinGarrison_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5892535414623248769, guid: 7d69132bfc621db4c87f82f69e48768f, type: 3}
-  scale: 0.165
+  prefab: {fileID: 5892535414623248769, guid: 20e808143516c2c43a0a2b491a36622d, type: 3}
+  scale: 0.169
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 6092856115332480252, guid: 4924d20e322e27745ba21e7669caf883, type: 3}
+  impactScale: 0.137
   impactLifetime: 2

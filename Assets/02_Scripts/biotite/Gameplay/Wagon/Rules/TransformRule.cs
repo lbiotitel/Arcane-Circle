@@ -8,9 +8,9 @@ namespace WagonSystem
     [Serializable]
     public class TransformRule : PieceRule
     {
-        [SerializeField, Min(1)] private int rounds = 3;
+        [SerializeField, Min(1)] private int rounds = 3;   // 변하기까지 놓아 둘 판 수
         [SerializeField] private WagonPartData result;        // 변할 기물, 비우면 그 등급에서 무작위
-        [SerializeField] private EItemGrade randomGrade;
+        [SerializeField] private EItemGrade randomGrade;   // result가 비었을 때 무작위로 고를 기물 등급
 
         public int Rounds => rounds;
         public override bool CountsRounds => true;

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_GargoyleNest_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2109998142212410232, guid: 79a72aec277cd6b45916cbaa19a75d93, type: 3}
-  scale: 0.19
+  prefab: {fileID: 7164147463025880654, guid: 22f3128ee17a22e47b2fe33c035e5461, type: 3}
+  scale: 0.211
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 1410645606595578238, guid: d3ba390439e887c4aa3c852d483fc495, type: 3}
+  impactScale: 0.131
   impactLifetime: 2

@@ -34,6 +34,7 @@ namespace WagonSystem
         public event Action<RunnerPart, double> OnHpChanged;     // 회복으로 체력이 바뀜 (회복한 양)
         public event Action<RunnerPart> OnShieldChanged;         // 보호막 양이 바뀜
         public event Action<RunnerPart, double> OnShielded;      // 보호막을 얻음 (얻은 양)
+        public event Action<RunnerPart> OnInvincibleChanged;     // 무적이 시작되거나 끝남 (무적인 채 부서져도 알린다)
 
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
         public float HalfDepth { get; private set; }   // 앞뒤 절반 폭 (m)
@@ -96,7 +97,7 @@ namespace WagonSystem
         /// <summary>무적·상태이상의 시간을 재고 화상·독 피해를 받는다.</summary>
         private void Update()
         {
-            invincibleLeft -= Time.deltaTime;
+            SetInvincible(invincibleLeft - Time.deltaTime);
             (double burn, double poison) = Status.Tick(Time.deltaTime);
             TakeDot(burn, EStatus.Burn, EDamageKind.Burn);
             TakeDot(poison, EStatus.Poison, EDamageKind.Poison);
@@ -118,7 +119,7 @@ namespace WagonSystem
             MaxHp = maxHp;
             Hp = maxHp;
             Part.IsBroken = maxHp <= 0d;
-            invincibleLeft = 0f;
+            SetInvincible(0f);
             freeHits = 0;
             SetShield(0d);
         }
@@ -192,6 +193,7 @@ namespace WagonSystem
                 Part.IsBroken = true;
                 Status.Clear();
                 SetShield(0d);
+                if (IsInvincible) OnInvincibleChanged?.Invoke(this);
             }
             return amount - taken;
         }
@@ -242,7 +244,7 @@ namespace WagonSystem
         /// <param name="seconds">시간 (초)</param>
         public void MakeInvincible(float seconds)
         {
-            invincibleLeft = Mathf.Max(invincibleLeft, seconds);
+            SetInvincible(Mathf.Max(invincibleLeft, seconds));
         }
 
         /// <summary>남은 보호막 중 다음 대결로 가져갈 만큼 적어 둔다.</summary>
@@ -259,6 +261,15 @@ namespace WagonSystem
         {
             if (Turret != null) Turret.FireNow(count, multiplier, wait);
             if (Barracks != null) for (int i = 0; i < count; i++) Barracks.CallSquad();
+        }
+
+        /// <summary>남은 무적 시간을 바꾸고, 무적이 시작되거나 끝나면 알린다.</summary>
+        /// <param name="seconds">남은 시간 (초)</param>
+        private void SetInvincible(float seconds)
+        {
+            bool before = IsInvincible;
+            invincibleLeft = seconds;
+            if (before != IsInvincible) OnInvincibleChanged?.Invoke(this);
         }
 
         /// <summary>보호막 양을 바꾸고 알린다.</summary>

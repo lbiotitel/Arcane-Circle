@@ -19,6 +19,7 @@ public static class Defines
             public const string TITLE = "Title";
             public const string RUN_SCENE = "RunScene";
             public const string PIECE_BOOK = "PieceBook";   // 타이틀에서 도감을 연 동안만 올리는 기물
+            public const string STATUS = "Status";          // 첫 씬 전에 올리고 내리지 않는 상태이상 데이터
         }
 
         // 오디오 클립 주소
@@ -36,6 +37,7 @@ public static class Defines
         {
             public const string DEFAULT_STATS = "Data/DefaultStats";
             public const string RUN_MAP = "Data/Run/RunMap";               // 판 규칙
+            public const string FUSION_TABLE = "Data/Run/FusionTable";     // 합체 조합 목록
             public const string WAGON_DATA = "Data/Run/WagonData";         // 요새 초기 스탯·격자 규격
             public const string ENEMY_WAGONS = "Data/Run/EnemyWagons";     // 저장된 적 배치 (JSON)
         }

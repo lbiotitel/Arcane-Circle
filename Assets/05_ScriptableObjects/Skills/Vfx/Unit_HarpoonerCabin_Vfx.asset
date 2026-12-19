@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_HarpoonerCabin_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2593062369330208301, guid: 7e904a23be6fb46479f811b7b73e0b45, type: 3}
-  scale: 1.2
+  prefab: {fileID: 2661269240583873728, guid: cb32a8dd7924e93408dee617a7f634ed, type: 3}
+  scale: 0.6
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 770485135891298848, guid: f2a8abb18db8c8e4e9d9f236c500b1ad, type: 3}
-  impactScale: 0.4
+  impactPrefab: {fileID: 3339383670812066806, guid: 78bd74353e2564f42b09d085c1e2e592, type: 3}
+  impactScale: 0.149
   impactLifetime: 2

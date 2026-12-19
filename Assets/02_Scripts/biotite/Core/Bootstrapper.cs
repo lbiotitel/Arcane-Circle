@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using SceneSystem;
 using UnityEngine;
+using WagonSystem;
 
 // Bootstrap 씬 진입점, Managers 초기화가 끝나면 첫 씬을 additive로 쌓는다
 public class Bootstrapper : MonoBehaviour
@@ -8,14 +9,21 @@ public class Bootstrapper : MonoBehaviour
     [SerializeField] private EScene firstScene = EScene.Title;
     [SerializeField] private FadeOverlay fadeOverlay;
 
-    /// <summary>모든 Awake(Managers 초기화)가 끝난 뒤 오버레이를 등록하고 첫 씬의 라벨을 로드해 전환한다.</summary>
+    /// <summary>모든 Awake(Managers 초기화)가 끝난 뒤 첫 씬을 띄우기 시작한다.</summary>
     private void Start()
     {
+        LoadFirstScene().Forget();
+    }
+
+    /// <summary>오버레이를 등록하고 상태이상 데이터를 올린 뒤 첫 씬의 라벨을 로드해 전환한다.</summary>
+    /// <returns>작업</returns>
+    private async UniTaskVoid LoadFirstScene()
+    {
         Managers.Scene.SetOverlay(fadeOverlay);
-        Managers.Scene.NewTransition()
+        await StatusFactory.LoadAsync();
+        await Managers.Scene.NewTransition()
             .LoadResources(firstScene.ToString())   // 라벨 이름은 씬 이름과 같다
             .LoadScene(firstScene)
-            .RunAsync()
-            .Forget();
+            .RunAsync();
     }
 }

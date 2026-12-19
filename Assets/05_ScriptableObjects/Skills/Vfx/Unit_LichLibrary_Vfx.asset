@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_LichLibrary_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.36
+  scale: 0.254
   spawnOrigin: 0
   motionType: 0
   duration: 0.45
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 8006176424177079038, guid: 1c5413252b1d58444849b6a1a8c58028, type: 3}
-  impactScale: 0.26
+  impactScale: 0.068
   impactLifetime: 2

@@ -21,7 +21,6 @@ namespace Currencies.Tests
         [Test]
         public void New_AllCurrenciesAreZero()
         {
-            Assert.AreEqual(0d, container.Get(ECurrencyType.Ticket));
             Assert.AreEqual(0d, container.Get(ECurrencyType.Gold));
         }
 
@@ -72,12 +71,12 @@ namespace Currencies.Tests
         [Test]
         public void Add_RaisesChangedEventWithOldAndNew()
         {
-            container.Add(ECurrencyType.Ticket, 30d);
-            container.Add(ECurrencyType.Ticket, 20d);
+            container.Add(ECurrencyType.Gold, 30d);
+            container.Add(ECurrencyType.Gold, 20d);
 
             Assert.AreEqual(2, events.Count);
-            Assert.AreEqual((ECurrencyType.Ticket, 0d, 30d), events[0]);
-            Assert.AreEqual((ECurrencyType.Ticket, 30d, 50d), events[1]);
+            Assert.AreEqual((ECurrencyType.Gold, 0d, 30d), events[0]);
+            Assert.AreEqual((ECurrencyType.Gold, 30d, 50d), events[1]);
         }
 
         // 잔액이 충분하면 true를 반환하고 차감한다
@@ -137,25 +136,16 @@ namespace Currencies.Tests
             Assert.IsEmpty(events);
         }
 
-        // 한 재화를 바꿔도 다른 재화는 변하지 않는다
-        [Test]
-        public void Currencies_AreIndependent()
-        {
-            container.Add(ECurrencyType.Gold, 100d);
-
-            Assert.AreEqual(0d, container.Get(ECurrencyType.Ticket));
-        }
-
         // 1e300 같은 큰 수도 더하고 쓸 수 있다
         [Test]
         public void LargeNumbers_AreSupported()
         {
-            container.Add(ECurrencyType.Ticket, 1e300d);
-            container.Add(ECurrencyType.Ticket, 1e300d);
+            container.Add(ECurrencyType.Gold, 1e300d);
+            container.Add(ECurrencyType.Gold, 1e300d);
 
-            Assert.AreEqual(2e300d, container.Get(ECurrencyType.Ticket));
-            Assert.IsTrue(container.TrySpend(ECurrencyType.Ticket, 1e300d));
-            Assert.AreEqual(1e300d, container.Get(ECurrencyType.Ticket));
+            Assert.AreEqual(2e300d, container.Get(ECurrencyType.Gold));
+            Assert.IsTrue(container.TrySpend(ECurrencyType.Gold, 1e300d));
+            Assert.AreEqual(1e300d, container.Get(ECurrencyType.Gold));
         }
     }
 }

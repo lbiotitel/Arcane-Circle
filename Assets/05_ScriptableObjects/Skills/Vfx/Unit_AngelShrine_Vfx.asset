@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_AngelShrine_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2054454546943616397, guid: 9d67515593ded8242a4821f2dba63d73, type: 3}
-  scale: 0.18
+  prefab: {fileID: 5335015756365855274, guid: b023100ee3c22c547a78863af7c159bf, type: 3}
+  scale: 0.115
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 7452251589034526786, guid: 862683083c17b0f44a9ed7f31a45dcf7, type: 3}
+  impactScale: 0.155
   impactLifetime: 2

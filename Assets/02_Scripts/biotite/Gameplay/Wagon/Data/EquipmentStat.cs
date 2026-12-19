@@ -8,8 +8,8 @@ namespace WagonSystem
     [Serializable]
     public struct EquipmentStat
     {
-        [SerializeField] private EStatType type;
-        [SerializeField] private EStatModType modType;
+        [SerializeField] private EStatType type;   // 바꿀 스탯 종류
+        [SerializeField] private EStatModType modType;   // 값을 더할지 비율로 곱할지 합산 방식
         [SerializeField] private double value;   // 퍼센트는 소수 (10% = 0.1)
 
         public EStatType Type => type;

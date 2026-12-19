@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.StatusData
   type: 4
   displayName: "\uBD09\uC778"
+  icon: {fileID: -1671047122, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   color: {r: 0.75, g: 0.5, b: 1, a: 1}
   colorPriority: 6
   duration: 3

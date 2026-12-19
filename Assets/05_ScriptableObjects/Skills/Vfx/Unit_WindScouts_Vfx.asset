@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_WindScouts_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2054454546943616397, guid: 9d67515593ded8242a4821f2dba63d73, type: 3}
-  scale: 0.18
+  prefab: {fileID: 1716267852863993140, guid: 4feec3a98e914f24fab81d4d4c7811af, type: 3}
+  scale: 0.115
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 493662820286834125, guid: 6b428f84c49d11c4ab9891510f6174c7, type: 3}
+  impactScale: 0.141
   impactLifetime: 2

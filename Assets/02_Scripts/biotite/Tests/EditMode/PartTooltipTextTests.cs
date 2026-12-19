@@ -42,6 +42,41 @@ namespace RunSystem.Tests
             Assert.AreEqual(block.Body.Split('\n').Length, block.Values.Split('\n').Length);
         }
 
+        // 재료인 조합마다 자기를 뺀 재료와 결과를 한 줄씩 쓴다
+        [Test]
+        public void Fusions_TwoAndThreeMaterials_ListsOthersAndResult()
+        {
+            WagonPartData piece = Find("turret"), other = Find("engine"), third = Find("goblincamp"), result = Find("fire_turret");
+            FusionRecipe[] recipes = { new FusionRecipe(new[] { other, piece }, result), new FusionRecipe(new[] { piece, other, third }, result), new FusionRecipe(new[] { other, third }, result) };
+            Assert.AreEqual($"+ {other.DisplayName} → {result.DisplayName}\n+ {other.DisplayName} + {third.DisplayName} → {result.DisplayName}", Plain(PartTooltipText.Fusions(piece, recipes)));
+        }
+
+        // 같은 기물이 두 번 들어가면 하나만 뺀다
+        [Test]
+        public void Fusions_SameMaterialTwice_KeepsOne()
+        {
+            WagonPartData piece = Find("turret"), result = Find("fire_turret");
+            Assert.AreEqual($"+ {piece.DisplayName} → {result.DisplayName}", Plain(PartTooltipText.Fusions(piece, new[] { new FusionRecipe(new[] { piece, piece }, result) })));
+        }
+
+        // 결과인 조합은 재료를 모두 쓴다
+        [Test]
+        public void Sources_Result_ListsMaterials()
+        {
+            WagonPartData first = Find("turret"), second = Find("engine"), result = Find("fire_turret");
+            Assert.AreEqual($"{first.DisplayName} + {second.DisplayName}", PartTooltipText.Sources(result, new[] { new FusionRecipe(new[] { first, second }, result) }));
+        }
+
+        // 조합에 없는 기물은 빈 글이다
+        [Test]
+        public void FusionsAndSources_NoRecipe_Empty()
+        {
+            WagonPartData piece = Find("goblincamp");
+            FusionRecipe[] recipes = { new FusionRecipe(new[] { Find("turret"), Find("engine") }, Find("fire_turret")) };
+            Assert.AreEqual(string.Empty, PartTooltipText.Fusions(piece, recipes));
+            Assert.AreEqual(string.Empty, PartTooltipText.Sources(piece, recipes));
+        }
+
         // 막사는 병사가 지상인지 공중인지, 포탑은 역할이 있으면 그 이름을 앞에 쓴다
         [Test]
         public void SubLine_Roles_ShownBeforeKind()

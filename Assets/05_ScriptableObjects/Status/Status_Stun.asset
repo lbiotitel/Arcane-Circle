@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.StatusData
   type: 3
   displayName: "\uAE30\uC808"
+  icon: {fileID: -838317265, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  vfxPrefab: {fileID: 5029319819818485869, guid: c6eee350d2d30bf45b0244418014add6, type: 3}
   color: {r: 1, g: 0.9, b: 0.3, a: 1}
   colorPriority: 7
   duration: 1

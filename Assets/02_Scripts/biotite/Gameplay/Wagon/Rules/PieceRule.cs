@@ -10,7 +10,7 @@ namespace WagonSystem
     [Serializable]
     public abstract class PieceRule
     {
-        [SerializeField] private ENeighborArea area = ENeighborArea.Self;
+        [SerializeField] private ENeighborArea area = ENeighborArea.Self;   // 규칙이 걸릴 기물의 범위
         [SerializeField] private List<EWagonPartKind> kinds = new List<EWagonPartKind>();   // 비우면 전부
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부

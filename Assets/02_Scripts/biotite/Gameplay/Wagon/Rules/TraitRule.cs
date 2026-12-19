@@ -7,9 +7,10 @@ namespace WagonSystem
     [Serializable]
     public class TraitRule : PieceRule
     {
-        [SerializeField] private ETrait trait;
-        [SerializeField] private float value;
+        [SerializeField] private ETrait trait;   // 기물에 걸 특수 동작 종류
+        [SerializeField] private float value;   // 동작의 세기 (확률·비율·횟수·초, 뜻은 동작마다 다름)
         [SerializeField] private float max;        // 값이 커질 수 있는 최대나 배율
+        [ShowIf(nameof(trait), ETrait.DamageVsStatus, ETrait.CritVsStatus)]
         [SerializeField] private EStatus status;   // 상태이상을 보는 동작이 쓸 종류
 
         public ETrait Trait => trait;

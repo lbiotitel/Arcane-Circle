@@ -10,10 +10,12 @@ namespace WagonSystem
     [Serializable]
     public class StatusEffect : AbilityEffect
     {
-        [SerializeField] private EStatus status;
-        [SerializeField] private EStatusPlace place;
+        [SerializeField] private EStatus status;   // 걸 상태이상 종류
+        [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄·모든 적 등)
+        [ShowIf(nameof(status), EStatus.Burn, EStatus.Poison)]
         [SerializeField, Min(0f)] private double burnMultiplier = 0.5d;   // 화상·독 1겹의 초당 피해, 마차 공격력에 곱할 배율
         [SerializeField, Min(0f)] private float duration;                 // 지속 시간 (초), 0이면 상태이상 데이터를 따른다
+        [ShowIf(nameof(place), EStatusPlace.EnemyPicked)]
         [SerializeField] private EPick pick;                              // 고른 적 기물 하나에 걸 때의 기준
         [SerializeField, Min(1)] private int stacks = 1;                  // 한 번에 거는 겹 수
 
@@ -95,7 +97,7 @@ namespace WagonSystem
         /// <returns>예: "초당 피해 40%"</returns>
         public string Detail(double scale)
         {
-            StatusData data = StatusTable.Default.Get(status);
+            StatusData data = StatusFactory.Get(status);
             float seconds = duration > 0f ? duration : data.Duration;
             if (status == EStatus.Burn) return $"초당 피해 {burnMultiplier * scale * 100d:0}%";
             if (status == EStatus.Poison) return $"겹마다 초당 피해 {burnMultiplier * scale * 100d:0}%, 대결 끝까지";

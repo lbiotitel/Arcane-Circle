@@ -7,7 +7,7 @@ namespace WagonSystem
     [Serializable]
     public class CritShotsEffect : AbilityEffect
     {
-        [SerializeField, Min(1)] private int count = 3;
+        [SerializeField, Min(1)] private int count = 3;   // 치명타로 만들 다음 공격 수
 
         /// <summary>확정 치명타를 쌓는다.</summary>
         /// <param name="context">발동 정보</param>

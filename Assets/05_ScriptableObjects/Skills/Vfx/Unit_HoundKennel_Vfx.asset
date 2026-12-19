@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_HoundKennel_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2054454546943616397, guid: 9d67515593ded8242a4821f2dba63d73, type: 3}
-  scale: 0.18
+  prefab: {fileID: 7467142971682559431, guid: 7e76b6f51d5cbde4fa06560749b2092a, type: 3}
+  scale: 0.253
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactPrefab: {fileID: 5331747726207775919, guid: f490d472cf5976941a63ab4ea692ec99, type: 3}
+  impactScale: 0.187
   impactLifetime: 2

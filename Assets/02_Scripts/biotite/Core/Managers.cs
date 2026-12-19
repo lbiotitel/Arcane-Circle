@@ -21,7 +21,7 @@ public class Managers : MonoBehaviour
     private ResourceTable resource;
     private SceneController scene;
     private UIContainer ui;
-    private AudioManager audio;
+    private AudioManager audioManager;
     private GameSettings settings;
 
     public static EventManager Event => Instance.events;
@@ -29,7 +29,7 @@ public class Managers : MonoBehaviour
     public static ResourceTable Resource => Instance.resource;
     public static SceneController Scene => Instance.scene;
     public static UIContainer UI => Instance.ui;
-    public static AudioManager Audio => Instance.audio;
+    public static AudioManager Audio => Instance.audioManager;
     public static GameSettings Settings => Instance.settings;
 
     private static Managers Instance
@@ -61,9 +61,9 @@ public class Managers : MonoBehaviour
         scene = new SceneController(resource, new SceneLoader());
         ui = new UIContainer();
         ui.Init(events);
-        audio = new AudioManager(resource);
-        audio.Init(transform);
-        settings = new GameSettings(audio);
+        audioManager = new AudioManager(resource);
+        audioManager.Init(transform);
+        settings = new GameSettings(audioManager);
         settings.Load();
     }
 

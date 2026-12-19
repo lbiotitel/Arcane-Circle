@@ -8,15 +8,15 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 매칭을 누르면 화면을 덮어 찾는 중을 보여 주고, 찾으면 두 요새와 이름을 마주 세운다
+    // 매칭을 누르면 화면을 덮어 맞댄 칼을 돌리고, 찾으면 두 요새와 이름을 마주 세운다
     public class MatchmakingUI : MonoBehaviour
     {
-        private const float DOT_INTERVAL = 0.4f;   // 찾는 중 점이 늘어나는 간격 (초)
+        private const float SPIN_SPEED = 240f;     // 맞댄 칼이 도는 속도 (도/초)
         private const float VS_DELAY = 0.3f;       // 매칭 완료 뒤 VS가 나타나기까지 (초)
         private const float VS_FADE = 0.2f;        // VS가 나타나는 시간 (초)
 
         [SerializeField] private GameObject searchingGroup;
-        [SerializeField] private TMP_Text searchingText;
+        [SerializeField] private RectTransform swordIcon;   // 찾는 동안 세로축으로 도는 맞댄 칼
         [SerializeField] private Button cancelButton;
 
         [SerializeField] private GameObject foundGroup;
@@ -34,8 +34,6 @@ namespace UISystem
 
         public event Action OnCancelClicked;
 
-        private float dotTimer;
-        private int dots;
         private Sequence vsSequence;
 
         /// <summary>취소 버튼을 연결한다.</summary>
@@ -51,26 +49,19 @@ namespace UISystem
             cancelButton.onClick.RemoveListener(HandleCancel);
         }
 
-        /// <summary>찾는 중 글의 점을 움직인다.</summary>
+        /// <summary>찾는 동안 맞댄 칼을 세로축으로 돌린다.</summary>
         private void Update()
         {
-            if (!searchingGroup.activeSelf) return;
-            dotTimer += Time.unscaledDeltaTime;
-            if (dotTimer < DOT_INTERVAL) return;
-            dotTimer = 0f;
-            dots = (dots + 1) % 4;
-            searchingText.text = "매칭 기다리는 중" + new string('.', dots);
+            if (searchingGroup.activeSelf) swordIcon.Rotate(0f, SPIN_SPEED * Time.unscaledDeltaTime, 0f);
         }
 
-        /// <summary>화면을 덮고 찾는 중을 보여 준다.</summary>
+        /// <summary>화면을 덮고 맞댄 칼과 취소 버튼을 보여 준다.</summary>
         public void ShowSearching()
         {
             gameObject.SetActive(true);
             searchingGroup.SetActive(true);
             foundGroup.SetActive(false);
-            dots = 0;
-            dotTimer = 0f;
-            searchingText.text = "매칭 기다리는 중";
+            swordIcon.localRotation = Quaternion.identity;
         }
 
         /// <summary>두 요새와 이름을 마주 세운다 (이때부터는 취소할 수 없다).</summary>

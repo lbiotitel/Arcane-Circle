@@ -66,6 +66,7 @@ namespace RunSystem
         public float Clock => abilities.Clock;   // 싸우기 시작하고 지난 시간 (초)
 
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
+        public event Action<PlacedPart, PieceAbility> OnPartActed;   // 우리 기물이 발동함 (기물, 능력), 포탑 공격이나 부대 출전이면 능력은 null
 
         /// <summary>플레이어 마차와 공용 스탯·맵 규칙을 받아 진영을 만들고 적 마차를 치워 둔다.</summary>
         /// <param name="wagon">플레이어 마차 모형</param>
@@ -93,6 +94,7 @@ namespace RunSystem
             enemyWagon.OnUnitDamaged += HandleEnemyUnitDamaged;
             playerWagon.OnUnitDamaged += HandlePlayerUnitDamaged;
             playerWagon.OnTriggered += HandlePlayerTriggered;
+            abilities.OnFired += HandleAbilityFired;
             enemyWagon.OnTriggered += HandleEnemyTriggered;
             playerEntity.SetFrontSide(1f);
             enemyEntity.SetFrontSide(-1f);
@@ -395,7 +397,18 @@ namespace RunSystem
         private void HandlePlayerTriggered(DuelEvent duelEvent)
         {
             if (duelEvent.Trigger == ETrigger.Broken && enemyWagon.Layout.Rival != null) enemyWagon.RefreshStats();
+            bool acted = duelEvent.Trigger == ETrigger.SquadOut || (duelEvent.Trigger == ETrigger.Fired && duelEvent.Part.Data.Kind == EWagonPartKind.Turret);   // 병사의 공격은 뺀다
+            if (fighting && acted) OnPartActed?.Invoke(duelEvent.Part, null);
             abilities.Raise(duelEvent.On(EDuelSide.Player));
+        }
+
+        /// <summary>우리 기물의 능력이 발동했으면 알린다.</summary>
+        /// <param name="side">발동한 진영</param>
+        /// <param name="part">발동한 기물</param>
+        /// <param name="ability">발동한 능력</param>
+        private void HandleAbilityFired(EDuelSide side, PlacedPart part, PieceAbility ability)
+        {
+            if (side == EDuelSide.Player) OnPartActed?.Invoke(part, ability);
         }
 
         /// <summary>적 마차에서 일어난 사건을 능력에 넘기고, 기물이 부서졌으면 상대의 남은 기물 수를 보는 규칙도 다시 계산한다.</summary>

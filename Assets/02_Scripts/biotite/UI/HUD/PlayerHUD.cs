@@ -14,10 +14,6 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private RectTransform goldIcon;      // 얻을 때 톡 튀는 아이콘
     private double goldShown;      // 지금 화면에 보이는 값 (카운트업 시작점)
 
-    [SerializeField] private TMP_Text ticketLabel;
-    [SerializeField] private RectTransform ticketIcon;
-    private double ticketShown;
-
     [SerializeField] private float countUpDuration = 0.2f;   // 얻은 숫자가 굴러 올라가는 시간
 
     [SerializeField, FormerlySerializedAs("skillRoot")] private GameObject battleRoot;   // 체력 막대·평타 칸·스킬 칸 묶음 (전투 중에만)
@@ -193,9 +189,6 @@ public class PlayerHUD : MonoBehaviour
             case ECurrencyType.Gold:
                 goldShown = amount;
                 break;
-            case ECurrencyType.Ticket:
-                ticketShown = amount;
-                break;
         }
         GetLabel(type).text = NumberFormatter.ToKorean(amount);
     }
@@ -209,8 +202,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldLabel;
-            case ECurrencyType.Ticket:
-                return ticketLabel;
             default:
                 return null;
         }
@@ -225,8 +216,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldIcon;
-            case ECurrencyType.Ticket:
-                return ticketIcon;
             default:
                 return null;
         }
@@ -241,8 +230,6 @@ public class PlayerHUD : MonoBehaviour
         {
             case ECurrencyType.Gold:
                 return goldShown;
-            case ECurrencyType.Ticket:
-                return ticketShown;
             default:
                 return 0d;
         }

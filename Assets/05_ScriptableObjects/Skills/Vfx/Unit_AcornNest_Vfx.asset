@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_AcornNest_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7944873210756044932, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
-  scale: 0.73
+  scale: 0.455
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 5554749187172601788, guid: 001202e266689954e810f8c8bd4135bf, type: 3}
-  impactScale: 0.26
+  impactPrefab: {fileID: 6047948450262647493, guid: c08fac54b25167d499bd708184df6e83, type: 3}
+  impactScale: 0.083
   impactLifetime: 2

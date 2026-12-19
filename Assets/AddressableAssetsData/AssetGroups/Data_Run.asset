@@ -50,6 +50,14 @@ MonoBehaviour:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 8ff4a89874d4c6d49a1531b1f53884db
+    m_Address: Data/Run/FusionTable
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PieceBook
+    - RunScene
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9eae8c170b716b144be50174431b7a33
     m_Address: Data/Run/EnemyWagons
     m_ReadOnly: 0

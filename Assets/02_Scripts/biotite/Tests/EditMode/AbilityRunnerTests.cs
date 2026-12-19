@@ -69,6 +69,22 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, effect.Calls);
         }
 
+        // 능력이 발동할 때만 그 기물과 능력을 알린다
+        [Test]
+        public void OnFired_EveryThird_ReportsOwnerAndAbility()
+        {
+            PieceAbility ability = new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            List<(EDuelSide, PlacedPart, PieceAbility)> fired = new List<(EDuelSide, PlacedPart, PieceAbility)>();
+            runner.OnFired += (side, part, source) => fired.Add((side, part, source));
+            Begin();
+            Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 2);
+            Assert.AreEqual(0, fired.Count);
+            Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 1);
+            Assert.AreEqual(1, fired.Count);
+            Assert.AreEqual((EDuelSide.Player, owner, ability), fired[0]);
+        }
+
         // 필요한 횟수는 적힌 값 그대로이고 1보다 작아지지 않는다
         [Test]
         public void Every_UsesWrittenValueButNotBelowOne()

@@ -15,13 +15,13 @@ namespace WagonSystem
     {
         private const float VFX_LIFETIME = 2f;   // 폭발 VFX를 치울 때까지 시간 (초)
 
-        [SerializeField] private EBlastPlace place;
+        [SerializeField] private EBlastPlace place;   // 폭발이 터질 자리 (사건 자리·적 앞줄·모든 적·한 줄)
         [SerializeField, Min(0f)] private double damageMultiplier = 1d; // 마차 공격력에 곱할 배율
         [SerializeField, Min(0.1f)] private float radius = 1.5f;        // 폭발 반경 (m)
         [SerializeField, Range(0f, 1f)] private float knockbackChance;  // 맞은 병사를 밀어낼 확률
 
-        [SerializeField] private GameObject vfxPrefab;
-        [SerializeField, Min(0.01f)] private float vfxScale = 1f;
+        [SerializeField] private GameObject vfxPrefab;   // 터질 때 보여 줄 폭발 VFX
+        [SerializeField, Min(0.01f)] private float vfxScale = 1f;   // 폭발 VFX 크기 배율
 
         /// <summary>맞은 적 기물이나 앞의 적 기물이 있는 한 줄을 찾는다.</summary>
         /// <param name="context">발동 정보</param>

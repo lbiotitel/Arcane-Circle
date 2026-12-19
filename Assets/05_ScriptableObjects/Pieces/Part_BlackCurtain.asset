@@ -61,6 +61,7 @@ MonoBehaviour:
     - rid: 5861278098295095504
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7790992245179072828, guid: bed3f64c43586f644a787ebff1ca0dc9, type: 3}
@@ -75,10 +76,12 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 4
-        place: 4
+        place: 5
         burnMultiplier: 0.5
         duration: 3
         pick: 0
+        stacks: 1
