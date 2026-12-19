@@ -24,9 +24,8 @@ namespace Pvp
         public static string UserId => auth.UserId;   // 로그인 전이면 null
         public static string Nickname => PlayerPrefs.GetString(NICKNAME_KEY, "");
 
-        /// <summary>게임이 켜지면 미리 로그인해 매칭 때 기다리지 않게 한다.</summary>
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void Init()
+        /// <summary>미리 로그인해 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다).</summary>
+        public static void SignIn()
         {
             auth.SignIn(CancellationToken.None).Forget();
         }
