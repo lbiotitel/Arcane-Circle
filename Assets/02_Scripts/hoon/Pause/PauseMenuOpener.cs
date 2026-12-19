@@ -9,16 +9,19 @@ namespace PauseSystem
     {
         [SerializeField] private RunnerController runner;   // 타이틀로 갈 때 판을 정리한다
 
+        private EventManager events;   // 구독한 곳, Play를 끌 때 Managers가 먼저 사라져도 여기서 푼다
+
         /// <summary>뒤로 눌림을 구독한다.</summary>
         private void OnEnable()
         {
-            Managers.Event.Subscribe<BackPressedEvent>(HandleBackPressed);
+            events = Managers.Event;
+            events.Subscribe<BackPressedEvent>(HandleBackPressed);
         }
 
         /// <summary>구독을 푼다.</summary>
         private void OnDisable()
         {
-            Managers.Event.Unsubscribe<BackPressedEvent>(HandleBackPressed);
+            events.Unsubscribe<BackPressedEvent>(HandleBackPressed);
         }
 
         /// <summary>일시정지 메뉴를 연다.</summary>
