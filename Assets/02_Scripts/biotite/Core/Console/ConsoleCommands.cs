@@ -13,7 +13,6 @@ public static class ConsoleCommands
     public static void Register(ConsoleSystem console)
     {
         console.Register("Add Gold", "Add Gold <수량>", AddGold);
-        console.Register("Add Ticket", "Add Ticket <수량>", AddTicket);
         console.Register("Add All Piece", "Add All Piece", AddAllPiece);
     }
 
@@ -38,14 +37,6 @@ public static class ConsoleCommands
     private static string AddGold(string[] args)
     {
         return AddCurrency(ECurrencyType.Gold, args);
-    }
-
-    /// <summary>슬롯머신 티켓을 더한다.</summary>
-    /// <param name="args">[수량]</param>
-    /// <returns>결과 메시지</returns>
-    private static string AddTicket(string[] args)
-    {
-        return AddCurrency(ECurrencyType.Ticket, args);
     }
 
     /// <summary>수량을 파싱해 재화를 더한다. 0 이하나 숫자가 아니면 사용법을 반환한다.</summary>

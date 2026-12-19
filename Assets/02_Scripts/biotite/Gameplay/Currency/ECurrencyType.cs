@@ -4,7 +4,6 @@ namespace Currencies
     public enum ECurrencyType
     {
         None = 0,
-        Gold = 2,   // 1은 폐지한 정수 번호, 골드
-        Ticket = 3, // 슬롯머신 티켓
+        Gold = 2,   // 골드 (1은 폐지한 정수, 3은 폐지한 티켓 번호)
     }
 }
