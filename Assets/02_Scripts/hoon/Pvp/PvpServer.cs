@@ -144,6 +144,22 @@ namespace Pvp
             });
         }
 
+        /// <summary>통계 창용으로 서버 시각 after 이후의 대결 기록을 한 묶음(최대 300줄) 받는다.</summary>
+        /// <param name="after">시작 서버 시각, 비우면 처음부터</param>
+        /// <param name="done">기록 목록을 받을 콜백, 실패면 null</param>
+        public static void FetchDuels(string after, Action<List<DuelRow>> done)
+        {
+            UniTask.Void(async () =>
+            {
+                if (!await auth.SignIn(CancellationToken.None))
+                {
+                    done(null);
+                    return;
+                }
+                done(await store.QueryDuels(after, auth.IdToken));
+            });
+        }
+
         /// <summary>같은 버전에서 판·트로피가 가까운 남의 배치 하나를 받는다 (이번 플레이에서 덜 만난 것부터).</summary>
         /// <param name="round">판 번호</param>
         /// <param name="trophies">내 트로피 수</param>

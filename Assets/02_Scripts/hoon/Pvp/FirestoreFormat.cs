@@ -13,6 +13,7 @@ namespace Pvp
         public const string DUEL_COLLECTION = "duels";    // 대결 기록 표 (통계용, 계속 쌓인다)
         public const string QUOTA_COLLECTION = "quota";   // 계정별 하루 쓰기 한도 표, 문서 이름이 uid_한국날짜
         private const double KST_OFFSET_HOURS = 9d;       // 한도 날짜는 한국 시간 기준 (보안 규칙과 같게)
+        private const string EPOCH = "1970-01-01T00:00:00Z";   // 대결 기록을 처음부터 받을 때의 시작 시각
 
         /// <summary>배치 문서 이름을 만든다 (판·트로피마다 하나, 같으면 덮어쓴다).</summary>
         /// <param name="entry">배치 한 줄</param>
@@ -138,6 +139,59 @@ namespace Pvp
                 + "}}";
         }
 
+        /// <summary>time이 after 이상인 대결 기록을 time 순으로 찾는 검색 JSON을 만든다.</summary>
+        /// <param name="after">시작 서버 시각 (RFC 3339), 비우면 처음부터</param>
+        /// <param name="limit">최대 줄 수</param>
+        /// <returns>runQuery 요청 JSON</returns>
+        public static string ToDuelQuery(string after, int limit)
+        {
+            string from = string.IsNullOrEmpty(after) ? EPOCH : after;
+            return "{\"structuredQuery\":{"
+                + "\"from\":[{\"collectionId\":\"" + DUEL_COLLECTION + "\"}],"
+                + "\"where\":" + Filter("time", "GREATER_THAN_OR_EQUAL", "{\"timestampValue\":" + Quote(from) + "}") + ","
+                + "\"orderBy\":[{\"field\":{\"fieldPath\":\"time\"},\"direction\":\"ASCENDING\"}],"
+                + "\"limit\":" + limit.ToString(CultureInfo.InvariantCulture)
+                + "}}";
+        }
+
+        /// <summary>runQuery 응답에서 대결 기록들을 읽는다.</summary>
+        /// <param name="response">응답 JSON</param>
+        /// <returns>대결 기록 목록, 응답이 없거나 깨졌으면 null</returns>
+        public static List<DuelRow> ParseDuels(string response)
+        {
+            if (string.IsNullOrEmpty(response))
+            {
+                return null;
+            }
+            DuelResponse parsed;
+            try
+            {
+                parsed = JsonUtility.FromJson<DuelResponse>("{\"items\":" + response + "}");
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
+            List<DuelRow> rows = new List<DuelRow>();
+            foreach (DuelItem item in parsed.items)
+            {
+                DuelReadFields fields = item.document?.fields;
+                if (fields == null || fields.playerId == null || fields.time == null)
+                {
+                    continue;   // 결과가 없으면 readTime만 온다
+                }
+                int.TryParse(fields.round?.integerValue, out int round);
+                int.TryParse(fields.trophies?.integerValue, out int trophies);
+                int.TryParse(fields.hearts?.integerValue, out int hearts);
+                string name = item.document.name ?? "";
+                rows.Add(new DuelRow(name.Substring(name.LastIndexOf('/') + 1), fields.playerId.stringValue, fields.opponentId?.stringValue ?? "", fields.version?.stringValue ?? "",
+                    round, trophies, hearts, fields.faction?.stringValue ?? "", fields.enemyFaction?.stringValue ?? "",
+                    ReadStrings(fields.pieces), ReadStrings(fields.enemyPieces), ReadDoubles(fields.damage),
+                    fields.won != null && fields.won.booleanValue, (float)(fields.seconds?.doubleValue ?? 0d), fields.time.timestampValue));
+            }
+            return rows;
+        }
+
         /// <summary>runQuery 응답에서 배치 줄들을 읽는다.</summary>
         /// <param name="response">응답 JSON</param>
         /// <returns>배치 줄 목록, 읽을 수 없으면 빈 목록</returns>
@@ -236,6 +290,38 @@ namespace Pvp
                 }
             }
             return tags;
+        }
+
+        /// <summary>Firestore 글자 배열 값을 목록으로 읽는다.</summary>
+        /// <param name="field">배열 값, 없으면 null</param>
+        /// <returns>글자 목록 (빈 배열이면 빈 목록)</returns>
+        private static List<string> ReadStrings(StringArrayField field)
+        {
+            List<string> items = new List<string>();
+            if (field?.arrayValue?.values != null)
+            {
+                foreach (StringField value in field.arrayValue.values)
+                {
+                    items.Add(value.stringValue);
+                }
+            }
+            return items;
+        }
+
+        /// <summary>Firestore 실수 배열 값을 목록으로 읽는다.</summary>
+        /// <param name="field">배열 값, 없으면 null</param>
+        /// <returns>실수 목록 (빈 배열이면 빈 목록)</returns>
+        private static List<double> ReadDoubles(DoubleArrayField field)
+        {
+            List<double> items = new List<double>();
+            if (field?.arrayValue?.values != null)
+            {
+                foreach (DoubleField value in field.arrayValue.values)
+                {
+                    items.Add(value.doubleValue);
+                }
+            }
+            return items;
         }
 
         /// <summary>글자들을 Firestore 배열 값으로 만든다.</summary>
@@ -386,6 +472,37 @@ namespace Pvp
             public DoubleArrayField damage;
             public BoolField won;
             public DoubleField seconds;
+        }
+
+        [Serializable]
+        private class TimestampField
+        {
+            public string timestampValue;
+        }
+
+        [Serializable]
+        private class DuelReadFields : DuelFields
+        {
+            public TimestampField time;
+        }
+
+        [Serializable]
+        private class DuelDocument
+        {
+            public string name;
+            public DuelReadFields fields;
+        }
+
+        [Serializable]
+        private class DuelItem
+        {
+            public DuelDocument document;
+        }
+
+        [Serializable]
+        private class DuelResponse
+        {
+            public DuelItem[] items;
         }
 
         [Serializable]

@@ -52,6 +52,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 적 데이터 id를 옛 파괴 대상 이름(`breakable_*`)에서 몬스터 이름으로 바꿨다: `goblin`, `goblin_thief`, `orc`, `wolf_rider`, `orc_axe_thrower`, `orc_warrior`, `orc_veteran`, `orc_berserker`, `warg_rider`, `orc_warchief`(보스). 유물 `Relic_ArchmageCrown`의 `bossId`도 `breakable_stage10` → `orc_warchief`로 함께 고쳤다. `docs/hoon/Relic.md`에 옛 id가 남아 있으면 바꿔 달라. 또 어드레서블을 `UI`·`Audio`·`Prefab`·`Data`·`Data_Enemy`·`Data_Loot`·`Data_Item`·`Data_Skill` 그룹으로 나눴다 (주소·라벨은 그대로, 전리품만 주소가 `Data/Loot/<이름>`). 새 에셋을 등록할 때 맞는 그룹에 넣어 달라
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
 
+### [hoon → biotite] 밸런스 시뮬레이션용 버튼 동작을 코드로 부를 수 있게 (2026-12-20)
+- 내용: 봇이 런을 처음부터 끝까지 실제 대결 코드로 빠르게 돌려 기물 선택률·승률을 모으는 시뮬레이션(개발자용, 에디터 Play에서만)을 hoon이 만든다. 봇은 `RunnerController.Context`로 판 상태를 읽고 `RunShop`·`WagonLayout`(`TryBuy`·`TryReroll`·`CanPlace`·`TryInstall`)으로 사고 놓는다. 매칭은 `RunContext.Matcher`를 봇 배치용 `PvpMatcher`로 바꿔 끼우고, 대결 기록은 hoon `PvpServer`에서 서버 대신 PC 파일로 돌린다. 그래서 biotite 흐름은 그대로 두고, 사람이 버튼을 누르는 세 곳만 코드로 부를 수 있게 public 메서드를 열어 달라. 동작은 지금 버튼 핸들러와 똑같으면 된다. (1) `RunnerPrepPanel.Depart()`: "매칭" 버튼과 같이 `OnDepartClicked`를 알린다. (2) `DuelOutcomeUI.Next()`: "다음" 버튼과 같이 `OnNextClicked`를 알린다. (3) `TitleController.StartRun(EFaction faction)`: 지금 `HandleConfirmed`가 하는 일(고른 종족 기억 → RunScene 전환)을 public으로. 런이 끝나면 정산의 "다음"으로 타이틀에 돌아간 뒤 다음 종족으로 다시 `StartRun`을 부를 것이다. 이 세 곳의 이름이나 흐름이 바뀌면 알려 달라 (봇도 같이 고쳐야 함)
+- 관련 파일: `biotite/UI/Run/Workshop/RunnerPrepPanel.cs`, `biotite/UI/Run/Duel/DuelOutcomeUI.cs`, `biotite/UI/Title/TitleController.cs`
+
 ## 완료
 
 ### [hoon → biotite] 기물 전면 개편: 레벨 폐지·골드 축소·종족별 상점·합체 조합 (2026-12-17)

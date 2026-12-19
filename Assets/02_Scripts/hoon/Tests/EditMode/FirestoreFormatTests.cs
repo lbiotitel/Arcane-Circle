@@ -180,5 +180,54 @@ namespace Pvp.Tests
         {
             Assert.AreEqual("{\"writes\":[{\"a\":1},{\"b\":2}]}", FirestoreFormat.ToCommit("{\"a\":1}", "{\"b\":2}"));
         }
+
+        // 대결 기록 검색은 time 이상, time 오름차순, 비우면 1970년부터
+        [Test]
+        public void ToDuelQuery_TimeFilterAndOrder()
+        {
+            string query = FirestoreFormat.ToDuelQuery("", 300);
+
+            StringAssert.Contains("\"collectionId\":\"duels\"", query);
+            StringAssert.Contains("{\"timestampValue\":\"1970-01-01T00:00:00Z\"}", query);
+            StringAssert.Contains("\"op\":\"GREATER_THAN_OR_EQUAL\"", query);
+            StringAssert.Contains("\"orderBy\":[{\"field\":{\"fieldPath\":\"time\"},\"direction\":\"ASCENDING\"}]", query);
+            StringAssert.Contains("\"limit\":300", query);
+        }
+
+        // 대결 기록 응답을 읽는다 (빈 배열·문서 이름 포함)
+        [Test]
+        public void ParseDuels_ReadsFields()
+        {
+            string response = "[{\"document\":{\"name\":\"projects/p/databases/(default)/documents/duels/abc\",\"fields\":{"
+                + "\"playerId\":{\"stringValue\":\"u1\"},\"opponentId\":{\"stringValue\":\"u2\"},\"version\":{\"stringValue\":\"0.1.0\"},"
+                + "\"round\":{\"integerValue\":\"3\"},\"trophies\":{\"integerValue\":\"2\"},\"hearts\":{\"integerValue\":\"4\"},"
+                + "\"faction\":{\"stringValue\":\"Human\"},\"enemyFaction\":{\"stringValue\":\"Orc\"},"
+                + "\"pieces\":{\"arrayValue\":{\"values\":[{\"stringValue\":\"a\"},{\"stringValue\":\"b\"}]}},"
+                + "\"enemyPieces\":{\"arrayValue\":{}},"
+                + "\"damage\":{\"arrayValue\":{\"values\":[{\"doubleValue\":1.5},{\"doubleValue\":2}]}},"
+                + "\"won\":{\"booleanValue\":true},\"seconds\":{\"doubleValue\":12.5},\"time\":{\"timestampValue\":\"2026-12-19T11:22:36.436Z\"}}},"
+                + "\"readTime\":\"2026-12-19T11:26:03Z\"}]";
+
+            List<DuelRow> rows = FirestoreFormat.ParseDuels(response);
+
+            Assert.AreEqual(1, rows.Count);
+            Assert.AreEqual("abc", rows[0].Id);
+            Assert.AreEqual(3, rows[0].Round);
+            Assert.AreEqual(4, rows[0].Hearts);
+            CollectionAssert.AreEqual(new[] { "a", "b" }, rows[0].Pieces);
+            Assert.AreEqual(0, rows[0].EnemyPieces.Count);
+            CollectionAssert.AreEqual(new[] { 1.5d, 2d }, rows[0].Damage);
+            Assert.IsTrue(rows[0].Won);
+            Assert.AreEqual("2026-12-19T11:22:36.436Z", rows[0].Time);
+        }
+
+        // 결과가 없으면 빈 목록, 응답이 없거나 깨졌으면 null
+        [Test]
+        public void ParseDuels_EmptyAndBroken()
+        {
+            Assert.AreEqual(0, FirestoreFormat.ParseDuels("[{\"readTime\":\"2026-12-19T11:26:03Z\"}]").Count);
+            Assert.IsNull(FirestoreFormat.ParseDuels(null));
+            Assert.IsNull(FirestoreFormat.ParseDuels("not json"));
+        }
     }
 }
