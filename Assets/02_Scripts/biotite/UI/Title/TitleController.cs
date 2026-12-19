@@ -33,7 +33,7 @@ public class TitleController : MonoBehaviour
         pieceBook.OnClosed += HandleBookClosed;
     }
 
-    /// <summary>올라온 종족으로 배경과 종족 선택을 채우고, 판에서 돌아왔으면 종족 선택을 바로 연다.</summary>
+    /// <summary>올라온 종족으로 배경과 종족 선택을 채우고 PvP 서버에 로그인한 뒤, 판에서 돌아왔으면 종족 선택을 바로 연다.</summary>
     private void Start()
     {
         List<FactionData> factions = Managers.Resource.GetAll<FactionData>();
@@ -41,6 +41,7 @@ public class TitleController : MonoBehaviour
         List<MapThemeData> themes = Managers.Resource.GetAll<MapThemeData>();
         backdrop.Show(factions[Random.Range(0, factions.Count)], themes[Random.Range(0, themes.Count)]);
         factionSelect.Init(factions);
+        Pvp.PvpServer.SignIn();   // 계정 탭의 플레이어 ID와 매칭을 위해 미리 로그인
         if (Managers.Player.SelectedFaction.HasValue) OpenSelect();
     }
 

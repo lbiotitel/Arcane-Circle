@@ -59,6 +59,15 @@ namespace Pvp
             }
         }
 
+        /// <summary>아이디·출입증과 저장된 갱신 토큰을 지운다 (다음 로그인은 새 익명 아이디).</summary>
+        public void SignOut()
+        {
+            UserId = null;
+            IdToken = null;
+            PlayerPrefs.DeleteKey(REFRESH_TOKEN_KEY);
+            PlayerPrefs.Save();
+        }
+
         /// <summary>새 익명 아이디를 받는다.</summary>
         /// <returns>성공했는지</returns>
         private async UniTask<bool> SignUp()

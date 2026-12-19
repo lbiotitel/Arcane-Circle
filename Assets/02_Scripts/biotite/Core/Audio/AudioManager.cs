@@ -17,6 +17,7 @@ namespace AudioSystem
 
         private readonly ResourceTable resource;
         private AudioSource bgmSource;
+        private AudioSource uiSource;   // 버튼 등 인터페이스 소리
 
         private AudioSource[] sfxSources;
         private int nextSfx;   // 다음에 살펴볼 효과음 소스 순번
@@ -38,6 +39,8 @@ namespace AudioSystem
             bgmSource = root.AddComponent<AudioSource>();
             bgmSource.playOnAwake = false;
             bgmSource.loop = true;
+            uiSource = root.AddComponent<AudioSource>();
+            uiSource.playOnAwake = false;
             sfxSources = new AudioSource[SFX_VOICE_COUNT];
             for (int i = 0; i < SFX_VOICE_COUNT; i++)
             {
@@ -80,6 +83,21 @@ namespace AudioSystem
         public void SetSfxVolume(float volume)
         {
             foreach (AudioSource source in sfxSources) source.volume = volume;
+        }
+
+        /// <summary>인터페이스 소리 볼륨을 바꾼다.</summary>
+        /// <param name="volume">볼륨 (0~1)</param>
+        public void SetUiVolume(float volume)
+        {
+            uiSource.volume = volume;
+        }
+
+        /// <summary>인터페이스 소리를 한 번 재생한다 (겹쳐 낼 수 있다).</summary>
+        /// <param name="key">소리 클립 주소</param>
+        public void PlayUi(string key)
+        {
+            if (!TryGetClip(key, out AudioClip clip)) return;
+            uiSource.PlayOneShot(clip);
         }
 
         /// <summary>효과음을 쉬는 소스에서 랜덤 피치로 한 번 재생한다. 같은 클립은 최소 간격 안이거나 동시 재생 한도면 건너뛴다.</summary>

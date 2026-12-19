@@ -14,6 +14,7 @@ namespace Skills
         private BasicAttackSkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
         private BasicAttackSkill basicAttack;
         private readonly List<Projectile> projectiles = new List<Projectile>();
+        private int impactCount;   // 효과 양 '보통'에서 번갈아 건너뛰려고 센 도착 VFX 수
         private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
         private readonly List<IDamageable> hitBuffer = new List<IDamageable>();   // 한 번 판정에서 맞은 적
@@ -244,6 +245,11 @@ namespace Skills
             if (vfx == null || vfx.ImpactPrefab == null)
             {
                 return;
+            }
+            SettingsSystem.EEffectAmount effects = Managers.Settings.Graphics.Effects;
+            if (effects == SettingsSystem.EEffectAmount.Low || effects == SettingsSystem.EEffectAmount.Medium && impactCount++ % 2 == 1)
+            {
+                return;   // 효과 양: 줄임은 내지 않고, 보통은 두 번에 한 번만 낸다
             }
             GameObject instance = GetPool(vfx.ImpactPrefab, vfx.ImpactScale).Get();
             instance.transform.position = position;

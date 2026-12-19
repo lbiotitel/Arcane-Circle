@@ -67,6 +67,7 @@ namespace RunSystem
             wagon.Init(treadmill);
             context.Factions = factions;
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;
+            if (!string.IsNullOrEmpty(Pvp.PvpServer.Nickname)) context.PlayerName = Pvp.PvpServer.Nickname;   // 설정의 닉네임, 없으면 "플레이어"
             FactionData faction = context.FactionOf(context.Faction);
             wagon.SetFortress(faction.Fortress);
             context.Wallet = Managers.Player.Currency;
