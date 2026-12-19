@@ -58,7 +58,7 @@ namespace Skills
             endPosition = FindEnd(vfx, context.AimPoint);
             jitter = Random.insideUnitSphere * vfx.SpawnSpread;
             Instance.transform.position = SkillMotion.Evaluate(vfx, selfPosition, endPosition, 0f, jitter, !fromHand);
-            if (vfx.MotionType == ESkillMotionType.Beam) FaceEnd();
+            if (vfx.MotionType == ESkillMotionType.Beam || vfx.MotionType == ESkillMotionType.Impact) FaceEnd();
             particle = instance.GetComponentInChildren<ParticleSystem>();
             if (particle != null)
             {

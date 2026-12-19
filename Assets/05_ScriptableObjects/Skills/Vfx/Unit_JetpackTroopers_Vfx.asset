@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_JetpackTroopers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2176172322166607268, guid: 0d8abecf31c310246ac425ff54d5cbb7, type: 3}
+  prefab: {fileID: 7703829709045445098, guid: ffeae941ff25cc549931c3e017612660, type: 3}
   scale: 0.254
   spawnOrigin: 0
   motionType: 2

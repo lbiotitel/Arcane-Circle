@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_FacelessCaptain_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1582572231948136927, guid: ceea643e99fbb1c46b8756032d7bca97, type: 3}
-  scale: 0.192
+  prefab: {fileID: 80469807151564944, guid: ea18d463a3b207740bcb032aac9d2339, type: 3}
+  scale: 0.156
   spawnOrigin: 0
   motionType: 2
   duration: 0.25

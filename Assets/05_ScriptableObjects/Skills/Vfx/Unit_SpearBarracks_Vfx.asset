@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_SpearBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5152866904412061508, guid: 675e03311f97cc348876327b8b616fdd, type: 3}
-  scale: 0.169
+  prefab: {fileID: 2239944559309015613, guid: d5e39e8af140427488f51bcd7ab04c51, type: 3}
+  scale: 0.12
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
