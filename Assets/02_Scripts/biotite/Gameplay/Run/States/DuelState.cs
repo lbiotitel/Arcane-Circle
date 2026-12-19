@@ -1,4 +1,6 @@
+using System.Threading;
 using Combat;
+using Cysharp.Threading.Tasks;
 using RunSystem;
 using StateMachineSystem;
 using UnityEngine;
@@ -10,9 +12,8 @@ namespace RunStates
     {
         private const float BRAKE = 14f;   // 멈춰 설 때 속도가 줄어드는 빠르기 (m/초²)
         private readonly RunContext context;
-        private bool fighting;
+        private CancellationTokenSource flow;   // 시작·마무리 진행, 상태를 나가면 멈춘다
         private bool decided;   // 승패가 정해졌는지
-        private bool leaving;   // 이기고 일어서 다시 걷는지
 
         /// <summary>판 묶음을 받는다.</summary>
         /// <param name="context">판 묶음</param>
@@ -24,9 +25,8 @@ namespace RunStates
         /// <summary>달리기 시작하며 체력을 채우고 두 마차가 보이는 시점으로 바꾸고 적 체력·행동력을 띄운다.</summary>
         public override void Enter()
         {
-            fighting = false;
             decided = false;
-            leaving = false;
+            flow = CancellationTokenSource.CreateLinkedTokenSource(context.Wagon.destroyCancellationToken);
             context.Treadmill.Speed = context.WalkSpeed();
             context.WagonEntity.Refill();
             context.Duel.OnEnemyWrecked += HandleEnemyWrecked;
@@ -36,27 +36,14 @@ namespace RunStates
             context.EnemyHud.Show(context.Duel.EnemyEntity);
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);
-        }
-
-        /// <summary>적 요새가 나란해지면 멈춰 앉고 문이 열리면 싸움을 켜며, 이긴 뒤 다 일어서면 다시 걷는다.</summary>
-        /// <param name="deltaTime">프레임 시간 (초)</param>
-        public override void Update(float deltaTime)
-        {
-            if (decided)
-            {
-                if (!leaving && context.Won && context.Wagon.Animation.IsSettled) Leave();
-                return;
-            }
-            if (fighting || !context.Duel.Approach(deltaTime)) return;
-            context.Treadmill.Speed = Mathf.MoveTowards(context.Treadmill.Speed, 0f, BRAKE * deltaTime);
-            if (!context.Duel.SitDown() || context.Treadmill.Speed > 0f) return;
-            fighting = true;
-            context.Duel.SetFighting(true);
+            BeginAsync(flow.Token).Forget();
         }
 
         /// <summary>구독을 풀고 싸움을 끄고 달리기 시점으로 돌린다.</summary>
         public override void Exit()
         {
+            flow.Cancel();
+            flow.Dispose();
             context.Duel.OnEnemyWrecked -= HandleEnemyWrecked;
             context.WagonEntity.OnDied -= HandleWagonDied;
             context.Duel.SetFighting(false);
@@ -65,6 +52,20 @@ namespace RunStates
             context.EnemyHud.Hide();
             context.ClockUI.Hide();
             context.LogUI.Hide();
+        }
+
+        /// <summary>적 요새가 나란해지면 멈춰 앉고, 문이 열리면 싸움을 켠다.</summary>
+        /// <param name="token">진행을 멈출 토큰</param>
+        private async UniTaskVoid BeginAsync(CancellationToken token)
+        {
+            while (!context.Duel.Approach(Time.deltaTime)) await UniTask.Yield(token);
+            context.Duel.SitDown();
+            while (context.Treadmill.Speed > 0f || !context.Duel.IsSeated)
+            {
+                context.Treadmill.Speed = Mathf.MoveTowards(context.Treadmill.Speed, 0f, BRAKE * Time.deltaTime);
+                await UniTask.Yield(token);
+            }
+            context.Duel.SetFighting(true);
         }
 
         /// <summary>이기면 늦게 온 투사체에 지지 않게 체력을 채우고 적을 무너뜨린 뒤 일어선다.</summary>
@@ -77,15 +78,18 @@ namespace RunStates
             context.Duel.SetFighting(false);
             context.WagonEntity.Refill();
             context.Duel.Collapse();
-            context.Wagon.Animation.SetSeated(false);
+            LeaveAsync(flow.Token).Forget();
         }
 
-        /// <summary>부서진 적을 두고 다시 걸으며, 적이 멀어지면 결과로 넘긴다.</summary>
-        private void Leave()
+        /// <summary>다 일어서면 부서진 적을 두고 다시 걷고, 적이 멀어지면 결과로 넘긴다.</summary>
+        /// <param name="token">진행을 멈출 토큰</param>
+        private async UniTaskVoid LeaveAsync(CancellationToken token)
         {
-            leaving = true;
+            context.Wagon.Animation.SetSeated(false);
+            await UniTask.WaitUntil(() => context.Wagon.Animation.IsSettled, cancellationToken: token);
             context.Treadmill.Speed = context.WalkSpeed();
-            context.Duel.PlayWreck(Finish);
+            await context.Duel.PlayWreckAsync(token);
+            Finish();
         }
 
         /// <summary>마차가 부서지면 진 것으로 적고 결과로 넘긴다.</summary>

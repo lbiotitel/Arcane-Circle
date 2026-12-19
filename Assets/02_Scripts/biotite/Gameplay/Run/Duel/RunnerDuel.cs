@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Combat;
 using Currencies;
 using Items;
@@ -63,6 +65,7 @@ namespace RunSystem
         private int worn;        // 이번 대결에서 닳은 횟수
         private bool fighting;
         public bool IsFighting => fighting;
+        public bool IsSeated => playerWagon.Animation.IsSettled && enemyWagon.Animation.IsSettled;   // 앉히기 시작한 뒤 둘 다 앉아 문을 열었는지
         public float Clock => abilities.Clock;   // 싸우기 시작하고 지난 시간 (초)
 
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
@@ -195,13 +198,11 @@ namespace RunSystem
             return enemyWagon.transform.position == lane;
         }
 
-        /// <summary>두 요새를 앉히기 시작하고 다 앉아 문을 열었는지 알린다.</summary>
-        /// <returns>둘 다 싸울 준비가 됐는지</returns>
-        public bool SitDown()
+        /// <summary>두 요새를 앉히기 시작한다.</summary>
+        public void SitDown()
         {
             playerWagon.Animation.SetSeated(true);
             enemyWagon.Animation.SetSeated(true);
-            return playerWagon.Animation.IsSettled && enemyWagon.Animation.IsSettled;
         }
 
         /// <summary>부서진 적 마차를 그 자리에서 기울인다.</summary>
@@ -232,17 +233,13 @@ namespace RunSystem
             abilities.Begin(playerTeam, enemyTeam);
         }
 
-        /// <summary>부서진 적 마차를 뒤에 남겨 두고, 끝나면 치운 뒤 알린다.</summary>
-        /// <param name="finished">연출이 끝나면 부를 콜백</param>
-        public void PlayWreck(Action finished)
+        /// <summary>부서진 적 마차를 뒤에 남겨 두고, 다 멀어지면 치운다.</summary>
+        /// <param name="token">기다림을 멈출 토큰</param>
+        public async UniTask PlayWreckAsync(CancellationToken token)
         {
-            enemyWagon.transform.DOMoveZ(-WRECK_BEHIND, WRECK_DURATION).SetRelative().SetEase(Ease.InQuad)
-                .SetLink(gameObject)
-                .OnComplete(() =>
-                {
-                    Clear();
-                    finished();
-                });
+            Tween wreck = enemyWagon.transform.DOMoveZ(-WRECK_BEHIND, WRECK_DURATION).SetRelative().SetEase(Ease.InQuad).SetLink(gameObject);
+            await UniTask.WaitWhile(() => wreck.IsActive(), cancellationToken: token);
+            Clear();
         }
 
         /// <summary>적 마차를 치운다 (병사는 싸움을 끌 때 막사가 치운다).</summary>
