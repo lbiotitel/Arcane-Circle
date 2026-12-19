@@ -10,7 +10,7 @@ namespace Stats
         private readonly double minValue;
         private readonly double maxValue;
         private readonly ModifierStat parent;
-        private readonly List<StatModifier> modifiers = new List<StatModifier>();
+        private readonly List<(StatModifier modifier, object source)> modifiers = new List<(StatModifier modifier, object source)>();   // 걸린 것과 건 주체
         private double cachedValue;
 
         public override double Value => cachedValue;
@@ -44,23 +44,18 @@ namespace Stats
 
         /// <summary>모디파이어를 추가하고 값을 다시 계산한다.</summary>
         /// <param name="modifier">추가할 모디파이어</param>
-        public void AddModifier(StatModifier modifier)
+        /// <param name="source">건 주체 (일괄 제거용)</param>
+        public void AddModifier(StatModifier modifier, object source)
         {
-            modifiers.Add(modifier);
+            modifiers.Add((modifier, source));
             Refresh();
         }
 
-        /// <summary>모디파이어 하나를 제거하고 값을 다시 계산한다.</summary>
-        /// <param name="modifier">제거할 모디파이어</param>
-        /// <returns>제거했는지</returns>
-        public bool RemoveModifier(StatModifier modifier)
+        /// <summary>걸린 모디파이어를 목록에 덧붙인다.</summary>
+        /// <param name="result">담을 목록 (비우지 않는다)</param>
+        public void CollectModifiers(List<StatModifier> result)
         {
-            if (!modifiers.Remove(modifier))
-            {
-                return false;
-            }
-            Refresh();
-            return true;
+            foreach ((StatModifier modifier, object _) in modifiers) result.Add(modifier);
         }
 
         /// <summary>source가 건 모디파이어를 전부 제거한다.</summary>
@@ -68,7 +63,7 @@ namespace Stats
         /// <returns>제거한 개수</returns>
         public int RemoveModifier(object source)
         {
-            int removed = modifiers.RemoveAll(m => m.Source != null && m.Source == source);
+            int removed = modifiers.RemoveAll(item => item.source == source);
             if (removed > 0)
             {
                 Refresh();
@@ -121,13 +116,13 @@ namespace Stats
         }
 
         /// <summary>모디파이어 목록을 종류별로 누적한다.</summary>
-        /// <param name="source">누적할 모디파이어 목록</param>
+        /// <param name="items">누적할 모디파이어 목록</param>
         /// <param name="flat">고정값 합</param>
         /// <param name="percentAdd">증가(%) 합</param>
         /// <param name="percentMult">배율 곱</param>
-        private static void Accumulate(List<StatModifier> source, ref double flat, ref double percentAdd, ref double percentMult)
+        private static void Accumulate(List<(StatModifier modifier, object source)> items, ref double flat, ref double percentAdd, ref double percentMult)
         {
-            foreach (StatModifier modifier in source)
+            foreach ((StatModifier modifier, object _) in items)
             {
                 switch (modifier.ModType)
                 {

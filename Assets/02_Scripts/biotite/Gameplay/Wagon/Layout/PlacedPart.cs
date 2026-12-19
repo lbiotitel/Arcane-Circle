@@ -18,6 +18,7 @@ namespace WagonSystem
 
         public WagonLayout Layout { get; internal set; }        // 놓인 마차 조립 모델, 규칙을 계산할 때 채운다
         public PartTraits Traits { get; } = new PartTraits();   // 지금 걸린 특수 동작
+        private readonly List<(PieceEffect effect, double scale)> effects = new List<(PieceEffect effect, double scale)>();   // 지금 걸린 효과와 수치 배율
         public PlacedPart Model { get; internal set; }          // 따라 하는 기물, 없으면 null
         public BarracksPieceData UnitPiece => (Model != null && Model.Data is BarracksPieceData model ? model : Data) as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물
         internal double HpRate { get; set; } = 1d;              // 규칙·강화로 곱해진 최대 체력 배율
@@ -53,6 +54,27 @@ namespace WagonSystem
             Status.Clear();
             SquadBonus = 0;
             DuelGold = 0d;
+        }
+
+        /// <summary>걸린 효과를 모두 뺀다.</summary>
+        public void ClearEffects()
+        {
+            effects.Clear();
+        }
+
+        /// <summary>효과를 건다.</summary>
+        /// <param name="effect">걸 효과</param>
+        /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
+        public void AddEffect(PieceEffect effect, double scale)
+        {
+            effects.Add((effect, scale));
+        }
+
+        /// <summary>걸린 효과들이 이번 공격을 차례로 고치게 한다.</summary>
+        /// <param name="shot">이번 공격</param>
+        public void ModifyShot(Shot shot)
+        {
+            foreach ((PieceEffect effect, double scale) in effects) effect.ModifyShot(shot, scale);
         }
 
         /// <summary>이 기물이 그 칸을 차지하는지 확인한다.</summary>

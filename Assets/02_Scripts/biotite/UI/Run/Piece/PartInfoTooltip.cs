@@ -13,6 +13,11 @@ namespace UISystem
 
         [SerializeField] private PartTooltipBody body;
 
+        private TooltipScroll scroll;   // 화면보다 긴 설명을 휠로 내린다
+        private Vector2 origin;         // 내리기 전 자리
+        private float fullHeight;       // 조합 상자까지 잰 높이
+        public bool CanScroll => scroll != null && scroll.CanScroll;   // 화면보다 길어 휠로 내리는 중인지
+
         /// <summary>블록의 기물 이름·수치·효과를 띄운다.</summary>
         /// <param name="block">마우스를 올린 블록</param>
         /// <param name="above">블록 위에 띄울지, 아니면 오른쪽</param>
@@ -48,7 +53,32 @@ namespace UISystem
             body.SetSide(left);
             Vector2 limitMin = parent.rect.min + half + Vector2.one * MARGIN + new Vector2(left ? side.x : 0f, drop);
             Vector2 limitMax = parent.rect.max - half - Vector2.one * MARGIN - new Vector2(left ? 0f : side.x, 0f);
-            rect.localPosition = new Vector2(Mathf.Clamp(center.x, limitMin.x, limitMax.x), Mathf.Clamp(center.y, limitMin.y, limitMax.y));
+            origin = new Vector2(Mathf.Clamp(center.x, limitMin.x, limitMax.x), Mathf.Min(limitMax.y, Mathf.Max(limitMin.y, center.y)));   // 화면보다 길면 이름이 있는 위쪽을 보인다
+            fullHeight = rect.rect.height + drop;
+            scroll ??= new TooltipScroll(parent);
+            scroll.Reset();
+            Scroll();
+        }
+
+        /// <summary>화면보다 길면 휠로 내린다.</summary>
+        private void Update()
+        {
+            if (CanScroll) Scroll();
+        }
+
+        /// <summary>휠만큼 올려 놓고 스크롤 바를 그린다.</summary>
+        private void Scroll()
+        {
+            RectTransform rect = (RectTransform)transform;
+            Rect area = ((RectTransform)rect.parent).rect;
+            rect.localPosition = origin + Vector2.up * scroll.Tick(fullHeight, area.height - MARGIN * 2f);
+            scroll.DrawBar(new Vector2(origin.x + rect.rect.width * 0.5f, area.yMax - MARGIN));
+        }
+
+        /// <summary>꺼질 때 스크롤 바도 끈다.</summary>
+        private void OnDisable()
+        {
+            scroll?.Hide();
         }
 
         /// <summary>툴팁을 닫는다.</summary>

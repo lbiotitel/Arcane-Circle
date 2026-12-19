@@ -33,7 +33,22 @@ MonoBehaviour:
   hp: 60
   stats: []
   rules:
-  - rid: 5861278071001448729
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168685
   abilities:
   - trigger: 12
     triggerSide: 0
@@ -43,6 +58,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -62,32 +78,13 @@ MonoBehaviour:
     - rid: 5861278071001448730
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 6846491915666504891, guid: 8193d4d9307376047835faa08356cee4, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448729
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 34
-          modType: 0
-          value: 1
-        growing: 0
-        condition: 0
     - rid: 5861278071001448730
       type: {class: LifestealEffect, ns: WagonSystem, asm: Game}
       data:
@@ -96,7 +93,18 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         ratio: 1
         toWagon: 0
+    - rid: 5861278118620168685
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 34
+          modType: 0
+          value: 1
+        receiver: 0
+        growing: 0
+        condition: 0

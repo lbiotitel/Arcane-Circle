@@ -31,7 +31,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278098295095458
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168883
   abilities:
   - trigger: 16
     triggerSide: 0
@@ -41,6 +56,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 5
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -60,6 +76,7 @@ MonoBehaviour:
     - rid: 5861278050403483725
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2899616899739636056, guid: 44c79d0f2fcf76c479ffd91b867fb215, type: 3}
@@ -106,26 +123,13 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         count: 1
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278098295095458
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168883
+      type: {class: AirCostCutEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        trait: 70
-        value: 0.5
-        max: 0
-        status: 0
+        ratio: 0.5

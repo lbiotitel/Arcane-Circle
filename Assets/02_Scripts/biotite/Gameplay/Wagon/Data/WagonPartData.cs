@@ -23,8 +23,8 @@ namespace WagonSystem
 
         [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 마차 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
-        [SerializeField] private List<EquipmentStat> stats = new List<EquipmentStat>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
-        [SerializeReference] private List<PieceRule> rules = new List<PieceRule>();   // 늘 걸려 있는 규칙
+        [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
+        [SerializeField] private List<PieceRule> rules = new List<PieceRule>();   // 늘 걸려 있는 규칙
         [SerializeField] private List<PieceAbility> abilities = new List<PieceAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
@@ -42,7 +42,7 @@ namespace WagonSystem
         public EWagonPartKind Kind => kind;
         public IReadOnlyList<EPieceTag> Tags => tags;
         public float Hp => hp;
-        public IReadOnlyList<EquipmentStat> Stats => stats;
+        public IReadOnlyList<StatModifier> Stats => stats;
         public IReadOnlyList<PieceRule> Rules => rules;
         public IReadOnlyList<PieceAbility> Abilities => abilities;
         public PieceAbility Action => abilities.Find(ability => ability.IsAction);   // 행동력을 내는 본 행동(막사 소환), 없으면 null

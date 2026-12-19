@@ -198,13 +198,13 @@ namespace WagonSystem
         {
             bool direct = !context.IsStatus && context.Attacker != null;
             if (direct && context.HitWeight > 0 && part == taunter) tauntLeft--;
-            if (part.TryBlock(direct)) return;
+            if (part.IsInvincible) return;
             if (direct && UnityEngine.Random.value < part.Part.Traits.Sum(ETrait.Reflect))
             {
                 OnReflected?.Invoke(part, context);
                 return;
             }
-            if ((context.Attacker is Turret || context.Attacker is RunnerEscort) && UnityEngine.Random.value < part.Part.Evasion)
+            if ((context.Attacker is Turret || context.Attacker is Unit) && UnityEngine.Random.value < part.Part.Evasion)
             {
                 OnEvaded?.Invoke(part);
                 return;
@@ -446,7 +446,7 @@ namespace WagonSystem
                 sum += part.Part.MaxHp;
             }
             Stats.RemoveModifier(duelHpSource);
-            if (Math.Abs(sum - partHpSum) > 0.001d) Stats.AddModifier(EStatType.MaxHp, new StatModifier(sum - partHpSum, EStatModType.Flat, duelHpSource));
+            if (Math.Abs(sum - partHpSum) > 0.001d) Stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, sum - partHpSum), duelHpSource);
             SyncHp();
         }
 

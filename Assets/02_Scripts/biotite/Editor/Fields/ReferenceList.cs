@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PieceEditor
 {
-    // 효과·규칙처럼 종류가 다른 것들의 목록, 칸마다 종류를 고르게 한다
+    // 효과처럼 종류가 다른 것들의 목록, 칸마다 종류를 고르게 한다
     public static class ReferenceList
     {
         /// <summary>목록을 만든다.</summary>

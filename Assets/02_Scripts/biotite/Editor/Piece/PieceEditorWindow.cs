@@ -7,7 +7,6 @@ using SkillEditor;
 using Stats;
 using UISystem;
 using UnityEditor;
-using UnityEditorInternal;
 using UnityEngine;
 using WagonSystem;
 using Object = UnityEngine.Object;
@@ -58,7 +57,6 @@ namespace PieceEditor
 
         private WagonPartData selected;
         private SerializedObject serialized;
-        private ReorderableList ruleList;   // 늘 걸려 있는 규칙 목록
         private readonly AssetNameField nameField = new AssetNameField();
         private PieceModelPreview preview;
         private SkillPreview vfxPreview;   // 포탑의 탄·폭발 미리보기
@@ -400,9 +398,9 @@ namespace PieceEditor
                 DrawRow("초당 피해 (치명타 제외)", $"{block.GetBaseValue(EStatType.Attack) * block.GetBaseValue(EStatType.AttackSpeed):0.##}");
             }
             if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
-            foreach (EquipmentStat stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
+            foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
             foreach (PieceAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PieceRule rule in selected.Rules) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(1d)}", EditorStyles.wordWrappedLabel);
+            foreach (PieceRule rule in selected.Rules) foreach (PieceEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
         }
 
         /// <summary>표 한 줄을 그린다.</summary>
@@ -426,7 +424,7 @@ namespace PieceEditor
             DrawShape();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("효과", EditorStyles.boldLabel);
-            ruleList.DoLayoutList();
+            EditorGUILayout.PropertyField(serialized.FindProperty("rules"), new GUIContent("규칙 (늘 걸려 있음)"));
             SerializedProperty property = serialized.GetIterator();
             for (bool enter = true; property.NextVisible(enter); enter = false)
             {
@@ -680,7 +678,6 @@ namespace PieceEditor
         {
             selected = piece;
             serialized = piece != null ? new SerializedObject(piece) : null;
-            ruleList = piece != null ? ReferenceList.Create(serialized.FindProperty("rules"), "규칙 (늘 걸려 있음)", typeof(PieceRule)) : null;
             linkedData.Clear();
             detailScroll = Vector2.zero;
             GUI.FocusControl(null);

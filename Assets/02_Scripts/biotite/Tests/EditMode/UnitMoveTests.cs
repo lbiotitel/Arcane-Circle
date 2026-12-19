@@ -23,7 +23,7 @@ namespace RunSystem.Tests
         public void MoveOf_BarracksOwner_FollowsItsMove()
         {
             BarracksPieceData flying = Barracks(EUnitMove.Flying);
-            Assert.AreEqual(EUnitMove.Flying, RunnerArmy.MoveOf(new PlacedPart(flying, Vector2Int.zero, 0), flying));
+            Assert.AreEqual(EUnitMove.Flying, UnitArmy.MoveOf(new PlacedPart(flying, Vector2Int.zero, 0), flying));
         }
 
         // 막사가 아닌 기물이 부르면 날개 달린 병사도 지상군이다
@@ -33,7 +33,7 @@ namespace RunSystem.Tests
             WagonPartData turret = ScriptableObject.CreateInstance<WagonPartData>();
             created.Add(turret);
             SetField(turret, typeof(WagonPartData), "kind", EWagonPartKind.Turret);
-            Assert.AreEqual(EUnitMove.Ground, RunnerArmy.MoveOf(new PlacedPart(turret, Vector2Int.zero, 0), Barracks(EUnitMove.Flying)));
+            Assert.AreEqual(EUnitMove.Ground, UnitArmy.MoveOf(new PlacedPart(turret, Vector2Int.zero, 0), Barracks(EUnitMove.Flying)));
         }
 
         // 다른 막사를 따라 하면 따라 한 막사의 이동을 따른다
@@ -44,7 +44,7 @@ namespace RunSystem.Tests
             BarracksPieceData flying = Barracks(EUnitMove.Flying);
             PlacedPart owner = new PlacedPart(twin, Vector2Int.zero, 0);
             typeof(PlacedPart).GetProperty("Model").SetValue(owner, new PlacedPart(flying, Vector2Int.one, 0));
-            Assert.AreEqual(EUnitMove.Flying, RunnerArmy.MoveOf(owner, twin));
+            Assert.AreEqual(EUnitMove.Flying, UnitArmy.MoveOf(owner, twin));
         }
 
         // 그 이동을 가진 막사 기물을 만든다

@@ -31,7 +31,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278098295095865
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 3
+      kind: 1
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168780
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -64,26 +79,13 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095865
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168780
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 3
-          kind: 1
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
         stat:
           type: 6
           modType: 1
           value: 0.1
+        receiver: 0
         growing: 0
         condition: 0

@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using Stats;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 스탯을 올리는 효과, 성장형이면 놓은 뒤 지난 판만큼 쌓인다
+    [Serializable]
+    public class StatEffect : PieceEffect
+    {
+        [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값
+        [SerializeField] private EStatReceiver receiver;   // 기물과 그 병사 중 누가 받는지
+        [SerializeField] private bool growing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
+        [SerializeField] private EStatCondition condition;   // 스탯이 켜지는 조립 조건, Always면 항상
+
+        public override bool CountsRounds => growing;
+
+        /// <summary>받는 쪽이 맞으면 지금 주는 스탯을 더한다 (기물에게 주는 것 중 건물 몸에만 쓰는 것은 병사에게 새지 않게 뺀다).</summary>
+        /// <param name="rule">이 효과를 담은 규칙</param>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public override void CollectStats(PieceRule rule, WagonLayout layout, PlacedPart giver, bool toUnit, List<StatModifier> result)
+        {
+            if (toUnit ? receiver == EStatReceiver.Piece && WagonLayout.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
+            StatModifier line = Evaluate(rule, layout, giver);
+            if (line.Value != 0d) result.Add(line);
+        }
+
+        /// <summary>그 기물이 지금 주는 스탯을 구한다.</summary>
+        /// <param name="rule">이 효과를 담은 규칙</param>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="giver">규칙을 가진 기물</param>
+        /// <returns>줄 스탯</returns>
+        public StatModifier Evaluate(PieceRule rule, WagonLayout layout, PlacedPart giver)
+        {
+            if (!IsMet(layout, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * giver.Power * rule.GetAmount(layout, giver) * (growing ? giver.Growth : 1));
+        }
+
+        /// <summary>조건이 맞는지 확인한다.</summary>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="giver">규칙을 가진 기물</param>
+        /// <returns>맞는지</returns>
+        private bool IsMet(WagonLayout layout, PlacedPart giver)
+        {
+            switch (condition)
+            {
+                case EStatCondition.RowUnique:
+                    return layout.IsUnique(giver, ENeighborArea.Row);
+                case EStatCondition.WagonUnique:
+                    return layout.IsUnique(giver, ENeighborArea.All);
+                case EStatCondition.FewerThanEnemy:
+                    return layout.Rival != null && layout.CountIntact() < layout.Rival.CountIntact();
+                case EStatCondition.MoreThanEnemy:
+                    return layout.Rival != null && layout.CountIntact() > layout.Rival.CountIntact();
+                default:
+                    return true;
+            }
+        }
+
+        /// <summary>스탯 한 줄을 쓴다 (병사만 받으면 병사라고 밝힌다).</summary>
+        /// <param name="line">쓸 스탯</param>
+        /// <returns>예: "병사 최대 체력 +20%"</returns>
+        public string Line(StatModifier line)
+        {
+            return $"{(receiver == EStatReceiver.Unit ? "병사 " : string.Empty)}{EquipmentText.Line(line)}";
+        }
+
+        /// <summary>조건과 스탯을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            string when = condition switch
+            {
+                EStatCondition.RowUnique => "같은 줄 기물이 모두 다르면 ",
+                EStatCondition.WagonUnique => "마차 기물이 모두 다르면 ",
+                EStatCondition.FewerThanEnemy => "적보다 기물이 적으면 ",
+                EStatCondition.MoreThanEnemy => "적보다 기물이 많으면 ",
+                _ => string.Empty,
+            };
+            return $"{when}{Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale))}{(growing ? " (판마다 누적)" : string.Empty)}";
+        }
+    }
+}

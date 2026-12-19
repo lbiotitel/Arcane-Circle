@@ -32,7 +32,22 @@ MonoBehaviour:
   hp: 60
   stats: []
   rules:
-  - rid: 5861278098295095839
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168787
   abilities:
   - trigger: 22
     triggerSide: 0
@@ -42,6 +57,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -68,29 +84,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095839
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 36
-          modType: 1
-          value: 0.08
-        growing: 0
-        condition: 0
     - rid: 5861278098295095840
       type: {class: HealthEffect, ns: WagonSystem, asm: Game}
       data:
@@ -104,3 +97,13 @@ MonoBehaviour:
           max: 0
         amount: 1
         ratio: 0
+    - rid: 5861278118620168787
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 36
+          modType: 1
+          value: 0.08
+        receiver: 0
+        growing: 0
+        condition: 0

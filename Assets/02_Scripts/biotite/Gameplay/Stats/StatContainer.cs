@@ -35,24 +35,12 @@ namespace Stats
             return stats.ContainsKey(type);
         }
 
-        /// <summary>ModifierStat에 모디파이어를 추가한다.</summary>
-        /// <param name="type">대상 스탯 종류</param>
-        /// <param name="modifier">추가할 모디파이어</param>
-        public void AddModifier(EStatType type, StatModifier modifier)
+        /// <summary>그 스탯에 모디파이어를 건다.</summary>
+        /// <param name="modifier">걸 모디파이어</param>
+        /// <param name="source">건 주체 (일괄 제거용)</param>
+        public void AddModifier(StatModifier modifier, object source)
         {
-            if (TryGet(type, out ModifierStat stat))
-            {
-                stat.AddModifier(modifier);
-            }
-        }
-
-        /// <summary>ModifierStat에서 모디파이어 하나를 제거한다.</summary>
-        /// <param name="type">대상 스탯 종류</param>
-        /// <param name="modifier">제거할 모디파이어</param>
-        /// <returns>제거했는지</returns>
-        public bool RemoveModifier(EStatType type, StatModifier modifier)
-        {
-            return TryGet(type, out ModifierStat stat) && stat.RemoveModifier(modifier);
+            if (TryGet(modifier.Type, out ModifierStat stat)) stat.AddModifier(modifier, source);
         }
 
         /// <summary>모든 스탯에서 source가 건 모디파이어를 제거한다.</summary>
@@ -69,6 +57,13 @@ namespace Stats
                 }
             }
             return removed;
+        }
+
+        /// <summary>계산한 값이 아니라 걸려 있는 모디파이어 자체를 목록에 덧붙인다 (다른 컨테이너에 옮겨 걸 때 쓴다).</summary>
+        /// <param name="result">담을 목록 (비우지 않는다)</param>
+        public void CollectModifiers(List<StatModifier> result)
+        {
+            foreach (Stat stat in stats.Values) if (stat is ModifierStat modifierStat) modifierStat.CollectModifiers(result);
         }
 
         /// <summary>ResourceStat의 현재값을 늘린다.</summary>

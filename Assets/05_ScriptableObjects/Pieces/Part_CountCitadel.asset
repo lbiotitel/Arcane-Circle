@@ -36,7 +36,22 @@ MonoBehaviour:
   hp: 50
   stats: []
   rules:
-  - rid: 5861278098295095604
+  - area: 5
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168684
   abilities:
   - trigger: 4
     triggerSide: 0
@@ -46,6 +61,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -72,27 +88,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095604
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 5
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 26
-        value: 1
-        max: 0
-        status: 0
     - rid: 5861278098295095605
       type: {class: LifestealEffect, ns: WagonSystem, asm: Game}
       data:
@@ -106,3 +101,9 @@ MonoBehaviour:
           max: 0
         ratio: 0.06
         toWagon: 1
+    - rid: 5861278118620168684
+      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+      data:
+        trait: 26
+        value: 1
+        max: 0

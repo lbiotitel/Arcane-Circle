@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Stats;
 
 namespace WagonSystem
 {
@@ -7,7 +8,7 @@ namespace WagonSystem
     {
         public WagonPartData Data { get; }
         public int Growth { get; } = 1;
-        public IReadOnlyList<EquipmentStat> Boosts { get; } = new List<EquipmentStat>();   // 판이 끝날 때까지 남는 강화
+        public IReadOnlyList<StatModifier> Boosts { get; } = new List<StatModifier>();   // 판이 끝날 때까지 남는 강화
 
         /// <summary>새로 산 기물을 만든다.</summary>
         /// <param name="data">기물</param>
@@ -22,7 +23,7 @@ namespace WagonSystem
         {
             Data = part.Data;
             Growth = part.Growth;
-            Boosts = new List<EquipmentStat>(part.Boosts.Run);
+            Boosts = new List<StatModifier>(part.Boosts.Run);
         }
 
         /// <summary>한 묶음으로 보여 줘도 되는 똑같은 기물인지 확인한다 (성장하거나 강화된 기물은 따로 둔다).</summary>

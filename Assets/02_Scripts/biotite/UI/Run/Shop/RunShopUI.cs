@@ -157,7 +157,7 @@ namespace UISystem
             tooltip.Hide();
             merchant.Show(shop.Offers);
             rerollButton.interactable = shop.CanReroll;
-            rerollText.text = shop.FreeRerolls > 0 ? $"무료 다시 뽑기 {shop.FreeRerolls}번" : $"다시 뽑기 {RunShop.REROLL_COST}G";
+            rerollText.text = $"다시 뽑기 {RunShop.REROLL_COST}G";
             for (int i = 0; i < blocks.Count; i++)
             {
                 WagonPartData data = i < shop.Offers.Count ? shop.Offers[i] : null;

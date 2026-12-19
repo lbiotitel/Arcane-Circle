@@ -34,8 +34,8 @@ namespace WagonSystem
         public WagonCombatStats WagonStats { get; private set; }   // 강화와 포탑·병사 스탯 계산
         public double EnergyRegen => entity.Stats.GetValue(Stats.EStatType.EnergyRegen);   // 요새의 초당 행동력 회복
 
-        private RunnerArmy army;                   // 이 마차의 병사 전부
-        public RunnerArmy Army => army;
+        private UnitArmy army;                   // 이 마차의 병사 전부
+        public UnitArmy Army => army;
         public IReadOnlyList<Entity> Hostiles { get; private set; }   // 포탑이 노릴 상대 진영 전투원
         public LayerMask HostileMask => entity.TargetMask;            // 맞힐 상대 레이어
         private bool firing;                       // 싸우는 중인지
@@ -197,7 +197,7 @@ namespace WagonSystem
         private void CreateArmy(IReadOnlyList<Entity> hostiles, List<Entity> allies)
         {
             army?.Clear();
-            army = new RunnerArmy(visual.EscortPrefab, layout, entity, hostiles, allies);
+            army = new UnitArmy(visual.UnitPrefab, layout, entity, hostiles, allies);
             army.OnUnitDamaged += HandleUnitDamaged;
             army.OnUnitDied += HandleUnitDied;
             army.OnUnitAttacked += HandleUnitAttacked;
@@ -272,17 +272,17 @@ namespace WagonSystem
         }
 
         /// <summary>병사가 나왔음을 알린다.</summary>
-        /// <param name="escort">나온 병사</param>
-        private void HandleUnitSpawned(RunnerEscort escort)
+        /// <param name="unit">나온 병사</param>
+        private void HandleUnitSpawned(Unit unit)
         {
-            Notify(ETrigger.UnitSpawned, escort.Part, escort.Position, escort);
+            Notify(ETrigger.UnitSpawned, unit.Part, unit.Position, unit);
         }
 
         /// <summary>병사가 쓰러졌음을 알린다.</summary>
-        /// <param name="escort">쓰러진 병사</param>
-        private void HandleUnitDied(RunnerEscort escort)
+        /// <param name="unit">쓰러진 병사</param>
+        private void HandleUnitDied(Unit unit)
         {
-            Notify(ETrigger.UnitDied, escort.Part, escort.Position, escort);
+            Notify(ETrigger.UnitDied, unit.Part, unit.Position, unit);
         }
 
         /// <summary>막사의 병사가 공격했음을 알린다.</summary>

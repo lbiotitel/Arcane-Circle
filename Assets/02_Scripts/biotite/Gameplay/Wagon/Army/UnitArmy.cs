@@ -9,29 +9,29 @@ using Random = UnityEngine.Random;
 namespace WagonSystem
 {
     // 한 마차의 병사 전부: 막사나 능력이 부르면 만들어 스탯을 걸고 진영에 넣으며, 시간이 끝나거나 쓰러지면 치우고 알린다
-    public class RunnerArmy
+    public class UnitArmy
     {
         private const int MAX_FIELD_UNITS = 60;       // 한 진영이 동시에 내보낼 수 있는 병사 수
         private const float SPAWN_SPREAD = 0.3f;      // 나오는 자리를 흩는 반경 (m)
         private const float GIANT_SIZE = 2.4f;        // 합쳐진 거대 병사의 크기 배율
 
-        private readonly RunnerEscort prefab;
+        private readonly Unit prefab;
         private readonly WagonLayout layout;
         private readonly Wagon wagon;                        // 병사에게 피해·치명타 성장분을 주는 마차
         private readonly IReadOnlyList<Entity> hostiles;     // 상대 진영 전투원
         private readonly List<Entity> allies;                // 우리 진영 전투원, 살아 있는 병사를 넣고 뺀다
 
-        private readonly List<RunnerEscort> alive = new List<RunnerEscort>();
+        private readonly List<Unit> alive = new List<Unit>();
 
         private const float AURA_INTERVAL = 0.5f;   // 공포 기운을 다시 거는 간격 (초)
         private float auraWait;
-        private readonly List<EquipmentStat> stats = new List<EquipmentStat>();   // 병사 하나에 걸 스탯
+        private readonly List<StatModifier> stats = new List<StatModifier>();   // 병사 하나에 걸 스탯
         public FortressGate Gate { private get; set; }   // 지상군이 나올 문, 없으면 나올 자리에서 바로 걷는다
         public bool HasRoom => alive.Count < MAX_FIELD_UNITS;
 
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 병사가 맞음
-        public event Action<RunnerEscort> OnUnitSpawned;           // 병사가 나옴
-        public event Action<RunnerEscort> OnUnitDied;              // 병사가 쓰러짐
+        public event Action<Unit> OnUnitSpawned;           // 병사가 나옴
+        public event Action<Unit> OnUnitDied;              // 병사가 쓰러짐
         public event Action<PlacedPart, Vector3> OnUnitAttacked;   // 막사가 자기 병사로 공격함 (막사, 노린 자리)
 
         /// <summary>병사를 만들 프리팹과 두 진영을 받아 만든다.</summary>
@@ -40,7 +40,7 @@ namespace WagonSystem
         /// <param name="wagon">공격력을 줄 마차</param>
         /// <param name="hostiles">상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원</param>
-        public RunnerArmy(RunnerEscort prefab, WagonLayout layout, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies)
+        public UnitArmy(Unit prefab, WagonLayout layout, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies)
         {
             this.prefab = prefab;
             this.layout = layout;
@@ -52,13 +52,14 @@ namespace WagonSystem
         /// <summary>자리가 남으면 병사 하나를 만들어 스탯을 걸고 진영에 넣는다.</summary>
         /// <param name="owner">내보낸 기물</param>
         /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="bonuses">막사가 병사에게 주는 보너스, 없으면 null</param>
         /// <param name="position">나올 자리</param>
         /// <param name="rotation">나올 방향</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="size">크기 배율</param>
         /// <param name="strength">공격력·체력 배율</param>
         /// <returns>만든 병사, 자리가 없으면 null</returns>
-        public RunnerEscort Spawn(PlacedPart owner, BarracksPieceData piece, Vector3 position, Quaternion rotation, bool isMain, float size = 1f, float strength = 1f)
+        public Unit Spawn(PlacedPart owner, BarracksPieceData piece, StatContainer bonuses, Vector3 position, Quaternion rotation, bool isMain, float size = 1f, float strength = 1f)
         {
             if (!HasRoom) return null;
             PartTraits traits = owner.Traits;
@@ -72,22 +73,22 @@ namespace WagonSystem
             else if (walks) position.y = wagon.Position.y;
             Vector2 spread = Random.insideUnitCircle * SPAWN_SPREAD;
             Vector3 offset = gated ? Gate.transform.right * spread.x : new Vector3(spread.x, 0f, spread.y);   // 문에서는 폭 안에서만 흩는다
-            RunnerEscort escort = Object.Instantiate(prefab, position + offset, rotation);
-            if (walks) escort.SetGrounded(wagon.Position.y, gated ? Gate.Exit + offset : escort.transform.position);
-            escort.SetLook(piece, size, move);
-            escort.Init(wagon, owner, piece, hostiles, isMain, strength);
-            escort.OwnerBody = wagon.FindPart(owner);
-            CollectStats(escort);
-            escort.Configure(stats);
-            escort.Refill();
-            escort.AddShield(escort.MaxHp * traits.Sum(ETrait.UnitShield));
-            escort.OnDamaged += HandleDamaged;
-            escort.OnAttacked += HandleAttacked;
-            escort.OnPromoted += HandlePromoted;
-            alive.Add(escort);
-            allies.Add(escort);
-            OnUnitSpawned?.Invoke(escort);
-            return escort;
+            Unit unit = Object.Instantiate(prefab, position + offset, rotation);
+            unit.SetMover(walks ? new GroundMover(unit.transform, wagon.Position.y, gated ? Gate.Exit + offset : unit.transform.position) : new AirMover(unit.transform));
+            unit.SetLook(piece, size, move);
+            unit.Init(wagon, owner, piece, bonuses, hostiles, isMain, strength);
+            unit.OwnerBody = wagon.FindPart(owner);
+            CollectStats(unit);
+            unit.Configure(stats);
+            unit.Refill();
+            unit.Stats.AddModifier(new StatModifier(EStatType.MaxShield, EStatModType.Flat, unit.MaxHp * traits.Sum(ETrait.UnitShield)), this);
+            unit.OnDamaged += HandleDamaged;
+            unit.OnAttacked += HandleAttacked;
+            unit.OnPromoted += HandlePromoted;
+            alive.Add(unit);
+            allies.Add(unit);
+            OnUnitSpawned?.Invoke(unit);
+            return unit;
         }
 
         /// <summary>시간이 끝나거나 쓰러진 병사를 치우고, 많이 모인 병사를 하나로 합친다.</summary>
@@ -95,12 +96,12 @@ namespace WagonSystem
         {
             for (int i = alive.Count - 1; i >= 0; i--)
             {
-                RunnerEscort escort = alive[i];
-                if (escort != null && !escort.Expired) continue;
+                Unit unit = alive[i];
+                if (unit != null && !unit.Expired) continue;
                 alive.RemoveAt(i);
-                bool died = escort != null && escort.IsDead;
-                if (died) OnUnitDied?.Invoke(escort);
-                Remove(escort);
+                bool died = unit != null && unit.IsDead;
+                if (died) OnUnitDied?.Invoke(unit);
+                Remove(unit);
             }
             foreach (PlacedPart part in layout.Placed) if (!part.IsBroken && part.Traits.Has(ETrait.Gather)) Gather(part);
             SpreadDread();
@@ -112,12 +113,12 @@ namespace WagonSystem
             auraWait -= Time.deltaTime;
             if (auraWait > 0f) return;
             auraWait = AURA_INTERVAL;
-            RunnerEscort lord = alive.Find(escort => escort != null && !escort.Expired && escort.IsMain && escort.Part.Traits.Has(ETrait.DreadAura));
+            Unit lord = alive.Find(unit => unit != null && !unit.Expired && unit.IsMain && unit.Part.Traits.Has(ETrait.DreadAura));
             if (lord == null) return;
             float keep = AURA_INTERVAL * 1.2f;
             foreach (Entity enemy in hostiles)
             {
-                if (enemy is RunnerEscort foe && foe.IsTargetable) foe.Status.TryAdd(EStatus.Fear, 0d, lord.Part, keep);
+                if (enemy is Unit foe && foe.IsTargetable) foe.Status.TryAdd(EStatus.Fear, 0d, lord.Part, keep);
                 if (!(enemy is Wagon fort)) continue;
                 foreach (RunnerPart body in fort.Parts)
                 {
@@ -132,48 +133,40 @@ namespace WagonSystem
         private void Gather(PlacedPart part)
         {
             int need = (int)part.Traits.Sum(ETrait.Gather);
-            List<RunnerEscort> gathered = alive.FindAll(escort => escort != null && escort.Part == part && escort.IsMain);
+            List<Unit> gathered = alive.FindAll(unit => unit != null && unit.Part == part && unit.IsMain);
             if (gathered.Count < need) return;
             Vector3 point = gathered[0].Position;
             Quaternion rotation = gathered[0].transform.rotation;
+            StatContainer bonuses = gathered[0].BonusStats;
             for (int i = 0; i < need; i++)
             {
                 alive.Remove(gathered[i]);
                 Remove(gathered[i]);
             }
-            Spawn(part, part.UnitPiece, new Vector3(point.x, wagon.Position.y, point.z), rotation, false, GIANT_SIZE, part.Traits.Limit(ETrait.Gather));
+            Spawn(part, part.UnitPiece, bonuses, new Vector3(point.x, wagon.Position.y, point.z), rotation, false, GIANT_SIZE, part.Traits.Limit(ETrait.Gather));
         }
 
         /// <summary>나가 있는 병사의 스탯을 다시 건다.</summary>
         public void RefreshStats()
         {
-            foreach (RunnerEscort escort in alive) if (escort != null) RefreshStats(escort);
-        }
-
-        /// <summary>나가 있는 병사를 모두 한 대상으로 돌격시킨다.</summary>
-        /// <param name="target">돌격할 대상, 없으면 하지 않는다</param>
-        /// <param name="duration">돌격 시간 (초)</param>
-        /// <param name="damageBonus">돌격 중 피해 증가</param>
-        public void Rally(ITargetable target, float duration, double damageBonus)
-        {
-            if (target == null) return;
-            foreach (RunnerEscort escort in alive) if (escort != null) escort.Rally(target, duration, damageBonus);
+            foreach (Unit unit in alive) if (unit != null) RefreshStats(unit);
         }
 
         /// <summary>병사를 내보내지 않고 막사 병사의 스탯을 구한다.</summary>
         /// <param name="barracks">막사 기물</param>
+        /// <param name="bonuses">막사가 병사에게 주는 보너스</param>
         /// <returns>병사 하나의 스탯</returns>
-        public StatContainer PreviewStats(PlacedPart barracks)
+        public StatContainer PreviewStats(PlacedPart barracks, StatContainer bonuses)
         {
             BarracksPieceData piece = barracks.UnitPiece;
-            CollectStats(barracks, piece);
-            return RunnerEscort.PreviewStats(piece, stats);
+            CollectStats(piece, bonuses);
+            return Unit.PreviewStats(piece, stats);
         }
 
         /// <summary>나가 있는 병사를 모두 치운다.</summary>
         public void Clear()
         {
-            foreach (RunnerEscort escort in alive) Remove(escort);
+            foreach (Unit unit in alive) Remove(unit);
             alive.Clear();
         }
 
@@ -196,11 +189,11 @@ namespace WagonSystem
         }
 
         /// <summary>병사 하나의 스탯을 다시 건다.</summary>
-        /// <param name="escort">병사</param>
-        private void RefreshStats(RunnerEscort escort)
+        /// <param name="unit">병사</param>
+        private void RefreshStats(Unit unit)
         {
-            CollectStats(escort);
-            escort.Configure(stats);
+            CollectStats(unit);
+            unit.Configure(stats);
         }
 
         /// <summary>병사가 걸어갈지 날아갈지 정한다: 막사가 부르면 그 막사의 이동, 다른 기물이 부르면 지상군이다.</summary>
@@ -215,30 +208,24 @@ namespace WagonSystem
         }
 
         /// <summary>막사 스탯에 병사마다 다른 배율(강화 병사·정예)을 더해 모은다.</summary>
-        /// <param name="escort">병사</param>
-        private void CollectStats(RunnerEscort escort)
+        /// <param name="unit">병사</param>
+        private void CollectStats(Unit unit)
         {
-            CollectStats(escort.Part, escort.Piece);
-            if (escort.Strength == 1d) return;
-            stats.Add(new EquipmentStat(EStatType.Attack, EStatModType.PercentMult, escort.Strength - 1d));
-            stats.Add(new EquipmentStat(EStatType.MaxHp, EStatModType.PercentMult, escort.Strength - 1d));
+            CollectStats(unit.Piece, unit.BonusStats);
+            if (unit.Strength == 1d) return;
+            stats.Add(new StatModifier(EStatType.Attack, EStatModType.PercentMult, unit.Strength - 1d));
+            stats.Add(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, unit.Strength - 1d));
         }
 
-        /// <summary>병사에 걸 막사 스탯·강화·규칙을 모은다.</summary>
-        /// <param name="owner">내보낸 기물</param>
+        /// <summary>병사에 걸 막사 자기 스탯·마차 성장분·막사가 준 보너스를 모은다.</summary>
         /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
-        private void CollectStats(PlacedPart owner, BarracksPieceData piece)
+        /// <param name="bonuses">막사가 병사에게 주는 보너스, 없으면 null</param>
+        private void CollectStats(BarracksPieceData piece, StatContainer bonuses)
         {
             stats.Clear();
-            foreach (EquipmentStat stat in piece.Stats) stats.Add(stat);
-            foreach (EStatType type in Wagon.GrowthStats) if (wagon.GetGrowth(type) != 0d) stats.Add(new EquipmentStat(type, EStatModType.Flat, wagon.GetGrowth(type)));   // 마차가 키운 피해·치명타는 포탑처럼 병사도 받는다
-            double unitHp = owner.Traits.Sum(ETrait.UnitHp);
-            if (unitHp != 0d) stats.Add(new EquipmentStat(EStatType.MaxHp, EStatModType.PercentAdd, unitHp));
-            if (owner.Data.Kind == EWagonPartKind.Barracks)
-            {
-                layout.AppendBoostStats(owner, stats);
-                layout.GetReceivedBonuses(owner, stats);
-            }
+            foreach (StatModifier stat in piece.Stats) stats.Add(stat);
+            foreach (EStatType type in Wagon.GrowthStats) if (wagon.GetGrowth(type) != 0d) stats.Add(new StatModifier(type, EStatModType.Flat, wagon.GetGrowth(type)));   // 마차가 키운 피해·치명타는 포탑처럼 병사도 받는다
+            bonuses?.CollectModifiers(stats);
         }
 
         /// <summary>병사가 맞았음을 알린다.</summary>
@@ -250,32 +237,32 @@ namespace WagonSystem
         }
 
         /// <summary>막사가 부대로 내보낸 병사의 공격이면 알린다.</summary>
-        /// <param name="escort">공격한 병사</param>
+        /// <param name="unit">공격한 병사</param>
         /// <param name="point">노린 자리</param>
-        private void HandleAttacked(RunnerEscort escort, Vector3 point)
+        private void HandleAttacked(Unit unit, Vector3 point)
         {
-            if (escort.Piece == escort.Part.UnitPiece) OnUnitAttacked?.Invoke(escort.Part, point);
+            if (unit.Piece == unit.Part.UnitPiece) OnUnitAttacked?.Invoke(unit.Part, point);
         }
 
         /// <summary>정예가 된 병사의 스탯을 다시 건다.</summary>
-        /// <param name="escort">정예가 된 병사</param>
-        private void HandlePromoted(RunnerEscort escort)
+        /// <param name="unit">정예가 된 병사</param>
+        private void HandlePromoted(Unit unit)
         {
-            RefreshStats(escort);
-            escort.Refill();
+            RefreshStats(unit);
+            unit.Refill();
         }
 
         /// <summary>병사를 진영에서 빼고 치운다 (쓰러졌으면 떨어지는 연출).</summary>
-        /// <param name="escort">치울 병사</param>
-        private void Remove(RunnerEscort escort)
+        /// <param name="unit">치울 병사</param>
+        private void Remove(Unit unit)
         {
-            allies.Remove(escort);
-            if (escort == null) return;
-            escort.OnDamaged -= HandleDamaged;
-            escort.OnAttacked -= HandleAttacked;
-            escort.OnPromoted -= HandlePromoted;
-            if (escort.IsDead) escort.Fall();
-            else Object.Destroy(escort.gameObject);
+            allies.Remove(unit);
+            if (unit == null) return;
+            unit.OnDamaged -= HandleDamaged;
+            unit.OnAttacked -= HandleAttacked;
+            unit.OnPromoted -= HandlePromoted;
+            if (unit.IsDead) unit.Fall();
+            else Object.Destroy(unit.gameObject);
         }
     }
 }

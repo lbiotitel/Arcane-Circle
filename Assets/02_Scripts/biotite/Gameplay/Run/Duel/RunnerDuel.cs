@@ -255,7 +255,7 @@ namespace RunSystem
         /// <param name="entity">마차</param>
         private void ScaleHp(Wagon entity)
         {
-            entity.Stats.AddModifier(EStatType.MaxHp, new StatModifier(map.HpScale - 1d, EStatModType.PercentMult, hpSource));
+            entity.Stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, map.HpScale - 1d), hpSource);
         }
 
         /// <summary>플레이어 마차가 맞은 연출을 띄운다.</summary>
@@ -307,22 +307,22 @@ namespace RunSystem
             EDuelSide hurtSide = side == EDuelSide.Player ? EDuelSide.Enemy : EDuelSide.Player;
             RunnerPart body = target as RunnerPart;
             IPartAttacker attacker = result.Attacker as IPartAttacker;
-            IStatusTarget striker = attacker is Turret turret ? turret.Body : attacker as RunnerEscort;
+            IStatusTarget striker = attacker is Turret turret ? turret.Body : attacker as Unit;
             bool counted = result.HitWeight > 0;
             double dealt = result.Amount * result.HitWeight;   // 빔은 첫 타격에서 한 번 뿜는 피해를 모두 센다
             if (body != null && dealt > 0d) abilities.Raise(new DuelEvent(ETrigger.Hurt, hurtSide, body.Part, body.Position, striker, dealt));
             if (body != null && dealt > 0d) ShareToLink(hurtSide, dealt);
             if (result.IsStatus || attacker == null) return;
-            if (attacker is RunnerEscort dealer) dealer.Leech(result.Amount);
-            if (target is RunnerEscort flyer && flyer.IsAirborne)
+            if (attacker is Unit dealer) dealer.Leech(result.Amount);
+            if (target is Unit flyer && flyer.IsAirborne)
             {
                 float pull = (float)attacker.Part.Traits.Sum(ETrait.AirPull);
                 if (killed) abilities.Raise(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target));
                 else if (counted && attacker is Turret && pull > 0f) flyer.PullDown(pull);
             }
             if (counted && body != null) abilities.Raise(new DuelEvent(ETrigger.Struck, hurtSide, body.Part, body.Position, striker));
-            if (killed && attacker is RunnerEscort killer && killer.Part.Traits.Has(ETrait.KillHeal)) killer.Refill();
-            if (!(attacker is RunnerEscort escort) || escort.Piece == escort.Part.UnitPiece)
+            if (killed && attacker is Unit killer && killer.Part.Traits.Has(ETrait.KillHeal)) killer.Refill();
+            if (!(attacker is Unit unit) || unit.Piece == unit.Part.UnitPiece)
             {
                 if (counted) abilities.Raise(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, 1d, default, 0d, dealt));
                 if (counted && result.IsCritical) abilities.Raise(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target));
@@ -347,15 +347,16 @@ namespace RunSystem
             sharing = false;
         }
 
-        /// <summary>맞은 기물이나 병사의 가시로 공격자에게 피해를 준다 (가시 피해는 다시 반사되지 않는다).</summary>
+        /// <summary>맞은 기물의 가시로 공격자에게 피해를 준다 (가시 피해는 다시 반사되지 않는다).</summary>
         /// <param name="side">맞은 편</param>
         /// <param name="target">맞은 병사나 기물</param>
         /// <param name="striker">공격자의 몸, 폭발이면 null</param>
         private void DealThorns(EDuelSide side, IStatusTarget target, IStatusTarget striker)
         {
-            PlacedPart owner = target is RunnerPart body ? body.Part : ((RunnerEscort)target).Part;
-            double thorns = target is RunnerPart ? owner.Thorns : owner.Traits.Sum(ETrait.UnitThorns);
-            if (target is RunnerPart shielded && shielded.Shield > 0d) thorns += owner.Traits.Sum(ETrait.ShieldThorns);
+            if (!(target is RunnerPart body)) return;
+            PlacedPart owner = body.Part;
+            double thorns = owner.Thorns;
+            if (body.Shield > 0d) thorns += owner.Traits.Sum(ETrait.ShieldThorns);
             if (thorns <= 0d || !(striker is IDamageable victim) || !striker.IsTargetable) return;
             victim.TakeDamage(new DamageContext(thorns, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, owner, true));
             abilities.Raise(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, 1d, default, 0d, thorns));
@@ -366,7 +367,7 @@ namespace RunSystem
         /// <param name="context">막은 공격</param>
         private void HandleReflected(RunnerPart part, DamageContext context)
         {
-            IDamageable striker = context.Attacker is Turret turret ? turret.Body : context.Attacker as RunnerEscort;
+            IDamageable striker = context.Attacker is Turret turret ? turret.Body : context.Attacker as Unit;
             if (striker == null) return;
             striker.TakeDamage(new DamageContext(context.Attack, context.SkillMultiplier, context.Grade, context.DamageRate, context.Multiplier, context.CritChance, context.CritDamage, 0d, part.Part, true));
         }

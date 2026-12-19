@@ -36,7 +36,22 @@ MonoBehaviour:
     modType: 0
     value: 8
   rules:
-  - rid: 5861278098295095565
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168761
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -69,24 +84,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095565
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168761
+      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 75
-        value: 1.2
-        max: 3
+        condition: 9
         status: 0
+        count: 3
+        stat:
+          type: 7
+          modType: 1
+          value: 1.2
+        max: 0

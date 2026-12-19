@@ -6,9 +6,9 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 발동 시점 없이 늘 걸려 있는 기물 규칙의 부모: 어느 범위의 어떤 기물에 걸리는지
+    // 늘 걸려 있는 기물 규칙: 어느 범위의 어떤 기물에게, 몇 배로, 어떤 효과들을 거는지
     [Serializable]
-    public abstract class PieceRule
+    public class PieceRule
     {
         [SerializeField] private ENeighborArea area = ENeighborArea.Self;   // 규칙이 걸릴 기물의 범위
         [SerializeField] private List<EWagonPartKind> kinds = new List<EWagonPartKind>();   // 비우면 전부
@@ -17,13 +17,14 @@ namespace WagonSystem
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
         [SerializeField] private bool duplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
         [SerializeField] private AmountScale per;                                           // 수치에 곱할 개수
+        [SerializeReference] private List<PieceEffect> effects = new List<PieceEffect>();    // 걸 효과들
 
         public ENeighborArea Area => area;
         public IReadOnlyList<EWagonPartKind> Kinds => kinds;
-        protected AmountScale Per => per;
+        public IReadOnlyList<PieceEffect> Effects => effects;
         public bool IsCounted => per.Source != EAmountSource.One;                  // 개수에 따라 수치가 바뀌는지
         public bool CountsAdjacent => per.CountsAdjacent;                          // 맞닿은 기물을 세는지
-        public virtual bool CountsRounds => per.Source == EAmountSource.Rounds;    // 놓은 뒤 지난 판을 세는지
+        public bool CountsRounds => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.CountsRounds);   // 놓은 뒤 지난 판을 세는지
 
         /// <summary>그 기물에 규칙이 걸리는지 확인한다.</summary>
         /// <param name="giver">규칙을 가진 기물</param>
@@ -37,6 +38,15 @@ namespace WagonSystem
             if (!string.IsNullOrEmpty(nameKey) && !data.DisplayName.Contains(nameKey)) return false;
             if (duplicatesOnly && (receiver.Layout == null || receiver.Layout.Placed.Count(other => other.Data == data) < 2)) return false;
             return WagonLayout.IsInArea(giver, receiver, area);
+        }
+
+        /// <summary>효과의 수치에 곱할 개수를 센다.</summary>
+        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="giver">규칙을 가진 기물</param>
+        /// <returns>개수, 세지 않는 규칙이면 1</returns>
+        public double GetAmount(WagonLayout layout, PlacedPart giver)
+        {
+            return per.Count(layout, giver);
         }
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
@@ -58,9 +68,13 @@ namespace WagonSystem
             return $"{EquipmentText.AreaName(area)} {grade}{(string.IsNullOrEmpty(nameKey) ? PartFilter.Describe(kinds, tags) : nameKey)}";
         }
 
-        /// <summary>규칙이 하는 일을 쓴다.</summary>
+        /// <summary>효과 하나가 하는 일을 무엇을 세는지와 함께 쓴다.</summary>
+        /// <param name="effect">이 규칙의 효과</param>
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
-        public abstract string Describe(double scale);
+        public string Describe(PieceEffect effect, double scale)
+        {
+            return per.Describe() + effect.Describe(scale);
+        }
     }
 }

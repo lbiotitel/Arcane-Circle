@@ -35,7 +35,7 @@ namespace WagonSystem
                 case EAbilityCheck.HitsPart:
                     return context.Target is RunnerPart;
                 case EAbilityCheck.MainUnit:
-                    return context.Target is RunnerEscort escort && escort.IsMain;
+                    return context.Target is Unit unit && unit.IsMain;
                 case EAbilityCheck.TimeOver:
                     return context.Runner.Clock >= value;
                 case EAbilityCheck.RollIs:

@@ -77,7 +77,6 @@ namespace WagonSystem
             for (int i = 0; i < teams.Length; i++)
             {
                 if (teams[i] == null) continue;
-                foreach (RunnerPart body in teams[i].Bodies) body.KeepShield();
                 foreach (PlacedPart part in teams[i].Layout.Placed) part.ClearDuel();
                 if (teams[i].Wagon != null) teams[i].Wagon.WagonStats.Boosts.ClearDuel();
                 teams[i].Layout.SetRival(null);

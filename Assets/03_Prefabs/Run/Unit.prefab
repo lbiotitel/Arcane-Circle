@@ -171,7 +171,7 @@ GameObject:
   - component: {fileID: 1382145594927426121}
   - component: {fileID: 6655206265629841991}
   m_Layer: 0
-  m_Name: WagonEscort
+  m_Name: Unit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

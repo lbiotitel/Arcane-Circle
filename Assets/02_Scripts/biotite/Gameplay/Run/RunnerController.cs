@@ -37,8 +37,7 @@ namespace RunSystem
         [SerializeField] private RunnerPrepPanel prepPanel;
         [SerializeField] private WagonWorkshopUI workshop;
         [SerializeField] private RunShopUI shopUI;                 // 준비 화면 상점
-        [SerializeField] private FortressInfoUI infoUI;           // 준비 화면 왼쪽 위 요새 정보
-        [SerializeField] private RunRecordUI recordUI;            // 준비 화면 오른쪽 위 라운드·승리·생명
+        [SerializeField] private FortressInfoUI infoUI;           // 준비 화면 왼쪽 위 요새 정보와 판 성적
         [SerializeField] private DuelOutcomeUI outcomeUI;         // 대결 결과·정산 창
         [SerializeField] private DuelResultUI resultUI;           // 준비 화면의 지난 대결 준 피해
 
@@ -59,36 +58,15 @@ namespace RunSystem
         private WagonLayout layout;
         private WagonStatApplier statApplier;     // 기물 스탯을 마차에 건다
 
-        /// <summary>마차·조립·HUD·판 묶음을 만들고, 고른 종족으로 판을 준비해 마차 손질 상태부터 돌린다.</summary>
+        /// <summary>데이터를 꺼내 요새와 화면을 준비하고, 고른 종족으로 판을 시작한다 (뒤 단계가 앞 단계의 결과를 쓴다).</summary>
         private void Start()
         {
             LoadData();
-            wagonEntity.Init(wagonData);
-            wagon.Init(treadmill);
-            context.Factions = factions;
-            context.Faction = Managers.Player.SelectedFaction ?? testFaction;
-            if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
-            Pvp.PvpServer.BeginRun();   // 이번 플레이에서 만난 상대 목록을 비운다
-            FactionData faction = context.FactionOf(context.Faction);
-            wagon.SetFortress(faction.Fortress);
-            context.Wallet = Managers.Player.Currency;
-            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet);
-
-            hudPresenter = new WagonHUDPresenter(wagonEntity, context.Wallet, playerHUD);
-            energyBar.Show(wagonEntity);
-            statApplier = new WagonStatApplier(wagonEntity.Stats);
-            layout = wagonData.CreateLayout();
-            layout.OnChanged += HandleLayoutChanged;
-            workshop.Bind(layout, wagon, map.Fusions);
-            HandleLayoutChanged();
-
+            PrepareWagons();
+            ConnectViews();
             FillContext();
-            BeginRun();
-            machine = new StateMachine(new PrepState(context));
-            machine.AddState(new DuelState(context));
-            machine.AddState(new ResultState(context));
-            machine.AddState(new RunEndState(context, ReturnToSelect));
-            context.Machine = machine;
+            BeginRun();       // 시작 기물을 넣으며 요새를 처음 만든다
+            StartStates();    // 준비 상태로 바로 들어간다
         }
 
         /// <summary>RunScene 라벨로 올라온 기물·종족·판 규칙·요새 규격·적 배치를 꺼낸다.</summary>
@@ -99,6 +77,32 @@ namespace RunSystem
             map = Managers.Resource.Get<RunMapData>(Defines.Resource.Data.RUN_MAP);
             wagonData = Managers.Resource.Get<WagonData>(Defines.Resource.Data.WAGON_DATA);
             enemyWagons = Managers.Resource.Get<TextAsset>(Defines.Resource.Data.ENEMY_WAGONS);
+        }
+
+        /// <summary>고른 종족의 요새로 우리 마차를 준비하고 대결에 넘긴다.</summary>
+        private void PrepareWagons()
+        {
+            wagonEntity.Init(wagonData);
+            wagon.Init(treadmill);
+            context.Factions = factions;
+            context.Faction = Managers.Player.SelectedFaction ?? testFaction;
+            if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
+            Pvp.PvpServer.BeginRun();   // 이번 플레이에서 만난 상대 목록을 비운다
+            FactionData faction = context.FactionOf(context.Faction);
+            wagon.SetFortress(faction.Fortress);
+            context.Wallet = Managers.Player.Currency;
+            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet);
+        }
+
+        /// <summary>HUD를 잇고 빈 조립판을 만들어 조립 화면에 잇는다 (조립이 바뀌면 요새가 먼저, 화면이 나중에 바뀐다).</summary>
+        private void ConnectViews()
+        {
+            hudPresenter = new WagonHUDPresenter(wagonEntity, context.Wallet, playerHUD);
+            energyBar.Show(wagonEntity);
+            statApplier = new WagonStatApplier(wagonEntity.Stats);
+            layout = wagonData.CreateLayout();
+            layout.OnChanged += HandleLayoutChanged;
+            workshop.Bind(layout, wagon, map.Fusions);
         }
 
         /// <summary>판 상태들이 함께 쓸 데이터·월드·창을 묶음에 담는다.</summary>
@@ -124,7 +128,6 @@ namespace RunSystem
             context.ShopUI = shopUI;
             context.PlayerHUD = playerHUD;
             context.InfoUI = infoUI;
-            context.RecordUI = recordUI;
             context.OutcomeUI = outcomeUI;
             context.SpeedUI = speedUI;
             context.EnemyHud = enemyHud;
@@ -140,10 +143,14 @@ namespace RunSystem
             scenery.SetTheme(map.ThemeOf(context.Faction), true);
         }
 
-        /// <summary>지금 상태를 돌린다.</summary>
-        private void Update()
+        /// <summary>판 진행 상태를 등록하고 준비 상태부터 돌린다.</summary>
+        private void StartStates()
         {
-            machine?.UpdateState(Time.deltaTime);
+            machine = new StateMachine(new PrepState(context));
+            machine.AddState(new DuelState(context));
+            machine.AddState(new ResultState(context));
+            machine.AddState(new RunEndState(context, ReturnToSelect));
+            context.Machine = machine;
         }
 
         /// <summary>판을 버리고 타이틀 첫 화면으로 돌아간다 (고른 종족을 지워 종족 선택을 열지 않는다).</summary>

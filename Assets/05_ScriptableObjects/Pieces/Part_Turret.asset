@@ -31,10 +31,26 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278050403483726
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168853
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 6390353879604442013, guid: 2a018549fb6010244b1e108715b383a8, type: 3}
@@ -68,25 +84,19 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 0.8
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483726
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168853
+      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        trait: 12
-        value: 3
-        max: 2
+        condition: 8
         status: 0
+        count: 3
+        stat:
+          type: 7
+          modType: 2
+          value: 1
+        max: 0

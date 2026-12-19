@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using Stats;
 using UnityEngine;
@@ -18,8 +19,12 @@ namespace WagonSystem
 
         private readonly PlacedPart part;
         private readonly Transform building;   // 막사 기물 루트
-        private readonly RunnerArmy army;      // 병사를 만들고 치우는 부대
+        private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Wagon wagon;          // 행동력을 같이 쓰는 우리 마차
+
+        public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
+        private readonly object bonusSource = new object();
+        private readonly List<StatModifier> bonusBuffer = new List<StatModifier>();
 
         private bool active;
 
@@ -71,19 +76,29 @@ namespace WagonSystem
             if (pending == 0 || spawnWait > 0f || !army.HasRoom) return;
             spawnWait = SPAWN_INTERVAL;
             pending--;
-            army.Spawn(part, part.UnitPiece, building.position, building.rotation, true);
+            RefreshStats();   // 적이 부서져도 바뀌는 보너스가 있어 내보내기 직전에 다시 모은다
+            army.Spawn(part, part.UnitPiece, UnitBonusStats, building.position, building.rotation, true);
         }
 
-        /// <summary>병사 스탯은 부대가 다시 걸어 할 일이 없다.</summary>
+        /// <summary>막사에 쌓인 강화와 다른 기물의 규칙에서 병사에게 줄 보너스를 다시 모은다.</summary>
         public void RefreshStats()
         {
+            bonusBuffer.Clear();
+            part.Layout.GetUnitBonuses(part, bonusBuffer);
+            UnitBonusStats.RemoveModifier(bonusSource);
+            foreach (StatModifier bonus in bonusBuffer)
+            {
+                if (!UnitBonusStats.Contains(bonus.Type)) UnitBonusStats.AddStat(new ModifierStat(bonus.Type, 0d));
+                UnitBonusStats.AddModifier(bonus, bonusSource);
+            }
         }
 
         /// <summary>내보낼 병사의 스탯을 구한다.</summary>
         /// <returns>병사 하나의 스탯</returns>
         public StatContainer GetCombatStats()
         {
-            return army.PreviewStats(part);
+            RefreshStats();
+            return army.PreviewStats(part, UnitBonusStats);
         }
 
         /// <summary>나간 병사는 마차가 부대째 치워 할 일이 없다.</summary>

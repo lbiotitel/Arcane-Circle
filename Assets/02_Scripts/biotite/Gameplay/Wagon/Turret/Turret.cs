@@ -20,7 +20,7 @@ namespace WagonSystem
 
         private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
         private readonly WagonLayout layout;   // 기물 스탯과 이웃 보너스를 읽을 조립 모델
-        private readonly List<EquipmentStat> bonuses = new List<EquipmentStat>();
+        private readonly List<StatModifier> bonuses = new List<StatModifier>();
         private readonly object statSource = new object();   // 기물 스탯·규칙·마차 성장분 수정자의 출처
         private bool firing;
 
@@ -29,7 +29,6 @@ namespace WagonSystem
         public RunnerPart Body => body;
         private readonly TurretPieceData piece;
         private readonly double baseCost;    // 배율을 곱하기 전 한 발의 행동력
-        private const float HUNGRY_ENERGY = 3f;   // 행동력이 이보다 적으면 배고픈 포탑이 빨라진다
         private const double AIR_DAMAGE_BONUS = 0.5d;   // 떠 있는 공중군에게 주는 피해 증가
 
         private const float EXTRA_INTERVAL = 0.1f;   // 능력으로 이어 쏘는 간격 (초)
@@ -40,16 +39,18 @@ namespace WagonSystem
         private float lastShotTime = float.NegativeInfinity;   // 마지막으로 쏜 시각 (쉬었는지 볼 때)
         private int sureCrits;          // 남은 확정 치명타
         private bool? nextCritical;     // 다음 공격이 치명타인지, 아직 굴리지 않았으면 null
-        private double critBuildup;     // 쏠수록 쌓인 크리티컬 확률
+        private int sinceCritical;      // 마지막 치명타 뒤로 쏜 횟수
         private double heat;            // 쏠수록 쌓인 공격 속도
         private float waited;           // 행동력을 기다린 시간 (초)
         private ITargetable lastTarget;   // 직전에 쏜 대상
         private int streak;               // 같은 대상을 이어 쏜 횟수
+        private readonly Shot shot = new Shot();   // 이번 공격, 쏠 때마다 다시 적는다
 
         public event Action<ETrigger, PlacedPart, Vector3> OnActed;   // 쏨 (자리는 노린 곳)
 
         public PlacedPart Part => body.Part;
         public StatContainer Stats => body.Stats;
+        public StatContainer UnitBonusStats => null;   // 포탑은 병사에게 줄 보너스가 없다
         public SkillCaster Caster { get; }
         public Transform CastPoint => muzzle;
         public Vector3 Position => body.Position;
@@ -89,7 +90,7 @@ namespace WagonSystem
         /// <returns>피해를 주는지</returns>
         public bool CanHit(IDamageable hit)
         {
-            return Role != ETurretRole.AntiUnit || hit is RunnerEscort;
+            return Role != ETurretRole.AntiUnit || hit is Unit;
         }
 
         /// <summary>기물 스탯·강화·이웃 보너스와 마차의 피해·치명타 성장분을 다시 건다.</summary>
@@ -97,11 +98,11 @@ namespace WagonSystem
         {
             CollectBonuses();
             Stats.RemoveModifier(statSource);
-            foreach (EquipmentStat stat in bonuses) Stats.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, statSource));
+            foreach (StatModifier stat in bonuses) Stats.AddModifier(stat, statSource);
             foreach (EStatType type in Wagon.GrowthStats)
             {
                 double growth = wagon.GetGrowth(type);
-                if (growth != 0d) Stats.AddModifier(type, new StatModifier(growth, EStatModType.Flat, statSource));
+                if (growth != 0d) Stats.AddModifier(new StatModifier(type, EStatModType.Flat, growth), statSource);
             }
         }
 
@@ -146,7 +147,7 @@ namespace WagonSystem
             lastShotTime = float.NegativeInfinity;
             sureCrits = 0;
             nextCritical = null;
-            critBuildup = 0d;
+            sinceCritical = 0;
             heat = 0d;
             waited = 0f;
             lastTarget = null;
@@ -180,8 +181,7 @@ namespace WagonSystem
         /// <param name="deltaTime">프레임 시간 (초)</param>
         public void Tick(float deltaTime)
         {
-            double hungry = wagon.Energy.Current < HUNGRY_ENERGY ? Traits.Sum(ETrait.Hungry) : 0d;
-            float speedRate = (float)(Stats.GetValue(EStatType.ActionSpeed) * (1d + heat + hungry));
+            float speedRate = (float)(Stats.GetValue(EStatType.ActionSpeed) * (1d + heat));
             attackRate = (float)Stats.GetValue(EStatType.AttackSpeed) * speedRate;
             Caster.Tick(deltaTime, speedRate);
             extraWait -= deltaTime;
@@ -196,16 +196,18 @@ namespace WagonSystem
             if (extraShots.Count > 0 && extraWait <= 0f)
             {
                 extraWait = EXTRA_INTERVAL;
-                Shoot(target, extraShots.Dequeue(), true);
+                PrepareShot(target);
+                Shoot(extraShots.Dequeue(), true);
             }
             if (!Caster.IsBasicAttackReady) return;
-            if (!TryPay(target))
+            PrepareShot(target);
+            if (!TryPay())
             {
                 waited += deltaTime;
                 heat = 0d;
                 return;
             }
-            Shoot(target, 1d, false);
+            Shoot(1d, false);
             OnActed?.Invoke(ETrigger.Fired, Part, target.Position);
         }
 
@@ -217,42 +219,42 @@ namespace WagonSystem
         }
 
         /// <summary>한 발의 행동력을 낸다 (모자라면 규칙에 따라 자기 체력을 낸다).</summary>
-        /// <param name="target">쏠 대상</param>
         /// <returns>냈는지</returns>
-        private bool TryPay(ITargetable target)
+        private bool TryPay()
         {
-            nextCritical ??= RollCritical(target);
-            double cost = nextCritical.Value && Traits.Has(ETrait.CritFree) ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
-            if (target is RunnerEscort flyer && flyer.IsAirborne) cost *= System.Math.Max(0d, 1d - Traits.Sum(ETrait.AirCostCut));
-            if (wagon.Energy.TrySpend(cost)) return true;
+            nextCritical ??= RollCritical();
+            double cost = nextCritical.Value && shot.IsCriticalFree ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
+            if (wagon.Energy.TrySpend(cost * Math.Max(0d, 1d - shot.CostCut))) return true;
             if (!Traits.Has(ETrait.BloodPay)) return false;
             body.Lose(body.MaxHp * Traits.Sum(ETrait.BloodPay));
             return true;
         }
 
-        /// <summary>한 번 공격한다: 불발·빗나감을 굴리고 피해 배율과 치명타를 정해 발 수만큼 쏜다.</summary>
-        /// <param name="target">쏠 대상</param>
+        /// <summary>적힌 대로 한 번 공격한다: 빗나가지 않으면 피해 배율과 치명타를 정해 발 수만큼 쏜다.</summary>
         /// <param name="multiplier">피해 배율</param>
         /// <param name="extra">능력으로 더 쏘는 공격인지</param>
-        private void Shoot(ITargetable target, double multiplier, bool extra)
+        private void Shoot(double multiplier, bool extra)
         {
-            if (Part.Status.HasFlag(EStatusFlag.Misses) || Random.value < Traits.Sum(ETrait.Misfire))
+            ITargetable target = shot.Target;
+            if (Part.Status.HasFlag(EStatusFlag.Misses))
             {
                 if (!extra) Caster.SkipBasicAttack();
                 return;
             }
-            bool critical = extra ? RollCritical(target) : nextCritical ?? RollCritical(target);
+            bool critical = extra ? RollCritical() : nextCritical ?? RollCritical();
             if (!extra) nextCritical = null;
+            multiplier *= GetMultiplier(critical);
             shots++;
-            multiplier *= GetMultiplier(target, critical);
+            streak = shot.Streak;
+            lastTarget = target;
+            lastShotTime = Time.time;
             double critChance = critical ? 1d : 0d;
             if (extra) Caster.FireExtra(target, multiplier, critChance);
             else Caster.TryBasicAttack(target.Position, target, multiplier, critChance);
-            for (int i = GetPellets(target); i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
-            if (Traits.Has(ETrait.Pierce) && target is RunnerPart pierced) foreach (RunnerPart other in FindHostileWagon().GetLine(pierced)) Caster.FireExtra(other, multiplier, critChance);
+            for (int i = shot.Pellets; i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
             PlayMotion();
             if (critical && sureCrits > 0) sureCrits--;
-            critBuildup = critical ? 0d : critBuildup + Traits.Sum(ETrait.CritBuildup);
+            sinceCritical = critical ? 0 : sinceCritical + 1;
             heat = Math.Min(Traits.Limit(ETrait.Overheat), heat + Traits.Sum(ETrait.Overheat));
             waited = 0f;
         }
@@ -265,67 +267,45 @@ namespace WagonSystem
             if (vfx != null) motion.Play(vfx.ShotsPerCast, vfx.ShotInterval, attackRate);
         }
 
-        /// <summary>이번 공격이 치명타인지 정한다.</summary>
+        /// <summary>다음 공격의 정보를 적고 걸린 효과들이 고치게 한다.</summary>
         /// <param name="target">쏠 대상</param>
-        /// <returns>치명타인지</returns>
-        private bool RollCritical(ITargetable target)
+        private void PrepareShot(ITargetable target)
         {
-            int nth = (int)Traits.Sum(ETrait.NthCrit);
-            if (sureCrits > 0 || (nth > 0 && (shots + 1) % nth == 0)) return true;
-            double chance = Stats.GetValue(EStatType.CritChance) + critBuildup;
-            if (target is IStatusTarget holder) chance += Traits.SumVersus(ETrait.CritVsStatus, holder.Status) + holder.Stats.GetValue(EStatType.CritTaken);
+            shot.Begin(target, Position, Stats, body.Hp, body.MaxHp, shots + 1);
+            shot.Idle = Time.time - lastShotTime;
+            shot.Waited = waited;
+            shot.Streak = target == lastTarget ? streak + 1 : 0;
+            shot.SinceCritical = sinceCritical;
+            if (target is Unit flyer && flyer.IsAirborne) shot.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
+            Part.ModifyShot(shot);
+        }
+
+        /// <summary>이번 공격이 치명타인지 정한다.</summary>
+        /// <returns>치명타인지</returns>
+        private bool RollCritical()
+        {
+            if (sureCrits > 0) return true;
+            double chance = shot.Get(EStatType.CritChance, Stats.GetValue(EStatType.CritChance));
+            if (shot.Target is IStatusTarget holder) chance += holder.Stats.GetValue(EStatType.CritTaken);
             return Random.value < chance;
         }
 
-        /// <summary>대상의 상태와 쏜 횟수로 피해 배율을 구한다.</summary>
-        /// <param name="target">쏠 대상</param>
+        /// <summary>이번 공격의 피해 배율을 구한다.</summary>
         /// <param name="critical">치명타인지</param>
         /// <returns>피해 배율</returns>
-        private double GetMultiplier(ITargetable target, bool critical)
+        private double GetMultiplier(bool critical)
         {
-            streak = target == lastTarget ? streak + 1 : 0;
-            lastTarget = target;
-            double bonus = 1d;
-            if (target is IStatusTarget holder)
-            {
-                int statuses = holder.Status.Count();
-                bonus += Traits.SumVersus(ETrait.DamageVsStatus, holder.Status);
-                if (statuses > 0) bonus += Traits.Sum(ETrait.DamageVsAnyStatus);
-                if (Traits.Has(ETrait.DamageVsMultiStatus) && statuses >= Traits.Limit(ETrait.DamageVsMultiStatus)) bonus += Traits.Sum(ETrait.DamageVsMultiStatus);
-            }
-            if (target is RunnerPart armor && armor.Part.Data.Kind == EWagonPartKind.Armor) bonus += Traits.Sum(ETrait.DamageVsArmor);
-            if (target is RunnerPart part && part.Shield > 0d) bonus += Traits.Sum(ETrait.DamageVsShield);
-            if (target is RunnerEscort flyer && flyer.IsAirborne) bonus += AIR_DAMAGE_BONUS;
-            bonus += Math.Min(Traits.Limit(ETrait.Streak), streak * Traits.Sum(ETrait.Streak));
-            bonus += Math.Min(Traits.Limit(ETrait.Patience), Math.Floor(waited) * Traits.Sum(ETrait.Patience));
-            int nth = (int)Traits.Sum(ETrait.NthPower);
-            if (nth > 0 && shots % nth == 0) bonus *= Traits.Limit(ETrait.NthPower);
-            if (Random.value < Traits.Sum(ETrait.Jackpot)) bonus *= Traits.Limit(ETrait.Jackpot);
-            if (shots <= Traits.Limit(ETrait.FirstShots)) bonus += Traits.Sum(ETrait.FirstShots);
-            if (Time.time - lastShotTime >= Traits.Limit(ETrait.Rested)) bonus += Traits.Sum(ETrait.Rested);
-            lastShotTime = Time.time;
-            if (Traits.Has(ETrait.CoinFlip)) bonus *= Random.value < 0.5f ? 2d : 0.5d;
-            if (critical && target is IStatusTarget afflicted && afflicted.Status.Count() > 0) bonus *= CritDamageRate();
+            double bonus = shot.Get(EStatType.Damage, 1d);
+            if (critical) bonus *= CritDamageRate();
             return bonus * Stats.GetValue(EStatType.DamageDealt);
         }
 
-        /// <summary>상태이상에 걸린 적에게 더할 크리티컬 데미지를 치명타 배율에 대한 비율로 구한다.</summary>
+        /// <summary>이번 공격에 더할 크리티컬 데미지를 치명타 배율에 대한 비율로 구한다.</summary>
         /// <returns>피해에 곱할 비율</returns>
         private double CritDamageRate()
         {
             double critDamage = Stats.GetValue(EStatType.CritDamage);
-            return critDamage > 0d ? (critDamage + Traits.Sum(ETrait.CritDamageVsStatus)) / critDamage : 1d;
-        }
-
-        /// <summary>한 번에 쏠 발 수를 구한다.</summary>
-        /// <param name="target">쏠 대상</param>
-        /// <returns>발 수</returns>
-        private int GetPellets(ITargetable target)
-        {
-            int count = Traits.Has(ETrait.DoubleShot) ? 2 : 1;
-            if (!Traits.Has(ETrait.Scatter)) return count;
-            float closeness = 1f - Mathf.Clamp01((target.Position - Position).magnitude / (float)Stats.GetValue(EStatType.AttackRange));
-            return Mathf.RoundToInt(Mathf.Lerp((float)Traits.Sum(ETrait.Scatter), Traits.Limit(ETrait.Scatter), closeness));
+            return critDamage > 0d ? shot.Get(EStatType.CritDamage, critDamage) / critDamage : 1d;
         }
 
         /// <summary>표식이 걸린 기물, 가장 약한 기물(규칙이 있으면), 사거리 안 가장 가까운 공중군, 가장 가까운 상대 순서로 고른다 (공성은 병사를, 대인은 기물을 건너뛴다).</summary>
@@ -382,8 +362,8 @@ namespace WagonSystem
             foreach (Entity enemy in hostiles)
             {
                 if (enemy == null || !enemy.IsTargetable) continue;
-                if (Role == ETurretRole.Siege && enemy is RunnerEscort || Role == ETurretRole.AntiUnit && enemy is Wagon) continue;
-                if (airOnly && !(enemy is RunnerEscort flyer && flyer.IsAirborne)) continue;
+                if (Role == ETurretRole.Siege && enemy is Unit || Role == ETurretRole.AntiUnit && enemy is Wagon) continue;
+                if (airOnly && !(enemy is Unit flyer && flyer.IsAirborne)) continue;
                 float gap = Mathf.Max(0f, (enemy.Position - center).magnitude - enemy.BodyRadius);
                 float sqr = gap * gap;
                 if (sqr >= nearestSqr) continue;

@@ -42,12 +42,5 @@ namespace StateMachineSystem
             Current = next;
             Current.Enter();
         }
-
-        /// <summary>현재 상태를 돌린다.</summary>
-        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
-        public void UpdateState(float deltaTime)
-        {
-            Current.Update(deltaTime);
-        }
     }
 }

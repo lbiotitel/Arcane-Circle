@@ -70,5 +70,10 @@ namespace Stats
         PoisonTaken = 41,       // 받는 독 피해 배율
         CritTaken = 42,         // 나를 노리는 공격의 크리티컬 확률 증가
         DamageShare = 43,       // 건 쪽이 받는 피해 중 나눠 받는 비율
+
+        // 병사
+        KnockbackResist = 44,   // 넉백 저항: 밀려나는 거리가 줄어드는 비율 (0~1, 1이면 안 밀린다)
+        MaxShield = 45,         // 병사가 갖고 나오는 보호막
+        Shield = 46,            // 남은 보호막 (ResourceStat), 체력보다 먼저 깎인다
     }
 }

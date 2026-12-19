@@ -1,4 +1,5 @@
 using System;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -7,7 +8,7 @@ namespace WagonSystem
     [Serializable]
     public class WagonBoostEffect : AbilityEffect
     {
-        [SerializeField] private EquipmentStat stat;   // 마차에 걸 스탯과 값
+        [SerializeField] private StatModifier stat;   // 마차에 걸 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
         [SerializeField] private bool wholeRun;             // 이 기물이 있는 동안 판이 끝날 때까지 남는지
         [SerializeField] private bool toEnemy;   // 우리 대신 적 마차에 걸지
@@ -16,7 +17,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            EquipmentStat scaled = new EquipmentStat(stat.Type, stat.ModType, stat.Value * context.Scale);
+            StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
             RunnerWagon wagon = toEnemy ? context.Hostile : context.Wagon;
             if (wholeRun) context.Owner.Boosts.AddRun(scaled);
             wagon.WagonStats.Boosts.AddDuel(scaled, duration, this);
@@ -29,7 +30,7 @@ namespace WagonSystem
         public override string Describe(double scale)
         {
             string span = wholeRun ? " (판 끝까지)" : duration > 0f ? $" ({duration:0.#}초)" : string.Empty;
-            return $"{(toEnemy ? "적 " : string.Empty)}{EquipmentText.Line(new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale))}{span}";
+            return $"{(toEnemy ? "적 " : string.Empty)}{EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale))}{span}";
         }
     }
 }

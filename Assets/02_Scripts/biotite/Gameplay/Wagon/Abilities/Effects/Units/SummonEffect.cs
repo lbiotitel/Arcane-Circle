@@ -17,12 +17,12 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            RunnerEscort fallen = context.Target as RunnerEscort;
+            Unit fallen = context.Target as Unit;
             BarracksPieceData piece = unitPiece != null ? unitPiece : fallen != null ? fallen.Piece : null;
             if (piece == null) return;
             Transform root = context.OwnerBody.transform;
             Vector3 point = unitPiece == null || strength < 1f ? context.Position : root.position;
-            for (int i = 0; i < GetCount(context.Scale); i++) context.Wagon.Army.Spawn(context.Owner, piece, point, root.rotation, false, size, strength);
+            for (int i = 0; i < GetCount(context.Scale); i++) context.Wagon.Army.Spawn(context.Owner, piece, context.OwnerBody.Action?.UnitBonusStats, point, root.rotation, false, size, strength);
         }
 
         /// <summary>병사 이름과 수를 쓴다.</summary>

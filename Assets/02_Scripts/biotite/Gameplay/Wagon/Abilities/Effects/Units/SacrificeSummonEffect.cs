@@ -30,7 +30,7 @@ namespace WagonSystem
             if (unitPiece == null) return;
             Transform root = context.OwnerBody.transform;
             float strength = baseStrength + strengthPerGold * gold;
-            for (int i = 0; i < count; i++) context.Wagon.Army.Spawn(context.Owner, unitPiece, root.position, root.rotation, false, size, strength);
+            for (int i = 0; i < count; i++) context.Wagon.Army.Spawn(context.Owner, unitPiece, context.OwnerBody.Action?.UnitBonusStats, root.position, root.rotation, false, size, strength);
         }
 
         /// <summary>부수는 것과 부르는 병사를 쓴다.</summary>

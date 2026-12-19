@@ -33,7 +33,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278071001448651
+  - area: 0
+    kinds: 0100000008000000
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168678
   abilities:
   - trigger: 0
     triggerSide: 0
@@ -43,6 +58,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -56,36 +72,19 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448652
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 5707769889562761892, guid: 27a83c581b0503a4f9f10813fafbc2bb, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448651
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 0
-        kinds: 0100000008000000
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.2
-        growing: 0
-        condition: 0
     - rid: 5861278071001448652
       type: {class: HealthEffect, ns: WagonSystem, asm: Game}
       data:
@@ -94,6 +93,18 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -0.1
+    - rid: 5861278118620168678
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 6
+          modType: 1
+          value: 0.2
+        receiver: 0
+        growing: 0
+        condition: 0

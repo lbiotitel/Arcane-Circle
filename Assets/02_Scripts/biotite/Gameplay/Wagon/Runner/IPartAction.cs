@@ -9,6 +9,8 @@ namespace WagonSystem
     {
         public event Action<ETrigger, PlacedPart, Vector3> OnActed;   // 행동함 (능력이 반응할 사건, 기물, 자리)
 
+        public StatContainer UnitBonusStats { get; }   // 이 기물이 부르는 병사에게 줄 보너스, 주지 않으면 null
+
         /// <summary>한 프레임 행동한다.</summary>
         /// <param name="deltaTime">프레임 시간 (초)</param>
         public void Tick(float deltaTime);

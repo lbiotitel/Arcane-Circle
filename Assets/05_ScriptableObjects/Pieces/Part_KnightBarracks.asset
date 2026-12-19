@@ -32,7 +32,22 @@ MonoBehaviour:
   hp: 30
   stats: []
   rules:
-  - rid: 5861278071001448564
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168755
   abilities:
   - trigger: 4
     triggerSide: 0
@@ -162,27 +177,6 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
-    - rid: 5861278071001448564
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 28
-        value: 0.3
-        max: 0
-        status: 0
     - rid: 5861278118620168409
       type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
       data:
@@ -197,3 +191,9 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278118620168755
+      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+      data:
+        trait: 28
+        value: 0.3
+        max: 0

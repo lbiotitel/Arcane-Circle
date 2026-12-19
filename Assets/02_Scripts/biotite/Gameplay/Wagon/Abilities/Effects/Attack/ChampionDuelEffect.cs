@@ -17,8 +17,8 @@ namespace WagonSystem
             BarracksPieceData piece = context.Owner.UnitPiece;
             RunnerPart rivalBody = context.Hostile.WagonEntity.GetTarget(context.OwnerBody.Position) as RunnerPart;
             if (piece == null || rivalBody == null) return;
-            RunnerEscort ours = context.Wagon.Army.Spawn(context.Owner, piece, context.OwnerBody.Position, context.OwnerBody.transform.rotation, false, CHAMPION_SIZE, CHAMPION_STRENGTH);
-            RunnerEscort theirs = context.Hostile.Army.Spawn(rivalBody.Part, piece, rivalBody.Position, rivalBody.transform.rotation, false, CHAMPION_SIZE, CHAMPION_STRENGTH);
+            Unit ours = context.Wagon.Army.Spawn(context.Owner, piece, context.OwnerBody.Action?.UnitBonusStats, context.OwnerBody.Position, context.OwnerBody.transform.rotation, false, CHAMPION_SIZE, CHAMPION_STRENGTH);
+            Unit theirs = context.Hostile.Army.Spawn(rivalBody.Part, piece, rivalBody.Action?.UnitBonusStats, rivalBody.Position, rivalBody.transform.rotation, false, CHAMPION_SIZE, CHAMPION_STRENGTH);
             if (ours == null || theirs == null) return;
             ours.Challenge(theirs);
             theirs.Challenge(ours);

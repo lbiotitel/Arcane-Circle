@@ -108,7 +108,7 @@ namespace RunSystem.Tests
         {
             WagonPartData tower = FindTower();
             WagonLayout layout = LoadWagonData().CreateLayout();
-            EquipmentStat boost = new EquipmentStat(EStatType.Damage, EStatModType.Flat, 2.5d);
+            StatModifier boost = new StatModifier(EStatType.Damage, EStatModType.Flat, 2.5d);
             Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 5, 30d, new[] { boost }));
             WagonSnapshot saved = new WagonSnapshot();
             saved.Capture(layout);

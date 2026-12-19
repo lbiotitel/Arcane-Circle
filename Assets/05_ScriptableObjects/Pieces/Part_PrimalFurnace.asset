@@ -36,7 +36,22 @@ MonoBehaviour:
   hp: 60
   stats: []
   rules:
-  - rid: 5861278071001448703
+  - area: 5
+    kinds: 01000000
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168798
   abilities:
   - trigger: 4
     triggerSide: 0
@@ -46,6 +61,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -59,6 +75,8 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448704
   - trigger: 6
@@ -69,6 +87,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 5
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -82,36 +101,19 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448705
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2588659002124923008, guid: 8439c8b13ad0a6345855f34ed9152c50, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448703
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 5
-        kinds: 01000000
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 25
-          modType: 1
-          value: 0.4
-        growing: 0
-        condition: 0
     - rid: 5861278071001448704
       type: {class: StatusEffect, ns: WagonSystem, asm: Game}
       data:
@@ -120,11 +122,15 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 0
         place: 0
         burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1
     - rid: 5861278071001448705
       type: {class: HealthEffect, ns: WagonSystem, asm: Game}
       data:
@@ -133,6 +139,18 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -0.04
+    - rid: 5861278118620168798
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 25
+          modType: 1
+          value: 0.4
+        receiver: 0
+        growing: 0
+        condition: 0

@@ -18,14 +18,12 @@ namespace RunSystem
         private readonly WagonLayout layout;
         private readonly List<WagonPartData> offers = new List<WagonPartData>();   // 팔린 칸은 null
         private int round;   // 지금 진열의 판 번호
-        private int usedFree;   // 이번 준비에서 쓴 무료 다시 뽑기 수
         private int lastPlankRound;   // 판자를 마지막으로 진열한 판
 
         public IReadOnlyList<WagonPartData> Offers => offers;
         public double Gold => wallet.Get(ECurrencyType.Gold);
 
-        public int FreeRerolls => Math.Max(0, (int)layout.SumTrait(ETrait.FreeReroll) - usedFree);   // 남은 무료 다시 뽑기 수
-        public bool CanReroll => FreeRerolls > 0 || Gold >= REROLL_COST;
+        public bool CanReroll => Gold >= REROLL_COST;
 
         public event Action OnChanged;   // 진열이나 골드가 바뀜
 
@@ -45,7 +43,6 @@ namespace RunSystem
         public void Roll(int targetRound)
         {
             bool isNewRound = round != targetRound;
-            if (isNewRound) usedFree = 0;
             round = targetRound;
             offers.Clear();
             for (int i = 0; i < OFFER_COUNT; i++) offers.Add(deck.Draw(round));
@@ -61,12 +58,11 @@ namespace RunSystem
             return offers.Exists(piece => piece != null && piece.Kind == EWagonPartKind.Plank);
         }
 
-        /// <summary>무료 횟수나 골드를 써서 진열을 다시 뽑는다.</summary>
+        /// <summary>골드를 써서 진열을 다시 뽑는다.</summary>
         /// <returns>다시 뽑았는지</returns>
         public bool TryReroll()
         {
-            if (FreeRerolls > 0) usedFree++;
-            else if (!wallet.TrySpend(ECurrencyType.Gold, REROLL_COST)) return false;
+            if (!wallet.TrySpend(ECurrencyType.Gold, REROLL_COST)) return false;
             Roll(round);
             return true;
         }
@@ -92,7 +88,7 @@ namespace RunSystem
         public static double GetSellPrice(WagonPartData piece, int growth = 1)
         {
             double grown = 0d;
-            foreach (PieceRule rule in piece.Rules) if (rule is TraitRule trait && trait.Trait == ETrait.SellGrow) grown += trait.Value * (growth - 1);
+            foreach (PieceRule rule in piece.Rules) foreach (PieceEffect effect in rule.Effects) if (effect is TraitEffect trait && trait.Trait == ETrait.SellGrow) grown += trait.Value * (growth - 1);
             return Math.Floor(piece.Price * SELL_RATE + grown);
         }
 

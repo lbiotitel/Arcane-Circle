@@ -35,7 +35,22 @@ MonoBehaviour:
   hp: 50
   stats: []
   rules:
-  - rid: 5861278050403483960
+  - area: 5
+    kinds: 
+    tags: 02000000
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168693
   abilities:
   - trigger: 0
     triggerSide: 0
@@ -45,6 +60,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 1
     timesPerPart: 0
     condition:
@@ -58,37 +74,20 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483961
     - rid: 5861278050403483962
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 3346007779622753694, guid: d3f72aceb91c634429c70d3f04de38b6, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483960
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 5
-        kinds: 
-        tags: 02000000
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 35
-          modType: 1
-          value: 0.5
-        growing: 0
-        condition: 0
     - rid: 5861278050403483961
       type: {class: BlastEffect, ns: WagonSystem, asm: Game}
       data:
@@ -97,6 +96,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         place: 1
@@ -113,6 +113,7 @@ MonoBehaviour:
           kind: 1
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         place: 1
@@ -121,3 +122,13 @@ MonoBehaviour:
         knockbackChance: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.36
+    - rid: 5861278118620168693
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 35
+          modType: 1
+          value: 0.5
+        receiver: 0
+        growing: 0
+        condition: 0

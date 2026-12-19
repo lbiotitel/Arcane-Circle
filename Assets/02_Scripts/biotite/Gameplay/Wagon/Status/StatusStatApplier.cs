@@ -35,8 +35,8 @@ namespace WagonSystem
             {
                 if (!instance.IsActive) continue;
                 StatusData data = instance.Data;
-                foreach (EquipmentStat stat in data.Modifiers) target.AddModifier(stat.Type, new StatModifier(stat.Value * instance.Stacks, stat.ModType, source));
-                if (data.HasCombo && holder.Has(data.ComboWith)) target.AddModifier(EStatType.DamageTaken, new StatModifier(data.ComboDamageRate - 1d, EStatModType.PercentMult, source));
+                foreach (StatModifier stat in data.Modifiers) target.AddModifier(new StatModifier(stat.Type, stat.ModType, stat.Value * instance.Stacks), source);
+                if (data.HasCombo && holder.Has(data.ComboWith)) target.AddModifier(new StatModifier(EStatType.DamageTaken, EStatModType.PercentMult, data.ComboDamageRate - 1d), source);
             }
         }
     }

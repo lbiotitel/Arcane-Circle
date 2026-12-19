@@ -31,30 +31,35 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278050403483870
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168825
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7635402919355180346, guid: b4d0dd1130d3a4d4a902921b4120fbcc, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483870
-      type: {class: TransformRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168825
+      type: {class: TransformEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
         rounds: 3
         result: {fileID: 0}
         randomGrade: 1

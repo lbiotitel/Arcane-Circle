@@ -31,7 +31,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278050403483958
+  - area: 1
+    kinds: 0100000008000000
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168671
   abilities:
   - trigger: 18
     triggerSide: 0
@@ -41,6 +56,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 30
+    energyCost: 0
     maxTimes: 1
     timesPerPart: 0
     condition:
@@ -54,36 +70,19 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483959
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 6001527580535089879, guid: d527880e991af7044aff022e149698ac, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483958
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 1
-        kinds: 0100000008000000
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.3
-        growing: 0
-        condition: 0
     - rid: 5861278050403483959
       type: {class: InvincibleEffect, ns: WagonSystem, asm: Game}
       data:
@@ -92,6 +91,17 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         duration: 2
+    - rid: 5861278118620168671
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 6
+          modType: 1
+          value: 0.3
+        receiver: 0
+        growing: 0
+        condition: 0

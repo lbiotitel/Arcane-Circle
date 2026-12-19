@@ -201,7 +201,7 @@ namespace RunSystem.Tests
             owner.Boosts.AddRun(Attack(0.01d));
             owner.Boosts.AddDuel(Attack(0.5d), 0f);
             runner.End();
-            List<EquipmentStat> stats = new List<EquipmentStat>();
+            List<StatModifier> stats = new List<StatModifier>();
             owner.Boosts.AppendTo(stats);
             Assert.AreEqual(1, stats.Count);
             Assert.AreEqual(0.02d, stats[0].Value, 0.0001d);
@@ -214,7 +214,7 @@ namespace RunSystem.Tests
             PlacedPart owner = Place(player, 1, 1);
             Begin();
             owner.Boosts.AddDuel(Attack(0.5d), 1f);
-            List<EquipmentStat> stats = new List<EquipmentStat>();
+            List<StatModifier> stats = new List<StatModifier>();
             runner.Tick(0.5f);
             owner.Boosts.AppendTo(stats);
             Assert.AreEqual(1, stats.Count);
@@ -352,9 +352,9 @@ namespace RunSystem.Tests
         }
 
         // 공격력 비율 강화를 만든다
-        private static EquipmentStat Attack(double value)
+        private static StatModifier Attack(double value)
         {
-            return new EquipmentStat(EStatType.Attack, EStatModType.PercentAdd, value);
+            return new StatModifier(EStatType.Attack, EStatModType.PercentAdd, value);
         }
 
         // 기물을 부서진 상태로 만든다

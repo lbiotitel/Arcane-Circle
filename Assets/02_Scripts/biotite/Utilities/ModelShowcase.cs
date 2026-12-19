@@ -7,6 +7,7 @@ using Skills;
 using Stats;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -29,7 +30,7 @@ namespace WagonSystem
         private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
 
         [SerializeField] private TMP_FontAsset labelFont;
-        [SerializeField] private GameObject escortPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
+        [SerializeField, FormerlySerializedAs("escortPrefab")] private GameObject unitPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
 
         private readonly ResourceTable resources = new ResourceTable(new ResourceLoader());
         private bool loaded;
@@ -133,13 +134,13 @@ namespace WagonSystem
         /// <param name="width">막사 좌우 폭 (m)</param>
         private void PlaceUnit(Transform root, BarracksPieceData barracks, float width)
         {
-            if (escortPrefab == null) return;
+            if (unitPrefab == null) return;
             bool airborne = barracks.UnitMove != EUnitMove.Ground;
             Transform unit = new GameObject("Unit").transform;
             unit.SetParent(root, false);
             unit.localPosition = new Vector3(width * 0.5f + UNIT_GAP, airborne ? AIR_HEIGHT : 0f, 0f);
-            unit.localScale = escortPrefab.transform.localScale * barracks.UnitScale;
-            Transform model = Instantiate(escortPrefab.transform.Find(MODEL_SPRITE), unit, false);
+            unit.localScale = unitPrefab.transform.localScale * barracks.UnitScale;
+            Transform model = Instantiate(unitPrefab.transform.Find(MODEL_SPRITE), unit, false);
             Animator animator = model.GetComponent<Animator>();
             animator.runtimeAnimatorController = barracks.UnitAnimator;
             model.GetComponent<SpriteRenderer>().sprite = barracks.UnitIcon;
@@ -150,7 +151,7 @@ namespace WagonSystem
             if (vfx == null || vfx.Prefab == null) return;
             Transform hand = new GameObject(MODEL_HAND).transform;
             hand.SetParent(unit, false);
-            hand.localPosition = Quaternion.Euler(0f, 90f, 0f) * escortPrefab.transform.Find(MODEL_HAND).localPosition;   // 전투 병사는 앞(Z)을, 여기서는 오른쪽을 본다
+            hand.localPosition = Quaternion.Euler(0f, 90f, 0f) * unitPrefab.transform.Find(MODEL_HAND).localPosition;   // 전투 병사는 앞(Z)을, 여기서는 오른쪽을 본다
             Transform target = CreateTarget(root, new Vector3(unit.localPosition.x + GetUnitDistance(barracks), 0.25f, 0f), new Vector3(0.2f, 0.25f, 0.2f));
             ShowcaseShooter shooter = unit.gameObject.AddComponent<ShowcaseShooter>();
             shooter.Init(hand, target);

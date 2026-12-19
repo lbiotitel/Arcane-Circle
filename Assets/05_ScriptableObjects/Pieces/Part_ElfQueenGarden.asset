@@ -36,8 +36,38 @@ MonoBehaviour:
   hp: 50
   stats: []
   rules:
-  - rid: 5861278098295095574
-  - rid: 5861278098295095575
+  - area: 5
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 1
+      kind: 5
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 5
+      max: 1
+    effects:
+    - rid: 5861278118620168701
+  - area: 5
+    kinds: 0100000008000000
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 1
+      kind: 5
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 5
+      max: 1
+    effects:
+    - rid: 5861278118620168702
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -48,49 +78,23 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095574
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168701
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 5
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 1
-          kind: 5
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 5
-          max: 1
         stat:
           type: 36
           modType: 1
           value: 0.08
+        receiver: 0
         growing: 0
         condition: 0
-    - rid: 5861278098295095575
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+    - rid: 5861278118620168702
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
-        area: 5
-        kinds: 0100000008000000
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 1
-          kind: 5
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 5
-          max: 1
         stat:
           type: 25
           modType: 1
           value: 0.2
+        receiver: 0
         growing: 0
         condition: 0

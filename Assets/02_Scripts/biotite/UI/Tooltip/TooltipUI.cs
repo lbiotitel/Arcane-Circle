@@ -10,11 +10,7 @@ namespace UISystem
         [SerializeField] private RectTransform panel;   // 마우스를 따라가는 툴팁 본체
         [SerializeField] private Vector2 cursorOffset = new Vector2(20f, -20f);
 
-        private const float SCROLL_STEP = 0.15f;   // 휠 한 칸에 내릴 거리 (화면 높이 비율)
-        private const float BAR_WIDTH = 6f;        // 스크롤 바 두께 (화면 픽셀)
-        private static readonly Color BAR_COLOR = new Color(0.55f, 0.65f, 0.95f, 0.85f);
-        private float scrolled;                    // 화면보다 긴 툴팁을 내린 거리
-        private RectTransform bar;                 // 화면보다 길 때만 보이는 스크롤 바
+        private TooltipScroll scroll;   // 화면보다 긴 툴팁을 휠로 내린다
 
         protected virtual Vector2 SideSize => Vector2.zero;   // 본체 옆에 붙는 상자의 크기 (UI 단위), 없으면 0
 
@@ -23,7 +19,8 @@ namespace UISystem
         /// <summary>내용 크기를 다시 계산하고 마우스 옆에 놓는다.</summary>
         protected void Place()
         {
-            scrolled = 0f;
+            scroll ??= new TooltipScroll((RectTransform)panel.parent);
+            scroll.Reset();
             LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
             FollowPointer();
         }
@@ -56,48 +53,12 @@ namespace UISystem
             float bottom = flipY ? pointer.y - offset.y : pointer.y + offset.y - size.y;
             left = Mathf.Max(flipX ? side.x : 0f, Mathf.Min(left, Screen.width - size.x));
             bottom = Mathf.Min(Mathf.Max(drop, bottom), Screen.height - size.y);   // 화면보다 길면 이름이 있는 위쪽을 보인다
-            float overflow = Mathf.Max(0f, size.y - Screen.height);
-            scrolled = Mathf.Clamp(scrolled - Mouse.current.scroll.ReadValue().y * SCROLL_STEP * Screen.height, 0f, overflow);
-            bottom += scrolled;
+            float scale = panel.lossyScale.y;
+            bottom += scroll.Tick((size.y + drop) / scale, Screen.height / scale) * scale;
             panel.pivot = Vector2.zero;
             panel.position = new Vector2(left, bottom);
             SetSide(flipX);
-            DrawBar(left + size.x, size.y, overflow);
-        }
-
-        /// <summary>툴팁이 화면보다 길면 오른쪽 가장자리에 지금 보이는 위치를 바로 그린다.</summary>
-        /// <param name="right">툴팁 오른쪽 끝 (화면 픽셀)</param>
-        /// <param name="height">툴팁 높이 (화면 픽셀)</param>
-        /// <param name="overflow">화면 밖으로 넘친 높이</param>
-        private void DrawBar(float right, float height, float overflow)
-        {
-            if (overflow <= 0f)
-            {
-                if (bar != null) bar.gameObject.SetActive(false);
-                return;
-            }
-            if (bar == null) bar = CreateBar();
-            bar.gameObject.SetActive(true);
-            bar.SetAsLastSibling();
-            float shown = Screen.height / height;
-            float length = Screen.height * shown;
-            float top = Screen.height - (Screen.height - length) * (scrolled / overflow);
-            bar.position = new Vector2(right - BAR_WIDTH, top);
-            bar.sizeDelta = new Vector2(BAR_WIDTH, length) / bar.lossyScale.x;
-        }
-
-        /// <summary>스크롤 바 이미지를 툴팁 옆에 만든다.</summary>
-        /// <returns>스크롤 바</returns>
-        private RectTransform CreateBar()
-        {
-            GameObject go = new GameObject("ScrollBar", typeof(RectTransform), typeof(Image));
-            RectTransform rect = (RectTransform)go.transform;
-            rect.SetParent(panel.parent, false);
-            rect.pivot = new Vector2(0f, 1f);
-            Image image = go.GetComponent<Image>();
-            image.color = BAR_COLOR;
-            image.raycastTarget = false;
-            return rect;
+            scroll.DrawBar(panel.parent.InverseTransformPoint(new Vector3(left + size.x, Screen.height)));
         }
     }
 }

@@ -56,7 +56,7 @@ namespace UISystem
         public void Show(IEnumerable<WagonPartData> pieces)
         {
             root.SetActive(true);
-            tooltip.Hide();
+            HideTooltip();
             List<WagonPartData> sorted = pieces.OrderBy(piece => piece.Kind).ThenBy(piece => piece.Grade).ThenBy(piece => piece.DisplayName, StringComparer.Ordinal).ToList();
             foreach (WagonPartData piece in sorted) cells.Add(CreateCell(piece));
             if (kindFilters.Count == 0) BuildFilters(sorted);
@@ -70,7 +70,7 @@ namespace UISystem
         {
             foreach (PieceBookCell cell in cells) Destroy(cell.gameObject);
             cells.Clear();
-            tooltip.Hide();
+            HideTooltip();
             root.SetActive(false);
             OnClosed?.Invoke();
         }
@@ -84,7 +84,7 @@ namespace UISystem
             cell.gameObject.SetActive(true);
             cell.Show(piece);
             cell.OnHoverEntered += ShowTooltip;
-            cell.OnHoverExited += tooltip.Hide;
+            cell.OnHoverExited += HideTooltip;
             return cell;
         }
 
@@ -132,7 +132,7 @@ namespace UISystem
             foreach ((TMP_Text label, EWagonPartKind? value) in kindFilters) label.color = value == kind ? SelectedColor : NormalColor;
             foreach ((TMP_Text label, EItemGrade? value) in gradeFilters) label.color = value == grade ? SelectedColor : NormalColor;
             countText.text = $"{count}개";
-            tooltip.Hide();
+            HideTooltip();
             scroll.verticalNormalizedPosition = 1f;
         }
 
@@ -141,6 +141,14 @@ namespace UISystem
         private void ShowTooltip(PieceBookCell cell)
         {
             tooltip.Show((RectTransform)cell.transform, cell.Data, false);
+            scroll.enabled = !tooltip.CanScroll;   // 긴 설명이 떠 있는 동안 휠은 설명만 움직인다
+        }
+
+        /// <summary>설명을 닫고 목록 스크롤을 다시 켠다.</summary>
+        private void HideTooltip()
+        {
+            tooltip.Hide();
+            scroll.enabled = true;
         }
     }
 }

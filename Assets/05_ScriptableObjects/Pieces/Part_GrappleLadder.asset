@@ -33,7 +33,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278098295095456
+  - area: 0
+    kinds: 08000000
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168727
   abilities:
   - trigger: 4
     triggerSide: 0
@@ -43,6 +58,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 5
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -62,30 +78,13 @@ MonoBehaviour:
     - rid: 5861278098295095457
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7177492059364127670, guid: 540b7505e769c7e45baec9572c478115, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095456
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 0
-        kinds: 08000000
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        trait: 55
-        value: 0.3
-        max: 0
-        status: 0
     - rid: 5861278098295095457
       type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
       data:
@@ -94,7 +93,18 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         mode: 0
         amount: 1
+    - rid: 5861278118620168727
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 19
+          modType: 1
+          value: 0.3
+        receiver: 1
+        growing: 0
+        condition: 0

@@ -32,7 +32,7 @@ namespace RunSystem.Tests
         {
             PlacedPart part = Place(new Vector2Int(2, 2));
             for (int i = 0; i < 3; i++) layout.Grow();
-            part.Boosts.AddRun(new EquipmentStat(EStatType.Attack, EStatModType.Flat, 5d));
+            part.Boosts.AddRun(new StatModifier(EStatType.Attack, EStatModType.Flat, 5d));
 
             Assert.IsTrue(layout.TryUninstall(part));
             Assert.IsTrue(layout.TryInstall(0, new Vector2Int(3, 3), 1));
@@ -80,8 +80,10 @@ namespace RunSystem.Tests
             SerializedObject serialized = new SerializedObject(data);
             serialized.FindProperty("kind").intValue = (int)kind;
             serialized.FindProperty("rules").arraySize = 1;
-            serialized.FindProperty("rules").GetArrayElementAtIndex(0).managedReferenceValue = new StatRule();
-            serialized.FindProperty("rules").GetArrayElementAtIndex(0).FindPropertyRelative("growing").boolValue = true;
+            SerializedProperty effects = serialized.FindProperty("rules").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
+            effects.arraySize = 1;
+            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatEffect();
+            effects.GetArrayElementAtIndex(0).FindPropertyRelative("growing").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return data;
         }

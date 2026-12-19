@@ -33,7 +33,22 @@ MonoBehaviour:
   hp: 30
   stats: []
   rules:
-  - rid: 5861278098295095847
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168824
   abilities:
   - trigger: 9
     triggerSide: 0
@@ -43,6 +58,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -91,27 +107,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095847
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 13
-        value: 3
-        max: 0
-        status: 0
     - rid: 5861278098295095848
       type: {class: StatusEffect, ns: WagonSystem, asm: Game}
       data:
@@ -129,3 +124,14 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
+    - rid: 5861278118620168824
+      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      data:
+        condition: 8
+        status: 0
+        count: 3
+        stat:
+          type: 8
+          modType: 0
+          value: 1
+        max: 0

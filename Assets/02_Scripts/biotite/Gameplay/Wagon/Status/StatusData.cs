@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -20,7 +21,7 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float cooldown;           // 걸린 뒤 다시 걸릴 때까지 (초)
 
         [SerializeField] private bool dealsDamage;                      // 겹마다 초당 피해를 주는지
-        [SerializeField] private List<EquipmentStat> modifiers = new List<EquipmentStat>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
+        [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
         [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
 
         [SerializeField] private bool moveOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
@@ -41,7 +42,7 @@ namespace WagonSystem
         public int MaxStacks => maxStacks;
         public float Cooldown => cooldown;
         public bool DealsDamage => dealsDamage;
-        public IReadOnlyList<EquipmentStat> Modifiers => modifiers;
+        public IReadOnlyList<StatModifier> Modifiers => modifiers;
         public EStatusFlag Flags => flags;
         public bool MoveOnBreak => moveOnBreak;
         public EPick MovePick => movePick;
@@ -60,7 +61,7 @@ namespace WagonSystem
             if ((flags & EStatusFlag.Misses) != 0) parts.Add("공격이 빗나감");
             if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
             if ((flags & EStatusFlag.Invincible) != 0) parts.Add("피해를 받지 않음");
-            foreach (EquipmentStat stat in modifiers)
+            foreach (StatModifier stat in modifiers)
                 if (stat.Type != Stats.EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
             if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
             if (moveOnBreak) parts.Add("부서지면 다음 기물로");
@@ -71,7 +72,7 @@ namespace WagonSystem
         /// <summary>스탯 변화 한 줄을 문구로 쓴다.</summary>
         /// <param name="stat">스탯 변화</param>
         /// <returns>예: "받는 피해 +20%"</returns>
-        private string DescribeStat(EquipmentStat stat)
+        private string DescribeStat(StatModifier stat)
         {
             if (stat.Type == Stats.EStatType.DamageShare) return $"건 쪽 마차가 받는 피해의 {stat.Value * 100d:0}%를 같이 받음";
             string text = $"{EquipmentText.StatName(stat.Type)} {stat.Value * 100d:+0;-0}%";

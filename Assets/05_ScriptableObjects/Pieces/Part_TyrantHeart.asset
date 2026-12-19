@@ -33,7 +33,22 @@ MonoBehaviour:
   hp: 40
   stats: []
   rules:
-  - rid: 5861278050403483855
+  - area: 1
+    kinds: 
+    tags: 02000000
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168858
   abilities:
   - trigger: 2
     triggerSide: 0
@@ -43,6 +58,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 1
     timesPerPart: 1
     condition:
@@ -56,36 +72,19 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483856
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 5367449881093233933, guid: f9d9b28a5f02f1b42b0c02a7c0bc44f2, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483855
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 1
-        kinds: 
-        tags: 02000000
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        stat:
-          type: 35
-          modType: 1
-          value: 0.4
-        growing: 0
-        condition: 0
     - rid: 5861278050403483856
       type: {class: ReviveEffect, ns: WagonSystem, asm: Game}
       data:
@@ -94,6 +93,17 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         hpRatio: 0.01
+    - rid: 5861278118620168858
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 35
+          modType: 1
+          value: 0.4
+        receiver: 0
+        growing: 0
+        condition: 0

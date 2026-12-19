@@ -94,9 +94,9 @@ namespace UISystem
         {
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             if (data.Kind == EWagonPartKind.Plank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
-            foreach (EquipmentStat stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new EquipmentStat(stat.Type, stat.ModType, stat.Value * power)));
+            foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
             if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PieceRule rule in data.Rules) AddLine(groups, rule.Header(), rule.Describe(power));
+            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
             foreach (PieceAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
             if (data.Kind != EWagonPartKind.Plank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
@@ -125,7 +125,7 @@ namespace UISystem
             if (data is TurretPieceData turret) return turret.TurretStats.CreateStats(defaults);
             if (data.Kind != EWagonPartKind.Barracks || !(data is BarracksPieceData barracks) || !barracks.CallsSquads) return null;
             StatContainer unit = barracks.UnitStats.CreateStats(defaults);
-            foreach (EquipmentStat stat in barracks.Stats) unit.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, data));
+            foreach (StatModifier stat in barracks.Stats) unit.AddModifier(stat, data);
             return unit;
         }
 
@@ -188,9 +188,11 @@ namespace UISystem
             double damage = stats.GetValue(EStatType.Damage);
             if (stats.Contains(EStatType.Damage) && Math.Abs(damage - 1d) > 0.001d) AddRow(names, values, "damage", "피해 배율", $"×{damage:0.##}");
             AddRow(names, values, "speed", "공격 속도", $"{stats.GetValue(EStatType.AttackSpeed):0.##}/초");
-            AddRow(names, values, "range", "사거리", $"{(barracks != null ? barracks.UnitRange : stats.GetValue(EStatType.AttackRange)):0.#}m");
+            AddRow(names, values, "range", "사거리", $"{stats.GetValue(EStatType.AttackRange):0.#}m");
             AddRow(names, values, "crit", "치명타", $"{stats.GetValue(EStatType.CritChance) * 100d:0.#}% ×{stats.GetValue(EStatType.CritDamage):0.##}");
             AddRow(names, values, "knockback", "넉백 확률", $"{stats.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
+            double resist = stats.GetValue(EStatType.KnockbackResist);
+            if (barracks != null && resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
             if (energyRegen.HasValue && (turret is { EnergyCost: > 0f } || barracks is { CallsSquads: true })) AddRow(names, values, "energy", "행동력 회복", $"{energyRegen.Value:0.##}/초");
         }
 
@@ -204,13 +206,14 @@ namespace UISystem
             layout.GetReceivedRules(part, received);
             StringBuilder text = new StringBuilder();
             foreach ((PlacedPart giver, PieceRule rule) in received)
+            foreach (PieceEffect effect in rule.Effects)
             {
-                string line = rule.Describe(giver.Power);
-                if (rule is StatRule stat)
+                string line = rule.Describe(effect, giver.Power);
+                if (effect is StatEffect stat)
                 {
-                    EquipmentStat given = stat.Evaluate(layout, giver);
+                    StatModifier given = stat.Evaluate(rule, layout, giver);
                     if (given.Value == 0d) continue;
-                    line = EquipmentText.Line(given);
+                    line = stat.Line(given);
                 }
                 text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
             }

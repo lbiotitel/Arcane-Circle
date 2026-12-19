@@ -7,11 +7,15 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 왼쪽 위에 우리 요새의 종족 얼굴·이름·골드·체력·행동력과 초당 행동력 회복·사용량을 보인다 (PrepState가 직접 부른다)
+    // 준비 화면 왼쪽 위에 우리 요새의 종족 얼굴·이름, 라운드·승리(트로피)·생명(하트), 골드·체력·행동력과 초당 행동력 회복·사용량을 보인다 (PrepState가 직접 부른다)
     public class FortressInfoUI : MonoBehaviour
     {
         [SerializeField] private Image factionFace;
         [SerializeField] private TMP_Text factionText;
+
+        [SerializeField] private TMP_Text roundText;
+        [SerializeField] private TMP_Text trophyText;
+        [SerializeField] private TMP_Text heartText;
 
         [SerializeField] private TMP_Text goldText;
         [SerializeField] private TMP_Text hpText;
@@ -23,13 +27,14 @@ namespace UISystem
         private WagonLayout layout;
         private CurrencyContainer wallet;
 
-        /// <summary>우리 요새의 지금 값을 그리고 기물이나 골드가 바뀔 때마다 다시 그린다.</summary>
+        /// <summary>판 성적과 우리 요새의 지금 값을 그리고 기물이나 골드가 바뀔 때마다 다시 그린다.</summary>
         /// <param name="faction">종족</param>
         /// <param name="playerWagon">우리 요새 모형</param>
         /// <param name="playerEntity">우리 요새 전투 개체</param>
         /// <param name="playerLayout">우리 요새 조립 모델</param>
         /// <param name="purse">지갑</param>
-        public void Show(FactionData faction, RunnerWagon playerWagon, Wagon playerEntity, WagonLayout playerLayout, CurrencyContainer purse)
+        /// <param name="record">판 성적</param>
+        public void Show(FactionData faction, RunnerWagon playerWagon, Wagon playerEntity, WagonLayout playerLayout, CurrencyContainer purse, RunRecord record)
         {
             Hide();
             wagon = playerWagon;
@@ -41,6 +46,9 @@ namespace UISystem
             factionFace.sprite = faction.Emblem;
             factionText.text = faction.DisplayName;
             factionText.color = FactionStyle.GetColor(faction.Faction);
+            roundText.text = $"{record.Round}";
+            trophyText.text = $"{record.Trophies} / {RunRecord.GOAL_TROPHIES}";
+            heartText.text = $"{record.Hearts}";
             gameObject.SetActive(true);
             Refresh();
         }

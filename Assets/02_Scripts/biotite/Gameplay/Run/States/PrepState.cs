@@ -35,8 +35,7 @@ namespace RunStates
             context.Wagon.Animation.SetSeated(false);
             context.Treadmill.Speed = context.WalkSpeed();
             context.PlayerHUD.SetBattleVisible(false);
-            context.InfoUI.Show(context.FactionOf(context.Faction), context.Wagon, context.WagonEntity, context.Layout, context.Wallet);
-            context.RecordUI.Show(context.Record);
+            context.InfoUI.Show(context.FactionOf(context.Faction), context.Wagon, context.WagonEntity, context.Layout, context.Wallet, context.Record);
             context.Camera.SetPrepView(true);
             context.PrepPanel.Show("매칭");
             context.Shop.Roll(context.Record.Round);
@@ -55,7 +54,6 @@ namespace RunStates
             context.MatchUI.OnCancelClicked -= CancelSearch;
             context.PrepPanel.Hide();
             context.InfoUI.Hide();
-            context.RecordUI.Hide();
             context.PlayerHUD.SetBattleVisible(true);
             context.Wagon.Animation.SetSteady(false);
             context.Camera.SetPrepView(false);

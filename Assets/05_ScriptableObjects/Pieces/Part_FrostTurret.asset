@@ -31,7 +31,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278050403483729
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168717
   abilities:
   - trigger: 4
     triggerSide: 0
@@ -41,6 +56,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -54,10 +70,13 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483730
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 5872594542078700753, guid: d892edd0130cd8445a6be6804aa4b409, type: 3}
@@ -91,28 +110,11 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483729
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        trait: 5
-        value: 0.2
-        max: 0
-        status: 1
     - rid: 5861278050403483730
       type: {class: StatusEffect, ns: WagonSystem, asm: Game}
       data:
@@ -121,8 +123,23 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 1
         place: 0
         burnMultiplier: 0
+        duration: 0
+        pick: 0
+        stacks: 1
+    - rid: 5861278118620168717
+      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      data:
+        condition: 0
+        status: 1
+        count: 1
+        stat:
+          type: 8
+          modType: 0
+          value: 0.2
+        max: 0

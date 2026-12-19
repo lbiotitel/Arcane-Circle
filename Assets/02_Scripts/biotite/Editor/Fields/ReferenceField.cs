@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PieceEditor
 {
-    // SerializeReference 칸 하나를 종류 목록과 함께 그린다 (효과·규칙 공통)
+    // SerializeReference 칸 하나를 종류 목록과 함께 그린다 (능력·규칙의 효과 공통)
     public static class ReferenceField
     {
         private static readonly Dictionary<Type, List<Type>> types = new Dictionary<Type, List<Type>>();   // 부모마다 고를 수 있는 종류

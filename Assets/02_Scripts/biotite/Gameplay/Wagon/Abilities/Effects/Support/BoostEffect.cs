@@ -1,4 +1,5 @@
 using System;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -7,7 +8,7 @@ namespace WagonSystem
     [Serializable]
     public class BoostEffect : AbilityEffect
     {
-        [SerializeField] private EquipmentStat stat;   // 대상 기물에 올려 줄 스탯과 값
+        [SerializeField] private StatModifier stat;   // 대상 기물에 올려 줄 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
         [SerializeField] private bool wholeRun;             // 판이 끝날 때까지 남는지
         [SerializeField, Min(0f)] private double max;       // 한 대결에서 쌓을 수 있는 최대, 0이면 제한 없음
@@ -16,7 +17,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            EquipmentStat scaled = new EquipmentStat(stat.Type, stat.ModType, stat.Value * context.Scale);
+            StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
             foreach (RunnerPart body in context.Targets)
             {
                 if (wholeRun) body.Part.Boosts.AddRun(scaled);
@@ -32,7 +33,7 @@ namespace WagonSystem
         {
             string span = wholeRun ? " (판 끝까지)" : duration > 0f ? $" ({duration:0.#}초)" : string.Empty;   // 표시가 없으면 대결 동안
             string limit = max > 0d ? $" (최대 {(stat.ModType == Stats.EStatModType.Flat ? $"{max:0.#}" : $"+{max * 100d:0}%")})" : string.Empty;
-            return $"{EquipmentText.Line(new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale))}{span}{limit}";
+            return $"{EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale))}{span}{limit}";
         }
     }
 }

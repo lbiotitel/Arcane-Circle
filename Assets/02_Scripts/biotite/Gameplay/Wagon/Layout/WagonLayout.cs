@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System;
 using Items;
 using Stats;
@@ -22,7 +23,7 @@ namespace WagonSystem
         public IReadOnlyList<StoredPart> Storage => storage;
 
         private static readonly ETrait[] FirstTraits = { ETrait.WideReach, ETrait.PowerUp };   // 다른 규칙의 범위·수치를 바꿔 먼저 거는 동작
-        private readonly List<EquipmentStat> ruleBuffer = new List<EquipmentStat>();
+        private readonly List<StatModifier> ruleBuffer = new List<StatModifier>();
 
         public WagonLayout Rival { get; private set; }   // 대결 상대, 대결 중이 아니면 null
 
@@ -84,9 +85,9 @@ namespace WagonSystem
             HashSet<PlacedPart> made = new HashSet<PlacedPart>();   // 이번에 생긴 기물, 다음 판에야 다시 합체한다
             foreach (PlacedPart part in new List<PlacedPart>(placed))
             {
-                foreach (PieceRule rule in part.Data.Rules)
+                foreach (PieceEffect effect in part.Data.Rules.SelectMany(rule => rule.Effects))
                 {
-                    if (!(rule is TransformRule transform) || part.Growth <= transform.Rounds) continue;
+                    if (!(effect is TransformEffect transform) || part.Growth <= transform.Rounds) continue;
                     WagonPartData result = transform.Result != null ? transform.Result : pick(transform.RandomGrade);
                     if (result != null) made.Add(Replace(new List<PlacedPart> { part }, result));
                     break;
@@ -207,7 +208,7 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in parts) placed.Remove(part);
             PlacedPart made = new PlacedPart(result, parts[0].Position, parts[0].Rotation);
-            foreach (PlacedPart part in parts) foreach (EquipmentStat stat in part.Boosts.Run) made.Boosts.AddRun(stat);
+            foreach (PlacedPart part in parts) foreach (StatModifier stat in part.Boosts.Run) made.Boosts.AddRun(stat);
             foreach (PlacedPart spot in parts)
             {
                 for (int i = 0; i < 4; i++)
@@ -294,27 +295,48 @@ namespace WagonSystem
             {
                 part.Layout = this;
                 part.Traits.Clear();
+                part.ClearEffects();
                 part.Model = null;
             }
-            foreach (ETrait trait in FirstTraits) ApplyTraits(rule => rule.Trait == trait);
+            foreach (ETrait trait in FirstTraits) ApplyTraits(effect => effect.Trait == trait);
             foreach (PlacedPart part in placed) if (HasTrait(part.Data, ETrait.Mimic)) part.Model = FindModel(part);
-            ApplyTraits(rule => Array.IndexOf(FirstTraits, rule.Trait) < 0);
+            ApplyTraits(effect => Array.IndexOf(FirstTraits, effect.Trait) < 0);
+            ApplyEffects();
             foreach (PlacedPart part in placed) RefreshPartStats(part);
         }
 
-        /// <summary>조건에 맞는 특수 동작 규칙을 받을 기물에 건다.</summary>
-        /// <param name="match">걸 규칙인지 확인하는 함수</param>
-        private void ApplyTraits(Predicate<TraitRule> match)
+        /// <summary>조건에 맞는 특수 동작 효과를 받을 기물에 건다.</summary>
+        /// <param name="match">걸 효과인지 확인하는 함수</param>
+        private void ApplyTraits(Predicate<TraitEffect> match)
+        {
+            foreach (PlacedPart giver in placed)
+            {
+                if (giver.IsBroken) continue;
+                foreach ((PieceRule rule, PieceEffect effect) in EffectsOf(giver))
+                {
+                    if (!(effect is TraitEffect trait) || !match(trait)) continue;
+                    double value = trait.Evaluate(rule, this, giver);
+                    if (value == 0d && rule.IsCounted) continue;
+                    foreach (PlacedPart receiver in placed) if (rule.Affects(giver, receiver)) receiver.Traits.Add(trait, value, giver);
+                }
+            }
+        }
+
+        /// <summary>규칙마다 받을 기물을 찾아 효과를 건다 (셀 것이 하나도 없는 규칙은 뺀다).</summary>
+        private void ApplyEffects()
         {
             foreach (PlacedPart giver in placed)
             {
                 if (giver.IsBroken) continue;
                 foreach (PieceRule rule in RulesOf(giver))
                 {
-                    if (!(rule is TraitRule trait) || !match(trait)) continue;
-                    double value = trait.Evaluate(this, giver);
-                    if (value == 0d && trait.IsCounted) continue;
-                    foreach (PlacedPart receiver in placed) if (rule.Affects(giver, receiver)) receiver.Traits.Add(trait, value, giver);
+                    double scale = giver.Power * rule.GetAmount(this, giver);
+                    if (scale == 0d) continue;
+                    foreach (PlacedPart receiver in placed)
+                    {
+                        if (!rule.Affects(giver, receiver)) continue;
+                        foreach (PieceEffect effect in rule.Effects) receiver.AddEffect(effect, scale);
+                    }
                 }
             }
         }
@@ -326,14 +348,14 @@ namespace WagonSystem
             ruleBuffer.Clear();
             GetReceivedBonuses(part, ruleBuffer);
             part.Boosts.AppendTo(ruleBuffer);
-            foreach (EquipmentStat stat in part.Data.Stats) if (stat.Type != EStatType.MaxHp) ruleBuffer.Add(Scale(stat, part.Power));
+            foreach (StatModifier stat in part.Data.Stats) if (stat.Type != EStatType.MaxHp) ruleBuffer.Add(Scale(stat, part.Power));
             double bonus = 0d;
             double rate = 1d;
             double thorns = 0d;
             double thornsRate = 1d;
             double blast = 1d;
             double evasion = 0d;
-            foreach (EquipmentStat stat in ruleBuffer)
+            foreach (StatModifier stat in ruleBuffer)
             {
                 bool flat = stat.ModType == EStatModType.Flat;
                 if (stat.Type == EStatType.MaxHp && flat) bonus += stat.Value;
@@ -374,13 +396,21 @@ namespace WagonSystem
             if (part.Model != null) foreach (PieceRule rule in part.Model.Data.Rules) yield return rule;
         }
 
-        /// <summary>기물이 그 동작을 거는 규칙을 가졌는지 확인한다.</summary>
+        /// <summary>그 기물이 쓰는 효과를 담은 규칙과 함께 모은다.</summary>
+        /// <param name="part">놓인 기물</param>
+        /// <returns>규칙과 효과들</returns>
+        private static IEnumerable<(PieceRule rule, PieceEffect effect)> EffectsOf(PlacedPart part)
+        {
+            foreach (PieceRule rule in RulesOf(part)) foreach (PieceEffect effect in rule.Effects) yield return (rule, effect);
+        }
+
+        /// <summary>기물이 그 동작을 거는 효과를 가졌는지 확인한다.</summary>
         /// <param name="data">기물</param>
         /// <param name="trait">특수 동작</param>
         /// <returns>가졌는지</returns>
         private static bool HasTrait(WagonPartData data, ETrait trait)
         {
-            foreach (PieceRule rule in data.Rules) if (rule is TraitRule item && item.Trait == trait) return true;
+            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) if (effect is TraitEffect item && item.Trait == trait) return true;
             return false;
         }
 
@@ -495,7 +525,7 @@ namespace WagonSystem
             if (!CanPlace(data, position, rotation)) return false;
             storage.RemoveAt(storageIndex);
             PlacedPart part = new PlacedPart(data, position, rotation) { Growth = stored.Growth };
-            foreach (EquipmentStat stat in stored.Boosts) part.Boosts.AddRun(stat);
+            foreach (StatModifier stat in stored.Boosts) part.Boosts.AddRun(stat);
             placed.Add(part);
             NotifyChanged();
             return true;
@@ -509,11 +539,11 @@ namespace WagonSystem
         /// <param name="keptShield">다음 대결로 가져갈 보호막</param>
         /// <param name="boosts">판이 끝날 때까지 남는 강화, 없으면 null</param>
         /// <returns>놓았는지</returns>
-        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, double keptShield = 0d, IReadOnlyList<EquipmentStat> boosts = null)
+        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, double keptShield = 0d, IReadOnlyList<StatModifier> boosts = null)
         {
             if (!CanPlace(piece, position, rotation)) return false;
             PlacedPart part = new PlacedPart(piece, position, rotation) { Growth = Mathf.Max(1, growth), KeptShield = keptShield };
-            if (boosts != null) foreach (EquipmentStat stat in boosts) part.Boosts.AddRun(stat);
+            if (boosts != null) foreach (StatModifier stat in boosts) part.Boosts.AddRun(stat);
             placed.Add(part);
             NotifyChanged();
             return true;
@@ -583,33 +613,52 @@ namespace WagonSystem
         /// <summary>기물 스탯을 능력 수치 증가에 맞춰 모은다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="result">스탯을 담을 목록 (비우고 채운다)</param>
-        public void GetPieceStats(PlacedPart part, List<EquipmentStat> result)
+        public void GetPieceStats(PlacedPart part, List<StatModifier> result)
         {
             result.Clear();
-            foreach (EquipmentStat stat in part.Data.Stats) result.Add(Scale(stat, part.Power));
+            foreach (StatModifier stat in part.Data.Stats) result.Add(Scale(stat, part.Power));
         }
 
         /// <summary>능력으로 쌓인 강화를 더한다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void AppendBoostStats(PlacedPart part, List<EquipmentStat> result)
+        public void AppendBoostStats(PlacedPart part, List<StatModifier> result)
         {
             part.Boosts.AppendTo(result);
         }
 
-        /// <summary>그 기물이 남은 기물의 규칙에서 받는 스탯을 모은다 (자기 규칙도 포함).</summary>
+        /// <summary>그 기물이 남은 기물의 규칙에서 받는 스탯을 모은다 (자기 규칙도 포함, 병사만 받는 것은 뺀다).</summary>
         /// <param name="part">받는 기물</param>
         /// <param name="result">받는 스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetReceivedBonuses(PlacedPart part, List<EquipmentStat> result)
+        public void GetReceivedBonuses(PlacedPart part, List<StatModifier> result)
+        {
+            CollectRuleStats(part, false, result);
+        }
+
+        /// <summary>막사가 병사에게 줄 스탯을 모은다: 막사에 쌓인 강화와 규칙에서, 건물 몸에만 쓰는 것은 뺀다.</summary>
+        /// <param name="part">막사 기물</param>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void GetUnitBonuses(PlacedPart part, List<StatModifier> result)
+        {
+            List<StatModifier> boosts = new List<StatModifier>();
+            part.Boosts.AppendTo(boosts);
+            foreach (StatModifier boost in boosts) if (!IsPartStat(boost.Type) || boost.Type == EStatType.MaxHp) result.Add(boost);
+            CollectRuleStats(part, true, result);
+        }
+
+        /// <summary>남은 기물의 규칙 중 그 기물에 걸리는 것마다 효과가 주는 스탯을 모은다.</summary>
+        /// <param name="part">받는 기물</param>
+        /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        private void CollectRuleStats(PlacedPart part, bool toUnit, List<StatModifier> result)
         {
             foreach (PlacedPart giver in placed)
             {
                 if (giver.IsBroken) continue;
                 foreach (PieceRule rule in RulesOf(giver))
                 {
-                    if (!(rule is StatRule stat) || !rule.Affects(giver, part)) continue;
-                    EquipmentStat line = stat.Evaluate(this, giver);
-                    if (line.Value != 0d) result.Add(line);
+                    if (!rule.Affects(giver, part)) continue;
+                    foreach (PieceEffect effect in rule.Effects) effect.CollectStats(rule, this, giver, toUnit, result);
                 }
             }
         }
@@ -631,7 +680,7 @@ namespace WagonSystem
         public double GetRoundGold()
         {
             double gold = 0d;
-            foreach (PlacedPart part in placed) if (!part.IsBroken || !part.Data.GoldNeedsIntact) gold += (part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d) + part.Traits.Sum(ETrait.RoundGold);
+            foreach (PlacedPart part in placed) if (!part.IsBroken || !part.Data.GoldNeedsIntact) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
             return Math.Round(gold);
         }
 
@@ -688,9 +737,9 @@ namespace WagonSystem
         /// <param name="stat">원래 스탯</param>
         /// <param name="scale">배율</param>
         /// <returns>곱한 스탯</returns>
-        private static EquipmentStat Scale(EquipmentStat stat, double scale)
+        private static StatModifier Scale(StatModifier stat, double scale)
         {
-            return new EquipmentStat(stat.Type, stat.ModType, stat.Value * scale);
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * scale);
         }
 
         /// <summary>기물에 판마다 쌓이는 규칙이나 능력이 있는지 확인한다.</summary>

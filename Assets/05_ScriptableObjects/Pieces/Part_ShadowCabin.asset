@@ -34,8 +34,23 @@ MonoBehaviour:
   hp: 30
   stats: []
   rules:
-  - rid: 5861278098295095461
-  - rid: 5861278098295095462
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168814
+    - rid: 5861278118620168815
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -122,48 +137,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095461
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 65
-        value: 3
-        max: 0
-        status: 0
-    - rid: 5861278098295095462
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 30
-        value: 0
-        max: 0
-        status: 0
     - rid: 5861278118620168439
       type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
       data:
@@ -178,3 +151,20 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278118620168814
+      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+      data:
+        trait: 65
+        value: 3
+        max: 0
+    - rid: 5861278118620168815
+      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      data:
+        condition: 7
+        status: 0
+        count: 1
+        stat:
+          type: 8
+          modType: 0
+          value: 1
+        max: 0

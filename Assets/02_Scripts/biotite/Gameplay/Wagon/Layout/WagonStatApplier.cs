@@ -8,7 +8,7 @@ namespace WagonSystem
     {
         private readonly StatContainer target;
         private readonly object source = new object();   // 이 반영기가 거는 수정자의 출처
-        private readonly List<EquipmentStat> buffer = new List<EquipmentStat>();
+        private readonly List<StatModifier> buffer = new List<StatModifier>();
 
         /// <summary>스탯을 걸 대상을 받는다.</summary>
         /// <param name="target">마차 스탯</param>
@@ -24,9 +24,9 @@ namespace WagonSystem
             target.RemoveModifier(source);
             foreach (PlacedPart part in layout.Placed)
             {
-                if (part.Data.Kind != EWagonPartKind.Plank) target.AddModifier(EStatType.MaxHp, new StatModifier(part.MaxHp, EStatModType.Flat, source));
+                if (part.Data.Kind != EWagonPartKind.Plank) target.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, part.MaxHp), source);
                 CollectWagonStats(layout, part, buffer);
-                foreach (EquipmentStat stat in buffer) target.AddModifier(stat.Type, new StatModifier(stat.Value, stat.ModType, source));
+                foreach (StatModifier stat in buffer) target.AddModifier(stat, source);
             }
         }
 
@@ -34,12 +34,12 @@ namespace WagonSystem
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="part">놓인 기물</param>
         /// <param name="result">담을 목록</param>
-        public static void CollectWagonStats(WagonLayout layout, PlacedPart part, List<EquipmentStat> result)
+        public static void CollectWagonStats(WagonLayout layout, PlacedPart part, List<StatModifier> result)
         {
             EWagonPartKind kind = part.Data.Kind;
             bool tower = part.Data.IsTower;
             bool fights = !tower && kind is EWagonPartKind.Turret or EWagonPartKind.Barracks;
-            List<EquipmentStat> extra = new List<EquipmentStat>();
+            List<StatModifier> extra = new List<StatModifier>();
             layout.GetReceivedBonuses(part, extra);
             part.Boosts.AppendTo(extra);
             extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || WagonLayout.IsPartStat(stat.Type)));

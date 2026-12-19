@@ -32,7 +32,6 @@ namespace WagonSystem
         public double MaxHp { get; private set; }
         public float HpRatio => MaxHp > 0d ? (float)(Hp / MaxHp) : 0f;
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
-        private int freeHits;                                  // 피해 없이 맞은 횟수
         public bool IsInvincible => Status.HasFlag(EStatusFlag.Invincible);
 
         public event Action<RunnerPart, double> OnHpChanged;     // 회복으로 체력이 바뀜 (회복한 양)
@@ -148,7 +147,6 @@ namespace WagonSystem
             Hp = maxHp;
             Part.IsBroken = maxHp <= 0d;
             Status.Remove(EStatus.Invincible);
-            freeHits = 0;
             SetShield(0d);
         }
 
@@ -188,17 +186,6 @@ namespace WagonSystem
         public void Lose(double amount)
         {
             wagon.Drain(this, amount);
-        }
-
-        /// <summary>무적이거나 피해 없이 맞을 횟수가 남았으면 막는다.</summary>
-        /// <param name="direct">공격에 직접 맞은 것인지</param>
-        /// <returns>막았는지</returns>
-        public bool TryBlock(bool direct)
-        {
-            if (IsInvincible) return true;
-            if (!direct || freeHits >= (int)Part.Traits.Sum(ETrait.FirstHits)) return false;
-            freeHits++;
-            return true;
         }
 
         /// <summary>보호막, 체력 순서로 깎고 0이 되면 부서진 것으로 표시한다.</summary>
@@ -272,12 +259,6 @@ namespace WagonSystem
         public void MakeInvincible(float seconds)
         {
             if (Hp > 0d) Status.TryAdd(EStatus.Invincible, 0d, Part, seconds);
-        }
-
-        /// <summary>남은 보호막 중 다음 대결로 가져갈 만큼 적어 둔다.</summary>
-        public void KeepShield()
-        {
-            Part.KeptShield = Shield * Math.Min(1d, Part.Traits.Sum(ETrait.ShieldKeep));
         }
 
         /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>

@@ -21,6 +21,7 @@ namespace WagonSystem
             { EStatType.BackpackSlots, "적재량" },
             { EStatType.AttackRange, "사거리" },
             { EStatType.KnockbackChance, "넉백 확률" },
+            { EStatType.KnockbackResist, "넉백 저항" },
             { EStatType.MaxEnergy, "최대 행동력" },
             { EStatType.EnergyRegen, "초당 행동력 회복" },
             { EStatType.EnergyCost, "행동력 소모" },
@@ -39,7 +40,7 @@ namespace WagonSystem
         /// <summary>스탯 한 줄을 "이름 값"으로 쓴다.</summary>
         /// <param name="stat">스탯 한 줄</param>
         /// <returns>문구</returns>
-        public static string Line(EquipmentStat stat)
+        public static string Line(StatModifier stat)
         {
             return $"{StatName(stat.Type)} {FormatValue(stat)}";
         }
@@ -198,9 +199,9 @@ namespace WagonSystem
                     break;
             }
             if (data.Kind != EWagonPartKind.Plank) text.Append($"\n기물 체력 {data.Hp:0}");
-            foreach (EquipmentStat stat in data.Stats) text.Append($"\n{Line(stat)}");
+            foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
-            foreach (PieceRule rule in data.Rules) text.Append($"\n{rule.Header()}: {rule.Describe(1d)}");
+            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) text.Append($"\n{rule.Header()}: {rule.Describe(effect, 1d)}");
             foreach (PieceAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }
@@ -216,11 +217,11 @@ namespace WagonSystem
         /// <summary>합산 방식에 맞게 값을 +n / +n% / ×n으로 쓴다.</summary>
         /// <param name="stat">스탯 한 줄</param>
         /// <returns>표시 문자열</returns>
-        private static string FormatValue(EquipmentStat stat)
+        private static string FormatValue(StatModifier stat)
         {
             return stat.ModType switch
             {
-                EStatModType.Flat when stat.Type == EStatType.CritChance || stat.Type == EStatType.KnockbackChance => $"{stat.Value * 100d:+0.#;-0.#;0}%",
+                EStatModType.Flat when stat.Type == EStatType.Evasion || stat.Type == EStatType.CritChance || stat.Type == EStatType.KnockbackChance || stat.Type == EStatType.KnockbackResist => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 EStatModType.Flat => $"{stat.Value:+0.##;-0.##;0}",
                 EStatModType.PercentAdd => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 _ => $"×{1d + stat.Value:0.##}",

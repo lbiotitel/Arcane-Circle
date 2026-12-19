@@ -33,7 +33,22 @@ MonoBehaviour:
   hp: 20
   stats: []
   rules:
-  - rid: 5861278098295095469
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168742
   abilities:
   - trigger: 2
     triggerSide: 1
@@ -43,6 +58,7 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
     condition:
@@ -62,6 +78,7 @@ MonoBehaviour:
     - rid: 5861278098295095470
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 1156327764657563523, guid: fa46e70b1abbd284a83c709fc8191e66, type: 3}
@@ -85,28 +102,11 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.2
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095469
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          unit: 0
-          max: 0
-        trait: 71
-        value: 3
-        max: 0
-        status: 0
     - rid: 5861278098295095470
       type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
       data:
@@ -115,8 +115,15 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         count: 2
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278118620168742
+      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+      data:
+        trait: 71
+        value: 3
+        max: 0

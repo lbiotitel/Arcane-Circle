@@ -1,5 +1,6 @@
-using System;
 using System.Collections.Generic;
+using System;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -14,7 +15,7 @@ namespace WagonSystem
 
         [SerializeField] private int growth = 1;       // 성장 횟수, 옛 파일에 없으면 놓을 때 1로 맞춘다
         [SerializeField] private double keptShield;    // 다음 대결로 가져갈 보호막
-        [SerializeField] private List<EquipmentStat> boosts = new List<EquipmentStat>();   // 판이 끝날 때까지 남는 강화
+        [SerializeField] private List<StatModifier> boosts = new List<StatModifier>();   // 판이 끝날 때까지 남는 강화
 
         public string PieceId => pieceId;
         public Vector2Int Position => position;
@@ -22,7 +23,7 @@ namespace WagonSystem
 
         public int Growth => growth;
         public double KeptShield => keptShield;
-        public IReadOnlyList<EquipmentStat> Boosts => boosts;
+        public IReadOnlyList<StatModifier> Boosts => boosts;
 
         /// <summary>놓인 기물을 옮겨 적는다.</summary>
         /// <param name="part">놓인 기물</param>

@@ -33,8 +33,38 @@ MonoBehaviour:
   hp: 60
   stats: []
   rules:
-  - rid: 5861278050403483928
-  - rid: 5861278050403483929
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168804
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    duplicatesOnly: 0
+    per:
+      source: 1
+      kind: 2
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278118620168805
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -121,48 +151,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483928
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 28
-        value: 0.5
-        max: 0
-        status: 0
-    - rid: 5861278050403483929
-      type: {class: TraitRule, ns: WagonSystem, asm: Game}
-      data:
-        area: 4
-        kinds: 
-        tags: 
-        grades: 
-        nameKey: 
-        duplicatesOnly: 0
-        per:
-          source: 1
-          kind: 2
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        trait: 40
-        value: 0.08
-        max: 0
-        status: 0
     - rid: 5861278118620168437
       type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
       data:
@@ -177,3 +165,19 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278118620168804
+      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+      data:
+        trait: 28
+        value: 0.5
+        max: 0
+    - rid: 5861278118620168805
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 23
+          modType: 1
+          value: 0.08
+        receiver: 1
+        growing: 0
+        condition: 0
