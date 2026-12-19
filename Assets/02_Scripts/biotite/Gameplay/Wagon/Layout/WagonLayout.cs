@@ -648,7 +648,7 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>칸이 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
+        /// <summary>칸이 준 기물의 보너스 범위 안에 있는지 확인한다 (같은 줄·앞쪽은 기물의 회전을 따라 돈다).</summary>
         /// <param name="giver">보너스를 주는 기물</param>
         /// <param name="cell">격자 칸</param>
         /// <param name="area">범위 (자기 자신·마차 전체 제외)</param>
@@ -658,20 +658,30 @@ namespace WagonSystem
             if (area == ENeighborArea.Adjacent && giver.Traits.Has(ETrait.WideReach)) area = ENeighborArea.Around;
             foreach (Vector2Int offset in giver.Cells)
             {
-                Vector2Int from = giver.Position + offset;
-                int dx = Mathf.Abs(cell.x - from.x);
-                int dy = Mathf.Abs(cell.y - from.y);
+                Vector2Int local = ToLocal(cell - giver.Position - offset, giver.Rotation);
+                int dx = Mathf.Abs(local.x);
+                int dy = Mathf.Abs(local.y);
                 bool hit = area switch
                 {
                     ENeighborArea.Around => dx <= 1 && dy <= 1,
-                    ENeighborArea.Row => cell.y == from.y,
+                    ENeighborArea.Row => dy == 0,
                     ENeighborArea.OnTop => dx + dy == 0,
-                    ENeighborArea.Front => cell.x == from.x && cell.y < from.y,
+                    ENeighborArea.Front => dx == 0 && local.y < 0,
                     _ => dx + dy == 1,
                 };
                 if (hit) return true;
             }
             return false;
+        }
+
+        /// <summary>격자에서의 칸 차이를 돌리기 전 기물 기준으로 바꾼다.</summary>
+        /// <param name="offset">격자에서의 칸 차이</param>
+        /// <param name="rotation">시계 방향 90° 단계</param>
+        /// <returns>기물 기준 칸 차이 (y가 작을수록 기물 앞)</returns>
+        private static Vector2Int ToLocal(Vector2Int offset, int rotation)
+        {
+            for (int i = 0; i < rotation; i++) offset = new Vector2Int(offset.y, -offset.x);
+            return offset;
         }
 
         /// <summary>스탯 값에 배율을 곱한 새 줄을 만든다.</summary>

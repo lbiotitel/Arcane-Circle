@@ -84,6 +84,34 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, PieceLinks.Reach(giver).Count);
         }
 
+        // 앞쪽 범위는 기물이 바라보는 방향으로 두 칸이다
+        [TestCase(0, 0, -1)]
+        [TestCase(1, 1, 0)]
+        [TestCase(2, 0, 1)]
+        [TestCase(3, -1, 0)]
+        public void Reach_Front_FollowsRotation(int rotation, int x, int y)
+        {
+            CollectionAssert.AreEquivalent(new[] { new Vector2Int(x, y), new Vector2Int(x, y) * 2 }, ReachOf(ENeighborArea.Front, rotation));
+        }
+
+        // 같은 줄 범위는 90° 돌리면 세로줄이 된다
+        [TestCase(0, 1, 0)]
+        [TestCase(1, 0, 1)]
+        [TestCase(2, 1, 0)]
+        [TestCase(3, 0, 1)]
+        public void Reach_Row_FollowsRotation(int rotation, int x, int y)
+        {
+            Vector2Int step = new Vector2Int(x, y);
+            CollectionAssert.AreEquivalent(new[] { step * -2, step * -1, step, step * 2 }, ReachOf(ENeighborArea.Row, rotation));
+        }
+
+        // 그 범위에 효과를 주는 한 칸 기물을 돌려 닿는 칸을 구한다
+        private List<Vector2Int> ReachOf(ENeighborArea area, int rotation)
+        {
+            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
+            return PieceLinks.Reach(new PlacedPart(giver.Data, giver.Position, rotation));
+        }
+
         // 우리 편 사건에 반응하는 능력을 만든다
         private static PieceAbility Ability(ETrigger trigger, ENeighborArea triggerArea, ENeighborArea targetArea, EWagonPartKind kind)
         {

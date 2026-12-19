@@ -87,6 +87,17 @@ namespace RunSystem.Tests
             }
         }
 
+        // 한 칸 기물은 뒤집으면 왼쪽과 오른쪽 방향만 맞바뀐다
+        [TestCase(0, 0)]
+        [TestCase(1, 3)]
+        [TestCase(2, 2)]
+        [TestCase(3, 1)]
+        public void GetMirroredRotation_SingleCell_SwapsLeftAndRight(int rotation, int expected)
+        {
+            WagonPartData scope = AssetDatabase.LoadAssetAtPath<WagonPartData>("Assets/05_ScriptableObjects/Pieces/Part_Scope.asset");
+            Assert.AreEqual(expected, scope.GetMirroredRotation(rotation));
+        }
+
         // 판자 없이 두 판이 지나면 다음 판 첫 진열에는 판자가 꼭 있다
         [Test]
         public void Roll_NoPlankForTwoRounds_OffersPlank()
