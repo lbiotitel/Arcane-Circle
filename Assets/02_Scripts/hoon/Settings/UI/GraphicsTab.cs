@@ -27,15 +27,22 @@ namespace SettingsSystem.UI
         [SerializeField] private TMP_Dropdown antiAliasing;
         [SerializeField] private TMP_Dropdown shadow;
         [SerializeField] private TMP_Dropdown effects;
-        [SerializeField] private Slider uiScale;                // 80~120 (%)
+        [SerializeField] private Slider uiScale;                // 80~120 (%), 끄는 동안은 숫자만 바꾸고 손을 떼면 적용
+        [SerializeField] private SliderDrag uiScaleDrag;
         [SerializeField] private TMP_Text uiScaleValue;
         [SerializeField] private Button resetButton;
 
         private GraphicsSettings settings;   // 켜져 있는 동안 구독 중인 설정
 
-        /// <summary>고정 목록을 채우고 위젯 이벤트를 연결한다.</summary>
+        /// <summary>고정 목록과 해상도 목록을 채우고 위젯 이벤트를 연결한다.</summary>
         private void Awake()
         {
+            List<string> resolutionNames = new List<string>();
+            foreach (Vector2Int size in Managers.Settings.Graphics.Resolutions)
+            {
+                resolutionNames.Add($"{size.x} × {size.y}");
+            }
+            SetOptions(resolution, resolutionNames.ToArray());
             SetOptions(quality, QUALITY_NAMES);
             SetOptions(frameLimit, FRAME_NAMES);
             SetOptions(antiAliasing, ANTI_ALIASING_NAMES);
@@ -51,6 +58,7 @@ namespace SettingsSystem.UI
             shadow.onValueChanged.AddListener(HandleShadowChanged);
             effects.onValueChanged.AddListener(HandleEffectsChanged);
             uiScale.onValueChanged.AddListener(HandleUiScaleChanged);
+            uiScaleDrag.OnReleased += HandleUiScaleReleased;
             resetButton.onClick.AddListener(HandleResetClicked);
         }
 
@@ -67,6 +75,7 @@ namespace SettingsSystem.UI
             shadow.onValueChanged.RemoveListener(HandleShadowChanged);
             effects.onValueChanged.RemoveListener(HandleEffectsChanged);
             uiScale.onValueChanged.RemoveListener(HandleUiScaleChanged);
+            uiScaleDrag.OnReleased -= HandleUiScaleReleased;
             resetButton.onClick.RemoveListener(HandleResetClicked);
         }
 
@@ -87,13 +96,6 @@ namespace SettingsSystem.UI
         /// <summary>지금 설정으로 모든 줄과 기기 부하를 알림 없이 그린다.</summary>
         public void Refresh()
         {
-            List<string> names = new List<string>();
-            foreach (Vector2Int size in settings.Resolutions)
-            {
-                names.Add($"{size.x} × {size.y}");
-            }
-            resolution.ClearOptions();
-            resolution.AddOptions(names);
             resolution.SetValueWithoutNotify(Mathf.Max(0, IndexOf(settings.Resolutions, settings.Resolution)));
             quality.SetValueWithoutNotify((int)settings.Quality);
             screenMode.Select(System.Array.IndexOf(SCREEN_MODES, settings.ScreenMode));
@@ -172,11 +174,21 @@ namespace SettingsSystem.UI
             settings.SetEffects((EEffectAmount)index);
         }
 
-        /// <summary>UI 크기를 적용한다.</summary>
+        /// <summary>UI 크기 숫자를 바꾸고, 끄는 중이 아니면(방향키 등) 바로 적용한다.</summary>
         /// <param name="value">UI 크기 (%)</param>
         private void HandleUiScaleChanged(float value)
         {
-            settings.SetUiScale(value / 100f);
+            uiScaleValue.text = $"{Mathf.RoundToInt(value)}%";
+            if (!uiScaleDrag.IsHeld)
+            {
+                settings.SetUiScale(value / 100f);
+            }
+        }
+
+        /// <summary>슬라이더에서 손을 떼면 UI 크기를 적용한다 (캔버스를 모두 다시 배치하니 한 번만).</summary>
+        private void HandleUiScaleReleased()
+        {
+            settings.SetUiScale(uiScale.value / 100f);
         }
 
         /// <summary>그래픽 설정을 모두 기본값으로 되돌린다.</summary>

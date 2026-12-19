@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using System.Text;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -12,7 +11,6 @@ namespace Pvp
     public class FirebaseAuth
     {
         private const string REFRESH_TOKEN_KEY = "Pvp.RefreshToken";   // PlayerPrefs에 저장하는 키
-        private const int REQUEST_TIMEOUT = 10;     // 요청 하나의 최대 초
         private const double EXPIRY_MARGIN = 60d;   // 만료 몇 초 전부터 새로 받을지
 
         private readonly string apiKey;
@@ -72,7 +70,7 @@ namespace Pvp
         /// <returns>성공했는지</returns>
         private async UniTask<bool> SignUp()
         {
-            string text = await Post("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + apiKey, "{\"returnSecureToken\":true}", "application/json");
+            string text = await PvpHttp.Send("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + apiKey, UnityWebRequest.kHttpVerbPOST, "{\"returnSecureToken\":true}", "application/json", null, CancellationToken.None);
             if (text == null)
             {
                 return false;
@@ -87,7 +85,7 @@ namespace Pvp
         private async UniTask<bool> Refresh()
         {
             string body = "grant_type=refresh_token&refresh_token=" + UnityWebRequest.EscapeURL(PlayerPrefs.GetString(REFRESH_TOKEN_KEY));
-            string text = await Post("https://securetoken.googleapis.com/v1/token?key=" + apiKey, body, "application/x-www-form-urlencoded");
+            string text = await PvpHttp.Send("https://securetoken.googleapis.com/v1/token?key=" + apiKey, UnityWebRequest.kHttpVerbPOST, body, "application/x-www-form-urlencoded", null, CancellationToken.None);
             if (text == null)
             {
                 PlayerPrefs.DeleteKey(REFRESH_TOKEN_KEY);
@@ -111,32 +109,6 @@ namespace Pvp
             expiresAt = DateTime.UtcNow.AddSeconds(seconds - EXPIRY_MARGIN);
             PlayerPrefs.SetString(REFRESH_TOKEN_KEY, refreshToken);
             PlayerPrefs.Save();
-        }
-
-        /// <summary>POST 요청을 보내고 응답 글자를 받는다.</summary>
-        /// <param name="url">주소</param>
-        /// <param name="body">보낼 내용</param>
-        /// <param name="contentType">내용 형식</param>
-        /// <returns>응답 글자, 실패하면 null</returns>
-        private static async UniTask<string> Post(string url, string body, string contentType)
-        {
-            using (UnityWebRequest request = new UnityWebRequest(url, UnityWebRequest.kHttpVerbPOST))
-            {
-                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body));
-                request.downloadHandler = new DownloadHandlerBuffer();
-                request.timeout = REQUEST_TIMEOUT;
-                request.SetRequestHeader("Content-Type", contentType);
-                try
-                {
-                    await request.SendWebRequest();
-                    return request.downloadHandler.text;
-                }
-                catch (UnityWebRequestException e)
-                {
-                    Debug.LogWarning($"[Pvp] 로그인 실패: {e.ResponseCode} {e.Error} {e.Text}");
-                    return null;
-                }
-            }
         }
 
         // 아래는 JsonUtility용 응답 모양, 필드 이름이 JSON 키와 같아야 한다

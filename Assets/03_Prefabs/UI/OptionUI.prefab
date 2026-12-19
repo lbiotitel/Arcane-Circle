@@ -10417,6 +10417,7 @@ GameObject:
   m_Component:
   - component: {fileID: 777738016423389882}
   - component: {fileID: 4714931969407296416}
+  - component: {fileID: 8112517952830988331}
   m_Layer: 5
   m_Name: Slider
   m_TagString: Untagged
@@ -10497,6 +10498,18 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8112517952830988331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3467938977364256510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19f1aea7196373d40a259e51cd4abbae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::SettingsSystem.UI.SliderDrag
 --- !u!1 &3482496410906117067
 GameObject:
   m_ObjectHideFlags: 0
@@ -11774,6 +11787,7 @@ MonoBehaviour:
   shadow: {fileID: 3643810058540651412}
   effects: {fileID: 8799055184035626606}
   uiScale: {fileID: 4714931969407296416}
+  uiScaleDrag: {fileID: 8112517952830988331}
   uiScaleValue: {fileID: 886640894041350001}
   resetButton: {fileID: 7685342284220134169}
 --- !u!1 &3893480946226385896

@@ -23,12 +23,13 @@ namespace SettingsSystem
         public GraphicsSettings Graphics { get; }
         public SoundSettings Sound { get; }
 
-        /// <summary>볼륨을 적용할 오디오 매니저를 받아 그래픽·소리 설정을 만든다.</summary>
+        /// <summary>볼륨을 적용할 오디오 매니저를 받아 그래픽·소리 설정을 만들고, 게임이 꺼질 때 저장하도록 구독한다.</summary>
         /// <param name="audio">배경음·효과음·인터페이스 볼륨을 받을 오디오 매니저</param>
         public GameSettings(AudioManager audio)
         {
             Graphics = new GraphicsSettings();
             Sound = new SoundSettings(audio);
+            Application.quitting += Save;   // 옵션 창을 연 채로 꺼도 바꾼 값이 남게
         }
 
         /// <summary>저장 파일(없거나 깨졌으면 기본값)을 읽어 적용한다.</summary>

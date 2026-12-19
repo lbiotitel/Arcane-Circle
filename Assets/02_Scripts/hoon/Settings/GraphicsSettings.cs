@@ -158,7 +158,8 @@ namespace SettingsSystem
                 AntiAliasing = values.AntiAliasing;
                 Shadow = values.Shadow;
                 Effects = values.Effects;
-                ApplyQuality();
+                ApplyPipeline();
+                ApplyCameraAntiAliasing();
             }
             OnChanged?.Invoke();
         }
@@ -168,6 +169,7 @@ namespace SettingsSystem
         public void SetRenderScale(float scale)
         {
             RenderScale = Mathf.Clamp(scale, MIN_RENDER_SCALE, 1f);
+            ApplyPipeline();
             ChangeCustom();
         }
 
@@ -176,6 +178,8 @@ namespace SettingsSystem
         public void SetAntiAliasing(EAntiAliasing antiAliasing)
         {
             AntiAliasing = antiAliasing;
+            ApplyPipeline();
+            ApplyCameraAntiAliasing();
             ChangeCustom();
         }
 
@@ -184,10 +188,11 @@ namespace SettingsSystem
         public void SetShadow(EShadowQuality shadow)
         {
             Shadow = shadow;
+            ApplyPipeline();
             ChangeCustom();
         }
 
-        /// <summary>효과 양을 바꾸고 화면 품질을 사용자 설정으로 바꾼다.</summary>
+        /// <summary>효과 양을 바꾸고 화면 품질을 사용자 설정으로 바꾼다 (기술 시전 때 읽으니 적용할 것은 없다).</summary>
         /// <param name="effects">효과 양</param>
         public void SetEffects(EEffectAmount effects)
         {
@@ -240,11 +245,10 @@ namespace SettingsSystem
             UiScale = Mathf.Clamp(data.uiScale, MIN_UI_SCALE, MAX_UI_SCALE);
         }
 
-        /// <summary>프리셋 항목이 바뀌었으니 사용자 설정으로 두고 품질을 적용한다.</summary>
+        /// <summary>프리셋 항목이 바뀌었으니 사용자 설정으로 두고 알린다 (적용은 부른 쪽이 필요한 것만 한다).</summary>
         private void ChangeCustom()
         {
             Quality = EScreenQuality.Custom;
-            ApplyQuality();
             OnChanged?.Invoke();
         }
 
@@ -252,7 +256,8 @@ namespace SettingsSystem
         private void Apply()
         {
             ApplyFrame();
-            ApplyQuality();
+            ApplyPipeline();
+            ApplyCameraAntiAliasing();
             ApplyUiScale();
         }
 
@@ -269,19 +274,25 @@ namespace SettingsSystem
             Application.targetFrameRate = VSync || FrameLimit <= 0 ? -1 : FrameLimit;
         }
 
-        /// <summary>렌더 크기·MSAA·그림자를 URP 에셋에, FXAA를 카메라에 적용한다.</summary>
-        private void ApplyQuality()
+        /// <summary>렌더 크기·MSAA·그림자를 URP 에셋에 적용한다.</summary>
+        private void ApplyPipeline()
         {
-            if (pipeline != null)
+            if (pipeline == null)
             {
-                pipeline.renderScale = RenderScale;
-                pipeline.msaaSampleCount = AntiAliasing == EAntiAliasing.Msaa4x ? 4 : AntiAliasing == EAntiAliasing.Msaa2x ? 2 : 1;
-                pipeline.shadowDistance = Shadow == EShadowQuality.Off ? 0f : baseShadowDistance;
-                if (Shadow != EShadowQuality.Off)
-                {
-                    pipeline.mainLightShadowmapResolution = SHADOW_RESOLUTIONS[(int)Shadow];
-                }
+                return;
             }
+            pipeline.renderScale = RenderScale;
+            pipeline.msaaSampleCount = AntiAliasing == EAntiAliasing.Msaa4x ? 4 : AntiAliasing == EAntiAliasing.Msaa2x ? 2 : 1;
+            pipeline.shadowDistance = Shadow == EShadowQuality.Off ? 0f : baseShadowDistance;
+            if (Shadow != EShadowQuality.Off)
+            {
+                pipeline.mainLightShadowmapResolution = SHADOW_RESOLUTIONS[(int)Shadow];
+            }
+        }
+
+        /// <summary>FXAA를 모든 카메라에 켜거나 끈다 (카메라를 찾으니 안티앨리어싱이 바뀌거나 씬이 열릴 때만 부른다).</summary>
+        private void ApplyCameraAntiAliasing()
+        {
             AntialiasingMode mode = AntiAliasing == EAntiAliasing.Fxaa ? AntialiasingMode.FastApproximateAntialiasing : AntialiasingMode.None;
             foreach (Camera camera in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -341,7 +352,7 @@ namespace SettingsSystem
         }
 #endif
 
-        /// <summary>새 씬의 카메라·캔버스에 품질과 UI 크기를 다시 적용한다.</summary>
+        /// <summary>새 씬의 카메라·캔버스에 FXAA와 UI 크기를 다시 적용한다.</summary>
         /// <param name="scene">열린 씬</param>
         /// <param name="mode">여는 방식</param>
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -358,7 +369,7 @@ namespace SettingsSystem
             {
                 baseResolutions.Remove(scaler);
             }
-            ApplyQuality();
+            ApplyCameraAntiAliasing();
             ApplyUiScale();
         }
     }
