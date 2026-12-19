@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace SettingsSystem.UI
 {
-    // 닉네임을 정할 때까지 닫히지 않는 창: 이름을 넣으면 서버가 #번호를 붙여 등록한다
+    // 닉네임을 정할 때까지 닫히지 않는 창: 이름을 넣으면 서버가 #번호를 붙여 등록하고, 서버에 못 붙으면 임시 이름으로 닫힌다
     public class NicknameUI : UIBase
     {
         [SerializeField] private TMP_InputField input;
@@ -37,10 +37,10 @@ namespace SettingsSystem.UI
             onDone = done;
         }
 
-        /// <summary>입력칸을 비우고 안내를 띄운 뒤 입력칸에 포커스를 둔다.</summary>
+        /// <summary>입력칸에 임시 이름(없으면 빈칸)을 넣고 안내를 띄운 뒤 입력칸에 포커스를 둔다.</summary>
         protected override void OnOpen()
         {
-            input.SetTextWithoutNotify("");
+            input.SetTextWithoutNotify(PvpServer.TemporaryNickname);
             message.text = $"{PvpServer.MIN_NICKNAME_LENGTH}~{PvpServer.MAX_NICKNAME_LENGTH}자";
             SetBusy(false);
             input.ActivateInputField();
@@ -76,7 +76,7 @@ namespace SettingsSystem.UI
             PvpServer.ClaimNickname(input.text, HandleClaimed);
         }
 
-        /// <summary>등록되면 닫고 알리고, 아니면 까닭을 띄운다 (그 사이 창이 파괴됐으면 아무것도 하지 않는다).</summary>
+        /// <summary>등록되거나 서버에 못 붙으면(임시 이름) 닫고 알리고, 이름 문제면 까닭을 띄운다 (그 사이 창이 파괴됐으면 아무것도 하지 않는다).</summary>
         /// <param name="result">등록 결과</param>
         private void HandleClaimed(ENicknameResult result)
         {
@@ -85,7 +85,11 @@ namespace SettingsSystem.UI
                 return;
             }
             SetBusy(false);
-            if (result == ENicknameResult.Ok)
+            if (result == ENicknameResult.Failed)
+            {
+                PvpServer.UseTemporaryNickname();
+            }
+            if (result == ENicknameResult.Ok || result == ENicknameResult.Failed)
             {
                 Action done = onDone;
                 CloseSelf();

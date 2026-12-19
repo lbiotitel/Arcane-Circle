@@ -10,6 +10,7 @@ namespace Pvp
         public int Trophies { get; }
         public float Rand { get; }   // 무작위로 고를 때 쓰는 0~1 값
         public string Json { get; }  // 배치 JSON, 해석하지 않고 그대로 둔다
+        public string Key => $"{PlayerId}_{Round}_{Trophies}";   // 배치 하나를 가리키는 이름 (이번 플레이에서 본 배치 구분용)
 
         /// <summary>배치 한 줄을 만든다.</summary>
         /// <param name="playerId">올린 플레이어 아이디</param>

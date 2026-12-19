@@ -5,11 +5,90 @@ using UnityEngine;
 
 namespace Pvp
 {
-    // 배치 한 줄과 Firestore REST JSON 사이를 바꾼다
+    // 배치·대결 기록·이름표와 Firestore REST JSON 사이를 바꾼다 (쓰기는 오늘의 한도 문서와 한 묶음)
     public static class FirestoreFormat
     {
         public const string COLLECTION = "wagons";   // 배치를 쌓는 표 이름
         public const string NICKNAME_COLLECTION = "nicknames";   // 이름#번호 이름표 표, 문서 이름이 키#번호
+        public const string DUEL_COLLECTION = "duels";    // 대결 기록 표 (통계용, 계속 쌓인다)
+        public const string QUOTA_COLLECTION = "quota";   // 계정별 하루 쓰기 한도 표, 문서 이름이 uid_한국날짜
+        private const double KST_OFFSET_HOURS = 9d;       // 한도 날짜는 한국 시간 기준 (보안 규칙과 같게)
+
+        /// <summary>배치 문서 이름을 만든다 (판·트로피마다 하나, 같으면 덮어쓴다).</summary>
+        /// <param name="entry">배치 한 줄</param>
+        /// <returns>플레이어_버전_판_트로피</returns>
+        public static string WagonId(WagonEntry entry)
+        {
+            return $"{entry.PlayerId}_{entry.Version}_{entry.Round}_{entry.Trophies}";
+        }
+
+        /// <summary>오늘의 한도 문서 이름을 만든다.</summary>
+        /// <param name="uid">플레이어 아이디</param>
+        /// <param name="utcNow">지금 시각 (UTC)</param>
+        /// <returns>uid_년-월-일 (한국 날짜, 앞자리 0 없음)</returns>
+        public static string QuotaId(string uid, DateTime utcNow)
+        {
+            DateTime kst = utcNow.AddHours(KST_OFFSET_HOURS);
+            return $"{uid}_{kst.Year}-{kst.Month}-{kst.Day}";
+        }
+
+        /// <summary>여러 쓰기를 한 묶음(commit) 요청 JSON으로 만든다.</summary>
+        /// <param name="writes">쓰기 JSON들</param>
+        /// <returns>commit 요청 JSON</returns>
+        public static string ToCommit(params string[] writes)
+        {
+            return "{\"writes\":[" + string.Join(",", writes) + "]}";
+        }
+
+        /// <summary>배치 문서를 통째로 쓰는 쓰기 JSON을 만든다.</summary>
+        /// <param name="name">문서 전체 이름 (projects/.../documents/wagons/id)</param>
+        /// <param name="entry">배치 한 줄</param>
+        /// <returns>쓰기 JSON</returns>
+        public static string ToWagonWrite(string name, WagonEntry entry)
+        {
+            return "{\"update\":{\"name\":" + Quote(name) + "," + ToDocument(entry).Substring(1) + "}";
+        }
+
+        /// <summary>대결 기록을 새 문서로 만드는 쓰기 JSON을 만든다 (time은 서버 시각).</summary>
+        /// <param name="name">문서 전체 이름</param>
+        /// <param name="record">대결 기록</param>
+        /// <param name="uid">내 아이디</param>
+        /// <param name="opponentId">상대 아이디, 미리 만든 배치면 빈 문자열</param>
+        /// <param name="version">게임 버전</param>
+        /// <returns>쓰기 JSON</returns>
+        public static string ToDuelWrite(string name, DuelRecord record, string uid, string opponentId, string version)
+        {
+            DuelFields fields = new DuelFields
+            {
+                playerId = new StringField { stringValue = uid },
+                opponentId = new StringField { stringValue = opponentId ?? "" },
+                version = new StringField { stringValue = version },
+                round = Integer(record.Round),
+                trophies = Integer(record.Trophies),
+                hearts = Integer(record.Hearts),
+                faction = new StringField { stringValue = record.Faction },
+                enemyFaction = new StringField { stringValue = record.EnemyFaction },
+                pieces = Strings(record.PieceIds),
+                enemyPieces = Strings(record.EnemyPieceIds),
+                damage = Doubles(record.Damage),
+                won = new BoolField { booleanValue = record.Won },
+                seconds = new DoubleField { doubleValue = record.Seconds }
+            };
+            return "{\"update\":{\"name\":" + Quote(name) + ",\"fields\":" + JsonUtility.ToJson(fields) + "},"
+                + "\"currentDocument\":{\"exists\":false},"
+                + "\"updateTransforms\":[{\"fieldPath\":\"time\",\"setToServerValue\":\"REQUEST_TIME\"}]}";
+        }
+
+        /// <summary>오늘의 한도 문서의 count를 1 올리고 last를 서버 시각으로 바꾸는 쓰기 JSON을 만든다 (없으면 count 1로 생긴다).</summary>
+        /// <param name="name">문서 전체 이름</param>
+        /// <returns>쓰기 JSON</returns>
+        public static string ToQuotaWrite(string name)
+        {
+            return "{\"update\":{\"name\":" + Quote(name) + ",\"fields\":{}},"
+                + "\"updateMask\":{\"fieldPaths\":[]},"
+                + "\"updateTransforms\":[{\"fieldPath\":\"count\",\"increment\":{\"integerValue\":\"1\"}},"
+                + "{\"fieldPath\":\"last\",\"setToServerValue\":\"REQUEST_TIME\"}]}";
+        }
 
         /// <summary>배치 한 줄을 Firestore 문서 JSON으로 바꾼다.</summary>
         /// <param name="entry">배치 한 줄</param>
@@ -32,17 +111,24 @@ namespace Pvp
             return JsonUtility.ToJson(document);
         }
 
-        /// <summary>버전·판이 같고 rand가 from 이상인 줄을 rand 순으로 찾는 검색 JSON을 만든다.</summary>
+        /// <summary>버전·판이 같고 트로피가 목록 안이며 rand가 from 이상인 줄을 rand 순으로 찾는 검색 JSON을 만든다.</summary>
         /// <param name="version">게임 버전</param>
         /// <param name="round">판 번호</param>
+        /// <param name="trophies">찾을 트로피 값들</param>
         /// <param name="from">rand 시작값</param>
         /// <param name="limit">최대 줄 수</param>
         /// <returns>runQuery 요청 JSON</returns>
-        public static string ToQuery(string version, int round, float from, int limit)
+        public static string ToQuery(string version, int round, IReadOnlyList<int> trophies, float from, int limit)
         {
+            List<string> values = new List<string>();
+            foreach (int trophy in trophies)
+            {
+                values.Add(JsonUtility.ToJson(Integer(trophy)));
+            }
             string filters = string.Join(",",
                 Filter("version", "EQUAL", JsonUtility.ToJson(new StringField { stringValue = version })),
                 Filter("round", "EQUAL", JsonUtility.ToJson(Integer(round))),
+                Filter("trophies", "IN", "{\"arrayValue\":{\"values\":[" + string.Join(",", values) + "]}}"),
                 Filter("rand", "GREATER_THAN_OR_EQUAL", JsonUtility.ToJson(new DoubleField { doubleValue = from })));
             return "{\"structuredQuery\":{"
                 + "\"from\":[{\"collectionId\":\"" + COLLECTION + "\"}],"
@@ -152,6 +238,41 @@ namespace Pvp
             return tags;
         }
 
+        /// <summary>글자들을 Firestore 배열 값으로 만든다.</summary>
+        /// <param name="items">글자들</param>
+        /// <returns>배열 값</returns>
+        private static StringArrayField Strings(List<string> items)
+        {
+            StringField[] values = new StringField[items.Count];
+            for (int i = 0; i < items.Count; i++)
+            {
+                values[i] = new StringField { stringValue = items[i] };
+            }
+            return new StringArrayField { arrayValue = new StringArray { values = values } };
+        }
+
+        /// <summary>실수들을 Firestore 배열 값으로 만든다.</summary>
+        /// <param name="items">실수들</param>
+        /// <returns>배열 값</returns>
+        private static DoubleArrayField Doubles(List<double> items)
+        {
+            DoubleField[] values = new DoubleField[items.Count];
+            for (int i = 0; i < items.Count; i++)
+            {
+                values[i] = new DoubleField { doubleValue = items[i] };
+            }
+            return new DoubleArrayField { arrayValue = new DoubleArray { values = values } };
+        }
+
+        /// <summary>글자를 JSON 문자열(따옴표·이스케이프 포함)로 만든다.</summary>
+        /// <param name="text">글자</param>
+        /// <returns>JSON 문자열</returns>
+        private static string Quote(string text)
+        {
+            string json = JsonUtility.ToJson(new StringField { stringValue = text });   // {"stringValue":"..."}
+            return json.Substring(15, json.Length - 16);
+        }
+
         /// <summary>정수를 Firestore 정수 값(문자열)으로 만든다.</summary>
         /// <param name="value">정수</param>
         /// <returns>정수 값</returns>
@@ -217,6 +338,54 @@ namespace Pvp
         private class QueryResponse
         {
             public QueryItem[] items;
+        }
+
+        [Serializable]
+        private class BoolField
+        {
+            public bool booleanValue;
+        }
+
+        [Serializable]
+        private class StringArray
+        {
+            public StringField[] values;
+        }
+
+        [Serializable]
+        private class StringArrayField
+        {
+            public StringArray arrayValue;
+        }
+
+        [Serializable]
+        private class DoubleArray
+        {
+            public DoubleField[] values;
+        }
+
+        [Serializable]
+        private class DoubleArrayField
+        {
+            public DoubleArray arrayValue;
+        }
+
+        [Serializable]
+        private class DuelFields
+        {
+            public StringField playerId;
+            public StringField opponentId;
+            public StringField version;
+            public IntegerField round;
+            public IntegerField trophies;
+            public IntegerField hearts;
+            public StringField faction;
+            public StringField enemyFaction;
+            public StringArrayField pieces;
+            public StringArrayField enemyPieces;
+            public DoubleArrayField damage;
+            public BoolField won;
+            public DoubleField seconds;
         }
 
         [Serializable]

@@ -89,7 +89,7 @@ namespace RunSystem.Tests
         // 가짜 서버로 3판 데몬 배치·트로피 4개로 찾는다
         private WagonSnapshot Find()
         {
-            PvpMatcher matcher = new PvpMatcher(new EnemyMatcher(new List<WagonSnapshot> { localWagon }), pieces, Upload, (round, found) => found(serverJson));
+            PvpMatcher matcher = new PvpMatcher(new EnemyMatcher(new List<WagonSnapshot> { localWagon }), pieces, Upload, (round, trophies, found) => found(serverJson));
             WagonSnapshot mine = new WagonSnapshot { Faction = EFaction.Demon, Round = 3 };
             WagonSnapshot result = null;
             matcher.Find(mine, 4, wagon => result = wagon);

@@ -12,14 +12,14 @@ namespace RunSystem
         private readonly HashSet<string> pieceIds = new HashSet<string>();
 
         private readonly Action<string, int, int> upload;              // 배치 JSON, 판 번호, 트로피 수
-        private readonly Action<int, Action<string>> findOpponent;     // 판 번호, 받은 JSON (실패면 null)
+        private readonly Action<int, int, Action<string>> findOpponent;   // 판 번호, 트로피 수, 받은 JSON (실패면 null)
 
         /// <summary>로컬 매칭과 기물 목록, 서버 함수를 받는다.</summary>
         /// <param name="local">서버에서 못 받을 때 쓸 로컬 매칭</param>
         /// <param name="pieces">기물 전체, 받은 배치의 기물 id를 확인한다</param>
         /// <param name="upload">배치를 올리는 서버 함수</param>
         /// <param name="findOpponent">상대 배치를 받는 서버 함수</param>
-        public PvpMatcher(EnemyMatcher local, IReadOnlyList<WagonPartData> pieces, Action<string, int, int> upload, Action<int, Action<string>> findOpponent)
+        public PvpMatcher(EnemyMatcher local, IReadOnlyList<WagonPartData> pieces, Action<string, int, int> upload, Action<int, int, Action<string>> findOpponent)
         {
             this.local = local;
             foreach (WagonPartData piece in pieces) pieceIds.Add(piece.Id);
@@ -34,7 +34,7 @@ namespace RunSystem
         public void Find(WagonSnapshot mine, int trophies, Action<WagonSnapshot> found)
         {
             upload(JsonUtility.ToJson(mine), mine.Round, trophies);
-            findOpponent(mine.Round, json =>
+            findOpponent(mine.Round, trophies, json =>
             {
                 WagonSnapshot enemy = Parse(json);
                 if (enemy != null) found(enemy);

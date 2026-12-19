@@ -25,7 +25,7 @@ namespace SettingsSystem.UI
         /// <summary>닉네임을 다시 그린다 (없으면 빈칸).</summary>
         private void HandleNicknameChanged()
         {
-            text.text = PvpServer.Nickname;
+            text.text = PvpServer.Nickname != "" || PvpServer.TemporaryNickname == "" ? PvpServer.Nickname : $"{PvpServer.TemporaryNickname} (임시)";
         }
     }
 }

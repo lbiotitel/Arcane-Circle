@@ -4,9 +4,11 @@ using NUnit.Framework;
 
 namespace Pvp.Tests
 {
-    // OpponentPicker의 찾을 판 순서와 상대 고르기 테스트
+    // OpponentPicker의 찾을 판·트로피 범위와 상대 고르기(트로피 가까운 순, 안 만난 플레이어 → 안 본 배치) 테스트
     public class OpponentPickerTests
     {
+        private static readonly HashSet<string> NONE = new HashSet<string>();
+
         // 판 3이면 3 → 2 → 4 → 1 → 5 순서
         [Test]
         public void SearchRounds_Round3_NearestFirst()
@@ -21,57 +23,109 @@ namespace Pvp.Tests
             CollectionAssert.AreEqual(new[] { 1, 2, 3 }, OpponentPicker.SearchRounds(1));
         }
 
+        // 트로피 4, 판 10이면 4 → 3 → 5 → 2 → 6
+        [Test]
+        public void TrophyRange_Middle_NearestFirst()
+        {
+            CollectionAssert.AreEqual(new[] { 4, 3, 5, 2, 6 }, OpponentPicker.TrophyRange(10, 4));
+        }
+
+        // 판 3에서는 트로피가 0~2만 있을 수 있다
+        [Test]
+        public void TrophyRange_EarlyRound_CapsAtRoundMinusOne()
+        {
+            CollectionAssert.AreEqual(new[] { 1, 0, 2 }, OpponentPicker.TrophyRange(3, 1));
+        }
+
+        // 트로피는 9를 넘지 않는다
+        [Test]
+        public void TrophyRange_High_CapsAtNine()
+        {
+            CollectionAssert.AreEqual(new[] { 9, 8, 7 }, OpponentPicker.TrophyRange(14, 9));
+        }
+
         // 내 것만 있으면 null
         [Test]
         public void Pick_OnlySelf_Null()
         {
-            List<WagonEntry> entries = new List<WagonEntry> { Entry("me"), Entry("me") };
+            List<WagonEntry> entries = new List<WagonEntry> { Entry("me", 2), Entry("me", 2) };
 
-            Assert.IsNull(OpponentPicker.Pick(entries, "me", new Random(1)));
+            Assert.IsNull(OpponentPicker.Pick(entries, "me", 2, NONE, NONE, new Random(1)));
         }
 
-        // 빈 목록이면 null
+        // 트로피가 같은 배치를 먼저 고른다
         [Test]
-        public void Pick_Empty_Null()
+        public void Pick_PrefersSameTrophies()
         {
-            Assert.IsNull(OpponentPicker.Pick(new List<WagonEntry>(), "me", new Random(1)));
-        }
+            List<WagonEntry> entries = new List<WagonEntry> { Entry("a", 3), Entry("b", 2), Entry("c", 4) };
+            Random random = new Random(5);
 
-        // 내 것은 절대 고르지 않는다
-        [Test]
-        public void Pick_WithSelf_NeverSelf()
-        {
-            List<WagonEntry> entries = new List<WagonEntry> { Entry("me"), Entry("a"), Entry("me") };
-            Random random = new Random(7);
-
-            for (int i = 0; i < 50; i++)
+            for (int i = 0; i < 30; i++)
             {
-                Assert.AreEqual("a", OpponentPicker.Pick(entries, "me", random).PlayerId);
+                Assert.AreEqual("b", OpponentPicker.Pick(entries, "me", 2, NONE, NONE, random).PlayerId);
             }
         }
 
-        // 남의 것이 여럿이면 여러 번 뽑을 때 모두 한 번 이상 나온다
+        // 같은 트로피 안에서는 안 만난 플레이어를 먼저 고른다
         [Test]
-        public void Pick_ManyOthers_AllAppear()
+        public void Pick_PrefersUnfacedPlayer()
         {
-            List<WagonEntry> entries = new List<WagonEntry> { Entry("a"), Entry("b"), Entry("c") };
-            HashSet<string> seen = new HashSet<string>();
-            Random random = new Random(3);
+            List<WagonEntry> entries = new List<WagonEntry> { Entry("a", 2), Entry("b", 2) };
+            HashSet<string> faced = new HashSet<string> { "a" };
+            Random random = new Random(5);
 
-            for (int i = 0; i < 100; i++)
+            for (int i = 0; i < 30; i++)
             {
-                seen.Add(OpponentPicker.Pick(entries, "me", random).PlayerId);
+                Assert.AreEqual("b", OpponentPicker.Pick(entries, "me", 2, faced, NONE, random).PlayerId);
             }
+        }
 
-            Assert.AreEqual(3, seen.Count);
+        // 모두 만난 플레이어면 안 본 배치를 고른다
+        [Test]
+        public void Pick_AllFaced_PicksUnseenEntry()
+        {
+            WagonEntry seen = Entry("a", 2, 5);
+            WagonEntry unseen = Entry("a", 2, 4);
+            List<WagonEntry> entries = new List<WagonEntry> { seen, unseen };
+            HashSet<string> facedPlayers = new HashSet<string> { "a" };
+            HashSet<string> facedEntries = new HashSet<string> { seen.Key };
+
+            Assert.AreSame(unseen, OpponentPicker.Pick(entries, "me", 2, facedPlayers, facedEntries, new Random(1)));
+        }
+
+        // 다 본 배치뿐이면 Pick은 null, PickAny는 가장 가까운 트로피를 고른다
+        [Test]
+        public void Pick_AllSeen_NullButPickAnyReturnsNearest()
+        {
+            WagonEntry near = Entry("a", 3);
+            WagonEntry far = Entry("b", 4);
+            List<WagonEntry> entries = new List<WagonEntry> { near, far };
+            HashSet<string> facedPlayers = new HashSet<string> { "a", "b" };
+            HashSet<string> facedEntries = new HashSet<string> { near.Key, far.Key };
+
+            Assert.IsNull(OpponentPicker.Pick(entries, "me", 2, facedPlayers, facedEntries, new Random(1)));
+            Assert.AreSame(near, OpponentPicker.PickAny(entries, "me", 2, new Random(1)));
+        }
+
+        // 같은 트로피의 안 본 배치가 ±1의 안 만난 플레이어보다 먼저다
+        [Test]
+        public void Pick_SameTrophySeenPlayerBeatsFartherNewPlayer()
+        {
+            WagonEntry sameTrophy = Entry("a", 2);
+            WagonEntry farther = Entry("b", 3);
+            HashSet<string> facedPlayers = new HashSet<string> { "a" };
+
+            Assert.AreSame(sameTrophy, OpponentPicker.Pick(new List<WagonEntry> { sameTrophy, farther }, "me", 2, facedPlayers, NONE, new Random(1)));
         }
 
         /// <summary>테스트용 줄을 만든다.</summary>
         /// <param name="playerId">플레이어 아이디</param>
+        /// <param name="trophies">트로피 수</param>
+        /// <param name="round">판 번호</param>
         /// <returns>배치 줄</returns>
-        private static WagonEntry Entry(string playerId)
+        private static WagonEntry Entry(string playerId, int trophies, int round = 5)
         {
-            return new WagonEntry(playerId, "", "0.1.0", 1, 0, 0.5f, "{}");
+            return new WagonEntry(playerId, "", "0.1.0", round, trophies, 0.5f, "{}");
         }
     }
 }

@@ -9,39 +9,58 @@ namespace Pvp
     // Firestore 데이터베이스에 배치 줄과 닉네임 이름표를 쓰고 검색하는 요청을 보낸다
     public class FirestoreClient
     {
-        private const int LIMIT = 5;   // 검색 한 번에 받을 최대 줄 수
+        public const int LIMIT = 10;   // 검색 한 번에 받을 최대 줄 수
         private const string JSON = "application/json";
 
         private readonly string documentsUrl;
+        private readonly string documentsPath;   // 쓰기 묶음에 넣는 문서 전체 이름의 앞부분
+        private readonly string commitUrl;
 
         /// <summary>프로젝트의 기본 데이터베이스 주소로 만든다.</summary>
         /// <param name="projectId">Firebase 프로젝트 ID</param>
         public FirestoreClient(string projectId)
         {
-            documentsUrl = $"https://firestore.googleapis.com/v1/projects/{projectId}/databases/(default)/documents";
+            documentsPath = $"projects/{projectId}/databases/(default)/documents";
+            documentsUrl = "https://firestore.googleapis.com/v1/" + documentsPath;
+            commitUrl = documentsUrl + ":commit";
         }
 
-        /// <summary>배치 줄을 "플레이어_버전_판" 이름으로 쓴다 (있으면 덮어쓴다).</summary>
-        /// <param name="entry">배치 줄</param>
+        /// <summary>배치를 "플레이어_버전_판_트로피" 이름으로 쓴다 (있으면 덮어쓴다, 오늘의 한도 문서와 한 묶음).</summary>
+        /// <param name="entry">배치 한 줄</param>
+        /// <param name="quotaId">오늘의 한도 문서 이름</param>
         /// <param name="idToken">출입증</param>
         /// <returns>성공했는지</returns>
-        public async UniTask<bool> Write(WagonEntry entry, string idToken)
+        public async UniTask<bool> WriteWagon(WagonEntry entry, string quotaId, string idToken)
         {
-            string id = Uri.EscapeDataString($"{entry.PlayerId}_{entry.Version}_{entry.Round}");
-            string url = $"{documentsUrl}/{FirestoreFormat.COLLECTION}/{id}";
-            return await PvpHttp.Send(url, "PATCH", FirestoreFormat.ToDocument(entry), JSON, idToken, CancellationToken.None) != null;
+            string write = FirestoreFormat.ToWagonWrite(Name(FirestoreFormat.COLLECTION, FirestoreFormat.WagonId(entry)), entry);
+            return await Commit(write, quotaId, idToken);
         }
 
-        /// <summary>버전·판이 같고 rand가 from 이상인 줄을 rand 순으로 찾는다.</summary>
+        /// <summary>대결 기록을 새 문서로 쓴다 (오늘의 한도 문서와 한 묶음).</summary>
+        /// <param name="record">대결 기록</param>
+        /// <param name="uid">내 아이디</param>
+        /// <param name="opponentId">상대 아이디, 미리 만든 배치면 빈 문자열</param>
+        /// <param name="version">게임 버전</param>
+        /// <param name="quotaId">오늘의 한도 문서 이름</param>
+        /// <param name="idToken">출입증</param>
+        /// <returns>성공했는지</returns>
+        public async UniTask<bool> WriteDuel(DuelRecord record, string uid, string opponentId, string version, string quotaId, string idToken)
+        {
+            string write = FirestoreFormat.ToDuelWrite(Name(FirestoreFormat.DUEL_COLLECTION, Guid.NewGuid().ToString("N")), record, uid, opponentId, version);
+            return await Commit(write, quotaId, idToken);
+        }
+
+        /// <summary>버전·판이 같고 트로피가 목록 안이며 rand가 from 이상인 줄을 rand 순으로 찾는다.</summary>
         /// <param name="version">게임 버전</param>
         /// <param name="round">판 번호</param>
+        /// <param name="trophies">찾을 트로피 값들</param>
         /// <param name="from">rand 시작값</param>
         /// <param name="idToken">출입증</param>
         /// <param name="token">취소 토큰</param>
         /// <returns>찾은 줄, 실패하면 빈 목록</returns>
-        public async UniTask<List<WagonEntry>> Query(string version, int round, float from, string idToken, CancellationToken token)
+        public async UniTask<List<WagonEntry>> Query(string version, int round, IReadOnlyList<int> trophies, float from, string idToken, CancellationToken token)
         {
-            string response = await PvpHttp.Send(documentsUrl + ":runQuery", UnityWebRequest.kHttpVerbPOST, FirestoreFormat.ToQuery(version, round, from, LIMIT), JSON, idToken, token);
+            string response = await PvpHttp.Send(documentsUrl + ":runQuery", UnityWebRequest.kHttpVerbPOST, FirestoreFormat.ToQuery(version, round, trophies, from, LIMIT), JSON, idToken, token);
             return FirestoreFormat.ParseQuery(response);
         }
 
@@ -76,6 +95,26 @@ namespace Pvp
         {
             string url = $"{documentsUrl}/{collection}/{Uri.EscapeDataString(id)}";
             return await PvpHttp.Send(url, UnityWebRequest.kHttpVerbDELETE, null, JSON, idToken, CancellationToken.None) != null;
+        }
+
+        /// <summary>쓰기 하나와 오늘의 한도 문서 갱신을 한 묶음으로 보낸다 (보안 규칙이 한도를 검사한다).</summary>
+        /// <param name="write">쓰기 JSON</param>
+        /// <param name="quotaId">오늘의 한도 문서 이름</param>
+        /// <param name="idToken">출입증</param>
+        /// <returns>성공했는지</returns>
+        private async UniTask<bool> Commit(string write, string quotaId, string idToken)
+        {
+            string body = FirestoreFormat.ToCommit(write, FirestoreFormat.ToQuotaWrite(Name(FirestoreFormat.QUOTA_COLLECTION, quotaId)));
+            return await PvpHttp.Send(commitUrl, UnityWebRequest.kHttpVerbPOST, body, JSON, idToken, CancellationToken.None) != null;
+        }
+
+        /// <summary>문서 전체 이름을 만든다.</summary>
+        /// <param name="collection">표 이름</param>
+        /// <param name="id">문서 이름</param>
+        /// <returns>projects/.../documents/표/문서</returns>
+        private string Name(string collection, string id)
+        {
+            return $"{documentsPath}/{collection}/{id}";
         }
     }
 }

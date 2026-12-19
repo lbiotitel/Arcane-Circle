@@ -19,6 +19,7 @@ namespace RunStates
         /// <summary>성적과 재화를 반영하고 성장형 기물을 키우고 합체·변신시킨 뒤 결과 창을 띄운다.</summary>
         public override void Enter()
         {
+            Pvp.PvpServer.RecordDuel(Pvp.DuelRecord.From(context));   // 트로피·하트 반영 전 상태로 통계 기록
             if (context.Won) ApplyWin();
             else ApplyLose();
             context.Layout.Grow();

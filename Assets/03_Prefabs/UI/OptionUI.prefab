@@ -10655,6 +10655,7 @@ MonoBehaviour:
   copyLabel: {fileID: 2029097210075221489}
   versionText: {fileID: 5293883307220587687}
   resetButton: {fileID: 3635444632025434960}
+  resetHint: {fileID: 3487673677331342771}
 --- !u!1 &3551056040813335291
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,7 +7,7 @@ using Random = System.Random;
 
 namespace Pvp
 {
-    // 비동기 PvP 서버 입구: 배치를 올리고 같은 판의 남의 배치를 받는다(실패·시간 초과·없음이면 null), 닉네임 이름#번호를 등록한다
+    // 비동기 PvP 서버 입구: 배치를 올리고 판·트로피가 가까운 남의 배치를 받으며(실패·시간 초과·없음이면 null), 대결 기록과 닉네임 이름#번호를 남긴다
     public static class PvpServer
     {
         private const string PROJECT_ID = "arcane-circle-66765";
@@ -17,17 +17,27 @@ namespace Pvp
         private const string NICKNAME_KEY = "Pvp.Nickname";   // PlayerPrefs에 저장하는 키, 값은 "이름#번호"
         private const int CLAIM_ATTEMPTS = 3;     // 같은 번호를 남이 먼저 가져갔을 때 다시 시도할 횟수
         private const string INVALID_CHARS = "#/";   // 이름표 문서 이름과 #번호를 깨뜨리는 글자
+        private const string TEMP_NICKNAME_KEY = "Pvp.TempNickname";   // 서버에 못 붙을 때 PC에서만 쓰는 임시 이름
+        private const string TEMP_NICKNAME_PREFIX = "모험가";
+        private const string RESET_AT_KEY = "Pvp.ResetAvailableAt";    // 다음 계정 초기화 가능 시각 (UTC ticks)
+        private const int RESET_COOLDOWN_HOURS = 24;
         public const int MIN_NICKNAME_LENGTH = 2;
         public const int MAX_NICKNAME_LENGTH = 12;
 
         private static readonly FirebaseAuth auth = new FirebaseAuth(API_KEY);
         private static readonly FirestoreClient store = new FirestoreClient(PROJECT_ID);
         private static readonly Random random = new Random();
+        private static readonly HashSet<string> facedPlayers = new HashSet<string>();   // 이번 플레이에서 만난 플레이어
+        private static readonly HashSet<string> facedEntries = new HashSet<string>();   // 이번 플레이에서 본 배치 (WagonEntry.Key)
+        private static WagonEntry lastOpponent;   // 이번 대결 상대, 서버에서 못 받았으면 null
 
         public static string UserId => auth.UserId;   // 로그인 전이면 null
         public static event Action OnNicknameChanged;   // 닉네임을 저장하거나 초기화로 지웠을 때
 
         public static string Nickname => NicknameTag.TrySplit(PlayerPrefs.GetString(NICKNAME_KEY, ""), out _, out _) ? PlayerPrefs.GetString(NICKNAME_KEY) : "";   // "이름#번호", 정하지 않았으면 ""
+        public static string TemporaryNickname => PlayerPrefs.GetString(TEMP_NICKNAME_KEY, "");   // 서버 등록 전 임시 이름, 없으면 ""
+        public static string DisplayName => Nickname != "" ? Nickname : TemporaryNickname;          // 보여 줄 이름, 둘 다 없으면 ""
+        public static DateTime ResetAvailableAt => new DateTime(long.Parse(PlayerPrefs.GetString(RESET_AT_KEY, "0")), DateTimeKind.Utc);   // 이 시각(UTC)부터 계정 초기화 가능
 
         /// <summary>미리 로그인해 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다).</summary>
         public static void SignIn()
@@ -57,7 +67,27 @@ namespace Pvp
             UniTask.Void(async () => done(await ClaimAsync(name.Trim())));
         }
 
-        /// <summary>로그인 정보와 이름표·닉네임을 지우고 새 익명 아이디로 다시 로그인한다.</summary>
+        /// <summary>서버에 못 붙을 때 PC에서만 쓰는 임시 이름을 정한다 (이미 있으면 그대로, 서버 등록되면 지워진다).</summary>
+        public static void UseTemporaryNickname()
+        {
+            if (TemporaryNickname != "")
+            {
+                return;
+            }
+            PlayerPrefs.SetString(TEMP_NICKNAME_KEY, TEMP_NICKNAME_PREFIX + random.Next(1000, 10000));
+            PlayerPrefs.Save();
+            OnNicknameChanged?.Invoke();
+        }
+
+        /// <summary>새 플레이를 시작한다 (이번 플레이에서 만난 상대 목록을 비운다).</summary>
+        public static void BeginRun()
+        {
+            facedPlayers.Clear();
+            facedEntries.Clear();
+            lastOpponent = null;
+        }
+
+        /// <summary>로그인 정보와 이름표·닉네임을 지우고 새 익명 아이디로 다시 로그인한다 (24시간 동안 다시 못 한다).</summary>
         /// <param name="done">끝나면 부를 콜백 (로그인 실패여도 부른다)</param>
         public static void ResetAccount(Action done)
         {
@@ -69,6 +99,7 @@ namespace Pvp
                 }
                 auth.SignOut();
                 PlayerPrefs.DeleteKey(NICKNAME_KEY);
+                PlayerPrefs.SetString(RESET_AT_KEY, DateTime.UtcNow.AddHours(RESET_COOLDOWN_HOURS).Ticks.ToString());
                 PlayerPrefs.Save();
                 OnNicknameChanged?.Invoke();
                 await auth.SignIn(CancellationToken.None);
@@ -76,7 +107,7 @@ namespace Pvp
             });
         }
 
-        /// <summary>내 배치를 올린다 (같은 판에 올린 것은 덮어쓴다, 실패해도 게임은 계속된다).</summary>
+        /// <summary>내 배치를 올린다 (같은 판·트로피에 올린 것은 덮어쓴다, 하루 한도를 넘거나 실패해도 게임은 계속된다).</summary>
         /// <param name="json">배치 JSON</param>
         /// <param name="round">판 번호</param>
         /// <param name="trophies">트로피 수</param>
@@ -93,14 +124,31 @@ namespace Pvp
                 {
                     return;
                 }
-                await store.Write(new WagonEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json), auth.IdToken);
+                WagonEntry entry = new WagonEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json);
+                await store.WriteWagon(entry, FirestoreFormat.QuotaId(auth.UserId, DateTime.UtcNow), auth.IdToken);
             });
         }
 
-        /// <summary>같은 버전·판(없으면 가까운 판)의 남의 배치 하나를 무작위로 받는다.</summary>
+        /// <summary>대결 기록을 통계용으로 남긴다 (상대는 마지막으로 받은 배치, 실패해도 게임은 계속된다).</summary>
+        /// <param name="record">대결 기록</param>
+        public static void RecordDuel(DuelRecord record)
+        {
+            string opponentId = lastOpponent?.PlayerId ?? "";
+            UniTask.Void(async () =>
+            {
+                if (!await auth.SignIn(CancellationToken.None))
+                {
+                    return;
+                }
+                await store.WriteDuel(record, auth.UserId, opponentId, Application.version, FirestoreFormat.QuotaId(auth.UserId, DateTime.UtcNow), auth.IdToken);
+            });
+        }
+
+        /// <summary>같은 버전에서 판·트로피가 가까운 남의 배치 하나를 받는다 (이번 플레이에서 덜 만난 것부터).</summary>
         /// <param name="round">판 번호</param>
+        /// <param name="trophies">내 트로피 수</param>
         /// <param name="found">배치 JSON을 받을 콜백, 실패·시간 초과·없음이면 null</param>
-        public static void FindOpponent(int round, Action<string> found)
+        public static void FindOpponent(int round, int trophies, Action<string> found)
         {
             UniTask.Void(async () =>
             {
@@ -110,7 +158,7 @@ namespace Pvp
                 {
                     try
                     {
-                        json = await FindAsync(round, timeout.Token);
+                        json = await FindAsync(round, trophies, timeout.Token);
                     }
                     catch (OperationCanceledException)
                     {
@@ -177,31 +225,64 @@ namespace Pvp
         private static void SaveNickname(string nickname)
         {
             PlayerPrefs.SetString(NICKNAME_KEY, nickname);
+            PlayerPrefs.DeleteKey(TEMP_NICKNAME_KEY);
             PlayerPrefs.Save();
             OnNicknameChanged?.Invoke();
         }
 
-        /// <summary>가까운 판부터 검색해 남의 배치를 찾는다.</summary>
+        /// <summary>가까운 판부터 트로피 ±2 안을 검색해, 안 만난 플레이어 → 안 본 배치 순으로 고르고 없으면 이미 본 배치라도 고른다.</summary>
         /// <param name="round">판 번호</param>
+        /// <param name="trophies">내 트로피 수</param>
         /// <param name="token">시간 초과 취소 토큰</param>
         /// <returns>배치 JSON, 없으면 null</returns>
-        private static async UniTask<string> FindAsync(int round, CancellationToken token)
+        private static async UniTask<string> FindAsync(int round, int trophies, CancellationToken token)
         {
+            lastOpponent = null;
             if (!await auth.SignIn(token))
             {
                 return null;
             }
+            WagonEntry fallback = null;   // 다 봤을 때 쓸 가장 가까운 판의 배치
             foreach (int searchRound in OpponentPicker.SearchRounds(round))
             {
-                // 무작위 지점부터 찾고, 그 뒤에 없으면 처음부터 다시 (한 바퀴)
-                WagonEntry picked = OpponentPicker.Pick(await store.Query(Application.version, searchRound, (float)random.NextDouble(), auth.IdToken, token), auth.UserId, random)
-                    ?? OpponentPicker.Pick(await store.Query(Application.version, searchRound, 0f, auth.IdToken, token), auth.UserId, random);
+                List<int> range = OpponentPicker.TrophyRange(searchRound, trophies);
+                if (range.Count == 0)
+                {
+                    continue;
+                }
+                // 무작위 지점부터 받고, 꽉 차지 않았으면 처음부터 한 번 더 받아 한 바퀴를 채운다
+                List<WagonEntry> entries = await store.Query(Application.version, searchRound, range, (float)random.NextDouble(), auth.IdToken, token);
+                if (entries.Count < FirestoreClient.LIMIT)
+                {
+                    HashSet<string> keys = new HashSet<string>();
+                    entries.ForEach(entry => keys.Add(entry.Key));
+                    foreach (WagonEntry entry in await store.Query(Application.version, searchRound, range, 0f, auth.IdToken, token))
+                    {
+                        if (keys.Add(entry.Key))
+                        {
+                            entries.Add(entry);
+                        }
+                    }
+                }
+                WagonEntry picked = OpponentPicker.Pick(entries, auth.UserId, trophies, facedPlayers, facedEntries, random);
                 if (picked != null)
                 {
-                    return picked.Json;
+                    return Face(picked);
                 }
+                fallback ??= OpponentPicker.PickAny(entries, auth.UserId, trophies, random);
             }
-            return null;
+            return fallback != null ? Face(fallback) : null;
+        }
+
+        /// <summary>고른 배치를 이번 상대로 기억하고 만난 목록에 넣는다.</summary>
+        /// <param name="entry">고른 배치</param>
+        /// <returns>배치 JSON</returns>
+        private static string Face(WagonEntry entry)
+        {
+            lastOpponent = entry;
+            facedPlayers.Add(entry.PlayerId);
+            facedEntries.Add(entry.Key);
+            return entry.Json;
         }
     }
 }

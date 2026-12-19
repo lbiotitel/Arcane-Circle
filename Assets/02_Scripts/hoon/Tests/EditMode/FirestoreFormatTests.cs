@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 
@@ -36,11 +37,11 @@ namespace Pvp.Tests
             StringAssert.Contains("\"playerId\":{\"stringValue\":\"abc\"}", json);
         }
 
-        // 검색 JSON에 컬렉션·버전·판·rand 시작값·줄 수가 들어간다
+        // 검색 JSON에 컬렉션·버전·판·트로피 목록·rand 시작값·줄 수가 들어간다
         [Test]
         public void ToQuery_Values_ContainsFilters()
         {
-            string query = FirestoreFormat.ToQuery("0.1.0", 3, 0.25f, 5);
+            string query = FirestoreFormat.ToQuery("0.1.0", 3, new[] { 1, 0, 2 }, 0.25f, 5);
 
             StringAssert.Contains("\"collectionId\":\"wagons\"", query);
             StringAssert.Contains("{\"stringValue\":\"0.1.0\"}", query);
@@ -48,13 +49,14 @@ namespace Pvp.Tests
             StringAssert.Contains("{\"doubleValue\":0.25}", query);
             StringAssert.Contains("\"GREATER_THAN_OR_EQUAL\"", query);
             StringAssert.Contains("\"limit\":5", query);
+            StringAssert.Contains("\"fieldPath\":\"trophies\"},\"op\":\"IN\",\"value\":{\"arrayValue\":{\"values\":[{\"integerValue\":\"1\"},{\"integerValue\":\"0\"},{\"integerValue\":\"2\"}]}}", query);
         }
 
         // 버전에 따옴표가 있어도 JSON이 깨지지 않게 이스케이프한다
         [Test]
         public void ToQuery_QuoteInVersion_Escaped()
         {
-            StringAssert.Contains("{\"stringValue\":\"a\\\"b\"}", FirestoreFormat.ToQuery("a\"b", 1, 0f, 5));
+            StringAssert.Contains("{\"stringValue\":\"a\\\"b\"}", FirestoreFormat.ToQuery("a\"b", 1, new[] { 0 }, 0f, 5));
         }
 
         // 닉네임이 없는 옛 문서는 닉네임을 빈 문자열로 읽는다
@@ -132,6 +134,51 @@ namespace Pvp.Tests
         public void ParseTags_Broken_Null(string response)
         {
             Assert.IsNull(FirestoreFormat.ParseTags(response));
+        }
+
+        // 배치 문서 이름은 플레이어_버전_판_트로피
+        [Test]
+        public void WagonId_IncludesTrophies()
+        {
+            Assert.AreEqual("uid_0.1.0_5_3", FirestoreFormat.WagonId(new WagonEntry("uid", "", "0.1.0", 5, 3, 0.5f, "{}")));
+        }
+
+        // 한도 문서 날짜는 한국 시간, 앞자리 0 없이 (UTC 15시는 한국 다음 날 0시)
+        [Test]
+        public void QuotaId_UsesKoreanDate()
+        {
+            Assert.AreEqual("uid_2026-1-5", FirestoreFormat.QuotaId("uid", new DateTime(2026, 1, 4, 15, 0, 0, DateTimeKind.Utc)));
+            Assert.AreEqual("uid_2026-1-4", FirestoreFormat.QuotaId("uid", new DateTime(2026, 1, 4, 14, 59, 0, DateTimeKind.Utc)));
+        }
+
+        // 한도 쓰기는 필드 없이 count +1과 서버 시각만 바꾼다
+        [Test]
+        public void ToQuotaWrite_IncrementsCountAndStampsTime()
+        {
+            string write = FirestoreFormat.ToQuotaWrite("projects/p/databases/(default)/documents/quota/uid_2026-1-4");
+
+            StringAssert.Contains("\"name\":\"projects/p/databases/(default)/documents/quota/uid_2026-1-4\"", write);
+            StringAssert.Contains("\"updateMask\":{\"fieldPaths\":[]}", write);
+            StringAssert.Contains("{\"fieldPath\":\"count\",\"increment\":{\"integerValue\":\"1\"}}", write);
+            StringAssert.Contains("{\"fieldPath\":\"last\",\"setToServerValue\":\"REQUEST_TIME\"}", write);
+        }
+
+        // 배치 쓰기는 이름과 배치 필드를 함께 담는다
+        [Test]
+        public void ToWagonWrite_HasNameAndFields()
+        {
+            string write = FirestoreFormat.ToWagonWrite("n/wagons/x", new WagonEntry("uid", "닉#1", "0.1.0", 5, 3, 0.5f, "{}"));
+
+            StringAssert.StartsWith("{\"update\":{\"name\":\"n/wagons/x\",\"fields\":{", write);
+            StringAssert.Contains("\"trophies\":{\"integerValue\":\"3\"}", write);
+            StringAssert.EndsWith("}}}", write);
+        }
+
+        // 묶음 요청은 쓰기들을 writes 배열에 담는다
+        [Test]
+        public void ToCommit_WrapsWrites()
+        {
+            Assert.AreEqual("{\"writes\":[{\"a\":1},{\"b\":2}]}", FirestoreFormat.ToCommit("{\"a\":1}", "{\"b\":2}"));
         }
     }
 }

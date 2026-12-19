@@ -23,6 +23,7 @@ namespace RunSystem
         [SerializeField, Min(1f)] private float prepDistance = 16f;   // 적 마차가 나타나는 오른쪽 화면 밖 거리 (m)
         [SerializeField, Min(1f)] private float closeSpeed = 3f;       // 출발 뒤 옆 자리로 옮겨 가는 속도 (m/초)
         private Vector3 lane;   // 적 마차가 싸울 때 달리는 옆 자리
+        public FactionData EnemyFaction => enemyFaction;   // 이번 적 종족, 세우기 전이면 null
         public WagonLayout EnemyLayout { get; private set; }   // 이번 적 마차 조립 모델
 
         [SerializeField] private DamageTextSpawner damageText;   // 요새·기물·병사가 받은 피해 숫자
