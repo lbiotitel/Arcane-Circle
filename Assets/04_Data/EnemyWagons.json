@@ -84,7 +84,7 @@
                         "x": 5,
                         "y": 4
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -452,7 +452,7 @@
                         "x": 5,
                         "y": 6
                     },
-                    "rotation": 2,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -474,7 +474,7 @@
                         "x": 4,
                         "y": 4
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -875,7 +875,7 @@
                         "x": 5,
                         "y": 5
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -908,7 +908,7 @@
                         "x": 4,
                         "y": 6
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -919,7 +919,7 @@
                         "x": 3,
                         "y": 6
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -1441,7 +1441,7 @@
                         "x": 5,
                         "y": 4
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -2051,7 +2051,7 @@
                         "x": 5,
                         "y": 5
                     },
-                    "rotation": 2,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -2738,7 +2738,7 @@
                         "x": 5,
                         "y": 6
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -3546,7 +3546,7 @@
                         "x": 5,
                         "y": 5
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -4310,7 +4310,7 @@
                         "x": 5,
                         "y": 5
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -4420,7 +4420,7 @@
                         "x": 2,
                         "y": 5
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -5404,7 +5404,7 @@
                         "x": 4,
                         "y": 6
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -8752,7 +8752,7 @@
                         "x": 5,
                         "y": 5
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -8763,7 +8763,7 @@
                         "x": 4,
                         "y": 6
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -10110,7 +10110,7 @@
                         "x": 5,
                         "y": 5
                     },
-                    "rotation": 1,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []
@@ -11512,7 +11512,7 @@
                         "x": 5,
                         "y": 4
                     },
-                    "rotation": 3,
+                    "rotation": 0,
                     "growth": 1,
                     "keptShield": 0.0,
                     "boosts": []

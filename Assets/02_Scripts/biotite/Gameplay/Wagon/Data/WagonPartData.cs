@@ -91,7 +91,7 @@ namespace WagonSystem
             return size;
         }
 
-        /// <summary>좌우로 뒤집은 모양과 같은 회전 단계를 찾는다.</summary>
+        /// <summary>좌우로 뒤집은 모양과 같은 회전 단계를 찾는다 (여럿이면 바라보는 방향까지 뒤집힌 것).</summary>
         /// <param name="rotation">원래 회전 단계</param>
         /// <returns>뒤집은 모양의 회전 단계, 돌려서 만들 수 없는 모양이면 원래 단계</returns>
         public int GetMirroredRotation(int rotation)
@@ -99,7 +99,8 @@ namespace WagonSystem
             int width = GetSize(rotation).x;
             HashSet<Vector2Int> flipped = new HashSet<Vector2Int>();
             foreach (Vector2Int cell in GetCells(rotation)) flipped.Add(new Vector2Int(width - 1 - cell.x, cell.y));
-            for (int i = 0; i < ROTATION_COUNT; i++) if (flipped.SetEquals(GetCells(rotation + i))) return (rotation + i) % ROTATION_COUNT;
+            int turned = ROTATION_COUNT - rotation;   // 왼쪽과 오른쪽을 맞바꾼 방향
+            for (int i = 0; i < ROTATION_COUNT; i++) if (flipped.SetEquals(GetCells(turned + i))) return (turned + i) % ROTATION_COUNT;
             return rotation;
         }
 
