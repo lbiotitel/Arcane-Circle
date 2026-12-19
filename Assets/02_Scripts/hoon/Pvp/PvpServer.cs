@@ -25,6 +25,8 @@ namespace Pvp
         private static readonly Random random = new Random();
 
         public static string UserId => auth.UserId;   // 로그인 전이면 null
+        public static event Action OnNicknameChanged;   // 닉네임을 저장하거나 초기화로 지웠을 때
+
         public static string Nickname => NicknameTag.TrySplit(PlayerPrefs.GetString(NICKNAME_KEY, ""), out _, out _) ? PlayerPrefs.GetString(NICKNAME_KEY) : "";   // "이름#번호", 정하지 않았으면 ""
 
         /// <summary>미리 로그인해 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다).</summary>
@@ -68,6 +70,7 @@ namespace Pvp
                 auth.SignOut();
                 PlayerPrefs.DeleteKey(NICKNAME_KEY);
                 PlayerPrefs.Save();
+                OnNicknameChanged?.Invoke();
                 await auth.SignIn(CancellationToken.None);
                 done?.Invoke();
             });
@@ -169,12 +172,13 @@ namespace Pvp
             }
         }
 
-        /// <summary>닉네임을 PC에 저장한다.</summary>
+        /// <summary>닉네임을 PC에 저장하고 알린다.</summary>
         /// <param name="nickname">이름#번호</param>
         private static void SaveNickname(string nickname)
         {
             PlayerPrefs.SetString(NICKNAME_KEY, nickname);
             PlayerPrefs.Save();
+            OnNicknameChanged?.Invoke();
         }
 
         /// <summary>가까운 판부터 검색해 남의 배치를 찾는다.</summary>
