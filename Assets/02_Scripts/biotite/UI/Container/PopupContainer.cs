@@ -57,6 +57,19 @@ namespace UISystem
             onChanged?.Invoke();
         }
 
+        /// <summary>플레이어를 잠그는 맨 위 팝업에 뒤로를 전한다 (툴팁은 건너뛴다).</summary>
+        /// <returns>받은 팝업이 있었는지</returns>
+        public bool Back()
+        {
+            UIBase top = opened.FindLast(ui => ui.LocksPlayer);
+            if (top == null)
+            {
+                return false;
+            }
+            top.OnBack();
+            return true;
+        }
+
         /// <summary>열린 팝업과 풀의 팝업을 모두 파괴한다.</summary>
         public void Clear()
         {

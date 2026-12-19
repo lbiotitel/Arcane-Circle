@@ -145,6 +145,13 @@ namespace RunSystem
             machine?.UpdateState(Time.deltaTime);
         }
 
+        /// <summary>판을 버리고 타이틀 첫 화면으로 돌아간다 (고른 종족을 지워 종족 선택을 열지 않는다).</summary>
+        public void QuitToTitle()
+        {
+            Managers.Player.SelectedFaction = null;
+            ReturnToSelect();
+        }
+
         /// <summary>판을 끝내고 이 씬의 에셋을 쓰던 창을 치운 뒤 타이틀의 종족 선택으로 돌아간다.</summary>
         private void ReturnToSelect()
         {

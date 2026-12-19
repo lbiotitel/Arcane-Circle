@@ -10,6 +10,11 @@ namespace GameEvents
     {
     }
 
+    // 뒤로(ESC 등)를 눌렀는데 받을 팝업이 없을 때
+    public struct BackPressedEvent
+    {
+    }
+
     // 디버그 콘솔이 열리거나 닫혔을 때
     public struct ConsoleToggledEvent
     {

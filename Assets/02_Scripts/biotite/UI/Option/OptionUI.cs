@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 옵션 창, 위쪽 탭(그래픽·소리·게임플레이·계정·언어)을 클릭이나 Q/E로 바꾸고 ESC·X로 닫으며 닫을 때 설정을 저장한다
+    // 옵션 창, 위쪽 탭(그래픽·소리·게임플레이·계정·언어)을 클릭이나 Q/E로 바꾸고 뒤로(ESC)·X로 닫으며 닫을 때 설정을 저장한다
     public class OptionUI : UIBase
     {
         [SerializeField] private Button[] tabButtons;
@@ -36,14 +35,13 @@ namespace UISystem
             closeButton.onClick.RemoveListener(CloseSelf);
         }
 
-        /// <summary>맨 위 팝업이고 글자를 입력하는 중이 아니면 Q/E로 탭을 넘기고 ESC로 닫는다.</summary>
+        /// <summary>맨 위 팝업이고 글자를 입력하는 중이 아니면 Q/E로 탭을 넘긴다 (ESC는 UIContainer.Back이 전한다).</summary>
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || !IsTopPopup() || IsTyping()) return;
+            if (keyboard == null || !IsTopPopup() || UIContainer.IsTyping()) return;
             if (keyboard.qKey.wasPressedThisFrame) ShowTab((current + tabButtons.Length - 1) % tabButtons.Length);
             else if (keyboard.eKey.wasPressedThisFrame) ShowTab((current + 1) % tabButtons.Length);
-            else if (keyboard.escapeKey.wasPressedThisFrame) CloseSelf();
         }
 
         /// <summary>마지막으로 보던 탭을 보인다 (탭은 켜질 때 지금 설정을 그린다).</summary>
@@ -81,14 +79,6 @@ namespace UISystem
                 if (parent.GetChild(i).gameObject.activeSelf) return false;
             }
             return true;
-        }
-
-        /// <summary>입력칸에 글자를 넣는 중인지 본다.</summary>
-        /// <returns>입력 중인지</returns>
-        private static bool IsTyping()
-        {
-            GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-            return selected != null && selected.TryGetComponent(out TMP_InputField input) && input.isFocused;
         }
     }
 }

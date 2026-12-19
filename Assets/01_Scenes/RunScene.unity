@@ -13237,6 +13237,51 @@ MonoBehaviour:
   roundText: {fileID: 1394836405}
   trophyText: {fileID: 1499138377}
   heartText: {fileID: 207108972}
+--- !u!1 &664557555
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 664557557}
+  - component: {fileID: 664557556}
+  m_Layer: 0
+  m_Name: PauseMenuOpener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &664557556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664557555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 852c071a077090b4aaa63f70f7021f9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::PauseSystem.PauseMenuOpener
+  runner: {fileID: 1904159369}
+--- !u!4 &664557557
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664557555}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &700080407
 GameObject:
   m_ObjectHideFlags: 0
@@ -19938,6 +19983,7 @@ MonoBehaviour:
   rowTemplate: {fileID: 144959809}
   maxRows: 10
   showTime: 4
+  mergeTime: 2
 --- !u!114 &1272214735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29651,3 +29697,4 @@ SceneRoots:
   - {fileID: 1782410463}
   - {fileID: 2047413417}
   - {fileID: 614045436}
+  - {fileID: 664557557}

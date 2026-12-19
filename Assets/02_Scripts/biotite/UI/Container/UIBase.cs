@@ -32,6 +32,12 @@ namespace UISystem
             owner?.Close(this);
         }
 
+        /// <summary>맨 위 팝업일 때 뒤로(ESC 등)를 누르면 호출된다, 기본은 닫기.</summary>
+        protected internal virtual void OnBack()
+        {
+            CloseSelf();
+        }
+
         /// <summary>열린 직후 호출되는 훅.</summary>
         protected virtual void OnOpen()
         {

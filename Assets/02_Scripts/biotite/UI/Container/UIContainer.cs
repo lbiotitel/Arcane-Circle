@@ -1,5 +1,7 @@
 using GameEvents;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace UISystem
 {
@@ -24,6 +26,27 @@ namespace UISystem
             this.events = events;
             sheet = new SheetContainer(FindRoot(SHEET_ROOT_NAME), Refresh);
             popup = new PopupContainer(FindRoot(POPUP_ROOT_NAME), Refresh);
+        }
+
+        /// <summary>뒤로를 맨 위 팝업에 전하고, 받은 팝업이 없으면 뒤로 눌림 이벤트를 보낸다 (글자 입력 중이면 무시).</summary>
+        public void Back()
+        {
+            if (IsTyping())
+            {
+                return;
+            }
+            if (!popup.Back())
+            {
+                events?.Publish(new BackPressedEvent());
+            }
+        }
+
+        /// <summary>입력칸에 글자를 넣는 중인지 본다.</summary>
+        /// <returns>입력 중인지</returns>
+        public static bool IsTyping()
+        {
+            GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            return selected != null && selected.TryGetComponent(out TMP_InputField input) && input.isFocused;
         }
 
         /// <summary>열린 UI와 닫힌 풀의 UI를 모두 파괴한다.</summary>

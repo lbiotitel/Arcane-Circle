@@ -26,13 +26,22 @@ MonoBehaviour:
     m_Address: UI/ConfirmUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - RunScene
     - Title
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2cd7cb86443d09045afca48c8f6b02e6
+    m_Address: UI/PauseMenuUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: dc71494ebd3c64246bb207b7e71a1a9f
     m_Address: UI/OptionUI
     m_ReadOnly: 0
     m_SerializedLabels:
+    - RunScene
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
