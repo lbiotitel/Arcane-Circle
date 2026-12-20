@@ -52,7 +52,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168711
+    - rid: 5861278146661711971
   abilities:
   - trigger: 0
     triggerSide: 0
@@ -65,6 +65,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -77,6 +78,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095617
@@ -220,9 +223,14 @@ MonoBehaviour:
         duration: 0
         wholeRun: 0
         max: 0
-    - rid: 5861278118620168711
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711971
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 80
-        value: 1
-        max: 0
+        stat:
+          type: 57
+          modType: 0
+          value: 1
+        receiver: 0
+        ignoresPower: 1
+        growing: 0
+        condition: 0

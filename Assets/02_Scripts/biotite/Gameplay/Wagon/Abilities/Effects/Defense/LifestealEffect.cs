@@ -28,8 +28,8 @@ namespace WagonSystem
             }
             if (healed <= 0d) return;
             EDuelSide side = context.Runner.SideOf(context.Team);
-            context.Runner.Raise(new DuelEvent(ETrigger.Leeched, side, context.Owner, context.Position, null, healed));
-            context.Runner.Raise(new DuelEvent(ETrigger.Healed, side, context.Owner, context.Position));
+            context.Events.Raise(new DuelEvent(ETrigger.Leeched, side, context.Owner, context.Position, null, healed));
+            context.Events.Raise(new DuelEvent(ETrigger.Healed, side, context.Owner, context.Position));
         }
 
         /// <summary>회복할 비율과 대상을 쓴다.</summary>

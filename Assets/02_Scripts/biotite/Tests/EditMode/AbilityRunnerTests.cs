@@ -47,7 +47,7 @@ namespace RunSystem.Tests
         {
             player = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2));
             enemy = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2));
-            runner = new AbilityRunner();
+            runner = new AbilityRunner(new DuelEvents());
             effect = new RecordEffect();
         }
 
@@ -171,7 +171,7 @@ namespace RunSystem.Tests
         public void Tick_SelfChain_StopsByCooldown()
         {
             PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
-            effect.OnApply = () => runner.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.Events.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
@@ -332,10 +332,97 @@ namespace RunSystem.Tests
             return new DuelTeam(layout, null, bodies, passives);
         }
 
+        // 병사마다 횟수를 따로 세면 병사 하나에 한 번씩만 발동한다
+        [Test]
+        public void Tick_TimesPerUnit_FiresOncePerUnit()
+        {
+            PieceAbility ability = new PieceAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1);
+            SetField(ability, "timesPerUnit", true);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Unit first = CreateUnit(10d);
+            Unit second = CreateUnit(10d);
+            Begin();
+            foreach (Unit unit in new[] { first, first, second }) RaiseBy(ETrigger.Hit, owner, unit);
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 병사가 받는 능력은 쓰러뜨린 그 병사만 가득 회복시킨다
+        [Test]
+        public void Tick_TargetsUnit_HealsOnlyThatUnit()
+        {
+            HealthEffect heal = new HealthEffect();
+            SetField(heal, "ratio", 1f);
+            PieceAbility ability = new PieceAbility(ETrigger.Killed, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, heal);
+            SetField(ability, "targetsUnit", true);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Unit killer = CreateUnit(10d);
+            Unit other = CreateUnit(10d);
+            killer.Stats.Decrease(EStatType.Hp, 7d);
+            other.Stats.Decrease(EStatType.Hp, 7d);
+            Begin();
+            RaiseBy(ETrigger.Killed, owner, killer);
+            Assert.AreEqual(10d, killer.Hp);
+            Assert.AreEqual(3d, other.Hp);
+        }
+
+        // 조용한 능력은 나온 병사에게 걸리지만 능력 발동 사건으로 세지 않는다
+        [Test]
+        public void Tick_QuietAbility_ShieldsUnitWithoutActivated()
+        {
+            PieceAbility ability = new PieceAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
+            SetField(ability, "targetsUnit", true);
+            SetField(ability, "quiet", true);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Place(player, 3, 3, new PieceAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, effect));
+            Unit unit = CreateUnit(10d);
+            Begin();
+            RaiseBy(ETrigger.UnitSpawned, owner, unit);
+            runner.Tick(0.1f);
+            Assert.IsTrue(unit.Status.HasFlag(EStatusFlag.Invincible));
+            Assert.AreEqual(0, effect.Calls);
+        }
+
+        // 능력이 한꺼번에 부른 병사도 모두 조용한 능력을 받는다
+        [Test]
+        public void Tick_QuietAbility_CoversAllUnitsSpawnedByEffect()
+        {
+            PieceAbility guard = new PieceAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
+            SetField(guard, "targetsUnit", true);
+            SetField(guard, "quiet", true);
+            PlacedPart owner = Place(player, 2, 2, guard, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            Unit[] units = { CreateUnit(10d), CreateUnit(10d) };
+            effect.OnApply = () => { foreach (Unit unit in units) runner.Events.Raise(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
+            Begin();
+            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
+            runner.Tick(0.1f);
+            foreach (Unit unit in units) Assert.IsTrue(unit.Status.HasFlag(EStatusFlag.Invincible));
+        }
+
+        // 그 병사가 일으킨 사건을 넣고 처리한다
+        private void RaiseBy(ETrigger trigger, PlacedPart part, Unit unit)
+        {
+            runner.Events.Raise(new DuelEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
+            runner.Tick(0.1f);
+        }
+
+        // 체력을 가득 채운 병사를 만든다
+        private Unit CreateUnit(double hp)
+        {
+            GameObject item = new GameObject("Unit");
+            created.Add(item);
+            Unit unit = item.AddComponent<Unit>();
+            StatContainer stats = new StatContainer();
+            ModifierStat maxHp = new ModifierStat(EStatType.MaxHp, hp);
+            stats.AddStat(maxHp);
+            stats.AddStat(new ResourceStat(EStatType.Hp, maxHp));
+            typeof(Combat.Entity).GetProperty(nameof(Combat.Entity.Stats)).SetValue(unit, stats);
+            return unit;
+        }
+
         // 같은 사건을 여러 번 일으키고 처리한다
         private void Raise(ETrigger trigger, EDuelSide side, PlacedPart part, int count)
         {
-            for (int i = 0; i < count; i++) runner.Raise(new DuelEvent(trigger, side, part, Vector3.zero));
+            for (int i = 0; i < count; i++) runner.Events.Raise(new DuelEvent(trigger, side, part, Vector3.zero));
             runner.Tick(0.1f);
         }
 
@@ -364,9 +451,9 @@ namespace RunSystem.Tests
         }
 
         // 기물의 비공개 필드를 채운다
-        private static void SetField(WagonPartData data, string name, object value)
+        private static void SetField(object target, string name, object value)
         {
-            typeof(WagonPartData).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, value);
+            (target is WagonPartData ? typeof(WagonPartData) : target.GetType()).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
         }
     }
 }

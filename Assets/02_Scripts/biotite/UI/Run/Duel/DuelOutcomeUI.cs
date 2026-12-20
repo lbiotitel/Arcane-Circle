@@ -47,14 +47,14 @@ namespace UISystem
         /// <summary>다음 버튼을 구독한다.</summary>
         private void Awake()
         {
-            nextButton.onClick.AddListener(HandleNext);
+            nextButton.onClick.AddListener(Next);
         }
 
         /// <summary>연출을 멈추고 구독을 푼다.</summary>
         private void OnDestroy()
         {
             sequence?.Kill();
-            nextButton.onClick.RemoveListener(HandleNext);
+            nextButton.onClick.RemoveListener(Next);
         }
 
         /// <summary>이긴 결과를 띄우고 새 트로피를 박는다.</summary>
@@ -199,7 +199,7 @@ namespace UISystem
         }
 
         /// <summary>다음을 알린다.</summary>
-        private void HandleNext()
+        public void Next()
         {
             OnNextClicked?.Invoke();
         }

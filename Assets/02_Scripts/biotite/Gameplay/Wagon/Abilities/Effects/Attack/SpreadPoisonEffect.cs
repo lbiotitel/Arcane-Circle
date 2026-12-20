@@ -24,7 +24,7 @@ namespace WagonSystem
             {
                 if (body == broken || body.Part.IsBroken || !WagonLayout.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
-                context.Runner.Raise(new DuelEvent(ETrigger.StatusApplied, side, context.Owner, body.Position, body, 1d, EStatus.Poison));
+                context.Events.Raise(new DuelEvent(ETrigger.StatusApplied, side, context.Owner, body.Position, body, 1d, EStatus.Poison));
             }
         }
 

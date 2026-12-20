@@ -24,12 +24,16 @@ namespace WagonSystem
         public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
         public RunnerPart OwnerBody { private get; set; }      // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
         public bool IsMain { get; private set; }               // 막사가 부대로 내보낸 병사인지
+        private DuelEvents events;                             // 공격한 것을 알릴 사건 줄
+        private EDuelSide side;                                // 싸우는 진영
 
         public StatContainer BonusStats { get; private set; }  // 내보낸 막사가 주는 보너스, 없으면 null (바뀌면 다시 가져온다)
         public StatusHolder Status { get; } = new StatusHolder();
+        public PartBoosts Boosts { get; } = new PartBoosts();   // 능력으로 이 병사만 받은 강화
         private readonly object statSource = new object();
         private float ActionSpeed => (float)Stats.GetValue(EStatType.ActionSpeed);   // 상태이상에 걸려 느려지는 배율
         protected override double DamageTakenRate => Stats.GetValue(EStatType.DamageTaken);
+        public double HpScale => 1d;   // 병사 체력은 시트 값 그대로 쓴다
 
         private UnitMover mover;
         public bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
@@ -39,20 +43,20 @@ namespace WagonSystem
         private float Range => (float)Stats.GetValue(EStatType.AttackRange);   // 병사와 싸울 때 닿는 거리 (m)
         private int attacks;   // 공격한 횟수
         private readonly Shot shot = new Shot();   // 이번 공격, 때릴 때마다 다시 적는다
-        public event Action<Unit, Vector3> OnAttacked;   // 공격함 (노린 자리)
 
         private float lifeLeft;
-        private float age;   // 나온 뒤 지난 시간 (초)
         public bool Expired => lifeLeft <= 0f || IsDead;
 
-        private const double ELITE_STRENGTH = 2d;   // 정예가 되면 곱할 배율
+        public const double ELITE_STRENGTH = 2d;   // 정예가 되면 곱할 배율
         private const float ELITE_SIZE = 1.3f;      // 정예의 크기 배율
         private bool elite;
         public double Strength { get; private set; } = 1d;   // 공격력·체력 배율
-        public event Action<Unit> OnPromoted;        // 오래 살아남아 정예가 됨
+        public event Action<Unit> OnBoosted;         // 정예가 되거나 강화가 끝나 스탯을 다시 걸어야 함
 
+        private readonly Hit hit = new Hit();   // 이번 피해, 맞을 때마다 다시 적는다
         private bool standUsed;         // 쓰러질 피해를 이미 버텼는지
         private bool ignoringDefense;   // 상태이상·자폭 피해라 회피·버티기를 건너뛰는지
+        private bool isSpent;           // 마지막 공격을 했는지, 공격이 닿으면 쓰러진다
 
         /// <summary>연출을 준비하고 작게 나와 커지게 한다.</summary>
         private void Awake()
@@ -74,8 +78,11 @@ namespace WagonSystem
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="strength">공격력·체력 배율</param>
-        public void Init(Wagon owner, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength)
+        /// <param name="duelEvents">대결의 사건 줄</param>
+        public void Init(Wagon owner, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, DuelEvents duelEvents)
         {
+            events = duelEvents;
+            side = owner.Side;
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
             Part = part;
@@ -143,14 +150,18 @@ namespace WagonSystem
             foreach (StatModifier stat in bonuses) target.AddModifier(stat, source);
         }
 
-        /// <summary>자기 상태를 돌린 뒤, 밀리거나 멈추거나 나오는 중이 아니면 대상을 골라 다가가 때린다.</summary>
+        /// <summary>자기 상태를 돌린 뒤, 마지막 공격을 했거나 밀리거나 멈추거나 나오는 중이 아니면 대상을 골라 다가가 때린다.</summary>
         private void Update()
         {
-            float sprint = SprintRate();
-            TickSelf(sprint);
+            TickSelf();
             mover.TickHeight(Time.deltaTime);
+            if (isSpent)
+            {
+                if (!Caster.HasPendingHit) Explode();
+                return;
+            }
             if (Expired || mover.TickKnockback(Time.deltaTime) || Status.HasFlag(EStatusFlag.StopsAction)) return;
-            float step = MoveSpeed * ActionSpeed * sprint * Time.deltaTime;
+            float step = MoveSpeed * ActionSpeed * Time.deltaTime;
             if (!mover.Emerge(step))
             {
                 SetWalking(true);
@@ -161,27 +172,16 @@ namespace WagonSystem
             else if (Approach(target, step)) TryAttack(target);
         }
 
-        /// <summary>나온 직후 빨라지는 규칙의 빠르기 배율을 구한다.</summary>
-        /// <returns>빠르기 배율, 규칙이 없거나 끝났으면 1</returns>
-        private float SprintRate()
+        /// <summary>공격 대기·상태이상·회복·강화·남은 시간을 돌린다.</summary>
+        private void TickSelf()
         {
-            if (age >= Part.Traits.Sum(ETrait.Sprint)) return 1f;
-            float rate = Part.Traits.Limit(ETrait.Sprint);
-            return rate > 0f ? rate : 2f;
-        }
-
-        /// <summary>평타 시간·상태이상·회복·남은 시간을 돌리고, 오래 살아남았으면 정예가 된다.</summary>
-        /// <param name="sprint">빠르기 배율</param>
-        private void TickSelf(float sprint)
-        {
-            float frenzy = 1f + (float)(Part.Traits.Sum(ETrait.Frenzy) * (1d - Hp / System.Math.Max(1d, MaxHp)));
-            Caster.Tick(Time.deltaTime, ActionSpeed * sprint * frenzy);
+            float frenzy = 1f + (float)(Stats.GetValue(EStatType.Frenzy) * (1d - Hp / System.Math.Max(1d, MaxHp)));
+            Caster.Tick(Time.deltaTime, ActionSpeed * frenzy);
             TickStatus();
-            double regen = Part.Traits.Sum(ETrait.UnitRegen);
-            if (regen > 0d && !IsDead) Stats.Increase(EStatType.Hp, System.Math.Min(MaxHp - Hp, MaxHp * regen * Time.deltaTime));
+            double regen = Stats.GetValue(EStatType.RegenRate);
+            if (regen > 0d) Heal(MaxHp * regen * Time.deltaTime);
+            if (Boosts.Tick(Time.deltaTime)) OnBoosted?.Invoke(this);
             lifeLeft -= Time.deltaTime;
-            age += Time.deltaTime;
-            if (!elite && Part.Traits.Has(ETrait.Veteran) && age >= Part.Traits.Sum(ETrait.Veteran)) Promote();
         }
 
         /// <summary>대상이 없어 제자리에 멈춘다.</summary>
@@ -197,8 +197,7 @@ namespace WagonSystem
         /// <returns>다 다가가 때릴 수 있는지</returns>
         private bool Approach(ITargetable target, float step)
         {
-            float speed = 1f + (float)Part.Traits.Sum(ETrait.Hunter);
-            bool inReach = mover.MoveTo(target, targeting.FindFort(), Range, step * speed);
+            bool inReach = mover.MoveTo(target, targeting.FindFort(), Range, step);
             SetWalking(mover.IsMoving);
             visual.Face(mover.Facing);
             return inReach;
@@ -211,18 +210,18 @@ namespace WagonSystem
             if (mover.Walks) visual.SetWalking(isWalking);
         }
 
-        /// <summary>평타가 준비됐으면 대상을 때리고 첫 공격·자폭 규칙을 따른다.</summary>
+        /// <summary>평타가 준비됐으면 대상을 때려 알리고, 마지막 공격이면 닿은 뒤 쓰러지게 표시한다.</summary>
         /// <param name="target">때릴 대상</param>
         private void TryAttack(ITargetable target)
         {
             shot.Begin(target, Position, Stats, Hp, MaxHp, attacks + 1);
+            shot.HasSurvived = standUsed;
             Part.ModifyShot(shot);
             if (!Caster.TryBasicAttack(target.Position, target, GetMultiplier(), shot.Get(EStatType.CritChance, Stats.GetValue(EStatType.CritChance)))) return;
-            if (attacks == 0 && Part.Traits.Has(ETrait.FirstStun) && target is IStatusTarget stunned) stunned.Status.TryAdd(EStatus.Stun, 0d, Part);
             attacks++;
             visual.PlayAttack();
-            OnAttacked?.Invoke(this, target.Position);
-            if (Part.Traits.Has(ETrait.SelfDestruct)) Explode();
+            if (Piece == Part.UnitPiece) events.Raise(new DuelEvent(ETrigger.Fired, side, Part, target.Position, unit: this));   // 막사가 자기 병사로 한 공격만 센다
+            isSpent = shot.IsLast;
         }
 
         /// <summary>자폭한 병사가 스스로 쓰러진다.</summary>
@@ -237,9 +236,15 @@ namespace WagonSystem
         /// <param name="amount">준 피해</param>
         public void Leech(double amount)
         {
-            double ratio = Part.Traits.Sum(ETrait.UnitLeech);
-            if (ratio <= 0d || IsDead) return;
-            Stats.Increase(EStatType.Hp, System.Math.Min(MaxHp - Hp, amount * ratio));
+            double ratio = Stats.GetValue(EStatType.Leech);
+            if (ratio > 0d) Heal(amount * ratio);
+        }
+
+        /// <summary>살아 있으면 최대 체력까지 회복한다.</summary>
+        /// <param name="amount">회복할 양</param>
+        public void Heal(double amount)
+        {
+            if (!IsDead) Stats.Increase(EStatType.Hp, System.Math.Min(MaxHp - Hp, amount));
         }
 
         /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
@@ -256,25 +261,22 @@ namespace WagonSystem
             targeting.Challenge(rival);
         }
 
-        /// <summary>정예가 되어 강해지고 커진다.</summary>
-        private void Promote()
+        /// <summary>정예가 되어 커지고 공격력·체력이 오르며 체력을 가득 채운다 (한 번만).</summary>
+        public void Promote()
         {
+            if (elite) return;
             elite = true;
             Strength *= ELITE_STRENGTH;
             visual.Grow(ELITE_SIZE);
-            OnPromoted?.Invoke(this);
+            OnBoosted?.Invoke(this);
+            Refill();
         }
 
         /// <summary>이번 공격과 병사 규칙으로 피해 배율을 구한다.</summary>
         /// <returns>피해 배율</returns>
         private double GetMultiplier()
         {
-            PartTraits traits = Part.Traits;
-            if (traits.Has(ETrait.SelfDestruct)) return traits.Sum(ETrait.SelfDestruct);
-            double bonus = 1d;
-            if (standUsed) bonus += traits.Sum(ETrait.LastStand);
-            if (shot.Target is RunnerPart) bonus += traits.Sum(ETrait.Siege);
-            return shot.Get(EStatType.Damage, bonus) * Stats.GetValue(EStatType.DamageDealt) * (OwnerBody != null ? OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d);
+            return shot.Get(EStatType.Damage, 1d) * Stats.GetValue(EStatType.DamageDealt) * (OwnerBody != null ? OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d);
         }
 
         /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 보호막부터 깎고 남은 피해만 체력에서 뺀다.</summary>
@@ -284,9 +286,11 @@ namespace WagonSystem
             double shield = Stats.GetValue(EStatType.Shield);
             if (!ignoringDefense && amount > 0d)
             {
-                if (age < Part.Traits.Sum(ETrait.SpawnGuard)) return;
+                if (Status.HasFlag(EStatusFlag.Invincible)) return;
                 if (Random.value < Stats.GetValue(EStatType.Evasion)) return;
-                if (!standUsed && Part.Traits.Has(ETrait.LastStand) && amount - shield >= Hp)
+                hit.Begin(this);
+                Part.ModifyHit(hit);
+                if (!standUsed && hit.Survives && amount - shield >= Hp)
                 {
                     standUsed = true;
                     amount = shield + System.Math.Max(0d, Hp - 1d);

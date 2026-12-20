@@ -48,7 +48,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168756
+    - rid: 5861278146661711990
     - rid: 5861278118620168757
     - rid: 5861278118620168758
   abilities: []
@@ -61,12 +61,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168756
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
-      data:
-        trait: 73
-        value: -1
-        max: 0
     - rid: 5861278118620168757
       type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
@@ -75,6 +69,7 @@ MonoBehaviour:
           modType: 1
           value: 0.5
         receiver: 0
+        ignoresPower: 0
         growing: 0
         condition: 0
     - rid: 5861278118620168758
@@ -85,5 +80,17 @@ MonoBehaviour:
           modType: 1
           value: 0.5
         receiver: 1
+        ignoresPower: 0
+        growing: 0
+        condition: 0
+    - rid: 5861278146661711990
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 51
+          modType: 0
+          value: -1
+        receiver: 0
+        ignoresPower: 1
         growing: 0
         condition: 0

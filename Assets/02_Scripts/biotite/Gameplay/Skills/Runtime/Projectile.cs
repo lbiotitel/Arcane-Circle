@@ -34,6 +34,7 @@ namespace Skills
         public GameObject Instance { get; }   // 풀에서 꺼낸 VFX
         public GameObject Prefab { get; }     // 돌려줄 풀의 키
         public Vector3 EndPosition => endPosition;
+        public bool HasArrived => arrived;    // 다 날아가 판정을 마쳤는지
         public bool IsBeaming => !arrived && Context.Data.Vfx.MotionType == ESkillMotionType.Beam;   // 빔을 뿜는 중인지
 
         /// <summary>시전 정보와 풀에서 꺼낸 VFX로 만들고 시작 위치에서 파티클을 처음부터 재생한다.</summary>

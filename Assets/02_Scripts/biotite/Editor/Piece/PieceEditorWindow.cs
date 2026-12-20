@@ -44,7 +44,7 @@ namespace PieceEditor
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
             "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
-            "grade", "description", "prefab", "holdPosition", "holdRotation", "rules",
+            "grade", "description", "prefab", "rules",
         };
 
         private readonly List<WagonPartData> pieces = new List<WagonPartData>();

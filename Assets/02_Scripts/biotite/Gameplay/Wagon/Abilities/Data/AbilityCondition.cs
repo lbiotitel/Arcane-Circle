@@ -1,5 +1,6 @@
 using System;
 using Currencies;
+using Stats;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -10,8 +11,8 @@ namespace WagonSystem
     public struct AbilityCondition
     {
         [SerializeField] private EAbilityCheck check;   // 발동하기 전에 확인할 상태 (체력·행동력·시간 등), None이면 안 봄
-        [ShowIf(nameof(check), EAbilityCheck.WagonHpBelow, EAbilityCheck.OwnerHpBelow, EAbilityCheck.EnergyBelow, EAbilityCheck.EnergyAtLeast, EAbilityCheck.TimeOver, EAbilityCheck.RollIs)]
-        [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 주사위는 눈)
+        [ShowIf(nameof(check), EAbilityCheck.WagonHpBelow, EAbilityCheck.OwnerHpBelow, EAbilityCheck.EnergyBelow, EAbilityCheck.EnergyAtLeast, EAbilityCheck.TimeOver, EAbilityCheck.RollIs, EAbilityCheck.UnitsAlive)]
+        [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 주사위는 눈, 병사는 명)
         [SerializeField, Range(0f, 1f)] private float chance;              // 발동할 확률, 0이면 항상
         [ShowIf(nameof(chance), 0f, Not = true)]
         [SerializeField, Range(0f, 1f)] private float chancePerNeighbor;   // 맞닿은 기물마다 더할 확률
@@ -34,8 +35,12 @@ namespace WagonSystem
                     return context.Wagon.WagonEntity.Energy.Current >= value;
                 case EAbilityCheck.HitsPart:
                     return context.Target is RunnerPart;
+                case EAbilityCheck.HitsFlyer:
+                    return context.Target is Unit flyer && flyer != null && !flyer.IsDead && flyer.IsAirborne;
                 case EAbilityCheck.MainUnit:
                     return context.Target is Unit unit && unit.IsMain;
+                case EAbilityCheck.UnitsAlive:
+                    return context.Wagon.Army.CountMain(context.Owner) >= value;
                 case EAbilityCheck.TimeOver:
                     return context.Runner.Clock >= value;
                 case EAbilityCheck.RollIs:
@@ -50,7 +55,7 @@ namespace WagonSystem
         /// <returns>발동해도 되는지</returns>
         public bool TryPay(AbilityContext context)
         {
-            double luck = context.Owner != null ? context.Owner.Traits.Sum(ETrait.ChanceUp) : 0d;
+            double luck = context.Owner != null ? context.Owner.RuleStats.GetValue(EStatType.ChanceBonus) : 0d;
             if (chance > 0f && Random.value >= chance + chancePerNeighbor * CountNeighbors(context) + luck) return false;
             return goldCost <= 0f || (context.Team.Wallet != null && context.Team.Wallet.TrySpend(ECurrencyType.Gold, goldCost));
         }
@@ -74,6 +79,8 @@ namespace WagonSystem
                 EAbilityCheck.EnergyBelow => $"행동력 {value:0.#} 미만이면 ",
                 EAbilityCheck.EnergyAtLeast => $"행동력 {value:0.#} 이상이면 ",
                 EAbilityCheck.HitsPart => "기물 명중 시 ",
+                EAbilityCheck.HitsFlyer => "적 공중군이면 ",
+                EAbilityCheck.UnitsAlive => value > 1f ? $"이곳 병사 {value:0}명이 모이면 " : "이곳 병사가 살아 있으면 ",
                 EAbilityCheck.TimeOver => $"{value:0}초 후 ",
                 EAbilityCheck.RollIs => $"{value:0}이 나오면 ",
                 _ => string.Empty,

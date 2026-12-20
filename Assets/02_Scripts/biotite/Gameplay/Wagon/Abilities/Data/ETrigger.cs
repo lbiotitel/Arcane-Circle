@@ -32,5 +32,6 @@ namespace WagonSystem
         Drained,         // 기물이 효과로 체력을 잃음 (양은 잃은 양)
         AirKilled,       // 떠 있는 적 공중군을 쓰러뜨림
         DiceRolled,      // 우리 주사위가 굴러감 (양은 나온 눈)
+        Killed,          // 자기 공격으로 적 병사나 기물을 쓰러뜨림
     }
 }

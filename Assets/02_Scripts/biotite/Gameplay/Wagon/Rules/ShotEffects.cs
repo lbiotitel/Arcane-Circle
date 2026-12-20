@@ -188,4 +188,51 @@ namespace WagonSystem
             return $"병사가 체력이 {threshold * 100f:0}% 아래인 적 기물을 한 번에 부순다";
         }
     }
+
+    // 행동력이 모자라면 체력으로 쏨
+    [Serializable]
+    public class BloodPayEffect : PieceEffect
+    {
+        [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 낼 최대 체력 비율
+
+        /// <summary>쏠 때: 행동력 대신 낼 체력을 적는다.</summary>
+        /// <param name="shot">이번 공격</param>
+        /// <param name="scale">수치 배율 (대가라 쓰지 않는다)</param>
+        public override void ModifyShot(Shot shot, double scale)
+        {
+            shot.HpCost += ratio;
+        }
+
+        /// <summary>대신 낼 체력을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return $"행동력이 모자라면 자기 체력 {ratio * 100f:0.#}%를 대신 쓴다";
+        }
+    }
+
+    // 병사가 첫 공격에 모든 것을 쏟고 쓰러짐
+    [Serializable]
+    public class SelfDestructEffect : PieceEffect
+    {
+        [SerializeField, Min(0f)] private float damageRate = 1f;   // 피해 배율
+
+        /// <summary>쏠 때: 피해를 곱하고 마지막 공격으로 적는다.</summary>
+        /// <param name="shot">이번 공격</param>
+        /// <param name="scale">수치 배율</param>
+        public override void ModifyShot(Shot shot, double scale)
+        {
+            shot.Multiply(EStatType.Damage, damageRate * scale);
+            shot.IsLast = true;
+        }
+
+        /// <summary>자폭 피해를 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return $"병사가 처음 부딪힌 적에게 자폭한다 (피해 {damageRate * scale * 100d:0.#}%)";
+        }
+    }
 }

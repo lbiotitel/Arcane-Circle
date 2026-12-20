@@ -11,8 +11,6 @@ namespace Items
         [SerializeField, TextArea] private string description;   // 툴팁에 보일 설명
         [SerializeField, Min(0)] private int price;          // 상점 기본가 (골드)
         [SerializeField] private GameObject prefab;          // 월드에 놓이는 아이템 프리팹
-        [SerializeField] private Vector3 holdPosition;       // 들었을 때 HoldPoint 기준 위치
-        [SerializeField] private Vector3 holdRotation;       // 들었을 때 HoldPoint 기준 회전 (오일러)
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -20,7 +18,5 @@ namespace Items
         public string Description => description;
         public int Price => price;
         public GameObject Prefab => prefab;
-        public Vector3 HoldPosition => holdPosition;
-        public Quaternion HoldRotation => Quaternion.Euler(holdRotation);
     }
 }

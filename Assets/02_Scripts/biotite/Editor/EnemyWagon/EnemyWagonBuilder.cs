@@ -201,7 +201,7 @@ namespace PieceEditor
         /// <returns>자기 자신과 전체가 아닌지</returns>
         private static bool IsNear(ENeighborArea area)
         {
-            return area != ENeighborArea.Self && area != ENeighborArea.All;
+            return area != ENeighborArea.Self && area != ENeighborArea.All && area != ENeighborArea.Enemies;
         }
 
         /// <summary>마부 칸에 가장 가까운 자리에 판자를 붙여 넓힌다.</summary>

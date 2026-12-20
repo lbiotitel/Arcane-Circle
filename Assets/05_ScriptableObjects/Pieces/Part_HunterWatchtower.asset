@@ -48,7 +48,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168745
+    - rid: 5861278146661711986
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -81,9 +81,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168745
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711986
+      type: {class: AimEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 3
-        value: 0
-        max: 0
+        aim: 1

@@ -2,17 +2,15 @@ using System;
 using Skills;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Combat
 {
     // 스탯과 스킬 시전기를 가진 전투 개체, 피해 계산·체력 감소·죽음 알림은 여기서 하고 맞았을 때의 연출만 자식이 정한다
     public abstract class Entity : MonoBehaviour, IDamageable, ITargetable, ISkillUser
     {
-        [SerializeField, FormerlySerializedAs("enemyMask"), FormerlySerializedAs("radarMask")] private LayerMask targetMask;   // 스킬로 맞힐 상대 레이어
+        [SerializeField] private LayerMask targetMask;   // 스킬로 맞힐 상대 레이어
 
         public StatContainer Stats { get; private set; }
-        private bool ownsStats;   // 스스로 만든 스탯인지, 빌린 스탯은 정리하지 않는다
         public SkillCaster Caster { get; private set; }
         public LayerMask TargetMask { get => targetMask; protected set => targetMask = value; }
         public double Hp => Stats != null ? Stats.GetValue(EStatType.Hp) : 0d;
@@ -36,16 +34,6 @@ namespace Combat
             DisposeStats();
             DefaultStats defaults = Managers.Resource.Get<DefaultStats>(DefaultStatsKey);
             Stats = block.CreateStats(defaults != null ? defaults.Stats : null);
-            ownsStats = true;
-            Caster ??= new SkillCaster(this);
-        }
-
-        /// <summary>남이 만든 스탯을 함께 쓰고, 시전기가 없으면 만든다 (정리는 만든 쪽이 한다).</summary>
-        /// <param name="shared">함께 쓸 스탯</param>
-        protected void ShareStats(StatContainer shared)
-        {
-            DisposeStats();
-            Stats = shared;
             Caster ??= new SkillCaster(this);
         }
 
@@ -84,12 +72,6 @@ namespace Combat
         {
         }
 
-        /// <summary>플레이어가 조준하고 있는지 표시를 켜거나 끈다. 표시할 게 없는 개체는 아무것도 하지 않는다.</summary>
-        /// <param name="highlighted">조준 중인지</param>
-        public virtual void SetHighlighted(bool highlighted)
-        {
-        }
-
         /// <summary>시전기와 스탯을 정리한다.</summary>
         protected virtual void OnDestroy()
         {
@@ -98,11 +80,10 @@ namespace Combat
             DisposeStats();
         }
 
-        /// <summary>스스로 만든 스탯이면 정리하고 비운다.</summary>
+        /// <summary>스탯을 정리하고 비운다.</summary>
         private void DisposeStats()
         {
-            if (ownsStats) Stats?.Dispose();
-            ownsStats = false;
+            Stats?.Dispose();
             Stats = null;
         }
     }

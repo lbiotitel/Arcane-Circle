@@ -28,7 +28,7 @@ public class TitleController : MonoBehaviour
         bookButton.onClick.AddListener(HandleBook);
         optionButton.onClick.AddListener(HandleOption);
         quitButton.onClick.AddListener(Application.Quit);
-        factionSelect.OnConfirmed += HandleConfirmed;
+        factionSelect.OnConfirmed += StartRun;
         factionSelect.OnBack += HandleBack;
         pieceBook.OnClosed += HandleBookClosed;
     }
@@ -53,7 +53,7 @@ public class TitleController : MonoBehaviour
         bookButton.onClick.RemoveListener(HandleBook);
         optionButton.onClick.RemoveListener(HandleOption);
         quitButton.onClick.RemoveListener(Application.Quit);
-        factionSelect.OnConfirmed -= HandleConfirmed;
+        factionSelect.OnConfirmed -= StartRun;
         factionSelect.OnBack -= HandleBack;
         pieceBook.OnClosed -= HandleBookClosed;
     }
@@ -118,7 +118,7 @@ public class TitleController : MonoBehaviour
 
     /// <summary>고른 종족을 기억하고 이 씬의 에셋을 쓰던 창을 치운 뒤 RunScene으로 전환한다.</summary>
     /// <param name="faction">계약한 종족</param>
-    private void HandleConfirmed(EFaction faction)
+    public void StartRun(EFaction faction)
     {
         if (Managers.Scene.IsTransitioning) return;
         Managers.Player.SelectedFaction = faction;

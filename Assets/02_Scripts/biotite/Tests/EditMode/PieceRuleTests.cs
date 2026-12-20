@@ -92,7 +92,7 @@ namespace RunSystem.Tests
         public void Invincible_UntilExpired_BlocksDamage()
         {
             RunnerPart body = Body(20d);
-            body.MakeInvincible(2f);
+            body.Status.TryAdd(EStatus.Invincible, 0d, body.Part, 2f);
             body.Absorb(8d);
             Assert.AreEqual(20d, body.Hp);
             body.Status.Tick(2.1f);
@@ -106,7 +106,7 @@ namespace RunSystem.Tests
         {
             RunnerPart body = Body(20d);
             body.AddShield(5d);
-            body.MakeInvincible(2f);
+            body.Status.TryAdd(EStatus.Invincible, 0d, body.Part, 2f);
             body.Repair(20d);
             Assert.AreEqual(0d, body.Shield);
             Assert.IsFalse(body.Status.Has(EStatus.Shield));
@@ -311,13 +311,11 @@ namespace RunSystem.Tests
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            TraitEffect wide = new TraitEffect();
-            SetField(wide, "trait", ETrait.WideReach);
-            SetField(first, "rules", new List<PieceRule> { Rule(wide) });
+            SetField(first, "rules", new List<PieceRule> { Rule(new WideReachEffect()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
             layout.RefreshRules();
-            Assert.IsTrue(layout.Placed[0].Traits.Has(ETrait.WideReach));
+            Assert.IsTrue(layout.Placed[0].HasWideReach);
             layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
             Assert.AreEqual(2, layout.Placed.Count);
         }
@@ -429,6 +427,87 @@ namespace RunSystem.Tests
             Assert.AreEqual(result, layout.Placed[0].Data);
         }
 
+        // 배율을 받은 기물의 규칙 수치는 커지고, 정해진 값으로 적은 것은 그대로다
+        [Test]
+        public void PowerUp_ScalesRule_ExceptFixedStat()
+        {
+            WagonPartData booster = Piece();
+            PowerUpEffect power = new PowerUpEffect();
+            SetField(power, "ratio", 1f);
+            SetField(booster, "rules", new List<PieceRule> { Rule(power, ENeighborArea.Adjacent) });
+            WagonPartData piece = Piece();
+            StatEffect cap = Stat(EStatType.DamageCap, 15d);
+            SetField(cap, "ignoresPower", true);
+            SetField(piece, "rules", new List<PieceRule> { Rule(Stat(EStatType.Thorns, 2d)), Rule(cap) });
+            Place(booster, 2, 2);
+            PlacedPart part = Place(piece, 3, 2);
+            layout.RefreshRules();
+            Assert.AreEqual(4d, part.Thorns, 0.0001d);
+            Assert.AreEqual(15d, part.RuleStats.GetValue(EStatType.DamageCap), 0.0001d);
+        }
+
+        // 적에게 거는 규칙은 상대 기물에만 걸리고, 준 기물이 부서지면 풀린다
+        [Test]
+        public void EnemyRule_HitsRivalOnly_UntilGiverBreaks()
+        {
+            PoisonFrailtyEffect frailty = new PoisonFrailtyEffect();
+            SetField(frailty, "ratio", 0.5f);
+            WagonPartData piece = Piece();
+            SetField(piece, "rules", new List<PieceRule> { Rule(frailty, ENeighborArea.Enemies) });
+            PlacedPart giver = Place(piece, 2, 2);
+            WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
+            layout.SetRival(rival);
+            rival.SetRival(layout);
+            layout.RefreshRules();
+            rival.RefreshRules();
+            RunnerPart poisoned = Body(20d);
+            poisoned.Status.TryAdd(EStatus.Poison, 1d, giver, 0f, 20);
+            Assert.AreEqual(1.5d, HitRate(rival.Placed[0], poisoned), 0.0001d);
+            Assert.AreEqual(1d, HitRate(giver, poisoned), 0.0001d);
+            typeof(PlacedPart).GetProperty(nameof(PlacedPart.IsBroken)).SetValue(giver, true);
+            rival.RefreshRules();
+            Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
+        }
+
+        // 나눠 받기와 상태이상 대신 받기는 규칙을 가진 기물을 가리킨다
+        [Test]
+        public void GuardRules_PointToGiver()
+        {
+            DamageShareEffect share = new DamageShareEffect();
+            SetField(share, "ratio", 0.5f);
+            WagonPartData wall = Piece();
+            SetField(wall, "rules", new List<PieceRule> { Rule(share, ENeighborArea.Adjacent), Rule(new StatusProxyEffect(), ENeighborArea.Adjacent) });
+            PlacedPart giver = Place(wall, 2, 2);
+            PlacedPart near = Place(Piece(), 3, 2);
+            PlacedPart far = Place(Piece(), 4, 4);
+            layout.RefreshRules();
+            Hit hit = new Hit();
+            hit.Begin(null);
+            near.ModifyHit(hit);
+            Assert.AreEqual(giver, hit.Guardian);
+            Assert.AreEqual(0.5d, hit.GuardRatio, 0.0001d);
+            Assert.AreEqual(giver, near.RedirectStatus());
+            Assert.AreEqual(far, far.RedirectStatus());
+        }
+
+        // 그 기물이 맞을 때 효과들이 정한 피해 배율을 구한다
+        private static double HitRate(PlacedPart part, RunnerPart target)
+        {
+            Hit hit = new Hit();
+            hit.Begin(target);
+            part.ModifyHit(hit);
+            return hit.Rate;
+        }
+
+        // 더하는 스탯 효과를 만든다
+        private static StatEffect Stat(EStatType type, double value)
+        {
+            StatEffect effect = new StatEffect();
+            SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
+            return effect;
+        }
+
         // 재료로 합체 하나를 만든다
         private static FusionRecipe Recipe(WagonPartData result, params WagonPartData[] materials)
         {
@@ -443,6 +522,8 @@ namespace RunSystem.Tests
             RunnerPart body = item.AddComponent<RunnerPart>();
             typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
             typeof(RunnerPart).GetProperty(nameof(RunnerPart.Stats)).SetValue(body, TestStats.Create());
+            SetField(body, "wagon", item.AddComponent<Wagon>());
+            SetField(body, "events", new DuelEvents());
             body.Repair(hp);
             return body;
         }
@@ -463,10 +544,11 @@ namespace RunSystem.Tests
             return layout.Placed[layout.Placed.Count - 1];
         }
 
-        // 효과 하나를 자기 자신에게 거는 규칙을 만든다
-        private static PieceRule Rule(PieceEffect effect)
+        // 효과 하나를 그 범위에 거는 규칙을 만든다
+        private static PieceRule Rule(PieceEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
             PieceRule rule = new PieceRule();
+            SetField(rule, "area", area);
             SetField(rule, "effects", new List<PieceEffect> { effect });
             return rule;
         }

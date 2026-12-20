@@ -12,8 +12,10 @@ namespace WagonSystem
         public readonly PlacedPart Owner;                     // 능력을 가진 기물
         public readonly DuelEvent Event;                      // 발동시킨 사건
         public readonly IReadOnlyList<RunnerPart> Targets;    // 효과를 받을 남은 기물
+        public readonly IReadOnlyList<IStatusTarget> Receivers;   // 기물과 병사 모두에게 줄 수 있는 효과를 받을 것, Targets이거나 때린 병사
         public readonly double Scale;                         // 수치 배율 (개수마다면 개수까지 곱한 값)
 
+        public DuelEvents Events => Runner.Events;            // 효과가 일으킨 사건을 넣을 줄
         public RunnerWagon Wagon => Team.Wagon;
         public RunnerWagon Hostile => Rival.Wagon;
         public RunnerPart OwnerBody => Team.FindBody(Owner);
@@ -28,8 +30,9 @@ namespace WagonSystem
         /// <param name="owner">능력을 가진 기물</param>
         /// <param name="duelEvent">발동시킨 사건</param>
         /// <param name="targets">효과를 받을 기물</param>
+        /// <param name="receivers">효과를 받을 기물이나 병사</param>
         /// <param name="scale">수치 배율</param>
-        public AbilityContext(AbilityRunner runner, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<RunnerPart> targets, double scale)
+        public AbilityContext(AbilityRunner runner, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<RunnerPart> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
         {
             Runner = runner;
             Team = team;
@@ -37,6 +40,7 @@ namespace WagonSystem
             Owner = owner;
             Event = duelEvent;
             Targets = targets;
+            Receivers = receivers;
             Scale = scale;
         }
 
@@ -45,7 +49,7 @@ namespace WagonSystem
         /// <returns>바꾼 정보</returns>
         public AbilityContext Times(double multiplier)
         {
-            return new AbilityContext(Runner, Team, Rival, Owner, Event, Targets, Scale * multiplier);
+            return new AbilityContext(Runner, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
         }
     }
 }

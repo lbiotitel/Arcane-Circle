@@ -34,7 +34,7 @@ MonoBehaviour:
   hp: 50
   stats: []
   rules:
-  - area: 4
+  - area: 7
     kinds: 
     tags: 
     grades: 
@@ -49,7 +49,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168791
+    - rid: 5861278146661712002
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -62,6 +62,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -74,6 +75,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095525
@@ -121,9 +124,7 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
-    - rid: 5861278118620168791
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661712002
+      type: {class: WitherEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 27
-        value: 0.1
-        max: 0
+        ratio: 0.1

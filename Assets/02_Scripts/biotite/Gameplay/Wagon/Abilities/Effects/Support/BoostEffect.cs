@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 대상 기물의 스탯을 올린다
+    // 대상 기물이나 병사의 스탯을 올린다
     [Serializable]
     public class BoostEffect : AbilityEffect
     {
@@ -18,11 +18,8 @@ namespace WagonSystem
         public override void Apply(AbilityContext context)
         {
             StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
-            foreach (RunnerPart body in context.Targets)
-            {
-                if (wholeRun) body.Part.Boosts.AddRun(scaled);
-                else body.Part.Boosts.AddDuel(scaled, duration, this, max);
-            }
+            if (wholeRun) foreach (RunnerPart body in context.Targets) body.Part.Boosts.AddRun(scaled);
+            else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuel(scaled, duration, this, max);
             context.Wagon.WagonStats.Refresh();
         }
 

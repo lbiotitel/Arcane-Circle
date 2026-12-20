@@ -49,7 +49,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168725
+    - rid: 5861278146661711977
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -60,9 +60,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168725
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711977
+      type: {class: PowerUpEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 45
-        value: 0.5
-        max: 0
+        ratio: 0.5

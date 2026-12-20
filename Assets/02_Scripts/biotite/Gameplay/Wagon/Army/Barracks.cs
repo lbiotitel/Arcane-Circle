@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Stats;
@@ -21,14 +20,13 @@ namespace WagonSystem
         private readonly Transform building;   // 막사 기물 루트
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Wagon wagon;          // 행동력을 같이 쓰는 우리 마차
+        private readonly DuelEvents events;    // 부대를 부른 것을 알릴 사건 줄
 
         public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
         private readonly object bonusSource = new object();
         private readonly List<StatModifier> bonusBuffer = new List<StatModifier>();
 
         private bool active;
-
-        public event Action<ETrigger, PlacedPart, Vector3> OnActed;   // 부대를 부름
 
         /// <summary>막사의 몸과 실린 마차를 받는다.</summary>
         /// <param name="body">막사의 몸</param>
@@ -39,6 +37,7 @@ namespace WagonSystem
             building = body.transform;
             army = owner.Army;
             wagon = owner.WagonEntity;
+            events = owner.Events;
         }
 
         /// <summary>부대를 부를지 정한다 (나가 있는 병사는 그대로 둔다).</summary>
@@ -61,10 +60,10 @@ namespace WagonSystem
         /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
         private void CallSquad()
         {
-            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.SquadBonus + (int)part.Traits.Sum(ETrait.SquadSize)));
+            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.SquadBonus + (int)part.RuleStats.GetValue(EStatType.SquadSize)));
             building.DOKill(true);
             building.DOPunchScale(Vector3.one * SPAWN_PUNCH, SPAWN_DURATION, 6, 0.6f).SetLink(building.gameObject);
-            OnActed?.Invoke(ETrigger.SquadOut, part, building.position);
+            events.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
         }
 
         /// <summary>싸우는 중이면 부른 병사를 진영에 자리가 남는 만큼 하나씩 내보낸다.</summary>

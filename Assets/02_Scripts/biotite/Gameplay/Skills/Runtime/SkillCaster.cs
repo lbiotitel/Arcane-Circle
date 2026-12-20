@@ -24,8 +24,8 @@ namespace Skills
         private float rate = 1f;     // 지금 평타 간격이 흐르는 빠르기
         private bool dirty = true;   // 목록이 바뀌어 다시 만들어야 하는지
 
-        public SkillBase BasicAttack => basicAttack;   // 만들어진 평타, 없으면 null
         public bool IsBasicAttackReady => basicAttack != null && basicAttack.IsReady;   // 평타 간격이 지났는지
+        public bool HasPendingHit => projectiles.Exists(projectile => !projectile.HasArrived);   // 아직 날아가는 공격이 있는지
         public Vector3? BeamPoint   // 뿜는 중인 빔이 향한 곳, 없으면 null
         {
             get

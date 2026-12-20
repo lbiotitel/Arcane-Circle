@@ -12,5 +12,7 @@ namespace WagonSystem
         MainUnit,        // 막사가 부대로 내보낸 병사 (능력으로 부른 병사 제외)
         TimeOver,        // 대결이 값(초)보다 오래됨
         RollIs,          // 굴린 주사위 눈이 값과 같음
+        HitsFlyer,       // 맞은 것이 떠 있는 공중군
+        UnitsAlive,      // 자기가 부대로 내보낸 병사가 값 이상 살아 있음
     }
 }

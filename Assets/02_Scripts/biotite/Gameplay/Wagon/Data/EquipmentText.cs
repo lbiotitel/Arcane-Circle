@@ -37,11 +37,34 @@ namespace WagonSystem
             { EStatType.DamageShare, "피해 나눠 받기" },
         };
 
-        /// <summary>스탯 한 줄을 "이름 값"으로 쓴다.</summary>
+        // "이름 값"으로 쓰면 뜻이 안 통하는 스탯의 문장 ({0}은 값, {1}은 %)
+        private static readonly Dictionary<EStatType, string> StatSentences = new Dictionary<EStatType, string>
+        {
+            { EStatType.ShieldRate, "체력 {1:0.#}%의 보호막을 갖고 나온다" },
+            { EStatType.Leech, "준 피해의 {1:0.#}%만큼 자기 체력 회복" },
+            { EStatType.RegenRate, "1초마다 체력 {1:0.#}% 회복" },
+            { EStatType.Frenzy, "잃은 체력만큼 공격 속도 증가 (최대 +{1:0.#}%)" },
+            { EStatType.SquadSize, "부대 {0:+0;-0}명" },
+            { EStatType.SpawnHaste, "소환 대기 시간 -{1:0.#}%" },
+            { EStatType.DamageCap, "한 번에 받는 피해가 최대 {0:0.#}" },
+            { EStatType.ChanceBonus, "확률 효과 확률 +{1:0.#}%" },
+            { EStatType.CountCut, "N번마다 발동하는 능력의 N이 {0:0} 줄어든다 (최소 2)" },
+            { EStatType.DeathDouble, "대결 {0:0}초가 지나면 우리 병사가 죽을 때 2명으로 센다" },
+            { EStatType.DiceAdvantage, "우리 주사위는 2번 굴려 높은 쪽을 쓴다" },
+            { EStatType.DiceReroll, "우리 주사위가 1이면 한 번 다시 굴린다" },
+            { EStatType.ReflectChance, "맞을 때 {1:0.#}% 확률로 피해를 막고 공격자에게 돌려준다" },
+            { EStatType.ShieldThorns, "자기 보호막이 있는 동안 가시 +{0:0.#}" },
+            { EStatType.Piercing, "보호막을 무시하고, 넘친 피해가 뒤 기물로 이어진다" },
+            { EStatType.HoldsFire, "공격하지 않는다" },
+            { EStatType.SpawnsBehind, "병사가 적 뒷줄에서 나온다" },
+        };
+
+        /// <summary>스탯 한 줄을 "이름 값"으로 쓴다 (문장이 따로 있으면 그 문장).</summary>
         /// <param name="stat">스탯 한 줄</param>
         /// <returns>문구</returns>
         public static string Line(StatModifier stat)
         {
+            if (StatSentences.TryGetValue(stat.Type, out string sentence)) return string.Format(sentence, stat.Value, stat.Value * 100d);
             return $"{StatName(stat.Type)} {FormatValue(stat)}";
         }
 
@@ -102,6 +125,7 @@ namespace WagonSystem
                 ENeighborArea.Front => "앞쪽",
                 ENeighborArea.All => "모든",
                 ENeighborArea.OnTop => "위에 놓인",
+                ENeighborArea.Enemies => "모든 적",
                 _ => "맞닿은",
             };
         }

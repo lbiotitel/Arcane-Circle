@@ -49,7 +49,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168698
+    - rid: 5861278146661711970
     - rid: 5861278118620168699
   abilities: []
   roundGold: 0
@@ -83,12 +83,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168698
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
-      data:
-        trait: 18
-        value: 0
-        max: 0
     - rid: 5861278118620168699
       type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
       data:
@@ -100,3 +94,6 @@ MonoBehaviour:
           modType: 1
           value: 0.5
         max: 0
+    - rid: 5861278146661711970
+      type: {class: ShareStatusEffect, ns: WagonSystem, asm: Game}
+      data: 

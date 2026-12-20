@@ -50,7 +50,6 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278118620168747
-    - rid: 5861278118620168748
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -63,6 +62,7 @@ MonoBehaviour:
     energyCost: 7
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -75,9 +75,40 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278118620168406
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    energyCost: 0
+    maxTimes: 1
+    timesPerPart: 0
+    timesPerUnit: 1
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 1
+    countsAmount: 0
+    effects:
+    - rid: 5861278146661711948
   roundGold: 0
   goldNeedsIntact: 0
   goldEvery: 1
@@ -162,9 +193,20 @@ MonoBehaviour:
           modType: 1
           value: 2
         max: 0
-    - rid: 5861278118620168748
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711948
+      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 64
-        value: 0
-        max: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 3
+        place: 0
+        burnMultiplier: 0.5
+        duration: 0
+        pick: 0
+        stacks: 1

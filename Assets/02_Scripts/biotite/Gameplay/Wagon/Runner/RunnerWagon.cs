@@ -41,24 +41,25 @@ namespace WagonSystem
         private bool firing;                       // 싸우는 중인지
 
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 마차의 병사가 맞음
-        public event Action<DuelEvent> OnTriggered;                // 능력이 반응할 사건 (진영은 받는 쪽이 정한다)
+        public DuelEvents Events { get; private set; }             // 이 마차의 기물과 병사가 사건을 넣을 줄
 
         /// <summary>연출을 준비하고 배경이 흐른 거리와 기물이 부서지고 고쳐지는 것을 구독한다.</summary>
         /// <param name="road">흐른 거리를 주는 배경</param>
-        public void Init(RunnerTreadmill road)
+        /// <param name="events">대결의 사건 줄</param>
+        /// <param name="side">대결에서 맡은 진영</param>
+        public void Init(RunnerTreadmill road, DuelEvents events, EDuelSide side)
         {
             treadmill = road;
+            Events = events;
             fortressBuilder = new FortressBuilder();
             visual = Managers.Resource.Get<WagonVisualData>(Defines.Resource.Data.WAGON_VISUAL);
             Animation = new WagonAnimationController(body, transform, visual);
             entity = GetComponent<Wagon>();
+            entity.JoinDuel(events, side);
             WagonStats = new WagonCombatStats(entity, bodies);
             partFactory = new PartFactory(this);
             entity.OnPartBroken += HandlePartBroken;
             entity.OnRepaired += HandleRepaired;
-            entity.OnDamageShared += HandleDamageShared;
-            entity.OnEvaded += HandleEvaded;
-            entity.OnDrained += HandleDrained;
             entity.Energy.OnSpent += HandleEnergySpent;
             treadmill.OnScrolled += Animation.Roll;
         }
@@ -79,9 +80,6 @@ namespace WagonSystem
             if (entity == null) return;
             entity.OnPartBroken -= HandlePartBroken;
             entity.OnRepaired -= HandleRepaired;
-            entity.OnDamageShared -= HandleDamageShared;
-            entity.OnEvaded -= HandleEvaded;
-            entity.OnDrained -= HandleDrained;
             entity.Energy.OnSpent -= HandleEnergySpent;
         }
 
@@ -92,7 +90,7 @@ namespace WagonSystem
             part.Action?.SetActive(false);
             WagonStats.Refresh();
             Animation.PlayBreak(part);
-            Notify(ETrigger.Broken, part.Part, part.Position, part);
+            Events.Raise(new DuelEvent(ETrigger.Broken, entity.Side, part.Part, part.Position, part));
             WagonEntity.MoveStatuses(part);
         }
 
@@ -128,8 +126,6 @@ namespace WagonSystem
                 Vector2 center = part.Position + new Vector2(part.Size.x - 1, part.Size.y - 1) * 0.5f;
                 RunnerPart partBody = partFactory.Create(part, generated, WagonGrid.CellToLocal(layout, center, DeckTop));
                 partBody.OnHpChanged += HandlePartHealed;
-                partBody.OnShielded += HandleShielded;
-                if (partBody.Action != null) partBody.Action.OnActed += HandleActed;
                 bodies.Add(partBody);
             }
             FitBody();
@@ -180,7 +176,7 @@ namespace WagonSystem
             revived.Action?.SetActive(firing);
             WagonStats.Refresh();
             Animation.PlayTrigger(revived);
-            Notify(ETrigger.Revived, part, revived.Position);
+            Events.Raise(new DuelEvent(ETrigger.Revived, entity.Side, part, revived.Position));
         }
 
         /// <summary>기물의 몸을 찾는다.</summary>
@@ -197,100 +193,22 @@ namespace WagonSystem
         private void CreateArmy(IReadOnlyList<Entity> hostiles, List<Entity> allies)
         {
             army?.Clear();
-            army = new UnitArmy(visual.UnitPrefab, layout, entity, hostiles, allies);
+            army = new UnitArmy(visual.UnitPrefab, entity, hostiles, allies, Events);
             army.OnUnitDamaged += HandleUnitDamaged;
-            army.OnUnitDied += HandleUnitDied;
-            army.OnUnitAttacked += HandleUnitAttacked;
-            army.OnUnitSpawned += HandleUnitSpawned;
         }
 
-        /// <summary>일어난 일을 능력이 반응할 사건으로 알린다.</summary>
-        /// <param name="trigger">사건 종류</param>
-        /// <param name="part">일으킨 기물, 없으면 null</param>
-        /// <param name="point">일어난 자리</param>
-        /// <param name="target">관련된 병사</param>
-        /// <param name="amount">양으로 세는 값</param>
-        private void Notify(ETrigger trigger, PlacedPart part, Vector3 point, IStatusTarget target = null, double amount = 1d)
-        {
-            OnTriggered?.Invoke(new DuelEvent(trigger, default, part, point, target, amount));
-        }
-
-        /// <summary>회복한 기물의 그을린 정도를 맞추고 회복한 양을 알린다.</summary>
+        /// <summary>회복한 기물의 그을린 정도를 맞춘다.</summary>
         /// <param name="part">회복한 기물</param>
-        /// <param name="amount">회복한 양</param>
-        private void HandlePartHealed(RunnerPart part, double amount)
+        private void HandlePartHealed(RunnerPart part)
         {
             Animation.RefreshScorch();
-            if (amount > 0d) Notify(ETrigger.Restored, part.Part, part.Position, null, amount);
-        }
-
-        /// <summary>기물이 효과로 잃은 체력을 알린다.</summary>
-        /// <param name="part">잃은 기물</param>
-        /// <param name="amount">잃은 양</param>
-        private void HandleDrained(RunnerPart part, double amount)
-        {
-            Notify(ETrigger.Drained, part.Part, part.Position, null, amount);
-        }
-
-        /// <summary>기물이 공격을 피했음을 알린다.</summary>
-        /// <param name="part">피한 기물</param>
-        private void HandleEvaded(RunnerPart part)
-        {
-            Notify(ETrigger.Evaded, part.Part, part.Position);
-        }
-
-        /// <summary>기물이 보호막을 얻었음을 알린다.</summary>
-        /// <param name="part">얻은 기물</param>
-        /// <param name="amount">얻은 양</param>
-        private void HandleShielded(RunnerPart part, double amount)
-        {
-            Notify(ETrigger.Shielded, part.Part, part.Position, null, amount);
-        }
-
-        /// <summary>기물이 피해를 대신 받았음을 알린다.</summary>
-        /// <param name="part">대신 받은 기물</param>
-        /// <param name="amount">받은 양</param>
-        private void HandleDamageShared(RunnerPart part, double amount)
-        {
-            Notify(ETrigger.DamageShared, part.Part, part.Position, null, amount);
         }
 
         /// <summary>행동력을 썼음을 알린다.</summary>
         /// <param name="amount">쓴 양</param>
         private void HandleEnergySpent(double amount)
         {
-            Notify(ETrigger.EnergySpent, null, entity.Position, null, amount);
-        }
-
-        /// <summary>포탑이 쏘거나 막사가 부대를 불렀음을 알린다.</summary>
-        /// <param name="trigger">능력이 반응할 사건</param>
-        /// <param name="part">행동한 기물</param>
-        /// <param name="point">노린 곳이나 기물 자리</param>
-        private void HandleActed(ETrigger trigger, PlacedPart part, Vector3 point)
-        {
-            Notify(trigger, part, point);
-        }
-
-        /// <summary>병사가 나왔음을 알린다.</summary>
-        /// <param name="unit">나온 병사</param>
-        private void HandleUnitSpawned(Unit unit)
-        {
-            Notify(ETrigger.UnitSpawned, unit.Part, unit.Position, unit);
-        }
-
-        /// <summary>병사가 쓰러졌음을 알린다.</summary>
-        /// <param name="unit">쓰러진 병사</param>
-        private void HandleUnitDied(Unit unit)
-        {
-            Notify(ETrigger.UnitDied, unit.Part, unit.Position, unit);
-        }
-
-        /// <summary>막사의 병사가 공격했음을 알린다.</summary>
-        /// <param name="part">공격한 기물</param>
-        /// <param name="point">노린 자리</param>
-        private void HandleUnitAttacked(PlacedPart part, Vector3 point)
-        {
-            Notify(ETrigger.Fired, part, point);
+            Events.Raise(new DuelEvent(ETrigger.EnergySpent, entity.Side, null, entity.Position, null, amount));
         }
 
         /// <summary>병사를 정리하고 차체 움직임을 진행한다.</summary>

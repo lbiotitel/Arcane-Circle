@@ -12,5 +12,6 @@ namespace WagonSystem
         Self,       // 자기 자신만
         All,        // 마차 전체 (자기 포함)
         OnTop,      // 판자 위에 놓인 기물
+        Enemies,    // 대결 상대의 모든 기물 (규칙만)
     }
 }

@@ -32,7 +32,7 @@ namespace WagonSystem
             {
                 IStatusTarget taker = Redirect(context.Rival, target);
                 if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks)) continue;
-                context.Runner.Raise(new DuelEvent(ETrigger.StatusApplied, context.Runner.SideOf(context.Team), context.Owner, taker.Position, taker, 1d, status));
+                context.Events.Raise(new DuelEvent(ETrigger.StatusApplied, context.Runner.SideOf(context.Team), context.Owner, taker.Position, taker, 1d, status));
             }
         }
 
@@ -58,8 +58,8 @@ namespace WagonSystem
         private static IStatusTarget Redirect(DuelTeam team, IStatusTarget target)
         {
             if (!(target is RunnerPart body)) return target;
-            PlacedPart proxy = body.Part.Traits.FindGiver(ETrait.StatusProxy, body.Part);
-            return proxy != null ? team.FindBody(proxy) : target;
+            PlacedPart taker = body.Part.RedirectStatus();
+            return taker != body.Part ? team.FindBody(taker) : target;
         }
 
         /// <summary>효과를 문구로 쓴다.</summary>

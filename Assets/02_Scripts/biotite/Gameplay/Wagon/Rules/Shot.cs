@@ -18,12 +18,16 @@ namespace WagonSystem
         public float Idle { get; set; }                     // 직전 공격부터 지난 시간 (초, 포탑만)
         public float Waited { get; set; }                   // 행동력을 기다린 시간 (초, 포탑만)
         public int Streak { get; set; }                     // 같은 대상을 이어 때린 횟수 (포탑만)
+        public int Chain { get; set; }                      // 행동력이 마르지 않고 이어 쏜 횟수, 이번 포함 (포탑만)
+        public bool HasSurvived { get; set; }               // 쓰러질 피해를 이미 버텼는지 (병사만)
         public int SinceCritical { get; set; }              // 마지막 치명타 뒤로 때린 횟수 (포탑만)
 
         private readonly Dictionary<EStatType, double> added = new Dictionary<EStatType, double>();   // 이번 공격에만 더할 값
         private readonly Dictionary<EStatType, double> rates = new Dictionary<EStatType, double>();   // 이번 공격에만 곱할 배율
 
         public int Pellets { get; set; }                    // 한 번에 쏠 발 수 (포탑만)
+        public double HpCost { get; set; }                  // 행동력이 모자라면 대신 낼 최대 체력 비율, 0이면 못 냄 (포탑만)
+        public bool IsLast { get; set; }                    // 때린 뒤 쓰러지는 공격인지 (병사만)
         public double CostCut { get; set; }                 // 행동력 소모를 줄일 비율 (포탑만)
         public bool IsCriticalFree { get; set; }            // 치명타면 행동력을 안 쓰는지 (포탑만)
 
@@ -46,10 +50,14 @@ namespace WagonSystem
             Waited = 0f;
             Streak = 0;
             SinceCritical = 0;
+            Chain = 0;
+            HasSurvived = false;
             added.Clear();
             rates.Clear();
             Pellets = 1;
             CostCut = 0d;
+            HpCost = 0d;
+            IsLast = false;
             IsCriticalFree = false;
         }
 

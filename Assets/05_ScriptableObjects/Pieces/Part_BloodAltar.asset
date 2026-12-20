@@ -47,7 +47,7 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278118620168676
-    - rid: 5861278118620168677
+    - rid: 5861278146661711964
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -66,11 +66,10 @@ MonoBehaviour:
           modType: 1
           value: 0.2
         receiver: 0
+        ignoresPower: 0
         growing: 0
         condition: 0
-    - rid: 5861278118620168677
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711964
+      type: {class: BloodPayEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 16
-        value: 0.03
-        max: 0
+        ratio: 0.03

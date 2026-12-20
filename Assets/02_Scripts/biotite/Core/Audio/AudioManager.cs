@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace AudioSystem
 {
-    // 키(Addressables 주소)로 클립을 꺼내 BGM은 반복 재생하고 효과음은 여러 소스에서 랜덤 피치로 겹쳐 재생한다 (같은 클립은 간격·동시 수 제한)
+    // 배경음·인터페이스·효과음의 볼륨을 맡고, 키(Addressables 주소)로 클립을 꺼내 효과음은 여러 소스에서 랜덤 피치로 겹쳐 재생한다 (같은 클립은 간격·동시 수 제한)
     public class AudioManager
     {
         private const string ROOT_NAME = "Audio";
@@ -49,28 +49,6 @@ namespace AudioSystem
             }
         }
 
-        /// <summary>BGM을 반복 재생한다. 같은 클립이 재생 중이면 처음부터 다시 틀지 않는다.</summary>
-        /// <param name="key">BGM 클립 주소</param>
-        public void PlayBgm(string key)
-        {
-            if (!TryGetClip(key, out AudioClip clip))
-            {
-                return;
-            }
-            if (bgmSource.clip == clip && bgmSource.isPlaying)
-            {
-                return;
-            }
-            bgmSource.clip = clip;
-            bgmSource.Play();
-        }
-
-        /// <summary>BGM을 멈춘다.</summary>
-        public void StopBgm()
-        {
-            bgmSource.Stop();
-        }
-
         /// <summary>배경음 볼륨을 바꾼다.</summary>
         /// <param name="volume">볼륨 (0~1)</param>
         public void SetBgmVolume(float volume)
@@ -90,14 +68,6 @@ namespace AudioSystem
         public void SetUiVolume(float volume)
         {
             uiSource.volume = volume;
-        }
-
-        /// <summary>인터페이스 소리를 한 번 재생한다 (겹쳐 낼 수 있다).</summary>
-        /// <param name="key">소리 클립 주소</param>
-        public void PlayUi(string key)
-        {
-            if (!TryGetClip(key, out AudioClip clip)) return;
-            uiSource.PlayOneShot(clip);
         }
 
         /// <summary>효과음을 쉬는 소스에서 랜덤 피치로 한 번 재생한다. 같은 클립은 최소 간격 안이거나 동시 재생 한도면 건너뛴다.</summary>

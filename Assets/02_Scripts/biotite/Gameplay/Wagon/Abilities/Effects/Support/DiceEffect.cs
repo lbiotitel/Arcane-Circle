@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Stats;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -35,7 +36,7 @@ namespace WagonSystem
                 sum += roll;
                 if (i == 0) first = roll;
                 else same &= roll == first;
-                context.Runner.Raise(new DuelEvent(ETrigger.DiceRolled, context.Runner.SideOf(context.Team), context.Owner, context.Position, null, roll));
+                context.Events.Raise(new DuelEvent(ETrigger.DiceRolled, context.Runner.SideOf(context.Team), context.Owner, context.Position, null, roll));
                 if (count > 1) continue;
                 perPip?.Run(context.Times(roll));
                 if (roll == 1) lowest?.Run(context);
@@ -52,8 +53,8 @@ namespace WagonSystem
         private static int Roll(AbilityContext context)
         {
             int roll = Random.Range(1, FACES + 1);
-            if (context.Team.Layout.SumTrait(ETrait.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));
-            if (roll == 1 && context.Team.Layout.SumTrait(ETrait.DiceReroll) > 0d) roll = Random.Range(1, FACES + 1);
+            if (context.Team.Layout.SumStat(EStatType.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));
+            if (roll == 1 && context.Team.Layout.SumStat(EStatType.DiceReroll) > 0d) roll = Random.Range(1, FACES + 1);
             return roll;
         }
 

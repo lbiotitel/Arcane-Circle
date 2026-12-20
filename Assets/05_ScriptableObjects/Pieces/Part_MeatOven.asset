@@ -46,7 +46,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168768
+    - rid: 5861278146661711995
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -57,9 +57,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168768
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711995
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 28
-        value: 0.25
-        max: 0
+        stat:
+          type: 47
+          modType: 0
+          value: 0.25
+        receiver: 1
+        ignoresPower: 0
+        growing: 0
+        condition: 0

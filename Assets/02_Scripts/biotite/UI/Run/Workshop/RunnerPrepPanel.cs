@@ -19,13 +19,13 @@ namespace UISystem
         /// <summary>버튼을 구독한다.</summary>
         private void Awake()
         {
-            departButton.onClick.AddListener(HandleDepartClicked);
+            departButton.onClick.AddListener(Depart);
         }
 
         /// <summary>버튼 구독을 푼다.</summary>
         private void OnDestroy()
         {
-            departButton.onClick.RemoveListener(HandleDepartClicked);
+            departButton.onClick.RemoveListener(Depart);
         }
 
         /// <summary>버튼 글자를 바꿔 창을 띄운다.</summary>
@@ -52,7 +52,7 @@ namespace UISystem
         }
 
         /// <summary>출발을 알린다.</summary>
-        private void HandleDepartClicked()
+        public void Depart()
         {
             OnDepartClicked?.Invoke();
         }

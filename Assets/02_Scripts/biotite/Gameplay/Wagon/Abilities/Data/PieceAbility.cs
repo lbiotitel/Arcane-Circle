@@ -23,6 +23,8 @@ namespace WagonSystem
         [SerializeField, Min(0)] private int maxTimes;          // 대결마다 발동할 수 있는 횟수, 0이면 제한 없음
         [ShowIf(nameof(maxTimes), 0, Not = true)]
         [SerializeField] private bool timesPerPart;             // 횟수 제한을 사건을 일으킨 기물마다 따로 셀지
+        [ShowIf(nameof(maxTimes), 0, Not = true)]
+        [SerializeField] private bool timesPerUnit;             // 횟수 제한을 때린 병사마다 따로 셀지
         [SerializeField] private AbilityCondition condition;   // 사건이 일어나도 이것이 맞아야 발동하는 추가 조건 (상태·확률·골드)
         [SerializeField, Min(0f)] private float delay;          // 조건이 맞고 효과가 나올 때까지 (초)
 
@@ -31,6 +33,8 @@ namespace WagonSystem
         [SerializeField] private List<EPieceTag> targetTags = new List<EPieceTag>();              // 효과를 받을 태그, 비우면 전부
         [SerializeField] private bool targetsOne;                                                 // 그중 무작위 하나만 받을지
         [SerializeField] private bool targetsSource;                                              // 사건을 일으킨 그 기물만 받을지
+        [SerializeField] private bool targetsUnit;                                                // 기물 대신 사건을 일으킨 그 병사가 받을지
+        [SerializeField] private bool quiet;                                                      // 들썩이지 않고 "능력 발동"으로 세지도 않으며 연쇄 대기도 없는지 (병사마다·자주 나는 능력)
         [ShowIf(nameof(trigger), ETrigger.Hurt, ETrigger.Leeched, ETrigger.Restored, ETrigger.Drained, ETrigger.DiceRolled)]
         [SerializeField] private bool countsAmount;                                               // 체력 손실·회복·흡혈을 횟수가 아니라 양으로 셀지
 
@@ -47,6 +51,7 @@ namespace WagonSystem
         public bool IsAction => trigger == ETrigger.Timer && energyCost > 0f;   // 본 행동인지 (대결 시작에 바로 한 번 하고, 봉인되지 않고, 능력 발동으로 세지 않는다)
         public int MaxTimes => maxTimes;
         public bool TimesPerPart => timesPerPart;
+        public bool TimesPerUnit => timesPerUnit;
         public AbilityCondition Condition => condition;
         public float Delay => delay;
         public ENeighborArea TargetArea => targetArea;
@@ -54,6 +59,8 @@ namespace WagonSystem
         public IReadOnlyList<EPieceTag> TargetTags => targetTags;
         public bool TargetsOne => targetsOne;
         public bool TargetsSource => targetsSource;
+        public bool TargetsUnit => targetsUnit;
+        public bool IsQuiet => quiet;
         public IReadOnlyList<AbilityEffect> Effects => effects;
         public bool CountsAmount => trigger == ETrigger.Timer || trigger == ETrigger.EnergySpent || trigger == ETrigger.EnergyFull || trigger == ETrigger.Shielded || trigger == ETrigger.DamageShared || countsAmount;   // 횟수가 아니라 양을 세는지
 

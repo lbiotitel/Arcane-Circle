@@ -88,7 +88,7 @@ namespace RunSystem
         public static double GetSellPrice(WagonPartData piece, int growth = 1)
         {
             double grown = 0d;
-            foreach (PieceRule rule in piece.Rules) foreach (PieceEffect effect in rule.Effects) if (effect is TraitEffect trait && trait.Trait == ETrait.SellGrow) grown += trait.Value * (growth - 1);
+            foreach (PieceRule rule in piece.Rules) foreach (PieceEffect effect in rule.Effects) if (effect is SellGrowEffect sell) grown += sell.Gold * (growth - 1);
             return Math.Floor(piece.Price * SELL_RATE + grown);
         }
 

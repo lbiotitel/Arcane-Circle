@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 대상 기물이 잠깐 피해를 받지 않게 한다
+    // 대상 기물이나 병사가 잠깐 피해를 받지 않게 한다
     [Serializable]
     public class InvincibleEffect : AbilityEffect
     {
@@ -13,7 +13,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            foreach (RunnerPart body in context.Targets) body.MakeInvincible(duration);
+            foreach (IStatusTarget receiver in context.Receivers) receiver.Status.TryAdd(EStatus.Invincible, 0d, context.Owner, duration);
         }
 
         /// <summary>유지 시간을 쓴다.</summary>

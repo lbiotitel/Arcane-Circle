@@ -1,14 +1,11 @@
 using System;
 using Stats;
-using UnityEngine;
 
 namespace WagonSystem
 {
     // 대결 중 기물이 직접 하는 행동 (포탑은 쏘고 막사는 부대를 부른다), 기물의 몸이 많아야 하나를 들고 매 프레임 돌린다
     public interface IPartAction : IDisposable
     {
-        public event Action<ETrigger, PlacedPart, Vector3> OnActed;   // 행동함 (능력이 반응할 사건, 기물, 자리)
-
         public StatContainer UnitBonusStats { get; }   // 이 기물이 부르는 병사에게 줄 보너스, 주지 않으면 null
 
         /// <summary>한 프레임 행동한다.</summary>

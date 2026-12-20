@@ -1,0 +1,60 @@
+using System.Collections.Generic;
+
+namespace WagonSystem
+{
+    // 대결 한 판의 사건 줄, 일이 일어난 곳이 직접 넣고 AbilityRunner가 때가 된 것부터 꺼낸다
+    public class DuelEvents
+    {
+        private const int MAX_DEPTH = 8;              // 효과가 일으킨 사건이 이어질 수 있는 단계 수
+        private const float CHAIN_DELAY = 0.05f;      // 사건이 일어나고 능력이 발동할 때까지 시간 (초)
+
+        private readonly Queue<(DuelEvent duelEvent, int depth, float due)> pending = new Queue<(DuelEvent duelEvent, int depth, float due)>();
+        private bool open;   // 대결 중이라 사건을 받는지
+
+        public float Clock { get; private set; }        // 대결이 시작되고 지난 시간 (초)
+        public int ApplyingDepth { get; set; } = -1;    // 지금 적용 중인 효과의 단계, 적용 중이 아니면 -1
+
+        /// <summary>시간을 처음으로 돌리고 사건을 받기 시작한다.</summary>
+        public void Open()
+        {
+            pending.Clear();
+            Clock = 0f;
+            open = true;
+        }
+
+        /// <summary>남은 사건을 버리고 더 받지 않는다.</summary>
+        public void Close()
+        {
+            pending.Clear();
+            open = false;
+        }
+
+        /// <summary>대결 시간을 흘린다.</summary>
+        /// <param name="deltaTime">지난 시간 (초)</param>
+        public void Advance(float deltaTime)
+        {
+            Clock += deltaTime;
+        }
+
+        /// <summary>사건을 줄에 넣는다 (대결 중이 아니거나 연쇄가 너무 깊으면 버린다).</summary>
+        /// <param name="duelEvent">일어난 사건</param>
+        public void Raise(DuelEvent duelEvent)
+        {
+            if (!open || ApplyingDepth + 1 > MAX_DEPTH) return;
+            pending.Enqueue((duelEvent, ApplyingDepth + 1, Clock + CHAIN_DELAY));
+        }
+
+        /// <summary>때가 된 사건을 하나 꺼낸다.</summary>
+        /// <param name="duelEvent">꺼낸 사건</param>
+        /// <param name="depth">사건의 연쇄 단계</param>
+        /// <returns>꺼냈는지</returns>
+        public bool TryTake(out DuelEvent duelEvent, out int depth)
+        {
+            duelEvent = default;
+            depth = 0;
+            if (pending.Count == 0 || pending.Peek().due > Clock) return false;
+            (duelEvent, depth, _) = pending.Dequeue();
+            return true;
+        }
+    }
+}

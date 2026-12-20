@@ -37,7 +37,7 @@ MonoBehaviour:
   hp: 60
   stats: []
   rules:
-  - area: 4
+  - area: 7
     kinds: 
     tags: 
     grades: 
@@ -52,7 +52,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168675
+    - rid: 5861278146661711963
   abilities:
   - trigger: 2
     triggerSide: 1
@@ -65,6 +65,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -77,6 +78,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278071001448760
@@ -101,9 +104,8 @@ MonoBehaviour:
           unit: 0
           max: 0
         damageMultiplier: 0.1
-    - rid: 5861278118620168675
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711963
+      type: {class: PoisonFrailtyEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 54
-        value: 0.5
-        max: 20
+        stacks: 20
+        ratio: 0.5

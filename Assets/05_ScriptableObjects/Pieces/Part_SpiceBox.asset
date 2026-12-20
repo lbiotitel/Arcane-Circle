@@ -46,7 +46,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168830
+    - rid: 5861278146661712015
   abilities: []
   roundGold: 0
   goldNeedsIntact: 0
@@ -57,9 +57,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168830
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661712015
+      type: {class: SellGrowEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 48
-        value: 1
-        max: 0
+        gold: 1

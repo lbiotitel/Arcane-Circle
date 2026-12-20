@@ -15,6 +15,7 @@ namespace WagonSystem
         private const float BODY_INSET = 0.86f;    // 차지 칸에서 판정 상자가 채우는 비율 (옆 기물과 겹치지 않게)
 
         private Wagon wagon;
+        private DuelEvents events;   // 회복과 보호막을 알릴 사건 줄
         public double HpScale => wagon != null ? wagon.HpScale : 1d;   // 시트 체력을 대결 체력으로 바꾸는 배율
         private readonly List<BoxCollider> bodies = new List<BoxCollider>();   // 네모난 기물은 하나, 빈 칸이 있는 모양은 칸마다 하나
         private Transform center;
@@ -24,6 +25,7 @@ namespace WagonSystem
         public Transform Model { get; private set; }
         private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 렌더러
         public StatusHolder Status => Part.Status;
+        public PartBoosts Boosts => Part.Boosts;
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
         private StatusStatApplier statusStats;
@@ -31,12 +33,12 @@ namespace WagonSystem
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
         public float HpRatio => MaxHp > 0d ? (float)(Hp / MaxHp) : 0f;
+        private readonly Recovery recovery = new Recovery();   // 이번 회복, 회복할 때마다 다시 적는다
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
         public bool IsInvincible => Status.HasFlag(EStatusFlag.Invincible);
 
-        public event Action<RunnerPart, double> OnHpChanged;     // 회복으로 체력이 바뀜 (회복한 양)
+        public event Action<RunnerPart> OnHpChanged;             // 회복으로 체력이 바뀜
         public event Action<RunnerPart> OnShieldChanged;         // 보호막 양이 바뀜
-        public event Action<RunnerPart, double> OnShielded;      // 보호막을 얻음 (얻은 양)
 
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
         public float HalfDepth { get; private set; }   // 앞뒤 절반 폭 (m)
@@ -52,6 +54,7 @@ namespace WagonSystem
         {
             Part = part;
             wagon = owner.WagonEntity;
+            events = owner.Events;
             Model = model;
             gameObject.layer = owner.gameObject.layer;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
@@ -218,8 +221,9 @@ namespace WagonSystem
         {
             double before = Hp;
             double left = Restore(amount);
-            OnHpChanged?.Invoke(this, Hp - before);
-            if (left > 0d && Hp > 0d && Part.Traits.Has(ETrait.OverhealShield)) AddShield(left);
+            OnHpChanged?.Invoke(this);
+            if (Hp > before) events.Raise(new DuelEvent(ETrigger.Restored, wagon.Side, Part, Position, null, Hp - before));
+            if (left > 0d && Hp > 0d && recovery.KeepsExtra) AddShield(left);
         }
 
         /// <summary>부서지지 않았으면 알리지 않고 체력을 채운다.</summary>
@@ -229,7 +233,9 @@ namespace WagonSystem
         {
             if (Hp <= 0d) return amount;
             amount *= Stats.GetValue(EStatType.HealTaken);
-            if (Status.Has(EStatus.Corrode) && Part.Layout != null && Part.Layout.Rival != null) amount *= Math.Max(0d, 1d - Part.Layout.Rival.SumTrait(ETrait.Wither));
+            recovery.Begin(this);
+            Part.ModifyHeal(recovery);
+            amount *= Math.Max(0d, 1d - recovery.Cut);
             double healed = Math.Min(MaxHp - Hp, amount);
             Hp += healed;
             return amount - healed;
@@ -251,14 +257,7 @@ namespace WagonSystem
         {
             if (Hp <= 0d || amount <= 0d) return;
             SetShield(Shield + amount);
-            OnShielded?.Invoke(this, amount);
-        }
-
-        /// <summary>남아 있으면 정해진 시간 동안 피해를 받지 않는다.</summary>
-        /// <param name="seconds">시간 (초)</param>
-        public void MakeInvincible(float seconds)
-        {
-            if (Hp > 0d) Status.TryAdd(EStatus.Invincible, 0d, Part, seconds);
+            events.Raise(new DuelEvent(ETrigger.Shielded, wagon.Side, Part, Position, null, amount));
         }
 
         /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>

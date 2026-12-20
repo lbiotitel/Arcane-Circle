@@ -75,5 +75,24 @@ namespace Stats
         KnockbackResist = 44,   // 넉백 저항: 밀려나는 거리가 줄어드는 비율 (0~1, 1이면 안 밀린다)
         MaxShield = 45,         // 병사가 갖고 나오는 보호막
         Shield = 46,            // 남은 보호막 (ResourceStat), 체력보다 먼저 깎인다
+        ShieldRate = 47,        // 나올 때 갖는 보호막 (최대 체력 비율)
+        Leech = 48,             // 준 피해 중 자기 체력으로 채우는 비율
+        RegenRate = 49,         // 1초마다 회복하는 최대 체력 비율
+        Frenzy = 50,            // 잃은 체력만큼 빨라지는 공격 속도 (체력이 바닥일 때의 값)
+
+        // 기물에만 남는 값 (기본 0, 켜고 끄는 것은 0보다 크면 켜짐)
+        SquadSize = 51,         // 부대마다 더 나오는 병사 수
+        SpawnHaste = 52,        // 줄어드는 소환 대기 시간 비율
+        DamageCap = 53,         // 한 번에 받는 피해의 최대, 0이면 제한 없음
+        ChanceBonus = 54,       // 확률 능력에 더할 확률
+        CountCut = 55,          // N번마다 발동하는 능력에서 줄일 N
+        DeathDouble = 56,       // 이 시간(초)부터 우리 병사의 죽음을 2명으로 셈, 0이면 안 셈
+        DiceAdvantage = 57,     // 켜지면 우리 주사위를 2번 굴려 높은 쪽
+        DiceReroll = 58,        // 켜지면 우리 주사위 1을 다시 굴림
+        ReflectChance = 59,     // 직접 공격을 막고 돌려줄 확률
+        ShieldThorns = 60,      // 자기 보호막이 있는 동안 더할 가시
+        Piercing = 61,          // 켜지면 공격이 보호막을 무시하고 넘친 피해가 뒤로 이어짐
+        HoldsFire = 62,         // 켜지면 포탑이 쏘지 않음
+        SpawnsBehind = 63,      // 켜지면 병사가 적 뒷줄에서 나옴
     }
 }

@@ -52,11 +52,12 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 적 데이터 id를 옛 파괴 대상 이름(`breakable_*`)에서 몬스터 이름으로 바꿨다: `goblin`, `goblin_thief`, `orc`, `wolf_rider`, `orc_axe_thrower`, `orc_warrior`, `orc_veteran`, `orc_berserker`, `warg_rider`, `orc_warchief`(보스). 유물 `Relic_ArchmageCrown`의 `bossId`도 `breakable_stage10` → `orc_warchief`로 함께 고쳤다. `docs/hoon/Relic.md`에 옛 id가 남아 있으면 바꿔 달라. 또 어드레서블을 `UI`·`Audio`·`Prefab`·`Data`·`Data_Enemy`·`Data_Loot`·`Data_Item`·`Data_Skill` 그룹으로 나눴다 (주소·라벨은 그대로, 전리품만 주소가 `Data/Loot/<이름>`). 새 에셋을 등록할 때 맞는 그룹에 넣어 달라
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
 
+## 완료
+
 ### [hoon → biotite] 밸런스 시뮬레이션용 버튼 동작을 코드로 부를 수 있게 (2026-12-20)
 - 내용: 봇이 런을 처음부터 끝까지 실제 대결 코드로 빠르게 돌려 기물 선택률·승률을 모으는 시뮬레이션(개발자용, 에디터 Play에서만)을 hoon이 만든다. 봇은 `RunnerController.Context`로 판 상태를 읽고 `RunShop`·`WagonLayout`(`TryBuy`·`TryReroll`·`CanPlace`·`TryInstall`)으로 사고 놓는다. 매칭은 `RunContext.Matcher`를 봇 배치용 `PvpMatcher`로 바꿔 끼우고, 대결 기록은 hoon `PvpServer`에서 서버 대신 PC 파일로 돌린다. 그래서 biotite 흐름은 그대로 두고, 사람이 버튼을 누르는 세 곳만 코드로 부를 수 있게 public 메서드를 열어 달라. 동작은 지금 버튼 핸들러와 똑같으면 된다. (1) `RunnerPrepPanel.Depart()`: "매칭" 버튼과 같이 `OnDepartClicked`를 알린다. (2) `DuelOutcomeUI.Next()`: "다음" 버튼과 같이 `OnNextClicked`를 알린다. (3) `TitleController.StartRun(EFaction faction)`: 지금 `HandleConfirmed`가 하는 일(고른 종족 기억 → RunScene 전환)을 public으로. 런이 끝나면 정산의 "다음"으로 타이틀에 돌아간 뒤 다음 종족으로 다시 `StartRun`을 부를 것이다. 이 세 곳의 이름이나 흐름이 바뀌면 알려 달라 (봇도 같이 고쳐야 함)
 - 관련 파일: `biotite/UI/Run/Workshop/RunnerPrepPanel.cs`, `biotite/UI/Run/Duel/DuelOutcomeUI.cs`, `biotite/UI/Title/TitleController.cs`
-
-## 완료
+- 처리: 버튼 핸들러를 그대로 public으로 열었다: `RunnerPrepPanel.Depart()`, `DuelOutcomeUI.Next()`, `TitleController.StartRun(EFaction faction)`. 버튼도 같은 메서드를 부르므로 동작이 같다. 매칭 중의 `Depart()`와 씬 전환 중의 `StartRun()`은 무시된다 (2026-12-20)
 
 ### [hoon → biotite] 기물 전면 개편: 레벨 폐지·골드 축소·종족별 상점·합체 조합 (2026-12-17)
 - 내용: 기물 시트의 `기물 개편안` 탭을 새로 짰다 (종족마다 50개 + 공용 60개 = 410개, 종족 타워 7개는 그대로). 바꾸기 전 내용은 `기물 개편안 (이전)` 탭에 있다. 수치는 모두 시험 전 시작값이다. 게임과 기획서에 반영을 부탁한다. (1) **레벨 폐지**: 같은 기물을 합쳐 레벨을 올리는 기능을 없앤다. 능력 수치와 N번마다 횟수는 시트에 적힌 값 그대로 쓴다. 시트 `규칙` 탭과 기획서 15장의 레벨 설명도 지워 달라. (2) **골드를 한 자리 단위로**: 노말 2 / 레어 4 / 유니크 6 / 레전드 8 / 신화 10, 다시 뽑기 1, 위로금 2, 되팔기는 산 가격의 절반. 판마다 받는 골드와 판자 가격은 `기물 개편안` 탭 아래 "골드 규칙"에 있다. (3) **종족별 상점**: 상점에는 고른 종족의 기물과 공용 기물만 나온다. 제안은 종족 65%·공용 35%로 먼저 정한 뒤 등급을 뽑는 것이다. (4) **합체 조합**: 레벨 대신 쓰는 성장 방식이다. 재료 기물(2~3개)이 서로 이어져 맞닿은 채 대결을 마치면 결과 기물 하나로 합쳐진다. 조합 207개는 새 `합체 조합` 탭에 있고, 재료 가격 합이 결과 가격과 같다. 모양이 안 맞으면 보관함으로 보낸다. (5) **의견 요청**: 독·회피·흡혈·작은 포탑(빈 칸에 세우는 임시 포탑)·적 능력 복사처럼 새로 필요한 효과 가운데 만들기 어려운 것이 있으면 알려 달라. 그 기물은 hoon이 효과를 바꾸겠다

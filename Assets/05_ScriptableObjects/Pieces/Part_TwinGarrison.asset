@@ -48,7 +48,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168856
+    - rid: 5861278146661712025
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -61,6 +61,7 @@ MonoBehaviour:
     energyCost: 5
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -73,6 +74,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278118620168456
@@ -149,9 +152,6 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278118620168856
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
-      data:
-        trait: 41
-        value: 1
-        max: 0
+    - rid: 5861278146661712025
+      type: {class: MimicEffect, ns: WagonSystem, asm: Game}
+      data: 

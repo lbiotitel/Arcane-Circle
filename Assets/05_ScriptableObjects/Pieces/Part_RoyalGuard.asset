@@ -48,7 +48,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168804
+    - rid: 5861278146661712006
   - area: 4
     kinds: 
     tags: 
@@ -77,6 +77,7 @@ MonoBehaviour:
     energyCost: 8
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -89,6 +90,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278118620168437
@@ -165,12 +168,6 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278118620168804
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
-      data:
-        trait: 28
-        value: 0.5
-        max: 0
     - rid: 5861278118620168805
       type: {class: StatEffect, ns: WagonSystem, asm: Game}
       data:
@@ -179,5 +176,17 @@ MonoBehaviour:
           modType: 1
           value: 0.08
         receiver: 1
+        ignoresPower: 0
+        growing: 0
+        condition: 0
+    - rid: 5861278146661712006
+      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 47
+          modType: 0
+          value: 0.5
+        receiver: 1
+        ignoresPower: 0
         growing: 0
         condition: 0

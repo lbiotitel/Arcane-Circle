@@ -91,6 +91,7 @@ namespace WagonSystem
             }
             areas.Remove(ENeighborArea.Self);
             areas.Remove(ENeighborArea.All);
+            areas.Remove(ENeighborArea.Enemies);
         }
 
         /// <summary>앞 기물의 규칙이나 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
@@ -104,7 +105,10 @@ namespace WagonSystem
             {
                 foreach (PieceRule rule in data.Rules) if (rule.Affects(giver, receiver)) return true;
                 foreach (PieceAbility ability in data.Abilities)
+                {
                     if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(giver, receiver, ability.TargetArea)) return true;
+                    if (ability.TargetsUnit && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
+                }
             }
             return false;
         }
@@ -122,7 +126,7 @@ namespace WagonSystem
                 foreach (PieceAbility ability in data.Abilities)
                 {
                     foreach (AbilityEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(owner, helper)) return true;
-                    if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All) continue;
+                    if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.TargetsUnit) continue;
                     if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(owner, helper, ability.TriggerArea)) return true;
                 }
             }

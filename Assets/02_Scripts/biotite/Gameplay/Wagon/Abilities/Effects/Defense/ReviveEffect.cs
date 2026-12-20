@@ -14,6 +14,7 @@ namespace WagonSystem
         public override void Apply(AbilityContext context)
         {
             context.Wagon.Revive(context.Source, hpRatio);
+            context.Hostile.WagonStats.Refresh();   // 되살아난 기물이 적에게 거는 규칙도 다시 건다
         }
 
         /// <summary>되살아날 때 체력을 쓴다.</summary>

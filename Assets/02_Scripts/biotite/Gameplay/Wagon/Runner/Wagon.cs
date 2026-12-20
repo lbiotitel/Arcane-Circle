@@ -28,10 +28,10 @@ namespace WagonSystem
         private readonly Queue<string> recentHits = new Queue<string>();
         private string hitLabel;   // 지금 받는 피해의 공격자 → 맞은 기물
         private bool wearing;            // 오래 끈 대결이라 요새 전체가 닳는 중인지
-        private double strikeRate = 1d;  // 이번 피해에 곱할 배율 (독 취약)
+        private readonly Hit hit = new Hit();   // 이번 피해, 기물이 맞을 때마다 다시 적는다
         public RunnerPart Struck => struck;   // 피해 알림 중에만 값이 있다
         public bool BrokeStruck { get; private set; }   // 이번 피해로 맞은 기물이 부서졌는지, 피해 알림 중에만 쓴다
-        protected override double DamageTakenRate => draining || wearing ? 1d : DamageScale * strikeRate * (struck != null ? struck.Stats.GetValue(EStatType.DamageTaken) : 1d);
+        protected override double DamageTakenRate => draining || wearing ? 1d : DamageScale * (struck != null ? hit.Rate * struck.Stats.GetValue(EStatType.DamageTaken) : 1d);
         public double DamageScale { get; set; } = 1d;   // 대결이 길어질수록 커지는 받는 피해 배율
 
         private RunnerPart taunter;   // 적의 공격을 끌어오는 기물
@@ -61,9 +61,18 @@ namespace WagonSystem
         public event Action OnRepaired;                 // 기물을 모두 고치고 체력을 가득 채움
         public event Action OnShieldChanged;            // 보호막 합이 바뀜
         public event Action<RunnerPart, DamageContext> OnReflected;   // 기물이 피해를 막고 돌려줌
-        public event Action<RunnerPart, double> OnDamageShared;       // 기물이 피해를 대신 받음 (받은 양)
-        public event Action<RunnerPart> OnEvaded;                     // 기물이 공격을 피함
-        public event Action<RunnerPart, double> OnDrained;            // 기물이 효과로 체력을 잃음 (잃은 양)
+
+        private DuelEvents events;   // 피하고 나눠 받고 잃은 것을 알릴 사건 줄
+        public EDuelSide Side { get; private set; }   // 대결에서 맡은 진영
+
+        /// <summary>대결에서 맡은 진영과 사건을 넣을 줄을 받는다.</summary>
+        /// <param name="duelEvents">대결의 사건 줄</param>
+        /// <param name="side">진영</param>
+        public void JoinDuel(DuelEvents duelEvents, EDuelSide side)
+        {
+            events = duelEvents;
+            Side = side;
+        }
 
         /// <summary>마차 데이터로 스탯을 만들고 체력을 가득 채운다.</summary>
         /// <param name="data">마차 데이터</param>
@@ -199,32 +208,19 @@ namespace WagonSystem
             bool direct = !context.IsStatus && context.Attacker != null;
             if (direct && context.HitWeight > 0 && part == taunter) tauntLeft--;
             if (part.IsInvincible) return;
-            if (direct && UnityEngine.Random.value < part.Part.Traits.Sum(ETrait.Reflect))
+            if (direct && UnityEngine.Random.value < part.Part.RuleStats.GetValue(EStatType.ReflectChance))
             {
                 OnReflected?.Invoke(part, context);
                 return;
             }
             if ((context.Attacker is Turret || context.Attacker is Unit) && UnityEngine.Random.value < part.Part.Evasion)
             {
-                OnEvaded?.Invoke(part);
+                events.Raise(new DuelEvent(ETrigger.Evaded, Side, part.Part, part.Position));
                 return;
             }
-            strikeRate = GetPoisonRate(part);
-            Hit(part, context);
-            strikeRate = 1d;
-        }
-
-        /// <summary>독이 많이 쌓인 기물이 상대의 동작으로 더 받을 피해 배율을 구한다.</summary>
-        /// <param name="part">맞은 기물</param>
-        /// <returns>받는 피해 배율</returns>
-        private static double GetPoisonRate(RunnerPart part)
-        {
-            WagonLayout rival = part.Part.Layout?.Rival;
-            if (rival == null) return 1d;
-            int stacks = part.Status.Stacks(EStatus.Poison);
-            double bonus = 0d;
-            foreach (PlacedPart giver in rival.Placed) if (!giver.IsBroken && giver.Traits.Has(ETrait.PoisonFrailty) && stacks >= giver.Traits.Limit(ETrait.PoisonFrailty)) bonus += giver.Traits.Sum(ETrait.PoisonFrailty);
-            return 1d + bonus;
+            hit.Begin(part);
+            part.Part.ModifyHit(hit);
+            TakeHit(part, context);
         }
 
         /// <summary>남은 기물을 다친 것부터 차례로 회복한다 (흡혈).</summary>
@@ -254,9 +250,9 @@ namespace WagonSystem
             if (IsDead || part.Hp <= 0d || amount <= 0d) return;
             double lost = Math.Min(part.Hp, amount);
             draining = true;
-            Hit(part, new DamageContext(lost, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
+            TakeHit(part, new DamageContext(lost, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
             draining = false;
-            OnDrained?.Invoke(part, lost);
+            events.Raise(new DuelEvent(ETrigger.Drained, Side, part.Part, part.Position, null, lost));
         }
 
         /// <summary>요새 전체가 보호막과 무적을 거치지 않고 최대 체력 비율만큼 닳는다.</summary>
@@ -286,11 +282,11 @@ namespace WagonSystem
         /// <summary>맞은 기물을 적어 두고 피해를 계산한다.</summary>
         /// <param name="part">맞은 기물</param>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
-        private void Hit(RunnerPart part, DamageContext context)
+        private void TakeHit(RunnerPart part, DamageContext context)
         {
             RunnerPart previous = struck;
             struck = part;
-            piercing = context.Attacker is IPartAttacker pierce && pierce.Part.Traits.Has(ETrait.ArmorPierce);
+            piercing = context.Attacker is IPartAttacker pierce && pierce.Part.RuleStats.GetValue(EStatType.Piercing) > 0d;
             hitLabel = $"{DescribeAttacker(context.Attacker)} → {part.Part.Data.DisplayName}";
             TakeDamage(context);
             hitLabel = null;
@@ -329,14 +325,13 @@ namespace WagonSystem
         /// <returns>맞은 기물이 받을 피해</returns>
         private double Guard(RunnerPart part, double amount)
         {
-            double cap = part.Part.Traits.Sum(ETrait.DamageCap);
+            double cap = part.Part.RuleStats.GetValue(EStatType.DamageCap);
             if (cap > 0d) amount = Math.Min(amount, cap);
-            PlacedPart giver = part.Part.Traits.FindGiver(ETrait.DamageShare, part.Part);
-            RunnerPart guard = giver != null ? parts.Find(item => item.Part == giver) : null;
+            RunnerPart guard = hit.Guardian != null ? FindPart(hit.Guardian) : null;
             if (guard == null || guard.Hp <= 0d) return amount;
-            double shared = amount * Math.Min(1d, part.Part.Traits.Sum(ETrait.DamageShare));
+            double shared = amount * Math.Min(1d, hit.GuardRatio);
             double left = guard.Absorb(shared);
-            OnDamageShared?.Invoke(guard, shared - left);
+            events.Raise(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
             if (guard.Part.IsBroken)
             {
                 RefreshExposure();
@@ -405,6 +400,15 @@ namespace WagonSystem
             RunnerPart weakest = null;
             foreach (RunnerPart part in parts) if (part.Hp > 0d && (weakest == null || part.Hp < weakest.Hp)) weakest = part;
             return weakest;
+        }
+
+        /// <summary>조준에 맞는 대상을 찾는다.</summary>
+        /// <param name="aim">노릴 대상</param>
+        /// <returns>노릴 기물이나 차체, 따로 노리는 것이 없으면 null</returns>
+        public ITargetable FindAimed(EAim aim)
+        {
+            if (aim.HasFlag(EAim.BackRow)) return GetBackTarget();
+            return aim.HasFlag(EAim.Weakest) ? GetWeakest() : null;
         }
 
         /// <summary>상대에게서 가장 먼 줄의 남은 기물을 찾는다.</summary>
@@ -579,8 +583,7 @@ namespace WagonSystem
 
         /// <summary>효과로 회복한 기물이 있으면 체력 합을 맞춘다.</summary>
         /// <param name="part">회복한 기물</param>
-        /// <param name="amount">회복한 양</param>
-        private void HandlePartHealed(RunnerPart part, double amount)
+        private void HandlePartHealed(RunnerPart part)
         {
             SyncHp();
         }

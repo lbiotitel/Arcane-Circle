@@ -11,6 +11,7 @@ namespace WagonSystem
     {
         [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값
         [SerializeField] private EStatReceiver receiver;   // 기물과 그 병사 중 누가 받는지
+        [SerializeField] private bool ignoresPower;   // 준 기물의 수치 배율을 곱하지 않는지 (인원·횟수·한도처럼 정해진 값)
         [SerializeField] private bool growing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
         [SerializeField] private EStatCondition condition;   // 스탯이 켜지는 조립 조건, Always면 항상
 
@@ -37,7 +38,7 @@ namespace WagonSystem
         public StatModifier Evaluate(PieceRule rule, WagonLayout layout, PlacedPart giver)
         {
             if (!IsMet(layout, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
-            return new StatModifier(stat.Type, stat.ModType, stat.Value * giver.Power * rule.GetAmount(layout, giver) * (growing ? giver.Growth : 1));
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Power) * rule.GetAmount(layout, giver) * (growing ? giver.Growth : 1));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>
@@ -82,7 +83,7 @@ namespace WagonSystem
                 EStatCondition.MoreThanEnemy => "적보다 기물이 많으면 ",
                 _ => string.Empty,
             };
-            return $"{when}{Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale))}{(growing ? " (판마다 누적)" : string.Empty)}";
+            return $"{when}{Line(new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : scale)))}{(growing ? " (판마다 누적)" : string.Empty)}";
         }
     }
 }

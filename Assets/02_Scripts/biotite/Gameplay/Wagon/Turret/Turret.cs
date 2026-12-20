@@ -25,6 +25,7 @@ namespace WagonSystem
         private bool firing;
 
         private readonly Wagon wagon;        // 행동력을 같이 쓰는 우리 마차
+        private readonly DuelEvents events;  // 쏜 것을 알릴 사건 줄
         private readonly RunnerPart body;    // 이 포탑을 단 기물의 몸
         public RunnerPart Body => body;
         private readonly TurretPieceData piece;
@@ -40,13 +41,12 @@ namespace WagonSystem
         private int sureCrits;          // 남은 확정 치명타
         private bool? nextCritical;     // 다음 공격이 치명타인지, 아직 굴리지 않았으면 null
         private int sinceCritical;      // 마지막 치명타 뒤로 쏜 횟수
-        private double heat;            // 쏠수록 쌓인 공격 속도
+        private int chain;              // 행동력이 마르지 않고 이어 쏜 횟수
+        private double rushRate = 1d;   // 마지막 공격에 효과가 적은 공격 속도 배율
         private float waited;           // 행동력을 기다린 시간 (초)
         private ITargetable lastTarget;   // 직전에 쏜 대상
         private int streak;               // 같은 대상을 이어 쏜 횟수
         private readonly Shot shot = new Shot();   // 이번 공격, 쏠 때마다 다시 적는다
-
-        public event Action<ETrigger, PlacedPart, Vector3> OnActed;   // 쏨 (자리는 노린 곳)
 
         public PlacedPart Part => body.Part;
         public StatContainer Stats => body.Stats;
@@ -56,7 +56,6 @@ namespace WagonSystem
         public Vector3 Position => body.Position;
         public LayerMask TargetMask => wagon.TargetMask;
         public bool IsDead => false;   // 부서져도 이미 시작한 연발은 마저 쏜다
-        private PartTraits Traits => Part.Traits;
         private ETurretRole Role => piece.Role;   // 노리는 상대
 
         /// <summary>기물의 몸에서 머리와 포구를 찾고 평타를 준비한다.</summary>
@@ -68,6 +67,7 @@ namespace WagonSystem
             this.body = body;
             this.piece = piece;
             wagon = owner.WagonEntity;
+            events = owner.Events;
             hostiles = owner.Hostiles;
             layout = owner.Layout;
             head = body.Model.Find(MODEL_HEAD);
@@ -148,7 +148,8 @@ namespace WagonSystem
             sureCrits = 0;
             nextCritical = null;
             sinceCritical = 0;
-            heat = 0d;
+            chain = 0;
+            rushRate = 1d;
             waited = 0f;
             lastTarget = null;
             streak = 0;
@@ -166,7 +167,7 @@ namespace WagonSystem
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);
-                OnActed?.Invoke(ETrigger.Fired, Part, target.Position);
+                events.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
             }
         }
 
@@ -181,7 +182,7 @@ namespace WagonSystem
         /// <param name="deltaTime">프레임 시간 (초)</param>
         public void Tick(float deltaTime)
         {
-            float speedRate = (float)(Stats.GetValue(EStatType.ActionSpeed) * (1d + heat));
+            float speedRate = (float)(Stats.GetValue(EStatType.ActionSpeed) * rushRate);
             attackRate = (float)Stats.GetValue(EStatType.AttackSpeed) * speedRate;
             Caster.Tick(deltaTime, speedRate);
             extraWait -= deltaTime;
@@ -204,18 +205,19 @@ namespace WagonSystem
             if (!TryPay())
             {
                 waited += deltaTime;
-                heat = 0d;
+                chain = 0;
+                rushRate = 1d;
                 return;
             }
             Shoot(1d, false);
-            OnActed?.Invoke(ETrigger.Fired, Part, target.Position);
+            events.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
         }
 
         /// <summary>쏠 수 있는 상태인지 확인한다.</summary>
         /// <returns>쏠 수 있는지</returns>
         private bool CanShoot()
         {
-            return firing && !Part.Status.HasFlag(EStatusFlag.StopsAction) && !Traits.Has(ETrait.Silenced);
+            return firing && !Part.Status.HasFlag(EStatusFlag.StopsAction) && Part.RuleStats.GetValue(EStatType.HoldsFire) <= 0d;
         }
 
         /// <summary>한 발의 행동력을 낸다 (모자라면 규칙에 따라 자기 체력을 낸다).</summary>
@@ -225,8 +227,8 @@ namespace WagonSystem
             nextCritical ??= RollCritical();
             double cost = nextCritical.Value && shot.IsCriticalFree ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
             if (wagon.Energy.TrySpend(cost * Math.Max(0d, 1d - shot.CostCut))) return true;
-            if (!Traits.Has(ETrait.BloodPay)) return false;
-            body.Lose(body.MaxHp * Traits.Sum(ETrait.BloodPay));
+            if (shot.HpCost <= 0d) return false;
+            body.Lose(body.MaxHp * shot.HpCost);
             return true;
         }
 
@@ -255,7 +257,8 @@ namespace WagonSystem
             PlayMotion();
             if (critical && sureCrits > 0) sureCrits--;
             sinceCritical = critical ? 0 : sinceCritical + 1;
-            heat = Math.Min(Traits.Limit(ETrait.Overheat), heat + Traits.Sum(ETrait.Overheat));
+            chain++;
+            rushRate = shot.Get(EStatType.AttackSpeed, 1d);
             waited = 0f;
         }
 
@@ -276,6 +279,7 @@ namespace WagonSystem
             shot.Waited = waited;
             shot.Streak = target == lastTarget ? streak + 1 : 0;
             shot.SinceCritical = sinceCritical;
+            shot.Chain = chain + 1;
             if (target is Unit flyer && flyer.IsAirborne) shot.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
             Part.ModifyShot(shot);
         }
@@ -316,16 +320,8 @@ namespace WagonSystem
             if (Role == ETurretRole.AntiUnit) hostile = null;   // 대인은 기물을 노리지 않는다
             RunnerPart marked = hostile?.FindTargeted();
             if (marked != null) return marked;
-            if (hostile != null && Traits.Has(ETrait.BackRow))
-            {
-                ITargetable back = hostile.GetBackTarget();
-                if (back != null) return back;
-            }
-            if (hostile != null && Traits.Has(ETrait.HuntWeakest))
-            {
-                RunnerPart weakest = hostile.GetWeakest();
-                if (weakest != null) return weakest;
-            }
+            ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Aim) : null;
+            if (aimed != null) return aimed;
             float range = (float)Stats.GetValue(EStatType.AttackRange);
             Entity flyer = FindNearest(Position, range, true);
             if (flyer != null) return flyer;

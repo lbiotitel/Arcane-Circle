@@ -83,7 +83,8 @@ namespace RunSystem
         private void PrepareWagons()
         {
             wagonEntity.Init(wagonData);
-            wagon.Init(treadmill);
+            DuelEvents events = new DuelEvents();   // 두 마차와 대결이 함께 쓰는 사건 줄
+            wagon.Init(treadmill, events, EDuelSide.Player);
             context.Factions = factions;
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;
             if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
@@ -91,7 +92,7 @@ namespace RunSystem
             FactionData faction = context.FactionOf(context.Faction);
             wagon.SetFortress(faction.Fortress);
             context.Wallet = Managers.Player.Currency;
-            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet);
+            duel.Init(wagon, wagonEntity, faction, wagonData, map, treadmill, context.Wallet, events);
         }
 
         /// <summary>HUD를 잇고 빈 조립판을 만들어 조립 화면에 잇는다 (조립이 바뀌면 요새가 먼저, 화면이 나중에 바뀐다).</summary>

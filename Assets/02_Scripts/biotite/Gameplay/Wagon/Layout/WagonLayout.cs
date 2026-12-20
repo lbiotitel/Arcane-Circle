@@ -22,7 +22,12 @@ namespace WagonSystem
         public IReadOnlyList<PlacedPart> Placed => placed;
         public IReadOnlyList<StoredPart> Storage => storage;
 
-        private static readonly ETrait[] FirstTraits = { ETrait.WideReach, ETrait.PowerUp };   // 다른 규칙의 범위·수치를 바꿔 먼저 거는 동작
+        private static readonly HashSet<EStatType> PartStats = new HashSet<EStatType>   // 마차나 병사에게 가지 않고 기물에 남는 스탯
+        {
+            EStatType.MaxHp, EStatType.Thorns, EStatType.BlastDamage, EStatType.Evasion,
+            EStatType.SquadSize, EStatType.SpawnHaste, EStatType.DamageCap, EStatType.ChanceBonus, EStatType.CountCut, EStatType.DeathDouble,
+            EStatType.DiceAdvantage, EStatType.DiceReroll, EStatType.ReflectChance, EStatType.ShieldThorns, EStatType.Piercing, EStatType.HoldsFire, EStatType.SpawnsBehind,
+        };
         private readonly List<StatModifier> ruleBuffer = new List<StatModifier>();
 
         public WagonLayout Rival { get; private set; }   // 대결 상대, 대결 중이 아니면 null
@@ -263,22 +268,22 @@ namespace WagonSystem
             return true;
         }
 
-        /// <summary>남은 기물이 마차 전체에 주는 그 동작의 값을 더한다.</summary>
-        /// <param name="trait">특수 동작</param>
+        /// <summary>남은 기물에 남아 있는 그 스탯을 마차 전체에서 더한다.</summary>
+        /// <param name="type">스탯</param>
         /// <returns>합</returns>
-        public double SumTrait(ETrait trait)
+        public double SumStat(EStatType type)
         {
             double sum = 0d;
-            foreach (PlacedPart part in placed) if (!part.IsBroken) sum += part.Traits.Sum(trait);
+            foreach (PlacedPart part in placed) if (!part.IsBroken) sum += part.RuleStats.GetValue(type);
             return sum;
         }
 
-        /// <summary>그 스탯이 마차나 공격이 아니라 기물 몸에 남는 것인지 확인한다 (최대 체력·가시·폭발 피해·회피).</summary>
+        /// <summary>그 스탯이 마차나 공격이 아니라 기물 몸에 남는 것인지 확인한다.</summary>
         /// <param name="type">스탯</param>
         /// <returns>기물에 남는지</returns>
         public static bool IsPartStat(EStatType type)
         {
-            return type == EStatType.MaxHp || type == EStatType.Thorns || type == EStatType.BlastDamage || type == EStatType.Evasion;
+            return PartStats.Contains(type);
         }
 
         /// <summary>규칙을 다시 계산한 뒤 바뀌었다고 알린다.</summary>
@@ -288,56 +293,51 @@ namespace WagonSystem
             OnChanged?.Invoke();
         }
 
-        /// <summary>기물마다 걸린 특수 동작과 최대 체력·가시·폭발 피해를 다시 계산한다.</summary>
+        /// <summary>기물마다 걸린 효과와 최대 체력·가시·폭발 피해를 다시 계산한다.</summary>
         public void RefreshRules()
         {
             foreach (PlacedPart part in placed)
             {
                 part.Layout = this;
-                part.Traits.Clear();
                 part.ClearEffects();
-                part.Model = null;
             }
-            foreach (ETrait trait in FirstTraits) ApplyTraits(effect => effect.Trait == trait);
-            foreach (PlacedPart part in placed) if (HasTrait(part.Data, ETrait.Mimic)) part.Model = FindModel(part);
-            ApplyTraits(effect => Array.IndexOf(FirstTraits, effect.Trait) < 0);
-            ApplyEffects();
+            AttachEffects(EEffectStep.Reach);
+            AttachEffects(EEffectStep.Power);
+            foreach (PlacedPart part in placed) if (IsMimic(part.Data)) part.Model = FindModel(part);
+            AttachEffects(EEffectStep.Normal);
             foreach (PlacedPart part in placed) RefreshPartStats(part);
         }
 
-        /// <summary>조건에 맞는 특수 동작 효과를 받을 기물에 건다.</summary>
-        /// <param name="match">걸 효과인지 확인하는 함수</param>
-        private void ApplyTraits(Predicate<TraitEffect> match)
+        /// <summary>기물마다 걸리는 규칙을 찾아 그 차례의 효과를 건다 (셀 것이 하나도 없는 규칙은 뺀다).</summary>
+        /// <param name="step">이번에 걸 효과의 차례</param>
+        private void AttachEffects(EEffectStep step)
         {
-            foreach (PlacedPart giver in placed)
+            foreach (PlacedPart part in placed)
             {
-                if (giver.IsBroken) continue;
-                foreach ((PieceRule rule, PieceEffect effect) in EffectsOf(giver))
+                foreach ((PlacedPart giver, PieceRule rule) in RulesOn(part))
                 {
-                    if (!(effect is TraitEffect trait) || !match(trait)) continue;
-                    double value = trait.Evaluate(rule, this, giver);
-                    if (value == 0d && rule.IsCounted) continue;
-                    foreach (PlacedPart receiver in placed) if (rule.Affects(giver, receiver)) receiver.Traits.Add(trait, value, giver);
+                    double amount = rule.GetAmount(giver.Layout ?? this, giver);
+                    if (amount == 0d) continue;
+                    foreach (PieceEffect effect in rule.Effects) if (effect.Step == step) effect.Attach(part, giver, amount);
                 }
             }
         }
 
-        /// <summary>규칙마다 받을 기물을 찾아 효과를 건다 (셀 것이 하나도 없는 규칙은 뺀다).</summary>
-        private void ApplyEffects()
+        /// <summary>그 기물에 지금 걸리는 규칙을 모은다: 우리 남은 기물의 규칙과, 상대가 적에게 거는 규칙이다.</summary>
+        /// <param name="part">받는 기물</param>
+        /// <returns>규칙을 가진 기물과 규칙</returns>
+        private IEnumerable<(PlacedPart giver, PieceRule rule)> RulesOn(PlacedPart part)
         {
             foreach (PlacedPart giver in placed)
             {
                 if (giver.IsBroken) continue;
-                foreach (PieceRule rule in RulesOf(giver))
-                {
-                    double scale = giver.Power * rule.GetAmount(this, giver);
-                    if (scale == 0d) continue;
-                    foreach (PlacedPart receiver in placed)
-                    {
-                        if (!rule.Affects(giver, receiver)) continue;
-                        foreach (PieceEffect effect in rule.Effects) receiver.AddEffect(effect, scale);
-                    }
-                }
+                foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part)) yield return (giver, rule);
+            }
+            if (Rival == null) yield break;
+            foreach (PlacedPart giver in Rival.placed)
+            {
+                if (giver.IsBroken) continue;
+                foreach (PieceRule rule in RulesOf(giver)) if (rule.Area == ENeighborArea.Enemies && rule.Affects(giver, part)) yield return (giver, rule);
             }
         }
 
@@ -349,6 +349,7 @@ namespace WagonSystem
             GetReceivedBonuses(part, ruleBuffer);
             part.Boosts.AppendTo(ruleBuffer);
             foreach (StatModifier stat in part.Data.Stats) if (stat.Type != EStatType.MaxHp) ruleBuffer.Add(Scale(stat, part.Power));
+            part.SetRuleStats(ruleBuffer);
             double bonus = 0d;
             double rate = 1d;
             double thorns = 0d;
@@ -380,7 +381,7 @@ namespace WagonSystem
             PlacedPart model = null;
             foreach (PlacedPart other in placed)
             {
-                if (other.Data.Kind == EWagonPartKind.Plank || other.Data.IsTower || HasTrait(other.Data, ETrait.Mimic)) continue;
+                if (other.Data.Kind == EWagonPartKind.Plank || other.Data.IsTower || IsMimic(other.Data)) continue;
                 if (part.Data.Kind == EWagonPartKind.Barracks && other.Data.Kind != EWagonPartKind.Barracks) continue;
                 if (IsInArea(part, other, ENeighborArea.Adjacent) && (model == null || other.Data.Price > model.Data.Price)) model = other;
             }
@@ -396,21 +397,12 @@ namespace WagonSystem
             if (part.Model != null) foreach (PieceRule rule in part.Model.Data.Rules) yield return rule;
         }
 
-        /// <summary>그 기물이 쓰는 효과를 담은 규칙과 함께 모은다.</summary>
-        /// <param name="part">놓인 기물</param>
-        /// <returns>규칙과 효과들</returns>
-        private static IEnumerable<(PieceRule rule, PieceEffect effect)> EffectsOf(PlacedPart part)
-        {
-            foreach (PieceRule rule in RulesOf(part)) foreach (PieceEffect effect in rule.Effects) yield return (rule, effect);
-        }
-
-        /// <summary>기물이 그 동작을 거는 효과를 가졌는지 확인한다.</summary>
+        /// <summary>다른 기물을 따라 하는 기물인지 확인한다.</summary>
         /// <param name="data">기물</param>
-        /// <param name="trait">특수 동작</param>
-        /// <returns>가졌는지</returns>
-        private static bool HasTrait(WagonPartData data, ETrait trait)
+        /// <returns>따라 하는지</returns>
+        private static bool IsMimic(WagonPartData data)
         {
-            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) if (effect is TraitEffect item && item.Trait == trait) return true;
+            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) if (effect is MimicEffect) return true;
             return false;
         }
 
@@ -646,21 +638,14 @@ namespace WagonSystem
             CollectRuleStats(part, true, result);
         }
 
-        /// <summary>남은 기물의 규칙 중 그 기물에 걸리는 것마다 효과가 주는 스탯을 모은다.</summary>
+        /// <summary>그 기물에 걸리는 규칙마다 효과가 주는 스탯을 모은다.</summary>
         /// <param name="part">받는 기물</param>
         /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         private void CollectRuleStats(PlacedPart part, bool toUnit, List<StatModifier> result)
         {
-            foreach (PlacedPart giver in placed)
-            {
-                if (giver.IsBroken) continue;
-                foreach (PieceRule rule in RulesOf(giver))
-                {
-                    if (!rule.Affects(giver, part)) continue;
-                    foreach (PieceEffect effect in rule.Effects) effect.CollectStats(rule, this, giver, toUnit, result);
-                }
-            }
+            foreach ((PlacedPart giver, PieceRule rule) in RulesOn(part))
+                foreach (PieceEffect effect in rule.Effects) effect.CollectStats(rule, giver.Layout ?? this, giver, toUnit, result);
         }
 
         /// <summary>남은 다른 기물이 그 기물에 거는 규칙을 모은다.</summary>
@@ -691,6 +676,7 @@ namespace WagonSystem
         /// <returns>범위 안인지</returns>
         public static bool IsInArea(PlacedPart giver, PlacedPart receiver, ENeighborArea area)
         {
+            if (area == ENeighborArea.Enemies) return giver.Layout != null && receiver.Layout != null && giver.Layout != receiver.Layout;
             if (area == ENeighborArea.All) return true;
             if (area == ENeighborArea.Self || giver == receiver) return area == ENeighborArea.Self && giver == receiver;
             foreach (Vector2Int offset in receiver.Cells) if (ReachesCell(giver, receiver.Position + offset, area)) return true;
@@ -704,7 +690,7 @@ namespace WagonSystem
         /// <returns>범위 안인지</returns>
         public static bool ReachesCell(PlacedPart giver, Vector2Int cell, ENeighborArea area)
         {
-            if (area == ENeighborArea.Adjacent && giver.Traits.Has(ETrait.WideReach)) area = ENeighborArea.Around;
+            if (area == ENeighborArea.Adjacent && giver.HasWideReach) area = ENeighborArea.Around;
             foreach (Vector2Int offset in giver.Cells)
             {
                 Vector2Int local = ToLocal(cell - giver.Position - offset, giver.Rotation);

@@ -1,14 +1,12 @@
 using System;
-using System.Collections.Generic;
 using Combat;
 using Currencies;
 using Stats;
-using UnityEngine;
 using WagonSystem;
 
 namespace UISystem
 {
-    // 마차·재화와 HUD를 잇는다: 체력·재화가 바뀌면 다시 그리고, 마차가 맞으면 받은 피해 숫자를 띄운다 (스킬 칸은 비운다)
+    // 마차·재화와 HUD를 잇는다: 체력·재화가 바뀌면 다시 그리고, 마차가 맞으면 받은 피해 숫자를 띄운다
     public class WagonHUDPresenter : IDisposable
     {
         private readonly Wagon wagon;
@@ -25,8 +23,6 @@ namespace UISystem
             this.currency = currency;
             this.view = view;
             view.SetBattleVisible(true);
-            view.SetBasicAttack(null);
-            view.SetSkills(new List<Sprite>());
             DrawHp();
             foreach (ECurrencyType type in Enum.GetValues(typeof(ECurrencyType))) if (type != ECurrencyType.None) view.SetCurrency(type, currency.Get(type));
             wagon.Stats.OnStatChanged += HandleStatChanged;

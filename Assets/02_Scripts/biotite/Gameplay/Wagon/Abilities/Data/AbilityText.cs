@@ -36,16 +36,6 @@ namespace WagonSystem
             return $"{ability.Condition.Describe()}{wait}{string.Join(", ", lines)}{Limit(ability)}";
         }
 
-        /// <summary>받침에 맞는 조사를 붙인다.</summary>
-        /// <param name="word">한글로 끝나는 낱말</param>
-        /// <param name="closed">받침이 있을 때 조사</param>
-        /// <param name="open">받침이 없을 때 조사</param>
-        /// <returns>조사를 붙인 글</returns>
-        public static string WithParticle(string word, string closed, string open)
-        {
-            return word + ((word[word.Length - 1] - '가') % 28 > 0 ? closed : open);
-        }
-
         /// <summary>효과 하나를 쓰고, 기물에 주는 효과면 누구에게인지 앞에 붙인다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="effect">효과</param>
@@ -76,7 +66,7 @@ namespace WagonSystem
         /// <returns>발동시킨 기물에 걸리는지</returns>
         public static bool TargetsTriggerPart(PieceAbility ability)
         {
-            if (ability.TargetsSource) return true;
+            if (ability.TargetsSource || ability.TargetsUnit) return true;
             foreach (AbilityEffect effect in ability.Effects) if (effect is ReviveEffect) return true;
             return false;
         }
@@ -87,7 +77,7 @@ namespace WagonSystem
         private static bool HitsParts(AbilityEffect effect)
         {
             return effect is ActivateEffect || effect is BoostEffect || effect is HealthEffect || effect is ShieldEffect || effect is InvincibleEffect || effect is SquadGrowEffect
-                || effect is HastenEffect || effect is CritShotsEffect || effect is DiceEffect || effect is SacrificeEffect || effect is SacrificeSummonEffect || effect is ReplayEffect;
+                || effect is HastenEffect || effect is CritShotsEffect || effect is DiceEffect || effect is SacrificeEffect || effect is SacrificeSummonEffect || effect is ReplayEffect || effect is PromoteEffect;
         }
 
         /// <summary>대결마다 발동 횟수 제한을 쓴다.</summary>
@@ -96,7 +86,7 @@ namespace WagonSystem
         private static string Limit(PieceAbility ability)
         {
             if (ability.MaxTimes == 0 || (ability.Trigger == ETrigger.Timer && ability.MaxTimes == 1)) return string.Empty;
-            return $" ({(ability.TimesPerPart ? "기물마다" : "최대")} {ability.MaxTimes}번)";
+            return $" ({(ability.TimesPerPart ? "기물마다" : ability.TimesPerUnit ? "병사마다" : "최대")} {ability.MaxTimes}번)";
         }
 
         /// <summary>언제 발동하는지 "무엇 ×몇 번"으로 짧게 쓴다.</summary>
@@ -178,6 +168,8 @@ namespace WagonSystem
                     return ability.CountsAmount ? $"{who}효과로 체력 {every:0} 손실" : $"{who}효과로 체력 손실{times}";
                 case ETrigger.AirKilled:
                     return $"적 공중군 처치{times}";
+                case ETrigger.Killed:
+                    return $"{who}적 처치{times}";
                 case ETrigger.DiceRolled:
                     return $"우리 주사위{times}";
                 default:
@@ -190,6 +182,7 @@ namespace WagonSystem
         /// <returns>문구 뒤에 빈칸을 붙인 글, 자기 자신이면 빈 글</returns>
         private static string TargetText(PieceAbility ability)
         {
+            if (ability.TargetsUnit) return "그 병사 ";
             if (ability.TargetsSource) return "그 기물 ";
             if (ability.TargetArea == ENeighborArea.Self) return string.Empty;
             return $"{EquipmentText.AreaName(ability.TargetArea)} {PartFilter.Describe(ability.TargetKinds, ability.TargetTags)}{(ability.TargetsOne ? " 하나" : string.Empty)} ";

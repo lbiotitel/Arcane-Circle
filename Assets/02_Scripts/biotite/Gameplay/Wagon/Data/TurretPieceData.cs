@@ -2,7 +2,6 @@
 using Skills;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -10,7 +9,7 @@ namespace WagonSystem
     [CreateAssetMenu(fileName = "NewTurretPiece", menuName = "Wagon/Turret Piece")]
     public class TurretPieceData : WagonPartData
     {
-        [SerializeField, FormerlySerializedAs("turretAttack")] private BasicAttackSkillData attack;   // 쏘는 투사체
+        [SerializeField] private BasicAttackSkillData attack;   // 쏘는 투사체
         [SerializeField] private StatBlock turretStats = new StatBlock();   // 포탑 기본 스탯, 빠진 스탯은 공용 기본값
         [SerializeField, Min(0f)] private float energyCost;   // 한 발에 쓰는 행동력 (타워는 0)
         [SerializeField] private ETurretRole role;            // 노리는 상대

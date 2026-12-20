@@ -33,24 +33,37 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 30
   stats: []
-  rules:
-  - area: 0
-    kinds: 08000000
-    tags: 
-    grades: 
-    nameKey: 
-    duplicatesOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  rules: []
+  abilities:
+  - trigger: 16
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 08000000
+    triggerTags: 
+    filtersStatus: 0
+    triggerStatus: 0
+    every: 1
+    energyCost: 0
+    maxTimes: 0
+    timesPerPart: 0
+    timesPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 10
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 1
+    quiet: 1
+    countsAmount: 0
     effects:
-    - rid: 5861278118620168661
-  abilities: []
+    - rid: 5861278146661711954
   roundGold: 0
   goldNeedsIntact: 0
   goldEvery: 1
@@ -60,9 +73,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168661
-      type: {class: TraitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278146661711954
+      type: {class: PromoteEffect, ns: WagonSystem, asm: Game}
       data:
-        trait: 31
-        value: 10
-        max: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0

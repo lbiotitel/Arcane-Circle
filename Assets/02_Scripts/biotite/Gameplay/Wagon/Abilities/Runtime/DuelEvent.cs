@@ -14,6 +14,7 @@ namespace WagonSystem
         public readonly EStatus Status;     // 건 상태이상 (상태이상 사건에만)
         public readonly double Power;       // 폭발의 피해 배율 (폭발 사건에만)
         public readonly double Damage;      // 준 피해 (명중·가시 사건에만)
+        public readonly Unit Unit;          // 때리거나 쓰러뜨리거나 나온 병사 (공격·등장 사건에만), 포탑이면 null
 
         /// <summary>사건 정보를 담아 만든다.</summary>
         /// <param name="trigger">사건 종류</param>
@@ -25,7 +26,7 @@ namespace WagonSystem
         /// <param name="status">건 상태이상</param>
         /// <param name="power">폭발의 피해 배율</param>
         /// <param name="damage">준 피해</param>
-        public DuelEvent(ETrigger trigger, EDuelSide side, PlacedPart part, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default, double power = 0d, double damage = 0d)
+        public DuelEvent(ETrigger trigger, EDuelSide side, PlacedPart part, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default, double power = 0d, double damage = 0d, Unit unit = null)
         {
             Trigger = trigger;
             Side = side;
@@ -36,14 +37,7 @@ namespace WagonSystem
             Status = status;
             Power = power;
             Damage = damage;
-        }
-
-        /// <summary>진영만 바꾼 사건을 만든다.</summary>
-        /// <param name="side">일어난 진영</param>
-        /// <returns>바꾼 사건</returns>
-        public DuelEvent On(EDuelSide side)
-        {
-            return new DuelEvent(Trigger, side, Part, Position, Target, Amount, Status, Power, Damage);
+            Unit = unit;
         }
     }
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using WagonSystem;
 
 namespace UISystem
@@ -27,7 +26,7 @@ namespace UISystem
         [SerializeField] private Color receiverColor = new Color(0.05f, 0.85f, 0.15f, 1f);    // 효과를 받는 기물
         [SerializeField] private Color giverColor = new Color(0.05f, 0.35f, 1f, 1f);     // 효과를 주는 기물
         [SerializeField] private Color sourceColor = Color.white;                           // 마우스를 올렸거나 끄는 기물
-        [SerializeField, FormerlySerializedAs("mergeColor")] private Color fusionColor = new Color(1f, 0.75f, 0.1f, 1f);   // 맞닿으면 합체하는 짝 기물
+        [SerializeField] private Color fusionColor = new Color(1f, 0.75f, 0.1f, 1f);   // 맞닿으면 합체하는 짝 기물
         private readonly List<PlacedPart> fusable = new List<PlacedPart>();                // 금색으로 보일 합체 짝
         [SerializeField] private Material outlineMaterial;
         private readonly List<PieceOutline> outlines = new List<PieceOutline>();

@@ -22,7 +22,6 @@ namespace WagonSystem
         public ENeighborArea Area => area;
         public IReadOnlyList<EWagonPartKind> Kinds => kinds;
         public IReadOnlyList<PieceEffect> Effects => effects;
-        public bool IsCounted => per.Source != EAmountSource.One;                  // 개수에 따라 수치가 바뀌는지
         public bool CountsAdjacent => per.CountsAdjacent;                          // 맞닿은 기물을 세는지
         public bool CountsRounds => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.CountsRounds);   // 놓은 뒤 지난 판을 세는지
 
