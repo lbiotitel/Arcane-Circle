@@ -36,7 +36,7 @@ namespace WagonSystem
         /// <summary>강화나 규칙이 바뀐 뒤 기물 체력과 마차·포탑·병사의 스탯을 다시 건다.</summary>
         public void Refresh()
         {
-            layout.RefreshRules();
+            layout.Rules.Refresh();
             entity.RefreshPartHp();
             entity.Stats.RemoveModifier(boostSource);
             boostBuffer.Clear();

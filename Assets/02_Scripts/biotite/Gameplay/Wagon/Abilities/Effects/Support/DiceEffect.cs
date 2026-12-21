@@ -53,8 +53,8 @@ namespace WagonSystem
         private static int Roll(AbilityContext context)
         {
             int roll = Random.Range(1, FACES + 1);
-            if (context.Team.Layout.SumStat(EStatType.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));
-            if (roll == 1 && context.Team.Layout.SumStat(EStatType.DiceReroll) > 0d) roll = Random.Range(1, FACES + 1);
+            if (context.Team.Layout.Rules.SumStat(EStatType.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));
+            if (roll == 1 && context.Team.Layout.Rules.SumStat(EStatType.DiceReroll) > 0d) roll = Random.Range(1, FACES + 1);
             return roll;
         }
 

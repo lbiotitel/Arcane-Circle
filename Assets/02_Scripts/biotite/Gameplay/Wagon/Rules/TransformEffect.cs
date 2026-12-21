@@ -12,10 +12,17 @@ namespace WagonSystem
         [SerializeField] private WagonPartData result;        // 변할 기물, 비우면 그 등급에서 무작위
         [SerializeField] private EItemGrade randomGrade;   // result가 비었을 때 무작위로 고를 기물 등급
 
-        public int Rounds => rounds;
         public override bool CountsRounds => true;
-        public WagonPartData Result => result;
-        public EItemGrade RandomGrade => randomGrade;
+
+        /// <summary>정해진 판을 넘겨 놓여 있었으면 변할 기물을 준다.</summary>
+        /// <param name="part">규칙을 가진 기물</param>
+        /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
+        /// <returns>변할 기물, 아직이면 null</returns>
+        public override WagonPartData TransformInto(PlacedPart part, Func<EItemGrade, WagonPartData> pick)
+        {
+            if (part.Growth <= rounds) return null;
+            return result != null ? result : pick(randomGrade);
+        }
 
         /// <summary>언제 무엇으로 변하는지 쓴다.</summary>
         /// <param name="scale">수치 배율</param>

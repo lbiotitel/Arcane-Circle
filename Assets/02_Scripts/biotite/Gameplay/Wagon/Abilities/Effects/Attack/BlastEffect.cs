@@ -31,7 +31,7 @@ namespace WagonSystem
             Wagon hostile = context.Hostile.WagonEntity;
             PartBody origin = context.Target as PartBody ?? hostile.GetTarget(context.OwnerBody != null ? context.OwnerBody.Position : context.Position) as PartBody;
             if (origin == null) return new List<PartBody>();
-            List<PartBody> line = hostile.GetLine(origin);
+            List<PartBody> line = hostile.Lineup.GetLine(origin);
             line.Insert(0, origin);
             return line;
         }

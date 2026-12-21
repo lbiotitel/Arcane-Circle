@@ -91,7 +91,27 @@ namespace WagonSystem
             WagonStats.Refresh();
             Animation.PlayBreak(body);
             Events.Raise(new DuelEvent(ETrigger.Broken, entity.Side, body.Part, body.Position, body));
-            WagonEntity.MoveStatuses(body);
+            MoveStatuses(body);
+        }
+
+        /// <summary>부서진 기물에 걸려 있던 옮겨 가는 상태이상을 기준으로 고른 다음 기물에 다시 건다.</summary>
+        /// <param name="broken">부서진 기물</param>
+        private void MoveStatuses(PartBody broken)
+        {
+            foreach ((StatusData data, object source, int _) in broken.Status.LastCleared)
+            {
+                if (!data.MoveOnBreak) continue;
+                PartBody next = entity.Lineup.Pick(data.MovePick);
+                if (next != null) next.Status.TryAdd(data.Type, 0d, source);
+            }
+        }
+
+        /// <summary>부서져 멈췄던 기물의 규칙을 되살리고 마차를 고쳐 체력을 가득 채운다.</summary>
+        public void Refill()
+        {
+            foreach (PartBody partBody in bodies) partBody.Part.Duel.IsBroken = false;
+            layout?.Rules.Refresh();
+            entity.Refill();
         }
 
         /// <summary>무너진 모양과 그을림을 되돌리고 이웃 보너스를 다시 건다.</summary>
@@ -138,8 +158,7 @@ namespace WagonSystem
         private void FitBody()
         {
             Rect deck = frame.Deck;
-            entity.SetBody(Reach, DeckTop);
-            entity.SetGround(Rect.MinMaxRect(deck.xMin - fortress.LimbSpan, deck.yMin, deck.xMax + fortress.LimbSpan, deck.yMax));
+            entity.SetBody(Reach, DeckTop, Rect.MinMaxRect(deck.xMin - fortress.LimbSpan, deck.yMin, deck.xMax + fortress.LimbSpan, deck.yMax));
             if (!TryGetComponent(out BoxCollider box)) return;
             box.center = new Vector3(deck.center.x, DeckTop * 0.5f + 0.5f, deck.center.y);
             box.size = new Vector3(deck.width, DeckTop + 1f, deck.height);

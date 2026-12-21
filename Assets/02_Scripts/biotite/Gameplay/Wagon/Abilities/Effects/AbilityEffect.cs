@@ -70,7 +70,7 @@ namespace WagonSystem
                     foreach (PartBody body in context.Rival.Bodies) if (!body.Part.Duel.IsBroken && body.Status.Has(per.Status)) afflicted++;
                     return per.Convert(afflicted);
                 default:
-                    return per.Count(context.Team.Layout, context.Owner);
+                    return per.Count(context.Team.Layout.Board, context.Owner);
             }
         }
     }

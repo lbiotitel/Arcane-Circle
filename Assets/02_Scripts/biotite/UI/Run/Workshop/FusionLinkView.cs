@@ -33,7 +33,7 @@ namespace UISystem
             foreach (List<PlacedPart> group in groups)
                 for (int i = 0; i < group.Count; i++)
                     for (int j = i + 1; j < group.Count; j++)
-                        if (WagonLayout.IsTouching(group[i], group[j])) arcs.Add((CenterOf(layout, group[i]), CenterOf(layout, group[j])));
+                        if (PieceArea.IsTouching(group[i], group[j])) arcs.Add((CenterOf(layout, group[i]), CenterOf(layout, group[j])));
             while (lines.Count < arcs.Count) lines.Add(Instantiate(linePrefab, wagon.Body, false));
             for (int i = 0; i < lines.Count; i++)
             {

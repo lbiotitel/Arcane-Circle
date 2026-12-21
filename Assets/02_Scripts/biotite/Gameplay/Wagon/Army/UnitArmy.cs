@@ -72,7 +72,7 @@ namespace WagonSystem
             unit.SetMover(walks ? CreateGroundMover(unit.transform, hostile, gated ? Gate.Exit + offset : unit.transform.position) : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y));
             unit.GetComponent<UnitVisual>().SetLook(piece, size, move);
             unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, events);
-            unit.OwnerBody = wagon.FindPart(owner);
+            unit.OwnerBody = wagon.Lineup.Find(owner);
             CollectStats(unit);
             unit.Configure(stats);
             unit.Refill();

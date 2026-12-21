@@ -1,0 +1,189 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 마차 바닥판: 기본 차대와 판자가 바닥층, 나머지는 바닥 위에 겹치지 않게 놓인다. 어디에 놓을 수 있는지와 무엇이 놓였는지만 안다 (y는 뒤쪽)
+    public class WagonBoard
+    {
+        private readonly HashSet<Vector2Int> chassis = new HashSet<Vector2Int>();   // 뗄 수 없는 기본 바닥
+        private readonly List<PlacedPart> placed = new List<PlacedPart>();
+
+        public Vector2Int GridSize { get; }
+        public Vector2Int DriverCell { get; }   // 처음 차대의 가운데 칸, 모형 위치의 기준
+        public IReadOnlyCollection<Vector2Int> Chassis => chassis;
+        public IReadOnlyList<PlacedPart> Placed => placed;
+
+        /// <summary>격자 크기와 기본 차대, 가운데 칸을 받아 만든다.</summary>
+        /// <param name="gridSize">격자 가로·세로 칸 수</param>
+        /// <param name="chassisRect">기본 차대 칸 범위</param>
+        /// <param name="driverCell">가운데 칸 (차대 안)</param>
+        public WagonBoard(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell)
+        {
+            GridSize = gridSize;
+            DriverCell = driverCell;
+            foreach (Vector2Int cell in chassisRect.allPositionsWithin) chassis.Add(cell);
+        }
+
+        /// <summary>칸이 기본 차대인지 확인한다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>차대인지</returns>
+        public bool IsChassis(Vector2Int cell)
+        {
+            return chassis.Contains(cell);
+        }
+
+        /// <summary>자리를 확인하지 않고 기물을 올린다.</summary>
+        /// <param name="part">올릴 기물</param>
+        internal void Add(PlacedPart part)
+        {
+            placed.Add(part);
+        }
+
+        /// <summary>기물을 내린다.</summary>
+        /// <param name="part">내릴 기물</param>
+        internal void Remove(PlacedPart part)
+        {
+            placed.Remove(part);
+        }
+
+        /// <summary>기물을 모두 내린다.</summary>
+        internal void Clear()
+        {
+            placed.Clear();
+        }
+
+        /// <summary>칸이 바닥(기본 차대나 판자)인지 확인한다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <param name="ignore">없는 셈 칠 판자, 없으면 null</param>
+        /// <returns>바닥인지</returns>
+        public bool IsDeck(Vector2Int cell, PlacedPart ignore = null)
+        {
+            if (chassis.Contains(cell)) return true;
+            foreach (PlacedPart part in placed)
+            {
+                if (part != ignore && part.Data.Kind == EWagonPartKind.Plank && part.Covers(cell)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>칸을 차지한 윗층 기물(판자가 아닌 기물)을 찾는다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>기물, 없으면 null</returns>
+        public PlacedPart GetTopAt(Vector2Int cell)
+        {
+            foreach (PlacedPart part in placed)
+            {
+                if (part.Data.Kind != EWagonPartKind.Plank && part.Covers(cell)) return part;
+            }
+            return null;
+        }
+
+        /// <summary>칸의 윗층 기물, 없으면 그 칸의 판자를 찾는다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>기물, 없으면 null</returns>
+        public PlacedPart GetPartAt(Vector2Int cell)
+        {
+            PlacedPart top = GetTopAt(cell);
+            if (top != null) return top;
+            foreach (PlacedPart part in placed) if (part.Covers(cell)) return part;
+            return null;
+        }
+
+        /// <summary>그 자리에 놓으면 모든 칸이 바닥 밖인지 확인한다 (놓인 기물을 꺼내려는 것으로 본다).</summary>
+        /// <param name="data">기물</param>
+        /// <param name="position">왼쪽 위 칸</param>
+        /// <param name="rotation">회전 단계</param>
+        /// <param name="ignore">없는 셈 칠 판자, 없으면 null</param>
+        /// <returns>모두 바닥 밖인지</returns>
+        public bool IsOffDeck(WagonPartData data, Vector2Int position, int rotation, PlacedPart ignore = null)
+        {
+            foreach (Vector2Int offset in data.GetCells(rotation)) if (IsDeck(position + offset, ignore)) return false;
+            return true;
+        }
+
+        /// <summary>기물을 그 자리·회전으로 놓을 수 있는지 확인한다.</summary>
+        /// <param name="data">놓을 기물</param>
+        /// <param name="position">왼쪽 위 칸</param>
+        /// <param name="rotation">회전 단계</param>
+        /// <param name="ignore">옮기는 중인 자기 자리, 없으면 null</param>
+        /// <returns>놓을 수 있는지</returns>
+        public bool CanPlace(WagonPartData data, Vector2Int position, int rotation, PlacedPart ignore = null)
+        {
+            if (ignore != null && !CanLift(ignore)) return false;
+            bool plank = data.Kind == EWagonPartKind.Plank;
+            bool touchesDeck = false;
+            foreach (Vector2Int offset in data.GetCells(rotation))
+            {
+                Vector2Int cell = position + offset;
+                if (!InGrid(cell)) return false;
+                if (plank)
+                {
+                    if (IsDeck(cell, ignore)) return false;
+                    if (TouchesDeck(cell, ignore)) touchesDeck = true;
+                    continue;
+                }
+                if (!IsDeck(cell)) return false;
+                PlacedPart occupant = GetTopAt(cell);
+                if (occupant != null && occupant != ignore) return false;
+            }
+            return !plank || touchesDeck;
+        }
+
+        /// <summary>기물을 들어 올릴 수 있는지 확인한다. 판자는 위에 기물이 없고, 빼도 바닥이 차대와 이어져 있어야 한다.</summary>
+        /// <param name="part">들 기물</param>
+        /// <returns>들 수 있는지</returns>
+        public bool CanLift(PlacedPart part)
+        {
+            if (part.Data.Kind != EWagonPartKind.Plank) return true;
+            foreach (Vector2Int offset in part.Cells)
+            {
+                if (GetTopAt(part.Position + offset) != null) return false;
+            }
+            return StaysConnected(part);
+        }
+
+        /// <summary>칸이 격자 안인지 확인한다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>안인지</returns>
+        private bool InGrid(Vector2Int cell)
+        {
+            return cell.x >= 0 && cell.y >= 0 && cell.x < GridSize.x && cell.y < GridSize.y;
+        }
+
+        /// <summary>칸의 상하좌우에 바닥이 있는지 확인한다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <param name="ignore">없는 셈 칠 판자</param>
+        /// <returns>맞닿는지</returns>
+        private bool TouchesDeck(Vector2Int cell, PlacedPart ignore)
+        {
+            return IsDeck(cell + Vector2Int.up, ignore) || IsDeck(cell + Vector2Int.down, ignore) || IsDeck(cell + Vector2Int.left, ignore) || IsDeck(cell + Vector2Int.right, ignore);
+        }
+
+        /// <summary>판자를 빼도 남은 판자가 모두 차대와 이어져 있는지 넓이 우선으로 확인한다.</summary>
+        /// <param name="removed">뺄 판자</param>
+        /// <returns>이어져 있는지</returns>
+        private bool StaysConnected(PlacedPart removed)
+        {
+            HashSet<Vector2Int> deck = new HashSet<Vector2Int>(chassis);
+            foreach (PlacedPart part in placed)
+            {
+                if (part == removed || part.Data.Kind != EWagonPartKind.Plank) continue;
+                foreach (Vector2Int offset in part.Cells) deck.Add(part.Position + offset);
+            }
+            HashSet<Vector2Int> reached = new HashSet<Vector2Int>(chassis);
+            Queue<Vector2Int> queue = new Queue<Vector2Int>(chassis);
+            Vector2Int[] steps = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+            while (queue.Count > 0)
+            {
+                Vector2Int cell = queue.Dequeue();
+                foreach (Vector2Int step in steps)
+                {
+                    Vector2Int next = cell + step;
+                    if (deck.Contains(next) && reached.Add(next)) queue.Enqueue(next);
+                }
+            }
+            return reached.Count == deck.Count;
+        }
+    }
+}

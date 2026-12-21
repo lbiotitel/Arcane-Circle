@@ -43,9 +43,9 @@ namespace WagonSystem
         {
             List<IStatusTarget> targets = new List<IStatusTarget>();
             if (place == EStatusPlace.Target) targets.Add(context.Target);
-            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.WagonEntity.GetFrontRow());
+            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.WagonEntity.Lineup.GetFrontRow());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
-            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.WagonEntity.Pick(pick));
+            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.WagonEntity.Lineup.Pick(pick));
             else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
             else foreach (PartBody body in context.Rival.Bodies) if (body.Action is Turret) targets.Add(body);
             return targets;
@@ -59,7 +59,7 @@ namespace WagonSystem
         {
             if (!(target is PartBody body)) return target;
             PlacedPart taker = body.Part.Rules.RedirectStatus();
-            return taker != body.Part ? team.FindBody(taker) : target;
+            return taker != null ? team.FindBody(taker) : target;
         }
 
         /// <summary>효과를 문구로 쓴다.</summary>

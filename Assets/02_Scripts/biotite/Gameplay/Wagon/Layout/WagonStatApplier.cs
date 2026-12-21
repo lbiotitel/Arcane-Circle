@@ -40,11 +40,12 @@ namespace WagonSystem
             bool tower = part.Data.IsTower;
             bool fights = !tower && kind is EWagonPartKind.Turret or EWagonPartKind.Barracks;
             List<StatModifier> extra = new List<StatModifier>();
-            layout.GetReceivedBonuses(part, extra);
+            layout.Rules.GetReceivedBonuses(part, extra);
             part.Boosts.AppendTo(extra);
-            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || WagonLayout.IsPartStat(stat.Type)));
-            layout.GetPieceStats(part, result);
-            result.RemoveAll(stat => fights ? !IsEnergyStat(stat.Type) : WagonLayout.IsPartStat(stat.Type) && stat.Type != EStatType.MaxHp);
+            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || PartRules.IsPartStat(stat.Type)));
+            result.Clear();
+            part.AppendStats(result);
+            result.RemoveAll(stat => fights ? !IsEnergyStat(stat.Type) : PartRules.IsPartStat(stat.Type) && stat.Type != EStatType.MaxHp);
             result.AddRange(extra);
         }
 

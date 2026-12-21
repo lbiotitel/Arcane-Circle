@@ -37,21 +37,37 @@ namespace Combat
             Caster ??= new SkillCaster(this);
         }
 
-        /// <summary>계산한 피해만큼 체력을 줄이고 실제로 깎인 양으로 연출·알림을 낸다. 체력이 0이 되면 죽음을 알린다.</summary>
+        protected bool CanTakeDamage => !IsDead && gameObject.activeInHierarchy;   // 풀에 돌아간 개체는 늦게 온 투사체에 맞지 않는다
+
+        /// <summary>공격에 맞는다.</summary>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
-        public void TakeDamage(DamageContext context)
+        public virtual void TakeDamage(DamageContext context)
         {
-            if (IsDead || !gameObject.activeInHierarchy) return;   // 풀에 돌아간 개체는 늦게 온 투사체에 맞지 않는다
-            DamageResult result = DamageCalculator.Calculate(context);
+            Receive(context, ApplyDamage);
+        }
+
+        /// <summary>피해를 계산해 받은 방법대로 체력을 깎고, 실제로 깎인 양을 알린다.</summary>
+        /// <param name="context">피해 계산에 필요한 공격 정보</param>
+        /// <param name="apply">계산한 피해만큼 체력을 깎는 방법</param>
+        protected void Receive(DamageContext context, Action<double> apply)
+        {
+            if (!CanTakeDamage) return;
+            DamageResult rolled = DamageCalculator.Calculate(context);
             double before = Hp;
-            ApplyDamage(result.Amount * DamageTakenRate);
-            result = new DamageResult(before - Hp, result.IsCritical, result.IsKnockback, context.Attacker, context.IsStatus, context.Kind, context.HitWeight);
+            apply(rolled.Amount * DamageTakenRate);
+            NotifyDamaged(rolled.WithAmount(before - Hp));
+        }
+
+        /// <summary>깎인 양으로 연출·알림을 내고, 체력이 0이 됐으면 죽음을 알린다.</summary>
+        /// <param name="result">실제로 깎인 피해</param>
+        protected void NotifyDamaged(DamageResult result)
+        {
             PlayHitFeedback(result);
             OnDamaged?.Invoke(this, result);
             if (IsDead) OnDied?.Invoke(this);
         }
 
-        /// <summary>체력을 깎는다, 체력을 나눠 가진 자식은 바꾼다.</summary>
+        /// <summary>막거나 피하는 것을 따진 뒤 체력을 깎는다, 방어가 있는 자식은 바꾼다.</summary>
         /// <param name="amount">받은 피해</param>
         protected virtual void ApplyDamage(double amount)
         {

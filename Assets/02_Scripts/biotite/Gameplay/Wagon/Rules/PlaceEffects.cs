@@ -56,10 +56,12 @@ namespace WagonSystem
         }
     }
 
-    // 맞닿은 가장 비싼 기물을 따라 함 (따라 할 기물은 WagonLayout이 다른 효과보다 먼저 찾는다)
+    // 맞닿은 가장 비싼 기물을 따라 함 (따라 할 기물은 RuleResolver가 다른 효과보다 먼저 찾는다)
     [Serializable]
     public class MimicEffect : PieceEffect
     {
+        public override bool IsMimic => true;
+
         /// <summary>따라 한다고 쓴다.</summary>
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
@@ -117,12 +119,13 @@ namespace WagonSystem
     {
         /// <summary>대결 시작: 맞닿은 포탑의 "명중하면 상태이상" 능력을 자기 것으로 더한다.</summary>
         /// <param name="owner">받는 기물</param>
+        /// <param name="board">받는 기물이 놓인 바닥판</param>
         /// <param name="result">능력을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public override void CollectAbilities(PlacedPart owner, List<PieceAbility> result)
+        public override void CollectAbilities(PlacedPart owner, WagonBoard board, List<PieceAbility> result)
         {
-            foreach (PlacedPart part in owner.Layout.Placed)
+            foreach (PlacedPart part in board.Placed)
             {
-                if (part.Data.Kind != EWagonPartKind.Turret || !WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent)) continue;
+                if (part.Data.Kind != EWagonPartKind.Turret || !PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent)) continue;
                 foreach (PieceAbility ability in part.Data.Abilities)
                     if (ability.Trigger == ETrigger.Hit && ability.TriggerArea == ENeighborArea.Self && ability.Effects.Count > 0 && ability.Effects[0] is StatusEffect) result.Add(ability);
             }

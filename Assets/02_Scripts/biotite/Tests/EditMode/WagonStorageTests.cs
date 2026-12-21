@@ -49,7 +49,7 @@ namespace RunSystem.Tests
         [TestCase(2, 2, false)]
         public void IsOffDeck_ChecksEveryCell(int x, int y, bool expected)
         {
-            Assert.AreEqual(expected, layout.IsOffDeck(piece, new Vector2Int(x, y), 0));
+            Assert.AreEqual(expected, layout.Board.IsOffDeck(piece, new Vector2Int(x, y), 0));
         }
 
         // 같은 기물이라도 성장 횟수가 다르면 창고에서 따로 묶는다
@@ -70,7 +70,7 @@ namespace RunSystem.Tests
         private PlacedPart Place(Vector2Int cell)
         {
             Assert.IsTrue(layout.TryRestore(piece, cell, 0));
-            return layout.GetTopAt(cell);
+            return layout.Board.GetTopAt(cell);
         }
 
         // 종류와 성장형 규칙만 정한 기물을 만든다

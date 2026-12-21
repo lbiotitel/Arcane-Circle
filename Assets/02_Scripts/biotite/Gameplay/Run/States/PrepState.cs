@@ -30,7 +30,7 @@ namespace RunStates
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
             context.Duel.Clear();
-            context.WagonEntity.Refill();
+            context.Wagon.Refill();
             context.Wagon.Animation.SetSteady(true);
             context.Wagon.Animation.SetSeated(false);
             context.Treadmill.Speed = context.WalkSpeed();

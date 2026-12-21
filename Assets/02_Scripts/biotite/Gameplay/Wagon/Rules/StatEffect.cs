@@ -19,47 +19,76 @@ namespace WagonSystem
 
         /// <summary>받는 쪽이 맞으면 지금 주는 스탯을 더한다 (기물에게 주는 것 중 건물 몸에만 쓰는 것은 병사에게 새지 않게 뺀다).</summary>
         /// <param name="rule">이 효과를 담은 규칙</param>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public override void CollectStats(PieceRule rule, WagonLayout layout, PlacedPart giver, bool toUnit, List<StatModifier> result)
+        public override void CollectStats(PieceRule rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
         {
-            if (toUnit ? receiver == EStatReceiver.Piece && WagonLayout.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
-            StatModifier line = Evaluate(rule, layout, giver);
+            if (toUnit ? receiver == EStatReceiver.Piece && PartRules.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
+            StatModifier line = Evaluate(rule, board, rival, giver);
             if (line.Value != 0d) result.Add(line);
         }
 
         /// <summary>그 기물이 지금 주는 스탯을 구한다.</summary>
         /// <param name="rule">이 효과를 담은 규칙</param>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <returns>줄 스탯</returns>
-        public StatModifier Evaluate(PieceRule rule, WagonLayout layout, PlacedPart giver)
+        public StatModifier Evaluate(PieceRule rule, WagonBoard board, WagonBoard rival, PlacedPart giver)
         {
-            if (!IsMet(layout, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
-            return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Rules.Power) * rule.GetAmount(layout, giver) * (growing ? giver.Growth : 1));
+            if (!IsMet(board, rival, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Rules.Power) * rule.GetAmount(board, giver) * (growing ? giver.Growth : 1));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <returns>맞는지</returns>
-        private bool IsMet(WagonLayout layout, PlacedPart giver)
+        private bool IsMet(WagonBoard board, WagonBoard rival, PlacedPart giver)
         {
             switch (condition)
             {
                 case EStatCondition.RowUnique:
-                    return layout.IsUnique(giver, ENeighborArea.Row);
+                    return IsUnique(board, giver, ENeighborArea.Row);
                 case EStatCondition.WagonUnique:
-                    return layout.IsUnique(giver, ENeighborArea.All);
+                    return IsUnique(board, giver, ENeighborArea.All);
                 case EStatCondition.FewerThanEnemy:
-                    return layout.Rival != null && layout.CountIntact() < layout.Rival.CountIntact();
+                    return rival != null && CountIntact(board) < CountIntact(rival);
                 case EStatCondition.MoreThanEnemy:
-                    return layout.Rival != null && layout.CountIntact() > layout.Rival.CountIntact();
+                    return rival != null && CountIntact(board) > CountIntact(rival);
                 default:
                     return true;
             }
+        }
+
+        /// <summary>부서지지 않은 기물 수를 센다.</summary>
+        /// <param name="board">바닥판</param>
+        /// <returns>판자를 뺀 기물 수</returns>
+        private static int CountIntact(WagonBoard board)
+        {
+            int count = 0;
+            foreach (PlacedPart part in board.Placed) if (!part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank) count++;
+            return count;
+        }
+
+        /// <summary>범위 안 기물이 모두 다른지 확인한다.</summary>
+        /// <param name="board">바닥판</param>
+        /// <param name="giver">기준 기물 (자기도 센다)</param>
+        /// <param name="area">범위</param>
+        /// <returns>같은 기물이 없는지</returns>
+        private static bool IsUnique(WagonBoard board, PlacedPart giver, ENeighborArea area)
+        {
+            HashSet<WagonPartData> seen = new HashSet<WagonPartData>();
+            foreach (PlacedPart part in board.Placed)
+            {
+                if (part.Data.Kind == EWagonPartKind.Plank || part.Duel.IsBroken || (part != giver && !PieceArea.IsInArea(giver, part, area))) continue;
+                if (!seen.Add(part.Data)) return false;
+            }
+            return true;
         }
 
         /// <summary>스탯 한 줄을 쓴다 (병사만 받으면 병사라고 밝힌다).</summary>

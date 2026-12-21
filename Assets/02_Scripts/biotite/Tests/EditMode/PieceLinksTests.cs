@@ -35,10 +35,10 @@ namespace RunSystem.Tests
             PlacedPart turret = Place(EWagonPartKind.Turret, 4, 3);
             Place(EWagonPartKind.Armor, 2, 3);
             Place(EWagonPartKind.Turret, 4, 4);
-            PieceLinks links = new PieceLinks(layout, giver);
+            PieceLinks links = new PieceLinks(layout.Board, giver);
             CollectionAssert.AreEqual(new[] { turret }, links.Receivers);
             Assert.AreEqual(4, links.Cells.Count);
-            CollectionAssert.AreEqual(new[] { giver }, new PieceLinks(layout, turret).Givers);
+            CollectionAssert.AreEqual(new[] { giver }, new PieceLinks(layout.Board, turret).Givers);
         }
 
         // 마차 전체에 주는 효과는 칸 없이 받는 기물만 보인다
@@ -47,7 +47,7 @@ namespace RunSystem.Tests
         {
             PlacedPart giver = Place(EWagonPartKind.Support, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.All, EWagonPartKind.Turret));
             PlacedPart turret = Place(EWagonPartKind.Turret, 4, 4);
-            PieceLinks links = new PieceLinks(layout, giver);
+            PieceLinks links = new PieceLinks(layout.Board, giver);
             Assert.AreEqual(0, links.Cells.Count);
             CollectionAssert.AreEqual(new[] { turret }, links.Receivers);
         }
@@ -58,7 +58,7 @@ namespace RunSystem.Tests
         {
             PlacedPart owner = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.Fired, ENeighborArea.Adjacent, ENeighborArea.Self, EWagonPartKind.Turret));
             PlacedPart turret = Place(EWagonPartKind.Turret, 3, 4);
-            CollectionAssert.AreEqual(new[] { turret }, new PieceLinks(layout, owner).Givers);
+            CollectionAssert.AreEqual(new[] { turret }, new PieceLinks(layout.Board, owner).Givers);
         }
 
         // 아직 안 놓은 기물은 놓을 자리 기준으로 보고 옮기는 원래 자리는 무시한다
@@ -68,7 +68,7 @@ namespace RunSystem.Tests
             PlacedPart origin = Place(EWagonPartKind.Turret, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Adjacent, EWagonPartKind.Turret));
             PlacedPart other = Place(EWagonPartKind.Turret, 4, 3);
             PlacedPart ghost = new PlacedPart(origin.Data, new Vector2Int(3, 3), 0);
-            CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout, ghost, origin).Receivers);
+            CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout.Board, ghost, origin).Receivers);
         }
 
         // 툴팁의 범위는 맞닿은 칸은 넷, 앞쪽은 두 칸까지, 마차 전체는 없다

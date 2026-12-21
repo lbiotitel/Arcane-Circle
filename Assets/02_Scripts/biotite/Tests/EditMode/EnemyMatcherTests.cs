@@ -97,7 +97,7 @@ namespace RunSystem.Tests
                 {
                     Vector2Int cell = part.Position + part.Cells[0];
                     cell.x = normal.GridSize.x - 1 - cell.x;
-                    if (part.Data.Kind != EWagonPartKind.Plank) Assert.AreSame(part.Data, mirrored.GetTopAt(cell)?.Data);
+                    if (part.Data.Kind != EWagonPartKind.Plank) Assert.AreSame(part.Data, mirrored.Board.GetTopAt(cell)?.Data);
                 }
             }
         }

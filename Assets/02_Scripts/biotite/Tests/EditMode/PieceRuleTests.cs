@@ -120,7 +120,7 @@ namespace RunSystem.Tests
             WagonPartData piece = Piece();
             SetField(piece, "stats", new List<StatModifier> { new StatModifier(EStatType.Thorns, EStatModType.Flat, 4d) });
             PlacedPart part = Place(piece, 2, 2);
-            layout.RefreshRules();
+            layout.Rules.Refresh();
             Assert.AreEqual(4d, part.Rules.Thorns, 0.0001d);
         }
 
@@ -140,8 +140,8 @@ namespace RunSystem.Tests
             Place(piece, 2, 2);
             List<StatModifier> received = new List<StatModifier>();
             List<StatModifier> forUnit = new List<StatModifier>();
-            layout.GetReceivedBonuses(layout.Placed[0], received);
-            layout.GetUnitBonuses(layout.Placed[0], forUnit);
+            layout.Rules.GetReceivedBonuses(layout.Placed[0], received);
+            layout.Rules.GetUnitBonuses(layout.Placed[0], forUnit);
             Assert.AreEqual(toPiece, received.Count);
             Assert.AreEqual(toUnit, forUnit.Count);
         }
@@ -164,7 +164,7 @@ namespace RunSystem.Tests
             WagonPartData piece = Piece();
             SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
             Place(piece, 2, 2);
-            layout.RefreshRules();
+            layout.Rules.Refresh();
             PartBody target = Body(20d);
             target.Status.TryAdd(given, 1d, null);
             Shot shot = NewShot(1, target);
@@ -314,7 +314,7 @@ namespace RunSystem.Tests
             SetField(first, "rules", new List<PieceRule> { Rule(new WideReachEffect()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
-            layout.RefreshRules();
+            layout.Rules.Refresh();
             Assert.IsTrue(layout.Placed[0].Rules.HasWideReach);
             layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
             Assert.AreEqual(2, layout.Placed.Count);
@@ -389,7 +389,7 @@ namespace RunSystem.Tests
             WagonPartData second = Piece();
             PlacedPart a = Place(first, 2, 2);
             PlacedPart b = Place(second, 3, 2);
-            List<List<PlacedPart>> groups = layout.GetFusionGroups(new[] { Recipe(Piece(), first, second) });
+            List<List<PlacedPart>> groups = layout.Fusion.GetGroups(new[] { Recipe(Piece(), first, second) });
             Assert.AreEqual(1, groups.Count);
             CollectionAssert.AreEquivalent(new[] { a, b }, groups[0]);
             Assert.AreEqual(2, layout.Placed.Count);
@@ -405,7 +405,7 @@ namespace RunSystem.Tests
             PlacedPart part = Place(first, 2, 2);
             Place(second, x, 2);
             if (locked) layout.ToggleLock(part);
-            Assert.AreEqual(0, layout.GetFusionGroups(new[] { Recipe(Piece(), first, second) }).Count);
+            Assert.AreEqual(0, layout.Fusion.GetGroups(new[] { Recipe(Piece(), first, second) }).Count);
         }
 
         // 정해진 판을 채우면 변하고 그전에는 그대로다
@@ -441,7 +441,7 @@ namespace RunSystem.Tests
             SetField(piece, "rules", new List<PieceRule> { Rule(Stat(EStatType.Thorns, 2d)), Rule(cap) });
             Place(booster, 2, 2);
             PlacedPart part = Place(piece, 3, 2);
-            layout.RefreshRules();
+            layout.Rules.Refresh();
             Assert.AreEqual(4d, part.Rules.Thorns, 0.0001d);
             Assert.AreEqual(15d, part.Rules.Get(EStatType.DamageCap), 0.0001d);
         }
@@ -457,16 +457,16 @@ namespace RunSystem.Tests
             PlacedPart giver = Place(piece, 2, 2);
             WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
-            layout.SetRival(rival);
-            rival.SetRival(layout);
-            layout.RefreshRules();
-            rival.RefreshRules();
+            layout.Rules.SetRival(rival.Board);
+            rival.Rules.SetRival(layout.Board);
+            layout.Rules.Refresh();
+            rival.Rules.Refresh();
             PartBody poisoned = Body(20d);
             poisoned.Status.TryAdd(EStatus.Poison, 1d, giver, 0f, 20);
             Assert.AreEqual(1.5d, HitRate(rival.Placed[0], poisoned), 0.0001d);
             Assert.AreEqual(1d, HitRate(giver, poisoned), 0.0001d);
             typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(giver.Duel, true);
-            rival.RefreshRules();
+            rival.Rules.Refresh();
             Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
         }
 
@@ -481,14 +481,14 @@ namespace RunSystem.Tests
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
-            layout.RefreshRules();
+            layout.Rules.Refresh();
             Hit hit = new Hit();
             hit.Begin(null);
             near.Rules.ModifyHit(hit);
             Assert.AreEqual(giver, hit.Guardian);
             Assert.AreEqual(0.5d, hit.GuardRatio, 0.0001d);
             Assert.AreEqual(giver, near.Rules.RedirectStatus());
-            Assert.AreEqual(far, far.Rules.RedirectStatus());
+            Assert.IsNull(far.Rules.RedirectStatus());
         }
 
         // 그 기물이 맞을 때 효과들이 정한 피해 배율을 구한다
@@ -522,7 +522,6 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "wagon", item.AddComponent<Wagon>());
             SetField(body, "events", new DuelEvents());
             body.Repair(hp);
             return body;

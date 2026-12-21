@@ -185,13 +185,13 @@ namespace PieceEditor
         /// <param name="giver">주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <returns>돕는지</returns>
-        private static bool Helps(PlacedPart giver, PlacedPart receiver)
+        private bool Helps(PlacedPart giver, PlacedPart receiver)
         {
-            foreach (PieceRule rule in giver.Data.Rules) if (IsNear(rule.Area) && rule.Affects(giver, receiver)) return true;
+            foreach (PieceRule rule in giver.Data.Rules) if (IsNear(rule.Area) && rule.Affects(giver, receiver, layout.Board)) return true;
             foreach (PieceAbility ability in giver.Data.Abilities)
             {
-                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(giver, receiver, ability.TriggerArea)) return true;
+                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
+                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;
             }
             return false;
         }

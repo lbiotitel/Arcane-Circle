@@ -7,16 +7,17 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차에 놓인 기물 하나의 몸, 자기 체력·보호막을 들고 효과를 직접 받으며 맞은 피해는 마차에 넘겨 나누게 한다 (0이 되면 대결이 끝날 때까지 부서진다)
+    // 마차에 놓인 기물 하나의 몸, 자기 체력·보호막을 들고 효과를 직접 받으며 맞은 것은 알려서 마차가 나누게 한다 (0이 되면 대결이 끝날 때까지 부서진다)
     public class PartBody : MonoBehaviour, IDamageable, IStatusTarget
     {
         private const float BODY_HEIGHT = 1f;      // 판정 상자 높이 (m)
         private const float AIM_HEIGHT = 0.45f;    // 바닥에서 노릴 지점까지 높이 (m)
         private const float BODY_INSET = 0.86f;    // 차지 칸에서 판정 상자가 채우는 비율 (옆 기물과 겹치지 않게)
 
-        private Wagon wagon;
         private DuelEvents events;   // 회복과 보호막을 알릴 사건 줄
-        public double HpScale => wagon != null ? wagon.HpScale : 1d;   // 시트 체력을 대결 체력으로 바꾸는 배율
+        private EDuelSide side;      // 실린 마차의 진영
+        public event Action<PartBody, DamageContext> OnHit;   // 공격에 맞음, 마차가 받아 피해를 나눈다
+        public event Action<PartBody, double> OnDrained;      // 대가로 체력을 잃어야 함, 마차가 받아 깎는다
         private readonly List<BoxCollider> bodies = new List<BoxCollider>();   // 네모난 기물은 하나, 빈 칸이 있는 모양은 칸마다 하나
         private Transform center;
 
@@ -32,6 +33,7 @@ namespace WagonSystem
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
+        public double HpScale { get; private set; } = 1d;   // 시트 체력을 대결 체력으로 바꾸는 배율
         public float HpRatio => MaxHp > 0d ? (float)(Hp / MaxHp) : 0f;
         private readonly Recovery recovery = new Recovery();   // 이번 회복, 회복할 때마다 다시 적는다
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
@@ -44,22 +46,21 @@ namespace WagonSystem
         public float HalfDepth { get; private set; }   // 앞뒤 절반 폭 (m)
         public Transform TargetPoint => center;
         public Vector3 Position => transform.position;
-        public bool IsTargetable => Hp > 0d && bodies.Count > 0 && bodies[0].enabled && wagon.IsTargetable;
+        public bool IsTargetable => Hp > 0d && bodies.Count > 0 && bodies[0].enabled && gameObject.activeInHierarchy;
 
-        /// <summary>기물과 마차, 모형을 받아 스탯과 행동, 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
+        /// <summary>기물과 모형을 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
-        /// <param name="owner">기물을 실은 마차</param>
         /// <param name="model">기물 모형</param>
-        public void Init(PlacedPart part, RunnerWagon owner, Transform model)
+        /// <param name="duelEvents">대결의 사건 줄</param>
+        /// <param name="duelSide">실린 마차의 진영</param>
+        public void Init(PlacedPart part, Transform model, DuelEvents duelEvents, EDuelSide duelSide)
         {
             Part = part;
-            wagon = owner.WagonEntity;
-            events = owner.Events;
             Model = model;
-            gameObject.layer = owner.gameObject.layer;
+            events = duelEvents;
+            side = duelSide;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
             statusStats = new StatusStatApplier(Status, Stats);
-            Action = part.Data.CreateAction(this, owner);
             Vector2 size = (Vector2)part.Size * WagonGrid.CELL_SIZE;
             HalfWidth = size.x * 0.5f;
             HalfDepth = size.y * 0.5f;
@@ -68,6 +69,13 @@ namespace WagonSystem
             center = new GameObject("AimPoint").transform;
             center.SetParent(transform, false);
             center.localPosition = Vector3.up * AIM_HEIGHT;
+        }
+
+        /// <summary>포탑의 공격이나 막사의 소환을 붙인다.</summary>
+        /// <param name="action">행동, 없으면 null</param>
+        public void SetAction(IPartAction action)
+        {
+            Action = action;
         }
 
         /// <summary>상점에서 집어 들면 자리의 모형을 숨기고, 놓으면 숨긴 것만 되돌린다.</summary>
@@ -141,8 +149,10 @@ namespace WagonSystem
 
         /// <summary>최대 체력을 정하고 가득 채워 고친다 (보호막·무적은 사라진다).</summary>
         /// <param name="maxHp">최대 체력</param>
-        public void Repair(double maxHp)
+        /// <param name="hpScale">시트 체력에 곱한 배율</param>
+        public void Repair(double maxHp, double hpScale = 1d)
         {
+            HpScale = hpScale;
             MaxHp = maxHp;
             Hp = maxHp;
             Part.Duel.IsBroken = maxHp <= 0d;
@@ -178,14 +188,14 @@ namespace WagonSystem
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
         public void TakeDamage(DamageContext context)
         {
-            wagon.Strike(this, context);
+            OnHit?.Invoke(this, context);
         }
 
         /// <summary>보호막을 거치지 않고 체력을 잃는다 (대가로 내는 체력).</summary>
         /// <param name="amount">잃을 양</param>
         public void Lose(double amount)
         {
-            wagon.Drain(this, amount);
+            OnDrained?.Invoke(this, amount);
         }
 
         /// <summary>보호막, 체력 순서로 깎고 0이 되면 부서진 것으로 표시한다.</summary>
@@ -219,7 +229,7 @@ namespace WagonSystem
             double before = Hp;
             double left = Restore(amount);
             OnHpChanged?.Invoke(this);
-            if (Hp > before) events.Raise(new DuelEvent(ETrigger.Restored, wagon.Side, Part, Position, null, Hp - before));
+            if (Hp > before) events.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
             if (left > 0d && Hp > 0d && recovery.KeepsExtra) AddShield(left);
         }
 
@@ -254,7 +264,7 @@ namespace WagonSystem
         {
             if (Hp <= 0d || amount <= 0d) return;
             SetShield(Shield + amount);
-            events.Raise(new DuelEvent(ETrigger.Shielded, wagon.Side, Part, Position, null, amount));
+            events.Raise(new DuelEvent(ETrigger.Shielded, side, Part, Position, null, amount));
         }
 
         /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>

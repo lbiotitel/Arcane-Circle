@@ -22,7 +22,7 @@ namespace WagonSystem
             EDuelSide side = context.Runner.SideOf(context.Team);
             foreach (PartBody body in context.Rival.Bodies)
             {
-                if (body == broken || body.Part.Duel.IsBroken || !WagonLayout.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
+                if (body == broken || body.Part.Duel.IsBroken || !PieceArea.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
                 context.Events.Raise(new DuelEvent(ETrigger.StatusApplied, side, context.Owner, body.Position, body, 1d, EStatus.Poison));
             }

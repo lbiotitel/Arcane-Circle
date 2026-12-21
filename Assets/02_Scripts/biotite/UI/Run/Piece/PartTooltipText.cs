@@ -203,7 +203,7 @@ namespace UISystem
         private static string Received(WagonLayout layout, PlacedPart part)
         {
             List<(PlacedPart giver, PieceRule rule)> received = new List<(PlacedPart giver, PieceRule rule)>();
-            layout.GetReceivedRules(part, received);
+            layout.Rules.GetReceivedRules(part, received);
             StringBuilder text = new StringBuilder();
             foreach ((PlacedPart giver, PieceRule rule) in received)
             foreach (PieceEffect effect in rule.Effects)
@@ -211,7 +211,7 @@ namespace UISystem
                 string line = rule.Describe(effect, giver.Rules.Power);
                 if (effect is StatEffect stat)
                 {
-                    StatModifier given = stat.Evaluate(rule, layout, giver);
+                    StatModifier given = stat.Evaluate(rule, layout.Board, layout.Rules.Rival, giver);
                     if (given.Value == 0d) continue;
                     line = stat.Line(given);
                 }
@@ -240,8 +240,8 @@ namespace UISystem
         {
             if (AbilityText.TargetsTriggerPart(ability))
                 return ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea != ENeighborArea.Self
-                    && PartFilter.Matches(part.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(giver, part, ability.TriggerArea);
-            return ability.TargetArea != ENeighborArea.Self && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(giver, part, ability.TargetArea);
+                    && PartFilter.Matches(part.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, part, ability.TriggerArea);
+            return ability.TargetArea != ENeighborArea.Self && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, part, ability.TargetArea);
         }
 
         /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>

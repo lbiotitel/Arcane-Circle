@@ -15,8 +15,7 @@ namespace WagonSystem
         public bool IsLocked { get; internal set; }             // 합체하지 않게 잠갔는지
         public int Growth { get; internal set; } = 1;           // 성장형 보너스가 쌓인 횟수 (놓을 때 1, 판마다 +1)
 
-        public WagonLayout Layout { get; internal set; }            // 놓인 마차 조립 모델, 규칙을 계산할 때 채운다
-        public PartRules Rules { get; }                             // 걸린 규칙과 효과
+        public PartRules Rules { get; } = new PartRules();          // 걸린 규칙과 효과
         public PartDuelState Duel { get; } = new PartDuelState();   // 대결 중 상태
 
         public BarracksPieceData UnitPiece => (Rules.Model != null && Rules.Model.Data is BarracksPieceData model ? model : Data) as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물
@@ -35,7 +34,13 @@ namespace WagonSystem
             Data = data;
             Position = position;
             Rotation = rotation;
-            Rules = new PartRules(this);
+        }
+
+        /// <summary>기물 스탯을 능력 수치 증가에 맞춰 모은다.</summary>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void AppendStats(List<StatModifier> result)
+        {
+            foreach (StatModifier stat in Data.Stats) result.Add(new StatModifier(stat.Type, stat.ModType, stat.Value * Rules.Power));
         }
 
         /// <summary>이번 대결에만 쓰는 강화와 상태이상을 없앤다.</summary>

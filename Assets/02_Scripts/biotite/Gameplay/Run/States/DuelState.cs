@@ -28,7 +28,7 @@ namespace RunStates
             decided = false;
             flow = CancellationTokenSource.CreateLinkedTokenSource(context.Wagon.destroyCancellationToken);
             context.Treadmill.Speed = context.WalkSpeed();
-            context.WagonEntity.Refill();
+            context.Wagon.Refill();
             context.Duel.OnEnemyWrecked += HandleEnemyWrecked;
             context.WagonEntity.OnDied += HandleWagonDied;
             context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
@@ -76,7 +76,7 @@ namespace RunStates
             context.PartGold = context.Layout.GetRoundGold();   // 기물을 고치기 전에 부서졌는지 본다
             context.Won = true;
             context.Duel.SetFighting(false);
-            context.WagonEntity.Refill();
+            context.Wagon.Refill();
             context.Duel.Collapse();
             LeaveAsync(flow.Token).Forget();
         }

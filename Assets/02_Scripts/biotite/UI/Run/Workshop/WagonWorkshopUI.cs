@@ -208,7 +208,7 @@ namespace UISystem
         private void ShowFusions()
         {
             if (layout == null || !isActiveAndEnabled) return;
-            fusionLinks.Show(layout, layout.GetFusionGroups(fusions));
+            fusionLinks.Show(layout, layout.Fusion.GetGroups(fusions));
         }
 
         /// <summary>창고 기물을 같은 기물끼리 묶어 패의 블록 하나(첫 창고 번호·개수)으로 그린다.</summary>
@@ -235,7 +235,7 @@ namespace UISystem
         /// <param name="position">포인터 화면 좌표</param>
         private void BeginPlacedDrag(PlacedPart part, Vector2 position)
         {
-            if (!layout.CanLift(part)) return;
+            if (!layout.Board.CanLift(part)) return;
             pointer = position;
             StartDrag(EDragSource.Placed, part.Data, part, -1);
             SetLiftedBody(wagon.FindBody(part));
@@ -270,7 +270,7 @@ namespace UISystem
         {
             if (dragData != null) return;
             linkedPart = null;
-            board.SetFusable(data != null ? layout.GetFusable(data, fusions) : null);
+            board.SetFusable(data != null ? layout.Fusion.GetFusable(data, fusions) : null);
             board.Refresh();
         }
 
@@ -288,7 +288,7 @@ namespace UISystem
             dragRotation = placed != null ? placed.Rotation : 0;
             HideTooltip();
             linkedPart = null;
-            board.SetFusable(layout.GetFusable(data, fusions, placed));
+            board.SetFusable(layout.Fusion.GetFusable(data, fusions, placed));
             board.SetEmptyVisible(data.Kind == EWagonPartKind.Plank);
             if (source != EDragSource.Shop) shopUI.ShowSellHint(data, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
@@ -313,7 +313,7 @@ namespace UISystem
         /// <returns>꺼내는 것인지</returns>
         private bool IsTakingOut(Vector2Int cell)
         {
-            return !layout.CanPlace(dragData, cell, dragRotation, dragPlaced) && layout.IsOffDeck(dragData, cell, dragRotation, dragPlaced);
+            return !layout.CanPlace(dragData, cell, dragRotation, dragPlaced) && layout.Board.IsOffDeck(dragData, cell, dragRotation, dragPlaced);
         }
 
         /// <summary>마차 위면 놓일 칸에 유령을, 그 밖이면 포인터에 든 모형을 띄우고, 창고나 거북 위면 그곳을 밝힌다.</summary>
@@ -340,7 +340,7 @@ namespace UISystem
             if (linkedPart == part) return;
             linkedPart = part;
             if (part == null) board.Refresh();
-            else board.ShowLinks(new PieceLinks(layout, part, dragPlaced), part);
+            else board.ShowLinks(new PieceLinks(layout.Board, part, dragPlaced), part);
         }
 
         /// <summary>끄는 기물을 그 자리에 놓았을 때의 효과를 미리 보인다.</summary>
@@ -417,7 +417,7 @@ namespace UISystem
         /// <returns>기물, 없으면 null</returns>
         private PlacedPart PartAt(Vector2 screenPosition)
         {
-            return TryGetBoardCell(screenPosition, Vector2Int.one, out Vector2Int cell) ? layout.GetPartAt(cell) : null;
+            return TryGetBoardCell(screenPosition, Vector2Int.one, out Vector2Int cell) ? layout.Board.GetPartAt(cell) : null;
         }
 
         /// <summary>포인터가 UI 위가 아니면 조립판에서 칸을 구한다.</summary>

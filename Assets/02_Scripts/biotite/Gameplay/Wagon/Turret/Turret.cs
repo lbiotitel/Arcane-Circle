@@ -109,11 +109,11 @@ namespace WagonSystem
         /// <summary>기물 스탯(타워는 마차로 가서 뺀다)·강화·받은 이웃 보너스를 모은다.</summary>
         private void CollectBonuses()
         {
-            if (Part.Data.IsTower) bonuses.Clear();
-            else layout.GetPieceStats(Part, bonuses);
-            layout.AppendBoostStats(Part, bonuses);
-            layout.GetReceivedBonuses(Part, bonuses);
-            bonuses.RemoveAll(stat => WagonLayout.IsPartStat(stat.Type));
+            bonuses.Clear();
+            if (!Part.Data.IsTower) Part.AppendStats(bonuses);
+            Part.Boosts.AppendTo(bonuses);
+            layout.Rules.GetReceivedBonuses(Part, bonuses);
+            bonuses.RemoveAll(stat => PartRules.IsPartStat(stat.Type));
         }
 
         /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>
@@ -318,7 +318,7 @@ namespace WagonSystem
         {
             Wagon hostile = FindHostileWagon();
             if (Role == ETurretRole.AntiUnit) hostile = null;   // 대인은 기물을 노리지 않는다
-            PartBody marked = hostile?.FindTargeted();
+            PartBody marked = hostile?.Lineup.FindTargeted();
             if (marked != null) return marked;
             ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Rules.Aim) : null;
             if (aimed != null) return aimed;

@@ -191,7 +191,7 @@ namespace RunSystem
         {
             statApplier.Apply(layout);
             wagon.WagonStats.RefreshActions();
-            wagonEntity.Refill();
+            wagon.Refill();
         }
 
         /// <summary>구독을 풀고 Presenter·시간 배율을 정리한다.</summary>

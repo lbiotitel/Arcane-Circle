@@ -28,24 +28,33 @@ namespace WagonSystem
         /// <summary>그 기물에 규칙이 걸리는지 확인한다.</summary>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="receiver">받을 기물</param>
+        /// <param name="board">두 기물이 놓인 바닥판</param>
         /// <returns>걸리는지</returns>
-        public bool Affects(PlacedPart giver, PlacedPart receiver)
+        public bool Affects(PlacedPart giver, PlacedPart receiver, WagonBoard board)
+        {
+            return Accepts(receiver, board) && PieceArea.IsInArea(giver, receiver, area);
+        }
+
+        /// <summary>자리와 상관없이 그 기물이 규칙을 받을 조건에 맞는지 확인한다.</summary>
+        /// <param name="receiver">받을 기물</param>
+        /// <param name="board">받을 기물이 놓인 바닥판</param>
+        /// <returns>맞는지</returns>
+        public bool Accepts(PlacedPart receiver, WagonBoard board)
         {
             WagonPartData data = receiver.Data;
             if (data.Kind == EWagonPartKind.Plank || (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags))) return false;
             if (grades.Count > 0 && !grades.Contains(data.Grade)) return false;
             if (!string.IsNullOrEmpty(nameKey) && !data.DisplayName.Contains(nameKey)) return false;
-            if (duplicatesOnly && (receiver.Layout == null || receiver.Layout.Placed.Count(other => other.Data == data) < 2)) return false;
-            return WagonLayout.IsInArea(giver, receiver, area);
+            return !duplicatesOnly || (board.Placed.Contains(receiver) && board.Placed.Count(other => other.Data == data) >= 2);
         }
 
         /// <summary>효과의 수치에 곱할 개수를 센다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <returns>개수, 세지 않는 규칙이면 1</returns>
-        public double GetAmount(WagonLayout layout, PlacedPart giver)
+        public double GetAmount(WagonBoard board, PlacedPart giver)
         {
-            return per.Count(layout, giver);
+            return per.Count(board, giver);
         }
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>

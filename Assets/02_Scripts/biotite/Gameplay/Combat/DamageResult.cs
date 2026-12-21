@@ -29,5 +29,13 @@ namespace Combat
             Kind = kind;
             HitWeight = hitWeight;
         }
+
+        /// <summary>피해량만 바꾼 결과를 만든다 (실제로 깎인 양을 적을 때 쓴다).</summary>
+        /// <param name="amount">피해량</param>
+        /// <returns>바꾼 결과</returns>
+        public DamageResult WithAmount(double amount)
+        {
+            return new DamageResult(amount, IsCritical, IsKnockback, Attacker, IsStatus, Kind, HitWeight);
+        }
     }
 }

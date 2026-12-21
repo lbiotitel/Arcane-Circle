@@ -35,38 +35,38 @@ namespace WagonSystem
         }
 
         /// <summary>조립 상태만으로 셀 수 있는 개수를 구한다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">바닥판</param>
         /// <param name="owner">규칙이나 능력을 가진 기물</param>
         /// <returns>곱할 개수</returns>
-        public double Count(WagonLayout layout, PlacedPart owner)
+        public double Count(WagonBoard board, PlacedPart owner)
         {
             if (source == EAmountSource.One) return 1d;
             if (source == EAmountSource.Rounds) return Convert(owner.Growth - 1);
-            if (source == EAmountSource.DistinctKindCount) return Convert(CountDistinct(layout));
-            if (source == EAmountSource.AdjacentAlone) return CountAdjacent(layout, owner) == 1 ? 1d : 0d;
+            if (source == EAmountSource.DistinctKindCount) return Convert(CountDistinct(board));
+            if (source == EAmountSource.AdjacentAlone) return CountAdjacent(board, owner) == 1 ? 1d : 0d;
             double raw = 0d;
-            foreach (PlacedPart part in layout.Placed) raw += CountPart(part, owner);
+            foreach (PlacedPart part in board.Placed) raw += CountPart(part, owner);
             return Convert(raw);
         }
 
         /// <summary>맞닿은 기물을 센다 (판자 제외).</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">바닥판</param>
         /// <param name="owner">가운데 기물</param>
         /// <returns>기물 수</returns>
-        private static int CountAdjacent(WagonLayout layout, PlacedPart owner)
+        private static int CountAdjacent(WagonBoard board, PlacedPart owner)
         {
             int count = 0;
-            foreach (PlacedPart part in layout.Placed) if (part != owner && !part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
+            foreach (PlacedPart part in board.Placed) if (part != owner && !part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
             return count;
         }
 
         /// <summary>그 종류 기물 중 이름이 다른 것을 센다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="board">바닥판</param>
         /// <returns>이름 가짓수</returns>
-        private int CountDistinct(WagonLayout layout)
+        private int CountDistinct(WagonBoard board)
         {
             System.Collections.Generic.HashSet<WagonPartData> names = new System.Collections.Generic.HashSet<WagonPartData>();
-            foreach (PlacedPart part in layout.Placed) if (!part.Duel.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
+            foreach (PlacedPart part in board.Placed) if (!part.Duel.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
             return names.Count;
         }
 
@@ -94,15 +94,15 @@ namespace WagonSystem
                 case EAmountSource.TagCount:
                     return part.Data.HasTag(tag) ? 1d : 0d;
                 case EAmountSource.AdjacentKindCount:
-                    return part.Data.Kind == kind && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
+                    return part.Data.Kind == kind && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
                 case EAmountSource.AdjacentTagCount:
-                    return part.Data.HasTag(tag) && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
+                    return part.Data.HasTag(tag) && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
                 case EAmountSource.PartCount:
                     return part.Data.Kind != EWagonPartKind.Plank ? 1d : 0d;
                 case EAmountSource.RowNameCount:
-                    return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && WagonLayout.IsInArea(owner, part, ENeighborArea.Row) ? 1d : 0d;
+                    return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && PieceArea.IsInArea(owner, part, ENeighborArea.Row) ? 1d : 0d;
                 case EAmountSource.AdjacentAttack:
-                    return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
+                    return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
                 default:
                     return 0d;
             }

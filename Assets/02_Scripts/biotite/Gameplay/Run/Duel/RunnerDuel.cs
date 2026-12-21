@@ -92,16 +92,16 @@ namespace RunSystem
             map = rules;
             playerSide.Add(playerEntity);
             ScaleHp(playerEntity);
-            playerEntity.OnDamaged += HandlePlayerDamaged;
+            playerEntity.OnStruck += HandlePlayerStruck;
             playerEntity.OnReflected += HandleReflected;
             enemyEntity.OnReflected += HandleReflected;
-            enemyEntity.OnDamaged += HandleEnemyDamaged;
+            enemyEntity.OnStruck += HandleEnemyStruck;
             enemyEntity.OnDied += HandleEnemyDied;
             enemyWagon.OnUnitDamaged += HandleEnemyUnitDamaged;
             playerWagon.OnUnitDamaged += HandlePlayerUnitDamaged;
             abilities.OnFired += HandleAbilityFired;
-            playerEntity.SetFrontSide(1f);
-            enemyEntity.SetFrontSide(-1f);
+            playerEntity.Lineup.FrontSide = 1f;
+            enemyEntity.Lineup.FrontSide = -1f;
             enemyWagon.Init(road, events, EDuelSide.Enemy);
             playerEntity.OnPartBroken += HandlePlayerPartBroken;   // 부서진 마차가 자기 보너스를 다시 건 다음에 불리게 Init 뒤에 구독한다
             enemyEntity.OnPartBroken += HandleEnemyPartBroken;
@@ -113,7 +113,7 @@ namespace RunSystem
         {
             if (playerEntity != null)
             {
-                playerEntity.OnDamaged -= HandlePlayerDamaged;
+                playerEntity.OnStruck -= HandlePlayerStruck;
                 playerEntity.OnReflected -= HandleReflected;
                 playerEntity.OnPartBroken -= HandlePlayerPartBroken;
             }
@@ -126,7 +126,7 @@ namespace RunSystem
                 enemyWagon.OnUnitDamaged -= HandleEnemyUnitDamaged;
             }
             if (enemyEntity == null) return;
-            enemyEntity.OnDamaged -= HandleEnemyDamaged;
+            enemyEntity.OnStruck -= HandleEnemyStruck;
             enemyEntity.OnReflected -= HandleReflected;
             enemyEntity.OnPartBroken -= HandleEnemyPartBroken;
             enemyEntity.OnDied -= HandleEnemyDied;
@@ -188,7 +188,7 @@ namespace RunSystem
             enemyWagon.Rebuild(layout, playerSide, enemySide, false);
             new WagonStatApplier(enemyEntity.Stats).Apply(layout);
             enemyWagon.WagonStats.RefreshActions();
-            enemyEntity.Refill();
+            enemyWagon.Refill();
             enemySide.Add(enemyEntity);
         }
 
@@ -263,22 +263,24 @@ namespace RunSystem
         }
 
         /// <summary>플레이어 마차가 맞은 연출을 띄운다.</summary>
-        /// <param name="entity">맞은 마차</param>
+        /// <param name="body">맞은 기물, 차체면 null</param>
         /// <param name="result">받은 피해</param>
-        private void HandlePlayerDamaged(Entity entity, DamageResult result)
+        /// <param name="broke">그 기물이 부서졌는지</param>
+        private void HandlePlayerStruck(PartBody body, DamageResult result, bool broke)
         {
-            RaiseHit(EDuelSide.Enemy, playerEntity.Struck, result, playerEntity.BrokeStruck);
-            PlayHit(playerWagon, playerEntity, result);
+            RaiseHit(EDuelSide.Enemy, body, result, broke);
+            PlayHit(playerWagon, body, result);
         }
 
         /// <summary>적 마차가 맞은 피해를 모으고 맞은 연출을 띄운다.</summary>
-        /// <param name="entity">맞은 마차</param>
+        /// <param name="body">맞은 기물, 차체면 null</param>
         /// <param name="result">받은 피해</param>
-        private void HandleEnemyDamaged(Entity entity, DamageResult result)
+        /// <param name="broke">그 기물이 부서졌는지</param>
+        private void HandleEnemyStruck(PartBody body, DamageResult result, bool broke)
         {
             Record(result, false);
-            RaiseHit(EDuelSide.Player, enemyEntity.Struck, result, enemyEntity.BrokeStruck);
-            PlayHit(enemyWagon, enemyEntity, result);
+            RaiseHit(EDuelSide.Player, body, result, broke);
+            PlayHit(enemyWagon, body, result);
         }
 
         /// <summary>적 병사가 맞은 피해를 모은다.</summary>
@@ -339,7 +341,7 @@ namespace RunSystem
             if (sharing) return;
             Wagon other = (side == EDuelSide.Player ? enemyWagon : playerWagon).WagonEntity;
             sharing = true;
-            foreach (PartBody linked in other.Parts)
+            foreach (PartBody linked in other.Lineup.All)
             {
                 double ratio = linked.Stats.GetValue(EStatType.DamageShare);
                 if (linked.Hp > 0d && ratio > 0d) linked.TakeDamage(new DamageContext(amount * ratio, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
@@ -382,13 +384,12 @@ namespace RunSystem
 
         /// <summary>맞은 기물이나 요새에 맞은 연출을 틀고 맞는 소리를 낸다.</summary>
         /// <param name="wagon">맞은 마차 모형</param>
-        /// <param name="entity">맞은 마차</param>
+        /// <param name="body">맞은 기물, 차체면 null</param>
         /// <param name="result">피해 결과</param>
-        private void PlayHit(RunnerWagon wagon, Wagon entity, DamageResult result)
+        private void PlayHit(RunnerWagon wagon, PartBody body, DamageResult result)
         {
-            PartBody struck = entity.Struck;
-            wagon.Animation.PlayHit(struck, result);
-            if (result.Amount > 0d) damageText.Show((struck != null ? struck.TargetPoint : entity.TargetPoint).position, result, entity == playerEntity);
+            wagon.Animation.PlayHit(body, result);
+            if (result.Amount > 0d) damageText.Show((body != null ? body.TargetPoint : wagon.WagonEntity.TargetPoint).position, result, wagon == playerWagon);
             if (result.HitWeight > 0) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
         }
 
@@ -396,7 +397,7 @@ namespace RunSystem
         /// <param name="body">부서진 기물</param>
         private void HandlePlayerPartBroken(PartBody body)
         {
-            if (enemyWagon.Layout.Rival != null) enemyWagon.WagonStats.Refresh();
+            if (enemyWagon.Layout.Rules.Rival != null) enemyWagon.WagonStats.Refresh();
         }
 
         /// <summary>우리 기물의 능력이 발동했으면 알린다.</summary>
@@ -412,7 +413,7 @@ namespace RunSystem
         /// <param name="body">부서진 기물</param>
         private void HandleEnemyPartBroken(PartBody body)
         {
-            if (playerWagon.Layout.Rival != null) playerWagon.WagonStats.Refresh();
+            if (playerWagon.Layout.Rules.Rival != null) playerWagon.WagonStats.Refresh();
         }
 
         /// <summary>적 마차가 부서졌음을 알린다.</summary>

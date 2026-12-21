@@ -17,24 +17,24 @@ namespace WagonSystem
         public IReadOnlyList<PlacedPart> Givers => givers;           // 효과를 주거나 발동·수치를 돕는 기물
 
         /// <summary>기물의 연결을 모두 찾는다.</summary>
-        /// <param name="layout">조립 모델</param>
+        /// <param name="board">바닥판</param>
         /// <param name="part">볼 기물, 아직 안 놓은 기물이어도 된다</param>
         /// <param name="ignore">없는 셈 칠 기물 (옮기는 중인 원래 자리), 없으면 null</param>
-        public PieceLinks(WagonLayout layout, PlacedPart part, PlacedPart ignore = null)
+        public PieceLinks(WagonBoard board, PlacedPart part, PlacedPart ignore = null)
         {
             HashSet<ENeighborArea> areas = new HashSet<ENeighborArea>();
             foreach (WagonPartData data in SourcesOf(part)) CollectAreas(data, areas);
-            for (int i = 0; i < layout.GridSize.x * layout.GridSize.y; i++)
+            for (int i = 0; i < board.GridSize.x * board.GridSize.y; i++)
             {
-                Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
-                if (!layout.IsDeck(cell, ignore)) continue;
+                Vector2Int cell = new Vector2Int(i % board.GridSize.x, i / board.GridSize.x);
+                if (!board.IsDeck(cell, ignore)) continue;
                 if (Reaches(part, cell, areas)) cells.Add(cell);
             }
-            foreach (PlacedPart other in layout.Placed)
+            foreach (PlacedPart other in board.Placed)
             {
                 if (other == part || other == ignore) continue;
-                if (Gives(part, other)) receivers.Add(other);
-                if (Gives(other, part) || Feeds(other, part)) givers.Add(other);
+                if (Gives(part, other, board)) receivers.Add(other);
+                if (Gives(other, part, board) || Feeds(other, part)) givers.Add(other);
             }
         }
 
@@ -60,7 +60,7 @@ namespace WagonSystem
         /// <returns>닿는지</returns>
         private static bool Reaches(PlacedPart part, Vector2Int cell, HashSet<ENeighborArea> areas)
         {
-            foreach (ENeighborArea area in areas) if ((!part.Covers(cell) || area == ENeighborArea.OnTop) && WagonLayout.ReachesCell(part, cell, area)) return true;
+            foreach (ENeighborArea area in areas) if ((!part.Covers(cell) || area == ENeighborArea.OnTop) && PieceArea.ReachesCell(part, cell, area)) return true;
             return false;
         }
 
@@ -97,17 +97,18 @@ namespace WagonSystem
         /// <summary>앞 기물의 규칙이나 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
         /// <param name="giver">주는 기물</param>
         /// <param name="receiver">받는 기물</param>
+        /// <param name="board">바닥판</param>
         /// <returns>걸리는지</returns>
-        private static bool Gives(PlacedPart giver, PlacedPart receiver)
+        private static bool Gives(PlacedPart giver, PlacedPart receiver, WagonBoard board)
         {
             if (receiver.Data.Kind == EWagonPartKind.Plank) return false;
             foreach (WagonPartData data in SourcesOf(giver))
             {
-                foreach (PieceRule rule in data.Rules) if (rule.Affects(giver, receiver)) return true;
+                foreach (PieceRule rule in data.Rules) if (rule.Affects(giver, receiver, board)) return true;
                 foreach (PieceAbility ability in data.Abilities)
                 {
-                    if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                    if (ability.TargetsUnit && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
+                    if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
+                    if (ability.TargetsUnit && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
                 }
             }
             return false;
@@ -127,7 +128,7 @@ namespace WagonSystem
                 {
                     foreach (AbilityEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(owner, helper)) return true;
                     if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.TargetsUnit) continue;
-                    if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(owner, helper, ability.TriggerArea)) return true;
+                    if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(owner, helper, ability.TriggerArea)) return true;
                 }
             }
             return false;

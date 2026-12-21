@@ -18,6 +18,7 @@ namespace WagonSystem
 
         private readonly PlacedPart part;
         private readonly Transform building;   // 막사 기물 루트
+        private readonly WagonLayout layout;   // 막사가 놓인 조립 모델
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Wagon wagon;          // 행동력을 같이 쓰는 우리 마차
         private readonly DuelEvents events;    // 부대를 부른 것을 알릴 사건 줄
@@ -35,6 +36,7 @@ namespace WagonSystem
         {
             part = body.Part;
             building = body.transform;
+            layout = owner.Layout;
             army = owner.Army;
             wagon = owner.WagonEntity;
             events = owner.Events;
@@ -83,7 +85,7 @@ namespace WagonSystem
         public void RefreshStats()
         {
             bonusBuffer.Clear();
-            part.Layout.GetUnitBonuses(part, bonusBuffer);
+            layout.Rules.GetUnitBonuses(part, bonusBuffer);
             UnitBonusStats.RemoveModifier(bonusSource);
             foreach (StatModifier bonus in bonusBuffer)
             {

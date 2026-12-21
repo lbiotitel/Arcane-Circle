@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using WagonSystem;
 
@@ -70,7 +71,7 @@ namespace UISystem
             for (int i = 0; i < tiles.Count; i++)
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
-                bool deck = layout.IsDeck(cell);
+                bool deck = layout.Board.IsDeck(cell);
                 tiles[i].gameObject.SetActive(deck || showsEmpty);
                 Paint(tiles[i], deck ? deckColor : emptyColor);
             }
@@ -119,7 +120,7 @@ namespace UISystem
         private void Outline(PlacedPart part, Color main, Color swap)
         {
             PartBody body = wagon.FindBody(part);
-            Transform model = body != null ? body.transform : part.Layout == null && ghostModel != null ? ghostModel.transform : null;
+            Transform model = body != null ? body.transform : !layout.Placed.Contains(part) && ghostModel != null ? ghostModel.transform : null;
             if (model == null) return;
             if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
             outlines[outlineCount++].Show(model, main, swap);

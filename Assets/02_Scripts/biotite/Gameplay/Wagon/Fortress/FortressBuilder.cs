@@ -33,8 +33,8 @@ namespace WagonSystem
             data = fortress;
             layout = wagonLayout;
             root = parent;
-            HashSet<Vector2Int> cells = new HashSet<Vector2Int>(layout.Chassis);
-            foreach (Vector2Int cell in layout.Chassis) BuildDeckTile(cell);
+            HashSet<Vector2Int> cells = new HashSet<Vector2Int>(layout.Board.Chassis);
+            foreach (Vector2Int cell in layout.Board.Chassis) BuildDeckTile(cell);
             List<(PlacedPart part, Transform model)> planks = new List<(PlacedPart part, Transform model)>();
             foreach (PlacedPart part in layout.Placed)
             {

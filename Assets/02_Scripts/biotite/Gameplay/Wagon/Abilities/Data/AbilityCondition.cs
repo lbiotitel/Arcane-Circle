@@ -66,7 +66,7 @@ namespace WagonSystem
         private static int CountNeighbors(AbilityContext context)
         {
             int count = 0;
-            foreach (PartBody body in context.Team.Bodies) if (!body.Part.Duel.IsBroken && WagonLayout.IsInArea(context.Owner, body.Part, ENeighborArea.Adjacent)) count++;
+            foreach (PartBody body in context.Team.Bodies) if (!body.Part.Duel.IsBroken && PieceArea.IsInArea(context.Owner, body.Part, ENeighborArea.Adjacent)) count++;
             return count;
         }
 

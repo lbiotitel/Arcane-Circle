@@ -53,8 +53,8 @@ namespace WagonSystem
             Events.Open();
             teams[0] = player;
             teams[1] = enemy;
-            player.Layout.SetRival(enemy.Layout);
-            enemy.Layout.SetRival(player.Layout);
+            player.Layout.Rules.SetRival(enemy.Layout.Board);
+            enemy.Layout.Rules.SetRival(player.Layout.Board);
             foreach (DuelTeam team in teams)
             {
                 if (team.Wagon != null) team.Wagon.WagonStats.Refresh();
@@ -83,7 +83,7 @@ namespace WagonSystem
                 if (teams[i] == null) continue;
                 foreach (PlacedPart part in teams[i].Layout.Placed) part.ClearDuel();
                 if (teams[i].Wagon != null) teams[i].Wagon.WagonStats.Boosts.ClearDuel();
-                teams[i].Layout.SetRival(null);
+                teams[i].Layout.Rules.SetRival(null);
                 teams[i] = null;
             }
         }
@@ -150,7 +150,7 @@ namespace WagonSystem
         private double Weight(DuelEvent duelEvent)
         {
             if (duelEvent.Trigger != ETrigger.UnitDied) return 1d;
-            double after = teams[(int)duelEvent.Side].Layout.SumStat(EStatType.DeathDouble);
+            double after = teams[(int)duelEvent.Side].Layout.Rules.SumStat(EStatType.DeathDouble);
             return after > 0d && Clock >= after ? 2d : 1d;
         }
 
@@ -185,7 +185,7 @@ namespace WagonSystem
                 PieceAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
                 if (action != null) AddEntry(side, part, action, part.Rules.Power);
                 List<PieceAbility> borrowed = new List<PieceAbility>();   // 걸린 효과가 빌려 준 능력
-                part.Rules.CollectAbilities(borrowed);
+                part.Rules.CollectAbilities(part, team.Layout.Board, borrowed);
                 foreach (PieceAbility ability in borrowed) AddEntry(side, part, ability, part.Rules.Power);
             }
         }
@@ -344,7 +344,7 @@ namespace WagonSystem
             if (ability.TriggerSide != ETriggerSide.Both && ours != (ability.TriggerSide == ETriggerSide.Ours)) return false;
             if (ability.FiltersStatus && (duelEvent.Trigger == ETrigger.StatusApplied ? duelEvent.Status != ability.TriggerStatus : duelEvent.Target == null || !HadStatus(duelEvent.Target, ability.TriggerStatus))) return false;
             if (duelEvent.Part != null && !PartFilter.Matches(duelEvent.Part.Data, ability.TriggerKinds, ability.TriggerTags)) return false;
-            return !ours || entry.Owner == null || duelEvent.Part == null || WagonLayout.IsInArea(entry.Owner, duelEvent.Part, ability.TriggerArea);
+            return !ours || entry.Owner == null || duelEvent.Part == null || PieceArea.IsInArea(entry.Owner, duelEvent.Part, ability.TriggerArea);
         }
 
         /// <summary>조건·확률·골드를 확인하고 효과를 바로 또는 늦게 낸다.</summary>
@@ -415,7 +415,7 @@ namespace WagonSystem
             {
                 PlacedPart part = body.Part;
                 if (ability.TargetsSource && part != source) continue;
-                if (!part.Duel.IsBroken && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(owner, part, ability.TargetArea)) result.Add(body);
+                if (!part.Duel.IsBroken && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(owner, part, ability.TargetArea)) result.Add(body);
             }
             if (!ability.TargetsOne || result.Count < 2) return;
             PartBody picked = result[Random.Range(0, result.Count)];

@@ -51,7 +51,6 @@ namespace WagonSystem
 
         private readonly Hit hit = new Hit();   // 이번 피해, 맞을 때마다 다시 적는다
         private bool standUsed;         // 쓰러질 피해를 이미 버텼는지
-        private bool ignoringDefense;   // 상태이상·자폭 피해라 회피·버티기를 건너뛰는지
         public event Action OnFell;     // 쓰러져 싸움을 멈춤
 
         /// <summary>내보낸 마차의 편이 되고, 막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
@@ -187,9 +186,7 @@ namespace WagonSystem
         /// <summary>자폭한 병사가 스스로 쓰러진다.</summary>
         private void Explode()
         {
-            ignoringDefense = true;
-            TakeDamage(new DamageContext(MaxHp * 100d, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
-            ignoringDefense = false;
+            Receive(new DamageContext(MaxHp * 100d, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true), LoseHp);
         }
 
         /// <summary>준 피해만큼 규칙이 있으면 자기 체력을 회복한다.</summary>
@@ -232,38 +229,39 @@ namespace WagonSystem
             Refill();
         }
 
-        /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 보호막부터 깎고 남은 피해만 체력에서 뺀다.</summary>
+        /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 남은 피해를 받는다.</summary>
         /// <param name="amount">받은 피해</param>
         protected override void ApplyDamage(double amount)
         {
+            if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible) || Random.value < Stats.GetValue(EStatType.Evasion)) return;
+            hit.Begin(this);
+            Part.Rules.ModifyHit(hit);
             double shield = Stats.GetValue(EStatType.Shield);
-            if (!ignoringDefense && amount > 0d)
+            if (!standUsed && hit.Survives && amount - shield >= Hp)
             {
-                if (Status.HasFlag(EStatusFlag.Invincible)) return;
-                if (Random.value < Stats.GetValue(EStatType.Evasion)) return;
-                hit.Begin(this);
-                Part.Rules.ModifyHit(hit);
-                if (!standUsed && hit.Survives && amount - shield >= Hp)
-                {
-                    standUsed = true;
-                    amount = shield + System.Math.Max(0d, Hp - 1d);
-                }
+                standUsed = true;
+                amount = shield + System.Math.Max(0d, Hp - 1d);
             }
-            double blocked = System.Math.Min(shield, amount);
+            LoseHp(amount);
+        }
+
+        /// <summary>막거나 피하지 못하고 보호막부터 깎은 뒤 남은 만큼 체력을 잃는다.</summary>
+        /// <param name="amount">받은 피해</param>
+        private void LoseHp(double amount)
+        {
+            double blocked = System.Math.Min(Stats.GetValue(EStatType.Shield), amount);
             Stats.Decrease(EStatType.Shield, blocked);
-            base.ApplyDamage(amount - blocked);
+            Stats.Decrease(EStatType.Hp, amount - blocked);
         }
 
         /// <summary>걸린 상태이상의 시간을 재고 도트 피해를 받는다.</summary>
         private void TickStatus()
         {
-            ignoringDefense = true;
             foreach (StatusInstance dot in Status.Tick(Time.deltaTime))
             {
                 double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
-                if (amount > 0d) TakeDamage(new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, dot.Source, true, dot.Data.DamageKind));
+                if (amount > 0d) Receive(new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, dot.Source, true, dot.Data.DamageKind), LoseHp);   // 도트는 피하거나 버틸 수 없다
             }
-            ignoringDefense = false;
         }
 
         /// <summary>넉백이 터졌으면 상대 요새 반대쪽으로 밀려난다.</summary>
