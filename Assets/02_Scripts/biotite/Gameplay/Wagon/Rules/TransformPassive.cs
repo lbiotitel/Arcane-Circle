@@ -1,13 +1,11 @@
 using System;
 using Items;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 놓아 둔 채 정해진 판이 지나면 다른 기물로 변하는 효과
     [Serializable]
-    [MovedFrom(false, sourceClassName: "TransformEffect")]   // 에셋에 저장된 옛 이름
     public class TransformPassive : PassiveEffect
     {
         [SerializeField, Min(1)] private int rounds = 3;   // 변하기까지 놓아 둘 판 수

@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 기물의 체력을 고정 수치만큼 채우거나 최대 체력 비율만큼 깎는다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "HealthEffect")]   // 에셋에 저장된 옛 이름
     public class ChangeHpEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private float amount;         // 채울 체력 (시트 체력 단위)

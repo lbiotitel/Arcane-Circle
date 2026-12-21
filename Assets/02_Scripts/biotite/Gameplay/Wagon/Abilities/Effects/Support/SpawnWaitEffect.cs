@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 막사의 소환 대기 시간을 줄인다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "HastenEffect")]   // 에셋에 저장된 옛 이름
     public class SpawnWaitEffect : TriggerEffect
     {
         [SerializeField, Min(0.1f)] private float seconds = 1f;   // 줄이거나 늘릴 소환 대기 시간 (초)

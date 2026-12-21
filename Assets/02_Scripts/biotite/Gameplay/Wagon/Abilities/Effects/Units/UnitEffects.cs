@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
@@ -8,7 +7,6 @@ namespace WagonSystem
 
     // 병사를 정예로 만듦
     [Serializable]
-    [MovedFrom(false, sourceClassName: "PromoteEffect")]   // 에셋에 저장된 옛 이름
     public class PromoteUnitEffect : TriggerEffect
     {
         public override bool ShowsTarget => true;
@@ -53,7 +51,6 @@ namespace WagonSystem
 
     // 적 포탑·막사·병사 모두에게 잠깐 공포를 검 (짧게 되풀이해 기운처럼 쓴다)
     [Serializable]
-    [MovedFrom(false, sourceClassName: "DreadEffect")]   // 에셋에 저장된 옛 이름
     public class InflictFearEffect : TriggerEffect
     {
         [SerializeField, Min(0.1f)] private float duration = 0.6f;   // 공포가 남는 시간 (초), 되풀이 간격보다 길게

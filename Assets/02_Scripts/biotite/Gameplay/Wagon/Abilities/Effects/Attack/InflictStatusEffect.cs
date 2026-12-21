@@ -2,14 +2,12 @@ using System;
 using System.Collections.Generic;
 using Stats;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 using Object = UnityEngine.Object;
 
 namespace WagonSystem
 {
     // 맞은 대상이나 적 기물에게 상태이상을 건다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "StatusEffect")]   // 에셋에 저장된 옛 이름
     public class InflictStatusEffect : TriggerEffect
     {
         [SerializeField] private EStatus status;   // 걸 상태이상 종류

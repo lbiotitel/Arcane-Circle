@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 우리 편 그 종류 기물의 "N번마다" 횟수를 채운다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "ChargeEffect")]   // 에셋에 저장된 옛 이름
     public class AdvanceCountEffect : TriggerEffect
     {
         [SerializeField] private EWagonPartKind kind = EWagonPartKind.Support;   // 횟수를 채워 줄 기물 종류

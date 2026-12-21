@@ -2,13 +2,11 @@ using System;
 using System.Collections.Generic;
 using Stats;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 스탯을 올리는 효과, 성장형이면 놓은 뒤 지난 판만큼 쌓인다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "StatEffect")]   // 에셋에 저장된 옛 이름
     public class StatPassive : PassiveEffect
     {
         [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값

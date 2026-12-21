@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 중 가장 싼 기물을 부수고 그 능력을 이번 대결 동안 이어받는다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "SacrificeEffect")]   // 에셋에 저장된 옛 이름
     public class SacrificeCheapestEffect : TriggerEffect
     {
         [SerializeField, Min(1f)] private double multiplier = 2d;   // 이어받은 능력의 배율

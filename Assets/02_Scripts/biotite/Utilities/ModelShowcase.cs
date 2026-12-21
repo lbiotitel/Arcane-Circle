@@ -7,7 +7,6 @@ using Skills;
 using Stats;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -30,7 +29,7 @@ namespace WagonSystem
         private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
 
         [SerializeField] private TMP_FontAsset labelFont;
-        [SerializeField, FormerlySerializedAs("escortPrefab")] private GameObject unitPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
+        [SerializeField] private GameObject unitPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
 
         private readonly ResourceTable resources = new ResourceTable(new ResourceLoader());
         private bool loaded;

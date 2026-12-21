@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 막사가 이번 대결 동안 부르는 부대를 늘린다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "SquadGrowEffect")]   // 에셋에 저장된 옛 이름
     public class SquadSizeEffect : TriggerEffect
     {
         [SerializeField, Min(0)] private int add = 1;   // 부대에 더할 병사 수

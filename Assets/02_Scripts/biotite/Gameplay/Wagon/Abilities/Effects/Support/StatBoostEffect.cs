@@ -1,13 +1,11 @@
 using System;
 using Stats;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 기물이나 병사의 스탯을 올린다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "BoostEffect")]   // 에셋에 저장된 옛 이름
     public class StatBoostEffect : TriggerEffect
     {
         [SerializeField] private StatModifier stat;   // 대상 기물에 올려 줄 스탯과 값

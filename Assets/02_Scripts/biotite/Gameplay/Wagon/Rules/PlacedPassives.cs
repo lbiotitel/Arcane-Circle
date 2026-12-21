@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
@@ -9,7 +8,6 @@ namespace WagonSystem
 
     // 능력·규칙 수치 배율을 올림
     [Serializable]
-    [MovedFrom(false, sourceClassName: "PowerUpEffect")]   // 에셋에 저장된 옛 이름
     public class AbilityPowerPassive : PassiveEffect
     {
         [SerializeField, Min(0f)] private float ratio;   // 올릴 배율
@@ -36,7 +34,6 @@ namespace WagonSystem
 
     // 맞닿은 범위를 주변 8칸으로 넓힘
     [Serializable]
-    [MovedFrom(false, sourceClassName: "WideReachEffect")]   // 에셋에 저장된 옛 이름
     public class WideReachPassive : PassiveEffect
     {
         public override EEffectStep Step => EEffectStep.Reach;
@@ -61,7 +58,6 @@ namespace WagonSystem
 
     // 맞닿은 가장 비싼 기물을 따라 함 (따라 할 기물은 PassiveResolver가 다른 효과보다 먼저 찾는다)
     [Serializable]
-    [MovedFrom(false, sourceClassName: "MimicEffect")]   // 에셋에 저장된 옛 이름
     public class CopyNeighborPassive : PassiveEffect
     {
         public override bool IsMimic => true;
@@ -88,7 +84,6 @@ namespace WagonSystem
 
     // 포탑이나 병사가 노리는 대상을 바꿈
     [Serializable]
-    [MovedFrom(false, sourceClassName: "AimEffect")]   // 에셋에 저장된 옛 이름
     public class AimPassive : PassiveEffect
     {
         [SerializeField] private EAim aim;   // 노릴 대상
@@ -120,7 +115,6 @@ namespace WagonSystem
 
     // 맞닿은 포탑이 거는 상태이상을 빌려 씀
     [Serializable]
-    [MovedFrom(false, sourceClassName: "ShareStatusEffect")]   // 에셋에 저장된 옛 이름
     public class BorrowStatusPassive : PassiveEffect
     {
         /// <summary>대결 시작: 맞닿은 포탑의 "명중하면 상태이상" 능력을 자기 것으로 더한다.</summary>
@@ -148,7 +142,6 @@ namespace WagonSystem
 
     // 놓아 둔 판마다 비싸게 팔림 (가격은 RunShop이 셈한다)
     [Serializable]
-    [MovedFrom(false, sourceClassName: "SellGrowEffect")]   // 에셋에 저장된 옛 이름
     public class SellPriceGrowthPassive : PassiveEffect
     {
         [SerializeField, Min(0f)] private float gold;   // 판마다 오를 골드

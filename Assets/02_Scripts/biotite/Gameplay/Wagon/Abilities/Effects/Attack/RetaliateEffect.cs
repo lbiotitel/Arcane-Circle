@@ -2,13 +2,11 @@ using System;
 using Combat;
 using Items;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 사건에서 잃은 체력의 몇 배를 적 앞줄 기물에 피해로 준다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "ReturnDamageEffect")]   // 에셋에 저장된 옛 이름
     public class RetaliateEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private double multiplier = 2d;   // 잃은 체력에 곱할 배율

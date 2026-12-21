@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 포탑·성은 기다리지 않고 쏘게 하고 막사는 부대를 부르게 한다
     [Serializable]
-    [MovedFrom(false, sourceClassName: "ActivateEffect")]   // 에셋에 저장된 옛 이름
     public class ActNowEffect : TriggerEffect
     {
         [SerializeField, Min(1)] private int count = 1;   // 대상을 즉시 발동시킬 횟수
