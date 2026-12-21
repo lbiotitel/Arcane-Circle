@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] main에 biotite를 합칠 때 시뮬레이션 두 줄 수정 (2026-12-21)
+- 내용: `WagonLayout`을 역할별로 나누면서 메서드 두 개의 자리가 바뀌었다. biotite 브랜치를 합칠 때 같이 고쳐 달라 (합치기 전에 고치면 main이 컴파일되지 않는다). (1) `layout.GetFusable(...)` → `layout.Fusion.GetFusable(...)` (2) `layout.IsChassis(...)` → `layout.Board.IsChassis(...)`. 또 기물 효과 클래스 이름이 모두 바뀌었고 옛 이름을 이어 주는 표시도 지웠다. 아직 푸시하지 않은 기물·종족 에셋이 있으면 합치기 전에 알려 달라
+- 관련 파일: `hoon/Sim/RunBot.cs`, `hoon/Sim/SimRunner.cs`
+
 ### [biotite → hoon] 비동기 PvP용 배치 올리기·상대 받기 (2026-12-16)
 - 내용: 다른 플레이어가 저장한 마차 배치와 싸우는 비동기 PvP를 준비한다. 로그인·통신·서버는 hoon, 배치 JSON을 만들고 그 JSON으로 적을 세우는 것은 biotite가 맡는다. 필요한 기능은 두 가지다. (1) 올리기: 매칭을 누를 때 배치 JSON과 검색용 값(게임 버전, 판 번호, 트로피 수)을 넘기면 로그인한 플레이어 것으로 저장한다. (2) 상대 받기: 게임 버전이 같고 판 번호가 같은(없으면 가까운) 다른 플레이어의 배치 JSON 하나를 무작위로 준다. 자기 배치는 뺀다. 결과는 콜백으로 주고, 실패·시간 초과(3초 정도)·상대 없음은 null로 알려 주면 biotite가 로컬 배치(`EnemyWagons.json`)로 대신한다. 배치 JSON은 기물 정보가 계속 늘어나니 서버에서 해석하거나 고치지 말고 글자 그대로 저장하고, 크기 제한만 둔다. 어떤 서버를 쓸지, 이 방식에 문제가 없는지 의견을 달라. 아래 옛 오두막·마법서 정리 요청보다 이것을 먼저 봐 달라
 - 관련 파일: `biotite/Gameplay/Run/EnemyMatcher.cs`, `biotite/Gameplay/Wagon/WagonSnapshot.cs`, `04_Data/EnemyWagons.json`
