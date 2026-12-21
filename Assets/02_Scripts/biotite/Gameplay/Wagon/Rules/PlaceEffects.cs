@@ -20,7 +20,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.Power += ratio * amount;
+            receiver.Rules.Power += ratio * amount;
         }
 
         /// <summary>올릴 배율을 쓴다.</summary>
@@ -44,7 +44,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.HasWideReach = true;
+            receiver.Rules.HasWideReach = true;
         }
 
         /// <summary>넓어지는 범위를 쓴다.</summary>
@@ -92,7 +92,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.Aim |= aim;
+            receiver.Rules.Aim |= aim;
         }
 
         /// <summary>노리는 대상을 쓴다.</summary>

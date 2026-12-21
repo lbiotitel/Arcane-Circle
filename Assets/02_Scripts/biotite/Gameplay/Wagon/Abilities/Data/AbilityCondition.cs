@@ -34,7 +34,7 @@ namespace WagonSystem
                 case EAbilityCheck.EnergyAtLeast:
                     return context.Wagon.WagonEntity.Energy.Current >= value;
                 case EAbilityCheck.HitsPart:
-                    return context.Target is RunnerPart;
+                    return context.Target is PartBody;
                 case EAbilityCheck.HitsFlyer:
                     return context.Target is Unit flyer && flyer != null && !flyer.IsDead && flyer.IsAirborne;
                 case EAbilityCheck.MainUnit:
@@ -55,7 +55,7 @@ namespace WagonSystem
         /// <returns>발동해도 되는지</returns>
         public bool TryPay(AbilityContext context)
         {
-            double luck = context.Owner != null ? context.Owner.RuleStats.GetValue(EStatType.ChanceBonus) : 0d;
+            double luck = context.Owner != null ? context.Owner.Rules.Get(EStatType.ChanceBonus) : 0d;
             if (chance > 0f && Random.value >= chance + chancePerNeighbor * CountNeighbors(context) + luck) return false;
             return goldCost <= 0f || (context.Team.Wallet != null && context.Team.Wallet.TrySpend(ECurrencyType.Gold, goldCost));
         }
@@ -66,7 +66,7 @@ namespace WagonSystem
         private static int CountNeighbors(AbilityContext context)
         {
             int count = 0;
-            foreach (RunnerPart body in context.Team.Bodies) if (!body.Part.IsBroken && WagonLayout.IsInArea(context.Owner, body.Part, ENeighborArea.Adjacent)) count++;
+            foreach (PartBody body in context.Team.Bodies) if (!body.Part.Duel.IsBroken && WagonLayout.IsInArea(context.Owner, body.Part, ENeighborArea.Adjacent)) count++;
             return count;
         }
 

@@ -14,7 +14,7 @@ namespace WagonSystem
         private const int MAX_PER_ROW = 5;          // 큰 기물이 한 줄에 놓는 최대 수
         private const int SORTING_ORDER = 100;      // 다른 스프라이트보다 앞에 그리는 순서
 
-        private RunnerPart part;
+        private PartBody body;
         private int perRow;
 
         private readonly List<StatusData> actives = new List<StatusData>();            // 지금 걸린 것, 순서대로
@@ -22,33 +22,33 @@ namespace WagonSystem
         private readonly List<SpriteRenderer> renderers = new List<SpriteRenderer>();  // 모자라면 늘려 쓴다
 
         /// <summary>기물 꼭대기 위에 아이콘 자리를 만든다.</summary>
-        /// <param name="part">상태를 보여 줄 기물</param>
-        public static void Create(RunnerPart part)
+        /// <param name="body">상태를 보여 줄 기물</param>
+        public static void Create(PartBody body)
         {
-            float top = part.transform.position.y;
-            foreach (Renderer renderer in part.GetComponentsInChildren<Renderer>()) top = Mathf.Max(top, renderer.bounds.max.y);
+            float top = body.transform.position.y;
+            foreach (Renderer renderer in body.GetComponentsInChildren<Renderer>()) top = Mathf.Max(top, renderer.bounds.max.y);
             GameObject item = new GameObject("StatusIcons");
-            item.transform.SetParent(part.transform, false);
-            item.transform.position = new Vector3(part.Position.x, top + HEAD_GAP, part.Position.z);
+            item.transform.SetParent(body.transform, false);
+            item.transform.position = new Vector3(body.Position.x, top + HEAD_GAP, body.Position.z);
             item.AddComponent<SpriteBillboard>();
             PartStatusIcons icons = item.AddComponent<PartStatusIcons>();
-            icons.part = part;
-            icons.perRow = Mathf.Clamp(Mathf.FloorToInt(part.HalfWidth * 2f / SPACING), MIN_PER_ROW, MAX_PER_ROW);
+            icons.body = body;
+            icons.perRow = Mathf.Clamp(Mathf.FloorToInt(body.HalfWidth * 2f / SPACING), MIN_PER_ROW, MAX_PER_ROW);
         }
 
         /// <summary>바뀌는 것을 구독하고 이미 걸려 있던 것을 그린다.</summary>
         private void Start()
         {
-            part.Status.OnAdded += HandleStatusChanged;
-            part.Status.OnRemoved += HandleStatusChanged;
+            body.Status.OnAdded += HandleStatusChanged;
+            body.Status.OnRemoved += HandleStatusChanged;
             Redraw();
         }
 
         /// <summary>조립 모델에 남는 상태이상 모음의 구독을 푼다.</summary>
         private void OnDestroy()
         {
-            part.Status.OnAdded -= HandleStatusChanged;
-            part.Status.OnRemoved -= HandleStatusChanged;
+            body.Status.OnAdded -= HandleStatusChanged;
+            body.Status.OnRemoved -= HandleStatusChanged;
         }
 
         /// <summary>상태이상이 걸리거나 풀리면 다시 그린다.</summary>
@@ -62,7 +62,7 @@ namespace WagonSystem
         private void Redraw()
         {
             sprites.Clear();
-            part.Status.CollectActive(actives);
+            body.Status.CollectActive(actives);
             foreach (StatusData data in actives) if (data.Icon != null) sprites.Add(data.Icon);
             while (renderers.Count < sprites.Count) renderers.Add(AddRenderer());
             for (int i = 0; i < renderers.Count; i++)

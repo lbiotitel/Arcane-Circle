@@ -19,7 +19,7 @@ namespace WagonSystem
         Linked,       // 저주 연결: 건 쪽 기물이 받는 피해를 나눠 받음
         Plague,       // 역병: 받는 회복 감소
         Acid,         // 산성: 받는 독 피해 증가
-        Shield,       // 보호막: 양은 RunnerPart가 들고 있음만 나타냄
+        Shield,       // 보호막: 양은 PartBody가 들고 있음만 나타냄
         Invincible,   // 무적: 피해를 받지 않음
     }
 }

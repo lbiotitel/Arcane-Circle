@@ -18,7 +18,7 @@ namespace WagonSystem
         public override void Apply(AbilityContext context)
         {
             StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
-            if (wholeRun) foreach (RunnerPart body in context.Targets) body.Part.Boosts.AddRun(scaled);
+            if (wholeRun) foreach (PartBody body in context.Targets) body.Part.Boosts.AddRun(scaled);
             else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuel(scaled, duration, this, max);
             context.Wagon.WagonStats.Refresh();
         }

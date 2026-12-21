@@ -13,9 +13,9 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            if (!(context.Target is RunnerPart victim) || victim == null) return;
+            if (!(context.Target is PartBody victim) || victim == null) return;
             double taken = victim.TakeShield(amount * context.Scale);
-            RunnerPart owner = context.OwnerBody;
+            PartBody owner = context.OwnerBody;
             if (owner != null) owner.AddShield(taken);
         }
 

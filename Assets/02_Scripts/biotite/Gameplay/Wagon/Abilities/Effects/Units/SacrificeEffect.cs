@@ -14,8 +14,8 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            RunnerPart victim = null;
-            foreach (RunnerPart body in context.Targets)
+            PartBody victim = null;
+            foreach (PartBody body in context.Targets)
             {
                 if (body.Part == context.Owner || body.Part.Data.IsTower) continue;
                 if (victim == null || body.Part.Data.Price < victim.Part.Data.Price) victim = body;

@@ -70,7 +70,7 @@ namespace WagonSystem
         private static IEnumerable<WagonPartData> SourcesOf(PlacedPart part)
         {
             yield return part.Data;
-            if (part.Model != null) yield return part.Model.Data;
+            if (part.Rules.Model != null) yield return part.Rules.Model.Data;
         }
 
         /// <summary>칸으로 보여 줄 범위를 모은다 (자기 자신과 마차 전체는 뺀다).</summary>

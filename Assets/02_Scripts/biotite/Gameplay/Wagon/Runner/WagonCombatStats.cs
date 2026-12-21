@@ -7,7 +7,7 @@ namespace WagonSystem
     public class WagonCombatStats
     {
         private readonly Wagon entity;
-        private readonly IReadOnlyList<RunnerPart> bodies;   // 판자를 뺀 기물, 조립이 바뀌면 마차가 채운다
+        private readonly IReadOnlyList<PartBody> bodies;   // 판자를 뺀 기물, 조립이 바뀌면 마차가 채운다
         private WagonLayout layout;
         private UnitArmy army;
 
@@ -18,7 +18,7 @@ namespace WagonSystem
         /// <summary>스탯을 걸 마차와 기물 목록을 받는다.</summary>
         /// <param name="entity">마차 전투 개체</param>
         /// <param name="bodies">마차가 채우는 기물 목록</param>
-        public WagonCombatStats(Wagon entity, IReadOnlyList<RunnerPart> bodies)
+        public WagonCombatStats(Wagon entity, IReadOnlyList<PartBody> bodies)
         {
             this.entity = entity;
             this.bodies = bodies;
@@ -49,7 +49,7 @@ namespace WagonSystem
         /// <summary>기물의 행동과 나가 있는 병사의 스탯만 다시 건다.</summary>
         public void RefreshActions()
         {
-            foreach (RunnerPart body in bodies) body.Action?.RefreshStats();
+            foreach (PartBody body in bodies) body.Action?.RefreshStats();
             army?.RefreshStats();
         }
     }

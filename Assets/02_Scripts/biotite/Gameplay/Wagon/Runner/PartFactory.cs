@@ -21,12 +21,12 @@ namespace WagonSystem
         /// <param name="parent">부모</param>
         /// <param name="position">차지 칸 가운데의 로컬 위치 (바닥 높이)</param>
         /// <returns>만든 기물의 몸</returns>
-        public RunnerPart Create(PlacedPart part, Transform parent, Vector3 position)
+        public PartBody Create(PlacedPart part, Transform parent, Vector3 position)
         {
             Transform root = new GameObject(part.Data.name).transform;
             root.SetParent(parent, false);
             root.localPosition = position;
-            RunnerPart body = root.gameObject.AddComponent<RunnerPart>();
+            PartBody body = root.gameObject.AddComponent<PartBody>();
             body.Init(part, owner, SpawnModel(part, root));
             PartStatusIcons.Create(body);
             PartStatusVfx.Create(body);

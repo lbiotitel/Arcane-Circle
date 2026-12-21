@@ -177,7 +177,7 @@ namespace WagonSystem
         /// <param name="scale">수치 배율</param>
         public override void ModifyShot(Shot shot, double scale)
         {
-            if (shot.Target is RunnerPart weak && weak.HpRatio < threshold) shot.Add(EStatType.Damage, KILL_DAMAGE);
+            if (shot.Target is PartBody weak && weak.HpRatio < threshold) shot.Add(EStatType.Damage, KILL_DAMAGE);
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>

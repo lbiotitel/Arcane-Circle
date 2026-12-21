@@ -67,7 +67,7 @@ namespace WagonSystem
                     return per.Convert(context.Team.BlastCount);
                 case EAmountSource.EnemyStatusCount:
                     int afflicted = 0;
-                    foreach (RunnerPart body in context.Rival.Bodies) if (!body.Part.IsBroken && body.Status.Has(per.Status)) afflicted++;
+                    foreach (PartBody body in context.Rival.Bodies) if (!body.Part.Duel.IsBroken && body.Status.Has(per.Status)) afflicted++;
                     return per.Convert(afflicted);
                 default:
                     return per.Count(context.Team.Layout, context.Owner);

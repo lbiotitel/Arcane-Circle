@@ -16,10 +16,10 @@ namespace WagonSystem
         {
             if (!toSource)
             {
-                foreach (RunnerPart body in context.Targets) body.AddShield(amount * context.Scale);
+                foreach (PartBody body in context.Targets) body.AddShield(amount * context.Scale);
                 return;
             }
-            RunnerPart source = context.Team.FindBody(context.Source);
+            PartBody source = context.Team.FindBody(context.Source);
             if (source != null) source.AddShield(amount * context.Scale);
         }
 

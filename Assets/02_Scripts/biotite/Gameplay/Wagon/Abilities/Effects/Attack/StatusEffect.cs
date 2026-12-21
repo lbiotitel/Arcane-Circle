@@ -46,8 +46,8 @@ namespace WagonSystem
             else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.WagonEntity.GetFrontRow());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
             else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.WagonEntity.Pick(pick));
-            else if (place == EStatusPlace.EnemyAll) foreach (RunnerPart body in context.Rival.Bodies) targets.Add(body);
-            else foreach (RunnerPart body in context.Rival.Bodies) if (body.Action is Turret) targets.Add(body);
+            else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
+            else foreach (PartBody body in context.Rival.Bodies) if (body.Action is Turret) targets.Add(body);
             return targets;
         }
 
@@ -57,8 +57,8 @@ namespace WagonSystem
         /// <returns>실제로 걸릴 대상</returns>
         private static IStatusTarget Redirect(DuelTeam team, IStatusTarget target)
         {
-            if (!(target is RunnerPart body)) return target;
-            PlacedPart taker = body.Part.RedirectStatus();
+            if (!(target is PartBody body)) return target;
+            PlacedPart taker = body.Part.Rules.RedirectStatus();
             return taker != body.Part ? team.FindBody(taker) : target;
         }
 

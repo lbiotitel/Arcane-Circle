@@ -58,7 +58,7 @@ namespace WagonSystem
         public override void Apply(AbilityContext context)
         {
             foreach (Unit foe in context.Hostile.Army.Alive) if (foe != null && foe.IsTargetable) foe.Status.TryAdd(EStatus.Fear, 0d, context.Owner, duration);
-            foreach (RunnerPart body in context.Rival.Bodies)
+            foreach (PartBody body in context.Rival.Bodies)
             {
                 EWagonPartKind kind = body.Part.Data.Kind;
                 if (body.Hp > 0d && (kind == EWagonPartKind.Turret || kind == EWagonPartKind.Barracks)) body.Status.TryAdd(EStatus.Fear, 0d, context.Owner, duration);

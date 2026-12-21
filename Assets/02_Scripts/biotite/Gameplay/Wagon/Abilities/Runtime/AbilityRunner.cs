@@ -58,7 +58,7 @@ namespace WagonSystem
             foreach (DuelTeam team in teams)
             {
                 if (team.Wagon != null) team.Wagon.WagonStats.Refresh();
-                foreach (RunnerPart body in team.Bodies)
+                foreach (PartBody body in team.Bodies)
                 {
                     double kept = body.Part.KeptShield;
                     body.Part.KeptShield = 0d;
@@ -123,7 +123,7 @@ namespace WagonSystem
         /// <param name="multiplier">이어받은 능력의 배율</param>
         public void Inherit(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
         {
-            foreach (PieceAbility ability in from.Data.Abilities) if (!ability.IsAction) AddEntry(SideOf(team), owner, ability, from.Power * multiplier);
+            foreach (PieceAbility ability in from.Data.Abilities) if (!ability.IsAction) AddEntry(SideOf(team), owner, ability, from.Rules.Power * multiplier);
         }
 
         /// <summary>그 편의 그 종류 기물이 가진 "N번마다" 능력의 횟수를 채운다.</summary>
@@ -157,10 +157,10 @@ namespace WagonSystem
         /// <summary>기물들의 대결 시작 능력을 다시 발동한다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
         /// <param name="bodies">다시 발동할 기물</param>
-        public void ReplayStart(DuelTeam team, IReadOnlyList<RunnerPart> bodies)
+        public void ReplayStart(DuelTeam team, IReadOnlyList<PartBody> bodies)
         {
             DuelEvent start = new DuelEvent(ETrigger.DuelStart, SideOf(team), null, Vector3.zero);
-            foreach (RunnerPart body in bodies)
+            foreach (PartBody body in bodies)
                 for (int i = 0; i < entries.Count; i++) if (entries[i].Owner == body.Part && entries[i].Ability.Trigger == ETrigger.DuelStart) TryFire(entries[i], start, Events.ApplyingDepth + 1);
         }
 
@@ -180,13 +180,13 @@ namespace WagonSystem
             if (team.Passives != null) foreach (PieceAbility passive in team.Passives) AddEntry(side, null, passive, 1d);
             foreach (PlacedPart part in team.Layout.Placed)
             {
-                foreach (PieceAbility ability in part.Data.Abilities) if (!ability.IsAction) AddEntry(side, part, ability, part.Power);
-                if (part.Model != null) foreach (PieceAbility ability in part.Model.Data.Abilities) if (!ability.IsAction) AddEntry(side, part, ability, part.Power);
+                foreach (PieceAbility ability in part.Data.Abilities) if (!ability.IsAction) AddEntry(side, part, ability, part.Rules.Power);
+                if (part.Rules.Model != null) foreach (PieceAbility ability in part.Rules.Model.Data.Abilities) if (!ability.IsAction) AddEntry(side, part, ability, part.Rules.Power);
                 PieceAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
-                if (action != null) AddEntry(side, part, action, part.Power);
+                if (action != null) AddEntry(side, part, action, part.Rules.Power);
                 List<PieceAbility> borrowed = new List<PieceAbility>();   // 걸린 효과가 빌려 준 능력
-                part.CollectAbilities(borrowed);
-                foreach (PieceAbility ability in borrowed) AddEntry(side, part, ability, part.Power);
+                part.Rules.CollectAbilities(borrowed);
+                foreach (PieceAbility ability in borrowed) AddEntry(side, part, ability, part.Rules.Power);
             }
         }
 
@@ -199,7 +199,7 @@ namespace WagonSystem
         {
             if (ability.Effects.Count == 0) return;
             float every = ability.Every;
-            if (owner != null && !ability.CountsAmount && every > 2f) every = Mathf.Max(2f, every - (float)owner.RuleStats.GetValue(EStatType.CountCut));
+            if (owner != null && !ability.CountsAmount && every > 2f) every = Mathf.Max(2f, every - (float)owner.Rules.Get(EStatType.CountCut));
             entries.Add(new Entry { Side = side, Owner = owner, Ability = ability, Every = every, Scale = scale, Count = ability.IsAction ? every : 0d });   // 본 행동은 시작하자마자 한 번 한다
         }
 
@@ -238,7 +238,7 @@ namespace WagonSystem
                 entry.Count += deltaTime;
                 if (entry.Count < entry.Every) continue;
                 entry.Count -= entry.Every;
-                RunnerPart body = entry.Owner != null ? teams[(int)entry.Side].FindBody(entry.Owner) : null;
+                PartBody body = entry.Owner != null ? teams[(int)entry.Side].FindBody(entry.Owner) : null;
                 TryFire(entry, new DuelEvent(trigger, entry.Side, entry.Owner, body != null ? body.Position : Vector3.zero), 0);
             }
         }
@@ -248,14 +248,14 @@ namespace WagonSystem
         /// <param name="deltaTime">지난 시간 (초)</param>
         private void TickAction(Entry entry, float deltaTime)
         {
-            if (entry.Owner.IsBroken)
+            if (entry.Owner.Duel.IsBroken)
             {
                 entry.Count = entry.Every;
                 return;
             }
             DuelTeam team = teams[(int)entry.Side];
-            float interval = entry.Every * Mathf.Max(0.2f, 1f - (float)entry.Owner.RuleStats.GetValue(EStatType.SpawnHaste));
-            RunnerPart body = team.FindBody(entry.Owner);
+            float interval = entry.Every * Mathf.Max(0.2f, 1f - (float)entry.Owner.Rules.Get(EStatType.SpawnHaste));
+            PartBody body = team.FindBody(entry.Owner);
             float step = body != null ? deltaTime * (float)body.Stats.GetValue(EStatType.ActionSpeed) : deltaTime;
             if (entry.Count < interval && TryPay(team, entry, step)) entry.Count += step;
             if (entry.Count < interval) return;
@@ -297,7 +297,7 @@ namespace WagonSystem
         /// <returns>못 쓰는지</returns>
         private static bool IsSilent(Entry entry)
         {
-            return entry.Owner != null && (entry.Owner.IsBroken || entry.Owner.Status.HasFlag(EStatusFlag.BlocksAbility));
+            return entry.Owner != null && (entry.Owner.Duel.IsBroken || entry.Owner.Duel.Status.HasFlag(EStatusFlag.BlocksAbility));
         }
 
         /// <summary>대상에 그 상태이상이 걸려 있는지 확인한다 (부서진 기물은 부서질 때 걸려 있던 것으로 본다).</summary>
@@ -307,7 +307,7 @@ namespace WagonSystem
         private static bool HadStatus(IStatusTarget target, EStatus status)
         {
             if (target.Status.Has(status)) return true;
-            return target is RunnerPart body && body.Hp <= 0d && target.Status.WasCleared(status);
+            return target is PartBody body && body.Hp <= 0d && target.Status.WasCleared(status);
         }
 
         /// <summary>대결마다 발동할 횟수를 다 썼는지 확인한다.</summary>
@@ -368,7 +368,7 @@ namespace WagonSystem
         /// <param name="depth">연쇄 단계</param>
         private void Apply(Entry entry, DuelEvent duelEvent, int depth)
         {
-            List<RunnerPart> targets = new List<RunnerPart>();
+            List<PartBody> targets = new List<PartBody>();
             AbilityContext context = CreateContext(entry, duelEvent, targets);
             if (context.Owner == null) return;
             CollectTargets(entry.Ability, context.Team, context.Owner, duelEvent.Part, targets);
@@ -387,7 +387,7 @@ namespace WagonSystem
         /// <param name="duelEvent">사건</param>
         /// <param name="targets">효과를 받을 기물, 아직 모르면 null</param>
         /// <returns>발동 정보</returns>
-        private AbilityContext CreateContext(Entry entry, DuelEvent duelEvent, List<RunnerPart> targets)
+        private AbilityContext CreateContext(Entry entry, DuelEvent duelEvent, List<PartBody> targets)
         {
             DuelTeam team = teams[(int)entry.Side];
             IReadOnlyList<IStatusTarget> receivers = entry.Ability.TargetsUnit ? FindUnit(duelEvent) : targets;
@@ -409,16 +409,16 @@ namespace WagonSystem
         /// <param name="owner">능력을 가진 기물</param>
         /// <param name="source">사건을 일으킨 기물, 없으면 null</param>
         /// <param name="result">담을 목록</param>
-        private static void CollectTargets(PieceAbility ability, DuelTeam team, PlacedPart owner, PlacedPart source, List<RunnerPart> result)
+        private static void CollectTargets(PieceAbility ability, DuelTeam team, PlacedPart owner, PlacedPart source, List<PartBody> result)
         {
-            foreach (RunnerPart body in team.Bodies)
+            foreach (PartBody body in team.Bodies)
             {
                 PlacedPart part = body.Part;
                 if (ability.TargetsSource && part != source) continue;
-                if (!part.IsBroken && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(owner, part, ability.TargetArea)) result.Add(body);
+                if (!part.Duel.IsBroken && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(owner, part, ability.TargetArea)) result.Add(body);
             }
             if (!ability.TargetsOne || result.Count < 2) return;
-            RunnerPart picked = result[Random.Range(0, result.Count)];
+            PartBody picked = result[Random.Range(0, result.Count)];
             result.Clear();
             result.Add(picked);
         }
@@ -428,7 +428,7 @@ namespace WagonSystem
         /// <returns>남은 기물, 없으면 null</returns>
         private static PlacedPart FindAnchor(WagonLayout layout)
         {
-            foreach (PlacedPart part in layout.Placed) if (!part.IsBroken && part.Data.Kind != EWagonPartKind.Plank) return part;
+            foreach (PlacedPart part in layout.Placed) if (!part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank) return part;
             return null;
         }
     }

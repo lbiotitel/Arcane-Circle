@@ -32,20 +32,20 @@ namespace WagonSystem
         /// <summary>모형을 새로 만들면 번쩍일 렌더러와 원래 색을 기물과 요새로 나눠 다시 모은다.</summary>
         /// <param name="model">만든 모형의 부모</param>
         /// <param name="pieces">판자를 뺀 기물</param>
-        public void Track(Transform model, IReadOnlyList<RunnerPart> pieces)
+        public void Track(Transform model, IReadOnlyList<PartBody> pieces)
         {
             foreach (Tween flash in flashes.Values) flash.Kill();
             flashes.Clear();
             groups.Clear();
             groups[body] = new List<(Renderer renderer, Color color)>();
-            foreach (RunnerPart piece in pieces) groups[piece.transform] = new List<(Renderer renderer, Color color)>();
+            foreach (PartBody piece in pieces) groups[piece.transform] = new List<(Renderer renderer, Color color)>();
             scorches.Clear();
             shades.Clear();
             foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
             {
                 if (renderer.sharedMaterial == null || !renderer.sharedMaterial.HasProperty(BaseColorId)) continue;
                 renderer.GetPropertyBlock(block);
-                RunnerPart owner = renderer.GetComponentInParent<RunnerPart>(true);
+                PartBody owner = renderer.GetComponentInParent<PartBody>(true);
                 groups[owner != null ? owner.transform : body].Add((renderer, block.HasColor(BaseColorId) ? block.GetColor(BaseColorId) : renderer.sharedMaterial.GetColor(BaseColorId)));
             }
         }

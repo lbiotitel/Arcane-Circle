@@ -57,7 +57,7 @@ namespace RunSystem.Tests
         [Test]
         public void Absorb_WithShield_SpendsShieldFirst()
         {
-            RunnerPart body = Body(20d);
+            PartBody body = Body(20d);
             body.AddShield(5d);
             body.Absorb(8d);
             Assert.AreEqual(0d, body.Shield);
@@ -68,7 +68,7 @@ namespace RunSystem.Tests
         [Test]
         public void Absorb_Piercing_IgnoresShield()
         {
-            RunnerPart body = Body(20d);
+            PartBody body = Body(20d);
             body.AddShield(5d);
             body.Absorb(8d, true);
             Assert.AreEqual(5d, body.Shield);
@@ -79,7 +79,7 @@ namespace RunSystem.Tests
         [Test]
         public void Shield_GainedAndSpent_TogglesStatus()
         {
-            RunnerPart body = Body(20d);
+            PartBody body = Body(20d);
             body.AddShield(5d);
             body.Absorb(3d);
             Assert.IsTrue(body.Status.Has(EStatus.Shield));
@@ -91,7 +91,7 @@ namespace RunSystem.Tests
         [Test]
         public void Invincible_UntilExpired_BlocksDamage()
         {
-            RunnerPart body = Body(20d);
+            PartBody body = Body(20d);
             body.Status.TryAdd(EStatus.Invincible, 0d, body.Part, 2f);
             body.Absorb(8d);
             Assert.AreEqual(20d, body.Hp);
@@ -104,7 +104,7 @@ namespace RunSystem.Tests
         [Test]
         public void Repair_WithShieldAndInvincible_ClearsBoth()
         {
-            RunnerPart body = Body(20d);
+            PartBody body = Body(20d);
             body.AddShield(5d);
             body.Status.TryAdd(EStatus.Invincible, 0d, body.Part, 2f);
             body.Repair(20d);
@@ -121,7 +121,7 @@ namespace RunSystem.Tests
             SetField(piece, "stats", new List<StatModifier> { new StatModifier(EStatType.Thorns, EStatModType.Flat, 4d) });
             PlacedPart part = Place(piece, 2, 2);
             layout.RefreshRules();
-            Assert.AreEqual(4d, part.Thorns, 0.0001d);
+            Assert.AreEqual(4d, part.Rules.Thorns, 0.0001d);
         }
 
         // 받는 쪽에 따라 막사 건물과 병사에게 나뉘어 간다
@@ -165,10 +165,10 @@ namespace RunSystem.Tests
             SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
             Place(piece, 2, 2);
             layout.RefreshRules();
-            RunnerPart target = Body(20d);
+            PartBody target = Body(20d);
             target.Status.TryAdd(given, 1d, null);
             Shot shot = NewShot(1, target);
-            layout.Placed[0].ModifyShot(shot);
+            layout.Placed[0].Rules.ModifyShot(shot);
             Assert.AreEqual(1d + expected, shot.Get(EStatType.Damage, 1d), 0.0001d);
             Assert.AreEqual(1d, shot.Get(EStatType.CritChance, 1d));
         }
@@ -224,7 +224,7 @@ namespace RunSystem.Tests
         [TestCase(10f, 1)]
         public void Scatter_ModifyShot_FiresMoreWhenClose(float distance, int expected)
         {
-            RunnerPart target = Body(20d);
+            PartBody target = Body(20d);
             target.transform.position = Vector3.forward * distance;
             StatContainer stats = new StatContainer();
             stats.AddStat(new ModifierStat(EStatType.AttackRange, 10d));
@@ -253,7 +253,7 @@ namespace RunSystem.Tests
         {
             ExecuteEffect effect = new ExecuteEffect();
             SetField(effect, "threshold", 0.25f);
-            RunnerPart target = Body(20d);
+            PartBody target = Body(20d);
             target.Absorb(20d - left);
             Shot shot = NewShot(1, target);
             effect.ModifyShot(shot, 1d);
@@ -273,7 +273,7 @@ namespace RunSystem.Tests
         }
 
         // 체력 10/10인 쪽이 때리는 공격을 적는다
-        private static Shot NewShot(int number, RunnerPart target = null)
+        private static Shot NewShot(int number, PartBody target = null)
         {
             Shot shot = new Shot();
             shot.Begin(target, Vector3.zero, null, 10d, 10d, number);
@@ -315,7 +315,7 @@ namespace RunSystem.Tests
             Place(first, 2, 2);
             Place(second, 3, 3);
             layout.RefreshRules();
-            Assert.IsTrue(layout.Placed[0].HasWideReach);
+            Assert.IsTrue(layout.Placed[0].Rules.HasWideReach);
             layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
             Assert.AreEqual(2, layout.Placed.Count);
         }
@@ -442,8 +442,8 @@ namespace RunSystem.Tests
             Place(booster, 2, 2);
             PlacedPart part = Place(piece, 3, 2);
             layout.RefreshRules();
-            Assert.AreEqual(4d, part.Thorns, 0.0001d);
-            Assert.AreEqual(15d, part.RuleStats.GetValue(EStatType.DamageCap), 0.0001d);
+            Assert.AreEqual(4d, part.Rules.Thorns, 0.0001d);
+            Assert.AreEqual(15d, part.Rules.Get(EStatType.DamageCap), 0.0001d);
         }
 
         // 적에게 거는 규칙은 상대 기물에만 걸리고, 준 기물이 부서지면 풀린다
@@ -461,11 +461,11 @@ namespace RunSystem.Tests
             rival.SetRival(layout);
             layout.RefreshRules();
             rival.RefreshRules();
-            RunnerPart poisoned = Body(20d);
+            PartBody poisoned = Body(20d);
             poisoned.Status.TryAdd(EStatus.Poison, 1d, giver, 0f, 20);
             Assert.AreEqual(1.5d, HitRate(rival.Placed[0], poisoned), 0.0001d);
             Assert.AreEqual(1d, HitRate(giver, poisoned), 0.0001d);
-            typeof(PlacedPart).GetProperty(nameof(PlacedPart.IsBroken)).SetValue(giver, true);
+            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(giver.Duel, true);
             rival.RefreshRules();
             Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
         }
@@ -484,19 +484,19 @@ namespace RunSystem.Tests
             layout.RefreshRules();
             Hit hit = new Hit();
             hit.Begin(null);
-            near.ModifyHit(hit);
+            near.Rules.ModifyHit(hit);
             Assert.AreEqual(giver, hit.Guardian);
             Assert.AreEqual(0.5d, hit.GuardRatio, 0.0001d);
-            Assert.AreEqual(giver, near.RedirectStatus());
-            Assert.AreEqual(far, far.RedirectStatus());
+            Assert.AreEqual(giver, near.Rules.RedirectStatus());
+            Assert.AreEqual(far, far.Rules.RedirectStatus());
         }
 
         // 그 기물이 맞을 때 효과들이 정한 피해 배율을 구한다
-        private static double HitRate(PlacedPart part, RunnerPart target)
+        private static double HitRate(PlacedPart part, PartBody target)
         {
             Hit hit = new Hit();
             hit.Begin(target);
-            part.ModifyHit(hit);
+            part.Rules.ModifyHit(hit);
             return hit.Rate;
         }
 
@@ -515,13 +515,13 @@ namespace RunSystem.Tests
         }
 
         // 체력을 가득 채운 기물 몸을 만든다
-        private RunnerPart Body(double hp)
+        private PartBody Body(double hp)
         {
             GameObject item = new GameObject("Body");
             created.Add(item);
-            RunnerPart body = item.AddComponent<RunnerPart>();
-            typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
-            typeof(RunnerPart).GetProperty(nameof(RunnerPart.Stats)).SetValue(body, TestStats.Create());
+            PartBody body = item.AddComponent<PartBody>();
+            typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
+            typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
             SetField(body, "wagon", item.AddComponent<Wagon>());
             SetField(body, "events", new DuelEvents());
             body.Repair(hp);

@@ -76,7 +76,7 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in placed)
             {
-                part.IsBroken = false;
+                part.Duel.IsBroken = false;
                 if (HasGrowing(part.Data)) part.Growth++;
             }
             NotifyChanged();
@@ -249,7 +249,7 @@ namespace WagonSystem
         public int CountIntact()
         {
             int count = 0;
-            foreach (PlacedPart part in placed) if (!part.IsBroken && part.Data.Kind != EWagonPartKind.Plank) count++;
+            foreach (PlacedPart part in placed) if (!part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank) count++;
             return count;
         }
 
@@ -262,7 +262,7 @@ namespace WagonSystem
             HashSet<WagonPartData> seen = new HashSet<WagonPartData>();
             foreach (PlacedPart part in placed)
             {
-                if (part.Data.Kind == EWagonPartKind.Plank || part.IsBroken || (part != giver && !IsInArea(giver, part, area))) continue;
+                if (part.Data.Kind == EWagonPartKind.Plank || part.Duel.IsBroken || (part != giver && !IsInArea(giver, part, area))) continue;
                 if (!seen.Add(part.Data)) return false;
             }
             return true;
@@ -274,7 +274,7 @@ namespace WagonSystem
         public double SumStat(EStatType type)
         {
             double sum = 0d;
-            foreach (PlacedPart part in placed) if (!part.IsBroken) sum += part.RuleStats.GetValue(type);
+            foreach (PlacedPart part in placed) if (!part.Duel.IsBroken) sum += part.Rules.Get(type);
             return sum;
         }
 
@@ -299,11 +299,11 @@ namespace WagonSystem
             foreach (PlacedPart part in placed)
             {
                 part.Layout = this;
-                part.ClearEffects();
+                part.Rules.Clear();
             }
             AttachEffects(EEffectStep.Reach);
             AttachEffects(EEffectStep.Power);
-            foreach (PlacedPart part in placed) if (IsMimic(part.Data)) part.Model = FindModel(part);
+            foreach (PlacedPart part in placed) if (IsMimic(part.Data)) part.Rules.Model = FindModel(part);
             AttachEffects(EEffectStep.Normal);
             foreach (PlacedPart part in placed) RefreshPartStats(part);
         }
@@ -330,13 +330,13 @@ namespace WagonSystem
         {
             foreach (PlacedPart giver in placed)
             {
-                if (giver.IsBroken) continue;
+                if (giver.Duel.IsBroken) continue;
                 foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part)) yield return (giver, rule);
             }
             if (Rival == null) yield break;
             foreach (PlacedPart giver in Rival.placed)
             {
-                if (giver.IsBroken) continue;
+                if (giver.Duel.IsBroken) continue;
                 foreach (PieceRule rule in RulesOf(giver)) if (rule.Area == ENeighborArea.Enemies && rule.Affects(giver, part)) yield return (giver, rule);
             }
         }
@@ -348,8 +348,8 @@ namespace WagonSystem
             ruleBuffer.Clear();
             GetReceivedBonuses(part, ruleBuffer);
             part.Boosts.AppendTo(ruleBuffer);
-            foreach (StatModifier stat in part.Data.Stats) if (stat.Type != EStatType.MaxHp) ruleBuffer.Add(Scale(stat, part.Power));
-            part.SetRuleStats(ruleBuffer);
+            foreach (StatModifier stat in part.Data.Stats) if (stat.Type != EStatType.MaxHp) ruleBuffer.Add(Scale(stat, part.Rules.Power));
+            part.Rules.SetStats(ruleBuffer);
             double bonus = 0d;
             double rate = 1d;
             double thorns = 0d;
@@ -366,11 +366,11 @@ namespace WagonSystem
                 else if (stat.Type == EStatType.BlastDamage) blast += stat.Value;
                 else if (stat.Type == EStatType.Evasion) evasion += stat.Value;
             }
-            part.HpBonus = bonus;
-            part.HpRate = Math.Max(0.1d, rate);
-            part.Thorns = thorns * thornsRate;
-            part.BlastRate = Math.Max(0d, blast);
-            part.Evasion = Math.Clamp(evasion, 0d, MAX_EVASION);
+            part.Rules.HpBonus = bonus;
+            part.Rules.HpRate = Math.Max(0.1d, rate);
+            part.Rules.Thorns = thorns * thornsRate;
+            part.Rules.BlastRate = Math.Max(0d, blast);
+            part.Rules.Evasion = Math.Clamp(evasion, 0d, MAX_EVASION);
         }
 
         /// <summary>따라 할 기물을 찾는다: 맞닿은 기물 중 가장 비싼 것 (타워·판자와 따라 하는 기물은 제외, 막사는 막사만 따라 한다).</summary>
@@ -394,7 +394,7 @@ namespace WagonSystem
         private static IEnumerable<PieceRule> RulesOf(PlacedPart part)
         {
             foreach (PieceRule rule in part.Data.Rules) yield return rule;
-            if (part.Model != null) foreach (PieceRule rule in part.Model.Data.Rules) yield return rule;
+            if (part.Rules.Model != null) foreach (PieceRule rule in part.Rules.Model.Data.Rules) yield return rule;
         }
 
         /// <summary>다른 기물을 따라 하는 기물인지 확인한다.</summary>
@@ -608,7 +608,7 @@ namespace WagonSystem
         public void GetPieceStats(PlacedPart part, List<StatModifier> result)
         {
             result.Clear();
-            foreach (StatModifier stat in part.Data.Stats) result.Add(Scale(stat, part.Power));
+            foreach (StatModifier stat in part.Data.Stats) result.Add(Scale(stat, part.Rules.Power));
         }
 
         /// <summary>능력으로 쌓인 강화를 더한다.</summary>
@@ -655,7 +655,7 @@ namespace WagonSystem
         {
             foreach (PlacedPart giver in placed)
             {
-                if (giver.IsBroken || giver == part) continue;
+                if (giver.Duel.IsBroken || giver == part) continue;
                 foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part)) result.Add((giver, rule));
             }
         }
@@ -665,7 +665,7 @@ namespace WagonSystem
         public double GetRoundGold()
         {
             double gold = 0d;
-            foreach (PlacedPart part in placed) if (!part.IsBroken || !part.Data.GoldNeedsIntact) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
+            foreach (PlacedPart part in placed) if (!part.Duel.IsBroken || !part.Data.GoldNeedsIntact) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
             return Math.Round(gold);
         }
 
@@ -690,7 +690,7 @@ namespace WagonSystem
         /// <returns>범위 안인지</returns>
         public static bool ReachesCell(PlacedPart giver, Vector2Int cell, ENeighborArea area)
         {
-            if (area == ENeighborArea.Adjacent && giver.HasWideReach) area = ENeighborArea.Around;
+            if (area == ENeighborArea.Adjacent && giver.Rules.HasWideReach) area = ENeighborArea.Around;
             foreach (Vector2Int offset in giver.Cells)
             {
                 Vector2Int local = ToLocal(cell - giver.Position - offset, giver.Rotation);

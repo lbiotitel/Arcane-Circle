@@ -15,11 +15,11 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            foreach (RunnerPart body in context.Targets)
+            foreach (PartBody body in context.Targets)
             {
                 if (!(body.Action is Barracks)) continue;
-                int bonus = body.Part.SquadBonus + (doubles ? body.Part.UnitPiece.SquadSize : (int)(add * context.Scale));
-                body.Part.SquadBonus = max > 0 ? Mathf.Min(max, bonus) : bonus;
+                int bonus = body.Part.Duel.SquadBonus + (doubles ? body.Part.UnitPiece.SquadSize : (int)(add * context.Scale));
+                body.Part.Duel.SquadBonus = max > 0 ? Mathf.Min(max, bonus) : bonus;
             }
         }
 

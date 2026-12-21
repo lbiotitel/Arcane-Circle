@@ -24,7 +24,7 @@ namespace RunSystem.Tests
             {
                 Calls++;
                 Targets.Clear();
-                foreach (RunnerPart body in context.Targets) Targets.Add(body.Part);
+                foreach (PartBody body in context.Targets) Targets.Add(body.Part);
                 OnApply?.Invoke();
             }
 
@@ -288,7 +288,7 @@ namespace RunSystem.Tests
             SetBroken(camp);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
             Assert.AreEqual(1, effect.Calls);
-            typeof(PlacedPart).GetProperty(nameof(PlacedPart.IsBroken)).SetValue(camp, false);
+            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(camp.Duel, false);
             runner.Tick(0.1f);
             Assert.AreEqual(2, effect.Calls);
         }
@@ -319,14 +319,14 @@ namespace RunSystem.Tests
         // 조립 모델의 기물마다 몸을 만들어 한쪽을 준비한다
         private DuelTeam Team(WagonLayout layout, params PieceAbility[] passives)
         {
-            List<RunnerPart> bodies = new List<RunnerPart>();
+            List<PartBody> bodies = new List<PartBody>();
             foreach (PlacedPart part in layout.Placed)
             {
                 GameObject item = new GameObject("Body");
                 created.Add(item);
-                RunnerPart body = item.AddComponent<RunnerPart>();
-                typeof(RunnerPart).GetProperty(nameof(RunnerPart.Part)).SetValue(body, part);
-                typeof(RunnerPart).GetProperty(nameof(RunnerPart.Stats)).SetValue(body, TestStats.Create());
+                PartBody body = item.AddComponent<PartBody>();
+                typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, part);
+                typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
                 bodies.Add(body);
             }
             return new DuelTeam(layout, null, bodies, passives);
@@ -447,7 +447,7 @@ namespace RunSystem.Tests
         // 기물을 부서진 상태로 만든다
         private static void SetBroken(PlacedPart part)
         {
-            typeof(PlacedPart).GetProperty(nameof(PlacedPart.IsBroken)).SetValue(part, true);
+            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(part.Duel, true);
         }
 
         // 기물의 비공개 필드를 채운다

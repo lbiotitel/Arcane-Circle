@@ -118,7 +118,7 @@ namespace UISystem
         /// <param name="swap">번갈아 보일 색</param>
         private void Outline(PlacedPart part, Color main, Color swap)
         {
-            RunnerPart body = wagon.FindBody(part);
+            PartBody body = wagon.FindBody(part);
             Transform model = body != null ? body.transform : part.Layout == null && ghostModel != null ? ghostModel.transform : null;
             if (model == null) return;
             if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));

@@ -8,7 +8,7 @@ using UnityEngine;
 namespace WagonSystem
 {
     // 마차에 놓인 기물 하나의 몸, 자기 체력·보호막을 들고 효과를 직접 받으며 맞은 피해는 마차에 넘겨 나누게 한다 (0이 되면 대결이 끝날 때까지 부서진다)
-    public class RunnerPart : MonoBehaviour, IDamageable, IStatusTarget
+    public class PartBody : MonoBehaviour, IDamageable, IStatusTarget
     {
         private const float BODY_HEIGHT = 1f;      // 판정 상자 높이 (m)
         private const float AIM_HEIGHT = 0.45f;    // 바닥에서 노릴 지점까지 높이 (m)
@@ -24,7 +24,7 @@ namespace WagonSystem
         public IPartAction Action { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
         public Transform Model { get; private set; }
         private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 렌더러
-        public StatusHolder Status => Part.Status;
+        public StatusHolder Status => Part.Duel.Status;
         public PartBoosts Boosts => Part.Boosts;
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
@@ -37,8 +37,8 @@ namespace WagonSystem
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
         public bool IsInvincible => Status.HasFlag(EStatusFlag.Invincible);
 
-        public event Action<RunnerPart> OnHpChanged;             // 회복으로 체력이 바뀜
-        public event Action<RunnerPart> OnShieldChanged;         // 보호막 양이 바뀜
+        public event Action<PartBody> OnHpChanged;             // 회복으로 체력이 바뀜
+        public event Action<PartBody> OnShieldChanged;         // 보호막 양이 바뀜
 
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
         public float HalfDepth { get; private set; }   // 앞뒤 절반 폭 (m)
@@ -116,12 +116,10 @@ namespace WagonSystem
             return transform.TransformPoint(best);
         }
 
-        /// <summary>상태이상의 시간을 재고 화상·독 피해를 받은 뒤 행동을 돌린다.</summary>
+        /// <summary>상태이상의 시간을 재고 도트 피해를 받은 뒤 행동을 돌린다.</summary>
         private void Update()
         {
-            (double burn, double poison) = Status.Tick(Time.deltaTime);
-            TakeDot(burn, EStatus.Burn, EDamageKind.Burn);
-            TakeDot(poison * Stats.GetValue(EStatType.PoisonTaken), EStatus.Poison, EDamageKind.Poison);
+            foreach (StatusInstance dot in Status.Tick(Time.deltaTime)) TakeDot(dot);
             Action?.Tick(Time.deltaTime);
         }
 
@@ -133,13 +131,12 @@ namespace WagonSystem
             Stats?.Dispose();
         }
 
-        /// <summary>남아 있으면 화상·독 피해를 받는다.</summary>
-        /// <param name="amount">피해</param>
-        /// <param name="status">피해를 준 상태이상</param>
-        /// <param name="kind">피해 종류</param>
-        private void TakeDot(double amount, EStatus status, EDamageKind kind)
+        /// <summary>쌓인 도트 피해를 꺼내 남아 있으면 받는다.</summary>
+        /// <param name="dot">피해가 쌓인 상태이상</param>
+        private void TakeDot(StatusInstance dot)
         {
-            if (amount > 0d && IsTargetable) TakeDamage(new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, Status.SourceOf(status), true, kind));
+            double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
+            if (amount > 0d && IsTargetable) TakeDamage(new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, dot.Source, true, dot.Data.DamageKind));
         }
 
         /// <summary>최대 체력을 정하고 가득 채워 고친다 (보호막·무적은 사라진다).</summary>
@@ -148,7 +145,7 @@ namespace WagonSystem
         {
             MaxHp = maxHp;
             Hp = maxHp;
-            Part.IsBroken = maxHp <= 0d;
+            Part.Duel.IsBroken = maxHp <= 0d;
             Status.Remove(EStatus.Invincible);
             SetShield(0d);
         }
@@ -167,7 +164,7 @@ namespace WagonSystem
         public void Revive(double ratio)
         {
             Hp = MaxHp * ratio;
-            Part.IsBroken = false;
+            Part.Duel.IsBroken = false;
         }
 
         /// <summary>상대가 맞힐 수 있는지 정한다 (성은 다른 기물이 다 부서져야 맞는다).</summary>
@@ -208,7 +205,7 @@ namespace WagonSystem
             Hp -= taken;
             if (Hp <= 0d)
             {
-                Part.IsBroken = true;
+                Part.Duel.IsBroken = true;
                 Status.Clear();
                 SetShield(0d);
             }
@@ -234,7 +231,7 @@ namespace WagonSystem
             if (Hp <= 0d) return amount;
             amount *= Stats.GetValue(EStatType.HealTaken);
             recovery.Begin(this);
-            Part.ModifyHeal(recovery);
+            Part.Rules.ModifyHeal(recovery);
             amount *= Math.Max(0d, 1d - recovery.Cut);
             double healed = Math.Min(MaxHp - Hp, amount);
             Hp += healed;

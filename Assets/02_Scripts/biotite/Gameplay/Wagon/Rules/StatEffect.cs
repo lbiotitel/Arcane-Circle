@@ -38,7 +38,7 @@ namespace WagonSystem
         public StatModifier Evaluate(PieceRule rule, WagonLayout layout, PlacedPart giver)
         {
             if (!IsMet(layout, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
-            return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Power) * rule.GetAmount(layout, giver) * (growing ? giver.Growth : 1));
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Rules.Power) * rule.GetAmount(layout, giver) * (growing ? giver.Growth : 1));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>

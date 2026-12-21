@@ -26,8 +26,8 @@ namespace WagonSystem
         public WagonLayout Layout => layout;
         private Transform generated;               // 조립 모델로 만든 모형의 부모
         private PartFactory partFactory;
-        private readonly List<RunnerPart> bodies = new List<RunnerPart>();   // 판자를 뺀 기물마다 하나, 체력과 판정을 가진다
-        public IReadOnlyList<RunnerPart> Bodies => bodies;
+        private readonly List<PartBody> bodies = new List<PartBody>();   // 판자를 뺀 기물마다 하나, 체력과 판정을 가진다
+        public IReadOnlyList<PartBody> Bodies => bodies;
 
         private Wagon entity;                      // 같은 오브젝트의 전투 개체
         public Wagon WagonEntity => entity;
@@ -84,14 +84,14 @@ namespace WagonSystem
         }
 
         /// <summary>부서진 기물의 공격·소환을 멈추고 이웃 보너스를 다시 건 뒤 무너뜨리고 알린다.</summary>
-        /// <param name="part">부서진 기물</param>
-        private void HandlePartBroken(RunnerPart part)
+        /// <param name="body">부서진 기물</param>
+        private void HandlePartBroken(PartBody body)
         {
-            part.Action?.SetActive(false);
+            body.Action?.SetActive(false);
             WagonStats.Refresh();
-            Animation.PlayBreak(part);
-            Events.Raise(new DuelEvent(ETrigger.Broken, entity.Side, part.Part, part.Position, part));
-            WagonEntity.MoveStatuses(part);
+            Animation.PlayBreak(body);
+            Events.Raise(new DuelEvent(ETrigger.Broken, entity.Side, body.Part, body.Position, body));
+            WagonEntity.MoveStatuses(body);
         }
 
         /// <summary>무너진 모양과 그을림을 되돌리고 이웃 보너스를 다시 건다.</summary>
@@ -124,7 +124,7 @@ namespace WagonSystem
             {
                 if (part.Data.Kind == EWagonPartKind.Plank) continue;
                 Vector2 center = part.Position + new Vector2(part.Size.x - 1, part.Size.y - 1) * 0.5f;
-                RunnerPart partBody = partFactory.Create(part, generated, WagonGrid.CellToLocal(layout, center, DeckTop));
+                PartBody partBody = partFactory.Create(part, generated, WagonGrid.CellToLocal(layout, center, DeckTop));
                 partBody.OnHpChanged += HandlePartHealed;
                 bodies.Add(partBody);
             }
@@ -150,10 +150,10 @@ namespace WagonSystem
         public void SetFiring(bool on)
         {
             firing = on;
-            foreach (RunnerPart part in bodies) part.Action?.SetActive(on);
+            foreach (PartBody body in bodies) body.Action?.SetActive(on);
             if (on) return;
             army?.Clear();
-            foreach (RunnerPart part in bodies) part.Action?.Cancel();
+            foreach (PartBody body in bodies) body.Action?.Cancel();
         }
 
         /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
@@ -161,7 +161,7 @@ namespace WagonSystem
         public double GetEnergyUse()
         {
             double use = 0d;
-            foreach (RunnerPart part in bodies) use += part.Action?.GetEnergyUse() ?? 0d;
+            foreach (PartBody body in bodies) use += body.Action?.GetEnergyUse() ?? 0d;
             return use;
         }
 
@@ -171,7 +171,7 @@ namespace WagonSystem
         public void Revive(PlacedPart part, double ratio)
         {
             if (!entity.TryRevivePart(part, ratio)) return;
-            RunnerPart revived = FindBody(part);
+            PartBody revived = FindBody(part);
             Animation.Restore(revived);
             revived.Action?.SetActive(firing);
             WagonStats.Refresh();
@@ -182,7 +182,7 @@ namespace WagonSystem
         /// <summary>기물의 몸을 찾는다.</summary>
         /// <param name="part">놓인 기물 (판자 제외)</param>
         /// <returns>기물 몸</returns>
-        public RunnerPart FindBody(PlacedPart part)
+        public PartBody FindBody(PlacedPart part)
         {
             return bodies.Find(body => body.Part == part);
         }
@@ -198,8 +198,8 @@ namespace WagonSystem
         }
 
         /// <summary>회복한 기물의 그을린 정도를 맞춘다.</summary>
-        /// <param name="part">회복한 기물</param>
-        private void HandlePartHealed(RunnerPart part)
+        /// <param name="body">회복한 기물</param>
+        private void HandlePartHealed(PartBody body)
         {
             Animation.RefreshScorch();
         }

@@ -67,9 +67,9 @@ namespace WagonSystem
             {
                 EAttackCondition.HasStatus => target is IStatusTarget holder && holder.Status.Has(status),
                 EAttackCondition.StatusKinds => target is IStatusTarget holder && holder.Status.Count() >= count,
-                EAttackCondition.Shielded => target is RunnerPart part && part.Shield > 0d,
-                EAttackCondition.Armor => target is RunnerPart part && part.Part.Data.Kind == EWagonPartKind.Armor,
-                EAttackCondition.Piece => target is RunnerPart,
+                EAttackCondition.Shielded => target is PartBody body && body.Shield > 0d,
+                EAttackCondition.Armor => target is PartBody body && body.Part.Data.Kind == EWagonPartKind.Armor,
+                EAttackCondition.Piece => target is PartBody,
                 EAttackCondition.Healthier => target is Entity foe && foe.Hp > shot.Hp,
                 EAttackCondition.FullHp => shot.Hp >= shot.MaxHp,
                 EAttackCondition.FirstAttacks => shot.Number <= count,

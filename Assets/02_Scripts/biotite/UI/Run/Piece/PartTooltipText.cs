@@ -32,7 +32,7 @@ namespace UISystem
         /// <returns>위에서부터 보일 구역</returns>
         public static List<TooltipBlock> Blocks(WagonLayout layout, PlacedPart part, StatContainer combat, double energyRegen)
         {
-            List<TooltipBlock> blocks = Effects(part.Data, part.Power);
+            List<TooltipBlock> blocks = Effects(part.Data, part.Rules.Power);
             if (part.Data.Kind != EWagonPartKind.Plank) blocks.Add(CombatStats(part, combat, energyRegen));
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
@@ -166,8 +166,8 @@ namespace UISystem
             StringBuilder values = new StringBuilder();
             StatRows(names, values, part.Data, combat, energyRegen);
             AddRow(names, values, "hp", "체력", $"{part.MaxHp:0.#}");
-            if (part.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{part.Thorns:0.#}");
-            if (part.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{part.Evasion * 100d:0.#}%");
+            if (part.Rules.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{part.Rules.Thorns:0.#}");
+            if (part.Rules.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{part.Rules.Evasion * 100d:0.#}%");
             return StatBlockOf(names, values, (part.Data as BarracksPieceData)?.UnitIcon);
         }
 
@@ -208,7 +208,7 @@ namespace UISystem
             foreach ((PlacedPart giver, PieceRule rule) in received)
             foreach (PieceEffect effect in rule.Effects)
             {
-                string line = rule.Describe(effect, giver.Power);
+                string line = rule.Describe(effect, giver.Rules.Power);
                 if (effect is StatEffect stat)
                 {
                     StatModifier given = stat.Evaluate(rule, layout, giver);
@@ -220,7 +220,7 @@ namespace UISystem
             if (part.Data.Kind == EWagonPartKind.Plank) return text.ToString();
             foreach (PlacedPart giver in layout.Placed)
             {
-                if (giver == part || giver.IsBroken) continue;
+                if (giver == part || giver.Duel.IsBroken) continue;
                 foreach (PieceAbility ability in giver.Data.Abilities)
                 {
                     if (!Receives(giver, part, ability)) continue;

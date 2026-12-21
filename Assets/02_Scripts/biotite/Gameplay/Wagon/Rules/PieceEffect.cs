@@ -25,7 +25,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.AddEffect(this, giver, giver.Power * amount);
+            receiver.Rules.AddEffect(this, giver, giver.Rules.Power * amount);
         }
 
         /// <summary>조립할 때: 받는 기물에 줄 스탯을 더한다.</summary>

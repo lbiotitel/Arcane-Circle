@@ -31,7 +31,7 @@ namespace WagonSystem
         /// <summary>막사의 몸과 실린 마차를 받는다.</summary>
         /// <param name="body">막사의 몸</param>
         /// <param name="owner">병사 부대와 행동력을 가진 마차</param>
-        public Barracks(RunnerPart body, RunnerWagon owner)
+        public Barracks(PartBody body, RunnerWagon owner)
         {
             part = body.Part;
             building = body.transform;
@@ -60,7 +60,7 @@ namespace WagonSystem
         /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
         private void CallSquad()
         {
-            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.SquadBonus + (int)part.RuleStats.GetValue(EStatType.SquadSize)));
+            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.Duel.SquadBonus + (int)part.Rules.Get(EStatType.SquadSize)));
             building.DOKill(true);
             building.DOPunchScale(Vector3.one * SPAWN_PUNCH, SPAWN_DURATION, 6, 0.6f).SetLink(building.gameObject);
             events.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));

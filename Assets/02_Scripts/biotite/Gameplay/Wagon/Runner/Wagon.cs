@@ -15,12 +15,12 @@ namespace WagonSystem
         [SerializeField] private Transform targetPoint;   // 차체만 남았을 때 노릴 곳, 비우면 마차 중심
         [SerializeField] private Collider chassisBody;    // 차체 판정, 성을 뺀 기물이 다 부서지면 켠다
         private float deckTop;   // 갑판 높이 (m)
+        public float DeckHeight => Position.y + deckTop;   // 서 있을 때 갑판의 월드 높이
         private Rect ground;     // 다리·바퀴까지 두른 땅 자리 (x는 좌우, y는 앞뒤, 마차 로컬 m)
-        private const float HULL_MARGIN = 0.4f;   // 차체를 때리는 병사가 벽에서 떨어져 서는 거리 (m)
         private bool regenerating;
 
-        private readonly List<RunnerPart> parts = new List<RunnerPart>();
-        private RunnerPart struck;       // 이번 피해를 직접 맞은 기물
+        private readonly List<PartBody> parts = new List<PartBody>();
+        private PartBody struck;       // 이번 피해를 직접 맞은 기물
         private bool draining;           // 보호막을 거치지 않고 체력을 잃는 중인지
         private bool piercing;           // 이번 피해가 보호막을 무시하고 뒤 기물로 넘치는지
 
@@ -29,12 +29,12 @@ namespace WagonSystem
         private string hitLabel;   // 지금 받는 피해의 공격자 → 맞은 기물
         private bool wearing;            // 오래 끈 대결이라 요새 전체가 닳는 중인지
         private readonly Hit hit = new Hit();   // 이번 피해, 기물이 맞을 때마다 다시 적는다
-        public RunnerPart Struck => struck;   // 피해 알림 중에만 값이 있다
+        public PartBody Struck => struck;   // 피해 알림 중에만 값이 있다
         public bool BrokeStruck { get; private set; }   // 이번 피해로 맞은 기물이 부서졌는지, 피해 알림 중에만 쓴다
         protected override double DamageTakenRate => draining || wearing ? 1d : DamageScale * (struck != null ? hit.Rate * struck.Stats.GetValue(EStatType.DamageTaken) : 1d);
         public double DamageScale { get; set; } = 1d;   // 대결이 길어질수록 커지는 받는 피해 배율
 
-        private RunnerPart taunter;   // 적의 공격을 끌어오는 기물
+        private PartBody taunter;   // 적의 공격을 끌어오는 기물
         private int tauntLeft;        // 더 끌어올 공격 수
         private float frontSide = -1f;   // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
 
@@ -57,10 +57,10 @@ namespace WagonSystem
         public override float BodyRadius => bodyRadius;   // 가운데 칸에서 바닥 끝까지 거리 (m)
         public static IReadOnlyList<EStatType> GrowthStats => GrowthTypes;
 
-        public event Action<RunnerPart> OnPartBroken;   // 기물 체력이 0이 됨
+        public event Action<PartBody> OnPartBroken;   // 기물 체력이 0이 됨
         public event Action OnRepaired;                 // 기물을 모두 고치고 체력을 가득 채움
         public event Action OnShieldChanged;            // 보호막 합이 바뀜
-        public event Action<RunnerPart, DamageContext> OnReflected;   // 기물이 피해를 막고 돌려줌
+        public event Action<PartBody, DamageContext> OnReflected;   // 기물이 피해를 막고 돌려줌
 
         private DuelEvents events;   // 피하고 나눠 받고 잃은 것을 알릴 사건 줄
         public EDuelSide Side { get; private set; }   // 대결에서 맡은 진영
@@ -82,7 +82,7 @@ namespace WagonSystem
             chassisBase = data.Stats.GetBaseValue(EStatType.MaxHp);
             startValues.Clear();
             foreach (EStatType type in GrowthTypes) startValues[type] = Stats.GetValue(type);
-            SetParts(new List<RunnerPart>());
+            SetParts(new List<PartBody>());
             Refill();
         }
 
@@ -101,22 +101,6 @@ namespace WagonSystem
         {
             bodyRadius = radius;
             deckTop = deckHeight;
-        }
-
-        /// <summary>차체를 때릴 병사가 설 벽 바깥 자리를 갑판 높이로 구한다 (안쪽에 있으면 가까운 벽 밖으로 빼낸다).</summary>
-        /// <param name="from">병사 위치</param>
-        /// <returns>가장 가까운 벽 바깥 자리</returns>
-        public Vector3 GetHullPoint(Vector3 from)
-        {
-            Bounds hull = chassisBody.bounds;
-            hull.Expand(HULL_MARGIN * 2f);
-            Vector3 point = hull.ClosestPoint(from);
-            float gapX = hull.extents.x - Mathf.Abs(point.x - hull.center.x);
-            float gapZ = hull.extents.z - Mathf.Abs(point.z - hull.center.z);
-            if (gapX < gapZ) point.x += point.x < hull.center.x ? -gapX : gapX;
-            else point.z += point.z < hull.center.z ? -gapZ : gapZ;
-            point.y = Position.y + deckTop;
-            return point;
         }
 
         /// <summary>지상군이 다가올 둘레를 맞춘다.</summary>
@@ -146,19 +130,19 @@ namespace WagonSystem
 
         /// <summary>조립이 바뀌면 체력을 나눠 가질 기물을 바꾼다 (스탯을 다시 건 뒤 Refill로 채운다).</summary>
         /// <param name="bodies">놓인 기물들</param>
-        public void SetParts(IReadOnlyList<RunnerPart> bodies)
+        public void SetParts(IReadOnlyList<PartBody> bodies)
         {
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
-                part.OnHpChanged -= HandlePartHealed;
-                part.OnShieldChanged -= HandleShieldChanged;
+                body.OnHpChanged -= HandlePartHealed;
+                body.OnShieldChanged -= HandleShieldChanged;
             }
             parts.Clear();
             parts.AddRange(bodies);
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
-                part.OnHpChanged += HandlePartHealed;
-                part.OnShieldChanged += HandleShieldChanged;
+                body.OnHpChanged += HandlePartHealed;
+                body.OnShieldChanged += HandleShieldChanged;
             }
         }
 
@@ -166,15 +150,15 @@ namespace WagonSystem
         public void Refill()
         {
             Stats.RemoveModifier(duelHpSource);
-            foreach (RunnerPart part in parts) part.Part.IsBroken = false;
+            foreach (PartBody body in parts) body.Part.Duel.IsBroken = false;
             if (parts.Count > 0) parts[0].Part.Layout?.RefreshRules();   // 부서져 멈췄던 규칙을 되살린다
             partHpSum = 0d;
-            foreach (RunnerPart part in parts) partHpSum += part.Part.MaxHp;
+            foreach (PartBody body in parts) partHpSum += body.Part.MaxHp;
             double total = chassisBase + partHpSum;
             hpScale = total > 0d ? MaxHp / total : 0d;
             chassisMax = chassisBase * hpScale;
             chassisHp = chassisMax;
-            foreach (RunnerPart part in parts) part.Repair(part.Part.MaxHp * hpScale);
+            foreach (PartBody body in parts) body.Repair(body.Part.MaxHp * hpScale);
             taunter = null;
             Energy.Refill(Stats.GetValue(EStatType.MaxEnergy));
             Stats.Increase(EStatType.Hp, MaxHp);
@@ -195,32 +179,32 @@ namespace WagonSystem
         public ITargetable GetTarget(Vector3 from)
         {
             if (tauntLeft > 0 && taunter != null && taunter.Hp > 0d) return taunter;
-            RunnerPart front = FindFront(from);
+            PartBody front = FindFront(from);
             if (front != null) return front;
             return chassisHp > 0d ? this : null;
         }
 
         /// <summary>기물 하나가 맞은 피해를 그 기물부터 깎는다.</summary>
-        /// <param name="part">맞은 기물</param>
+        /// <param name="body">맞은 기물</param>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
-        public void Strike(RunnerPart part, DamageContext context)
+        public void Strike(PartBody body, DamageContext context)
         {
             bool direct = !context.IsStatus && context.Attacker != null;
-            if (direct && context.HitWeight > 0 && part == taunter) tauntLeft--;
-            if (part.IsInvincible) return;
-            if (direct && UnityEngine.Random.value < part.Part.RuleStats.GetValue(EStatType.ReflectChance))
+            if (direct && context.HitWeight > 0 && body == taunter) tauntLeft--;
+            if (body.IsInvincible) return;
+            if (direct && UnityEngine.Random.value < body.Part.Rules.Get(EStatType.ReflectChance))
             {
-                OnReflected?.Invoke(part, context);
+                OnReflected?.Invoke(body, context);
                 return;
             }
-            if ((context.Attacker is Turret || context.Attacker is Unit) && UnityEngine.Random.value < part.Part.Evasion)
+            if ((context.Attacker is Turret || context.Attacker is Unit) && UnityEngine.Random.value < body.Part.Rules.Evasion)
             {
-                events.Raise(new DuelEvent(ETrigger.Evaded, Side, part.Part, part.Position));
+                events.Raise(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
                 return;
             }
-            hit.Begin(part);
-            part.Part.ModifyHit(hit);
-            TakeHit(part, context);
+            hit.Begin(body);
+            body.Part.Rules.ModifyHit(hit);
+            TakeHit(body, context);
         }
 
         /// <summary>남은 기물을 다친 것부터 차례로 회복한다 (흡혈).</summary>
@@ -229,13 +213,13 @@ namespace WagonSystem
         public double Heal(double amount)
         {
             double total = 0d;
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
                 if (amount <= 0d) break;
-                if (part.Hp <= 0d || part.Hp >= part.MaxHp) continue;
-                double before = part.Hp;
-                part.Heal(Math.Min(amount, part.MaxHp - part.Hp));
-                double healed = part.Hp - before;
+                if (body.Hp <= 0d || body.Hp >= body.MaxHp) continue;
+                double before = body.Hp;
+                body.Heal(Math.Min(amount, body.MaxHp - body.Hp));
+                double healed = body.Hp - before;
                 total += healed;
                 amount -= healed;
             }
@@ -243,16 +227,16 @@ namespace WagonSystem
         }
 
         /// <summary>남은 기물이 대가로 체력을 잃는다 (보호막을 거치지 않고 다른 기물로 넘치지 않는다).</summary>
-        /// <param name="part">잃을 기물</param>
+        /// <param name="body">잃을 기물</param>
         /// <param name="amount">잃을 양</param>
-        public void Drain(RunnerPart part, double amount)
+        public void Drain(PartBody body, double amount)
         {
-            if (IsDead || part.Hp <= 0d || amount <= 0d) return;
-            double lost = Math.Min(part.Hp, amount);
+            if (IsDead || body.Hp <= 0d || amount <= 0d) return;
+            double lost = Math.Min(body.Hp, amount);
             draining = true;
-            TakeHit(part, new DamageContext(lost, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
+            TakeHit(body, new DamageContext(lost, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
             draining = false;
-            events.Raise(new DuelEvent(ETrigger.Drained, Side, part.Part, part.Position, null, lost));
+            events.Raise(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
         }
 
         /// <summary>요새 전체가 보호막과 무적을 거치지 않고 최대 체력 비율만큼 닳는다.</summary>
@@ -269,25 +253,25 @@ namespace WagonSystem
         private void WearAll(double ratio)
         {
             chassisHp = Math.Max(0d, chassisHp - chassisMax * ratio);
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
-                if (part.Hp <= 0d) continue;
-                part.Absorb(part.MaxHp * ratio, true);
-                if (part.Part.IsBroken) OnPartBroken?.Invoke(part);
+                if (body.Hp <= 0d) continue;
+                body.Absorb(body.MaxHp * ratio, true);
+                if (body.Part.Duel.IsBroken) OnPartBroken?.Invoke(body);
             }
             RefreshExposure();
             SyncHp();
         }
 
         /// <summary>맞은 기물을 적어 두고 피해를 계산한다.</summary>
-        /// <param name="part">맞은 기물</param>
+        /// <param name="body">맞은 기물</param>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
-        private void TakeHit(RunnerPart part, DamageContext context)
+        private void TakeHit(PartBody body, DamageContext context)
         {
-            RunnerPart previous = struck;
-            struck = part;
-            piercing = context.Attacker is IPartAttacker pierce && pierce.Part.RuleStats.GetValue(EStatType.Piercing) > 0d;
-            hitLabel = $"{DescribeAttacker(context.Attacker)} → {part.Part.Data.DisplayName}";
+            PartBody previous = struck;
+            struck = body;
+            piercing = context.Attacker is IPartAttacker pierce && pierce.Part.Rules.Get(EStatType.Piercing) > 0d;
+            hitLabel = $"{DescribeAttacker(context.Attacker)} → {body.Part.Data.DisplayName}";
             TakeDamage(context);
             hitLabel = null;
             piercing = false;
@@ -320,19 +304,19 @@ namespace WagonSystem
         }
 
         /// <summary>한 번에 받는 피해를 자르고, 대신 받아 줄 기물이 있으면 나눈다.</summary>
-        /// <param name="part">맞은 기물</param>
+        /// <param name="body">맞은 기물</param>
         /// <param name="amount">받을 피해</param>
         /// <returns>맞은 기물이 받을 피해</returns>
-        private double Guard(RunnerPart part, double amount)
+        private double Guard(PartBody body, double amount)
         {
-            double cap = part.Part.RuleStats.GetValue(EStatType.DamageCap);
+            double cap = body.Part.Rules.Get(EStatType.DamageCap);
             if (cap > 0d) amount = Math.Min(amount, cap);
-            RunnerPart guard = hit.Guardian != null ? FindPart(hit.Guardian) : null;
+            PartBody guard = hit.Guardian != null ? FindPart(hit.Guardian) : null;
             if (guard == null || guard.Hp <= 0d) return amount;
             double shared = amount * Math.Min(1d, hit.GuardRatio);
             double left = guard.Absorb(shared);
             events.Raise(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
-            if (guard.Part.IsBroken)
+            if (guard.Part.Duel.IsBroken)
             {
                 RefreshExposure();
                 OnPartBroken?.Invoke(guard);
@@ -341,41 +325,41 @@ namespace WagonSystem
         }
 
         /// <summary>적의 다음 공격 몇 번을 그 기물로 끌어온다.</summary>
-        /// <param name="part">끌어올 기물</param>
+        /// <param name="body">끌어올 기물</param>
         /// <param name="count">공격 수</param>
-        public void Taunt(RunnerPart part, int count)
+        public void Taunt(PartBody body, int count)
         {
-            taunter = part;
+            taunter = body;
             tauntLeft = count;
         }
 
-        public IReadOnlyList<RunnerPart> Parts => parts;   // 판자를 뺀 기물의 몸
+        public IReadOnlyList<PartBody> Parts => parts;   // 판자를 뺀 기물의 몸
 
         /// <summary>그 기물의 몸을 찾는다.</summary>
         /// <param name="part">기물</param>
         /// <returns>몸, 없으면 null</returns>
-        public RunnerPart FindPart(PlacedPart part)
+        public PartBody FindPart(PlacedPart part)
         {
-            foreach (RunnerPart body in parts) if (body.Part == part) return body;
+            foreach (PartBody body in parts) if (body.Part == part) return body;
             return null;
         }
 
         /// <summary>상대 포탑이 먼저 노릴 상태이상이 걸린 남은 기물을 찾는다.</summary>
         /// <returns>기물, 없으면 null</returns>
-        public RunnerPart FindTargeted()
+        public PartBody FindTargeted()
         {
-            foreach (RunnerPart part in parts) if (part.Hp > 0d && part.Status.HasFlag(EStatusFlag.Targeted)) return part;
+            foreach (PartBody body in parts) if (body.Hp > 0d && body.Status.HasFlag(EStatusFlag.Targeted)) return body;
             return null;
         }
 
         /// <summary>부서진 기물에 걸려 있던 옮겨 가는 상태이상을 기준으로 고른 다음 기물에 다시 건다.</summary>
         /// <param name="broken">부서진 기물</param>
-        public void MoveStatuses(RunnerPart broken)
+        public void MoveStatuses(PartBody broken)
         {
             foreach ((StatusData data, object source, int _) in broken.Status.LastCleared)
             {
                 if (!data.MoveOnBreak) continue;
-                RunnerPart next = Pick(data.MovePick);
+                PartBody next = Pick(data.MovePick);
                 if (next != null) next.Status.TryAdd(data.Type, 0d, source);
             }
         }
@@ -383,22 +367,22 @@ namespace WagonSystem
         /// <summary>기준으로 남은 기물 하나를 고른다.</summary>
         /// <param name="pick">고르는 기준</param>
         /// <returns>기물, 없으면 null</returns>
-        public RunnerPart Pick(EPick pick)
+        public PartBody Pick(EPick pick)
         {
             if (pick == EPick.Weakest) return GetWeakest();
-            RunnerPart best = null;
-            List<RunnerPart> left = parts.FindAll(part => part.Hp > 0d);
+            PartBody best = null;
+            List<PartBody> left = parts.FindAll(body => body.Hp > 0d);
             if (pick == EPick.Random) return left.Count > 0 ? left[UnityEngine.Random.Range(0, left.Count)] : null;
-            foreach (RunnerPart part in left) if (best == null || part.Part.Data.Price > best.Part.Data.Price) best = part;
+            foreach (PartBody body in left) if (best == null || body.Part.Data.Price > best.Part.Data.Price) best = body;
             return best;
         }
 
         /// <summary>남은 기물 중 체력이 가장 낮은 것을 찾는다.</summary>
         /// <returns>기물, 없으면 null</returns>
-        public RunnerPart GetWeakest()
+        public PartBody GetWeakest()
         {
-            RunnerPart weakest = null;
-            foreach (RunnerPart part in parts) if (part.Hp > 0d && (weakest == null || part.Hp < weakest.Hp)) weakest = part;
+            PartBody weakest = null;
+            foreach (PartBody body in parts) if (body.Hp > 0d && (weakest == null || body.Hp < weakest.Hp)) weakest = body;
             return weakest;
         }
 
@@ -415,27 +399,27 @@ namespace WagonSystem
         /// <returns>뒷줄 기물, 없으면 차체</returns>
         public ITargetable GetBackTarget()
         {
-            RunnerPart back = null;
-            foreach (RunnerPart part in parts) if (part.Hp > 0d && (back == null || part.Position.x * frontSide < back.Position.x * frontSide)) back = part;
+            PartBody back = null;
+            foreach (PartBody body in parts) if (body.Hp > 0d && (back == null || body.Position.x * frontSide < back.Position.x * frontSide)) back = body;
             return back != null ? back : GetTarget(Position);
         }
 
         /// <summary>상대 쪽 맨 앞줄에 남은 기물을 모두 찾는다.</summary>
         /// <returns>앞줄 기물</returns>
-        public List<RunnerPart> GetFrontRow()
+        public List<PartBody> GetFrontRow()
         {
-            List<RunnerPart> row = new List<RunnerPart>();
-            RunnerPart front = FindFront(Position);
+            List<PartBody> row = new List<PartBody>();
+            PartBody front = FindFront(Position);
             if (front == null) return row;
             float edge = GetEdge(front);
-            foreach (RunnerPart part in parts) if (part.Hp > 0d && GetEdge(part) >= edge - ROW_TOLERANCE) row.Add(part);
+            foreach (PartBody body in parts) if (body.Hp > 0d && GetEdge(body) >= edge - ROW_TOLERANCE) row.Add(body);
             return row;
         }
 
         /// <summary>그 기물과 좌우로 한 줄에 겹치는 다른 남은 기물을 찾는다.</summary>
         /// <param name="origin">맞은 기물</param>
         /// <returns>같은 줄 기물 (자신 제외)</returns>
-        public List<RunnerPart> GetLine(RunnerPart origin)
+        public List<PartBody> GetLine(PartBody origin)
         {
             return parts.FindAll(part => part != origin && part.Hp > 0d && Mathf.Abs(part.Position.z - origin.Position.z) < part.HalfDepth + origin.HalfDepth - ROW_TOLERANCE);
         }
@@ -444,10 +428,10 @@ namespace WagonSystem
         public void RefreshPartHp()
         {
             double sum = 0d;
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
-                part.SetMaxHp(part.Part.MaxHp * hpScale);
-                sum += part.Part.MaxHp;
+                body.SetMaxHp(body.Part.MaxHp * hpScale);
+                sum += body.Part.MaxHp;
             }
             Stats.RemoveModifier(duelHpSource);
             if (Math.Abs(sum - partHpSum) > 0.001d) Stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, sum - partHpSum), duelHpSource);
@@ -460,9 +444,9 @@ namespace WagonSystem
         /// <returns>되살렸는지</returns>
         public bool TryRevivePart(PlacedPart placed, double ratio)
         {
-            RunnerPart part = parts.Find(item => item.Part == placed);
-            if (IsDead || part == null || part.Hp > 0d) return false;
-            part.Revive(ratio);
+            PartBody body = parts.Find(item => item.Part == placed);
+            if (IsDead || body == null || body.Hp > 0d) return false;
+            body.Revive(ratio);
             RefreshExposure();
             SyncHp();
             return true;
@@ -481,7 +465,7 @@ namespace WagonSystem
                 chassisHp += healed;
                 amount -= healed;
             }
-            foreach (RunnerPart part in parts) amount = part.Restore(amount);
+            foreach (PartBody body in parts) amount = body.Restore(amount);
             SyncHp();
         }
 
@@ -498,11 +482,11 @@ namespace WagonSystem
                 return;
             }
             Remember($"{hitLabel ?? "효과"} 피해 {amount:0.#}{(piercing ? " (철갑)" : string.Empty)}");
-            RunnerPart part = struck != null && struck.Hp > 0d ? struck : FindFront(Position);
-            if (part == struck && part != null && !draining) amount = Guard(part, amount);
+            PartBody body = struck != null && struck.Hp > 0d ? struck : FindFront(Position);
+            if (body == struck && body != null && !draining) amount = Guard(body, amount);
             while (amount > 0d)
             {
-                if (part == null && chassisHp > 0d)
+                if (body == null && chassisHp > 0d)
                 {
                     double taken = Math.Min(chassisHp, amount);
                     chassisHp -= taken;
@@ -510,14 +494,14 @@ namespace WagonSystem
                     if (chassisHp <= 0d) RefreshExposure();
                     continue;
                 }
-                if (part == null) break;
-                amount = part.Absorb(amount, draining || piercing);
-                if (!part.Part.IsBroken) break;
-                BrokeStruck |= part == struck;
+                if (body == null) break;
+                amount = body.Absorb(amount, draining || piercing);
+                if (!body.Part.Duel.IsBroken) break;
+                BrokeStruck |= body == struck;
                 RefreshExposure();
-                OnPartBroken?.Invoke(part);
+                OnPartBroken?.Invoke(body);
                 if (draining || !piercing) break;   // 넘친 피해는 철갑 공격만 뒤 기물로 이어진다
-                part = FindFront(Position);
+                body = FindFront(Position);
             }
             SyncHp();
             if (IsDead) LogDeath();
@@ -535,10 +519,10 @@ namespace WagonSystem
         {
             double sum = chassisHp;
             bool alive = chassisHp > 0d;
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
-                sum += part.Hp;
-                alive |= part.Hp > 0d;
+                sum += body.Hp;
+                alive |= body.Hp > 0d;
             }
             double difference = alive ? sum - Hp : -MaxHp;
             if (difference > 0d) Stats.Increase(EStatType.Hp, difference);
@@ -548,52 +532,52 @@ namespace WagonSystem
         /// <summary>맞는 순서에 맞춰 기물과 차체의 판정을 켜고 끈다.</summary>
         private void RefreshExposure()
         {
-            foreach (RunnerPart part in parts) part.SetExposed(part.Hp > 0d);
-            if (chassisBody != null) chassisBody.enabled = !parts.Exists(part => part.Hp > 0d) && chassisHp > 0d;
+            foreach (PartBody body in parts) body.SetExposed(body.Hp > 0d);
+            if (chassisBody != null) chassisBody.enabled = !parts.Exists(body => body.Hp > 0d) && chassisHp > 0d;
         }
 
         /// <summary>남은 기물 중 상대 쪽으로 가장 나온 줄에서 가장 가까운 것을 찾는다.</summary>
         /// <param name="from">거리를 잴 위치</param>
         /// <returns>맨 앞 기물, 없으면 null</returns>
-        private RunnerPart FindFront(Vector3 from)
+        private PartBody FindFront(Vector3 from)
         {
-            RunnerPart front = null;
+            PartBody front = null;
             float bestEdge = float.MinValue;
             float bestDistance = float.MaxValue;
-            foreach (RunnerPart part in parts)
+            foreach (PartBody body in parts)
             {
-                if (part.Hp <= 0d) continue;
-                float edge = GetEdge(part);
-                float distance = (part.Position - from).sqrMagnitude;
+                if (body.Hp <= 0d) continue;
+                float edge = GetEdge(body);
+                float distance = (body.Position - from).sqrMagnitude;
                 if (edge < bestEdge - ROW_TOLERANCE || (edge <= bestEdge + ROW_TOLERANCE && distance >= bestDistance)) continue;
                 bestEdge = edge;
                 bestDistance = distance;
-                front = part;
+                front = body;
             }
             return front;
         }
 
         /// <summary>기물이 상대 쪽으로 나온 정도를 구한다.</summary>
-        /// <param name="part">기물</param>
+        /// <param name="body">기물</param>
         /// <returns>마차 중심에서 상대 쪽 끝까지 거리 (m)</returns>
-        private float GetEdge(RunnerPart part)
+        private float GetEdge(PartBody body)
         {
-            return (part.Position.x - Position.x) * frontSide + part.HalfWidth;
+            return (body.Position.x - Position.x) * frontSide + body.HalfWidth;
         }
 
         /// <summary>효과로 회복한 기물이 있으면 체력 합을 맞춘다.</summary>
-        /// <param name="part">회복한 기물</param>
-        private void HandlePartHealed(RunnerPart part)
+        /// <param name="body">회복한 기물</param>
+        private void HandlePartHealed(PartBody body)
         {
             SyncHp();
         }
 
         /// <summary>보호막 합을 다시 세고 알린다.</summary>
-        /// <param name="part">보호막이 바뀐 기물</param>
-        private void HandleShieldChanged(RunnerPart part)
+        /// <param name="body">보호막이 바뀐 기물</param>
+        private void HandleShieldChanged(PartBody body)
         {
             Shield = 0d;
-            foreach (RunnerPart item in parts) Shield += item.Shield;
+            foreach (PartBody item in parts) Shield += item.Shield;
             OnShieldChanged?.Invoke();
         }
     }

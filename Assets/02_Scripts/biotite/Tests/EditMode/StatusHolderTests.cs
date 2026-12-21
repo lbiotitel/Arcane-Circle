@@ -94,7 +94,7 @@ namespace RunSystem.Tests
             object poisoner = new object();
             holder.TryAdd(EStatus.Burn, 2d, burner);
             holder.TryAdd(EStatus.Poison, 1d, poisoner, stacks: 3);
-            (double burn, double poison) = holder.Tick(1f);
+            (double burn, double poison) = TickDots(1f);
             Assert.AreEqual(2d, burn, 0.001d);
             Assert.AreEqual(3d, poison, 0.001d);
             Assert.AreSame(burner, holder.SourceOf(EStatus.Burn));
@@ -193,7 +193,8 @@ namespace RunSystem.Tests
             Assert.AreEqual(0.6d, stats.GetValue(EStatType.HealTaken), 0.001d);
             holder.TryAdd(EStatus.Poison, 1d, this);
             holder.TryAdd(EStatus.Acid, 0d, this);
-            Assert.AreEqual(1.3d, holder.Tick(1f).poison * stats.GetValue(EStatType.PoisonTaken), 0.001d);
+            StatusInstance poison = holder.Tick(1f)[0];
+            Assert.AreEqual(1.3d, poison.TakePending() * poison.Data.TakenRate(stats), 0.001d);
         }
 
         // 한 번에 건 겹은 데이터의 최대 겹까지만 쌓인다
@@ -266,8 +267,21 @@ namespace RunSystem.Tests
         private double TickAll(float seconds)
         {
             double total = 0d;
-            for (float time = 0f; time < seconds; time += 0.05f) total += holder.Tick(0.05f).burn;
+            for (float time = 0f; time < seconds; time += 0.05f) total += TickDots(0.05f).burn;
             return total;
+        }
+
+        // 시간을 흘려보내고 돌려받은 도트 피해를 화상·독으로 나눠 꺼낸다
+        private (double burn, double poison) TickDots(float deltaTime)
+        {
+            double burn = 0d;
+            double poison = 0d;
+            foreach (StatusInstance dot in holder.Tick(deltaTime))
+            {
+                if (dot.Data.Type == EStatus.Poison) poison += dot.TakePending();
+                else if (dot.Data.Type == EStatus.Burn) burn += dot.TakePending();
+            }
+            return (burn, poison);
         }
     }
 }

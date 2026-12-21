@@ -26,8 +26,8 @@ namespace WagonSystem
 
         private readonly Wagon wagon;        // 행동력을 같이 쓰는 우리 마차
         private readonly DuelEvents events;  // 쏜 것을 알릴 사건 줄
-        private readonly RunnerPart body;    // 이 포탑을 단 기물의 몸
-        public RunnerPart Body => body;
+        private readonly PartBody body;    // 이 포탑을 단 기물의 몸
+        public PartBody Body => body;
         private readonly TurretPieceData piece;
         private readonly double baseCost;    // 배율을 곱하기 전 한 발의 행동력
         private const double AIR_DAMAGE_BONUS = 0.5d;   // 떠 있는 공중군에게 주는 피해 증가
@@ -62,7 +62,7 @@ namespace WagonSystem
         /// <param name="body">이 포탑을 단 기물의 몸</param>
         /// <param name="piece">포탑 기물 데이터</param>
         /// <param name="owner">노릴 상대와 행동력을 가진 마차</param>
-        public Turret(RunnerPart body, TurretPieceData piece, RunnerWagon owner)
+        public Turret(PartBody body, TurretPieceData piece, RunnerWagon owner)
         {
             this.body = body;
             this.piece = piece;
@@ -217,7 +217,7 @@ namespace WagonSystem
         /// <returns>쏠 수 있는지</returns>
         private bool CanShoot()
         {
-            return firing && !Part.Status.HasFlag(EStatusFlag.StopsAction) && Part.RuleStats.GetValue(EStatType.HoldsFire) <= 0d;
+            return firing && !Part.Duel.Status.HasFlag(EStatusFlag.StopsAction) && Part.Rules.Get(EStatType.HoldsFire) <= 0d;
         }
 
         /// <summary>한 발의 행동력을 낸다 (모자라면 규칙에 따라 자기 체력을 낸다).</summary>
@@ -238,7 +238,7 @@ namespace WagonSystem
         private void Shoot(double multiplier, bool extra)
         {
             ITargetable target = shot.Target;
-            if (Part.Status.HasFlag(EStatusFlag.Misses))
+            if (Part.Duel.Status.HasFlag(EStatusFlag.Misses))
             {
                 if (!extra) Caster.SkipBasicAttack();
                 return;
@@ -281,7 +281,7 @@ namespace WagonSystem
             shot.SinceCritical = sinceCritical;
             shot.Chain = chain + 1;
             if (target is Unit flyer && flyer.IsAirborne) shot.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
-            Part.ModifyShot(shot);
+            Part.Rules.ModifyShot(shot);
         }
 
         /// <summary>이번 공격이 치명타인지 정한다.</summary>
@@ -318,9 +318,9 @@ namespace WagonSystem
         {
             Wagon hostile = FindHostileWagon();
             if (Role == ETurretRole.AntiUnit) hostile = null;   // 대인은 기물을 노리지 않는다
-            RunnerPart marked = hostile?.FindTargeted();
+            PartBody marked = hostile?.FindTargeted();
             if (marked != null) return marked;
-            ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Aim) : null;
+            ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Rules.Aim) : null;
             if (aimed != null) return aimed;
             float range = (float)Stats.GetValue(EStatType.AttackRange);
             Entity flyer = FindNearest(Position, range, true);

@@ -34,7 +34,7 @@ namespace UISystem
         private WagonPartData dragData;     // 끄는 기물, 끄는 중이 아니면 null
         private EDragSource dragSource;
         private PlacedPart dragPlaced;      // 마차에서 든 기물, 블록이면 null
-        private RunnerPart liftedBody;      // 들어서 자리에서 숨긴 기물의 몸, 없으면 null
+        private PartBody liftedBody;      // 들어서 자리에서 숨긴 기물의 몸, 없으면 null
         private int dragIndex;              // 창고 번호나 진열 칸 번호
         private int dragRotation;
         private Vector2 pointer;
@@ -243,7 +243,7 @@ namespace UISystem
 
         /// <summary>먼저 든 기물을 되돌리고 새로 든 기물을 자리에서 숨긴다.</summary>
         /// <param name="target">든 기물의 몸, 없으면 되돌리기만 한다</param>
-        private void SetLiftedBody(RunnerPart target)
+        private void SetLiftedBody(PartBody target)
         {
             if (liftedBody != null) liftedBody.SetLifted(false);
             liftedBody = target;

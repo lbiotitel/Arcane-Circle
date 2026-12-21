@@ -8,7 +8,7 @@ namespace WagonSystem
     {
         public WagonLayout Layout { get; }
         public RunnerWagon Wagon { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
-        public IReadOnlyList<RunnerPart> Bodies { get; }   // 판자를 뺀 기물의 몸
+        public IReadOnlyList<PartBody> Bodies { get; }   // 판자를 뺀 기물의 몸
         public IReadOnlyList<PieceAbility> Passives { get; }
         public CurrencyContainer Wallet { get; }          // 적은 지갑이 없어 null
         public int BlastCount { get; set; }               // 이번 대결에서 터진 폭발 수
@@ -19,7 +19,7 @@ namespace WagonSystem
         /// <param name="bodies">기물의 몸</param>
         /// <param name="passives">종족 패시브, 없으면 null</param>
         /// <param name="wallet">지갑, 없으면 null</param>
-        public DuelTeam(WagonLayout layout, RunnerWagon wagon, IReadOnlyList<RunnerPart> bodies, IReadOnlyList<PieceAbility> passives = null, CurrencyContainer wallet = null)
+        public DuelTeam(WagonLayout layout, RunnerWagon wagon, IReadOnlyList<PartBody> bodies, IReadOnlyList<PieceAbility> passives = null, CurrencyContainer wallet = null)
         {
             Layout = layout;
             Wagon = wagon;
@@ -31,9 +31,9 @@ namespace WagonSystem
         /// <summary>놓인 기물의 몸을 찾는다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <returns>몸, 없으면 null</returns>
-        public RunnerPart FindBody(PlacedPart part)
+        public PartBody FindBody(PlacedPart part)
         {
-            foreach (RunnerPart body in Bodies) if (body.Part == part) return body;
+            foreach (PartBody body in Bodies) if (body.Part == part) return body;
             return null;
         }
     }

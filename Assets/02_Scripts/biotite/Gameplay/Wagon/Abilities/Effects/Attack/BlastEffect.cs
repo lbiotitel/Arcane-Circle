@@ -26,12 +26,12 @@ namespace WagonSystem
         /// <summary>맞은 적 기물이나 앞의 적 기물이 있는 한 줄을 찾는다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>한 줄의 기물</returns>
-        private static IReadOnlyList<RunnerPart> FindLine(AbilityContext context)
+        private static IReadOnlyList<PartBody> FindLine(AbilityContext context)
         {
             Wagon hostile = context.Hostile.WagonEntity;
-            RunnerPart origin = context.Target as RunnerPart ?? hostile.GetTarget(context.OwnerBody != null ? context.OwnerBody.Position : context.Position) as RunnerPart;
-            if (origin == null) return new List<RunnerPart>();
-            List<RunnerPart> line = hostile.GetLine(origin);
+            PartBody origin = context.Target as PartBody ?? hostile.GetTarget(context.OwnerBody != null ? context.OwnerBody.Position : context.Position) as PartBody;
+            if (origin == null) return new List<PartBody>();
+            List<PartBody> line = hostile.GetLine(origin);
             line.Insert(0, origin);
             return line;
         }
@@ -44,7 +44,7 @@ namespace WagonSystem
             Vector3 point = context.Position;
             if (place == EBlastPlace.EnemyAll || place == EBlastPlace.EnemyLine)
             {
-                foreach (RunnerPart body in place == EBlastPlace.EnemyAll ? context.Rival.Bodies : FindLine(context))
+                foreach (PartBody body in place == EBlastPlace.EnemyAll ? context.Rival.Bodies : FindLine(context))
                 {
                     if (!body.IsTargetable) continue;
                     hits.Add(body);
@@ -62,7 +62,7 @@ namespace WagonSystem
                 PlayVfx(point);
                 Projectile.CollectCircle(point, radius, context.Wagon.HostileMask, hits, new List<Vector3>());
             }
-            double power = damageMultiplier * context.Scale * context.Owner.BlastRate;
+            double power = damageMultiplier * context.Scale * context.Owner.Rules.BlastRate;
             StatContainer stats = context.Wagon.WagonEntity.Stats;
             DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
             foreach (IDamageable hit in hits) hit.TakeDamage(damage);

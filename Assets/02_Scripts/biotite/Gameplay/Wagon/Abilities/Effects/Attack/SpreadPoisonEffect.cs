@@ -14,15 +14,15 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            RunnerPart broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
+            PartBody broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
             int stacks = broken != null ? broken.Status.ClearedStacks(EStatus.Poison) : 0;
             if (stacks <= 0) return;
             StatContainer stats = context.Wagon.WagonEntity.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
             EDuelSide side = context.Runner.SideOf(context.Team);
-            foreach (RunnerPart body in context.Rival.Bodies)
+            foreach (PartBody body in context.Rival.Bodies)
             {
-                if (body == broken || body.Part.IsBroken || !WagonLayout.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
+                if (body == broken || body.Part.Duel.IsBroken || !WagonLayout.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
                 context.Events.Raise(new DuelEvent(ETrigger.StatusApplied, side, context.Owner, body.Position, body, 1d, EStatus.Poison));
             }

@@ -14,7 +14,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            if (ratio < 0f) foreach (RunnerPart body in context.Targets) body.Lose(body.MaxHp * -ratio);
+            if (ratio < 0f) foreach (PartBody body in context.Targets) body.Lose(body.MaxHp * -ratio);
             foreach (IStatusTarget receiver in context.Receivers)
             {
                 double healed = amount * context.Scale * receiver.HpScale + receiver.MaxHp * Math.Max(0f, ratio);

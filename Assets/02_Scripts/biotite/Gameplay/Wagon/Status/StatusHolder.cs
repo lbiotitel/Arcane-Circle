@@ -12,8 +12,8 @@ namespace WagonSystem
         private readonly List<StatusInstance> instances = new List<StatusInstance>();   // 한 번이라도 걸린 종류마다 하나
         public IReadOnlyList<StatusInstance> Instances => instances;
         private readonly Dictionary<EStatus, float> cooldowns = new Dictionary<EStatus, float>();
-        private double burnPending;     // 아직 주지 않은 화상 피해
-        private double poisonPending;   // 아직 주지 않은 독 피해
+
+        private readonly List<StatusInstance> dueDots = new List<StatusInstance>();   // 이번에 피해를 줄 인스턴스, Tick마다 다시 채운다
         private float dotWait;
 
         public event Action OnChanged;               // 걸리거나 풀리거나 겹·시간이 바뀜 (걸림·풀림보다 먼저 알린다)
@@ -130,18 +130,19 @@ namespace WagonSystem
             return true;
         }
 
-        /// <summary>시간을 흘려보내고 간격마다 모인 화상·독 피해를 나눠 돌려준다.</summary>
+        /// <summary>시간을 흘려보내고 간격이 되면 도트 피해가 쌓인 인스턴스를 돌려준다.</summary>
         /// <param name="deltaTime">흐른 시간 (초)</param>
-        /// <returns>이번에 줄 피해, 없으면 0</returns>
-        public (double burn, double poison) Tick(float deltaTime)
+        /// <returns>피해를 줄 인스턴스 (다음 Tick에서 다시 채우니 바로 쓴다), 없으면 빈 목록</returns>
+        public IReadOnlyList<StatusInstance> Tick(float deltaTime)
         {
+            dueDots.Clear();
             bool dotting = false;
+            double pending = 0d;
             foreach (StatusInstance instance in instances)
             {
                 bool active = instance.IsActive;
-                double dealt = instance.Tick(deltaTime);
-                if (instance.Data.Type == EStatus.Poison) poisonPending += dealt;
-                else burnPending += dealt;
+                instance.Tick(deltaTime);
+                pending += instance.Pending;
                 dotting |= instance.Data.DealsDamage && instance.IsActive;
                 if (!active || instance.IsActive) continue;
                 OnChanged?.Invoke();
@@ -149,12 +150,10 @@ namespace WagonSystem
             }
             if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
             dotWait -= deltaTime;
-            if (burnPending + poisonPending <= 0d || (dotWait > 0f && dotting)) return default;
-            (double burn, double poison) due = (burnPending, poisonPending);
-            burnPending = 0d;
-            poisonPending = 0d;
+            if (pending <= 0d || (dotWait > 0f && dotting)) return dueDots;
+            foreach (StatusInstance instance in instances) if (instance.Pending > 0d) dueDots.Add(instance);
             dotWait = DOT_INTERVAL;
-            return due;
+            return dueDots;
         }
 
         /// <summary>걸려 있으면 그 상태이상만 없앤다.</summary>
@@ -173,10 +172,12 @@ namespace WagonSystem
         {
             lastCleared.Clear();
             foreach (StatusInstance instance in instances) if (instance.IsActive) lastCleared.Add((instance.Data, instance.Source, instance.Stacks));
-            foreach (StatusInstance instance in instances) instance.Clear();
+            foreach (StatusInstance instance in instances)
+            {
+                instance.Clear();
+                instance.TakePending();
+            }
             cooldowns.Clear();
-            burnPending = 0d;
-            poisonPending = 0d;
             OnChanged?.Invoke();
             foreach ((StatusData data, object _, int _) in lastCleared) OnRemoved?.Invoke(data);
         }

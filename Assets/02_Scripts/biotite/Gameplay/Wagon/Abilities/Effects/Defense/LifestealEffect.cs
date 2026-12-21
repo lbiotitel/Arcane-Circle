@@ -20,7 +20,7 @@ namespace WagonSystem
             if (toWagon) healed = context.Wagon.WagonEntity.Heal(amount);
             else
             {
-                RunnerPart body = context.OwnerBody;
+                PartBody body = context.OwnerBody;
                 if (body == null) return;
                 double before = body.Hp;
                 body.Heal(amount);

@@ -1,3 +1,4 @@
+using Combat;
 using NUnit.Framework;
 using UnityEngine;
 using WagonSystem;
@@ -30,7 +31,7 @@ namespace RunSystem.Tests
         [TestCase(1.5f, 0f)]
         public void Knockback_Resist_ShortensDistance(float resist, float expected)
         {
-            UnitMover mover = new GroundMover(body, 0f, Vector3.zero);
+            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, 0f);
             mover.Knockback(Vector3.right, resist);
             Assert.AreEqual(expected > 0f, mover.TickKnockback(STEP));
             for (int i = 0; i < 1000; i++) mover.TickKnockback(STEP);
@@ -42,7 +43,7 @@ namespace RunSystem.Tests
         [Test]
         public void Knockback_WhilePushed_Ignored()
         {
-            UnitMover mover = new GroundMover(body, 0f, Vector3.zero);
+            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, 0f);
             mover.Knockback(Vector3.right, 0.5f);
             mover.TickKnockback(STEP);
             mover.Knockback(Vector3.left, 0f);
@@ -54,7 +55,7 @@ namespace RunSystem.Tests
         [Test]
         public void Emerge_Ground_WalksToExitFirst()
         {
-            UnitMover mover = new GroundMover(body, 0f, new Vector3(0f, 0f, 1f));
+            UnitMover mover = new GroundMover(body, 0f, new Vector3(0f, 0f, 1f), 0f);
             Assert.IsFalse(mover.Emerge(0.6f));
             Assert.IsFalse(mover.Emerge(0.6f));
             Assert.AreEqual(1f, body.position.z, 0.0001f);
@@ -65,14 +66,65 @@ namespace RunSystem.Tests
         [Test]
         public void PullDown_Air_GroundedUntilTimeEnds()
         {
-            UnitMover mover = new AirMover(body);
+            UnitMover mover = new AirMover(body, 0f, 0f);
             Assert.IsFalse(mover.Emerge(0f));
             for (int i = 0; i < 20; i++) mover.TickHeight(0.1f);
             Assert.IsTrue(mover.Emerge(0f));
-            mover.PullDown(1f, null);
+            mover.PullDown(1f);
             Assert.IsFalse(mover.IsAirborne);
             for (int i = 0; i < 11; i++) mover.TickHeight(0.1f);
             Assert.IsTrue(mover.IsAirborne);
+        }
+
+        // 지상군은 요새의 기물을 노려도 옆면 앞에서 멈춰 때린다
+        [Test]
+        public void MoveTo_GroundFortTarget_StopsAtSide()
+        {
+            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, 3f);
+            FakeTarget target = new FakeTarget(new Vector3(6f, 0f, 0f), 0f);
+            Assert.IsFalse(mover.MoveTo(target, 1f, 1f));
+            for (int i = 0; i < 10; i++) mover.MoveTo(target, 1f, 1f);
+            Assert.IsTrue(mover.MoveTo(target, 1f, 1f));
+            target.Clear();
+            Assert.AreEqual(2.9f, body.position.x, 0.02f);
+        }
+
+        // 공중군은 대상까지 날아가되 노리는 지점이 낮아도 갑판 아래로 내려가지 않는다
+        [Test]
+        public void MoveTo_AirLowTarget_StaysAboveDeck()
+        {
+            UnitMover mover = new AirMover(body, 0f, 1.6f);
+            FakeTarget target = new FakeTarget(new Vector3(6f, 0f, 0f), 0.6f);
+            for (int i = 0; i < 50; i++)
+            {
+                mover.MoveTo(target, 1f, 1f);
+                mover.TickHeight(0.1f);
+            }
+            target.Clear();
+            Assert.AreEqual(5.4f, body.position.x, 0.02f);
+            Assert.AreEqual(1.6f, body.position.y, 0.11f);
+        }
+
+        // 자리와 노릴 높이만 가진 가짜 대상
+        private class FakeTarget : ITargetable
+        {
+            public Transform TargetPoint { get; }
+            public Vector3 Position { get; }
+            public bool IsTargetable => true;
+
+            // 노릴 지점을 그 높이에 만든다
+            public FakeTarget(Vector3 position, float aimHeight)
+            {
+                Position = position;
+                TargetPoint = new GameObject("Aim").transform;
+                TargetPoint.position = position + Vector3.up * aimHeight;
+            }
+
+            // 만든 노릴 지점을 지운다
+            public void Clear()
+            {
+                Object.DestroyImmediate(TargetPoint.gameObject);
+            }
         }
     }
 }

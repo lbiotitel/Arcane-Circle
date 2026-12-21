@@ -64,9 +64,14 @@ WagonPartData (기물 에셋)
              <-- BoostEffect, StatusEffect, HealthEffect, SummonEffect …
 
 
-PlacedPart (마차에 놓인 기물 한 개, 효과를 "받는" 쪽)
+PlacedPart (마차에 놓인 기물 한 개: 자리·회전·성장)
+ ◆-- PartRules       걸린 규칙의 결과, 효과를 "받는" 쪽
+ ◆-- PartDuelState   대결 중 상태 (IsBroken, Status, SquadBonus, Gold)
+
+
+PartRules
    Power, HasWideReach, Aim   효과가 바꾼 성질
-   RuleStats                  기물에만 남는 숫자
+   Get(종류)                  기물에만 남는 숫자를 읽는다
    effects                    걸려 있는 고치기 효과 목록
 
 
@@ -87,7 +92,7 @@ DuelEvents (사건 줄)
 | `CollectAbilities` | 대결이 시작될 때 | `AbilityRunner.cs:188` |
 | `ModifyShot` | 쏠 때 | `Turret.cs:284` · `Unit.cs:219` |
 | `ModifyHit` | 맞을 때 | `Wagon.cs:222` · `Unit.cs:292` |
-| `ModifyHeal` | 회복할 때 | `RunnerPart.cs:237` |
+| `ModifyHeal` | 회복할 때 | `PartBody.cs:237` |
 | `RedirectStatus` | 상태이상이 걸릴 때 | `StatusEffect.cs:61` |
 
 
@@ -160,13 +165,13 @@ foreach (PlacedPart part in placed)                                  // 받는 �
 ```csharp
 public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
 {
-    receiver.AddEffect(this, giver, giver.Power * amount);
+    receiver.Rules.AddEffect(this, giver, giver.Rules.Power * amount);
 }
 ```
 
 기본은 받는 기물의 `effects` 목록에 **(효과, 준 기물, 배율)** 세 개를 묶어 넣어 두는 것이다. 아직 실행되지 않는다. 나중에 쏘거나 맞을 때 꺼내 쓴다.
 
-성질을 바로 바꾸는 효과만 이 메서드를 새로 쓴다. 예를 들어 `AimEffect`(`PlaceEffects.cs:85`)는 `receiver.Aim |= aim;` 한 줄이다.
+성질을 바로 바꾸는 효과만 이 메서드를 새로 쓴다. 예를 들어 `AimEffect`(`PlaceEffects.cs:85`)는 `receiver.Rules.Aim |= aim;` 한 줄이다.
 
 
 ## 4. 방법 하나: 숫자
@@ -189,7 +194,7 @@ public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
 **② 값을 계산한다**: `StatEffect.Evaluate` (`StatEffect.cs:38`)
 
 ```csharp
-stat.Value * (ignoresPower ? 1d : giver.Power)   // 적힌 값 × 준 기물의 배율
+stat.Value * (ignoresPower ? 1d : giver.Rules.Power)   // 적힌 값 × 준 기물의 배율
            * rule.GetAmount(layout, giver)       //         × 센 개수
            * (growing ? giver.Growth : 1)        //         × 놓아 둔 판 수
 ```
@@ -197,15 +202,15 @@ stat.Value * (ignoresPower ? 1d : giver.Power)   // 적힌 값 × 준 기물의 
 `ignoresPower`는 "배율을 곱하면 이상해지는 값"에 켠다. 피해 한도 15에 배율 1.6을 곱하면 24가 되어 오히려 나빠지기 때문이다. 인원·횟수·한도가 그렇다.
 
 
-**③ 담는다**: `PlacedPart.SetRuleStats` (`PlacedPart.cs:74`)
+**③ 담는다**: `PartRules.SetStats` (`PartRules.cs:51`)
 
-기물에 남는 숫자만 골라 `RuleStats` 주머니에 넣는다.
+기물에 남는 숫자만 골라 `PartRules`의 `stats` 주머니에 넣는다. 밖에서는 `Get`으로만 읽는다(`PartRules.cs:34`).
 
 
 **④ 쓴다**: `Wagon.Guard` (`Wagon.cs:328`)
 
 ```csharp
-double cap = part.Part.RuleStats.GetValue(EStatType.DamageCap);
+double cap = body.Part.Rules.Get(EStatType.DamageCap);
 if (cap > 0d) amount = Math.Min(amount, cap);
 ```
 
@@ -216,8 +221,8 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 | 주머니 | 누가 읽나 | 무엇이 들어가나 | 채우는 곳 |
 |---|---|---|---|
-| `PlacedPart.RuleStats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `WagonLayout.cs:352` |
-| `RunnerPart.Stats` | 포탑 | 공격력, 공격 속도, 사거리 … | `Turret.cs:97` |
+| `PartRules.stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `WagonLayout.cs:352` |
+| `PartBody.Stats` | 포탑 | 공격력, 공격 속도, 사거리 … | `Turret.cs:97` |
 | `Unit.Stats` | 병사 | 공격력, 체력, 흡혈, 나올 때 보호막 … | `UnitArmy.cs:183` |
 
 어느 주머니로 갈지는 두 가지로 정해진다.
@@ -260,7 +265,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 | 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:97` |
 | 막사가 부대를 부름 `SquadOut` | `Barracks.cs:66` |
 | 맞음·명중·치명타·처치 | `RunnerDuel.cs:308` |
-| 회복 `Restored` · 보호막 `Shielded` | `RunnerPart.cs:225` · `RunnerPart.cs:260` |
+| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:225` · `PartBody.cs:260` |
 | 대결 시작 `DuelStart` | `AbilityRunner.cs:70` |
 
 
@@ -395,7 +400,7 @@ UnitArmy          DuelEvents        AbilityRunner        BoostEffect        Unit
 
 ```
 ① 쪽지를 새로 쓴다         shot.Begin(...)
-② 효과들에게 돌린다        Part.ModifyShot(shot)     → 효과 A가 고침 → 효과 B가 고침
+② 효과들에게 돌린다        Part.Rules.ModifyShot(shot)     → 효과 A가 고침 → 효과 B가 고침
 ③ 적힌 대로 한다           shot.Get(피해, 1)
 ```
 
@@ -428,7 +433,7 @@ public override void ModifyShot(Shot shot, double scale)
 
 ```csharp
 hit.Begin(this);                                        // ① 쪽지를 새로 쓰고
-Part.ModifyHit(hit);                                    // ② 효과들이 고치고
+Part.Rules.ModifyHit(hit);                                    // ② 효과들이 고치고
 if (!standUsed && hit.Survives && amount - shield >= Hp)   // ③ 적힌 대로 한다
 {
     standUsed = true;
@@ -442,7 +447,7 @@ if (!standUsed && hit.Survives && amount - shield >= Hp)   // ③ 적힌 대로 
 ```csharp
 shot.Begin(target, Position, Stats, Hp, MaxHp, attacks + 1);
 shot.HasSurvived = standUsed;                           // 병사는 사실만 적는다
-Part.ModifyShot(shot);                                  // 효과가 그 사실을 보고 고친다
+Part.Rules.ModifyShot(shot);                                  // 효과가 그 사실을 보고 고친다
 ```
 
 병사 코드에는 "쌍도끼 투기장"이 나오지 않는다. "버텼는지"를 적고, 적힌 대로 할 뿐이다.
@@ -504,7 +509,7 @@ RaiseHit             "맞았다·명중했다·처치했다"를 사건 줄에 �
 
 규칙 쪽을 보자. 범위가 `Enemies`라서 **상대 마차의** `RulesOn`이 이 규칙을 찾아 상대 기물의 `effects`에 넣는다.
 
-상대 기물이 회복하려는 순간 `RunnerPart.Restore` (`RunnerPart.cs:232`)가 쪽지를 돌리고, `WitherEffect` (`HitEffects.cs:114`)가 이렇게 고친다.
+상대 기물이 회복하려는 순간 `PartBody.Restore` (`PartBody.cs:232`)가 쪽지를 돌리고, `WitherEffect` (`HitEffects.cs:114`)가 이렇게 고친다.
 
 ```csharp
 if (recovery.Target.Status.Has(EStatus.Corrode)) recovery.Cut += ratio;

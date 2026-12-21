@@ -21,7 +21,7 @@ namespace WagonSystem
         public override void Apply(AbilityContext context)
         {
             int gold = 0;
-            foreach (RunnerPart body in new List<RunnerPart>(context.Targets))
+            foreach (PartBody body in new List<PartBody>(context.Targets))
             {
                 if (body.Part == context.Owner || body.Part.Data.IsTower || body.Hp <= 0d) continue;
                 gold += body.Part.Data.Price;

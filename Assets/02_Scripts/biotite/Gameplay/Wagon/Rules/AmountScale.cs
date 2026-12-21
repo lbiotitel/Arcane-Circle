@@ -56,7 +56,7 @@ namespace WagonSystem
         private static int CountAdjacent(WagonLayout layout, PlacedPart owner)
         {
             int count = 0;
-            foreach (PlacedPart part in layout.Placed) if (part != owner && !part.IsBroken && part.Data.Kind != EWagonPartKind.Plank && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
+            foreach (PlacedPart part in layout.Placed) if (part != owner && !part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank && WagonLayout.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
             return count;
         }
 
@@ -66,7 +66,7 @@ namespace WagonSystem
         private int CountDistinct(WagonLayout layout)
         {
             System.Collections.Generic.HashSet<WagonPartData> names = new System.Collections.Generic.HashSet<WagonPartData>();
-            foreach (PlacedPart part in layout.Placed) if (!part.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
+            foreach (PlacedPart part in layout.Placed) if (!part.Duel.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
             return names.Count;
         }
 
@@ -85,8 +85,8 @@ namespace WagonSystem
         /// <returns>더할 값</returns>
         private double CountPart(PlacedPart part, PlacedPart owner)
         {
-            if (source == EAmountSource.BrokenCount) return part.IsBroken ? 1d : 0d;
-            if (part.IsBroken) return 0d;
+            if (source == EAmountSource.BrokenCount) return part.Duel.IsBroken ? 1d : 0d;
+            if (part.Duel.IsBroken) return 0d;
             switch (source)
             {
                 case EAmountSource.KindCount:

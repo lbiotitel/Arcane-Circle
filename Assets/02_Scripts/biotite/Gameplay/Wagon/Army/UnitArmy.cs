@@ -59,7 +59,7 @@ namespace WagonSystem
         {
             if (!HasRoom) return null;
             Wagon hostile = FindHostileWagon();
-            bool ambush = isMain && hostile != null && owner.RuleStats.GetValue(EStatType.SpawnsBehind) > 0d;
+            bool ambush = isMain && hostile != null && owner.Rules.Get(EStatType.SpawnsBehind) > 0d;
             EUnitMove move = MoveOf(owner, piece);
             bool walks = move == EUnitMove.Ground;
             bool gated = walks && !ambush && Gate != null && IsAboard(position);
@@ -69,9 +69,9 @@ namespace WagonSystem
             Vector2 spread = Random.insideUnitCircle * SPAWN_SPREAD;
             Vector3 offset = gated ? Gate.transform.right * spread.x : new Vector3(spread.x, 0f, spread.y);   // 문에서는 폭 안에서만 흩는다
             Unit unit = Object.Instantiate(prefab, position + offset, rotation);
-            unit.SetMover(walks ? new GroundMover(unit.transform, wagon.Position.y, gated ? Gate.Exit + offset : unit.transform.position) : new AirMover(unit.transform));
-            unit.SetLook(piece, size, move);
-            unit.Init(wagon, owner, piece, bonuses, hostiles, isMain, strength, events);
+            unit.SetMover(walks ? CreateGroundMover(unit.transform, hostile, gated ? Gate.Exit + offset : unit.transform.position) : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y));
+            unit.GetComponent<UnitVisual>().SetLook(piece, size, move);
+            unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, events);
             unit.OwnerBody = wagon.FindPart(owner);
             CollectStats(unit);
             unit.Configure(stats);
@@ -83,6 +83,17 @@ namespace WagonSystem
             allies.Add(unit);
             events.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
             return unit;
+        }
+
+        /// <summary>상대 요새의 가까운 옆면으로 걸어갈 지상군의 이동을 만든다.</summary>
+        /// <param name="body">움직일 몸</param>
+        /// <param name="hostile">상대 요새, 없으면 null</param>
+        /// <param name="exit">문을 나와 처음 설 자리</param>
+        /// <returns>지상군의 이동</returns>
+        private GroundMover CreateGroundMover(Transform body, Wagon hostile, Vector3 exit)
+        {
+            float sideX = hostile != null ? hostile.GetGroundPoint(body.position).x : body.position.x;
+            return new GroundMover(body, wagon.Position.y, exit, sideX);
         }
 
         /// <summary>시간이 끝나거나 쓰러진 병사를 치우고, 많이 모인 병사를 하나로 합친다.</summary>

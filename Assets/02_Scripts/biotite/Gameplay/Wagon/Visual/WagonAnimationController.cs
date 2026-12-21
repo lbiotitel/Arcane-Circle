@@ -29,7 +29,7 @@ namespace WagonSystem
         private FortressData fortress;   // 종족의 이동 요새
         private FortressFrame frame;     // 지금 세운 요새, 아직 안 세웠으면 null
 
-        private IReadOnlyList<RunnerPart> pieces = new List<RunnerPart>();   // 판자를 뺀 기물
+        private IReadOnlyList<PartBody> pieces = new List<PartBody>();   // 판자를 뺀 기물
         private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation)>();   // 직전에 만든 기물 상태, 바뀐 기물을 찾는다
 
         private float bounce;                         // 가면서 튀어 오른 높이 (m)
@@ -72,7 +72,7 @@ namespace WagonSystem
         /// <param name="model">만든 모형의 부모</param>
         /// <param name="pieces">판자를 뺀 기물</param>
         /// <param name="playEffects">설치 연출을 걸지</param>
-        public void Bind(WagonLayout layout, FortressFrame frame, Transform model, IReadOnlyList<RunnerPart> pieces, bool playEffects)
+        public void Bind(WagonLayout layout, FortressFrame frame, Transform model, IReadOnlyList<PartBody> pieces, bool playEffects)
         {
             this.frame = frame;
             this.pieces = pieces;
@@ -123,7 +123,7 @@ namespace WagonSystem
         /// <summary>깎인 기물을 그을리고, 기물이 맞았으면 그 기물만, 아니면 요새만 맞은 연출을 튼다.</summary>
         /// <param name="struck">맞은 기물, 요새가 맞았으면 null</param>
         /// <param name="result">피해 결과</param>
-        public void PlayHit(RunnerPart struck, DamageResult result)
+        public void PlayHit(PartBody struck, DamageResult result)
         {
             RefreshScorch();
             if (struck == null)
@@ -131,34 +131,34 @@ namespace WagonSystem
                 hitEffect.PlayBody();
                 return;
             }
-            hitEffect.PlayPart(struck.transform, !result.IsStatus && !struck.Part.IsBroken);
+            hitEffect.PlayPart(struck.transform, !result.IsStatus && !struck.Part.Duel.IsBroken);
             if (result.IsStatus) return;
             hitSpark.transform.position = result.Attacker is ISkillUser striker ? struck.GetHitPoint(striker.Position) : struck.TargetPoint.position;
             hitSpark.Play();
         }
 
         /// <summary>능력이 발동한 기물을 튀긴다 (부서진 기물은 무너진 채 둔다).</summary>
-        /// <param name="part">능력을 가진 기물</param>
-        public void PlayTrigger(RunnerPart part)
+        /// <param name="body">능력을 가진 기물</param>
+        public void PlayTrigger(PartBody body)
         {
-            if (part.Part.IsBroken) return;
-            Transform root = part.transform;
+            if (body.Part.Duel.IsBroken) return;
+            Transform root = body.transform;
             root.DOKill(true);
             root.DOPunchScale(Vector3.one * TRIGGER_PUNCH, TRIGGER_DURATION, 6, 0.6f).SetLink(root.gameObject);
         }
 
         /// <summary>부서진 기물을 폭발시키고 무너뜨린다.</summary>
-        /// <param name="part">부서진 기물</param>
-        public void PlayBreak(RunnerPart part)
+        /// <param name="body">부서진 기물</param>
+        public void PlayBreak(PartBody body)
         {
-            breakEffect.Play(part.transform, part.TargetPoint.position);
+            breakEffect.Play(body.transform, body.TargetPoint.position);
         }
 
         /// <summary>되살아난 기물의 모양과 색을 되돌린다.</summary>
-        /// <param name="part">되살아난 기물</param>
-        public void Restore(RunnerPart part)
+        /// <param name="body">되살아난 기물</param>
+        public void Restore(PartBody body)
         {
-            breakEffect.Restore(part.transform);
+            breakEffect.Restore(body.transform);
             RefreshScorch();
             hitEffect.Repaint();
         }
@@ -180,7 +180,7 @@ namespace WagonSystem
         /// <summary>남은 체력에 맞춰 기물마다 그을린 밝기를 정한다.</summary>
         public void RefreshScorch()
         {
-            foreach (RunnerPart part in pieces) hitEffect.SetScorch(part.transform, part.Part.IsBroken ? BROKEN : Mathf.Lerp(SCORCHED, 1f, part.HpRatio));
+            foreach (PartBody body in pieces) hitEffect.SetScorch(body.transform, body.Part.Duel.IsBroken ? BROKEN : Mathf.Lerp(SCORCHED, 1f, body.HpRatio));
         }
 
         /// <summary>새로 놓이거나 옮긴 판자를 떨어뜨리고 기물을 솟아오르게 한다.</summary>
@@ -189,7 +189,7 @@ namespace WagonSystem
             List<Transform> dropped = new List<Transform>();
             foreach ((PlacedPart part, Transform model) in frame.Planks) if (IsMoved(part)) dropped.Add(model);
             buildEffect.PlayDrop(dropped);
-            foreach (RunnerPart piece in pieces) if (IsMoved(piece.Part)) buildEffect.PlayPlace(piece.transform, piece.Part.Data.Color);
+            foreach (PartBody piece in pieces) if (IsMoved(piece.Part)) buildEffect.PlayPlace(piece.transform, piece.Part.Data.Color);
         }
 
         /// <summary>직전에 없던 기물이거나 자리·회전이 바뀌었는지 확인한다.</summary>
