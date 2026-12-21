@@ -33,6 +33,8 @@ namespace Pvp
 
         public static string UserId => auth.UserId;   // 로그인 전이면 null
         public static event Action OnNicknameChanged;   // 닉네임을 저장하거나 초기화로 지웠을 때
+        public static event Action<DuelRecord> OnDuelRecorded;   // 대결 기록이 들어왔을 때 (Offline이어도 알린다)
+        public static bool Offline { get; set; }   // 켜면 서버에 쓰지도 받지도 않는다 (밸런스 시뮬레이션용)
 
         public static string Nickname => NicknameTag.TrySplit(PlayerPrefs.GetString(NICKNAME_KEY, ""), out _, out _) ? PlayerPrefs.GetString(NICKNAME_KEY) : "";   // "이름#번호", 정하지 않았으면 ""
         public static string TemporaryNickname => PlayerPrefs.GetString(TEMP_NICKNAME_KEY, "");   // 서버 등록 전 임시 이름, 없으면 ""
@@ -113,6 +115,10 @@ namespace Pvp
         /// <param name="trophies">트로피 수</param>
         public static void Upload(string json, int round, int trophies)
         {
+            if (Offline)
+            {
+                return;
+            }
             if (json.Length > MAX_JSON_LENGTH)
             {
                 Debug.LogWarning($"[Pvp] 배치가 너무 커서 올리지 않음: {json.Length}자");
@@ -129,10 +135,15 @@ namespace Pvp
             });
         }
 
-        /// <summary>대결 기록을 통계용으로 남긴다 (상대는 마지막으로 받은 배치, 실패해도 게임은 계속된다).</summary>
+        /// <summary>대결 기록을 알리고 통계용으로 서버에 남긴다 (상대는 마지막으로 받은 배치, 실패해도 게임은 계속된다).</summary>
         /// <param name="record">대결 기록</param>
         public static void RecordDuel(DuelRecord record)
         {
+            OnDuelRecorded?.Invoke(record);
+            if (Offline)
+            {
+                return;
+            }
             string opponentId = lastOpponent?.PlayerId ?? "";
             UniTask.Void(async () =>
             {
@@ -166,6 +177,11 @@ namespace Pvp
         /// <param name="found">배치 JSON을 받을 콜백, 실패·시간 초과·없음이면 null</param>
         public static void FindOpponent(int round, int trophies, Action<string> found)
         {
+            if (Offline)
+            {
+                found(null);
+                return;
+            }
             UniTask.Void(async () =>
             {
                 string json = null;

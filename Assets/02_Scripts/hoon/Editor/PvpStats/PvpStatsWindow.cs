@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Pvp;
 using RunSystem;
+using Sim;
 using UISystem;
 using UnityEditor;
 using UnityEngine;
@@ -9,13 +10,15 @@ using WagonSystem;
 
 namespace PvpStats
 {
-    // 개발자용 PvP 통계 창: 서버 대결 기록을 받아 기물 선택률·승률, 산점도, 종족·판별 승률을 보여 준다
+    // 개발자용 PvP 통계 창: 서버(유저) 또는 시뮬레이션 대결 기록으로 기물 선택률·승률, 산점도, 종족·판별 승률을 보여 주고 시뮬레이션을 돌린다
     public class PvpStatsWindow : EditorWindow
     {
         private const float ROW_HEIGHT = 28f;
         private const float CHART_MARGIN = 40f;
         private const string COMMON_NAME = "공용";   // 공용은 종족 에셋이 없어 이름을 따로 둔다
         private static readonly string[] TABS = { "기물", "산점도", "종족", "판" };
+        private static readonly string[] SOURCES = { "서버 (유저)", "시뮬 (무작위)", "시뮬 (등급 우선)" };
+        private static readonly EFaction[] PLAYABLE = { EFaction.Orc, EFaction.Elf, EFaction.Demon, EFaction.Dwarf, EFaction.Human, EFaction.Pirate, EFaction.Undead };
         private static readonly string[] COLUMNS = { "", "이름", "종족", "등급", "선택률", "승률", "피해 비중", "표본" };
         private static readonly float[] WIDTHS = { 32f, 170f, 70f, 60f, 70f, 70f, 80f, 60f };
         private static readonly Color[] factionColors =
@@ -25,6 +28,10 @@ namespace PvpStats
         };
 
         private readonly DuelCache cache = new DuelCache();
+        [SerializeField] private SimSettings simSettings = new SimSettings();   // Play로 도메인이 다시 올라와도 남는다
+        [SerializeField] private EDataSource source;
+        [SerializeField] private bool simFoldout = true;
+        private List<DuelRow> simRows = new List<DuelRow>();
         private readonly StatsFilter filter = new StatsFilter();
         private readonly Dictionary<string, WagonPartData> pieces = new Dictionary<string, WagonPartData>();
         private readonly Dictionary<string, string> factionNames = new Dictionary<string, string>();   // EFaction 이름 → 한글 이름
@@ -40,6 +47,17 @@ namespace PvpStats
         private Vector2 scroll;
         private string status = "";
 
+        private List<DuelRow> Rows => source == EDataSource.Server ? cache.Rows : simRows;   // 지금 고른 출처의 기록
+        private EBotStyle SimStyle => source == EDataSource.SimRandom ? EBotStyle.Random : EBotStyle.Grade;
+
+        // 통계를 볼 기록 출처
+        private enum EDataSource
+        {
+            Server,      // 서버에 쌓인 유저 기록
+            SimRandom,   // 무작위 봇 시뮬레이션
+            SimGrade,    // 등급 우선 봇 시뮬레이션
+        }
+
         /// <summary>메뉴에서 창을 연다.</summary>
         [MenuItem("Tools/PvP 통계")]
         public static void Open()
@@ -51,10 +69,44 @@ namespace PvpStats
         private void OnEnable()
         {
             wantsMouseMove = true;
+            EditorApplication.playModeStateChanged += HandlePlayModeChanged;
+            if (simSettings.Factions.Count == 0)
+            {
+                simSettings.Factions.AddRange(PLAYABLE);
+            }
             cache.Load();
             LoadAssets();
             status = cache.Rows.Count > 0 ? $"저장된 기록 {cache.Rows.Count}판" : "새로고침을 눌러 기록을 받으세요";
+            if (source != EDataSource.Server)
+            {
+                LoadSim();
+            }
             dirty = true;
+        }
+
+        /// <summary>Play 상태 구독을 푼다.</summary>
+        private void OnDisable()
+        {
+            EditorApplication.playModeStateChanged -= HandlePlayModeChanged;
+        }
+
+        /// <summary>시뮬레이션이 도는 동안 진행 막대를 다시 그린다.</summary>
+        private void Update()
+        {
+            if (SimRunner.IsRunning)
+            {
+                Repaint();
+            }
+        }
+
+        /// <summary>Play가 끝나면 시뮬레이션 기록을 다시 읽는다.</summary>
+        /// <param name="change">Play 상태 변화</param>
+        private void HandlePlayModeChanged(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.EnteredEditMode && source != EDataSource.Server)
+            {
+                LoadSim();
+            }
         }
 
         /// <summary>거르기 줄과 고른 탭을 그린다.</summary>
@@ -65,6 +117,10 @@ namespace PvpStats
                 Repaint();
             }
             DrawToolbar();
+            if (source != EDataSource.Server)
+            {
+                DrawSimPanel();
+            }
             if (dirty)
             {
                 Recalculate();
@@ -93,6 +149,12 @@ namespace PvpStats
         {
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
+                EditorGUI.BeginChangeCheck();
+                source = (EDataSource)EditorGUILayout.Popup((int)source, SOURCES, EditorStyles.toolbarPopup, GUILayout.Width(120f));
+                if (EditorGUI.EndChangeCheck())
+                {
+                    HandleSourceChanged();
+                }
                 using (new EditorGUI.DisabledScope(cache.IsFetching))
                 {
                     if (GUILayout.Button(cache.IsFetching ? "받는 중…" : "새로고침", EditorStyles.toolbarButton, GUILayout.Width(70f)))
@@ -122,9 +184,101 @@ namespace PvpStats
             }
         }
 
-        /// <summary>마지막 기록 뒤의 새 기록을 받는다.</summary>
+        /// <summary>출처를 바꾸면 그 기록을 읽고 다시 집계한다 (버전·종족 거르기는 비운다).</summary>
+        private void HandleSourceChanged()
+        {
+            filter.Version = "";
+            filter.Faction = "";
+            if (source == EDataSource.Server)
+            {
+                status = $"저장된 기록 {cache.Rows.Count}판";
+            }
+            else
+            {
+                LoadSim();
+            }
+            dirty = true;
+        }
+
+        /// <summary>고른 성향의 시뮬레이션 기록 파일을 읽는다.</summary>
+        private void LoadSim()
+        {
+            simRows = SimStore.Load(SimStyle);
+            status = $"시뮬 기록 {simRows.Count}판";
+            dirty = true;
+            Repaint();
+        }
+
+        /// <summary>시뮬레이션 설정·시작·멈춤·진행·기록 지우기를 그린다.</summary>
+        private void DrawSimPanel()
+        {
+            simFoldout = EditorGUILayout.Foldout(simFoldout, "시뮬레이션 돌리기", true);
+            if (!simFoldout)
+            {
+                return;
+            }
+            using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    foreach (EFaction faction in PLAYABLE)
+                    {
+                        bool on = simSettings.Factions.Contains(faction);
+                        if (GUILayout.Toggle(on, FactionName(faction.ToString()), EditorStyles.miniButton, GUILayout.Width(56f)) != on)
+                        {
+                            if (on)
+                            {
+                                simSettings.Factions.Remove(faction);
+                            }
+                            else
+                            {
+                                simSettings.Factions.Add(faction);
+                            }
+                        }
+                    }
+                }
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    EditorGUIUtility.labelWidth = 90f;
+                    simSettings.RunsPerFaction = Mathf.Clamp(EditorGUILayout.IntField("종족마다 런 수", simSettings.RunsPerFaction, GUILayout.Width(150f)), 1, 1000);
+                    EditorGUIUtility.labelWidth = 0f;
+                    GUILayout.Label($"= {simSettings.TotalRuns}런", EditorStyles.miniLabel);
+                    GUILayout.FlexibleSpace();
+                    if (GUILayout.Button("기록 지우기", GUILayout.Width(80f)) && EditorUtility.DisplayDialog("시뮬 기록 지우기", $"{SOURCES[(int)source]} 기록 {simRows.Count}판을 지울까요?", "지우기", "취소"))
+                    {
+                        SimStore.Clear(SimStyle);
+                        LoadSim();
+                    }
+                    if (GUILayout.Button("시작", GUILayout.Width(60f)))
+                    {
+                        simSettings.Style = SimStyle;
+                        simSettings.Seed = Environment.TickCount;
+                        SimLauncher.Start(simSettings);
+                    }
+                }
+            }
+            if (SimRunner.IsRunning)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    Rect bar = GUILayoutUtility.GetRect(0f, 18f, GUILayout.ExpandWidth(true));
+                    EditorGUI.ProgressBar(bar, SimRunner.Progress, SimRunner.Status);
+                    if (GUILayout.Button("멈춤", GUILayout.Width(60f)))
+                    {
+                        EditorApplication.ExitPlaymode();
+                    }
+                }
+            }
+        }
+
+        /// <summary>서버면 마지막 기록 뒤의 새 기록을 받고, 시뮬이면 파일을 다시 읽는다.</summary>
         private void HandleRefreshClicked()
         {
+            if (source != EDataSource.Server)
+            {
+                LoadSim();
+                return;
+            }
             status = "받는 중…";
             cache.Fetch(HandleFetched);
         }
@@ -141,7 +295,7 @@ namespace PvpStats
         /// <summary>거른 기록으로 모든 통계를 다시 구한다.</summary>
         private void Recalculate()
         {
-            filtered = DuelStats.Filter(cache.Rows, filter);
+            filtered = DuelStats.Filter(Rows, filter);
             pieceStats = DuelStats.ByPiece(filtered);
             factionStat = DuelStats.ByFaction(filtered);
             roundStats = DuelStats.ByRound(filtered);
@@ -428,7 +582,7 @@ namespace PvpStats
         private List<string> Versions()
         {
             List<string> versions = new List<string>();
-            foreach (DuelRow row in cache.Rows)
+            foreach (DuelRow row in Rows)
             {
                 if (!versions.Contains(row.Version))
                 {
@@ -443,7 +597,7 @@ namespace PvpStats
         private List<string> Factions()
         {
             List<string> factions = new List<string>();
-            foreach (DuelRow row in cache.Rows)
+            foreach (DuelRow row in Rows)
             {
                 if (!factions.Contains(row.Faction))
                 {
