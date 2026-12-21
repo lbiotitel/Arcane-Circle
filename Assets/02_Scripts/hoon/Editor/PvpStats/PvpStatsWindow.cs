@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using Items;
 using Pvp;
 using RunSystem;
 using Sim;
@@ -10,17 +12,24 @@ using WagonSystem;
 
 namespace PvpStats
 {
-    // 개발자용 PvP 통계 창: 서버(유저) 또는 시뮬레이션 대결 기록으로 기물 선택률·승률, 산점도, 종족·판별 승률을 보여 주고 시뮬레이션을 돌린다
+    // 개발자용 PvP 통계 창: 서버(유저) 또는 시뮬레이션 대결 기록으로 기물 선택률·승률·승률 차, 산점도, 종족·판별 승률, 기물 상세, 런 마지막 배치를 보여 주고 시뮬레이션을 돌린다
     public class PvpStatsWindow : EditorWindow
     {
         private const float ROW_HEIGHT = 28f;
         private const float CHART_MARGIN = 40f;
         private const string COMMON_NAME = "공용";   // 공용은 종족 에셋이 없어 이름을 따로 둔다
-        private static readonly string[] TABS = { "기물", "산점도", "종족", "판" };
-        private static readonly string[] SOURCES = { "서버 (유저)", "시뮬 (무작위)", "시뮬 (등급 우선)" };
+        private static readonly string[] TABS = { "기물", "산점도", "종족", "판", "배치" };
+        private static readonly string[] SOURCES = { "서버 (유저)", "Play 시뮬 (무작위)", "Play 시뮬 (등급 우선)", "시뮬 묶음" };
+        private static readonly string[] STYLES = { "무작위", "등급 우선" };
         private static readonly EFaction[] PLAYABLE = { EFaction.Orc, EFaction.Elf, EFaction.Demon, EFaction.Dwarf, EFaction.Human, EFaction.Pirate, EFaction.Undead };
-        private static readonly string[] COLUMNS = { "", "이름", "종족", "등급", "선택률", "승률", "피해 비중", "표본" };
-        private static readonly float[] WIDTHS = { 32f, 170f, 70f, 60f, 70f, 70f, 80f, 60f };
+        private static readonly string[] COLUMNS = { "", "이름", "종족", "등급", "선택률", "승률", "승률 차", "±", "피해 비중", "표본" };
+        private static readonly float[] WIDTHS = { 32f, 170f, 70f, 60f, 70f, 70f, 70f, 60f, 80f, 60f };
+        private static readonly EItemGrade[] GRADES = { EItemGrade.Normal, EItemGrade.Rare, EItemGrade.Unique, EItemGrade.Legend, EItemGrade.Mythic };
+        private const float DETAIL_WIDTH = 320f;     // 오른쪽 기물 상세 패널 폭
+        private const float RUN_LIST_WIDTH = 300f;   // 배치 탭 왼쪽 런 목록 폭
+        private const int TAB_PIECES = 0;
+        private const int TAB_SCATTER = 1;
+        private const int TAB_LAYOUTS = 4;
         private static readonly Color[] factionColors =
         {
             new Color(0.95f, 0.45f, 0.35f), new Color(0.45f, 0.75f, 0.95f), new Color(0.55f, 0.9f, 0.45f), new Color(0.95f, 0.8f, 0.3f),
@@ -31,13 +40,27 @@ namespace PvpStats
         [SerializeField] private SimSettings simSettings = new SimSettings();   // Play로 도메인이 다시 올라와도 남는다
         [SerializeField] private EDataSource source;
         [SerializeField] private bool simFoldout = true;
+        [SerializeField] private SimSettings batchSettings = new SimSettings();
+        [SerializeField] private int processCount = 6;
+        [SerializeField] private SimBatch batch = new SimBatch();
+        [SerializeField] private string batchFolder = "";   // 통계를 볼 묶음 폴더
         private List<DuelRow> simRows = new List<DuelRow>();
+        private List<RunRow> runs = new List<RunRow>();   // 시뮬 런 결과와 마지막 배치, 서버면 비어 있음
+        private bool batchWasRunning;
         private readonly StatsFilter filter = new StatsFilter();
         private readonly Dictionary<string, WagonPartData> pieces = new Dictionary<string, WagonPartData>();
         private readonly Dictionary<string, string> factionNames = new Dictionary<string, string>();   // EFaction 이름 → 한글 이름
 
         private List<DuelRow> filtered = new List<DuelRow>();
         private List<PieceStat> pieceStats = new List<PieceStat>();
+        private List<PieceStat> shownStats = new List<PieceStat>();   // 검색·등급·기물 종족으로 거른 기물 통계
+        private string selectedId = "";   // 상세를 볼 기물, 없으면 ""
+        private PieceDetail detail;
+        private RunRow selectedRun;      // 배치 탭에서 고른 런
+        private WagonSnapshot selectedLayout;
+        private Dictionary<string, double> selectedDamage = new Dictionary<string, double>();
+        private Vector2 detailScroll;
+        private Vector2 runScroll;
         private FactionStat factionStat = new FactionStat();
         private List<RoundStat> roundStats = new List<RoundStat>();
         private bool dirty = true;
@@ -47,7 +70,7 @@ namespace PvpStats
         private Vector2 scroll;
         private string status = "";
 
-        private List<DuelRow> Rows => source == EDataSource.Server ? cache.Rows : simRows;   // 지금 고른 출처의 기록
+        private List<DuelRow> Rows => source == EDataSource.Server ? cache.Rows : simRows;   // 지금 고른 출처의 기록 (시뮬이면 Play 파일이나 묶음 폴더)
         private EBotStyle SimStyle => source == EDataSource.SimRandom ? EBotStyle.Random : EBotStyle.Grade;
 
         // 통계를 볼 기록 출처
@@ -56,6 +79,7 @@ namespace PvpStats
             Server,      // 서버에 쌓인 유저 기록
             SimRandom,   // 무작위 봇 시뮬레이션
             SimGrade,    // 등급 우선 봇 시뮬레이션
+            Batch,       // 시뮬 빌드 묶음
         }
 
         /// <summary>메뉴에서 창을 연다.</summary>
@@ -74,6 +98,11 @@ namespace PvpStats
             {
                 simSettings.Factions.AddRange(PLAYABLE);
             }
+            if (batchSettings.Factions.Count == 0)
+            {
+                batchSettings.Factions.AddRange(PLAYABLE);
+            }
+            batchWasRunning = batch.IsRunning;
             cache.Load();
             LoadAssets();
             status = cache.Rows.Count > 0 ? $"저장된 기록 {cache.Rows.Count}판" : "새로고침을 눌러 기록을 받으세요";
@@ -90,12 +119,28 @@ namespace PvpStats
             EditorApplication.playModeStateChanged -= HandlePlayModeChanged;
         }
 
-        /// <summary>시뮬레이션이 도는 동안 진행 막대를 다시 그린다.</summary>
+        /// <summary>시뮬레이션이 도는 동안 진행 막대를 다시 그리고, 묶음이 끝나면 그 기록을 다시 읽는다.</summary>
         private void Update()
         {
             if (SimRunner.IsRunning)
             {
                 Repaint();
+            }
+            if (!batchWasRunning)
+            {
+                return;
+            }
+            if (batch.Poll())
+            {
+                Repaint();
+            }
+            if (!batch.IsRunning)
+            {
+                batchWasRunning = false;
+                if (source == EDataSource.Batch && batchFolder == batch.Folder)
+                {
+                    LoadSim();
+                }
             }
         }
 
@@ -117,7 +162,12 @@ namespace PvpStats
                 Repaint();
             }
             DrawToolbar();
-            if (source != EDataSource.Server)
+            DrawSearchBar();
+            if (source == EDataSource.Batch)
+            {
+                DrawBatchPanel();
+            }
+            else if (source != EDataSource.Server)
             {
                 DrawSimPanel();
             }
@@ -129,17 +179,35 @@ namespace PvpStats
             EditorGUILayout.LabelField($"집계 {filtered.Count}판 (계정마다 하루 {DuelStats.MAX_PER_ACCOUNT_DAY}판까지)", EditorStyles.miniLabel);
             switch (tab)
             {
-                case 0:
-                    DrawPieces();
-                    break;
-                case 1:
-                    DrawScatter();
+                case TAB_PIECES:
+                case TAB_SCATTER:
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        using (new EditorGUILayout.VerticalScope())
+                        {
+                            if (tab == TAB_PIECES)
+                            {
+                                DrawPieces();
+                            }
+                            else
+                            {
+                                DrawScatter();
+                            }
+                        }
+                        if (detail != null)
+                        {
+                            DrawDetail();
+                        }
+                    }
                     break;
                 case 2:
                     DrawFactions();
                     break;
-                default:
+                case 3:
                     DrawRounds();
+                    break;
+                default:
+                    DrawLayouts();
                     break;
             }
         }
@@ -154,6 +222,10 @@ namespace PvpStats
                 if (EditorGUI.EndChangeCheck())
                 {
                     HandleSourceChanged();
+                }
+                if (source == EDataSource.Batch)
+                {
+                    DrawBatchPopup();
                 }
                 using (new EditorGUI.DisabledScope(cache.IsFetching))
                 {
@@ -192,6 +264,8 @@ namespace PvpStats
             if (source == EDataSource.Server)
             {
                 status = $"저장된 기록 {cache.Rows.Count}판";
+                runs = new List<RunRow>();
+                SelectRun(null);
             }
             else
             {
@@ -200,10 +274,12 @@ namespace PvpStats
             dirty = true;
         }
 
-        /// <summary>고른 성향의 시뮬레이션 기록 파일을 읽는다.</summary>
+        /// <summary>고른 성향의 Play 시뮬 파일이나 고른 묶음 폴더의 기록을 읽는다.</summary>
         private void LoadSim()
         {
-            simRows = SimStore.Load(SimStyle);
+            simRows = source == EDataSource.Batch ? SimStore.LoadFolder(batchFolder) : SimStore.Load(SimStore.PathOf(SimStyle));
+            runs = source == EDataSource.Batch ? SimStore.LoadRunsFolder(batchFolder) : SimStore.LoadRuns(SimStore.PathOf(SimStyle));
+            SelectRun(null);
             status = $"시뮬 기록 {simRows.Count}판";
             dirty = true;
             Repaint();
@@ -219,24 +295,7 @@ namespace PvpStats
             }
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
             {
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    foreach (EFaction faction in PLAYABLE)
-                    {
-                        bool on = simSettings.Factions.Contains(faction);
-                        if (GUILayout.Toggle(on, FactionName(faction.ToString()), EditorStyles.miniButton, GUILayout.Width(56f)) != on)
-                        {
-                            if (on)
-                            {
-                                simSettings.Factions.Remove(faction);
-                            }
-                            else
-                            {
-                                simSettings.Factions.Add(faction);
-                            }
-                        }
-                    }
-                }
+                DrawFactionToggles(simSettings);
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     EditorGUIUtility.labelWidth = 90f;
@@ -246,7 +305,7 @@ namespace PvpStats
                     GUILayout.FlexibleSpace();
                     if (GUILayout.Button("기록 지우기", GUILayout.Width(80f)) && EditorUtility.DisplayDialog("시뮬 기록 지우기", $"{SOURCES[(int)source]} 기록 {simRows.Count}판을 지울까요?", "지우기", "취소"))
                     {
-                        SimStore.Clear(SimStyle);
+                        SimStore.Clear(SimStore.PathOf(SimStyle));
                         LoadSim();
                     }
                     if (GUILayout.Button("시작", GUILayout.Width(60f)))
@@ -269,6 +328,381 @@ namespace PvpStats
                     }
                 }
             }
+        }
+
+        /// <summary>돌릴 종족 버튼 줄을 그린다.</summary>
+        /// <param name="settings">고친 종족을 담을 설정</param>
+        private void DrawFactionToggles(SimSettings settings)
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                foreach (EFaction faction in PLAYABLE)
+                {
+                    bool on = settings.Factions.Contains(faction);
+                    if (GUILayout.Toggle(on, FactionName(faction.ToString()), EditorStyles.miniButton, GUILayout.Width(56f)) != on)
+                    {
+                        if (on)
+                        {
+                            settings.Factions.Remove(faction);
+                        }
+                        else
+                        {
+                            settings.Factions.Add(faction);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>통계를 볼 묶음 폴더를 고르는 목록을 그린다 (새것이 위).</summary>
+        private void DrawBatchPopup()
+        {
+            string[] folders = Directory.Exists(SimStore.BATCH_FOLDER) ? Directory.GetDirectories(SimStore.BATCH_FOLDER) : new string[0];
+            Array.Sort(folders);
+            Array.Reverse(folders);
+            string[] names = Array.ConvertAll(folders, folder => Path.GetFileName(folder));
+            int index = Array.IndexOf(folders, batchFolder);
+            int picked = EditorGUILayout.Popup(index, names, EditorStyles.toolbarPopup, GUILayout.Width(170f));
+            if (picked != index && picked >= 0)
+            {
+                batchFolder = folders[picked];
+                filter.Version = "";
+                filter.Faction = "";
+                LoadSim();
+            }
+        }
+
+        /// <summary>시뮬 빌드·묶음 설정·시작·멈춤·프로세스별 진행·묶음 지우기를 그린다.</summary>
+        private void DrawBatchPanel()
+        {
+            simFoldout = EditorGUILayout.Foldout(simFoldout, "시뮬 묶음 돌리기 (화면 없는 빌드 여러 개)", true);
+            if (!simFoldout)
+            {
+                return;
+            }
+            bool running = batch.IsRunning;
+            using (new EditorGUI.DisabledScope(running || EditorApplication.isPlayingOrWillChangePlaymode))
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    batchSettings.Style = (EBotStyle)GUILayout.Toolbar((int)batchSettings.Style, STYLES, GUILayout.Width(160f));
+                    GUILayout.FlexibleSpace();
+                    GUILayout.Label(SimBuilder.Exists ? $"빌드 {SimBuilder.BuiltAt}" : "빌드 없음", EditorStyles.miniLabel);
+                    if (GUILayout.Button(SimBuilder.Exists ? "다시 빌드" : "빌드", GUILayout.Width(80f))
+                        && EditorUtility.DisplayDialog("시뮬 빌드", "Addressables와 시뮬 전용 빌드를 만듭니다 (처음엔 10~20분). 코드나 기물을 바꿨으면 다시 빌드해야 반영됩니다.", "빌드", "취소"))
+                    {
+                        SimBuilder.Build();
+                        GUIUtility.ExitGUI();
+                    }
+                }
+                DrawFactionToggles(batchSettings);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    EditorGUIUtility.labelWidth = 90f;
+                    batchSettings.RunsPerFaction = Mathf.Clamp(EditorGUILayout.IntField("종족마다 런 수", batchSettings.RunsPerFaction, GUILayout.Width(150f)), 1, 100000);
+                    EditorGUIUtility.labelWidth = 60f;
+                    processCount = Mathf.Clamp(EditorGUILayout.IntField("동시 실행", processCount, GUILayout.Width(100f)), 1, 16);
+                    EditorGUIUtility.labelWidth = 70f;
+                    batchSettings.StepSeconds = Mathf.Clamp(EditorGUILayout.FloatField("프레임(초)", batchSettings.StepSeconds, GUILayout.Width(130f)), 0.005f, 0.2f);
+                    EditorGUIUtility.labelWidth = 0f;
+                    GUILayout.Label($"= {batchSettings.TotalRuns}런", EditorStyles.miniLabel);
+                    GUILayout.FlexibleSpace();
+                    using (new EditorGUI.DisabledScope(batchFolder == "" || !Directory.Exists(batchFolder)))
+                    {
+                        if (GUILayout.Button("묶음 지우기", GUILayout.Width(80f)) && EditorUtility.DisplayDialog("시뮬 묶음 지우기", $"{Path.GetFileName(batchFolder)} 기록 {simRows.Count}판을 지울까요?", "지우기", "취소"))
+                        {
+                            Directory.Delete(batchFolder, true);
+                            batchFolder = "";
+                            LoadSim();
+                        }
+                    }
+                    using (new EditorGUI.DisabledScope(!SimBuilder.Exists || batchSettings.Factions.Count == 0))
+                    {
+                        if (GUILayout.Button("시작", GUILayout.Width(60f)))
+                        {
+                            batch.Start(batchSettings, processCount);
+                            batchWasRunning = true;
+                            batchFolder = batch.Folder;
+                            LoadSim();
+                        }
+                    }
+                }
+            }
+            DrawBatchProgress(running);
+        }
+
+        /// <summary>묶음 전체와 프로세스별 진행 막대를 그린다.</summary>
+        /// <param name="running">묶음이 도는 중인지</param>
+        private void DrawBatchProgress(bool running)
+        {
+            if (batch.Workers.Count == 0 || batch.Folder != batchFolder)
+            {
+                return;
+            }
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                Rect bar = GUILayoutUtility.GetRect(0f, 18f, GUILayout.ExpandWidth(true));
+                float total = batch.RunsTotal > 0 ? (float)batch.RunsDone / batch.RunsTotal : 0f;
+                EditorGUI.ProgressBar(bar, total, $"{batch.RunsDone}/{batch.RunsTotal}런" + (running ? "" : " · 끝남"));
+                using (new EditorGUI.DisabledScope(!running))
+                {
+                    if (GUILayout.Button("멈춤", GUILayout.Width(60f)))
+                    {
+                        batch.Stop();
+                    }
+                }
+                if (GUILayout.Button("읽기", GUILayout.Width(40f)))
+                {
+                    LoadSim();
+                }
+            }
+            for (int i = 0; i < batch.Workers.Count; i++)
+            {
+                SimWorker worker = batch.Workers[i];
+                string state = worker.Stuck ? " · 멈춰서 끔" : worker.Exited && worker.RunsDone < worker.RunsTotal ? " · 중간에 끝남 (로그 확인)" : worker.Exited ? " · 끝" : "";
+                Rect bar = GUILayoutUtility.GetRect(0f, 14f, GUILayout.ExpandWidth(true));
+                EditorGUI.ProgressBar(bar, worker.RunsTotal > 0 ? (float)worker.RunsDone / worker.RunsTotal : 0f, $"#{i} {worker.RunsDone}/{worker.RunsTotal}{state}");
+            }
+        }
+
+        /// <summary>검색 칸, 등급·기물 종족 버튼, 표 복사를 그린다 (바꾸면 보여 줄 기물만 다시 거른다).</summary>
+        private void DrawSearchBar()
+        {
+            EditorGUI.BeginChangeCheck();
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                filter.Search = EditorGUILayout.TextField(filter.Search, EditorStyles.toolbarSearchField, GUILayout.Width(200f));
+                GUILayout.Space(8f);
+                foreach (EItemGrade grade in GRADES)
+                {
+                    Toggle(filter.Grades, grade, GradeStyle.GetName(grade), 48f);
+                }
+                GUILayout.Space(8f);
+                foreach (EFaction faction in PLAYABLE)
+                {
+                    Toggle(filter.PieceFactions, faction, FactionName(faction.ToString()), 44f);
+                }
+                Toggle(filter.PieceFactions, EFaction.Common, COMMON_NAME, 44f);
+                GUILayout.FlexibleSpace();
+                if (GUILayout.Button("표 복사", GUILayout.Width(60f)))
+                {
+                    CopyCsv();
+                }
+            }
+            if (EditorGUI.EndChangeCheck())
+            {
+                shownStats = pieceStats.FindAll(ShowsPiece);
+            }
+        }
+
+        /// <summary>켜고 끄는 버튼 하나를 그리고 고른 값 모음에 넣거나 뺀다.</summary>
+        /// <param name="set">고른 값 모음</param>
+        /// <param name="value">이 버튼의 값</param>
+        /// <param name="label">버튼 글</param>
+        /// <param name="width">폭</param>
+        /// <typeparam name="T">값 종류</typeparam>
+        private static void Toggle<T>(HashSet<T> set, T value, string label, float width)
+        {
+            bool on = set.Contains(value);
+            if (GUILayout.Toggle(on, label, EditorStyles.miniButton, GUILayout.Width(width)) == on)
+            {
+                return;
+            }
+            if (on)
+            {
+                set.Remove(value);
+            }
+            else
+            {
+                set.Add(value);
+            }
+        }
+
+        /// <summary>기물이 검색어·등급·기물 종족 조건에 맞는지 본다 (에셋을 못 찾은 기물은 등급·종족을 고르지 않았을 때만 id로 찾는다).</summary>
+        /// <param name="stat">기물 통계</param>
+        /// <returns>보여 줄지</returns>
+        private bool ShowsPiece(PieceStat stat)
+        {
+            if (pieces.TryGetValue(stat.Id, out WagonPartData data))
+            {
+                return filter.MatchesPiece(stat.Id, data.DisplayName, data.Grade, data.Faction);
+            }
+            return filter.Grades.Count == 0 && filter.PieceFactions.Count == 0 && PieceSearch.Matches(filter.Search, stat.Id, stat.Id);
+        }
+
+        /// <summary>지금 보이는 기물 표를 시트에 붙일 글로 클립보드에 넣는다.</summary>
+        private void CopyCsv()
+        {
+            EditorGUIUtility.systemCopyBuffer = StatsCsv.ToCsv(shownStats, NameOf, id => FactionName(FactionOf(id)),
+                id => pieces.TryGetValue(id, out WagonPartData data) ? GradeStyle.GetName(data.Grade) : "");
+            status = $"기물 표 {shownStats.Count}줄을 복사함 (구글 시트에 붙여 넣기)";
+        }
+
+        /// <summary>기물 하나를 골라 상세를 구한다.</summary>
+        /// <param name="id">기물 id</param>
+        private void Select(string id)
+        {
+            selectedId = id;
+            detail = DuelStats.Detail(filtered, id);
+            detailScroll = Vector2.zero;
+            Repaint();
+        }
+
+        /// <summary>오른쪽에 고른 기물의 요약, 판별 꺾은선, 같이 쓴 기물, 상대로 만났을 때 승률을 그린다.</summary>
+        private void DrawDetail()
+        {
+            pieces.TryGetValue(detail.Id, out WagonPartData data);
+            PieceStat stat = pieceStats.Find(each => each.Id == detail.Id);
+            bool close = false;
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox, GUILayout.Width(DETAIL_WIDTH)))
+            {
+                detailScroll = EditorGUILayout.BeginScrollView(detailScroll);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    Rect icon = GUILayoutUtility.GetRect(40f, 40f, GUILayout.Width(40f), GUILayout.Height(40f));
+                    if (data != null && data.Icon != null)
+                    {
+                        LayoutView.DrawSprite(icon, data.Icon);
+                    }
+                    using (new EditorGUILayout.VerticalScope())
+                    {
+                        EditorGUILayout.LabelField(NameOf(detail.Id), EditorStyles.boldLabel);
+                        EditorGUILayout.LabelField(data != null ? $"{FactionName(data.Faction.ToString())} · {GradeStyle.GetName(data.Grade)} · {detail.Id}" : detail.Id, EditorStyles.miniLabel);
+                    }
+                    if (GUILayout.Button("에셋", GUILayout.Width(40f)))
+                    {
+                        SelectPiece(data);
+                    }
+                    close = GUILayout.Button("×", GUILayout.Width(22f));
+                }
+                if (data != null && !string.IsNullOrEmpty(data.Description))
+                {
+                    EditorGUILayout.LabelField(data.Description, EditorStyles.wordWrappedMiniLabel);
+                }
+                EditorGUILayout.Space();
+                if (stat != null)
+                {
+                    EditorGUILayout.LabelField($"선택률 {Percent(stat.PickRate)} · 승률 {Percent(stat.WinRate)} · 표본 {stat.Picks}판");
+                    EditorGUILayout.LabelField($"승률 차 {SignedPercent(stat.Lift)} ±{Percent(stat.Margin)} (안 놓았을 때 {Percent(stat.WinRateWithout)}, {stat.GamesWithout}판)");
+                    EditorGUILayout.LabelField($"피해 비중 {Percent(stat.DamageShare)}");
+                }
+                else
+                {
+                    EditorGUILayout.LabelField("지금 거른 기록에서는 놓인 적이 없습니다.", EditorStyles.miniLabel);
+                }
+                EditorGUILayout.LabelField($"상대로 만났을 때 우리 승률 {Percent(detail.EnemyWinRate)} ({detail.EnemyGames}판)");
+                EditorGUILayout.Space();
+                DrawDetailRounds();
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField("같이 많이 쓴 기물 (누르면 그 기물로)", EditorStyles.boldLabel);
+                foreach (PartnerStat partner in detail.Partners)
+                {
+                    if (GUILayout.Button($"{NameOf(partner.Id)} · {partner.Games}판 · 승률 {Percent(partner.WinRate)}", EditorStyles.miniButton))
+                    {
+                        Select(partner.Id);
+                    }
+                }
+                EditorGUILayout.EndScrollView();
+            }
+            if (close)
+            {
+                selectedId = "";
+                detail = null;
+            }
+        }
+
+        /// <summary>고른 기물의 판별 선택률(파랑)·승률(주황) 꺾은선을 그린다.</summary>
+        private void DrawDetailRounds()
+        {
+            EditorGUILayout.LabelField("판별 (파랑 = 선택률, 주황 = 승률)", EditorStyles.boldLabel);
+            List<Vector2> picks = new List<Vector2>();
+            List<Vector2> wins = new List<Vector2>();
+            int maxRound = 1;
+            foreach (int round in detail.RoundGames.Keys)
+            {
+                maxRound = Mathf.Max(maxRound, round);
+            }
+            foreach (RoundStat round in detail.ByRound)
+            {
+                detail.RoundGames.TryGetValue(round.Round, out int games);
+                picks.Add(new Vector2(round.Round, games > 0 ? (float)round.Games / games : 0f));
+                wins.Add(new Vector2(round.Round, round.WinRate));
+            }
+            Rect area = GUILayoutUtility.GetRect(DETAIL_WIDTH - 30f, 130f);
+            Rect chart = new Rect(area.x + 4f, area.y + 4f, area.width - 8f, area.height - 22f);
+            StatsChart.Lines(chart, new List<(Color color, List<Vector2> points)> { (new Color(0.45f, 0.7f, 1f), picks), (new Color(1f, 0.6f, 0.25f), wins) }, maxRound);
+            GUI.Label(new Rect(chart.x, chart.yMax + 2f, chart.width, 16f), $"판 1 ~ {maxRound} →", EditorStyles.miniLabel);
+        }
+
+        /// <summary>배치 탭: 왼쪽에 런 목록, 오른쪽에 고른 런의 마지막 배치를 그린다.</summary>
+        private void DrawLayouts()
+        {
+            if (source == EDataSource.Server)
+            {
+                EditorGUILayout.HelpBox("배치는 시뮬 기록에만 있습니다. 출처를 시뮬로 바꿔 주세요.", MessageType.Info);
+                return;
+            }
+            if (runs.Count == 0)
+            {
+                EditorGUILayout.HelpBox("이 기록에는 런 배치가 없습니다 (배치 저장을 넣기 전에 돌린 시뮬이거나 아직 끝난 런이 없음).", MessageType.Info);
+                return;
+            }
+            List<RunRow> shown = runs.FindAll(run => (!filter.ClearedOnly || run.Cleared) && (filter.Version == "" || run.Version == filter.Version)
+                && (filter.Faction == "" || run.Faction == filter.Faction));
+            shown.Sort((a, b) => a.Cleared != b.Cleared ? b.Cleared.CompareTo(a.Cleared) : a.Hearts != b.Hearts ? b.Hearts.CompareTo(a.Hearts) : a.Rounds.CompareTo(b.Rounds));
+            int cleared = runs.FindAll(run => run.Cleared).Count;
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                filter.ClearedOnly = GUILayout.Toggle(filter.ClearedOnly, "클리어만", EditorStyles.miniButton, GUILayout.Width(70f));
+                GUILayout.Label($"런 {runs.Count}개 · 클리어 {cleared}개 ({Percent(runs.Count > 0 ? (float)cleared / runs.Count : 0f)}) · 보이는 것 {shown.Count}개", EditorStyles.miniLabel);
+            }
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                runScroll = EditorGUILayout.BeginScrollView(runScroll, GUILayout.Width(RUN_LIST_WIDTH));
+                foreach (RunRow run in shown)
+                {
+                    Color old = GUI.backgroundColor;
+                    GUI.backgroundColor = run == selectedRun ? new Color(0.45f, 0.65f, 1f) : old;
+                    string style = run.Style == EBotStyle.Random.ToString() ? "무작위" : "등급 우선";
+                    if (GUILayout.Button($"{(run.Cleared ? "★ " : "")}{FactionName(run.Faction)} · {style} · {run.Rounds}판 · 하트 {run.Hearts} · 트로피 {run.Trophies}", EditorStyles.miniButton))
+                    {
+                        SelectRun(run);
+                    }
+                    GUI.backgroundColor = old;
+                }
+                EditorGUILayout.EndScrollView();
+                Rect area = GUILayoutUtility.GetRect(0f, 0f, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
+                if (selectedRun == null || selectedLayout == null)
+                {
+                    GUI.Label(area, "왼쪽에서 런을 고르세요.", EditorStyles.centeredGreyMiniLabel);
+                    return;
+                }
+                string hovered = LayoutView.Draw(area, selectedRun.GridSize, selectedRun.Chassis, selectedLayout.Parts, pieces);
+                if (hovered == null)
+                {
+                    return;
+                }
+                pieces.TryGetValue(hovered, out WagonPartData data);
+                selectedDamage.TryGetValue(hovered, out double damage);
+                string text = $"{NameOf(hovered)}\n{(data != null ? GradeStyle.GetName(data.Grade) : "")} · 마지막 판 피해 {damage:0}\n누르면 기물 탭에서 상세";
+                Vector2 mouse = Event.current.mousePosition;
+                GUI.Box(new Rect(mouse.x + 12f, mouse.y + 12f, 220f, 52f), text, EditorStyles.helpBox);
+                if (Event.current.type == EventType.MouseDown)
+                {
+                    Select(hovered);
+                    tab = TAB_PIECES;
+                    Event.current.Use();
+                }
+            }
+        }
+
+        /// <summary>배치 탭에서 볼 런을 고르고 배치와 마지막 판 피해를 읽는다.</summary>
+        /// <param name="run">고른 런, 없으면 null</param>
+        private void SelectRun(RunRow run)
+        {
+            selectedRun = run;
+            selectedLayout = run != null ? JsonUtility.FromJson<WagonSnapshot>(run.Layout) : null;
+            selectedDamage = run != null ? DuelStats.LastDamage(Rows, run.PlayerId) : new Dictionary<string, double>();
         }
 
         /// <summary>서버면 마지막 기록 뒤의 새 기록을 받고, 시뮬이면 파일을 다시 읽는다.</summary>
@@ -300,6 +734,7 @@ namespace PvpStats
             factionStat = DuelStats.ByFaction(filtered);
             roundStats = DuelStats.ByRound(filtered);
             SortPieces();
+            detail = selectedId != "" ? DuelStats.Detail(filtered, selectedId) : null;
             dirty = false;
         }
 
@@ -320,16 +755,20 @@ namespace PvpStats
                 }
             }
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (PieceStat stat in pieceStats)
+            foreach (PieceStat stat in shownStats)
             {
                 Rect row = GUILayoutUtility.GetRect(0f, ROW_HEIGHT, GUILayout.ExpandWidth(true));
+                if (stat.Id == selectedId)
+                {
+                    EditorGUI.DrawRect(row, new Color(0.25f, 0.45f, 0.8f, 0.3f));
+                }
                 pieces.TryGetValue(stat.Id, out WagonPartData data);
                 Color old = GUI.color;
                 GUI.color = stat.Picks < filter.MinSamples ? new Color(1f, 1f, 1f, 0.4f) : old;
                 float x = row.x;
                 if (data != null && data.Icon != null)
                 {
-                    DrawSprite(new Rect(x + 2f, row.y + 2f, ROW_HEIGHT - 4f, ROW_HEIGHT - 4f), data.Icon);
+                    LayoutView.DrawSprite(new Rect(x + 2f, row.y + 2f, ROW_HEIGHT - 4f, ROW_HEIGHT - 4f), data.Icon);
                 }
                 x += WIDTHS[0];
                 x = Cell(row, x, 1, data != null ? data.DisplayName : stat.Id);
@@ -337,12 +776,18 @@ namespace PvpStats
                 x = Cell(row, x, 3, data != null ? GradeStyle.GetName(data.Grade) : "?");
                 x = Cell(row, x, 4, Percent(stat.PickRate));
                 x = Cell(row, x, 5, Percent(stat.WinRate));
-                x = Cell(row, x, 6, Percent(stat.DamageShare));
-                Cell(row, x, 7, stat.Picks.ToString());
+                Color rowColor = GUI.color;
+                GUI.color = stat.Margin > Mathf.Abs(stat.Lift) ? new Color(rowColor.r, rowColor.g, rowColor.b, rowColor.a * 0.45f) : rowColor;   // 오차가 더 크면 아직 모름
+                x = Cell(row, x, 6, SignedPercent(stat.Lift));
+                x = Cell(row, x, 7, "±" + Percent(stat.Margin));
+                GUI.color = rowColor;
+                x = Cell(row, x, 8, Percent(stat.DamageShare));
+                Cell(row, x, 9, stat.Picks.ToString());
                 GUI.color = old;
                 if (Event.current.type == EventType.MouseDown && row.Contains(Event.current.mousePosition))
                 {
-                    SelectPiece(data);
+                    Select(stat.Id);
+                    Event.current.Use();
                 }
             }
             EditorGUILayout.EndScrollView();
@@ -351,7 +796,7 @@ namespace PvpStats
         /// <summary>선택률(가로)·승률(세로) 산점도를 그린다 (표본이 적은 기물은 뺀다).</summary>
         private void DrawScatter()
         {
-            List<PieceStat> shown = pieceStats.FindAll(stat => stat.Picks >= filter.MinSamples);
+            List<PieceStat> shown = shownStats.FindAll(stat => stat.Picks >= filter.MinSamples);
             Rect area = GUILayoutUtility.GetRect(0f, 0f, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
             Rect chart = new Rect(area.x + CHART_MARGIN, area.y + 20f, area.width - CHART_MARGIN * 2f, area.height - CHART_MARGIN - 20f);
             if (shown.Count == 0)
@@ -385,12 +830,13 @@ namespace PvpStats
             {
                 PieceStat stat = shown[hovered];
                 pieces.TryGetValue(stat.Id, out WagonPartData data);
-                string text = $"{(data != null ? data.DisplayName : stat.Id)}\n선택률 {Percent(stat.PickRate)} · 승률 {Percent(stat.WinRate)}\n피해 비중 {Percent(stat.DamageShare)} · 표본 {stat.Picks}";
+                string text = $"{(data != null ? data.DisplayName : stat.Id)}\n선택률 {Percent(stat.PickRate)} · 승률 {Percent(stat.WinRate)}\n승률 차 {SignedPercent(stat.Lift)} ±{Percent(stat.Margin)}\n피해 비중 {Percent(stat.DamageShare)} · 표본 {stat.Picks}";
                 Vector2 mouse = Event.current.mousePosition;
-                GUI.Box(new Rect(mouse.x + 12f, mouse.y + 12f, 200f, 52f), text, EditorStyles.helpBox);
+                GUI.Box(new Rect(mouse.x + 12f, mouse.y + 12f, 210f, 68f), text, EditorStyles.helpBox);
                 if (Event.current.type == EventType.MouseDown)
                 {
-                    SelectPiece(data);
+                    Select(stat.Id);
+                    Event.current.Use();
                 }
             }
         }
@@ -522,9 +968,15 @@ namespace PvpStats
                     compare = (a, b) => a.WinRate.CompareTo(b.WinRate);
                     break;
                 case 6:
-                    compare = (a, b) => a.DamageShare.CompareTo(b.DamageShare);
+                    compare = (a, b) => a.Lift.CompareTo(b.Lift);
                     break;
                 case 7:
+                    compare = (a, b) => a.Margin.CompareTo(b.Margin);
+                    break;
+                case 8:
+                    compare = (a, b) => a.DamageShare.CompareTo(b.DamageShare);
+                    break;
+                case 9:
                     compare = (a, b) => a.Picks.CompareTo(b.Picks);
                     break;
                 default:
@@ -532,6 +984,7 @@ namespace PvpStats
                     break;
             }
             pieceStats.Sort((a, b) => sortDescending ? compare(b, a) : compare(a, b));
+            shownStats = pieceStats.FindAll(ShowsPiece);
         }
 
         /// <summary>기물 에셋과 종족 이름을 읽는다.</summary>
@@ -620,16 +1073,6 @@ namespace PvpStats
             EditorGUIUtility.PingObject(data);
         }
 
-        /// <summary>스프라이트 한 장을 칸에 그린다.</summary>
-        /// <param name="rect">그릴 곳</param>
-        /// <param name="sprite">스프라이트</param>
-        private static void DrawSprite(Rect rect, Sprite sprite)
-        {
-            Rect uv = sprite.textureRect;
-            Texture texture = sprite.texture;
-            GUI.DrawTextureWithTexCoords(rect, texture, new Rect(uv.x / texture.width, uv.y / texture.height, uv.width / texture.width, uv.height / texture.height));
-        }
-
         /// <summary>승률을 칸 색으로 바꾼다 (낮으면 빨강, 높으면 초록, 표본이 적으면 옅게).</summary>
         /// <param name="rate">승률</param>
         /// <param name="games">판 수</param>
@@ -671,6 +1114,14 @@ namespace PvpStats
         private int GradeOf(string id)
         {
             return pieces.TryGetValue(id, out WagonPartData data) ? (int)data.Grade : -1;
+        }
+
+        /// <summary>승률 차처럼 부호가 있는 0~1 값을 퍼센트 글자로 바꾼다.</summary>
+        /// <param name="value">-1~1 값</param>
+        /// <returns>"+3.2%"</returns>
+        private static string SignedPercent(float value)
+        {
+            return (value >= 0f ? "+" : "") + Percent(value);
         }
 
         /// <summary>0~1 값을 퍼센트 글자로 바꾼다.</summary>

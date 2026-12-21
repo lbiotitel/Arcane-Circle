@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using Pvp;
 using RunStates;
 using RunSystem;
@@ -13,6 +15,7 @@ namespace Sim
     public class SimRunner : MonoBehaviour
     {
         private const int TITLE_WAIT_FRAMES = 2;   // 타이틀이 Start를 마칠 때까지 기다릴 프레임
+        private const float STALL_SECONDS = 60f;   // 한 단계가 실제 시간으로 이만큼 넘으면 그때 상황을 로그로 남긴다
 
         private static SimRunner instance;
 
@@ -27,6 +30,10 @@ namespace Sim
         private int preppedRound;    // 봇이 준비를 마친 판, 새 런이면 0
         private bool attached;       // 이번 런 매칭을 봇 풀로 바꿔 끼웠는지
         private bool runEnded;       // 이번 런 정산을 셌는지
+        private string phase = "";   // 지금 단계 (로그용)
+        private float phaseStart;    // 지금 단계를 시작한 실제 시각
+        private float phaseGameStart;
+        private bool stallLogged;
         private float savedCapture;
         private int savedVSync;
         private int savedFrameRate;
@@ -47,7 +54,7 @@ namespace Sim
             this.settings = settings;
             bot = new RunBot(settings.Style, settings.Seed);
             matcher = new SimMatcher(settings.Seed);
-            store = new SimStore(settings.Style);
+            store = new SimStore(settings.OutputPath != "" ? settings.OutputPath : SimStore.PathOf(settings.Style));
             runIndex = 0;
             Progress = 0f;
             Status = $"시작 · {settings.TotalRuns}런";
@@ -69,7 +76,7 @@ namespace Sim
                 return;
             }
             instance = null;
-            store.Save();
+            store.Save(runIndex);
             PvpServer.Offline = false;
             PvpServer.OnDuelRecorded -= HandleDuelRecorded;
             SceneManager.sceneLoaded -= HandleSceneLoaded;
@@ -88,6 +95,7 @@ namespace Sim
                 StepRun();
                 return;
             }
+            Track(title != null ? "타이틀" : "타이틀 기다림", null);
             if (title != null && ++titleFrames > TITLE_WAIT_FRAMES && !Managers.Scene.IsTransitioning)
             {
                 EFaction faction = settings.Factions[runIndex % settings.Factions.Count];
@@ -102,6 +110,7 @@ namespace Sim
             RunContext context = runner.Context;
             if (context.Machine == null)
             {
+                Track("런 준비", null);
                 return;
             }
             if (!attached)
@@ -109,6 +118,7 @@ namespace Sim
                 Attach(context);
             }
             State state = context.Machine.Current;
+            Track($"판 {context.Record.Round} {state.GetType().Name}", context);
             if (state is PrepState && preppedRound != context.Record.Round)
             {
                 bot.PlayPrep(context);
@@ -123,6 +133,48 @@ namespace Sim
             {
                 FinishRun(context);
             }
+        }
+
+        /// <summary>단계가 바뀌면 한 줄 남기고, 한 단계가 너무 오래가면 그때 상황을 한 번 남긴다.</summary>
+        /// <param name="next">지금 단계</param>
+        /// <param name="context">판 데이터, 런 밖이면 null</param>
+        private void Track(string next, RunContext context)
+        {
+            if (next != phase)
+            {
+                Debug.Log($"[Sim] 런 {runIndex + 1}/{settings.TotalRuns} · {next}");
+                phase = next;
+                phaseStart = Time.realtimeSinceStartup;
+                phaseGameStart = Time.time;
+                stallLogged = false;
+                return;
+            }
+            if (stallLogged || Time.realtimeSinceStartup - phaseStart < STALL_SECONDS)
+            {
+                return;
+            }
+            stallLogged = true;
+            string detail = $"게임 {Time.time - phaseGameStart:0}초 · 씬 전환 {Managers.Scene.IsTransitioning} · 타이틀 {title != null} · 씬 [{LoadedScenes()}]";
+            if (context != null)
+            {
+                RunnerDuel duel = context.Duel;
+                detail += $" · 싸움 {duel.IsFighting} · 시계 {duel.Clock:0.0} · 둘 다 앉음 {duel.IsSeated} · 우리 자세 끝 {context.Wagon.Animation.IsSettled}"
+                    + $" · 적 자세 끝 {(duel.EnemyWagon != null ? duel.EnemyWagon.Animation.IsSettled.ToString() : "없음")} · 달리기 {context.Treadmill.Speed:0.0}";
+            }
+            Debug.LogWarning($"[Sim] {phase}에서 {STALL_SECONDS:0}초 넘게 멈춤 · {detail}");
+        }
+
+        /// <summary>지금 올라온 씬과 다 올라왔는지를 글로 준다 (멈춤 로그용).</summary>
+        /// <returns>"이름(다 올라옴 여부)" 목록</returns>
+        private static string LoadedScenes()
+        {
+            string[] names = new string[SceneManager.sceneCount];
+            for (int i = 0; i < names.Length; i++)
+            {
+                Scene scene = SceneManager.GetSceneAt(i);
+                names[i] = $"{scene.name}({(scene.isLoaded ? "올라옴" : "올리는 중")})";
+            }
+            return string.Join(", ", names);
         }
 
         /// <summary>새 런의 매칭을 봇 배치 풀로 바꿔 끼운다.</summary>
@@ -145,7 +197,8 @@ namespace Sim
             runIndex++;
             Progress = (float)runIndex / settings.TotalRuns;
             Status = $"{runIndex}/{settings.TotalRuns}런 · 대결 {store.Count}판 · 봇 배치 {matcher.PoolCount}개";
-            store.Save();
+            store.AddRun(CaptureRun(context));
+            store.Save(runIndex);
             if (runIndex >= settings.TotalRuns)
             {
                 Stop();
@@ -154,6 +207,31 @@ namespace Sim
             }
             runner = null;
             context.OutcomeUI.Next();
+        }
+
+        /// <summary>끝난 런의 결과와 마지막 배치를 기록 한 줄로 만든다.</summary>
+        /// <param name="context">판 데이터</param>
+        /// <returns>런 결과</returns>
+        private RunRow CaptureRun(RunContext context)
+        {
+            RunRecord record = context.Record;
+            WagonLayout layout = context.Layout;
+            WagonSnapshot snapshot = new WagonSnapshot { Name = matcher.BotId, Faction = context.Faction, Round = record.Round };
+            snapshot.Capture(layout);
+            List<Vector2Int> chassis = new List<Vector2Int>();
+            for (int x = 0; x < layout.GridSize.x; x++)
+            {
+                for (int y = 0; y < layout.GridSize.y; y++)
+                {
+                    if (layout.IsChassis(new Vector2Int(x, y)))
+                    {
+                        chassis.Add(new Vector2Int(x, y));
+                    }
+                }
+            }
+            string time = DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+            return new RunRow(matcher.BotId, Application.version, settings.Style.ToString(), context.Faction.ToString(), record.Round, record.Trophies, record.Hearts,
+                record.IsCleared, layout.GridSize, chassis, JsonUtility.ToJson(snapshot), time);
         }
 
         /// <summary>새로 올라온 씬에서 타이틀이나 런을 찾는다.</summary>

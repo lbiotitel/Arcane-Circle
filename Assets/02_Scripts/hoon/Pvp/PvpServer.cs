@@ -41,9 +41,13 @@ namespace Pvp
         public static string DisplayName => Nickname != "" ? Nickname : TemporaryNickname;          // 보여 줄 이름, 둘 다 없으면 ""
         public static DateTime ResetAvailableAt => new DateTime(long.Parse(PlayerPrefs.GetString(RESET_AT_KEY, "0")), DateTimeKind.Utc);   // 이 시각(UTC)부터 계정 초기화 가능
 
-        /// <summary>미리 로그인해 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다).</summary>
-        public static void SignIn()
+        /// <summary>미리 로그인해 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다, Offline이면 안 한다).</summary>
+        public static void SignIn()    
         {
+            if (Offline)
+            {
+                return;
+            }
             auth.SignIn(CancellationToken.None).Forget();
         }
 
