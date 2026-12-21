@@ -15,7 +15,7 @@ namespace WagonSystem
 
     // 규칙이 기물에 거는 효과의 부모, 필요한 시점의 메서드만 채운다
     [Serializable]
-    public abstract class PieceEffect
+    public abstract class RuleEffect
     {
         public virtual bool CountsRounds => false;               // 놓은 뒤 지난 판을 세는지
         public virtual EEffectStep Step => EEffectStep.Normal;   // 거는 차례
@@ -42,23 +42,23 @@ namespace WagonSystem
         }
 
         /// <summary>쏠 때: 이번 공격을 고쳐 쓴다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
-        public virtual void ModifyShot(Shot shot, double scale)
+        public virtual void ModifyAttack(AttackDraft draft, double scale)
         {
         }
 
         /// <summary>맞을 때: 이번 피해를 고쳐 쓴다.</summary>
-        /// <param name="hit">이번 피해</param>
+        /// <param name="draft">이번 피해</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
-        public virtual void ModifyHit(Hit hit, PlacedPart giver, double scale)
+        public virtual void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
         }
 
         /// <summary>회복할 때: 이번 회복을 고쳐 쓴다.</summary>
-        /// <param name="recovery">이번 회복</param>
-        public virtual void ModifyHeal(Recovery recovery)
+        /// <param name="draft">이번 회복</param>
+        public virtual void ModifyHeal(HealDraft draft)
         {
         }
 

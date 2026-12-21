@@ -19,8 +19,6 @@ MonoBehaviour:
     4\uCD08\uB9C8\uB2E4 \uCCB4\uB825 3% \uC783\uC74C"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 1197ffc8fffc2814e85e4f74fea992a8, type: 3}
   blockIcon: {fileID: 21300000, guid: 4de10e9d1d64713408e0b86f00d383cf, type: 3}
@@ -60,6 +58,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -72,6 +71,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278071001448678
@@ -85,7 +86,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278071001448678
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -98,12 +99,13 @@ MonoBehaviour:
         amount: 0
         ratio: -0.03
     - rid: 5861278118620168674
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 25
           modType: 1
           value: 0.2
         receiver: 0
+        ignoresPower: 0
         growing: 0
         condition: 0

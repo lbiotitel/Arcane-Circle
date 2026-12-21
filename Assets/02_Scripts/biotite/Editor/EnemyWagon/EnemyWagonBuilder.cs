@@ -87,7 +87,7 @@ namespace PieceEditor
                 case EFaction.Human:
                     return data.HasTag(EPieceTag.Defense);
                 default:
-                    foreach (PieceAbility ability in data.Abilities) foreach (AbilityEffect effect in ability.Effects) if (effect is StatusEffect) return true;
+                    foreach (PieceAbility ability in data.Abilities) foreach (AbilityEffect effect in ability.Effects) if (effect is InflictStatusEffect) return true;
                     return false;
             }
         }

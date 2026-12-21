@@ -9,6 +9,8 @@ namespace WagonSystem
     {
         [SerializeField, Range(0.01f, 1f)] private float hpRatio = 0.5f;   // 되살아날 때 체력 비율
 
+        public override bool TargetsSource => true;
+
         /// <summary>부서진 기물을 되살린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)

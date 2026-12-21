@@ -30,24 +30,25 @@ namespace WagonSystem
         public static string ShortEffect(PieceAbility ability, WagonPartData owner = null)
         {
             List<string> lines = new List<string>();
-            foreach (AbilityEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, 1d, owner));
+            foreach (AbilityEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner));
             if (lines.Count == 0) return "효과 없음";
             string wait = ability.Delay > 0f ? $"{ability.Delay:0.#}초 뒤 " : string.Empty;
             return $"{ability.Condition.Describe()}{wait}{string.Join(", ", lines)}{Limit(ability)}";
         }
 
-        /// <summary>효과 하나를 쓰고, 기물에 주는 효과면 누구에게인지 앞에 붙인다.</summary>
-        /// <param name="ability">기물 능력</param>
+        /// <summary>효과 하나를 누가 받는지까지 붙여 쓴다.</summary>
+        /// <param name="ability">능력</param>
         /// <param name="effect">효과</param>
-        /// <param name="scale">수치 배율</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
-        /// <returns>문구</returns>
-        private static string EffectText(PieceAbility ability, AbilityEffect effect, double scale, WagonPartData owner)
+        /// <returns>예: "맞닿은 포탑 공격력 +5%"</returns>
+        private static string EffectText(PieceAbility ability, AbilityEffect effect, WagonPartData owner)
         {
             if (ability.IsAction) return "부대 출전";
-            if (effect is ActivateEffect && ability.TargetArea == ENeighborArea.Self && !ability.TargetsSource && owner is BarracksPieceData { CallsSquads: true }) return effect.Line(scale).Replace("즉시 발동", "부대 즉시 출전");   // 막사가 자기에게 걸면 부대를 부른다
-            if (effect is StatusEffect status) return $"{effect.CountText}{(status.HitsTarget && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty)}{status.Short()}";
-            return $"{(HitsParts(effect) ? TargetText(ability) : string.Empty)}{effect.Line(scale)}";
+            string target = effect.ShowsTarget ? TargetText(ability) : string.Empty;
+            string attacker = effect.HitsEventTarget && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty;
+            string line = $"{target}{effect.CountText}{attacker}{effect.Short(1d)}";
+            bool isOwnSquad = ability.TargetArea == ENeighborArea.Self && !ability.TargetsSource && owner is BarracksPieceData { CallsSquads: true };
+            return isOwnSquad ? line.Replace("즉시 발동", "부대 즉시 출전") : line;   // 막사가 자기를 발동시키면 부대가 나온다
         }
 
         /// <summary>받는 기물 쪽에서 보는 능력 한 줄을 쓴다 (기물에 거는 효과만, 대상은 뺀다).</summary>
@@ -56,7 +57,7 @@ namespace WagonSystem
         public static string ReceivedLine(PieceAbility ability)
         {
             List<string> lines = new List<string>();
-            foreach (AbilityEffect effect in ability.Effects) if (effect != null && (HitsParts(effect) || effect is ReviveEffect)) lines.Add(effect.Line(1d).Replace(SOURCE_OBJECT, string.Empty));
+            foreach (AbilityEffect effect in ability.Effects) if (effect != null && (effect.ShowsTarget || effect.TargetsSource)) lines.Add(effect.Line(1d).Replace(SOURCE_OBJECT, string.Empty));
             if (lines.Count == 0) return string.Empty;
             return $"{Condition(ability)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
         }
@@ -67,17 +68,8 @@ namespace WagonSystem
         public static bool TargetsTriggerPart(PieceAbility ability)
         {
             if (ability.TargetsSource || ability.TargetsUnit) return true;
-            foreach (AbilityEffect effect in ability.Effects) if (effect is ReviveEffect) return true;
+            foreach (AbilityEffect effect in ability.Effects) if (effect != null && effect.TargetsSource) return true;
             return false;
-        }
-
-        /// <summary>효과가 적이 아니라 우리 기물에 걸리는지 확인한다.</summary>
-        /// <param name="effect">효과</param>
-        /// <returns>기물에 걸리는지</returns>
-        private static bool HitsParts(AbilityEffect effect)
-        {
-            return effect is ActivateEffect || effect is BoostEffect || effect is HealthEffect || effect is ShieldEffect || effect is InvincibleEffect || effect is SquadGrowEffect
-                || effect is HastenEffect || effect is CritShotsEffect || effect is DiceEffect || effect is SacrificeEffect || effect is SacrificeSummonEffect || effect is ReplayEffect || effect is PromoteEffect;
         }
 
         /// <summary>대결마다 발동 횟수 제한을 쓴다.</summary>

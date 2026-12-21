@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: f69db8e98894e0d4f92555ddf7387521, type: 3}
   blockIcon: {fileID: 21300000, guid: 5293d18fe53a19543bbc3c76545d30c7, type: 3}
@@ -182,7 +180,7 @@ MonoBehaviour:
         amount: 6
         toSource: 0
     - rid: 5861278118620168447
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -196,7 +194,7 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168837
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 39
@@ -207,6 +205,6 @@ MonoBehaviour:
         growing: 0
         condition: 0
     - rid: 5861278146661712019
-      type: {class: AimEffect, ns: WagonSystem, asm: Game}
+      type: {class: AimRule, ns: WagonSystem, asm: Game}
       data:
         aim: 8

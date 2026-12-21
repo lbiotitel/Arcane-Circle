@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 89bf66e9e4f7d464b890b1935f3f887f, type: 3}
   blockIcon: {fileID: 21300000, guid: 31eee645aef47fe42b8aeba536db7ae4, type: 3}
@@ -58,5 +56,5 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712014
-      type: {class: MimicEffect, ns: WagonSystem, asm: Game}
+      type: {class: CopyNeighborRule, ns: WagonSystem, asm: Game}
       data: 

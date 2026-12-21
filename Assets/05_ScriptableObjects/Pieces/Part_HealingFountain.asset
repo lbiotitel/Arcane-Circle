@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: 4aca26f5de785974994e602108001f55, type: 3}
   blockIcon: {fileID: 21300000, guid: b18a93e4d49f3ff4d9c75476705f862c, type: 3}
@@ -90,7 +88,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278050403483985
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -103,5 +101,5 @@ MonoBehaviour:
         amount: 1
         ratio: 0
     - rid: 5861278146661711982
-      type: {class: OverhealShieldEffect, ns: WagonSystem, asm: Game}
+      type: {class: OverhealShieldRule, ns: WagonSystem, asm: Game}
       data: 

@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 스탯을 올리는 효과, 성장형이면 놓은 뒤 지난 판만큼 쌓인다
     [Serializable]
-    public class StatEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "StatEffect")]   // 에셋에 저장된 옛 이름
+    public class StatRule : RuleEffect
     {
         [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값
         [SerializeField] private EStatReceiver receiver;   // 기물과 그 병사 중 누가 받는지
@@ -26,7 +28,7 @@ namespace WagonSystem
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public override void CollectStats(PieceRule rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
         {
-            if (toUnit ? receiver == EStatReceiver.Piece && PartRules.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
+            if (toUnit ? receiver == EStatReceiver.Piece && AppliedRules.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
             StatModifier line = Evaluate(rule, board, rival, giver);
             if (line.Value != 0d) result.Add(line);
         }

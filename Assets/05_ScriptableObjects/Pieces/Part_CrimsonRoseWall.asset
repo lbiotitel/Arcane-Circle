@@ -19,8 +19,6 @@ MonoBehaviour:
     \uC790\uAE30 \uCCB4\uB825 \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 4c04b04d8ed722b4f908ec6a4c0f5fe4, type: 3}
   blockIcon: {fileID: 21300000, guid: 41c643bc29e80fb4d8a04298bf674285, type: 3}
@@ -61,6 +59,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -73,6 +72,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278071001448730
@@ -99,12 +100,13 @@ MonoBehaviour:
         ratio: 1
         toWagon: 0
     - rid: 5861278118620168685
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 34
           modType: 0
           value: 1
         receiver: 0
+        ignoresPower: 0
         growing: 0
         condition: 0

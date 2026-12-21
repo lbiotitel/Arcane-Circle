@@ -85,7 +85,7 @@
 
 ### ① 독이 걸린다
 
-`Wagon/Abilities/Effects/Attack/StatusEffect.cs:34`
+`Wagon/Abilities/Effects/Attack/InflictStatusEffect.cs:36`
 
 ```csharp
 taker.Status.TryAdd(status, damage, context.Owner, duration, stacks)

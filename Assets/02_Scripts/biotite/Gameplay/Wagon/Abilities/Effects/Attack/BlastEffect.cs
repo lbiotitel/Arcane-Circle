@@ -66,7 +66,8 @@ namespace WagonSystem
             StatContainer stats = context.Wagon.WagonEntity.Stats;
             DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
             foreach (IDamageable hit in hits) hit.TakeDamage(damage);
-            context.Runner.NotifyBlast(context.Team, context.Owner, point, power);
+            context.Team.BlastCount++;
+            context.Raise(ETrigger.Blasted, point, amount: power);
         }
 
         /// <summary>터지는 자리와 밀어내는지를 쓴다.</summary>

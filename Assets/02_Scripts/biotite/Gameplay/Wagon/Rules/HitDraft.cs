@@ -1,7 +1,7 @@
 namespace WagonSystem
 {
     // 피해 한 번: 맞는 쪽이 정보를 적고, 효과들이 고쳐 쓰고, 적힌 대로 맞는다
-    public class Hit
+    public class HitDraft
     {
         public IStatusTarget Target { get; private set; }   // 맞는 기물이나 병사
 
@@ -25,7 +25,7 @@ namespace WagonSystem
     }
 
     // 회복 한 번: 회복하는 기물이 적고, 효과들이 고쳐 쓰고, 적힌 대로 회복한다
-    public class Recovery
+    public class HealDraft
     {
         public IStatusTarget Target { get; private set; }   // 회복하는 기물
         public double Cut { get; set; }                     // 줄어들 회복 비율

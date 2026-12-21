@@ -1,12 +1,14 @@
 using System;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 우리나 적 마차의 스탯(최대 행동력 등)을 바꾼다
     [Serializable]
-    public class WagonBoostEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "WagonBoostEffect")]   // 에셋에 저장된 옛 이름
+    public class WagonStatBoostEffect : AbilityEffect
     {
         [SerializeField] private StatModifier stat;   // 마차에 걸 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지

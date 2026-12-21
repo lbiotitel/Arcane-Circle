@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 2e3585986e22ced4892b375be4bdce93, type: 3}
   blockIcon: {fileID: 21300000, guid: 1b9321e59b3fea94b9e11f34f369e3ab, type: 3}
@@ -43,6 +41,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -55,6 +54,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278050403483970
@@ -69,6 +70,7 @@ MonoBehaviour:
     energyCost: 3
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -81,6 +83,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278118620168394
@@ -144,7 +148,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278050403483970
-      type: {class: SquadGrowEffect, ns: WagonSystem, asm: Game}
+      type: {class: SquadSizeEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -158,7 +162,7 @@ MonoBehaviour:
         max: 4
         doubles: 0
     - rid: 5861278118620168394
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

@@ -83,7 +83,7 @@ namespace RunSystem
         private void PrepareWagons()
         {
             wagonEntity.Init(wagonData);
-            DuelEvents events = new DuelEvents();   // 두 마차와 대결이 함께 쓰는 사건 줄
+            DuelEventQueue events = new DuelEventQueue();   // 두 마차와 대결이 함께 쓰는 사건 줄
             wagon.Init(treadmill, events, EDuelSide.Player);
             context.Factions = factions;
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;

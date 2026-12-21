@@ -19,8 +19,6 @@ MonoBehaviour:
     \uB9DE\uB2FF\uC740 \uAE30\uBB3C \uCCB4\uB825 \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 82040ad31445efe4994c03ddcd8bba72, type: 3}
   blockIcon: {fileID: 21300000, guid: fb1cfac937fa93f4483908b9f2aff72a, type: 3}
@@ -41,8 +39,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -55,6 +55,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095577

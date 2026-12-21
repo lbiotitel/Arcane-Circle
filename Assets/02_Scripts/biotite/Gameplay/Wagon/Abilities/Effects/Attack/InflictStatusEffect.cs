@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 using Object = UnityEngine.Object;
 
 namespace WagonSystem
 {
     // 맞은 대상이나 적 기물에게 상태이상을 건다
     [Serializable]
-    public class StatusEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "StatusEffect")]   // 에셋에 저장된 옛 이름
+    public class InflictStatusEffect : AbilityEffect
     {
         [SerializeField] private EStatus status;   // 걸 상태이상 종류
         [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄·모든 적 등)
@@ -20,7 +22,7 @@ namespace WagonSystem
         [SerializeField, Min(1)] private int stacks = 1;                  // 한 번에 거는 겹 수
 
         public string Name => StatusStyle.GetName(status);
-        public bool HitsTarget => place == EStatusPlace.Target;   // 사건의 대상 하나에게 거는지
+        public override bool HitsEventTarget => place == EStatusPlace.Target;
 
         /// <summary>남아 있는 대상에게 상태이상을 걸고 알린다.</summary>
         /// <param name="context">발동 정보</param>
@@ -32,7 +34,7 @@ namespace WagonSystem
             {
                 IStatusTarget taker = Redirect(context.Rival, target);
                 if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks)) continue;
-                context.Events.Raise(new DuelEvent(ETrigger.StatusApplied, context.Runner.SideOf(context.Team), context.Owner, taker.Position, taker, 1d, status));
+                context.Raise(ETrigger.StatusApplied, taker.Position, taker, status: status);
             }
         }
 
@@ -67,12 +69,13 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return $"{Short()} ({Detail(scale)})";
+            return $"{Short(scale)} ({Detail(scale)})";
         }
 
         /// <summary>누구에게 무엇을 거는지만 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
         /// <returns>예: "적 앞줄에 화상 부여"</returns>
-        public string Short()
+        public override string Short(double scale)
         {
             string where = place switch
             {

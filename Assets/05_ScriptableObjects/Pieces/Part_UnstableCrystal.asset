@@ -19,8 +19,6 @@ MonoBehaviour:
     \uC801 \uC55E\uC904\uC5D0 \uD3ED\uBC1C (\uD53C\uD574 1200%)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: 2c9fe31ee1efecb4884ee57156a97698, type: 3}
   blockIcon: {fileID: 21300000, guid: 8f66bf939bc71894784f479eace443fc, type: 3}
@@ -41,8 +39,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -54,11 +54,16 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448696
     - rid: 5861278071001448697
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 204029710412920650, guid: 692d1a0507c227b4f8a4cf4b8b579fad, type: 3}
@@ -73,6 +78,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         place: 1
@@ -82,13 +88,15 @@ MonoBehaviour:
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14
     - rid: 5861278071001448697
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -1

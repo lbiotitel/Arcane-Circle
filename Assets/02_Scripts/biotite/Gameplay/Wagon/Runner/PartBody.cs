@@ -14,7 +14,7 @@ namespace WagonSystem
         private const float AIM_HEIGHT = 0.45f;    // 바닥에서 노릴 지점까지 높이 (m)
         private const float BODY_INSET = 0.86f;    // 차지 칸에서 판정 상자가 채우는 비율 (옆 기물과 겹치지 않게)
 
-        private DuelEvents events;   // 회복과 보호막을 알릴 사건 줄
+        private DuelEventQueue events;   // 회복과 보호막을 알릴 사건 줄
         private EDuelSide side;      // 실린 마차의 진영
         public event Action<PartBody, DamageContext> OnHit;   // 공격에 맞음, 마차가 받아 피해를 나눈다
         public event Action<PartBody, double> OnDrained;      // 대가로 체력을 잃어야 함, 마차가 받아 깎는다
@@ -35,7 +35,7 @@ namespace WagonSystem
         public double MaxHp { get; private set; }
         public double HpScale { get; private set; } = 1d;   // 시트 체력을 대결 체력으로 바꾸는 배율
         public float HpRatio => MaxHp > 0d ? (float)(Hp / MaxHp) : 0f;
-        private readonly Recovery recovery = new Recovery();   // 이번 회복, 회복할 때마다 다시 적는다
+        private readonly HealDraft healDraft = new HealDraft();   // 이번 회복, 회복할 때마다 다시 적는다
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
         public bool IsInvincible => Status.HasFlag(EStatusFlag.Invincible);
 
@@ -53,7 +53,7 @@ namespace WagonSystem
         /// <param name="model">기물 모형</param>
         /// <param name="duelEvents">대결의 사건 줄</param>
         /// <param name="duelSide">실린 마차의 진영</param>
-        public void Init(PlacedPart part, Transform model, DuelEvents duelEvents, EDuelSide duelSide)
+        public void Init(PlacedPart part, Transform model, DuelEventQueue duelEvents, EDuelSide duelSide)
         {
             Part = part;
             Model = model;
@@ -230,7 +230,7 @@ namespace WagonSystem
             double left = Restore(amount);
             OnHpChanged?.Invoke(this);
             if (Hp > before) events.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
-            if (left > 0d && Hp > 0d && recovery.KeepsExtra) AddShield(left);
+            if (left > 0d && Hp > 0d && healDraft.KeepsExtra) AddShield(left);
         }
 
         /// <summary>부서지지 않았으면 알리지 않고 체력을 채운다.</summary>
@@ -240,9 +240,9 @@ namespace WagonSystem
         {
             if (Hp <= 0d) return amount;
             amount *= Stats.GetValue(EStatType.HealTaken);
-            recovery.Begin(this);
-            Part.Rules.ModifyHeal(recovery);
-            amount *= Math.Max(0d, 1d - recovery.Cut);
+            healDraft.Begin(this);
+            Part.Rules.ModifyHeal(healDraft);
+            amount *= Math.Max(0d, 1d - healDraft.Cut);
             double healed = Math.Min(MaxHp - Hp, amount);
             Hp += healed;
             return amount - healed;

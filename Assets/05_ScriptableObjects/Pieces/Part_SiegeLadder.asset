@@ -19,8 +19,6 @@ MonoBehaviour:
     \uAE30\uBB3C\uB9CC \uACF5\uACA9"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: fcdfc4fc4a0b97b4d98886a2ef6b7163, type: 3}
   blockIcon: {fileID: 21300000, guid: 4cfa7249945af8a4581e2bb1650ce95c, type: 3}
@@ -138,7 +136,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168442
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -152,6 +150,6 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278146661712013
-      type: {class: AimEffect, ns: WagonSystem, asm: Game}
+      type: {class: AimRule, ns: WagonSystem, asm: Game}
       data:
         aim: 4

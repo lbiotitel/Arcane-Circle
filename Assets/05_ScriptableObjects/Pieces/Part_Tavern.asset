@@ -20,8 +20,6 @@ MonoBehaviour:
     \uACF5\uACA9 \uC18D\uB3C4 +15% (5\uCD08)"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: e315046ac281cd844bd8baff881e3710, type: 3}
   blockIcon: {fileID: 21300000, guid: 62e5f15e41cbf894e93a83bb434aed8f, type: 3}
@@ -43,8 +41,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -56,11 +56,16 @@ MonoBehaviour:
     targetKinds: 08000000
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448589
     - rid: 5861278071001448590
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 7086279198691443229, guid: f74dddebd89586b458c84e0e55919810, type: 3}
@@ -75,18 +80,20 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         mode: 0
         amount: 2
     - rid: 5861278071001448590
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:

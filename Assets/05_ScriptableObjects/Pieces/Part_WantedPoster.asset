@@ -21,8 +21,6 @@ MonoBehaviour:
     3\uBC88 \uC989\uC2DC \uBC1C\uB3D9"
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 569c6cc54ad4e2743b8b92c3fc9a575f, type: 3}
   blockIcon: {fileID: 21300000, guid: e26d59faa49e20b459525f8dcb9ad19d, type: 3}
@@ -43,8 +41,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -57,6 +57,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095529
@@ -68,8 +70,10 @@ MonoBehaviour:
     filtersStatus: 1
     triggerStatus: 12
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -82,6 +86,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095508
@@ -109,7 +115,7 @@ MonoBehaviour:
         amount: 1
         limit: 1
     - rid: 5861278098295095509
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -123,7 +129,7 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278098295095529
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

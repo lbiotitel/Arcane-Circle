@@ -1,16 +1,20 @@
 using System;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 기물의 대결 시작 능력을 다시 발동한다
     [Serializable]
-    public class ReplayEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "ReplayEffect")]   // 에셋에 저장된 옛 이름
+    public class ReplayStartEffect : AbilityEffect
     {
+        public override bool ShowsTarget => true;
+
         /// <summary>대결 시작 능력을 다시 발동한다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            context.Runner.ReplayStart(context.Team, context.Targets);
+            context.Abilities.ReplayStart(context.Targets);
         }
 
         /// <summary>하는 일을 쓴다.</summary>

@@ -20,8 +20,6 @@ MonoBehaviour:
     3\uCD08 \uB3D9\uC548 \uB545\uC73C\uB85C \uB04C\uC5B4\uB0B4\uB9B0\uB2E4"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: a97ad451fba4c6748bf4db289fe1a2eb, type: 3}
   blockIcon: {fileID: 21300000, guid: 7343555665740ae409af192fad8788cc, type: 3}
@@ -124,7 +122,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278098295095470
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

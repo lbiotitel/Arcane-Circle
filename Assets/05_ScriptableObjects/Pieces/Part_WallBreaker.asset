@@ -20,8 +20,6 @@ MonoBehaviour:
     \uD3ED\uBC1C (\uD53C\uD574 900%), \uBD80\uC2DD\uC744 \uAC74\uB2E4"
   price: 10
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: 24995df0f22f3c246ade7438aa586ec4, type: 3}
   blockIcon: {fileID: 21300000, guid: 225e1b7a06c7469488a4960723a84a4b, type: 3}
@@ -64,6 +62,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -76,6 +75,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278071001448674
@@ -129,7 +130,7 @@ MonoBehaviour:
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14
     - rid: 5861278071001448675
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -146,7 +147,7 @@ MonoBehaviour:
         pick: 0
         stacks: 1
     - rid: 5861278118620168861
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusRule, ns: WagonSystem, asm: Game}
       data:
         condition: 2
         status: 0

@@ -2,6 +2,7 @@ using System;
 using Combat;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
@@ -25,7 +26,8 @@ namespace WagonSystem
 
     // 조건에 맞는 공격을 할 때만 스탯을 올리는 효과
     [Serializable]
-    public class AttackBonusEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "AttackBonusEffect")]   // 에셋에 저장된 옛 이름
+    public class AttackBonusRule : RuleEffect
     {
         [SerializeField] private EAttackCondition condition;   // 어떤 공격일 때
         [ShowIf(nameof(condition), EAttackCondition.HasStatus)]
@@ -38,30 +40,30 @@ namespace WagonSystem
         [SerializeField] private float max;        // 쌓일 수 있는 최대, 0이면 제한 없음
 
         /// <summary>조건에 맞는 공격이면 스탯을 더하거나 곱한다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            double bonus = stat.Value * scale * Count(shot);
+            double bonus = stat.Value * scale * Count(draft);
             if (max > 0f) bonus = Math.Min(max, bonus);
-            if (stat.ModType == EStatModType.PercentMult) shot.Multiply(stat.Type, 1d + bonus);
-            else shot.Add(stat.Type, bonus);
+            if (stat.ModType == EStatModType.PercentMult) draft.Multiply(stat.Type, 1d + bonus);
+            else draft.Add(stat.Type, bonus);
         }
 
         /// <summary>이번 공격에 보너스가 몇 번 붙는지 구한다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <returns>안 맞으면 0, 맞으면 1, 쌓이는 조건이면 쌓인 수</returns>
-        private double Count(Shot shot)
+        private double Count(AttackDraft draft)
         {
-            ITargetable target = shot.Target;
+            ITargetable target = draft.Target;
             switch (condition)
             {
                 case EAttackCondition.Streak:
-                    return shot.Streak;
+                    return draft.Streak;
                 case EAttackCondition.Waited:
-                    return Math.Floor(shot.Waited);
+                    return Math.Floor(draft.Waited);
                 case EAttackCondition.Chain:
-                    return shot.Chain;
+                    return draft.Chain;
             }
             bool matches = condition switch
             {
@@ -70,11 +72,11 @@ namespace WagonSystem
                 EAttackCondition.Shielded => target is PartBody body && body.Shield > 0d,
                 EAttackCondition.Armor => target is PartBody body && body.Part.Data.Kind == EWagonPartKind.Armor,
                 EAttackCondition.Piece => target is PartBody,
-                EAttackCondition.Healthier => target is Entity foe && foe.Hp > shot.Hp,
-                EAttackCondition.FullHp => shot.Hp >= shot.MaxHp,
-                EAttackCondition.FirstAttacks => shot.Number <= count,
-                EAttackCondition.EveryNth => count > 0 && shot.Number % count == 0,
-                EAttackCondition.Rested => shot.Idle >= count,
+                EAttackCondition.Healthier => target is Entity foe && foe.Hp > draft.Hp,
+                EAttackCondition.FullHp => draft.Hp >= draft.MaxHp,
+                EAttackCondition.FirstAttacks => draft.Number <= count,
+                EAttackCondition.EveryNth => count > 0 && draft.Number % count == 0,
+                EAttackCondition.Rested => draft.Idle >= count,
                 _ => false,
             };
             return matches ? 1d : 0d;

@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 0
   icon: {fileID: 21300000, guid: 9c1f877bf2431764b9dee795db33bab3, type: 3}
   blockIcon: {fileID: 21300000, guid: 120746f53f6b56e45a71c80bde1f6597, type: 3}
@@ -58,6 +56,6 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712015
-      type: {class: SellGrowEffect, ns: WagonSystem, asm: Game}
+      type: {class: SellPriceGrowthRule, ns: WagonSystem, asm: Game}
       data:
         gold: 1

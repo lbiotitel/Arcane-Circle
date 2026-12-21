@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: 47deb1a97dfbfb54692e8bb4664be5e3, type: 3}
   blockIcon: {fileID: 21300000, guid: 61b8395e520cc3c48bbf5edc61dd2cfe, type: 3}
@@ -40,8 +38,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 8
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -54,6 +54,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095880
@@ -67,7 +69,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278098295095880
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

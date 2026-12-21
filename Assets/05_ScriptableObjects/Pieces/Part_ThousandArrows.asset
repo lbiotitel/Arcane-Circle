@@ -21,8 +21,6 @@ MonoBehaviour:
     \uC18D\uB3C4 +50% (4\uCD08)"
   price: 10
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 8d984c88f5fc7ca43a341d804425b3f8, type: 3}
   blockIcon: {fileID: 21300000, guid: a5060259223afab4082372112326987e, type: 3}
@@ -65,6 +63,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -77,6 +76,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278071001448598
@@ -112,7 +113,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278071001448598
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -130,7 +131,7 @@ MonoBehaviour:
         wholeRun: 0
         max: 0
     - rid: 5861278118620168847
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusRule, ns: WagonSystem, asm: Game}
       data:
         condition: 10
         status: 0

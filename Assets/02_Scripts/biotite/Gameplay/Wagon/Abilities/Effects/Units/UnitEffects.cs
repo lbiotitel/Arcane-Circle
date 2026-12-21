@@ -1,14 +1,18 @@
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
-    // 병사에게만 하는 특이한 일들, 스탯·무적·회복은 BoostEffect·InvincibleEffect·HealthEffect를 쓴다
+    // 병사에게만 하는 특이한 일들, 스탯·무적·회복은 StatBoostEffect·InvincibleEffect·ChangeHpEffect를 쓴다
 
     // 병사를 정예로 만듦
     [Serializable]
-    public class PromoteEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "PromoteEffect")]   // 에셋에 저장된 옛 이름
+    public class PromoteUnitEffect : AbilityEffect
     {
+        public override bool ShowsTarget => true;
+
         /// <summary>사건을 일으킨 병사를 정예로 만든다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
@@ -49,7 +53,8 @@ namespace WagonSystem
 
     // 적 포탑·막사·병사 모두에게 잠깐 공포를 검 (짧게 되풀이해 기운처럼 쓴다)
     [Serializable]
-    public class DreadEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "DreadEffect")]   // 에셋에 저장된 옛 이름
+    public class InflictFearEffect : AbilityEffect
     {
         [SerializeField, Min(0.1f)] private float duration = 0.6f;   // 공포가 남는 시간 (초), 되풀이 간격보다 길게
 

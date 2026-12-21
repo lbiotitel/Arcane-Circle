@@ -1,13 +1,17 @@
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 포탑의 다음 몇 번 공격을 치명타로 만든다
     [Serializable]
-    public class CritShotsEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "CritShotsEffect")]   // 에셋에 저장된 옛 이름
+    public class SureCritEffect : AbilityEffect
     {
         [SerializeField, Min(1)] private int count = 3;   // 치명타로 만들 다음 공격 수
+
+        public override bool ShowsTarget => true;
 
         /// <summary>확정 치명타를 쌓는다.</summary>
         /// <param name="context">발동 정보</param>

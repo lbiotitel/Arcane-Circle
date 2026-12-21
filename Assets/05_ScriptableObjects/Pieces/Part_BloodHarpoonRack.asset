@@ -20,8 +20,6 @@ MonoBehaviour:
     \uACF5\uACA9 \uC18D\uB3C4 +15% (\uB300\uACB0 \uB3D9\uC548)"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 0ee4e27f644a6d343a0df9744da9407c, type: 3}
   blockIcon: {fileID: 21300000, guid: 419174e095f9af7489bb80c4f1d6f2f4, type: 3}
@@ -43,8 +41,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -56,6 +56,10 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448685
   - trigger: 3
@@ -66,8 +70,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 10
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -79,10 +85,15 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448686
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 5648264068992200723, guid: 6c34d145e71f0714c8f62a8d87afd7fb, type: 3}
@@ -106,29 +117,33 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.5
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448685
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -0.02
     - rid: 5861278071001448686
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:

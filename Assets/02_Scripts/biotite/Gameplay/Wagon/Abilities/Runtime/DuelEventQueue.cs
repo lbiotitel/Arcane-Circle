@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace WagonSystem
 {
     // 대결 한 판의 사건 줄, 일이 일어난 곳이 직접 넣고 AbilityRunner가 때가 된 것부터 꺼낸다
-    public class DuelEvents
+    public class DuelEventQueue
     {
         private const int MAX_DEPTH = 8;              // 효과가 일으킨 사건이 이어질 수 있는 단계 수
         private const float CHAIN_DELAY = 0.05f;      // 사건이 일어나고 능력이 발동할 때까지 시간 (초)

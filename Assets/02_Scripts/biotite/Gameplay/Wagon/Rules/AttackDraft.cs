@@ -6,7 +6,7 @@ using UnityEngine;
 namespace WagonSystem
 {
     // 공격 한 번: 포탑·병사가 정보를 적고, 효과들이 고쳐 쓰고, 적힌 대로 쏜다
-    public class Shot
+    public class AttackDraft
     {
         public ITargetable Target { get; private set; }     // 때릴 대상
         public Vector3 Position { get; private set; }       // 때리는 쪽의 자리

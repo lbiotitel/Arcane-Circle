@@ -19,8 +19,6 @@ MonoBehaviour:
     (\uD53C\uD574 800%)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: d8164aef57537564e8165c0bcc565bf4, type: 3}
   blockIcon: {fileID: 21300000, guid: a6e7498b930bc904b8fb3ef9e0670b4f, type: 3}
@@ -42,8 +40,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -55,10 +55,15 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448587
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 875799196244773345, guid: 2e3f8f4d145995e46baf6dbea4617c7a, type: 3}
@@ -73,6 +78,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         place: 1

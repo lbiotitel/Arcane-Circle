@@ -19,8 +19,6 @@ MonoBehaviour:
     \uC8FD\uC744 \uB54C 2\uBA85\uC73C\uB85C \uC13C\uB2E4"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 68c7490dfc38c5b409482414110183cd, type: 3}
   blockIcon: {fileID: 21300000, guid: d7b068c0dab15534a8a1f9f64d5045c6, type: 3}
@@ -59,7 +57,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712005
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 56

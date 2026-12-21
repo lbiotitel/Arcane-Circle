@@ -31,7 +31,7 @@ namespace RunSystem.Tests
             layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             wagon = NewObject("Wagon").AddComponent<Wagon>();
             SetStats(wagon, CHASSIS + PART * 3d);
-            wagon.JoinDuel(new DuelEvents(), EDuelSide.Player);
+            wagon.JoinDuel(new DuelEventQueue(), EDuelSide.Player);
             wagon.Lineup.FrontSide = 1f;
             for (int i = 0; i < 3; i++) bodies.Add(NewBody(i, 2f - i * 2f));
             Attach();
@@ -122,7 +122,7 @@ namespace RunSystem.Tests
         [Test]
         public void TakeDamage_Guarded_SharesWithGuardian()
         {
-            DamageShareEffect share = new DamageShareEffect();
+            GuardNeighborRule share = new GuardNeighborRule();
             SetField(share, "ratio", 0.5f);
             SetRules(0, Rule(share, ENeighborArea.Adjacent));
             bodies[1].TakeDamage(Damage(10d));
@@ -262,7 +262,7 @@ namespace RunSystem.Tests
         public void Unit_LastStand_SurvivesOnce()
         {
             Unit unit = NewUnit(30d);
-            unit.Part.Rules.AddEffect(new LastStandEffect(), unit.Part, 1d);
+            unit.Part.Rules.AddEffect(new SurviveOnceRule(), unit.Part, 1d);
             unit.TakeDamage(Damage(50d));
             Assert.AreEqual(1d, unit.Hp, 0.001d);
             unit.TakeDamage(Damage(50d));
@@ -310,7 +310,7 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, layout.Placed[index]);
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "events", new DuelEvents());
+            SetField(body, "events", new DuelEventQueue());
             return body;
         }
 
@@ -359,19 +359,19 @@ namespace RunSystem.Tests
         }
 
         // 더하는 스탯 효과를 만든다
-        private static StatEffect Stat(EStatType type, double value)
+        private static StatRule Stat(EStatType type, double value)
         {
-            StatEffect effect = new StatEffect();
+            StatRule effect = new StatRule();
             SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
             return effect;
         }
 
         // 효과 하나를 그 범위에 거는 규칙을 만든다
-        private static PieceRule Rule(PieceEffect effect, ENeighborArea area = ENeighborArea.Self)
+        private static PieceRule Rule(RuleEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
             PieceRule rule = new PieceRule();
             SetField(rule, "area", area);
-            SetField(rule, "effects", new List<PieceEffect> { effect });
+            SetField(rule, "effects", new List<RuleEffect> { effect });
             return rule;
         }
 

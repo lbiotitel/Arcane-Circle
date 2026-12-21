@@ -19,8 +19,6 @@ MonoBehaviour:
     \uB54C\uB9C8\uB2E4: \uC791\uC740 \uAC70\uC778 3\uBA85\uC73C\uB85C \uCABC\uAC1C\uC9C4\uB2E4"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: cf5d8ac23ea50a04bb33f7ef4102527d, type: 3}
   blockIcon: {fileID: 21300000, guid: 3495a8ae4beaf264883f5c38f33da065, type: 3}
@@ -47,6 +45,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 6
       value: 0
@@ -59,6 +58,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095429
@@ -73,6 +74,7 @@ MonoBehaviour:
     energyCost: 8
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -85,6 +87,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278118620168390
@@ -164,7 +168,7 @@ MonoBehaviour:
         size: 0.6
         strength: 0.35
     - rid: 5861278118620168390
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

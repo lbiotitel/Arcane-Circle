@@ -1,15 +1,19 @@
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 포탑·성은 기다리지 않고 쏘게 하고 막사는 부대를 부르게 한다
     [Serializable]
-    public class ActivateEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "ActivateEffect")]   // 에셋에 저장된 옛 이름
+    public class ActNowEffect : AbilityEffect
     {
         [SerializeField, Min(1)] private int count = 1;   // 대상을 즉시 발동시킬 횟수
         [SerializeField, Min(0f)] private double damageMultiplier = 1d;   // 즉시 쏘는 공격의 피해 배율
         [SerializeField, Min(0f)] private float stagger;                  // 대상마다 차례로 늦출 시간 (초)
+
+        public override bool ShowsTarget => true;
 
         /// <summary>대상 기물을 즉시 발동시킨다.</summary>
         /// <param name="context">발동 정보</param>

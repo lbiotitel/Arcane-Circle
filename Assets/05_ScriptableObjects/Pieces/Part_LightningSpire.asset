@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 0
   icon: {fileID: 21300000, guid: df62e137fef86f949975667fb6952db3, type: 3}
   blockIcon: {fileID: 21300000, guid: 9ff4d82ade44d614189cf4c16391c13c, type: 3}
@@ -42,8 +40,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 15
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -55,6 +55,10 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483745
   - trigger: 4
@@ -65,8 +69,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 4
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -78,10 +84,15 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483746
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 2592475007748016071, guid: e32ca85b009ce6d4da729d7a6e2c73a5, type: 3}
@@ -115,33 +126,39 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.1
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278050403483745
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         count: 1
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278050403483746
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 3
         place: 0
         burnMultiplier: 0
+        duration: 0
+        pick: 0
+        stacks: 1

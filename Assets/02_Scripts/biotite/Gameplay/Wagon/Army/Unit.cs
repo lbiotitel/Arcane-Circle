@@ -49,7 +49,7 @@ namespace WagonSystem
         public event Action OnPromoted;              // 정예가 됨
         public event Action<Unit> OnBoosted;         // 정예가 되거나 강화가 끝나 스탯을 다시 걸어야 함
 
-        private readonly Hit hit = new Hit();   // 이번 피해, 맞을 때마다 다시 적는다
+        private readonly HitDraft hitDraft = new HitDraft();   // 이번 피해, 맞을 때마다 다시 적는다
         private bool standUsed;         // 쓰러질 피해를 이미 버텼는지
         public event Action OnFell;     // 쓰러져 싸움을 멈춤
 
@@ -63,7 +63,7 @@ namespace WagonSystem
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="duelEvents">대결의 사건 줄</param>
-        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, DuelEvents duelEvents)
+        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, DuelEventQueue duelEvents)
         {
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
@@ -234,10 +234,10 @@ namespace WagonSystem
         protected override void ApplyDamage(double amount)
         {
             if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible) || Random.value < Stats.GetValue(EStatType.Evasion)) return;
-            hit.Begin(this);
-            Part.Rules.ModifyHit(hit);
+            hitDraft.Begin(this);
+            Part.Rules.ModifyHit(hitDraft);
             double shield = Stats.GetValue(EStatType.Shield);
-            if (!standUsed && hit.Survives && amount - shield >= Hp)
+            if (!standUsed && hitDraft.Survives && amount - shield >= Hp)
             {
                 standUsed = true;
                 amount = shield + System.Math.Max(0d, Hp - 1d);

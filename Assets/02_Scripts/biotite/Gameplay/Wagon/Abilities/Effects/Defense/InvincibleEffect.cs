@@ -9,6 +9,8 @@ namespace WagonSystem
     {
         [SerializeField, Min(0.1f)] private float duration = 2f;   // 유지 시간 (초)
 
+        public override bool ShowsTarget => true;
+
         /// <summary>무적을 건다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)

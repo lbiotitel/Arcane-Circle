@@ -1,17 +1,21 @@
 using System;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 기물이나 병사의 스탯을 올린다
     [Serializable]
-    public class BoostEffect : AbilityEffect
+    [MovedFrom(false, sourceClassName: "BoostEffect")]   // 에셋에 저장된 옛 이름
+    public class StatBoostEffect : AbilityEffect
     {
         [SerializeField] private StatModifier stat;   // 대상 기물에 올려 줄 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
         [SerializeField] private bool wholeRun;             // 판이 끝날 때까지 남는지
         [SerializeField, Min(0f)] private double max;       // 한 대결에서 쌓을 수 있는 최대, 0이면 제한 없음
+
+        public override bool ShowsTarget => true;
 
         /// <summary>대상에 강화를 걸고 전투 스탯을 다시 계산한다.</summary>
         /// <param name="context">발동 정보</param>

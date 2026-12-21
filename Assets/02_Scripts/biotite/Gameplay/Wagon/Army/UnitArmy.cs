@@ -19,7 +19,7 @@ namespace WagonSystem
         private readonly Wagon wagon;                        // 병사에게 피해·치명타 성장분을 주는 마차
         private readonly IReadOnlyList<Entity> hostiles;     // 상대 진영 전투원
         private readonly List<Entity> allies;                // 우리 진영 전투원, 살아 있는 병사를 넣고 뺀다
-        private readonly DuelEvents events;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
+        private readonly DuelEventQueue events;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
 
         private readonly List<Unit> alive = new List<Unit>();
 
@@ -36,7 +36,7 @@ namespace WagonSystem
         /// <param name="hostiles">상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원</param>
         /// <param name="events">대결의 사건 줄</param>
-        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, DuelEvents events)
+        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, DuelEventQueue events)
         {
             this.prefab = prefab;
             this.wagon = wagon;

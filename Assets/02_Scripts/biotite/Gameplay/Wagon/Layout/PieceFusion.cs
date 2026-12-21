@@ -50,7 +50,7 @@ namespace WagonSystem
         private static WagonPartData FindTransform(PlacedPart part, Func<EItemGrade, WagonPartData> pick)
         {
             foreach (PieceRule rule in part.Data.Rules)
-                foreach (PieceEffect effect in rule.Effects)
+                foreach (RuleEffect effect in rule.Effects)
                 {
                     WagonPartData result = effect.TransformInto(part, pick);
                     if (result != null) return result;

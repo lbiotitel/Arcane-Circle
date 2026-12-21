@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 0
   icon: {fileID: 21300000, guid: 98a67099c225e154a8ba21450b3148c0, type: 3}
   blockIcon: {fileID: 21300000, guid: 093a0b073d3aa324689886436f89ca8c, type: 3}
@@ -103,6 +101,6 @@ MonoBehaviour:
         amount: 10
         toSource: 0
     - rid: 5861278146661711958
-      type: {class: DamageShareEffect, ns: WagonSystem, asm: Game}
+      type: {class: GuardNeighborRule, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.5

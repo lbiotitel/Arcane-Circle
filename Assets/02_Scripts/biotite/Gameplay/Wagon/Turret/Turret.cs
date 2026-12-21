@@ -25,7 +25,7 @@ namespace WagonSystem
         private bool firing;
 
         private readonly Wagon wagon;        // 행동력을 같이 쓰는 우리 마차
-        private readonly DuelEvents events;  // 쏜 것을 알릴 사건 줄
+        private readonly DuelEventQueue events;  // 쏜 것을 알릴 사건 줄
         private readonly PartBody body;    // 이 포탑을 단 기물의 몸
         public PartBody Body => body;
         private readonly TurretPieceData piece;
@@ -46,7 +46,7 @@ namespace WagonSystem
         private float waited;           // 행동력을 기다린 시간 (초)
         private ITargetable lastTarget;   // 직전에 쏜 대상
         private int streak;               // 같은 대상을 이어 쏜 횟수
-        private readonly Shot shot = new Shot();   // 이번 공격, 쏠 때마다 다시 적는다
+        private readonly AttackDraft attackDraft = new AttackDraft();   // 이번 공격, 쏠 때마다 다시 적는다
 
         public PlacedPart Part => body.Part;
         public StatContainer Stats => body.Stats;
@@ -113,7 +113,7 @@ namespace WagonSystem
             if (!Part.Data.IsTower) Part.AppendStats(bonuses);
             Part.Boosts.AppendTo(bonuses);
             layout.Rules.GetReceivedBonuses(Part, bonuses);
-            bonuses.RemoveAll(stat => PartRules.IsPartStat(stat.Type));
+            bonuses.RemoveAll(stat => AppliedRules.IsPartStat(stat.Type));
         }
 
         /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>
@@ -225,10 +225,10 @@ namespace WagonSystem
         private bool TryPay()
         {
             nextCritical ??= RollCritical();
-            double cost = nextCritical.Value && shot.IsCriticalFree ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
-            if (wagon.Energy.TrySpend(cost * Math.Max(0d, 1d - shot.CostCut))) return true;
-            if (shot.HpCost <= 0d) return false;
-            body.Lose(body.MaxHp * shot.HpCost);
+            double cost = nextCritical.Value && attackDraft.IsCriticalFree ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
+            if (wagon.Energy.TrySpend(cost * Math.Max(0d, 1d - attackDraft.CostCut))) return true;
+            if (attackDraft.HpCost <= 0d) return false;
+            body.Lose(body.MaxHp * attackDraft.HpCost);
             return true;
         }
 
@@ -237,7 +237,7 @@ namespace WagonSystem
         /// <param name="extra">능력으로 더 쏘는 공격인지</param>
         private void Shoot(double multiplier, bool extra)
         {
-            ITargetable target = shot.Target;
+            ITargetable target = attackDraft.Target;
             if (Part.Duel.Status.HasFlag(EStatusFlag.Misses))
             {
                 if (!extra) Caster.SkipBasicAttack();
@@ -247,18 +247,18 @@ namespace WagonSystem
             if (!extra) nextCritical = null;
             multiplier *= GetMultiplier(critical);
             shots++;
-            streak = shot.Streak;
+            streak = attackDraft.Streak;
             lastTarget = target;
             lastShotTime = Time.time;
             double critChance = critical ? 1d : 0d;
             if (extra) Caster.FireExtra(target, multiplier, critChance);
             else Caster.TryBasicAttack(target.Position, target, multiplier, critChance);
-            for (int i = shot.Pellets; i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
+            for (int i = attackDraft.Pellets; i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
             PlayMotion();
             if (critical && sureCrits > 0) sureCrits--;
             sinceCritical = critical ? 0 : sinceCritical + 1;
             chain++;
-            rushRate = shot.Get(EStatType.AttackSpeed, 1d);
+            rushRate = attackDraft.Get(EStatType.AttackSpeed, 1d);
             waited = 0f;
         }
 
@@ -274,14 +274,14 @@ namespace WagonSystem
         /// <param name="target">쏠 대상</param>
         private void PrepareShot(ITargetable target)
         {
-            shot.Begin(target, Position, Stats, body.Hp, body.MaxHp, shots + 1);
-            shot.Idle = Time.time - lastShotTime;
-            shot.Waited = waited;
-            shot.Streak = target == lastTarget ? streak + 1 : 0;
-            shot.SinceCritical = sinceCritical;
-            shot.Chain = chain + 1;
-            if (target is Unit flyer && flyer.IsAirborne) shot.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
-            Part.Rules.ModifyShot(shot);
+            attackDraft.Begin(target, Position, Stats, body.Hp, body.MaxHp, shots + 1);
+            attackDraft.Idle = Time.time - lastShotTime;
+            attackDraft.Waited = waited;
+            attackDraft.Streak = target == lastTarget ? streak + 1 : 0;
+            attackDraft.SinceCritical = sinceCritical;
+            attackDraft.Chain = chain + 1;
+            if (target is Unit flyer && flyer.IsAirborne) attackDraft.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
+            Part.Rules.ModifyAttack(attackDraft);
         }
 
         /// <summary>이번 공격이 치명타인지 정한다.</summary>
@@ -289,8 +289,8 @@ namespace WagonSystem
         private bool RollCritical()
         {
             if (sureCrits > 0) return true;
-            double chance = shot.Get(EStatType.CritChance, Stats.GetValue(EStatType.CritChance));
-            if (shot.Target is IStatusTarget holder) chance += holder.Stats.GetValue(EStatType.CritTaken);
+            double chance = attackDraft.Get(EStatType.CritChance, Stats.GetValue(EStatType.CritChance));
+            if (attackDraft.Target is IStatusTarget holder) chance += holder.Stats.GetValue(EStatType.CritTaken);
             return Random.value < chance;
         }
 
@@ -299,7 +299,7 @@ namespace WagonSystem
         /// <returns>피해 배율</returns>
         private double GetMultiplier(bool critical)
         {
-            double bonus = shot.Get(EStatType.Damage, 1d);
+            double bonus = attackDraft.Get(EStatType.Damage, 1d);
             if (critical) bonus *= CritDamageRate();
             return bonus * Stats.GetValue(EStatType.DamageDealt);
         }
@@ -309,7 +309,7 @@ namespace WagonSystem
         private double CritDamageRate()
         {
             double critDamage = Stats.GetValue(EStatType.CritDamage);
-            return critDamage > 0d ? shot.Get(EStatType.CritDamage, critDamage) / critDamage : 1d;
+            return critDamage > 0d ? attackDraft.Get(EStatType.CritDamage, critDamage) / critDamage : 1d;
         }
 
         /// <summary>표식이 걸린 기물, 가장 약한 기물(규칙이 있으면), 사거리 안 가장 가까운 공중군, 가장 가까운 상대 순서로 고른다 (공성은 병사를, 대인은 기물을 건너뛴다).</summary>

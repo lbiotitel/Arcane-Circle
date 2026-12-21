@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: f8873a98afdf90843840b629381a0f5e, type: 3}
   blockIcon: {fileID: 21300000, guid: 833a0ef335ce86a4a895fe0e51f26b80, type: 3}
@@ -59,7 +57,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168676
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatRule, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 6
@@ -70,6 +68,6 @@ MonoBehaviour:
         growing: 0
         condition: 0
     - rid: 5861278146661711964
-      type: {class: BloodPayEffect, ns: WagonSystem, asm: Game}
+      type: {class: PayWithHpRule, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.03

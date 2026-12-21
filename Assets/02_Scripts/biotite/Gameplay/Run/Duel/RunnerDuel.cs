@@ -52,7 +52,7 @@ namespace RunSystem
         private readonly DuelTally tally = new DuelTally();
         public DuelTally Tally => tally;   // 이번(준비 중이면 지난) 대결에서 우리 기물이 준 피해
 
-        private DuelEvents events;         // 두 마차와 명중이 사건을 넣는 줄
+        private DuelEventQueue events;         // 두 마차와 명중이 사건을 넣는 줄
         private AbilityRunner abilities;   // 두 마차의 기물 능력과 종족 패시브를 발동한다
         private DuelTeam playerTeam;
         private DuelTeam enemyTeam;
@@ -80,7 +80,7 @@ namespace RunSystem
         /// <param name="road">적 마차 바퀴도 굴릴 배경</param>
         /// <param name="purse">플레이어 지갑</param>
         /// <param name="duelEvents">플레이어 마차와 함께 쓸 사건 줄</param>
-        public void Init(RunnerWagon wagon, Wagon entity, FactionData faction, WagonData data, RunMapData rules, RunnerTreadmill road, CurrencyContainer purse, DuelEvents duelEvents)
+        public void Init(RunnerWagon wagon, Wagon entity, FactionData faction, WagonData data, RunMapData rules, RunnerTreadmill road, CurrencyContainer purse, DuelEventQueue duelEvents)
         {
             events = duelEvents;
             abilities = new AbilityRunner(events);
@@ -233,8 +233,8 @@ namespace RunSystem
                 if (storm != null) storm.Stop();
                 return;
             }
-            playerTeam = new DuelTeam(playerWagon.Layout, playerWagon, new List<PartBody>(playerWagon.Bodies), playerFaction.Passives, wallet);
-            enemyTeam = new DuelTeam(enemyWagon.Layout, enemyWagon, new List<PartBody>(enemyWagon.Bodies), enemyFaction.Passives);
+            playerTeam = new DuelTeam(EDuelSide.Player, playerWagon.Layout, playerWagon, new List<PartBody>(playerWagon.Bodies), playerFaction.Passives, wallet);
+            enemyTeam = new DuelTeam(EDuelSide.Enemy, enemyWagon.Layout, enemyWagon, new List<PartBody>(enemyWagon.Bodies), enemyFaction.Passives);
             abilities.Begin(playerTeam, enemyTeam);
         }
 
@@ -326,7 +326,7 @@ namespace RunSystem
             if (counted && body != null) events.Raise(new DuelEvent(ETrigger.Struck, hurtSide, body.Part, body.Position, striker));
             if (dealer == null || dealer.Piece == dealer.Part.UnitPiece)
             {
-                if (counted) events.Raise(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, 1d, default, 0d, dealt, dealer));
+                if (counted) events.Raise(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, dealt, unit: dealer));
                 if (counted && result.IsCritical) events.Raise(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target, unit: dealer));
                 if (killed && body != null) events.Raise(new DuelEvent(ETrigger.Destroyed, side, attacker.Part, target.Position, target, unit: dealer));
             }
@@ -361,7 +361,7 @@ namespace RunSystem
             if (body.Shield > 0d) thorns += owner.Rules.Get(EStatType.ShieldThorns);
             if (thorns <= 0d || !(striker is IDamageable victim) || !striker.IsTargetable) return;
             victim.TakeDamage(new DamageContext(thorns, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, owner, true));
-            events.Raise(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, 1d, default, 0d, thorns));
+            events.Raise(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, thorns));
         }
 
         /// <summary>막은 공격의 피해를 공격자에게 돌려준다.</summary>

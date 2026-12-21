@@ -7,10 +7,10 @@ namespace WagonSystem
     public class UnitAttacker
     {
         private readonly Unit self;
-        private readonly DuelEvents events;   // 공격한 것을 알릴 사건 줄
+        private readonly DuelEventQueue events;   // 공격한 것을 알릴 사건 줄
         private readonly EDuelSide side;      // 싸우는 진영
 
-        private readonly Shot shot = new Shot();   // 이번 공격, 때릴 때마다 다시 적는다
+        private readonly AttackDraft attackDraft = new AttackDraft();   // 이번 공격, 때릴 때마다 다시 적는다
         private int attacks;                       // 공격한 횟수
         public bool IsSpent { get; private set; }  // 마지막 공격을 했는지, 공격이 닿으면 쓰러진다
 
@@ -18,7 +18,7 @@ namespace WagonSystem
         /// <param name="self">때릴 병사</param>
         /// <param name="events">대결의 사건 줄</param>
         /// <param name="side">싸우는 진영</param>
-        public UnitAttacker(Unit self, DuelEvents events, EDuelSide side)
+        public UnitAttacker(Unit self, DuelEventQueue events, EDuelSide side)
         {
             this.self = self;
             this.events = events;
@@ -31,14 +31,14 @@ namespace WagonSystem
         /// <returns>때렸는지</returns>
         public bool TryAttack(ITargetable target, bool hasSurvived)
         {
-            shot.Begin(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
-            shot.HasSurvived = hasSurvived;
-            self.Part.Rules.ModifyShot(shot);
-            double critChance = shot.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
+            attackDraft.Begin(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
+            attackDraft.HasSurvived = hasSurvived;
+            self.Part.Rules.ModifyAttack(attackDraft);
+            double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
             if (self.Piece == self.Part.UnitPiece) events.Raise(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));   // 막사가 자기 병사로 한 공격만 센다
-            IsSpent = shot.IsLast;
+            IsSpent = attackDraft.IsLast;
             return true;
         }
 
@@ -47,7 +47,7 @@ namespace WagonSystem
         private double GetMultiplier()
         {
             double owner = self.OwnerBody != null ? self.OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d;
-            return shot.Get(EStatType.Damage, 1d) * self.Stats.GetValue(EStatType.DamageDealt) * owner;
+            return attackDraft.Get(EStatType.Damage, 1d) * self.Stats.GetValue(EStatType.DamageDealt) * owner;
         }
     }
 }

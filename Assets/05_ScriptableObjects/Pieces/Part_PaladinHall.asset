@@ -19,8 +19,6 @@ MonoBehaviour:
     \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9 4, \uCCB4\uB825 2% \uD68C\uBCF5"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: c13649e4abd869f49a14fe88b5a10cf6, type: 3}
   blockIcon: {fileID: 21300000, guid: 294d07605ba398841af709244a7a5b75, type: 3}
@@ -46,6 +44,7 @@ MonoBehaviour:
     energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -58,6 +57,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278071001448656
@@ -73,6 +74,7 @@ MonoBehaviour:
     energyCost: 7
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -85,6 +87,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278118620168422
@@ -161,7 +165,7 @@ MonoBehaviour:
         amount: 4
         toSource: 0
     - rid: 5861278071001448657
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -174,7 +178,7 @@ MonoBehaviour:
         amount: 1
         ratio: 0
     - rid: 5861278118620168422
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

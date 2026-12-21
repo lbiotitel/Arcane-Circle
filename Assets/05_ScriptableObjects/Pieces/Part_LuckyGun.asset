@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 1afffbf9112b77a41b62d848d611e8e1, type: 3}
   blockIcon: {fileID: 21300000, guid: 45f7e8f2a9642a04ca76b1436bb4399e, type: 3}
@@ -40,8 +38,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -53,10 +53,15 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278050403483786
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 8433974543776564275, guid: f195d7ae92045c043a3619e622deb135, type: 3}
@@ -90,6 +95,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.3
+  role: 0
   isTower: 0
   references:
     version: 2
@@ -104,6 +110,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         perPip:
@@ -112,25 +119,36 @@ MonoBehaviour:
           rid: 5861278050403483787
         highest:
           rid: 5861278050403483788
+        faces: []
+        count: 1
+        sumAtLeast: 0
+        sumEffect:
+          rid: -2
+        tripleEffect:
+          rid: -2
+        tripleRepeat: 1
     - rid: 5861278050403483787
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -0.1
     - rid: 5861278050403483788
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         count: 6

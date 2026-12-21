@@ -14,7 +14,7 @@ namespace WagonSystem
         private WagonHealth health;
         private WagonHealth Health => health ??= CreateHealth();
 
-        private DuelEvents events;   // 피하고 나눠 받고 잃은 것을 알릴 사건 줄
+        private DuelEventQueue events;   // 피하고 나눠 받고 잃은 것을 알릴 사건 줄
         public EDuelSide Side { get; private set; }   // 대결에서 맡은 진영
         public float FrontSide => Lineup.FrontSide;   // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
 
@@ -28,7 +28,7 @@ namespace WagonSystem
         public override float BodyRadius => bodyRadius;    // 가운데 칸에서 바닥 끝까지 거리 (m)
         public float DeckHeight => Position.y + deckTop;   // 서 있을 때 갑판의 월드 높이
 
-        private readonly Hit hit = new Hit();   // 이번 피해, 기물이 맞을 때마다 다시 적는다
+        private readonly HitDraft hitDraft = new HitDraft();   // 이번 피해, 기물이 맞을 때마다 다시 적는다
         public double DamageScale { get; set; } = 1d;   // 대결이 길어질수록 커지는 받는 피해 배율
         public event Action<PartBody, DamageResult, bool> OnStruck;   // 피해를 받음 (맞은 기물, 차체면 null / 결과 / 그 기물이 부서졌는지)
         public event Action<PartBody, DamageContext> OnReflected;     // 기물이 피해를 막고 돌려줌
@@ -48,7 +48,7 @@ namespace WagonSystem
         /// <summary>대결에서 맡은 진영과 사건을 넣을 줄을 받는다.</summary>
         /// <param name="duelEvents">대결의 사건 줄</param>
         /// <param name="side">진영</param>
-        public void JoinDuel(DuelEvents duelEvents, EDuelSide side)
+        public void JoinDuel(DuelEventQueue duelEvents, EDuelSide side)
         {
             events = duelEvents;
             Side = side;
@@ -239,11 +239,11 @@ namespace WagonSystem
         private void Strike(PartBody body, DamageContext context)
         {
             if (!CanTakeDamage) return;
-            hit.Begin(body);
-            body.Part.Rules.ModifyHit(hit);
+            hitDraft.Begin(body);
+            body.Part.Rules.ModifyHit(hitDraft);
             DamageResult rolled = DamageCalculator.Calculate(context);
             double before = Hp;
-            double amount = rolled.Amount * DamageScale * hit.Rate * body.Stats.GetValue(EStatType.DamageTaken);
+            double amount = rolled.Amount * DamageScale * hitDraft.Rate * body.Stats.GetValue(EStatType.DamageTaken);
             if (body.Hp > 0d) amount = Guard(body, amount);
             bool piercing = context.Attacker is IPartAttacker attacker && attacker.Part.Rules.Get(EStatType.Piercing) > 0d;
             bool broke = Health.Take(body, amount, piercing, Position);
@@ -258,9 +258,9 @@ namespace WagonSystem
         {
             double cap = body.Part.Rules.Get(EStatType.DamageCap);
             if (cap > 0d) amount = Math.Min(amount, cap);
-            PartBody guard = hit.Guardian != null ? Lineup.Find(hit.Guardian) : null;
+            PartBody guard = hitDraft.Guardian != null ? Lineup.Find(hitDraft.Guardian) : null;
             if (guard == null || guard.Hp <= 0d) return amount;
-            double shared = amount * Math.Min(1d, hit.GuardRatio);
+            double shared = amount * Math.Min(1d, hitDraft.GuardRatio);
             double left = guard.Absorb(shared);
             events.Raise(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
             Health.ReportBroken(guard);

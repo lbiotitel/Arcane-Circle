@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 격자에 놓인 기물 한 자리: 기물, 왼쪽 위 칸, 회전 단계, 놓은 뒤 지난 판 (걸린 규칙은 PartRules, 대결 중 상태는 PartDuelState가 든다)
+    // 마차 격자에 놓인 기물 한 자리: 기물, 왼쪽 위 칸, 회전 단계, 놓은 뒤 지난 판 (걸린 규칙은 AppliedRules, 대결 중 상태는 PartDuelState가 든다)
     public class PlacedPart : IPartAttacker
     {
         public WagonPartData Data { get; }
@@ -15,7 +15,7 @@ namespace WagonSystem
         public bool IsLocked { get; internal set; }             // 합체하지 않게 잠갔는지
         public int Growth { get; internal set; } = 1;           // 성장형 보너스가 쌓인 횟수 (놓을 때 1, 판마다 +1)
 
-        public PartRules Rules { get; } = new PartRules();          // 걸린 규칙과 효과
+        public AppliedRules Rules { get; } = new AppliedRules();          // 걸린 규칙과 효과
         public PartDuelState Duel { get; } = new PartDuelState();   // 대결 중 상태
 
         public BarracksPieceData UnitPiece => (Rules.Model != null && Rules.Model.Data is BarracksPieceData model ? model : Data) as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물

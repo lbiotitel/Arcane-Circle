@@ -42,10 +42,10 @@ namespace WagonSystem
             List<StatModifier> extra = new List<StatModifier>();
             layout.Rules.GetReceivedBonuses(part, extra);
             part.Boosts.AppendTo(extra);
-            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || PartRules.IsPartStat(stat.Type)));
+            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || AppliedRules.IsPartStat(stat.Type)));
             result.Clear();
             part.AppendStats(result);
-            result.RemoveAll(stat => fights ? !IsEnergyStat(stat.Type) : PartRules.IsPartStat(stat.Type) && stat.Type != EStatType.MaxHp);
+            result.RemoveAll(stat => fights ? !IsEnergyStat(stat.Type) : AppliedRules.IsPartStat(stat.Type) && stat.Type != EStatType.MaxHp);
             result.AddRange(extra);
         }
 

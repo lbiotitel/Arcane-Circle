@@ -14,7 +14,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
         {
-            double amount = context.Event.Damage * ratio * context.Scale;
+            double amount = context.Event.Amount * ratio * context.Scale;
             if (amount <= 0d) return;
             double healed;
             if (toWagon) healed = context.Wagon.WagonEntity.Heal(amount);
@@ -27,9 +27,8 @@ namespace WagonSystem
                 healed = body.Hp - before;
             }
             if (healed <= 0d) return;
-            EDuelSide side = context.Runner.SideOf(context.Team);
-            context.Events.Raise(new DuelEvent(ETrigger.Leeched, side, context.Owner, context.Position, null, healed));
-            context.Events.Raise(new DuelEvent(ETrigger.Healed, side, context.Owner, context.Position));
+            context.Raise(ETrigger.Leeched, context.Position, amount: healed);
+            context.Raise(ETrigger.Healed, context.Position);
         }
 
         /// <summary>회복할 비율과 대상을 쓴다.</summary>

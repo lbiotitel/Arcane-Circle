@@ -42,7 +42,7 @@ namespace WagonSystem
                 case EAbilityCheck.UnitsAlive:
                     return context.Wagon.Army.CountMain(context.Owner) >= value;
                 case EAbilityCheck.TimeOver:
-                    return context.Runner.Clock >= value;
+                    return context.Clock >= value;
                 case EAbilityCheck.RollIs:
                     return Math.Abs(context.Event.Amount - value) < 0.01d;
                 default:

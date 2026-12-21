@@ -19,12 +19,11 @@ namespace WagonSystem
             if (stacks <= 0) return;
             StatContainer stats = context.Wagon.WagonEntity.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
-            EDuelSide side = context.Runner.SideOf(context.Team);
             foreach (PartBody body in context.Rival.Bodies)
             {
                 if (body == broken || body.Part.Duel.IsBroken || !PieceArea.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
-                context.Events.Raise(new DuelEvent(ETrigger.StatusApplied, side, context.Owner, body.Position, body, 1d, EStatus.Poison));
+                context.Raise(ETrigger.StatusApplied, body.Position, body, status: EStatus.Poison);
             }
         }
 

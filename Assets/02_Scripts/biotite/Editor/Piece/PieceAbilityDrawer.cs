@@ -53,7 +53,7 @@ namespace PieceEditor
             if (property.boxedValue is PieceAbility ability) return AbilityText.Line(ability);
             PieceRule rule = (PieceRule)property.boxedValue;
             List<string> lines = new List<string>();
-            foreach (PieceEffect effect in rule.Effects) if (effect != null) lines.Add(rule.Describe(effect, 1d));
+            foreach (RuleEffect effect in rule.Effects) if (effect != null) lines.Add(rule.Describe(effect, 1d));
             return $"{rule.Header()}: {string.Join(", ", lines)}";
         }
 
@@ -62,7 +62,7 @@ namespace PieceEditor
         /// <returns>고를 효과의 부모</returns>
         private static Type EffectType(SerializedProperty property)
         {
-            return property.type == nameof(PieceRule) ? typeof(PieceEffect) : typeof(AbilityEffect);
+            return property.type == nameof(PieceRule) ? typeof(RuleEffect) : typeof(AbilityEffect);
         }
 
         /// <summary>칸 하나의 높이를 구한다.</summary>

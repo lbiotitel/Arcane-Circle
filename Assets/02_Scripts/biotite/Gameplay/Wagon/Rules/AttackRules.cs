@@ -1,21 +1,23 @@
 using System;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 쏠 때 한 가지만 하는 특이한 효과들, 조건 + 숫자로 되는 것은 AttackBonusEffect를 쓴다
+    // 쏠 때 한 가지만 하는 특이한 효과들, 조건 + 숫자로 되는 것은 AttackBonusRule를 쓴다
     // 동전 던지기: 피해 2배 아니면 절반
     [Serializable]
-    public class CoinFlipEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "CoinFlipEffect")]   // 에셋에 저장된 옛 이름
+    public class CoinFlipRule : RuleEffect
     {
         /// <summary>동전을 던져 피해를 2배나 절반으로 만든다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            shot.Multiply(EStatType.Damage, Random.value < 0.5f ? 2d : 0.5d);
+            draft.Multiply(EStatType.Damage, Random.value < 0.5f ? 2d : 0.5d);
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -29,14 +31,15 @@ namespace WagonSystem
 
     // 한 번에 두 발
     [Serializable]
-    public class DoubleShotEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "DoubleShotEffect")]   // 에셋에 저장된 옛 이름
+    public class DoubleShotRule : RuleEffect
     {
         /// <summary>발 수를 2로 올린다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            shot.Pellets = Math.Max(shot.Pellets, 2);
+            draft.Pellets = Math.Max(draft.Pellets, 2);
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -50,18 +53,19 @@ namespace WagonSystem
 
     // 가까울수록 많은 발
     [Serializable]
-    public class ScatterEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "ScatterEffect")]   // 에셋에 저장된 옛 이름
+    public class ScatterShotRule : RuleEffect
     {
         [SerializeField, Min(1)] private int farPellets = 1;    // 사거리 끝에서 쏠 발 수
         [SerializeField, Min(1)] private int nearPellets = 3;   // 코앞에서 쏠 발 수
 
         /// <summary>대상이 가까울수록 발 수를 늘린다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            float closeness = 1f - Mathf.Clamp01((shot.Target.Position - shot.Position).magnitude / (float)shot.Stats.GetValue(EStatType.AttackRange));
-            shot.Pellets = Math.Max(shot.Pellets, Mathf.RoundToInt(Mathf.Lerp(farPellets, nearPellets, closeness)));
+            float closeness = 1f - Mathf.Clamp01((draft.Target.Position - draft.Position).magnitude / (float)draft.Stats.GetValue(EStatType.AttackRange));
+            draft.Pellets = Math.Max(draft.Pellets, Mathf.RoundToInt(Mathf.Lerp(farPellets, nearPellets, closeness)));
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -75,14 +79,15 @@ namespace WagonSystem
 
     // 치명타는 행동력을 쓰지 않음
     [Serializable]
-    public class FreeCriticalEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "FreeCriticalEffect")]   // 에셋에 저장된 옛 이름
+    public class FreeCriticalShotRule : RuleEffect
     {
         /// <summary>치명타면 공짜로 만든다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            shot.IsCriticalFree = true;
+            draft.IsCriticalFree = true;
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -96,16 +101,17 @@ namespace WagonSystem
 
     // 공중군을 쏠 때 행동력을 아낌
     [Serializable]
-    public class AirCostCutEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "AirCostCutEffect")]   // 에셋에 저장된 옛 이름
+    public class CheapAirShotRule : RuleEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
 
         /// <summary>떠 있는 공중군이면 행동력 소모를 줄인다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            if (shot.Target is Unit flyer && flyer.IsAirborne) shot.CostCut += ratio;
+            if (draft.Target is Unit flyer && flyer.IsAirborne) draft.CostCut += ratio;
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -119,16 +125,17 @@ namespace WagonSystem
 
     // 치명타가 날 때까지 크리티컬 확률이 쌓임
     [Serializable]
-    public class CriticalBuildupEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "CriticalBuildupEffect")]   // 에셋에 저장된 옛 이름
+    public class CriticalBuildupRule : RuleEffect
     {
         [SerializeField, Min(0f)] private float chance;   // 공격마다 쌓일 확률
 
         /// <summary>마지막 치명타 뒤로 때린 만큼 크리티컬 확률을 더한다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            shot.Add(EStatType.CritChance, chance * shot.SinceCritical);
+            draft.Add(EStatType.CritChance, chance * draft.SinceCritical);
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -142,17 +149,18 @@ namespace WagonSystem
 
     // 최대 체력만큼 피해 추가
     [Serializable]
-    public class HpStrikeEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "HpStrikeEffect")]   // 에셋에 저장된 옛 이름
+    public class MaxHpDamageRule : RuleEffect
     {
         [SerializeField, Min(0f)] private float ratio;   // 피해로 더할 최대 체력 비율
 
         /// <summary>최대 체력의 비율을 공격력에 대한 배율로 바꿔 더한다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            double attack = shot.Stats.GetValue(EStatType.Attack);
-            if (attack > 0d) shot.Add(EStatType.Damage, ratio * scale * shot.MaxHp / attack);
+            double attack = draft.Stats.GetValue(EStatType.Attack);
+            if (attack > 0d) draft.Add(EStatType.Damage, ratio * scale * draft.MaxHp / attack);
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -166,18 +174,19 @@ namespace WagonSystem
 
     // 체력이 낮은 적 기물을 한 번에 부숨
     [Serializable]
-    public class ExecuteEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "ExecuteEffect")]   // 에셋에 저장된 옛 이름
+    public class ExecuteRule : RuleEffect
     {
         private const double KILL_DAMAGE = 1000d;   // 한 번에 부술 만큼의 피해 배율
 
         [SerializeField, Range(0f, 1f)] private float threshold;   // 이 체력 비율 아래면 부순다
 
         /// <summary>체력이 기준보다 낮은 적 기물이면 부술 만큼 피해를 더한다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            if (shot.Target is PartBody weak && weak.HpRatio < threshold) shot.Add(EStatType.Damage, KILL_DAMAGE);
+            if (draft.Target is PartBody weak && weak.HpRatio < threshold) draft.Add(EStatType.Damage, KILL_DAMAGE);
         }
 
         /// <summary>효과가 하는 일을 쓴다.</summary>
@@ -191,16 +200,17 @@ namespace WagonSystem
 
     // 행동력이 모자라면 체력으로 쏨
     [Serializable]
-    public class BloodPayEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "BloodPayEffect")]   // 에셋에 저장된 옛 이름
+    public class PayWithHpRule : RuleEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 낼 최대 체력 비율
 
         /// <summary>쏠 때: 행동력 대신 낼 체력을 적는다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율 (대가라 쓰지 않는다)</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            shot.HpCost += ratio;
+            draft.HpCost += ratio;
         }
 
         /// <summary>대신 낼 체력을 쓴다.</summary>
@@ -214,17 +224,18 @@ namespace WagonSystem
 
     // 병사가 첫 공격에 모든 것을 쏟고 쓰러짐
     [Serializable]
-    public class SelfDestructEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "SelfDestructEffect")]   // 에셋에 저장된 옛 이름
+    public class SelfDestructRule : RuleEffect
     {
         [SerializeField, Min(0f)] private float damageRate = 1f;   // 피해 배율
 
         /// <summary>쏠 때: 피해를 곱하고 마지막 공격으로 적는다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            shot.Multiply(EStatType.Damage, damageRate * scale);
-            shot.IsLast = true;
+            draft.Multiply(EStatType.Damage, damageRate * scale);
+            draft.IsLast = true;
         }
 
         /// <summary>자폭 피해를 쓴다.</summary>

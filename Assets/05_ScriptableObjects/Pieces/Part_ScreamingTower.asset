@@ -20,8 +20,6 @@ MonoBehaviour:
     \uAC74\uB2E4"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 3183a0007b8e8ba4e8568e13d127691d, type: 3}
   blockIcon: {fileID: 21300000, guid: f37f10b77f436304da361476a46334a0, type: 3}
@@ -44,8 +42,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 12
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -57,11 +57,16 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448625
     - rid: 5861278071001448626
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 4677468203332797265, guid: 141d4d40b6f7f8e448593c0bf0e76885, type: 3}
@@ -85,6 +90,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.9
+  role: 0
   isTower: 0
   references:
     version: 2
@@ -97,6 +103,7 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         place: 1
@@ -106,15 +113,19 @@ MonoBehaviour:
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14
     - rid: 5861278071001448626
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 3
         place: 1
         burnMultiplier: 0
+        duration: 0
+        pick: 0
+        stacks: 1

@@ -82,7 +82,7 @@ namespace RunSystem.Tests
             serialized.FindProperty("rules").arraySize = 1;
             SerializedProperty effects = serialized.FindProperty("rules").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
             effects.arraySize = 1;
-            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatEffect();
+            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatRule();
             effects.GetArrayElementAtIndex(0).FindPropertyRelative("growing").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return data;

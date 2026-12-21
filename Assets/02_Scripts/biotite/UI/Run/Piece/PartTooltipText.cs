@@ -96,7 +96,7 @@ namespace UISystem
             if (data.Kind == EWagonPartKind.Plank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
             foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
             if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
+            foreach (PieceRule rule in data.Rules) foreach (RuleEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
             foreach (PieceAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
             if (data.Kind != EWagonPartKind.Plank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
@@ -147,7 +147,7 @@ namespace UISystem
             {
                 foreach (AbilityEffect effect in ability.Effects)
                 {
-                    if (!(effect is StatusEffect status)) continue;
+                    if (!(effect is InflictStatusEffect status)) continue;
                     string line = $"{status.Name}: {Highlight(status.Detail(1d))}";
                     if (!lines.Contains(line)) lines.Add(line);
                 }
@@ -206,10 +206,10 @@ namespace UISystem
             layout.Rules.GetReceivedRules(part, received);
             StringBuilder text = new StringBuilder();
             foreach ((PlacedPart giver, PieceRule rule) in received)
-            foreach (PieceEffect effect in rule.Effects)
+            foreach (RuleEffect effect in rule.Effects)
             {
                 string line = rule.Describe(effect, giver.Rules.Power);
-                if (effect is StatEffect stat)
+                if (effect is StatRule stat)
                 {
                     StatModifier given = stat.Evaluate(rule, layout.Board, layout.Rules.Rival, giver);
                     if (given.Value == 0d) continue;

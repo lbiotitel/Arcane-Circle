@@ -20,8 +20,6 @@ MonoBehaviour:
     \uB41C\uB2E4 (\uCD5C\uB300 \uCCB4\uB825\uC758 30%\uAE4C\uC9C0)"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: e65f0df2ed392b244b3dc08ef125967d, type: 3}
   blockIcon: {fileID: 21300000, guid: d21e5c5f9a06fcd45aecfce1fd553efe, type: 3}
@@ -105,5 +103,5 @@ MonoBehaviour:
         ratio: 0.06
         toWagon: 1
     - rid: 5861278146661711967
-      type: {class: OverhealShieldEffect, ns: WagonSystem, asm: Game}
+      type: {class: OverhealShieldRule, ns: WagonSystem, asm: Game}
       data: 

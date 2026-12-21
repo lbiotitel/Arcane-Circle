@@ -20,8 +20,6 @@ MonoBehaviour:
     \uD53C\uD574 +25%"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 09de7595bb8e5ae4896e10eba4f5c09c, type: 3}
   blockIcon: {fileID: 21300000, guid: 5fa8ae5f2ab0bae4587288d4d4d2525f, type: 3}
@@ -42,8 +40,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -56,6 +56,8 @@ MonoBehaviour:
     targetTags: 
     targetsOne: 0
     targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
     countsAmount: 0
     effects:
     - rid: 5861278098295095530
@@ -69,7 +71,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278098295095530
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

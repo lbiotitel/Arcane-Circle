@@ -10,10 +10,8 @@ namespace WagonSystem
         public readonly PlacedPart Part;    // 사건을 일으킨 기물, 대결 시작이면 null
         public readonly Vector3 Position;   // 일어난 자리 (쏠 때는 노린 자리)
         public readonly IStatusTarget Target;   // 맞거나 쓰러진 병사나 기물, 맞은 사건이면 공격자, 없으면 null
-        public readonly double Amount;      // 쓴 행동력·얻은 보호막처럼 양으로 세는 값, 횟수면 1
+        public readonly double Amount;      // 사건의 크기 (준 피해·잃은 체력·쓴 행동력·폭발 배율·주사위 눈), 크기가 없으면 1
         public readonly EStatus Status;     // 건 상태이상 (상태이상 사건에만)
-        public readonly double Power;       // 폭발의 피해 배율 (폭발 사건에만)
-        public readonly double Damage;      // 준 피해 (명중·가시 사건에만)
         public readonly Unit Unit;          // 때리거나 쓰러뜨리거나 나온 병사 (공격·등장 사건에만), 포탑이면 null
 
         /// <summary>사건 정보를 담아 만든다.</summary>
@@ -22,11 +20,10 @@ namespace WagonSystem
         /// <param name="part">일으킨 기물, 없으면 null</param>
         /// <param name="position">일어난 자리</param>
         /// <param name="target">맞은 병사나 기물</param>
-        /// <param name="amount">양으로 세는 값</param>
+        /// <param name="amount">사건의 크기</param>
         /// <param name="status">건 상태이상</param>
-        /// <param name="power">폭발의 피해 배율</param>
-        /// <param name="damage">준 피해</param>
-        public DuelEvent(ETrigger trigger, EDuelSide side, PlacedPart part, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default, double power = 0d, double damage = 0d, Unit unit = null)
+        /// <param name="unit">일으킨 병사, 포탑이면 null</param>
+        public DuelEvent(ETrigger trigger, EDuelSide side, PlacedPart part, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default, Unit unit = null)
         {
             Trigger = trigger;
             Side = side;
@@ -35,8 +32,6 @@ namespace WagonSystem
             Target = target;
             Amount = amount;
             Status = status;
-            Power = power;
-            Damage = damage;
             Unit = unit;
         }
     }

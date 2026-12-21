@@ -130,10 +130,10 @@ namespace RunSystem.Tests
         [TestCase(EStatReceiver.Both, EStatType.MaxHp, 1, 1)]
         [TestCase(EStatReceiver.Piece, EStatType.Evasion, 1, 0)]
         [TestCase(EStatReceiver.Piece, EStatType.Attack, 1, 1)]
-        public void StatEffect_Receiver_SplitsBetweenPieceAndUnit(EStatReceiver receiver, EStatType type, int toPiece, int toUnit)
+        public void StatRule_Receiver_SplitsBetweenPieceAndUnit(EStatReceiver receiver, EStatType type, int toPiece, int toUnit)
         {
             WagonPartData piece = Piece();
-            StatEffect effect = new StatEffect();
+            StatRule effect = new StatRule();
             SetField(effect, "stat", new StatModifier(type, EStatModType.PercentAdd, 0.2d));
             SetField(effect, "receiver", receiver);
             SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
@@ -156,7 +156,7 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.Healthier, EStatus.Burn, 1, EStatus.Slow, 0d)]
         public void AttackBonus_ModifyShot_OnlyWhenTargetMatches(EAttackCondition kind, EStatus wanted, int count, EStatus given, double expected)
         {
-            AttackBonusEffect effect = new AttackBonusEffect();
+            AttackBonusRule effect = new AttackBonusRule();
             SetField(effect, "condition", kind);
             SetField(effect, "status", wanted);
             SetField(effect, "count", count);
@@ -167,10 +167,10 @@ namespace RunSystem.Tests
             layout.Rules.Refresh();
             PartBody target = Body(20d);
             target.Status.TryAdd(given, 1d, null);
-            Shot shot = NewShot(1, target);
-            layout.Placed[0].Rules.ModifyShot(shot);
-            Assert.AreEqual(1d + expected, shot.Get(EStatType.Damage, 1d), 0.0001d);
-            Assert.AreEqual(1d, shot.Get(EStatType.CritChance, 1d));
+            AttackDraft draft = NewDraft(1, target);
+            layout.Placed[0].Rules.ModifyAttack(draft);
+            Assert.AreEqual(1d + expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
+            Assert.AreEqual(1d, draft.Get(EStatType.CritChance, 1d));
         }
 
         // 때리는 쪽의 상태가 조건에 맞을 때만, 쌓이는 조건은 최대까지만 붙는다
@@ -186,12 +186,12 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.Waited, 1, 0f, 2d)]
         public void AttackBonus_ModifyShot_FollowsAttackerState(EAttackCondition condition, int count, float max, double expected)
         {
-            Shot shot = NewShot(6);
-            shot.Idle = 4f;
-            shot.Waited = 2.9f;
-            shot.Streak = 4;
-            Bonus(condition, count, max, EStatModType.PercentAdd, 0.5d).ModifyShot(shot, 1d);
-            Assert.AreEqual(expected, shot.Get(EStatType.Damage, 1d), 0.0001d);
+            AttackDraft draft = NewDraft(6);
+            draft.Idle = 4f;
+            draft.Waited = 2.9f;
+            draft.Streak = 4;
+            Bonus(condition, count, max, EStatModType.PercentAdd, 0.5d).ModifyAttack(draft, 1d);
+            Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
         }
 
         // N번째마다 규칙이 둘이면 각자 세고, 배율은 더한 뒤에 곱한다
@@ -199,11 +199,11 @@ namespace RunSystem.Tests
         [TestCase(2, 1.5d)]
         public void Shot_Get_MultipliesAfterAdding(int number, double expected)
         {
-            Shot shot = NewShot(number);
-            Bonus(EAttackCondition.EveryNth, 3, 0f, EStatModType.PercentMult, 1d).ModifyShot(shot, 1d);
-            Bonus(EAttackCondition.EveryNth, 3, 0f, EStatModType.PercentMult, 0.8d).ModifyShot(shot, 1d);
-            Bonus(EAttackCondition.FirstAttacks, 3, 0f, EStatModType.PercentAdd, 0.5d).ModifyShot(shot, 1d);
-            Assert.AreEqual(expected, shot.Get(EStatType.Damage, 1d), 0.0001d);
+            AttackDraft draft = NewDraft(number);
+            Bonus(EAttackCondition.EveryNth, 3, 0f, EStatModType.PercentMult, 1d).ModifyAttack(draft, 1d);
+            Bonus(EAttackCondition.EveryNth, 3, 0f, EStatModType.PercentMult, 0.8d).ModifyAttack(draft, 1d);
+            Bonus(EAttackCondition.FirstAttacks, 3, 0f, EStatModType.PercentAdd, 0.5d).ModifyAttack(draft, 1d);
+            Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
         }
 
         // 동전은 피해를 2배나 절반으로만 만든다
@@ -212,9 +212,9 @@ namespace RunSystem.Tests
         {
             for (int i = 0; i < 50; i++)
             {
-                Shot shot = NewShot(1);
-                new CoinFlipEffect().ModifyShot(shot, 1d);
-                Assert.That(shot.Get(EStatType.Damage, 1d), Is.EqualTo(2d).Or.EqualTo(0.5d));
+                AttackDraft draft = NewDraft(1);
+                new CoinFlipRule().ModifyAttack(draft, 1d);
+                Assert.That(draft.Get(EStatType.Damage, 1d), Is.EqualTo(2d).Or.EqualTo(0.5d));
             }
         }
 
@@ -228,22 +228,22 @@ namespace RunSystem.Tests
             target.transform.position = Vector3.forward * distance;
             StatContainer stats = new StatContainer();
             stats.AddStat(new ModifierStat(EStatType.AttackRange, 10d));
-            Shot shot = new Shot();
-            shot.Begin(target, Vector3.zero, stats, 1d, 1d, 1);
-            new ScatterEffect().ModifyShot(shot, 1d);
-            Assert.AreEqual(expected, shot.Pellets);
+            AttackDraft draft = new AttackDraft();
+            draft.Begin(target, Vector3.zero, stats, 1d, 1d, 1);
+            new ScatterShotRule().ModifyAttack(draft, 1d);
+            Assert.AreEqual(expected, draft.Pellets);
         }
 
         // 치명타가 안 난 횟수만큼 크리티컬 확률이 쌓인다
         [Test]
         public void CriticalBuildup_ModifyShot_GrowsSinceLastCritical()
         {
-            CriticalBuildupEffect effect = new CriticalBuildupEffect();
+            CriticalBuildupRule effect = new CriticalBuildupRule();
             SetField(effect, "chance", 0.05f);
-            Shot shot = NewShot(4);
-            shot.SinceCritical = 3;
-            effect.ModifyShot(shot, 1d);
-            Assert.AreEqual(0.25d, shot.Get(EStatType.CritChance, 0.1d), 0.0001d);
+            AttackDraft draft = NewDraft(4);
+            draft.SinceCritical = 3;
+            effect.ModifyAttack(draft, 1d);
+            Assert.AreEqual(0.25d, draft.Get(EStatType.CritChance, 0.1d), 0.0001d);
         }
 
         // 체력이 기준 아래인 기물만 한 번에 부술 만큼 세게 때린다
@@ -251,39 +251,39 @@ namespace RunSystem.Tests
         [TestCase(6d, false)]
         public void Execute_ModifyShot_OnlyWeakPart(double left, bool kills)
         {
-            ExecuteEffect effect = new ExecuteEffect();
+            ExecuteRule effect = new ExecuteRule();
             SetField(effect, "threshold", 0.25f);
             PartBody target = Body(20d);
             target.Absorb(20d - left);
-            Shot shot = NewShot(1, target);
-            effect.ModifyShot(shot, 1d);
-            Assert.AreEqual(kills, shot.Get(EStatType.Damage, 1d) > 100d);
+            AttackDraft draft = NewDraft(1, target);
+            effect.ModifyAttack(draft, 1d);
+            Assert.AreEqual(kills, draft.Get(EStatType.Damage, 1d) > 100d);
         }
 
         // 새 공격을 적으면 앞 공격에서 고친 것이 남지 않는다
         [Test]
         public void Shot_Begin_ClearsPreviousChanges()
         {
-            Shot shot = NewShot(1);
-            foreach (PieceEffect effect in new PieceEffect[] { new CoinFlipEffect(), new DoubleShotEffect(), new FreeCriticalEffect() }) effect.ModifyShot(shot, 1d);
-            Assert.IsTrue(shot.Pellets == 2 && shot.IsCriticalFree);
-            shot.Begin(null, Vector3.zero, null, 1d, 1d, 2);
-            Assert.IsTrue(shot.Pellets == 1 && !shot.IsCriticalFree);
-            Assert.AreEqual(1d, shot.Get(EStatType.Damage, 1d));
+            AttackDraft draft = NewDraft(1);
+            foreach (RuleEffect effect in new RuleEffect[] { new CoinFlipRule(), new DoubleShotRule(), new FreeCriticalShotRule() }) effect.ModifyAttack(draft, 1d);
+            Assert.IsTrue(draft.Pellets == 2 && draft.IsCriticalFree);
+            draft.Begin(null, Vector3.zero, null, 1d, 1d, 2);
+            Assert.IsTrue(draft.Pellets == 1 && !draft.IsCriticalFree);
+            Assert.AreEqual(1d, draft.Get(EStatType.Damage, 1d));
         }
 
         // 체력 10/10인 쪽이 때리는 공격을 적는다
-        private static Shot NewShot(int number, PartBody target = null)
+        private static AttackDraft NewDraft(int number, PartBody target = null)
         {
-            Shot shot = new Shot();
-            shot.Begin(target, Vector3.zero, null, 10d, 10d, number);
-            return shot;
+            AttackDraft draft = new AttackDraft();
+            draft.Begin(target, Vector3.zero, null, 10d, 10d, number);
+            return draft;
         }
 
         // 피해를 올리는 공격 보너스 효과를 만든다
-        private static AttackBonusEffect Bonus(EAttackCondition condition, int count, float max, EStatModType modType, double value)
+        private static AttackBonusRule Bonus(EAttackCondition condition, int count, float max, EStatModType modType, double value)
         {
-            AttackBonusEffect effect = new AttackBonusEffect();
+            AttackBonusRule effect = new AttackBonusRule();
             SetField(effect, "condition", condition);
             SetField(effect, "count", count);
             SetField(effect, "max", max);
@@ -311,7 +311,7 @@ namespace RunSystem.Tests
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            SetField(first, "rules", new List<PieceRule> { Rule(new WideReachEffect()) });
+            SetField(first, "rules", new List<PieceRule> { Rule(new WideReachRule()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
             layout.Rules.Refresh();
@@ -413,7 +413,7 @@ namespace RunSystem.Tests
         public void Evolve_TransformEffect_ChangesAfterRounds()
         {
             WagonPartData result = Piece();
-            TransformEffect effect = new TransformEffect();
+            TransformRule effect = new TransformRule();
             SetField(effect, "result", result);
             WagonPartData piece = Piece();
             SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
@@ -432,11 +432,11 @@ namespace RunSystem.Tests
         public void PowerUp_ScalesRule_ExceptFixedStat()
         {
             WagonPartData booster = Piece();
-            PowerUpEffect power = new PowerUpEffect();
+            AbilityPowerRule power = new AbilityPowerRule();
             SetField(power, "ratio", 1f);
             SetField(booster, "rules", new List<PieceRule> { Rule(power, ENeighborArea.Adjacent) });
             WagonPartData piece = Piece();
-            StatEffect cap = Stat(EStatType.DamageCap, 15d);
+            StatRule cap = Stat(EStatType.DamageCap, 15d);
             SetField(cap, "ignoresPower", true);
             SetField(piece, "rules", new List<PieceRule> { Rule(Stat(EStatType.Thorns, 2d)), Rule(cap) });
             Place(booster, 2, 2);
@@ -450,7 +450,7 @@ namespace RunSystem.Tests
         [Test]
         public void EnemyRule_HitsRivalOnly_UntilGiverBreaks()
         {
-            PoisonFrailtyEffect frailty = new PoisonFrailtyEffect();
+            PoisonWeaknessRule frailty = new PoisonWeaknessRule();
             SetField(frailty, "ratio", 0.5f);
             WagonPartData piece = Piece();
             SetField(piece, "rules", new List<PieceRule> { Rule(frailty, ENeighborArea.Enemies) });
@@ -474,19 +474,19 @@ namespace RunSystem.Tests
         [Test]
         public void GuardRules_PointToGiver()
         {
-            DamageShareEffect share = new DamageShareEffect();
+            GuardNeighborRule share = new GuardNeighborRule();
             SetField(share, "ratio", 0.5f);
             WagonPartData wall = Piece();
-            SetField(wall, "rules", new List<PieceRule> { Rule(share, ENeighborArea.Adjacent), Rule(new StatusProxyEffect(), ENeighborArea.Adjacent) });
+            SetField(wall, "rules", new List<PieceRule> { Rule(share, ENeighborArea.Adjacent), Rule(new TakeStatusRule(), ENeighborArea.Adjacent) });
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
             layout.Rules.Refresh();
-            Hit hit = new Hit();
-            hit.Begin(null);
-            near.Rules.ModifyHit(hit);
-            Assert.AreEqual(giver, hit.Guardian);
-            Assert.AreEqual(0.5d, hit.GuardRatio, 0.0001d);
+            HitDraft draft = new HitDraft();
+            draft.Begin(null);
+            near.Rules.ModifyHit(draft);
+            Assert.AreEqual(giver, draft.Guardian);
+            Assert.AreEqual(0.5d, draft.GuardRatio, 0.0001d);
             Assert.AreEqual(giver, near.Rules.RedirectStatus());
             Assert.IsNull(far.Rules.RedirectStatus());
         }
@@ -494,16 +494,16 @@ namespace RunSystem.Tests
         // 그 기물이 맞을 때 효과들이 정한 피해 배율을 구한다
         private static double HitRate(PlacedPart part, PartBody target)
         {
-            Hit hit = new Hit();
-            hit.Begin(target);
-            part.Rules.ModifyHit(hit);
-            return hit.Rate;
+            HitDraft draft = new HitDraft();
+            draft.Begin(target);
+            part.Rules.ModifyHit(draft);
+            return draft.Rate;
         }
 
         // 더하는 스탯 효과를 만든다
-        private static StatEffect Stat(EStatType type, double value)
+        private static StatRule Stat(EStatType type, double value)
         {
-            StatEffect effect = new StatEffect();
+            StatRule effect = new StatRule();
             SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
             return effect;
         }
@@ -522,7 +522,7 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "events", new DuelEvents());
+            SetField(body, "events", new DuelEventQueue());
             body.Repair(hp);
             return body;
         }
@@ -544,11 +544,11 @@ namespace RunSystem.Tests
         }
 
         // 효과 하나를 그 범위에 거는 규칙을 만든다
-        private static PieceRule Rule(PieceEffect effect, ENeighborArea area = ENeighborArea.Self)
+        private static PieceRule Rule(RuleEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
             PieceRule rule = new PieceRule();
             SetField(rule, "area", area);
-            SetField(rule, "effects", new List<PieceEffect> { effect });
+            SetField(rule, "effects", new List<RuleEffect> { effect });
             return rule;
         }
 

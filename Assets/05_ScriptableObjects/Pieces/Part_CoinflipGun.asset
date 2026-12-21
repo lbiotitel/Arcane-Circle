@@ -19,8 +19,6 @@ MonoBehaviour:
     \uC544\uB2C8\uBA74 \uD53C\uD574 \uC808\uBC18"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 5b9bd9ec0cb5a7443aa13e1bf6dbe7aa, type: 3}
   blockIcon: {fileID: 21300000, guid: 34b48fc04f034c448ac1746735fa7192, type: 3}
@@ -81,5 +79,5 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168885
-      type: {class: CoinFlipEffect, ns: WagonSystem, asm: Game}
+      type: {class: CoinFlipRule, ns: WagonSystem, asm: Game}
       data: 

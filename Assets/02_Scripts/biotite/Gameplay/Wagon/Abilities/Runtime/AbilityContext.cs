@@ -6,7 +6,8 @@ namespace WagonSystem
     // 능력이 한 번 발동할 때 효과가 쓰는 정보
     public readonly struct AbilityContext
     {
-        public readonly AbilityRunner Runner;
+        private readonly DuelEventQueue events;                   // 효과가 일으킨 사건을 넣을 줄
+        public readonly AbilityList Abilities;                // 이번 대결의 능력, 능력을 베끼거나 앞당기는 효과가 쓴다
         public readonly DuelTeam Team;                        // 능력을 가진 쪽
         public readonly DuelTeam Rival;                       // 상대 쪽
         public readonly PlacedPart Owner;                     // 능력을 가진 기물
@@ -15,7 +16,7 @@ namespace WagonSystem
         public readonly IReadOnlyList<IStatusTarget> Receivers;   // 기물과 병사 모두에게 줄 수 있는 효과를 받을 것, Targets이거나 때린 병사
         public readonly double Scale;                         // 수치 배율 (개수마다면 개수까지 곱한 값)
 
-        public DuelEvents Events => Runner.Events;            // 효과가 일으킨 사건을 넣을 줄
+        public float Clock => events.Clock;                   // 대결이 시작되고 지난 시간 (초)
         public RunnerWagon Wagon => Team.Wagon;
         public RunnerWagon Hostile => Rival.Wagon;
         public PartBody OwnerBody => Team.FindBody(Owner);
@@ -24,7 +25,8 @@ namespace WagonSystem
         public IStatusTarget Target => Event.Target;          // 맞은 병사나 기물, 없으면 null
 
         /// <summary>발동 정보를 담아 만든다.</summary>
-        /// <param name="runner">발동을 맡은 실행기</param>
+        /// <param name="events">사건 줄</param>
+        /// <param name="abilities">이번 대결의 능력</param>
         /// <param name="team">능력을 가진 쪽</param>
         /// <param name="rival">상대 쪽</param>
         /// <param name="owner">능력을 가진 기물</param>
@@ -32,9 +34,10 @@ namespace WagonSystem
         /// <param name="targets">효과를 받을 기물</param>
         /// <param name="receivers">효과를 받을 기물이나 병사</param>
         /// <param name="scale">수치 배율</param>
-        public AbilityContext(AbilityRunner runner, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
+        public AbilityContext(DuelEventQueue events, AbilityList abilities, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
         {
-            Runner = runner;
+            this.events = events;
+            Abilities = abilities;
             Team = team;
             Rival = rival;
             Owner = owner;
@@ -44,12 +47,23 @@ namespace WagonSystem
             Scale = scale;
         }
 
+        /// <summary>능력을 가진 기물이 일으킨 사건을 알린다.</summary>
+        /// <param name="trigger">사건 종류</param>
+        /// <param name="position">일어난 자리</param>
+        /// <param name="target">받은 병사나 기물, 없으면 null</param>
+        /// <param name="amount">사건의 크기</param>
+        /// <param name="status">건 상태이상</param>
+        public void Raise(ETrigger trigger, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default)
+        {
+            events.Raise(new DuelEvent(trigger, Team.Side, Owner, position, target, amount, status));
+        }
+
         /// <summary>배율에 개수를 더 곱한 정보를 만든다.</summary>
         /// <param name="multiplier">곱할 값</param>
         /// <returns>바꾼 정보</returns>
         public AbilityContext Times(double multiplier)
         {
-            return new AbilityContext(Runner, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
+            return new AbilityContext(events, Abilities, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
         }
     }
 }

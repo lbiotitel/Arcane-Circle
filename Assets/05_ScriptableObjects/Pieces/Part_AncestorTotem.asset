@@ -20,8 +20,6 @@ MonoBehaviour:
     \uC815\uB839 2\uBA85 \uC18C\uD658"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 208e603ee5fd3d142a9e6cef45b0286b, type: 3}
   blockIcon: {fileID: 21300000, guid: df54ec37fa9ef9c4e8e7488c15e4c0c4, type: 3}
@@ -61,6 +59,6 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661711953
-      type: {class: PowerUpEffect, ns: WagonSystem, asm: Game}
+      type: {class: AbilityPowerRule, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.6

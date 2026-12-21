@@ -21,7 +21,7 @@ namespace WagonSystem
         private readonly WagonLayout layout;   // 막사가 놓인 조립 모델
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Wagon wagon;          // 행동력을 같이 쓰는 우리 마차
-        private readonly DuelEvents events;    // 부대를 부른 것을 알릴 사건 줄
+        private readonly DuelEventQueue events;    // 부대를 부른 것을 알릴 사건 줄
 
         public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
         private readonly object bonusSource = new object();

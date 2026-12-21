@@ -192,7 +192,7 @@ namespace EditorTools.PieceSheet
                 return;
             }
             if (index == abilities.arraySize) abilities.InsertArrayElementAtIndex(index);
-            abilities.GetArrayElementAtIndex(index).boxedValue = new PieceAbility(interval.Value, energy, new ActivateEffect());
+            abilities.GetArrayElementAtIndex(index).boxedValue = new PieceAbility(interval.Value, energy, new ActNowEffect());
         }
 
         /// <summary>빌려 올 기물을 같은 종족에서 먼저, 없으면 아무 종족에서 찾는다.</summary>

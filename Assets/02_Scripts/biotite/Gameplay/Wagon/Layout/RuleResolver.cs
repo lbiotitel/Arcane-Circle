@@ -47,7 +47,7 @@ namespace WagonSystem
                 {
                     double amount = rule.GetAmount(home, giver);
                     if (amount == 0d) continue;
-                    foreach (PieceEffect effect in rule.Effects) if (effect.Step == step) effect.Attach(part, giver, amount);
+                    foreach (RuleEffect effect in rule.Effects) if (effect.Step == step) effect.Attach(part, giver, amount);
                 }
             }
         }
@@ -111,7 +111,7 @@ namespace WagonSystem
         /// <returns>따라 하는지</returns>
         private static bool IsMimic(WagonPartData data)
         {
-            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) if (effect.IsMimic) return true;
+            foreach (PieceRule rule in data.Rules) foreach (RuleEffect effect in rule.Effects) if (effect.IsMimic) return true;
             return false;
         }
 
@@ -130,7 +130,7 @@ namespace WagonSystem
         {
             List<StatModifier> boosts = new List<StatModifier>();
             part.Boosts.AppendTo(boosts);
-            foreach (StatModifier boost in boosts) if (!PartRules.IsPartStat(boost.Type) || boost.Type == EStatType.MaxHp) result.Add(boost);
+            foreach (StatModifier boost in boosts) if (!AppliedRules.IsPartStat(boost.Type) || boost.Type == EStatType.MaxHp) result.Add(boost);
             CollectRuleStats(part, true, result);
         }
 
@@ -141,7 +141,7 @@ namespace WagonSystem
         private void CollectRuleStats(PlacedPart part, bool toUnit, List<StatModifier> result)
         {
             foreach ((PlacedPart giver, PieceRule rule, WagonBoard home) in RulesOn(part))
-                foreach (PieceEffect effect in rule.Effects) effect.CollectStats(rule, home, home == board ? Rival : board, giver, toUnit, result);
+                foreach (RuleEffect effect in rule.Effects) effect.CollectStats(rule, home, home == board ? Rival : board, giver, toUnit, result);
         }
 
         /// <summary>남은 다른 기물이 그 기물에 거는 규칙을 모은다.</summary>

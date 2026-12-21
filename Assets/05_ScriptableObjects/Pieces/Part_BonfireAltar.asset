@@ -19,8 +19,6 @@ MonoBehaviour:
     \uB9DE\uD790 \uB54C\uB9C8\uB2E4: \uD654\uC0C1\uC744 \uAC74\uB2E4"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 899e2a5cf5718fd4bb136a6d8d77f361, type: 3}
   blockIcon: {fileID: 21300000, guid: 5c27ac9c8ab8fa94e82c7bf243861244, type: 3}
@@ -41,8 +39,10 @@ MonoBehaviour:
     filtersStatus: 0
     triggerStatus: 0
     every: 4
+    energyCost: 0
     maxTimes: 0
     timesPerPart: 0
+    timesPerUnit: 0
     condition:
       check: 0
       value: 0
@@ -54,10 +54,15 @@ MonoBehaviour:
     targetKinds: 
     targetTags: 
     targetsOne: 0
+    targetsSource: 0
+    targetsUnit: 0
+    quiet: 0
+    countsAmount: 0
     effects:
     - rid: 5861278071001448693
   roundGold: 0
   goldNeedsIntact: 0
+  goldEvery: 1
   notSold: 0
   levelModels:
   - {fileID: 8935496817637095075, guid: ff6f00044289e7043b042032fdd9eb06, type: 3}
@@ -65,15 +70,19 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278071001448693
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 0
         place: 0
         burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1

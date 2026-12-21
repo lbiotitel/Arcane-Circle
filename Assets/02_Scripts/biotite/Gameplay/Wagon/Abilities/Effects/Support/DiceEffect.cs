@@ -23,6 +23,8 @@ namespace WagonSystem
         [SerializeReference] private AbilityEffect tripleEffect;   // 모두 같은 눈이면 내는 효과
         [SerializeField, Min(1)] private int tripleRepeat = 1;     // 모두 같을 때 몇 번 낼지
 
+        public override bool ShowsTarget => true;
+
         /// <summary>주사위를 굴리고 눈에 맞는 효과를 낸다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(AbilityContext context)
@@ -36,7 +38,7 @@ namespace WagonSystem
                 sum += roll;
                 if (i == 0) first = roll;
                 else same &= roll == first;
-                context.Events.Raise(new DuelEvent(ETrigger.DiceRolled, context.Runner.SideOf(context.Team), context.Owner, context.Position, null, roll));
+                context.Raise(ETrigger.DiceRolled, context.Position, amount: roll);
                 if (count > 1) continue;
                 perPip?.Run(context.Times(roll));
                 if (roll == 1) lowest?.Run(context);

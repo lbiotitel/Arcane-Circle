@@ -1,6 +1,7 @@
 using System;
 using Stats;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
@@ -8,18 +9,19 @@ namespace WagonSystem
 
     // 이웃이 받는 피해를 나눠 받음
     [Serializable]
-    public class DamageShareEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "DamageShareEffect")]   // 에셋에 저장된 옛 이름
+    public class GuardNeighborRule : RuleEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 받을 비율
 
         /// <summary>맞을 때: 규칙을 가진 기물이 피해를 나눠 받게 적는다.</summary>
-        /// <param name="hit">이번 피해</param>
+        /// <param name="draft">이번 피해</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="scale">수치 배율 (비율이라 쓰지 않는다)</param>
-        public override void ModifyHit(Hit hit, PlacedPart giver, double scale)
+        public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
-            hit.Guardian ??= giver;
-            hit.GuardRatio += ratio;
+            draft.Guardian ??= giver;
+            draft.GuardRatio += ratio;
         }
 
         /// <summary>나눠 받는 비율을 쓴다.</summary>
@@ -33,25 +35,26 @@ namespace WagonSystem
 
     // 병사가 쓰러질 피해를 한 번 버티고, 그 뒤 더 세게 때림
     [Serializable]
-    public class LastStandEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "LastStandEffect")]   // 에셋에 저장된 옛 이름
+    public class SurviveOnceRule : RuleEffect
     {
         [SerializeField, Min(0f)] private float bonus;   // 버틴 뒤 늘어날 피해
 
         /// <summary>맞을 때: 쓰러질 피해를 한 번 버티게 적는다.</summary>
-        /// <param name="hit">이번 피해</param>
+        /// <param name="draft">이번 피해</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyHit(Hit hit, PlacedPart giver, double scale)
+        public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
-            hit.Survives = true;
+            draft.Survives = true;
         }
 
         /// <summary>쏠 때: 이미 버틴 병사면 피해를 더한다.</summary>
-        /// <param name="shot">이번 공격</param>
+        /// <param name="draft">이번 공격</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyShot(Shot shot, double scale)
+        public override void ModifyAttack(AttackDraft draft, double scale)
         {
-            if (shot.HasSurvived) shot.Add(EStatType.Damage, bonus * scale);
+            if (draft.HasSurvived) draft.Add(EStatType.Damage, bonus * scale);
         }
 
         /// <summary>버티기와 늘어날 피해를 쓴다.</summary>
@@ -65,18 +68,19 @@ namespace WagonSystem
 
     // 독이 많이 쌓인 기물이 더 아프게 맞음
     [Serializable]
-    public class PoisonFrailtyEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "PoisonFrailtyEffect")]   // 에셋에 저장된 옛 이름
+    public class PoisonWeaknessRule : RuleEffect
     {
         [SerializeField, Min(1)] private int stacks = 20;   // 필요한 독 겹 수
         [SerializeField, Min(0f)] private float ratio;      // 늘어날 받는 피해
 
         /// <summary>맞을 때: 독이 충분히 쌓였으면 받는 피해를 늘린다.</summary>
-        /// <param name="hit">이번 피해</param>
+        /// <param name="draft">이번 피해</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="scale">수치 배율</param>
-        public override void ModifyHit(Hit hit, PlacedPart giver, double scale)
+        public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
-            if (hit.Target.Status.Stacks(EStatus.Poison) >= stacks) hit.Rate += ratio * scale;
+            if (draft.Target.Status.Stacks(EStatus.Poison) >= stacks) draft.Rate += ratio * scale;
         }
 
         /// <summary>겹 수와 늘어날 피해를 쓴다.</summary>
@@ -90,7 +94,8 @@ namespace WagonSystem
 
     // 이웃이 받을 상태이상을 대신 받음
     [Serializable]
-    public class StatusProxyEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "StatusProxyEffect")]   // 에셋에 저장된 옛 이름
+    public class TakeStatusRule : RuleEffect
     {
         /// <summary>상태이상이 걸릴 때: 규칙을 가진 기물이 대신 받는다.</summary>
         /// <param name="giver">규칙을 가진 기물</param>
@@ -111,15 +116,16 @@ namespace WagonSystem
 
     // 부식된 기물의 회복을 줄임
     [Serializable]
-    public class WitherEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "WitherEffect")]   // 에셋에 저장된 옛 이름
+    public class CorrodeHealCutRule : RuleEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
 
         /// <summary>회복할 때: 부식됐으면 회복을 줄인다.</summary>
-        /// <param name="recovery">이번 회복</param>
-        public override void ModifyHeal(Recovery recovery)
+        /// <param name="draft">이번 회복</param>
+        public override void ModifyHeal(HealDraft draft)
         {
-            if (recovery.Target.Status.Has(EStatus.Corrode)) recovery.Cut += ratio;
+            if (draft.Target.Status.Has(EStatus.Corrode)) draft.Cut += ratio;
         }
 
         /// <summary>줄어들 회복을 쓴다.</summary>
@@ -133,13 +139,14 @@ namespace WagonSystem
 
     // 넘친 회복이 보호막이 됨
     [Serializable]
-    public class OverhealShieldEffect : PieceEffect
+    [MovedFrom(false, sourceClassName: "OverhealShieldEffect")]   // 에셋에 저장된 옛 이름
+    public class OverhealShieldRule : RuleEffect
     {
         /// <summary>회복할 때: 넘친 만큼 보호막으로 남기게 적는다.</summary>
-        /// <param name="recovery">이번 회복</param>
-        public override void ModifyHeal(Recovery recovery)
+        /// <param name="draft">이번 회복</param>
+        public override void ModifyHeal(HealDraft draft)
         {
-            recovery.KeepsExtra = true;
+            draft.KeepsExtra = true;
         }
 
         /// <summary>보호막이 된다고 쓴다.</summary>

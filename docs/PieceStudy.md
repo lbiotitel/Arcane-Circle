@@ -8,12 +8,12 @@
 
 포탑 하나 = 자리표(`PlacedPart`) + 몸(`PartBody`) + 하는 일(`Turret`)
 
-자리표에는 쪽지 두 장이 붙어 있다. 걸린 규칙(`PartRules`)과 지금 상태(`PartDuelState`)다.
+자리표에는 쪽지 두 장이 붙어 있다. 걸린 규칙(`AppliedRules`)과 지금 상태(`PartDuelState`)다.
 
 ## 클래스 그림
 
 ```
-Turret ──> PartBody ──> PlacedPart ◆──> PartRules       피해 한도
+Turret ──> PartBody ──> PlacedPart ◆──> AppliedRules    피해 한도
  쏜다       맞는다        이름, 자리  ◆──> PartDuelState   부서졌나
 ```
 

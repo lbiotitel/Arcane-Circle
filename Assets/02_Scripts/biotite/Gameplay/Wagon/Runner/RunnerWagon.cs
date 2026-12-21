@@ -41,13 +41,13 @@ namespace WagonSystem
         private bool firing;                       // 싸우는 중인지
 
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 마차의 병사가 맞음
-        public DuelEvents Events { get; private set; }             // 이 마차의 기물과 병사가 사건을 넣을 줄
+        public DuelEventQueue Events { get; private set; }             // 이 마차의 기물과 병사가 사건을 넣을 줄
 
         /// <summary>연출을 준비하고 배경이 흐른 거리와 기물이 부서지고 고쳐지는 것을 구독한다.</summary>
         /// <param name="road">흐른 거리를 주는 배경</param>
         /// <param name="events">대결의 사건 줄</param>
         /// <param name="side">대결에서 맡은 진영</param>
-        public void Init(RunnerTreadmill road, DuelEvents events, EDuelSide side)
+        public void Init(RunnerTreadmill road, DuelEventQueue events, EDuelSide side)
         {
             treadmill = road;
             Events = events;

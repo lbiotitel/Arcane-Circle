@@ -16,12 +16,12 @@ namespace WagonSystem
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
         [SerializeField] private bool duplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
-        [SerializeField] private AmountScale per;                                           // 수치에 곱할 개수
-        [SerializeReference] private List<PieceEffect> effects = new List<PieceEffect>();    // 걸 효과들
+        [SerializeField] private CountMultiplier per;                                           // 수치에 곱할 개수
+        [SerializeReference] private List<RuleEffect> effects = new List<RuleEffect>();    // 걸 효과들
 
         public ENeighborArea Area => area;
         public IReadOnlyList<EWagonPartKind> Kinds => kinds;
-        public IReadOnlyList<PieceEffect> Effects => effects;
+        public IReadOnlyList<RuleEffect> Effects => effects;
         public bool CountsAdjacent => per.CountsAdjacent;                          // 맞닿은 기물을 세는지
         public bool CountsRounds => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.CountsRounds);   // 놓은 뒤 지난 판을 세는지
 
@@ -80,7 +80,7 @@ namespace WagonSystem
         /// <param name="effect">이 규칙의 효과</param>
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
-        public string Describe(PieceEffect effect, double scale)
+        public string Describe(RuleEffect effect, double scale)
         {
             return per.Describe() + effect.Describe(scale);
         }

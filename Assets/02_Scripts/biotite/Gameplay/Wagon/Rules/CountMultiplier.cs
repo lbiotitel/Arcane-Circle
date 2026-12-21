@@ -1,11 +1,13 @@
 using System;
+using System.Collections.Generic;
+using Currencies;
 using UnityEngine;
 
 namespace WagonSystem
 {
     // 수치에 곱할 개수: 무엇을 세고, 몇 개마다 1로 보고, 몇까지 세는지
     [Serializable]
-    public struct AmountScale
+    public struct CountMultiplier
     {
         [SerializeField] private EAmountSource source;   // 무엇을 세어 수치에 곱할지, One이면 곱하지 않음
         [ShowIf(nameof(source), EAmountSource.KindCount, EAmountSource.AdjacentKindCount, EAmountSource.DistinctKindCount)]
@@ -22,25 +24,57 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float max;    // 셀 수 있는 최대, 0이면 제한 없음
 
         public EAmountSource Source => source;
-        public EStatus Status => status;
         public bool CountsAdjacent => source == EAmountSource.AdjacentKindCount || source == EAmountSource.AdjacentTagCount || source == EAmountSource.AdjacentAttack;   // 맞닿은 기물을 세는지
+
+        private bool NeedsDuel => source == EAmountSource.HeldGold || source == EAmountSource.LostHp || source == EAmountSource.EventPower || source == EAmountSource.EventPrice || source == EAmountSource.BlastCount || source == EAmountSource.EnemyStatusCount;   // 발동할 때만 셀 수 있는지
+
+        /// <summary>능력이 발동할 때 개수를 센다 (대결 중에만 있는 값도 센다).</summary>
+        /// <param name="context">발동 정보</param>
+        /// <returns>곱할 개수</returns>
+        public double Count(AbilityContext context)
+        {
+            switch (source)
+            {
+                case EAmountSource.HeldGold:
+                    return context.Team.Wallet != null ? Convert(context.Team.Wallet.Get(ECurrencyType.Gold)) : 0d;
+                case EAmountSource.LostHp:
+                    return Convert(context.OwnerBody.MaxHp - context.OwnerBody.Hp);
+                case EAmountSource.EventPower:
+                    return Convert(context.Event.Amount);
+                case EAmountSource.EventPrice:
+                    return context.Source != null ? Convert(context.Source.Data.Price) : 0d;
+                case EAmountSource.BlastCount:
+                    return Convert(context.Team.BlastCount);
+                case EAmountSource.EnemyStatusCount:
+                    int afflicted = 0;
+                    foreach (PartBody body in context.Rival.Bodies) if (!body.Part.Duel.IsBroken && body.Status.Has(status)) afflicted++;
+                    return Convert(afflicted);
+                default:
+                    return Count(context.Team.Layout.Board, context.Owner);
+            }
+        }
 
         /// <summary>센 값을 단위로 나누고 최대로 자른다.</summary>
         /// <param name="raw">센 값</param>
         /// <returns>곱할 개수</returns>
-        public double Convert(double raw)
+        private double Convert(double raw)
         {
             double count = unit > 0f ? Math.Floor(raw / unit) : raw;
             return max > 0f ? Math.Min(max, count) : count;
         }
 
-        /// <summary>조립 상태만으로 셀 수 있는 개수를 구한다.</summary>
+        /// <summary>조립 상태만으로 셀 수 있는 개수를 구한다 (규칙은 늘 이것으로 센다).</summary>
         /// <param name="board">바닥판</param>
         /// <param name="owner">규칙이나 능력을 가진 기물</param>
         /// <returns>곱할 개수</returns>
         public double Count(WagonBoard board, PlacedPart owner)
         {
             if (source == EAmountSource.One) return 1d;
+            if (NeedsDuel)
+            {
+                Debug.LogError($"{owner.Data.DisplayName}: {source}는 대결 중 능력에서만 셀 수 있어 규칙에는 쓰지 못한다.");
+                return 0d;
+            }
             if (source == EAmountSource.Rounds) return Convert(owner.Growth - 1);
             if (source == EAmountSource.DistinctKindCount) return Convert(CountDistinct(board));
             if (source == EAmountSource.AdjacentAlone) return CountAdjacent(board, owner) == 1 ? 1d : 0d;
@@ -65,7 +99,7 @@ namespace WagonSystem
         /// <returns>이름 가짓수</returns>
         private int CountDistinct(WagonBoard board)
         {
-            System.Collections.Generic.HashSet<WagonPartData> names = new System.Collections.Generic.HashSet<WagonPartData>();
+            HashSet<WagonPartData> names = new HashSet<WagonPartData>();
             foreach (PlacedPart part in board.Placed) if (!part.Duel.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
             return names.Count;
         }
