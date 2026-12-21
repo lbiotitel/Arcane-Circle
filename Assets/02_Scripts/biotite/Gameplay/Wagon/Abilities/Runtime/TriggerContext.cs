@@ -4,10 +4,10 @@ using UnityEngine;
 namespace WagonSystem
 {
     // 능력이 한 번 발동할 때 효과가 쓰는 정보
-    public readonly struct AbilityContext
+    public readonly struct TriggerContext
     {
         private readonly DuelEventQueue events;                   // 효과가 일으킨 사건을 넣을 줄
-        public readonly AbilityList Abilities;                // 이번 대결의 능력, 능력을 베끼거나 앞당기는 효과가 쓴다
+        public readonly TriggerList Abilities;                // 이번 대결의 능력, 능력을 베끼거나 앞당기는 효과가 쓴다
         public readonly DuelTeam Team;                        // 능력을 가진 쪽
         public readonly DuelTeam Rival;                       // 상대 쪽
         public readonly PlacedPart Owner;                     // 능력을 가진 기물
@@ -34,7 +34,7 @@ namespace WagonSystem
         /// <param name="targets">효과를 받을 기물</param>
         /// <param name="receivers">효과를 받을 기물이나 병사</param>
         /// <param name="scale">수치 배율</param>
-        public AbilityContext(DuelEventQueue events, AbilityList abilities, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
+        public TriggerContext(DuelEventQueue events, TriggerList abilities, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
         {
             this.events = events;
             Abilities = abilities;
@@ -61,9 +61,9 @@ namespace WagonSystem
         /// <summary>배율에 개수를 더 곱한 정보를 만든다.</summary>
         /// <param name="multiplier">곱할 값</param>
         /// <returns>바꾼 정보</returns>
-        public AbilityContext Times(double multiplier)
+        public TriggerContext Times(double multiplier)
         {
-            return new AbilityContext(events, Abilities, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
+            return new TriggerContext(events, Abilities, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
         }
     }
 }

@@ -9,13 +9,13 @@ namespace WagonSystem
     // 병사를 정예로 만듦
     [Serializable]
     [MovedFrom(false, sourceClassName: "PromoteEffect")]   // 에셋에 저장된 옛 이름
-    public class PromoteUnitEffect : AbilityEffect
+    public class PromoteUnitEffect : TriggerEffect
     {
         public override bool ShowsTarget => true;
 
         /// <summary>사건을 일으킨 병사를 정예로 만든다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             if (context.Event.Unit != null) context.Event.Unit.Promote();
         }
@@ -31,13 +31,13 @@ namespace WagonSystem
 
     // 모인 병사를 거대 병사 하나로 합침
     [Serializable]
-    public class MergeUnitsEffect : AbilityEffect
+    public class MergeUnitsEffect : TriggerEffect
     {
         [SerializeField, Min(1f)] private float strength = 10f;   // 합친 병사의 공격력·체력 배율
 
         /// <summary>이 막사가 부대로 내보낸 병사를 모두 합친다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             context.Wagon.Army.Merge(context.Owner, strength);
         }
@@ -54,13 +54,13 @@ namespace WagonSystem
     // 적 포탑·막사·병사 모두에게 잠깐 공포를 검 (짧게 되풀이해 기운처럼 쓴다)
     [Serializable]
     [MovedFrom(false, sourceClassName: "DreadEffect")]   // 에셋에 저장된 옛 이름
-    public class InflictFearEffect : AbilityEffect
+    public class InflictFearEffect : TriggerEffect
     {
         [SerializeField, Min(0.1f)] private float duration = 0.6f;   // 공포가 남는 시간 (초), 되풀이 간격보다 길게
 
         /// <summary>적 전체에 공포를 건다 (상태이상을 걸었다는 사건은 내지 않는다).</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             foreach (Unit foe in context.Hostile.Army.Alive) if (foe != null && foe.IsTargetable) foe.Status.TryAdd(EStatus.Fear, 0d, context.Owner, duration);
             foreach (PartBody body in context.Rival.Bodies)

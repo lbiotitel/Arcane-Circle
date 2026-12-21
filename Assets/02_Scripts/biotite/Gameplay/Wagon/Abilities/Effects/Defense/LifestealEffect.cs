@@ -5,14 +5,14 @@ namespace WagonSystem
 {
     // 사건에서 준 피해만큼 마차나 자기 체력을 회복한다 (흡혈)
     [Serializable]
-    public class LifestealEffect : AbilityEffect
+    public class LifestealEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private float ratio = 1f;   // 준 피해에 곱할 회복 비율
         [SerializeField] private bool toWagon = true;          // 마차(다친 기물부터)를 회복할지, 아니면 자기만
 
         /// <summary>준 피해만큼 회복하고 흡혈·회복 사건을 알린다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             double amount = context.Event.Amount * ratio * context.Scale;
             if (amount <= 0d) return;

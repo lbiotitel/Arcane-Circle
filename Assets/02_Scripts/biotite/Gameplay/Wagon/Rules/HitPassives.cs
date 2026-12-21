@@ -10,7 +10,7 @@ namespace WagonSystem
     // 이웃이 받는 피해를 나눠 받음
     [Serializable]
     [MovedFrom(false, sourceClassName: "DamageShareEffect")]   // 에셋에 저장된 옛 이름
-    public class GuardNeighborRule : RuleEffect
+    public class GuardNeighborPassive : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 받을 비율
 
@@ -36,7 +36,7 @@ namespace WagonSystem
     // 병사가 쓰러질 피해를 한 번 버티고, 그 뒤 더 세게 때림
     [Serializable]
     [MovedFrom(false, sourceClassName: "LastStandEffect")]   // 에셋에 저장된 옛 이름
-    public class SurviveOnceRule : RuleEffect
+    public class SurviveOncePassive : PassiveEffect
     {
         [SerializeField, Min(0f)] private float bonus;   // 버틴 뒤 늘어날 피해
 
@@ -69,7 +69,7 @@ namespace WagonSystem
     // 독이 많이 쌓인 기물이 더 아프게 맞음
     [Serializable]
     [MovedFrom(false, sourceClassName: "PoisonFrailtyEffect")]   // 에셋에 저장된 옛 이름
-    public class PoisonWeaknessRule : RuleEffect
+    public class PoisonWeaknessPassive : PassiveEffect
     {
         [SerializeField, Min(1)] private int stacks = 20;   // 필요한 독 겹 수
         [SerializeField, Min(0f)] private float ratio;      // 늘어날 받는 피해
@@ -95,7 +95,7 @@ namespace WagonSystem
     // 이웃이 받을 상태이상을 대신 받음
     [Serializable]
     [MovedFrom(false, sourceClassName: "StatusProxyEffect")]   // 에셋에 저장된 옛 이름
-    public class TakeStatusRule : RuleEffect
+    public class TakeStatusPassive : PassiveEffect
     {
         /// <summary>상태이상이 걸릴 때: 규칙을 가진 기물이 대신 받는다.</summary>
         /// <param name="giver">규칙을 가진 기물</param>
@@ -117,7 +117,7 @@ namespace WagonSystem
     // 부식된 기물의 회복을 줄임
     [Serializable]
     [MovedFrom(false, sourceClassName: "WitherEffect")]   // 에셋에 저장된 옛 이름
-    public class CorrodeHealCutRule : RuleEffect
+    public class CorrodeHealCutPassive : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
 
@@ -140,7 +140,7 @@ namespace WagonSystem
     // 넘친 회복이 보호막이 됨
     [Serializable]
     [MovedFrom(false, sourceClassName: "OverhealShieldEffect")]   // 에셋에 저장된 옛 이름
-    public class OverhealShieldRule : RuleEffect
+    public class OverhealShieldPassive : PassiveEffect
     {
         /// <summary>회복할 때: 넘친 만큼 보호막으로 남기게 적는다.</summary>
         /// <param name="draft">이번 회복</param>

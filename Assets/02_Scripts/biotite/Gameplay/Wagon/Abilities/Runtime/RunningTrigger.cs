@@ -6,14 +6,14 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 대결 중인 능력 하나, 몇 번 세고 발동했는지 들고 이 사건이나 시간에 발동할지 정한다
-    public class ActiveAbility
+    // 대결 중인 트리거 능력 하나, 몇 번 세고 발동했는지 들고 이 사건이나 시간에 발동할지 정한다
+    public class RunningTrigger
     {
         private const float CHAIN_COOLDOWN = 0.5f;   // 다른 능력이 일으킨 사건으로 다시 발동할 때까지 시간 (초)
 
-        public PieceAbility Ability { get; }
+        public TriggerAbility Ability { get; }
         public DuelTeam Team { get; }      // 능력을 가진 쪽
-        public PlacedPart Owner { get; }   // 능력을 가진 기물, 종족 패시브면 null
+        public PlacedPart Owner { get; }   // 능력을 가진 기물, 종족 특성면 null
         public double Scale { get; }       // 수치 배율
 
         private readonly float every;   // 발동에 필요한 사건 수나 양, 시간
@@ -28,10 +28,10 @@ namespace WagonSystem
 
         /// <summary>능력을 처음부터 세도록 준비한다 (본 행동은 시작하자마자 한 번 하게 채워 둔다).</summary>
         /// <param name="team">능력을 가진 쪽</param>
-        /// <param name="owner">능력을 가진 기물, 종족 패시브면 null</param>
+        /// <param name="owner">능력을 가진 기물, 종족 특성면 null</param>
         /// <param name="ability">능력</param>
         /// <param name="scale">수치 배율</param>
-        public ActiveAbility(DuelTeam team, PlacedPart owner, PieceAbility ability, double scale)
+        public RunningTrigger(DuelTeam team, PlacedPart owner, TriggerAbility ability, double scale)
         {
             Team = team;
             Owner = owner;

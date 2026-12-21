@@ -131,6 +131,6 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168886
-      type: {class: CheapAirShotRule, ns: WagonSystem, asm: Game}
+      type: {class: CheapAirShotPassive, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.5

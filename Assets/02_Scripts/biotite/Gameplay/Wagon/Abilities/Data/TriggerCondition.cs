@@ -8,7 +8,7 @@ namespace WagonSystem
 {
     // 능력이 발동할 추가 조건: 상태 확인, 확률, 골드 지불
     [Serializable]
-    public struct AbilityCondition
+    public struct TriggerCondition
     {
         [SerializeField] private EAbilityCheck check;   // 발동하기 전에 확인할 상태 (체력·행동력·시간 등), None이면 안 봄
         [ShowIf(nameof(check), EAbilityCheck.WagonHpBelow, EAbilityCheck.OwnerHpBelow, EAbilityCheck.EnergyBelow, EAbilityCheck.EnergyAtLeast, EAbilityCheck.TimeOver, EAbilityCheck.RollIs, EAbilityCheck.UnitsAlive)]
@@ -21,7 +21,7 @@ namespace WagonSystem
         /// <summary>마차·자기·사건의 상태가 맞는지 확인한다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>맞는지</returns>
-        public bool IsMet(AbilityContext context)
+        public bool IsMet(TriggerContext context)
         {
             switch (check)
             {
@@ -53,7 +53,7 @@ namespace WagonSystem
         /// <summary>확률을 굴리고 골드를 낸다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>발동해도 되는지</returns>
-        public bool TryPay(AbilityContext context)
+        public bool TryPay(TriggerContext context)
         {
             double luck = context.Owner != null ? context.Owner.Rules.Get(EStatType.ChanceBonus) : 0d;
             if (chance > 0f && Random.value >= chance + chancePerNeighbor * CountNeighbors(context) + luck) return false;
@@ -63,7 +63,7 @@ namespace WagonSystem
         /// <summary>능력을 가진 기물에 맞닿은 남은 기물을 센다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>기물 수</returns>
-        private static int CountNeighbors(AbilityContext context)
+        private static int CountNeighbors(TriggerContext context)
         {
             int count = 0;
             foreach (PartBody body in context.Team.Bodies) if (!body.Part.Duel.IsBroken && PieceArea.IsInArea(context.Owner, body.Part, ENeighborArea.Adjacent)) count++;

@@ -7,7 +7,7 @@ namespace WagonSystem
     // 대상 기물의 체력을 고정 수치만큼 채우거나 최대 체력 비율만큼 깎는다
     [Serializable]
     [MovedFrom(false, sourceClassName: "HealthEffect")]   // 에셋에 저장된 옛 이름
-    public class ChangeHpEffect : AbilityEffect
+    public class ChangeHpEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private float amount;         // 채울 체력 (시트 체력 단위)
         [SerializeField, Range(-1f, 1f)] private float ratio;   // 최대 체력 비율로 채울 양, 음수면 대가로 잃는다
@@ -16,7 +16,7 @@ namespace WagonSystem
 
         /// <summary>대상의 체력을 바꾸고, 양으로 채웠으면 회복했다고 알린다 (비율로 채운 것은 회복 사건으로 세지 않는다).</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             if (ratio < 0f) foreach (PartBody body in context.Targets) body.Lose(body.MaxHp * -ratio);
             foreach (IStatusTarget receiver in context.Receivers)

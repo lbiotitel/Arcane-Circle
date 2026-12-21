@@ -130,7 +130,7 @@ MonoBehaviour:
         mode: 0
         amount: 5
     - rid: 5861278118620168700
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 8

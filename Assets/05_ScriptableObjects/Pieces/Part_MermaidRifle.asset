@@ -122,6 +122,6 @@ MonoBehaviour:
         mode: 1
         amount: 1
     - rid: 5861278146661711996
-      type: {class: AimRule, ns: WagonSystem, asm: Game}
+      type: {class: AimPassive, ns: WagonSystem, asm: Game}
       data:
         aim: 2

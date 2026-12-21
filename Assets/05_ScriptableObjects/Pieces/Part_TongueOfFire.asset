@@ -57,7 +57,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168849
-      type: {class: AttackBonusRule, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassive, ns: WagonSystem, asm: Game}
       data:
         condition: 0
         status: 0

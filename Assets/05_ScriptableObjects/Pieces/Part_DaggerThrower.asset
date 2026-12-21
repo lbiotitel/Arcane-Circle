@@ -78,6 +78,6 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661711968
-      type: {class: AimRule, ns: WagonSystem, asm: Game}
+      type: {class: AimPassive, ns: WagonSystem, asm: Game}
       data:
         aim: 2

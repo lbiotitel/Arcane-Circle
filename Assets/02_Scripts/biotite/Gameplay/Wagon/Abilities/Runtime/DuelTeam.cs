@@ -3,14 +3,14 @@ using Currencies;
 
 namespace WagonSystem
 {
-    // 대결하는 한쪽: 진영, 조립 모델, 마차, 기물의 몸, 종족 패시브, 지갑
+    // 대결하는 한쪽: 진영, 조립 모델, 마차, 기물의 몸, 종족 특성, 지갑
     public class DuelTeam
     {
         public EDuelSide Side { get; }
         public WagonLayout Layout { get; }
         public RunnerWagon Wagon { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
         public IReadOnlyList<PartBody> Bodies { get; }   // 판자를 뺀 기물의 몸
-        public IReadOnlyList<PieceAbility> Passives { get; }
+        public IReadOnlyList<TriggerAbility> Traits { get; }
         public CurrencyContainer Wallet { get; }          // 적은 지갑이 없어 null
         public int BlastCount { get; set; }               // 이번 대결에서 터진 폭발 수
 
@@ -19,15 +19,15 @@ namespace WagonSystem
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="wagon">마차 모형</param>
         /// <param name="bodies">기물의 몸</param>
-        /// <param name="passives">종족 패시브, 없으면 null</param>
+        /// <param name="traits">종족 특성, 없으면 null</param>
         /// <param name="wallet">지갑, 없으면 null</param>
-        public DuelTeam(EDuelSide side, WagonLayout layout, RunnerWagon wagon, IReadOnlyList<PartBody> bodies, IReadOnlyList<PieceAbility> passives = null, CurrencyContainer wallet = null)
+        public DuelTeam(EDuelSide side, WagonLayout layout, RunnerWagon wagon, IReadOnlyList<PartBody> bodies, IReadOnlyList<TriggerAbility> traits = null, CurrencyContainer wallet = null)
         {
             Side = side;
             Layout = layout;
             Wagon = wagon;
             Bodies = bodies;
-            Passives = passives;
+            Traits = traits;
             Wallet = wallet;
         }
 

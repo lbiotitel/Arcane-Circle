@@ -10,7 +10,7 @@ namespace WagonSystem
     // 맞은 대상이나 적 기물에게 상태이상을 건다
     [Serializable]
     [MovedFrom(false, sourceClassName: "StatusEffect")]   // 에셋에 저장된 옛 이름
-    public class InflictStatusEffect : AbilityEffect
+    public class InflictStatusEffect : TriggerEffect
     {
         [SerializeField] private EStatus status;   // 걸 상태이상 종류
         [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄·모든 적 등)
@@ -26,7 +26,7 @@ namespace WagonSystem
 
         /// <summary>남아 있는 대상에게 상태이상을 걸고 알린다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             StatContainer stats = context.Wagon.WagonEntity.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * burnMultiplier * context.Scale;
@@ -41,7 +41,7 @@ namespace WagonSystem
         /// <summary>걸 대상을 모은다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>대상 목록</returns>
-        private List<IStatusTarget> CollectTargets(AbilityContext context)
+        private List<IStatusTarget> CollectTargets(TriggerContext context)
         {
             List<IStatusTarget> targets = new List<IStatusTarget>();
             if (place == EStatusPlace.Target) targets.Add(context.Target);

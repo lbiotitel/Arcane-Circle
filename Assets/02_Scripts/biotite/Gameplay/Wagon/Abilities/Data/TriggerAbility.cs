@@ -4,9 +4,9 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 기물 능력 하나: 어느 편·범위의 사건이 몇 번 일어날 때마다, 조건이 맞으면, 어느 기물에 무슨 효과들을 줄지
+    // 사건이 일어나면 발동하는 기물 능력(트리거) 하나: 어느 편·범위의 사건이 몇 번 일어날 때마다, 조건이 맞으면, 어느 기물에 무슨 효과들을 줄지
     [Serializable]
-    public class PieceAbility
+    public class TriggerAbility
     {
         [SerializeField] private ETrigger trigger;   // 반응할 대결 사건 (발사·명중·파괴·시간 등)
         [SerializeField] private ETriggerSide triggerSide;   // 누구의 사건에 반응할지 (우리·적·둘 다)
@@ -25,7 +25,7 @@ namespace WagonSystem
         [SerializeField] private bool timesPerPart;             // 횟수 제한을 사건을 일으킨 기물마다 따로 셀지
         [ShowIf(nameof(maxTimes), 0, Not = true)]
         [SerializeField] private bool timesPerUnit;             // 횟수 제한을 때린 병사마다 따로 셀지
-        [SerializeField] private AbilityCondition condition;   // 사건이 일어나도 이것이 맞아야 발동하는 추가 조건 (상태·확률·골드)
+        [SerializeField] private TriggerCondition condition;   // 사건이 일어나도 이것이 맞아야 발동하는 추가 조건 (상태·확률·골드)
         [SerializeField, Min(0f)] private float delay;          // 조건이 맞고 효과가 나올 때까지 (초)
 
         [SerializeField] private ENeighborArea targetArea = ENeighborArea.Self;   // 효과를 받을 우리 기물의 범위
@@ -38,7 +38,7 @@ namespace WagonSystem
         [ShowIf(nameof(trigger), ETrigger.Hurt, ETrigger.Leeched, ETrigger.Restored, ETrigger.Drained, ETrigger.DiceRolled)]
         [SerializeField] private bool countsAmount;                                               // 체력 손실·회복·흡혈을 횟수가 아니라 양으로 셀지
 
-        [SerializeReference] private List<AbilityEffect> effects = new List<AbilityEffect>();   // 발동하면 차례로 내는 효과들
+        [SerializeReference] private List<TriggerEffect> effects = new List<TriggerEffect>();   // 발동하면 차례로 내는 효과들
 
         public ETrigger Trigger => trigger;
         public ETriggerSide TriggerSide => triggerSide;
@@ -52,7 +52,7 @@ namespace WagonSystem
         public int MaxTimes => maxTimes;
         public bool TimesPerPart => timesPerPart;
         public bool TimesPerUnit => timesPerUnit;
-        public AbilityCondition Condition => condition;
+        public TriggerCondition Condition => condition;
         public float Delay => delay;
         public ENeighborArea TargetArea => targetArea;
         public IReadOnlyList<EWagonPartKind> TargetKinds => targetKinds;
@@ -61,11 +61,11 @@ namespace WagonSystem
         public bool TargetsSource => targetsSource;
         public bool TargetsUnit => targetsUnit;
         public bool IsQuiet => quiet;
-        public IReadOnlyList<AbilityEffect> Effects => effects;
+        public IReadOnlyList<TriggerEffect> Effects => effects;
         public bool CountsAmount => trigger == ETrigger.Timer || trigger == ETrigger.EnergySpent || trigger == ETrigger.EnergyFull || trigger == ETrigger.Shielded || trigger == ETrigger.DamageShared || countsAmount;   // 횟수가 아니라 양을 세는지
 
         /// <summary>인스펙터에서 새 능력을 더할 때 쓰는 기본값으로 만든다.</summary>
-        public PieceAbility()
+        public TriggerAbility()
         {
         }
 
@@ -77,7 +77,7 @@ namespace WagonSystem
         /// <param name="targetArea">효과를 받을 범위</param>
         /// <param name="effect">효과</param>
         /// <param name="maxTimes">대결마다 발동할 수 있는 횟수, 0이면 제한 없음</param>
-        public PieceAbility(ETrigger trigger, ETriggerSide side, ENeighborArea triggerArea, float every, ENeighborArea targetArea, AbilityEffect effect, int maxTimes = 0)
+        public TriggerAbility(ETrigger trigger, ETriggerSide side, ENeighborArea triggerArea, float every, ENeighborArea targetArea, TriggerEffect effect, int maxTimes = 0)
         {
             this.trigger = trigger;
             triggerSide = side;
@@ -92,7 +92,7 @@ namespace WagonSystem
         /// <param name="interval">간격 (초)</param>
         /// <param name="energyCost">기다리는 동안 나눠 쓸 행동력</param>
         /// <param name="effect">효과</param>
-        public PieceAbility(float interval, float energyCost, AbilityEffect effect) : this(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, interval, ENeighborArea.Self, effect)
+        public TriggerAbility(float interval, float energyCost, TriggerEffect effect) : this(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, interval, ENeighborArea.Self, effect)
         {
             this.energyCost = energyCost;
         }

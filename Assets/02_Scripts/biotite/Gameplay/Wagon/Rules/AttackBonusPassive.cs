@@ -27,7 +27,7 @@ namespace WagonSystem
     // 조건에 맞는 공격을 할 때만 스탯을 올리는 효과
     [Serializable]
     [MovedFrom(false, sourceClassName: "AttackBonusEffect")]   // 에셋에 저장된 옛 이름
-    public class AttackBonusRule : RuleEffect
+    public class AttackBonusPassive : PassiveEffect
     {
         [SerializeField] private EAttackCondition condition;   // 어떤 공격일 때
         [ShowIf(nameof(condition), EAttackCondition.HasStatus)]

@@ -7,7 +7,7 @@ namespace WagonSystem
     // 대상 막사의 소환 대기 시간을 줄인다
     [Serializable]
     [MovedFrom(false, sourceClassName: "HastenEffect")]   // 에셋에 저장된 옛 이름
-    public class SpawnWaitEffect : AbilityEffect
+    public class SpawnWaitEffect : TriggerEffect
     {
         [SerializeField, Min(0.1f)] private float seconds = 1f;   // 줄이거나 늘릴 소환 대기 시간 (초)
         [SerializeField] private bool onEnemy;   // 무작위 적 막사 하나의 대기 시간을 늘릴지
@@ -16,7 +16,7 @@ namespace WagonSystem
 
         /// <summary>남은 대기 시간을 줄인다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             if (onEnemy)
             {

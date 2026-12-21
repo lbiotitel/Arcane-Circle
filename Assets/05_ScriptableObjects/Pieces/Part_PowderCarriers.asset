@@ -150,6 +150,6 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278146661712003
-      type: {class: SelfDestructRule, ns: WagonSystem, asm: Game}
+      type: {class: SelfDestructPassive, ns: WagonSystem, asm: Game}
       data:
         damageRate: 2.5

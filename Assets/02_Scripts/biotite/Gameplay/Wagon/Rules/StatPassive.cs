@@ -9,7 +9,7 @@ namespace WagonSystem
     // 스탯을 올리는 효과, 성장형이면 놓은 뒤 지난 판만큼 쌓인다
     [Serializable]
     [MovedFrom(false, sourceClassName: "StatEffect")]   // 에셋에 저장된 옛 이름
-    public class StatRule : RuleEffect
+    public class StatPassive : PassiveEffect
     {
         [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값
         [SerializeField] private EStatReceiver receiver;   // 기물과 그 병사 중 누가 받는지
@@ -26,9 +26,9 @@ namespace WagonSystem
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public override void CollectStats(PieceRule rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
+        public override void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
         {
-            if (toUnit ? receiver == EStatReceiver.Piece && AppliedRules.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
+            if (toUnit ? receiver == EStatReceiver.Piece && AppliedPassives.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
             StatModifier line = Evaluate(rule, board, rival, giver);
             if (line.Value != 0d) result.Add(line);
         }
@@ -39,7 +39,7 @@ namespace WagonSystem
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <returns>줄 스탯</returns>
-        public StatModifier Evaluate(PieceRule rule, WagonBoard board, WagonBoard rival, PlacedPart giver)
+        public StatModifier Evaluate(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver)
         {
             if (!IsMet(board, rival, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
             return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Rules.Power) * rule.GetAmount(board, giver) * (growing ? giver.Growth : 1));

@@ -6,11 +6,11 @@ namespace WagonSystem
     // 사건을 일으킨 기물(부서진 적 기물)의 능력을 대결이 끝날 때까지 가져와 쓴다
     [Serializable]
     [MovedFrom(false, sourceClassName: "InheritEffect")]   // 에셋에 저장된 옛 이름
-    public class CopyAbilityEffect : AbilityEffect
+    public class CopyAbilityEffect : TriggerEffect
     {
         /// <summary>그 기물의 능력을 이어받는다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             if (context.Source != null && context.Owner != null) context.Abilities.Copy(context.Team, context.Owner, context.Source, 1d);
         }

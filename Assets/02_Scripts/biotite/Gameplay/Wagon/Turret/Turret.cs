@@ -113,7 +113,7 @@ namespace WagonSystem
             if (!Part.Data.IsTower) Part.AppendStats(bonuses);
             Part.Boosts.AppendTo(bonuses);
             layout.Rules.GetReceivedBonuses(Part, bonuses);
-            bonuses.RemoveAll(stat => AppliedRules.IsPartStat(stat.Type));
+            bonuses.RemoveAll(stat => AppliedPassives.IsPartStat(stat.Type));
         }
 
         /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>

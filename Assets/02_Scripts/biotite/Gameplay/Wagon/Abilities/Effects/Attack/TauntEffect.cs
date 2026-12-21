@@ -5,13 +5,13 @@ namespace WagonSystem
 {
     // 적의 다음 공격을 자기에게 끌어온다
     [Serializable]
-    public class TauntEffect : AbilityEffect
+    public class TauntEffect : TriggerEffect
     {
         [SerializeField, Min(1)] private int count = 10;   // 끌어올 공격 수
 
         /// <summary>적이 자기를 노리게 한다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             context.Wagon.WagonEntity.Lineup.Taunt(context.OwnerBody, (int)(count * context.Scale));
         }

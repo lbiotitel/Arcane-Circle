@@ -9,18 +9,18 @@ using Object = UnityEngine.Object;
 
 namespace RunSystem.Tests
 {
-    // AbilityRunner의 조건 판정·횟수·연쇄 제한과 PartBoosts 강화 규칙 검증
-    public class AbilityRunnerTests
+    // TriggerRunner의 조건 판정·횟수·연쇄 제한과 PartBoosts 강화 규칙 검증
+    public class TriggerRunnerTests
     {
         // 발동한 횟수와 받은 대상을 적어 두는 효과
-        private class RecordEffect : AbilityEffect
+        private class RecordEffect : TriggerEffect
         {
             public int Calls;
             public List<PlacedPart> Targets = new List<PlacedPart>();
             public Action OnApply;
 
             // 발동을 적고 정해 둔 일을 한다
-            public override void Apply(AbilityContext context)
+            public override void Apply(TriggerContext context)
             {
                 Calls++;
                 Targets.Clear();
@@ -38,7 +38,7 @@ namespace RunSystem.Tests
         private readonly List<Object> created = new List<Object>();
         private WagonLayout player;
         private WagonLayout enemy;
-        private AbilityRunner runner;
+        private TriggerRunner runner;
         private RecordEffect effect;
 
         // 빈 마차 둘과 능력 실행기를 준비한다
@@ -47,7 +47,7 @@ namespace RunSystem.Tests
         {
             player = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2));
             enemy = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2));
-            runner = new AbilityRunner(new DuelEventQueue());
+            runner = new TriggerRunner(new DuelEventQueue());
             effect = new RecordEffect();
         }
 
@@ -63,7 +63,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_EveryThird_FiresOncePerThreeEvents()
         {
-            PlacedPart owner = Place(player, 2, 2, new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 2, 2, new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect));
             Begin();
             Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 7);
             Assert.AreEqual(2, effect.Calls);
@@ -73,9 +73,9 @@ namespace RunSystem.Tests
         [Test]
         public void OnFired_EveryThird_ReportsOwnerAndAbility()
         {
-            PieceAbility ability = new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect);
+            TriggerAbility ability = new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.Self, effect);
             PlacedPart owner = Place(player, 2, 2, ability);
-            List<(EDuelSide, PlacedPart, PieceAbility)> fired = new List<(EDuelSide, PlacedPart, PieceAbility)>();
+            List<(EDuelSide, PlacedPart, TriggerAbility)> fired = new List<(EDuelSide, PlacedPart, TriggerAbility)>();
             runner.OnFired += (side, part, source) => fired.Add((side, part, source));
             Begin();
             Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 2);
@@ -89,8 +89,8 @@ namespace RunSystem.Tests
         [Test]
         public void Every_UsesWrittenValueButNotBelowOne()
         {
-            PieceAbility five = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect);
-            PieceAbility zero = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 0, ENeighborArea.Self, effect);
+            TriggerAbility five = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect);
+            TriggerAbility zero = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 0, ENeighborArea.Self, effect);
             Assert.AreEqual(5, five.Every);
             Assert.AreEqual(1, zero.Every);
         }
@@ -99,7 +99,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_EnemySide_IgnoresOwnEvents()
         {
-            PlacedPart owner = Place(player, 2, 2, new PieceAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 2, 2, new TriggerAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect));
             PlacedPart other = Place(enemy, 2, 2);
             Begin();
             Raise(ETrigger.Broken, EDuelSide.Player, owner, 1);
@@ -112,7 +112,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_AdjacentArea_OnlyReactsToNeighbors()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Adjacent, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Adjacent, 1, ENeighborArea.Self, effect));
             PlacedPart near = Place(player, 2, 1);
             PlacedPart far = Place(player, 4, 4);
             Begin();
@@ -129,8 +129,8 @@ namespace RunSystem.Tests
         {
             RecordEffect died = new RecordEffect();
             PlacedPart owner = Place(player, 1, 1,
-                new PieceAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
-                new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, died));
+                new TriggerAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
+                new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, died));
             Begin();
             SetBroken(owner);
             Raise(ETrigger.Broken, EDuelSide.Player, owner, 1);
@@ -143,7 +143,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_Targets_SkipBrokenAndOutOfArea()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, effect));
             PlacedPart near = Place(player, 2, 1);
             PlacedPart broken = Place(player, 1, 2);
             Place(player, 4, 4);
@@ -157,7 +157,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_MaxTimes_StopsUntilNextDuel()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 3);
             Assert.AreEqual(1, effect.Calls);
@@ -170,7 +170,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_SelfChain_StopsByCooldown()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             effect.OnApply = () => runner.Events.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
@@ -183,8 +183,8 @@ namespace RunSystem.Tests
         public void Tick_EndedByEffect_StopsRemaining()
         {
             PlacedPart owner = Place(player, 1, 1,
-                new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
-                new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+                new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
+                new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             effect.OnApply = () => runner.End();
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
@@ -224,13 +224,13 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, stats.Count);
         }
 
-        // 종족 패시브는 기물 없이도 우리 편 어디서 난 사건이든 센다
+        // 종족 특성는 기물 없이도 우리 편 어디서 난 사건이든 센다
         [Test]
-        public void Passive_CountsEventsFromAnyOwnPart()
+        public void Trait_CountsEventsFromAnyOwnPart()
         {
             PlacedPart part = Place(player, 0, 0);
-            PieceAbility passive = new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.All, effect);
-            runner.Begin(Team(EDuelSide.Player, player, passive), Team(EDuelSide.Enemy, enemy));
+            TriggerAbility trait = new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 3, ENeighborArea.All, effect);
+            runner.Begin(Team(EDuelSide.Player, player, trait), Team(EDuelSide.Enemy, enemy));
             runner.Tick(0.1f);
             Raise(ETrigger.UnitDied, EDuelSide.Enemy, null, 3);
             Assert.AreEqual(0, effect.Calls);
@@ -242,7 +242,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_QuietSelfChain_StopsAtMaxDepth()
         {
-            PieceAbility ability = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             SetField(ability, "quiet", true);
             PlacedPart owner = Place(player, 1, 1, ability);
             effect.OnApply = () => runner.Events.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
@@ -256,7 +256,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_Delay_AppliesAfterSeconds()
         {
-            PieceAbility ability = new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             SetField(ability, "delay", 1f);
             PlacedPart owner = Place(player, 1, 1, ability);
             Begin();
@@ -272,10 +272,10 @@ namespace RunSystem.Tests
         public void Replay_FiresOnlyStartAbilitiesOfTargets()
         {
             RecordEffect fired = new RecordEffect();
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, new ReplayStartEffect()));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, new ReplayStartEffect()));
             Place(player, 2, 1,
-                new PieceAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect),
-                new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, fired));
+                new TriggerAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect),
+                new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, fired));
             Begin();
             Assert.AreEqual(1, effect.Calls);
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
@@ -287,8 +287,8 @@ namespace RunSystem.Tests
         [Test]
         public void Inherit_BrokenEnemy_OwnerUsesItsAbility()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, new CopyAbilityEffect(), 1));
-            PlacedPart foe = Place(enemy, 2, 2, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, new CopyAbilityEffect(), 1));
+            PlacedPart foe = Place(enemy, 2, 2, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             Assert.AreEqual(0, effect.Calls);
@@ -307,9 +307,9 @@ namespace RunSystem.Tests
             SetField(charge, "kind", EWagonPartKind.Turret);
             SetField(charge, "amount", 2d);
             RecordEffect foe = new RecordEffect();
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, charge, 1));
-            Place(player, 3, 3, new PieceAbility(ETrigger.UnitDied, ETriggerSide.Both, ENeighborArea.All, 3, ENeighborArea.Self, effect));
-            Place(enemy, 3, 3, new PieceAbility(ETrigger.UnitDied, ETriggerSide.Both, ENeighborArea.All, 3, ENeighborArea.Self, foe));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, charge, 1));
+            Place(player, 3, 3, new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Both, ENeighborArea.All, 3, ENeighborArea.Self, effect));
+            Place(enemy, 3, 3, new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Both, ENeighborArea.All, 3, ENeighborArea.Self, foe));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             Raise(ETrigger.UnitDied, EDuelSide.Player, null, 1);
@@ -324,10 +324,10 @@ namespace RunSystem.Tests
             ChangeHpEffect heal = new ChangeHpEffect();
             SetField(heal, "amount", 1f);
             RecordEffect ours = new RecordEffect();
-            PlacedPart foe = Place(enemy, 2, 2, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, heal));
+            PlacedPart foe = Place(enemy, 2, 2, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, heal));
             Place(player, 1, 1,
-                new PieceAbility(ETrigger.Healed, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect),
-                new PieceAbility(ETrigger.Healed, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, ours));
+                new TriggerAbility(ETrigger.Healed, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect),
+                new TriggerAbility(ETrigger.Healed, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, ours));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Enemy, foe, 1);
             runner.Tick(0.1f);
@@ -341,8 +341,8 @@ namespace RunSystem.Tests
         {
             DiceEffect dice = new DiceEffect();
             SetField(dice, "count", 2);
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, dice));
-            Place(player, 3, 3, new PieceAbility(ETrigger.DiceRolled, ETriggerSide.Ours, ENeighborArea.All, 2, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, dice));
+            Place(player, 3, 3, new TriggerAbility(ETrigger.DiceRolled, ETriggerSide.Ours, ENeighborArea.All, 2, ENeighborArea.Self, effect));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             runner.Tick(0.1f);
@@ -353,7 +353,7 @@ namespace RunSystem.Tests
         [Test]
         public void CountCut_LowersNeededCountDownToTwo()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect));
             AddRule(owner, new StatModifier(EStatType.CountCut, EStatModType.Flat, 10d));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
@@ -366,7 +366,7 @@ namespace RunSystem.Tests
         [Test]
         public void DeathDouble_AfterTime_CountsDeathTwice()
         {
-            PlacedPart owner = Place(player, 1, 1, new PieceAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 2, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 2, ENeighborArea.Self, effect));
             AddRule(owner, new StatModifier(EStatType.DeathDouble, EStatModType.Flat, 2d));
             Begin();
             Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 1);
@@ -380,12 +380,12 @@ namespace RunSystem.Tests
         // 기물 자신에게 스탯을 주는 규칙을 단다
         private static void AddRule(PlacedPart part, StatModifier stat)
         {
-            StatRule line = new StatRule();
+            StatPassive line = new StatPassive();
             SetField(line, "stat", stat);
-            PieceRule rule = new PieceRule();
+            PassiveAbility rule = new PassiveAbility();
             SetField(rule, "area", ENeighborArea.Self);
-            SetField(rule, "effects", new List<RuleEffect> { line });
-            SetField(part.Data, "rules", new List<PieceRule> { rule });
+            SetField(rule, "effects", new List<PassiveEffect> { line });
+            SetField(part.Data, "rules", new List<PassiveAbility> { rule });
         }
 
         // 마차 모형 없이 대결을 시작하고 시작 사건을 흘려보낸다
@@ -399,7 +399,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_Timer_FiresEveryInterval()
         {
-            Place(player, 1, 1, new PieceAbility(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, 2f, ENeighborArea.Self, effect));
+            Place(player, 1, 1, new TriggerAbility(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, 2f, ENeighborArea.Self, effect));
             Begin();
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
             Assert.AreEqual(2, effect.Calls);
@@ -422,7 +422,7 @@ namespace RunSystem.Tests
         {
             PlaceBarracks(2f);
             RecordEffect reaction = new RecordEffect();
-            Place(player, 3, 3, new PieceAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, reaction));
+            Place(player, 3, 3, new TriggerAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, reaction));
             Begin();
             for (int i = 0; i < 10; i++) runner.Tick(0.1f);
             Assert.AreEqual(1, effect.Calls);
@@ -450,7 +450,7 @@ namespace RunSystem.Tests
             SpawnWaitEffect hasten = new SpawnWaitEffect();
             SetField(hasten, "seconds", 9.95f);
             PlaceBarracks(10f);
-            PlacedPart owner = Place(player, 3, 3, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.All, hasten));
+            PlacedPart owner = Place(player, 3, 3, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.All, hasten));
             Begin();
             Assert.AreEqual(1, effect.Calls);
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
@@ -463,14 +463,14 @@ namespace RunSystem.Tests
             BarracksPieceData data = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Barracks);
-            SetField(data, "abilities", new List<PieceAbility> { new PieceAbility(interval, 1f, effect) });
+            SetField(data, "abilities", new List<TriggerAbility> { new TriggerAbility(interval, 1f, effect) });
             PlacedPart part = new PlacedPart(data, new Vector2Int(1, 1), 0);
             ((List<PlacedPart>)player.Placed).Add(part);
             return part;
         }
 
         // 조립 모델의 기물마다 몸을 만들어 한쪽을 준비한다
-        private DuelTeam Team(EDuelSide side, WagonLayout layout, params PieceAbility[] passives)
+        private DuelTeam Team(EDuelSide side, WagonLayout layout, params TriggerAbility[] traits)
         {
             List<PartBody> bodies = new List<PartBody>();
             foreach (PlacedPart part in layout.Placed)
@@ -482,14 +482,14 @@ namespace RunSystem.Tests
                 typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
                 bodies.Add(body);
             }
-            return new DuelTeam(side, layout, null, bodies, passives);
+            return new DuelTeam(side, layout, null, bodies, traits);
         }
 
         // 병사마다 횟수를 따로 세면 병사 하나에 한 번씩만 발동한다
         [Test]
         public void Tick_TimesPerUnit_FiresOncePerUnit()
         {
-            PieceAbility ability = new PieceAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1);
+            TriggerAbility ability = new TriggerAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1);
             SetField(ability, "timesPerUnit", true);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit first = CreateUnit(10d);
@@ -505,7 +505,7 @@ namespace RunSystem.Tests
         {
             ChangeHpEffect heal = new ChangeHpEffect();
             SetField(heal, "ratio", 1f);
-            PieceAbility ability = new PieceAbility(ETrigger.Killed, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, heal);
+            TriggerAbility ability = new TriggerAbility(ETrigger.Killed, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, heal);
             SetField(ability, "targetsUnit", true);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit killer = CreateUnit(10d);
@@ -522,11 +522,11 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_QuietAbility_ShieldsUnitWithoutActivated()
         {
-            PieceAbility ability = new PieceAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
+            TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
             SetField(ability, "targetsUnit", true);
             SetField(ability, "quiet", true);
             PlacedPart owner = Place(player, 2, 2, ability);
-            Place(player, 3, 3, new PieceAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, effect));
+            Place(player, 3, 3, new TriggerAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, effect));
             Unit unit = CreateUnit(10d);
             Begin();
             RaiseBy(ETrigger.UnitSpawned, owner, unit);
@@ -539,10 +539,10 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_QuietAbility_CoversAllUnitsSpawnedByEffect()
         {
-            PieceAbility guard = new PieceAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
+            TriggerAbility guard = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
             SetField(guard, "targetsUnit", true);
             SetField(guard, "quiet", true);
-            PlacedPart owner = Place(player, 2, 2, guard, new PieceAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 2, 2, guard, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             Unit[] units = { CreateUnit(10d), CreateUnit(10d) };
             effect.OnApply = () => { foreach (Unit unit in units) runner.Events.Raise(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
             Begin();
@@ -580,12 +580,12 @@ namespace RunSystem.Tests
         }
 
         // 능력을 가진 한 칸 기물을 만들어 놓는다
-        private PlacedPart Place(WagonLayout layout, int x, int y, params PieceAbility[] abilities)
+        private PlacedPart Place(WagonLayout layout, int x, int y, params TriggerAbility[] abilities)
         {
             WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Turret);
-            SetField(data, "abilities", new List<PieceAbility>(abilities));
+            SetField(data, "abilities", new List<TriggerAbility>(abilities));
             PlacedPart part = new PlacedPart(data, new Vector2Int(x, y), 0);
             ((List<PlacedPart>)layout.Placed).Add(part);
             return part;

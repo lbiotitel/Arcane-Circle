@@ -6,13 +6,13 @@ namespace WagonSystem
 {
     // 여러 효과 가운데 무작위로 하나를 낸다
     [Serializable]
-    public class RandomEffect : AbilityEffect
+    public class RandomEffect : TriggerEffect
     {
-        [SerializeReference] private List<AbilityEffect> options = new List<AbilityEffect>();   // 이 중 무작위로 하나를 내는 효과 후보
+        [SerializeReference] private List<TriggerEffect> options = new List<TriggerEffect>();   // 이 중 무작위로 하나를 내는 효과 후보
 
         /// <summary>효과 하나를 골라 낸다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             if (options.Count > 0) options[UnityEngine.Random.Range(0, options.Count)]?.Run(context);
         }

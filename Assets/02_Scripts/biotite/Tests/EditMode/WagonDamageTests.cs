@@ -122,7 +122,7 @@ namespace RunSystem.Tests
         [Test]
         public void TakeDamage_Guarded_SharesWithGuardian()
         {
-            GuardNeighborRule share = new GuardNeighborRule();
+            GuardNeighborPassive share = new GuardNeighborPassive();
             SetField(share, "ratio", 0.5f);
             SetRules(0, Rule(share, ENeighborArea.Adjacent));
             bodies[1].TakeDamage(Damage(10d));
@@ -262,7 +262,7 @@ namespace RunSystem.Tests
         public void Unit_LastStand_SurvivesOnce()
         {
             Unit unit = NewUnit(30d);
-            unit.Part.Rules.AddEffect(new SurviveOnceRule(), unit.Part, 1d);
+            unit.Part.Rules.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
             unit.TakeDamage(Damage(50d));
             Assert.AreEqual(1d, unit.Hp, 0.001d);
             unit.TakeDamage(Damage(50d));
@@ -295,9 +295,9 @@ namespace RunSystem.Tests
         }
 
         // 그 기물에 규칙을 주고 다시 계산한다
-        private void SetRules(int index, PieceRule rule)
+        private void SetRules(int index, PassiveAbility rule)
         {
-            SetField(bodies[index].Part.Data, "rules", new List<PieceRule> { rule });
+            SetField(bodies[index].Part.Data, "rules", new List<PassiveAbility> { rule });
             layout.Rules.Refresh();
         }
 
@@ -336,7 +336,7 @@ namespace RunSystem.Tests
         private PlacedPart Piercer()
         {
             WagonPartData data = Piece();
-            SetField(data, "rules", new List<PieceRule> { Rule(Stat(EStatType.Piercing, 1d)) });
+            SetField(data, "rules", new List<PassiveAbility> { Rule(Stat(EStatType.Piercing, 1d)) });
             WagonLayout other = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             Assert.IsTrue(other.TryRestore(data, new Vector2Int(2, 2), 0));
             return other.Placed[0];
@@ -359,19 +359,19 @@ namespace RunSystem.Tests
         }
 
         // 더하는 스탯 효과를 만든다
-        private static StatRule Stat(EStatType type, double value)
+        private static StatPassive Stat(EStatType type, double value)
         {
-            StatRule effect = new StatRule();
+            StatPassive effect = new StatPassive();
             SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
             return effect;
         }
 
         // 효과 하나를 그 범위에 거는 규칙을 만든다
-        private static PieceRule Rule(RuleEffect effect, ENeighborArea area = ENeighborArea.Self)
+        private static PassiveAbility Rule(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
-            PieceRule rule = new PieceRule();
+            PassiveAbility rule = new PassiveAbility();
             SetField(rule, "area", area);
-            SetField(rule, "effects", new List<RuleEffect> { effect });
+            SetField(rule, "effects", new List<PassiveEffect> { effect });
             return rule;
         }
 

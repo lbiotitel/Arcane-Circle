@@ -6,11 +6,11 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 쏠 때 한 가지만 하는 특이한 효과들, 조건 + 숫자로 되는 것은 AttackBonusRule를 쓴다
+    // 쏠 때 한 가지만 하는 특이한 효과들, 조건 + 숫자로 되는 것은 AttackBonusPassive를 쓴다
     // 동전 던지기: 피해 2배 아니면 절반
     [Serializable]
     [MovedFrom(false, sourceClassName: "CoinFlipEffect")]   // 에셋에 저장된 옛 이름
-    public class CoinFlipRule : RuleEffect
+    public class CoinFlipPassive : PassiveEffect
     {
         /// <summary>동전을 던져 피해를 2배나 절반으로 만든다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -32,7 +32,7 @@ namespace WagonSystem
     // 한 번에 두 발
     [Serializable]
     [MovedFrom(false, sourceClassName: "DoubleShotEffect")]   // 에셋에 저장된 옛 이름
-    public class DoubleShotRule : RuleEffect
+    public class DoubleShotPassive : PassiveEffect
     {
         /// <summary>발 수를 2로 올린다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -54,7 +54,7 @@ namespace WagonSystem
     // 가까울수록 많은 발
     [Serializable]
     [MovedFrom(false, sourceClassName: "ScatterEffect")]   // 에셋에 저장된 옛 이름
-    public class ScatterShotRule : RuleEffect
+    public class ScatterShotPassive : PassiveEffect
     {
         [SerializeField, Min(1)] private int farPellets = 1;    // 사거리 끝에서 쏠 발 수
         [SerializeField, Min(1)] private int nearPellets = 3;   // 코앞에서 쏠 발 수
@@ -80,7 +80,7 @@ namespace WagonSystem
     // 치명타는 행동력을 쓰지 않음
     [Serializable]
     [MovedFrom(false, sourceClassName: "FreeCriticalEffect")]   // 에셋에 저장된 옛 이름
-    public class FreeCriticalShotRule : RuleEffect
+    public class FreeCriticalShotPassive : PassiveEffect
     {
         /// <summary>치명타면 공짜로 만든다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -102,7 +102,7 @@ namespace WagonSystem
     // 공중군을 쏠 때 행동력을 아낌
     [Serializable]
     [MovedFrom(false, sourceClassName: "AirCostCutEffect")]   // 에셋에 저장된 옛 이름
-    public class CheapAirShotRule : RuleEffect
+    public class CheapAirShotPassive : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
 
@@ -126,7 +126,7 @@ namespace WagonSystem
     // 치명타가 날 때까지 크리티컬 확률이 쌓임
     [Serializable]
     [MovedFrom(false, sourceClassName: "CriticalBuildupEffect")]   // 에셋에 저장된 옛 이름
-    public class CriticalBuildupRule : RuleEffect
+    public class CriticalBuildupPassive : PassiveEffect
     {
         [SerializeField, Min(0f)] private float chance;   // 공격마다 쌓일 확률
 
@@ -150,7 +150,7 @@ namespace WagonSystem
     // 최대 체력만큼 피해 추가
     [Serializable]
     [MovedFrom(false, sourceClassName: "HpStrikeEffect")]   // 에셋에 저장된 옛 이름
-    public class MaxHpDamageRule : RuleEffect
+    public class MaxHpDamagePassive : PassiveEffect
     {
         [SerializeField, Min(0f)] private float ratio;   // 피해로 더할 최대 체력 비율
 
@@ -175,7 +175,7 @@ namespace WagonSystem
     // 체력이 낮은 적 기물을 한 번에 부숨
     [Serializable]
     [MovedFrom(false, sourceClassName: "ExecuteEffect")]   // 에셋에 저장된 옛 이름
-    public class ExecuteRule : RuleEffect
+    public class ExecutePassive : PassiveEffect
     {
         private const double KILL_DAMAGE = 1000d;   // 한 번에 부술 만큼의 피해 배율
 
@@ -201,7 +201,7 @@ namespace WagonSystem
     // 행동력이 모자라면 체력으로 쏨
     [Serializable]
     [MovedFrom(false, sourceClassName: "BloodPayEffect")]   // 에셋에 저장된 옛 이름
-    public class PayWithHpRule : RuleEffect
+    public class PayWithHpPassive : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 낼 최대 체력 비율
 
@@ -225,7 +225,7 @@ namespace WagonSystem
     // 병사가 첫 공격에 모든 것을 쏟고 쓰러짐
     [Serializable]
     [MovedFrom(false, sourceClassName: "SelfDestructEffect")]   // 에셋에 저장된 옛 이름
-    public class SelfDestructRule : RuleEffect
+    public class SelfDestructPassive : PassiveEffect
     {
         [SerializeField, Min(0f)] private float damageRate = 1f;   // 피해 배율
 

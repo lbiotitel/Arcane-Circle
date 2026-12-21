@@ -13,7 +13,7 @@ namespace WagonSystem
         private readonly List<StoredPart> storage = new List<StoredPart>();
 
         public WagonBoard Board { get; }       // 칸과 놓인 기물
-        public RuleResolver Rules { get; }     // 기물마다 걸린 규칙
+        public PassiveResolver Rules { get; }     // 기물마다 걸린 규칙
         public PieceFusion Fusion { get; }     // 합체와 변화
         public Vector2Int GridSize => Board.GridSize;
         public Vector2Int DriverCell => Board.DriverCell;
@@ -29,7 +29,7 @@ namespace WagonSystem
         public WagonLayout(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell)
         {
             Board = new WagonBoard(gridSize, chassisRect, driverCell);
-            Rules = new RuleResolver(Board);
+            Rules = new PassiveResolver(Board);
             Fusion = new PieceFusion(Board);
         }
 
@@ -188,8 +188,8 @@ namespace WagonSystem
         /// <returns>있는지</returns>
         private static bool HasGrowing(WagonPartData data)
         {
-            foreach (PieceRule rule in data.Rules) if (rule.CountsRounds) return true;
-            foreach (PieceAbility ability in data.Abilities) foreach (AbilityEffect effect in ability.Effects) if (effect.CountsRounds) return true;
+            foreach (PassiveAbility rule in data.Rules) if (rule.CountsRounds) return true;
+            foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.CountsRounds) return true;
             return false;
         }
 

@@ -197,7 +197,7 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168670
-      type: {class: AttackBonusRule, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassive, ns: WagonSystem, asm: Game}
       data:
         condition: 4
         status: 0

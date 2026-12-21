@@ -7,7 +7,7 @@ namespace WagonSystem
     // 대상 포탑의 다음 몇 번 공격을 치명타로 만든다
     [Serializable]
     [MovedFrom(false, sourceClassName: "CritShotsEffect")]   // 에셋에 저장된 옛 이름
-    public class SureCritEffect : AbilityEffect
+    public class SureCritEffect : TriggerEffect
     {
         [SerializeField, Min(1)] private int count = 3;   // 치명타로 만들 다음 공격 수
 
@@ -15,7 +15,7 @@ namespace WagonSystem
 
         /// <summary>확정 치명타를 쌓는다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             foreach (PartBody body in context.Targets) if (body.Action is Turret turret) turret.AddSureCrits((int)(count * context.Scale));
         }

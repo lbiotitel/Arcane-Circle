@@ -23,15 +23,15 @@
 ```
 기물 에셋 (WagonPartData)
  |
- +- rules     = PieceRule    "누구에게"  +  RuleEffect  "무엇을"
+ +- rules     = PassiveAbility    "누구에게"  +  PassiveEffect  "무엇을"
  |    |
  |    +- 숫자    --> 스탯 주머니(StatContainer)에 들어감 --> 포탑·병사·기물이 값을 읽음
  |    |
  |    +- 고치기  --> 받는 기물의 effects 목록에 들어감 --> 쏠 때·맞을 때·회복할 때 불림
  |
- +- abilities = PieceAbility  "언제·조건·누구에게"  +  AbilityEffect  "무엇을"
+ +- abilities = TriggerAbility  "언제·조건·누구에게"  +  TriggerEffect  "무엇을"
       |
-      +- 사건    --> AbilityRunner가 사건 줄(DuelEventQueue)을 보다가 맞으면 실행
+      +- 사건    --> TriggerRunner가 사건 줄(DuelEventQueue)을 보다가 맞으면 실행
 ```
 
 
@@ -44,32 +44,32 @@
 
 ```
 WagonPartData (기물 에셋)
- ◆-- PieceRule
+ ◆-- PassiveAbility
  |     area          어느 범위에            (맞닿은, 주변 8칸, 자기, 모든 적 …)
  |     kinds, tags   어떤 기물에게
  |     per           몇 배로                (맞닿은 포탑마다 …)
- |     ◆-- RuleEffect (부모)
- |           <-- StatRule          숫자 하나를 더한다
- |           <-- AttackBonusRule   조건에 맞는 공격만 세진다
- |           <-- AimRule           노리는 대상을 바꾼다
- |           <-- AbilityPowerRule, WideReachRule, CopyNeighborRule …   (PlacedRules.cs)
- |           <-- PayWithHpRule, SelfDestructRule …            (AttackRules.cs)
- |           <-- SurviveOnceRule, GuardNeighborRule …            (HitRules.cs)
+ |     ◆-- PassiveEffect (부모)
+ |           <-- StatPassive          숫자 하나를 더한다
+ |           <-- AttackBonusPassive   조건에 맞는 공격만 세진다
+ |           <-- AimPassive           노리는 대상을 바꾼다
+ |           <-- AbilityPowerPassive, WideReachPassive, CopyNeighborPassive …   (PlacedPassives.cs)
+ |           <-- PayWithHpPassive, SelfDestructPassive …            (AttackPassives.cs)
+ |           <-- SurviveOncePassive, GuardNeighborPassive …            (HitPassives.cs)
  |
- ◆-- PieceAbility
+ ◆-- TriggerAbility
        trigger       어떤 사건에
        condition     무슨 조건이면
        target…       누구에게
-       ◆-- AbilityEffect (부모)
+       ◆-- TriggerEffect (부모)
              <-- StatBoostEffect, InflictStatusEffect, ChangeHpEffect, SummonEffect …
 
 
 PlacedPart (마차에 놓인 기물 한 개: 자리·회전·성장)
- ◆-- AppliedRules       걸린 규칙의 결과, 효과를 "받는" 쪽
+ ◆-- AppliedPassives       걸린 규칙의 결과, 효과를 "받는" 쪽
  ◆-- PartDuelState   대결 중 상태 (IsBroken, Status, SquadBonus, Gold)
 
 
-AppliedRules
+AppliedPassives
    Power, HasWideReach, Aim   효과가 바꾼 성질
    Get(종류)                  기물에만 남는 숫자를 읽는다
    effects                    걸려 있는 고치기 효과 목록
@@ -77,19 +77,19 @@ AppliedRules
 
 DuelEventQueue (사건 줄)
    Raise(사건)     누구나 넣는다
-   TryTake()       AbilityRunner만 꺼낸다
+   TryTake()       TriggerRunner만 꺼낸다
 ```
 
 
-### RuleEffect의 메서드 = 효과가 끼어들 수 있는 순간
+### PassiveEffect의 메서드 = 효과가 끼어들 수 있는 순간
 
 효과를 만들 때는 **필요한 순간 하나만** 채우면 된다. 나머지는 비어 있어 아무 일도 하지 않는다.
 
 | 메서드 | 순간 | 부르는 곳 |
 |---|---|---|
-| `Attach` | 조립이 바뀔 때, 받는 기물에 붙을 때 | `RuleResolver.cs:50` |
-| `CollectStats` | 조립이 바뀔 때, 숫자를 모을 때 | `RuleResolver.cs:144` |
-| `CollectAbilities` | 대결이 시작될 때 | `AbilityList.cs:26` |
+| `Attach` | 조립이 바뀔 때, 받는 기물에 붙을 때 | `PassiveResolver.cs:50` |
+| `CollectStats` | 조립이 바뀔 때, 숫자를 모을 때 | `PassiveResolver.cs:144` |
+| `CollectAbilities` | 대결이 시작될 때 | `TriggerList.cs:26` |
 | `ModifyAttack` | 쏠 때 | `Turret.cs:284` · `UnitAttacker.cs:36` |
 | `ModifyHit` | 맞을 때 | `Wagon.cs:243` · `Unit.cs:238` |
 | `ModifyHeal` | 회복할 때 | `PartBody.cs:244` |
@@ -103,7 +103,7 @@ DuelEventQueue (사건 줄)
 지난번에 건 것을 하나씩 푸는 대신 모두 지우고 새로 건다. 그래서 "풀기"를 빠뜨리는 버그가 생기지 않는다.
 
 
-### 코드: `RuleResolver.Refresh` (`RuleResolver.cs:30`)
+### 코드: `PassiveResolver.Refresh` (`PassiveResolver.cs:30`)
 
 ```csharp
 foreach (PlacedPart part in board.Placed) part.Rules.Clear();   // ① 모두 지운다
@@ -125,15 +125,15 @@ foreach (PlacedPart part in board.Placed) RefreshPartStats(part); // ⑥ 숫자 
 그래서 **범위 → 배율 → 나머지** 순서다.
 
 
-### 코드: `AttachEffects` (`RuleResolver.cs:42`)
+### 코드: `AttachEffects` (`PassiveResolver.cs:42`)
 
 ```csharp
 foreach (PlacedPart part in board.Placed)                                             // 받는 기물마다
-    foreach ((PlacedPart giver, PieceRule rule, WagonBoard home) in RulesOn(part))    // 그 기물에 걸리는 규칙마다
+    foreach ((PlacedPart giver, PassiveAbility rule, WagonBoard home) in RulesOn(part))    // 그 기물에 걸리는 규칙마다
     {
         double amount = rule.GetAmount(home, giver);                 // 몇 배인지 센다
         if (amount == 0d) continue;                                  // 셀 것이 없으면 안 건다
-        foreach (RuleEffect effect in rule.Effects)
+        foreach (PassiveEffect effect in rule.Effects)
             if (effect.Step == step) effect.Attach(part, giver, amount);
     }
 ```
@@ -141,7 +141,7 @@ foreach (PlacedPart part in board.Placed)                                       
 여기서 **"누가 누구에게 주나"**가 정해진다. `giver`가 주는 기물, `part`가 받는 기물이다.
 
 
-### 코드: `RulesOn` (`RuleResolver.cs:58`)
+### 코드: `RulesOn` (`PassiveResolver.cs:58`)
 
 "이 기물에 지금 걸리는 규칙"을 찾는다. 두 군데를 본다.
 
@@ -151,12 +151,12 @@ foreach (PlacedPart part in board.Placed)                                       
 부서진 기물(`IsBroken`)은 건너뛴다. 그래서 기물이 부서지면 그 기물이 주던 효과가 저절로 사라진다.
 
 
-### 코드: `PieceRule.Affects` (`PieceRule.cs:33`)
+### 코드: `PassiveAbility.Affects` (`PassiveAbility.cs:33`)
 
 "나에게 닿나?"를 정하는 곳이다. 종류·태그·등급·이름을 차례로 보고, 마지막에 자리(`IsInArea`)를 본다. 하나라도 어긋나면 걸리지 않는다.
 
 
-### 코드: `Attach`가 하는 일 (`RuleEffect.cs:28`)
+### 코드: `Attach`가 하는 일 (`PassiveEffect.cs:28`)
 
 ```csharp
 public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
@@ -167,7 +167,7 @@ public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
 
 기본은 받는 기물의 `effects` 목록에 **(효과, 준 기물, 배율)** 세 개를 묶어 넣어 두는 것이다. 아직 실행되지 않는다. 나중에 쏘거나 맞을 때 꺼내 쓴다.
 
-성질을 바로 바꾸는 효과만 이 메서드를 새로 쓴다. 예를 들어 `AimRule`(`PlacedRules.cs:92`)은 `receiver.Rules.Aim |= aim;` 한 줄이다.
+성질을 바로 바꾸는 효과만 이 메서드를 새로 쓴다. 예를 들어 `AimPassive`(`PlacedPassives.cs:92`)는 `receiver.Rules.Aim |= aim;` 한 줄이다.
 
 
 ## 4. 방법 하나: 숫자
@@ -178,16 +178,16 @@ public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
 
 ```
 규칙   area = 맞닿은
-효과   StatRule( DamageCap, +15, ignoresPower = true )
+효과   StatPassive( DamageCap, +15, ignoresPower = true )
 ```
 
 
-**① 모은다**: `CollectRuleStats` (`RuleResolver.cs:141`)
+**① 모은다**: `CollectRuleStats` (`PassiveResolver.cs:141`)
 
-걸리는 규칙을 돌며 효과마다 `CollectStats`를 부른다. `StatRule`이 값을 계산해 목록에 넣는다.
+걸리는 규칙을 돌며 효과마다 `CollectStats`를 부른다. `StatPassive`가 값을 계산해 목록에 넣는다.
 
 
-**② 값을 계산한다**: `StatRule.Evaluate` (`StatRule.cs:42`)
+**② 값을 계산한다**: `StatPassive.Evaluate` (`StatPassive.cs:42`)
 
 ```csharp
 stat.Value * (ignoresPower ? 1d : giver.Rules.Power)   // 적힌 값 × 준 기물의 배율
@@ -198,9 +198,9 @@ stat.Value * (ignoresPower ? 1d : giver.Rules.Power)   // 적힌 값 × 준 기�
 `ignoresPower`는 "배율을 곱하면 이상해지는 값"에 켠다. 피해 한도 15에 배율 1.6을 곱하면 24가 되어 오히려 나빠지기 때문이다. 인원·횟수·한도가 그렇다.
 
 
-**③ 담는다**: `AppliedRules.SetStats` (`AppliedRules.cs:61`)
+**③ 담는다**: `AppliedPassives.SetStats` (`AppliedPassives.cs:61`)
 
-기물에 남는 숫자만 골라 `AppliedRules`의 `stats` 주머니에 넣는다. 밖에서는 `Get`으로만 읽는다(`AppliedRules.cs:44`).
+기물에 남는 숫자만 골라 `AppliedPassives`의 `stats` 주머니에 넣는다. 밖에서는 `Get`으로만 읽는다(`AppliedPassives.cs:44`).
 
 
 **④ 쓴다**: `Wagon.Guard` (`Wagon.cs:257`)
@@ -217,14 +217,14 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 | 주머니 | 누가 읽나 | 무엇이 들어가나 | 채우는 곳 |
 |---|---|---|---|
-| `AppliedRules.stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `RuleResolver.cs:75` |
+| `AppliedPassives.stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `PassiveResolver.cs:75` |
 | `PartBody.Stats` | 포탑 | 공격력, 공격 속도, 사거리 … | `Turret.cs:116` |
 | `Unit.Stats` | 병사 | 공격력, 체력, 흡혈, 나올 때 보호막 … | `UnitArmy.cs:225` |
 
 어느 주머니로 갈지는 두 가지로 정해진다.
 
-- `StatRule`의 `receiver`: 기물이 받나, 그 기물의 병사가 받나
-- `AppliedRules.PartStats` 목록 (`AppliedRules.cs:12`): 여기 있으면 기물에만 남는다
+- `StatPassive`의 `receiver`: 기물이 받나, 그 기물의 병사가 받나
+- `AppliedPassives.PartStats` 목록 (`AppliedPassives.cs:12`): 여기 있으면 기물에만 남는다
 
 
 **켜고 끄는 것도 숫자다.** "쏘지 않음"(`HoldsFire`), "철갑"(`Piercing`), "뒷줄에서 나옴"(`SpawnsBehind`)은 0보다 크면 켜진 것으로 본다. 따로 만들 것 없이 같은 길을 쓴다.
@@ -234,7 +234,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 ### 사건 줄(DuelEventQueue)이란
 
-대결에 **딱 하나** 있는 줄이다. 누구나 사건을 넣고, `AbilityRunner`만 꺼낸다.
+대결에 **딱 하나** 있는 줄이다. 누구나 사건을 넣고, `TriggerRunner`만 꺼낸다.
 
 만드는 곳은 `RunnerController` (`RunnerController.cs:86`)이고, 두 마차와 대결에 같은 것을 나눠 준다(DI).
 
@@ -243,7 +243,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
  넣는 쪽                              줄                    꺼내는 쪽
 
  포탑   "쏨"          --Raise-->
- 병사   "공격함"      --Raise-->   [ 사건 · 사건 · 사건 ]  --TryTake-->  AbilityRunner
+ 병사   "공격함"      --Raise-->   [ 사건 · 사건 · 사건 ]  --TryTake-->  TriggerRunner
  부대   "병사 나옴"   --Raise-->                                          |
  대결   "맞음 처치"   --Raise-->                                          ▼
    ▲                                                              맞는 능력을 찾아 실행
@@ -262,7 +262,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 | 막사가 부대를 부름 `SquadOut` | `Barracks.cs:68` |
 | 맞음·명중·치명타·처치 | `RunnerDuel.cs:310` |
 | 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:232` · `PartBody.cs:267` |
-| 대결 시작 `DuelStart` | `AbilityRunner.cs:42` |
+| 대결 시작 `DuelStart` | `TriggerRunner.cs:42` |
 
 
 ### 예: 전투 식량 "맞닿은 막사의 병사가 나오면 4초 동안 속도 ×1.5"
@@ -290,7 +290,7 @@ events.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Pos
 부대는 전투 식량이 있는지 모른다. "이 막사에서 이 병사가 나왔다"고 줄에 넣고 끝이다.
 
 
-**② 다음 프레임에 꺼낸다**: `AbilityRunner.Tick` (`AbilityRunner.cs:61`)
+**② 다음 프레임에 꺼낸다**: `TriggerRunner.Tick` (`TriggerRunner.cs:61`)
 
 ```csharp
 Events.Advance(deltaTime);
@@ -298,31 +298,31 @@ while (Events.TryTake(out DuelEvent duelEvent, out int depth)) Handle(duelEvent,
 ```
 
 
-**③ 모든 능력에게 물어본다**: `Handle` (`AbilityRunner.cs:74`)
+**③ 모든 능력에게 물어본다**: `Handle` (`TriggerRunner.cs:74`)
 
-대결 중인 능력 하나는 `ActiveAbility` 하나다. 몇 번 셌고 몇 번 발동했는지 스스로 들고 있어, 실행기는 차례로 물어보기만 한다.
+대결 중인 능력 하나는 `RunningTrigger` 하나다. 몇 번 셌고 몇 번 발동했는지 스스로 들고 있어, 실행기는 차례로 물어보기만 한다.
 
 ```
-ReactsTo   횟수가 남았고 사건 종류·진영·범위·기물 종류가 맞나?   → 아니면 넘어감   (ActiveAbility.cs:56)
+ReactsTo   횟수가 남았고 사건 종류·진영·범위·기물 종류가 맞나?   → 아니면 넘어감   (RunningTrigger.cs:56)
 IsMet      조건이 맞나?                                          → 아니면 넘어감
-TryCount   몇 번째인가? (3번마다면 3까지 쌓음)                   → 모자라면 넘어감 (ActiveAbility.cs:73)
+TryCount   몇 번째인가? (3번마다면 3까지 쌓음)                   → 모자라면 넘어감 (RunningTrigger.cs:73)
 TryFire    발동!
 ```
 
 전투 식량은 `ReactsTo`에서 "사건을 일으킨 막사가 나와 맞닿아 있나?"를 통과해 발동한다.
 
 
-**④ 확률과 골드를 본다**: `TryFire` (`AbilityRunner.cs:112`)
+**④ 확률과 골드를 본다**: `TryFire` (`TriggerRunner.cs:112`)
 
 능력에 `delay`가 있으면 바로 실행하지 않고 `delayed` 목록에 넣었다가 시간이 되면 실행한다. 종자 막사의 "10초 뒤 정예"가 이 길이다.
 
 
-**⑤ 누구에게 줄지 정하고 실행한다**: `Apply` (`AbilityRunner.cs:126`)
+**⑤ 누구에게 줄지 정하고 실행한다**: `Apply` (`TriggerRunner.cs:126`)
 
 ```csharp
-AbilityContext context = CreateContext(ability, duelEvent, ability.FindTargets(center, duelEvent.Part));   // 받을 것을 담는다
+TriggerContext context = CreateContext(ability, duelEvent, ability.FindTargets(center, duelEvent.Part));   // 받을 것을 담는다
 ...
-foreach (AbilityEffect effect in ability.Ability.Effects) if (active) effect.Run(context);
+foreach (TriggerEffect effect in ability.Ability.Effects) if (active) effect.Run(context);
 ```
 
 `targetsUnit`이 켜져 있으면 `context.Receivers`에 **그 병사 하나**가, 꺼져 있으면 범위 안의 **기물들**이 담긴다.
@@ -337,7 +337,7 @@ context.Wagon.WagonStats.Refresh();
 
 `IStatusTarget`은 병사도 되고 기물도 된다. 그래서 같은 효과 하나로 둘 다 강화할 수 있다.
 
-효과는 실행기(`AbilityRunner`)를 모른다. 사건을 알릴 때는 `context.Raise(...)`, 다른 능력을 베끼거나 앞당길 때는 `context.Abilities`에 부탁한다.
+효과는 실행기(`TriggerRunner`)를 모른다. 사건을 알릴 때는 `context.Raise(...)`, 다른 능력을 베끼거나 앞당길 때는 `context.Abilities`에 부탁한다.
 
 
 **⑦ 병사가 빨라진다**
@@ -350,7 +350,7 @@ context.Wagon.WagonStats.Refresh();
 ### 한눈에 보는 순서 그림
 
 ```
-UnitArmy          DuelEventQueue        AbilityRunner        StatBoostEffect        Unit
+UnitArmy          DuelEventQueue        TriggerRunner        StatBoostEffect        Unit
    |                  |                   |                   |               |
    |- Raise(나옴) --->|                   |                   |               |
    |                  |<-- TryTake -------|                   |               |
@@ -383,8 +383,8 @@ UnitArmy          DuelEventQueue        AbilityRunner        StatBoostEffect    
 |---|---|---|
 | `MAX_DEPTH` | 연쇄가 8단계를 넘으면 사건을 버린다 | `DuelEventQueue.cs:8` |
 | `CHAIN_DELAY` | 사건은 0.05초 뒤에 처리한다 | `DuelEventQueue.cs:9` |
-| `CHAIN_COOLDOWN` | 연쇄로는 같은 능력이 0.5초에 한 번만 | `ActiveAbility.cs:12` |
-| `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `PieceAbility.cs:23` |
+| `CHAIN_COOLDOWN` | 연쇄로는 같은 능력이 0.5초에 한 번만 | `RunningTrigger.cs:12` |
+| `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `TriggerAbility.cs:23` |
 
 
 ## 6. 방법 셋: 고치기
@@ -411,7 +411,7 @@ UnitArmy          DuelEventQueue        AbilityRunner        StatBoostEffect    
 
 ### 예: 쌍도끼 투기장 "쓰러질 피해를 한 번 버티고, 그 뒤 피해 +100%"
 
-**효과 클래스 하나**에 모든 내용이 들어 있다 (`HitRules.cs:39`).
+**효과 클래스 하나**에 모든 내용이 들어 있다 (`HitPassives.cs:39`).
 
 ```csharp
 public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
@@ -506,7 +506,7 @@ RaiseHit             "맞았다·명중했다·처치했다"를 사건 줄에 �
 
 규칙 쪽을 보자. 범위가 `Enemies`라서 **상대 마차의** `RulesOn`이 이 규칙을 찾아 상대 기물의 `effects`에 넣는다.
 
-상대 기물이 회복하려는 순간 `PartBody.Restore` (`PartBody.cs:239`)가 쪽지를 돌리고, `CorrodeHealCutRule` (`HitRules.cs:120`)이 이렇게 고친다.
+상대 기물이 회복하려는 순간 `PartBody.Restore` (`PartBody.cs:239`)가 쪽지를 돌리고, `CorrodeHealCutPassive` (`HitPassives.cs:120`)이 이렇게 고친다.
 
 ```csharp
 if (draft.Target.Status.Has(EStatus.Corrode)) draft.Cut += ratio;
@@ -520,21 +520,21 @@ if (draft.Target.Status.Has(EStatus.Corrode)) draft.Cut += ratio;
 먼저 **언제**인지만 정하면 길이 나온다.
 
 ```
-늘 그런가?                       → 규칙 + StatRule          코드 없음
-어떤 공격만 세지나?              → 규칙 + AttackBonusRule    코드 없음
-누구를 노리는지 바뀌나?          → 규칙 + AimRule            코드 없음
+늘 그런가?                       → 규칙 + StatPassive          코드 없음
+어떤 공격만 세지나?              → 규칙 + AttackBonusPassive    코드 없음
+누구를 노리는지 바뀌나?          → 규칙 + AimPassive            코드 없음
 무슨 일이 일어난 "뒤"인가?       → 능력 (사건 고르고 효과 고르기)   대부분 코드 없음
-쏘거나 맞는 "그 순간"인가?       → RuleEffect를 새로 만들어 ModifyAttack·ModifyHit 하나만 채움
+쏘거나 맞는 "그 순간"인가?       → PassiveEffect를 새로 만들어 ModifyAttack·ModifyHit 하나만 채움
 ```
 
 
 **새 코드가 필요할 때 손대는 곳은 한 군데다.**
 
-예를 들어 "맞을 때 10% 확률로 피해 절반"이라면 `HitRules.cs`에 클래스 하나를 더한다.
+예를 들어 "맞을 때 10% 확률로 피해 절반"이라면 `HitPassives.cs`에 클래스 하나를 더한다.
 
 ```csharp
 [Serializable]
-public class LuckyGuardRule : RuleEffect
+public class LuckyGuardPassive : PassiveEffect
 {
     [SerializeField] private float chance = 0.1f;
 
@@ -561,8 +561,8 @@ public class LuckyGuardRule : RuleEffect
 | UnitShield, UnitLeech, UnitRegen, Frenzy | 병사 스탯 `ShieldRate`, `Leech`, `RegenRate`, `Frenzy` | 숫자 |
 | SquadSize, SpawnHaste, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `SpawnHaste`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 숫자 |
 | Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 숫자 |
-| HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimRule` (+ 이동 속도, `SpawnsBehind`) | 숫자(성질) |
-| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerRule`, `WideReachRule`, `CopyNeighborRule`, `BorrowStatusRule`, `SellPriceGrowthRule` (`PlacedRules.cs`) | 숫자(성질) |
+| HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassive` (+ 이동 속도, `SpawnsBehind`) | 숫자(성질) |
+| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerPassive`, `WideReachPassive`, `CopyNeighborPassive`, `BorrowStatusPassive`, `SellPriceGrowthPassive` (`PlacedPassives.cs`) | 숫자(성질) |
 | SpawnGuard, Sprint, Veteran, Gather | 능력 "병사가 나오면 …" | 사건 |
 | DreadAura | 능력 "0.5초마다 …" | 사건 |
 | BloodPay, SelfDestruct, Overheat | `ModifyAttack` | 고치기 |
@@ -575,11 +575,11 @@ public class LuckyGuardRule : RuleEffect
 
 처음 읽는다면 이 순서를 권한다. 앞의 것을 알면 뒤의 것이 쉽게 읽힌다.
 
-1. `Rules/PieceRule.cs`: 누구에게 거는지
-2. `Rules/RuleEffect.cs`: 끼어들 수 있는 순간들
-3. `Layout/RuleResolver.cs`의 `Refresh`부터 `RulesOn`까지: 실제로 거는 곳
-4. `Rules/HitRules.cs`의 `SurviveOnceRule`: 고치기 예 하나
+1. `Rules/PassiveAbility.cs`: 누구에게 거는지
+2. `Rules/PassiveEffect.cs`: 끼어들 수 있는 순간들
+3. `Layout/PassiveResolver.cs`의 `Refresh`부터 `RulesOn`까지: 실제로 거는 곳
+4. `Rules/HitPassives.cs`의 `SurviveOncePassive`: 고치기 예 하나
 5. `Army/UnitAttacker.cs`의 `TryAttack`과 `Army/Unit.cs`의 `ApplyDamage`: 쪽지를 쓰고 따르는 곳
 6. `Abilities/Runtime/DuelEventQueue.cs`: 사건 줄
-7. `Abilities/Runtime/AbilityRunner.cs`의 `Handle` → `TryFire` → `Apply`: 사건을 처리하는 순서
-8. `Abilities/Runtime/ActiveAbility.cs`: 능력 하나가 발동할지 정하는 곳
+7. `Abilities/Runtime/TriggerRunner.cs`의 `Handle` → `TryFire` → `Apply`: 사건을 처리하는 순서
+8. `Abilities/Runtime/RunningTrigger.cs`: 능력 하나가 발동할지 정하는 곳

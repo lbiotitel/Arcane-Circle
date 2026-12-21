@@ -151,7 +151,7 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168713
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
@@ -162,7 +162,7 @@ MonoBehaviour:
         growing: 0
         condition: 0
     - rid: 5861278118620168714
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 19

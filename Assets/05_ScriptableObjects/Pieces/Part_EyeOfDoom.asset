@@ -125,7 +125,7 @@ MonoBehaviour:
         pick: 0
         stacks: 1
     - rid: 5861278118620168706
-      type: {class: AttackBonusRule, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassive, ns: WagonSystem, asm: Game}
       data:
         condition: 1
         status: 0

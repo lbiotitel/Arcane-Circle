@@ -2,29 +2,29 @@ using System.Collections.Generic;
 
 namespace WagonSystem
 {
-    // 이번 대결에서 쓰는 모든 능력, 능력을 베끼거나 앞당기거나 다시 쓰는 효과가 여기에 부탁한다
-    public class AbilityList
+    // 이번 대결에서 쓰는 모든 트리거 능력, 능력을 베끼거나 앞당기거나 다시 쓰는 효과가 여기에 부탁한다
+    public class TriggerList
     {
-        private readonly List<ActiveAbility> abilities = new List<ActiveAbility>();
-        private readonly Queue<ActiveAbility> replays = new Queue<ActiveAbility>();   // 다시 발동해 달라고 부탁받은 능력
+        private readonly List<RunningTrigger> abilities = new List<RunningTrigger>();
+        private readonly Queue<RunningTrigger> replays = new Queue<RunningTrigger>();   // 다시 발동해 달라고 부탁받은 능력
 
         public int Count => abilities.Count;
-        public ActiveAbility this[int index] => abilities[index];
+        public RunningTrigger this[int index] => abilities[index];
 
-        /// <summary>한쪽의 종족 패시브와 놓인 기물의 능력을 모은다.</summary>
+        /// <summary>한쪽의 종족 특성와 놓인 기물의 능력을 모은다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
         public void AddTeam(DuelTeam team)
         {
-            if (team.Passives != null) foreach (PieceAbility passive in team.Passives) Add(team, null, passive, 1d);
+            if (team.Traits != null) foreach (TriggerAbility trait in team.Traits) Add(team, null, trait, 1d);
             foreach (PlacedPart part in team.Layout.Placed)
             {
                 Copy(team, part, part, 1d);
-                if (part.Rules.Model != null) foreach (PieceAbility ability in part.Rules.Model.Data.Abilities) if (!ability.IsAction) Add(team, part, ability, part.Rules.Power);
-                PieceAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
+                if (part.Rules.Model != null) foreach (TriggerAbility ability in part.Rules.Model.Data.Abilities) if (!ability.IsAction) Add(team, part, ability, part.Rules.Power);
+                TriggerAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
                 if (action != null) Add(team, part, action, part.Rules.Power);
-                List<PieceAbility> borrowed = new List<PieceAbility>();   // 걸린 규칙이 빌려 준 능력
+                List<TriggerAbility> borrowed = new List<TriggerAbility>();   // 걸린 규칙이 빌려 준 능력
                 part.Rules.CollectAbilities(part, team.Layout.Board, borrowed);
-                foreach (PieceAbility ability in borrowed) Add(team, part, ability, part.Rules.Power);
+                foreach (TriggerAbility ability in borrowed) Add(team, part, ability, part.Rules.Power);
             }
         }
 
@@ -42,7 +42,7 @@ namespace WagonSystem
         /// <param name="multiplier">베낀 능력의 배율</param>
         public void Copy(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
         {
-            foreach (PieceAbility ability in from.Data.Abilities) if (!ability.IsAction) Add(team, owner, ability, from.Rules.Power * multiplier);
+            foreach (TriggerAbility ability in from.Data.Abilities) if (!ability.IsAction) Add(team, owner, ability, from.Rules.Power * multiplier);
         }
 
         /// <summary>그 편의 그 종류 기물이 가진 "N번마다" 능력의 횟수를 채운다.</summary>
@@ -51,7 +51,7 @@ namespace WagonSystem
         /// <param name="amount">채울 횟수</param>
         public void AdvanceCount(DuelTeam team, EWagonPartKind kind, double amount)
         {
-            foreach (ActiveAbility active in abilities)
+            foreach (RunningTrigger active in abilities)
                 if (active.Team == team && active.Owner != null && active.Owner.Data.Kind == kind && active.Ability.Trigger != ETrigger.Timer && !active.Ability.CountsAmount) active.AddCount(amount);
         }
 
@@ -60,33 +60,33 @@ namespace WagonSystem
         /// <param name="seconds">더할 시간 (초), 음수면 늦춘다</param>
         public void AddActionTime(PlacedPart part, double seconds)
         {
-            foreach (ActiveAbility active in abilities) if (active.Owner == part && active.Ability.IsAction) active.AddCount(seconds);
+            foreach (RunningTrigger active in abilities) if (active.Owner == part && active.Ability.IsAction) active.AddCount(seconds);
         }
 
-        /// <summary>기물들의 대결 시작 능력을 다시 발동해 달라고 적어 둔다 (AbilityRunner가 꺼내 발동한다).</summary>
+        /// <summary>기물들의 대결 시작 능력을 다시 발동해 달라고 적어 둔다 (TriggerRunner가 꺼내 발동한다).</summary>
         /// <param name="bodies">다시 발동할 기물</param>
         public void ReplayStart(IReadOnlyList<PartBody> bodies)
         {
             foreach (PartBody body in bodies)
-                foreach (ActiveAbility active in abilities) if (active.Owner == body.Part && active.Ability.Trigger == ETrigger.DuelStart) replays.Enqueue(active);
+                foreach (RunningTrigger active in abilities) if (active.Owner == body.Part && active.Ability.Trigger == ETrigger.DuelStart) replays.Enqueue(active);
         }
 
         /// <summary>다시 발동할 능력을 하나 꺼낸다.</summary>
         /// <param name="ability">꺼낸 능력</param>
         /// <returns>꺼냈는지</returns>
-        public bool TryTakeReplay(out ActiveAbility ability)
+        public bool TryTakeReplay(out RunningTrigger ability)
         {
             return replays.TryDequeue(out ability);
         }
 
         /// <summary>효과가 있는 능력을 목록에 넣는다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
-        /// <param name="owner">능력을 가진 기물, 종족 패시브면 null</param>
+        /// <param name="owner">능력을 가진 기물, 종족 특성면 null</param>
         /// <param name="ability">능력</param>
         /// <param name="scale">수치 배율</param>
-        private void Add(DuelTeam team, PlacedPart owner, PieceAbility ability, double scale)
+        private void Add(DuelTeam team, PlacedPart owner, TriggerAbility ability, double scale)
         {
-            if (ability.Effects.Count > 0) abilities.Add(new ActiveAbility(team, owner, ability, scale));
+            if (ability.Effects.Count > 0) abilities.Add(new RunningTrigger(team, owner, ability, scale));
         }
     }
 }

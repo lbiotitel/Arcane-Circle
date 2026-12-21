@@ -8,7 +8,7 @@ namespace WagonSystem
     // 우리나 적 마차의 스탯(최대 행동력 등)을 바꾼다
     [Serializable]
     [MovedFrom(false, sourceClassName: "WagonBoostEffect")]   // 에셋에 저장된 옛 이름
-    public class WagonStatBoostEffect : AbilityEffect
+    public class WagonStatBoostEffect : TriggerEffect
     {
         [SerializeField] private StatModifier stat;   // 마차에 걸 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
@@ -17,7 +17,7 @@ namespace WagonSystem
 
         /// <summary>마차에 강화를 걸고 스탯을 다시 계산한다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
             RunnerWagon wagon = toEnemy ? context.Hostile : context.Wagon;

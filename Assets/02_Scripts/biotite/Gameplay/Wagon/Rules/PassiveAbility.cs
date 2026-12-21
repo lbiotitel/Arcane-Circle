@@ -6,9 +6,9 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 늘 걸려 있는 기물 규칙: 어느 범위의 어떤 기물에게, 몇 배로, 어떤 효과들을 거는지
+    // 늘 켜져 있는 기물 능력(패시브) 하나: 어느 범위의 어떤 기물에게, 몇 배로, 어떤 효과들을 거는지
     [Serializable]
-    public class PieceRule
+    public class PassiveAbility
     {
         [SerializeField] private ENeighborArea area = ENeighborArea.Self;   // 규칙이 걸릴 기물의 범위
         [SerializeField] private List<EWagonPartKind> kinds = new List<EWagonPartKind>();   // 비우면 전부
@@ -17,11 +17,11 @@ namespace WagonSystem
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
         [SerializeField] private bool duplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
         [SerializeField] private CountMultiplier per;                                           // 수치에 곱할 개수
-        [SerializeReference] private List<RuleEffect> effects = new List<RuleEffect>();    // 걸 효과들
+        [SerializeReference] private List<PassiveEffect> effects = new List<PassiveEffect>();    // 걸 효과들
 
         public ENeighborArea Area => area;
         public IReadOnlyList<EWagonPartKind> Kinds => kinds;
-        public IReadOnlyList<RuleEffect> Effects => effects;
+        public IReadOnlyList<PassiveEffect> Effects => effects;
         public bool CountsAdjacent => per.CountsAdjacent;                          // 맞닿은 기물을 세는지
         public bool CountsRounds => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.CountsRounds);   // 놓은 뒤 지난 판을 세는지
 
@@ -80,7 +80,7 @@ namespace WagonSystem
         /// <param name="effect">이 규칙의 효과</param>
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
-        public string Describe(RuleEffect effect, double scale)
+        public string Describe(PassiveEffect effect, double scale)
         {
             return per.Describe() + effect.Describe(scale);
         }

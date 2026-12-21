@@ -6,7 +6,7 @@ namespace WagonSystem
 {
     // 대상 기물을 모두 부수고, 부순 가격의 합만큼 강한 병사를 부른다
     [Serializable]
-    public class SacrificeSummonEffect : AbilityEffect
+    public class SacrificeSummonEffect : TriggerEffect
     {
         [SerializeField] private BarracksPieceData unitPiece;   // 부를 병사의 모습·공격을 가진 막사 기물
         [SerializeField] private string unitName;             // 기물 문구에 쓸 병사 이름
@@ -20,7 +20,7 @@ namespace WagonSystem
 
         /// <summary>자신과 타워를 뺀 대상을 모두 부수고, 그 가격 합으로 강해진 병사를 부른다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             int gold = 0;
             foreach (PartBody body in new List<PartBody>(context.Targets))

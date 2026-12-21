@@ -13,9 +13,9 @@ namespace WagonSystem
         Normal,   // 나머지
     }
 
-    // 규칙이 기물에 거는 효과의 부모, 필요한 시점의 메서드만 채운다
+    // 패시브 능력이 하는 일의 부모, 필요한 시점의 메서드만 채운다
     [Serializable]
-    public abstract class RuleEffect
+    public abstract class PassiveEffect
     {
         public virtual bool CountsRounds => false;               // 놓은 뒤 지난 판을 세는지
         public virtual EEffectStep Step => EEffectStep.Normal;   // 거는 차례
@@ -37,7 +37,7 @@ namespace WagonSystem
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public virtual void CollectStats(PieceRule rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
+        public virtual void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
         {
         }
 
@@ -74,7 +74,7 @@ namespace WagonSystem
         /// <param name="owner">받는 기물</param>
         /// <param name="board">받는 기물이 놓인 바닥판</param>
         /// <param name="result">능력을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public virtual void CollectAbilities(PlacedPart owner, WagonBoard board, List<PieceAbility> result)
+        public virtual void CollectAbilities(PlacedPart owner, WagonBoard board, List<TriggerAbility> result)
         {
         }
 

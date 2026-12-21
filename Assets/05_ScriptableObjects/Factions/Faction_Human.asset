@@ -24,7 +24,7 @@ MonoBehaviour:
   - {fileID: 1748691637, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
   - {fileID: 1276091977, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
   - {fileID: -877381228, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
-  passives:
+  traits:
   - trigger: 0
     triggerSide: 0
     triggerArea: 5

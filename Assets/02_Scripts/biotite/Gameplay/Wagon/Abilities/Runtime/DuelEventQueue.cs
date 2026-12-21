@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace WagonSystem
 {
-    // 대결 한 판의 사건 줄, 일이 일어난 곳이 직접 넣고 AbilityRunner가 때가 된 것부터 꺼낸다
+    // 대결 한 판의 사건 줄, 일이 일어난 곳이 직접 넣고 TriggerRunner가 때가 된 것부터 꺼낸다
     public class DuelEventQueue
     {
         private const int MAX_DEPTH = 8;              // 효과가 일으킨 사건이 이어질 수 있는 단계 수

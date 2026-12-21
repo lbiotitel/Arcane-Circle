@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using WagonSystem;
 
 namespace RunSystem
@@ -16,7 +17,8 @@ namespace RunSystem
 
         [SerializeField] private List<Sprite> kingFrames = new List<Sprite>();   // 종족 선택 화면에서 움직일 왕 그림, 순서대로
 
-        [SerializeField] private List<PieceAbility> passives = new List<PieceAbility>();   // 대결 내내 걸리는 종족 패시브
+        [FormerlySerializedAs("passives")]
+        [SerializeField] private List<TriggerAbility> traits = new List<TriggerAbility>();   // 기물 없이도 쓰는 종족 특성
 
         [SerializeField] private List<WagonPartData> starters = new List<WagonPartData>();   // 시작할 때 주는 기물, 첫째가 타워
 
@@ -28,7 +30,7 @@ namespace RunSystem
         public string Description => description;
         public Sprite Emblem => emblem;
         public IReadOnlyList<Sprite> KingFrames => kingFrames;
-        public IReadOnlyList<PieceAbility> Passives => passives;
+        public IReadOnlyList<TriggerAbility> Traits => traits;
         public IReadOnlyList<WagonPartData> Starters => starters;
         public FortressData Fortress => fortress;
     }

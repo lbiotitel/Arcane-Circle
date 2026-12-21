@@ -10,7 +10,7 @@ namespace WagonSystem
         /// <param name="ability">기물 능력</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
         /// <returns>예: "병사 사망 ×10: 주변 8칸 포탑 공격력 +5%"</returns>
-        public static string Line(PieceAbility ability, WagonPartData owner = null)
+        public static string Line(TriggerAbility ability, WagonPartData owner = null)
         {
             return $"{Condition(ability)}: {ShortEffect(ability, owner)}";
         }
@@ -18,7 +18,7 @@ namespace WagonSystem
         /// <summary>언제 발동하는지만 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <returns>예: "병사 사망 ×10"</returns>
-        public static string Condition(PieceAbility ability)
+        public static string Condition(TriggerAbility ability)
         {
             return TriggerText(ability, ability.Every);
         }
@@ -27,10 +27,10 @@ namespace WagonSystem
         /// <param name="ability">기물 능력</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
         /// <returns>예: "주변 8칸 포탑 공격력 +5%"</returns>
-        public static string ShortEffect(PieceAbility ability, WagonPartData owner = null)
+        public static string ShortEffect(TriggerAbility ability, WagonPartData owner = null)
         {
             List<string> lines = new List<string>();
-            foreach (AbilityEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner));
             if (lines.Count == 0) return "효과 없음";
             string wait = ability.Delay > 0f ? $"{ability.Delay:0.#}초 뒤 " : string.Empty;
             return $"{ability.Condition.Describe()}{wait}{string.Join(", ", lines)}{Limit(ability)}";
@@ -41,7 +41,7 @@ namespace WagonSystem
         /// <param name="effect">효과</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
         /// <returns>예: "맞닿은 포탑 공격력 +5%"</returns>
-        private static string EffectText(PieceAbility ability, AbilityEffect effect, WagonPartData owner)
+        private static string EffectText(TriggerAbility ability, TriggerEffect effect, WagonPartData owner)
         {
             if (ability.IsAction) return "부대 출전";
             string target = effect.ShowsTarget ? TargetText(ability) : string.Empty;
@@ -54,10 +54,10 @@ namespace WagonSystem
         /// <summary>받는 기물 쪽에서 보는 능력 한 줄을 쓴다 (기물에 거는 효과만, 대상은 뺀다).</summary>
         /// <param name="ability">다른 기물의 능력</param>
         /// <returns>예: "부대 출전: 체력 3% 회복", 기물에 거는 효과가 없으면 빈 글</returns>
-        public static string ReceivedLine(PieceAbility ability)
+        public static string ReceivedLine(TriggerAbility ability)
         {
             List<string> lines = new List<string>();
-            foreach (AbilityEffect effect in ability.Effects) if (effect != null && (effect.ShowsTarget || effect.TargetsSource)) lines.Add(effect.Line(1d).Replace(SOURCE_OBJECT, string.Empty));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null && (effect.ShowsTarget || effect.TargetsSource)) lines.Add(effect.Line(1d).Replace(SOURCE_OBJECT, string.Empty));
             if (lines.Count == 0) return string.Empty;
             return $"{Condition(ability)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
         }
@@ -65,17 +65,17 @@ namespace WagonSystem
         /// <summary>능력이 범위가 아니라 발동시킨 기물에 걸리는지 확인한다 (그 기물 대상이거나 되살림).</summary>
         /// <param name="ability">기물 능력</param>
         /// <returns>발동시킨 기물에 걸리는지</returns>
-        public static bool TargetsTriggerPart(PieceAbility ability)
+        public static bool TargetsTriggerPart(TriggerAbility ability)
         {
             if (ability.TargetsSource || ability.TargetsUnit) return true;
-            foreach (AbilityEffect effect in ability.Effects) if (effect != null && effect.TargetsSource) return true;
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.TargetsSource) return true;
             return false;
         }
 
         /// <summary>대결마다 발동 횟수 제한을 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <returns>문구, 제한이 없으면 빈 글</returns>
-        private static string Limit(PieceAbility ability)
+        private static string Limit(TriggerAbility ability)
         {
             if (ability.MaxTimes == 0 || (ability.Trigger == ETrigger.Timer && ability.MaxTimes == 1)) return string.Empty;
             return $" ({(ability.TimesPerPart ? "기물마다" : ability.TimesPerUnit ? "병사마다" : "최대")} {ability.MaxTimes}번)";
@@ -85,7 +85,7 @@ namespace WagonSystem
         /// <param name="ability">기물 능력</param>
         /// <param name="every">몇 번째 사건마다인지</param>
         /// <returns>문구</returns>
-        private static string TriggerText(PieceAbility ability, float every)
+        private static string TriggerText(TriggerAbility ability, float every)
         {
             string hp = ability.Condition.DescribeHp();
             if (hp.Length > 0) return hp;
@@ -172,7 +172,7 @@ namespace WagonSystem
         /// <summary>효과를 받는 기물을 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <returns>문구 뒤에 빈칸을 붙인 글, 자기 자신이면 빈 글</returns>
-        private static string TargetText(PieceAbility ability)
+        private static string TargetText(TriggerAbility ability)
         {
             if (ability.TargetsUnit) return "그 병사 ";
             if (ability.TargetsSource) return "그 기물 ";

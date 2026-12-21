@@ -56,7 +56,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168825
-      type: {class: TransformRule, ns: WagonSystem, asm: Game}
+      type: {class: TransformPassive, ns: WagonSystem, asm: Game}
       data:
         rounds: 3
         result: {fileID: 0}

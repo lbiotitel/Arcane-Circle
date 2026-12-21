@@ -145,7 +145,7 @@ namespace UISystem
             nameText.text = faction.DisplayName;
             summaryText.text = faction.Summary;
             for (int i = 0; i < starterPieces.Count; i++) starterPieces[i].Show(faction.Starters[i]);
-            passiveText.text = string.Join("\n", faction.Passives.Select(passive => AbilityText.Line(passive)));
+            passiveText.text = string.Join("\n", faction.Traits.Select(trait => AbilityText.Line(trait)));
             Color color = FactionStyle.GetColor(faction.Faction);
             fortressView.Show(faction, Color.Lerp(DarkBase, color, PANEL_TINT));
             PlaySwitch(color, kingButtons[index].transform.localPosition);

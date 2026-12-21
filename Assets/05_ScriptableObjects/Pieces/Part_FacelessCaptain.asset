@@ -200,6 +200,6 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168887
-      type: {class: ExecuteRule, ns: WagonSystem, asm: Game}
+      type: {class: ExecutePassive, ns: WagonSystem, asm: Game}
       data:
         threshold: 0.25

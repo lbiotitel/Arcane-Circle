@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 기물 능력이 발동했을 때 하는 일의 부모
+    // 트리거 능력이 발동했을 때 하는 일의 부모
     [Serializable]
-    public abstract class AbilityEffect
+    public abstract class TriggerEffect
     {
         [SerializeField] private CountMultiplier per;   // 효과 배율에 곱할 개수
         public string CountText => per.Describe();                        // 무엇마다인지 쓴 문구
@@ -27,7 +27,7 @@ namespace WagonSystem
 
         /// <summary>개수를 세어 배율에 곱하고 효과를 적용한다 (0개면 하지 않는다).</summary>
         /// <param name="context">발동 정보</param>
-        public void Run(AbilityContext context)
+        public void Run(TriggerContext context)
         {
             double count = per.Count(context);
             if (count > 0d) Apply(context.Times(count));
@@ -51,7 +51,7 @@ namespace WagonSystem
 
         /// <summary>효과를 적용한다.</summary>
         /// <param name="context">발동 정보</param>
-        public abstract void Apply(AbilityContext context);
+        public abstract void Apply(TriggerContext context);
 
         /// <summary>기물에 쓸 효과 문구를 만든다.</summary>
         /// <param name="scale">수치 배율</param>

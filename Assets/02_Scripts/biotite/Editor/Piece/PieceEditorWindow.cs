@@ -399,8 +399,8 @@ namespace PieceEditor
             }
             if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
             foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
-            foreach (PieceAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PieceRule rule in selected.Rules) foreach (RuleEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
+            foreach (TriggerAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
+            foreach (PassiveAbility rule in selected.Rules) foreach (PassiveEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
         }
 
         /// <summary>표 한 줄을 그린다.</summary>

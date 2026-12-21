@@ -7,7 +7,7 @@ namespace WagonSystem
     // 대상 중 가장 싼 기물을 부수고 그 능력을 이번 대결 동안 이어받는다
     [Serializable]
     [MovedFrom(false, sourceClassName: "SacrificeEffect")]   // 에셋에 저장된 옛 이름
-    public class SacrificeCheapestEffect : AbilityEffect
+    public class SacrificeCheapestEffect : TriggerEffect
     {
         [SerializeField, Min(1f)] private double multiplier = 2d;   // 이어받은 능력의 배율
         [SerializeField] private bool inherits = true;              // 부순 기물의 능력을 이어받을지
@@ -16,7 +16,7 @@ namespace WagonSystem
 
         /// <summary>가장 싼 기물의 능력을 이어받고 부순다 (성은 제외).</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             PartBody victim = null;
             foreach (PartBody body in context.Targets)

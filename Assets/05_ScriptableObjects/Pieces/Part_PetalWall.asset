@@ -99,7 +99,7 @@ MonoBehaviour:
         amount: 1
         ratio: 0
     - rid: 5861278118620168787
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 36

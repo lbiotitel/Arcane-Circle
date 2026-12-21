@@ -99,7 +99,7 @@ MonoBehaviour:
           max: 0
         hpRatio: 0.01
     - rid: 5861278118620168858
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 35

@@ -5,7 +5,7 @@ namespace WagonSystem
 {
     // 행동력을 채우거나 적에게서 없애거나 빼앗는다
     [Serializable]
-    public class EnergyEffect : AbilityEffect
+    public class EnergyEffect : TriggerEffect
     {
         // 행동력을 다루는 방법
         private enum EMode
@@ -21,7 +21,7 @@ namespace WagonSystem
 
         /// <summary>행동력을 바꾼다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             EnergyPool ours = context.Wagon.WagonEntity.Energy;
             double value = amount * context.Scale;

@@ -31,7 +31,7 @@ namespace WagonSystem
         /// <summary>능력이 발동할 때 개수를 센다 (대결 중에만 있는 값도 센다).</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>곱할 개수</returns>
-        public double Count(AbilityContext context)
+        public double Count(TriggerContext context)
         {
             switch (source)
             {

@@ -8,26 +8,26 @@ namespace WagonSystem
 {
     // 주사위를 굴려 눈에 따라 다른 효과를 내고, 굴린 눈마다 주사위 사건을 알린다
     [Serializable]
-    public class DiceEffect : AbilityEffect
+    public class DiceEffect : TriggerEffect
     {
         private const int FACES = 6;
 
-        [SerializeReference] private AbilityEffect perPip;    // 나온 눈을 곱해 내는 효과, 비워도 됨
-        [SerializeReference] private AbilityEffect lowest;    // 1이 나오면 내는 효과, 비워도 됨
-        [SerializeReference] private AbilityEffect highest;   // 6이 나오면 내는 효과, 비워도 됨
-        [SerializeReference] private List<AbilityEffect> faces = new List<AbilityEffect>();   // 눈마다 내는 효과 (1번부터), 비워도 됨
+        [SerializeReference] private TriggerEffect perPip;    // 나온 눈을 곱해 내는 효과, 비워도 됨
+        [SerializeReference] private TriggerEffect lowest;    // 1이 나오면 내는 효과, 비워도 됨
+        [SerializeReference] private TriggerEffect highest;   // 6이 나오면 내는 효과, 비워도 됨
+        [SerializeReference] private List<TriggerEffect> faces = new List<TriggerEffect>();   // 눈마다 내는 효과 (1번부터), 비워도 됨
 
         [SerializeField, Min(1)] private int count = 1;            // 한 번에 굴리는 주사위 수
         [SerializeField, Min(0)] private int sumAtLeast;           // 합이 이 값 이상이면 sumEffect, 0이면 안 봄
-        [SerializeReference] private AbilityEffect sumEffect;   // 눈의 합이 sumAtLeast 이상이면 내는 효과
-        [SerializeReference] private AbilityEffect tripleEffect;   // 모두 같은 눈이면 내는 효과
+        [SerializeReference] private TriggerEffect sumEffect;   // 눈의 합이 sumAtLeast 이상이면 내는 효과
+        [SerializeReference] private TriggerEffect tripleEffect;   // 모두 같은 눈이면 내는 효과
         [SerializeField, Min(1)] private int tripleRepeat = 1;     // 모두 같을 때 몇 번 낼지
 
         public override bool ShowsTarget => true;
 
         /// <summary>주사위를 굴리고 눈에 맞는 효과를 낸다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             int sum = 0;
             int first = 0;
@@ -52,7 +52,7 @@ namespace WagonSystem
         /// <summary>주사위 하나를 굴린다 (우리 편 기물에 따라 2번 굴려 높은 쪽, 1이면 다시 굴림).</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>나온 눈</returns>
-        private static int Roll(AbilityContext context)
+        private static int Roll(TriggerContext context)
         {
             int roll = Random.Range(1, FACES + 1);
             if (context.Team.Layout.Rules.SumStat(EStatType.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));

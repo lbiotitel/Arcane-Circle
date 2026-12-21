@@ -123,6 +123,6 @@ MonoBehaviour:
         pick: 0
         stacks: 1
     - rid: 5861278146661712002
-      type: {class: CorrodeHealCutRule, ns: WagonSystem, asm: Game}
+      type: {class: CorrodeHealCutPassive, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.1

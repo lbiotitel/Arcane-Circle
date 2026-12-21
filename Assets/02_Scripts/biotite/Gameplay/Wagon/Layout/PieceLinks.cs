@@ -78,16 +78,16 @@ namespace WagonSystem
         /// <param name="areas">담을 목록</param>
         private static void CollectAreas(WagonPartData data, HashSet<ENeighborArea> areas)
         {
-            foreach (PieceRule rule in data.Rules)
+            foreach (PassiveAbility rule in data.Rules)
             {
                 areas.Add(rule.Area);
                 if (rule.CountsAdjacent) areas.Add(ENeighborArea.Adjacent);
             }
-            foreach (PieceAbility ability in data.Abilities)
+            foreach (TriggerAbility ability in data.Abilities)
             {
                 areas.Add(ability.TargetArea);
                 if (ability.TriggerSide != ETriggerSide.Enemy) areas.Add(ability.TriggerArea);
-                foreach (AbilityEffect effect in ability.Effects) if (effect != null && effect.CountsAdjacent) areas.Add(ENeighborArea.Adjacent);
+                foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsAdjacent) areas.Add(ENeighborArea.Adjacent);
             }
             areas.Remove(ENeighborArea.Self);
             areas.Remove(ENeighborArea.All);
@@ -104,8 +104,8 @@ namespace WagonSystem
             if (receiver.Data.Kind == EWagonPartKind.Plank) return false;
             foreach (WagonPartData data in SourcesOf(giver))
             {
-                foreach (PieceRule rule in data.Rules) if (rule.Affects(giver, receiver, board)) return true;
-                foreach (PieceAbility ability in data.Abilities)
+                foreach (PassiveAbility rule in data.Rules) if (rule.Affects(giver, receiver, board)) return true;
+                foreach (TriggerAbility ability in data.Abilities)
                 {
                     if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
                     if (ability.TargetsUnit && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
@@ -123,10 +123,10 @@ namespace WagonSystem
             if (helper.Data.Kind == EWagonPartKind.Plank) return false;
             foreach (WagonPartData data in SourcesOf(owner))
             {
-                foreach (PieceRule rule in data.Rules) if (rule.CountsNeighbor(owner, helper)) return true;
-                foreach (PieceAbility ability in data.Abilities)
+                foreach (PassiveAbility rule in data.Rules) if (rule.CountsNeighbor(owner, helper)) return true;
+                foreach (TriggerAbility ability in data.Abilities)
                 {
-                    foreach (AbilityEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(owner, helper)) return true;
+                    foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(owner, helper)) return true;
                     if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.TargetsUnit) continue;
                     if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(owner, helper, ability.TriggerArea)) return true;
                 }

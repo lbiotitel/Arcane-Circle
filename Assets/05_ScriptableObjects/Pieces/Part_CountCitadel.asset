@@ -103,5 +103,5 @@ MonoBehaviour:
         ratio: 0.06
         toWagon: 1
     - rid: 5861278146661711967
-      type: {class: OverhealShieldRule, ns: WagonSystem, asm: Game}
+      type: {class: OverhealShieldPassive, ns: WagonSystem, asm: Game}
       data: 

@@ -8,7 +8,7 @@ namespace WagonSystem
     // 대상 기물이나 병사의 스탯을 올린다
     [Serializable]
     [MovedFrom(false, sourceClassName: "BoostEffect")]   // 에셋에 저장된 옛 이름
-    public class StatBoostEffect : AbilityEffect
+    public class StatBoostEffect : TriggerEffect
     {
         [SerializeField] private StatModifier stat;   // 대상 기물에 올려 줄 스탯과 값
         [SerializeField, Min(0f)] private float duration;   // 유지 시간 (초), 0이면 대결이 끝날 때까지
@@ -19,7 +19,7 @@ namespace WagonSystem
 
         /// <summary>대상에 강화를 걸고 전투 스탯을 다시 계산한다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
             if (wholeRun) foreach (PartBody body in context.Targets) body.Part.Boosts.AddRun(scaled);

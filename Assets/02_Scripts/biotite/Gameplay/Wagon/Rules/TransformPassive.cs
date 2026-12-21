@@ -8,7 +8,7 @@ namespace WagonSystem
     // 놓아 둔 채 정해진 판이 지나면 다른 기물로 변하는 효과
     [Serializable]
     [MovedFrom(false, sourceClassName: "TransformEffect")]   // 에셋에 저장된 옛 이름
-    public class TransformRule : RuleEffect
+    public class TransformPassive : PassiveEffect
     {
         [SerializeField, Min(1)] private int rounds = 3;   // 변하기까지 놓아 둘 판 수
         [SerializeField] private WagonPartData result;        // 변할 기물, 비우면 그 등급에서 무작위

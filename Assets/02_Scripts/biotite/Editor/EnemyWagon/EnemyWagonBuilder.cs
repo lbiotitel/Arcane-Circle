@@ -87,7 +87,7 @@ namespace PieceEditor
                 case EFaction.Human:
                     return data.HasTag(EPieceTag.Defense);
                 default:
-                    foreach (PieceAbility ability in data.Abilities) foreach (AbilityEffect effect in ability.Effects) if (effect is InflictStatusEffect) return true;
+                    foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect is InflictStatusEffect) return true;
                     return false;
             }
         }
@@ -177,7 +177,7 @@ namespace PieceEditor
         /// <returns>앞에 둘지</returns>
         private static bool IsFront(WagonPartData data)
         {
-            foreach (PieceAbility ability in data.Abilities) if (ability.Trigger == ETrigger.Broken && ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self) return true;
+            foreach (TriggerAbility ability in data.Abilities) if (ability.Trigger == ETrigger.Broken && ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self) return true;
             return data.Kind == EWagonPartKind.Armor;
         }
 
@@ -187,8 +187,8 @@ namespace PieceEditor
         /// <returns>돕는지</returns>
         private bool Helps(PlacedPart giver, PlacedPart receiver)
         {
-            foreach (PieceRule rule in giver.Data.Rules) if (IsNear(rule.Area) && rule.Affects(giver, receiver, layout.Board)) return true;
-            foreach (PieceAbility ability in giver.Data.Abilities)
+            foreach (PassiveAbility rule in giver.Data.Rules) if (IsNear(rule.Area) && rule.Affects(giver, receiver, layout.Board)) return true;
+            foreach (TriggerAbility ability in giver.Data.Abilities)
             {
                 if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
                 if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;

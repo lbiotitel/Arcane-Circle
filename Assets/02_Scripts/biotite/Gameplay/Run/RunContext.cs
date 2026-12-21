@@ -56,7 +56,7 @@ namespace RunSystem
             return (float)WagonEntity.Stats.GetValue(EStatType.MoveSpeed) * WalkSpeedScale;
         }
 
-        /// <summary>종족 데이터(이동 요새·패시브)를 찾는다.</summary>
+        /// <summary>종족 데이터(이동 요새·특성)를 찾는다.</summary>
         /// <param name="faction">종족</param>
         /// <returns>종족 데이터, 없으면 null</returns>
         public FactionData FactionOf(EFaction faction)

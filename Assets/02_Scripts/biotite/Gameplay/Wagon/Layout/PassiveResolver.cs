@@ -3,8 +3,8 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 바닥판에 놓인 기물끼리, 그리고 대결 상대가 거는 규칙을 찾아 기물마다 걸고, 규칙이 주는 스탯을 모은다
-    public class RuleResolver
+    // 바닥판에 놓인 기물끼리, 그리고 대결 상대가 거는 패시브를 찾아 기물마다 걸고, 패시브가 주는 스탯을 모은다
+    public class PassiveResolver
     {
         private readonly WagonBoard board;
         private readonly List<StatModifier> buffer = new List<StatModifier>();
@@ -13,7 +13,7 @@ namespace WagonSystem
 
         /// <summary>규칙을 계산할 바닥판을 받아 만든다.</summary>
         /// <param name="board">바닥판</param>
-        public RuleResolver(WagonBoard board)
+        public PassiveResolver(WagonBoard board)
         {
             this.board = board;
         }
@@ -43,11 +43,11 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in board.Placed)
             {
-                foreach ((PlacedPart giver, PieceRule rule, WagonBoard home) in RulesOn(part))
+                foreach ((PlacedPart giver, PassiveAbility rule, WagonBoard home) in RulesOn(part))
                 {
                     double amount = rule.GetAmount(home, giver);
                     if (amount == 0d) continue;
-                    foreach (RuleEffect effect in rule.Effects) if (effect.Step == step) effect.Attach(part, giver, amount);
+                    foreach (PassiveEffect effect in rule.Effects) if (effect.Step == step) effect.Attach(part, giver, amount);
                 }
             }
         }
@@ -55,18 +55,18 @@ namespace WagonSystem
         /// <summary>그 기물에 지금 걸리는 규칙을 모은다: 우리 남은 기물의 규칙과, 상대가 적에게 거는 규칙이다.</summary>
         /// <param name="part">받는 기물</param>
         /// <returns>규칙을 가진 기물과 규칙, 그 기물이 놓인 바닥판</returns>
-        private IEnumerable<(PlacedPart giver, PieceRule rule, WagonBoard home)> RulesOn(PlacedPart part)
+        private IEnumerable<(PlacedPart giver, PassiveAbility rule, WagonBoard home)> RulesOn(PlacedPart part)
         {
             foreach (PlacedPart giver in board.Placed)
             {
                 if (giver.Duel.IsBroken) continue;
-                foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part, board)) yield return (giver, rule, board);
+                foreach (PassiveAbility rule in RulesOf(giver)) if (rule.Affects(giver, part, board)) yield return (giver, rule, board);
             }
             if (Rival == null) yield break;
             foreach (PlacedPart giver in Rival.Placed)
             {
                 if (giver.Duel.IsBroken) continue;
-                foreach (PieceRule rule in RulesOf(giver)) if (rule.Area == ENeighborArea.Enemies && rule.Accepts(part, board)) yield return (giver, rule, Rival);
+                foreach (PassiveAbility rule in RulesOf(giver)) if (rule.Area == ENeighborArea.Enemies && rule.Accepts(part, board)) yield return (giver, rule, Rival);
             }
         }
 
@@ -100,10 +100,10 @@ namespace WagonSystem
         /// <summary>그 기물이 쓰는 규칙을 모은다 (따라 하는 기물이면 그 규칙까지).</summary>
         /// <param name="part">놓인 기물</param>
         /// <returns>규칙들</returns>
-        private static IEnumerable<PieceRule> RulesOf(PlacedPart part)
+        private static IEnumerable<PassiveAbility> RulesOf(PlacedPart part)
         {
-            foreach (PieceRule rule in part.Data.Rules) yield return rule;
-            if (part.Rules.Model != null) foreach (PieceRule rule in part.Rules.Model.Data.Rules) yield return rule;
+            foreach (PassiveAbility rule in part.Data.Rules) yield return rule;
+            if (part.Rules.Model != null) foreach (PassiveAbility rule in part.Rules.Model.Data.Rules) yield return rule;
         }
 
         /// <summary>다른 기물을 따라 하는 기물인지 확인한다.</summary>
@@ -111,7 +111,7 @@ namespace WagonSystem
         /// <returns>따라 하는지</returns>
         private static bool IsMimic(WagonPartData data)
         {
-            foreach (PieceRule rule in data.Rules) foreach (RuleEffect effect in rule.Effects) if (effect.IsMimic) return true;
+            foreach (PassiveAbility rule in data.Rules) foreach (PassiveEffect effect in rule.Effects) if (effect.IsMimic) return true;
             return false;
         }
 
@@ -130,7 +130,7 @@ namespace WagonSystem
         {
             List<StatModifier> boosts = new List<StatModifier>();
             part.Boosts.AppendTo(boosts);
-            foreach (StatModifier boost in boosts) if (!AppliedRules.IsPartStat(boost.Type) || boost.Type == EStatType.MaxHp) result.Add(boost);
+            foreach (StatModifier boost in boosts) if (!AppliedPassives.IsPartStat(boost.Type) || boost.Type == EStatType.MaxHp) result.Add(boost);
             CollectRuleStats(part, true, result);
         }
 
@@ -140,19 +140,19 @@ namespace WagonSystem
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         private void CollectRuleStats(PlacedPart part, bool toUnit, List<StatModifier> result)
         {
-            foreach ((PlacedPart giver, PieceRule rule, WagonBoard home) in RulesOn(part))
-                foreach (RuleEffect effect in rule.Effects) effect.CollectStats(rule, home, home == board ? Rival : board, giver, toUnit, result);
+            foreach ((PlacedPart giver, PassiveAbility rule, WagonBoard home) in RulesOn(part))
+                foreach (PassiveEffect effect in rule.Effects) effect.CollectStats(rule, home, home == board ? Rival : board, giver, toUnit, result);
         }
 
         /// <summary>남은 다른 기물이 그 기물에 거는 규칙을 모은다.</summary>
         /// <param name="part">받는 기물</param>
         /// <param name="result">준 기물과 규칙을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetReceivedRules(PlacedPart part, List<(PlacedPart giver, PieceRule rule)> result)
+        public void GetReceivedRules(PlacedPart part, List<(PlacedPart giver, PassiveAbility rule)> result)
         {
             foreach (PlacedPart giver in board.Placed)
             {
                 if (giver.Duel.IsBroken || giver == part) continue;
-                foreach (PieceRule rule in RulesOf(giver)) if (rule.Affects(giver, part, board)) result.Add((giver, rule));
+                foreach (PassiveAbility rule in RulesOf(giver)) if (rule.Affects(giver, part, board)) result.Add((giver, rule));
             }
         }
 

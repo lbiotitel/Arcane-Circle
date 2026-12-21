@@ -154,6 +154,6 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278146661712024
-      type: {class: SurviveOnceRule, ns: WagonSystem, asm: Game}
+      type: {class: SurviveOncePassive, ns: WagonSystem, asm: Game}
       data:
         bonus: 1

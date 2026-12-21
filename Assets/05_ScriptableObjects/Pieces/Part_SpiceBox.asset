@@ -56,6 +56,6 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712015
-      type: {class: SellPriceGrowthRule, ns: WagonSystem, asm: Game}
+      type: {class: SellPriceGrowthPassive, ns: WagonSystem, asm: Game}
       data:
         gold: 1

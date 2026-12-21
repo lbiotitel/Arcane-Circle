@@ -59,5 +59,5 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712007
-      type: {class: WideReachRule, ns: WagonSystem, asm: Game}
+      type: {class: WideReachPassive, ns: WagonSystem, asm: Game}
       data: 

@@ -11,7 +11,7 @@ namespace WagonSystem
 {
     // 한 자리에 폭발을 일으켜 둘레의 적 병사와 기물에 피해를 준다
     [Serializable]
-    public class BlastEffect : AbilityEffect
+    public class BlastEffect : TriggerEffect
     {
         private const float VFX_LIFETIME = 2f;   // 폭발 VFX를 치울 때까지 시간 (초)
 
@@ -26,7 +26,7 @@ namespace WagonSystem
         /// <summary>맞은 적 기물이나 앞의 적 기물이 있는 한 줄을 찾는다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>한 줄의 기물</returns>
-        private static IReadOnlyList<PartBody> FindLine(AbilityContext context)
+        private static IReadOnlyList<PartBody> FindLine(TriggerContext context)
         {
             Wagon hostile = context.Hostile.WagonEntity;
             PartBody origin = context.Target as PartBody ?? hostile.GetTarget(context.OwnerBody != null ? context.OwnerBody.Position : context.Position) as PartBody;
@@ -38,7 +38,7 @@ namespace WagonSystem
 
         /// <summary>터질 자리를 정해 적에게 피해를 주고 VFX를 낸 뒤 폭발을 알린다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             List<IDamageable> hits = new List<IDamageable>();
             Vector3 point = context.Position;

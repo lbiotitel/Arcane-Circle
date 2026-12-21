@@ -5,7 +5,7 @@ namespace WagonSystem
 {
     // 능력을 가진 기물 자리에서 병사를 부르거나, 쓰러진 병사를 그 자리에서 우리 편으로 되살린다
     [Serializable]
-    public class SummonEffect : AbilityEffect
+    public class SummonEffect : TriggerEffect
     {
         [SerializeField] private BarracksPieceData unitPiece;   // 부를 병사의 모습·공격을 가진 막사 기물, 비우면 쓰러진 병사
         [SerializeField] private string unitName;             // 기물 문구에 쓸 병사 이름
@@ -15,7 +15,7 @@ namespace WagonSystem
 
         /// <summary>정한 수만큼 병사를 부른다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             Unit fallen = context.Target as Unit;
             BarracksPieceData piece = unitPiece != null ? unitPiece : fallen != null ? fallen.Piece : null;

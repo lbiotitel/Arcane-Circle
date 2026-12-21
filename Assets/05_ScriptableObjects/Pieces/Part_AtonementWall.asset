@@ -101,6 +101,6 @@ MonoBehaviour:
         amount: 10
         toSource: 0
     - rid: 5861278146661711958
-      type: {class: GuardNeighborRule, ns: WagonSystem, asm: Game}
+      type: {class: GuardNeighborPassive, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.5

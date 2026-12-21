@@ -96,8 +96,8 @@ namespace UISystem
             if (data.Kind == EWagonPartKind.Plank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
             foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
             if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PieceRule rule in data.Rules) foreach (RuleEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
-            foreach (PieceAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
+            foreach (PassiveAbility rule in data.Rules) foreach (PassiveEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
+            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
             if (data.Kind != EWagonPartKind.Plank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
             foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(Highlight(string.Join("\n", lines)))));
@@ -143,9 +143,9 @@ namespace UISystem
         public static string Statuses(WagonPartData data)
         {
             List<string> lines = new List<string>();
-            foreach (PieceAbility ability in data.Abilities)
+            foreach (TriggerAbility ability in data.Abilities)
             {
-                foreach (AbilityEffect effect in ability.Effects)
+                foreach (TriggerEffect effect in ability.Effects)
                 {
                     if (!(effect is InflictStatusEffect status)) continue;
                     string line = $"{status.Name}: {Highlight(status.Detail(1d))}";
@@ -202,14 +202,14 @@ namespace UISystem
         /// <returns>예: "탄약고: 공격력 +20%", 없으면 빈 글</returns>
         private static string Received(WagonLayout layout, PlacedPart part)
         {
-            List<(PlacedPart giver, PieceRule rule)> received = new List<(PlacedPart giver, PieceRule rule)>();
+            List<(PlacedPart giver, PassiveAbility rule)> received = new List<(PlacedPart giver, PassiveAbility rule)>();
             layout.Rules.GetReceivedRules(part, received);
             StringBuilder text = new StringBuilder();
-            foreach ((PlacedPart giver, PieceRule rule) in received)
-            foreach (RuleEffect effect in rule.Effects)
+            foreach ((PlacedPart giver, PassiveAbility rule) in received)
+            foreach (PassiveEffect effect in rule.Effects)
             {
                 string line = rule.Describe(effect, giver.Rules.Power);
-                if (effect is StatRule stat)
+                if (effect is StatPassive stat)
                 {
                     StatModifier given = stat.Evaluate(rule, layout.Board, layout.Rules.Rival, giver);
                     if (given.Value == 0d) continue;
@@ -221,7 +221,7 @@ namespace UISystem
             foreach (PlacedPart giver in layout.Placed)
             {
                 if (giver == part || giver.Duel.IsBroken) continue;
-                foreach (PieceAbility ability in giver.Data.Abilities)
+                foreach (TriggerAbility ability in giver.Data.Abilities)
                 {
                     if (!Receives(giver, part, ability)) continue;
                     string line = AbilityText.ReceivedLine(ability);
@@ -236,7 +236,7 @@ namespace UISystem
         /// <param name="part">받는 기물</param>
         /// <param name="ability">능력</param>
         /// <returns>걸리는지</returns>
-        private static bool Receives(PlacedPart giver, PlacedPart part, PieceAbility ability)
+        private static bool Receives(PlacedPart giver, PlacedPart part, TriggerAbility ability)
         {
             if (AbilityText.TargetsTriggerPart(ability))
                 return ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea != ENeighborArea.Self

@@ -7,8 +7,8 @@ using WagonSystem;
 namespace PieceEditor
 {
     // 기물 능력·규칙 칸, 조건·대상을 그리고 효과 목록을 고치게 한다
-    [CustomPropertyDrawer(typeof(PieceAbility))]
-    [CustomPropertyDrawer(typeof(PieceRule))]
+    [CustomPropertyDrawer(typeof(TriggerAbility))]
+    [CustomPropertyDrawer(typeof(PassiveAbility))]
     public class PieceAbilityDrawer : PropertyDrawer
     {
         private const string EFFECTS = "effects";
@@ -50,10 +50,10 @@ namespace PieceEditor
         /// <returns>능력 한 줄, 또는 규칙이 누구에게 무엇을 거는지</returns>
         private static string GetTitle(SerializedProperty property)
         {
-            if (property.boxedValue is PieceAbility ability) return AbilityText.Line(ability);
-            PieceRule rule = (PieceRule)property.boxedValue;
+            if (property.boxedValue is TriggerAbility ability) return AbilityText.Line(ability);
+            PassiveAbility rule = (PassiveAbility)property.boxedValue;
             List<string> lines = new List<string>();
-            foreach (RuleEffect effect in rule.Effects) if (effect != null) lines.Add(rule.Describe(effect, 1d));
+            foreach (PassiveEffect effect in rule.Effects) if (effect != null) lines.Add(rule.Describe(effect, 1d));
             return $"{rule.Header()}: {string.Join(", ", lines)}";
         }
 
@@ -62,7 +62,7 @@ namespace PieceEditor
         /// <returns>고를 효과의 부모</returns>
         private static Type EffectType(SerializedProperty property)
         {
-            return property.type == nameof(PieceRule) ? typeof(RuleEffect) : typeof(AbilityEffect);
+            return property.type == nameof(PassiveAbility) ? typeof(PassiveEffect) : typeof(TriggerEffect);
         }
 
         /// <summary>칸 하나의 높이를 구한다.</summary>

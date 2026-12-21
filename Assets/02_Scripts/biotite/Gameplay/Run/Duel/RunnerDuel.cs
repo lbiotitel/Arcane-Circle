@@ -35,7 +35,7 @@ namespace RunSystem
         private RunnerWagon playerWagon;
         private bool sharing;   // 이어진 상대 기물에 피해를 나눠 주는 중인지
         private Wagon playerEntity;
-        private FactionData playerFaction;   // 종족 패시브
+        private FactionData playerFaction;   // 종족 특성
         private FactionData enemyFaction;
         private WagonData wagonData;   // 두 마차가 같이 쓰는 초기 스탯
         private RunMapData map;        // 옆 자리 간격·체력 배율
@@ -53,7 +53,7 @@ namespace RunSystem
         public DuelTally Tally => tally;   // 이번(준비 중이면 지난) 대결에서 우리 기물이 준 피해
 
         private DuelEventQueue events;         // 두 마차와 명중이 사건을 넣는 줄
-        private AbilityRunner abilities;   // 두 마차의 기물 능력과 종족 패시브를 발동한다
+        private TriggerRunner abilities;   // 두 마차의 기물 능력과 종족 특성를 발동한다
         private DuelTeam playerTeam;
         private DuelTeam enemyTeam;
         private CurrencyContainer wallet;   // 능력이 골드를 얻거나 쓸 플레이어 지갑
@@ -69,7 +69,7 @@ namespace RunSystem
         public float Clock => abilities.Clock;   // 싸우기 시작하고 지난 시간 (초)
 
         public event Action OnEnemyWrecked;   // 적 마차 체력이 0이 됨
-        public event Action<PlacedPart, PieceAbility> OnPartActed;   // 우리 기물의 능력이 발동함 (기물, 능력)
+        public event Action<PlacedPart, TriggerAbility> OnPartActed;   // 우리 기물의 능력이 발동함 (기물, 능력)
 
         /// <summary>플레이어 마차와 공용 스탯·맵 규칙을 받아 진영을 만들고 적 마차를 치워 둔다.</summary>
         /// <param name="wagon">플레이어 마차 모형</param>
@@ -83,7 +83,7 @@ namespace RunSystem
         public void Init(RunnerWagon wagon, Wagon entity, FactionData faction, WagonData data, RunMapData rules, RunnerTreadmill road, CurrencyContainer purse, DuelEventQueue duelEvents)
         {
             events = duelEvents;
-            abilities = new AbilityRunner(events);
+            abilities = new TriggerRunner(events);
             wallet = purse;
             playerWagon = wagon;
             playerEntity = entity;
@@ -173,7 +173,7 @@ namespace RunSystem
 
         /// <summary>조립 모델대로 적 마차를 플레이어 마차 오른쪽에 같은 방향으로 세운다 (이미 서 있으면 바꾼다).</summary>
         /// <param name="layout">적 마차 조립 모델</param>
-        /// <param name="faction">적 종족 (이동 요새·패시브)</param>
+        /// <param name="faction">적 종족 (이동 요새·특성)</param>
         public void Raise(WagonLayout layout, FactionData faction)
         {
             enemySide.Clear();
@@ -233,8 +233,8 @@ namespace RunSystem
                 if (storm != null) storm.Stop();
                 return;
             }
-            playerTeam = new DuelTeam(EDuelSide.Player, playerWagon.Layout, playerWagon, new List<PartBody>(playerWagon.Bodies), playerFaction.Passives, wallet);
-            enemyTeam = new DuelTeam(EDuelSide.Enemy, enemyWagon.Layout, enemyWagon, new List<PartBody>(enemyWagon.Bodies), enemyFaction.Passives);
+            playerTeam = new DuelTeam(EDuelSide.Player, playerWagon.Layout, playerWagon, new List<PartBody>(playerWagon.Bodies), playerFaction.Traits, wallet);
+            enemyTeam = new DuelTeam(EDuelSide.Enemy, enemyWagon.Layout, enemyWagon, new List<PartBody>(enemyWagon.Bodies), enemyFaction.Traits);
             abilities.Begin(playerTeam, enemyTeam);
         }
 
@@ -404,7 +404,7 @@ namespace RunSystem
         /// <param name="side">발동한 진영</param>
         /// <param name="part">발동한 기물</param>
         /// <param name="ability">발동한 능력</param>
-        private void HandleAbilityFired(EDuelSide side, PlacedPart part, PieceAbility ability)
+        private void HandleAbilityFired(EDuelSide side, PlacedPart part, TriggerAbility ability)
         {
             if (side == EDuelSide.Player) OnPartActed?.Invoke(part, ability);
         }

@@ -49,8 +49,8 @@ namespace WagonSystem
         /// <returns>변할 기물, 아직이면 null</returns>
         private static WagonPartData FindTransform(PlacedPart part, Func<EItemGrade, WagonPartData> pick)
         {
-            foreach (PieceRule rule in part.Data.Rules)
-                foreach (RuleEffect effect in rule.Effects)
+            foreach (PassiveAbility rule in part.Data.Rules)
+                foreach (PassiveEffect effect in rule.Effects)
                 {
                     WagonPartData result = effect.TransformInto(part, pick);
                     if (result != null) return result;

@@ -70,7 +70,7 @@ namespace UISystem
         /// <summary>발동한 기물을 맨 아래 줄에 적는다, 조금 전에 같은 내용을 적었으면 그 줄의 횟수만 올린다.</summary>
         /// <param name="part">발동한 기물</param>
         /// <param name="ability">발동한 능력</param>
-        private void HandlePartActed(PlacedPart part, PieceAbility ability)
+        private void HandlePartActed(PlacedPart part, TriggerAbility ability)
         {
             string text = $"<color=#{ColorUtility.ToHtmlStringRGB(GradeStyle.GetColor(part.Data.Grade))}>{part.Data.DisplayName}</color> 발동  {KeywordText.WithIcons(AbilityText.ShortEffect(ability, part.Data))}";
             Row same = rows.Find(row => row.text == text && Time.time - row.start < mergeTime);

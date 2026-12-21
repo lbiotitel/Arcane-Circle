@@ -103,7 +103,7 @@ MonoBehaviour:
           max: 0
         damageMultiplier: 0.1
     - rid: 5861278146661711963
-      type: {class: PoisonWeaknessRule, ns: WagonSystem, asm: Game}
+      type: {class: PoisonWeaknessPassive, ns: WagonSystem, asm: Game}
       data:
         stacks: 20
         ratio: 0.5

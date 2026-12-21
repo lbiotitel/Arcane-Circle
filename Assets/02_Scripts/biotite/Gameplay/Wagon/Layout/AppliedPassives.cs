@@ -4,8 +4,8 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 놓인 기물 하나에 걸린 규칙의 결과, 효과가 바꾼 성질과 수치를 들고 공격·피격·회복을 고치게 한다
-    public class AppliedRules
+    // 놓인 기물 하나에 걸린 패시브의 결과, 효과가 바꾼 성질과 수치를 들고 공격·피격·회복을 고치게 한다
+    public class AppliedPassives
     {
         private const double MAX_EVASION = 0.75d;   // 기물 하나의 회피 최대
 
@@ -16,7 +16,7 @@ namespace WagonSystem
             EStatType.DiceAdvantage, EStatType.DiceReroll, EStatType.ReflectChance, EStatType.ShieldThorns, EStatType.Piercing, EStatType.HoldsFire, EStatType.SpawnsBehind,
         };
 
-        private readonly List<(RuleEffect effect, PlacedPart giver, double scale)> effects = new List<(RuleEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
+        private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> effects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
         private readonly StatContainer stats = new StatContainer();   // 규칙·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
         public double Power { get; internal set; } = 1d;        // 능력·규칙 수치에 곱할 배율
@@ -91,7 +91,7 @@ namespace WagonSystem
         /// <param name="effect">걸 효과</param>
         /// <param name="giver">규칙을 가진 기물</param>
         /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
-        public void AddEffect(RuleEffect effect, PlacedPart giver, double scale)
+        public void AddEffect(PassiveEffect effect, PlacedPart giver, double scale)
         {
             effects.Add((effect, giver, scale));
         }
@@ -100,28 +100,28 @@ namespace WagonSystem
         /// <param name="draft">이번 공격</param>
         public void ModifyAttack(AttackDraft draft)
         {
-            foreach ((RuleEffect effect, PlacedPart _, double scale) in effects) effect.ModifyAttack(draft, scale);
+            foreach ((PassiveEffect effect, PlacedPart _, double scale) in effects) effect.ModifyAttack(draft, scale);
         }
 
         /// <summary>걸린 효과들이 이번 피해를 차례로 고치게 한다.</summary>
         /// <param name="draft">이번 피해</param>
         public void ModifyHit(HitDraft draft)
         {
-            foreach ((RuleEffect effect, PlacedPart giver, double scale) in effects) effect.ModifyHit(draft, giver, scale);
+            foreach ((PassiveEffect effect, PlacedPart giver, double scale) in effects) effect.ModifyHit(draft, giver, scale);
         }
 
         /// <summary>걸린 효과들이 이번 회복을 차례로 고치게 한다.</summary>
         /// <param name="draft">이번 회복</param>
         public void ModifyHeal(HealDraft draft)
         {
-            foreach ((RuleEffect effect, PlacedPart _, double _) in effects) effect.ModifyHeal(draft);
+            foreach ((PassiveEffect effect, PlacedPart _, double _) in effects) effect.ModifyHeal(draft);
         }
 
         /// <summary>이 기물이 받을 상태이상을 누가 받을지 정한다.</summary>
         /// <returns>대신 받을 기물, 없으면 null</returns>
         public PlacedPart RedirectStatus()
         {
-            foreach ((RuleEffect effect, PlacedPart giver, double _) in effects)
+            foreach ((PassiveEffect effect, PlacedPart giver, double _) in effects)
             {
                 PlacedPart proxy = effect.RedirectStatus(giver);
                 if (proxy != null && !proxy.Duel.IsBroken) return proxy;
@@ -133,9 +133,9 @@ namespace WagonSystem
         /// <param name="owner">이 규칙을 받는 기물</param>
         /// <param name="board">그 기물이 놓인 바닥판</param>
         /// <param name="result">능력을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void CollectAbilities(PlacedPart owner, WagonBoard board, List<PieceAbility> result)
+        public void CollectAbilities(PlacedPart owner, WagonBoard board, List<TriggerAbility> result)
         {
-            foreach ((RuleEffect effect, PlacedPart _, double _) in effects) effect.CollectAbilities(owner, board, result);
+            foreach ((PassiveEffect effect, PlacedPart _, double _) in effects) effect.CollectAbilities(owner, board, result);
         }
     }
 }

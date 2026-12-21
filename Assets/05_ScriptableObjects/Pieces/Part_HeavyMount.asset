@@ -58,7 +58,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168738
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 7
@@ -69,7 +69,7 @@ MonoBehaviour:
         growing: 0
         condition: 0
     - rid: 5861278118620168739
-      type: {class: StatRule, ns: WagonSystem, asm: Game}
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 25

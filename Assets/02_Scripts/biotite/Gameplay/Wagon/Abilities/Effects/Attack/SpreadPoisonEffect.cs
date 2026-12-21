@@ -6,13 +6,13 @@ namespace WagonSystem
 {
     // 부서진 적 기물에 쌓여 있던 독을 그 주변 8칸 적 기물에 모두 옮긴다
     [Serializable]
-    public class SpreadPoisonEffect : AbilityEffect
+    public class SpreadPoisonEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private double damageMultiplier = 0.1d;   // 독 1겹의 초당 피해, 마차 공격력에 곱할 배율
 
         /// <summary>부서진 적 기물의 독을 주변 적 기물에 쌓는다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             PartBody broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
             int stacks = broken != null ? broken.Status.ClearedStacks(EStatus.Poison) : 0;

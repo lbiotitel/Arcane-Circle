@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 namespace RunSystem.Tests
 {
     // 행동력·보호막·가시·합체·변신 규칙 검증
-    public class PieceRuleTests
+    public class PassiveAbilityTests
     {
         private readonly List<Object> created = new List<Object>();
         private WagonLayout layout;
@@ -130,13 +130,13 @@ namespace RunSystem.Tests
         [TestCase(EStatReceiver.Both, EStatType.MaxHp, 1, 1)]
         [TestCase(EStatReceiver.Piece, EStatType.Evasion, 1, 0)]
         [TestCase(EStatReceiver.Piece, EStatType.Attack, 1, 1)]
-        public void StatRule_Receiver_SplitsBetweenPieceAndUnit(EStatReceiver receiver, EStatType type, int toPiece, int toUnit)
+        public void StatPassive_Receiver_SplitsBetweenPieceAndUnit(EStatReceiver receiver, EStatType type, int toPiece, int toUnit)
         {
             WagonPartData piece = Piece();
-            StatRule effect = new StatRule();
+            StatPassive effect = new StatPassive();
             SetField(effect, "stat", new StatModifier(type, EStatModType.PercentAdd, 0.2d));
             SetField(effect, "receiver", receiver);
-            SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
+            SetField(piece, "rules", new List<PassiveAbility> { Rule(effect) });
             Place(piece, 2, 2);
             List<StatModifier> received = new List<StatModifier>();
             List<StatModifier> forUnit = new List<StatModifier>();
@@ -156,13 +156,13 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.Healthier, EStatus.Burn, 1, EStatus.Slow, 0d)]
         public void AttackBonus_ModifyShot_OnlyWhenTargetMatches(EAttackCondition kind, EStatus wanted, int count, EStatus given, double expected)
         {
-            AttackBonusRule effect = new AttackBonusRule();
+            AttackBonusPassive effect = new AttackBonusPassive();
             SetField(effect, "condition", kind);
             SetField(effect, "status", wanted);
             SetField(effect, "count", count);
             SetField(effect, "stat", new StatModifier(EStatType.Damage, EStatModType.PercentAdd, 0.3d));
             WagonPartData piece = Piece();
-            SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
+            SetField(piece, "rules", new List<PassiveAbility> { Rule(effect) });
             Place(piece, 2, 2);
             layout.Rules.Refresh();
             PartBody target = Body(20d);
@@ -213,7 +213,7 @@ namespace RunSystem.Tests
             for (int i = 0; i < 50; i++)
             {
                 AttackDraft draft = NewDraft(1);
-                new CoinFlipRule().ModifyAttack(draft, 1d);
+                new CoinFlipPassive().ModifyAttack(draft, 1d);
                 Assert.That(draft.Get(EStatType.Damage, 1d), Is.EqualTo(2d).Or.EqualTo(0.5d));
             }
         }
@@ -230,7 +230,7 @@ namespace RunSystem.Tests
             stats.AddStat(new ModifierStat(EStatType.AttackRange, 10d));
             AttackDraft draft = new AttackDraft();
             draft.Begin(target, Vector3.zero, stats, 1d, 1d, 1);
-            new ScatterShotRule().ModifyAttack(draft, 1d);
+            new ScatterShotPassive().ModifyAttack(draft, 1d);
             Assert.AreEqual(expected, draft.Pellets);
         }
 
@@ -238,7 +238,7 @@ namespace RunSystem.Tests
         [Test]
         public void CriticalBuildup_ModifyShot_GrowsSinceLastCritical()
         {
-            CriticalBuildupRule effect = new CriticalBuildupRule();
+            CriticalBuildupPassive effect = new CriticalBuildupPassive();
             SetField(effect, "chance", 0.05f);
             AttackDraft draft = NewDraft(4);
             draft.SinceCritical = 3;
@@ -251,7 +251,7 @@ namespace RunSystem.Tests
         [TestCase(6d, false)]
         public void Execute_ModifyShot_OnlyWeakPart(double left, bool kills)
         {
-            ExecuteRule effect = new ExecuteRule();
+            ExecutePassive effect = new ExecutePassive();
             SetField(effect, "threshold", 0.25f);
             PartBody target = Body(20d);
             target.Absorb(20d - left);
@@ -265,7 +265,7 @@ namespace RunSystem.Tests
         public void Shot_Begin_ClearsPreviousChanges()
         {
             AttackDraft draft = NewDraft(1);
-            foreach (RuleEffect effect in new RuleEffect[] { new CoinFlipRule(), new DoubleShotRule(), new FreeCriticalShotRule() }) effect.ModifyAttack(draft, 1d);
+            foreach (PassiveEffect effect in new PassiveEffect[] { new CoinFlipPassive(), new DoubleShotPassive(), new FreeCriticalShotPassive() }) effect.ModifyAttack(draft, 1d);
             Assert.IsTrue(draft.Pellets == 2 && draft.IsCriticalFree);
             draft.Begin(null, Vector3.zero, null, 1d, 1d, 2);
             Assert.IsTrue(draft.Pellets == 1 && !draft.IsCriticalFree);
@@ -281,9 +281,9 @@ namespace RunSystem.Tests
         }
 
         // 피해를 올리는 공격 보너스 효과를 만든다
-        private static AttackBonusRule Bonus(EAttackCondition condition, int count, float max, EStatModType modType, double value)
+        private static AttackBonusPassive Bonus(EAttackCondition condition, int count, float max, EStatModType modType, double value)
         {
-            AttackBonusRule effect = new AttackBonusRule();
+            AttackBonusPassive effect = new AttackBonusPassive();
             SetField(effect, "condition", condition);
             SetField(effect, "count", count);
             SetField(effect, "max", max);
@@ -311,7 +311,7 @@ namespace RunSystem.Tests
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            SetField(first, "rules", new List<PieceRule> { Rule(new WideReachRule()) });
+            SetField(first, "rules", new List<PassiveAbility> { Rule(new WideReachPassive()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
             layout.Rules.Refresh();
@@ -413,10 +413,10 @@ namespace RunSystem.Tests
         public void Evolve_TransformEffect_ChangesAfterRounds()
         {
             WagonPartData result = Piece();
-            TransformRule effect = new TransformRule();
+            TransformPassive effect = new TransformPassive();
             SetField(effect, "result", result);
             WagonPartData piece = Piece();
-            SetField(piece, "rules", new List<PieceRule> { Rule(effect) });
+            SetField(piece, "rules", new List<PassiveAbility> { Rule(effect) });
             Place(piece, 2, 2);
             for (int round = 1; round <= 3; round++)
             {
@@ -432,13 +432,13 @@ namespace RunSystem.Tests
         public void PowerUp_ScalesRule_ExceptFixedStat()
         {
             WagonPartData booster = Piece();
-            AbilityPowerRule power = new AbilityPowerRule();
+            AbilityPowerPassive power = new AbilityPowerPassive();
             SetField(power, "ratio", 1f);
-            SetField(booster, "rules", new List<PieceRule> { Rule(power, ENeighborArea.Adjacent) });
+            SetField(booster, "rules", new List<PassiveAbility> { Rule(power, ENeighborArea.Adjacent) });
             WagonPartData piece = Piece();
-            StatRule cap = Stat(EStatType.DamageCap, 15d);
+            StatPassive cap = Stat(EStatType.DamageCap, 15d);
             SetField(cap, "ignoresPower", true);
-            SetField(piece, "rules", new List<PieceRule> { Rule(Stat(EStatType.Thorns, 2d)), Rule(cap) });
+            SetField(piece, "rules", new List<PassiveAbility> { Rule(Stat(EStatType.Thorns, 2d)), Rule(cap) });
             Place(booster, 2, 2);
             PlacedPart part = Place(piece, 3, 2);
             layout.Rules.Refresh();
@@ -450,10 +450,10 @@ namespace RunSystem.Tests
         [Test]
         public void EnemyRule_HitsRivalOnly_UntilGiverBreaks()
         {
-            PoisonWeaknessRule frailty = new PoisonWeaknessRule();
+            PoisonWeaknessPassive frailty = new PoisonWeaknessPassive();
             SetField(frailty, "ratio", 0.5f);
             WagonPartData piece = Piece();
-            SetField(piece, "rules", new List<PieceRule> { Rule(frailty, ENeighborArea.Enemies) });
+            SetField(piece, "rules", new List<PassiveAbility> { Rule(frailty, ENeighborArea.Enemies) });
             PlacedPart giver = Place(piece, 2, 2);
             WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
@@ -474,10 +474,10 @@ namespace RunSystem.Tests
         [Test]
         public void GuardRules_PointToGiver()
         {
-            GuardNeighborRule share = new GuardNeighborRule();
+            GuardNeighborPassive share = new GuardNeighborPassive();
             SetField(share, "ratio", 0.5f);
             WagonPartData wall = Piece();
-            SetField(wall, "rules", new List<PieceRule> { Rule(share, ENeighborArea.Adjacent), Rule(new TakeStatusRule(), ENeighborArea.Adjacent) });
+            SetField(wall, "rules", new List<PassiveAbility> { Rule(share, ENeighborArea.Adjacent), Rule(new TakeStatusPassive(), ENeighborArea.Adjacent) });
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
@@ -501,9 +501,9 @@ namespace RunSystem.Tests
         }
 
         // 더하는 스탯 효과를 만든다
-        private static StatRule Stat(EStatType type, double value)
+        private static StatPassive Stat(EStatType type, double value)
         {
-            StatRule effect = new StatRule();
+            StatPassive effect = new StatPassive();
             SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
             return effect;
         }
@@ -544,11 +544,11 @@ namespace RunSystem.Tests
         }
 
         // 효과 하나를 그 범위에 거는 규칙을 만든다
-        private static PieceRule Rule(RuleEffect effect, ENeighborArea area = ENeighborArea.Self)
+        private static PassiveAbility Rule(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
-            PieceRule rule = new PieceRule();
+            PassiveAbility rule = new PassiveAbility();
             SetField(rule, "area", area);
-            SetField(rule, "effects", new List<RuleEffect> { effect });
+            SetField(rule, "effects", new List<PassiveEffect> { effect });
             return rule;
         }
 

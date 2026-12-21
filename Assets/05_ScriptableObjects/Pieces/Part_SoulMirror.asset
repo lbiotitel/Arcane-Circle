@@ -56,5 +56,5 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712014
-      type: {class: CopyNeighborRule, ns: WagonSystem, asm: Game}
+      type: {class: CopyNeighborPassive, ns: WagonSystem, asm: Game}
       data: 

@@ -9,13 +9,13 @@ namespace WagonSystem
     // 사건에서 잃은 체력의 몇 배를 적 앞줄 기물에 피해로 준다
     [Serializable]
     [MovedFrom(false, sourceClassName: "ReturnDamageEffect")]   // 에셋에 저장된 옛 이름
-    public class RetaliateEffect : AbilityEffect
+    public class RetaliateEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private double multiplier = 2d;   // 잃은 체력에 곱할 배율
 
         /// <summary>잃은 양에 배율을 곱해 적 앞줄에 준다.</summary>
         /// <param name="context">발동 정보</param>
-        public override void Apply(AbilityContext context)
+        public override void Apply(TriggerContext context)
         {
             double amount = context.Event.Amount * multiplier * context.Scale;
             if (amount <= 0d) return;

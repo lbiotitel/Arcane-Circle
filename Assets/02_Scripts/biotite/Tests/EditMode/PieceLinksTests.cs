@@ -113,20 +113,20 @@ namespace RunSystem.Tests
         }
 
         // 우리 편 사건에 반응하는 능력을 만든다
-        private static PieceAbility Ability(ETrigger trigger, ENeighborArea triggerArea, ENeighborArea targetArea, EWagonPartKind kind)
+        private static TriggerAbility Ability(ETrigger trigger, ENeighborArea triggerArea, ENeighborArea targetArea, EWagonPartKind kind)
         {
-            PieceAbility ability = new PieceAbility(trigger, ETriggerSide.Ours, triggerArea, 1f, targetArea, null);
+            TriggerAbility ability = new TriggerAbility(trigger, ETriggerSide.Ours, triggerArea, 1f, targetArea, null);
             SetField(ability, "targetKinds", new List<EWagonPartKind> { kind });
             return ability;
         }
 
         // 한 칸 기물을 만들어 놓는다
-        private PlacedPart Place(EWagonPartKind kind, int x, int y, params PieceAbility[] abilities)
+        private PlacedPart Place(EWagonPartKind kind, int x, int y, params TriggerAbility[] abilities)
         {
             WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
             created.Add(data);
             SetField(data, "kind", kind);
-            SetField(data, "abilities", new List<PieceAbility>(abilities));
+            SetField(data, "abilities", new List<TriggerAbility>(abilities));
             Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0));
             return layout.Placed[layout.Placed.Count - 1];
         }
