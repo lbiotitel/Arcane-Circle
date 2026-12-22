@@ -34,23 +34,25 @@ MonoBehaviour:
   - {x: 2, y: 1}
   hp: 70
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 24
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 20
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -58,11 +60,11 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448722
     - rid: 5861278071001448723
@@ -71,16 +73,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 22
     energyCost: 8
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -88,17 +92,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168430
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5556141480199798290, guid: f1bbf512fd8a8ce46802cc99e747a5ee, type: 3}
   unitAttack: {fileID: 11400000, guid: bf0b35d3415d2464e9071453b5a29dad, type: 2}
@@ -170,7 +174,7 @@ MonoBehaviour:
           modType: 1
           value: 0.25
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278071001448723
       type: {class: SummonEffect, ns: WagonSystem, asm: Game}
@@ -183,6 +187,7 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
+        mode: 0
         unitPiece: {fileID: 11400000, guid: fe2caa00818d1a849837599fdb6bbd33, type: 2}
         unitName: "\uBC15\uC950"
         count: 3

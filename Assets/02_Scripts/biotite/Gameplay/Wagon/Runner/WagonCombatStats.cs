@@ -10,10 +10,10 @@ namespace WagonSystem
         private WagonLayout layout;
         private UnitArmy army;
 
-        public PartBoosts Boosts { get; } = new PartBoosts();   // 이번 대결에만 마차에 걸린 강화
+        public StatBoosts Boosts { get; } = new StatBoosts();   // 이번 대결에만 마차에 걸린 강화
         private readonly object boostSource = new object();
         private readonly List<StatModifier> boostBuffer = new List<StatModifier>();
-        private readonly List<PartBoosts> watched = new List<PartBoosts>();   // 바뀌면 다시 계산할 기물 강화
+        private readonly List<StatBoosts> watched = new List<StatBoosts>();   // 바뀌면 다시 계산할 기물 강화
 
         /// <summary>스탯을 걸 마차를 받고 마차 강화가 바뀌는 것을 듣는다.</summary>
         /// <param name="wagon">마차 전투 개체 (기물 몸은 그 줄에서 찾는다)</param>
@@ -28,13 +28,13 @@ namespace WagonSystem
         /// <param name="army">이 마차의 부대</param>
         public void Bind(WagonLayout layout, UnitArmy army)
         {
-            foreach (PartBoosts boosts in watched) boosts.OnChanged -= Refresh;
+            foreach (StatBoosts boosts in watched) boosts.OnChanged -= Refresh;
             watched.Clear();
             this.layout = layout;
             this.army = army;
             foreach (PlacedPart part in layout.Placed)
             {
-                PartBoosts boosts = layout.EffectBank.Of(part).PartBoosts;
+                StatBoosts boosts = layout.EffectBank.Of(part).StatBoosts;
                 boosts.OnChanged += Refresh;
                 watched.Add(boosts);
             }

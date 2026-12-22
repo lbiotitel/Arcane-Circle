@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -26,12 +25,12 @@ namespace WagonSystem
 
     // 스탯을 올리는 효과, 성장형이면 놓은 뒤 지난 판만큼 쌓인다
     [Serializable]
-    public class StatPassive : PassiveEffect
+    public class StatPassiveEffect : PassiveEffect
     {
         [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값
         [SerializeField] private EStatReceiver receiver;   // 기물과 그 병사 중 누가 받는지
-        [SerializeField, FormerlySerializedAs("ignoresPower")] private bool isPowerIgnored;   // 준 기물의 수치 배율을 곱하지 않는지 (인원·횟수·한도처럼 정해진 값)
-        [SerializeField, FormerlySerializedAs("growing")] private bool isGrowing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
+        [SerializeField] private bool isPowerIgnored;   // 준 기물의 수치 배율을 곱하지 않는지 (인원·횟수·한도처럼 정해진 값)
+        [SerializeField] private bool isGrowing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
         [SerializeField] private EStatCondition condition;   // 스탯이 켜지는 조립 조건, Always면 항상
 
         public override bool IsRoundCounted => isGrowing;

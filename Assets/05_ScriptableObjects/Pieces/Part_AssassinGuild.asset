@@ -191,7 +191,7 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168664
-      type: {class: AttackBonusPassive, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 7
         status: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
           value: 1
         max: 0
     - rid: 5861278146661711956
-      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 63
@@ -213,7 +213,7 @@ MonoBehaviour:
         isGrowing: 0
         condition: 0
     - rid: 5861278146661711957
-      type: {class: AimPassive, ns: WagonSystem, asm: Game}
+      type: {class: AimPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         aim: 2
     - rid: 5861278188686016657

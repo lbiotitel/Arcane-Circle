@@ -32,13 +32,14 @@ MonoBehaviour:
   - {x: 2, y: 0}
   hp: 45
   stats: []
-  rules:
+  passives:
   - area: 5
     kinds: 02000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -55,16 +56,18 @@ MonoBehaviour:
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -72,17 +75,17 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 01000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448749
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 8694005159062290446, guid: 23f980ccd3788834c8186a23ad2e8cba, type: 3}
   references:
@@ -101,13 +104,13 @@ MonoBehaviour:
           max: 0
         count: 1
     - rid: 5861278118620168775
-      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 36
           modType: 1
           value: 0.1
         receiver: 0
-        ignoresPower: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

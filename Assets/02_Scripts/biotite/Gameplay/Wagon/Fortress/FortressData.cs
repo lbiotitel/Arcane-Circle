@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -47,7 +46,7 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float footOut = 0.8f;       // 엉덩이에서 발까지 바깥쪽 거리 (m)
         [SerializeField, Min(0f)] private float footSpread = 0.85f;   // 맨 앞뒤 발을 앞뒤로 벌린 거리 (m)
 
-        [SerializeField, FormerlySerializedAs("sidePace")] private bool isSameSideStep;   // 같은 쪽 발끼리 함께 딛는지, 아니면 엇갈려 딛는다
+        [SerializeField] private bool isSameSideStep;   // 같은 쪽 발끼리 함께 딛는지, 아니면 엇갈려 딛는다
         [SerializeField, Min(0.1f)] private float stride = 2.2f;             // 한 발이 땅에 붙어 밀리는 거리 (m)
         [SerializeField, Range(0.1f, 0.9f)] private float stance = 0.42f;    // 한 걸음 주기에서 발이 땅에 붙어 있는 비율
         [SerializeField, Min(0f)] private float footLift = 0.5f;             // 발을 드는 높이 (m)

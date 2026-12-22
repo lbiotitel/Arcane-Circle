@@ -9,7 +9,7 @@ namespace WagonSystem
 
     // 능력·패시브 수치 배율을 올림
     [Serializable]
-    public class AbilityPowerPassive : PassiveEffect
+    public class AbilityPowerPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(0f)] private float ratio;   // 올릴 배율
 
@@ -37,7 +37,7 @@ namespace WagonSystem
 
     // 맞닿은 범위를 주변 8칸으로 넓힘
     [Serializable]
-    public class WideReachPassive : PassiveEffect
+    public class WideReachPassiveEffect : PassiveEffect
     {
         public override EEffectStep Step => EEffectStep.Reach;
 
@@ -63,7 +63,7 @@ namespace WagonSystem
 
     // 맞닿은 가장 비싼 기물을 따라 함 (따라 할 기물은 EffectBank가 다른 효과보다 먼저 찾는다)
     [Serializable]
-    public class CopyNeighborPassive : PassiveEffect
+    public class CopyNeighborPassiveEffect : PassiveEffect
     {
         public override bool IsMimic => true;
 
@@ -89,7 +89,7 @@ namespace WagonSystem
 
     // 포탑이나 병사가 노리는 대상을 바꿈
     [Serializable]
-    public class AimPassive : PassiveEffect
+    public class AimPassiveEffect : PassiveEffect
     {
         [SerializeField] private EAim aim;   // 노릴 대상
 
@@ -122,7 +122,7 @@ namespace WagonSystem
 
     // 맞닿은 포탑이 거는 상태이상을 빌려 씀
     [Serializable]
-    public class BorrowStatusPassive : PassiveEffect
+    public class BorrowStatusPassiveEffect : PassiveEffect
     {
         /// <summary>대결 시작: 맞닿은 포탑의 "명중하면 상태이상" 능력을 자기 것으로 더한다.</summary>
         /// <param name="owner">받는 기물</param>
@@ -149,7 +149,7 @@ namespace WagonSystem
 
     // 판이 끝날 때마다 무작위 룬석 하나가 한 판 더 쌓임
     [Serializable]
-    public class GrowRunePassive : PassiveEffect
+    public class GrowRunePassiveEffect : PassiveEffect
     {
         /// <summary>판이 끝날 때: 판마다 쌓이는 룬석 하나를 골라 누적을 1 올린다.</summary>
         /// <param name="owner">패시브를 가진 기물</param>
@@ -172,7 +172,7 @@ namespace WagonSystem
 
     // 놓아 둔 판마다 비싸게 팔림 (가격은 RunShop이 셈한다)
     [Serializable]
-    public class SellPriceGrowthPassive : PassiveEffect
+    public class SellPriceGrowthPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(0f)] private float gold;   // 판마다 오를 골드
 

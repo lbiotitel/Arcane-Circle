@@ -29,23 +29,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 25
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 4
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 4
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -53,17 +55,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095910
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7396759153149347264, guid: d03693324cd9e144cb5b16dfb79f9ed1, type: 3}
   attack: {fileID: 11400000, guid: 4630cb8b900c4794e8f2fa53984afb19, type: 2}
@@ -103,4 +105,4 @@ MonoBehaviour:
           unit: 0
           max: 0
         ratio: 1
-        toWagon: 1
+        isWagonHealed: 1

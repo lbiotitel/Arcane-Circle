@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace WagonSystem
 {
     // 대상 우리 기물이나 병사에게 이로운 상태(무적·축복)를 건다
     [Serializable]
-    [MovedFrom(true, sourceClassName: "InvincibleEffect")]
     public class GrantStatusEffect : TriggerEffect
     {
         [SerializeField] private EStatus status = EStatus.Invincible;   // 걸 상태

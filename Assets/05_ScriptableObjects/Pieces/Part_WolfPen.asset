@@ -32,23 +32,25 @@ MonoBehaviour:
   - type: 6
     modType: 1
     value: 0.4
-  rules: []
+  passives: []
   abilities:
   - trigger: 2
     triggerSide: 1
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -56,11 +58,11 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278050403483873
   - trigger: 6
@@ -68,16 +70,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 12
     energyCost: 5
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -85,17 +89,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168463
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 6122360059835220500, guid: be8d83d91cd91b14891dcf7172f03ddb, type: 3}
   unitAttack: {fileID: 11400000, guid: 44bd70cb6d4ff9b4e8255a93acf10efd, type: 2}
@@ -167,7 +171,7 @@ MonoBehaviour:
           modType: 1
           value: 0.2
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278118620168463
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}

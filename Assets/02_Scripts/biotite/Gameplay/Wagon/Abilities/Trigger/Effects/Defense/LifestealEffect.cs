@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -9,7 +8,7 @@ namespace WagonSystem
     public class LifestealEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private float ratio = 1f;   // 준 피해에 곱할 회복 비율
-        [SerializeField, FormerlySerializedAs("toWagon")] private bool isWagonHealed = true;          // 마차(다친 기물부터)를 회복할지, 아니면 자기만
+        [SerializeField] private bool isWagonHealed = true;          // 마차(다친 기물부터)를 회복할지, 아니면 자기만
 
         /// <summary>준 피해만큼 회복하고 흡혈·회복 사건을 알린다.</summary>
         /// <param name="context">발동 정보</param>
@@ -28,8 +27,8 @@ namespace WagonSystem
                 healed = body.Hp - before;
             }
             if (healed <= 0d) return;
-            context.Raise(ETrigger.Leeched, context.Position, amount: healed);
-            context.Raise(ETrigger.Healed, context.Position);
+            context.EnqueueEvent(ETrigger.Leeched, context.Position, amount: healed);
+            context.EnqueueEvent(ETrigger.Healed, context.Position);
         }
 
         /// <summary>회복할 비율과 대상을 쓴다.</summary>

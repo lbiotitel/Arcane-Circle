@@ -28,13 +28,14 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -47,15 +48,15 @@ MonoBehaviour:
     - rid: 5861278118620168888
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5843211293545017132, guid: d22f9fc4ea1c6e648b631b0ce44873a9, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168888
-      type: {class: CriticalBuildupPassive, ns: WagonSystem, asm: Game}
+      type: {class: CriticalBuildupPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         chance: 0.05

@@ -106,6 +106,6 @@ MonoBehaviour:
         ratio: 0.06
         isWagonHealed: 1
     - rid: 5861278146661711967
-      type: {class: OverhealShieldPassive, ns: WagonSystem, asm: Game}
+      type: {class: OverhealShieldPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         maxRatio: 0.3

@@ -25,7 +25,7 @@ namespace WagonSystem
         public StatContainer BonusStats { get; private set; }  // 내보낸 막사가 주는 보너스, 없으면 null (바뀌면 다시 가져온다)
         public StatusHolder Status { get; } = new StatusHolder();
         private StatusStatApplier statusStats;                  // 상태이상을 스탯에 거는 연결
-        public PartBoosts Boosts { get; } = new PartBoosts();   // 능력으로 이 병사만 받은 강화
+        public StatBoosts Boosts { get; } = new StatBoosts();   // 능력으로 이 병사만 받은 강화
         private readonly object statSource = new object();
         private float ActionSpeed => (float)Stats.GetValue(EStatType.ActionSpeed);   // 상태이상에 걸려 느려지는 배율
         protected override double DamageTakenRate => Stats.GetValue(EStatType.DamageTaken);

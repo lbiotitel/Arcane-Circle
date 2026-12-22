@@ -8,7 +8,7 @@ namespace WagonSystem
     // 쏠 때 한 가지만 하는 특이한 효과들, 조건 + 숫자로 되는 것은 AttackBonusPassive를 쓴다
     // 동전 던지기: 피해 2배 아니면 절반
     [Serializable]
-    public class CoinFlipPassive : PassiveEffect
+    public class CoinFlipPassiveEffect : PassiveEffect
     {
         /// <summary>동전을 던져 피해를 2배나 절반으로 만든다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -29,7 +29,7 @@ namespace WagonSystem
 
     // 한 번에 두 발
     [Serializable]
-    public class DoubleShotPassive : PassiveEffect
+    public class DoubleShotPassiveEffect : PassiveEffect
     {
         /// <summary>발 수를 2로 올린다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -50,7 +50,7 @@ namespace WagonSystem
 
     // 가까울수록 많은 발
     [Serializable]
-    public class ScatterShotPassive : PassiveEffect
+    public class ScatterShotPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(1)] private int farPellets = 1;    // 사거리 끝에서 쏠 발 수
         [SerializeField, Min(1)] private int nearPellets = 3;   // 코앞에서 쏠 발 수
@@ -75,7 +75,7 @@ namespace WagonSystem
 
     // 치명타는 행동력을 쓰지 않음
     [Serializable]
-    public class FreeCriticalShotPassive : PassiveEffect
+    public class FreeCriticalShotPassiveEffect : PassiveEffect
     {
         /// <summary>치명타면 공짜로 만든다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -96,7 +96,7 @@ namespace WagonSystem
 
     // 공중군을 쏠 때 행동력을 아낌
     [Serializable]
-    public class CheapAirShotPassive : PassiveEffect
+    public class CheapAirShotPassiveEffect : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
 
@@ -119,7 +119,7 @@ namespace WagonSystem
 
     // 치명타가 날 때까지 크리티컬 확률이 쌓임
     [Serializable]
-    public class CriticalBuildupPassive : PassiveEffect
+    public class CriticalBuildupPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(0f)] private float chance;   // 공격마다 쌓일 확률
 
@@ -142,7 +142,7 @@ namespace WagonSystem
 
     // 최대 체력만큼 피해 추가
     [Serializable]
-    public class MaxHpDamagePassive : PassiveEffect
+    public class MaxHpDamagePassiveEffect : PassiveEffect
     {
         [SerializeField, Min(0f)] private float ratio;   // 피해로 더할 최대 체력 비율
 
@@ -166,7 +166,7 @@ namespace WagonSystem
 
     // 체력이 낮은 적 기물을 한 번에 부숨
     [Serializable]
-    public class ExecutePassive : PassiveEffect
+    public class ExecutePassiveEffect : PassiveEffect
     {
         private const double KILL_DAMAGE = 1000d;   // 한 번에 부술 만큼의 피해 배율
 
@@ -191,7 +191,7 @@ namespace WagonSystem
 
     // 공격 속도가 충분히 오르면 가까운 다른 기물도 함께 맞힘
     [Serializable]
-    public class SplitShotPassive : PassiveEffect
+    public class SplitShotPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(1f)] private float speedRate = 2f;   // 필요한 공격 속도 (기본의 몇 배)
 
@@ -214,7 +214,7 @@ namespace WagonSystem
 
     // 행동력이 모자라면 체력으로 쏨
     [Serializable]
-    public class PayWithHpPassive : PassiveEffect
+    public class PayWithHpPassiveEffect : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 낼 최대 체력 비율
 
@@ -237,7 +237,7 @@ namespace WagonSystem
 
     // 병사가 첫 공격에 모든 것을 쏟고 쓰러짐
     [Serializable]
-    public class SelfDestructPassive : PassiveEffect
+    public class SelfDestructPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(0f)] private float damageRate = 1f;   // 피해 배율
 

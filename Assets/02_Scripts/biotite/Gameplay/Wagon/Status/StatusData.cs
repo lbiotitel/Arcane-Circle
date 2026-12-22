@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Combat;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -23,7 +22,7 @@ namespace WagonSystem
         [SerializeField] private EStatType stackStat;               // 거는 쪽 기물에 이 스탯이 있으면 최대 겹이 그 값까지 늘어남, None이면 그대로
         [SerializeField, Min(0f)] private float cooldown;           // 걸린 뒤 다시 걸릴 때까지 (초)
 
-        [SerializeField, FormerlySerializedAs("dealsDamage")] private bool isDamageOverTime;                      // 겹마다 초당 피해를 주는지
+        [SerializeField] private bool isDamageOverTime;                      // 겹마다 초당 피해를 주는지
         [ShowIf(nameof(isDamageOverTime), true)]
         [SerializeField] private EDamageKind damageKind;                // 도트 피해의 종류 (연출·통계용)
         [ShowIf(nameof(isDamageOverTime), true)]
@@ -31,7 +30,7 @@ namespace WagonSystem
         [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
         [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
 
-        [SerializeField, FormerlySerializedAs("moveOnBreak")] private bool isMovingOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
+        [SerializeField] private bool isMovingOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
         [SerializeField] private EPick movePick;     // 옮겨 갈 기물을 고르는 기준
 
         [SerializeField] private bool hasCombo;                       // 함께 걸린 상태이상이 있으면 받는 피해를 더 곱할지

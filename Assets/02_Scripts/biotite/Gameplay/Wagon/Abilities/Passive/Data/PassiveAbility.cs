@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Items;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -16,7 +15,7 @@ namespace WagonSystem
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
-        [SerializeField, FormerlySerializedAs("duplicatesOnly")] private bool isDuplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
+        [SerializeField] private bool isDuplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
         [SerializeField] private bool isPriciestOnly;                                       // 받을 수 있는 기물 중 가장 비싼 하나만
         [SerializeField] private CountMultiplier per;                                           // 수치에 곱할 개수
         [SerializeReference] private List<PassiveEffect> effects = new List<PassiveEffect>();    // 걸 효과들

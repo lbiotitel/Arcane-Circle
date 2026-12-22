@@ -32,14 +32,14 @@ namespace RunSystem.Tests
         {
             PlacedPart part = Place(new Vector2Int(2, 2));
             for (int i = 0; i < 3; i++) layout.Grow();
-            layout.EffectBank.Of(part).PartBoosts.AddRun(new StatModifier(EStatType.Attack, EStatModType.Flat, 5d));
+            layout.EffectBank.Of(part).StatBoosts.AddRunBoost(new StatModifier(EStatType.Attack, EStatModType.Flat, 5d));
 
             Assert.IsTrue(layout.TryUninstall(part));
             Assert.IsTrue(layout.TryInstall(0, new Vector2Int(3, 3), 1));
 
             PlacedPart again = layout.Placed[0];
             Assert.AreEqual(4, again.Growth);
-            Assert.AreEqual(5d, layout.EffectBank.Of(again).PartBoosts.Run[0].Value);
+            Assert.AreEqual(5d, layout.EffectBank.Of(again).StatBoosts.RunBoosts[0].Value);
             Assert.AreEqual(0, layout.Storage.Count);
         }
 
@@ -103,7 +103,7 @@ namespace RunSystem.Tests
             serialized.FindProperty("passives").arraySize = 1;
             SerializedProperty effects = serialized.FindProperty("passives").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
             effects.arraySize = 1;
-            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatPassive();
+            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatPassiveEffect();
             effects.GetArrayElementAtIndex(0).FindPropertyRelative("isGrowing").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return data;

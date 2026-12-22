@@ -32,23 +32,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 28
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 8
       value: 6
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -56,11 +58,11 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 01000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095624
   - trigger: 28
@@ -68,16 +70,18 @@ MonoBehaviour:
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 8
       value: 1
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -85,17 +89,17 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095625
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 4068747200454063207, guid: ded54763faa16c549aff48d7793ca9bf, type: 3}
   references:
@@ -127,4 +131,4 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 5
-        toSource: 0
+        isSourceTargeted: 0

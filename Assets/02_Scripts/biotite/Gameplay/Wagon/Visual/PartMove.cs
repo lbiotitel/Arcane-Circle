@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -12,7 +11,7 @@ namespace WagonSystem
         private const float HIDDEN_RATIO = 0.8f;     // 탄이 보이지 않는 동안의 비율, 나머지 동안 자라난다
 
         [SerializeField] private Transform part;
-        [SerializeField, FormerlySerializedAs("turns")] private bool isTurning;         // 적을 따라 도는 머리 자신인지 (미는 방향이 머리를 따라간다)
+        [SerializeField] private bool isTurning;         // 적을 따라 도는 머리 자신인지 (미는 방향이 머리를 따라간다)
 
         [SerializeField] private EPartMotion motion;
         [SerializeField] private Vector3 axis;

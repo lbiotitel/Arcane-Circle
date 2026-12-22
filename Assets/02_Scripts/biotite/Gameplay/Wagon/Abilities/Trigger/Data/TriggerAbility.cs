@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -14,30 +13,30 @@ namespace WagonSystem
         [SerializeField] private ENeighborArea triggerArea = ENeighborArea.Self;   // 우리 편 사건 중 반응할 범위
         [SerializeField] private List<EWagonPartKind> triggerKinds = new List<EWagonPartKind>();   // 사건을 일으킬 기물 종류, 비우면 전부
         [SerializeField] private List<EPieceTag> triggerTags = new List<EPieceTag>();              // 사건을 일으킬 기물 태그, 비우면 전부
-        [SerializeField, FormerlySerializedAs("filtersStatus")] private bool isStatusFiltered;   // 아래 상태이상일 때만 셀지 (건 상태이상이나 대상에 걸린 것)
+        [SerializeField] private bool isStatusFiltered;   // 아래 상태이상일 때만 셀지 (건 상태이상이나 대상에 걸린 것)
         [ShowIf(nameof(isStatusFiltered), true)]
-        [SerializeField] private EStatus triggerStatus;   // filtersStatus를 켰을 때 볼 상태이상 종류
+        [SerializeField] private EStatus triggerStatus;   // isStatusFiltered를 켰을 때 볼 상태이상 종류
 
         [SerializeField, Min(0.1f)] private float every = 1f;   // 몇 번째 사건마다 발동할지 (시간·행동력·보호막은 양)
         [ShowIf(nameof(trigger), ETrigger.Timer)]
         [SerializeField, Min(0f)] private float energyCost;     // 기다리는 동안 나눠 쓰는 행동력, 0보다 크면 기물의 본 행동(소환)이다
         [SerializeField, Min(0)] private int maxTimes;          // 대결마다 발동할 수 있는 횟수, 0이면 제한 없음
         [ShowIf(nameof(maxTimes), 0, Not = true)]
-        [SerializeField, FormerlySerializedAs("timesPerPart")] private bool isLimitPerPart;             // 횟수 제한을 사건을 일으킨 기물마다 따로 셀지
+        [SerializeField] private bool isLimitPerPart;             // 횟수 제한을 사건을 일으킨 기물마다 따로 셀지
         [ShowIf(nameof(maxTimes), 0, Not = true)]
-        [SerializeField, FormerlySerializedAs("timesPerUnit")] private bool isLimitPerUnit;             // 횟수 제한을 때린 병사마다 따로 셀지
+        [SerializeField] private bool isLimitPerUnit;             // 횟수 제한을 때린 병사마다 따로 셀지
         [SerializeField] private TriggerCondition condition;   // 사건이 일어나도 이것이 맞아야 발동하는 추가 조건 (상태·확률·골드)
         [SerializeField, Min(0f)] private float delay;          // 조건이 맞고 효과가 나올 때까지 (초)
 
         [SerializeField] private ENeighborArea targetArea = ENeighborArea.Self;   // 효과를 받을 우리 기물의 범위
         [SerializeField] private List<EWagonPartKind> targetKinds = new List<EWagonPartKind>();   // 효과를 받을 종류, 비우면 전부
         [SerializeField] private List<EPieceTag> targetTags = new List<EPieceTag>();              // 효과를 받을 태그, 비우면 전부
-        [SerializeField, FormerlySerializedAs("targetsOne")] private bool isSingleTarget;                                                 // 그중 무작위 하나만 받을지
-        [SerializeField, FormerlySerializedAs("targetsSource")] private bool isSourceTargeted;                                              // 사건을 일으킨 그 기물만 받을지
-        [SerializeField, FormerlySerializedAs("targetsUnit")] private bool isUnitTargeted;                                                // 기물 대신 사건을 일으킨 그 병사가 받을지
-        [SerializeField, FormerlySerializedAs("quiet")] private bool isQuiet;                                                      // 들썩이지 않고 "능력 발동"으로 세지도 않으며 연쇄 대기도 없는지 (병사마다·자주 나는 능력)
+        [SerializeField] private bool isSingleTarget;                                                 // 그중 무작위 하나만 받을지
+        [SerializeField] private bool isSourceTargeted;                                              // 사건을 일으킨 그 기물만 받을지
+        [SerializeField] private bool isUnitTargeted;                                                // 기물 대신 사건을 일으킨 그 병사가 받을지
+        [SerializeField] private bool isQuiet;                                                      // 들썩이지 않고 "능력 발동"으로 세지도 않으며 연쇄 대기도 없는지 (병사마다·자주 나는 능력)
         [ShowIf(nameof(trigger), ETrigger.Hurt, ETrigger.Leeched, ETrigger.Restored, ETrigger.Drained, ETrigger.DiceRolled)]
-        [SerializeField, FormerlySerializedAs("countsAmount")] private bool isAmountBased;                                               // 체력 손실·회복·흡혈을 횟수가 아니라 양으로 셀지
+        [SerializeField] private bool isAmountBased;                                               // 체력 손실·회복·흡혈을 횟수가 아니라 양으로 셀지
 
         [SerializeReference] private List<TriggerEffect> effects = new List<TriggerEffect>();   // 발동하면 차례로 내는 효과들
 

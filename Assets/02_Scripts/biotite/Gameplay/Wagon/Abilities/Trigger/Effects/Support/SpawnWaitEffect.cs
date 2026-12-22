@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace WagonSystem
@@ -11,7 +10,7 @@ namespace WagonSystem
     public class SpawnWaitEffect : TriggerEffect
     {
         [SerializeField, Min(0.1f)] private float seconds = 1f;   // 줄이거나 늘릴 소환 대기 시간 (초)
-        [SerializeField, FormerlySerializedAs("onEnemy")] private bool isOnEnemy;   // 무작위 적 막사 하나의 대기 시간을 늘릴지
+        [SerializeField] private bool isOnEnemy;   // 무작위 적 막사 하나의 대기 시간을 늘릴지
 
         public override bool IsTargetShown => true;
 

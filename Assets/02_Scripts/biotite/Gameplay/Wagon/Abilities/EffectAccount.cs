@@ -10,9 +10,9 @@ namespace WagonSystem
         private const double MAX_EVASION = 0.75d;   // 기물 하나의 회피 최대
 
         public PlacedPart Part { get; }                              // 통장 주인
-        public PartBoosts PartBoosts { get; } = new PartBoosts();   // 사건 능력으로 쌓인 강화
+        public StatBoosts StatBoosts { get; } = new StatBoosts();   // 사건 능력으로 쌓인 강화
         private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> effects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
-        private readonly List<(StatPassive effect, PlacedPart giver, StatModifier stat)> receivedStats = new List<(StatPassive effect, PlacedPart giver, StatModifier stat)>();   // 패시브로 받은 스탯과 준 기물
+        private readonly List<(StatPassiveEffect effect, PlacedPart giver, StatModifier stat)> receivedStats = new List<(StatPassiveEffect effect, PlacedPart giver, StatModifier stat)>();   // 패시브로 받은 스탯과 준 기물
         private readonly StatContainer stats = new StatContainer();   // 패시브·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
         public double Power { get; internal set; } = 1d;        // 능력·패시브 수치에 곱할 배율
@@ -51,7 +51,7 @@ namespace WagonSystem
         /// <param name="effect">스탯을 준 효과</param>
         /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="stat">받은 스탯</param>
-        public void AddStat(StatPassive effect, PlacedPart giver, StatModifier stat)
+        public void AddStat(StatPassiveEffect effect, PlacedPart giver, StatModifier stat)
         {
             receivedStats.Add((effect, giver, stat));
         }
@@ -82,17 +82,17 @@ namespace WagonSystem
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void AppendPieceStats(List<StatModifier> result)
         {
-            foreach ((StatPassive effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForPiece) result.Add(stat);
-            PartBoosts.AppendTo(result);
+            foreach ((StatPassiveEffect effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForPiece) result.Add(stat);
+            StatBoosts.AppendTo(result);
         }
 
         /// <summary>막사가 병사에게 줄 스탯을 모은다: 패시브로 받은 것과 쌓인 강화에서 건물 몸에만 쓰는 것은 뺀다.</summary>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void AppendUnitStats(List<StatModifier> result)
         {
-            foreach ((StatPassive effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForUnit) result.Add(stat);
+            foreach ((StatPassiveEffect effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForUnit) result.Add(stat);
             List<StatModifier> boosts = new List<StatModifier>();
-            PartBoosts.AppendTo(boosts);
+            StatBoosts.AppendTo(boosts);
             foreach (StatModifier boost in boosts) if (StatRoute.BoostReachesUnit(boost.Type)) result.Add(boost);
         }
 
@@ -101,7 +101,7 @@ namespace WagonSystem
         /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="stat">받은 스탯</param>
         /// <returns>받았는지</returns>
-        public bool TryGetStat(StatPassive effect, PlacedPart giver, out StatModifier stat)
+        public bool TryGetStat(StatPassiveEffect effect, PlacedPart giver, out StatModifier stat)
         {
             int index = receivedStats.FindIndex(received => received.effect == effect && received.giver == giver);
             stat = index >= 0 ? receivedStats[index].stat : default;

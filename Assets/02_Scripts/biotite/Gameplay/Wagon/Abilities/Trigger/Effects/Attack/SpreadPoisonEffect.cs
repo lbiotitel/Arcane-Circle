@@ -23,7 +23,7 @@ namespace WagonSystem
             {
                 if (body == broken || body.Part.PartDuelState.IsBroken || !context.Rival.Layout.Board.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
-                context.Raise(ETrigger.StatusApplied, body.Position, body, status: EStatus.Poison);
+                context.EnqueueEvent(ETrigger.StatusApplied, body.Position, body, status: EStatus.Poison);
             }
         }
 

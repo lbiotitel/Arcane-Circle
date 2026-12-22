@@ -88,7 +88,7 @@ namespace RunSystem
         public static double GetSellPrice(WagonPartData piece, int growth = 1)
         {
             double grown = 0d;
-            foreach (PassiveAbility passive in piece.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect is SellPriceGrowthPassive sell) grown += sell.Gold * (growth - 1);
+            foreach (PassiveAbility passive in piece.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect is SellPriceGrowthPassiveEffect sell) grown += sell.Gold * (growth - 1);
             return Math.Floor(piece.Price * SELL_RATE + grown);
         }
 

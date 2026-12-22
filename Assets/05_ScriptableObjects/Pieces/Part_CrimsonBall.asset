@@ -31,23 +31,25 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 24
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 80
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -55,17 +57,17 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 0100000008000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 1
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 1
     effects:
     - rid: 5861278071001448733
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 2228807074500874097, guid: c50c026a32c613f4dbb522cfba15acdc, type: 3}
   references:
@@ -87,5 +89,5 @@ MonoBehaviour:
           modType: 1
           value: 0.08
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0

@@ -54,9 +54,9 @@ namespace RunSystem.Tests
         public void TryMove_PlacedPart_KeepsBoosts()
         {
             PlacedPart part = Place(layout, 2, 2);
-            effectBank.Of(part).PartBoosts.AddRun(Attack());
+            effectBank.Of(part).StatBoosts.AddRunBoost(Attack());
             Assert.IsTrue(layout.TryMove(part, new Vector2Int(4, 4), 0));
-            Assert.AreEqual(1, effectBank.Of(part).PartBoosts.Run.Count);
+            Assert.AreEqual(1, effectBank.Of(part).StatBoosts.RunBoosts.Count);
         }
 
         // 합체하면 재료의 통장은 없어지고 강화는 새 기물로 옮겨진다
@@ -65,12 +65,12 @@ namespace RunSystem.Tests
         {
             PlacedPart first = Place(layout, 2, 2);
             PlacedPart second = Place(layout, 3, 2);
-            effectBank.Of(first).PartBoosts.AddRun(Attack());
-            effectBank.Of(second).PartBoosts.AddRun(Attack());
+            effectBank.Of(first).StatBoosts.AddRunBoost(Attack());
+            effectBank.Of(second).StatBoosts.AddRunBoost(Attack());
             layout.Evolve(new[] { new FusionRecipe(new[] { first.Data, second.Data }, NewPiece()) }, null);
             Assert.AreEqual(1, layout.Placed.Count);
             Assert.AreEqual(1, CountAccounts());
-            Assert.AreEqual(2d, effectBank.Of(layout.Placed[0]).PartBoosts.Run[0].Value);
+            Assert.AreEqual(2d, effectBank.Of(layout.Placed[0]).StatBoosts.RunBoosts[0].Value);
         }
 
         // 지난 적을 닫으면 그 마차의 통장과 상대 기록만 없어진다
@@ -80,11 +80,11 @@ namespace RunSystem.Tests
             WagonLayout enemy = NewLayout();
             PlacedPart mine = Place(layout, 2, 2);
             Place(enemy, 2, 2);
-            effectBank.Of(mine).PartBoosts.AddRun(Attack());
+            effectBank.Of(mine).StatBoosts.AddRunBoost(Attack());
             effectBank.SetRival(enemy.Board, layout.Board);
             effectBank.Close(enemy.Board);
             Assert.AreEqual(1, CountAccounts());
-            Assert.AreEqual(1, effectBank.Of(mine).PartBoosts.Run.Count);
+            Assert.AreEqual(1, effectBank.Of(mine).StatBoosts.RunBoosts.Count);
             Assert.IsNull(effectBank.RivalOf(enemy.Board));
         }
 

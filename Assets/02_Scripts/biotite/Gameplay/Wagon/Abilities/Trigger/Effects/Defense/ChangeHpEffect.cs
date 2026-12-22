@@ -24,7 +24,7 @@ namespace WagonSystem
                 double healed = healing * receiver.HpScale + receiver.MaxHp * Math.Max(0f, ratio);
                 if (healed > 0d) receiver.Heal(healed);
             }
-            if (amount > 0f) context.Raise(ETrigger.Healed, context.Position);
+            if (amount > 0f) context.EnqueueEvent(ETrigger.Healed, context.Position);
         }
 
         /// <summary>채우는 양이나 깎는 비율을 쓴다 (비율은 수치 배율을 따르지 않는다).</summary>

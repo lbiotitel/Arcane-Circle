@@ -32,23 +32,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 40
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 23
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -56,19 +58,19 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 1
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 1
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448724
     - rid: 5861278071001448725
     - rid: 5861278071001448726
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 9201251457311732742, guid: 586ddd681afe45449a32d4b0d5de6756, type: 3}
   references:
@@ -90,7 +92,7 @@ MonoBehaviour:
           modType: 1
           value: 0.4
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278071001448725
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
@@ -108,7 +110,7 @@ MonoBehaviour:
           modType: 1
           value: 0.4
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278071001448726
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}

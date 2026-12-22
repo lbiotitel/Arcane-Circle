@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -9,7 +8,7 @@ namespace WagonSystem
     public class ShieldEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private double amount = 10d;   // 줄 보호막 양 (개수를 곱하면 하나마다의 양)
-        [SerializeField, FormerlySerializedAs("toSource")] private bool isSourceTargeted;   // 대상 대신 사건을 일으킨 기물에 줄지
+        [SerializeField] private bool isSourceTargeted;   // 대상 대신 사건을 일으킨 기물에 줄지
 
         public override bool IsTargetShown => true;
 

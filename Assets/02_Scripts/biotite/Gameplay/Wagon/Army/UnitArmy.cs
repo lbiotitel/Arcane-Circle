@@ -127,7 +127,7 @@ namespace WagonSystem
             unit.OnSideChanged += HandleSideChanged;
             alive.Add(unit);
             allies.Add(unit);
-            duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
         }
 
         /// <summary>상대 요새의 가까운 옆면으로 걸어갈 지상군의 이동을 만든다.</summary>
@@ -154,7 +154,7 @@ namespace WagonSystem
                 if (unit != null && !unit.IsExpired) continue;
                 alive.RemoveAt(i);
                 bool isDead = unit != null && unit.IsDead;
-                if (isDead) duelEventQueue.Raise(new DuelEvent(ETrigger.UnitDied, wagon.Side, unit.Part, unit.Position, unit));
+                if (isDead) duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitDied, wagon.Side, unit.Part, unit.Position, unit));
                 Remove(unit);
             }
         }

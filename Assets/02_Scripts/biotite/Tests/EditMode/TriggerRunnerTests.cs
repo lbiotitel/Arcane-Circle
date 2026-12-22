@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace RunSystem.Tests
 {
-    // TriggerRunner의 조건 판정·횟수·연쇄 제한과 PartBoosts 강화 규칙 검증
+    // TriggerRunner의 조건 판정·횟수·연쇄 제한과 StatBoosts 강화 규칙 검증
     public class TriggerRunnerTests
     {
         // 발동한 횟수와 받은 대상을 적어 두는 효과
@@ -171,7 +171,7 @@ namespace RunSystem.Tests
         public void Tick_SelfChain_StopsByCooldown()
         {
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
-            effect.OnApply = () => runner.DuelEventQueue.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
@@ -197,12 +197,12 @@ namespace RunSystem.Tests
         {
             PlacedPart owner = Place(player, 1, 1);
             Begin();
-            player.EffectBank.Of(owner).PartBoosts.AddRun(Attack(0.01d));
-            player.EffectBank.Of(owner).PartBoosts.AddRun(Attack(0.01d));
-            player.EffectBank.Of(owner).PartBoosts.AddDuel(Attack(0.5d), 0f);
+            player.EffectBank.Of(owner).StatBoosts.AddRunBoost(Attack(0.01d));
+            player.EffectBank.Of(owner).StatBoosts.AddRunBoost(Attack(0.01d));
+            player.EffectBank.Of(owner).StatBoosts.AddDuelBoost(Attack(0.5d), 0f);
             runner.End();
             List<StatModifier> stats = new List<StatModifier>();
-            player.EffectBank.Of(owner).PartBoosts.AppendTo(stats);
+            player.EffectBank.Of(owner).StatBoosts.AppendTo(stats);
             Assert.AreEqual(1, stats.Count);
             Assert.AreEqual(0.02d, stats[0].Value, 0.0001d);
         }
@@ -213,14 +213,14 @@ namespace RunSystem.Tests
         {
             PlacedPart owner = Place(player, 1, 1);
             Begin();
-            player.EffectBank.Of(owner).PartBoosts.AddDuel(Attack(0.5d), 1f);
+            player.EffectBank.Of(owner).StatBoosts.AddDuelBoost(Attack(0.5d), 1f);
             List<StatModifier> stats = new List<StatModifier>();
             runner.Tick(0.5f);
-            player.EffectBank.Of(owner).PartBoosts.AppendTo(stats);
+            player.EffectBank.Of(owner).StatBoosts.AppendTo(stats);
             Assert.AreEqual(1, stats.Count);
             runner.Tick(0.6f);
             stats.Clear();
-            player.EffectBank.Of(owner).PartBoosts.AppendTo(stats);
+            player.EffectBank.Of(owner).StatBoosts.AppendTo(stats);
             Assert.AreEqual(0, stats.Count);
         }
 
@@ -245,7 +245,7 @@ namespace RunSystem.Tests
             TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             SetField(ability, "isQuiet", true);
             PlacedPart owner = Place(player, 1, 1, ability);
-            effect.OnApply = () => runner.DuelEventQueue.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 30; i++) runner.Tick(0.1f);
@@ -380,7 +380,7 @@ namespace RunSystem.Tests
         // 기물 자신에게 스탯을 주는 패시브를 단다
         private static void AddPassive(PlacedPart part, StatModifier stat)
         {
-            StatPassive line = new StatPassive();
+            StatPassiveEffect line = new StatPassiveEffect();
             SetField(line, "stat", stat);
             PassiveAbility passive = new PassiveAbility();
             SetField(passive, "area", ENeighborArea.Self);
@@ -546,7 +546,7 @@ namespace RunSystem.Tests
             SetField(guard, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, guard, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             Unit[] units = { CreateUnit(10d), CreateUnit(10d) };
-            effect.OnApply = () => { foreach (Unit unit in units) runner.DuelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
+            effect.OnApply = () => { foreach (Unit unit in units) runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             runner.Tick(0.1f);
@@ -629,7 +629,7 @@ namespace RunSystem.Tests
         // 그 병사가 일으킨 사건을 넣고 처리한다
         private void RaiseBy(ETrigger trigger, PlacedPart part, Unit unit)
         {
-            runner.DuelEventQueue.Raise(new DuelEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
+            runner.DuelEventQueue.Enqueue(new DuelEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
             runner.Tick(0.1f);
         }
 
@@ -650,7 +650,7 @@ namespace RunSystem.Tests
         // 같은 사건을 여러 번 일으키고 처리한다
         private void Raise(ETrigger trigger, EDuelSide side, PlacedPart part, int count)
         {
-            for (int i = 0; i < count; i++) runner.DuelEventQueue.Raise(new DuelEvent(trigger, side, part, Vector3.zero));
+            for (int i = 0; i < count; i++) runner.DuelEventQueue.Enqueue(new DuelEvent(trigger, side, part, Vector3.zero));
             runner.Tick(0.1f);
         }
 

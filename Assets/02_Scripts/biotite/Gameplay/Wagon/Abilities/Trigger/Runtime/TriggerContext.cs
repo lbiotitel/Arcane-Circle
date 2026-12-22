@@ -55,9 +55,9 @@ namespace WagonSystem
         /// <param name="amount">사건의 크기</param>
         /// <param name="status">건 상태이상</param>
         /// <param name="unit">그 사건으로 나온 병사, 없으면 null</param>
-        public void Raise(ETrigger trigger, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default, Unit unit = null)
+        public void EnqueueEvent(ETrigger trigger, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default, Unit unit = null)
         {
-            duelEventQueue.Raise(new DuelEvent(trigger, Team.Side, Owner, position, target, amount, status, unit));
+            duelEventQueue.Enqueue(new DuelEvent(trigger, Team.Side, Owner, position, target, amount, status, unit));
         }
 
         /// <summary>배율에 개수를 더 곱한 정보를 만든다.</summary>

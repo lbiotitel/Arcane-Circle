@@ -202,7 +202,7 @@ namespace WagonSystem
                 return;
             }
             Shoot(1d, false);
-            duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
         }
 
         /// <summary>노릴 적이 있으면 행동력 없이 이어 쏜다.</summary>
@@ -217,7 +217,7 @@ namespace WagonSystem
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);
-                duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
+                duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
             }
         }
 

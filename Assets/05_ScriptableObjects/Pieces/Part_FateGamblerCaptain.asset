@@ -34,13 +34,14 @@ MonoBehaviour:
   - {x: 1, y: 1}
   hp: 60
   stats: []
-  rules:
+  passives:
   - area: 4
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -57,16 +58,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -74,17 +77,17 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095617
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 6514529676733681620, guid: ba8da99042494b04a9b06b7a7b1c6c00, type: 3}
   references:
@@ -135,7 +138,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 15
-        toSource: 0
+        isSourceTargeted: 0
     - rid: 5861278098295095619
       type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
       data:
@@ -165,7 +168,7 @@ MonoBehaviour:
           modType: 1
           value: 0.25
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278098295095621
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
@@ -183,7 +186,7 @@ MonoBehaviour:
           modType: 1
           value: 0.25
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278098295095622
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
@@ -201,7 +204,7 @@ MonoBehaviour:
           modType: 1
           value: 0.15
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278098295095623
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
@@ -219,16 +222,16 @@ MonoBehaviour:
           modType: 1
           value: 0.5
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278146661711971
-      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 57
           modType: 0
           value: 1
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0

@@ -45,26 +45,26 @@
 | 통장의 칸 | 누가 넣나 | 언제 사라지나 |
 |---|---|---|
 | 걸린 효과 | 은행이 배치를 보고 | **다시 계산할 때마다** 비우고 새로 채운다. 준 기물이 부서지면 바로 사라진다 |
-| 쌓인 강화 (`PartBoosts`) | 사건 효과가 | 정한 시간이 지나거나 대결이 끝날 때. 준 기물이 부서져도 **남는다** |
+| 쌓인 강화 (`StatBoosts`) | 사건 효과가 | 정한 시간이 지나거나 대결이 끝날 때. 준 기물이 부서져도 **남는다** |
 
 
 ### 무엇이 어디에 저장되나
 
-은행은 통장들을 모아 둔 곳이고, 실제 내용은 전부 통장 안에 있다. 강화도 통장 안의 한 칸(`PartBoosts`)이다.
+은행은 통장들을 모아 둔 곳이고, 실제 내용은 전부 통장 안에 있다. 강화도 통장 안의 한 칸(`StatBoosts`)이다.
 
-`PartBoosts`는 얼마나 오래 가는지에 따라 다시 둘로 나뉜다.
+`StatBoosts`는 얼마나 오래 가는지에 따라 다시 둘로 나뉜다.
 
-- `duel`: 이번 대결에만. 시간이 지나거나 대결이 끝나면 사라진다
-- `run`: 판이 끝날 때까지. 기물을 창고로 내리거나 합체해도 따라간다
+- `duelBoosts`: 이번 대결에만. 시간이 지나거나 대결이 끝나면 사라진다
+- `runBoosts`: 게임이 끝날 때까지. 기물을 창고로 내리거나 합체해도 따라간다
 
-통장에 녹이지 않고 `PartBoosts`를 따로 둔 이유는 두 가지다.
+통장에 녹이지 않고 `StatBoosts`를 따로 둔 이유는 두 가지다.
 
 - **지우는 때가 다르다.** 다시 계산할 때 걸린 효과는 모두 비우지만, 강화는 그대로 둬야 한다
 - **병사와 마차도 쓴다.** 이 둘은 통장이 없지만 강화는 받는다
 
 | 얻은 것 | 저장되는 곳 |
 |---|---|
-| 기물의 스탯 강화 | 은행에 있는 그 기물의 통장 `EffectAccount.PartBoosts` |
+| 기물의 스탯 강화 | 은행에 있는 그 기물의 통장 `EffectAccount.StatBoosts` |
 | 병사 한 명의 스탯 강화 | 그 병사 `Unit.Boosts` |
 | 마차 전체의 스탯 강화 | `WagonCombatStats.Boosts` |
 | 체력, 보호막 | 기물의 몸 `PartBody` |
@@ -94,7 +94,7 @@ EffectBank (은행)
 EffectAccount (통장)
  ◆── effects                   걸린 효과와 그것을 준 기물, 배율
  ◆── stats                     기물에만 남는 숫자 (피해 한도, 부대 인원 …)
- ◆── PartBoosts                사건으로 쌓인 강화
+ ◆── StatBoosts                사건으로 쌓인 강화
       Power, HasWideReach, Aim, Mimicked     효과가 바꾼 성질
       Get(종류)                              숫자를 읽는다
       ModifyAttack, ModifyHit, ModifyHeal    걸린 효과들이 쪽지를 고치게 한다
@@ -108,14 +108,14 @@ Unit       ──> EffectBank      EffectAccount => effectBank.Of(Part)   (자�
 
 WagonPartData (기물 에셋)
  ◆── PassiveAbility            누구에게 (범위, 종류, 태그)
- |     ◆── PassiveEffect       무엇을: StatPassive, AttackBonusPassive, AimPassive …
+ |     ◆── PassiveEffect       무엇을: StatPassiveEffect, AttackBonusPassiveEffect, AimPassiveEffect …
  ◆── TriggerAbility            언제, 무슨 조건이면, 누구에게
        ◆── TriggerEffect       무엇을: StatBoostEffect, ShieldEffect, SummonEffect …
 
 
 DuelEventQueue (사건 줄)
-      Raise(사건)   누구나 넣는다
-      TryTake()     TriggerRunner만 꺼낸다
+      Enqueue(사건)  누구나 넣는다
+      TryDequeue()   TriggerRunner만 꺼낸다
 ```
 
 
@@ -170,7 +170,7 @@ public void RefreshPassives(WagonBoard board)
 }
 ```
 
-`ClearPassives`는 걸린 효과만 비운다. 쌓인 강화(`PartBoosts`)는 건드리지 않는다.
+`ClearPassives`는 걸린 효과만 비운다. 쌓인 강화(`StatBoosts`)는 건드리지 않는다.
 
 
 **왜 순서가 있나?**
@@ -234,7 +234,7 @@ if (giver.PartDuelState.IsBroken) continue;
 
 ```
 PassiveAbility   area = 맞닿은 (Adjacent)
-StatPassive      stat = DamageCap +15,  isPowerIgnored = 켬
+StatPassiveEffect  stat = DamageCap +15,  isPowerIgnored = 켬
 ```
 
 `isPowerIgnored`는 "배율을 곱하면 이상해지는 값"에 켠다. 한도 15에 배율 1.6을 곱하면 24가 되어 오히려 나빠지기 때문이다.
@@ -253,7 +253,7 @@ account.AppendPieceStats(buffer);
 account.SetStats(buffer);
 ```
 
-값 하나는 이렇게 정해진다. `StatPassive.cs:50`
+값 하나는 이렇게 정해진다. `StatPassiveEffect.cs:49`
 
 ```
 적힌 값  ×  준 기물의 배율(Power)  ×  센 개수  ×  놓아 둔 판 수(성장형만)
@@ -274,7 +274,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 ### ④ 수호석이 부서지면
 
-`WagonController.cs:218`에서 `CombatStats.Refresh()`가 은행에 다시 계산하라고 시킨다.
+`WagonController.cs:217`에서 `CombatStats.Refresh()`가 은행에 다시 계산하라고 시킨다.
 
 수호석이 `IsBroken`이라 건너뛰어지고, 포탑의 `DamageCap`은 0이 된다.
 
@@ -312,7 +312,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
    막사가 병사를 내보낸다
         |
         v
-   UnitArmy.Join ── Raise(UnitSpawned) ──>  [ 사건 줄 DuelEventQueue ]
+   UnitArmy.Join ─ Enqueue(UnitSpawned) ─>  [ 사건 줄 DuelEventQueue ]
                                                       |
                                                       |  0.05초 뒤
                                                       v
@@ -329,7 +329,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
                       StatBoostEffect.Apply
                               |
                               v
-                    그 병사의 PartBoosts에  "행동 빠르기 ×1.5, 4초"
+                    그 병사의 StatBoosts에  "행동 빠르기 ×1.5, 4초"
                               |
                               |  OnChanged
                               v
@@ -352,7 +352,7 @@ StatBoostEffect   stat = ActionSpeed ×1.5,  duration = 4
 `UnitArmy.cs:123`
 
 ```csharp
-duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
+duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
 ```
 
 부대는 전투 식량이 있는지 모른다. "이 막사에서 이 병사가 나왔다"고 줄에 넣고 끝이다.
@@ -379,12 +379,12 @@ TryFire     발동!
 
 ### ④ 효과가 일한다
 
-`StatBoostEffect.cs:21`
+`StatBoostEffect.cs:20`
 
 ```csharp
 StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
-if (isWholeRun) foreach (PartBody body in context.Targets) body.Boosts.AddRun(scaled);
-else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuel(scaled, duration, this, max);
+if (isWholeRun) foreach (PartBody body in context.Targets) body.Boosts.AddRunBoost(scaled);
+else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuelBoost(scaled, duration, this, max);
 ```
 
 `IStatusTarget`은 기물도 되고 병사도 된다. 같은 효과 하나로 둘 다 강화한다.
@@ -395,7 +395,7 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 
 ### ⑤ 스스로 다시 계산된다
 
-강화가 붙거나 끝나면 `PartBoosts.OnChanged`가 불리고, 듣고 있던 쪽이 스탯을 다시 건다.
+강화가 붙거나 끝나면 `StatBoosts.OnChanged`가 불리고, 듣고 있던 쪽이 스탯을 다시 건다.
 
 효과가 "다시 계산해라"라고 따로 부를 필요가 없다. 4초가 지나 강화가 빠질 때도 같은 길이다.
 
@@ -418,7 +418,7 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 | 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:157` |
 | 막사가 부대를 부름 `SquadOut` | `Barracks.cs:117` |
 | 맞음·명중·치명타·처치 | `DuelController.cs:369` |
-| 기물이 부서짐 `Broken` | `WagonController.cs:223` |
+| 기물이 부서짐 `Broken` | `WagonController.cs:222` |
 | 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:258` · `PartBody.cs:298` |
 | 대결 시작 `DuelStart` | `TriggerRunner.cs:44` |
 
@@ -439,7 +439,7 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 | `MAX_DEPTH` | 연쇄가 8단계를 넘으면 사건을 버린다 | `DuelEventQueue.cs:8` |
 | `CHAIN_DELAY` | 사건은 0.05초 뒤에 처리한다 | `DuelEventQueue.cs:9` |
 | `CHAIN_COOLDOWN` | 연쇄로는 같은 능력이 0.5초에 한 번만 | `RunningTrigger.cs:12` |
-| `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `TriggerAbility.cs:24` |
+| `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `TriggerAbility.cs:23` |
 
 
 ## 6. 예시 셋: 스탯 + 사건
@@ -464,7 +464,7 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
    [배치가 바뀔 때마다]                [수호석이 부서졌다!]
                    |                         |
                    |                  WagonController.HandlePartBroken
-                   |                         |  Raise(Broken)
+                   |                         |  Enqueue(Broken)
                    |                         v
                    |                  TriggerRunner.Handle ─> Apply
                    |                         |
@@ -523,11 +523,11 @@ WagonController     DuelEventQueue     TriggerRunner     StatBoostEffect     Eff
   수호석 부서짐             |                  |                  |                  |                |
       |── Refresh ─────────────────────────────────────────────────────────────>|                |
       |                   |                  |                  |     걸린 효과를 다시 계산           |
-      |── Raise(Broken) ->|                  |                  |                  |                |
+      |─ Enqueue(Broken) >|                  |                  |                  |                |
       |                   |    0.05초         |                  |                  |                |
-      |                   |<── TryTake ──────|                  |                  |                |
+      |                   |<── TryDequeue ───|                  |                  |                |
       |                   |                  |── Apply ───────->|                  |                |
-      |                   |                  |                  |── AddDuel ─────->|                |
+      |                   |                  |                  |── AddDuelBoost ->|                |
       |                   |                  |                  |                  |  공격력 +15%     |
       |<── OnChanged ──────────────────────────────────────────────────────────────|                |
       |── Refresh ─> RefreshActions ────────────────────────────────────────────────────────────->|
@@ -577,7 +577,7 @@ WagonController     DuelEventQueue     TriggerRunner     StatBoostEffect     Eff
 
 ### 예: 쌍도끼 투기장 "쓰러질 피해를 한 번 버티고, 그 뒤 피해가 는다"
 
-**효과 클래스 하나**에 모든 내용이 들어 있다. `HitPassives.cs:36`
+**효과 클래스 하나**에 모든 내용이 들어 있다. `HitPassiveEffects.cs:36`
 
 ```csharp
 public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
@@ -626,7 +626,7 @@ TryPay         행동력을 낸다, 모자라면 HpCost만큼 체력으로
    v
 Shoot          쪽지에 적힌 피해와 발 수로 쏜다
    v
-Raise(Fired)   "쐈다"고 사건 줄에 넣는다               <- 여기서 사건 효과로 이어진다
+Enqueue(Fired) "쐈다"고 사건 줄에 넣는다               <- 여기서 사건 효과로 이어진다
 ```
 
 
@@ -658,20 +658,20 @@ Guard                통장의 DamageCap으로 자르고, 대신 받을 기물�
 먼저 **언제**인지만 정하면 길이 나온다.
 
 ```
-늘 그런가?                       -> 패시브 + StatPassive           코드 없음
-어떤 공격만 세지나?              -> 패시브 + AttackBonusPassive     코드 없음
-누구를 노리는지 바뀌나?          -> 패시브 + AimPassive             코드 없음
+늘 그런가?                       -> 패시브 + StatPassiveEffect         코드 없음
+어떤 공격만 세지나?              -> 패시브 + AttackBonusPassiveEffect  코드 없음
+누구를 노리는지 바뀌나?          -> 패시브 + AimPassiveEffect          코드 없음
 무슨 일이 일어난 "뒤"인가?       -> 능력 (사건 고르고 효과 고르기)   대부분 코드 없음
 쏘거나 맞는 "그 순간"인가?       -> PassiveEffect를 새로 만들어 ModifyAttack이나 ModifyHit 하나만 채움
 ```
 
 **새 코드가 필요할 때 손대는 곳은 한 군데다.**
 
-예를 들어 "맞을 때 10% 확률로 피해 절반"이라면 `HitPassives.cs`에 클래스 하나를 더한다. (아래는 예시라 실제 코드에는 없다)
+예를 들어 "맞을 때 10% 확률로 피해 절반"이라면 `HitPassiveEffects.cs`에 클래스 하나를 더한다. (아래는 예시라 실제 코드에는 없다)
 
 ```csharp
 [Serializable]
-public class LuckyGuardPassive : PassiveEffect
+public class LuckyGuardPassiveEffect : PassiveEffect
 {
     [SerializeField] private float chance = 0.1f;
 
@@ -698,8 +698,8 @@ public class LuckyGuardPassive : PassiveEffect
 | UnitShield, UnitLeech, UnitRegen, Frenzy | 병사 스탯 `ShieldRate`, `Leech`, `RegenRate`, `Frenzy` | 스탯 |
 | SquadSize, SpawnHaste, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `SpawnHaste`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 스탯 |
 | Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 스탯 |
-| HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassive` (+ 이동 속도, `SpawnsBehind`) | 스탯(성질) |
-| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerPassive`, `WideReachPassive`, `CopyNeighborPassive`, `BorrowStatusPassive`, `SellPriceGrowthPassive` (`PlacedPassives.cs`) | 스탯(성질) |
+| HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassiveEffect` (+ 이동 속도, `SpawnsBehind`) | 스탯(성질) |
+| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerPassiveEffect`, `WideReachPassiveEffect`, `CopyNeighborPassiveEffect`, `BorrowStatusPassiveEffect`, `SellPriceGrowthPassiveEffect` (`PlacedPassiveEffects.cs`) | 스탯(성질) |
 | SpawnGuard, Sprint, Veteran, Gather | 능력 "병사가 나오면 …" | 사건 |
 | DreadAura | 능력 "0.5초마다 …" | 사건 |
 | BloodPay, SelfDestruct, Overheat | `ModifyAttack` | 순간 고치기 |
@@ -719,4 +719,4 @@ public class LuckyGuardPassive : PassiveEffect
 5. `Abilities/Trigger/Runtime/DuelEventQueue.cs`: 사건 줄
 6. `Abilities/Trigger/Runtime/TriggerRunner.cs`의 `Handle` → `TryFire` → `Apply`: 사건을 처리하는 순서
 7. `Abilities/Trigger/Effects/Support/StatBoostEffect.cs`: 사건이 강화를 넣는 곳
-8. `Abilities/Passive/Effects/HitPassives.cs`의 `SurviveOncePassive`: 순간 고치기 예 하나
+8. `Abilities/Passive/Effects/HitPassiveEffects.cs`의 `SurviveOncePassiveEffect`: 순간 고치기 예 하나

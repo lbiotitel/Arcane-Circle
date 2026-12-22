@@ -255,7 +255,7 @@ namespace WagonSystem
             }
             if (CanDodge(context) && Random.value < body.EffectAccount.Evasion)
             {
-                duelEventQueue.Raise(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
+                duelEventQueue.Enqueue(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
                 return;
             }
             Strike(body, context);
@@ -298,7 +298,7 @@ namespace WagonSystem
             if (guard == null || guard.Hp <= 0d) return amount;
             double shared = amount * Math.Min(1d, hitDraft.GuardRatio);
             double left = guard.Absorb(shared);
-            duelEventQueue.Raise(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
             WagonHealth.ReportBroken(guard);
             return amount - shared + left;
         }
@@ -313,7 +313,7 @@ namespace WagonSystem
             double before = Hp;
             bool isBroken = WagonHealth.Drain(body, lost);
             Report(body, new DamageResult(before - Hp, false, false, isStatus: true), isBroken);
-            duelEventQueue.Raise(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
         }
 
         /// <summary>요새 전체가 보호막과 무적을 거치지 않고 최대 체력 비율만큼 닳는다.</summary>

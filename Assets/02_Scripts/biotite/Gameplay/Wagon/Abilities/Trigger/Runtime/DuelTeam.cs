@@ -50,10 +50,10 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in Layout.Placed)
             {
-                Layout.EffectBank.Of(part).PartBoosts.ClearDuel();
+                Layout.EffectBank.Of(part).StatBoosts.ClearDuelBoosts();
                 part.PartDuelState.Clear();
             }
-            if (WagonController != null) WagonController.CombatStats.Boosts.ClearDuel();
+            if (WagonController != null) WagonController.CombatStats.Boosts.ClearDuelBoosts();
             Layout.EffectBank.SetRival(Layout.Board, null);
         }
 
@@ -62,7 +62,7 @@ namespace WagonSystem
         public void TickBoosts(float deltaTime)
         {
             if (WagonController != null) WagonController.CombatStats.Boosts.Tick(deltaTime);
-            foreach (PlacedPart part in Layout.Placed) Layout.EffectBank.Of(part).PartBoosts.Tick(deltaTime);
+            foreach (PlacedPart part in Layout.Placed) Layout.EffectBank.Of(part).StatBoosts.Tick(deltaTime);
         }
 
         /// <summary>남은 기물에 남아 있는 그 스탯을 이 마차 전체에서 더한다.</summary>

@@ -122,7 +122,7 @@ namespace RunSystem.Tests
         [Test]
         public void TakeDamage_Guarded_SharesWithGuardian()
         {
-            GuardNeighborPassive share = new GuardNeighborPassive();
+            GuardNeighborPassiveEffect share = new GuardNeighborPassiveEffect();
             SetField(share, "ratio", 0.5f);
             SetPassives(0, Passive(share, ENeighborArea.Adjacent));
             bodies[1].TakeDamage(Damage(10d));
@@ -262,7 +262,7 @@ namespace RunSystem.Tests
             public void Unit_LastStand_SurvivesOnce()
         {
             Unit unit = NewUnit(30d);
-            unit.EffectAccount.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
+            unit.EffectAccount.AddEffect(new SurviveOncePassiveEffect(), unit.Part, 1d);
             unit.TakeDamage(Damage(50d));
             Assert.AreEqual(1d, unit.Hp, 0.001d);
             unit.TakeDamage(Damage(50d));
@@ -362,9 +362,9 @@ namespace RunSystem.Tests
         }
 
         // 더하는 스탯 효과를 만든다
-        private static StatPassive Stat(EStatType type, double value)
+        private static StatPassiveEffect Stat(EStatType type, double value)
         {
-            StatPassive effect = new StatPassive();
+            StatPassiveEffect effect = new StatPassiveEffect();
             SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
             return effect;
         }

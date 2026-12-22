@@ -114,7 +114,7 @@ namespace WagonSystem
             pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, body.EffectAccount.UnitPiece.SquadSize + part.PartDuelState.SquadBonus + (int)body.EffectAccount.Get(EStatType.SquadSize)));
             building.DOKill(true);
             building.DOPunchScale(Vector3.one * SPAWN_PUNCH, SPAWN_DURATION, 6, 0.6f).SetLink(building.gameObject);
-            duelEventQueue.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
         }
 
         /// <summary>싸우는 중이면 부른 병사를 진영에 자리가 남는 만큼 하나씩 내보낸다.</summary>

@@ -252,7 +252,7 @@ namespace UISystem
             foreach (PassiveEffect effect in passive.Effects)
             {
                 string line = passive.Describe(effect, layout.EffectBank.Of(giver).Power);
-                if (effect is StatPassive stat)
+                if (effect is StatPassiveEffect stat)
                 {
                     if (!layout.EffectBank.Of(part).TryGetStat(stat, giver, out StatModifier given)) continue;
                     line = stat.Line(given);

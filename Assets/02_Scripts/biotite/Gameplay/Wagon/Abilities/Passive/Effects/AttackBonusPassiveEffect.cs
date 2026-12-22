@@ -26,7 +26,7 @@ namespace WagonSystem
 
     // 조건에 맞는 공격을 할 때만 스탯을 올리는 효과
     [Serializable]
-    public class AttackBonusPassive : PassiveEffect
+    public class AttackBonusPassiveEffect : PassiveEffect
     {
         [SerializeField] private EAttackCondition condition;   // 어떤 공격일 때
         [ShowIf(nameof(condition), EAttackCondition.HasStatus)]

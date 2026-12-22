@@ -3,7 +3,6 @@ using Items;
 using RunSystem;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -25,14 +24,14 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 마차 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
         [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
-        [SerializeField, FormerlySerializedAs("rules")] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 걸려 있는 패시브
+        [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 걸려 있는 패시브
         [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
-        [SerializeField, FormerlySerializedAs("goldNeedsIntact")] private bool isGoldIntactOnly;       // 지난 대결에서 부서지지 않아야 골드를 주는지
+        [SerializeField] private bool isGoldIntactOnly;       // 지난 대결에서 부서지지 않아야 골드를 주는지
         [SerializeField, Min(1)] private int goldEvery = 1;  // 골드를 몇 판마다 주는지
 
-        [SerializeField, FormerlySerializedAs("notSold")] private bool isShopExcluded;   // 상점에 나오지 않는지 (합체·변신·추가 기물)
+        [SerializeField] private bool isShopExcluded;   // 상점에 나오지 않는지 (합체·변신·추가 기물)
 
         [SerializeField] private List<GameObject> levelModels = new List<GameObject>();   // 3D 모형 (첫 칸만 씀, 레벨 시절 이름 유지), 비우면 종류별 임시 도형
 

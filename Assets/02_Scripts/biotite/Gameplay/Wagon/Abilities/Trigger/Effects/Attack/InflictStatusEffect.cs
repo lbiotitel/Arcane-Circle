@@ -47,7 +47,7 @@ namespace WagonSystem
             {
                 IStatusTarget taker = Redirect(context.Rival, target);
                 if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks, maxStacks)) continue;
-                context.Raise(ETrigger.StatusApplied, taker.Position, taker, status: status);
+                context.EnqueueEvent(ETrigger.StatusApplied, taker.Position, taker, status: status);
             }
         }
 

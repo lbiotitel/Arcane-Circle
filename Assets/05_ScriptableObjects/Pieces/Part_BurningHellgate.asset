@@ -111,7 +111,7 @@ MonoBehaviour:
         pick: 0
         stacks: 1
     - rid: 5861278188686016647
-      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 64

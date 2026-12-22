@@ -30,13 +30,14 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -52,7 +53,8 @@ MonoBehaviour:
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -65,33 +67,33 @@ MonoBehaviour:
     - rid: 5861278146661711992
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 191617299566700228, guid: 197e956013a08554298f175de9fb3f79, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711991
-      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 54
           modType: 0
           value: 0.10000000149011612
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0
     - rid: 5861278146661711992
-      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 58
           modType: 0
           value: 1
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0

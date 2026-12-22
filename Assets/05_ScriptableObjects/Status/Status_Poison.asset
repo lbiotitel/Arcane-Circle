@@ -21,13 +21,14 @@ MonoBehaviour:
   colorPriority: 2
   duration: 9999
   maxStacks: 0
+  stackStat: 0
   cooldown: 0
-  dealsDamage: 1
+  isDamageOverTime: 1
   damageKind: 2
   takenStat: 41
   modifiers: []
   flags: 0
-  moveOnBreak: 0
+  isMovingOnBreak: 0
   movePick: 0
   hasCombo: 0
   comboWith: 0

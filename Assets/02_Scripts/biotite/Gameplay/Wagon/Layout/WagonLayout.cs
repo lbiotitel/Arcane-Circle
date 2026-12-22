@@ -104,7 +104,7 @@ namespace WagonSystem
             storage.RemoveAt(storageIndex);
             PlacedPart part = new PlacedPart(data, position, rotation) { Growth = stored.Growth };
             Board.Add(part);
-            foreach (StatModifier stat in stored.Boosts) EffectBank.Of(part).PartBoosts.AddRun(stat);
+            foreach (StatModifier stat in stored.Boosts) EffectBank.Of(part).StatBoosts.AddRunBoost(stat);
             NotifyChanged();
             return true;
         }
@@ -115,14 +115,14 @@ namespace WagonSystem
         /// <param name="rotation">회전 단계</param>
         /// <param name="growth">성장 횟수 (1보다 작으면 1)</param>
         /// <param name="keptShield">다음 대결로 가져갈 보호막</param>
-        /// <param name="boosts">판이 끝날 때까지 남는 강화, 없으면 null</param>
+        /// <param name="boosts">게임이 끝날 때까지 남는 강화, 없으면 null</param>
         /// <returns>놓았는지</returns>
         public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, double keptShield = 0d, IReadOnlyList<StatModifier> boosts = null)
         {
             if (!Board.CanPlace(piece, position, rotation)) return false;
             PlacedPart part = new PlacedPart(piece, position, rotation) { Growth = Mathf.Max(1, growth), KeptShield = keptShield };
             Board.Add(part);
-            if (boosts != null) foreach (StatModifier stat in boosts) EffectBank.Of(part).PartBoosts.AddRun(stat);
+            if (boosts != null) foreach (StatModifier stat in boosts) EffectBank.Of(part).StatBoosts.AddRunBoost(stat);
             NotifyChanged();
             return true;
         }
@@ -147,7 +147,7 @@ namespace WagonSystem
         public bool TryUninstall(PlacedPart part)
         {
             if (!Board.Placed.Contains(part) || !Board.CanLift(part)) return false;
-            storage.Add(new StoredPart(part, EffectBank.Of(part).PartBoosts.Run));   // 내리면 통장이 없어지니 먼저 옮긴다
+            storage.Add(new StoredPart(part, EffectBank.Of(part).StatBoosts.RunBoosts));   // 내리면 통장이 없어지니 먼저 옮긴다
             Board.Remove(part);
             NotifyChanged();
             return true;

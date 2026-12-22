@@ -23,7 +23,7 @@ namespace WagonSystem
         public StatusHolder Status => Part.PartDuelState.Status;
         public EffectBank EffectBank { get; private set; }              // 두 마차의 효과를 보관하는 은행
         public EffectAccount EffectAccount => EffectBank.Of(Part);      // 이 기물의 효과 통장
-        public PartBoosts Boosts => EffectAccount.PartBoosts;
+        public StatBoosts Boosts => EffectAccount.StatBoosts;
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
@@ -255,7 +255,7 @@ namespace WagonSystem
             double before = Hp;
             double left = Restore(amount);
             OnHpChanged?.Invoke(this);
-            if (Hp > before) duelEventQueue.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
+            if (Hp > before) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
             double extra = Math.Min(left, healDraft.ShieldLimit - Shield);
             if (extra > 0d && Hp > 0d) AddShield(extra);
         }
@@ -295,7 +295,7 @@ namespace WagonSystem
         {
             if (Hp <= 0d || amount <= 0d) return;
             SetShield(Shield + amount);
-            duelEventQueue.Raise(new DuelEvent(ETrigger.Shielded, side, Part, Position, null, amount));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Shielded, side, Part, Position, null, amount));
         }
 
         /// <summary>보호막 양을 바꾸고, 있고 없음에 맞춰 보호막 상태를 걸거나 푼다.</summary>

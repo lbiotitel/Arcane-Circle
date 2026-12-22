@@ -8,7 +8,7 @@ namespace WagonSystem
 
     // 이웃이 받는 피해를 나눠 받음
     [Serializable]
-    public class GuardNeighborPassive : PassiveEffect
+    public class GuardNeighborPassiveEffect : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 받을 비율
 
@@ -33,7 +33,7 @@ namespace WagonSystem
 
     // 병사가 쓰러질 피해를 한 번 버티고, 그 뒤 더 세게 때림
     [Serializable]
-    public class SurviveOncePassive : PassiveEffect
+    public class SurviveOncePassiveEffect : PassiveEffect
     {
         [SerializeField, Min(0f)] private float bonus;   // 버틴 뒤 늘어날 피해
 
@@ -65,7 +65,7 @@ namespace WagonSystem
 
     // 독이 많이 쌓인 기물이 더 아프게 맞음
     [Serializable]
-    public class PoisonWeaknessPassive : PassiveEffect
+    public class PoisonWeaknessPassiveEffect : PassiveEffect
     {
         [SerializeField, Min(1)] private int stacks = 20;   // 필요한 독 겹 수
         [SerializeField, Min(0f)] private float ratio;      // 늘어날 받는 피해
@@ -90,7 +90,7 @@ namespace WagonSystem
 
     // 이웃이 받을 상태이상을 대신 받음
     [Serializable]
-    public class TakeStatusPassive : PassiveEffect
+    public class TakeStatusPassiveEffect : PassiveEffect
     {
         /// <summary>상태이상이 걸릴 때: 패시브를 가진 기물이 대신 받는다.</summary>
         /// <param name="giver">패시브를 가진 기물</param>
@@ -111,7 +111,7 @@ namespace WagonSystem
 
     // 부식된 기물의 회복을 줄임
     [Serializable]
-    public class CorrodeHealCutPassive : PassiveEffect
+    public class CorrodeHealCutPassiveEffect : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
 
@@ -133,7 +133,7 @@ namespace WagonSystem
 
     // 넘친 회복이 보호막이 됨
     [Serializable]
-    public class OverhealShieldPassive : PassiveEffect
+    public class OverhealShieldPassiveEffect : PassiveEffect
     {
         [SerializeField, Range(0f, 1f)] private float maxRatio;   // 채울 수 있는 보호막 (최대 체력 비율), 0이면 제한 없음
 

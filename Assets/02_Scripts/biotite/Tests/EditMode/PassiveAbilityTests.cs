@@ -133,7 +133,7 @@ namespace RunSystem.Tests
         public void StatPassive_Receiver_SplitsBetweenPieceAndUnit(EStatReceiver receiver, EStatType type, int toPiece, int toUnit)
         {
             WagonPartData piece = Piece();
-            StatPassive effect = new StatPassive();
+            StatPassiveEffect effect = new StatPassiveEffect();
             SetField(effect, "stat", new StatModifier(type, EStatModType.PercentAdd, 0.2d));
             SetField(effect, "receiver", receiver);
             SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
@@ -157,7 +157,7 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.Healthier, EStatus.Burn, 1, EStatus.Slow, 0d)]
         public void AttackBonus_ModifyShot_OnlyWhenTargetMatches(EAttackCondition kind, EStatus wanted, int count, EStatus given, double expected)
         {
-            AttackBonusPassive effect = new AttackBonusPassive();
+            AttackBonusPassiveEffect effect = new AttackBonusPassiveEffect();
             SetField(effect, "condition", kind);
             SetField(effect, "status", wanted);
             SetField(effect, "count", count);
@@ -214,7 +214,7 @@ namespace RunSystem.Tests
             for (int i = 0; i < 50; i++)
             {
                 AttackDraft draft = NewDraft(1);
-                new CoinFlipPassive().ModifyAttack(draft, 1d);
+                new CoinFlipPassiveEffect().ModifyAttack(draft, 1d);
                 Assert.That(draft.Get(EStatType.Damage, 1d), Is.EqualTo(2d).Or.EqualTo(0.5d));
             }
         }
@@ -231,7 +231,7 @@ namespace RunSystem.Tests
             stats.AddStat(new ModifierStat(EStatType.AttackRange, 10d));
             AttackDraft draft = new AttackDraft();
             draft.Reset(target, Vector3.zero, stats, 1d, 1d, 1);
-            new ScatterShotPassive().ModifyAttack(draft, 1d);
+            new ScatterShotPassiveEffect().ModifyAttack(draft, 1d);
             Assert.AreEqual(expected, draft.Pellets);
         }
 
@@ -239,7 +239,7 @@ namespace RunSystem.Tests
         [Test]
         public void CriticalBuildup_ModifyShot_GrowsSinceLastCritical()
         {
-            CriticalBuildupPassive effect = new CriticalBuildupPassive();
+            CriticalBuildupPassiveEffect effect = new CriticalBuildupPassiveEffect();
             SetField(effect, "chance", 0.05f);
             AttackDraft draft = NewDraft(4);
             draft.SinceCritical = 3;
@@ -252,7 +252,7 @@ namespace RunSystem.Tests
         [TestCase(6d, false)]
         public void Execute_ModifyShot_OnlyWeakPart(double left, bool kills)
         {
-            ExecutePassive effect = new ExecutePassive();
+            ExecutePassiveEffect effect = new ExecutePassiveEffect();
             SetField(effect, "threshold", 0.25f);
             PartBody target = Body(20d);
             target.Absorb(20d - left);
@@ -266,7 +266,7 @@ namespace RunSystem.Tests
         public void Shot_Begin_ClearsPreviousChanges()
         {
             AttackDraft draft = NewDraft(1);
-            foreach (PassiveEffect effect in new PassiveEffect[] { new CoinFlipPassive(), new DoubleShotPassive(), new FreeCriticalShotPassive() }) effect.ModifyAttack(draft, 1d);
+            foreach (PassiveEffect effect in new PassiveEffect[] { new CoinFlipPassiveEffect(), new DoubleShotPassiveEffect(), new FreeCriticalShotPassiveEffect() }) effect.ModifyAttack(draft, 1d);
             Assert.IsTrue(draft.Pellets == 2 && draft.IsCriticalFree);
             draft.Reset(null, Vector3.zero, null, 1d, 1d, 2);
             Assert.IsTrue(draft.Pellets == 1 && !draft.IsCriticalFree);
@@ -282,9 +282,9 @@ namespace RunSystem.Tests
         }
 
         // 피해를 올리는 공격 보너스 효과를 만든다
-        private static AttackBonusPassive Bonus(EAttackCondition condition, int count, float max, EStatModType modType, double value)
+        private static AttackBonusPassiveEffect Bonus(EAttackCondition condition, int count, float max, EStatModType modType, double value)
         {
-            AttackBonusPassive effect = new AttackBonusPassive();
+            AttackBonusPassiveEffect effect = new AttackBonusPassiveEffect();
             SetField(effect, "condition", condition);
             SetField(effect, "count", count);
             SetField(effect, "max", max);
@@ -312,7 +312,7 @@ namespace RunSystem.Tests
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            SetField(first, "passives", new List<PassiveAbility> { Passive(new WideReachPassive()) });
+            SetField(first, "passives", new List<PassiveAbility> { Passive(new WideReachPassiveEffect()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
             layout.EffectBank.RefreshPassives(layout.Board);
@@ -414,7 +414,7 @@ namespace RunSystem.Tests
         public void Evolve_TransformEffect_ChangesAfterRounds()
         {
             WagonPartData result = Piece();
-            TransformPassive effect = new TransformPassive();
+            TransformPassiveEffect effect = new TransformPassiveEffect();
             SetField(effect, "result", result);
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
@@ -433,11 +433,11 @@ namespace RunSystem.Tests
         public void PowerUp_ScalesPassive_ExceptFixedStat()
         {
             WagonPartData booster = Piece();
-            AbilityPowerPassive power = new AbilityPowerPassive();
+            AbilityPowerPassiveEffect power = new AbilityPowerPassiveEffect();
             SetField(power, "ratio", 1f);
             SetField(booster, "passives", new List<PassiveAbility> { Passive(power, ENeighborArea.Adjacent) });
             WagonPartData piece = Piece();
-            StatPassive cap = Stat(EStatType.DamageCap, 15d);
+            StatPassiveEffect cap = Stat(EStatType.DamageCap, 15d);
             SetField(cap, "isPowerIgnored", true);
             SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Thorns, 2d)), Passive(cap) });
             Place(booster, 2, 2);
@@ -451,7 +451,7 @@ namespace RunSystem.Tests
         [Test]
         public void EnemyPassive_HitsRivalOnly_UntilGiverBreaks()
         {
-            PoisonWeaknessPassive frailty = new PoisonWeaknessPassive();
+            PoisonWeaknessPassiveEffect frailty = new PoisonWeaknessPassiveEffect();
             SetField(frailty, "ratio", 0.5f);
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(frailty, ENeighborArea.Enemies) });
@@ -476,7 +476,7 @@ namespace RunSystem.Tests
         [TestCase(EStatCondition.FewerThanEnemy, 0)]
         public void EnemyStatPassive_Condition_SeenFromGiver(EStatCondition condition, int expected)
         {
-            StatPassive curse = Stat(EStatType.Attack, -1d);
+            StatPassiveEffect curse = Stat(EStatType.Attack, -1d);
             SetField(curse, "condition", condition);
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(curse, ENeighborArea.Enemies) });
@@ -496,7 +496,7 @@ namespace RunSystem.Tests
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Attack, 2d)) });
             PlacedPart part = Place(piece, 2, 2);
-            layout.EffectBank.Of(part).PartBoosts.AddDuel(new StatModifier(EStatType.Attack, EStatModType.Flat, 3d), 0f);
+            layout.EffectBank.Of(part).StatBoosts.AddDuelBoost(new StatModifier(EStatType.Attack, EStatModType.Flat, 3d), 0f);
             layout.EffectBank.RefreshPassives(layout.Board);
             layout.EffectBank.RefreshPassives(layout.Board);
             CollectionAssert.AreEquivalent(new[] { 2d, 3d }, PieceStats(part).ConvertAll(stat => stat.Value));
@@ -506,7 +506,7 @@ namespace RunSystem.Tests
         [Test]
         public void Grow_GrowingStat_UpdatesAccount()
         {
-            StatPassive growing = Stat(EStatType.Attack, 2d);
+            StatPassiveEffect growing = Stat(EStatType.Attack, 2d);
             SetField(growing, "isGrowing", true);
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(growing) });
@@ -519,10 +519,10 @@ namespace RunSystem.Tests
         [Test]
         public void GuardPassives_PointToGiver()
         {
-            GuardNeighborPassive share = new GuardNeighborPassive();
+            GuardNeighborPassiveEffect share = new GuardNeighborPassiveEffect();
             SetField(share, "ratio", 0.5f);
             WagonPartData wall = Piece();
-            SetField(wall, "passives", new List<PassiveAbility> { Passive(share, ENeighborArea.Adjacent), Passive(new TakeStatusPassive(), ENeighborArea.Adjacent) });
+            SetField(wall, "passives", new List<PassiveAbility> { Passive(share, ENeighborArea.Adjacent), Passive(new TakeStatusPassiveEffect(), ENeighborArea.Adjacent) });
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
@@ -546,9 +546,9 @@ namespace RunSystem.Tests
         }
 
         // 더하는 스탯 효과를 만든다
-        private static StatPassive Stat(EStatType type, double value)
+        private static StatPassiveEffect Stat(EStatType type, double value)
         {
-            StatPassive effect = new StatPassive();
+            StatPassiveEffect effect = new StatPassiveEffect();
             SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
             return effect;
         }
@@ -615,7 +615,7 @@ namespace RunSystem.Tests
         {
             AttackDraft draft = NewDraft(1);
             draft.SpeedRate = rate;
-            new SplitShotPassive().ModifyAttack(draft, 1d);
+            new SplitShotPassiveEffect().ModifyAttack(draft, 1d);
             Assert.AreEqual(isSplit, draft.IsSplit);
         }
 
@@ -624,7 +624,7 @@ namespace RunSystem.Tests
         [TestCase(0f, 50d)]
         public void Overheal_Heal_CapsShieldAtRatio(float maxRatio, double expected)
         {
-            OverhealShieldPassive effect = new OverhealShieldPassive();
+            OverhealShieldPassiveEffect effect = new OverhealShieldPassiveEffect();
             SetField(effect, "maxRatio", maxRatio);
             HealDraft draft = new HealDraft();
             draft.Reset(Body(20d));
@@ -657,8 +657,8 @@ namespace RunSystem.Tests
         public void GrowRune_Grow_AddsExtraGrowthToGrowingRune()
         {
             WagonPartData tablet = Piece();
-            SetField(tablet, "passives", new List<PassiveAbility> { Passive(new GrowRunePassive()) });
-            StatPassive growing = Stat(EStatType.Thorns, 1d);
+            SetField(tablet, "passives", new List<PassiveAbility> { Passive(new GrowRunePassiveEffect()) });
+            StatPassiveEffect growing = Stat(EStatType.Thorns, 1d);
             SetField(growing, "isGrowing", true);
             WagonPartData rune = Piece();
             SetField(rune, "kind", EWagonPartKind.Rune);

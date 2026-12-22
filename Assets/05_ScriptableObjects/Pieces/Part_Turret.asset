@@ -28,13 +28,14 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 4
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -47,9 +48,9 @@ MonoBehaviour:
     - rid: 5861278118620168853
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 6390353879604442013, guid: 2a018549fb6010244b1e108715b383a8, type: 3}
   attack: {fileID: 11400000, guid: 0789c613d4570e941846d991d53e2300, type: 2}
@@ -88,7 +89,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168853
-      type: {class: AttackBonusPassive, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 8
         status: 0

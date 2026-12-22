@@ -116,8 +116,8 @@ namespace RunSystem.Tests
             PlacedPart restored = RestoreTower(effectBank, JsonUtility.ToJson(saved), tower);
             Assert.AreEqual(5, restored.Growth);
             Assert.AreEqual(30d, restored.KeptShield);
-            Assert.AreEqual(1, effectBank.Of(restored).PartBoosts.Run.Count);
-            Assert.AreEqual(boost, effectBank.Of(restored).PartBoosts.Run[0]);
+            Assert.AreEqual(1, effectBank.Of(restored).StatBoosts.RunBoosts.Count);
+            Assert.AreEqual(boost, effectBank.Of(restored).StatBoosts.RunBoosts[0]);
         }
 
         // 성장 정보가 없는 옛 JSON은 갓 놓은 기물로 돌아온다
@@ -131,7 +131,7 @@ namespace RunSystem.Tests
             PlacedPart restored = RestoreTower(effectBank, json, tower);
             Assert.AreEqual(1, restored.Growth);
             Assert.AreEqual(0d, restored.KeptShield);
-            Assert.IsEmpty(effectBank.Of(restored).PartBoosts.Run);
+            Assert.IsEmpty(effectBank.Of(restored).StatBoosts.RunBoosts);
         }
 
         // 마차 초기 데이터를 읽는다

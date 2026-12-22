@@ -24,7 +24,7 @@ namespace WagonSystem
         public void Capture(WagonLayout layout)
         {
             parts.Clear();
-            foreach (PlacedPart part in layout.Placed) parts.Add(new PartSnapshot(part, layout.EffectBank.Of(part).PartBoosts.Run));
+            foreach (PlacedPart part in layout.Placed) parts.Add(new PartSnapshot(part, layout.EffectBank.Of(part).StatBoosts.RunBoosts));
         }
 
         /// <summary>빈 조립 모델에 적힌 기물을 놓는다 (바닥이 되는 판자부터, 이어진 순서대로).</summary>

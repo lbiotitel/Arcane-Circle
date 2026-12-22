@@ -67,8 +67,8 @@ namespace WagonSystem
         /// <param name="homeless">자리가 안 맞은 새 기물을 담을 목록</param>
         private void Replace(List<PlacedPart> parts, WagonPartData result, HashSet<PlacedPart> made, List<StoredPart> homeless)
         {
-            PartBoosts merged = new PartBoosts();   // 재료를 내리면 통장이 없어지니 먼저 모은다
-            foreach (PlacedPart part in parts) foreach (StatModifier stat in board.EffectBank.Of(part).PartBoosts.Run) merged.AddRun(stat);
+            StatBoosts merged = new StatBoosts();   // 재료를 내리면 통장이 없어지니 먼저 모은다
+            foreach (PlacedPart part in parts) foreach (StatModifier stat in board.EffectBank.Of(part).StatBoosts.RunBoosts) merged.AddRunBoost(stat);
             foreach (PlacedPart part in parts) board.Remove(part);
             PlacedPart created = new PlacedPart(result, parts[0].Position, parts[0].Rotation);
             foreach (PlacedPart spot in parts)
@@ -79,12 +79,12 @@ namespace WagonSystem
                     created.Position = spot.Position;
                     created.Rotation = (spot.Rotation + i) % 4;
                     board.Add(created);
-                    foreach (StatModifier stat in merged.Run) board.EffectBank.Of(created).PartBoosts.AddRun(stat);
+                    foreach (StatModifier stat in merged.RunBoosts) board.EffectBank.Of(created).StatBoosts.AddRunBoost(stat);
                     made.Add(created);
                     return;
                 }
             }
-            homeless.Add(new StoredPart(created, merged.Run));
+            homeless.Add(new StoredPart(created, merged.RunBoosts));
         }
 
         #endregion

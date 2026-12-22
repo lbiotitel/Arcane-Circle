@@ -18,8 +18,6 @@ MonoBehaviour:
   description: "\uB9C8\uCC28 \uBC14\uB2E5\uC744 \uB113\uD78C\uB2E4 (2\uCE78)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 0
   icon: {fileID: 21300000, guid: dd417140320f06544af1d4b4f2b5aa5d, type: 3}
   blockIcon: {fileID: 21300000, guid: 4e06fbeb06dfe6841b75816d5e1cbba1, type: 3}
@@ -31,11 +29,12 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 0
   stats: []
-  rules: []
+  passives: []
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels: []
   references:
     version: 2

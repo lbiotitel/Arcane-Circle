@@ -38,7 +38,7 @@ namespace WagonSystem
                 sum += roll;
                 if (i == 0) first = roll;
                 else isSame &= roll == first;
-                context.Raise(ETrigger.DiceRolled, context.Position, amount: roll);
+                context.EnqueueEvent(ETrigger.DiceRolled, context.Position, amount: roll);
                 if (count > 1) continue;
                 perPip?.Run(context.Times(roll));
                 if (roll == 1) lowest?.Run(context);

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -10,7 +9,7 @@ namespace WagonSystem
     {
         [SerializeField, Min(0)] private int add = 1;   // 부대에 더할 병사 수
         [SerializeField, Min(0)] private int max;    // 늘릴 수 있는 최대, 0이면 제한 없음
-        [SerializeField, FormerlySerializedAs("doubles")] private bool isDoubling;       // 더하는 대신 부대를 2배로 할지
+        [SerializeField] private bool isDoubling;       // 더하는 대신 부대를 2배로 할지
 
         public override bool IsTargetShown => true;
 

@@ -366,19 +366,19 @@ namespace RunSystem
             IStatusTarget striker = attacker?.Striker;
             bool counted = result.HitWeight > 0;
             double dealt = result.Amount * result.HitWeight;   // 빔은 첫 타격에서 한 번 뿜는 피해를 모두 센다
-            if (body != null && dealt > 0d) duelEventQueue.Raise(new DuelEvent(ETrigger.Hurt, hurtSide, body.Part, body.Position, striker, dealt));
+            if (body != null && dealt > 0d) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Hurt, hurtSide, body.Part, body.Position, striker, dealt));
             if (body != null && dealt > 0d) ShareToLink(hurtSide, dealt);
             if (result.IsStatus || attacker == null || !Owns(side == EDuelSide.Player ? playerWagonController : enemyWagonController, attacker.Part)) return;
             Unit dealer = attacker as Unit;
             if (dealer != null) dealer.Leech(result.Amount);
-            if (killed) duelEventQueue.Raise(new DuelEvent(ETrigger.Killed, side, attacker.Part, target.Position, target, unit: dealer));
-            if (killed && target is Unit flyer && flyer.IsAirborne) duelEventQueue.Raise(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target, unit: dealer));
-            if (counted && body != null) duelEventQueue.Raise(new DuelEvent(ETrigger.Struck, hurtSide, body.Part, body.Position, striker));
+            if (killed) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Killed, side, attacker.Part, target.Position, target, unit: dealer));
+            if (killed && target is Unit flyer && flyer.IsAirborne) duelEventQueue.Enqueue(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target, unit: dealer));
+            if (counted && body != null) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Struck, hurtSide, body.Part, body.Position, striker));
             if (dealer == null || dealer.Piece == dealer.EffectAccount.UnitPiece)
             {
-                if (counted) duelEventQueue.Raise(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, dealt, unit: dealer));
-                if (counted && result.IsCritical) duelEventQueue.Raise(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target, unit: dealer));
-                if (killed && body != null) duelEventQueue.Raise(new DuelEvent(ETrigger.Destroyed, side, attacker.Part, target.Position, target, unit: dealer));
+                if (counted) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, dealt, unit: dealer));
+                if (counted && result.IsCritical) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target, unit: dealer));
+                if (killed && body != null) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Destroyed, side, attacker.Part, target.Position, target, unit: dealer));
             }
             if (counted) DealThorns(hurtSide, target, striker);
         }
@@ -420,7 +420,7 @@ namespace RunSystem
             if (body.Shield > 0d) thorns += body.EffectAccount.Get(EStatType.ShieldThorns);
             if (thorns <= 0d || !(striker is IDamageable victim) || !striker.IsTargetable) return;
             victim.TakeDamage(DamageContext.Fixed(thorns, owner));
-            duelEventQueue.Raise(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, thorns));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, thorns));
         }
 
         /// <summary>막은 공격의 피해를 공격자에게 돌려준다.</summary>

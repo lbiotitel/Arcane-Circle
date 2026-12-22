@@ -34,7 +34,7 @@ namespace WagonSystem
             for (int i = 0; i < GetCount(context.Scale); i++)
             {
                 Unit unit = context.WagonController.Army.Spawn(context.Owner, piece, context.OwnerBody.PartAction?.UnitBonusStats, point, root.rotation, false, size, strength);
-                if (unit != null && mode == ESummonMode.Revive) context.Raise(ETrigger.UnitRevived, unit.Position, unit, unit: unit);
+                if (unit != null && mode == ESummonMode.Revive) context.EnqueueEvent(ETrigger.UnitRevived, unit.Position, unit, unit: unit);
             }
         }
 

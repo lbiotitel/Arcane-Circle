@@ -127,6 +127,6 @@ MonoBehaviour:
         mode: 0
         amount: 2
     - rid: 5861278188686016658
-      type: {class: SplitShotPassive, ns: WagonSystem, asm: Game}
+      type: {class: SplitShotPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         speedRate: 2

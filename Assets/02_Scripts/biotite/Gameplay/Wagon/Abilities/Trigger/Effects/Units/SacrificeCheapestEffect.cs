@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -9,7 +8,7 @@ namespace WagonSystem
     public class SacrificeCheapestEffect : TriggerEffect
     {
         [SerializeField, Min(1f)] private double multiplier = 2d;   // 이어받은 능력의 배율
-        [SerializeField, FormerlySerializedAs("inherits")] private bool isInheriting = true;              // 부순 기물의 능력을 이어받을지
+        [SerializeField] private bool isInheriting = true;              // 부순 기물의 능력을 이어받을지
 
         public override bool IsTargetShown => true;
 

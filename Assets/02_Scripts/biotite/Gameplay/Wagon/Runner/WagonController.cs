@@ -4,14 +4,13 @@ using Combat;
 using RunSystem;
 using Stats;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
     // 마차 겉모습, 조립 모델대로 이동 요새와 기물을 세워 싸우게 하고 일어난 일을 알린다 (움직임과 연출은 WagonAnimationController가 맡는다)
     public class WagonController : MonoBehaviour
     {
-        [SerializeField, FormerlySerializedAs("body")] private Transform modelRoot;   // 흔들릴 차체, 만든 모형은 여기 아래에 둔다
+        [SerializeField] private Transform modelRoot;   // 흔들릴 차체, 만든 모형은 여기 아래에 둔다
         public Transform ModelRoot => modelRoot;
         public WagonAnimationController Animation { get; private set; }   // 차체 움직임과 기물 연출
         private RunnerTreadmill treadmill;         // 흐른 거리를 주는 배경
@@ -220,7 +219,7 @@ namespace WagonSystem
             body.PartAction?.SetActive(false);
             CombatStats.Refresh();
             Animation.PlayBreak(body);
-            DuelEventQueue.Raise(new DuelEvent(ETrigger.Broken, Wagon.Side, body.Part, body.Position, body));
+            DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Broken, Wagon.Side, body.Part, body.Position, body));
             MoveStatuses(body);
         }
 
@@ -244,7 +243,7 @@ namespace WagonSystem
             revived.PartAction?.SetActive(isFiring);
             CombatStats.Refresh();
             Animation.PlayTrigger(revived);
-            DuelEventQueue.Raise(new DuelEvent(ETrigger.Revived, Wagon.Side, revived.Part, revived.Position));
+            DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Revived, Wagon.Side, revived.Part, revived.Position));
         }
 
         /// <summary>무너진 모양과 그을림을 되돌리고 이웃 보너스를 다시 건다.</summary>
@@ -266,7 +265,7 @@ namespace WagonSystem
         /// <param name="amount">쓴 양</param>
         private void HandleEnergySpent(double amount)
         {
-            DuelEventQueue.Raise(new DuelEvent(ETrigger.EnergySpent, Wagon.Side, null, Wagon.Position, null, amount));
+            DuelEventQueue.Enqueue(new DuelEvent(ETrigger.EnergySpent, Wagon.Side, null, Wagon.Position, null, amount));
         }
 
         /// <summary>막사의 병사가 맞았음을 알린다.</summary>

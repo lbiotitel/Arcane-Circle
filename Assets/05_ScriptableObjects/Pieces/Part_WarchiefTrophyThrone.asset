@@ -17,7 +17,7 @@ MonoBehaviour:
   grade: 4
   description: "\uC801 \uAE30\uBB3C\uC774 \uBD80\uC11C\uC9C8 \uB54C\uB9C8\uB2E4:
     \uBAA8\uB4E0 \uB9C9\uC0AC \uC989\uC2DC \uBC1C\uB3D9, \uBAA8\uB4E0 \uD3EC\uD0D1\xB7\uB9C9\uC0AC
-    \uACF5\uACA9\uB825 +1% (\uD310 \uB05D\uAE4C\uC9C0)"
+    \uACF5\uACA9\uB825 +1% (\uAC8C\uC784 \uB05D\uAE4C\uC9C0)"
   price: 10
   prefab: {fileID: 0}
   faction: 1
@@ -33,23 +33,25 @@ MonoBehaviour:
   - {x: 1, y: 1}
   hp: 60
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 2
     triggerSide: 1
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -57,11 +59,11 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 08000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448653
   - trigger: 2
@@ -69,16 +71,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -86,17 +90,17 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 0100000008000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448654
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 106085823414840596, guid: 15e2a211c643c734db1a11546a51611a, type: 3}
   references:
@@ -132,5 +136,5 @@ MonoBehaviour:
           modType: 1
           value: 0.01
         duration: 0
-        wholeRun: 1
+        isWholeRun: 1
         max: 0

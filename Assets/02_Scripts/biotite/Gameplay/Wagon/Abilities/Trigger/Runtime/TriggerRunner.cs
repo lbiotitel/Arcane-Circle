@@ -41,7 +41,7 @@ namespace WagonSystem
             enemy.Layout.EffectBank.SetRival(enemy.Layout.Board, player.Layout.Board);
             foreach (DuelTeam team in teams) team.BeginDuel();
             foreach (DuelTeam team in teams) triggerList.AddTeam(team);
-            foreach (DuelTeam team in teams) DuelEventQueue.Raise(new DuelEvent(ETrigger.DuelStart, team.Side, null, Vector3.zero));
+            foreach (DuelTeam team in teams) DuelEventQueue.Enqueue(new DuelEvent(ETrigger.DuelStart, team.Side, null, Vector3.zero));
         }
 
         /// <summary>남은 사건과 능력을 버리고 이번 대결에만 쓰는 강화를 지운다.</summary>
@@ -68,7 +68,7 @@ namespace WagonSystem
         {
             if (!isActive) return;
             DuelEventQueue.Advance(deltaTime);
-            while (DuelEventQueue.TryTake(out DuelEvent duelEvent, out int depth)) Handle(duelEvent, depth);
+            while (DuelEventQueue.TryDequeue(out DuelEvent duelEvent, out int depth)) Handle(duelEvent, depth);
             TickDelayed();
             TickTimers(deltaTime);
             for (int i = 0; i < teams.Length && isActive; i++) teams[i].TickBoosts(deltaTime);
@@ -84,7 +84,8 @@ namespace WagonSystem
                 RunningTrigger runningTrigger = triggerList[i];
                 if (!runningTrigger.ReactsTo(duelEvent) || !runningTrigger.Ability.Condition.IsMet(CreateContext(runningTrigger, duelEvent, null))) continue;
                 double amount = runningTrigger.Ability.IsAmountBased ? duelEvent.Amount : GetTimes(duelEvent);
-                if (runningTrigger.TryCount(amount, depth > 0, Clock)) TryFire(runningTrigger, duelEvent, depth);
+                if (runningTrigger.TryCount(amount, depth > 0, Clock)) 
+                    TryFire(runningTrigger, duelEvent, depth);
             }
         }
 
@@ -154,7 +155,7 @@ namespace WagonSystem
             int times = runningTrigger.Owner == null || runningTrigger.Ability.IsAction ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);   // 본 행동은 되풀이하지 않는다
             for (int i = 0; i < times; i++) foreach (TriggerEffect effect in runningTrigger.Ability.Effects) if (isActive) effect.Run(context);
             FireReplays();
-            if (isActive && CountsAsActivation(runningTrigger)) DuelEventQueue.Raise(new DuelEvent(ETrigger.Activated, runningTrigger.Team.Side, runningTrigger.Owner, duelEvent.Position));
+            if (isActive && CountsAsActivation(runningTrigger)) DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Activated, runningTrigger.Team.Side, runningTrigger.Owner, duelEvent.Position));
             DuelEventQueue.ApplyingDepth = previousDepth;
         }
 

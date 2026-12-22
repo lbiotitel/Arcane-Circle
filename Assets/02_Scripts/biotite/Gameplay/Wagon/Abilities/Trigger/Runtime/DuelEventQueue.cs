@@ -38,7 +38,7 @@ namespace WagonSystem
 
         /// <summary>사건을 줄에 넣는다 (대결 중이 아니거나 연쇄가 너무 깊으면 버린다).</summary>
         /// <param name="duelEvent">일어난 사건</param>
-        public void Raise(DuelEvent duelEvent)
+        public void Enqueue(DuelEvent duelEvent)
         {
             if (!isOpen || ApplyingDepth + 1 > MAX_DEPTH) return;
             pending.Enqueue((duelEvent, ApplyingDepth + 1, Clock + CHAIN_DELAY));
@@ -48,7 +48,7 @@ namespace WagonSystem
         /// <param name="duelEvent">꺼낸 사건</param>
         /// <param name="depth">사건의 연쇄 단계</param>
         /// <returns>꺼냈는지</returns>
-        public bool TryTake(out DuelEvent duelEvent, out int depth)
+        public bool TryDequeue(out DuelEvent duelEvent, out int depth)
         {
             duelEvent = default;
             depth = 0;
