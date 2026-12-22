@@ -49,6 +49,8 @@ namespace WagonSystem
         private readonly List<Transform> slots = new List<Transform>();
         private readonly List<WagonPartData> shown = new List<WagonPartData>();   // 자리마다 지금 세운 기물, 빈 자리는 null
 
+        #region 준비와 정리
+
         /// <summary>거북을 한 번 만든다.</summary>
         private void Awake()
         {
@@ -68,12 +70,45 @@ namespace WagonSystem
             treadmill.OnScrolled -= Walk;
         }
 
+        /// <summary>등딱지를 놓고 아래에 배, 앞뒤에 머리와 꼬리, 위에 짐, 양옆에 다리를 단다.</summary>
+        private void BuildFortress()
+        {
+            Vector2 half = (Vector2)deckSize * (WagonGrid.CELL_SIZE * 0.5f);
+            Spawn(fortress.DeckModel, Vector3.up * fortress.DeckBottom);
+            Spawn(fortress.HullModel, Vector3.up * fortress.HullBottom);
+            Spawn(fortress.FrontModel, new Vector3(0f, fortress.HullBottom, fortress.FrontTrimZ(half.y)));
+            tail = Spawn(fortress.BackModel, new Vector3(0f, fortress.HullBottom, fortress.BackTrimZ(-half.y)));
+            cargo = Spawn(cargoModel, Vector3.up * fortress.DeckTop);
+            drive = FortressDrive.Create(fortress, transform, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
+        }
+
+        #endregion
+
+        #region 상인이 오가기
+
         /// <summary>간 만큼 다리를 움직인다.</summary>
         /// <param name="step">이번에 간 거리 (m)</param>
         private void Walk(float step)
         {
             drive.Advance(step);
         }
+
+        /// <summary>요새를 치운다.</summary>
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>꼬리의 방울을 흔든다.</summary>
+        public void RingBell()
+        {
+            tail.DOComplete();
+            tail.DOPunchRotation(Vector3.up * BELL_SWING, BELL_DURATION).SetLink(tail.gameObject);
+        }
+
+        #endregion
+
+        #region 물건 보여 주기
 
         /// <summary>요새를 보이고 바뀐 자리의 기물만 다시 세운다.</summary>
         /// <param name="offers">진열 기물, 팔린 자리는 null</param>
@@ -88,12 +123,6 @@ namespace WagonSystem
                 foreach (Transform child in slots[i]) Destroy(child.gameObject);
                 if (offers[i] != null) BuildPiece(slots[i], offers[i]);
             }
-        }
-
-        /// <summary>요새를 치운다.</summary>
-        public void Hide()
-        {
-            gameObject.SetActive(false);
         }
 
         /// <summary>끌고 있는 진열 기물을 자리에서 숨긴다.</summary>
@@ -115,13 +144,6 @@ namespace WagonSystem
             cargo.DOPunchScale(Vector3.one * CARGO_PUNCH, TAKE_DURATION).SetDelay(TAKE_DURATION * 0.7f).SetLink(cargo.gameObject);
         }
 
-        /// <summary>꼬리의 방울을 흔든다.</summary>
-        public void RingBell()
-        {
-            tail.DOComplete();
-            tail.DOPunchRotation(Vector3.up * BELL_SWING, BELL_DURATION).SetLink(tail.gameObject);
-        }
-
         /// <summary>진열 자리 가운데를 구한다.</summary>
         /// <param name="index">진열 칸 번호</param>
         /// <returns>바닥 윗면의 월드 좌표</returns>
@@ -138,17 +160,9 @@ namespace WagonSystem
             return WagonGrid.CELL_SIZE * slots[index].localScale.x;
         }
 
-        /// <summary>등딱지를 놓고 아래에 배, 앞뒤에 머리와 꼬리, 위에 짐, 양옆에 다리를 단다.</summary>
-        private void BuildFortress()
-        {
-            Vector2 half = (Vector2)deckSize * (WagonGrid.CELL_SIZE * 0.5f);
-            Spawn(fortress.DeckModel, Vector3.up * fortress.DeckBottom);
-            Spawn(fortress.HullModel, Vector3.up * fortress.HullBottom);
-            Spawn(fortress.FrontModel, new Vector3(0f, fortress.HullBottom, fortress.FrontTrimZ(half.y)));
-            tail = Spawn(fortress.BackModel, new Vector3(0f, fortress.HullBottom, fortress.BackTrimZ(-half.y)));
-            cargo = Spawn(cargoModel, Vector3.up * fortress.DeckTop);
-            drive = FortressDrive.Create(fortress, transform, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
-        }
+        #endregion
+
+        #region 진열대 만들기
 
         /// <summary>모형 하나를 요새 아래에 놓는다.</summary>
         /// <param name="model">모형 프리팹</param>
@@ -228,5 +242,7 @@ namespace WagonSystem
             block.SetColor("_BaseColor", color);
             boxRenderer.SetPropertyBlock(block);
         }
+
+        #endregion
     }
 }

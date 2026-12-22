@@ -13,6 +13,8 @@ namespace UISystem
         private const string NO_ICON = "<space=1.5em>";   // 아이콘 없는 능력치 이름을 다른 줄과 맞추는 빈칸
         private static readonly Regex numbers = new Regex(@"[+\-×]?\d+(?:\.\d+)?(?:%|배)?(?!칸)");   // "8칸" 같은 범위 이름은 뺀다
 
+        #region 툴팁 칸 만들기
+
         /// <summary>놓지 않은 기물(상점·창고·도감)의 구역을 만든다.</summary>
         /// <param name="data">기물</param>
         /// <returns>위에서부터 보일 구역</returns>
@@ -48,6 +50,44 @@ namespace UISystem
         {
             return data.IsTower ? EquipmentText.TypeName(data) : $"{GradeStyle.GetName(data.Grade)} · {EquipmentText.TypeName(data)}";
         }
+
+        /// <summary>주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다.</summary>
+        /// <param name="data">기물</param>
+        /// <param name="power">스탯과 패시브 수치에 곱할 배율</param>
+        /// <returns>조건이 제목인 구역들</returns>
+        public static List<TooltipBlock> Effects(WagonPartData data, double power = 1d)
+        {
+            List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
+            if (data.IsPlank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
+            foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
+            if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}");
+            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), passive.Describe(effect, power));
+            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
+            if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
+            List<TooltipBlock> blocks = new List<TooltipBlock>();
+            foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(Highlight(string.Join("\n", lines)))));
+            return blocks;
+        }
+
+        /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>
+        /// <param name="blocks">지금까지 만든 구역</param>
+        /// <param name="data">기물</param>
+        private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data)
+        {
+            string shown = string.Empty;
+            string named = string.Empty;
+            foreach (TooltipBlock block in blocks)
+            {
+                if (block.Kind == ETooltipBlock.Stat) named += block.Body;
+                else shown += block.Title + block.Body;
+            }
+            string text = KeywordText.Explain(shown, named, Statuses(data));
+            if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
+        }
+
+        #endregion
+
+        #region 합체 정보
 
         /// <summary>이 기물이 재료인 조합을 남은 재료와 결과로 한 줄씩 쓴다.</summary>
         /// <param name="data">기물</param>
@@ -87,23 +127,9 @@ namespace UISystem
             return string.Join(" + ", names);
         }
 
-        /// <summary>주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다.</summary>
-        /// <param name="data">기물</param>
-        /// <param name="power">스탯과 패시브 수치에 곱할 배율</param>
-        /// <returns>조건이 제목인 구역들</returns>
-        public static List<TooltipBlock> Effects(WagonPartData data, double power = 1d)
-        {
-            List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
-            if (data.IsPlank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
-            foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
-            if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), passive.Describe(effect, power));
-            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
-            if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
-            List<TooltipBlock> blocks = new List<TooltipBlock>();
-            foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(Highlight(string.Join("\n", lines)))));
-            return blocks;
-        }
+        #endregion
+
+        #region 스탯 칸
 
         /// <summary>공격·소환과 체력 같은 기본 수치 구역을 만든다.</summary>
         /// <param name="data">기물</param>
@@ -128,32 +154,6 @@ namespace UISystem
             StatContainer unit = barracks.UnitStats.CreateStats(defaults);
             foreach (StatModifier stat in barracks.Stats) unit.AddModifier(stat, data);
             return unit;
-        }
-
-        /// <summary>플레이 중이면 불러 둔 에셋을 꺼낸다 (에디터 테스트에서는 null).</summary>
-        /// <param name="address">에셋 주소</param>
-        /// <returns>에셋, 없으면 null</returns>
-        private static T Load<T>(string address) where T : UnityEngine.Object
-        {
-            return UnityEngine.Application.isPlaying && Managers.Resource.TryGet(address, out T asset) ? asset : null;
-        }
-
-        /// <summary>능력이 거는 상태이상마다 설명 한 줄을 쓴다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>예: "화상: 초당 피해 40%", 없으면 빈 글</returns>
-        public static string Statuses(WagonPartData data)
-        {
-            List<string> lines = new List<string>();
-            foreach (TriggerAbility ability in data.Abilities)
-            {
-                foreach (TriggerEffect effect in ability.Effects)
-                {
-                    if (!(effect is InflictStatusEffect status)) continue;
-                    string line = $"{status.Name}: {Highlight(status.Detail(1d))}";
-                    if (!lines.Contains(line)) lines.Add(line);
-                }
-            }
-            return string.Join("\n", lines);
         }
 
         /// <summary>놓인 기물의 지금 능력치 구역을 만든다.</summary>
@@ -195,6 +195,48 @@ namespace UISystem
             double resist = stats.GetValue(EStatType.KnockbackResist);
             if (barracks != null && resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
             if (energyRegen.HasValue && (turret is { EnergyCost: > 0f } || barracks is { IsCallingSquads: true })) AddRow(names, values, "energy", "행동력 회복", $"{energyRegen.Value:0.##}/초");
+        }
+
+        /// <summary>막사의 병사 수·소환 간격·행동력 줄을 더한다.</summary>
+        /// <param name="names">이름 글</param>
+        /// <param name="values">값 글</param>
+        /// <param name="barracks">막사</param>
+        private static void AddSquad(StringBuilder names, StringBuilder values, BarracksPieceData barracks)
+        {
+            if (!barracks.IsCallingSquads) return;
+            AddRow(names, values, "squad", "병사", $"{barracks.SquadSize}명");
+            AddRow(names, values, "cooldown", "소환 간격", $"{barracks.UnitCooldown:0.#}초");
+            AddRow(names, values, "energy", "행동력 소모", $"{barracks.EnergyCost:0.#}");
+        }
+
+        /// <summary>플레이 중이면 불러 둔 에셋을 꺼낸다 (에디터 테스트에서는 null).</summary>
+        /// <param name="address">에셋 주소</param>
+        /// <returns>에셋, 없으면 null</returns>
+        private static T Load<T>(string address) where T : UnityEngine.Object
+        {
+            return UnityEngine.Application.isPlaying && Managers.Resource.TryGet(address, out T asset) ? asset : null;
+        }
+
+        #endregion
+
+        #region 상태이상과 받은 효과
+
+        /// <summary>능력이 거는 상태이상마다 설명 한 줄을 쓴다.</summary>
+        /// <param name="data">기물</param>
+        /// <returns>예: "화상: 초당 피해 40%", 없으면 빈 글</returns>
+        public static string Statuses(WagonPartData data)
+        {
+            List<string> lines = new List<string>();
+            foreach (TriggerAbility ability in data.Abilities)
+            {
+                foreach (TriggerEffect effect in ability.Effects)
+                {
+                    if (!(effect is InflictStatusEffect status)) continue;
+                    string line = $"{status.Name}: {Highlight(status.Detail(1d))}";
+                    if (!lines.Contains(line)) lines.Add(line);
+                }
+            }
+            return string.Join("\n", lines);
         }
 
         /// <summary>다른 기물이 이 기물에 주는 효과를 준 기물마다 한 줄씩 쓴다.</summary>
@@ -246,33 +288,9 @@ namespace UISystem
             return ability.TargetArea != ENeighborArea.Self && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && board.IsInArea(giver, part, ability.TargetArea);
         }
 
-        /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>
-        /// <param name="blocks">지금까지 만든 구역</param>
-        /// <param name="data">기물</param>
-        private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data)
-        {
-            string shown = string.Empty;
-            string named = string.Empty;
-            foreach (TooltipBlock block in blocks)
-            {
-                if (block.Kind == ETooltipBlock.Stat) named += block.Body;
-                else shown += block.Title + block.Body;
-            }
-            string text = KeywordText.Explain(shown, named, Statuses(data));
-            if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
-        }
+        #endregion
 
-        /// <summary>막사의 병사 수·소환 간격·행동력 줄을 더한다.</summary>
-        /// <param name="names">이름 글</param>
-        /// <param name="values">값 글</param>
-        /// <param name="barracks">막사</param>
-        private static void AddSquad(StringBuilder names, StringBuilder values, BarracksPieceData barracks)
-        {
-            if (!barracks.IsCallingSquads) return;
-            AddRow(names, values, "squad", "병사", $"{barracks.SquadSize}명");
-            AddRow(names, values, "cooldown", "소환 간격", $"{barracks.UnitCooldown:0.#}초");
-            AddRow(names, values, "energy", "행동력 소모", $"{barracks.EnergyCost:0.#}");
-        }
+        #region 줄 쓰기
 
         /// <summary>이름과 값 한 줄을 더한다.</summary>
         /// <param name="names">이름 글</param>
@@ -319,5 +337,7 @@ namespace UISystem
         {
             return numbers.Replace(text, "<color=#FFD54A>$0</color>");
         }
+
+        #endregion
     }
 }

@@ -30,6 +30,8 @@ namespace WagonSystem
 
         private bool isActive;
 
+        #region 준비와 정리
+
         /// <summary>막사의 몸과 실린 마차를 받는다.</summary>
         /// <param name="body">막사의 몸</param>
         /// <param name="owner">병사 부대와 행동력을 가진 마차</param>
@@ -51,6 +53,53 @@ namespace WagonSystem
             isActive = isOn;
             pending = 0;
         }
+
+        /// <summary>나간 병사는 마차가 부대째 치워 할 일이 없다.</summary>
+        public void Cancel()
+        {
+        }
+
+        /// <summary>정리할 것이 없다.</summary>
+        public void Dispose()
+        {
+        }
+
+        #endregion
+
+        #region 스탯
+
+        /// <summary>막사에 쌓인 강화와 다른 기물의 패시브에서 병사에게 줄 보너스를 다시 모은다.</summary>
+        public void RefreshStats()
+        {
+            bonusBuffer.Clear();
+            body.EffectBank.GetUnitBonuses(layout.Board, part, bonusBuffer);
+            UnitBonusStats.RemoveModifier(bonusSource);
+            foreach (StatModifier bonus in bonusBuffer)
+            {
+                if (!UnitBonusStats.Contains(bonus.Type)) UnitBonusStats.AddStat(new ModifierStat(bonus.Type, 0d));
+                UnitBonusStats.AddModifier(bonus, bonusSource);
+            }
+        }
+
+        /// <summary>내보낼 병사의 스탯을 구한다.</summary>
+        /// <returns>병사 하나의 스탯</returns>
+        public StatContainer GetCombatStats()
+        {
+            RefreshStats();
+            return army.PreviewStats(part, UnitBonusStats);
+        }
+
+        /// <summary>부대를 준비하며 1초에 쓰는 행동력을 구한다.</summary>
+        /// <returns>초당 행동력</returns>
+        public double GetEnergyUse()
+        {
+            if (!body.EffectAccount.UnitPiece.IsCallingSquads) return 0d;
+            return body.EffectAccount.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate;
+        }
+
+        #endregion
+
+        #region 부대 부르기
 
         /// <summary>싸우는 중이면 그 횟수만큼 바로 부대를 부른다.</summary>
         /// <param name="count">횟수</param>
@@ -83,43 +132,6 @@ namespace WagonSystem
             army.Spawn(part, body.EffectAccount.UnitPiece, UnitBonusStats, building.position, building.rotation, true);
         }
 
-        /// <summary>막사에 쌓인 강화와 다른 기물의 패시브에서 병사에게 줄 보너스를 다시 모은다.</summary>
-        public void RefreshStats()
-        {
-            bonusBuffer.Clear();
-            body.EffectBank.GetUnitBonuses(layout.Board, part, bonusBuffer);
-            UnitBonusStats.RemoveModifier(bonusSource);
-            foreach (StatModifier bonus in bonusBuffer)
-            {
-                if (!UnitBonusStats.Contains(bonus.Type)) UnitBonusStats.AddStat(new ModifierStat(bonus.Type, 0d));
-                UnitBonusStats.AddModifier(bonus, bonusSource);
-            }
-        }
-
-        /// <summary>내보낼 병사의 스탯을 구한다.</summary>
-        /// <returns>병사 하나의 스탯</returns>
-        public StatContainer GetCombatStats()
-        {
-            RefreshStats();
-            return army.PreviewStats(part, UnitBonusStats);
-        }
-
-        /// <summary>나간 병사는 마차가 부대째 치워 할 일이 없다.</summary>
-        public void Cancel()
-        {
-        }
-
-        /// <summary>정리할 것이 없다.</summary>
-        public void Dispose()
-        {
-        }
-
-        /// <summary>부대를 준비하며 1초에 쓰는 행동력을 구한다.</summary>
-        /// <returns>초당 행동력</returns>
-        public double GetEnergyUse()
-        {
-            if (!body.EffectAccount.UnitPiece.IsCallingSquads) return 0d;
-            return body.EffectAccount.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate;
-        }
+        #endregion
     }
 }

@@ -45,6 +45,8 @@ namespace PieceEditor
         private Vector2 boardScroll;
         private Vector2 paletteScroll;
 
+        #region 창 열기와 저장
+
         /// <summary>적 배치 에디터 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Enemy Wagon Editor")]
         private static void Open()
@@ -102,26 +104,6 @@ namespace PieceEditor
             hasUnsavedChanges = value;
         }
 
-        /// <summary>배치를 골라 격자에 펼친다.</summary>
-        /// <param name="wagon">배치, 없으면 null</param>
-        private void Select(WagonSnapshot wagon)
-        {
-            selected = wagon;
-            picked = null;
-            layout = null;
-            if (wagon == null) return;
-            layout = wagonData.CreateLayout(new EffectBank());
-            lost = wagon.Restore(layout, pieces);
-        }
-
-        /// <summary>격자에서 바꾼 조립을 배치에 옮겨 적는다.</summary>
-        private void Commit()
-        {
-            selected.Capture(layout);
-            lost = 0;
-            SetUnsaved(true);
-        }
-
         /// <summary>목록·격자·기물 칸을 나란히 그린다.</summary>
         private void OnGUI()
         {
@@ -138,16 +120,9 @@ namespace PieceEditor
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>R 키로 놓을 기물을 돌리고 Esc로 기물 놓기를 그만둔다.</summary>
-        private void HandleRotateKey()
-        {
-            Event current = Event.current;
-            if (current.type != EventType.KeyDown || EditorGUIUtility.editingTextField) return;
-            if (current.keyCode == KeyCode.R) brushRotation = (brushRotation + 1) % 4;
-            else if (current.keyCode == KeyCode.Escape) brush = null;
-            else return;
-            current.Use();
-        }
+        #endregion
+
+        #region 마차 목록
 
         /// <summary>저장·추가 버튼과 배치 목록을 그린다.</summary>
         private void DrawList()
@@ -185,6 +160,26 @@ namespace PieceEditor
             EditorGUILayout.EndVertical();
         }
 
+        /// <summary>배치를 골라 격자에 펼친다.</summary>
+        /// <param name="wagon">배치, 없으면 null</param>
+        private void Select(WagonSnapshot wagon)
+        {
+            selected = wagon;
+            picked = null;
+            layout = null;
+            if (wagon == null) return;
+            layout = wagonData.CreateLayout(new EffectBank());
+            lost = wagon.Restore(layout, pieces);
+        }
+
+        /// <summary>격자에서 바꾼 조립을 배치에 옮겨 적는다.</summary>
+        private void Commit()
+        {
+            selected.Capture(layout);
+            lost = 0;
+            SetUnsaved(true);
+        }
+
         /// <summary>배치를 목록에 넣고 고른다.</summary>
         /// <param name="wagon">넣을 배치</param>
         private void AddWagon(WagonSnapshot wagon)
@@ -193,6 +188,10 @@ namespace PieceEditor
             SetUnsaved(true);
             Select(wagon);
         }
+
+        #endregion
+
+        #region 편집 화면
 
         /// <summary>배치 정보와 격자, 고른 기물을 그린다.</summary>
         private void DrawEditor()
@@ -263,6 +262,56 @@ namespace PieceEditor
             Commit();
         }
 
+        /// <summary>고른 기물의 이름과 설명을 그린다.</summary>
+        private void DrawPicked()
+        {
+            if (picked == null) return;
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField(picked.Data.DisplayName, EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(EquipmentText.PartSummary(picked.Data), EditorStyles.wordWrappedMiniLabel);
+            EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>놓을 기물을 종류별로 고르는 칸을 그린다.</summary>
+        private void DrawPalette()
+        {
+            EditorGUILayout.BeginVertical(GUILayout.Width(PALETTE_WIDTH));
+            paletteType = EditorGUILayout.Popup("기물 종류", paletteType, paletteTypes);
+            paletteScroll = EditorGUILayout.BeginScrollView(paletteScroll);
+            List<WagonPartData> shown = pieces.FindAll(piece => EquipmentText.PieceTypeName(piece) == paletteTypes[paletteType]);
+            int rows = Mathf.CeilToInt(shown.Count / (float)PALETTE_COLUMNS);
+            Rect area = GUILayoutUtility.GetRect(PALETTE_COLUMNS * PIECE_SIZE, rows * (PIECE_SIZE + 16f), GUILayout.ExpandWidth(false));
+            for (int i = 0; i < shown.Count; i++)
+            {
+                WagonPartData piece = shown[i];
+                Rect rect = new Rect(area.x + i % PALETTE_COLUMNS * PIECE_SIZE, area.y + i / PALETTE_COLUMNS * (PIECE_SIZE + 16f), PIECE_SIZE - 3f, PIECE_SIZE - 3f);
+                EditorGUI.DrawRect(rect, piece == brush ? new Color(0.95f, 0.8f, 0.3f) : GradeStyle.GetColor(piece.Grade));
+                DrawIcon(new Rect(rect.x + 4f, rect.y + 4f, rect.width - 8f, rect.height - 8f), piece);
+                GUI.Label(new Rect(rect.x, rect.yMax, rect.width + 3f, 16f), piece.DisplayName, EditorStyles.miniLabel);
+                if (!GUI.Button(rect, new GUIContent(string.Empty, EquipmentText.PartSummary(piece)), GUIStyle.none)) continue;
+                brush = brush == piece ? null : piece;
+                brushRotation = 0;
+            }
+            EditorGUILayout.EndScrollView();
+            if (brush != null) EditorGUILayout.LabelField(brush.DisplayName + "\n" + EquipmentText.PartSummary(brush), EditorStyles.wordWrappedMiniLabel);
+            EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>기물 그림을 비율대로 그린다.</summary>
+        /// <param name="rect">그릴 자리</param>
+        /// <param name="piece">기물</param>
+        private static void DrawIcon(Rect rect, WagonPartData piece)
+        {
+            if (piece.Icon == null) return;
+            Texture2D texture = piece.Icon.texture;
+            Rect source = piece.Icon.textureRect;
+            GUI.DrawTextureWithTexCoords(rect, texture, new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height));
+        }
+
+        #endregion
+
+        #region 바닥판
+
         /// <summary>격자와 놓인 기물, 놓을 자리 미리보기를 그리고 클릭을 처리한다.</summary>
         private void DrawBoard()
         {
@@ -314,6 +363,17 @@ namespace PieceEditor
             return new Rect(board.x + cell.x * CELL, board.y + cell.y * CELL, CELL - 1f, CELL - 1f);
         }
 
+        /// <summary>R 키로 놓을 기물을 돌리고 Esc로 기물 놓기를 그만둔다.</summary>
+        private void HandleRotateKey()
+        {
+            Event current = Event.current;
+            if (current.type != EventType.KeyDown || EditorGUIUtility.editingTextField) return;
+            if (current.keyCode == KeyCode.R) brushRotation = (brushRotation + 1) % 4;
+            else if (current.keyCode == KeyCode.Escape) brush = null;
+            else return;
+            current.Use();
+        }
+
         /// <summary>오른쪽 클릭은 떼고, 왼쪽 클릭은 든 기물을 놓거나 기물을 고른다.</summary>
         /// <param name="cell">누른 칸</param>
         /// <param name="button">마우스 버튼 번호</param>
@@ -343,50 +403,6 @@ namespace PieceEditor
             return layout.TryInstall(layout.Storage.Count - 1, cell, brushRotation);
         }
 
-        /// <summary>고른 기물의 이름과 설명을 그린다.</summary>
-        private void DrawPicked()
-        {
-            if (picked == null) return;
-            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField(picked.Data.DisplayName, EditorStyles.boldLabel);
-            EditorGUILayout.LabelField(EquipmentText.PartSummary(picked.Data), EditorStyles.wordWrappedMiniLabel);
-            EditorGUILayout.EndVertical();
-        }
-
-        /// <summary>놓을 기물을 종류별로 고르는 칸을 그린다.</summary>
-        private void DrawPalette()
-        {
-            EditorGUILayout.BeginVertical(GUILayout.Width(PALETTE_WIDTH));
-            paletteType = EditorGUILayout.Popup("기물 종류", paletteType, paletteTypes);
-            paletteScroll = EditorGUILayout.BeginScrollView(paletteScroll);
-            List<WagonPartData> shown = pieces.FindAll(piece => EquipmentText.PieceTypeName(piece) == paletteTypes[paletteType]);
-            int rows = Mathf.CeilToInt(shown.Count / (float)PALETTE_COLUMNS);
-            Rect area = GUILayoutUtility.GetRect(PALETTE_COLUMNS * PIECE_SIZE, rows * (PIECE_SIZE + 16f), GUILayout.ExpandWidth(false));
-            for (int i = 0; i < shown.Count; i++)
-            {
-                WagonPartData piece = shown[i];
-                Rect rect = new Rect(area.x + i % PALETTE_COLUMNS * PIECE_SIZE, area.y + i / PALETTE_COLUMNS * (PIECE_SIZE + 16f), PIECE_SIZE - 3f, PIECE_SIZE - 3f);
-                EditorGUI.DrawRect(rect, piece == brush ? new Color(0.95f, 0.8f, 0.3f) : GradeStyle.GetColor(piece.Grade));
-                DrawIcon(new Rect(rect.x + 4f, rect.y + 4f, rect.width - 8f, rect.height - 8f), piece);
-                GUI.Label(new Rect(rect.x, rect.yMax, rect.width + 3f, 16f), piece.DisplayName, EditorStyles.miniLabel);
-                if (!GUI.Button(rect, new GUIContent(string.Empty, EquipmentText.PartSummary(piece)), GUIStyle.none)) continue;
-                brush = brush == piece ? null : piece;
-                brushRotation = 0;
-            }
-            EditorGUILayout.EndScrollView();
-            if (brush != null) EditorGUILayout.LabelField(brush.DisplayName + "\n" + EquipmentText.PartSummary(brush), EditorStyles.wordWrappedMiniLabel);
-            EditorGUILayout.EndVertical();
-        }
-
-        /// <summary>기물 그림을 비율대로 그린다.</summary>
-        /// <param name="rect">그릴 자리</param>
-        /// <param name="piece">기물</param>
-        private static void DrawIcon(Rect rect, WagonPartData piece)
-        {
-            if (piece.Icon == null) return;
-            Texture2D texture = piece.Icon.texture;
-            Rect source = piece.Icon.textureRect;
-            GUI.DrawTextureWithTexCoords(rect, texture, new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height));
-        }
+        #endregion
     }
 }

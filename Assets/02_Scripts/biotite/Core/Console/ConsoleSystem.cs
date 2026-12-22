@@ -25,6 +25,8 @@ public class ConsoleSystem : MonoBehaviour
     private int suggestionIndex;    // ↑/↓로 고른 후보
     private bool moveCursorToEnd;   // Tab으로 채운 뒤 커서를 끝으로 옮길지
 
+    #region 준비와 그리기
+
     /// <summary>모든 콘솔 명령어를 등록한다.</summary>
     private void Awake()
     {
@@ -90,6 +92,10 @@ public class ConsoleSystem : MonoBehaviour
             moveCursorToEnd = false;
         }
     }
+
+    #endregion
+
+    #region 추천 명령
 
     /// <summary>Tab이면 고른 후보로 채우고, ↑/↓면 후보를 고른다.</summary>
     /// <param name="current">처리할 키 이벤트</param>
@@ -167,6 +173,10 @@ public class ConsoleSystem : MonoBehaviour
         if (name != null) GUILayout.Label("사용법: " + commands[name].usage);
     }
 
+    #endregion
+
+    #region 명령 실행
+
     /// <summary>명령어를 등록한다. 같은 이름이면 덮어쓴다.</summary>
     /// <param name="name">명령어 이름 (여러 단어 가능, 대소문자 무시)</param>
     /// <param name="usage">사용법 표시 문자열</param>
@@ -239,4 +249,6 @@ public class ConsoleSystem : MonoBehaviour
             logs.RemoveAt(0);
         }
     }
+
+    #endregion
 }

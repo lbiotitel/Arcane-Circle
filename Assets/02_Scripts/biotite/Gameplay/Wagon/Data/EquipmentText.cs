@@ -60,14 +60,7 @@ namespace WagonSystem
             { EStatType.SpawnsBehind, "병사가 적 뒷줄에서 나온다" },
         };
 
-        /// <summary>스탯 한 줄을 "이름 값"으로 쓴다 (문장이 따로 있으면 그 문장).</summary>
-        /// <param name="stat">스탯 한 줄</param>
-        /// <returns>문구</returns>
-        public static string Line(StatModifier stat)
-        {
-            if (StatSentences.TryGetValue(stat.Type, out string sentence)) return string.Format(sentence, stat.Value, stat.Value * 100d);
-            return $"{StatName(stat.Type)} {FormatValue(stat)}";
-        }
+        #region 이름
 
         /// <summary>마차 기물 종류 한글 이름을 돌려준다.</summary>
         /// <param name="kind">기물 종류</param>
@@ -170,6 +163,28 @@ namespace WagonSystem
             return data.IsTower ? $"{FactionName(data.Faction)} · 타워" : RoleName(data) + KindName(data.Kind);
         }
 
+        /// <summary>종류 이름들을 가운뎃점으로 잇는다.</summary>
+        /// <param name="kinds">종류 목록</param>
+        /// <returns>예: "포탑·막사"</returns>
+        public static string KindNames(IReadOnlyList<EWagonPartKind> kinds)
+        {
+            StringBuilder text = new StringBuilder();
+            foreach (EWagonPartKind kind in kinds) text.Append(text.Length > 0 ? "·" : string.Empty).Append(KindName(kind));
+            return text.ToString();
+        }
+
+        /// <summary>스탯 한글 이름을 돌려준다.</summary>
+        /// <param name="type">스탯</param>
+        /// <returns>이름, 표에 없으면 enum 이름</returns>
+        public static string StatName(EStatType type)
+        {
+            return StatNames.TryGetValue(type, out string name) ? name : type.ToString();
+        }
+
+        #endregion
+
+        #region 설명 줄
+
         /// <summary>종류·태그 한 줄을 만든다 (타워만 종족 이름을 앞에 쓴다).</summary>
         /// <param name="data">기물</param>
         /// <returns>한 줄 문구</returns>
@@ -187,16 +202,6 @@ namespace WagonSystem
         public static string GoldLine(WagonPartData data, double scale)
         {
             return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}";
-        }
-
-        /// <summary>종류 이름들을 가운뎃점으로 잇는다.</summary>
-        /// <param name="kinds">종류 목록</param>
-        /// <returns>예: "포탑·막사"</returns>
-        public static string KindNames(IReadOnlyList<EWagonPartKind> kinds)
-        {
-            StringBuilder text = new StringBuilder();
-            foreach (EWagonPartKind kind in kinds) text.Append(text.Length > 0 ? "·" : string.Empty).Append(KindName(kind));
-            return text.ToString();
         }
 
         /// <summary>포탑 기물의 공격력·공속·사거리를 한 줄로 만든다.</summary>
@@ -231,12 +236,17 @@ namespace WagonSystem
             return text.ToString();
         }
 
-        /// <summary>스탯 한글 이름을 돌려준다.</summary>
-        /// <param name="type">스탯</param>
-        /// <returns>이름, 표에 없으면 enum 이름</returns>
-        public static string StatName(EStatType type)
+        #endregion
+
+        #region 스탯 한 줄
+
+        /// <summary>스탯 한 줄을 "이름 값"으로 쓴다 (문장이 따로 있으면 그 문장).</summary>
+        /// <param name="stat">스탯 한 줄</param>
+        /// <returns>문구</returns>
+        public static string Line(StatModifier stat)
         {
-            return StatNames.TryGetValue(type, out string name) ? name : type.ToString();
+            if (StatSentences.TryGetValue(stat.Type, out string sentence)) return string.Format(sentence, stat.Value, stat.Value * 100d);
+            return $"{StatName(stat.Type)} {FormatValue(stat)}";
         }
 
         /// <summary>합산 방식에 맞게 값을 +n / +n% / ×n으로 쓴다.</summary>
@@ -252,5 +262,7 @@ namespace WagonSystem
                 _ => $"×{1d + stat.Value:0.##}",
             };
         }
+
+        #endregion
     }
 }

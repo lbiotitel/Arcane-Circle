@@ -54,6 +54,8 @@ namespace UISystem
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
         public event Action OnBack;                  // 타이틀로 돌아감
 
+        #region 준비와 정리
+
         /// <summary>종족마다 왕 칸을 만든다.</summary>
         /// <param name="list">고를 수 있는 종족, 보일 순서대로</param>
         public void Init(IReadOnlyList<FactionData> list)
@@ -103,6 +105,10 @@ namespace UISystem
             switchSequence?.Kill();
         }
 
+        #endregion
+
+        #region 열고 닫기
+
         /// <summary>창을 열고 처음 종족(이미 고른 적이 있으면 그 종족)을 고른다.</summary>
         /// <param name="previous">지난 판에 고른 종족, 없으면 null</param>
         public void Show(EFaction? previous)
@@ -124,6 +130,24 @@ namespace UISystem
             tooltip.Hide();
             root.SetActive(false);
         }
+
+        /// <summary>고른 종족과 계약을 알린다.</summary>
+        private void HandleConfirm()
+        {
+            if (selected == null) return;
+            confirmButton.interactable = false;
+            OnConfirmed?.Invoke(selected.Faction);
+        }
+
+        /// <summary>뒤로를 알린다.</summary>
+        private void HandleBack()
+        {
+            OnBack?.Invoke();
+        }
+
+        #endregion
+
+        #region 종족 보여 주기
 
         /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·패시브·이동 요새·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
@@ -172,18 +196,6 @@ namespace UISystem
             tooltip.Show((RectTransform)piece.transform, piece.Data, false);
         }
 
-        /// <summary>고른 종족과 계약을 알린다.</summary>
-        private void HandleConfirm()
-        {
-            if (selected == null) return;
-            confirmButton.interactable = false;
-            OnConfirmed?.Invoke(selected.Faction);
-        }
-
-        /// <summary>뒤로를 알린다.</summary>
-        private void HandleBack()
-        {
-            OnBack?.Invoke();
-        }
+        #endregion
     }
 }

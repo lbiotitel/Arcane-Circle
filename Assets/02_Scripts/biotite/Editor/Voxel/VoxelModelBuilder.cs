@@ -19,6 +19,8 @@ namespace EditorTools.Voxel
         private const int LEVEL_COUNT = 5;
         private const float VOXEL_SIZE = WagonGrid.CELL_SIZE / 12f;   // 격자 한 칸에 복셀 12개
 
+        #region 모형 굽기
+
         /// <summary>모든 복셀 모형을 다시 굽는다.</summary>
         [MenuItem("Tools/Arcane Circle/Voxel/Bake All Models")]
         public static void BakeAll()
@@ -96,6 +98,20 @@ namespace EditorTools.Voxel
             root.AddComponent<TurretMotion>().SetMoves(moves);
         }
 
+        /// <summary>오브젝트에 메시 필터와 렌더러를 붙인다.</summary>
+        /// <param name="target">붙일 오브젝트</param>
+        /// <param name="mesh">메시</param>
+        /// <param name="material">재질</param>
+        private static void AddMesh(GameObject target, Mesh mesh, Material material)
+        {
+            target.AddComponent<MeshFilter>().sharedMesh = mesh;
+            target.AddComponent<MeshRenderer>().sharedMaterial = material;
+        }
+
+        #endregion
+
+        #region 에셋 저장
+
         /// <summary>메시를 에셋으로 저장한다 (이미 있으면 내용만 바꿔 GUID를 유지).</summary>
         /// <param name="mesh">저장할 메시</param>
         /// <param name="folder">저장 폴더</param>
@@ -119,16 +135,6 @@ namespace EditorTools.Voxel
             EditorUtility.SetDirty(existing);
             Object.DestroyImmediate(mesh);
             return existing;
-        }
-
-        /// <summary>오브젝트에 메시 필터와 렌더러를 붙인다.</summary>
-        /// <param name="target">붙일 오브젝트</param>
-        /// <param name="mesh">메시</param>
-        /// <param name="material">재질</param>
-        private static void AddMesh(GameObject target, Mesh mesh, Material material)
-        {
-            target.AddComponent<MeshFilter>().sharedMesh = mesh;
-            target.AddComponent<MeshRenderer>().sharedMaterial = material;
         }
 
         /// <summary>팔레트 텍스처 두 장(색·발광)과 URP Lit 재질을 만들거나 갱신한다.</summary>
@@ -205,5 +211,7 @@ namespace EditorTools.Voxel
             AssetDatabase.CreateFolder(parent, Path.GetFileName(folder));
             return folder;
         }
+
+        #endregion
     }
 }

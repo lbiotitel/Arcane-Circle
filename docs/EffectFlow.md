@@ -125,12 +125,12 @@ DuelEventQueue (사건 줄)
 
 | 메서드 | 순간 | 부르는 곳 |
 |---|---|---|
-| `Attach` | 다시 계산할 때, 통장에 붙을 때 | `EffectBank.cs:86` |
-| `CollectStats` | 다시 계산할 때, 숫자를 모을 때 | `EffectBank.cs:193` |
+| `Attach` | 다시 계산할 때, 통장에 붙을 때 | `EffectBank.cs:96` |
+| `CollectStats` | 다시 계산할 때, 숫자를 모을 때 | `EffectBank.cs:224` |
 | `CollectAbilities` | 대결이 시작될 때 | `TriggerList.cs:27` |
-| `ModifyAttack` | 쏠 때 | `Turret.cs:300` · `UnitAttacker.cs:36` |
-| `ModifyHit` | 맞을 때 | `Wagon.cs:265` · `Unit.cs:258` |
-| `ModifyHeal` | 회복할 때 | `PartBody.cs:247` |
+| `ModifyAttack` | 쏠 때 | `Turret.cs:249` · `UnitAttacker.cs:36` |
+| `ModifyHit` | 맞을 때 | `Wagon.cs:279` · `Unit.cs:272` |
+| `ModifyHeal` | 회복할 때 | `PartBody.cs:270` |
 | `RedirectStatus` | 상태이상이 걸릴 때 | `InflictStatusEffect.cs:72` |
 
 
@@ -138,7 +138,7 @@ DuelEventQueue (사건 줄)
 
 ### 통장을 열고 닫는다
 
-기물을 바닥판에 올리면 통장이 열리고, 내리면 없어진다. `WagonBoard.cs:42`
+기물을 바닥판에 올리면 통장이 열리고, 내리면 없어진다. `WagonBoard.cs:36`
 
 ```csharp
 internal void Add(PlacedPart part)
@@ -148,7 +148,7 @@ internal void Add(PlacedPart part)
 }
 ```
 
-지난 적의 통장은 새 적을 세울 때 한꺼번에 지운다. `DuelController.cs:197`
+지난 적의 통장은 새 적을 세울 때 한꺼번에 지운다. `DuelController.cs:246`
 
 
 ### 걸린 효과를 다시 계산한다
@@ -157,7 +157,7 @@ internal void Add(PlacedPart part)
 
 지난번에 건 것을 하나씩 푸는 대신 모두 지우고 새로 건다. 그래서 "풀기"를 빠뜨리는 버그가 생기지 않는다.
 
-`EffectBank.cs:63`
+`EffectBank.cs:73`
 
 ```csharp
 public void RefreshPassives(WagonBoard board)
@@ -185,7 +185,7 @@ public void RefreshPassives(WagonBoard board)
 
 ### 누가 누구에게 주는지 찾는다
 
-`EffectBank.cs:95`의 `PassivesOn`이 "이 기물에 지금 걸리는 패시브"를 찾는다. 두 군데를 본다.
+`EffectBank.cs:123`의 `PassivesOn`이 "이 기물에 지금 걸리는 패시브"를 찾는다. 두 군데를 본다.
 
 1. **우리 바닥판**의 남은 기물이 가진 패시브 중 나에게 닿는 것
 2. **상대 바닥판**(`RivalOf`)의 남은 기물이 가진 패시브 중 범위가 `Enemies`(모든 적)인 것
@@ -243,7 +243,7 @@ StatPassive      stat = DamageCap +15,  isPowerIgnored = 켬
 
 ### ② 숫자를 모은다
 
-은행이 포탑에 걸리는 패시브를 돌며 숫자를 모아 통장에 넣는다. `EffectBank.cs:118`
+은행이 포탑에 걸리는 패시브를 돌며 숫자를 모아 통장에 넣는다. `EffectBank.cs:104`
 
 ```csharp
 EffectAccount account = Of(part);
@@ -264,7 +264,7 @@ account.SetStats(buffer);
 
 ### ③ 맞을 때 꺼내 쓴다
 
-`Wagon.cs:279`
+`Wagon.cs:293`
 
 ```csharp
 double cap = body.EffectAccount.Get(EStatType.DamageCap);
@@ -276,7 +276,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 ### ④ 수호석이 부서지면
 
-`WagonController.cs:192`에서 `CombatStats.Refresh()`가 은행에 다시 계산하라고 시킨다.
+`WagonController.cs:218`에서 `CombatStats.Refresh()`가 은행에 다시 계산하라고 시킨다.
 
 수호석이 `IsBroken`이라 건너뛰어지고, 포탑의 `DamageCap`은 0이 된다.
 
@@ -294,9 +294,9 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 | 어디에 담기나 | 누가 읽나 | 무엇이 들어가나 | 채우는 곳 |
 |---|---|---|---|
-| 통장의 `stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `EffectAccount.cs:65` |
-| `Turret.Stats` | 포탑 | 공격력, 피해, 공격 속도, 사거리 … | `Turret.cs:107` |
-| `Unit.Stats` | 병사 | 공격력, 체력, 흡혈 … | `Barracks.cs:90` |
+| 통장의 `stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `EffectAccount.cs:80` |
+| `Turret.Stats` | 포탑 | 공격력, 피해, 공격 속도, 사거리 … | `Turret.cs:136` |
+| `Unit.Stats` | 병사 | 공격력, 체력, 흡혈 … | `Barracks.cs:75` |
 
 어느 쪽인지는 `StatRoute`(`StatRoute.cs:7`)가 정한다. `PieceStats` 목록에 있으면 통장에만 남는다.
 
@@ -351,7 +351,7 @@ StatBoostEffect   stat = ActionSpeed ×1.5,  duration = 4
 
 ### ② 부대가 사건을 넣는다
 
-`UnitArmy.cs:121`
+`UnitArmy.cs:123`
 
 ```csharp
 duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
@@ -362,7 +362,7 @@ duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, 
 
 ### ③ 실행기가 꺼내 모든 능력에게 묻는다
 
-`TriggerRunner.cs:74`
+`TriggerRunner.cs:80`
 
 ```csharp
 RunningTrigger runningTrigger = triggerList[i];
@@ -414,15 +414,15 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 
 | 사건 | 넣는 곳 |
 |---|---|
-| 포탑이 쏨 `Fired` | `Turret.cs:217` |
+| 포탑이 쏨 `Fired` | `Turret.cs:196` |
 | 병사가 공격함 `Fired` | `UnitAttacker.cs:40` |
-| 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:127` |
-| 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:150` |
-| 막사가 부대를 부름 `SquadOut` | `Barracks.cs:70` |
-| 맞음·명중·치명타·처치 | `DuelController.cs:324` |
-| 기물이 부서짐 `Broken` | `WagonController.cs:197` |
-| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:235` · `PartBody.cs:270` |
-| 대결 시작 `DuelStart` | `TriggerRunner.cs:42` |
+| 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:129` |
+| 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:156` |
+| 막사가 부대를 부름 `SquadOut` | `Barracks.cs:119` |
+| 맞음·명중·치명타·처치 | `DuelController.cs:368` |
+| 기물이 부서짐 `Broken` | `WagonController.cs:223` |
+| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:258` · `PartBody.cs:297` |
+| 대결 시작 `DuelStart` | `TriggerRunner.cs:44` |
 
 
 ### 조용한 능력(`isQuiet`)은 왜 있나
@@ -489,7 +489,7 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 
 ### ① 두 길이 합쳐지는 코드
 
-`Turret.cs:107`
+`Turret.cs:136`
 
 ```csharp
 bonuses.Clear();
@@ -555,7 +555,7 @@ WagonController     DuelEventQueue     TriggerRunner     StatBoostEffect     Eff
 - **스탯**은 제단이 부서지자마자 사라졌다 (1.4 → 1.0). 다시 계산할 때 부서진 기물을 건너뛰기 때문이다.
 - **사건**으로 쌓인 강화는 제단이 없어도 남았다 (2.3 그대로). 통장의 다른 칸에 있기 때문이다.
 
-마지막 줄에서 공격력이 또 오른 것은, 제단이 **자기가 부서진 사건**에도 한 번 반응해서다. 부서진 기물은 다른 사건에는 반응하지 않는다. `RunningTrigger.cs:56`
+마지막 줄에서 공격력이 또 오른 것은, 제단이 **자기가 부서진 사건**에도 한 번 반응해서다. 부서진 기물은 다른 사건에는 반응하지 않는다. `RunningTrigger.cs:50`
 
 
 ## 7. 스탯의 특별한 모습: 순간 고치기
@@ -595,7 +595,7 @@ public override void ModifyAttack(AttackDraft draft, double scale)
 }
 ```
 
-**맞을 때** 병사가 쪽지를 보고 따른다. `Unit.cs:254`
+**맞을 때** 병사가 쪽지를 보고 따른다. `Unit.cs:268`
 
 ```csharp
 hitDraft.Reset(this);
@@ -617,7 +617,7 @@ self.EffectAccount.ModifyAttack(attackDraft);
 
 ### 포탑이 한 발을 쏘는 순서
 
-`Turret.cs:186`
+`Turret.cs:165`
 
 ```
 CanShoot       쏠 수 있나?  (부서짐, 기절, HoldsFire)
@@ -636,7 +636,7 @@ Raise(Fired)   "쐈다"고 사건 줄에 넣는다               <- 여기서 �
 
 ### 기물이 한 대 맞는 순서
 
-`Wagon.cs:232`
+`Wagon.cs:246`
 
 ```
 무적인가?            맞으면 끝

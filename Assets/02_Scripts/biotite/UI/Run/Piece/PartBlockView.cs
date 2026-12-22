@@ -39,6 +39,8 @@ namespace UISystem
         public event Action<PartBlockView> OnHoverEntered;
         public event Action<PartBlockView> OnHoverExited;
 
+        #region 모양 그리기
+
         /// <summary>기물 블록을 그린다.</summary>
         /// <param name="data">기물</param>
         /// <param name="badge">블록 아래 표시, 없으면 빈 문자열</param>
@@ -95,6 +97,21 @@ namespace UISystem
             badgePlate.localScale = badgeText.rectTransform.localScale;
         }
 
+        /// <summary>칸 판 하나를 만든다.</summary>
+        /// <returns>만든 판</returns>
+        private Image CreateCell()
+        {
+            Image cell = new GameObject("Cell", typeof(RectTransform)).AddComponent<Image>();
+            cell.rectTransform.SetParent(cellRoot, false);
+            cell.rectTransform.anchorMin = cell.rectTransform.anchorMax = cell.rectTransform.pivot = new Vector2(0f, 1f);
+            cell.rectTransform.sizeDelta = Vector2.one * CELL;
+            return cell;
+        }
+
+        #endregion
+
+        #region 입력 켜고 끄기
+
         /// <summary>누를 수 있는지 정하고 못 누르면 흐리게 그린다.</summary>
         /// <param name="on">누를 수 있는지</param>
         public void SetInteractable(bool on)
@@ -110,16 +127,9 @@ namespace UISystem
             group.blocksRaycasts = on;
         }
 
-        /// <summary>칸 판 하나를 만든다.</summary>
-        /// <returns>만든 판</returns>
-        private Image CreateCell()
-        {
-            Image cell = new GameObject("Cell", typeof(RectTransform)).AddComponent<Image>();
-            cell.rectTransform.SetParent(cellRoot, false);
-            cell.rectTransform.anchorMin = cell.rectTransform.anchorMax = cell.rectTransform.pivot = new Vector2(0f, 1f);
-            cell.rectTransform.sizeDelta = Vector2.one * CELL;
-            return cell;
-        }
+        #endregion
+
+        #region 마우스 입력
 
         /// <summary>끌지 않은 좌클릭이면 알린다.</summary>
         /// <param name="eventData">포인터 정보</param>
@@ -162,5 +172,7 @@ namespace UISystem
         {
             OnHoverExited?.Invoke(this);
         }
+
+        #endregion
     }
 }

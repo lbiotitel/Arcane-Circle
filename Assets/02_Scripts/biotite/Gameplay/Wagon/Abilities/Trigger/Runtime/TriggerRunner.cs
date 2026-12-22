@@ -18,6 +18,8 @@ namespace WagonSystem
 
         public event Action<EDuelSide, PlacedPart, TriggerAbility> OnFired;   // 기물 능력이 발동함 (진영, 기물, 능력)
 
+        #region 대결 시작과 끝
+
         /// <summary>사건을 꺼낼 줄을 받는다.</summary>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
         public TriggerRunner(DuelEventQueue duelEventQueue)
@@ -55,6 +57,10 @@ namespace WagonSystem
                 teams[i] = null;
             }
         }
+
+        #endregion
+
+        #region 사건 받기
 
         /// <summary>때가 된 사건과 효과를 처리하고 시간으로 세는 능력과 강화를 잰다.</summary>
         /// <param name="deltaTime">지난 시간 (초)</param>
@@ -104,6 +110,20 @@ namespace WagonSystem
                 if (runningTrigger.TickTime(deltaTime)) TryFire(runningTrigger, new DuelEvent(runningTrigger.Ability.Trigger, runningTrigger.Team.Side, runningTrigger.Owner, runningTrigger.GetPosition()), 0);
             }
         }
+
+        /// <summary>사건 하나를 몇 번으로 셀지 구한다 (대결이 오래되면 우리 병사 죽음을 2명으로 세는 기물).</summary>
+        /// <param name="duelEvent">사건</param>
+        /// <returns>셀 횟수</returns>
+        private double GetTimes(DuelEvent duelEvent)
+        {
+            if (duelEvent.Trigger != ETrigger.UnitDied) return 1d;
+            double after = teams[(int)duelEvent.Side].SumStat(EStatType.DeathDouble);
+            return after > 0d && Clock >= after ? 2d : 1d;
+        }
+
+        #endregion
+
+        #region 능력 발동
 
         /// <summary>조건·확률·골드를 확인하고 효과를 바로 또는 늦게 낸다.</summary>
         /// <param name="runningTrigger">발동할 능력</param>
@@ -161,6 +181,10 @@ namespace WagonSystem
             OnFired?.Invoke(runningTrigger.Team.Side, runningTrigger.Owner, runningTrigger.Ability);
         }
 
+        #endregion
+
+        #region 발동 정보 만들기
+
         /// <summary>발동 정보를 만든다 (종족 특성은 남은 기물을 자리로 쓴다).</summary>
         /// <param name="runningTrigger">능력</param>
         /// <param name="duelEvent">사건</param>
@@ -188,16 +212,6 @@ namespace WagonSystem
             return runningTrigger.Owner ?? FindAnchor(runningTrigger.Team.Layout);
         }
 
-        /// <summary>사건 하나를 몇 번으로 셀지 구한다 (대결이 오래되면 우리 병사 죽음을 2명으로 세는 기물).</summary>
-        /// <param name="duelEvent">사건</param>
-        /// <returns>셀 횟수</returns>
-        private double GetTimes(DuelEvent duelEvent)
-        {
-            if (duelEvent.Trigger != ETrigger.UnitDied) return 1d;
-            double after = teams[(int)duelEvent.Side].SumStat(EStatType.DeathDouble);
-            return after > 0d && Clock >= after ? 2d : 1d;
-        }
-
         /// <summary>종족 특성이 병사를 부를 자리로 쓸 남은 기물을 찾는다.</summary>
         /// <param name="layout">조립 모델</param>
         /// <returns>남은 기물, 없으면 null</returns>
@@ -206,5 +220,7 @@ namespace WagonSystem
             foreach (PlacedPart part in layout.Placed) if (part.IsIntact) return part;
             return null;
         }
+
+        #endregion
     }
 }

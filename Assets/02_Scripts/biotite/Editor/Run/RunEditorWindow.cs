@@ -34,6 +34,8 @@ namespace RunEditor
 
         private readonly Dictionary<string, float> fillRates = new Dictionary<string, float>();   // 곡선별 "판마다 ×" 입력값
 
+        #region 창 열기
+
         /// <summary>Run Editor 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Run Editor")]
         private static void Open()
@@ -75,6 +77,10 @@ namespace RunEditor
             }
             EditorGUILayout.EndHorizontal();
         }
+
+        #endregion
+
+        #region 목록과 테마
 
         /// <summary>새로 만들기(고른 게 있으면 복제)·삭제 버튼과 에셋 목록을 그린다.</summary>
         /// <param name="items">에셋 목록</param>
@@ -167,6 +173,19 @@ namespace RunEditor
         {
             foreach (string name in names) EditorGUILayout.PropertyField(serializedTheme.FindProperty(name), true);
         }
+
+        /// <summary>테마를 고르고 편집용 SerializedObject를 만든다.</summary>
+        /// <param name="theme">고를 테마</param>
+        private void SelectTheme(MapThemeData theme)
+        {
+            selectedTheme = theme;
+            serializedTheme = theme != null ? new SerializedObject(theme) : null;
+            GUI.FocusControl(null);
+        }
+
+        #endregion
+
+        #region 지도 상세
 
         /// <summary>고른 맵의 이름·대결·적 예산·보상·미리보기·지역을 그린다.</summary>
         private void DrawDetail()
@@ -268,14 +287,9 @@ namespace RunEditor
             GUI.FocusControl(null);
         }
 
-        /// <summary>테마를 고르고 편집용 SerializedObject를 만든다.</summary>
-        /// <param name="theme">고를 테마</param>
-        private void SelectTheme(MapThemeData theme)
-        {
-            selectedTheme = theme;
-            serializedTheme = theme != null ? new SerializedObject(theme) : null;
-            GUI.FocusControl(null);
-        }
+        #endregion
+
+        #region 에셋
 
         /// <summary>프로젝트의 맵·테마 에셋을 이름 순으로 다시 모은다.</summary>
         private void RefreshAssets()
@@ -333,5 +347,7 @@ namespace RunEditor
             EnsureFolder(parent);
             AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(folder));
         }
+
+        #endregion
     }
 }

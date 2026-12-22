@@ -58,6 +58,8 @@ namespace RunSystem
         private WagonLayout layout;
         private WagonStatApplier statApplier;     // 기물 스탯을 마차에 건다
 
+        #region 런 준비
+
         /// <summary>데이터를 꺼내 요새와 화면을 준비하고, 고른 종족으로 판을 시작한다 (뒤 단계가 앞 단계의 결과를 쓴다).</summary>
         private void Start()
         {
@@ -137,6 +139,10 @@ namespace RunSystem
             context.MatchUI = matchUI;
         }
 
+        #endregion
+
+        #region 런 시작과 끝
+
         /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>
         private void BeginRun()
         {
@@ -176,6 +182,18 @@ namespace RunSystem
                 .Forget();
         }
 
+        /// <summary>구독을 풀고 Presenter·시간 배율을 정리한다.</summary>
+        private void OnDestroy()
+        {
+            hudPresenter?.Dispose();
+            if (layout != null) layout.OnChanged -= HandleLayoutChanged;
+            Time.timeScale = 1f;
+        }
+
+        #endregion
+
+        #region 조립이 바뀔 때
+
         /// <summary>조립이 바뀌면 모형·포탑·막사를 다시 만들고 스탯을 다시 걸며 카메라 거리·준비 시점 격자를 맞춘다.</summary>
         private void HandleLayoutChanged()
         {
@@ -194,12 +212,6 @@ namespace RunSystem
             wagonController.Refill();
         }
 
-        /// <summary>구독을 풀고 Presenter·시간 배율을 정리한다.</summary>
-        private void OnDestroy()
-        {
-            hudPresenter?.Dispose();
-            if (layout != null) layout.OnChanged -= HandleLayoutChanged;
-            Time.timeScale = 1f;
-        }
+        #endregion
     }
 }

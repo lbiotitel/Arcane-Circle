@@ -37,6 +37,8 @@ namespace WagonSystem
         private const float TOPPLE_ANGLE = 90f;        // 지상군이 쓰러지며 눕는 각도 (도)
         private const float FALL_SHRINK_START = 0.6f;  // 떨어지는 시간 중 작아지기 시작하는 때 (비율)
 
+        #region 준비와 정리
+
         /// <summary>병사의 알림을 받기 시작하고 작게 나와 커진다.</summary>
         private void Awake()
         {
@@ -50,14 +52,6 @@ namespace WagonSystem
             baseScale = transform.localScale;
             transform.localScale = baseScale * EMERGE_SCALE;
             PlayGrow();
-        }
-
-        /// <summary>병사의 걷기·방향·상태이상 색을 그림에 옮긴다.</summary>
-        private void LateUpdate()
-        {
-            animator.SetBool(Defines.AnimatorParam.IsWalkingId, unit.IsWalking);
-            Face(unit.Facing);
-            spriteRenderer.color = StatusStyle.GetColor(unit.Status);
         }
 
         /// <summary>남은 피격 연출을 끝낸다.</summary>
@@ -92,6 +86,32 @@ namespace WagonSystem
             if (scale != 1f) Grow(scale);
         }
 
+        #endregion
+
+        #region 움직임과 방향
+
+        /// <summary>병사의 걷기·방향·상태이상 색을 그림에 옮긴다.</summary>
+        private void LateUpdate()
+        {
+            animator.SetBool(Defines.AnimatorParam.IsWalkingId, unit.IsWalking);
+            Face(unit.Facing);
+            spriteRenderer.color = StatusStyle.GetColor(unit.Status);
+        }
+
+        /// <summary>바라볼 곳이 화면 왼쪽이면 그림을 뒤집는다 (그림은 오른쪽을 본다).</summary>
+        /// <param name="direction">바라볼 방향</param>
+        private void Face(Vector3 direction)
+        {
+            Camera cam = Camera.main;
+            if (cam == null) return;
+            float side = Vector3.Dot(direction, cam.transform.right);
+            if (Mathf.Abs(side) > FACE_THRESHOLD) spriteRenderer.flipX = side < 0f;
+        }
+
+        #endregion
+
+        #region 커지기와 공격
+
         /// <summary>원래 크기에 배율을 곱하고 그 크기까지 커지게 한다.</summary>
         /// <param name="factor">곱할 배율</param>
         private void Grow(float factor)
@@ -113,28 +133,22 @@ namespace WagonSystem
             animator.SetTrigger(Defines.AnimatorParam.AttackId);
         }
 
-        /// <summary>맞으면 상대 요새 반대쪽으로 튀는 연출을 한다.</summary>
-        /// <param name="entity">맞은 병사</param>
-        /// <param name="result">받은 피해</param>
-        private void HandleDamaged(Entity entity, DamageResult result)
-        {
-            PlayHit(unit.GetKnockbackDirection());
-        }
-
         /// <summary>정예가 되면 커진다.</summary>
         private void HandlePromoted()
         {
             Grow(ELITE_SIZE);
         }
 
-        /// <summary>바라볼 곳이 화면 왼쪽이면 그림을 뒤집는다 (그림은 오른쪽을 본다).</summary>
-        /// <param name="direction">바라볼 방향</param>
-        private void Face(Vector3 direction)
+        #endregion
+
+        #region 맞고 쓰러지기
+
+        /// <summary>맞으면 상대 요새 반대쪽으로 튀는 연출을 한다.</summary>
+        /// <param name="entity">맞은 병사</param>
+        /// <param name="result">받은 피해</param>
+        private void HandleDamaged(Entity entity, DamageResult result)
         {
-            Camera cam = Camera.main;
-            if (cam == null) return;
-            float side = Vector3.Dot(direction, cam.transform.right);
-            if (Mathf.Abs(side) > FACE_THRESHOLD) spriteRenderer.flipX = side < 0f;
+            PlayHit(unit.GetKnockbackDirection());
         }
 
         /// <summary>맞으면 톡 튀고 그림이 뒤로 살짝 밀리며 하얗게 번쩍이고 불꽃이 튄다.</summary>
@@ -188,5 +202,7 @@ namespace WagonSystem
             block.SetFloat(FlashAmountId, amount);
             renderer.SetPropertyBlock(block);
         }
+
+        #endregion
     }
 }

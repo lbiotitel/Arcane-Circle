@@ -33,6 +33,8 @@ namespace SkillEditor
         private double playStartTime;
         private float previewTime;
 
+        #region 창 열고 닫기
+
         /// <summary>스킬 에디터 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Skill Editor")]
         private static void Open()
@@ -96,6 +98,10 @@ namespace SkillEditor
             DrawPreview();
             EditorGUILayout.EndHorizontal();
         }
+
+        #endregion
+
+        #region 그리기
 
         /// <summary>새로 만들기 메뉴와 SkillData 에셋 목록을 그린다.</summary>
         private void DrawList()
@@ -222,6 +228,10 @@ namespace SkillEditor
             return selected is ActiveSkillData active ? active.Vfx : null;
         }
 
+        #endregion
+
+        #region 에셋
+
         /// <summary>프로젝트의 모든 SkillData 에셋을 이름순으로 읽는다.</summary>
         private void RefreshSkills()
         {
@@ -301,5 +311,7 @@ namespace SkillEditor
             EnsureFolder(parent);
             AssetDatabase.CreateFolder(parent, folder.Substring(slash + 1));
         }
+
+        #endregion
     }
 }

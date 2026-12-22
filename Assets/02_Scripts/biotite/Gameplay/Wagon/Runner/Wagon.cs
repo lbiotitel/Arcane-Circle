@@ -46,14 +46,7 @@ namespace WagonSystem
         private static readonly EStatType[] GrowthTypes = { EStatType.Damage, EStatType.CritChance, EStatType.CritDamage };   // 포탑·병사에 전파하는 스탯
         private readonly Dictionary<EStatType, double> startValues = new Dictionary<EStatType, double>();   // 대결을 시작할 때 값
 
-        /// <summary>대결에서 맡은 진영과 사건을 넣을 줄을 받는다.</summary>
-        /// <param name="duelEventQueue">대결의 사건 줄</param>
-        /// <param name="side">진영</param>
-        public void JoinDuel(DuelEventQueue duelEventQueue, EDuelSide side)
-        {
-            this.duelEventQueue = duelEventQueue;
-            Side = side;
-        }
+        #region 준비와 스탯
 
         /// <summary>마차 데이터로 스탯을 만들고 체력을 가득 채운다.</summary>
         /// <param name="data">마차 데이터</param>
@@ -77,24 +70,13 @@ namespace WagonSystem
             return created;
         }
 
-        /// <summary>전투원 가운데 아직 맞힐 수 있는 마차를 찾는다.</summary>
-        /// <param name="entities">찾아볼 전투원</param>
-        /// <returns>남은 마차, 없으면 null</returns>
-        public static Wagon FindAlive(IReadOnlyList<Entity> entities)
+        /// <summary>대결에서 맡은 진영과 사건을 넣을 줄을 받는다.</summary>
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
+        /// <param name="side">진영</param>
+        public void JoinDuel(DuelEventQueue duelEventQueue, EDuelSide side)
         {
-            foreach (Entity entity in entities) if (entity is Wagon wagon && wagon.IsTargetable) return wagon;
-            return null;
-        }
-
-        /// <summary>포탑·병사에 넘길 피해·치명타 성장분(처음보다 오른 만큼)을 덧붙인다.</summary>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void AppendGrowth(List<StatModifier> result)
-        {
-            foreach (EStatType type in GrowthTypes)
-            {
-                double growth = Stats.GetValue(type) - startValues[type];
-                if (growth != 0d) result.Add(new StatModifier(type, EStatModType.Flat, growth));
-            }
+            this.duelEventQueue = duelEventQueue;
+            Side = side;
         }
 
         /// <summary>조립이 바뀌면 몸 둘레와 갑판 높이, 지상군이 다가올 둘레를 맞춘다.</summary>
@@ -106,15 +88,6 @@ namespace WagonSystem
             bodyRadius = radius;
             deckTop = deckHeight;
             ground = groundRect;
-        }
-
-        /// <summary>지상군이 요새를 때릴 땅 위 자리를 구한다 (서 있는 쪽 옆면 가운데).</summary>
-        /// <param name="from">병사 위치</param>
-        /// <returns>다리·바퀴 바깥 자리</returns>
-        public Vector3 GetGroundPoint(Vector3 from)
-        {
-            float side = from.x < Position.x ? ground.xMin : ground.xMax;
-            return Position + new Vector3(side, 0f, ground.center.y);
         }
 
         /// <summary>조립이 바뀌면 기물을 바꾸고, 기물이 맞거나 체력을 잃는 것을 받는다 (스탯을 다시 건 뒤 Refill로 채운다).</summary>
@@ -157,6 +130,21 @@ namespace WagonSystem
             isRegenerating = isOn;
         }
 
+        /// <summary>포탑·병사에 넘길 피해·치명타 성장분(처음보다 오른 만큼)을 덧붙인다.</summary>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void AppendGrowth(List<StatModifier> result)
+        {
+            foreach (EStatType type in GrowthTypes)
+            {
+                double growth = Stats.GetValue(type) - startValues[type];
+                if (growth != 0d) result.Add(new StatModifier(type, EStatModType.Flat, growth));
+            }
+        }
+
+        #endregion
+
+        #region 회복
+
         /// <summary>재생 중이면 초당 재생만큼 행동력과 체력을 회복한다.</summary>
         private void Update()
         {
@@ -187,6 +175,28 @@ namespace WagonSystem
             return true;
         }
 
+        #endregion
+
+        #region 대상과 자리 찾기
+
+        /// <summary>전투원 가운데 아직 맞힐 수 있는 마차를 찾는다.</summary>
+        /// <param name="entities">찾아볼 전투원</param>
+        /// <returns>남은 마차, 없으면 null</returns>
+        public static Wagon FindAlive(IReadOnlyList<Entity> entities)
+        {
+            foreach (Entity entity in entities) if (entity is Wagon wagon && wagon.IsTargetable) return wagon;
+            return null;
+        }
+
+        /// <summary>지상군이 요새를 때릴 땅 위 자리를 구한다 (서 있는 쪽 옆면 가운데).</summary>
+        /// <param name="from">병사 위치</param>
+        /// <returns>다리·바퀴 바깥 자리</returns>
+        public Vector3 GetGroundPoint(Vector3 from)
+        {
+            float side = from.x < Position.x ? ground.xMin : ground.xMax;
+            return Position + new Vector3(side, 0f, ground.center.y);
+        }
+
         /// <summary>포탑이 쏠 곳을 고른다: 도발한 기물, 상대 쪽 줄에서 가장 가까운 기물, 차체 순서다.</summary>
         /// <param name="from">쏘는 위치</param>
         /// <returns>노릴 곳, 모두 부서졌으면 null</returns>
@@ -214,6 +224,10 @@ namespace WagonSystem
             PartBody back = Lineup.FindBack();
             return back != null ? back : GetTarget(Position);
         }
+
+        #endregion
+
+        #region 피해 받기
 
         /// <summary>차체를 직접 맞은 피해를 받는다.</summary>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
@@ -312,6 +326,10 @@ namespace WagonSystem
             Report(null, new DamageResult(before - Hp, false, false, isStatus: true), false);
         }
 
+        #endregion
+
+        #region 피해 뒤처리
+
         /// <summary>받은 피해를 알린다, 모두 부서졌으면 죽음도 이어서 알린다.</summary>
         /// <param name="body">맞은 기물, 차체면 null</param>
         /// <param name="result">실제로 깎인 피해</param>
@@ -344,5 +362,7 @@ namespace WagonSystem
             foreach (PartBody body in Lineup.All) body.SetExposed(body.Hp > 0d);
             if (chassisBody != null) chassisBody.enabled = !Lineup.HasStanding && WagonHealth.HasChassis;
         }
+
+        #endregion
     }
 }

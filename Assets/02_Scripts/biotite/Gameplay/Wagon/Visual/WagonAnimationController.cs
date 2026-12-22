@@ -43,6 +43,8 @@ namespace WagonSystem
         private float seat;        // 앉은 정도 (0~1)
         public bool IsSettled => isSeated ? seat >= 1f && frame.Gate.IsOpen : seat <= 0f;   // 다 앉아 문을 열었거나 다 일어섰는지
 
+        #region 준비
+
         /// <summary>움직일 차체를 받고 연출을 준비한다.</summary>
         /// <param name="body">흔들릴 차체</param>
         /// <param name="root">불꽃을 둘 마차 루트</param>
@@ -82,6 +84,10 @@ namespace WagonSystem
             hitEffect.Track(model, pieces);
         }
 
+        #endregion
+
+        #region 걷고 앉기
+
         /// <summary>몸을 내려 문을 열거나, 문을 닫고 일어서기 시작한다.</summary>
         /// <param name="isOn">앉을지</param>
         public void SetSeated(bool isOn)
@@ -119,6 +125,10 @@ namespace WagonSystem
             body.localRotation = Quaternion.Euler(0f, 0f, tilt * sway);
         }
 
+        #endregion
+
+        #region 맞고 발동하는 연출
+
         /// <summary>깎인 기물을 그을리고, 기물이 맞았으면 그 기물만, 아니면 요새만 맞은 연출을 튼다.</summary>
         /// <param name="struck">맞은 기물, 요새가 맞았으면 null</param>
         /// <param name="result">피해 결과</param>
@@ -145,6 +155,10 @@ namespace WagonSystem
             root.DOKill(true);
             root.DOPunchScale(Vector3.one * TRIGGER_PUNCH, TRIGGER_DURATION, 6, 0.6f).SetLink(root.gameObject);
         }
+
+        #endregion
+
+        #region 부서지고 고쳐지는 연출
 
         /// <summary>부서진 기물을 폭발시키고 무너뜨린다.</summary>
         /// <param name="body">부서진 기물</param>
@@ -182,6 +196,10 @@ namespace WagonSystem
             foreach (PartBody body in pieces) hitEffect.SetScorch(body.transform, body.Part.PartDuelState.IsBroken ? BROKEN : Mathf.Lerp(SCORCHED, 1f, body.HpRatio));
         }
 
+        #endregion
+
+        #region 새로 놓는 연출
+
         /// <summary>새로 놓이거나 옮긴 판자를 떨어뜨리고 기물을 솟아오르게 한다.</summary>
         private void PlayBuild()
         {
@@ -198,5 +216,7 @@ namespace WagonSystem
         {
             return !built.TryGetValue(part, out var before) || before.position != part.Position || before.rotation != part.Rotation;
         }
+
+        #endregion
     }
 }

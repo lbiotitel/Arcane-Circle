@@ -66,6 +66,8 @@ namespace SkillEditor
             set => shotCount = Mathf.Clamp(value, 1, MAX_SHOTS);
         }
 
+        #region 준비와 정리
+
         /// <summary>시전자(캡슐), 적(큐브), 반경 원, 조명을 가진 미리보기 장면을 만든다.</summary>
         public SkillPreview()
         {
@@ -151,18 +153,36 @@ namespace SkillEditor
             needsRestart = true;
         }
 
-        /// <summary>연사·도착 VFX·능력 폭발이 다 끝나고 잠깐 쉬는 데까지의 한 바퀴 길이를 구한다.</summary>
-        /// <param name="vfx">VFX 데이터</param>
-        /// <returns>한 바퀴 길이 (초)</returns>
-        public float GetLoopLength(SkillVfxData vfx)
+        /// <summary>연사 탄과 도착 VFX를 모두 지운다.</summary>
+        private void DestroyShots()
         {
-            float after = vfx.ImpactLifetime;
-            if (blastPrefab != null)
+            foreach (Shot shot in shots)
             {
-                after = Mathf.Max(after, BLAST_LIFETIME);
+                Object.DestroyImmediate(shot.Instance);
+                if (shot.Impact != null)
+                {
+                    Object.DestroyImmediate(shot.Impact);
+                }
             }
-            return (TotalShots(vfx) - 1) * ShotGap(vfx) + vfx.Duration + after + LOOP_PAUSE;
+            shots.Clear();
+            sourcePrefab = null;
+            sourceImpact = null;
+            needsRestart = true;
         }
+
+        /// <summary>세운 적 모형을 모두 지운다.</summary>
+        private void DestroyTargets()
+        {
+            foreach (GameObject go in targets)
+            {
+                Object.DestroyImmediate(go);
+            }
+            targets.Clear();
+        }
+
+        #endregion
+
+        #region 그리기
 
         /// <summary>지난번 시간부터 time까지 탄을 궤적대로 조금씩 옮기며 파티클을 이어서 돌리고, 도착하면 도착 VFX를 터뜨려 rect에 그린다.</summary>
         /// <param name="rect">그릴 영역</param>
@@ -267,6 +287,36 @@ namespace SkillEditor
             {
                 head.rotation = Quaternion.LookRotation(look);
             }
+        }
+
+        /// <summary>땅 위에 반경 원을 그린다.</summary>
+        /// <param name="line">그릴 선</param>
+        /// <param name="center">원 중심 (땅)</param>
+        /// <param name="radius">반경 (m)</param>
+        private static void DrawRing(LineRenderer line, Vector3 center, float radius)
+        {
+            for (int i = 0; i < RING_SEGMENTS; i++)
+            {
+                float angle = i * Mathf.PI * 2f / RING_SEGMENTS;
+                line.SetPosition(i, center + new Vector3(Mathf.Cos(angle) * radius, 0.02f, Mathf.Sin(angle) * radius));
+            }
+        }
+
+        #endregion
+
+        #region 발사 되풀이
+
+        /// <summary>연사·도착 VFX·능력 폭발이 다 끝나고 잠깐 쉬는 데까지의 한 바퀴 길이를 구한다.</summary>
+        /// <param name="vfx">VFX 데이터</param>
+        /// <returns>한 바퀴 길이 (초)</returns>
+        public float GetLoopLength(SkillVfxData vfx)
+        {
+            float after = vfx.ImpactLifetime;
+            if (blastPrefab != null)
+            {
+                after = Mathf.Max(after, BLAST_LIFETIME);
+            }
+            return (TotalShots(vfx) - 1) * ShotGap(vfx) + vfx.Duration + after + LOOP_PAUSE;
         }
 
         /// <summary>능력 연사 수에 데이터의 연발 수를 곱한 전체 발 수를 구한다.</summary>
@@ -451,6 +501,10 @@ namespace SkillEditor
             }
         }
 
+        #endregion
+
+        #region 자리 구하기
+
         /// <summary>적에 가리지 않게 점을 카메라 쪽으로 적 크기만큼 당긴다.</summary>
         /// <param name="point">당길 점</param>
         /// <returns>당긴 점</returns>
@@ -458,19 +512,6 @@ namespace SkillEditor
         {
             Vector3 toCamera = (utility.camera.transform.position - point).normalized;
             return point + toCamera * GetBounds(targets.Count > 0 ? targets[0] : target).extents.magnitude;
-        }
-
-        /// <summary>땅 위에 반경 원을 그린다.</summary>
-        /// <param name="line">그릴 선</param>
-        /// <param name="center">원 중심 (땅)</param>
-        /// <param name="radius">반경 (m)</param>
-        private static void DrawRing(LineRenderer line, Vector3 center, float radius)
-        {
-            for (int i = 0; i < RING_SEGMENTS; i++)
-            {
-                float angle = i * Mathf.PI * 2f / RING_SEGMENTS;
-                line.SetPosition(i, center + new Vector3(Mathf.Cos(angle) * radius, 0.02f, Mathf.Sin(angle) * radius));
-            }
         }
 
         /// <summary>VFX가 나가는 점: 포탑 모형이면 포구, 포구가 없으면 모형 위쪽, 모형이 없으면 캡슐 손 높이.</summary>
@@ -521,6 +562,10 @@ namespace SkillEditor
             return bounds;
         }
 
+        #endregion
+
+        #region 오브젝트 만들기
+
         /// <summary>SkillCaster처럼 VFX를 만들고 크기 배율을 건다 (파티클이 모두 부모 크기를 따르게 바꾼다).</summary>
         /// <param name="prefab">VFX 프리팹</param>
         /// <param name="scale">크기 배율</param>
@@ -569,33 +614,6 @@ namespace SkillEditor
             return line;
         }
 
-        /// <summary>연사 탄과 도착 VFX를 모두 지운다.</summary>
-        private void DestroyShots()
-        {
-            foreach (Shot shot in shots)
-            {
-                Object.DestroyImmediate(shot.Instance);
-                if (shot.Impact != null)
-                {
-                    Object.DestroyImmediate(shot.Impact);
-                }
-            }
-            shots.Clear();
-            sourcePrefab = null;
-            sourceImpact = null;
-            needsRestart = true;
-        }
-
-        /// <summary>세운 적 모형을 모두 지운다.</summary>
-        private void DestroyTargets()
-        {
-            foreach (GameObject go in targets)
-            {
-                Object.DestroyImmediate(go);
-            }
-            targets.Clear();
-        }
-
         /// <summary>콜라이더를 뗀 단색 기본 도형을 미리보기 장면에 추가한다.</summary>
         /// <param name="type">도형 종류</param>
         /// <param name="color">도형 색</param>
@@ -610,5 +628,7 @@ namespace SkillEditor
             utility.AddSingleGO(go);
             return go;
         }
+
+        #endregion
     }
 }

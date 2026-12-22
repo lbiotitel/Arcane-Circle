@@ -6,6 +6,8 @@ namespace WagonSystem
     public static class AbilityText
     {
         private const string SOURCE_OBJECT = "그 기물을 ";   // 받는 쪽에서는 빼는 대상 글
+        #region 능력 한 줄
+
         /// <summary>능력 한 줄을 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
@@ -13,14 +15,6 @@ namespace WagonSystem
         public static string Line(TriggerAbility ability, WagonPartData owner = null)
         {
             return $"{Condition(ability)}: {ShortEffect(ability, owner)}";
-        }
-
-        /// <summary>언제 발동하는지만 쓴다.</summary>
-        /// <param name="ability">기물 능력</param>
-        /// <returns>예: "병사 사망 ×10"</returns>
-        public static string Condition(TriggerAbility ability)
-        {
-            return TriggerText(ability, ability.Every);
         }
 
         /// <summary>누구에게 무엇을 하는지만 쓴다 (상태이상은 이름만 쓰고 설명은 따로 보여 준다).</summary>
@@ -36,21 +30,6 @@ namespace WagonSystem
             return $"{ability.Condition.Describe()}{wait}{string.Join(", ", lines)}{Limit(ability)}";
         }
 
-        /// <summary>효과 하나를 누가 받는지까지 붙여 쓴다.</summary>
-        /// <param name="ability">능력</param>
-        /// <param name="effect">효과</param>
-        /// <param name="owner">능력을 가진 기물, 모르면 null</param>
-        /// <returns>예: "맞닿은 포탑 공격력 +5%"</returns>
-        private static string EffectText(TriggerAbility ability, TriggerEffect effect, WagonPartData owner)
-        {
-            if (ability.IsAction) return "부대 출전";
-            string target = effect.IsTargetShown ? TargetText(ability) : string.Empty;
-            string attacker = effect.IsOpponentTargeted && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty;
-            string line = $"{target}{effect.CountText}{attacker}{effect.Short(1d)}";
-            bool isOwnSquad = ability.TargetArea == ENeighborArea.Self && !ability.IsSourceTargeted && owner is BarracksPieceData { IsCallingSquads: true };
-            return isOwnSquad ? line.Replace(ActNowEffect.ACT_NOW, "부대 즉시 출전") : line;   // 막사가 자기를 발동시키면 부대가 나온다
-        }
-
         /// <summary>받는 기물 쪽에서 보는 능력 한 줄을 쓴다 (기물에 거는 효과만, 대상은 뺀다).</summary>
         /// <param name="ability">다른 기물의 능력</param>
         /// <returns>예: "부대 출전: 체력 3% 회복", 기물에 거는 효과가 없으면 빈 글</returns>
@@ -62,23 +41,16 @@ namespace WagonSystem
             return $"{Condition(ability)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
         }
 
-        /// <summary>능력이 범위가 아니라 발동시킨 기물에 걸리는지 확인한다 (그 기물 대상이거나 되살림).</summary>
-        /// <param name="ability">기물 능력</param>
-        /// <returns>발동시킨 기물에 걸리는지</returns>
-        public static bool TargetsTriggerPart(TriggerAbility ability)
-        {
-            if (ability.IsSourceTargeted || ability.IsUnitTargeted) return true;
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsSourceTargeted) return true;
-            return false;
-        }
+        #endregion
 
-        /// <summary>대결마다 발동 횟수 제한을 쓴다.</summary>
+        #region 언제 발동하는지
+
+        /// <summary>언제 발동하는지만 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
-        /// <returns>문구, 제한이 없으면 빈 글</returns>
-        private static string Limit(TriggerAbility ability)
+        /// <returns>예: "병사 사망 ×10"</returns>
+        public static string Condition(TriggerAbility ability)
         {
-            if (ability.MaxTimes == 0 || (ability.Trigger == ETrigger.Timer && ability.MaxTimes == 1)) return string.Empty;
-            return $" ({(ability.IsLimitPerPart ? "기물마다" : ability.IsLimitPerUnit ? "병사마다" : "최대")} {ability.MaxTimes}번)";
+            return TriggerText(ability, ability.Every);
         }
 
         /// <summary>언제 발동하는지 "무엇 ×몇 번"으로 짧게 쓴다.</summary>
@@ -169,6 +141,34 @@ namespace WagonSystem
             }
         }
 
+        /// <summary>대결마다 발동 횟수 제한을 쓴다.</summary>
+        /// <param name="ability">기물 능력</param>
+        /// <returns>문구, 제한이 없으면 빈 글</returns>
+        private static string Limit(TriggerAbility ability)
+        {
+            if (ability.MaxTimes == 0 || (ability.Trigger == ETrigger.Timer && ability.MaxTimes == 1)) return string.Empty;
+            return $" ({(ability.IsLimitPerPart ? "기물마다" : ability.IsLimitPerUnit ? "병사마다" : "최대")} {ability.MaxTimes}번)";
+        }
+
+        #endregion
+
+        #region 누구에게 무엇을 하는지
+
+        /// <summary>효과 하나를 누가 받는지까지 붙여 쓴다.</summary>
+        /// <param name="ability">능력</param>
+        /// <param name="effect">효과</param>
+        /// <param name="owner">능력을 가진 기물, 모르면 null</param>
+        /// <returns>예: "맞닿은 포탑 공격력 +5%"</returns>
+        private static string EffectText(TriggerAbility ability, TriggerEffect effect, WagonPartData owner)
+        {
+            if (ability.IsAction) return "부대 출전";
+            string target = effect.IsTargetShown ? TargetText(ability) : string.Empty;
+            string attacker = effect.IsOpponentTargeted && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty;
+            string line = $"{target}{effect.CountText}{attacker}{effect.Short(1d)}";
+            bool isOwnSquad = ability.TargetArea == ENeighborArea.Self && !ability.IsSourceTargeted && owner is BarracksPieceData { IsCallingSquads: true };
+            return isOwnSquad ? line.Replace(ActNowEffect.ACT_NOW, "부대 즉시 출전") : line;   // 막사가 자기를 발동시키면 부대가 나온다
+        }
+
         /// <summary>효과를 받는 기물을 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <returns>문구 뒤에 빈칸을 붙인 글, 자기 자신이면 빈 글</returns>
@@ -179,5 +179,17 @@ namespace WagonSystem
             if (ability.TargetArea == ENeighborArea.Self) return string.Empty;
             return $"{EquipmentText.AreaName(ability.TargetArea)} {PartFilter.Describe(ability.TargetKinds, ability.TargetTags)}{(ability.IsSingleTarget ? " 하나" : string.Empty)} ";
         }
+
+        /// <summary>능력이 범위가 아니라 발동시킨 기물에 걸리는지 확인한다 (그 기물 대상이거나 되살림).</summary>
+        /// <param name="ability">기물 능력</param>
+        /// <returns>발동시킨 기물에 걸리는지</returns>
+        public static bool TargetsTriggerPart(TriggerAbility ability)
+        {
+            if (ability.IsSourceTargeted || ability.IsUnitTargeted) return true;
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsSourceTargeted) return true;
+            return false;
+        }
+
+        #endregion
     }
 }

@@ -35,6 +35,8 @@ namespace UISystem
 
         private RunShop shop;
 
+        #region 준비와 정리
+
         /// <summary>진열 블록를 만들고 버튼을 구독한다.</summary>
         private void Awake()
         {
@@ -81,6 +83,10 @@ namespace UISystem
             }
         }
 
+        #endregion
+
+        #region 상점 보여 주기
+
         /// <summary>그릴 상점을 받아 창을 띄운다.</summary>
         /// <param name="target">상점</param>
         public void Show(RunShop target)
@@ -90,65 +96,6 @@ namespace UISystem
             shop.OnChanged += Refresh;
             gameObject.SetActive(true);
             Refresh();
-        }
-
-        /// <summary>화면 좌표가 기물을 파는 자리 위인지 확인한다.</summary>
-        /// <param name="screenPosition">화면 좌표</param>
-        /// <returns>파는 자리 위인지</returns>
-        public bool IsOverSellArea(Vector2 screenPosition)
-        {
-            return RectTransformUtility.RectangleContainsScreenPoint(sellArea, screenPosition);
-        }
-
-        /// <summary>끄는 기물을 팔면 받을 골드를 판매 팻말에 적는다.</summary>
-        /// <param name="piece">끄는 기물</param>
-        /// <param name="growth">성장 횟수</param>
-        public void ShowSellHint(WagonPartData piece, int growth)
-        {
-            if (piece.IsTower) return;
-            sellText.text = $"<color=#FFD54A>+{RunShop.GetSellPrice(piece, growth):0}G</color>";
-        }
-
-        /// <summary>판매 팻말을 처음 글로 되돌린다.</summary>
-        public void HideSellHint()
-        {
-            sellText.text = "판매";
-            SetSellHovered(false);
-        }
-
-        /// <summary>팔 기물을 거북 위에 들고 있으면 판매 팻말을 키운다.</summary>
-        /// <param name="hovered">거북 위인지</param>
-        public void SetSellHovered(bool hovered)
-        {
-            sellSign.localScale = Vector3.one * (hovered ? SELL_HOVER_SCALE : 1f);
-        }
-
-        /// <summary>마차에서 든 기물이나 창고 기물을 판다.</summary>
-        /// <param name="placed">마차에서 든 기물, 창고 기물이면 null</param>
-        /// <param name="storageIndex">창고 기물이면 창고 번호</param>
-        /// <returns>팔았는지</returns>
-        public bool Sell(PlacedPart placed, int storageIndex)
-        {
-            bool sold = placed != null ? shop.TrySell(placed) : shop.TrySellStored(storageIndex);
-            if (sold) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
-            return sold;
-        }
-
-        /// <summary>판 기물의 모형을 상인이 궤짝에 넣게 한다.</summary>
-        /// <param name="model">모형, 없으면 null</param>
-        public void TakeIn(Transform model)
-        {
-            if (model != null) merchant.TakeIn(model);
-        }
-
-        /// <summary>진열 기물을 사서 창고 맨 뒤에 넣는다.</summary>
-        /// <param name="index">진열 칸 번호</param>
-        /// <returns>샀는지</returns>
-        public bool TryBuy(int index)
-        {
-            if (!shop.TryBuy(index)) return false;
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
-            return true;
         }
 
         /// <summary>진열 블록을 다시 그린다 (팔린 칸은 비우고, 골드가 모자라면 흐리게).</summary>
@@ -184,6 +131,79 @@ namespace UISystem
             block.OnEndDragged += HandleEndDrag;
             return block;
         }
+
+        /// <summary>판 기물의 모형을 상인이 궤짝에 넣게 한다.</summary>
+        /// <param name="model">모형, 없으면 null</param>
+        public void TakeIn(Transform model)
+        {
+            if (model != null) merchant.TakeIn(model);
+        }
+
+        #endregion
+
+        #region 사고팔기
+
+        /// <summary>진열 기물을 사서 창고 맨 뒤에 넣는다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <returns>샀는지</returns>
+        public bool TryBuy(int index)
+        {
+            if (!shop.TryBuy(index)) return false;
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
+            return true;
+        }
+
+        /// <summary>마차에서 든 기물이나 창고 기물을 판다.</summary>
+        /// <param name="placed">마차에서 든 기물, 창고 기물이면 null</param>
+        /// <param name="storageIndex">창고 기물이면 창고 번호</param>
+        /// <returns>팔았는지</returns>
+        public bool Sell(PlacedPart placed, int storageIndex)
+        {
+            bool sold = placed != null ? shop.TrySell(placed) : shop.TrySellStored(storageIndex);
+            if (sold) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
+            return sold;
+        }
+
+        /// <summary>화면 좌표가 기물을 파는 자리 위인지 확인한다.</summary>
+        /// <param name="screenPosition">화면 좌표</param>
+        /// <returns>파는 자리 위인지</returns>
+        public bool IsOverSellArea(Vector2 screenPosition)
+        {
+            return RectTransformUtility.RectangleContainsScreenPoint(sellArea, screenPosition);
+        }
+
+        /// <summary>끄는 기물을 팔면 받을 골드를 판매 팻말에 적는다.</summary>
+        /// <param name="piece">끄는 기물</param>
+        /// <param name="growth">성장 횟수</param>
+        public void ShowSellHint(WagonPartData piece, int growth)
+        {
+            if (piece.IsTower) return;
+            sellText.text = $"<color=#FFD54A>+{RunShop.GetSellPrice(piece, growth):0}G</color>";
+        }
+
+        /// <summary>판매 팻말을 처음 글로 되돌린다.</summary>
+        public void HideSellHint()
+        {
+            sellText.text = "판매";
+            SetSellHovered(false);
+        }
+
+        /// <summary>팔 기물을 거북 위에 들고 있으면 판매 팻말을 키운다.</summary>
+        /// <param name="hovered">거북 위인지</param>
+        public void SetSellHovered(bool hovered)
+        {
+            sellSign.localScale = Vector3.one * (hovered ? SELL_HOVER_SCALE : 1f);
+        }
+
+        /// <summary>진열을 다시 뽑고 상인의 방울을 흔든다.</summary>
+        private void HandleReroll()
+        {
+            if (shop.TryReroll()) merchant.RingBell();
+        }
+
+        #endregion
+
+        #region 마우스 입력
 
         /// <summary>누른 블록을 산다.</summary>
         /// <param name="block">누른 블록</param>
@@ -239,10 +259,6 @@ namespace UISystem
             if (!dragging) OnOfferHovered?.Invoke(null);
         }
 
-        /// <summary>진열을 다시 뽑고 상인의 방울을 흔든다.</summary>
-        private void HandleReroll()
-        {
-            if (shop.TryReroll()) merchant.RingBell();
-        }
+        #endregion
     }
 }

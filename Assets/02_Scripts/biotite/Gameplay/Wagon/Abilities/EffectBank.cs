@@ -10,6 +10,8 @@ namespace WagonSystem
         private readonly Dictionary<WagonBoard, WagonBoard> rivals = new Dictionary<WagonBoard, WagonBoard>();            // 대결 중인 바닥판과 그 상대
         private readonly List<StatModifier> buffer = new List<StatModifier>();
 
+        #region 기물 통장 열고 닫기
+
         /// <summary>그 기물의 통장을 꺼낸다.</summary>
         /// <param name="part">기물</param>
         /// <returns>통장, 놓이지 않은 기물이면 보관하지 않는 빈 통장</returns>
@@ -40,6 +42,10 @@ namespace WagonSystem
             rivals.Remove(board);
         }
 
+        #endregion
+
+        #region 상대 마차
+
         /// <summary>대결 상대의 바닥판을 찾는다.</summary>
         /// <param name="board">바닥판</param>
         /// <returns>상대, 대결 중이 아니면 null</returns>
@@ -57,6 +63,10 @@ namespace WagonSystem
             else rivals.Remove(board);
             RefreshPassives(board);
         }
+
+        #endregion
+
+        #region 패시브 다시 걸기
 
         /// <summary>그 바닥판 기물에 걸린 패시브를 비우고 지금 배치대로 다시 계산해 넣는다.</summary>
         /// <param name="board">바닥판</param>
@@ -88,6 +98,24 @@ namespace WagonSystem
             }
         }
 
+        /// <summary>패시브·강화·기물 스탯을 모아 기물 몸에 남는 값을 정하게 한다.</summary>
+        /// <param name="board">바닥판</param>
+        /// <param name="part">놓인 기물</param>
+        private void RefreshPartStats(WagonBoard board, PlacedPart part)
+        {
+            EffectAccount account = Of(part);
+            buffer.Clear();
+            account.AppendOwnStats(buffer);
+            buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);   // 기본 체력은 EffectAccount.MaxHp가 따로 더한다
+            GetReceivedBonuses(board, part, buffer);
+            account.PartBoosts.AppendTo(buffer);
+            account.SetStats(buffer);
+        }
+
+        #endregion
+
+        #region 걸린 패시브 찾기
+
         /// <summary>그 기물에 지금 걸리는 패시브를 모은다: 우리 남은 기물의 패시브와, 상대가 적에게 거는 패시브다.</summary>
         /// <param name="board">받는 기물이 놓인 바닥판</param>
         /// <param name="part">받는 기물</param>
@@ -112,18 +140,27 @@ namespace WagonSystem
             }
         }
 
-        /// <summary>패시브·강화·기물 스탯을 모아 기물 몸에 남는 값을 정하게 한다.</summary>
-        /// <param name="board">바닥판</param>
+        /// <summary>그 기물이 쓰는 패시브를 모은다 (따라 하는 기물이면 그 패시브까지).</summary>
         /// <param name="part">놓인 기물</param>
-        private void RefreshPartStats(WagonBoard board, PlacedPart part)
+        /// <returns>패시브들</returns>
+        private IEnumerable<PassiveAbility> PassivesOf(PlacedPart part)
         {
-            EffectAccount account = Of(part);
-            buffer.Clear();
-            account.AppendOwnStats(buffer);
-            buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);   // 기본 체력은 EffectAccount.MaxHp가 따로 더한다
-            GetReceivedBonuses(board, part, buffer);
-            account.PartBoosts.AppendTo(buffer);
-            account.SetStats(buffer);
+            foreach (PassiveAbility passive in part.Data.Passives) yield return passive;
+            WagonPartData mimicked = Of(part).MimickedData;
+            if (mimicked != null) foreach (PassiveAbility passive in mimicked.Passives) yield return passive;
+        }
+
+        /// <summary>남은 다른 기물이 그 기물에 거는 패시브를 모은다.</summary>
+        /// <param name="board">받는 기물이 놓인 바닥판</param>
+        /// <param name="part">받는 기물</param>
+        /// <param name="result">준 기물과 패시브를 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void GetReceivedPassives(WagonBoard board, PlacedPart part, List<(PlacedPart giver, PassiveAbility passive)> result)
+        {
+            foreach (PlacedPart giver in board.Placed)
+            {
+                if (giver.PartDuelState.IsBroken || giver == part) continue;
+                foreach (PassiveAbility passive in PassivesOf(giver)) if (passive.Affects(giver, part, board)) result.Add((giver, passive));
+            }
         }
 
         /// <summary>따라 할 기물을 찾는다: 맞닿은 기물 중 가장 비싼 것 (타워·판자와 따라 하는 기물은 제외, 막사는 막사만 따라 한다).</summary>
@@ -142,16 +179,6 @@ namespace WagonSystem
             return model;
         }
 
-        /// <summary>그 기물이 쓰는 패시브를 모은다 (따라 하는 기물이면 그 패시브까지).</summary>
-        /// <param name="part">놓인 기물</param>
-        /// <returns>패시브들</returns>
-        private IEnumerable<PassiveAbility> PassivesOf(PlacedPart part)
-        {
-            foreach (PassiveAbility passive in part.Data.Passives) yield return passive;
-            WagonPartData mimicked = Of(part).MimickedData;
-            if (mimicked != null) foreach (PassiveAbility passive in mimicked.Passives) yield return passive;
-        }
-
         /// <summary>다른 기물을 따라 하는 기물인지 확인한다.</summary>
         /// <param name="data">기물</param>
         /// <returns>따라 하는지</returns>
@@ -160,6 +187,10 @@ namespace WagonSystem
             foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect.IsMimic) return true;
             return false;
         }
+
+        #endregion
+
+        #region 받은 스탯 모으기
 
         /// <summary>그 기물이 남은 기물의 패시브에서 받는 스탯을 모은다 (자기 패시브도 포함, 병사만 받는 것은 뺀다).</summary>
         /// <param name="board">받는 기물이 놓인 바닥판</param>
@@ -193,19 +224,6 @@ namespace WagonSystem
                 foreach (PassiveEffect effect in passive.Effects) effect.CollectStats(passive, home, home == board ? RivalOf(board) : board, giver, isForUnit, result);
         }
 
-        /// <summary>남은 다른 기물이 그 기물에 거는 패시브를 모은다.</summary>
-        /// <param name="board">받는 기물이 놓인 바닥판</param>
-        /// <param name="part">받는 기물</param>
-        /// <param name="result">준 기물과 패시브를 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetReceivedPassives(WagonBoard board, PlacedPart part, List<(PlacedPart giver, PassiveAbility passive)> result)
-        {
-            foreach (PlacedPart giver in board.Placed)
-            {
-                if (giver.PartDuelState.IsBroken || giver == part) continue;
-                foreach (PassiveAbility passive in PassivesOf(giver)) if (passive.Affects(giver, part, board)) result.Add((giver, passive));
-            }
-        }
-
         /// <summary>남은 기물에 남아 있는 그 스탯을 마차 전체에서 더한다.</summary>
         /// <param name="board">바닥판</param>
         /// <param name="type">스탯</param>
@@ -216,5 +234,7 @@ namespace WagonSystem
             foreach (PlacedPart part in board.Placed) if (!part.PartDuelState.IsBroken) sum += Of(part).Get(type);
             return sum;
         }
+
+        #endregion
     }
 }

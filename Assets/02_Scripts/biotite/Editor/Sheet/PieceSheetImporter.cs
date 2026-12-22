@@ -20,6 +20,8 @@ namespace EditorTools.PieceSheet
 
         private static readonly Regex pieceLine = new Regex(@"^piece\s+(\S+)", RegexOptions.Multiline);
 
+        #region 시트 읽어 오기
+
         /// <summary>시트 CSV를 읽어 피스 데이터에 반영하고 기물 그림을 다시 굽는다.</summary>
         [MenuItem("Tools/Arcane Circle/Import Piece Sheet")]
         public static void Import()
@@ -103,6 +105,10 @@ namespace EditorTools.PieceSheet
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return piece;
         }
+
+        #endregion
+
+        #region 기물에 적기
 
         /// <summary>시트 줄의 기본 정보·수치·모델을 피스 데이터에 쓴다.</summary>
         /// <param name="row">시트 줄</param>
@@ -213,6 +219,10 @@ namespace EditorTools.PieceSheet
             return fallback;
         }
 
+        #endregion
+
+        #region 값 쓰기
+
         /// <summary>포탑 기본 스탯 목록에서 그 스탯 값을 바꾸고, 없으면 더한다.</summary>
         /// <param name="list">turretStats.stats 목록</param>
         /// <param name="type">스탯 종류</param>
@@ -243,5 +253,7 @@ namespace EditorTools.PieceSheet
             list.arraySize = count;
             for (int i = 0; i < count; i++) write(list.GetArrayElementAtIndex(i), i);
         }
+
+        #endregion
     }
 }

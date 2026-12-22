@@ -28,12 +28,37 @@ namespace WagonSystem
         public double BlastRate { get; private set; } = 1d;    // 폭발 피해 배율
         public double Evasion { get; private set; }            // 직접 공격을 피할 확률
 
+        #region 걸기와 지우기
+
         /// <summary>빈 통장을 만든다.</summary>
         /// <param name="part">통장 주인</param>
         public EffectAccount(PlacedPart part)
         {
             Part = part;
         }
+
+        /// <summary>효과를 건다.</summary>
+        /// <param name="effect">걸 효과</param>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
+        public void AddEffect(PassiveEffect effect, PlacedPart giver, double scale)
+        {
+            effects.Add((effect, giver, scale));
+        }
+
+        /// <summary>패시브로 걸린 효과와 효과가 바꾼 성질을 모두 되돌린다 (강화는 그대로 둔다).</summary>
+        internal void ClearPassives()
+        {
+            effects.Clear();
+            Power = 1d;
+            HasWideReach = false;
+            Aim = EAim.None;
+            Mimicked = null;
+        }
+
+        #endregion
+
+        #region 스탯형: 늘 더해져 있는 값
 
         /// <summary>기물 자기 스탯을 능력 수치 증가에 맞춰 모은다.</summary>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
@@ -48,16 +73,6 @@ namespace WagonSystem
         public double Get(EStatType type)
         {
             return stats.GetValue(type);
-        }
-
-        /// <summary>패시브로 걸린 효과와 효과가 바꾼 성질을 모두 되돌린다 (강화는 그대로 둔다).</summary>
-        internal void ClearPassives()
-        {
-            effects.Clear();
-            Power = 1d;
-            HasWideReach = false;
-            Aim = EAim.None;
-            Mimicked = null;
         }
 
         /// <summary>패시브·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피를 정한다.</summary>
@@ -91,14 +106,9 @@ namespace WagonSystem
             Evasion = Math.Clamp(evasion, 0d, MAX_EVASION);
         }
 
-        /// <summary>효과를 건다.</summary>
-        /// <param name="effect">걸 효과</param>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
-        public void AddEffect(PassiveEffect effect, PlacedPart giver, double scale)
-        {
-            effects.Add((effect, giver, scale));
-        }
+        #endregion
+
+        #region 사건형: 일이 생길 때 고치거나 발동
 
         /// <summary>걸린 효과들이 이번 공격을 차례로 고치게 한다.</summary>
         /// <param name="draft">이번 공격</param>
@@ -140,5 +150,7 @@ namespace WagonSystem
         {
             foreach ((PassiveEffect effect, PlacedPart _, double _) in effects) effect.CollectAbilities(Part, board, result);
         }
+
+        #endregion
     }
 }

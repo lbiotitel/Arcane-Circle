@@ -45,6 +45,8 @@ namespace UISystem
         private IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
         private WagonController wagonController;
 
+        #region 준비와 정리
+
         /// <summary>패 이벤트를 구독한다.</summary>
         private void Awake()
         {
@@ -110,6 +112,10 @@ namespace UISystem
             Refresh();
         }
 
+        #endregion
+
+        #region 매 프레임과 다시 그리기
+
         /// <summary>끄는 중이면 회전·유령·놓기를, 아니면 커서 아래 기물의 툴팁·효과 표시와 우클릭 꺼내기·Alt 클릭 합체 잠금·끌기를 처리한다.</summary>
         private void Update()
         {
@@ -151,6 +157,45 @@ namespace UISystem
             }
             if (mouse.leftButton.wasReleasedThisFrame) pressedPart = null;
         }
+
+        /// <summary>조립판 타일과 패를 다시 그린다.</summary>
+        private void Refresh()
+        {
+            linkedPart = null;
+            hoverPart = null;   // 떠 있는 툴팁은 다음 프레임에 새 값으로 다시 쓴다
+            board.Refresh();
+            RefreshStorage();
+            ShowFusions();
+        }
+
+        /// <summary>창이 열려 있으면 대결을 마치면 합체될 재료끼리 선으로 잇는다.</summary>
+        private void ShowFusions()
+        {
+            if (layout == null || !isActiveAndEnabled) return;
+            fusionLinks.Show(layout, layout.Fusion.GetGroups(fusions));
+        }
+
+        /// <summary>창고 기물을 같은 기물끼리 묶어 패의 블록 하나(첫 창고 번호·개수)으로 그린다.</summary>
+        private void RefreshStorage()
+        {
+            List<StoredPart> seen = new List<StoredPart>();
+            for (int i = 0; i < layout.Storage.Count; i++)
+            {
+                StoredPart stored = layout.Storage[i];
+                if (seen.Exists(stored.IsSame)) continue;
+                int count = 0;
+                foreach (StoredPart other in layout.Storage) if (stored.IsSame(other)) count++;
+                PartBlockView block = hand.Get(seen.Count);
+                block.Show(stored.Data, count > 1 ? $"×{count}" : string.Empty);
+                block.Tag = i;
+                seen.Add(stored);
+            }
+            hand.HideFrom(seen.Count);
+        }
+
+        #endregion
+
+        #region 툴팁
 
         /// <summary>커서가 머문 기물의 툴팁을 띄우고, 이미 떠 있으면 바로 바꾸며, 벗어나면 닫는다.</summary>
         /// <param name="part">커서 아래 기물, 없으면 null</param>
@@ -194,41 +239,19 @@ namespace UISystem
             hoverPart = null;
         }
 
-        /// <summary>조립판 타일과 패를 다시 그린다.</summary>
-        private void Refresh()
+        /// <summary>마우스를 올린 상점·창고 기물과 맞닿으면 합체하는 놓인 기물을 금색으로 알린다.</summary>
+        /// <param name="data">마우스를 올린 기물, 벗어났으면 null</param>
+        private void HandlePieceHovered(WagonPartData data)
         {
+            if (dragData != null) return;
             linkedPart = null;
-            hoverPart = null;   // 떠 있는 툴팁은 다음 프레임에 새 값으로 다시 쓴다
+            board.SetFusable(data != null ? layout.Fusion.GetFusable(data, fusions) : null);
             board.Refresh();
-            RefreshStorage();
-            ShowFusions();
         }
 
-        /// <summary>창이 열려 있으면 대결을 마치면 합체될 재료끼리 선으로 잇는다.</summary>
-        private void ShowFusions()
-        {
-            if (layout == null || !isActiveAndEnabled) return;
-            fusionLinks.Show(layout, layout.Fusion.GetGroups(fusions));
-        }
+        #endregion
 
-        /// <summary>창고 기물을 같은 기물끼리 묶어 패의 블록 하나(첫 창고 번호·개수)으로 그린다.</summary>
-        private void RefreshStorage()
-        {
-            List<StoredPart> seen = new List<StoredPart>();
-            for (int i = 0; i < layout.Storage.Count; i++)
-            {
-                StoredPart stored = layout.Storage[i];
-                if (seen.Exists(stored.IsSame)) continue;
-                int count = 0;
-                foreach (StoredPart other in layout.Storage) if (stored.IsSame(other)) count++;
-                PartBlockView block = hand.Get(seen.Count);
-                block.Show(stored.Data, count > 1 ? $"×{count}" : string.Empty);
-                block.Tag = i;
-                seen.Add(stored);
-            }
-            hand.HideFrom(seen.Count);
-        }
-
+        #region 드래그 시작
 
         /// <summary>들 수 있는 놓인 기물이면 끌기를 시작한다.</summary>
         /// <param name="part">누른 기물</param>
@@ -264,16 +287,6 @@ namespace UISystem
             StartDrag(EDragSource.Shop, block.Data, null, block.Tag);
         }
 
-        /// <summary>마우스를 올린 상점·창고 기물과 맞닿으면 합체하는 놓인 기물을 금색으로 알린다.</summary>
-        /// <param name="data">마우스를 올린 기물, 벗어났으면 null</param>
-        private void HandlePieceHovered(WagonPartData data)
-        {
-            if (dragData != null) return;
-            linkedPart = null;
-            board.SetFusable(data != null ? layout.Fusion.GetFusable(data, fusions) : null);
-            board.Refresh();
-        }
-
         /// <summary>끄는 기물을 정하고, 합체 짝을 금색으로 보이고, 판자면 빈 칸을 보이고, 우리 기물이면 팔 값을 보인다.</summary>
         /// <param name="source">나온 곳</param>
         /// <param name="data">끄는 기물</param>
@@ -293,19 +306,15 @@ namespace UISystem
             if (source != EDragSource.Shop) shopUI.ShowSellHint(data, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
 
+        #endregion
+
+        #region 드래그 중
+
         /// <summary>블록을 끄는 포인터를 기억한다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
         private void HandleBlockDrag(Vector2 screenPosition)
         {
             pointer = screenPosition;
-        }
-
-        /// <summary>블록 끌기를 끝낸다.</summary>
-        /// <param name="block">끌던 블록</param>
-        /// <param name="screenPosition">놓은 화면 좌표</param>
-        private void HandleBlockEndDrag(PartBlockView block, Vector2 screenPosition)
-        {
-            if (dragData != null && dragSource != EDragSource.Placed) FinishDrag(screenPosition);
         }
 
         /// <summary>든 기물을 그 칸에 놓으면 마차에서 꺼내는 것인지 확인한다 (놓을 수 없고 모두 바닥 밖).</summary>
@@ -352,6 +361,18 @@ namespace UISystem
             else if (linkedPart == null || linkedPart == dragPlaced || linkedPart.Data != dragData || linkedPart.Position != cell || linkedPart.Rotation != dragRotation) ShowLinks(new PlacedPart(dragData, cell, dragRotation));
         }
 
+        #endregion
+
+        #region 드래그 끝
+
+        /// <summary>블록 끌기를 끝낸다.</summary>
+        /// <param name="block">끌던 블록</param>
+        /// <param name="screenPosition">놓은 화면 좌표</param>
+        private void HandleBlockEndDrag(PartBlockView block, Vector2 screenPosition)
+        {
+            if (dragData != null && dragSource != EDragSource.Placed) FinishDrag(screenPosition);
+        }
+
         /// <summary>끌기를 끝내고 놓은 곳에 따라 팔거나, 창고에 넣거나, 마차에 놓는다.</summary>
         /// <param name="screenPosition">놓은 화면 좌표</param>
         private void FinishDrag(Vector2 screenPosition)
@@ -390,7 +411,6 @@ namespace UISystem
             else if (placed != null) layout.TryUninstall(placed);
         }
 
-
         /// <summary>그 칸에 놓거나 옮긴다 (상점 기물이면 놓을 수 있을 때만 산다).</summary>
         /// <param name="data">끌던 기물</param>
         /// <param name="placed">마차에서 든 기물, 블록이면 null</param>
@@ -411,6 +431,9 @@ namespace UISystem
             return true;
         }
 
+        #endregion
+
+        #region 마우스 아래 칸 찾기
 
         /// <summary>포인터 아래 칸의 윗층 기물, 없으면 그 칸의 판자를 찾는다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
@@ -431,5 +454,7 @@ namespace UISystem
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return false;
             return board.TryGetCell(screenPosition, size, out cell);
         }
+
+        #endregion
     }
 }

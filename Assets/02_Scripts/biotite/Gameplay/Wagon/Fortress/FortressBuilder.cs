@@ -20,6 +20,8 @@ namespace WagonSystem
         private WagonLayout layout;    // 지금 만드는 조립 모델
         private Transform root;        // 만든 모형의 부모
 
+        #region 바닥과 난간
+
         /// <summary>조립 모델의 바닥에 맞춰 요새 전체를 만든다 (기물은 만들지 않는다).</summary>
         /// <param name="fortress">요새 겉모습</param>
         /// <param name="wagonLayout">마차 조립 모델</param>
@@ -82,6 +84,10 @@ namespace WagonSystem
                     if (!cells.Contains(cell + side)) SpawnTrim(data.RailModel, CellToLocal(cell + (Vector2)side * RAIL_INSET, data.DeckTop), side.x != 0 ? 90f : 0f);
         }
 
+        #endregion
+
+        #region 몸통과 옆문
+
         /// <summary>바닥 바깥 둘레와 마부 자리에서 바닥 끝까지 거리를 잰다.</summary>
         /// <param name="cells">바닥 칸 전부</param>
         /// <returns>둘레 (x는 좌우, y는 앞뒤, m)와 거리 (m)</returns>
@@ -142,6 +148,10 @@ namespace WagonSystem
             return gate;
         }
 
+        #endregion
+
+        #region 모형 놓기
+
         /// <summary>문에서 움직일 부분의 축을 만들고 그 아래에 모형을 단다.</summary>
         /// <param name="frame">문틀</param>
         /// <param name="pivotName">이름</param>
@@ -179,5 +189,7 @@ namespace WagonSystem
         {
             return WagonGrid.CellToLocal(layout, cell, height);
         }
+
+        #endregion
     }
 }

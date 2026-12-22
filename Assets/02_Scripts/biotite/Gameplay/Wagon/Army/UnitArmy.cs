@@ -31,6 +31,8 @@ namespace WagonSystem
 
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 병사가 맞음
 
+        #region 병사 내보내기
+
         /// <summary>병사를 만들 프리팹과 두 진영을 받아 만든다.</summary>
         /// <param name="prefab">병사 프리팹</param>
         /// <param name="wagon">공격력을 줄 마차</param>
@@ -138,6 +140,10 @@ namespace WagonSystem
             return new GroundMover(body, wagon.Position.y, exit, sideX);
         }
 
+        #endregion
+
+        #region 부대 돌보기
+
         /// <summary>시간이 끝나거나 쓰러진 병사를 치우고, 많이 모인 병사를 하나로 합친다.</summary>
         public void Tick()
         {
@@ -189,30 +195,6 @@ namespace WagonSystem
             return unit != null && !unit.IsExpired && unit.Part == part && unit.IsMain;
         }
 
-        /// <summary>나가 있는 병사의 스탯을 다시 건다.</summary>
-        public void RefreshStats()
-        {
-            foreach (Unit unit in alive) if (unit != null) RefreshStats(unit);
-        }
-
-        /// <summary>병사를 내보내지 않고 막사 병사의 스탯을 구한다.</summary>
-        /// <param name="barracks">막사 기물</param>
-        /// <param name="bonuses">막사가 병사에게 주는 보너스</param>
-        /// <returns>병사 하나의 스탯</returns>
-        public StatContainer PreviewStats(PlacedPart barracks, StatContainer bonuses)
-        {
-            BarracksPieceData piece = effectBank.Of(barracks).UnitPiece;
-            CollectStats(piece, bonuses);
-            return Unit.PreviewStats(piece, stats);
-        }
-
-        /// <summary>나가 있는 병사를 모두 치운다.</summary>
-        public void Clear()
-        {
-            foreach (Unit unit in alive) Remove(unit);
-            alive.Clear();
-        }
-
         /// <summary>그 자리가 우리 요새 위인지 확인한다.</summary>
         /// <param name="position">자리</param>
         /// <returns>요새 위인지</returns>
@@ -221,14 +203,6 @@ namespace WagonSystem
             Vector3 offset = position - wagon.Position;
             offset.y = 0f;
             return offset.magnitude <= wagon.BodyRadius;
-        }
-
-        /// <summary>병사 하나의 스탯을 다시 건다.</summary>
-        /// <param name="unit">병사</param>
-        private void RefreshStats(Unit unit)
-        {
-            CollectStats(unit);
-            unit.Configure(stats);
         }
 
         /// <summary>병사가 걸어갈지 날아갈지 정한다: 막사가 부르면 그 막사의 이동, 다른 기물이 부르면 지상군이다.</summary>
@@ -240,6 +214,35 @@ namespace WagonSystem
             if (owner == null) return piece.UnitMove;
             if (owner.Part.Data.Kind != EWagonPartKind.Barracks) return EUnitMove.Ground;
             return owner.UnitPiece != null ? owner.UnitPiece.UnitMove : piece.UnitMove;
+        }
+
+        #endregion
+
+        #region 스탯
+
+        /// <summary>나가 있는 병사의 스탯을 다시 건다.</summary>
+        public void RefreshStats()
+        {
+            foreach (Unit unit in alive) if (unit != null) RefreshStats(unit);
+        }
+
+        /// <summary>병사 하나의 스탯을 다시 건다.</summary>
+        /// <param name="unit">병사</param>
+        private void RefreshStats(Unit unit)
+        {
+            CollectStats(unit);
+            unit.Configure(stats);
+        }
+
+        /// <summary>병사를 내보내지 않고 막사 병사의 스탯을 구한다.</summary>
+        /// <param name="barracks">막사 기물</param>
+        /// <param name="bonuses">막사가 병사에게 주는 보너스</param>
+        /// <returns>병사 하나의 스탯</returns>
+        public StatContainer PreviewStats(PlacedPart barracks, StatContainer bonuses)
+        {
+            BarracksPieceData piece = effectBank.Of(barracks).UnitPiece;
+            CollectStats(piece, bonuses);
+            return Unit.PreviewStats(piece, stats);
         }
 
         /// <summary>막사 스탯에 병사마다 다른 배율(강화 병사·정예)을 더해 모은다.</summary>
@@ -264,6 +267,10 @@ namespace WagonSystem
             bonuses?.CollectModifiers(stats);
         }
 
+        #endregion
+
+        #region 병사가 맞거나 사라질 때
+
         /// <summary>병사가 맞았음을 알린다.</summary>
         /// <param name="unit">맞은 병사</param>
         /// <param name="result">받은 피해</param>
@@ -283,5 +290,14 @@ namespace WagonSystem
             if (unit.IsDead) unit.Fall();
             else Object.Destroy(unit.gameObject);
         }
+
+        /// <summary>나가 있는 병사를 모두 치운다.</summary>
+        public void Clear()
+        {
+            foreach (Unit unit in alive) Remove(unit);
+            alive.Clear();
+        }
+
+        #endregion
     }
 }

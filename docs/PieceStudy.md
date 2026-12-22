@@ -62,9 +62,9 @@ enemy.Hit(DAMAGE);
 
 | 연습용 | 실제 |
 |---|---|
-| `PartBody.Hit`이 한도를 본다 | `Wagon.Strike`(`Wagon.cs:261`)와 `Wagon.Guard`(`Wagon.cs:279`)가 보고, 몸은 `Absorb`로 깎기만 한다 |
+| `PartBody.Hit`이 한도를 본다 | `Wagon.Strike`(`Wagon.cs:275`)와 `Wagon.Guard`(`Wagon.cs:293`)가 보고, 몸은 `Absorb`로 깎기만 한다 |
 | 자리표의 쪽지 `Part.Rules.DamageCap` | 은행의 통장 `body.EffectAccount.Get(EStatType.DamageCap)` |
-| 한도를 손으로 15, 0으로 바꾼다 | `EffectBank.RefreshPassives`(`EffectBank.cs:63`)가 계산한다 |
+| 한도를 손으로 15, 0으로 바꾼다 | `EffectBank.RefreshPassives`(`EffectBank.cs:73`)가 계산한다 |
 | `Turret`을 바로 만든다 | 몸이 `IPartAction`으로 포탑이나 막사를 든다 |
 
 뺀 것: 막사, 상태이상, 강화, 사건, 행동력. 실제 효과의 흐름은 `EffectFlow.md`에 있다.

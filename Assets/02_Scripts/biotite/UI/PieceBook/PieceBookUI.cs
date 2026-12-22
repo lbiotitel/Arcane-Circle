@@ -36,6 +36,8 @@ namespace UISystem
 
         public event Action OnClosed;
 
+        #region 준비와 정리
+
         /// <summary>원본을 숨기고 닫기 버튼을 잇는다.</summary>
         private void Awake()
         {
@@ -74,6 +76,10 @@ namespace UISystem
             root.SetActive(false);
             OnClosed?.Invoke();
         }
+
+        #endregion
+
+        #region 기물 목록과 거르기
 
         /// <summary>기물 칸 하나를 만든다.</summary>
         /// <param name="piece">기물</param>
@@ -136,6 +142,10 @@ namespace UISystem
             scroll.verticalNormalizedPosition = 1f;
         }
 
+        #endregion
+
+        #region 툴팁
+
         /// <summary>마우스를 올린 기물의 설명을 칸 옆에 띄운다.</summary>
         /// <param name="cell">마우스를 올린 칸</param>
         private void ShowTooltip(PieceBookCell cell)
@@ -150,5 +160,7 @@ namespace UISystem
             tooltip.Hide();
             scroll.enabled = true;
         }
+
+        #endregion
     }
 }

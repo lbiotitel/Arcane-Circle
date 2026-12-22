@@ -25,6 +25,8 @@ namespace WagonSystem
 
         public event Action<PartBody> OnPartBroken;   // 기물 체력이 0이 됨
 
+        #region 준비
+
         /// <summary>체력을 나눠 가질 기물 모음을 받아 만든다.</summary>
         /// <param name="lineup">기물 모음</param>
         public WagonHealth(PartLineup lineup)
@@ -81,6 +83,19 @@ namespace WagonSystem
             if (Math.Abs(gained) > 0.001d) stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, gained), duelHpSource);
             SyncHp();
         }
+
+        /// <summary>기물 체력의 합을 구한다 (배율을 곱하기 전).</summary>
+        /// <returns>합</returns>
+        private double SumPartHp()
+        {
+            double sum = 0d;
+            foreach (PartBody body in lineup.All) sum += body.EffectAccount.MaxHp;
+            return sum;
+        }
+
+        #endregion
+
+        #region 체력 깎기
 
         /// <summary>맞은 기물부터 깎는다. 철갑이면 넘친 피해가 상대 쪽 줄 기물 → 차체로 이어지고, 아니면 버려진다.</summary>
         /// <param name="struck">맞은 기물, 차체를 맞혔거나 이미 부서졌으면 앞줄부터 깎는다</param>
@@ -141,6 +156,10 @@ namespace WagonSystem
             return true;
         }
 
+        #endregion
+
+        #region 체력 채우기
+
         /// <summary>남은 기물을 다친 것부터 차례로 회복한다 (흡혈).</summary>
         /// <param name="amount">회복할 양</param>
         /// <returns>실제로 회복한 양</returns>
@@ -184,14 +203,9 @@ namespace WagonSystem
             SyncHp();
         }
 
-        /// <summary>기물 체력의 합을 구한다 (배율을 곱하기 전).</summary>
-        /// <returns>합</returns>
-        private double SumPartHp()
-        {
-            double sum = 0d;
-            foreach (PartBody body in lineup.All) sum += body.EffectAccount.MaxHp;
-            return sum;
-        }
+        #endregion
+
+        #region 마차 체력과 보호막 맞추기
 
         /// <summary>마차 체력 스탯을 남은 기물과 차체 체력의 합으로 맞춘다 (모두 부서지면 정확히 0).</summary>
         private void SyncHp()
@@ -219,5 +233,7 @@ namespace WagonSystem
             foreach (PartBody item in lineup.All) Shield += item.Shield;
             OnShieldChanged?.Invoke();
         }
+
+        #endregion
     }
 }

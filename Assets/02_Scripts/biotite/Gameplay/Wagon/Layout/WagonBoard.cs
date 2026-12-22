@@ -16,6 +16,8 @@ namespace WagonSystem
         public IReadOnlyCollection<Vector2Int> Chassis => chassis;
         public IReadOnlyList<PlacedPart> Placed => placed;
 
+        #region 놓고 빼기
+
         /// <summary>격자 크기와 기본 차대, 가운데 칸을 받아 만든다.</summary>
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
@@ -27,14 +29,6 @@ namespace WagonSystem
             GridSize = gridSize;
             DriverCell = driverCell;
             foreach (Vector2Int cell in chassisRect.allPositionsWithin) chassis.Add(cell);
-        }
-
-        /// <summary>칸이 기본 차대인지 확인한다.</summary>
-        /// <param name="cell">격자 칸</param>
-        /// <returns>차대인지</returns>
-        public bool IsChassis(Vector2Int cell)
-        {
-            return chassis.Contains(cell);
         }
 
         /// <summary>자리를 확인하지 않고 기물을 올리고 효과 통장을 연다.</summary>
@@ -58,6 +52,18 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in placed) EffectBank.Close(part);
             placed.Clear();
+        }
+
+        #endregion
+
+        #region 칸 보기
+
+        /// <summary>칸이 기본 차대인지 확인한다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>차대인지</returns>
+        public bool IsChassis(Vector2Int cell)
+        {
+            return chassis.Contains(cell);
         }
 
         /// <summary>칸이 바닥(기본 차대나 판자)인지 확인한다.</summary>
@@ -96,6 +102,18 @@ namespace WagonSystem
             foreach (PlacedPart part in placed) if (part.Covers(cell)) return part;
             return null;
         }
+
+        /// <summary>칸이 격자 안인지 확인한다.</summary>
+        /// <param name="cell">격자 칸</param>
+        /// <returns>안인지</returns>
+        private bool InGrid(Vector2Int cell)
+        {
+            return cell.x >= 0 && cell.y >= 0 && cell.x < GridSize.x && cell.y < GridSize.y;
+        }
+
+        #endregion
+
+        #region 놓을 수 있는지
 
         /// <summary>그 자리에 놓으면 모든 칸이 바닥 밖인지 확인한다 (놓인 기물을 꺼내려는 것으로 본다).</summary>
         /// <param name="data">기물</param>
@@ -149,14 +167,6 @@ namespace WagonSystem
             return StaysConnected(part);
         }
 
-        /// <summary>칸이 격자 안인지 확인한다.</summary>
-        /// <param name="cell">격자 칸</param>
-        /// <returns>안인지</returns>
-        private bool InGrid(Vector2Int cell)
-        {
-            return cell.x >= 0 && cell.y >= 0 && cell.x < GridSize.x && cell.y < GridSize.y;
-        }
-
         /// <summary>칸의 상하좌우에 바닥이 있는지 확인한다.</summary>
         /// <param name="cell">격자 칸</param>
         /// <param name="ignore">없는 셈 칠 판자</param>
@@ -192,6 +202,10 @@ namespace WagonSystem
             return reached.Count == deck.Count;
         }
 
+        #endregion
+
+        #region 이웃과 개수 세기
+
         /// <summary>받는 기물이 준 기물의 보너스 범위 안에 있는지 확인한다 (범위를 넓히는 효과까지 본다).</summary>
         /// <param name="giver">보너스를 주는 기물</param>
         /// <param name="receiver">받는 기물</param>
@@ -220,5 +234,7 @@ namespace WagonSystem
             foreach (PlacedPart part in placed) if (part.IsIntact && IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
             return count;
         }
+
+        #endregion
     }
 }

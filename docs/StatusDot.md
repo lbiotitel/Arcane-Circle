@@ -25,7 +25,7 @@
 
 이 두 가지를 `StatusData`(에셋)로 옮겼다. 이제 코드에는 `EStatus.Burn`·`EStatus.Poison`이라는 이름이 나오지 않는다.
 
-새 도트를 추가할 때는 `Status_*.asset`을 만들고 `dealsDamage`, `damageKind`, `takenStat`만 채우면 된다.
+새 도트를 추가할 때는 `Status_*.asset`을 만들고 `isDamageOverTime`, `damageKind`, `takenStat`만 채우면 된다.
 
 
 ## 2. 구조
@@ -85,7 +85,7 @@
 
 ### ① 독이 걸린다
 
-`Wagon/Abilities/Trigger/Effects/Attack/InflictStatusEffect.cs:36`
+`Wagon/Abilities/Trigger/Effects/Attack/InflictStatusEffect.cs:45`
 
 ```csharp
 taker.Status.TryAdd(status, damage, context.Owner, duration, stacks)
@@ -100,7 +100,7 @@ B의 `StatusHolder`가 독 인스턴스를 만들고 `Stacks = 2`, `DamagePerSec
 
 ### ② 매 프레임 B가 시간을 흘린다
 
-`Wagon/Runner/PartBody.cs:122`
+`Wagon/Runner/PartBody.cs:157`
 
 ```csharp
 foreach (StatusInstance dot in Status.Tick(Time.deltaTime)) TakeDot(dot);
@@ -111,13 +111,13 @@ B의 `Update`가 `StatusHolder.Tick(0.05)`를 부르고, 돌려받은 인스턴�
 
 ### ③ 인스턴스가 피해를 쌓는다
 
-`Wagon/Status/StatusInstance.cs:41`
+`Wagon/Status/StatusInstance.cs:43`
 
 ```csharp
-if (Data.DealsDamage) Pending += DamagePerSecond * Stacks * System.Math.Min(deltaTime, Remaining);
+if (Data.IsDamageOverTime) Pending += DamagePerSecond * Stacks * Math.Min(deltaTime, Remaining);
 ```
 
-독 에셋의 `dealsDamage`가 켜져 있으니 쌓는다.
+독 에셋의 `isDamageOverTime`가 켜져 있으니 쌓는다.
 
 한 프레임에 `1 × 2 × 0.05 = 0.1`이 `Pending`에 더해진다.
 
@@ -126,7 +126,7 @@ if (Data.DealsDamage) Pending += DamagePerSecond * Stacks * System.Math.Min(delt
 
 ### ④ StatusHolder가 0.5초를 기다린다
 
-`Wagon/Status/StatusHolder.cs:145`
+`Wagon/Status/StatusHolder.cs:64`
 
 ```csharp
 pending += instance.Pending;
@@ -134,10 +134,10 @@ pending += instance.Pending;
 
 모든 인스턴스의 `Pending`을 더해 본다.
 
-`Wagon/Status/StatusHolder.cs:153`
+`Wagon/Status/StatusHolder.cs:72`
 
 ```csharp
-if (pending <= 0d || (dotWait > 0f && dotting)) return dueDots;
+if (pending <= 0d || (dotWait > 0f && isDotting)) return dueDots;
 ```
 
 아직 0.5초(`DOT_INTERVAL`, 10줄)가 안 됐고 도트가 계속 걸려 있으면 빈 목록을 돌려준다.
@@ -149,7 +149,7 @@ if (pending <= 0d || (dotWait > 0f && dotting)) return dueDots;
 
 ### ⑤ 피해가 쌓인 인스턴스를 골라 돌려준다
 
-`Wagon/Status/StatusHolder.cs:154`
+`Wagon/Status/StatusHolder.cs:73`
 
 ```csharp
 foreach (StatusInstance instance in instances) if (instance.Pending > 0d) dueDots.Add(instance);
@@ -162,15 +162,15 @@ foreach (StatusInstance instance in instances) if (instance.Pending > 0d) dueDot
 
 ### ⑥ B가 피해를 꺼내 배율을 곱한다
 
-`Wagon/Runner/PartBody.cs:138`
+`Wagon/Runner/PartBody.cs:165`
 
 ```csharp
 double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
 ```
 
-`TakePending()`(`StatusInstance.cs:48`)이 1.0을 꺼내고 `Pending`을 0으로 비운다.
+`TakePending()`(`StatusInstance.cs:50`)이 1.0을 꺼내고 `Pending`을 0으로 비운다.
 
-`TakenRate`(`StatusData.cs:62`)는 독 에셋의 `takenStat`이 `PoisonTaken`이니 B의 스탯에서 1.3을 읽는다.
+`TakenRate`(`StatusData.cs:63`)는 독 에셋의 `takenStat`이 `PoisonTaken`이니 B의 스탯에서 1.3을 읽는다.
 
 ```csharp
 return takenStat == EStatType.None ? 1d : stats.GetValue(takenStat);
@@ -183,21 +183,21 @@ return takenStat == EStatType.None ? 1d : stats.GetValue(takenStat);
 
 ### ⑦ 실제로 맞는다
 
-`Wagon/Runner/PartBody.cs:139`
+`Wagon/Runner/PartBody.cs:166`
 
 ```csharp
-TakeDamage(new DamageContext(amount, ..., dot.Source, true, dot.Data.DamageKind));
+if (amount > 0d && IsTargetable) TakeDamage(DamageContext.Fixed(amount, dot.Source, dot.Data.DamageKind));
 ```
 
 - 건 기물: `dot.Source` = A (부수면 A가 처치한 것으로 셈)
 - 피해 종류: 독 에셋의 `damageKind` = `Poison` (연출·통계)
 
-병사도 같은 일을 `Wagon/Army/Unit.cs:308-311`에서 한다.
+병사도 같은 일을 `Wagon/Army/Unit.cs:294-298`에서 한다.
 
 
 ## 4. 지울 때
 
-`Wagon/Status/StatusHolder.cs:178`
+`Wagon/Status/StatusHolder.cs:90`
 
 모두 없애는 `Clear()`는 각 인스턴스의 `TakePending()`을 불러 쌓인 피해를 버린다.
 
@@ -208,9 +208,9 @@ TakeDamage(new DamageContext(amount, ..., dot.Source, true, dot.Data.DamageKind)
 
 ## 5. 에셋 값
 
-| 에셋 | `dealsDamage` | `damageKind` | `takenStat` |
+| 에셋 | `isDamageOverTime` | `damageKind` | `takenStat` |
 |---|---|---|---|
 | `Status_Burn.asset` | 켬 | `Burn` | `None` |
 | `Status_Poison.asset` | 켬 | `Poison` | `PoisonTaken` |
 
-나머지 16종은 `dealsDamage`가 꺼져 있어 두 필드를 쓰지 않는다. 인스펙터에서도 `dealsDamage`를 켜야 보인다.
+나머지 16종은 `isDamageOverTime`가 꺼져 있어 두 필드를 쓰지 않는다. 인스펙터에서도 `isDamageOverTime`를 켜야 보인다.

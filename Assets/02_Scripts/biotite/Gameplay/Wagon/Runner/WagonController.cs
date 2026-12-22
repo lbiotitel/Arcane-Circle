@@ -41,6 +41,8 @@ namespace WagonSystem
         public DuelEventQueue DuelEventQueue { get; private set; }             // 이 마차의 기물과 병사가 사건을 넣을 줄
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 마차의 병사가 맞음
 
+        #region 준비와 정리
+
         /// <summary>같은 오브젝트의 전투 개체를 찾아 둔다 (기물 몸은 그 줄에 있다).</summary>
         private void Awake()
         {
@@ -67,6 +69,22 @@ namespace WagonSystem
             Wagon.Energy.OnSpent += HandleEnergySpent;
             treadmill.OnScrolled += Animation.Roll;
         }
+
+        /// <summary>배경과 전투 개체 구독을 푼다.</summary>
+        private void OnDestroy()
+        {
+            if (treadmill != null) treadmill.OnScrolled -= Animation.Roll;
+            Army?.Clear();
+            if (Wagon == null) return;
+            Wagon.OnPartBroken -= HandlePartBroken;
+            Wagon.OnPartRevived -= HandlePartRevived;
+            Wagon.OnRepaired -= HandleRepaired;
+            Wagon.Energy.OnSpent -= HandleEnergySpent;
+        }
+
+        #endregion
+
+        #region 마차 조립
 
         /// <summary>탈 이동 요새를 정하고 일어선 자세로 되돌린다 (다음에 다시 만들 때 모양이 바뀐다).</summary>
         /// <param name="data">종족의 이동 요새</param>
@@ -95,45 +113,6 @@ namespace WagonSystem
             FitBody();
             Animation.Bind(layout, frame, generated, Bodies, isPlayingEffects);
             SetFiring(isFiring);
-        }
-
-        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사와 날아가던 투사체를 치운다.</summary>
-        /// <param name="isOn">싸울지</param>
-        public void SetFiring(bool isOn)
-        {
-            isFiring = isOn;
-            foreach (PartBody body in Bodies) body.PartAction?.SetActive(isOn);
-            if (isOn) return;
-            Army?.Clear();
-            foreach (PartBody body in Bodies) body.PartAction?.Cancel();
-        }
-
-        /// <summary>부서져 멈췄던 기물의 패시브를 되살리고 마차를 고쳐 체력을 가득 채운다.</summary>
-        public void Refill()
-        {
-            if (Layout != null)
-            {
-                Layout.MendAll();
-                Layout.EffectBank.RefreshPassives(Layout.Board);
-            }
-            Wagon.Refill();
-        }
-
-        /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
-        /// <returns>초당 행동력</returns>
-        public double GetEnergyUse()
-        {
-            double use = 0d;
-            foreach (PartBody body in Bodies) use += body.PartAction?.GetEnergyUse() ?? 0d;
-            return use;
-        }
-
-        /// <summary>기물의 몸을 찾는다.</summary>
-        /// <param name="part">놓인 기물 (판자 제외)</param>
-        /// <returns>기물 몸, 없으면 null</returns>
-        public PartBody FindBody(PlacedPart part)
-        {
-            return Wagon.Lineup.Find(part);
         }
 
         /// <summary>지난 모형을 지우고 새 모형을 둘 빈 부모를 만든다.</summary>
@@ -180,12 +159,59 @@ namespace WagonSystem
             box.size = new Vector3(deck.width, DeckTop + 1f, deck.height);
         }
 
+        #endregion
+
+        #region 싸움
+
         /// <summary>병사를 정리하고 차체 움직임을 진행한다.</summary>
         private void Update()
         {
             Army?.Tick();
             Animation?.Tick(Time.deltaTime);
         }
+
+        /// <summary>모든 포탑이 쏠지, 막사가 병사를 부를지 정하고 멈추면 병사와 날아가던 투사체를 치운다.</summary>
+        /// <param name="isOn">싸울지</param>
+        public void SetFiring(bool isOn)
+        {
+            isFiring = isOn;
+            foreach (PartBody body in Bodies) body.PartAction?.SetActive(isOn);
+            if (isOn) return;
+            Army?.Clear();
+            foreach (PartBody body in Bodies) body.PartAction?.Cancel();
+        }
+
+        /// <summary>부서져 멈췄던 기물의 패시브를 되살리고 마차를 고쳐 체력을 가득 채운다.</summary>
+        public void Refill()
+        {
+            if (Layout != null)
+            {
+                Layout.MendAll();
+                Layout.EffectBank.RefreshPassives(Layout.Board);
+            }
+            Wagon.Refill();
+        }
+
+        /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
+        /// <returns>초당 행동력</returns>
+        public double GetEnergyUse()
+        {
+            double use = 0d;
+            foreach (PartBody body in Bodies) use += body.PartAction?.GetEnergyUse() ?? 0d;
+            return use;
+        }
+
+        /// <summary>기물의 몸을 찾는다.</summary>
+        /// <param name="part">놓인 기물 (판자 제외)</param>
+        /// <returns>기물 몸, 없으면 null</returns>
+        public PartBody FindBody(PlacedPart part)
+        {
+            return Wagon.Lineup.Find(part);
+        }
+
+        #endregion
+
+        #region 마차에서 온 알림
 
         /// <summary>부서진 기물의 공격·소환을 멈추고 이웃 보너스를 다시 건 뒤 무너뜨리고 알린다.</summary>
         /// <param name="body">부서진 기물</param>
@@ -251,16 +277,6 @@ namespace WagonSystem
             OnUnitDamaged?.Invoke(unit, result);
         }
 
-        /// <summary>배경과 전투 개체 구독을 푼다.</summary>
-        private void OnDestroy()
-        {
-            if (treadmill != null) treadmill.OnScrolled -= Animation.Roll;
-            Army?.Clear();
-            if (Wagon == null) return;
-            Wagon.OnPartBroken -= HandlePartBroken;
-            Wagon.OnPartRevived -= HandlePartRevived;
-            Wagon.OnRepaired -= HandleRepaired;
-            Wagon.Energy.OnSpent -= HandleEnergySpent;
-        }
+        #endregion
     }
 }

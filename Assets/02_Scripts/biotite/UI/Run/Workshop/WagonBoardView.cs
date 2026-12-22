@@ -46,6 +46,8 @@ namespace UISystem
         private WagonLayout layout;
         private MaterialPropertyBlock block;
 
+        #region 준비와 정리
+
         /// <summary>그릴 조립 모델을 받아 차체 아래에 타일·유령 부모와 격자 타일을 만든다.</summary>
         /// <param name="target">마차 조립 모델</param>
         public void Bind(WagonLayout target)
@@ -64,6 +66,22 @@ namespace UISystem
             }
             SetVisible(false);
         }
+
+        /// <summary>켜진 아웃라인을 그린다.</summary>
+        private void LateUpdate()
+        {
+            for (int i = 0; i < outlineCount; i++) outlines[i].Draw();
+        }
+
+        /// <summary>아웃라인 재질을 지운다.</summary>
+        private void OnDestroy()
+        {
+            foreach (PieceOutline outline in outlines) outline.Dispose();
+        }
+
+        #endregion
+
+        #region 바닥 칸 그리기
 
         /// <summary>효과 표시를 지우고 타일을 바닥·빈 칸에 맞춰 다시 칠한 뒤 합체 짝만 금색으로 남긴다 (빈 칸은 판자를 끌 때만 보인다).</summary>
         public void Refresh()
@@ -96,46 +114,16 @@ namespace UISystem
             Refresh();
         }
 
-        /// <summary>효과가 닿는 칸을 칠하고 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
-        /// <param name="links">기물의 연결</param>
-        /// <param name="source">기준 기물, 끄는 중이면 유령 모형에 켠다</param>
-        public void ShowLinks(PieceLinks links, PlacedPart source)
+        /// <summary>격자 타일을 보이거나 숨기고, 숨길 때는 유령과 효과 표시도 지운다.</summary>
+        /// <param name="visible">보일지</param>
+        public void SetVisible(bool visible)
         {
+            if (tileRoot == null) return;
+            tileRoot.gameObject.SetActive(visible);
+            if (visible) return;
+            showsEmpty = false;
+            HideGhost();
             Refresh();
-            foreach (Vector2Int cell in links.Cells) PaintTile(cell, reachColor);
-            Outline(source, sourceColor, sourceColor);
-            foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
-            foreach (PlacedPart part in links.Givers)
-            {
-                if (part.Data.IsPlank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
-                else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
-            }
-        }
-
-
-        /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>
-        /// <param name="part">기물</param>
-        /// <param name="main">색</param>
-        /// <param name="swap">번갈아 보일 색</param>
-        private void Outline(PlacedPart part, Color main, Color swap)
-        {
-            PartBody body = wagonController.FindBody(part);
-            Transform model = body != null ? body.transform : !layout.Placed.Contains(part) && ghostModel != null ? ghostModel.transform : null;
-            if (model == null) return;
-            if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
-            outlines[outlineCount++].Show(model, main, swap);
-        }
-
-        /// <summary>켜진 아웃라인을 그린다.</summary>
-        private void LateUpdate()
-        {
-            for (int i = 0; i < outlineCount; i++) outlines[i].Draw();
-        }
-
-        /// <summary>아웃라인 재질을 지운다.</summary>
-        private void OnDestroy()
-        {
-            foreach (PieceOutline outline in outlines) outline.Dispose();
         }
 
         /// <summary>칸의 타일에 색을 입힌다.</summary>
@@ -156,18 +144,6 @@ namespace UISystem
             return false;
         }
 
-        /// <summary>격자 타일을 보이거나 숨기고, 숨길 때는 유령과 효과 표시도 지운다.</summary>
-        /// <param name="visible">보일지</param>
-        public void SetVisible(bool visible)
-        {
-            if (tileRoot == null) return;
-            tileRoot.gameObject.SetActive(visible);
-            if (visible) return;
-            showsEmpty = false;
-            HideGhost();
-            Refresh();
-        }
-
         /// <summary>화면 좌표를 바닥 평면에 비춰, 감싸는 크기 가운데 기준 왼쪽 위 칸을 구한다.</summary>
         /// <param name="screenPosition">화면 좌표</param>
         /// <param name="size">기물 감싸는 크기</param>
@@ -180,6 +156,43 @@ namespace UISystem
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }
+
+        #endregion
+
+        #region 이어진 기물 표시
+
+        /// <summary>효과가 닿는 칸을 칠하고 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
+        /// <param name="links">기물의 연결</param>
+        /// <param name="source">기준 기물, 끄는 중이면 유령 모형에 켠다</param>
+        public void ShowLinks(PieceLinks links, PlacedPart source)
+        {
+            Refresh();
+            foreach (Vector2Int cell in links.Cells) PaintTile(cell, reachColor);
+            Outline(source, sourceColor, sourceColor);
+            foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
+            foreach (PlacedPart part in links.Givers)
+            {
+                if (part.Data.IsPlank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
+                else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
+            }
+        }
+
+        /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>
+        /// <param name="part">기물</param>
+        /// <param name="main">색</param>
+        /// <param name="swap">번갈아 보일 색</param>
+        private void Outline(PlacedPart part, Color main, Color swap)
+        {
+            PartBody body = wagonController.FindBody(part);
+            Transform model = body != null ? body.transform : !layout.Placed.Contains(part) && ghostModel != null ? ghostModel.transform : null;
+            if (model == null) return;
+            if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
+            outlines[outlineCount++].Show(model, main, swap);
+        }
+
+        #endregion
+
+        #region 드래그 중인 기물
 
         /// <summary>기물 모양대로 칸에 유령을 띄우고 놓을 수 있는지에 따라 칠한다. 모형이 있으면 얇은 칸 판 위에 복셀 모형을, 없으면 상자를 띄운다.</summary>
         /// <param name="cells">차지 칸 (왼쪽 위 기준)</param>
@@ -262,6 +275,10 @@ namespace UISystem
             foreach (Renderer renderer in ghostModelRenderers) Paint(renderer, valid ? Color.white : invalidModelTint);
         }
 
+        #endregion
+
+        #region 모형 만들기
+
         /// <summary>차체 아래에 빈 부모를 만든다 (차체와 함께 흔들린다).</summary>
         /// <param name="name">이름</param>
         /// <returns>만든 부모</returns>
@@ -299,5 +316,7 @@ namespace UISystem
             block.SetColor("_BaseColor", color);
             renderer.SetPropertyBlock(block);
         }
+
+        #endregion
     }
 }

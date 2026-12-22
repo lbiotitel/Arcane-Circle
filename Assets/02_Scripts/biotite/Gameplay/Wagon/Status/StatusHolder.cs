@@ -23,88 +23,7 @@ namespace WagonSystem
         private readonly List<(StatusData data, object source, int stacks)> lastCleared = new List<(StatusData, object, int)>();
         public IReadOnlyList<(StatusData data, object source, int stacks)> LastCleared => lastCleared;   // 마지막으로 모두 없앨 때 걸려 있던 것
 
-        /// <summary>그 상태이상이 걸려 있는지 확인한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>걸려 있는지</returns>
-        public bool Has(EStatus status)
-        {
-            StatusInstance instance = Find(status);
-            return instance != null && instance.IsActive;
-        }
-
-        /// <summary>그 상태이상의 겹 수를 구한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>겹 수, 안 걸렸으면 0</returns>
-        public int Stacks(EStatus status)
-        {
-            StatusInstance instance = Find(status);
-            return instance != null && instance.IsActive ? instance.Stacks : 0;
-        }
-
-        /// <summary>그 상태이상을 마지막으로 건 기물을 찾는다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>건 기물, 걸린 적이 없으면 null</returns>
-        public object SourceOf(EStatus status)
-        {
-            return Find(status)?.Source;
-        }
-
-        /// <summary>걸린 것 중 그 동작을 막거나 바꾸는 것이 있는지 확인한다.</summary>
-        /// <param name="flag">동작</param>
-        /// <returns>있는지</returns>
-        public bool HasFlag(EStatusFlag flag)
-        {
-            foreach (StatusInstance instance in instances) if (instance.IsActive && (instance.Data.Flags & flag) != 0) return true;
-            return false;
-        }
-
-        /// <summary>마지막으로 모두 없앨 때 그 상태이상이 걸려 있었는지 확인한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>걸려 있었는지</returns>
-        public bool WasCleared(EStatus status)
-        {
-            return ClearedStacks(status) > 0;
-        }
-
-        /// <summary>마지막으로 모두 없앨 때 쌓여 있던 그 상태이상의 겹 수를 구한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>겹 수, 안 걸려 있었으면 0</returns>
-        public int ClearedStacks(EStatus status)
-        {
-            foreach ((StatusData data, object _, int stacks) in lastCleared) if (data.Type == status) return stacks;
-            return 0;
-        }
-
-        /// <summary>걸려 있는 해로운 상태이상 가짓수를 센다.</summary>
-        /// <returns>가짓수</returns>
-        public int Count()
-        {
-            int count = 0;
-            foreach (StatusInstance instance in instances) if (instance.IsActive && !instance.Data.IsBuff) count++;
-            return count;
-        }
-
-        /// <summary>걸려 있는 상태이상을 순서가 앞선 것부터 모은다.</summary>
-        /// <param name="result">비우고 담을 목록</param>
-        public void CollectActive(List<StatusData> result)
-        {
-            result.Clear();
-            foreach (StatusInstance instance in instances)
-            {
-                if (!instance.IsActive) continue;
-                int index = result.FindIndex(data => data.ColorPriority < instance.Data.ColorPriority);
-                result.Insert(index < 0 ? result.Count : index, instance.Data);
-            }
-        }
-
-        /// <summary>걸린 것 중 색 순서가 가장 앞선 데이터를 찾는다.</summary>
-        /// <returns>데이터, 없으면 null</returns>
-        public StatusData FindTop()
-        {
-            StatusData top = null;
-            foreach (StatusInstance instance in instances) if (instance.IsActive && (top == null || instance.Data.ColorPriority > top.ColorPriority)) top = instance.Data;
-            return top;
-        }
+        #region 걸고 지우기
 
         /// <summary>상태이상을 건다, 최대 겹은 데이터를 따른다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
         /// <param name="status">상태이상 종류</param>
@@ -182,6 +101,76 @@ namespace WagonSystem
             foreach ((StatusData data, object _, int _) in lastCleared) OnRemoved?.Invoke(data);
         }
 
+        #endregion
+
+        #region 지금 걸린 것 보기
+
+        /// <summary>그 상태이상이 걸려 있는지 확인한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>걸려 있는지</returns>
+        public bool Has(EStatus status)
+        {
+            StatusInstance instance = Find(status);
+            return instance != null && instance.IsActive;
+        }
+
+        /// <summary>그 상태이상의 겹 수를 구한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>겹 수, 안 걸렸으면 0</returns>
+        public int Stacks(EStatus status)
+        {
+            StatusInstance instance = Find(status);
+            return instance != null && instance.IsActive ? instance.Stacks : 0;
+        }
+
+        /// <summary>그 상태이상을 마지막으로 건 기물을 찾는다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>건 기물, 걸린 적이 없으면 null</returns>
+        public object SourceOf(EStatus status)
+        {
+            return Find(status)?.Source;
+        }
+
+        /// <summary>걸린 것 중 그 동작을 막거나 바꾸는 것이 있는지 확인한다.</summary>
+        /// <param name="flag">동작</param>
+        /// <returns>있는지</returns>
+        public bool HasFlag(EStatusFlag flag)
+        {
+            foreach (StatusInstance instance in instances) if (instance.IsActive && (instance.Data.Flags & flag) != 0) return true;
+            return false;
+        }
+
+        /// <summary>걸려 있는 해로운 상태이상 가짓수를 센다.</summary>
+        /// <returns>가짓수</returns>
+        public int Count()
+        {
+            int count = 0;
+            foreach (StatusInstance instance in instances) if (instance.IsActive && !instance.Data.IsBuff) count++;
+            return count;
+        }
+
+        /// <summary>걸려 있는 상태이상을 순서가 앞선 것부터 모은다.</summary>
+        /// <param name="result">비우고 담을 목록</param>
+        public void CollectActive(List<StatusData> result)
+        {
+            result.Clear();
+            foreach (StatusInstance instance in instances)
+            {
+                if (!instance.IsActive) continue;
+                int index = result.FindIndex(data => data.ColorPriority < instance.Data.ColorPriority);
+                result.Insert(index < 0 ? result.Count : index, instance.Data);
+            }
+        }
+
+        /// <summary>걸린 것 중 색 순서가 가장 앞선 데이터를 찾는다.</summary>
+        /// <returns>데이터, 없으면 null</returns>
+        public StatusData FindTop()
+        {
+            StatusData top = null;
+            foreach (StatusInstance instance in instances) if (instance.IsActive && (top == null || instance.Data.ColorPriority > top.ColorPriority)) top = instance.Data;
+            return top;
+        }
+
         /// <summary>걸린 인스턴스를 찾는다.</summary>
         /// <param name="status">상태이상 종류</param>
         /// <returns>인스턴스, 한 번도 안 걸렸으면 null</returns>
@@ -190,5 +179,28 @@ namespace WagonSystem
             foreach (StatusInstance instance in instances) if (instance.Data.Type == status) return instance;
             return null;
         }
+
+        #endregion
+
+        #region 방금 지워진 것 보기
+
+        /// <summary>마지막으로 모두 없앨 때 그 상태이상이 걸려 있었는지 확인한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>걸려 있었는지</returns>
+        public bool WasCleared(EStatus status)
+        {
+            return ClearedStacks(status) > 0;
+        }
+
+        /// <summary>마지막으로 모두 없앨 때 쌓여 있던 그 상태이상의 겹 수를 구한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>겹 수, 안 걸려 있었으면 0</returns>
+        public int ClearedStacks(EStatus status)
+        {
+            foreach ((StatusData data, object _, int stacks) in lastCleared) if (data.Type == status) return stacks;
+            return 0;
+        }
+
+        #endregion
     }
 }

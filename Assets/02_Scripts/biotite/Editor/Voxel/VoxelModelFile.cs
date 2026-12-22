@@ -47,6 +47,8 @@ namespace EditorTools.Voxel
         public int Levels { get; private set; }   // levels 줄로 정한 레벨 수, 0이면 굽는 쪽 기본값
         public bool HasHead => headPivots.Count > 0;
 
+        #region 파일 읽기
+
         /// <summary>모형 텍스트를 읽는다.</summary>
         /// <param name="text">모형 파일 내용</param>
         /// <param name="palette">색 이름을 찾을 팔레트</param>
@@ -71,42 +73,6 @@ namespace EditorTools.Voxel
             }
             if (file.Size == Vector3Int.zero) throw new FormatException("size 줄이 없다");
             return file;
-        }
-
-        /// <summary>그 레벨의 머리 회전 중심을 돌려준다.</summary>
-        /// <param name="level">기물 레벨</param>
-        /// <returns>복셀 좌표</returns>
-        public Vector3 HeadPivotAt(int level)
-        {
-            return PointAt(headPivots, level);
-        }
-
-        /// <summary>그 레벨의 투사체 출발점을 돌려준다.</summary>
-        /// <param name="level">기물 레벨</param>
-        /// <returns>복셀 좌표</returns>
-        public Vector3 MuzzleAt(int level)
-        {
-            return PointAt(muzzles, level);
-        }
-
-        /// <summary>그 레벨에 해당하는 도형을 순서대로 칠한 격자를 만든다 (뒤 도형이 덮어씀).</summary>
-        /// <param name="level">기물 레벨</param>
-        /// <param name="head">true면 머리 도형만, false면 몸통 도형만</param>
-        /// <param name="part">머리에서 나뉜 부위 이름, null이면 나뉘지 않은 나머지</param>
-        /// <returns>팔레트 색 번호 격자, 빈 칸은 EMPTY</returns>
-        public int[,,] Rasterize(int level, bool head, string part = null)
-        {
-            int[,,] grid = new int[Size.x, Size.y, Size.z];
-            for (int x = 0; x < Size.x; x++)
-                for (int y = 0; y < Size.y; y++)
-                    for (int z = 0; z < Size.z; z++)
-                        grid[x, y, z] = EMPTY;
-            foreach (Shape shape in shapes)
-            {
-                if (shape.head != head || level < shape.minLevel || level > shape.maxLevel) continue;
-                Paint(grid, shape, shape.part == part ? shape.color : EMPTY);   // 다른 부위가 덮은 칸은 비워 겹치지 않게 한다
-            }
-            return grid;
         }
 
         /// <summary>한 줄을 읽어 설정이나 도형으로 넣는다.</summary>
@@ -222,6 +188,42 @@ namespace EditorTools.Voxel
             max = range.Length > 1 ? ToInt(range[1]) : min;
         }
 
+        /// <summary>정수를 읽는다.</summary>
+        /// <param name="token">낱말</param>
+        /// <returns>정수</returns>
+        private static int ToInt(string token)
+        {
+            return int.Parse(token, CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>실수를 읽는다.</summary>
+        /// <param name="token">낱말</param>
+        /// <returns>실수</returns>
+        private static float ToFloat(string token)
+        {
+            return float.Parse(token, CultureInfo.InvariantCulture);
+        }
+
+        #endregion
+
+        #region 레벨별 자리
+
+        /// <summary>그 레벨의 머리 회전 중심을 돌려준다.</summary>
+        /// <param name="level">기물 레벨</param>
+        /// <returns>복셀 좌표</returns>
+        public Vector3 HeadPivotAt(int level)
+        {
+            return PointAt(headPivots, level);
+        }
+
+        /// <summary>그 레벨의 투사체 출발점을 돌려준다.</summary>
+        /// <param name="level">기물 레벨</param>
+        /// <returns>복셀 좌표</returns>
+        public Vector3 MuzzleAt(int level)
+        {
+            return PointAt(muzzles, level);
+        }
+
         /// <summary>그 레벨에 해당하는 마지막 좌표를 고른다.</summary>
         /// <param name="points">레벨 범위가 붙은 좌표 목록</param>
         /// <param name="level">기물 레벨</param>
@@ -232,6 +234,30 @@ namespace EditorTools.Voxel
             foreach (LevelPoint point in points)
                 if (level >= point.minLevel && level <= point.maxLevel) result = point.value;
             return result;
+        }
+
+        #endregion
+
+        #region 복셀 채우기
+
+        /// <summary>그 레벨에 해당하는 도형을 순서대로 칠한 격자를 만든다 (뒤 도형이 덮어씀).</summary>
+        /// <param name="level">기물 레벨</param>
+        /// <param name="head">true면 머리 도형만, false면 몸통 도형만</param>
+        /// <param name="part">머리에서 나뉜 부위 이름, null이면 나뉘지 않은 나머지</param>
+        /// <returns>팔레트 색 번호 격자, 빈 칸은 EMPTY</returns>
+        public int[,,] Rasterize(int level, bool head, string part = null)
+        {
+            int[,,] grid = new int[Size.x, Size.y, Size.z];
+            for (int x = 0; x < Size.x; x++)
+                for (int y = 0; y < Size.y; y++)
+                    for (int z = 0; z < Size.z; z++)
+                        grid[x, y, z] = EMPTY;
+            foreach (Shape shape in shapes)
+            {
+                if (shape.head != head || level < shape.minLevel || level > shape.maxLevel) continue;
+                Paint(grid, shape, shape.part == part ? shape.color : EMPTY);   // 다른 부위가 덮은 칸은 비워 겹치지 않게 한다
+            }
+            return grid;
         }
 
         /// <summary>도형이 덮는 칸에 색을 칠한다.</summary>
@@ -302,20 +328,6 @@ namespace EditorTools.Voxel
                 }
         }
 
-        /// <summary>정수를 읽는다.</summary>
-        /// <param name="token">낱말</param>
-        /// <returns>정수</returns>
-        private static int ToInt(string token)
-        {
-            return int.Parse(token, CultureInfo.InvariantCulture);
-        }
-
-        /// <summary>실수를 읽는다.</summary>
-        /// <param name="token">낱말</param>
-        /// <returns>실수</returns>
-        private static float ToFloat(string token)
-        {
-            return float.Parse(token, CultureInfo.InvariantCulture);
-        }
+        #endregion
     }
 }

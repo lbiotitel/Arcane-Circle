@@ -48,6 +48,8 @@ namespace WagonSystem
         public event Action<PartBody> OnHpChanged;            // 회복으로 체력이 바뀜
         public event Action<PartBody> OnShieldChanged;        // 보호막 양이 바뀜
 
+        #region 준비와 정리
+
         /// <summary>기물과 모형을 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="model">기물 모형</param>
@@ -79,6 +81,18 @@ namespace WagonSystem
         {
             PartAction = partAction;
         }
+
+        /// <summary>행동을 정리하고, 조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
+        private void OnDestroy()
+        {
+            PartAction?.Dispose();
+            statusStats?.Dispose();
+            Stats?.Dispose();
+        }
+
+        #endregion
+
+        #region 겉모습과 맞는 범위
 
         /// <summary>상점에서 집어 들면 자리의 모형을 숨기고, 놓으면 숨긴 것만 되돌린다.</summary>
         /// <param name="isOn">집어 들었는지</param>
@@ -126,19 +140,22 @@ namespace WagonSystem
             return transform.TransformPoint(best);
         }
 
+        /// <summary>상대가 맞힐 수 있는지 정한다 (성은 다른 기물이 다 부서져야 맞는다).</summary>
+        /// <param name="isOn">맞힐 수 있는지</param>
+        public void SetExposed(bool isOn)
+        {
+            foreach (BoxCollider box in hitBoxes) box.enabled = isOn;
+        }
+
+        #endregion
+
+        #region 매 프레임과 발동
+
         /// <summary>상태이상의 시간을 재고 도트 피해를 받은 뒤 행동을 돌린다.</summary>
         private void Update()
         {
             foreach (StatusInstance dot in Status.Tick(Time.deltaTime)) TakeDot(dot);
             PartAction?.Tick(Time.deltaTime);
-        }
-
-        /// <summary>행동을 정리하고, 조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
-        private void OnDestroy()
-        {
-            PartAction?.Dispose();
-            statusStats?.Dispose();
-            Stats?.Dispose();
         }
 
         /// <summary>쌓인 도트 피해를 꺼내 남아 있으면 받는다.</summary>
@@ -148,6 +165,19 @@ namespace WagonSystem
             double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
             if (amount > 0d && IsTargetable) TakeDamage(DamageContext.Fixed(amount, dot.Source, dot.Data.DamageKind));
         }
+
+        /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>
+        /// <param name="count">횟수</param>
+        /// <param name="multiplier">포탑 피해 배율</param>
+        /// <param name="wait">늦출 시간 (초)</param>
+        public void Activate(int count, double multiplier, float wait = 0f)
+        {
+            PartAction?.Activate(count, multiplier, wait);
+        }
+
+        #endregion
+
+        #region 체력
 
         /// <summary>최대 체력을 정하고 가득 채워 고친다 (보호막·무적은 사라진다).</summary>
         /// <param name="maxHp">최대 체력</param>
@@ -178,13 +208,6 @@ namespace WagonSystem
         {
             Hp = MaxHp * ratio;
             Part.PartDuelState.Mend();
-        }
-
-        /// <summary>상대가 맞힐 수 있는지 정한다 (성은 다른 기물이 다 부서져야 맞는다).</summary>
-        /// <param name="isOn">맞힐 수 있는지</param>
-        public void SetExposed(bool isOn)
-        {
-            foreach (BoxCollider box in hitBoxes) box.enabled = isOn;
         }
 
         /// <summary>맞은 피해를 마차에 넘긴다.</summary>
@@ -251,6 +274,10 @@ namespace WagonSystem
             return amount - healed;
         }
 
+        #endregion
+
+        #region 보호막
+
         /// <summary>보호막을 정한 양까지 빼앗긴다.</summary>
         /// <param name="amount">빼앗을 최대 양</param>
         /// <returns>실제로 빼앗긴 양</returns>
@@ -270,15 +297,6 @@ namespace WagonSystem
             duelEventQueue.Raise(new DuelEvent(ETrigger.Shielded, side, Part, Position, null, amount));
         }
 
-        /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>
-        /// <param name="count">횟수</param>
-        /// <param name="multiplier">포탑 피해 배율</param>
-        /// <param name="wait">늦출 시간 (초)</param>
-        public void Activate(int count, double multiplier, float wait = 0f)
-        {
-            PartAction?.Activate(count, multiplier, wait);
-        }
-
         /// <summary>보호막 양을 바꾸고, 있고 없음에 맞춰 보호막 상태를 걸거나 푼다.</summary>
         /// <param name="amount">보호막 양</param>
         private void SetShield(double amount)
@@ -289,5 +307,7 @@ namespace WagonSystem
             Shield = amount;
             OnShieldChanged?.Invoke(this);
         }
+
+        #endregion
     }
 }

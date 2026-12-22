@@ -56,6 +56,8 @@ namespace WagonSystem
         private bool isStandUsed;         // 쓰러질 피해를 이미 버텼는지
         public event Action OnFell;     // 쓰러져 싸움을 멈춤
 
+        #region 준비와 정리
+
         /// <summary>내보낸 마차의 편이 되고, 막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
         /// <param name="owner">내보낸 마차</param>
         /// <param name="ownerSide">싸우는 진영</param>
@@ -100,6 +102,18 @@ namespace WagonSystem
             mover = unitMover;
         }
 
+        /// <summary>강화와 상태이상 연결을 풀고 시전기와 스탯을 정리한다.</summary>
+        protected override void OnDestroy()
+        {
+            Boosts.OnChanged -= HandleBoostsChanged;
+            statusStats?.Dispose();
+            base.OnDestroy();
+        }
+
+        #endregion
+
+        #region 스탯과 강화
+
         /// <summary>막사·마차가 주는 스탯을 다시 건다.</summary>
         /// <param name="bonuses">걸 스탯 (막사 자기 스탯·이웃 보너스·마차 성장분)</param>
         public void Configure(IReadOnlyList<StatModifier> bonuses)
@@ -129,6 +143,27 @@ namespace WagonSystem
         {
             foreach (StatModifier stat in bonuses) target.AddModifier(stat, source);
         }
+
+        /// <summary>강화가 붙거나 끝나면 스탯을 다시 걸게 알린다.</summary>
+        private void HandleBoostsChanged()
+        {
+            OnBoosted?.Invoke(this);
+        }
+
+        /// <summary>정예가 되어 커지고 공격력·체력이 오르며 체력을 가득 채운다 (한 번만).</summary>
+        public void Promote()
+        {
+            if (isElite) return;
+            isElite = true;
+            Strength *= ELITE_STRENGTH;
+            OnPromoted?.Invoke();
+            OnBoosted?.Invoke(this);
+            Refill();
+        }
+
+        #endregion
+
+        #region 움직이고 싸우기
 
         /// <summary>자기 상태를 돌린 뒤, 마지막 공격을 했거나 밀리거나 멈추거나 나오는 중이 아니면 대상을 골라 다가가 때린다.</summary>
         private void Update()
@@ -189,11 +224,29 @@ namespace WagonSystem
             IsWalking = mover.IsWalker && isWalking;
         }
 
+        /// <summary>그 병사하고만 싸우게 한다.</summary>
+        /// <param name="rival">결투 상대</param>
+        public void Challenge(Unit rival)
+        {
+            targeting.Challenge(rival);
+        }
+
+        /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
+        /// <param name="seconds">끌어내릴 시간 (초)</param>
+        public void PullDown(float seconds)
+        {
+            mover.PullDown(seconds);
+        }
+
         /// <summary>자폭한 병사가 스스로 쓰러진다.</summary>
         private void Explode()
         {
             Receive(DamageContext.Fixed(MaxHp * 100d, null), LoseHp);
         }
+
+        #endregion
+
+        #region 체력과 상태이상
 
         /// <summary>준 피해만큼 패시브가 있으면 자기 체력을 회복한다.</summary>
         /// <param name="amount">준 피해</param>
@@ -208,45 +261,6 @@ namespace WagonSystem
         public void Heal(double amount)
         {
             if (!IsDead) Stats.Increase(EStatType.Hp, Math.Min(MaxHp - Hp, amount));
-        }
-
-        /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
-        /// <param name="seconds">끌어내릴 시간 (초)</param>
-        public void PullDown(float seconds)
-        {
-            mover.PullDown(seconds);
-        }
-
-        /// <summary>그 병사하고만 싸우게 한다.</summary>
-        /// <param name="rival">결투 상대</param>
-        public void Challenge(Unit rival)
-        {
-            targeting.Challenge(rival);
-        }
-
-        /// <summary>강화와 상태이상 연결을 풀고 시전기와 스탯을 정리한다.</summary>
-        protected override void OnDestroy()
-        {
-            Boosts.OnChanged -= HandleBoostsChanged;
-            statusStats?.Dispose();
-            base.OnDestroy();
-        }
-
-        /// <summary>강화가 붙거나 끝나면 스탯을 다시 걸게 알린다.</summary>
-        private void HandleBoostsChanged()
-        {
-            OnBoosted?.Invoke(this);
-        }
-
-        /// <summary>정예가 되어 커지고 공격력·체력이 오르며 체력을 가득 채운다 (한 번만).</summary>
-        public void Promote()
-        {
-            if (isElite) return;
-            isElite = true;
-            Strength *= ELITE_STRENGTH;
-            OnPromoted?.Invoke();
-            OnBoosted?.Invoke(this);
-            Refill();
         }
 
         /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 남은 피해를 받는다.</summary>
@@ -284,6 +298,10 @@ namespace WagonSystem
             }
         }
 
+        #endregion
+
+        #region 맞고 쓰러지는 연출
+
         /// <summary>넉백이 터졌으면 상대 요새 반대쪽으로 밀려난다.</summary>
         /// <param name="result">받은 피해</param>
         protected override void PlayHitFeedback(DamageResult result)
@@ -307,5 +325,7 @@ namespace WagonSystem
             enabled = false;
             OnFell?.Invoke();
         }
+
+        #endregion
     }
 }

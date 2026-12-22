@@ -10,6 +10,8 @@ namespace WagonSystem
     {
         private readonly WagonBoard board;
 
+        #region 변화와 합체
+
         /// <summary>합체를 찾을 바닥판을 받아 만든다.</summary>
         /// <param name="board">바닥판</param>
         public PieceFusion(WagonBoard board)
@@ -58,6 +60,37 @@ namespace WagonSystem
             return null;
         }
 
+        /// <summary>재료를 빼고 그 자리 중 들어가는 곳에 새 기물을 놓는다.</summary>
+        /// <param name="parts">바뀔 재료</param>
+        /// <param name="result">새 기물</param>
+        /// <param name="made">놓은 새 기물을 담을 목록</param>
+        /// <param name="homeless">자리가 안 맞은 새 기물을 담을 목록</param>
+        private void Replace(List<PlacedPart> parts, WagonPartData result, HashSet<PlacedPart> made, List<StoredPart> homeless)
+        {
+            PartBoosts merged = new PartBoosts();   // 재료를 내리면 통장이 없어지니 먼저 모은다
+            foreach (PlacedPart part in parts) foreach (StatModifier stat in board.EffectBank.Of(part).PartBoosts.Run) merged.AddRun(stat);
+            foreach (PlacedPart part in parts) board.Remove(part);
+            PlacedPart created = new PlacedPart(result, parts[0].Position, parts[0].Rotation);
+            foreach (PlacedPart spot in parts)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (!board.CanPlace(result, spot.Position, spot.Rotation + i)) continue;
+                    created.Position = spot.Position;
+                    created.Rotation = (spot.Rotation + i) % 4;
+                    board.Add(created);
+                    foreach (StatModifier stat in merged.Run) board.EffectBank.Of(created).PartBoosts.AddRun(stat);
+                    made.Add(created);
+                    return;
+                }
+            }
+            homeless.Add(new StoredPart(created, merged.Run));
+        }
+
+        #endregion
+
+        #region 합체할 수 있는 기물
+
         /// <summary>지금 대결을 마치면 합체될 재료 묶음을 찾는다 (놓인 기물은 바꾸지 않는다).</summary>
         /// <param name="recipes">합체 목록</param>
         /// <returns>합체될 묶음들</returns>
@@ -98,6 +131,10 @@ namespace WagonSystem
             }
             return result;
         }
+
+        #endregion
+
+        #region 재료 묶음 찾기
 
         /// <summary>합체를 살필 순서로 늘어놓는다 (재료가 많은 조합 먼저).</summary>
         /// <param name="recipes">합체 목록</param>
@@ -158,31 +195,6 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>재료를 빼고 그 자리 중 들어가는 곳에 새 기물을 놓는다.</summary>
-        /// <param name="parts">바뀔 재료</param>
-        /// <param name="result">새 기물</param>
-        /// <param name="made">놓은 새 기물을 담을 목록</param>
-        /// <param name="homeless">자리가 안 맞은 새 기물을 담을 목록</param>
-        private void Replace(List<PlacedPart> parts, WagonPartData result, HashSet<PlacedPart> made, List<StoredPart> homeless)
-        {
-            PartBoosts merged = new PartBoosts();   // 재료를 내리면 통장이 없어지니 먼저 모은다
-            foreach (PlacedPart part in parts) foreach (StatModifier stat in board.EffectBank.Of(part).PartBoosts.Run) merged.AddRun(stat);
-            foreach (PlacedPart part in parts) board.Remove(part);
-            PlacedPart created = new PlacedPart(result, parts[0].Position, parts[0].Rotation);
-            foreach (PlacedPart spot in parts)
-            {
-                for (int i = 0; i < 4; i++)
-                {
-                    if (!board.CanPlace(result, spot.Position, spot.Rotation + i)) continue;
-                    created.Position = spot.Position;
-                    created.Rotation = (spot.Rotation + i) % 4;
-                    board.Add(created);
-                    foreach (StatModifier stat in merged.Run) board.EffectBank.Of(created).PartBoosts.AddRun(stat);
-                    made.Add(created);
-                    return;
-                }
-            }
-            homeless.Add(new StoredPart(created, merged.Run));
-        }
+        #endregion
     }
 }

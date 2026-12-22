@@ -17,6 +17,8 @@ namespace WagonSystem
         private int tauntLeft;      // 더 끌어올 공격 수
         public PartBody Taunter => tauntLeft > 0 && taunter != null && IsStanding(taunter) ? taunter : null;   // 지금 먼저 노려야 할 기물, 없으면 null
 
+        #region 공격 끌어오기
+
         /// <summary>조립이 바뀌면 기물을 바꾼다.</summary>
         /// <param name="bodies">놓인 기물들</param>
         public void Set(IReadOnlyList<PartBody> bodies)
@@ -40,6 +42,10 @@ namespace WagonSystem
         {
             if (body == taunter) tauntLeft--;
         }
+
+        #endregion
+
+        #region 기물 하나 찾기
 
         /// <summary>그 기물의 몸을 찾는다.</summary>
         /// <param name="part">기물</param>
@@ -108,6 +114,10 @@ namespace WagonSystem
             return best;
         }
 
+        #endregion
+
+        #region 기물 줄 찾기
+
         /// <summary>상대 쪽 맨 앞줄에 남은 기물을 모두 찾는다.</summary>
         /// <returns>앞줄 기물</returns>
         public List<PartBody> GetFrontRow()
@@ -140,5 +150,7 @@ namespace WagonSystem
         {
             return body.Position.x * FrontSide + body.HalfWidth;
         }
+
+        #endregion
     }
 }
