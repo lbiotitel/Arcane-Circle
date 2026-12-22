@@ -69,19 +69,14 @@ namespace UISystem
             return blocks;
         }
 
-        /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>
+        /// <summary>효과에 나온 아이콘·상태이상·낱말의 설명 구역을 더한다.</summary>
         /// <param name="blocks">지금까지 만든 구역</param>
         /// <param name="data">기물</param>
         private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data)
         {
             string shown = string.Empty;
-            string named = string.Empty;
-            foreach (TooltipBlock block in blocks)
-            {
-                if (block.Kind == ETooltipBlock.Stat) named += block.Body;
-                else shown += block.Title + block.Body;
-            }
-            string text = KeywordText.Explain(shown, named, Statuses(data));
+            foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat) shown += $"{block.Title}\n{block.Body}\n";
+            string text = KeywordText.Explain(shown, Statuses(data));
             if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
         }
 
@@ -245,12 +240,11 @@ namespace UISystem
         /// <returns>예: "탄약고: 공격력 +20%", 없으면 빈 글</returns>
         private static string Received(WagonLayout layout, PlacedPart part)
         {
-            List<(PlacedPart giver, PassiveAbility passive)> received = new List<(PlacedPart giver, PassiveAbility passive)>();
-            layout.EffectBank.GetReceivedPassives(layout.Board, part, received);
             StringBuilder text = new StringBuilder();
-            foreach ((PlacedPart giver, PassiveAbility passive) in received)
+            foreach ((PlacedPart giver, PassiveAbility passive, WagonBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
             foreach (PassiveEffect effect in passive.Effects)
             {
+                if (giver == part || home != layout.Board) continue;   // 자기 효과와 상대가 건 효과는 빼고 이웃이 준 것만
                 string line = passive.Describe(effect, layout.EffectBank.Of(giver).Power);
                 if (effect is StatPassiveEffect stat)
                 {

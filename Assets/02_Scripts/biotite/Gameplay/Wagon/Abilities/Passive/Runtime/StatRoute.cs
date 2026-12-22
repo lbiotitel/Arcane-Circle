@@ -42,14 +42,6 @@ namespace WagonSystem
             return !IsFighter(piece) && !piece.IsTower && !StaysOnPiece(type);
         }
 
-        /// <summary>포탑 공격에 쓰이는 스탯인지 확인한다.</summary>
-        /// <param name="type">스탯</param>
-        /// <returns>포탑에 쓰이는지</returns>
-        public static bool ReachesTurret(EStatType type)
-        {
-            return !StaysOnPiece(type);
-        }
-
         /// <summary>막사에 쌓인 강화가 병사에게 가는지 확인한다 (최대 체력은 병사 체력이 된다).</summary>
         /// <param name="type">스탯</param>
         /// <returns>병사에게 가는지</returns>

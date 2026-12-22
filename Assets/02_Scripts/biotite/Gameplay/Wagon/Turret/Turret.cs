@@ -136,7 +136,7 @@ namespace WagonSystem
             bonuses.Clear();
             if (!Part.Data.IsTower) body.EffectAccount.AppendOwnStats(bonuses);
             body.EffectAccount.AppendPieceStats(bonuses);
-            bonuses.RemoveAll(stat => !StatRoute.ReachesTurret(stat.Type));
+            bonuses.RemoveAll(stat => StatRoute.StaysOnPiece(stat.Type));
         }
 
         /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>

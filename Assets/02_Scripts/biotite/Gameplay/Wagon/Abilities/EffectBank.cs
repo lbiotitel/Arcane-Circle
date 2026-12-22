@@ -112,13 +112,13 @@ namespace WagonSystem
 
         #endregion
 
-        #region 걸린 패시브와 스탯 찾기
+        #region 걸린 패시브 찾기
 
         /// <summary>그 기물에 지금 걸리는 패시브를 모은다: 우리 남은 기물의 패시브와, 상대가 적에게 거는 패시브다.</summary>
         /// <param name="board">받는 기물이 놓인 바닥판</param>
         /// <param name="part">받는 기물</param>
         /// <returns>패시브를 가진 기물과 패시브, 그 기물이 놓인 바닥판</returns>
-        private IEnumerable<(PlacedPart giver, PassiveAbility passive, WagonBoard home)> PassivesOn(WagonBoard board, PlacedPart part)
+        public IEnumerable<(PlacedPart giver, PassiveAbility passive, WagonBoard home)> PassivesOn(WagonBoard board, PlacedPart part)
         {
             foreach (PlacedPart giver in board.Placed)
             {
@@ -148,19 +148,6 @@ namespace WagonSystem
             if (mimicked != null) foreach (PassiveAbility passive in mimicked.Passives) yield return passive;
         }
 
-        /// <summary>남은 다른 기물이 그 기물에 거는 패시브를 모은다.</summary>
-        /// <param name="board">받는 기물이 놓인 바닥판</param>
-        /// <param name="part">받는 기물</param>
-        /// <param name="result">준 기물과 패시브를 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetReceivedPassives(WagonBoard board, PlacedPart part, List<(PlacedPart giver, PassiveAbility passive)> result)
-        {
-            foreach (PlacedPart giver in board.Placed)
-            {
-                if (giver.PartDuelState.IsBroken || giver == part) continue;
-                foreach (PassiveAbility passive in PassivesOf(giver)) if (passive.Affects(giver, part, board)) result.Add((giver, passive));
-            }
-        }
-
         /// <summary>따라 할 기물을 찾는다: 맞닿은 기물 중 가장 비싼 것 (타워·판자와 따라 하는 기물은 제외, 막사는 막사만 따라 한다).</summary>
         /// <param name="board">바닥판</param>
         /// <param name="part">따라 하는 기물</param>
@@ -184,17 +171,6 @@ namespace WagonSystem
         {
             foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect.IsMimic) return true;
             return false;
-        }
-
-        /// <summary>남은 기물에 남아 있는 그 스탯을 마차 전체에서 더한다.</summary>
-        /// <param name="board">바닥판</param>
-        /// <param name="type">스탯</param>
-        /// <returns>합</returns>
-        public double SumStat(WagonBoard board, EStatType type)
-        {
-            double sum = 0d;
-            foreach (PlacedPart part in board.Placed) if (!part.PartDuelState.IsBroken) sum += Of(part).Get(type);
-            return sum;
         }
 
         #endregion

@@ -21,7 +21,6 @@ namespace WagonSystem
         [SerializeReference] private List<PassiveEffect> effects = new List<PassiveEffect>();    // 걸 효과들
 
         public ENeighborArea Area => area;
-        public IReadOnlyList<EWagonPartKind> Kinds => kinds;
         public IReadOnlyList<PassiveEffect> Effects => effects;
         public bool IsAdjacentCounted => per.IsAdjacentCounted;                          // 맞닿은 기물을 세는지
         public bool IsRoundCounted => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.IsRoundCounted);   // 놓은 뒤 지난 판을 세는지
