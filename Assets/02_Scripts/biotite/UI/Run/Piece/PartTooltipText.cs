@@ -254,8 +254,7 @@ namespace UISystem
                 string line = passive.Describe(effect, layout.EffectBank.Of(giver).Power);
                 if (effect is StatPassive stat)
                 {
-                    StatModifier given = stat.Evaluate(passive, layout.Board, layout.EffectBank.RivalOf(layout.Board), giver);
-                    if (given.Value == 0d) continue;
+                    if (!layout.EffectBank.Of(part).TryGetStat(stat, giver, out StatModifier given)) continue;
                     line = stat.Line(given);
                 }
                 text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");

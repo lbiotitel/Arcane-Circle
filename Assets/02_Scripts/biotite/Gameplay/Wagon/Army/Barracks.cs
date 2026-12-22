@@ -19,7 +19,6 @@ namespace WagonSystem
         private readonly PartBody body;        // 막사의 몸
         private readonly PlacedPart part;
         private readonly Transform building;   // 막사 기물 루트
-        private readonly WagonLayout layout;   // 막사가 놓인 조립 모델
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Wagon wagon;          // 행동력을 같이 쓰는 우리 마차
         private readonly DuelEventQueue duelEventQueue;    // 부대를 부른 것을 알릴 사건 줄
@@ -40,7 +39,6 @@ namespace WagonSystem
             this.body = body;
             part = body.Part;
             building = body.transform;
-            layout = owner.Layout;
             army = owner.Army;
             wagon = owner.Wagon;
             duelEventQueue = owner.DuelEventQueue;
@@ -72,7 +70,7 @@ namespace WagonSystem
         public void RefreshStats()
         {
             bonusBuffer.Clear();
-            body.EffectBank.GetUnitBonuses(layout.Board, part, bonusBuffer);
+            body.EffectAccount.AppendUnitStats(bonusBuffer);
             UnitBonusStats.RemoveModifier(bonusSource);
             foreach (StatModifier bonus in bonusBuffer)
             {
@@ -128,7 +126,6 @@ namespace WagonSystem
             if (pending == 0 || spawnWait > 0f || !army.HasRoom) return;
             spawnWait = SPAWN_INTERVAL;
             pending--;
-            RefreshStats();   // 적이 부서져도 바뀌는 보너스가 있어 내보내기 직전에 다시 모은다
             army.Spawn(part, body.EffectAccount.UnitPiece, UnitBonusStats, building.position, building.rotation, true);
         }
 

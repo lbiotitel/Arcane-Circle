@@ -35,31 +35,20 @@ namespace WagonSystem
         [SerializeField] private EStatCondition condition;   // 스탯이 켜지는 조립 조건, Always면 항상
 
         public override bool IsRoundCounted => isGrowing;
+        public bool IsForPiece => receiver != EStatReceiver.Unit;                                             // 기물이 받는지
+        public bool IsForUnit => receiver != EStatReceiver.Piece || !StatRoute.StaysOnPiece(stat.Type);   // 병사가 받는지 (기물에게 주는 것 중 건물 몸에만 쓰는 것은 빠진다)
 
-        /// <summary>받는 쪽이 맞으면 지금 주는 스탯을 더한다 (기물에게 주는 것 중 건물 몸에만 쓰는 것은 병사에게 새지 않게 뺀다).</summary>
-        /// <param name="passive">이 효과를 담은 패시브</param>
-        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
-        /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public override void CollectStats(PassiveAbility passive, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
+        /// <summary>조건이 맞으면 줄 값을 계산해 받는 기물의 통장에 적는다.</summary>
+        /// <param name="receiver">받는 기물의 통장</param>
+        /// <param name="giver">패시브를 가진 기물의 통장</param>
+        /// <param name="amount">센 개수</param>
+        /// <param name="giverBoard">준 기물이 놓인 바닥판</param>
+        /// <param name="giverRival">준 기물의 상대 바닥판, 대결 중이 아니면 null</param>
+        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount, WagonBoard giverBoard, WagonBoard giverRival)
         {
-            if (isForUnit ? receiver == EStatReceiver.Piece && StatRoute.StaysOnPiece(stat.Type) : receiver == EStatReceiver.Unit) return;
-            StatModifier line = Evaluate(passive, board, rival, giver);
-            if (line.Value != 0d) result.Add(line);
-        }
-
-        /// <summary>그 기물이 지금 주는 스탯을 구한다.</summary>
-        /// <param name="passive">이 효과를 담은 패시브</param>
-        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
-        /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <returns>줄 스탯</returns>
-        public StatModifier Evaluate(PassiveAbility passive, WagonBoard board, WagonBoard rival, PlacedPart giver)
-        {
-            if (!IsMet(board, rival, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
-            return new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : board.EffectBank.Of(giver).Power) * passive.GetAmount(board, giver) * (isGrowing ? giver.Growth : 1));
+            if (!IsMet(giverBoard, giverRival, giver.Part)) return;
+            double value = stat.Value * (isPowerIgnored ? 1d : giver.Power) * amount * (isGrowing ? giver.Part.Growth : 1);
+            if (value != 0d) receiver.AddStat(this, giver.Part, new StatModifier(stat.Type, stat.ModType, value));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>

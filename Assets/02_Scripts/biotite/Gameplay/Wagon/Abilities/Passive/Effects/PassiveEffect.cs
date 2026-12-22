@@ -25,20 +25,11 @@ namespace WagonSystem
         /// <param name="receiver">받는 기물의 통장</param>
         /// <param name="giver">패시브를 가진 기물의 통장</param>
         /// <param name="amount">센 개수</param>
-        public virtual void Attach(EffectAccount receiver, EffectAccount giver, double amount)
+        /// <param name="giverBoard">준 기물이 놓인 바닥판</param>
+        /// <param name="giverRival">준 기물의 상대 바닥판, 대결 중이 아니면 null</param>
+        public virtual void Attach(EffectAccount receiver, EffectAccount giver, double amount, WagonBoard giverBoard, WagonBoard giverRival)
         {
             receiver.AddEffect(this, giver.Part, giver.Power * amount);
-        }
-
-        /// <summary>조립할 때: 받는 기물에 줄 스탯을 더한다.</summary>
-        /// <param name="passive">이 효과를 담은 패시브</param>
-        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
-        /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public virtual void CollectStats(PassiveAbility passive, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
-        {
         }
 
         /// <summary>쏠 때: 이번 공격을 고쳐 쓴다.</summary>

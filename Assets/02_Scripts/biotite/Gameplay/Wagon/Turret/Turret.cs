@@ -26,7 +26,6 @@ namespace WagonSystem
         private readonly Wagon wagon;            // 행동력을 같이 쓰는 우리 마차
         private readonly DuelEventQueue duelEventQueue;  // 쏜 것을 알릴 사건 줄
         private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
-        private readonly WagonLayout layout;     // 기물 스탯과 이웃 보너스를 읽을 조립 모델
 
         private readonly List<StatModifier> bonuses = new List<StatModifier>();
         private readonly object statSource = new object();   // 기물 스탯·패시브·마차 성장분 수정자의 출처
@@ -73,7 +72,6 @@ namespace WagonSystem
             wagon = owner.Wagon;
             duelEventQueue = owner.DuelEventQueue;
             hostiles = owner.Hostiles;
-            layout = owner.Layout;
             head = body.Model.Find(MODEL_HEAD);
             muzzle = head.Find(MODEL_MUZZLE);
             motion = body.Model.GetComponentInChildren<TurretMotion>();
@@ -137,8 +135,7 @@ namespace WagonSystem
         {
             bonuses.Clear();
             if (!Part.Data.IsTower) body.EffectAccount.AppendOwnStats(bonuses);
-            body.Boosts.AppendTo(bonuses);
-            body.EffectBank.GetReceivedBonuses(layout.Board, Part, bonuses);
+            body.EffectAccount.AppendPieceStats(bonuses);
             bonuses.RemoveAll(stat => !StatRoute.ReachesTurret(stat.Type));
         }
 

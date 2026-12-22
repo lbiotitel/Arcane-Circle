@@ -12,6 +12,7 @@ namespace WagonSystem
         public PlacedPart Part { get; }                              // 통장 주인
         public PartBoosts PartBoosts { get; } = new PartBoosts();   // 사건 능력으로 쌓인 강화
         private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> effects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
+        private readonly List<(StatPassive effect, PlacedPart giver, StatModifier stat)> receivedStats = new List<(StatPassive effect, PlacedPart giver, StatModifier stat)>();   // 패시브로 받은 스탯과 준 기물
         private readonly StatContainer stats = new StatContainer();   // 패시브·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
         public double Power { get; internal set; } = 1d;        // 능력·패시브 수치에 곱할 배율
@@ -46,10 +47,20 @@ namespace WagonSystem
             effects.Add((effect, giver, scale));
         }
 
-        /// <summary>패시브로 걸린 효과와 효과가 바꾼 성질을 모두 되돌린다 (강화는 그대로 둔다).</summary>
+        /// <summary>패시브로 받은 스탯을 적는다.</summary>
+        /// <param name="effect">스탯을 준 효과</param>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="stat">받은 스탯</param>
+        public void AddStat(StatPassive effect, PlacedPart giver, StatModifier stat)
+        {
+            receivedStats.Add((effect, giver, stat));
+        }
+
+        /// <summary>패시브로 걸린 효과·스탯과 효과가 바꾼 성질을 모두 되돌린다 (강화는 그대로 둔다).</summary>
         internal void ClearPassives()
         {
             effects.Clear();
+            receivedStats.Clear();
             Power = 1d;
             HasWideReach = false;
             Aim = EAim.None;
@@ -65,6 +76,36 @@ namespace WagonSystem
         public void AppendOwnStats(List<StatModifier> result)
         {
             foreach (StatModifier stat in Part.Data.Stats) result.Add(new StatModifier(stat.Type, stat.ModType, stat.Value * Power));
+        }
+
+        /// <summary>기물이 받은 스탯을 모은다: 패시브로 받은 것과 쌓인 강화.</summary>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void AppendPieceStats(List<StatModifier> result)
+        {
+            foreach ((StatPassive effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForPiece) result.Add(stat);
+            PartBoosts.AppendTo(result);
+        }
+
+        /// <summary>막사가 병사에게 줄 스탯을 모은다: 패시브로 받은 것과 쌓인 강화에서 건물 몸에만 쓰는 것은 뺀다.</summary>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void AppendUnitStats(List<StatModifier> result)
+        {
+            foreach ((StatPassive effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForUnit) result.Add(stat);
+            List<StatModifier> boosts = new List<StatModifier>();
+            PartBoosts.AppendTo(boosts);
+            foreach (StatModifier boost in boosts) if (StatRoute.BoostReachesUnit(boost.Type)) result.Add(boost);
+        }
+
+        /// <summary>그 기물의 그 효과가 준 스탯을 찾는다 (툴팁용).</summary>
+        /// <param name="effect">스탯을 준 효과</param>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="stat">받은 스탯</param>
+        /// <returns>받았는지</returns>
+        public bool TryGetStat(StatPassive effect, PlacedPart giver, out StatModifier stat)
+        {
+            int index = receivedStats.FindIndex(received => received.effect == effect && received.giver == giver);
+            stat = index >= 0 ? receivedStats[index].stat : default;
+            return index >= 0;
         }
 
         /// <summary>패시브·강화로 기물에 남은 값을 읽는다.</summary>

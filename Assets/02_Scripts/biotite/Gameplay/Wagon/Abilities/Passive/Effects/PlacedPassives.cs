@@ -18,7 +18,9 @@ namespace WagonSystem
         /// <param name="receiver">받는 기물의 통장</param>
         /// <param name="giver">패시브를 가진 기물의 통장</param>
         /// <param name="amount">센 개수</param>
-        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount)
+        /// <param name="giverBoard">준 기물이 놓인 바닥판</param>
+        /// <param name="giverRival">준 기물의 상대 바닥판, 대결 중이 아니면 null</param>
+        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount, WagonBoard giverBoard, WagonBoard giverRival)
         {
             receiver.Power += ratio * amount;
         }
@@ -42,7 +44,9 @@ namespace WagonSystem
         /// <param name="receiver">받는 기물의 통장</param>
         /// <param name="giver">패시브를 가진 기물의 통장</param>
         /// <param name="amount">센 개수</param>
-        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount)
+        /// <param name="giverBoard">준 기물이 놓인 바닥판</param>
+        /// <param name="giverRival">준 기물의 상대 바닥판, 대결 중이 아니면 null</param>
+        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount, WagonBoard giverBoard, WagonBoard giverRival)
         {
             receiver.HasWideReach = true;
         }
@@ -92,7 +96,9 @@ namespace WagonSystem
         /// <param name="receiver">받는 기물의 통장</param>
         /// <param name="giver">패시브를 가진 기물의 통장</param>
         /// <param name="amount">센 개수</param>
-        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount)
+        /// <param name="giverBoard">준 기물이 놓인 바닥판</param>
+        /// <param name="giverRival">준 기물의 상대 바닥판, 대결 중이 아니면 null</param>
+        public override void Attach(EffectAccount receiver, EffectAccount giver, double amount, WagonBoard giverBoard, WagonBoard giverRival)
         {
             receiver.Aim |= aim;
         }

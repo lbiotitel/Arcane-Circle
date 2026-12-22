@@ -77,7 +77,7 @@ namespace WagonSystem
             AttachEffects(board, EEffectStep.Power);
             foreach (PlacedPart part in board.Placed) if (IsMimic(part.Data)) Of(part).Mimicked = FindMimicked(board, part);
             AttachEffects(board, EEffectStep.Normal);
-            foreach (PlacedPart part in board.Placed) RefreshPartStats(board, part);
+            foreach (PlacedPart part in board.Placed) RefreshPartStats(part);
         }
 
         /// <summary>기물마다 걸리는 패시브를 찾아 그 차례의 효과를 건다 (셀 것이 하나도 없는 패시브는 뺀다).</summary>
@@ -93,28 +93,26 @@ namespace WagonSystem
                     if (amount == 0d) continue;
                     foreach (PassiveEffect effect in passive.Effects) 
                         if (effect.Step == step) 
-                            effect.Attach(Of(part), Of(giver), amount);
+                            effect.Attach(Of(part), Of(giver), amount, home, RivalOf(home));
                 }
             }
         }
 
         /// <summary>패시브·강화·기물 스탯을 모아 기물 몸에 남는 값을 정하게 한다.</summary>
-        /// <param name="board">바닥판</param>
         /// <param name="part">놓인 기물</param>
-        private void RefreshPartStats(WagonBoard board, PlacedPart part)
+        private void RefreshPartStats(PlacedPart part)
         {
             EffectAccount account = Of(part);
             buffer.Clear();
             account.AppendOwnStats(buffer);
             buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);   // 기본 체력은 EffectAccount.MaxHp가 따로 더한다
-            GetReceivedBonuses(board, part, buffer);
-            account.PartBoosts.AppendTo(buffer);
+            account.AppendPieceStats(buffer);
             account.SetStats(buffer);
         }
 
         #endregion
 
-        #region 걸린 패시브 찾기
+        #region 걸린 패시브와 스탯 찾기
 
         /// <summary>그 기물에 지금 걸리는 패시브를 모은다: 우리 남은 기물의 패시브와, 상대가 적에게 거는 패시브다.</summary>
         /// <param name="board">받는 기물이 놓인 바닥판</param>
@@ -186,42 +184,6 @@ namespace WagonSystem
         {
             foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect.IsMimic) return true;
             return false;
-        }
-
-        #endregion
-
-        #region 받은 스탯 모으기
-
-        /// <summary>그 기물이 남은 기물의 패시브에서 받는 스탯을 모은다 (자기 패시브도 포함, 병사만 받는 것은 뺀다).</summary>
-        /// <param name="board">받는 기물이 놓인 바닥판</param>
-        /// <param name="part">받는 기물</param>
-        /// <param name="result">받는 스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetReceivedBonuses(WagonBoard board, PlacedPart part, List<StatModifier> result)
-        {
-            CollectPassiveStats(board, part, false, result);
-        }
-
-        /// <summary>막사가 병사에게 줄 스탯을 모은다: 막사에 쌓인 강화와 패시브에서, 건물 몸에만 쓰는 것은 뺀다.</summary>
-        /// <param name="board">막사가 놓인 바닥판</param>
-        /// <param name="part">막사 기물</param>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetUnitBonuses(WagonBoard board, PlacedPart part, List<StatModifier> result)
-        {
-            List<StatModifier> boosts = new List<StatModifier>();
-            Of(part).PartBoosts.AppendTo(boosts);
-            foreach (StatModifier boost in boosts) if (StatRoute.BoostReachesUnit(boost.Type)) result.Add(boost);
-            CollectPassiveStats(board, part, true, result);
-        }
-
-        /// <summary>그 기물에 걸리는 패시브마다 효과가 주는 스탯을 모은다.</summary>
-        /// <param name="board">받는 기물이 놓인 바닥판</param>
-        /// <param name="part">받는 기물</param>
-        /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        private void CollectPassiveStats(WagonBoard board, PlacedPart part, bool isForUnit, List<StatModifier> result)
-        {
-            foreach ((PlacedPart giver, PassiveAbility passive, WagonBoard home) in PassivesOn(board, part))
-                foreach (PassiveEffect effect in passive.Effects) effect.CollectStats(passive, home, home == board ? RivalOf(board) : board, giver, isForUnit, result);
         }
 
         /// <summary>남은 기물에 남아 있는 그 스탯을 마차 전체에서 더한다.</summary>

@@ -140,8 +140,9 @@ namespace RunSystem.Tests
             Place(piece, 2, 2);
             List<StatModifier> received = new List<StatModifier>();
             List<StatModifier> forUnit = new List<StatModifier>();
-            layout.EffectBank.GetReceivedBonuses(layout.Board, layout.Placed[0], received);
-            layout.EffectBank.GetUnitBonuses(layout.Board, layout.Placed[0], forUnit);
+            EffectAccount account = layout.EffectBank.Of(layout.Placed[0]);
+            account.AppendPieceStats(received);
+            account.AppendUnitStats(forUnit);
             Assert.AreEqual(toPiece, received.Count);
             Assert.AreEqual(toUnit, forUnit.Count);
         }
@@ -470,6 +471,50 @@ namespace RunSystem.Tests
             Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
         }
 
+        // 적에게 거는 스탯의 조건은 받는 쪽이 아니라 준 기물 쪽에서 본다
+        [TestCase(EStatCondition.MoreThanEnemy, 1)]
+        [TestCase(EStatCondition.FewerThanEnemy, 0)]
+        public void EnemyStatPassive_Condition_SeenFromGiver(EStatCondition condition, int expected)
+        {
+            StatPassive curse = Stat(EStatType.Attack, -1d);
+            SetField(curse, "condition", condition);
+            WagonPartData piece = Piece();
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(curse, ENeighborArea.Enemies) });
+            Place(piece, 2, 2);
+            Place(Piece(), 3, 2);
+            WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
+            Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
+            layout.EffectBank.SetRival(layout.Board, rival.Board);
+            layout.EffectBank.SetRival(rival.Board, layout.Board);
+            Assert.AreEqual(expected, PieceStats(rival.Placed[0]).Count);
+        }
+
+        // 패시브로 받은 스탯과 쌓인 강화는 한 번씩만 들어온다
+        [Test]
+        public void AppendPieceStats_PassiveAndBoost_EachOnce()
+        {
+            WagonPartData piece = Piece();
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Attack, 2d)) });
+            PlacedPart part = Place(piece, 2, 2);
+            layout.EffectBank.Of(part).PartBoosts.AddDuel(new StatModifier(EStatType.Attack, EStatModType.Flat, 3d), 0f);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            CollectionAssert.AreEquivalent(new[] { 2d, 3d }, PieceStats(part).ConvertAll(stat => stat.Value));
+        }
+
+        // 판이 지나 성장하면 통장의 값도 다시 적힌다
+        [Test]
+        public void Grow_GrowingStat_UpdatesAccount()
+        {
+            StatPassive growing = Stat(EStatType.Attack, 2d);
+            SetField(growing, "isGrowing", true);
+            WagonPartData piece = Piece();
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(growing) });
+            PlacedPart part = Place(piece, 2, 2);
+            layout.Grow();
+            Assert.AreEqual(4d, PieceStats(part)[0].Value, 0.0001d);
+        }
+
         // 나눠 받기와 상태이상 대신 받기는 패시브를 가진 기물을 가리킨다
         [Test]
         public void GuardPassives_PointToGiver()
@@ -534,6 +579,14 @@ namespace RunSystem.Tests
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Armor);
             return data;
+        }
+
+        // 그 기물이 통장에서 받은 스탯을 꺼낸다
+        private List<StatModifier> PieceStats(PlacedPart part)
+        {
+            List<StatModifier> stats = new List<StatModifier>();
+            layout.EffectBank.Of(part).AppendPieceStats(stats);
+            return stats;
         }
 
         // 기물을 그 칸에 놓는다

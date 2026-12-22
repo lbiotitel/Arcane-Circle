@@ -41,8 +41,7 @@ namespace WagonSystem
             account.AppendOwnStats(buffer);
             buffer.RemoveAll(stat => !StatRoute.OwnStatReachesWagon(part.Data, stat.Type));
             received.Clear();
-            layout.EffectBank.GetReceivedBonuses(layout.Board, part, received);
-            account.PartBoosts.AppendTo(received);
+            account.AppendPieceStats(received);
             foreach (StatModifier stat in received) if (StatRoute.ReceivedStatReachesWagon(part.Data, stat.Type)) buffer.Add(stat);
         }
     }
