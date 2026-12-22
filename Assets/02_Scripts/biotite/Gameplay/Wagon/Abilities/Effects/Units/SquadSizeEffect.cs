@@ -20,9 +20,9 @@ namespace WagonSystem
         {
             foreach (PartBody body in context.Targets)
             {
-                if (!(body.Action is Barracks)) continue;
-                int bonus = body.Part.Duel.SquadBonus + (isDoubling ? body.Part.UnitPiece.SquadSize : (int)(add * context.Scale));
-                body.Part.Duel.SquadBonus = max > 0 ? Mathf.Min(max, bonus) : bonus;
+                if (!(body.PartAction is Barracks)) continue;
+                int bonus = body.Part.PartDuelState.SquadBonus + (isDoubling ? body.Part.UnitPiece.SquadSize : (int)(add * context.Scale));
+                body.Part.PartDuelState.SquadBonus = max > 0 ? Mathf.Min(max, bonus) : bonus;
             }
         }
 

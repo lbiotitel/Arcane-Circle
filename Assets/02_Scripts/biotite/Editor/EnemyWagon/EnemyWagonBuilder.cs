@@ -181,13 +181,13 @@ namespace PieceEditor
             return data.Kind == EWagonPartKind.Armor;
         }
 
-        /// <summary>범위 규칙이나 능력이 상대 기물에 닿는지 본다.</summary>
+        /// <summary>범위 패시브나 능력이 상대 기물에 닿는지 본다.</summary>
         /// <param name="giver">주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <returns>돕는지</returns>
         private bool Helps(PlacedPart giver, PlacedPart receiver)
         {
-            foreach (PassiveAbility rule in giver.Data.Passives) if (IsNear(rule.Area) && rule.Affects(giver, receiver, layout.Board)) return true;
+            foreach (PassiveAbility passive in giver.Data.Passives) if (IsNear(passive.Area) && passive.Affects(giver, receiver, layout.Board)) return true;
             foreach (TriggerAbility ability in giver.Data.Abilities)
             {
                 if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;

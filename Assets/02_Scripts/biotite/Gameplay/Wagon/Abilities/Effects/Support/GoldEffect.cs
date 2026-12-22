@@ -15,9 +15,9 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            double gold = Math.Min(Math.Floor(amount * context.Scale), limit - context.Owner.Duel.Gold);
+            double gold = Math.Min(Math.Floor(amount * context.Scale), limit - context.Owner.PartDuelState.Gold);
             if (context.Team.Wallet == null || gold <= 0d) return;
-            context.Owner.Duel.Gold += gold;
+            context.Owner.PartDuelState.Gold += gold;
             context.Team.Wallet.Add(ECurrencyType.Gold, gold);
         }
 

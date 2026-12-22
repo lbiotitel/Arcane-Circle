@@ -11,10 +11,10 @@ namespace WagonSystem
     public class Wagon : Entity
     {
         public PartLineup Lineup { get; } = new PartLineup();   // 판자를 뺀 기물의 몸
-        private WagonHealth health;
-        private WagonHealth Health => health ??= CreateHealth();
+        private WagonHealth wagonHealth;
+        private WagonHealth WagonHealth => wagonHealth ??= CreateHealth();
 
-        private DuelEventQueue events;   // 피하고 나눠 받고 잃은 것을 알릴 사건 줄
+        private DuelEventQueue duelEventQueue;   // 피하고 나눠 받고 잃은 것을 알릴 사건 줄
         public EDuelSide Side { get; private set; }   // 대결에서 맡은 진영
         public float FrontSide => Lineup.FrontSide;   // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
 
@@ -33,7 +33,7 @@ namespace WagonSystem
         public event Action<PartBody, DamageResult, bool> OnStruck;   // 피해를 받음 (맞은 기물, 차체면 null / 결과 / 그 기물이 부서졌는지)
         public event Action<PartBody, DamageContext> OnReflected;     // 기물이 피해를 막고 돌려줌
 
-        public double Shield => Health.Shield;   // 기물 보호막의 합
+        public double Shield => WagonHealth.Shield;   // 기물 보호막의 합
         public event Action OnShieldChanged;     // 보호막 합이 바뀜
         public event Action<PartBody> OnPartBroken;   // 기물 체력이 0이 됨
         public event Action<PartBody> OnPartRevived;  // 부서진 기물이 되살아남
@@ -47,11 +47,11 @@ namespace WagonSystem
         private readonly Dictionary<EStatType, double> startValues = new Dictionary<EStatType, double>();   // 대결을 시작할 때 값
 
         /// <summary>대결에서 맡은 진영과 사건을 넣을 줄을 받는다.</summary>
-        /// <param name="duelEvents">대결의 사건 줄</param>
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
         /// <param name="side">진영</param>
-        public void JoinDuel(DuelEventQueue duelEvents, EDuelSide side)
+        public void JoinDuel(DuelEventQueue duelEventQueue, EDuelSide side)
         {
-            events = duelEvents;
+            this.duelEventQueue = duelEventQueue;
             Side = side;
         }
 
@@ -60,7 +60,7 @@ namespace WagonSystem
         public void Init(WagonData data)
         {
             InitStats(data.Stats);
-            Health.Init(Stats, data.Stats.GetBaseValue(EStatType.MaxHp));
+            WagonHealth.Init(Stats, data.Stats.GetBaseValue(EStatType.MaxHp));
             startValues.Clear();
             foreach (EStatType type in GrowthTypes) startValues[type] = Stats.GetValue(type);
             SetParts(new List<PartBody>());
@@ -126,7 +126,7 @@ namespace WagonSystem
                 body.OnHit -= HandlePartHit;
                 body.OnDrained -= HandlePartDrained;
             }
-            Health.SetParts(bodies);
+            WagonHealth.SetParts(bodies);
             foreach (PartBody body in Lineup.All)
             {
                 body.OnHit += HandlePartHit;
@@ -137,7 +137,7 @@ namespace WagonSystem
         /// <summary>기물을 모두 고치고 체력과 행동력을 가득 채운다 (패시브까지 다시 걸려면 WagonController.Refill을 부른다).</summary>
         public void Refill()
         {
-            Health.Refill();
+            WagonHealth.Refill();
             Lineup.Taunt(null, 0);
             Energy.Refill(Stats.GetValue(EStatType.MaxEnergy));
             RefreshExposure();
@@ -147,7 +147,7 @@ namespace WagonSystem
         /// <summary>싸우는 중 바뀐 기물 최대 체력을 반영한다.</summary>
         public void RefreshPartHp()
         {
-            Health.RefreshPartHp();
+            WagonHealth.RefreshPartHp();
         }
 
         /// <summary>체력 재생을 켜거나 끈다.</summary>
@@ -162,7 +162,7 @@ namespace WagonSystem
         {
             if (!isRegenerating || IsDead) return;
             Energy.Gain(Stats.GetValue(EStatType.EnergyRegen) * Time.deltaTime);
-            Health.Regenerate(Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
+            WagonHealth.Regenerate(Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
         }
 
         /// <summary>남은 기물을 다친 것부터 차례로 회복한다 (흡혈).</summary>
@@ -170,7 +170,7 @@ namespace WagonSystem
         /// <returns>실제로 회복한 양</returns>
         public double Heal(double amount)
         {
-            return Health.Heal(amount);
+            return WagonHealth.Heal(amount);
         }
 
         /// <summary>부서진 기물을 되살리고 알린다.</summary>
@@ -181,7 +181,7 @@ namespace WagonSystem
         {
             PartBody body = Lineup.Find(placed);
             if (IsDead || body == null || body.Hp > 0d) return false;
-            Health.Revive(body, ratio);
+            WagonHealth.Revive(body, ratio);
             RefreshExposure();
             OnPartRevived?.Invoke(body);
             return true;
@@ -195,7 +195,7 @@ namespace WagonSystem
             PartBody part = Lineup.Taunter;
             if (part == null) part = Lineup.FindFront(from);
             if (part != null) return part;
-            return Health.HasChassis ? this : null;
+            return WagonHealth.HasChassis ? this : null;
         }
 
         /// <summary>조준에 맞는 대상을 찾는다.</summary>
@@ -222,7 +222,7 @@ namespace WagonSystem
             if (!CanTakeDamage) return;
             DamageResult rolled = DamageCalculator.Calculate(context);
             double before = Hp;
-            Health.Take(null, rolled.Amount * DamageScale, false, Position);
+            WagonHealth.Take(null, rolled.Amount * DamageScale, false, Position);
             Report(null, rolled.WithAmount(before - Hp), false);
         }
 
@@ -241,7 +241,7 @@ namespace WagonSystem
             }
             if (CanDodge(context) && Random.value < body.Part.Applied.Evasion)
             {
-                events.Raise(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
+                duelEventQueue.Raise(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
                 return;
             }
             Strike(body, context);
@@ -261,14 +261,14 @@ namespace WagonSystem
         private void Strike(PartBody body, DamageContext context)
         {
             if (!CanTakeDamage) return;
-            hitDraft.Begin(body);
+            hitDraft.Reset(body);
             body.Part.Applied.ModifyHit(hitDraft);
             DamageResult rolled = DamageCalculator.Calculate(context);
             double before = Hp;
             double amount = rolled.Amount * DamageScale * hitDraft.Rate * body.Stats.GetValue(EStatType.DamageTaken);
             if (body.Hp > 0d) amount = Guard(body, amount);
             bool isPiercing = context.Attacker is IPartAttacker attacker && attacker.Part.Applied.Get(EStatType.Piercing) > 0d;
-            bool isBroken = Health.Take(body, amount, isPiercing, Position);
+            bool isBroken = WagonHealth.Take(body, amount, isPiercing, Position);
             Report(body, rolled.WithAmount(before - Hp), isBroken);
         }
 
@@ -284,8 +284,8 @@ namespace WagonSystem
             if (guard == null || guard.Hp <= 0d) return amount;
             double shared = amount * Math.Min(1d, hitDraft.GuardRatio);
             double left = guard.Absorb(shared);
-            events.Raise(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
-            Health.ReportBroken(guard);
+            duelEventQueue.Raise(new DuelEvent(ETrigger.DamageShared, Side, guard.Part, guard.Position, null, shared - left));
+            WagonHealth.ReportBroken(guard);
             return amount - shared + left;
         }
 
@@ -297,9 +297,9 @@ namespace WagonSystem
             if (!CanTakeDamage || body.Hp <= 0d || amount <= 0d) return;
             double lost = Math.Min(body.Hp, amount);
             double before = Hp;
-            bool isBroken = Health.Drain(body, lost);
+            bool isBroken = WagonHealth.Drain(body, lost);
             Report(body, new DamageResult(before - Hp, false, false, isStatus: true), isBroken);
-            events.Raise(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
+            duelEventQueue.Raise(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
         }
 
         /// <summary>요새 전체가 보호막과 무적을 거치지 않고 최대 체력 비율만큼 닳는다.</summary>
@@ -308,7 +308,7 @@ namespace WagonSystem
         {
             if (!CanTakeDamage) return;
             double before = Hp;
-            Health.Wear(ratio);
+            WagonHealth.Wear(ratio);
             Report(null, new DamageResult(before - Hp, false, false, isStatus: true), false);
         }
 
@@ -342,7 +342,7 @@ namespace WagonSystem
         private void RefreshExposure()
         {
             foreach (PartBody body in Lineup.All) body.SetExposed(body.Hp > 0d);
-            if (chassisBody != null) chassisBody.enabled = !Lineup.HasStanding && Health.HasChassis;
+            if (chassisBody != null) chassisBody.enabled = !Lineup.HasStanding && WagonHealth.HasChassis;
         }
     }
 }

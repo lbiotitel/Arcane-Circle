@@ -22,11 +22,11 @@ namespace WagonSystem
             if (isOnEnemy)
             {
                 List<PartBody> foes = new List<PartBody>();
-                foreach (PartBody body in context.Rival.Bodies) if (body.Action is Barracks && body.Hp > 0d) foes.Add(body);
-                if (foes.Count > 0) context.Abilities.AddActionTime(foes[Random.Range(0, foes.Count)].Part, -seconds * context.Scale);
+                foreach (PartBody body in context.Rival.Bodies) if (body.PartAction is Barracks && body.Hp > 0d) foes.Add(body);
+                if (foes.Count > 0) context.TriggerList.AddActionTime(foes[Random.Range(0, foes.Count)].Part, -seconds * context.Scale);
                 return;
             }
-            foreach (PartBody body in context.Targets) context.Abilities.AddActionTime(body.Part, seconds * context.Scale);
+            foreach (PartBody body in context.Targets) context.TriggerList.AddActionTime(body.Part, seconds * context.Scale);
         }
 
         /// <summary>줄이는 시간을 쓴다.</summary>

@@ -12,16 +12,8 @@ namespace Stats
         CritDamage,             // 크리티컬 데미지 배율
         CooldownAcceleration = 10,   // 쿨타임 가속: 평타 1회당 쌓이는 스킬 충전량 (기본 1)
 
-        // 속성
-        FireDamage,
-        WaterDamage,
-        EarthDamage,
-        LightDamage,
-        DarkDamage,
-        AllElementDamage,       // 전 속성: 피해 계산에서 자기 속성 데미지와 더해진다
-
-        // 보상
-        GoldGain,
+        // 보상 (11~16번은 삭제된 속성 스탯, 저장된 번호 유지용으로 비워 둠)
+        GoldGain = 17,
         EssenceGain,
 
         // 이동

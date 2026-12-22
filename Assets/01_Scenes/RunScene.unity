@@ -10498,7 +10498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3800b3078f907ad4099f14ec74b996b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.FusionLinkView
-  wagon: {fileID: 771854526}
+  wagonController: {fileID: 771854526}
   linePrefab: {fileID: 3664104244141105668, guid: 70e0c171042bd82439a76cbfdc83a729, type: 3}
   sparks: {fileID: 81073017}
   sparkRate: 14
@@ -11671,7 +11671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4156a8204b8a0ee4e9d89e03bee94aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Prototype.Runner.RunnerWagon
-  body: {fileID: 78267538}
+  modelRoot: {fileID: 78267538}
 --- !u!4 &771854527
 Transform:
   m_ObjectHideFlags: 0
@@ -11717,7 +11717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de6a6a532051f654b8f2250522a7379e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.WagonBoardView
-  wagon: {fileID: 771854526}
+  wagonController: {fileID: 771854526}
   viewCamera: {fileID: 1304514119}
   boardMaterial: {fileID: 2100000, guid: 135e1c9af182e784493d324027523d72, type: 2}
   emptyColor: {r: 1, g: 1, b: 1, a: 0.12}
@@ -21032,7 +21032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4156a8204b8a0ee4e9d89e03bee94aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Prototype.Runner.RunnerWagon
-  body: {fileID: 1666599350}
+  modelRoot: {fileID: 1666599350}
 --- !u!4 &1782410463
 Transform:
   m_ObjectHideFlags: 0
@@ -22318,10 +22318,10 @@ MonoBehaviour:
   walkSpeedScale: 0.5
   testFaction: 1
   treadmill: {fileID: 605736439}
-  duel: {fileID: 1904159373}
+  duelController: {fileID: 1904159373}
   scenery: {fileID: 605736441}
-  wagon: {fileID: 771854526}
-  wagonEntity: {fileID: 771854528}
+  wagonController: {fileID: 771854526}
+  wagon: {fileID: 771854528}
   viewCamera: {fileID: 1304514121}
   playerHUD: {fileID: 297201418}
   prepPanel: {fileID: 1933674106}
@@ -22364,8 +22364,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c36cea92c99f316429e5dde9196e29a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::RunSystem.RunnerDuel
-  enemyWagon: {fileID: 1782410462}
-  enemyEntity: {fileID: 1782410461}
+  enemyWagonController: {fileID: 1782410462}
+  enemyWagon: {fileID: 1782410461}
   prepDistance: 16
   closeSpeed: 3
   damageText: {fileID: 297201417}

@@ -226,7 +226,7 @@ namespace WagonSystem
             if (!data.IsPlank) text.Append($"\n기물 체력 {data.Hp:0}");
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
-            foreach (PassiveAbility rule in data.Passives) foreach (PassiveEffect effect in rule.Effects) text.Append($"\n{rule.Header()}: {rule.Describe(effect, 1d)}");
+            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
             foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }

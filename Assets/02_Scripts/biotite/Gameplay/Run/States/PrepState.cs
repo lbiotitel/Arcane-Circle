@@ -30,12 +30,12 @@ namespace RunStates
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
             context.Duel.Clear();
-            context.Wagon.Refill();
-            context.Wagon.Animation.SetSteady(true);
-            context.Wagon.Animation.SetSeated(false);
+            context.WagonController.Refill();
+            context.WagonController.Animation.SetSteady(true);
+            context.WagonController.Animation.SetSeated(false);
             context.Treadmill.Speed = context.WalkSpeed();
             context.PlayerHUD.SetBattleVisible(false);
-            context.InfoUI.Show(context.FactionOf(context.Faction), context.Wagon, context.WagonEntity, context.Layout, context.Wallet, context.Record);
+            context.InfoUI.Show(context.FactionOf(context.Faction), context.WagonController, context.Wagon, context.Layout, context.Wallet, context.Record);
             context.Camera.SetPrepView(true);
             context.PrepPanel.Show("매칭");
             context.Shop.Roll(context.Record.Round);
@@ -55,7 +55,7 @@ namespace RunStates
             context.PrepPanel.Hide();
             context.InfoUI.Hide();
             context.PlayerHUD.SetBattleVisible(true);
-            context.Wagon.Animation.SetSteady(false);
+            context.WagonController.Animation.SetSteady(false);
             context.Camera.SetPrepView(false);
         }
 
@@ -63,7 +63,7 @@ namespace RunStates
         private void StartMatch()
         {
             if (matching != null) return;
-            matching = CancellationTokenSource.CreateLinkedTokenSource(context.Wagon.destroyCancellationToken);
+            matching = CancellationTokenSource.CreateLinkedTokenSource(context.WagonController.destroyCancellationToken);
             MatchAsync(matching.Token).Forget();
         }
 
@@ -134,7 +134,7 @@ namespace RunStates
             context.Scenery.SetTheme(context.Map.ThemeOf(enemy.Faction), false);
             FactionData enemyFaction = context.FactionOf(enemy.Faction);
             context.Duel.Raise(layout, enemyFaction);
-            context.MatchUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.Wagon, enemy.Name, enemyFaction, context.Duel.EnemyWagon);
+            context.MatchUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.WagonController, enemy.Name, enemyFaction, context.Duel.EnemyWagonController);
         }
     }
 }

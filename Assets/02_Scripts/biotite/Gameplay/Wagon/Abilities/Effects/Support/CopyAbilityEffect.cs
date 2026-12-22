@@ -10,7 +10,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            if (context.Source != null && context.Owner != null) context.Abilities.Copy(context.Team, context.Owner, context.Source, 1d);
+            if (context.Source != null && context.Owner != null) context.TriggerList.Copy(context.Team, context.Owner, context.Source, 1d);
         }
 
         /// <summary>문구를 쓴다.</summary>

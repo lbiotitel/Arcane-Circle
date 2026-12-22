@@ -22,7 +22,7 @@ namespace WagonSystem
                 if (part.MimickedData != null) foreach (TriggerAbility ability in part.MimickedData.Abilities) if (!ability.IsAction) Add(team, part, ability, part.Applied.Power);
                 TriggerAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
                 if (action != null) Add(team, part, action, part.Applied.Power);
-                List<TriggerAbility> borrowed = new List<TriggerAbility>();   // 걸린 규칙이 빌려 준 능력
+                List<TriggerAbility> borrowed = new List<TriggerAbility>();   // 걸린 패시브가 빌려 준 능력
                 part.Applied.CollectAbilities(part, team.Layout.Board, borrowed);
                 foreach (TriggerAbility ability in borrowed) Add(team, part, ability, part.Applied.Power);
             }
@@ -72,11 +72,11 @@ namespace WagonSystem
         }
 
         /// <summary>다시 발동할 능력을 하나 꺼낸다.</summary>
-        /// <param name="ability">꺼낸 능력</param>
+        /// <param name="runningTrigger">꺼낸 능력</param>
         /// <returns>꺼냈는지</returns>
-        public bool TryTakeReplay(out RunningTrigger ability)
+        public bool TryTakeReplay(out RunningTrigger runningTrigger)
         {
-            return replays.TryDequeue(out ability);
+            return replays.TryDequeue(out runningTrigger);
         }
 
         /// <summary>효과가 있는 능력을 목록에 넣는다.</summary>

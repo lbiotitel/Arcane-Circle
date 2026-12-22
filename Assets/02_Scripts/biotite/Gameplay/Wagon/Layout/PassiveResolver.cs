@@ -11,14 +11,14 @@ namespace WagonSystem
 
         public WagonBoard Rival { get; private set; }   // 대결 상대의 바닥판, 대결 중이 아니면 null
 
-        /// <summary>규칙을 계산할 바닥판을 받아 만든다.</summary>
+        /// <summary>패시브를 계산할 바닥판을 받아 만든다.</summary>
         /// <param name="board">바닥판</param>
         public PassiveResolver(WagonBoard board)
         {
             this.board = board;
         }
 
-        /// <summary>대결 상대를 정하고 상대를 보는 규칙을 다시 계산한다.</summary>
+        /// <summary>대결 상대를 정하고 상대를 보는 패시브를 다시 계산한다.</summary>
         /// <param name="rival">상대 바닥판, 대결이 끝났으면 null</param>
         public void SetRival(WagonBoard rival)
         {
@@ -37,40 +37,46 @@ namespace WagonSystem
             foreach (PlacedPart part in board.Placed) RefreshPartStats(part);
         }
 
-        /// <summary>기물마다 걸리는 규칙을 찾아 그 차례의 효과를 건다 (셀 것이 하나도 없는 규칙은 뺀다).</summary>
+        /// <summary>기물마다 걸리는 패시브를 찾아 그 차례의 효과를 건다 (셀 것이 하나도 없는 패시브는 뺀다).</summary>
         /// <param name="step">이번에 걸 효과의 차례</param>
         private void AttachEffects(EEffectStep step)
         {
             foreach (PlacedPart part in board.Placed)
             {
-                foreach ((PlacedPart giver, PassiveAbility rule, WagonBoard home) in RulesOn(part))
+                foreach ((PlacedPart giver, PassiveAbility passive, WagonBoard home) in PassivesOn(part))
                 {
-                    double amount = rule.GetAmount(home, giver);
+                    double amount = passive.GetAmount(home, giver);
                     if (amount == 0d) continue;
-                    foreach (PassiveEffect effect in rule.Effects) if (effect.Step == step) effect.Attach(part, giver, amount);
+                    foreach (PassiveEffect effect in passive.Effects) 
+                        if (effect.Step == step) 
+                            effect.Attach(part, giver, amount);
                 }
             }
         }
 
-        /// <summary>그 기물에 지금 걸리는 규칙을 모은다: 우리 남은 기물의 규칙과, 상대가 적에게 거는 규칙이다.</summary>
+        /// <summary>그 기물에 지금 걸리는 패시브를 모은다: 우리 남은 기물의 패시브와, 상대가 적에게 거는 패시브다.</summary>
         /// <param name="part">받는 기물</param>
-        /// <returns>규칙을 가진 기물과 규칙, 그 기물이 놓인 바닥판</returns>
-        private IEnumerable<(PlacedPart giver, PassiveAbility rule, WagonBoard home)> RulesOn(PlacedPart part)
+        /// <returns>패시브를 가진 기물과 패시브, 그 기물이 놓인 바닥판</returns>
+        private IEnumerable<(PlacedPart giver, PassiveAbility passive, WagonBoard home)> PassivesOn(PlacedPart part)
         {
             foreach (PlacedPart giver in board.Placed)
             {
-                if (giver.Duel.IsBroken) continue;
-                foreach (PassiveAbility rule in PassivesOf(giver)) if (rule.Affects(giver, part, board)) yield return (giver, rule, board);
+                if (giver.PartDuelState.IsBroken) continue;
+                foreach (PassiveAbility passive in PassivesOf(giver)) 
+                    if (passive.Affects(giver, part, board)) 
+                        yield return (giver, passive, board);
             }
             if (Rival == null) yield break;
             foreach (PlacedPart giver in Rival.Placed)
             {
-                if (giver.Duel.IsBroken) continue;
-                foreach (PassiveAbility rule in PassivesOf(giver)) if (rule.Area == ENeighborArea.Enemies && rule.Accepts(part, board)) yield return (giver, rule, Rival);
+                if (giver.PartDuelState.IsBroken) continue;
+                foreach (PassiveAbility passive in PassivesOf(giver)) 
+                    if (passive.Area == ENeighborArea.Enemies && passive.Accepts(part, board)) 
+                        yield return (giver, passive, Rival);
             }
         }
 
-        /// <summary>규칙·강화·기물 스탯을 모아 기물 몸에 남는 값을 정하게 한다.</summary>
+        /// <summary>패시브·강화·기물 스탯을 모아 기물 몸에 남는 값을 정하게 한다.</summary>
         /// <param name="part">놓인 기물</param>
         private void RefreshPartStats(PlacedPart part)
         {
@@ -102,8 +108,8 @@ namespace WagonSystem
         /// <returns>패시브들</returns>
         private static IEnumerable<PassiveAbility> PassivesOf(PlacedPart part)
         {
-            foreach (PassiveAbility rule in part.Data.Passives) yield return rule;
-            if (part.MimickedData != null) foreach (PassiveAbility rule in part.MimickedData.Passives) yield return rule;
+            foreach (PassiveAbility passive in part.Data.Passives) yield return passive;
+            if (part.MimickedData != null) foreach (PassiveAbility passive in part.MimickedData.Passives) yield return passive;
         }
 
         /// <summary>다른 기물을 따라 하는 기물인지 확인한다.</summary>
@@ -111,19 +117,19 @@ namespace WagonSystem
         /// <returns>따라 하는지</returns>
         private static bool IsMimic(WagonPartData data)
         {
-            foreach (PassiveAbility rule in data.Passives) foreach (PassiveEffect effect in rule.Effects) if (effect.IsMimic) return true;
+            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect.IsMimic) return true;
             return false;
         }
 
-        /// <summary>그 기물이 남은 기물의 규칙에서 받는 스탯을 모은다 (자기 규칙도 포함, 병사만 받는 것은 뺀다).</summary>
+        /// <summary>그 기물이 남은 기물의 패시브에서 받는 스탯을 모은다 (자기 패시브도 포함, 병사만 받는 것은 뺀다).</summary>
         /// <param name="part">받는 기물</param>
         /// <param name="result">받는 스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void GetReceivedBonuses(PlacedPart part, List<StatModifier> result)
         {
-            CollectRuleStats(part, false, result);
+            CollectPassiveStats(part, false, result);
         }
 
-        /// <summary>막사가 병사에게 줄 스탯을 모은다: 막사에 쌓인 강화와 규칙에서, 건물 몸에만 쓰는 것은 뺀다.</summary>
+        /// <summary>막사가 병사에게 줄 스탯을 모은다: 막사에 쌓인 강화와 패시브에서, 건물 몸에만 쓰는 것은 뺀다.</summary>
         /// <param name="part">막사 기물</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void GetUnitBonuses(PlacedPart part, List<StatModifier> result)
@@ -131,28 +137,28 @@ namespace WagonSystem
             List<StatModifier> boosts = new List<StatModifier>();
             part.Boosts.AppendTo(boosts);
             foreach (StatModifier boost in boosts) if (StatRoute.BoostReachesUnit(boost.Type)) result.Add(boost);
-            CollectRuleStats(part, true, result);
+            CollectPassiveStats(part, true, result);
         }
 
-        /// <summary>그 기물에 걸리는 규칙마다 효과가 주는 스탯을 모은다.</summary>
+        /// <summary>그 기물에 걸리는 패시브마다 효과가 주는 스탯을 모은다.</summary>
         /// <param name="part">받는 기물</param>
         /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        private void CollectRuleStats(PlacedPart part, bool isForUnit, List<StatModifier> result)
+        private void CollectPassiveStats(PlacedPart part, bool isForUnit, List<StatModifier> result)
         {
-            foreach ((PlacedPart giver, PassiveAbility rule, WagonBoard home) in RulesOn(part))
-                foreach (PassiveEffect effect in rule.Effects) effect.CollectStats(rule, home, home == board ? Rival : board, giver, isForUnit, result);
+            foreach ((PlacedPart giver, PassiveAbility passive, WagonBoard home) in PassivesOn(part))
+                foreach (PassiveEffect effect in passive.Effects) effect.CollectStats(passive, home, home == board ? Rival : board, giver, isForUnit, result);
         }
 
-        /// <summary>남은 다른 기물이 그 기물에 거는 규칙을 모은다.</summary>
+        /// <summary>남은 다른 기물이 그 기물에 거는 패시브를 모은다.</summary>
         /// <param name="part">받는 기물</param>
-        /// <param name="result">준 기물과 규칙을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void GetReceivedRules(PlacedPart part, List<(PlacedPart giver, PassiveAbility rule)> result)
+        /// <param name="result">준 기물과 패시브를 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void GetReceivedPassives(PlacedPart part, List<(PlacedPart giver, PassiveAbility passive)> result)
         {
             foreach (PlacedPart giver in board.Placed)
             {
-                if (giver.Duel.IsBroken || giver == part) continue;
-                foreach (PassiveAbility rule in PassivesOf(giver)) if (rule.Affects(giver, part, board)) result.Add((giver, rule));
+                if (giver.PartDuelState.IsBroken || giver == part) continue;
+                foreach (PassiveAbility passive in PassivesOf(giver)) if (passive.Affects(giver, part, board)) result.Add((giver, passive));
             }
         }
 
@@ -162,7 +168,7 @@ namespace WagonSystem
         public double SumStat(EStatType type)
         {
             double sum = 0d;
-            foreach (PlacedPart part in board.Placed) if (!part.Duel.IsBroken) sum += part.Applied.Get(type);
+            foreach (PlacedPart part in board.Placed) if (!part.PartDuelState.IsBroken) sum += part.Applied.Get(type);
             return sum;
         }
     }

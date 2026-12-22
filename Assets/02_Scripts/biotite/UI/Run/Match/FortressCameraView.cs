@@ -18,10 +18,10 @@ namespace UISystem
         private Vector3 offset;   // 처음 잡은 요새 위치에서 카메라까지, 이후로는 바꾸지 않는다
 
         /// <summary>요새 바로 위에서 내려다보며 찍기 시작한다 (앞이 +x라 우리는 오른쪽, 상대는 왼쪽을 본다).</summary>
-        /// <param name="wagon">찍을 요새</param>
-        public void Show(WagonController wagon)
+        /// <param name="wagonController">찍을 요새</param>
+        public void Show(WagonController wagonController)
         {
-            target = wagon;
+            target = wagonController;
             if (shot == null) shot = CreateCamera();
             Vector2 size = ((RectTransform)image.transform).rect.size;
             if (texture == null || texture.width != (int)size.x || texture.height != (int)size.y)

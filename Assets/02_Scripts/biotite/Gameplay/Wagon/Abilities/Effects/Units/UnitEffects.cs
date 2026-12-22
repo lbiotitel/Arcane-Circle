@@ -37,7 +37,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            context.Wagon.Army.Merge(context.Owner, strength);
+            context.WagonController.Army.Merge(context.Owner, strength);
         }
 
         /// <summary>합쳐진다고 쓴다.</summary>

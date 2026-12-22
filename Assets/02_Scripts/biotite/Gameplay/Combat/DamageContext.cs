@@ -8,7 +8,7 @@ namespace Combat
         public readonly double Attack;            // 공격력
         public readonly double SkillMultiplier;   // 마법서 배율
         public readonly EItemGrade Grade;        // 마법서 등급, 한 단계마다 ×1.6
-        public readonly double DamageRate;        // 데미지 배율, 기본 1에 데미지·속성·전 속성 증가를 더한 값 (예: 1.1)
+        public readonly double DamageRate;        // 데미지 배율, 기본 1 (예: 1.1)
         public readonly double Multiplier;        // 키스톤 등 따로 곱하는 배율
         public readonly double CritChance;        // 크리티컬 확률 (0~1)
         public readonly double CritDamage;        // 크리티컬 데미지 배율

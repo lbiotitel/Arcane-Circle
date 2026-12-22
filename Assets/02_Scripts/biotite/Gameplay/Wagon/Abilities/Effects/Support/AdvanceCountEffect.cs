@@ -14,7 +14,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            context.Abilities.AdvanceCount(context.Team, kind, amount * context.Scale);
+            context.TriggerList.AdvanceCount(context.Team, kind, amount * context.Scale);
         }
 
         /// <summary>채울 대상과 양을 쓴다.</summary>

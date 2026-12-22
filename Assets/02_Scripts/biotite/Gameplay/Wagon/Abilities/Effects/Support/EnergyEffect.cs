@@ -23,13 +23,13 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            EnergyPool ours = context.Wagon.Entity.Energy;
+            EnergyPool ours = context.WagonController.Wagon.Energy;
             double value = amount * context.Scale;
             if (mode == EMode.Gain) ours.Gain(value);
             else if (mode == EMode.Empty) ours.Drain(ours.Current);
             else
             {
-                double drained = context.Hostile.Entity.Energy.Drain(value);
+                double drained = context.Hostile.Wagon.Energy.Drain(value);
                 if (mode == EMode.Steal) ours.Gain(drained);
             }
         }

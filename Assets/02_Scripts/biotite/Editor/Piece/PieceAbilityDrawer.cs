@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace PieceEditor
 {
-    // 기물 능력·규칙 칸, 조건·대상을 그리고 효과 목록을 고치게 한다
+    // 기물 능력·패시브 칸, 조건·대상을 그리고 효과 목록을 고치게 한다
     [CustomPropertyDrawer(typeof(TriggerAbility))]
     [CustomPropertyDrawer(typeof(PassiveAbility))]
     public class PieceAbilityDrawer : PropertyDrawer
@@ -25,7 +25,7 @@ namespace PieceEditor
             return height;
         }
 
-        /// <summary>능력·규칙 문구를 제목으로 조건·대상·효과를 그린다.</summary>
+        /// <summary>능력·패시브 문구를 제목으로 조건·대상·효과를 그린다.</summary>
         /// <param name="position">그릴 자리</param>
         /// <param name="property">능력</param>
         /// <param name="label">칸 이름</param>
@@ -46,19 +46,19 @@ namespace PieceEditor
         }
 
         /// <summary>접었을 때 보일 문구를 쓴다.</summary>
-        /// <param name="property">능력이나 규칙</param>
-        /// <returns>능력 한 줄, 또는 규칙이 누구에게 무엇을 거는지</returns>
+        /// <param name="property">능력이나 패시브</param>
+        /// <returns>능력 한 줄, 또는 패시브가 누구에게 무엇을 거는지</returns>
         private static string GetTitle(SerializedProperty property)
         {
             if (property.boxedValue is TriggerAbility ability) return AbilityText.Line(ability);
-            PassiveAbility rule = (PassiveAbility)property.boxedValue;
+            PassiveAbility passive = (PassiveAbility)property.boxedValue;
             List<string> lines = new List<string>();
-            foreach (PassiveEffect effect in rule.Effects) if (effect != null) lines.Add(rule.Describe(effect, 1d));
-            return $"{rule.Header()}: {string.Join(", ", lines)}";
+            foreach (PassiveEffect effect in passive.Effects) if (effect != null) lines.Add(passive.Describe(effect, 1d));
+            return $"{passive.Header()}: {string.Join(", ", lines)}";
         }
 
-        /// <summary>능력과 규칙에 맞는 효과의 부모를 고른다.</summary>
-        /// <param name="property">능력이나 규칙</param>
+        /// <summary>능력과 패시브에 맞는 효과의 부모를 고른다.</summary>
+        /// <param name="property">능력이나 패시브</param>
         /// <returns>고를 효과의 부모</returns>
         private static Type EffectType(SerializedProperty property)
         {

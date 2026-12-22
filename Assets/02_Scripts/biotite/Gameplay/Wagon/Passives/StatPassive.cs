@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
-    // 스탯 규칙이 켜지는 조건
+    // 스탯 패시브가 켜지는 조건
     public enum EStatCondition
     {
         Always,
@@ -16,7 +16,7 @@ namespace WagonSystem
         MoreThanEnemy,     // 남은 기물이 적보다 많음
     }
 
-    // 스탯 규칙을 받는 쪽
+    // 스탯 패시브를 받는 쪽
     public enum EStatReceiver
     {
         Piece,   // 기물, 막사가 받은 공격력처럼 건물이 쓰지 않는 스탯은 병사가 쓴다
@@ -37,35 +37,35 @@ namespace WagonSystem
         public override bool IsRoundCounted => isGrowing;
 
         /// <summary>받는 쪽이 맞으면 지금 주는 스탯을 더한다 (기물에게 주는 것 중 건물 몸에만 쓰는 것은 병사에게 새지 않게 뺀다).</summary>
-        /// <param name="rule">이 효과를 담은 규칙</param>
-        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="passive">이 효과를 담은 패시브</param>
+        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public override void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
+        public override void CollectStats(PassiveAbility passive, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
         {
             if (isForUnit ? receiver == EStatReceiver.Piece && StatRoute.StaysOnPiece(stat.Type) : receiver == EStatReceiver.Unit) return;
-            StatModifier line = Evaluate(rule, board, rival, giver);
+            StatModifier line = Evaluate(passive, board, rival, giver);
             if (line.Value != 0d) result.Add(line);
         }
 
         /// <summary>그 기물이 지금 주는 스탯을 구한다.</summary>
-        /// <param name="rule">이 효과를 담은 규칙</param>
-        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="passive">이 효과를 담은 패시브</param>
+        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <returns>줄 스탯</returns>
-        public StatModifier Evaluate(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver)
+        public StatModifier Evaluate(PassiveAbility passive, WagonBoard board, WagonBoard rival, PlacedPart giver)
         {
             if (!IsMet(board, rival, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
-            return new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : giver.Applied.Power) * rule.GetAmount(board, giver) * (isGrowing ? giver.Growth : 1));
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : giver.Applied.Power) * passive.GetAmount(board, giver) * (isGrowing ? giver.Growth : 1));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>
-        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <returns>맞는지</returns>
         private bool IsMet(WagonBoard board, WagonBoard rival, PlacedPart giver)
         {

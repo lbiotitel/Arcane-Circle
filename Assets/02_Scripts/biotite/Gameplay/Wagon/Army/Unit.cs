@@ -63,8 +63,8 @@ namespace WagonSystem
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="strength">공격력·체력 배율</param>
-        /// <param name="duelEvents">대결의 사건 줄</param>
-        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, DuelEventQueue duelEvents)
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
+        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, DuelEventQueue duelEventQueue)
         {
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
@@ -72,7 +72,7 @@ namespace WagonSystem
             Piece = piece;
             BonusStats = bonuses;
             targeting = new UnitTargeting(this, targets);
-            attacker = new UnitAttacker(this, duelEvents, ownerSide);
+            attacker = new UnitAttacker(this, duelEventQueue, ownerSide);
             IsMain = isMain;
             Strength = strength;
             lifeLeft = piece.UnitLifetime;
@@ -191,7 +191,7 @@ namespace WagonSystem
             Receive(DamageContext.Fixed(MaxHp * 100d, null), LoseHp);
         }
 
-        /// <summary>준 피해만큼 규칙이 있으면 자기 체력을 회복한다.</summary>
+        /// <summary>준 피해만큼 패시브가 있으면 자기 체력을 회복한다.</summary>
         /// <param name="amount">준 피해</param>
         public void Leech(double amount)
         {
@@ -250,7 +250,7 @@ namespace WagonSystem
         protected override void ApplyDamage(double amount)
         {
             if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible) || Random.value < Stats.GetValue(EStatType.Evasion)) return;
-            hitDraft.Begin(this);
+            hitDraft.Reset(this);
             Part.Applied.ModifyHit(hitDraft);
             double shield = Stats.GetValue(EStatType.Shield);
             if (!isStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)

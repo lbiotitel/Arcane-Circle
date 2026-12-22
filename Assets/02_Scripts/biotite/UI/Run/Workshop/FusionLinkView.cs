@@ -11,7 +11,7 @@ namespace UISystem
         private const float ARC_HEIGHT = 0.3f;    // 호 가운데가 더 솟는 높이 (m)
         private const int ARC_POINTS = 9;         // 호를 그리는 점 수
 
-        [SerializeField] private WagonController wagon;
+        [SerializeField] private WagonController wagonController;
         [SerializeField] private LineRenderer linePrefab;   // 호 하나, 색은 프리팹 색을 깜빡인다
         [SerializeField] private ParticleSystem sparks;     // 호 위에서 피어오르는 불티 (월드 공간)
 
@@ -34,7 +34,7 @@ namespace UISystem
                 for (int i = 0; i < group.Count; i++)
                     for (int j = i + 1; j < group.Count; j++)
                         if (PieceArea.IsTouching(group[i], group[j])) arcs.Add((CenterOf(layout, group[i]), CenterOf(layout, group[j])));
-            while (lines.Count < arcs.Count) lines.Add(Instantiate(linePrefab, wagon.ModelRoot, false));
+            while (lines.Count < arcs.Count) lines.Add(Instantiate(linePrefab, wagonController.ModelRoot, false));
             for (int i = 0; i < lines.Count; i++)
             {
                 bool used = i < arcs.Count;
@@ -68,7 +68,7 @@ namespace UISystem
             for (; sparkBudget >= 1f; sparkBudget -= 1f)
             {
                 int index = Random.Range(0, arcs.Count);
-                emit.position = wagon.ModelRoot.TransformPoint(Arc(arcs[index], Random.value));
+                emit.position = wagonController.ModelRoot.TransformPoint(Arc(arcs[index], Random.value));
                 sparks.Emit(emit, 1);
             }
         }
@@ -80,7 +80,7 @@ namespace UISystem
         private Vector3 CenterOf(WagonLayout layout, PlacedPart part)
         {
             Vector2 center = part.Position + (Vector2)(part.Size - Vector2Int.one) * 0.5f;
-            return WagonGrid.CellToLocal(layout, center, wagon.DeckTop + LINK_HEIGHT);
+            return WagonGrid.CellToLocal(layout, center, wagonController.DeckTop + LINK_HEIGHT);
         }
 
         /// <summary>호 위의 한 점을 구한다 (가운데가 가장 높다).</summary>

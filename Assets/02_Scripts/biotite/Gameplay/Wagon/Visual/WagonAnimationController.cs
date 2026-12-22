@@ -130,7 +130,7 @@ namespace WagonSystem
                 hitEffect.PlayBody();
                 return;
             }
-            hitEffect.PlayPart(struck.transform, !result.IsStatus && !struck.Part.Duel.IsBroken);
+            hitEffect.PlayPart(struck.transform, !result.IsStatus && !struck.Part.PartDuelState.IsBroken);
             if (result.IsStatus) return;
             hitSpark.transform.position = result.Attacker is ISkillUser striker ? struck.GetHitPoint(striker.Position) : struck.TargetPoint.position;
             hitSpark.Play();
@@ -140,7 +140,7 @@ namespace WagonSystem
         /// <param name="body">능력을 가진 기물</param>
         public void PlayTrigger(PartBody body)
         {
-            if (body.Part.Duel.IsBroken) return;
+            if (body.Part.PartDuelState.IsBroken) return;
             Transform root = body.transform;
             root.DOKill(true);
             root.DOPunchScale(Vector3.one * TRIGGER_PUNCH, TRIGGER_DURATION, 6, 0.6f).SetLink(root.gameObject);
@@ -179,7 +179,7 @@ namespace WagonSystem
         /// <summary>남은 체력에 맞춰 기물마다 그을린 밝기를 정한다.</summary>
         public void RefreshScorch()
         {
-            foreach (PartBody body in pieces) hitEffect.SetScorch(body.transform, body.Part.Duel.IsBroken ? BROKEN : Mathf.Lerp(SCORCHED, 1f, body.HpRatio));
+            foreach (PartBody body in pieces) hitEffect.SetScorch(body.transform, body.Part.PartDuelState.IsBroken ? BROKEN : Mathf.Lerp(SCORCHED, 1f, body.HpRatio));
         }
 
         /// <summary>새로 놓이거나 옮긴 판자를 떨어뜨리고 기물을 솟아오르게 한다.</summary>

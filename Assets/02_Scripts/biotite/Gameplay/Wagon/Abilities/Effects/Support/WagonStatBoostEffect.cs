@@ -19,9 +19,9 @@ namespace WagonSystem
         public override void Apply(TriggerContext context)
         {
             StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
-            WagonController wagon = isOnEnemy ? context.Hostile : context.Wagon;
+            WagonController wagonController = isOnEnemy ? context.Hostile : context.WagonController;
             if (isWholeRun) context.Owner.Boosts.AddRun(scaled);
-            wagon.CombatStats.Boosts.AddDuel(scaled, duration, this);
+            wagonController.CombatStats.Boosts.AddDuel(scaled, duration, this);
         }
 
         /// <summary>누구의 무슨 스탯인지 쓴다.</summary>

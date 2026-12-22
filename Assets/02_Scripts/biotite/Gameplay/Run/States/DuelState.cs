@@ -26,14 +26,14 @@ namespace RunStates
         public override void Enter()
         {
             decided = false;
-            flow = CancellationTokenSource.CreateLinkedTokenSource(context.Wagon.destroyCancellationToken);
+            flow = CancellationTokenSource.CreateLinkedTokenSource(context.WagonController.destroyCancellationToken);
             context.Treadmill.Speed = context.WalkSpeed();
-            context.Wagon.Refill();
+            context.WagonController.Refill();
             context.Duel.OnEnemyWrecked += HandleEnemyWrecked;
-            context.WagonEntity.OnDied += HandleWagonDied;
+            context.Wagon.OnDied += HandleWagonDied;
             context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
             context.SpeedUI.Show();
-            context.EnemyHud.Show(context.Duel.EnemyEntity);
+            context.EnemyHud.Show(context.Duel.EnemyWagon);
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);
             BeginAsync(flow.Token).Forget();
@@ -45,7 +45,7 @@ namespace RunStates
             flow.Cancel();
             flow.Dispose();
             context.Duel.OnEnemyWrecked -= HandleEnemyWrecked;
-            context.WagonEntity.OnDied -= HandleWagonDied;
+            context.Wagon.OnDied -= HandleWagonDied;
             context.Duel.SetFighting(false);
             context.Camera.SetRunView();
             context.SpeedUI.Hide();
@@ -76,7 +76,7 @@ namespace RunStates
             context.PartGold = context.Layout.GetRoundGold();   // 기물을 고치기 전에 부서졌는지 본다
             context.Won = true;
             context.Duel.SetFighting(false);
-            context.Wagon.Refill();
+            context.WagonController.Refill();
             context.Duel.Collapse();
             LeaveAsync(flow.Token).Forget();
         }
@@ -85,8 +85,8 @@ namespace RunStates
         /// <param name="token">진행을 멈출 토큰</param>
         private async UniTaskVoid LeaveAsync(CancellationToken token)
         {
-            context.Wagon.Animation.SetSeated(false);
-            await UniTask.WaitUntil(() => context.Wagon.Animation.IsSettled, cancellationToken: token);
+            context.WagonController.Animation.SetSeated(false);
+            await UniTask.WaitUntil(() => context.WagonController.Animation.IsSettled, cancellationToken: token);
             context.Treadmill.Speed = context.WalkSpeed();
             await context.Duel.PlayWreckAsync(token);
             Finish();

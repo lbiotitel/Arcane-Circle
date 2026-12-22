@@ -10,20 +10,20 @@ namespace WagonSystem
         private const double MAX_EVASION = 0.75d;   // 기물 하나의 회피 최대
 
         private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> effects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
-        private readonly StatContainer stats = new StatContainer();   // 규칙·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
+        private readonly StatContainer stats = new StatContainer();   // 패시브·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
-        public double Power { get; internal set; } = 1d;        // 능력·규칙 수치에 곱할 배율
+        public double Power { get; internal set; } = 1d;        // 능력·패시브 수치에 곱할 배율
         public bool HasWideReach { get; internal set; }         // 맞닿은 범위가 주변 8칸인지
         public EAim Aim { get; internal set; }                  // 이 기물과 그 병사가 노릴 대상
         public PlacedPart Mimicked { get; internal set; }          // 따라 하는 기물, 없으면 null
 
-        internal double HpRate { get; private set; } = 1d;              // 규칙·강화로 곱해진 최대 체력 배율
-        internal double HpBonus { get; private set; }                   // 규칙·강화로 더해진 최대 체력
+        internal double HpRate { get; private set; } = 1d;              // 패시브·강화로 곱해진 최대 체력 배율
+        internal double HpBonus { get; private set; }                   // 패시브·강화로 더해진 최대 체력
         public double Thorns { get; private set; }             // 맞을 때 공격자에게 주는 피해
         public double BlastRate { get; private set; } = 1d;    // 폭발 피해 배율
         public double Evasion { get; private set; }            // 직접 공격을 피할 확률
 
-        /// <summary>규칙·강화로 기물에 남은 값을 읽는다.</summary>
+        /// <summary>패시브·강화로 기물에 남은 값을 읽는다.</summary>
         /// <param name="type">읽을 값의 종류</param>
         /// <returns>값, 걸린 것이 없으면 0</returns>
         public double Get(EStatType type)
@@ -41,7 +41,7 @@ namespace WagonSystem
             Mimicked = null;
         }
 
-        /// <summary>규칙·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피를 정한다.</summary>
+        /// <summary>패시브·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피를 정한다.</summary>
         /// <param name="modifiers">모은 스탯</param>
         internal void SetStats(IReadOnlyList<StatModifier> modifiers)
         {
@@ -74,7 +74,7 @@ namespace WagonSystem
 
         /// <summary>효과를 건다.</summary>
         /// <param name="effect">걸 효과</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
         public void AddEffect(PassiveEffect effect, PlacedPart giver, double scale)
         {
@@ -109,13 +109,13 @@ namespace WagonSystem
             foreach ((PassiveEffect effect, PlacedPart giver, double _) in effects)
             {
                 PlacedPart proxy = effect.RedirectStatus(giver);
-                if (proxy != null && !proxy.Duel.IsBroken) return proxy;
+                if (proxy != null && !proxy.PartDuelState.IsBroken) return proxy;
             }
             return null;
         }
 
         /// <summary>걸린 효과들이 빌려 주는 능력을 모은다.</summary>
-        /// <param name="owner">이 규칙을 받는 기물</param>
+        /// <param name="owner">이 패시브를 받는 기물</param>
         /// <param name="board">그 기물이 놓인 바닥판</param>
         /// <param name="result">능력을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void CollectAbilities(PlacedPart owner, WagonBoard board, List<TriggerAbility> result)

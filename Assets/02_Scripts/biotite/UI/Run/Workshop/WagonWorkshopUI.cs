@@ -43,7 +43,7 @@ namespace UISystem
 
         private WagonLayout layout;
         private IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
-        private WagonController wagon;
+        private WagonController wagonController;
 
         /// <summary>패 이벤트를 구독한다.</summary>
         private void Awake()
@@ -101,7 +101,7 @@ namespace UISystem
         public void Bind(WagonLayout target, WagonController wagonModel, IReadOnlyList<FusionRecipe> recipes)
         {
             fusions = recipes;
-            wagon = wagonModel;
+            wagonController = wagonModel;
             if (layout != null) layout.OnChanged -= Refresh;
             layout = target;
             layout.OnChanged += Refresh;
@@ -183,7 +183,7 @@ namespace UISystem
         private void ShowTooltip(PlacedPart part)
         {
             if (tooltip == null) tooltip = Managers.UI.Popup.Open<PartTooltipUI>();
-            tooltip.OpenUI(layout, part, wagon);
+            tooltip.OpenUI(layout, part, wagonController);
         }
 
         /// <summary>떠 있는 툴팁을 닫는다.</summary>
@@ -238,7 +238,7 @@ namespace UISystem
             if (!layout.Board.CanLift(part)) return;
             pointer = position;
             StartDrag(EDragSource.Placed, part.Data, part, -1);
-            SetLiftedBody(wagon.FindBody(part));
+            SetLiftedBody(wagonController.FindBody(part));
         }
 
         /// <summary>먼저 든 기물을 되돌리고 새로 든 기물을 자리에서 숨긴다.</summary>

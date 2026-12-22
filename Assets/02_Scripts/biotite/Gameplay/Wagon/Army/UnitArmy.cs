@@ -19,7 +19,7 @@ namespace WagonSystem
         private readonly Wagon wagon;                        // 병사에게 피해·치명타 성장분을 주는 마차
         private readonly IReadOnlyList<Entity> hostiles;     // 상대 진영 전투원
         private readonly List<Entity> allies;                // 우리 진영 전투원, 살아 있는 병사를 넣고 뺀다
-        private readonly DuelEventQueue events;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
+        private readonly DuelEventQueue duelEventQueue;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
 
         private readonly List<Unit> alive = new List<Unit>();
 
@@ -35,14 +35,14 @@ namespace WagonSystem
         /// <param name="wagon">공격력을 줄 마차</param>
         /// <param name="hostiles">상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원</param>
-        /// <param name="events">대결의 사건 줄</param>
-        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, DuelEventQueue events)
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
+        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, DuelEventQueue duelEventQueue)
         {
             this.prefab = prefab;
             this.wagon = wagon;
             this.hostiles = hostiles;
             this.allies = allies;
-            this.events = events;
+            this.duelEventQueue = duelEventQueue;
         }
 
         /// <summary>자리가 남으면 병사 하나를 만들어 스탯을 걸고 진영에 넣는다.</summary>
@@ -71,7 +71,7 @@ namespace WagonSystem
                 : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y);
             unit.SetMover(mover);
             unit.GetComponent<UnitVisual>().SetLook(piece, size, move);
-            unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, events);
+            unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, duelEventQueue);
             unit.OwnerBody = wagon.Lineup.Find(owner);
             ApplyStartStats(unit);
             Join(unit);
@@ -120,7 +120,7 @@ namespace WagonSystem
             unit.OnBoosted += RefreshStats;
             alive.Add(unit);
             allies.Add(unit);
-            events.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
+            duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
         }
 
         /// <summary>상대 요새의 가까운 옆면으로 걸어갈 지상군의 이동을 만든다.</summary>
@@ -143,7 +143,7 @@ namespace WagonSystem
                 if (unit != null && !unit.IsExpired) continue;
                 alive.RemoveAt(i);
                 bool isDead = unit != null && unit.IsDead;
-                if (isDead) events.Raise(new DuelEvent(ETrigger.UnitDied, wagon.Side, unit.Part, unit.Position, unit));
+                if (isDead) duelEventQueue.Raise(new DuelEvent(ETrigger.UnitDied, wagon.Side, unit.Part, unit.Position, unit));
                 Remove(unit);
             }
         }

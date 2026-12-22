@@ -11,7 +11,7 @@ namespace WagonSystem
     [Serializable]
     public class PassiveAbility
     {
-        [SerializeField] private ENeighborArea area = ENeighborArea.Self;   // 규칙이 걸릴 기물의 범위
+        [SerializeField] private ENeighborArea area = ENeighborArea.Self;   // 패시브가 걸릴 기물의 범위
         [SerializeField] private List<EWagonPartKind> kinds = new List<EWagonPartKind>();   // 비우면 전부
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
@@ -26,8 +26,8 @@ namespace WagonSystem
         public bool IsAdjacentCounted => per.IsAdjacentCounted;                          // 맞닿은 기물을 세는지
         public bool IsRoundCounted => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.IsRoundCounted);   // 놓은 뒤 지난 판을 세는지
 
-        /// <summary>그 기물에 규칙이 걸리는지 확인한다.</summary>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <summary>그 기물에 패시브가 걸리는지 확인한다.</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="receiver">받을 기물</param>
         /// <param name="board">두 기물이 놓인 바닥판</param>
         /// <returns>걸리는지</returns>
@@ -36,7 +36,7 @@ namespace WagonSystem
             return Accepts(receiver, board) && PieceArea.IsInArea(giver, receiver, area);
         }
 
-        /// <summary>자리와 상관없이 그 기물이 규칙을 받을 조건에 맞는지 확인한다.</summary>
+        /// <summary>자리와 상관없이 그 기물이 패시브를 받을 조건에 맞는지 확인한다.</summary>
         /// <param name="receiver">받을 기물</param>
         /// <param name="board">받을 기물이 놓인 바닥판</param>
         /// <returns>맞는지</returns>
@@ -50,16 +50,16 @@ namespace WagonSystem
         }
 
         /// <summary>효과의 수치에 곱할 개수를 센다.</summary>
-        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
-        /// <param name="giver">규칙을 가진 기물</param>
-        /// <returns>개수, 세지 않는 규칙이면 1</returns>
+        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <returns>개수, 세지 않는 패시브면 1</returns>
         public double GetAmount(WagonBoard board, PlacedPart giver)
         {
             return per.Count(board, giver);
         }
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
-        /// <param name="owner">규칙을 가진 기물</param>
+        /// <param name="owner">패시브를 가진 기물</param>
         /// <param name="other">볼 이웃</param>
         /// <returns>세어지는지</returns>
         public bool CountsNeighbor(PlacedPart owner, PlacedPart other)
@@ -78,7 +78,7 @@ namespace WagonSystem
         }
 
         /// <summary>효과 하나가 하는 일을 무엇을 세는지와 함께 쓴다.</summary>
-        /// <param name="effect">이 규칙의 효과</param>
+        /// <param name="effect">이 패시브의 효과</param>
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
         public string Describe(PassiveEffect effect, double scale)

@@ -1,6 +1,6 @@
 namespace WagonSystem
 {
-    // 효과·규칙의 수치에 곱할 개수를 세는 방법
+    // 효과·패시브의 수치에 곱할 개수를 세는 방법
     public enum EAmountSource
     {
         One,                 // 고정

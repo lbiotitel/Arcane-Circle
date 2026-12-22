@@ -37,7 +37,7 @@ namespace WagonSystem
         /// <returns>한 줄의 기물</returns>
         private static IReadOnlyList<PartBody> FindLine(TriggerContext context)
         {
-            Wagon hostile = context.Hostile.Entity;
+            Wagon hostile = context.Hostile.Wagon;
             PartBody origin = context.Target as PartBody ?? hostile.GetTarget(context.OwnerBody != null ? context.OwnerBody.Position : context.Position) as PartBody;
             if (origin == null) return new List<PartBody>();
             List<PartBody> line = hostile.Lineup.GetLine(origin);
@@ -64,15 +64,15 @@ namespace WagonSystem
             {
                 if (place == EBlastPlace.EnemyFront)
                 {
-                    ITargetable front = context.Hostile.Entity.GetTarget(context.OwnerBody.Position);
+                    ITargetable front = context.Hostile.Wagon.GetTarget(context.OwnerBody.Position);
                     if (front == null) return;
                     point = front.TargetPoint.position;
                 }
                 PlayVfx(point);
-                Projectile.CollectCircle(point, radius, context.Wagon.HostileMask, hits, new List<Vector3>());
+                Projectile.CollectCircle(point, radius, context.WagonController.HostileMask, hits, new List<Vector3>());
             }
             double power = damageMultiplier * context.Scale * context.Owner.Applied.BlastRate;
-            StatContainer stats = context.Wagon.Entity.Stats;
+            StatContainer stats = context.WagonController.Wagon.Stats;
             DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
             foreach (IDamageable hit in hits) hit.TakeDamage(damage);
             context.Team.BlastCount++;

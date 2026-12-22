@@ -8,7 +8,7 @@ namespace WagonSystem
     {
         public EDuelSide Side { get; }
         public WagonLayout Layout { get; }
-        public WagonController Wagon { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
+        public WagonController WagonController { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
         public IReadOnlyList<PartBody> Bodies { get; }   // 판자를 뺀 기물의 몸
         public IReadOnlyList<TriggerAbility> Traits { get; }
         public CurrencyContainer Wallet { get; }          // 적은 지갑이 없어 null
@@ -17,24 +17,24 @@ namespace WagonSystem
         /// <summary>한쪽 정보를 담아 만든다.</summary>
         /// <param name="side">진영</param>
         /// <param name="layout">마차 조립 모델</param>
-        /// <param name="wagon">마차 모형</param>
+        /// <param name="wagonController">마차 모형</param>
         /// <param name="bodies">기물의 몸</param>
         /// <param name="traits">종족 특성, 없으면 null</param>
         /// <param name="wallet">지갑, 없으면 null</param>
-        public DuelTeam(EDuelSide side, WagonLayout layout, WagonController wagon, IReadOnlyList<PartBody> bodies, IReadOnlyList<TriggerAbility> traits = null, CurrencyContainer wallet = null)
+        public DuelTeam(EDuelSide side, WagonLayout layout, WagonController wagonController, IReadOnlyList<PartBody> bodies, IReadOnlyList<TriggerAbility> traits = null, CurrencyContainer wallet = null)
         {
             Side = side;
             Layout = layout;
-            Wagon = wagon;
+            WagonController = wagonController;
             Bodies = bodies;
             Traits = traits;
             Wallet = wallet;
         }
 
-        /// <summary>적에게 받는 규칙까지 넣어 스탯을 다시 정하고, 지난 대결에서 남긴 보호막을 돌려준다.</summary>
+        /// <summary>적에게 받는 패시브까지 넣어 스탯을 다시 정하고, 지난 대결에서 남긴 보호막을 돌려준다.</summary>
         public void BeginDuel()
         {
-            if (Wagon != null) Wagon.CombatStats.Refresh();
+            if (WagonController != null) WagonController.CombatStats.Refresh();
             foreach (PartBody body in Bodies)
             {
                 double kept = body.Part.KeptShield;
@@ -43,11 +43,11 @@ namespace WagonSystem
             }
         }
 
-        /// <summary>이번 대결에만 쓰는 강화와 적에게 받던 규칙을 지운다.</summary>
+        /// <summary>이번 대결에만 쓰는 강화와 적에게 받던 패시브를 지운다.</summary>
         public void EndDuel()
         {
             foreach (PlacedPart part in Layout.Placed) part.ClearDuel();
-            if (Wagon != null) Wagon.CombatStats.Boosts.ClearDuel();
+            if (WagonController != null) WagonController.CombatStats.Boosts.ClearDuel();
             Layout.Passives.SetRival(null);
         }
 
@@ -55,7 +55,7 @@ namespace WagonSystem
         /// <param name="deltaTime">지난 시간 (초)</param>
         public void TickBoosts(float deltaTime)
         {
-            if (Wagon != null) Wagon.CombatStats.Boosts.Tick(deltaTime);
+            if (WagonController != null) WagonController.CombatStats.Boosts.Tick(deltaTime);
             foreach (PlacedPart part in Layout.Placed) part.Boosts.Tick(deltaTime);
         }
 

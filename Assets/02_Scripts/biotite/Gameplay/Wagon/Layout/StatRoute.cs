@@ -31,7 +31,7 @@ namespace WagonSystem
             return !StaysOnPiece(type) || type == EStatType.MaxHp;
         }
 
-        /// <summary>규칙·강화로 받은 스탯이 마차에 쌓이는지 확인한다 (행동력은 늘, 그 밖은 포탑·막사·타워가 아닌 기물이 받은 것만).</summary>
+        /// <summary>패시브·강화로 받은 스탯이 마차에 쌓이는지 확인한다 (행동력은 늘, 그 밖은 포탑·막사·타워가 아닌 기물이 받은 것만).</summary>
         /// <param name="piece">받은 기물</param>
         /// <param name="type">스탯</param>
         /// <returns>마차에 쌓이는지</returns>

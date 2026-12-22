@@ -136,7 +136,7 @@ namespace WagonSystem
         /// <returns>부서졌는지</returns>
         public bool ReportBroken(PartBody body)
         {
-            if (!body.Part.Duel.IsBroken) return false;
+            if (!body.Part.PartDuelState.IsBroken) return false;
             OnPartBroken?.Invoke(body);
             return true;
         }

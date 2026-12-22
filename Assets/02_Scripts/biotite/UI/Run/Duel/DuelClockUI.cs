@@ -9,14 +9,14 @@ namespace UISystem
     {
         [SerializeField] private TMP_Text label;
 
-        private RunnerDuel duel;
+        private DuelController duelController;
         private int shownSeconds;
 
         /// <summary>0초부터 보이기 시작한다.</summary>
         /// <param name="target">시간을 잴 대결</param>
-        public void Show(RunnerDuel target)
+        public void Show(DuelController target)
         {
-            duel = target;
+            duelController = target;
             gameObject.SetActive(true);
             Draw(0);
         }
@@ -30,8 +30,8 @@ namespace UISystem
         /// <summary>싸우는 중 초가 바뀌면 다시 그린다.</summary>
         private void Update()
         {
-            if (!duel.IsFighting) return;
-            int seconds = (int)duel.Clock;
+            if (!duelController.IsFighting) return;
+            int seconds = (int)duelController.Clock;
             if (seconds != shownSeconds) Draw(seconds);
         }
 

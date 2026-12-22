@@ -12,9 +12,9 @@ namespace WagonSystem
     {
         [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 받을 비율
 
-        /// <summary>맞을 때: 규칙을 가진 기물이 피해를 나눠 받게 적는다.</summary>
+        /// <summary>맞을 때: 패시브를 가진 기물이 피해를 나눠 받게 적는다.</summary>
         /// <param name="draft">이번 피해</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="scale">수치 배율 (비율이라 쓰지 않는다)</param>
         public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
@@ -39,7 +39,7 @@ namespace WagonSystem
 
         /// <summary>맞을 때: 쓰러질 피해를 한 번 버티게 적는다.</summary>
         /// <param name="draft">이번 피해</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="scale">수치 배율</param>
         public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
@@ -72,7 +72,7 @@ namespace WagonSystem
 
         /// <summary>맞을 때: 독이 충분히 쌓였으면 받는 피해를 늘린다.</summary>
         /// <param name="draft">이번 피해</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="scale">수치 배율</param>
         public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
@@ -92,8 +92,8 @@ namespace WagonSystem
     [Serializable]
     public class TakeStatusPassive : PassiveEffect
     {
-        /// <summary>상태이상이 걸릴 때: 규칙을 가진 기물이 대신 받는다.</summary>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <summary>상태이상이 걸릴 때: 패시브를 가진 기물이 대신 받는다.</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <returns>대신 받을 기물</returns>
         public override PlacedPart RedirectStatus(PlacedPart giver)
         {

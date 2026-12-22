@@ -22,7 +22,7 @@ namespace WagonSystem
             if (piece == null) return;
             Transform root = context.OwnerBody.transform;
             Vector3 point = unitPiece == null || strength < 1f ? context.Position : root.position;
-            for (int i = 0; i < GetCount(context.Scale); i++) context.Wagon.Army.Spawn(context.Owner, piece, context.OwnerBody.Action?.UnitBonusStats, point, root.rotation, false, size, strength);
+            for (int i = 0; i < GetCount(context.Scale); i++) context.WagonController.Army.Spawn(context.Owner, piece, context.OwnerBody.PartAction?.UnitBonusStats, point, root.rotation, false, size, strength);
         }
 
         /// <summary>병사 이름과 수를 쓴다.</summary>

@@ -73,14 +73,14 @@ namespace RunSystem.Tests
             return layout.Board.GetTopAt(cell);
         }
 
-        // 종류와 성장형 규칙만 정한 기물을 만든다
+        // 종류와 성장형 패시브만 정한 기물을 만든다
         private static WagonPartData CreatePiece(EWagonPartKind kind)
         {
             WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
             SerializedObject serialized = new SerializedObject(data);
             serialized.FindProperty("kind").intValue = (int)kind;
-            serialized.FindProperty("rules").arraySize = 1;
-            SerializedProperty effects = serialized.FindProperty("rules").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
+            serialized.FindProperty("passives").arraySize = 1;
+            SerializedProperty effects = serialized.FindProperty("passives").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
             effects.arraySize = 1;
             effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatPassive();
             effects.GetArrayElementAtIndex(0).FindPropertyRelative("isGrowing").boolValue = true;

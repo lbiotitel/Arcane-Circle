@@ -31,12 +31,12 @@ namespace PieceEditor
         /// <returns>보일지, 옆 칸을 못 찾으면 보임</returns>
         private bool IsShown(SerializedProperty property)
         {
-            ShowIfAttribute rule = (ShowIfAttribute)attribute;
+            ShowIfAttribute showIf = (ShowIfAttribute)attribute;
             string path = property.propertyPath;
-            SerializedProperty other = property.serializedObject.FindProperty(path.Substring(0, path.LastIndexOf('.') + 1) + rule.Field);
+            SerializedProperty other = property.serializedObject.FindProperty(path.Substring(0, path.LastIndexOf('.') + 1) + showIf.Field);
             if (other == null) return true;
             double current = Read(other);
-            return Array.Exists(rule.Values, value => Convert.ToDouble(value) == current) != rule.Not;
+            return Array.Exists(showIf.Values, value => Convert.ToDouble(value) == current) != showIf.Not;
         }
 
         /// <summary>enum·숫자·bool 칸의 값을 비교할 수로 읽는다.</summary>

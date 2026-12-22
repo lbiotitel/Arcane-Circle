@@ -3,11 +3,11 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 병사의 공격: 규칙과 스탯으로 한 번의 공격을 만들어 때리고, 막사의 사건으로 알린다
+    // 병사의 공격: 패시브와 스탯으로 한 번의 공격을 만들어 때리고, 막사의 사건으로 알린다
     public class UnitAttacker
     {
         private readonly Unit self;
-        private readonly DuelEventQueue events;   // 공격한 것을 알릴 사건 줄
+        private readonly DuelEventQueue duelEventQueue;   // 공격한 것을 알릴 사건 줄
         private readonly EDuelSide side;      // 싸우는 진영
 
         private readonly AttackDraft attackDraft = new AttackDraft();   // 이번 공격, 때릴 때마다 다시 적는다
@@ -16,12 +16,12 @@ namespace WagonSystem
 
         /// <summary>때릴 병사와 사건을 넣을 줄을 받아 만든다.</summary>
         /// <param name="self">때릴 병사</param>
-        /// <param name="events">대결의 사건 줄</param>
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
         /// <param name="side">싸우는 진영</param>
-        public UnitAttacker(Unit self, DuelEventQueue events, EDuelSide side)
+        public UnitAttacker(Unit self, DuelEventQueue duelEventQueue, EDuelSide side)
         {
             this.self = self;
-            this.events = events;
+            this.duelEventQueue = duelEventQueue;
             this.side = side;
         }
 
@@ -31,13 +31,13 @@ namespace WagonSystem
         /// <returns>때렸는지</returns>
         public bool TryAttack(ITargetable target, bool hasSurvived)
         {
-            attackDraft.Begin(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
+            attackDraft.Reset(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
             attackDraft.HasSurvived = hasSurvived;
             self.Part.Applied.ModifyAttack(attackDraft);
             double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
-            if (self.Piece == self.Part.UnitPiece) events.Raise(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));   // 막사가 자기 병사로 한 공격만 센다
+            if (self.Piece == self.Part.UnitPiece) duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));   // 막사가 자기 병사로 한 공격만 센다
             IsSpent = attackDraft.IsLast;
             return true;
         }

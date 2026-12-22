@@ -27,44 +27,44 @@ namespace WagonSystem
         public WagonLayout Layout { get; private set; }   // 지금 모형의 조립 모델
         private Transform generated;               // 조립 모델로 만든 모형의 부모
         private PartFactory partFactory;
-        public IReadOnlyList<PartBody> Bodies => Entity.Lineup.All;   // 판자를 뺀 기물의 몸 (전투 개체의 줄이 갖고 있다)
+        public IReadOnlyList<PartBody> Bodies => Wagon.Lineup.All;   // 판자를 뺀 기물의 몸 (전투 개체의 줄이 갖고 있다)
 
-        public Wagon Entity { get; private set; }                    // 체력·맞기·행동력을 맡는 같은 오브젝트의 전투 개체
+        public Wagon Wagon { get; private set; }                    // 체력·맞기·행동력을 맡는 같은 오브젝트의 전투 개체
         public WagonCombatStats CombatStats { get; private set; }   // 강화와 포탑·병사 스탯 계산
-        public double EnergyRegen => Entity.Stats.GetValue(EStatType.EnergyRegen);   // 요새의 초당 행동력 회복
+        public double EnergyRegen => Wagon.Stats.GetValue(EStatType.EnergyRegen);   // 요새의 초당 행동력 회복
 
         public UnitArmy Army { get; private set; }                    // 이 마차의 병사 전부
         public IReadOnlyList<Entity> Hostiles { get; private set; }   // 포탑이 노릴 상대 진영 전투원
-        public LayerMask HostileMask => Entity.TargetMask;            // 맞힐 상대 레이어
+        public LayerMask HostileMask => Wagon.TargetMask;            // 맞힐 상대 레이어
         private bool isFiring;                                        // 싸우는 중인지
 
-        public DuelEventQueue Events { get; private set; }             // 이 마차의 기물과 병사가 사건을 넣을 줄
+        public DuelEventQueue DuelEventQueue { get; private set; }             // 이 마차의 기물과 병사가 사건을 넣을 줄
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 마차의 병사가 맞음
 
         /// <summary>같은 오브젝트의 전투 개체를 찾아 둔다 (기물 몸은 그 줄에 있다).</summary>
         private void Awake()
         {
-            Entity = GetComponent<Wagon>();
+            Wagon = GetComponent<Wagon>();
         }
 
         /// <summary>연출을 준비하고 배경이 흐른 거리와 기물이 부서지고 되살아나고 고쳐지는 것을 구독한다.</summary>
         /// <param name="road">흐른 거리를 주는 배경</param>
-        /// <param name="events">대결의 사건 줄</param>
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
         /// <param name="side">대결에서 맡은 진영</param>
-        public void Init(RunnerTreadmill road, DuelEventQueue events, EDuelSide side)
+        public void Init(RunnerTreadmill road, DuelEventQueue duelEventQueue, EDuelSide side)
         {
             treadmill = road;
-            Events = events;
+            DuelEventQueue = duelEventQueue;
             visual = Managers.Resource.Get<WagonVisualData>(Defines.Resource.Data.WAGON_VISUAL);
             Animation = new WagonAnimationController(modelRoot, transform, visual);
             fortressBuilder = new FortressBuilder();
-            Entity.JoinDuel(events, side);
-            CombatStats = new WagonCombatStats(Entity);
+            Wagon.JoinDuel(duelEventQueue, side);
+            CombatStats = new WagonCombatStats(Wagon);
             partFactory = new PartFactory(this);
-            Entity.OnPartBroken += HandlePartBroken;
-            Entity.OnPartRevived += HandlePartRevived;
-            Entity.OnRepaired += HandleRepaired;
-            Entity.Energy.OnSpent += HandleEnergySpent;
+            Wagon.OnPartBroken += HandlePartBroken;
+            Wagon.OnPartRevived += HandlePartRevived;
+            Wagon.OnRepaired += HandleRepaired;
+            Wagon.Energy.OnSpent += HandleEnergySpent;
             treadmill.OnScrolled += Animation.Roll;
         }
 
@@ -89,9 +89,9 @@ namespace WagonSystem
             ResetGenerated();
             CreateArmy(hostiles, allies);
             CombatStats.Bind(layout, Army);
-            frame = fortressBuilder.Build(fortress, layout, generated, transform, Entity.FrontSide, Animation.Rolled);
+            frame = fortressBuilder.Build(fortress, layout, generated, transform, Wagon.FrontSide, Animation.Rolled);
             Army.Gate = frame.Gate;
-            Entity.SetParts(CreateBodies());
+            Wagon.SetParts(CreateBodies());
             FitBody();
             Animation.Bind(layout, frame, generated, Bodies, isPlayingEffects);
             SetFiring(isFiring);
@@ -102,10 +102,10 @@ namespace WagonSystem
         public void SetFiring(bool isOn)
         {
             isFiring = isOn;
-            foreach (PartBody body in Bodies) body.Action?.SetActive(isOn);
+            foreach (PartBody body in Bodies) body.PartAction?.SetActive(isOn);
             if (isOn) return;
             Army?.Clear();
-            foreach (PartBody body in Bodies) body.Action?.Cancel();
+            foreach (PartBody body in Bodies) body.PartAction?.Cancel();
         }
 
         /// <summary>부서져 멈췄던 기물의 패시브를 되살리고 마차를 고쳐 체력을 가득 채운다.</summary>
@@ -116,7 +116,7 @@ namespace WagonSystem
                 Layout.MendAll();
                 Layout.Passives.Refresh();
             }
-            Entity.Refill();
+            Wagon.Refill();
         }
 
         /// <summary>포탑과 막사가 1초에 쓰는 행동력을 모두 더한다.</summary>
@@ -124,7 +124,7 @@ namespace WagonSystem
         public double GetEnergyUse()
         {
             double use = 0d;
-            foreach (PartBody body in Bodies) use += body.Action?.GetEnergyUse() ?? 0d;
+            foreach (PartBody body in Bodies) use += body.PartAction?.GetEnergyUse() ?? 0d;
             return use;
         }
 
@@ -133,7 +133,7 @@ namespace WagonSystem
         /// <returns>기물 몸, 없으면 null</returns>
         public PartBody FindBody(PlacedPart part)
         {
-            return Entity.Lineup.Find(part);
+            return Wagon.Lineup.Find(part);
         }
 
         /// <summary>지난 모형을 지우고 새 모형을 둘 빈 부모를 만든다.</summary>
@@ -150,7 +150,7 @@ namespace WagonSystem
         private void CreateArmy(IReadOnlyList<Entity> hostiles, List<Entity> allies)
         {
             Army?.Clear();
-            Army = new UnitArmy(visual.UnitPrefab, Entity, hostiles, allies, Events);
+            Army = new UnitArmy(visual.UnitPrefab, Wagon, hostiles, allies, DuelEventQueue);
             Army.OnUnitDamaged += HandleUnitDamaged;
         }
 
@@ -174,7 +174,7 @@ namespace WagonSystem
         private void FitBody()
         {
             Rect deck = frame.Deck;
-            Entity.SetBody(Reach, DeckTop, Rect.MinMaxRect(deck.xMin - fortress.LimbSpan, deck.yMin, deck.xMax + fortress.LimbSpan, deck.yMax));
+            Wagon.SetBody(Reach, DeckTop, Rect.MinMaxRect(deck.xMin - fortress.LimbSpan, deck.yMin, deck.xMax + fortress.LimbSpan, deck.yMax));
             if (!TryGetComponent(out BoxCollider box)) return;
             box.center = new Vector3(deck.center.x, DeckTop * 0.5f + 0.5f, deck.center.y);
             box.size = new Vector3(deck.width, DeckTop + 1f, deck.height);
@@ -191,10 +191,10 @@ namespace WagonSystem
         /// <param name="body">부서진 기물</param>
         private void HandlePartBroken(PartBody body)
         {
-            body.Action?.SetActive(false);
+            body.PartAction?.SetActive(false);
             CombatStats.Refresh();
             Animation.PlayBreak(body);
-            Events.Raise(new DuelEvent(ETrigger.Broken, Entity.Side, body.Part, body.Position, body));
+            DuelEventQueue.Raise(new DuelEvent(ETrigger.Broken, Wagon.Side, body.Part, body.Position, body));
             MoveStatuses(body);
         }
 
@@ -205,7 +205,7 @@ namespace WagonSystem
             foreach ((StatusData data, object source, int _) in broken.Status.LastCleared)
             {
                 if (!data.IsMovingOnBreak) continue;
-                PartBody next = Entity.Lineup.Pick(data.MovePick);
+                PartBody next = Wagon.Lineup.Pick(data.MovePick);
                 if (next != null) next.Status.TryAdd(data.Type, 0d, source);
             }
         }
@@ -215,10 +215,10 @@ namespace WagonSystem
         private void HandlePartRevived(PartBody revived)
         {
             Animation.Restore(revived);
-            revived.Action?.SetActive(isFiring);
+            revived.PartAction?.SetActive(isFiring);
             CombatStats.Refresh();
             Animation.PlayTrigger(revived);
-            Events.Raise(new DuelEvent(ETrigger.Revived, Entity.Side, revived.Part, revived.Position));
+            DuelEventQueue.Raise(new DuelEvent(ETrigger.Revived, Wagon.Side, revived.Part, revived.Position));
         }
 
         /// <summary>무너진 모양과 그을림을 되돌리고 이웃 보너스를 다시 건다.</summary>
@@ -240,7 +240,7 @@ namespace WagonSystem
         /// <param name="amount">쓴 양</param>
         private void HandleEnergySpent(double amount)
         {
-            Events.Raise(new DuelEvent(ETrigger.EnergySpent, Entity.Side, null, Entity.Position, null, amount));
+            DuelEventQueue.Raise(new DuelEvent(ETrigger.EnergySpent, Wagon.Side, null, Wagon.Position, null, amount));
         }
 
         /// <summary>막사의 병사가 맞았음을 알린다.</summary>
@@ -256,11 +256,11 @@ namespace WagonSystem
         {
             if (treadmill != null) treadmill.OnScrolled -= Animation.Roll;
             Army?.Clear();
-            if (Entity == null) return;
-            Entity.OnPartBroken -= HandlePartBroken;
-            Entity.OnPartRevived -= HandlePartRevived;
-            Entity.OnRepaired -= HandleRepaired;
-            Entity.Energy.OnSpent -= HandleEnergySpent;
+            if (Wagon == null) return;
+            Wagon.OnPartBroken -= HandlePartBroken;
+            Wagon.OnPartRevived -= HandlePartRevived;
+            Wagon.OnRepaired -= HandleRepaired;
+            Wagon.Energy.OnSpent -= HandleEnergySpent;
         }
     }
 }

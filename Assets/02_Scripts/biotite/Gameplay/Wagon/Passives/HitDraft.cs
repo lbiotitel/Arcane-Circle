@@ -14,7 +14,7 @@ namespace WagonSystem
 
         /// <summary>새 피해를 적고 지난 피해에서 고친 것을 지운다.</summary>
         /// <param name="target">맞는 기물이나 병사</param>
-        public void Begin(IStatusTarget target)
+        public void Reset(IStatusTarget target)
         {
             Target = target;
             Rate = 1d;
@@ -33,7 +33,7 @@ namespace WagonSystem
 
         /// <summary>새 회복을 적고 지난 회복에서 고친 것을 지운다.</summary>
         /// <param name="target">회복하는 기물</param>
-        public void Begin(IStatusTarget target)
+        public void Reset(IStatusTarget target)
         {
             Target = target;
             Cut = 0d;

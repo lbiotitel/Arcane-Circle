@@ -24,7 +24,7 @@ namespace WagonSystem
         private readonly Dictionary<object, int> sourceTimes = new Dictionary<object, int>();   // 사건을 일으킨 기물이나 병사마다 발동한 횟수
 
         public bool IsShown => Owner != null && !Ability.IsQuiet;   // 들썩이고 발동했다고 알리는지
-        private bool IsSilent => Owner != null && (Owner.Duel.IsBroken || Owner.Duel.Status.HasFlag(EStatusFlag.BlocksAbility));   // 부서졌거나 봉인되어 못 쓰는지
+        private bool IsSilent => Owner != null && (Owner.PartDuelState.IsBroken || Owner.PartDuelState.Status.HasFlag(EStatusFlag.BlocksAbility));   // 부서졌거나 봉인되어 못 쓰는지
 
         /// <summary>능력을 처음부터 세도록 준비한다 (본 행동은 시작하자마자 한 번 하게 채워 둔다).</summary>
         /// <param name="team">능력을 가진 쪽</param>
@@ -87,7 +87,7 @@ namespace WagonSystem
             if (Ability.IsAction) return TickAction(deltaTime);
             if (Ability.Trigger != ETrigger.Timer && Ability.Trigger != ETrigger.EnergyFull) return false;
             if (IsSilent || IsSpent(null)) return false;
-            if (Ability.Trigger == ETrigger.EnergyFull && !Team.Wagon.Entity.Energy.IsFull)
+            if (Ability.Trigger == ETrigger.EnergyFull && !Team.WagonController.Wagon.Energy.IsFull)
             {
                 count = 0d;
                 return false;
@@ -125,7 +125,7 @@ namespace WagonSystem
             {
                 PlacedPart part = body.Part;
                 if (Ability.IsSourceTargeted && part != source) continue;
-                if (!part.Duel.IsBroken && PartFilter.Matches(part.Data, Ability.TargetKinds, Ability.TargetTags) && PieceArea.IsInArea(center, part, Ability.TargetArea)) targets.Add(body);
+                if (!part.PartDuelState.IsBroken && PartFilter.Matches(part.Data, Ability.TargetKinds, Ability.TargetTags) && PieceArea.IsInArea(center, part, Ability.TargetArea)) targets.Add(body);
             }
             if (!Ability.IsSingleTarget || targets.Count < 2) return targets;
             return new List<PartBody> { targets[Random.Range(0, targets.Count)] };
@@ -147,7 +147,7 @@ namespace WagonSystem
         /// <returns>발동할 때가 됐는지</returns>
         private bool TickAction(float deltaTime)
         {
-            if (Owner.Duel.IsBroken)
+            if (Owner.PartDuelState.IsBroken)
             {
                 count = every;
                 return false;
@@ -166,8 +166,8 @@ namespace WagonSystem
         /// <returns>냈는지 (모자라면 준비가 멈춘다)</returns>
         private bool TryPay(float step)
         {
-            if (Team.Wagon == null) return true;
-            Wagon wagon = Team.Wagon.Entity;
+            if (Team.WagonController == null) return true;
+            Wagon wagon = Team.WagonController.Wagon;
             return wagon.Energy.TrySpend(Ability.EnergyPerSecond * wagon.EnergyCostRate * step);
         }
 

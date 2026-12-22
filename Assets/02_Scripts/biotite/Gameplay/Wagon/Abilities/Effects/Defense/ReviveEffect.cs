@@ -15,7 +15,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            context.Wagon.Entity.TryRevivePart(context.Source, hpRatio);
+            context.WagonController.Wagon.TryRevivePart(context.Source, hpRatio);
         }
 
         /// <summary>되살아날 때 체력을 쓴다.</summary>

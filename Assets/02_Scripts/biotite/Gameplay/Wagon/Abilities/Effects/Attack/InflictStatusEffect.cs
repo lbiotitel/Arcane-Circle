@@ -37,7 +37,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            StatContainer stats = context.Wagon.Entity.Stats;
+            StatContainer stats = context.WagonController.Wagon.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * burnMultiplier * context.Scale;
             foreach (IStatusTarget target in CollectTargets(context))
             {
@@ -54,11 +54,11 @@ namespace WagonSystem
         {
             List<IStatusTarget> targets = new List<IStatusTarget>();
             if (place == EStatusPlace.Target) targets.Add(context.Target);
-            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Entity.Lineup.GetFrontRow());
+            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Wagon.Lineup.GetFrontRow());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
-            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Entity.Lineup.Pick(pick));
+            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Wagon.Lineup.Pick(pick));
             else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
-            else foreach (PartBody body in context.Rival.Bodies) if (body.Action is Turret) targets.Add(body);
+            else foreach (PartBody body in context.Rival.Bodies) if (body.PartAction is Turret) targets.Add(body);
             return targets;
         }
 

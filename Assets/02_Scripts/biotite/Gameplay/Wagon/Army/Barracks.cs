@@ -21,7 +21,7 @@ namespace WagonSystem
         private readonly WagonLayout layout;   // 막사가 놓인 조립 모델
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Wagon wagon;          // 행동력을 같이 쓰는 우리 마차
-        private readonly DuelEventQueue events;    // 부대를 부른 것을 알릴 사건 줄
+        private readonly DuelEventQueue duelEventQueue;    // 부대를 부른 것을 알릴 사건 줄
 
         public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
         private readonly object bonusSource = new object();
@@ -38,8 +38,8 @@ namespace WagonSystem
             building = body.transform;
             layout = owner.Layout;
             army = owner.Army;
-            wagon = owner.Entity;
-            events = owner.Events;
+            wagon = owner.Wagon;
+            duelEventQueue = owner.DuelEventQueue;
         }
 
         /// <summary>부대를 부를지 정한다 (나가 있는 병사는 그대로 둔다).</summary>
@@ -62,10 +62,10 @@ namespace WagonSystem
         /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
         private void CallSquad()
         {
-            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.Duel.SquadBonus + (int)part.Applied.Get(EStatType.SquadSize)));
+            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.PartDuelState.SquadBonus + (int)part.Applied.Get(EStatType.SquadSize)));
             building.DOKill(true);
             building.DOPunchScale(Vector3.one * SPAWN_PUNCH, SPAWN_DURATION, 6, 0.6f).SetLink(building.gameObject);
-            events.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
+            duelEventQueue.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
         }
 
         /// <summary>싸우는 중이면 부른 병사를 진영에 자리가 남는 만큼 하나씩 내보낸다.</summary>
@@ -81,7 +81,7 @@ namespace WagonSystem
             army.Spawn(part, part.UnitPiece, UnitBonusStats, building.position, building.rotation, true);
         }
 
-        /// <summary>막사에 쌓인 강화와 다른 기물의 규칙에서 병사에게 줄 보너스를 다시 모은다.</summary>
+        /// <summary>막사에 쌓인 강화와 다른 기물의 패시브에서 병사에게 줄 보너스를 다시 모은다.</summary>
         public void RefreshStats()
         {
             bonusBuffer.Clear();

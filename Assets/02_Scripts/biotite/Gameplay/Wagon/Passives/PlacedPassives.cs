@@ -6,7 +6,7 @@ namespace WagonSystem
 {
     // 놓여 있는 동안 기물의 성질(배율·범위·조준·능력)을 바꾸는 특이한 효과들
 
-    // 능력·규칙 수치 배율을 올림
+    // 능력·패시브 수치 배율을 올림
     [Serializable]
     public class AbilityPowerPassive : PassiveEffect
     {
@@ -16,7 +16,7 @@ namespace WagonSystem
 
         /// <summary>받는 기물의 배율을 올린다.</summary>
         /// <param name="receiver">받는 기물</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
@@ -40,7 +40,7 @@ namespace WagonSystem
 
         /// <summary>받는 기물의 범위를 넓힌다.</summary>
         /// <param name="receiver">받는 기물</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
@@ -90,7 +90,7 @@ namespace WagonSystem
 
         /// <summary>받는 기물의 조준을 바꾼다.</summary>
         /// <param name="receiver">받는 기물</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {

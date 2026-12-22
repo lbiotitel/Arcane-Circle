@@ -42,13 +42,13 @@ namespace WagonSystem
             switch (check)
             {
                 case EAbilityCheck.WagonHpBelow:
-                    return context.Wagon.Entity.Hp < context.Wagon.Entity.MaxHp * value;
+                    return context.WagonController.Wagon.Hp < context.WagonController.Wagon.MaxHp * value;
                 case EAbilityCheck.OwnerHpBelow:
                     return context.OwnerBody.HpRatio < value;
                 case EAbilityCheck.EnergyBelow:
-                    return context.Wagon.Entity.Energy.Current < value;
+                    return context.WagonController.Wagon.Energy.Current < value;
                 case EAbilityCheck.EnergyAtLeast:
-                    return context.Wagon.Entity.Energy.Current >= value;
+                    return context.WagonController.Wagon.Energy.Current >= value;
                 case EAbilityCheck.HitsPart:
                     return context.Target is PartBody;
                 case EAbilityCheck.HitsFlyer:
@@ -56,7 +56,7 @@ namespace WagonSystem
                 case EAbilityCheck.MainUnit:
                     return context.Target is Unit unit && unit.IsMain;
                 case EAbilityCheck.UnitsAlive:
-                    return context.Wagon.Army.CountMain(context.Owner) >= value;
+                    return context.WagonController.Army.CountMain(context.Owner) >= value;
                 case EAbilityCheck.TimeOver:
                     return context.Clock >= value;
                 case EAbilityCheck.RollIs:

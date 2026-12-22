@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
-    // 마차 기물, 출신 종족·종류·태그·격자 모양·스탯·규칙·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
+    // 마차 기물, 출신 종족·종류·태그·격자 모양·스탯·패시브·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
     [CreateAssetMenu(fileName = "NewWagonPart", menuName = "Wagon/Wagon Part")]
     public class WagonPartData : ItemData
     {
@@ -25,7 +25,7 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 마차 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
         [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
-        [SerializeField] private List<PassiveAbility> rules = new List<PassiveAbility>();   // 늘 걸려 있는 규칙
+        [SerializeField, FormerlySerializedAs("rules")] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 걸려 있는 패시브
         [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
@@ -45,7 +45,7 @@ namespace WagonSystem
         public IReadOnlyList<EPieceTag> Tags => tags;
         public float Hp => hp;
         public IReadOnlyList<StatModifier> Stats => stats;
-        public IReadOnlyList<PassiveAbility> Passives => rules;
+        public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
         public TriggerAbility Action => abilities.Find(ability => ability.IsAction);   // 행동력을 내는 본 행동(막사 소환), 없으면 null
         public float RoundGold => roundGold;

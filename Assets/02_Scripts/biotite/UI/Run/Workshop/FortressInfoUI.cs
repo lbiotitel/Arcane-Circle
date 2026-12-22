@@ -22,23 +22,23 @@ namespace UISystem
         [SerializeField] private TMP_Text energyText;
         [SerializeField] private TMP_Text useText;
 
-        private WagonController wagon;
-        private Wagon entity;
+        private WagonController wagonController;
+        private Wagon wagon;
         private WagonLayout layout;
         private CurrencyContainer wallet;
 
         /// <summary>판 성적과 우리 요새의 지금 값을 그리고 기물이나 골드가 바뀔 때마다 다시 그린다.</summary>
         /// <param name="faction">종족</param>
-        /// <param name="playerWagon">우리 요새 모형</param>
-        /// <param name="playerEntity">우리 요새 전투 개체</param>
+        /// <param name="playerWagonController">우리 요새 모형</param>
+        /// <param name="playerWagon">우리 요새 전투 개체</param>
         /// <param name="playerLayout">우리 요새 조립 모델</param>
         /// <param name="purse">지갑</param>
         /// <param name="record">판 성적</param>
-        public void Show(FactionData faction, WagonController playerWagon, Wagon playerEntity, WagonLayout playerLayout, CurrencyContainer purse, RunRecord record)
+        public void Show(FactionData faction, WagonController playerWagonController, Wagon playerWagon, WagonLayout playerLayout, CurrencyContainer purse, RunRecord record)
         {
             Hide();
+            wagonController = playerWagonController;
             wagon = playerWagon;
-            entity = playerEntity;
             layout = playerLayout;
             wallet = purse;
             layout.OnChanged += Refresh;
@@ -88,9 +88,9 @@ namespace UISystem
         private void Refresh()
         {
             goldText.text = $"{wallet.Get(ECurrencyType.Gold):0}";
-            hpText.text = $"{entity.MaxHp:0}";
-            energyText.text = $"{entity.Energy.Max:0.#} (+{wagon.EnergyRegen:0.##}/초)";
-            useText.text = $"초당 {wagon.GetEnergyUse():0.#}";
+            hpText.text = $"{wagon.MaxHp:0}";
+            energyText.text = $"{wagon.Energy.Max:0.#} (+{wagonController.EnergyRegen:0.##}/초)";
+            useText.text = $"초당 {wagonController.GetEnergyUse():0.#}";
         }
     }
 }

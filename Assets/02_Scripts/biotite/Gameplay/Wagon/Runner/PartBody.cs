@@ -14,13 +14,13 @@ namespace WagonSystem
         private const float BODY_INSET = 0.86f;    // 차지 칸에서 판정 상자가 채우는 비율 (옆 기물과 겹치지 않게)
 
         public PlacedPart Part { get; private set; }
-        public IPartAction Action { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
+        public IPartAction PartAction { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
         public Transform Model { get; private set; }
         private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 렌더러
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
         private StatusStatApplier statusStats;
-        public StatusHolder Status => Part.Duel.Status;
+        public StatusHolder Status => Part.PartDuelState.Status;
         public PartBoosts Boosts => Part.Boosts;
 
         public double Hp { get; private set; }
@@ -39,7 +39,7 @@ namespace WagonSystem
         public Vector3 Position => transform.position;
         public bool IsTargetable => Hp > 0d && hitBoxes.Count > 0 && hitBoxes[0].enabled && gameObject.activeInHierarchy;
 
-        private DuelEventQueue events;   // 회복과 보호막을 알릴 사건 줄
+        private DuelEventQueue duelEventQueue;   // 회복과 보호막을 알릴 사건 줄
         private EDuelSide side;          // 실린 마차의 진영
         public event Action<PartBody, DamageContext> OnHit;   // 공격에 맞음, 마차가 받아 피해를 나눈다
         public event Action<PartBody, double> OnDrained;      // 대가로 체력을 잃어야 함, 마차가 받아 깎는다
@@ -49,13 +49,13 @@ namespace WagonSystem
         /// <summary>기물과 모형을 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="model">기물 모형</param>
-        /// <param name="duelEvents">대결의 사건 줄</param>
+        /// <param name="duelEventQueue">대결의 사건 줄</param>
         /// <param name="duelSide">실린 마차의 진영</param>
-        public void Init(PlacedPart part, Transform model, DuelEventQueue duelEvents, EDuelSide duelSide)
+        public void Init(PlacedPart part, Transform model, DuelEventQueue duelEventQueue, EDuelSide duelSide)
         {
             Part = part;
             Model = model;
-            events = duelEvents;
+            this.duelEventQueue = duelEventQueue;
             side = duelSide;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
             statusStats = new StatusStatApplier(Status, Stats);
@@ -70,10 +70,10 @@ namespace WagonSystem
         }
 
         /// <summary>포탑의 공격이나 막사의 소환을 붙인다.</summary>
-        /// <param name="action">행동, 없으면 null</param>
-        public void SetAction(IPartAction action)
+        /// <param name="partAction">행동, 없으면 null</param>
+        public void SetAction(IPartAction partAction)
         {
-            Action = action;
+            PartAction = partAction;
         }
 
         /// <summary>상점에서 집어 들면 자리의 모형을 숨기고, 놓으면 숨긴 것만 되돌린다.</summary>
@@ -126,13 +126,13 @@ namespace WagonSystem
         private void Update()
         {
             foreach (StatusInstance dot in Status.Tick(Time.deltaTime)) TakeDot(dot);
-            Action?.Tick(Time.deltaTime);
+            PartAction?.Tick(Time.deltaTime);
         }
 
         /// <summary>행동을 정리하고, 조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
         private void OnDestroy()
         {
-            Action?.Dispose();
+            PartAction?.Dispose();
             statusStats?.Dispose();
             Stats?.Dispose();
         }
@@ -153,8 +153,8 @@ namespace WagonSystem
             HpScale = hpScale;
             MaxHp = maxHp;
             Hp = maxHp;
-            if (maxHp > 0d) Part.Duel.Mend();
-            else Part.Duel.Break();
+            if (maxHp > 0d) Part.PartDuelState.Mend();
+            else Part.PartDuelState.Break();
             Status.Remove(EStatus.Invincible);
             SetShield(0d);
         }
@@ -173,7 +173,7 @@ namespace WagonSystem
         public void Revive(double ratio)
         {
             Hp = MaxHp * ratio;
-            Part.Duel.Mend();
+            Part.PartDuelState.Mend();
         }
 
         /// <summary>상대가 맞힐 수 있는지 정한다 (성은 다른 기물이 다 부서져야 맞는다).</summary>
@@ -214,21 +214,21 @@ namespace WagonSystem
             Hp -= taken;
             if (Hp <= 0d)
             {
-                Part.Duel.Break();
+                Part.PartDuelState.Break();
                 Status.Clear();
                 SetShield(0d);
             }
             return amount - taken;
         }
 
-        /// <summary>효과로 체력을 회복한다 (넘친 회복은 규칙이 있으면 보호막이 된다).</summary>
+        /// <summary>효과로 체력을 회복한다 (넘친 회복은 패시브가 있으면 보호막이 된다).</summary>
         /// <param name="amount">회복할 양</param>
         public void Heal(double amount)
         {
             double before = Hp;
             double left = Restore(amount);
             OnHpChanged?.Invoke(this);
-            if (Hp > before) events.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
+            if (Hp > before) duelEventQueue.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
             if (left > 0d && Hp > 0d && healDraft.IsExtraKept) AddShield(left);
         }
 
@@ -239,7 +239,7 @@ namespace WagonSystem
         {
             if (Hp <= 0d) return amount;
             amount *= Stats.GetValue(EStatType.HealTaken);
-            healDraft.Begin(this);
+            healDraft.Reset(this);
             Part.Applied.ModifyHeal(healDraft);
             amount *= Math.Max(0d, 1d - healDraft.Cut);
             double healed = Math.Min(MaxHp - Hp, amount);
@@ -263,7 +263,7 @@ namespace WagonSystem
         {
             if (Hp <= 0d || amount <= 0d) return;
             SetShield(Shield + amount);
-            events.Raise(new DuelEvent(ETrigger.Shielded, side, Part, Position, null, amount));
+            duelEventQueue.Raise(new DuelEvent(ETrigger.Shielded, side, Part, Position, null, amount));
         }
 
         /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>
@@ -272,7 +272,7 @@ namespace WagonSystem
         /// <param name="wait">늦출 시간 (초)</param>
         public void Activate(int count, double multiplier, float wait = 0f)
         {
-            Action?.Activate(count, multiplier, wait);
+            PartAction?.Activate(count, multiplier, wait);
         }
 
         /// <summary>보호막 양을 바꾸고, 있고 없음에 맞춰 보호막 상태를 걸거나 푼다.</summary>

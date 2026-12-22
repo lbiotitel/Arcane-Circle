@@ -13,7 +13,7 @@ namespace UISystem
         private const float HELD_LIFT = 0.4f;      // 격자 밖에서 든 기물이 바닥에서 뜨는 높이 (m)
         private const float PLATE_HEIGHT = 0.04f;  // 모형 아래 깔리는 칸 판 두께 (m)
 
-        [SerializeField] private WagonController wagon;
+        [SerializeField] private WagonController wagonController;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Material boardMaterial;   // 반투명 무광 재질, 색은 칸마다 입힌다
 
@@ -58,7 +58,7 @@ namespace UISystem
             {
                 for (int x = 0; x < layout.GridSize.x; x++)
                 {
-                    Vector3 position = WagonGrid.CellToLocal(layout, new Vector2(x, y), wagon.DeckTop + TILE_HEIGHT);
+                    Vector3 position = WagonGrid.CellToLocal(layout, new Vector2(x, y), wagonController.DeckTop + TILE_HEIGHT);
                     tiles.Add(CreateBox(tileRoot, position, new Vector3(WagonGrid.CELL_SIZE * 0.9f, TILE_HEIGHT, WagonGrid.CELL_SIZE * 0.9f)));
                 }
             }
@@ -119,7 +119,7 @@ namespace UISystem
         /// <param name="swap">번갈아 보일 색</param>
         private void Outline(PlacedPart part, Color main, Color swap)
         {
-            PartBody body = wagon.FindBody(part);
+            PartBody body = wagonController.FindBody(part);
             Transform model = body != null ? body.transform : !layout.Placed.Contains(part) && ghostModel != null ? ghostModel.transform : null;
             if (model == null) return;
             if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
@@ -176,7 +176,7 @@ namespace UISystem
         public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
         {
             cell = default;
-            if (!WagonGrid.TryGetCellPoint(layout, wagon.ModelRoot, wagon.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
+            if (!WagonGrid.TryGetCellPoint(layout, wagonController.ModelRoot, wagonController.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }
@@ -196,11 +196,11 @@ namespace UISystem
                 if (ghostCells.Count <= i) ghostCells.Add(CreateBox(ghostRoot, Vector3.zero, Vector3.one));
                 ghostCells[i].gameObject.SetActive(true);
                 ghostCells[i].transform.localScale = new Vector3(WagonGrid.CELL_SIZE * 0.92f, height, WagonGrid.CELL_SIZE * 0.92f);
-                ghostCells[i].transform.localPosition = WagonGrid.CellToLocal(layout, position + cells[i], wagon.DeckTop + height * 0.5f);
+                ghostCells[i].transform.localPosition = WagonGrid.CellToLocal(layout, position + cells[i], wagonController.DeckTop + height * 0.5f);
                 Paint(ghostCells[i], valid ? validColor : invalidColor);
             }
             for (int i = cells.Count; i < ghostCells.Count; i++) ghostCells[i].gameObject.SetActive(false);
-            ShowModel(model, WagonGrid.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagon.DeckTop), rotation, valid);
+            ShowModel(model, WagonGrid.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagonController.DeckTop), rotation, valid);
         }
 
         /// <summary>격자 밖에서도 든 기물을 포인터 아래에 띄운다 (모형이 없으면 상자).</summary>
@@ -210,7 +210,7 @@ namespace UISystem
         public void ShowHeld(Vector2 screenPosition, WagonPartData data, int rotation)
         {
             HideGhost();
-            float height = wagon.DeckTop + HELD_LIFT;
+            float height = wagonController.DeckTop + HELD_LIFT;
             Ray ray = viewCamera.ScreenPointToRay(screenPosition);
             if (!new Plane(Vector3.up, ghostRoot.TransformPoint(Vector3.up * height)).Raycast(ray, out float distance)) return;
             Vector3 point = ghostRoot.InverseTransformPoint(ray.GetPoint(distance));
@@ -268,7 +268,7 @@ namespace UISystem
         private Transform CreateRoot(string name)
         {
             Transform root = new GameObject(name).transform;
-            root.SetParent(wagon.ModelRoot, false);
+            root.SetParent(wagonController.ModelRoot, false);
             return root;
         }
 

@@ -24,7 +24,7 @@ namespace WagonSystem
                 if (victim == null || body.Part.Data.Price < victim.Part.Data.Price) victim = body;
             }
             if (victim == null) return;
-            if (isInheriting) context.Abilities.Copy(context.Team, context.Owner, victim.Part, multiplier);
+            if (isInheriting) context.TriggerList.Copy(context.Team, context.Owner, victim.Part, multiplier);
             victim.Lose(victim.Hp);
         }
 

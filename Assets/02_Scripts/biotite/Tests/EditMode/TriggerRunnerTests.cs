@@ -171,7 +171,7 @@ namespace RunSystem.Tests
         public void Tick_SelfChain_StopsByCooldown()
         {
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
-            effect.OnApply = () => runner.Events.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.DuelEventQueue.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
@@ -245,7 +245,7 @@ namespace RunSystem.Tests
             TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             SetField(ability, "isQuiet", true);
             PlacedPart owner = Place(player, 1, 1, ability);
-            effect.OnApply = () => runner.Events.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.DuelEventQueue.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 30; i++) runner.Tick(0.1f);
@@ -349,12 +349,12 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, effect.Calls);
         }
 
-        // 필요한 횟수를 줄이는 규칙은 2번 아래로는 줄이지 못한다
+        // 필요한 횟수를 줄이는 패시브는 2번 아래로는 줄이지 못한다
         [Test]
         public void CountCut_LowersNeededCountDownToTwo()
         {
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 5, ENeighborArea.Self, effect));
-            AddRule(owner, new StatModifier(EStatType.CountCut, EStatModType.Flat, 10d));
+            AddPassive(owner, new StatModifier(EStatType.CountCut, EStatModType.Flat, 10d));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             Assert.AreEqual(0, effect.Calls);
@@ -367,7 +367,7 @@ namespace RunSystem.Tests
         public void DeathDouble_AfterTime_CountsDeathTwice()
         {
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 2, ENeighborArea.Self, effect));
-            AddRule(owner, new StatModifier(EStatType.DeathDouble, EStatModType.Flat, 2d));
+            AddPassive(owner, new StatModifier(EStatType.DeathDouble, EStatModType.Flat, 2d));
             Begin();
             Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 1);
             Assert.AreEqual(0, effect.Calls);
@@ -377,15 +377,15 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, effect.Calls);
         }
 
-        // 기물 자신에게 스탯을 주는 규칙을 단다
-        private static void AddRule(PlacedPart part, StatModifier stat)
+        // 기물 자신에게 스탯을 주는 패시브를 단다
+        private static void AddPassive(PlacedPart part, StatModifier stat)
         {
             StatPassive line = new StatPassive();
             SetField(line, "stat", stat);
-            PassiveAbility rule = new PassiveAbility();
-            SetField(rule, "area", ENeighborArea.Self);
-            SetField(rule, "effects", new List<PassiveEffect> { line });
-            SetField(part.Data, "rules", new List<PassiveAbility> { rule });
+            PassiveAbility passive = new PassiveAbility();
+            SetField(passive, "area", ENeighborArea.Self);
+            SetField(passive, "effects", new List<PassiveEffect> { line });
+            SetField(part.Data, "passives", new List<PassiveAbility> { passive });
         }
 
         // 마차 모형 없이 대결을 시작하고 시작 사건을 흘려보낸다
@@ -438,7 +438,7 @@ namespace RunSystem.Tests
             SetBroken(camp);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
             Assert.AreEqual(1, effect.Calls);
-            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(camp.Duel, false);
+            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(camp.PartDuelState, false);
             runner.Tick(0.1f);
             Assert.AreEqual(2, effect.Calls);
         }
@@ -544,7 +544,7 @@ namespace RunSystem.Tests
             SetField(guard, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, guard, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             Unit[] units = { CreateUnit(10d), CreateUnit(10d) };
-            effect.OnApply = () => { foreach (Unit unit in units) runner.Events.Raise(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
+            effect.OnApply = () => { foreach (Unit unit in units) runner.DuelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             runner.Tick(0.1f);
@@ -554,7 +554,7 @@ namespace RunSystem.Tests
         // 그 병사가 일으킨 사건을 넣고 처리한다
         private void RaiseBy(ETrigger trigger, PlacedPart part, Unit unit)
         {
-            runner.Events.Raise(new DuelEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
+            runner.DuelEventQueue.Raise(new DuelEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
             runner.Tick(0.1f);
         }
 
@@ -575,7 +575,7 @@ namespace RunSystem.Tests
         // 같은 사건을 여러 번 일으키고 처리한다
         private void Raise(ETrigger trigger, EDuelSide side, PlacedPart part, int count)
         {
-            for (int i = 0; i < count; i++) runner.Events.Raise(new DuelEvent(trigger, side, part, Vector3.zero));
+            for (int i = 0; i < count; i++) runner.DuelEventQueue.Raise(new DuelEvent(trigger, side, part, Vector3.zero));
             runner.Tick(0.1f);
         }
 
@@ -600,7 +600,7 @@ namespace RunSystem.Tests
         // 기물을 부서진 상태로 만든다
         private static void SetBroken(PlacedPart part)
         {
-            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(part.Duel, true);
+            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(part.PartDuelState, true);
         }
 
         // 기물의 비공개 필드를 채운다

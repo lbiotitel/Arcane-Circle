@@ -18,7 +18,7 @@ namespace WagonSystem
             double amount = context.Event.Amount * ratio * context.Scale;
             if (amount <= 0d) return;
             double healed;
-            if (isWagonHealed) healed = context.Wagon.Entity.Heal(amount);
+            if (isWagonHealed) healed = context.WagonController.Wagon.Heal(amount);
             else
             {
                 PartBody body = context.OwnerBody;

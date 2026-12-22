@@ -47,7 +47,7 @@ namespace WagonSystem
                     return Convert(context.Team.BlastCount);
                 case EAmountSource.EnemyStatusCount:
                     int afflicted = 0;
-                    foreach (PartBody body in context.Rival.Bodies) if (!body.Part.Duel.IsBroken && body.Status.Has(status)) afflicted++;
+                    foreach (PartBody body in context.Rival.Bodies) if (!body.Part.PartDuelState.IsBroken && body.Status.Has(status)) afflicted++;
                     return Convert(afflicted);
                 default:
                     return Count(context.Team.Layout.Board, context.Owner);
@@ -63,16 +63,16 @@ namespace WagonSystem
             return max > 0f ? Math.Min(max, count) : count;
         }
 
-        /// <summary>조립 상태만으로 셀 수 있는 개수를 구한다 (규칙은 늘 이것으로 센다).</summary>
+        /// <summary>조립 상태만으로 셀 수 있는 개수를 구한다 (패시브는 늘 이것으로 센다).</summary>
         /// <param name="board">바닥판</param>
-        /// <param name="owner">규칙이나 능력을 가진 기물</param>
+        /// <param name="owner">패시브나 능력을 가진 기물</param>
         /// <returns>곱할 개수</returns>
         public double Count(WagonBoard board, PlacedPart owner)
         {
             if (source == EAmountSource.One) return 1d;
             if (IsDuelOnly)
             {
-                Debug.LogError($"{owner.Data.DisplayName}: {source}는 대결 중 능력에서만 셀 수 있어 규칙에는 쓰지 못한다.");
+                Debug.LogError($"{owner.Data.DisplayName}: {source}는 대결 중 능력에서만 셀 수 있어 패시브에는 쓰지 못한다.");
                 return 0d;
             }
             if (source == EAmountSource.Rounds) return Convert(owner.Growth - 1);
@@ -89,12 +89,12 @@ namespace WagonSystem
         private int CountDistinct(WagonBoard board)
         {
             HashSet<WagonPartData> names = new HashSet<WagonPartData>();
-            foreach (PlacedPart part in board.Placed) if (!part.Duel.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
+            foreach (PlacedPart part in board.Placed) if (!part.PartDuelState.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
             return names.Count;
         }
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
-        /// <param name="owner">규칙이나 능력을 가진 기물</param>
+        /// <param name="owner">패시브나 능력을 가진 기물</param>
         /// <param name="other">볼 이웃</param>
         /// <returns>세어지는지</returns>
         public bool CountsNeighbor(PlacedPart owner, PlacedPart other)
@@ -104,12 +104,12 @@ namespace WagonSystem
 
         /// <summary>기물 하나가 개수에 더하는 값을 구한다.</summary>
         /// <param name="part">셀 기물</param>
-        /// <param name="owner">규칙이나 능력을 가진 기물</param>
+        /// <param name="owner">패시브나 능력을 가진 기물</param>
         /// <returns>더할 값</returns>
         private double CountPart(PlacedPart part, PlacedPart owner)
         {
-            if (source == EAmountSource.BrokenCount) return part.Duel.IsBroken ? 1d : 0d;
-            if (part.Duel.IsBroken) return 0d;
+            if (source == EAmountSource.BrokenCount) return part.PartDuelState.IsBroken ? 1d : 0d;
+            if (part.PartDuelState.IsBroken) return 0d;
             switch (source)
             {
                 case EAmountSource.KindCount:

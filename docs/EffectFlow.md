@@ -260,7 +260,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 | 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:84` |
 | 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:108` |
 | 막사가 부대를 부름 `SquadOut` | `Barracks.cs:68` |
-| 맞음·명중·치명타·처치 | `RunnerDuel.cs:310` |
+| 맞음·명중·치명타·처치 | `DuelController.cs:313` |
 | 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:232` · `PartBody.cs:267` |
 | 대결 시작 `DuelStart` | `TriggerRunner.cs:42` |
 
@@ -512,7 +512,7 @@ RaiseHit             "맞았다·명중했다·처치했다"를 사건 줄에 �
 if (draft.Target.Status.Has(EStatus.Corrode)) draft.Cut += ratio;
 ```
 
-가마솥이 부서지면 상대 마차가 규칙을 다시 계산하고(`RunnerDuel.cs:400`), `IsBroken`이라 걸리지 않게 된다.
+가마솥이 부서지면 상대 마차가 규칙을 다시 계산하고(`DuelController.cs:401`), `IsBroken`이라 걸리지 않게 된다.
 
 
 ## 8. 새 기물을 만들 때

@@ -31,15 +31,15 @@ namespace UISystem
         private readonly List<Row> rows = new List<Row>();   // 보이는 줄, 먼저 적은 것부터
         private readonly Stack<TMP_Text> spares = new Stack<TMP_Text>();   // 다시 쓸 줄
 
-        private RunnerDuel duel;
+        private DuelController duelController;
 
         /// <summary>창을 비우고 대결의 기물 발동을 받기 시작한다.</summary>
         /// <param name="target">보여 줄 대결</param>
-        public void Show(RunnerDuel target)
+        public void Show(DuelController target)
         {
             Hide();
-            duel = target;
-            duel.OnPartActed += HandlePartActed;
+            duelController = target;
+            duelController.OnPartActed += HandlePartActed;
             rowTemplate.gameObject.SetActive(false);
             background.enabled = false;
             gameObject.SetActive(true);
@@ -101,8 +101,8 @@ namespace UISystem
         /// <summary>대결 구독을 푼다.</summary>
         private void Release()
         {
-            if (duel != null) duel.OnPartActed -= HandlePartActed;
-            duel = null;
+            if (duelController != null) duelController.OnPartActed -= HandlePartActed;
+            duelController = null;
         }
     }
 }

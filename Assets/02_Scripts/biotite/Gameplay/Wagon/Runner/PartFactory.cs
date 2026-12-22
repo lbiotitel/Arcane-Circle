@@ -28,7 +28,7 @@ namespace WagonSystem
             root.localPosition = position;
             PartBody body = root.gameObject.AddComponent<PartBody>();
             root.gameObject.layer = owner.gameObject.layer;
-            body.Init(part, SpawnModel(part, root), owner.Events, owner.Entity.Side);
+            body.Init(part, SpawnModel(part, root), owner.DuelEventQueue, owner.Wagon.Side);
             body.SetAction(part.Data.CreateAction(body, owner));
             PartStatusIcons.Create(body);
             PartStatusVfx.Create(body);

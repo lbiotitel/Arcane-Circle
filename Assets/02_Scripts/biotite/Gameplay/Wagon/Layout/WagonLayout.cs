@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 규칙을 다시 계산해 알린다
+    // 마차 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 패시브를 다시 계산해 알린다
     public class WagonLayout
     {
         private readonly List<StoredPart> storage = new List<StoredPart>();
@@ -62,7 +62,7 @@ namespace WagonSystem
         /// <summary>부서진 기물을 모두 멀쩡한 것으로 되돌린다.</summary>
         public void MendAll()
         {
-            foreach (PlacedPart part in Board.Placed) part.Duel.Mend();
+            foreach (PlacedPart part in Board.Placed) part.PartDuelState.Mend();
         }
 
         /// <summary>때가 된 기물을 변하게 하고 맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
@@ -182,21 +182,21 @@ namespace WagonSystem
         public double GetRoundGold()
         {
             double gold = 0d;
-            foreach (PlacedPart part in Board.Placed) if (!part.Duel.IsBroken || !part.Data.IsGoldIntactOnly) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
+            foreach (PlacedPart part in Board.Placed) if (!part.PartDuelState.IsBroken || !part.Data.IsGoldIntactOnly) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
             return Math.Round(gold);
         }
 
-        /// <summary>기물에 판마다 쌓이는 규칙이나 능력이 있는지 확인한다.</summary>
+        /// <summary>기물에 판마다 쌓이는 패시브나 능력이 있는지 확인한다.</summary>
         /// <param name="data">기물</param>
         /// <returns>있는지</returns>
         private static bool HasGrowing(WagonPartData data)
         {
-            foreach (PassiveAbility rule in data.Passives) if (rule.IsRoundCounted) return true;
+            foreach (PassiveAbility passive in data.Passives) if (passive.IsRoundCounted) return true;
             foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
             return false;
         }
 
-        /// <summary>규칙을 다시 계산한 뒤 바뀌었다고 알린다.</summary>
+        /// <summary>패시브를 다시 계산한 뒤 바뀌었다고 알린다.</summary>
         private void NotifyChanged()
         {
             Passives.Refresh();

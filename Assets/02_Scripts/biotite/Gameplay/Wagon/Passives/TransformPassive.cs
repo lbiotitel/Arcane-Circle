@@ -15,7 +15,7 @@ namespace WagonSystem
         public override bool IsRoundCounted => true;
 
         /// <summary>정해진 판을 넘겨 놓여 있었으면 변할 기물을 준다.</summary>
-        /// <param name="part">규칙을 가진 기물</param>
+        /// <param name="part">패시브를 가진 기물</param>
         /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
         /// <returns>변할 기물, 아직이면 null</returns>
         public override WagonPartData TransformInto(PlacedPart part, Func<EItemGrade, WagonPartData> pick)

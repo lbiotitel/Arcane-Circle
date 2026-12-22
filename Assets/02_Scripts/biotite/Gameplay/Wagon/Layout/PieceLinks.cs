@@ -64,7 +64,7 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>그 기물이 쓰는 규칙·능력의 주인 데이터를 모은다 (따라 하는 기물이면 그 기물까지).</summary>
+        /// <summary>그 기물이 쓰는 패시브·능력의 주인 데이터를 모은다 (따라 하는 기물이면 그 기물까지).</summary>
         /// <param name="part">볼 기물</param>
         /// <returns>기물 데이터들</returns>
         private static IEnumerable<WagonPartData> SourcesOf(PlacedPart part)
@@ -78,10 +78,10 @@ namespace WagonSystem
         /// <param name="areas">담을 목록</param>
         private static void CollectAreas(WagonPartData data, HashSet<ENeighborArea> areas)
         {
-            foreach (PassiveAbility rule in data.Passives)
+            foreach (PassiveAbility passive in data.Passives)
             {
-                areas.Add(rule.Area);
-                if (rule.IsAdjacentCounted) areas.Add(ENeighborArea.Adjacent);
+                areas.Add(passive.Area);
+                if (passive.IsAdjacentCounted) areas.Add(ENeighborArea.Adjacent);
             }
             foreach (TriggerAbility ability in data.Abilities)
             {
@@ -94,7 +94,7 @@ namespace WagonSystem
             areas.Remove(ENeighborArea.Enemies);
         }
 
-        /// <summary>앞 기물의 규칙이나 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
+        /// <summary>앞 기물의 패시브나 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
         /// <param name="giver">주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <param name="board">바닥판</param>
@@ -104,7 +104,7 @@ namespace WagonSystem
             if (receiver.Data.IsPlank) return false;
             foreach (WagonPartData data in SourcesOf(giver))
             {
-                foreach (PassiveAbility rule in data.Passives) if (rule.Affects(giver, receiver, board)) return true;
+                foreach (PassiveAbility passive in data.Passives) if (passive.Affects(giver, receiver, board)) return true;
                 foreach (TriggerAbility ability in data.Abilities)
                 {
                     if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
@@ -123,7 +123,7 @@ namespace WagonSystem
             if (helper.Data.IsPlank) return false;
             foreach (WagonPartData data in SourcesOf(owner))
             {
-                foreach (PassiveAbility rule in data.Passives) if (rule.CountsNeighbor(owner, helper)) return true;
+                foreach (PassiveAbility passive in data.Passives) if (passive.CountsNeighbor(owner, helper)) return true;
                 foreach (TriggerAbility ability in data.Abilities)
                 {
                     foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(owner, helper)) return true;

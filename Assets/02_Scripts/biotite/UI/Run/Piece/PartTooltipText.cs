@@ -86,9 +86,9 @@ namespace UISystem
             return string.Join(" + ", names);
         }
 
-        /// <summary>주는 스탯·골드·규칙·능력을 조건마다 한 구역으로 묶는다.</summary>
+        /// <summary>주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다.</summary>
         /// <param name="data">기물</param>
-        /// <param name="power">스탯과 규칙 수치에 곱할 배율</param>
+        /// <param name="power">스탯과 패시브 수치에 곱할 배율</param>
         /// <returns>조건이 제목인 구역들</returns>
         public static List<TooltipBlock> Effects(WagonPartData data, double power = 1d)
         {
@@ -96,7 +96,7 @@ namespace UISystem
             if (data.IsPlank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
             foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
             if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PassiveAbility rule in data.Passives) foreach (PassiveEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
+            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), passive.Describe(effect, power));
             foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
             if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
@@ -202,16 +202,16 @@ namespace UISystem
         /// <returns>예: "탄약고: 공격력 +20%", 없으면 빈 글</returns>
         private static string Received(WagonLayout layout, PlacedPart part)
         {
-            List<(PlacedPart giver, PassiveAbility rule)> received = new List<(PlacedPart giver, PassiveAbility rule)>();
-            layout.Passives.GetReceivedRules(part, received);
+            List<(PlacedPart giver, PassiveAbility passive)> received = new List<(PlacedPart giver, PassiveAbility passive)>();
+            layout.Passives.GetReceivedPassives(part, received);
             StringBuilder text = new StringBuilder();
-            foreach ((PlacedPart giver, PassiveAbility rule) in received)
-            foreach (PassiveEffect effect in rule.Effects)
+            foreach ((PlacedPart giver, PassiveAbility passive) in received)
+            foreach (PassiveEffect effect in passive.Effects)
             {
-                string line = rule.Describe(effect, giver.Applied.Power);
+                string line = passive.Describe(effect, giver.Applied.Power);
                 if (effect is StatPassive stat)
                 {
-                    StatModifier given = stat.Evaluate(rule, layout.Board, layout.Passives.Rival, giver);
+                    StatModifier given = stat.Evaluate(passive, layout.Board, layout.Passives.Rival, giver);
                     if (given.Value == 0d) continue;
                     line = stat.Line(given);
                 }
@@ -220,7 +220,7 @@ namespace UISystem
             if (part.Data.IsPlank) return text.ToString();
             foreach (PlacedPart giver in layout.Placed)
             {
-                if (giver == part || giver.Duel.IsBroken) continue;
+                if (giver == part || giver.PartDuelState.IsBroken) continue;
                 foreach (TriggerAbility ability in giver.Data.Abilities)
                 {
                     if (!Receives(giver, part, ability)) continue;

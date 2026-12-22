@@ -23,7 +23,7 @@ namespace WagonSystem
 
         /// <summary>조립할 때: 받는 기물에 효과를 건다 (기물의 성질을 바꾸는 효과는 여기서 바로 바꾼다).</summary>
         /// <param name="receiver">받는 기물</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="amount">센 개수</param>
         public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
@@ -31,13 +31,13 @@ namespace WagonSystem
         }
 
         /// <summary>조립할 때: 받는 기물에 줄 스탯을 더한다.</summary>
-        /// <param name="rule">이 효과를 담은 규칙</param>
-        /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
+        /// <param name="passive">이 효과를 담은 패시브</param>
+        /// <param name="board">패시브를 가진 기물이 놓인 바닥판</param>
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public virtual void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
+        public virtual void CollectStats(PassiveAbility passive, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
         {
         }
 
@@ -50,7 +50,7 @@ namespace WagonSystem
 
         /// <summary>맞을 때: 이번 피해를 고쳐 쓴다.</summary>
         /// <param name="draft">이번 피해</param>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <param name="scale">수치 배율 (준 기물의 배율 × 센 개수)</param>
         public virtual void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
@@ -63,7 +63,7 @@ namespace WagonSystem
         }
 
         /// <summary>상태이상이 걸릴 때: 대신 받을 기물을 정한다.</summary>
-        /// <param name="giver">규칙을 가진 기물</param>
+        /// <param name="giver">패시브를 가진 기물</param>
         /// <returns>대신 받을 기물, 그대로 받으면 null</returns>
         public virtual PlacedPart RedirectStatus(PlacedPart giver)
         {
@@ -79,7 +79,7 @@ namespace WagonSystem
         }
 
         /// <summary>판이 끝날 때: 기물이 변할 때가 됐으면 무엇으로 변할지 정한다.</summary>
-        /// <param name="part">규칙을 가진 기물</param>
+        /// <param name="part">패시브를 가진 기물</param>
         /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
         /// <returns>변할 기물, 변하지 않으면 null</returns>
         public virtual WagonPartData TransformInto(PlacedPart part, Func<EItemGrade, WagonPartData> pick)

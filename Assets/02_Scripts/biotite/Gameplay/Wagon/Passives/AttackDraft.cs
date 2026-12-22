@@ -38,7 +38,7 @@ namespace WagonSystem
         /// <param name="hp">때리는 쪽의 체력</param>
         /// <param name="maxHp">때리는 쪽의 최대 체력</param>
         /// <param name="number">몇 번째 공격인지 (1부터)</param>
-        public void Begin(ITargetable target, Vector3 position, StatContainer stats, double hp, double maxHp, int number)
+        public void Reset(ITargetable target, Vector3 position, StatContainer stats, double hp, double maxHp, int number)
         {
             Target = target;
             Position = position;

@@ -115,7 +115,7 @@ namespace RunSystem.Tests
 
         // 기물의 가시 스탯은 적힌 값 그대로 걸린다
         [Test]
-        public void RefreshRules_ThornsStat_AppliesWrittenValue()
+        public void RefreshPassives_ThornsStat_AppliesWrittenValue()
         {
             WagonPartData piece = Piece();
             SetField(piece, "stats", new List<StatModifier> { new StatModifier(EStatType.Thorns, EStatModType.Flat, 4d) });
@@ -136,7 +136,7 @@ namespace RunSystem.Tests
             StatPassive effect = new StatPassive();
             SetField(effect, "stat", new StatModifier(type, EStatModType.PercentAdd, 0.2d));
             SetField(effect, "receiver", receiver);
-            SetField(piece, "rules", new List<PassiveAbility> { Rule(effect) });
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
             List<StatModifier> received = new List<StatModifier>();
             List<StatModifier> forUnit = new List<StatModifier>();
@@ -162,7 +162,7 @@ namespace RunSystem.Tests
             SetField(effect, "count", count);
             SetField(effect, "stat", new StatModifier(EStatType.Damage, EStatModType.PercentAdd, 0.3d));
             WagonPartData piece = Piece();
-            SetField(piece, "rules", new List<PassiveAbility> { Rule(effect) });
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
             layout.Passives.Refresh();
             PartBody target = Body(20d);
@@ -194,7 +194,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
         }
 
-        // N번째마다 규칙이 둘이면 각자 세고, 배율은 더한 뒤에 곱한다
+        // N번째마다 패시브가 둘이면 각자 세고, 배율은 더한 뒤에 곱한다
         [TestCase(3, 5.4d)]
         [TestCase(2, 1.5d)]
         public void Shot_Get_MultipliesAfterAdding(int number, double expected)
@@ -229,7 +229,7 @@ namespace RunSystem.Tests
             StatContainer stats = new StatContainer();
             stats.AddStat(new ModifierStat(EStatType.AttackRange, 10d));
             AttackDraft draft = new AttackDraft();
-            draft.Begin(target, Vector3.zero, stats, 1d, 1d, 1);
+            draft.Reset(target, Vector3.zero, stats, 1d, 1d, 1);
             new ScatterShotPassive().ModifyAttack(draft, 1d);
             Assert.AreEqual(expected, draft.Pellets);
         }
@@ -267,7 +267,7 @@ namespace RunSystem.Tests
             AttackDraft draft = NewDraft(1);
             foreach (PassiveEffect effect in new PassiveEffect[] { new CoinFlipPassive(), new DoubleShotPassive(), new FreeCriticalShotPassive() }) effect.ModifyAttack(draft, 1d);
             Assert.IsTrue(draft.Pellets == 2 && draft.IsCriticalFree);
-            draft.Begin(null, Vector3.zero, null, 1d, 1d, 2);
+            draft.Reset(null, Vector3.zero, null, 1d, 1d, 2);
             Assert.IsTrue(draft.Pellets == 1 && !draft.IsCriticalFree);
             Assert.AreEqual(1d, draft.Get(EStatType.Damage, 1d));
         }
@@ -276,7 +276,7 @@ namespace RunSystem.Tests
         private static AttackDraft NewDraft(int number, PartBody target = null)
         {
             AttackDraft draft = new AttackDraft();
-            draft.Begin(target, Vector3.zero, null, 10d, 10d, number);
+            draft.Reset(target, Vector3.zero, null, 10d, 10d, number);
             return draft;
         }
 
@@ -311,7 +311,7 @@ namespace RunSystem.Tests
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            SetField(first, "rules", new List<PassiveAbility> { Rule(new WideReachPassive()) });
+            SetField(first, "passives", new List<PassiveAbility> { Passive(new WideReachPassive()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
             layout.Passives.Refresh();
@@ -416,7 +416,7 @@ namespace RunSystem.Tests
             TransformPassive effect = new TransformPassive();
             SetField(effect, "result", result);
             WagonPartData piece = Piece();
-            SetField(piece, "rules", new List<PassiveAbility> { Rule(effect) });
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
             for (int round = 1; round <= 3; round++)
             {
@@ -427,18 +427,18 @@ namespace RunSystem.Tests
             Assert.AreEqual(result, layout.Placed[0].Data);
         }
 
-        // 배율을 받은 기물의 규칙 수치는 커지고, 정해진 값으로 적은 것은 그대로다
+        // 배율을 받은 기물의 패시브 수치는 커지고, 정해진 값으로 적은 것은 그대로다
         [Test]
-        public void PowerUp_ScalesRule_ExceptFixedStat()
+        public void PowerUp_ScalesPassive_ExceptFixedStat()
         {
             WagonPartData booster = Piece();
             AbilityPowerPassive power = new AbilityPowerPassive();
             SetField(power, "ratio", 1f);
-            SetField(booster, "rules", new List<PassiveAbility> { Rule(power, ENeighborArea.Adjacent) });
+            SetField(booster, "passives", new List<PassiveAbility> { Passive(power, ENeighborArea.Adjacent) });
             WagonPartData piece = Piece();
             StatPassive cap = Stat(EStatType.DamageCap, 15d);
             SetField(cap, "isPowerIgnored", true);
-            SetField(piece, "rules", new List<PassiveAbility> { Rule(Stat(EStatType.Thorns, 2d)), Rule(cap) });
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Thorns, 2d)), Passive(cap) });
             Place(booster, 2, 2);
             PlacedPart part = Place(piece, 3, 2);
             layout.Passives.Refresh();
@@ -446,14 +446,14 @@ namespace RunSystem.Tests
             Assert.AreEqual(15d, part.Applied.Get(EStatType.DamageCap), 0.0001d);
         }
 
-        // 적에게 거는 규칙은 상대 기물에만 걸리고, 준 기물이 부서지면 풀린다
+        // 적에게 거는 패시브는 상대 기물에만 걸리고, 준 기물이 부서지면 풀린다
         [Test]
-        public void EnemyRule_HitsRivalOnly_UntilGiverBreaks()
+        public void EnemyPassive_HitsRivalOnly_UntilGiverBreaks()
         {
             PoisonWeaknessPassive frailty = new PoisonWeaknessPassive();
             SetField(frailty, "ratio", 0.5f);
             WagonPartData piece = Piece();
-            SetField(piece, "rules", new List<PassiveAbility> { Rule(frailty, ENeighborArea.Enemies) });
+            SetField(piece, "passives", new List<PassiveAbility> { Passive(frailty, ENeighborArea.Enemies) });
             PlacedPart giver = Place(piece, 2, 2);
             WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
@@ -465,25 +465,25 @@ namespace RunSystem.Tests
             poisoned.Status.TryAdd(EStatus.Poison, 1d, giver, 0f, 20);
             Assert.AreEqual(1.5d, HitRate(rival.Placed[0], poisoned), 0.0001d);
             Assert.AreEqual(1d, HitRate(giver, poisoned), 0.0001d);
-            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(giver.Duel, true);
+            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(giver.PartDuelState, true);
             rival.Passives.Refresh();
             Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
         }
 
-        // 나눠 받기와 상태이상 대신 받기는 규칙을 가진 기물을 가리킨다
+        // 나눠 받기와 상태이상 대신 받기는 패시브를 가진 기물을 가리킨다
         [Test]
-        public void GuardRules_PointToGiver()
+        public void GuardPassives_PointToGiver()
         {
             GuardNeighborPassive share = new GuardNeighborPassive();
             SetField(share, "ratio", 0.5f);
             WagonPartData wall = Piece();
-            SetField(wall, "rules", new List<PassiveAbility> { Rule(share, ENeighborArea.Adjacent), Rule(new TakeStatusPassive(), ENeighborArea.Adjacent) });
+            SetField(wall, "passives", new List<PassiveAbility> { Passive(share, ENeighborArea.Adjacent), Passive(new TakeStatusPassive(), ENeighborArea.Adjacent) });
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
             layout.Passives.Refresh();
             HitDraft draft = new HitDraft();
-            draft.Begin(null);
+            draft.Reset(null);
             near.Applied.ModifyHit(draft);
             Assert.AreEqual(giver, draft.Guardian);
             Assert.AreEqual(0.5d, draft.GuardRatio, 0.0001d);
@@ -495,7 +495,7 @@ namespace RunSystem.Tests
         private static double HitRate(PlacedPart part, PartBody target)
         {
             HitDraft draft = new HitDraft();
-            draft.Begin(target);
+            draft.Reset(target);
             part.Applied.ModifyHit(draft);
             return draft.Rate;
         }
@@ -522,7 +522,7 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "events", new DuelEventQueue());
+            SetField(body, "duelEventQueue", new DuelEventQueue());
             body.Repair(hp);
             return body;
         }
@@ -543,13 +543,13 @@ namespace RunSystem.Tests
             return layout.Placed[layout.Placed.Count - 1];
         }
 
-        // 효과 하나를 그 범위에 거는 규칙을 만든다
-        private static PassiveAbility Rule(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
+        // 효과 하나를 그 범위에 거는 패시브를 만든다
+        private static PassiveAbility Passive(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
-            PassiveAbility rule = new PassiveAbility();
-            SetField(rule, "area", area);
-            SetField(rule, "effects", new List<PassiveEffect> { effect });
-            return rule;
+            PassiveAbility passive = new PassiveAbility();
+            SetField(passive, "area", area);
+            SetField(passive, "effects", new List<PassiveEffect> { effect });
+            return passive;
         }
 
         // 비공개 필드를 채운다

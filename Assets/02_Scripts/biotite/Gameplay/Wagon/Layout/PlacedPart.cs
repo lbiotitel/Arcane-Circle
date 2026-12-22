@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 격자에 놓인 기물 한 자리: 기물, 왼쪽 위 칸, 회전 단계, 놓은 뒤 지난 판 (걸린 규칙은 AppliedPassives, 대결 중 상태는 PartDuelState가 든다)
+    // 마차 격자에 놓인 기물 한 자리: 기물, 왼쪽 위 칸, 회전 단계, 놓은 뒤 지난 판 (걸린 패시브는 AppliedPassives, 대결 중 상태는 PartDuelState가 든다)
     public class PlacedPart : IPartAttacker
     {
         public WagonPartData Data { get; }
@@ -16,8 +16,8 @@ namespace WagonSystem
         public int Growth { get; internal set; } = 1;           // 성장형 보너스가 쌓인 횟수 (놓을 때 1, 판마다 +1)
 
         public AppliedPassives Applied { get; } = new AppliedPassives();        // 이 기물에 걸린 패시브 결과 (스탯·효과)
-        public PartDuelState Duel { get; } = new PartDuelState();   // 대결 중 상태
-        public bool IsIntact => !Data.IsPlank && !Duel.IsBroken;   // 싸울 수 있는 기물인지 (판자가 아니고 부서지지 않음)
+        public PartDuelState PartDuelState { get; } = new PartDuelState();   // 대결 중 상태
+        public bool IsIntact => !Data.IsPlank && !PartDuelState.IsBroken;   // 싸울 수 있는 기물인지 (판자가 아니고 부서지지 않음)
 
         public WagonPartData MimickedData => Applied.Mimicked?.Data;   // 따라 하는 기물의 데이터, 없으면 null
         public BarracksPieceData UnitPiece => MimickedData as BarracksPieceData ?? Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물 (막사를 따라 하면 그 막사)
@@ -50,7 +50,7 @@ namespace WagonSystem
         public void ClearDuel()
         {
             Boosts.ClearDuel();
-            Duel.Clear();
+            PartDuelState.Clear();
         }
 
         /// <summary>이 기물이 그 칸을 차지하는지 확인한다.</summary>
@@ -70,7 +70,7 @@ namespace WagonSystem
     // 놓인 기물 하나의 대결 중 상태
     public class PartDuelState
     {
-        public bool IsBroken { get; private set; }                  // 부서졌는지, 부서지면 공격·소환·규칙이 멈춘다
+        public bool IsBroken { get; private set; }                  // 부서졌는지, 부서지면 공격·소환·패시브가 멈춘다
         public StatusHolder Status { get; } = new StatusHolder();   // 걸린 상태이상
 
         public int SquadBonus { get; internal set; }   // 부대마다 더 나오는 병사 수

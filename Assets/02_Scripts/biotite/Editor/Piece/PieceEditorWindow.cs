@@ -44,7 +44,7 @@ namespace PieceEditor
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
             "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
-            "grade", "description", "prefab", "rules",
+            "grade", "description", "prefab", "passives",
         };
 
         private readonly List<WagonPartData> pieces = new List<WagonPartData>();
@@ -385,7 +385,7 @@ namespace PieceEditor
             return clicked;
         }
 
-        /// <summary>공격력·병사 수·스탯·능력·규칙 값을 표로 그린다.</summary>
+        /// <summary>공격력·병사 수·스탯·능력·패시브 값을 표로 그린다.</summary>
         private void DrawValueTable()
         {
             if (selected.IsPlank) return;
@@ -400,7 +400,7 @@ namespace PieceEditor
             if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
             foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
             foreach (TriggerAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PassiveAbility rule in selected.Passives) foreach (PassiveEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
+            foreach (PassiveAbility passive in selected.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect != null) EditorGUILayout.LabelField($"{passive.Header()}: {passive.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
         }
 
         /// <summary>표 한 줄을 그린다.</summary>
@@ -424,7 +424,7 @@ namespace PieceEditor
             DrawShape();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("효과", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(serialized.FindProperty("rules"), new GUIContent("규칙 (늘 걸려 있음)"));
+            EditorGUILayout.PropertyField(serialized.FindProperty("passives"), new GUIContent("패시브 (늘 걸려 있음)"));
             SerializedProperty property = serialized.GetIterator();
             for (bool enter = true; property.NextVisible(enter); enter = false)
             {

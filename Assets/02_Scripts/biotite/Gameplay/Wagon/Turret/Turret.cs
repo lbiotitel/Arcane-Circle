@@ -24,7 +24,7 @@ namespace WagonSystem
         public IStatusTarget Striker => body;    // 가시·반사는 포탑을 단 기물이 받는다
         private readonly TurretPieceData piece;
         private readonly Wagon wagon;            // 행동력을 같이 쓰는 우리 마차
-        private readonly DuelEventQueue events;  // 쏜 것을 알릴 사건 줄
+        private readonly DuelEventQueue duelEventQueue;  // 쏜 것을 알릴 사건 줄
         private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
         private readonly WagonLayout layout;     // 기물 스탯과 이웃 보너스를 읽을 조립 모델
 
@@ -68,8 +68,8 @@ namespace WagonSystem
         {
             this.body = body;
             this.piece = piece;
-            wagon = owner.Entity;
-            events = owner.Events;
+            wagon = owner.Wagon;
+            duelEventQueue = owner.DuelEventQueue;
             hostiles = owner.Hostiles;
             layout = owner.Layout;
             head = body.Model.Find(MODEL_HEAD);
@@ -170,7 +170,7 @@ namespace WagonSystem
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);
-                events.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
+                duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
             }
         }
 
@@ -226,14 +226,14 @@ namespace WagonSystem
                 return;
             }
             Shoot(1d, false);
-            events.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
+            duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, wagon.Side, Part, target.Position));
         }
 
         /// <summary>쏠 수 있는 상태인지 확인한다.</summary>
         /// <returns>쏠 수 있는지</returns>
         private bool CanShoot()
         {
-            return isFiring && !Part.Duel.Status.HasFlag(EStatusFlag.StopsAction) && Part.Applied.Get(EStatType.HoldsFire) <= 0d;
+            return isFiring && !Part.PartDuelState.Status.HasFlag(EStatusFlag.StopsAction) && Part.Applied.Get(EStatType.HoldsFire) <= 0d;
         }
 
         /// <summary>한 발의 행동력을 낸다 (모자라면 패시브에 따라 자기 체력을 낸다).</summary>
@@ -254,7 +254,7 @@ namespace WagonSystem
         private void Shoot(double multiplier, bool isExtra)
         {
             ITargetable target = attackDraft.Target;
-            if (Part.Duel.Status.HasFlag(EStatusFlag.Misses))
+            if (Part.PartDuelState.Status.HasFlag(EStatusFlag.Misses))
             {
                 if (!isExtra) Caster.SkipBasicAttack();
                 return;
@@ -290,7 +290,7 @@ namespace WagonSystem
         /// <param name="target">쏠 대상</param>
         private void PrepareShot(ITargetable target)
         {
-            attackDraft.Begin(target, Position, Stats, body.Hp, body.MaxHp, shots + 1);
+            attackDraft.Reset(target, Position, Stats, body.Hp, body.MaxHp, shots + 1);
             attackDraft.Idle = Time.time - lastShotTime;
             attackDraft.Waited = waited;
             attackDraft.Streak = target == lastTarget ? streak + 1 : 0;
@@ -328,7 +328,7 @@ namespace WagonSystem
             return critDamage > 0d ? attackDraft.Get(EStatType.CritDamage, critDamage) / critDamage : 1d;
         }
 
-        /// <summary>표식이 걸린 기물, 가장 약한 기물(규칙이 있으면), 사거리 안 가장 가까운 공중군, 가장 가까운 상대 순서로 고른다 (공성은 병사를, 대인은 기물을 건너뛴다).</summary>
+        /// <summary>표식이 걸린 기물, 가장 약한 기물(패시브가 있으면), 사거리 안 가장 가까운 공중군, 가장 가까운 상대 순서로 고른다 (공성은 병사를, 대인은 기물을 건너뛴다).</summary>
         /// <returns>쏠 대상, 없으면 null</returns>
         private ITargetable FindTarget()
         {

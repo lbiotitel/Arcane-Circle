@@ -17,11 +17,11 @@ namespace WagonSystem
             PartBody broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
             int stacks = broken != null ? broken.Status.ClearedStacks(EStatus.Poison) : 0;
             if (stacks <= 0) return;
-            StatContainer stats = context.Wagon.Entity.Stats;
+            StatContainer stats = context.WagonController.Wagon.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
             foreach (PartBody body in context.Rival.Bodies)
             {
-                if (body == broken || body.Part.Duel.IsBroken || !PieceArea.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
+                if (body == broken || body.Part.PartDuelState.IsBroken || !PieceArea.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
                 context.Raise(ETrigger.StatusApplied, body.Position, body, status: EStatus.Poison);
             }

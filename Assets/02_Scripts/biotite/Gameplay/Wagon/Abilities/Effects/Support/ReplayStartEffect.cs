@@ -12,7 +12,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            context.Abilities.ReplayStart(context.Targets);
+            context.TriggerList.ReplayStart(context.Targets);
         }
 
         /// <summary>하는 일을 쓴다.</summary>

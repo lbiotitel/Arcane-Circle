@@ -17,7 +17,7 @@ namespace WagonSystem
             double amount = context.Event.Amount * multiplier * context.Scale;
             if (amount <= 0d) return;
             DamageContext damage = DamageContext.Fixed(amount, context.Owner);
-            foreach (PartBody body in context.Hostile.Entity.Lineup.GetFrontRow()) body.TakeDamage(damage);
+            foreach (PartBody body in context.Hostile.Wagon.Lineup.GetFrontRow()) body.TakeDamage(damage);
         }
 
         /// <summary>돌려줄 피해를 쓴다.</summary>

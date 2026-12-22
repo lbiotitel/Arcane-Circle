@@ -113,7 +113,7 @@ namespace RunSystem.Tests
         [Test]
         public void TakeDamage_DamageCap_LimitsAmount()
         {
-            SetRules(1, Rule(Stat(EStatType.DamageCap, 6d)));
+            SetPassives(1, Passive(Stat(EStatType.DamageCap, 6d)));
             bodies[1].TakeDamage(Damage(15d));
             Assert.AreEqual(PART - 6d, bodies[1].Hp, 0.001d);
         }
@@ -124,7 +124,7 @@ namespace RunSystem.Tests
         {
             GuardNeighborPassive share = new GuardNeighborPassive();
             SetField(share, "ratio", 0.5f);
-            SetRules(0, Rule(share, ENeighborArea.Adjacent));
+            SetPassives(0, Passive(share, ENeighborArea.Adjacent));
             bodies[1].TakeDamage(Damage(10d));
             Assert.AreEqual(PART - 5d, bodies[1].Hp, 0.001d);
             Assert.AreEqual(PART - 5d, bodies[0].Hp, 0.001d);
@@ -259,7 +259,7 @@ namespace RunSystem.Tests
 
         // 병사는 쓰러질 피해를 한 번만 체력 1로 버틴다
         [Test]
-        public void Unit_LastStand_SurvivesOnce()
+            public void Unit_LastStand_SurvivesOnce()
         {
             Unit unit = NewUnit(30d);
             unit.Part.Applied.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
@@ -272,8 +272,8 @@ namespace RunSystem.Tests
         // 기물 몸을 마차에 붙인다
         private void Attach()
         {
-            WagonHealth health = (WagonHealth)typeof(Wagon).GetProperty("Health", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(wagon);
-            health.Init(wagon.Stats, CHASSIS);
+            WagonHealth wagonHealth = (WagonHealth)typeof(Wagon).GetProperty("WagonHealth", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(wagon);
+            wagonHealth.Init(wagon.Stats, CHASSIS);
             wagon.SetParts(bodies);
         }
 
@@ -294,10 +294,10 @@ namespace RunSystem.Tests
             wagon.Lineup.Taunt(body, count);
         }
 
-        // 그 기물에 규칙을 주고 다시 계산한다
-        private void SetRules(int index, PassiveAbility rule)
+        // 그 기물에 패시브를 주고 다시 계산한다
+        private void SetPassives(int index, PassiveAbility passive)
         {
-            SetField(bodies[index].Part.Data, "rules", new List<PassiveAbility> { rule });
+            SetField(bodies[index].Part.Data, "passives", new List<PassiveAbility> { passive });
             layout.Passives.Refresh();
         }
 
@@ -310,7 +310,7 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, layout.Placed[index]);
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "events", new DuelEventQueue());
+            SetField(body, "duelEventQueue", new DuelEventQueue());
             return body;
         }
 
@@ -332,11 +332,11 @@ namespace RunSystem.Tests
             typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(entity, stats);
         }
 
-        // 철갑 규칙을 가진 공격 기물을 만든다
+        // 철갑 패시브를 가진 공격 기물을 만든다
         private PlacedPart Piercer()
         {
             WagonPartData data = Piece();
-            SetField(data, "rules", new List<PassiveAbility> { Rule(Stat(EStatType.Piercing, 1d)) });
+            SetField(data, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Piercing, 1d)) });
             WagonLayout other = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
             Assert.IsTrue(other.TryRestore(data, new Vector2Int(2, 2), 0));
             return other.Placed[0];
@@ -366,13 +366,13 @@ namespace RunSystem.Tests
             return effect;
         }
 
-        // 효과 하나를 그 범위에 거는 규칙을 만든다
-        private static PassiveAbility Rule(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
+        // 효과 하나를 그 범위에 거는 패시브를 만든다
+        private static PassiveAbility Passive(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
         {
-            PassiveAbility rule = new PassiveAbility();
-            SetField(rule, "area", area);
-            SetField(rule, "effects", new List<PassiveEffect> { effect });
-            return rule;
+            PassiveAbility passive = new PassiveAbility();
+            SetField(passive, "area", area);
+            SetField(passive, "effects", new List<PassiveEffect> { effect });
+            return passive;
         }
 
         // 지울 목록에 넣은 오브젝트를 만든다
