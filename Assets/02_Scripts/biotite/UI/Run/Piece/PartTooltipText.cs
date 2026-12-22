@@ -69,14 +69,19 @@ namespace UISystem
             return blocks;
         }
 
-        /// <summary>효과에 나온 아이콘·상태이상·낱말의 설명 구역을 더한다.</summary>
+        /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>
         /// <param name="blocks">지금까지 만든 구역</param>
         /// <param name="data">기물</param>
         private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data)
         {
             string shown = string.Empty;
-            foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat) shown += $"{block.Title}\n{block.Body}\n";
-            string text = KeywordText.Explain(shown, Statuses(data));
+            string named = string.Empty;
+            foreach (TooltipBlock block in blocks)
+            {
+                if (block.Kind == ETooltipBlock.Stat) named += block.Body;
+                else shown += block.Title + block.Body;
+            }
+            string text = KeywordText.Explain(shown, named, Statuses(data));
             if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
         }
 
