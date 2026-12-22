@@ -66,6 +66,27 @@ namespace RunSystem.Tests
             Assert.IsFalse(layout.Storage[0].IsSame(layout.Storage[2]));
         }
 
+        // 2판마다 골드를 주는 기물은 패시브가 없어도 둘째·넷째 판에 준다
+        [Test]
+        public void GetRoundGold_EveryTwoRounds_PaysOnSecondAndFourth()
+        {
+            SerializedObject serialized = new SerializedObject(piece);
+            serialized.FindProperty("passives").arraySize = 0;
+            serialized.FindProperty("roundGold").floatValue = 1f;
+            serialized.FindProperty("goldEvery").intValue = 2;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Place(new Vector2Int(2, 2));
+
+            double[] gold = new double[4];
+            for (int i = 0; i < gold.Length; i++)
+            {
+                gold[i] = layout.GetRoundGold();
+                layout.Grow();
+            }
+
+            Assert.AreEqual(new[] { 0d, 1d, 0d, 1d }, gold);
+        }
+
         // 그 자리에 기물을 놓는다
         private PlacedPart Place(Vector2Int cell)
         {

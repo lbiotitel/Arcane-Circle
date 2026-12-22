@@ -22,6 +22,8 @@ namespace WagonSystem
 
         public event Action OnChanged;   // 놓기·옮기기·떼기·창고 추가로 내용이 바뀜
 
+        #region 준비
+
         /// <summary>격자 크기와 기본 차대, 가운데 칸을 받아 만든다.</summary>
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
@@ -31,14 +33,6 @@ namespace WagonSystem
         {
             Board = new WagonBoard(gridSize, chassisRect, driverCell, effectBank);
             Fusion = new PieceFusion(Board);
-        }
-
-        /// <summary>창고에 기물을 넣는다.</summary>
-        /// <param name="data">넣을 기물</param>
-        public void AddToStorage(WagonPartData data)
-        {
-            storage.Add(new StoredPart(data));
-            NotifyChanged();
         }
 
         /// <summary>격자와 창고를 비우고 시작 기물을 창고에 넣는다.</summary>
@@ -51,35 +45,39 @@ namespace WagonSystem
             NotifyChanged();
         }
 
-        /// <summary>한 판이 끝나면 부서진 표시를 지우고 판마다 쌓이는 기물의 횟수를 하나씩 올린다.</summary>
-        public void Grow()
+        /// <summary>패시브를 다시 계산한 뒤 바뀌었다고 알린다.</summary>
+        private void NotifyChanged()
         {
-            MendAll();
-            foreach (PlacedPart part in Board.Placed) if (HasGrowing(part.Data)) part.Growth++;
+            EffectBank.RefreshPassives(Board);
+            OnChanged?.Invoke();
+        }
+
+        #endregion
+
+        #region 창고
+
+        /// <summary>창고에 기물을 넣는다.</summary>
+        /// <param name="data">넣을 기물</param>
+        public void AddToStorage(WagonPartData data)
+        {
+            storage.Add(new StoredPart(data));
             NotifyChanged();
         }
 
-        /// <summary>부서진 기물을 모두 멀쩡한 것으로 되돌린다.</summary>
-        public void MendAll()
+        /// <summary>창고 기물을 없앤다.</summary>
+        /// <param name="storageIndex">창고 칸 번호</param>
+        /// <returns>없앴는지</returns>
+        public bool TryRemoveStored(int storageIndex)
         {
-            foreach (PlacedPart part in Board.Placed) part.PartDuelState.Mend();
-        }
-
-        /// <summary>때가 된 기물을 변하게 하고 맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
-        /// <param name="recipes">합체 목록</param>
-        /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
-        public void Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, WagonPartData> pick)
-        {
-            storage.AddRange(Fusion.Evolve(recipes, pick));
+            if (storageIndex < 0 || storageIndex >= storage.Count) return false;
+            storage.RemoveAt(storageIndex);
             NotifyChanged();
+            return true;
         }
 
-        /// <summary>합체하지 않게 잠그거나 푼다.</summary>
-        /// <param name="part">놓인 기물</param>
-        public void ToggleLock(PlacedPart part)
-        {
-            part.IsLocked = !part.IsLocked;
-        }
+        #endregion
+
+        #region 놓고 옮기고 떼기
 
         /// <summary>기물을 그 자리·회전으로 놓을 수 있는지 확인한다.</summary>
         /// <param name="data">놓을 기물</param>
@@ -166,15 +164,49 @@ namespace WagonSystem
             return true;
         }
 
-        /// <summary>창고 기물을 없앤다.</summary>
-        /// <param name="storageIndex">창고 칸 번호</param>
-        /// <returns>없앴는지</returns>
-        public bool TryRemoveStored(int storageIndex)
+        /// <summary>합체하지 않게 잠그거나 푼다.</summary>
+        /// <param name="part">놓인 기물</param>
+        public void ToggleLock(PlacedPart part)
         {
-            if (storageIndex < 0 || storageIndex >= storage.Count) return false;
-            storage.RemoveAt(storageIndex);
+            part.IsLocked = !part.IsLocked;
+        }
+
+        #endregion
+
+        #region 판이 끝날 때
+
+        /// <summary>한 판이 끝나면 부서진 표시를 지우고 판마다 쌓이는 기물의 횟수를 하나씩 올린다.</summary>
+        public void Grow()
+        {
+            MendAll();
+            foreach (PlacedPart part in Board.Placed) if (HasGrowing(part.Data)) part.Growth++;
             NotifyChanged();
-            return true;
+        }
+
+        /// <summary>판 수를 세야 하는 기물인지(판마다 쌓이는 효과나 몇 판마다 주는 골드) 확인한다.</summary>
+        /// <param name="data">기물</param>
+        /// <returns>있는지</returns>
+        private static bool HasGrowing(WagonPartData data)
+        {
+            if (data.GoldEvery > 1) return true;   // 몇 판마다 골드를 주는지 세어야 한다
+            foreach (PassiveAbility passive in data.Passives) if (passive.IsRoundCounted) return true;
+            foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
+            return false;
+        }
+
+        /// <summary>부서진 기물을 모두 멀쩡한 것으로 되돌린다.</summary>
+        public void MendAll()
+        {
+            foreach (PlacedPart part in Board.Placed) part.PartDuelState.Mend();
+        }
+
+        /// <summary>때가 된 기물을 변하게 하고 맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
+        /// <param name="recipes">합체 목록</param>
+        /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
+        public void Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, WagonPartData> pick)
+        {
+            storage.AddRange(Fusion.Evolve(recipes, pick));
+            NotifyChanged();
         }
 
         /// <summary>놓인 기물이 이번 판에 주는 골드를 더한다 (부서지면 안 주는 기물은 뺀다).</summary>
@@ -186,21 +218,6 @@ namespace WagonSystem
             return Math.Round(gold);
         }
 
-        /// <summary>기물에 판마다 쌓이는 패시브나 능력이 있는지 확인한다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>있는지</returns>
-        private static bool HasGrowing(WagonPartData data)
-        {
-            foreach (PassiveAbility passive in data.Passives) if (passive.IsRoundCounted) return true;
-            foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
-            return false;
-        }
-
-        /// <summary>패시브를 다시 계산한 뒤 바뀌었다고 알린다.</summary>
-        private void NotifyChanged()
-        {
-            EffectBank.RefreshPassives(Board);
-            OnChanged?.Invoke();
-        }
+        #endregion
     }
 }
