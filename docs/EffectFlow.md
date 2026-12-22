@@ -1,83 +1,121 @@
 # 기물 효과의 흐름
 
-이 문서는 기물 효과가 **어디서 시작해, 누구에게 걸리고, 어디서 실행되는지**를 코드로 따라가는 글이다.
+이 문서는 기물 효과가 **어디서 시작해, 어디에 보관되고, 언제 쓰이는지**를 코드로 따라가는 글이다.
 
 기물의 이름·수치는 시트가 기준이고, 여기 나오는 기물은 설명을 위한 예시다.
 
-`파일:줄`은 2026-12-21 코드 기준이다.
+`파일:줄`은 2026-12-22 코드 기준이다. 경로는 `Assets/02_Scripts/biotite/Gameplay/` 아래다.
 
 
 ## 1. 한 장으로 보기
 
-효과는 딱 **세 가지 방법**으로만 움직인다.
+효과는 **은행(`EffectBank`) 한곳**에 모인다. 기물은 효과를 들고 있지 않다.
 
-| 방법 | 언제 | 쉽게 말하면 | 예 |
-|---|---|---|---|
-| **숫자** | 기물을 놓거나 옮길 때 미리 | "너는 이제 공격력 +20%야" | 수호석, 무덤 파는 자 |
-| **사건** | 대결 중 무슨 일이 일어난 뒤 | "병사가 나왔대. 그럼 빠르게 해 줄게" | 전투 식량, 구울 굴 |
-| **고치기** | 쏘거나 맞거나 회복하는 바로 그 순간 | "잠깐, 그 쪽지 내가 좀 고칠게" | 쌍도끼 투기장, 속죄의 벽 |
-
-
-전체 길은 이렇다.
+놓인 기물마다 은행에 **통장(`EffectAccount`)** 이 하나씩 있고, 필요할 때 자기 통장을 꺼내 본다.
 
 ```
-기물 에셋 (WagonPartData)
- |
- +- rules     = PassiveAbility    "누구에게"  +  PassiveEffect  "무엇을"
- |    |
- |    +- 숫자    --> 스탯 주머니(StatContainer)에 들어감 --> 포탑·병사·기물이 값을 읽음
- |    |
- |    +- 고치기  --> 받는 기물의 effects 목록에 들어감 --> 쏠 때·맞을 때·회복할 때 불림
- |
- +- abilities = TriggerAbility  "언제·조건·누구에게"  +  TriggerEffect  "무엇을"
-      |
-      +- 사건    --> TriggerRunner가 사건 줄(DuelEventQueue)을 보다가 맞으면 실행
+      스탯 효과 (PassiveAbility)                사건 효과 (TriggerAbility)
+      "늘 그렇다"                               "무슨 일이 일어나면"
+
+      기물을 놓거나, 부서지거나,                 사건 줄(DuelEventQueue)에서
+      강화가 바뀔 때마다                         사건을 꺼낼 때마다
+                |                                         |
+                v                                         v
+      EffectBank.RefreshPassives                TriggerRunner.Handle
+      통장을 비우고 다시 채운다                  맞는 능력을 찾아 실행한다
+                |                                         |
+                |                                         |  강화 효과면
+                v                                         v
+      +---------------------------------------------------------------+
+      |  EffectBank (은행, 게임에 하나)                                 |
+      |                                                               |
+      |    포탑의 통장      걸린 효과 [ ... ]     쌓인 강화 [ ... ]       |
+      |    막사의 통장      걸린 효과 [ ... ]     쌓인 강화 [ ... ]       |
+      |    적 포탑의 통장   걸린 효과 [ ... ]     쌓인 강화 [ ... ]       |
+      +---------------------------------------------------------------+
+                                    |
+                                    v
+                    쏠 때, 맞을 때, 회복할 때 꺼내 쓴다
+                         (Turret, Wagon, Unit, PartBody)
 ```
 
 
-**가장 중요한 약속 하나:** 포탑과 병사는 효과가 무엇인지 모른다.
+**두 칸의 차이가 가장 중요하다.**
 
-포탑은 "쏜다"고 알리고, 쪽지를 내밀고, 자기 스탯을 읽을 뿐이다. 그래서 새 효과를 만들어도 포탑 코드는 그대로다.
+| 통장의 칸 | 누가 넣나 | 언제 사라지나 |
+|---|---|---|
+| 걸린 효과 | 은행이 배치를 보고 | **다시 계산할 때마다** 비우고 새로 채운다. 준 기물이 부서지면 바로 사라진다 |
+| 쌓인 강화 (`PartBoosts`) | 사건 효과가 | 정한 시간이 지나거나 대결이 끝날 때. 준 기물이 부서져도 **남는다** |
+
+
+### 무엇이 어디에 저장되나
+
+은행은 통장들을 모아 둔 곳이고, 실제 내용은 전부 통장 안에 있다. 강화도 통장 안의 한 칸(`PartBoosts`)이다.
+
+`PartBoosts`는 얼마나 오래 가는지에 따라 다시 둘로 나뉜다.
+
+- `duel`: 이번 대결에만. 시간이 지나거나 대결이 끝나면 사라진다
+- `run`: 판이 끝날 때까지. 기물을 창고로 내리거나 합체해도 따라간다
+
+통장에 녹이지 않고 `PartBoosts`를 따로 둔 이유는 두 가지다.
+
+- **지우는 때가 다르다.** 다시 계산할 때 걸린 효과는 모두 비우지만, 강화는 그대로 둬야 한다
+- **병사와 마차도 쓴다.** 이 둘은 통장이 없지만 강화는 받는다
+
+| 얻은 것 | 저장되는 곳 |
+|---|---|
+| 기물의 스탯 강화 | 은행에 있는 그 기물의 통장 `EffectAccount.PartBoosts` |
+| 병사 한 명의 스탯 강화 | 그 병사 `Unit.Boosts` |
+| 마차 전체의 스탯 강화 | `WagonCombatStats.Boosts` |
+| 체력, 보호막 | 기물의 몸 `PartBody` |
+| 화상·독·무적 같은 상태이상 | `PartDuelState.Status` |
+| 늘어난 부대 인원, 번 골드 | `PartDuelState` |
+
+
+**약속 하나:** 포탑과 병사는 효과가 무엇인지 모른다.
+
+포탑은 통장에서 숫자를 읽고, "쐈다"고 알릴 뿐이다. 그래서 새 효과를 만들어도 포탑 코드는 그대로다.
 
 
 ## 2. 클래스 그림
 
 ```
+RunnerController ..> EffectBank                게임에 하나 만들어 두 마차가 함께 쓴다
+
+
+EffectBank (은행)
+ ◆── accounts : Dictionary<PlacedPart, EffectAccount>      놓인 기물마다 통장 하나
+ ◆── rivals   : Dictionary<WagonBoard, WagonBoard>         누가 누구와 싸우는지
+      Of(기물)                  통장을 꺼낸다
+      Open(기물), Close(기물)   통장을 열고 없앤다
+      RefreshPassives(바닥판)   걸린 효과를 다시 계산한다
+
+
+EffectAccount (통장)
+ ◆── effects                   걸린 효과와 그것을 준 기물, 배율
+ ◆── stats                     기물에만 남는 숫자 (피해 한도, 부대 인원 …)
+ ◆── PartBoosts                사건으로 쌓인 강화
+      Power, HasWideReach, Aim, Mimicked     효과가 바꾼 성질
+      Get(종류)                              숫자를 읽는다
+      ModifyAttack, ModifyHit, ModifyHeal    걸린 효과들이 쪽지를 고치게 한다
+
+
+WagonBoard ──> EffectBank      기물을 올리면 Open, 내리면 Close
+PlacedPart                     자리, 회전, 성장, 대결 중 상태만 든다 (효과는 모른다)
+PartBody   ──> EffectBank      EffectAccount => EffectBank.Of(Part)
+Unit       ──> EffectBank      EffectAccount => effectBank.Of(Part)   (자기를 내보낸 막사의 통장)
+
+
 WagonPartData (기물 에셋)
- ◆-- PassiveAbility
- |     area          어느 범위에            (맞닿은, 주변 8칸, 자기, 모든 적 …)
- |     kinds, tags   어떤 기물에게
- |     per           몇 배로                (맞닿은 포탑마다 …)
- |     ◆-- PassiveEffect (부모)
- |           <-- StatPassive          숫자 하나를 더한다
- |           <-- AttackBonusPassive   조건에 맞는 공격만 세진다
- |           <-- AimPassive           노리는 대상을 바꾼다
- |           <-- AbilityPowerPassive, WideReachPassive, CopyNeighborPassive …   (PlacedPassives.cs)
- |           <-- PayWithHpPassive, SelfDestructPassive …            (AttackPassives.cs)
- |           <-- SurviveOncePassive, GuardNeighborPassive …            (HitPassives.cs)
- |
- ◆-- TriggerAbility
-       trigger       어떤 사건에
-       condition     무슨 조건이면
-       target…       누구에게
-       ◆-- TriggerEffect (부모)
-             <-- StatBoostEffect, InflictStatusEffect, ChangeHpEffect, SummonEffect …
-
-
-PlacedPart (마차에 놓인 기물 한 개: 자리·회전·성장)
- ◆-- AppliedPassives       걸린 규칙의 결과, 효과를 "받는" 쪽
- ◆-- PartDuelState   대결 중 상태 (IsBroken, Status, SquadBonus, Gold)
-
-
-AppliedPassives
-   Power, HasWideReach, Aim   효과가 바꾼 성질
-   Get(종류)                  기물에만 남는 숫자를 읽는다
-   effects                    걸려 있는 고치기 효과 목록
+ ◆── PassiveAbility            누구에게 (범위, 종류, 태그)
+ |     ◆── PassiveEffect       무엇을: StatPassive, AttackBonusPassive, AimPassive …
+ ◆── TriggerAbility            언제, 무슨 조건이면, 누구에게
+       ◆── TriggerEffect       무엇을: StatBoostEffect, ShieldEffect, SummonEffect …
 
 
 DuelEventQueue (사건 줄)
-   Raise(사건)     누구나 넣는다
-   TryTake()       TriggerRunner만 꺼낸다
+      Raise(사건)   누구나 넣는다
+      TryTake()     TriggerRunner만 꺼낸다
 ```
 
 
@@ -87,292 +125,311 @@ DuelEventQueue (사건 줄)
 
 | 메서드 | 순간 | 부르는 곳 |
 |---|---|---|
-| `Attach` | 조립이 바뀔 때, 받는 기물에 붙을 때 | `PassiveResolver.cs:50` |
-| `CollectStats` | 조립이 바뀔 때, 숫자를 모을 때 | `PassiveResolver.cs:144` |
-| `CollectAbilities` | 대결이 시작될 때 | `TriggerList.cs:26` |
-| `ModifyAttack` | 쏠 때 | `Turret.cs:284` · `UnitAttacker.cs:36` |
-| `ModifyHit` | 맞을 때 | `Wagon.cs:243` · `Unit.cs:238` |
-| `ModifyHeal` | 회복할 때 | `PartBody.cs:244` |
-| `RedirectStatus` | 상태이상이 걸릴 때 | `InflictStatusEffect.cs:63` |
+| `Attach` | 다시 계산할 때, 통장에 붙을 때 | `EffectBank.cs:86` |
+| `CollectStats` | 다시 계산할 때, 숫자를 모을 때 | `EffectBank.cs:193` |
+| `CollectAbilities` | 대결이 시작될 때 | `TriggerList.cs:27` |
+| `ModifyAttack` | 쏠 때 | `Turret.cs:300` · `UnitAttacker.cs:36` |
+| `ModifyHit` | 맞을 때 | `Wagon.cs:265` · `Unit.cs:258` |
+| `ModifyHeal` | 회복할 때 | `PartBody.cs:247` |
+| `RedirectStatus` | 상태이상이 걸릴 때 | `InflictStatusEffect.cs:72` |
 
 
-## 3. 시작점: 규칙은 언제, 어떻게 걸리나
+## 3. 은행은 언제 채워지나
 
-기물을 놓기·옮기기·돌리기·팔기, 대결 시작, 기물이 부서지거나 되살아날 때, 능력으로 강화될 때마다 **처음부터 다시** 계산한다.
+### 통장을 열고 닫는다
+
+기물을 바닥판에 올리면 통장이 열리고, 내리면 없어진다. `WagonBoard.cs:42`
+
+```csharp
+internal void Add(PlacedPart part)
+{
+    placed.Add(part);
+    EffectBank.Open(part);
+}
+```
+
+지난 적의 통장은 새 적을 세울 때 한꺼번에 지운다. `DuelController.cs:197`
+
+
+### 걸린 효과를 다시 계산한다
+
+기물을 놓기·옮기기·팔기, 대결 시작과 끝, 기물이 부서지거나 되살아날 때, 강화가 붙거나 끝날 때마다 **처음부터 다시** 계산한다.
 
 지난번에 건 것을 하나씩 푸는 대신 모두 지우고 새로 건다. 그래서 "풀기"를 빠뜨리는 버그가 생기지 않는다.
 
-
-### 코드: `PassiveResolver.Refresh` (`PassiveResolver.cs:30`)
+`EffectBank.cs:63`
 
 ```csharp
-foreach (PlacedPart part in board.Placed) part.Rules.Clear();   // ① 모두 지운다
-AttachEffects(EEffectStep.Reach);                               // ② 닿는 범위부터
-AttachEffects(EEffectStep.Power);                               // ③ 그다음 수치 배율
-foreach (PlacedPart part in board.Placed)
-    if (IsMimic(part.Data)) part.Rules.Model = FindModel(part); // ④ 따라 할 기물 찾기
-AttachEffects(EEffectStep.Normal);                              // ⑤ 나머지 전부
-foreach (PlacedPart part in board.Placed) RefreshPartStats(part); // ⑥ 숫자 모으기
+public void RefreshPassives(WagonBoard board)
+{
+    foreach (PlacedPart part in board.Placed) Of(part).ClearPassives();
+    AttachEffects(board, EEffectStep.Reach);
+    AttachEffects(board, EEffectStep.Power);
+    foreach (PlacedPart part in board.Placed) if (IsMimic(part.Data)) Of(part).Mimicked = FindMimicked(board, part);
+    AttachEffects(board, EEffectStep.Normal);
+    foreach (PlacedPart part in board.Placed) RefreshPartStats(board, part);
+}
 ```
+
+`ClearPassives`는 걸린 효과만 비운다. 쌓인 강화(`PartBoosts`)는 건드리지 않는다.
 
 
 **왜 순서가 있나?**
 
-룬 새긴 판자는 "맞닿은 범위"를 8칸으로 넓힌다. 이걸 나중에 하면, 다른 기물들이 좁은 범위로 이미 계산을 끝낸 뒤다.
+"맞닿은 범위를 넓힌다"를 나중에 하면, 다른 기물들이 좁은 범위로 이미 계산을 끝낸 뒤다.
 
-황금 판자는 "수치 +50%"를 준다. 이것도 나중에 하면, 이미 원래 수치로 더해진 뒤다.
+"수치 +50%"를 나중에 하면, 이미 원래 수치로 더해진 뒤다.
 
-그래서 **범위 → 배율 → 나머지** 순서다.
-
-
-### 코드: `AttachEffects` (`PassiveResolver.cs:42`)
-
-```csharp
-foreach (PlacedPart part in board.Placed)                                             // 받는 기물마다
-    foreach ((PlacedPart giver, PassiveAbility rule, WagonBoard home) in RulesOn(part))    // 그 기물에 걸리는 규칙마다
-    {
-        double amount = rule.GetAmount(home, giver);                 // 몇 배인지 센다
-        if (amount == 0d) continue;                                  // 셀 것이 없으면 안 건다
-        foreach (PassiveEffect effect in rule.Effects)
-            if (effect.Step == step) effect.Attach(part, giver, amount);
-    }
-```
-
-여기서 **"누가 누구에게 주나"**가 정해진다. `giver`가 주는 기물, `part`가 받는 기물이다.
+그래서 **범위(Reach) → 배율(Power) → 따라 하기 → 나머지(Normal)** 순서다.
 
 
-### 코드: `RulesOn` (`PassiveResolver.cs:58`)
+### 누가 누구에게 주는지 찾는다
 
-"이 기물에 지금 걸리는 규칙"을 찾는다. 두 군데를 본다.
+`EffectBank.cs:95`의 `PassivesOn`이 "이 기물에 지금 걸리는 패시브"를 찾는다. 두 군데를 본다.
 
-1. **우리 마차**의 남은 기물들이 가진 규칙 중 나에게 닿는 것
-2. **상대 마차**의 남은 기물들이 가진 규칙 중 범위가 `Enemies`(모든 적)인 것
+1. **우리 바닥판**의 남은 기물이 가진 패시브 중 나에게 닿는 것
+2. **상대 바닥판**(`RivalOf`)의 남은 기물이 가진 패시브 중 범위가 `Enemies`(모든 적)인 것
 
-부서진 기물(`IsBroken`)은 건너뛴다. 그래서 기물이 부서지면 그 기물이 주던 효과가 저절로 사라진다.
-
-
-### 코드: `PassiveAbility.Affects` (`PassiveAbility.cs:33`)
-
-"나에게 닿나?"를 정하는 곳이다. 종류·태그·등급·이름을 차례로 보고, 마지막에 자리(`IsInArea`)를 본다. 하나라도 어긋나면 걸리지 않는다.
-
-
-### 코드: `Attach`가 하는 일 (`PassiveEffect.cs:28`)
+부서진 기물은 건너뛴다.
 
 ```csharp
-public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
-{
-    receiver.Rules.AddEffect(this, giver, giver.Rules.Power * amount);
-}
+if (giver.PartDuelState.IsBroken) continue;
 ```
 
-기본은 받는 기물의 `effects` 목록에 **(효과, 준 기물, 배율)** 세 개를 묶어 넣어 두는 것이다. 아직 실행되지 않는다. 나중에 쏘거나 맞을 때 꺼내 쓴다.
-
-성질을 바로 바꾸는 효과만 이 메서드를 새로 쓴다. 예를 들어 `AimPassive`(`PlacedPassives.cs:92`)는 `receiver.Rules.Aim |= aim;` 한 줄이다.
+이 한 줄 때문에, 기물이 부서지면 그 기물이 주던 효과가 저절로 사라진다.
 
 
-## 4. 방법 하나: 숫자
+## 4. 예시 하나: 스탯 효과
 
-### 예: 수호석 "맞닿은 기물이 한 번에 받는 피해가 최대 15"
+**수호석**: "맞닿은 기물이 한 번에 받는 피해가 최대 15"
 
-에셋에는 이렇게 적혀 있다.
+
+### 그림
 
 ```
-규칙   area = 맞닿은
-효과   StatPassive( DamageCap, +15, ignoresPower = true )
+   [미리]  수호석을 놓는다
+              |
+              v
+   WagonBoard.Add ──────────> EffectBank.Open          수호석의 통장이 열린다
+              |
+              v
+   WagonLayout.NotifyChanged ─> EffectBank.RefreshPassives
+                                       |
+                                       |  포탑이 수호석과 맞닿아 있나?  예
+                                       v
+                              포탑의 통장에  DamageCap = 15
+
+
+   [맞는 순간]  적이 포탑을 피해 40으로 때린다
+              |
+              v
+   Wagon.HandlePartHit ─> Wagon.Strike ─> Wagon.Guard
+                                              |
+                                              |  통장에서 DamageCap을 꺼낸다 = 15
+                                              v
+                                       min(40, 15) = 15 만 깎인다
 ```
 
 
-**① 모은다**: `CollectRuleStats` (`PassiveResolver.cs:141`)
+### ① 에셋에 적힌 것
 
-걸리는 규칙을 돌며 효과마다 `CollectStats`를 부른다. `StatPassive`가 값을 계산해 목록에 넣는다.
+```
+PassiveAbility   area = 맞닿은 (Adjacent)
+StatPassive      stat = DamageCap +15,  isPowerIgnored = 켬
+```
+
+`isPowerIgnored`는 "배율을 곱하면 이상해지는 값"에 켠다. 한도 15에 배율 1.6을 곱하면 24가 되어 오히려 나빠지기 때문이다.
 
 
-**② 값을 계산한다**: `StatPassive.Evaluate` (`StatPassive.cs:42`)
+### ② 숫자를 모은다
+
+은행이 포탑에 걸리는 패시브를 돌며 숫자를 모아 통장에 넣는다. `EffectBank.cs:118`
 
 ```csharp
-stat.Value * (ignoresPower ? 1d : giver.Rules.Power)   // 적힌 값 × 준 기물의 배율
-           * rule.GetAmount(board, giver)        //         × 센 개수
-           * (growing ? giver.Growth : 1)        //         × 놓아 둔 판 수
+EffectAccount account = Of(part);
+buffer.Clear();
+account.AppendOwnStats(buffer);
+buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);
+GetReceivedBonuses(board, part, buffer);
+account.PartBoosts.AppendTo(buffer);
+account.SetStats(buffer);
 ```
 
-`ignoresPower`는 "배율을 곱하면 이상해지는 값"에 켠다. 피해 한도 15에 배율 1.6을 곱하면 24가 되어 오히려 나빠지기 때문이다. 인원·횟수·한도가 그렇다.
+값 하나는 이렇게 정해진다. `StatPassive.cs:59`
+
+```
+적힌 값  ×  준 기물의 배율(Power)  ×  센 개수  ×  놓아 둔 판 수(성장형만)
+```
 
 
-**③ 담는다**: `AppliedPassives.SetStats` (`AppliedPassives.cs:61`)
+### ③ 맞을 때 꺼내 쓴다
 
-기물에 남는 숫자만 골라 `AppliedPassives`의 `stats` 주머니에 넣는다. 밖에서는 `Get`으로만 읽는다(`AppliedPassives.cs:44`).
-
-
-**④ 쓴다**: `Wagon.Guard` (`Wagon.cs:257`)
+`Wagon.cs:279`
 
 ```csharp
-double cap = body.Part.Rules.Get(EStatType.DamageCap);
+double cap = body.EffectAccount.Get(EStatType.DamageCap);
 if (cap > 0d) amount = Math.Min(amount, cap);
 ```
 
-요새는 "수호석"을 모른다. 자기 기물의 `DamageCap` 숫자만 읽는다.
+마차는 "수호석"을 모른다. 맞은 기물의 통장에서 `DamageCap` 숫자만 읽는다.
 
 
-### 숫자가 담기는 주머니는 세 개다
+### ④ 수호석이 부서지면
 
-| 주머니 | 누가 읽나 | 무엇이 들어가나 | 채우는 곳 |
+`WagonController.cs:192`에서 `CombatStats.Refresh()`가 은행에 다시 계산하라고 시킨다.
+
+수호석이 `IsBroken`이라 건너뛰어지고, 포탑의 `DamageCap`은 0이 된다.
+
+
+### 실제로 재 본 값
+
+| 순간 | 포탑의 `DamageCap` | 때린 피해 | 깎인 체력 |
 |---|---|---|---|
-| `AppliedPassives.stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `PassiveResolver.cs:75` |
-| `PartBody.Stats` | 포탑 | 공격력, 공격 속도, 사거리 … | `Turret.cs:116` |
-| `Unit.Stats` | 병사 | 공격력, 체력, 흡혈, 나올 때 보호막 … | `UnitArmy.cs:225` |
-
-어느 주머니로 갈지는 두 가지로 정해진다.
-
-- `StatPassive`의 `receiver`: 기물이 받나, 그 기물의 병사가 받나
-- `AppliedPassives.PartStats` 목록 (`AppliedPassives.cs:12`): 여기 있으면 기물에만 남는다
+| 수호석이 있을 때 | 15 | 40 | **15** |
+| 수호석이 부서진 바로 그 프레임 | 0 | | |
+| 그 뒤 | 0 | 18 | **18** |
 
 
-**켜고 끄는 것도 숫자다.** "쏘지 않음"(`HoldsFire`), "철갑"(`Piercing`), "뒷줄에서 나옴"(`SpawnsBehind`)은 0보다 크면 켜진 것으로 본다. 따로 만들 것 없이 같은 길을 쓴다.
+### 숫자를 꺼내 쓰는 곳은 세 군데다
+
+| 어디에 담기나 | 누가 읽나 | 무엇이 들어가나 | 채우는 곳 |
+|---|---|---|---|
+| 통장의 `stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `EffectAccount.cs:65` |
+| `Turret.Stats` | 포탑 | 공격력, 피해, 공격 속도, 사거리 … | `Turret.cs:107` |
+| `Unit.Stats` | 병사 | 공격력, 체력, 흡혈 … | `Barracks.cs:90` |
+
+어느 쪽인지는 `StatRoute`(`StatRoute.cs:7`)가 정한다. `PieceStats` 목록에 있으면 통장에만 남는다.
+
+"쏘지 않음"(`HoldsFire`), "철갑"(`Piercing`)처럼 켜고 끄는 것도 숫자다. 0보다 크면 켜진 것으로 본다.
 
 
-## 5. 방법 둘: 사건
+## 5. 예시 둘: 사건 효과
 
-### 사건 줄(DuelEventQueue)이란
-
-대결에 **딱 하나** 있는 줄이다. 누구나 사건을 넣고, `TriggerRunner`만 꺼낸다.
-
-만드는 곳은 `RunnerController` (`RunnerController.cs:86`)이고, 두 마차와 대결에 같은 것을 나눠 준다(DI).
+**전투 식량**: "맞닿은 막사의 병사가 나오면 4초 동안 속도 ×1.5"
 
 
-```
- 넣는 쪽                              줄                    꺼내는 쪽
-
- 포탑   "쏨"          --Raise-->
- 병사   "공격함"      --Raise-->   [ 사건 · 사건 · 사건 ]  --TryTake-->  TriggerRunner
- 부대   "병사 나옴"   --Raise-->                                          |
- 대결   "맞음 처치"   --Raise-->                                          ▼
-   ▲                                                              맞는 능력을 찾아 실행
-   +------------ 효과가 또 사건을 넣을 수 있다 (연쇄) <-------------------+
-```
-
-
-### 넣는 곳
-
-| 사건 | 넣는 곳 |
-|---|---|
-| 포탑이 쏨 `Fired` | `Turret.cs:213` |
-| 병사가 공격함 `Fired` | `UnitAttacker.cs:40` |
-| 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:84` |
-| 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:108` |
-| 막사가 부대를 부름 `SquadOut` | `Barracks.cs:68` |
-| 맞음·명중·치명타·처치 | `DuelController.cs:313` |
-| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:232` · `PartBody.cs:267` |
-| 대결 시작 `DuelStart` | `TriggerRunner.cs:42` |
-
-
-### 예: 전투 식량 "맞닿은 막사의 병사가 나오면 4초 동안 속도 ×1.5"
-
-에셋에는 이렇게 적혀 있다.
+### 그림
 
 ```
-능력   trigger      = UnitSpawned        병사가 나오면
-       triggerArea  = 맞닿은,  막사만
-       targetsUnit  = true               기물이 아니라 그 병사에게
-       quiet        = true               조용히
-효과   StatBoostEffect( 행동 빠르기 ×1.5, 4초 )
+   막사가 병사를 내보낸다
+        |
+        v
+   UnitArmy.Join ── Raise(UnitSpawned) ──>  [ 사건 줄 DuelEventQueue ]
+                                                      |
+                                                      |  0.05초 뒤
+                                                      v
+                                             TriggerRunner.Handle
+                                                      |
+             모든 능력에게 묻는다                       |
+        +---------------------------------------------+
+        |
+        |-- 대장간      "10초마다"인데?                 아니오, 넘어간다
+        |-- 불꽃 제단   "기물이 부서지면"인데?          아니오, 넘어간다
+        +-- 전투 식량   "맞닿은 막사의 병사가 나오면"   맞다!
+                              |
+                              v
+                      StatBoostEffect.Apply
+                              |
+                              v
+                    그 병사의 PartBoosts에  "행동 빠르기 ×1.5, 4초"
+                              |
+                              |  OnChanged
+                              v
+                    UnitArmy.RefreshStats ─> 병사의 스탯을 다시 건다
 ```
 
 
-처음부터 끝까지 따라가 보자.
+### ① 에셋에 적힌 것
+
+```
+TriggerAbility    trigger = UnitSpawned    triggerArea = 맞닿은    triggerKinds = 막사
+                  isUnitTargeted = 켬      기물이 아니라 그 병사에게
+                  isQuiet = 켬             조용히
+StatBoostEffect   stat = ActionSpeed ×1.5,  duration = 4
+```
 
 
-**① 병사가 나온다**: `UnitArmy.Spawn` (`UnitArmy.cs:58`)
+### ② 부대가 사건을 넣는다
+
+`UnitArmy.cs:121`
 
 ```csharp
-events.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
+duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
 ```
 
 부대는 전투 식량이 있는지 모른다. "이 막사에서 이 병사가 나왔다"고 줄에 넣고 끝이다.
 
 
-**② 다음 프레임에 꺼낸다**: `TriggerRunner.Tick` (`TriggerRunner.cs:61`)
+### ③ 실행기가 꺼내 모든 능력에게 묻는다
+
+`TriggerRunner.cs:74`
 
 ```csharp
-Events.Advance(deltaTime);
-while (Events.TryTake(out DuelEvent duelEvent, out int depth)) Handle(duelEvent, depth);
+RunningTrigger runningTrigger = triggerList[i];
+if (!runningTrigger.ReactsTo(duelEvent) || !runningTrigger.Ability.Condition.IsMet(CreateContext(runningTrigger, duelEvent, null))) continue;
+double amount = runningTrigger.Ability.IsAmountBased ? duelEvent.Amount : GetTimes(duelEvent);
+if (runningTrigger.TryCount(amount, depth > 0, Clock)) TryFire(runningTrigger, duelEvent, depth);
+```
+
+```
+ReactsTo    사건 종류, 우리 편인지, 기물 종류, 범위가 맞나?     아니면 넘어감
+IsMet       조건이 맞나?                                        아니면 넘어감
+TryCount    몇 번째인가? ("3번마다"면 3까지 쌓는다)             모자라면 넘어감
+TryFire     발동!
 ```
 
 
-**③ 모든 능력에게 물어본다**: `Handle` (`TriggerRunner.cs:74`)
+### ④ 효과가 일한다
 
-대결 중인 능력 하나는 `RunningTrigger` 하나다. 몇 번 셌고 몇 번 발동했는지 스스로 들고 있어, 실행기는 차례로 물어보기만 한다.
-
-```
-ReactsTo   횟수가 남았고 사건 종류·진영·범위·기물 종류가 맞나?   → 아니면 넘어감   (RunningTrigger.cs:56)
-IsMet      조건이 맞나?                                          → 아니면 넘어감
-TryCount   몇 번째인가? (3번마다면 3까지 쌓음)                   → 모자라면 넘어감 (RunningTrigger.cs:73)
-TryFire    발동!
-```
-
-전투 식량은 `ReactsTo`에서 "사건을 일으킨 막사가 나와 맞닿아 있나?"를 통과해 발동한다.
-
-
-**④ 확률과 골드를 본다**: `TryFire` (`TriggerRunner.cs:112`)
-
-능력에 `delay`가 있으면 바로 실행하지 않고 `delayed` 목록에 넣었다가 시간이 되면 실행한다. 종자 막사의 "10초 뒤 정예"가 이 길이다.
-
-
-**⑤ 누구에게 줄지 정하고 실행한다**: `Apply` (`TriggerRunner.cs:126`)
+`StatBoostEffect.cs:21`
 
 ```csharp
-TriggerContext context = CreateContext(ability, duelEvent, ability.FindTargets(center, duelEvent.Part));   // 받을 것을 담는다
-...
-foreach (TriggerEffect effect in ability.Ability.Effects) if (active) effect.Run(context);
+StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
+if (isWholeRun) foreach (PartBody body in context.Targets) body.Boosts.AddRun(scaled);
+else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuel(scaled, duration, this, max);
 ```
 
-`targetsUnit`이 켜져 있으면 `context.Receivers`에 **그 병사 하나**가, 꺼져 있으면 범위 안의 **기물들**이 담긴다.
+`IStatusTarget`은 기물도 되고 병사도 된다. 같은 효과 하나로 둘 다 강화한다.
+
+- 받는 쪽이 **기물**이면 `Boosts`는 은행에 있는 그 기물의 통장 안이다
+- 받는 쪽이 **병사**면 `Boosts`는 병사가 직접 든다. 은행은 놓인 기물의 것만 보관하고, 병사는 쓰러지면 강화도 함께 사라지기 때문이다
 
 
-**⑥ 효과가 일한다**: `StatBoostEffect.Apply` (`StatBoostEffect.cs:22`)
+### ⑤ 스스로 다시 계산된다
 
-```csharp
-foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuel(scaled, duration, this, max);
-context.Wagon.WagonStats.Refresh();
-```
+강화가 붙거나 끝나면 `PartBoosts.OnChanged`가 불리고, 듣고 있던 쪽이 스탯을 다시 건다.
 
-`IStatusTarget`은 병사도 되고 기물도 된다. 그래서 같은 효과 하나로 둘 다 강화할 수 있다.
-
-효과는 실행기(`TriggerRunner`)를 모른다. 사건을 알릴 때는 `context.Raise(...)`, 다른 능력을 베끼거나 앞당길 때는 `context.Abilities`에 부탁한다.
+효과가 "다시 계산해라"라고 따로 부를 필요가 없다. 4초가 지나 강화가 빠질 때도 같은 길이다.
 
 
-**⑦ 병사가 빨라진다**
+### 실제로 재 본 값
 
-`Refresh`가 병사의 스탯을 다시 건다. 병사는 평소처럼 자기 `ActionSpeed`를 읽어 움직이고 때린다.
-
-4초가 지나면 `Unit.TickSelf` (`Unit.cs:150`)에서 강화가 빠지고, 스탯을 다시 건다.
-
-
-### 한눈에 보는 순서 그림
-
-```
-UnitArmy          DuelEventQueue        TriggerRunner        StatBoostEffect        Unit
-   |                  |                   |                   |               |
-   |- Raise(나옴) --->|                   |                   |               |
-   |                  |<-- TryTake -------|                   |               |
-   |                  |--- 사건 --------->|                   |               |
-   |                  |                   |- ReactsTo? 맞음   |               |
-   |                  |                   |- TryFire          |               |
-   |                  |                   |- Apply -- Run --->|               |
-   |                  |                   |                   |- AddDuel ---->|
-   |                  |                   |                   |- Refresh ---->| 스탯 다시 걸림
-   |                  |                   |                   |               | 4초 뒤 풀림
-```
+| 시각 | 그 병사의 행동 빠르기 |
+|---|---|
+| 0.13초, 병사가 나옴 | 1.0 |
+| 0.19초, 사건이 처리됨 | **1.5** |
 
 
-### `quiet`(조용한 능력)은 왜 있나
+### 사건을 넣는 곳
+
+| 사건 | 넣는 곳 |
+|---|---|
+| 포탑이 쏨 `Fired` | `Turret.cs:217` |
+| 병사가 공격함 `Fired` | `UnitAttacker.cs:40` |
+| 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:127` |
+| 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:150` |
+| 막사가 부대를 부름 `SquadOut` | `Barracks.cs:70` |
+| 맞음·명중·치명타·처치 | `DuelController.cs:324` |
+| 기물이 부서짐 `Broken` | `WagonController.cs:197` |
+| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:235` · `PartBody.cs:270` |
+| 대결 시작 `DuelStart` | `TriggerRunner.cs:42` |
+
+
+### 조용한 능력(`isQuiet`)은 왜 있나
 
 능력이 발동하면 보통 "능력이 발동했다"(`Activated`)는 사건이 또 나간다. 거기에 반응하는 기물들이 있다.
 
-병사 한 명이 나올 때마다 이 사건이 나가면 그 기물들이 지나치게 강해진다. 그래서 병사마다 일어나는 능력은 조용히 발동한다.
-
-- 기물이 들썩이지 않는다
-- `Activated` 사건을 내지 않는다
-- 연쇄 대기가 없어, 한꺼번에 나온 병사 모두가 받는다
+병사 한 명이 나올 때마다 이 사건이 나가면 그 기물들이 지나치게 강해진다. 그래서 병사마다 일어나는 능력은 조용히 발동한다. 기물이 들썩이지 않고, `Activated`도 내지 않고, 한꺼번에 나온 병사 모두가 받는다.
 
 
 ### 끝없이 이어지지 않게 막는 것
@@ -384,135 +441,220 @@ UnitArmy          DuelEventQueue        TriggerRunner        StatBoostEffect    
 | `MAX_DEPTH` | 연쇄가 8단계를 넘으면 사건을 버린다 | `DuelEventQueue.cs:8` |
 | `CHAIN_DELAY` | 사건은 0.05초 뒤에 처리한다 | `DuelEventQueue.cs:9` |
 | `CHAIN_COOLDOWN` | 연쇄로는 같은 능력이 0.5초에 한 번만 | `RunningTrigger.cs:12` |
-| `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `TriggerAbility.cs:23` |
+| `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `TriggerAbility.cs:24` |
 
 
-## 6. 방법 셋: 고치기
+## 6. 예시 셋: 스탯 + 사건
 
-어떤 효과는 **일이 끝난 뒤가 아니라 바로 그 순간**에 끼어들어야 한다.
+**불꽃 제단**은 기물 하나가 두 가지를 다 가졌다.
 
-"피해를 2배로"는 이미 쏜 뒤에는 늦다. "쓰러질 피해를 버틴다"도 쓰러진 뒤에는 늦다.
+- 스탯: "모든 포탑: 피해 +40%"
+- 사건: "우리 기물이 부서지면, 모든 포탑 공격력 +15%"
 
-그래서 순간마다 **쪽지**를 하나 만들고, 걸린 효과들이 돌아가며 고치게 한다.
+
+### 그림
+
+두 길이 **같은 포탑의 통장**에서 만난다.
 
 ```
-① 쪽지를 새로 쓴다         attackDraft.Begin(...)
-② 효과들에게 돌린다        Part.Rules.ModifyAttack(attackDraft)     → 효과 A가 고침 → 효과 B가 고침
-③ 적힌 대로 한다           attackDraft.Get(피해, 1)
+                             불꽃 제단
+                   +------------+------------+
+                   |                         |
+          스탯 "모든 포탑                사건 "기물이 부서지면
+            피해 +40%"                    모든 포탑 공격력 +15%"
+                   |                         |
+   [배치가 바뀔 때마다]                [수호석이 부서졌다!]
+                   |                         |
+                   |                  WagonController.HandlePartBroken
+                   |                         |  Raise(Broken)
+                   |                         v
+                   |                  TriggerRunner.Handle ─> Apply
+                   |                         |
+                   v                         v
+     EffectBank.RefreshPassives       StatBoostEffect.Apply
+                   |                         |
+                   v                         v
+     +--------------------------------------------------------+
+     |  은행에 있는 포탑의 통장                                  |
+     |                                                        |
+     |    걸린 효과:  피해 +40%        쌓인 강화:  공격력 +15%   |
+     |    (제단이 부서지면 사라짐)      (대결이 끝날 때까지 남음)  |
+     +--------------------------------------------------------+
+                                |
+                                v
+                     Turret.RefreshStats
+                     둘을 합쳐 포탑 스탯에 건다
 ```
 
+
+### ① 두 길이 합쳐지는 코드
+
+`Turret.cs:107`
+
+```csharp
+bonuses.Clear();
+if (!Part.Data.IsTower) body.EffectAccount.AppendOwnStats(bonuses);
+body.Boosts.AppendTo(bonuses);
+body.EffectBank.GetReceivedBonuses(layout.Board, Part, bonuses);
+```
+
+| 줄 | 가져오는 것 | 이 예시에서 |
+|---|---|---|
+| `AppendOwnStats` | 포탑 자기 스탯 | 공격력 2 |
+| `Boosts.AppendTo` | **사건**으로 쌓인 강화 | 공격력 +15% |
+| `GetReceivedBonuses` | 다른 기물이 주는 **스탯** 효과 | 피해 +40% |
+
+포탑은 어느 것이 스탯에서 왔고 어느 것이 사건에서 왔는지 모른다. 모아서 자기 스탯에 걸 뿐이다.
+
+
+### ② 다시 계산하게 만드는 코드
+
+강화가 바뀌면 여기로 온다. `WagonCombatStats.cs:44`
+
+```csharp
+layout.EffectBank.RefreshPassives(layout.Board);
+wagon.RefreshPartHp();
+```
+
+그다음 `RefreshActions`가 포탑·막사·병사에게 스탯을 다시 걸라고 시킨다.
+
+
+### 순서 그림
+
+```
+WagonController     DuelEventQueue     TriggerRunner     StatBoostEffect     EffectBank(통장)     Turret
+      |                   |                  |                  |                  |                |
+  수호석 부서짐             |                  |                  |                  |                |
+      |── Refresh ─────────────────────────────────────────────────────────────>|                |
+      |                   |                  |                  |     걸린 효과를 다시 계산           |
+      |── Raise(Broken) ->|                  |                  |                  |                |
+      |                   |    0.05초         |                  |                  |                |
+      |                   |<── TryTake ──────|                  |                  |                |
+      |                   |                  |── Apply ───────->|                  |                |
+      |                   |                  |                  |── AddDuel ─────->|                |
+      |                   |                  |                  |                  |  공격력 +15%     |
+      |<── OnChanged ──────────────────────────────────────────────────────────────|                |
+      |── Refresh ─> RefreshActions ────────────────────────────────────────────────────────────->|
+      |                   |                  |                  |                  |<── 꺼내 합침 ───|
+```
+
+
+### 실제로 재 본 값
+
+포탑 하나를 지켜봤다. 공격력 × 피해가 한 발의 세기다.
+
+| 순간 | 공격력 (사건) | 피해 (스탯) | 한 발의 세기 |
+|---|---|---|---|
+| 대결 시작 | 2.0 | **1.4** | 2.80 |
+| 수호석이 부서지고 0.3초 뒤 | **2.3** | 1.4 | 3.22 |
+| 제단이 부서진 바로 그 프레임 | 2.3 | **1.0** | 2.30 |
+| 제단이 부서지고 0.3초 뒤 | **2.6** | 1.0 | 2.60 |
+
+여기서 두 가지 성격이 그대로 보인다.
+
+- **스탯**은 제단이 부서지자마자 사라졌다 (1.4 → 1.0). 다시 계산할 때 부서진 기물을 건너뛰기 때문이다.
+- **사건**으로 쌓인 강화는 제단이 없어도 남았다 (2.3 그대로). 통장의 다른 칸에 있기 때문이다.
+
+마지막 줄에서 공격력이 또 오른 것은, 제단이 **자기가 부서진 사건**에도 한 번 반응해서다. 부서진 기물은 다른 사건에는 반응하지 않는다. `RunningTrigger.cs:56`
+
+
+## 7. 스탯의 특별한 모습: 순간 고치기
+
+어떤 효과는 숫자를 미리 걸어 둘 수 없다. **쏘거나 맞는 바로 그 순간**에 끼어들어야 한다.
+
+"상태이상에 걸린 적에게만 피해 +40%"는 누구를 쏘는지 알아야 하고, "쓰러질 피해를 버틴다"는 쓰러진 뒤에는 늦다.
+
+이런 효과도 **스탯과 똑같이 은행이 통장에 넣어 둔다.** 다른 점은 숫자가 아니라 효과 자체를 넣어 뒀다가, 그 순간에 꺼내 부른다는 것이다.
+
+```
+① 쪽지를 새로 쓴다         hitDraft.Reset(body)
+② 통장의 효과들에게 돌린다   body.EffectAccount.ModifyHit(hitDraft)     효과 A가 고침 → 효과 B가 고침
+③ 적힌 대로 한다           hitDraft.Rate 를 피해에 곱한다
+```
 
 | 쪽지 | 순간 | 효과가 적을 수 있는 것 |
 |---|---|---|
-| `AttackDraft` (`AttackDraft.cs:9`) | 쏠 때 | 더할 값·곱할 배율, 발 수, 행동력 할인, 대신 낼 체력, 마지막 공격인지 |
+| `AttackDraft` (`AttackDraft.cs:9`) | 쏠 때 | 더할 값, 곱할 배율, 발 수, 행동력 할인, 대신 낼 체력, 마지막 공격인지 |
 | `HitDraft` (`HitDraft.cs:4`) | 맞을 때 | 받는 피해 배율, 나눠 받을 기물, 한 번 버티는지 |
 | `HealDraft` (`HitDraft.cs:28`) | 회복할 때 | 줄어들 회복, 넘치면 보호막이 되는지 |
 
 
-### 예: 쌍도끼 투기장 "쓰러질 피해를 한 번 버티고, 그 뒤 피해 +100%"
+### 예: 쌍도끼 투기장 "쓰러질 피해를 한 번 버티고, 그 뒤 피해가 는다"
 
-**효과 클래스 하나**에 모든 내용이 들어 있다 (`HitPassives.cs:39`).
+**효과 클래스 하나**에 모든 내용이 들어 있다. `HitPassives.cs:36`
 
 ```csharp
 public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
 {
-    draft.Survives = true;                                          // 맞을 때: "버틴다"고 적는다
+    draft.IsSurviving = true;
 }
 
 public override void ModifyAttack(AttackDraft draft, double scale)
 {
-    if (draft.HasSurvived) draft.Add(EStatType.Damage, bonus * scale);   // 쏠 때: 버틴 병사면 세게
+    if (draft.HasSurvived) draft.Add(EStatType.Damage, bonus * scale);
 }
 ```
 
-
-**맞을 때**: `Unit.ApplyDamage` (`Unit.cs:234`)
-
-```csharp
-hitDraft.Begin(this);                                        // ① 쪽지를 새로 쓰고
-Part.Rules.ModifyHit(hitDraft);                                    // ② 효과들이 고치고
-if (!standUsed && hitDraft.Survives && amount - shield >= Hp)   // ③ 적힌 대로 한다
-{
-    standUsed = true;
-    amount = shield + System.Math.Max(0d, Hp - 1d);     // 체력 1이 남을 만큼만 맞는다
-}
-```
-
-
-**쏠 때**: `UnitAttacker.TryAttack` (`UnitAttacker.cs:32`)
+**맞을 때** 병사가 쪽지를 보고 따른다. `Unit.cs:254`
 
 ```csharp
-attackDraft.Begin(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
-attackDraft.HasSurvived = hasSurvived;            // 병사는 사실만 적는다
-self.Part.Rules.ModifyAttack(attackDraft);        // 효과가 그 사실을 보고 고친다
+hitDraft.Reset(this);
+EffectAccount.ModifyHit(hitDraft);
+double shield = Stats.GetValue(EStatType.Shield);
+if (!isStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)
 ```
 
-병사 코드에는 "쌍도끼 투기장"이 나오지 않는다. "버텼는지"를 적고, 적힌 대로 할 뿐이다.
+**쏠 때** 병사는 "버텼다"는 사실만 적고, 효과가 그것을 보고 고친다. `UnitAttacker.cs:32`
 
-자폭 병사도 같다. 효과가 "마지막 공격"(`IsLast`)이라고 적으면 병사는 `IsSpent`만 켜 두고(`UnitAttacker.cs:41`), 날아가던 공격이 닿은 뒤에 쓰러진다(`Unit.cs:132`). 먼저 쓰러지면 공격도 함께 사라져 피해가 들어가지 않기 때문이다.
+```csharp
+attackDraft.Reset(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
+attackDraft.HasSurvived = hasSurvived;
+self.EffectAccount.ModifyAttack(attackDraft);
+```
+
+병사 코드에는 "쌍도끼 투기장"이 나오지 않는다.
 
 
 ### 포탑이 한 발을 쏘는 순서
 
-`Turret.Tick` (`Turret.cs:183`)
+`Turret.cs:186`
 
 ```
-CanShoot       쏠 수 있나?  (부서짐·기절·HoldsFire)
-   ▼
-FindTarget     누구를 노리나?  (표식 → Aim → 가까운 공중군 → 가까운 적)
-   ▼
-PrepareShot    쪽지를 쓰고 효과들이 고친다            ← ModifyAttack이 불리는 곳
-   ▼
+CanShoot       쏠 수 있나?  (부서짐, 기절, HoldsFire)
+   v
+FindTarget     누구를 노리나?  (통장의 Aim도 본다)
+   v
+PrepareShot    쪽지를 쓰고 통장의 효과들이 고친다      <- ModifyAttack
+   v
 TryPay         행동력을 낸다, 모자라면 HpCost만큼 체력으로
-   ▼
-Shoot          쪽지에 적힌 피해·발 수로 쏜다
-   ▼
-Raise(Fired)   "쐈다"고 사건 줄에 넣는다              ← 여기서 "사건"으로 이어진다
+   v
+Shoot          쪽지에 적힌 피해와 발 수로 쏜다
+   v
+Raise(Fired)   "쐈다"고 사건 줄에 넣는다               <- 여기서 사건 효과로 이어진다
 ```
 
 
 ### 기물이 한 대 맞는 순서
 
-`Wagon.Strike` (`Wagon.cs:239`)
+`Wagon.cs:232`
 
 ```
 무적인가?            맞으면 끝
-   ▼
-반사 (ReflectChance) 확률에 걸리면 돌려주고 끝
-   ▼
-회피 (Evasion)       확률에 걸리면 피하고 끝
-   ▼
-쪽지를 쓰고 고친다   hitDraft.Begin → ModifyHit            ← 검은 죽음, 속죄의 벽
-   ▼
+   v
+반사 ReflectChance   통장에서 꺼낸 확률에 걸리면 돌려주고 끝
+   v
+회피 Evasion         통장에서 꺼낸 확률에 걸리면 피하고 끝
+   v
+쪽지를 쓰고 고친다   hitDraft.Reset -> ModifyHit
+   v
 받는 피해 배율       hitDraft.Rate × 기물의 DamageTaken
-   ▼
-Guard                한도(DamageCap)로 자르고, hitDraft.Guardian이 나눠 받는다
-   ▼
-Absorb               보호막 → 체력 순서로 깎인다
-   ▼
-RaiseHit             "맞았다·명중했다·처치했다"를 사건 줄에 넣는다
+   v
+Guard                통장의 DamageCap으로 자르고, 대신 받을 기물이 있으면 나눈다
+   v
+체력을 깎는다        보호막 -> 체력 순서
+   v
+사건을 넣는다        "맞았다, 명중했다, 처치했다"        <- 여기서 사건 효과로 이어진다
 ```
-
-
-## 7. 한 기물이 두 방법을 함께 쓰는 모습
-
-역병 가마솥은 사건과 고치기를 함께 쓴다.
-
-```
-능력(사건)     3초마다  →  적 앞줄에 독·역병을 건다
-
-규칙(고치기)   모든 적 기물  →  부식돼 있으면 회복 -10%
-```
-
-규칙 쪽을 보자. 범위가 `Enemies`라서 **상대 마차의** `RulesOn`이 이 규칙을 찾아 상대 기물의 `effects`에 넣는다.
-
-상대 기물이 회복하려는 순간 `PartBody.Restore` (`PartBody.cs:239`)가 쪽지를 돌리고, `CorrodeHealCutPassive` (`HitPassives.cs:120`)이 이렇게 고친다.
-
-```csharp
-if (draft.Target.Status.Has(EStatus.Corrode)) draft.Cut += ratio;
-```
-
-가마솥이 부서지면 상대 마차가 규칙을 다시 계산하고(`DuelController.cs:401`), `IsBroken`이라 걸리지 않게 된다.
 
 
 ## 8. 새 기물을 만들 때
@@ -520,17 +662,16 @@ if (draft.Target.Status.Has(EStatus.Corrode)) draft.Cut += ratio;
 먼저 **언제**인지만 정하면 길이 나온다.
 
 ```
-늘 그런가?                       → 규칙 + StatPassive          코드 없음
-어떤 공격만 세지나?              → 규칙 + AttackBonusPassive    코드 없음
-누구를 노리는지 바뀌나?          → 규칙 + AimPassive            코드 없음
-무슨 일이 일어난 "뒤"인가?       → 능력 (사건 고르고 효과 고르기)   대부분 코드 없음
-쏘거나 맞는 "그 순간"인가?       → PassiveEffect를 새로 만들어 ModifyAttack·ModifyHit 하나만 채움
+늘 그런가?                       -> 패시브 + StatPassive           코드 없음
+어떤 공격만 세지나?              -> 패시브 + AttackBonusPassive     코드 없음
+누구를 노리는지 바뀌나?          -> 패시브 + AimPassive             코드 없음
+무슨 일이 일어난 "뒤"인가?       -> 능력 (사건 고르고 효과 고르기)   대부분 코드 없음
+쏘거나 맞는 "그 순간"인가?       -> PassiveEffect를 새로 만들어 ModifyAttack이나 ModifyHit 하나만 채움
 ```
-
 
 **새 코드가 필요할 때 손대는 곳은 한 군데다.**
 
-예를 들어 "맞을 때 10% 확률로 피해 절반"이라면 `HitPassives.cs`에 클래스 하나를 더한다.
+예를 들어 "맞을 때 10% 확률로 피해 절반"이라면 `HitPassives.cs`에 클래스 하나를 더한다. (아래는 예시라 실제 코드에는 없다)
 
 ```csharp
 [Serializable]
@@ -547,39 +688,39 @@ public class LuckyGuardPassive : PassiveEffect
 }
 ```
 
-포탑·병사·요새 코드는 건드리지 않는다. 기물 편집기에서 규칙의 효과로 고르면 바로 걸린다.
+은행·포탑·병사·마차 코드는 건드리지 않는다. 기물 편집기에서 패시브의 효과로 고르면 바로 걸린다.
 
 
 ## 9. 무엇이 어디로 갔나 (예전 ETrait 41종)
 
 예전에는 `ETrait`라는 이름표를 기물에 붙이고, 포탑·병사·요새 곳곳에서 `if (이름표가 있으면)`으로 확인했다. 그래서 효과 하나를 이해하려면 여러 파일을 뒤져야 했다.
 
-지금은 이름표가 없다. 모두 세 방법 중 하나로 옮겼다.
+지금은 이름표가 없다. 모두 스탯, 사건, 순간 고치기 중 하나로 옮겼다.
 
 | 예전 이름표 | 지금 | 방법 |
 |---|---|---|
-| UnitShield, UnitLeech, UnitRegen, Frenzy | 병사 스탯 `ShieldRate`, `Leech`, `RegenRate`, `Frenzy` | 숫자 |
-| SquadSize, SpawnHaste, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `SpawnHaste`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 숫자 |
-| Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 숫자 |
-| HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassive` (+ 이동 속도, `SpawnsBehind`) | 숫자(성질) |
-| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerPassive`, `WideReachPassive`, `CopyNeighborPassive`, `BorrowStatusPassive`, `SellPriceGrowthPassive` (`PlacedPassives.cs`) | 숫자(성질) |
+| UnitShield, UnitLeech, UnitRegen, Frenzy | 병사 스탯 `ShieldRate`, `Leech`, `RegenRate`, `Frenzy` | 스탯 |
+| SquadSize, SpawnHaste, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `SpawnHaste`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 스탯 |
+| Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 스탯 |
+| HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassive` (+ 이동 속도, `SpawnsBehind`) | 스탯(성질) |
+| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerPassive`, `WideReachPassive`, `CopyNeighborPassive`, `BorrowStatusPassive`, `SellPriceGrowthPassive` (`PlacedPassives.cs`) | 스탯(성질) |
 | SpawnGuard, Sprint, Veteran, Gather | 능력 "병사가 나오면 …" | 사건 |
 | DreadAura | 능력 "0.5초마다 …" | 사건 |
-| BloodPay, SelfDestruct, Overheat | `ModifyAttack` | 고치기 |
-| DamageShare, LastStand, PoisonFrailty | `ModifyHit` | 고치기 |
-| Wither, OverhealShield | `ModifyHeal` | 고치기 |
-| StatusProxy | `RedirectStatus` | 고치기 |
+| BloodPay, SelfDestruct, Overheat | `ModifyAttack` | 순간 고치기 |
+| DamageShare, LastStand, PoisonFrailty | `ModifyHit` | 순간 고치기 |
+| Wither, OverhealShield | `ModifyHeal` | 순간 고치기 |
+| StatusProxy | `RedirectStatus` | 순간 고치기 |
 
 
 ## 10. 코드를 읽는 순서
 
-처음 읽는다면 이 순서를 권한다. 앞의 것을 알면 뒤의 것이 쉽게 읽힌다.
+처음 읽는다면 이 순서를 권한다. 앞의 것을 알면 뒤의 것이 쉽게 읽힌다. 모두 `Wagon/` 아래다.
 
-1. `Rules/PassiveAbility.cs`: 누구에게 거는지
-2. `Rules/PassiveEffect.cs`: 끼어들 수 있는 순간들
-3. `Layout/PassiveResolver.cs`의 `Refresh`부터 `RulesOn`까지: 실제로 거는 곳
-4. `Rules/HitPassives.cs`의 `SurviveOncePassive`: 고치기 예 하나
-5. `Army/UnitAttacker.cs`의 `TryAttack`과 `Army/Unit.cs`의 `ApplyDamage`: 쪽지를 쓰고 따르는 곳
-6. `Abilities/Runtime/DuelEventQueue.cs`: 사건 줄
-7. `Abilities/Runtime/TriggerRunner.cs`의 `Handle` → `TryFire` → `Apply`: 사건을 처리하는 순서
-8. `Abilities/Runtime/RunningTrigger.cs`: 능력 하나가 발동할지 정하는 곳
+1. `Abilities/EffectAccount.cs`: 통장에 무엇이 들어 있는지
+2. `Abilities/EffectBank.cs`의 `RefreshPassives`부터 `PassivesOn`까지: 통장을 채우는 곳
+3. `Turret/Turret.cs`의 `CollectBonuses`: 스탯과 사건이 합쳐지는 곳
+4. `Runner/Wagon.cs`의 `HandlePartHit`부터 `Guard`까지: 맞을 때 꺼내 쓰는 곳
+5. `Abilities/Trigger/Runtime/DuelEventQueue.cs`: 사건 줄
+6. `Abilities/Trigger/Runtime/TriggerRunner.cs`의 `Handle` → `TryFire` → `Apply`: 사건을 처리하는 순서
+7. `Abilities/Trigger/Effects/Support/StatBoostEffect.cs`: 사건이 강화를 넣는 곳
+8. `Abilities/Passive/Effects/HitPassives.cs`의 `SurviveOncePassive`: 순간 고치기 예 하나

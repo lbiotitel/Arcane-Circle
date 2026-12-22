@@ -8,13 +8,21 @@
 
 포탑 하나 = 자리표(`PlacedPart`) + 몸(`PartBody`) + 하는 일(`Turret`)
 
-자리표에는 쪽지 두 장이 붙어 있다. 걸린 규칙(`AppliedPassives`)과 지금 상태(`PartDuelState`)다.
+연습용 자리표에는 쪽지 두 장이 붙어 있다. 걸린 효과(`PartRules`)와 지금 상태(`PartDuelState`)다.
+
+실제 게임에서는 걸린 효과를 자리표에 붙이지 않는다. 은행(`EffectBank`)이 기물마다 통장(`EffectAccount`)을 하나씩 보관하고, 필요할 때 꺼내 본다.
 
 ## 클래스 그림
 
 ```
-Turret ──> PartBody ──> PlacedPart ◆──> AppliedPassives    피해 한도
- 쏜다       맞는다        이름, 자리  ◆──> PartDuelState   부서졌나
+연습용
+Turret ──> PartBody ──> PlacedPart ◆──> PartRules         피해 한도
+ 쏜다       맞는다        이름, 자리  ◆──> PartDuelState     부서졌나
+
+실제
+Turret ──> PartBody ──> PlacedPart ◆──> PartDuelState     부서졌나
+               |
+               └──────> EffectBank ◆──> EffectAccount     피해 한도 (기물마다 하나)
 ```
 
 ## 예: 수호석 옆 포탑이 두 번 맞는다
@@ -47,16 +55,16 @@ enemy.Hit(DAMAGE);
 ## 왜 나눴나
 
 - 자리표는 판이 바뀌어도 남는다. 몸은 화면에 세울 때 만든다.
-- 규칙은 조립이 바뀌거나 기물이 부서질 때 다시 계산한다. 상태는 맞을 때 바뀐다.
+- 걸린 효과는 조립이 바뀌거나 기물이 부서질 때 다시 계산한다. 상태는 맞을 때 바뀐다.
 - 막사는 `Turret` 자리에 `Barracks`를 끼우면 된다. 벽은 그 자리가 비어 있다.
 
 ## 실제 코드와 다른 점
 
 | 연습용 | 실제 |
 |---|---|
-| `PartBody.Hit`이 한도를 본다 | `Wagon.Strike`(`Wagon.cs:206`)와 `Wagon.Guard`(`Wagon.cs:326`)가 보고, 몸은 `Absorb`로 깎기만 한다 |
-| `Rules.DamageCap` | `Rules.Get(EStatType.DamageCap)` |
-| 한도를 손으로 15, 0으로 바꾼다 | `WagonLayout.RefreshRules`(`WagonLayout.cs:297`)가 계산한다 |
+| `PartBody.Hit`이 한도를 본다 | `Wagon.Strike`(`Wagon.cs:261`)와 `Wagon.Guard`(`Wagon.cs:279`)가 보고, 몸은 `Absorb`로 깎기만 한다 |
+| 자리표의 쪽지 `Part.Rules.DamageCap` | 은행의 통장 `body.EffectAccount.Get(EStatType.DamageCap)` |
+| 한도를 손으로 15, 0으로 바꾼다 | `EffectBank.RefreshPassives`(`EffectBank.cs:63`)가 계산한다 |
 | `Turret`을 바로 만든다 | 몸이 `IPartAction`으로 포탑이나 막사를 든다 |
 
 뺀 것: 막사, 상태이상, 강화, 사건, 행동력. 실제 효과의 흐름은 `EffectFlow.md`에 있다.

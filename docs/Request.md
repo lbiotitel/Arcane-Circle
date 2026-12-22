@@ -12,8 +12,8 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
-### [biotite → hoon] main에 biotite를 합칠 때 시뮬레이션 두 줄 수정 (2026-12-21)
-- 내용: `WagonLayout`을 역할별로 나누면서 메서드 두 개의 자리가 바뀌었다. biotite 브랜치를 합칠 때 같이 고쳐 달라 (합치기 전에 고치면 main이 컴파일되지 않는다). (1) `layout.GetFusable(...)` → `layout.Fusion.GetFusable(...)` (2) `layout.IsChassis(...)` → `layout.Board.IsChassis(...)`. 또 기물 효과 클래스 이름이 모두 바뀌었고 옛 이름을 이어 주는 표시도 지웠다. 아직 푸시하지 않은 기물·종족 에셋이 있으면 합치기 전에 알려 달라
+### [biotite → hoon] main에 biotite를 합칠 때 시뮬레이션 네 줄 수정 (2026-12-21, 2026-12-22 추가)
+- 내용: `WagonLayout`을 역할별로 나누면서 메서드 두 개의 자리가 바뀌었고, 대결을 맡는 `RunnerDuel`의 이름도 바꿨다. biotite 브랜치를 합칠 때 같이 고쳐 달라 (합치기 전에 고치면 main이 컴파일되지 않는다). (1) `layout.GetFusable(...)` → `layout.Fusion.GetFusable(...)` (2) `layout.IsChassis(...)` → `layout.Board.IsChassis(...)` (3) `RunnerDuel` → `DuelController` (4) `duel.EnemyWagon.Animation` → `duel.EnemyWagonController.Animation`. 또 기물 효과 클래스 이름이 모두 바뀌었고 옛 이름을 이어 주는 표시도 지웠다. 아직 푸시하지 않은 기물·종족 에셋이 있으면 합치기 전에 알려 달라
 - 관련 파일: `hoon/Sim/RunBot.cs`, `hoon/Sim/SimRunner.cs`
 
 ### [biotite → hoon] 비동기 PvP용 배치 올리기·상대 받기 (2026-12-16)
