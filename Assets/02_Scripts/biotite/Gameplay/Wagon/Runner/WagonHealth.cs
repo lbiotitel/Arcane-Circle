@@ -68,14 +68,14 @@ namespace WagonSystem
             hpScale = total > 0d ? maxHp / total : 0d;
             chassisMax = chassisBase * hpScale;
             chassisHp = chassisMax;
-            foreach (PartBody body in lineup.All) body.Repair(body.Part.MaxHp * hpScale, hpScale);
+            foreach (PartBody body in lineup.All) body.Repair(body.EffectAccount.MaxHp * hpScale, hpScale);
             stats.Increase(EStatType.Hp, maxHp);
         }
 
         /// <summary>싸우는 중 바뀐 기물 최대 체력을 몸과 마차 최대 체력에 반영한다.</summary>
         public void RefreshPartHp()
         {
-            foreach (PartBody body in lineup.All) body.SetMaxHp(body.Part.MaxHp * hpScale);
+            foreach (PartBody body in lineup.All) body.SetMaxHp(body.EffectAccount.MaxHp * hpScale);
             double gained = SumPartHp() - partHpSum;
             stats.RemoveModifier(duelHpSource);
             if (Math.Abs(gained) > 0.001d) stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, gained), duelHpSource);
@@ -189,7 +189,7 @@ namespace WagonSystem
         private double SumPartHp()
         {
             double sum = 0d;
-            foreach (PartBody body in lineup.All) sum += body.Part.MaxHp;
+            foreach (PartBody body in lineup.All) sum += body.EffectAccount.MaxHp;
             return sum;
         }
 

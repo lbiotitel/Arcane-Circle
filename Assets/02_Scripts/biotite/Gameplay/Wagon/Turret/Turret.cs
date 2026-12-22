@@ -107,9 +107,9 @@ namespace WagonSystem
         private void CollectBonuses()
         {
             bonuses.Clear();
-            if (!Part.Data.IsTower) Part.AppendStats(bonuses);
-            Part.Boosts.AppendTo(bonuses);
-            layout.Passives.GetReceivedBonuses(Part, bonuses);
+            if (!Part.Data.IsTower) body.EffectAccount.AppendOwnStats(bonuses);
+            body.Boosts.AppendTo(bonuses);
+            body.EffectBank.GetReceivedBonuses(layout.Board, Part, bonuses);
             bonuses.RemoveAll(stat => !StatRoute.ReachesTurret(stat.Type));
         }
 
@@ -233,7 +233,7 @@ namespace WagonSystem
         /// <returns>쏠 수 있는지</returns>
         private bool CanShoot()
         {
-            return isFiring && !Part.PartDuelState.Status.HasFlag(EStatusFlag.StopsAction) && Part.Applied.Get(EStatType.HoldsFire) <= 0d;
+            return isFiring && !Part.PartDuelState.Status.HasFlag(EStatusFlag.StopsAction) && body.EffectAccount.Get(EStatType.HoldsFire) <= 0d;
         }
 
         /// <summary>한 발의 행동력을 낸다 (모자라면 패시브에 따라 자기 체력을 낸다).</summary>
@@ -297,7 +297,7 @@ namespace WagonSystem
             attackDraft.SinceCritical = sinceCritical;
             attackDraft.Chain = chain + 1;
             if (target is Unit flyer && flyer.IsAirborne) attackDraft.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
-            Part.Applied.ModifyAttack(attackDraft);
+            body.EffectAccount.ModifyAttack(attackDraft);
         }
 
         /// <summary>이번 공격이 치명타인지 정한다.</summary>
@@ -336,7 +336,7 @@ namespace WagonSystem
             if (Role == ETurretRole.AntiUnit) hostile = null;   // 대인은 기물을 노리지 않는다
             PartBody marked = hostile?.Lineup.FindTargeted();
             if (marked != null) return marked;
-            ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Applied.Aim) : null;
+            ITargetable aimed = hostile != null ? hostile.FindAimed(body.EffectAccount.Aim) : null;
             if (aimed != null) return aimed;
             float range = (float)Stats.GetValue(EStatType.AttackRange);
             Entity flyer = FindNearest(Position, range, true);

@@ -15,6 +15,8 @@ namespace WagonSystem
         public override Transform CastPoint => hand;
 
         public PlacedPart Part { get; private set; }           // 내보낸 기물
+        private EffectBank effectBank;                         // 내보낸 기물의 효과를 꺼낼 은행
+        public EffectAccount EffectAccount => effectBank.Of(Part);   // 내보낸 기물의 효과 통장
         public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
         public PartBody OwnerBody { get; set; }              // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
         public bool IsMain { get; private set; }               // 막사가 부대로 내보낸 병사인지
@@ -63,12 +65,14 @@ namespace WagonSystem
         /// <param name="targets">노릴 상대 전투원 목록</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="strength">공격력·체력 배율</param>
+        /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, DuelEventQueue duelEventQueue)
+        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
         {
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
             Part = part;
+            this.effectBank = effectBank;
             Piece = piece;
             BonusStats = bonuses;
             targeting = new UnitTargeting(this, targets);
@@ -251,7 +255,7 @@ namespace WagonSystem
         {
             if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible) || Random.value < Stats.GetValue(EStatType.Evasion)) return;
             hitDraft.Reset(this);
-            Part.Applied.ModifyHit(hitDraft);
+            EffectAccount.ModifyHit(hitDraft);
             double shield = Stats.GetValue(EStatType.Shield);
             if (!isStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)
             {

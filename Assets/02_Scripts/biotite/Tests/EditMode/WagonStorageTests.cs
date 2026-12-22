@@ -16,7 +16,7 @@ namespace RunSystem.Tests
         public void SetUp()
         {
             piece = CreatePiece(EWagonPartKind.Armor);
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
         }
 
         // 만든 기물을 지운다
@@ -32,14 +32,14 @@ namespace RunSystem.Tests
         {
             PlacedPart part = Place(new Vector2Int(2, 2));
             for (int i = 0; i < 3; i++) layout.Grow();
-            part.Boosts.AddRun(new StatModifier(EStatType.Attack, EStatModType.Flat, 5d));
+            layout.EffectBank.Of(part).PartBoosts.AddRun(new StatModifier(EStatType.Attack, EStatModType.Flat, 5d));
 
             Assert.IsTrue(layout.TryUninstall(part));
             Assert.IsTrue(layout.TryInstall(0, new Vector2Int(3, 3), 1));
 
             PlacedPart again = layout.Placed[0];
             Assert.AreEqual(4, again.Growth);
-            Assert.AreEqual(5d, again.Boosts.Run[0].Value);
+            Assert.AreEqual(5d, layout.EffectBank.Of(again).PartBoosts.Run[0].Value);
             Assert.AreEqual(0, layout.Storage.Count);
         }
 

@@ -19,6 +19,7 @@ namespace WagonSystem
         private readonly Wagon wagon;                        // 병사에게 피해·치명타 성장분을 주는 마차
         private readonly IReadOnlyList<Entity> hostiles;     // 상대 진영 전투원
         private readonly List<Entity> allies;                // 우리 진영 전투원, 살아 있는 병사를 넣고 뺀다
+        private readonly EffectBank effectBank;               // 내보낸 기물의 효과를 꺼낼 은행
         private readonly DuelEventQueue duelEventQueue;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
 
         private readonly List<Unit> alive = new List<Unit>();
@@ -35,13 +36,15 @@ namespace WagonSystem
         /// <param name="wagon">공격력을 줄 마차</param>
         /// <param name="hostiles">상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원</param>
+        /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, DuelEventQueue duelEventQueue)
+        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, EffectBank effectBank, DuelEventQueue duelEventQueue)
         {
             this.prefab = prefab;
             this.wagon = wagon;
             this.hostiles = hostiles;
             this.allies = allies;
+            this.effectBank = effectBank;
             this.duelEventQueue = duelEventQueue;
         }
 
@@ -59,9 +62,10 @@ namespace WagonSystem
         {
             if (!HasRoom) return null;
             Wagon hostile = Wagon.FindAlive(hostiles);
-            EUnitMove move = MoveOf(owner, piece);
+            EffectAccount account = effectBank.Of(owner);
+            EUnitMove move = MoveOf(account, piece);
             bool isWalker = move == EUnitMove.Ground;
-            bool isAmbush = isMain && hostile != null && owner.Applied.Get(EStatType.SpawnsBehind) > 0d;
+            bool isAmbush = isMain && hostile != null && account.Get(EStatType.SpawnsBehind) > 0d;
             bool isGated = isWalker && !isAmbush && Gate != null && IsAboard(position);
             position = PickSpawnPoint(position, hostile, isWalker, isAmbush, isGated);
             Vector3 offset = PickSpread(isGated);
@@ -71,7 +75,7 @@ namespace WagonSystem
                 : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y);
             unit.SetMover(mover);
             unit.GetComponent<UnitVisual>().SetLook(piece, size, move);
-            unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, duelEventQueue);
+            unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, effectBank, duelEventQueue);
             unit.OwnerBody = wagon.Lineup.Find(owner);
             ApplyStartStats(unit);
             Join(unit);
@@ -173,7 +177,7 @@ namespace WagonSystem
                 alive.Remove(unit);
                 Remove(unit);
             }
-            Spawn(part, part.UnitPiece, bonuses, new Vector3(point.x, wagon.Position.y, point.z), rotation, false, GIANT_SIZE, strength);
+            Spawn(part, effectBank.Of(part).UnitPiece, bonuses, new Vector3(point.x, wagon.Position.y, point.z), rotation, false, GIANT_SIZE, strength);
         }
 
         /// <summary>그 막사가 부대로 내보내 아직 싸우는 병사인지 확인한다.</summary>
@@ -197,7 +201,7 @@ namespace WagonSystem
         /// <returns>병사 하나의 스탯</returns>
         public StatContainer PreviewStats(PlacedPart barracks, StatContainer bonuses)
         {
-            BarracksPieceData piece = barracks.UnitPiece;
+            BarracksPieceData piece = effectBank.Of(barracks).UnitPiece;
             CollectStats(piece, bonuses);
             return Unit.PreviewStats(piece, stats);
         }
@@ -228,13 +232,13 @@ namespace WagonSystem
         }
 
         /// <summary>병사가 걸어갈지 날아갈지 정한다: 막사가 부르면 그 막사의 이동, 다른 기물이 부르면 지상군이다.</summary>
-        /// <param name="owner">부른 기물</param>
+        /// <param name="owner">부른 기물의 효과 통장</param>
         /// <param name="piece">병사의 모습을 가진 막사 기물</param>
         /// <returns>병사의 이동</returns>
-        public static EUnitMove MoveOf(PlacedPart owner, BarracksPieceData piece)
+        public static EUnitMove MoveOf(EffectAccount owner, BarracksPieceData piece)
         {
             if (owner == null) return piece.UnitMove;
-            if (owner.Data.Kind != EWagonPartKind.Barracks) return EUnitMove.Ground;
+            if (owner.Part.Data.Kind != EWagonPartKind.Barracks) return EUnitMove.Ground;
             return owner.UnitPiece != null ? owner.UnitPiece.UnitMove : piece.UnitMove;
         }
 

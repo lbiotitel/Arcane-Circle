@@ -32,8 +32,9 @@ namespace UISystem
         /// <returns>위에서부터 보일 구역</returns>
         public static List<TooltipBlock> Blocks(WagonLayout layout, PlacedPart part, StatContainer combat, double energyRegen)
         {
-            List<TooltipBlock> blocks = Effects(part.Data, part.Applied.Power);
-            if (!part.Data.IsPlank) blocks.Add(CombatStats(part, combat, energyRegen));
+            EffectAccount account = layout.EffectBank.Of(part);
+            List<TooltipBlock> blocks = Effects(part.Data, account.Power);
+            if (!part.Data.IsPlank) blocks.Add(CombatStats(account, combat, energyRegen));
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
             AddKeywords(blocks, part.Data);
@@ -156,19 +157,19 @@ namespace UISystem
         }
 
         /// <summary>놓인 기물의 지금 능력치 구역을 만든다.</summary>
-        /// <param name="part">놓인 기물</param>
+        /// <param name="account">놓인 기물의 효과 통장</param>
         /// <param name="combat">전투 스탯, 없으면 null</param>
         /// <param name="energyRegen">요새의 초당 행동력 회복</param>
         /// <returns>이름과 값 구역</returns>
-        private static TooltipBlock CombatStats(PlacedPart part, StatContainer combat, double energyRegen)
+        private static TooltipBlock CombatStats(EffectAccount account, StatContainer combat, double energyRegen)
         {
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
-            StatRows(names, values, part.Data, combat, energyRegen);
-            AddRow(names, values, "hp", "체력", $"{part.MaxHp:0.#}");
-            if (part.Applied.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{part.Applied.Thorns:0.#}");
-            if (part.Applied.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{part.Applied.Evasion * 100d:0.#}%");
-            return StatBlockOf(names, values, (part.Data as BarracksPieceData)?.UnitIcon);
+            StatRows(names, values, account.Part.Data, combat, energyRegen);
+            AddRow(names, values, "hp", "체력", $"{account.MaxHp:0.#}");
+            if (account.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{account.Thorns:0.#}");
+            if (account.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{account.Evasion * 100d:0.#}%");
+            return StatBlockOf(names, values, (account.Part.Data as BarracksPieceData)?.UnitIcon);
         }
 
         /// <summary>상점과 설치 툴팁이 함께 쓰는 능력치 줄을 더한다 (피해 배율만 1배가 아닐 때 쓴다).</summary>
@@ -203,15 +204,15 @@ namespace UISystem
         private static string Received(WagonLayout layout, PlacedPart part)
         {
             List<(PlacedPart giver, PassiveAbility passive)> received = new List<(PlacedPart giver, PassiveAbility passive)>();
-            layout.Passives.GetReceivedPassives(part, received);
+            layout.EffectBank.GetReceivedPassives(layout.Board, part, received);
             StringBuilder text = new StringBuilder();
             foreach ((PlacedPart giver, PassiveAbility passive) in received)
             foreach (PassiveEffect effect in passive.Effects)
             {
-                string line = passive.Describe(effect, giver.Applied.Power);
+                string line = passive.Describe(effect, layout.EffectBank.Of(giver).Power);
                 if (effect is StatPassive stat)
                 {
-                    StatModifier given = stat.Evaluate(passive, layout.Board, layout.Passives.Rival, giver);
+                    StatModifier given = stat.Evaluate(passive, layout.Board, layout.EffectBank.RivalOf(layout.Board), giver);
                     if (given.Value == 0d) continue;
                     line = stat.Line(given);
                 }
@@ -223,7 +224,7 @@ namespace UISystem
                 if (giver == part || giver.PartDuelState.IsBroken) continue;
                 foreach (TriggerAbility ability in giver.Data.Abilities)
                 {
-                    if (!Receives(giver, part, ability)) continue;
+                    if (!Receives(layout.Board, giver, part, ability)) continue;
                     string line = AbilityText.ReceivedLine(ability);
                     if (line.Length > 0) text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
                 }
@@ -232,16 +233,17 @@ namespace UISystem
         }
 
         /// <summary>다른 기물의 능력이 이 기물에 걸리는지 확인한다 (그 기물 대상이면 발동 범위로 본다).</summary>
+        /// <param name="board">두 기물이 놓인 바닥판</param>
         /// <param name="giver">능력을 가진 기물</param>
         /// <param name="part">받는 기물</param>
         /// <param name="ability">능력</param>
         /// <returns>걸리는지</returns>
-        private static bool Receives(PlacedPart giver, PlacedPart part, TriggerAbility ability)
+        private static bool Receives(WagonBoard board, PlacedPart giver, PlacedPart part, TriggerAbility ability)
         {
             if (AbilityText.TargetsTriggerPart(ability))
                 return ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea != ENeighborArea.Self
-                    && PartFilter.Matches(part.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, part, ability.TriggerArea);
-            return ability.TargetArea != ENeighborArea.Self && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, part, ability.TargetArea);
+                    && PartFilter.Matches(part.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(giver, part, ability.TriggerArea);
+            return ability.TargetArea != ENeighborArea.Self && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && board.IsInArea(giver, part, ability.TargetArea);
         }
 
         /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>

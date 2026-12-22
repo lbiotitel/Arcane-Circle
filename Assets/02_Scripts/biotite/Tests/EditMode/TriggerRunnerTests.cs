@@ -45,8 +45,8 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            player = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2));
-            enemy = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2));
+            player = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), new EffectBank());
+            enemy = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), player.EffectBank);
             runner = new TriggerRunner(new DuelEventQueue());
             effect = new RecordEffect();
         }
@@ -197,12 +197,12 @@ namespace RunSystem.Tests
         {
             PlacedPart owner = Place(player, 1, 1);
             Begin();
-            owner.Boosts.AddRun(Attack(0.01d));
-            owner.Boosts.AddRun(Attack(0.01d));
-            owner.Boosts.AddDuel(Attack(0.5d), 0f);
+            player.EffectBank.Of(owner).PartBoosts.AddRun(Attack(0.01d));
+            player.EffectBank.Of(owner).PartBoosts.AddRun(Attack(0.01d));
+            player.EffectBank.Of(owner).PartBoosts.AddDuel(Attack(0.5d), 0f);
             runner.End();
             List<StatModifier> stats = new List<StatModifier>();
-            owner.Boosts.AppendTo(stats);
+            player.EffectBank.Of(owner).PartBoosts.AppendTo(stats);
             Assert.AreEqual(1, stats.Count);
             Assert.AreEqual(0.02d, stats[0].Value, 0.0001d);
         }
@@ -213,14 +213,14 @@ namespace RunSystem.Tests
         {
             PlacedPart owner = Place(player, 1, 1);
             Begin();
-            owner.Boosts.AddDuel(Attack(0.5d), 1f);
+            player.EffectBank.Of(owner).PartBoosts.AddDuel(Attack(0.5d), 1f);
             List<StatModifier> stats = new List<StatModifier>();
             runner.Tick(0.5f);
-            owner.Boosts.AppendTo(stats);
+            player.EffectBank.Of(owner).PartBoosts.AppendTo(stats);
             Assert.AreEqual(1, stats.Count);
             runner.Tick(0.6f);
             stats.Clear();
-            owner.Boosts.AppendTo(stats);
+            player.EffectBank.Of(owner).PartBoosts.AppendTo(stats);
             Assert.AreEqual(0, stats.Count);
         }
 
@@ -466,6 +466,7 @@ namespace RunSystem.Tests
             SetField(data, "abilities", new List<TriggerAbility> { new TriggerAbility(interval, 1f, effect) });
             PlacedPart part = new PlacedPart(data, new Vector2Int(1, 1), 0);
             ((List<PlacedPart>)player.Placed).Add(part);
+            player.EffectBank.Open(part);
             return part;
         }
 
@@ -480,6 +481,7 @@ namespace RunSystem.Tests
                 PartBody body = item.AddComponent<PartBody>();
                 typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, part);
                 typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
+                typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(body, layout.EffectBank);
                 bodies.Add(body);
             }
             return new DuelTeam(side, layout, null, bodies, traits);
@@ -588,6 +590,7 @@ namespace RunSystem.Tests
             SetField(data, "abilities", new List<TriggerAbility>(abilities));
             PlacedPart part = new PlacedPart(data, new Vector2Int(x, y), 0);
             ((List<PlacedPart>)layout.Placed).Add(part);
+            layout.EffectBank.Open(part);
             return part;
         }
 

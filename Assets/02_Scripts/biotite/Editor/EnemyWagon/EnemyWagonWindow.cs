@@ -110,7 +110,7 @@ namespace PieceEditor
             picked = null;
             layout = null;
             if (wagon == null) return;
-            layout = wagonData.CreateLayout();
+            layout = wagonData.CreateLayout(new EffectBank());
             lost = wagon.Restore(layout, pieces);
         }
 
@@ -251,7 +251,7 @@ namespace PieceEditor
         /// <summary>배치의 좌우를 뒤집고, 놓지 못하는 기물이 생기면 그대로 둔다.</summary>
         private void Flip()
         {
-            WagonLayout flipped = wagonData.CreateLayout();
+            WagonLayout flipped = wagonData.CreateLayout(new EffectBank());
             int failed = selected.Restore(flipped, pieces, true);
             if (failed > 0)
             {

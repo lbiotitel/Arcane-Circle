@@ -140,7 +140,7 @@ namespace RunSystem.Tests
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
-            return new RunShop(deck, wallet, new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one));
+            return new RunShop(deck, wallet, new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank()));
         }
 
         // 진열에 판자가 있는지 본다
@@ -158,7 +158,7 @@ namespace RunSystem.Tests
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
             CurrencyContainer wallet = new CurrencyContainer();
-            WagonLayout layout = new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one);
+            WagonLayout layout = new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank());
             RunShop shop = new RunShop(deck, wallet, layout);
             shop.Roll(1);
             Assert.AreEqual(RunShop.OFFER_COUNT, shop.Offers.Count);

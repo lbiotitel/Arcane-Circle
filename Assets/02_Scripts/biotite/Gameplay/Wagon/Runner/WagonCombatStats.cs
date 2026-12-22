@@ -34,8 +34,9 @@ namespace WagonSystem
             this.army = army;
             foreach (PlacedPart part in layout.Placed)
             {
-                part.Boosts.OnChanged += Refresh;
-                watched.Add(part.Boosts);
+                PartBoosts boosts = layout.EffectBank.Of(part).PartBoosts;
+                boosts.OnChanged += Refresh;
+                watched.Add(boosts);
             }
         }
 
@@ -43,7 +44,7 @@ namespace WagonSystem
         public void Refresh()
         {
             if (layout == null) return;
-            layout.Passives.Refresh();
+            layout.EffectBank.RefreshPassives(layout.Board);
             wagon.RefreshPartHp();
             wagon.Stats.RemoveModifier(boostSource);
             boostBuffer.Clear();

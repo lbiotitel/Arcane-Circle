@@ -21,10 +21,10 @@ namespace WagonSystem
         /// <param name="recipes">합체 목록</param>
         /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
         /// <returns>새로 생겼지만 자리가 안 맞아 놓지 못한 기물</returns>
-        public List<PlacedPart> Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, WagonPartData> pick)
+        public List<StoredPart> Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, WagonPartData> pick)
         {
             HashSet<PlacedPart> made = new HashSet<PlacedPart>();   // 이번에 생긴 기물, 다음 판에야 다시 합체한다
-            List<PlacedPart> homeless = new List<PlacedPart>();
+            List<StoredPart> homeless = new List<StoredPart>();
             foreach (PlacedPart part in new List<PlacedPart>(board.Placed))
             {
                 WagonPartData result = FindTransform(part, pick);
@@ -163,11 +163,12 @@ namespace WagonSystem
         /// <param name="result">새 기물</param>
         /// <param name="made">놓은 새 기물을 담을 목록</param>
         /// <param name="homeless">자리가 안 맞은 새 기물을 담을 목록</param>
-        private void Replace(List<PlacedPart> parts, WagonPartData result, HashSet<PlacedPart> made, List<PlacedPart> homeless)
+        private void Replace(List<PlacedPart> parts, WagonPartData result, HashSet<PlacedPart> made, List<StoredPart> homeless)
         {
+            PartBoosts merged = new PartBoosts();   // 재료를 내리면 통장이 없어지니 먼저 모은다
+            foreach (PlacedPart part in parts) foreach (StatModifier stat in board.EffectBank.Of(part).PartBoosts.Run) merged.AddRun(stat);
             foreach (PlacedPart part in parts) board.Remove(part);
             PlacedPart created = new PlacedPart(result, parts[0].Position, parts[0].Rotation);
-            foreach (PlacedPart part in parts) foreach (StatModifier stat in part.Boosts.Run) created.Boosts.AddRun(stat);
             foreach (PlacedPart spot in parts)
             {
                 for (int i = 0; i < 4; i++)
@@ -176,11 +177,12 @@ namespace WagonSystem
                     created.Position = spot.Position;
                     created.Rotation = (spot.Rotation + i) % 4;
                     board.Add(created);
+                    foreach (StatModifier stat in merged.Run) board.EffectBank.Of(created).PartBoosts.AddRun(stat);
                     made.Add(created);
                     return;
                 }
             }
-            homeless.Add(created);
+            homeless.Add(new StoredPart(created, merged.Run));
         }
     }
 }

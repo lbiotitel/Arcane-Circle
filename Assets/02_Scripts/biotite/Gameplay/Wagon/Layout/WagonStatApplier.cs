@@ -25,7 +25,7 @@ namespace WagonSystem
             target.RemoveModifier(source);
             foreach (PlacedPart part in layout.Placed)
             {
-                if (!part.Data.IsPlank) target.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, part.MaxHp), source);
+                if (!part.Data.IsPlank) target.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, layout.EffectBank.Of(part).MaxHp), source);
                 CollectWagonStats(layout, part);
                 foreach (StatModifier stat in buffer) target.AddModifier(stat, source);
             }
@@ -36,12 +36,13 @@ namespace WagonSystem
         /// <param name="part">놓인 기물</param>
         private void CollectWagonStats(WagonLayout layout, PlacedPart part)
         {
+            EffectAccount account = layout.EffectBank.Of(part);
             buffer.Clear();
-            part.AppendStats(buffer);
+            account.AppendOwnStats(buffer);
             buffer.RemoveAll(stat => !StatRoute.OwnStatReachesWagon(part.Data, stat.Type));
             received.Clear();
-            layout.Passives.GetReceivedBonuses(part, received);
-            part.Boosts.AppendTo(received);
+            layout.EffectBank.GetReceivedBonuses(layout.Board, part, received);
+            account.PartBoosts.AppendTo(received);
             foreach (StatModifier stat in received) if (StatRoute.ReceivedStatReachesWagon(part.Data, stat.Type)) buffer.Add(stat);
         }
     }

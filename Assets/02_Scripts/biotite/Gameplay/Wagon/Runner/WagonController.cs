@@ -114,7 +114,7 @@ namespace WagonSystem
             if (Layout != null)
             {
                 Layout.MendAll();
-                Layout.Passives.Refresh();
+                Layout.EffectBank.RefreshPassives(Layout.Board);
             }
             Wagon.Refill();
         }
@@ -150,7 +150,7 @@ namespace WagonSystem
         private void CreateArmy(IReadOnlyList<Entity> hostiles, List<Entity> allies)
         {
             Army?.Clear();
-            Army = new UnitArmy(visual.UnitPrefab, Wagon, hostiles, allies, DuelEventQueue);
+            Army = new UnitArmy(visual.UnitPrefab, Wagon, hostiles, allies, Layout.EffectBank, DuelEventQueue);
             Army.OnUnitDamaged += HandleUnitDamaged;
         }
 

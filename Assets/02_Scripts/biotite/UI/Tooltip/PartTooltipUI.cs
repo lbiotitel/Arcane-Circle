@@ -16,7 +16,7 @@ namespace UISystem
         /// <param name="wagonController">전투 스탯을 읽을 마차 모형</param>
         public void OpenUI(WagonLayout layout, PlacedPart part, WagonController wagonController)
         {
-            body.Show(part, $"{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagonController.FindBody(part)?.PartAction?.GetCombatStats(), wagonController.EnergyRegen));
+            body.Show(layout.EffectBank.Of(part), $"{PartTooltipText.SubLine(part.Data)}{(part.IsLocked ? " · 합체 잠금" : string.Empty)}", PartTooltipText.Blocks(layout, part, wagonController.FindBody(part)?.PartAction?.GetCombatStats(), wagonController.EnergyRegen));
             Place();
         }
 

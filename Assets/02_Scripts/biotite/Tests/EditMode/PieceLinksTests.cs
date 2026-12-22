@@ -16,7 +16,7 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
         }
 
         // 만든 기물을 지운다
@@ -81,7 +81,7 @@ namespace RunSystem.Tests
         public void Reach_EachArea_CountsCellsWithinLimit(ENeighborArea area, int expected)
         {
             PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
-            Assert.AreEqual(expected, PieceLinks.Reach(giver).Count);
+            Assert.AreEqual(expected, PieceLinks.Reach(new EffectAccount(giver)).Count);
         }
 
         // 앞쪽 범위는 기물이 바라보는 방향으로 두 칸이다
@@ -109,7 +109,7 @@ namespace RunSystem.Tests
         private List<Vector2Int> ReachOf(ENeighborArea area, int rotation)
         {
             PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
-            return PieceLinks.Reach(new PlacedPart(giver.Data, giver.Position, rotation));
+            return PieceLinks.Reach(new EffectAccount(new PlacedPart(giver.Data, giver.Position, rotation)));
         }
 
         // 우리 편 사건에 반응하는 능력을 만든다

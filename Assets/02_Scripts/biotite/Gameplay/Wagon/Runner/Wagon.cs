@@ -234,12 +234,12 @@ namespace WagonSystem
             bool isDirect = !context.IsStatus && context.Attacker != null;
             if (isDirect && context.HitWeight > 0) Lineup.CountTaunt(body);
             if (body.IsInvincible) return;
-            if (isDirect && Random.value < body.Part.Applied.Get(EStatType.ReflectChance))
+            if (isDirect && Random.value < body.EffectAccount.Get(EStatType.ReflectChance))
             {
                 OnReflected?.Invoke(body, context);
                 return;
             }
-            if (CanDodge(context) && Random.value < body.Part.Applied.Evasion)
+            if (CanDodge(context) && Random.value < body.EffectAccount.Evasion)
             {
                 duelEventQueue.Raise(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
                 return;
@@ -262,12 +262,12 @@ namespace WagonSystem
         {
             if (!CanTakeDamage) return;
             hitDraft.Reset(body);
-            body.Part.Applied.ModifyHit(hitDraft);
+            body.EffectAccount.ModifyHit(hitDraft);
             DamageResult rolled = DamageCalculator.Calculate(context);
             double before = Hp;
             double amount = rolled.Amount * DamageScale * hitDraft.Rate * body.Stats.GetValue(EStatType.DamageTaken);
             if (body.Hp > 0d) amount = Guard(body, amount);
-            bool isPiercing = context.Attacker is IPartAttacker attacker && attacker.Part.Applied.Get(EStatType.Piercing) > 0d;
+            bool isPiercing = context.Attacker is IPartAttacker attacker && body.EffectBank.Of(attacker.Part).Get(EStatType.Piercing) > 0d;
             bool isBroken = WagonHealth.Take(body, amount, isPiercing, Position);
             Report(body, rolled.WithAmount(before - Hp), isBroken);
         }
@@ -278,7 +278,7 @@ namespace WagonSystem
         /// <returns>맞은 기물이 받을 피해</returns>
         private double Guard(PartBody body, double amount)
         {
-            double cap = body.Part.Applied.Get(EStatType.DamageCap);
+            double cap = body.EffectAccount.Get(EStatType.DamageCap);
             if (cap > 0d) amount = Math.Min(amount, cap);
             PartBody guard = hitDraft.Guardian != null ? Lineup.Find(hitDraft.Guardian) : null;
             if (guard == null || guard.Hp <= 0d) return amount;

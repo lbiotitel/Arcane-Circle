@@ -128,7 +128,7 @@ namespace RunStates
         /// <param name="enemy">찾은 배치</param>
         private void Present(WagonSnapshot enemy)
         {
-            WagonLayout layout = context.WagonData.CreateLayout();
+            WagonLayout layout = context.WagonData.CreateLayout(context.Layout.EffectBank);
             int lost = enemy.Restore(layout, context.Pieces);
             if (lost > 0) Debug.LogWarning($"적 배치 '{enemy.Name}'에서 기물 {lost}개를 놓지 못했습니다.");
             context.Scenery.SetTheme(context.Map.ThemeOf(enemy.Faction), false);

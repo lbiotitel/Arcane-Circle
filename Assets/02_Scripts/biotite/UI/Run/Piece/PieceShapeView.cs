@@ -20,11 +20,12 @@ namespace UISystem
         private readonly List<Image> cores = new List<Image>();   // 바탕 안쪽의 기물 색
 
         /// <summary>차지하는 칸은 기물 색, 효과가 닿는 칸은 초록, 나머지는 어둡게 그린다 (범위가 있으면 기물 칸에 흰 테두리, 그 칸에도 닿으면 초록 테두리).</summary>
-        /// <param name="part">기물, 아직 안 놓은 기물이어도 된다</param>
-        public void Show(PlacedPart part)
+        /// <param name="account">기물의 효과 통장, 아직 안 놓은 기물이면 빈 통장</param>
+        public void Show(EffectAccount account)
         {
+            PlacedPart part = account.Part;
             HashSet<Vector2Int> shape = new HashSet<Vector2Int>(part.Cells);
-            HashSet<Vector2Int> reach = new HashSet<Vector2Int>(PieceLinks.Reach(part));
+            HashSet<Vector2Int> reach = new HashSet<Vector2Int>(PieceLinks.Reach(account));
             Vector2Int min = Vector2Int.zero;
             Vector2Int max = part.Data.GetSize(part.Rotation) - Vector2Int.one;
             foreach (Vector2Int cell in reach)

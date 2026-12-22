@@ -27,14 +27,15 @@ namespace WagonSystem
 
         /// <summary>놓인 기물을 옮겨 적는다.</summary>
         /// <param name="part">놓인 기물</param>
-        public PartSnapshot(PlacedPart part)
+        /// <param name="boosts">판이 끝날 때까지 남는 강화</param>
+        public PartSnapshot(PlacedPart part, IReadOnlyList<StatModifier> boosts)
         {
             pieceId = part.Data.Id;
             position = part.Position;
             rotation = part.Rotation;
             growth = part.Growth;
             keptShield = part.KeptShield;
-            boosts.AddRange(part.Boosts.Run);
+            this.boosts.AddRange(boosts);
         }
     }
 }

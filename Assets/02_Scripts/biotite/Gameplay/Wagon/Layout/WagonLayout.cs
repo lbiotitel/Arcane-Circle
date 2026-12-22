@@ -13,7 +13,7 @@ namespace WagonSystem
         private readonly List<StoredPart> storage = new List<StoredPart>();
 
         public WagonBoard Board { get; }       // 칸과 놓인 기물
-        public PassiveResolver Passives { get; }     // 기물의 패시브를 계산해 기물마다 건다
+        public EffectBank EffectBank => Board.EffectBank;   // 기물에 걸린 효과를 보관하는 은행
         public PieceFusion Fusion { get; }     // 합체와 변화
         public Vector2Int GridSize => Board.GridSize;
         public Vector2Int DriverCell => Board.DriverCell;
@@ -26,10 +26,10 @@ namespace WagonSystem
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
         /// <param name="driverCell">가운데 칸 (차대 안)</param>
-        public WagonLayout(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell)
+        /// <param name="effectBank">두 마차가 함께 쓰는 효과 은행</param>
+        public WagonLayout(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell, EffectBank effectBank)
         {
-            Board = new WagonBoard(gridSize, chassisRect, driverCell);
-            Passives = new PassiveResolver(Board);
+            Board = new WagonBoard(gridSize, chassisRect, driverCell, effectBank);
             Fusion = new PieceFusion(Board);
         }
 
@@ -70,7 +70,7 @@ namespace WagonSystem
         /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
         public void Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, WagonPartData> pick)
         {
-            foreach (PlacedPart part in Fusion.Evolve(recipes, pick)) storage.Add(new StoredPart(part));
+            storage.AddRange(Fusion.Evolve(recipes, pick));
             NotifyChanged();
         }
 
@@ -105,8 +105,8 @@ namespace WagonSystem
             if (!Board.CanPlace(data, position, rotation)) return false;
             storage.RemoveAt(storageIndex);
             PlacedPart part = new PlacedPart(data, position, rotation) { Growth = stored.Growth };
-            foreach (StatModifier stat in stored.Boosts) part.Boosts.AddRun(stat);
             Board.Add(part);
+            foreach (StatModifier stat in stored.Boosts) EffectBank.Of(part).PartBoosts.AddRun(stat);
             NotifyChanged();
             return true;
         }
@@ -123,8 +123,8 @@ namespace WagonSystem
         {
             if (!Board.CanPlace(piece, position, rotation)) return false;
             PlacedPart part = new PlacedPart(piece, position, rotation) { Growth = Mathf.Max(1, growth), KeptShield = keptShield };
-            if (boosts != null) foreach (StatModifier stat in boosts) part.Boosts.AddRun(stat);
             Board.Add(part);
+            if (boosts != null) foreach (StatModifier stat in boosts) EffectBank.Of(part).PartBoosts.AddRun(stat);
             NotifyChanged();
             return true;
         }
@@ -149,8 +149,8 @@ namespace WagonSystem
         public bool TryUninstall(PlacedPart part)
         {
             if (!Board.Placed.Contains(part) || !Board.CanLift(part)) return false;
+            storage.Add(new StoredPart(part, EffectBank.Of(part).PartBoosts.Run));   // 내리면 통장이 없어지니 먼저 옮긴다
             Board.Remove(part);
-            storage.Add(new StoredPart(part));
             NotifyChanged();
             return true;
         }
@@ -199,7 +199,7 @@ namespace WagonSystem
         /// <summary>패시브를 다시 계산한 뒤 바뀌었다고 알린다.</summary>
         private void NotifyChanged()
         {
-            Passives.Refresh();
+            EffectBank.RefreshPassives(Board);
             OnChanged?.Invoke();
         }
     }

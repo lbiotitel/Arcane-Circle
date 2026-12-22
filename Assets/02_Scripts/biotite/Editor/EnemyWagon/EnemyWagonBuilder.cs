@@ -49,7 +49,7 @@ namespace PieceEditor
         /// <returns>새 조립 모델</returns>
         public WagonLayout Build(EFaction faction, int round, double budget)
         {
-            layout = wagonData.CreateLayout();
+            layout = wagonData.CreateLayout(new EffectBank());
             gold = budget;
             plankGold = budget * PLANK_RATE;
             deck = new RunDeck(allPieces, map);
@@ -190,8 +190,8 @@ namespace PieceEditor
             foreach (PassiveAbility passive in giver.Data.Passives) if (IsNear(passive.Area) && passive.Affects(giver, receiver, layout.Board)) return true;
             foreach (TriggerAbility ability in giver.Data.Abilities)
             {
-                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;
+                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && layout.Board.IsInArea(giver, receiver, ability.TargetArea)) return true;
+                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && layout.Board.IsInArea(giver, receiver, ability.TriggerArea)) return true;
             }
             return false;
         }

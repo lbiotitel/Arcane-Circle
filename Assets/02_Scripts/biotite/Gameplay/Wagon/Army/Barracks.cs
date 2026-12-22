@@ -16,6 +16,7 @@ namespace WagonSystem
         private int pending;       // 아직 안 나온 병사 수
         private float spawnWait;   // 다음 병사까지 남은 시간 (초)
 
+        private readonly PartBody body;        // 막사의 몸
         private readonly PlacedPart part;
         private readonly Transform building;   // 막사 기물 루트
         private readonly WagonLayout layout;   // 막사가 놓인 조립 모델
@@ -34,6 +35,7 @@ namespace WagonSystem
         /// <param name="owner">병사 부대와 행동력을 가진 마차</param>
         public Barracks(PartBody body, WagonController owner)
         {
+            this.body = body;
             part = body.Part;
             building = body.transform;
             layout = owner.Layout;
@@ -62,7 +64,7 @@ namespace WagonSystem
         /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
         private void CallSquad()
         {
-            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.PartDuelState.SquadBonus + (int)part.Applied.Get(EStatType.SquadSize)));
+            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, body.EffectAccount.UnitPiece.SquadSize + part.PartDuelState.SquadBonus + (int)body.EffectAccount.Get(EStatType.SquadSize)));
             building.DOKill(true);
             building.DOPunchScale(Vector3.one * SPAWN_PUNCH, SPAWN_DURATION, 6, 0.6f).SetLink(building.gameObject);
             duelEventQueue.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
@@ -72,20 +74,20 @@ namespace WagonSystem
         /// <param name="deltaTime">프레임 시간 (초)</param>
         public void Tick(float deltaTime)
         {
-            if (!isActive || !part.UnitPiece.IsCallingSquads) return;
+            if (!isActive || !body.EffectAccount.UnitPiece.IsCallingSquads) return;
             spawnWait -= deltaTime;
             if (pending == 0 || spawnWait > 0f || !army.HasRoom) return;
             spawnWait = SPAWN_INTERVAL;
             pending--;
             RefreshStats();   // 적이 부서져도 바뀌는 보너스가 있어 내보내기 직전에 다시 모은다
-            army.Spawn(part, part.UnitPiece, UnitBonusStats, building.position, building.rotation, true);
+            army.Spawn(part, body.EffectAccount.UnitPiece, UnitBonusStats, building.position, building.rotation, true);
         }
 
         /// <summary>막사에 쌓인 강화와 다른 기물의 패시브에서 병사에게 줄 보너스를 다시 모은다.</summary>
         public void RefreshStats()
         {
             bonusBuffer.Clear();
-            layout.Passives.GetUnitBonuses(part, bonusBuffer);
+            body.EffectBank.GetUnitBonuses(layout.Board, part, bonusBuffer);
             UnitBonusStats.RemoveModifier(bonusSource);
             foreach (StatModifier bonus in bonusBuffer)
             {
@@ -116,8 +118,8 @@ namespace WagonSystem
         /// <returns>초당 행동력</returns>
         public double GetEnergyUse()
         {
-            if (!part.UnitPiece.IsCallingSquads) return 0d;
-            return part.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate;
+            if (!body.EffectAccount.UnitPiece.IsCallingSquads) return 0d;
+            return body.EffectAccount.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate;
         }
     }
 }

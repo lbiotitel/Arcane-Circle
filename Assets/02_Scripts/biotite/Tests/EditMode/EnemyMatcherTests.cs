@@ -73,7 +73,7 @@ namespace RunSystem.Tests
             Assert.IsNotEmpty(book.Wagons);
             foreach (WagonSnapshot wagon in book.Wagons)
             {
-                WagonLayout layout = data.CreateLayout();
+                WagonLayout layout = data.CreateLayout(new EffectBank());
                 Assert.AreEqual(0, wagon.Restore(layout, pieces), $"{wagon.Round}판 {wagon.Faction} {wagon.Name}");
                 foreach (PartSnapshot saved in wagon.Parts)
                     Assert.IsTrue(Exists(layout, saved), $"{wagon.Round}판 {wagon.Faction} {saved.PieceId}");
@@ -89,8 +89,8 @@ namespace RunSystem.Tests
             WagonData data = AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
             foreach (WagonSnapshot wagon in JsonUtility.FromJson<WagonSnapshotBook>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/04_Data/EnemyWagons.json").text).Wagons)
             {
-                WagonLayout normal = data.CreateLayout();
-                WagonLayout mirrored = data.CreateLayout();
+                WagonLayout normal = data.CreateLayout(new EffectBank());
+                WagonLayout mirrored = data.CreateLayout(new EffectBank());
                 wagon.Restore(normal, pieces);
                 Assert.AreEqual(0, wagon.Restore(mirrored, pieces, true));
                 foreach (PlacedPart part in normal.Placed)
@@ -107,16 +107,17 @@ namespace RunSystem.Tests
         public void Restore_AfterJson_KeepsGrownState()
         {
             WagonPartData tower = FindTower();
-            WagonLayout layout = LoadWagonData().CreateLayout();
+            WagonLayout layout = LoadWagonData().CreateLayout(new EffectBank());
             StatModifier boost = new StatModifier(EStatType.Damage, EStatModType.Flat, 2.5d);
             Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 5, 30d, new[] { boost }));
             WagonSnapshot saved = new WagonSnapshot();
             saved.Capture(layout);
-            PlacedPart restored = RestoreTower(JsonUtility.ToJson(saved), tower);
+            EffectBank effectBank = new EffectBank();
+            PlacedPart restored = RestoreTower(effectBank, JsonUtility.ToJson(saved), tower);
             Assert.AreEqual(5, restored.Growth);
             Assert.AreEqual(30d, restored.KeptShield);
-            Assert.AreEqual(1, restored.Boosts.Run.Count);
-            Assert.AreEqual(boost, restored.Boosts.Run[0]);
+            Assert.AreEqual(1, effectBank.Of(restored).PartBoosts.Run.Count);
+            Assert.AreEqual(boost, effectBank.Of(restored).PartBoosts.Run[0]);
         }
 
         // 성장 정보가 없는 옛 JSON은 갓 놓은 기물로 돌아온다
@@ -124,12 +125,13 @@ namespace RunSystem.Tests
         public void Restore_OldJson_StartsFresh()
         {
             WagonPartData tower = FindTower();
-            Vector2Int spot = FindSpot(LoadWagonData().CreateLayout(), tower);
+            Vector2Int spot = FindSpot(LoadWagonData().CreateLayout(new EffectBank()), tower);
             string json = $"{{\"parts\":[{{\"pieceId\":\"{tower.Id}\",\"position\":{{\"x\":{spot.x},\"y\":{spot.y}}},\"rotation\":0,\"level\":1}}]}}";
-            PlacedPart restored = RestoreTower(json, tower);
+            EffectBank effectBank = new EffectBank();
+            PlacedPart restored = RestoreTower(effectBank, json, tower);
             Assert.AreEqual(1, restored.Growth);
             Assert.AreEqual(0d, restored.KeptShield);
-            Assert.IsEmpty(restored.Boosts.Run);
+            Assert.IsEmpty(effectBank.Of(restored).PartBoosts.Run);
         }
 
         // 마차 초기 데이터를 읽는다
@@ -160,9 +162,9 @@ namespace RunSystem.Tests
         }
 
         // JSON 배치를 빈 마차에 펼쳐 타워를 돌려준다
-        private static PlacedPart RestoreTower(string json, WagonPartData tower)
+        private static PlacedPart RestoreTower(EffectBank effectBank, string json, WagonPartData tower)
         {
-            WagonLayout layout = LoadWagonData().CreateLayout();
+            WagonLayout layout = LoadWagonData().CreateLayout(effectBank);
             Assert.AreEqual(0, JsonUtility.FromJson<WagonSnapshot>(json).Restore(layout, new[] { tower }));
             foreach (PlacedPart part in layout.Placed) if (part.Data == tower) return part;
             return null;

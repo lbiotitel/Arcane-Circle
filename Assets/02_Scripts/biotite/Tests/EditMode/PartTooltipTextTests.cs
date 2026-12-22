@@ -151,7 +151,7 @@ namespace RunSystem.Tests
         [Test]
         public void Blocks_PlacedNextToGiver_ListsReceived()
         {
-            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4));
+            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
             Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0));
             Assert.IsTrue(layout.TryRestore(Find("cursed_coin"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0));
             TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null, 3d).First(block => block.Kind == ETooltipBlock.Received);
@@ -162,7 +162,7 @@ namespace RunSystem.Tests
         [Test]
         public void Blocks_PlacedNextToAbilityGiver_ListsReceivedAbility()
         {
-            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4));
+            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
             Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0));
             Assert.IsTrue(layout.TryRestore(Find("pilgrim_tent"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0));
             TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null, 3d).First(block => block.Kind == ETooltipBlock.Received);
@@ -174,7 +174,7 @@ namespace RunSystem.Tests
         [Test]
         public void Blocks_PlacedNextToReviver_ListsRevive()
         {
-            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4));
+            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
             Assert.IsTrue(layout.TryRestore(Find("turret"), Vector2Int.zero, 0));
             Assert.IsTrue(layout.TryRestore(Find("undying_curse"), new Vector2Int(Find("turret").GetSize(0).x, 0), 0));
             TooltipBlock received = PartTooltipText.Blocks(layout, layout.Placed[0], null, 3d).First(block => block.Kind == ETooltipBlock.Received);

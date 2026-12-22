@@ -20,7 +20,7 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
         }
 
         // 만든 것을 지운다
@@ -120,8 +120,8 @@ namespace RunSystem.Tests
             WagonPartData piece = Piece();
             SetField(piece, "stats", new List<StatModifier> { new StatModifier(EStatType.Thorns, EStatModType.Flat, 4d) });
             PlacedPart part = Place(piece, 2, 2);
-            layout.Passives.Refresh();
-            Assert.AreEqual(4d, part.Applied.Thorns, 0.0001d);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            Assert.AreEqual(4d, layout.EffectBank.Of(part).Thorns, 0.0001d);
         }
 
         // 받는 쪽에 따라 막사 건물과 병사에게 나뉘어 간다
@@ -140,8 +140,8 @@ namespace RunSystem.Tests
             Place(piece, 2, 2);
             List<StatModifier> received = new List<StatModifier>();
             List<StatModifier> forUnit = new List<StatModifier>();
-            layout.Passives.GetReceivedBonuses(layout.Placed[0], received);
-            layout.Passives.GetUnitBonuses(layout.Placed[0], forUnit);
+            layout.EffectBank.GetReceivedBonuses(layout.Board, layout.Placed[0], received);
+            layout.EffectBank.GetUnitBonuses(layout.Board, layout.Placed[0], forUnit);
             Assert.AreEqual(toPiece, received.Count);
             Assert.AreEqual(toUnit, forUnit.Count);
         }
@@ -164,11 +164,11 @@ namespace RunSystem.Tests
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
-            layout.Passives.Refresh();
+            layout.EffectBank.RefreshPassives(layout.Board);
             PartBody target = Body(20d);
             target.Status.TryAdd(given, 1d, null);
             AttackDraft draft = NewDraft(1, target);
-            layout.Placed[0].Applied.ModifyAttack(draft);
+            layout.EffectBank.Of(layout.Placed[0]).ModifyAttack(draft);
             Assert.AreEqual(1d + expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
             Assert.AreEqual(1d, draft.Get(EStatType.CritChance, 1d));
         }
@@ -314,8 +314,8 @@ namespace RunSystem.Tests
             SetField(first, "passives", new List<PassiveAbility> { Passive(new WideReachPassive()) });
             Place(first, 2, 2);
             Place(second, 3, 3);
-            layout.Passives.Refresh();
-            Assert.IsTrue(layout.Placed[0].Applied.HasWideReach);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            Assert.IsTrue(layout.EffectBank.Of(layout.Placed[0]).HasWideReach);
             layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
             Assert.AreEqual(2, layout.Placed.Count);
         }
@@ -441,9 +441,9 @@ namespace RunSystem.Tests
             SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Thorns, 2d)), Passive(cap) });
             Place(booster, 2, 2);
             PlacedPart part = Place(piece, 3, 2);
-            layout.Passives.Refresh();
-            Assert.AreEqual(4d, part.Applied.Thorns, 0.0001d);
-            Assert.AreEqual(15d, part.Applied.Get(EStatType.DamageCap), 0.0001d);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            Assert.AreEqual(4d, layout.EffectBank.Of(part).Thorns, 0.0001d);
+            Assert.AreEqual(15d, layout.EffectBank.Of(part).Get(EStatType.DamageCap), 0.0001d);
         }
 
         // 적에게 거는 패시브는 상대 기물에만 걸리고, 준 기물이 부서지면 풀린다
@@ -455,18 +455,18 @@ namespace RunSystem.Tests
             WagonPartData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(frailty, ENeighborArea.Enemies) });
             PlacedPart giver = Place(piece, 2, 2);
-            WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
             Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
-            layout.Passives.SetRival(rival.Board);
-            rival.Passives.SetRival(layout.Board);
-            layout.Passives.Refresh();
-            rival.Passives.Refresh();
+            layout.EffectBank.SetRival(layout.Board, rival.Board);
+            rival.EffectBank.SetRival(rival.Board, layout.Board);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            rival.EffectBank.RefreshPassives(rival.Board);
             PartBody poisoned = Body(20d);
             poisoned.Status.TryAdd(EStatus.Poison, 1d, giver, 0f, 20);
             Assert.AreEqual(1.5d, HitRate(rival.Placed[0], poisoned), 0.0001d);
             Assert.AreEqual(1d, HitRate(giver, poisoned), 0.0001d);
             typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(giver.PartDuelState, true);
-            rival.Passives.Refresh();
+            rival.EffectBank.RefreshPassives(rival.Board);
             Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
         }
 
@@ -481,22 +481,22 @@ namespace RunSystem.Tests
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
-            layout.Passives.Refresh();
+            layout.EffectBank.RefreshPassives(layout.Board);
             HitDraft draft = new HitDraft();
             draft.Reset(null);
-            near.Applied.ModifyHit(draft);
+            layout.EffectBank.Of(near).ModifyHit(draft);
             Assert.AreEqual(giver, draft.Guardian);
             Assert.AreEqual(0.5d, draft.GuardRatio, 0.0001d);
-            Assert.AreEqual(giver, near.Applied.RedirectStatus());
-            Assert.IsNull(far.Applied.RedirectStatus());
+            Assert.AreEqual(giver, layout.EffectBank.Of(near).RedirectStatus());
+            Assert.IsNull(layout.EffectBank.Of(far).RedirectStatus());
         }
 
         // 그 기물이 맞을 때 효과들이 정한 피해 배율을 구한다
-        private static double HitRate(PlacedPart part, PartBody target)
+        private double HitRate(PlacedPart part, PartBody target)
         {
             HitDraft draft = new HitDraft();
             draft.Reset(target);
-            part.Applied.ModifyHit(draft);
+            layout.EffectBank.Of(part).ModifyHit(draft);
             return draft.Rate;
         }
 

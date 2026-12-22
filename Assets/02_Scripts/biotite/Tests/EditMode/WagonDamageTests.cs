@@ -28,7 +28,7 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
             wagon = NewObject("Wagon").AddComponent<Wagon>();
             SetStats(wagon, CHASSIS + PART * 3d);
             wagon.JoinDuel(new DuelEventQueue(), EDuelSide.Player);
@@ -262,7 +262,7 @@ namespace RunSystem.Tests
             public void Unit_LastStand_SurvivesOnce()
         {
             Unit unit = NewUnit(30d);
-            unit.Part.Applied.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
+            unit.EffectAccount.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
             unit.TakeDamage(Damage(50d));
             Assert.AreEqual(1d, unit.Hp, 0.001d);
             unit.TakeDamage(Damage(50d));
@@ -298,7 +298,7 @@ namespace RunSystem.Tests
         private void SetPassives(int index, PassiveAbility passive)
         {
             SetField(bodies[index].Part.Data, "passives", new List<PassiveAbility> { passive });
-            layout.Passives.Refresh();
+            layout.EffectBank.RefreshPassives(layout.Board);
         }
 
         // 조립 모델의 한 줄에 기물을 놓고 그 X에 몸을 세운다
@@ -310,6 +310,7 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, layout.Placed[index]);
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
+            typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(body, layout.EffectBank);
             SetField(body, "duelEventQueue", new DuelEventQueue());
             return body;
         }
@@ -321,6 +322,8 @@ namespace RunSystem.Tests
             SetStats(unit, hp);
             unit.Refill();
             typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(unit, new PlacedPart(Piece(), Vector2Int.zero, 0));
+            SetField(unit, "effectBank", layout.EffectBank);
+            layout.EffectBank.Open(unit.Part);
             return unit;
         }
 
@@ -337,7 +340,7 @@ namespace RunSystem.Tests
         {
             WagonPartData data = Piece();
             SetField(data, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Piercing, 1d)) });
-            WagonLayout other = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            WagonLayout other = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
             Assert.IsTrue(other.TryRestore(data, new Vector2Int(2, 2), 0));
             return other.Placed[0];
         }

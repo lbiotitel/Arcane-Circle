@@ -21,7 +21,9 @@ namespace WagonSystem
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
         private StatusStatApplier statusStats;
         public StatusHolder Status => Part.PartDuelState.Status;
-        public PartBoosts Boosts => Part.Boosts;
+        public EffectBank EffectBank { get; private set; }              // 두 마차의 효과를 보관하는 은행
+        public EffectAccount EffectAccount => EffectBank.Of(Part);      // 이 기물의 효과 통장
+        public PartBoosts Boosts => EffectAccount.PartBoosts;
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
@@ -49,12 +51,14 @@ namespace WagonSystem
         /// <summary>기물과 모형을 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
         /// <param name="model">기물 모형</param>
+        /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
         /// <param name="duelSide">실린 마차의 진영</param>
-        public void Init(PlacedPart part, Transform model, DuelEventQueue duelEventQueue, EDuelSide duelSide)
+        public void Init(PlacedPart part, Transform model, EffectBank effectBank, DuelEventQueue duelEventQueue, EDuelSide duelSide)
         {
             Part = part;
             Model = model;
+            EffectBank = effectBank;
             this.duelEventQueue = duelEventQueue;
             side = duelSide;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
@@ -240,7 +244,7 @@ namespace WagonSystem
             if (Hp <= 0d) return amount;
             amount *= Stats.GetValue(EStatType.HealTaken);
             healDraft.Reset(this);
-            Part.Applied.ModifyHeal(healDraft);
+            EffectAccount.ModifyHeal(healDraft);
             amount *= Math.Max(0d, 1d - healDraft.Cut);
             double healed = Math.Min(MaxHp - Hp, amount);
             Hp += healed;

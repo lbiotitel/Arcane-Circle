@@ -35,7 +35,7 @@ namespace WagonSystem
         /// <returns>때릴 대상, 없으면 null</returns>
         public ITargetable Choose()
         {
-            if (self.Part.Applied.Aim.HasFlag(EAim.GuardFort)) return Guard();
+            if (self.EffectAccount.Aim.HasFlag(EAim.GuardFort)) return Guard();
             Unit rival = PickRival(ENGAGE_RADIUS, false);
             if (rival != null) return rival;
             if (tower == null || !tower.IsTargetable || tower is Wagon) tower = PickTower();
@@ -58,7 +58,7 @@ namespace WagonSystem
         private Unit PickRival(float radius, bool isAnyLayer)
         {
             if (challenger != null && challenger.IsTargetable) return challenger;
-            return self.Part.Applied.Aim.HasFlag(EAim.PiecesOnly) ? null : FindRival(radius, isAnyLayer);
+            return self.EffectAccount.Aim.HasFlag(EAim.PiecesOnly) ? null : FindRival(radius, isAnyLayer);
         }
 
         /// <summary>가까이 있는 살아 있는 상대 병사 중 같은 층(지상·공중)에서 가장 가까운 것을 찾는다.</summary>
@@ -95,7 +95,7 @@ namespace WagonSystem
         {
             Wagon fort = FindHostileWagon();
             if (fort == null) return null;
-            return fort.FindAimed(self.Part.Applied.Aim) ?? fort.GetTarget(self.Position);
+            return fort.FindAimed(self.EffectAccount.Aim) ?? fort.GetTarget(self.Position);
         }
     }
 }

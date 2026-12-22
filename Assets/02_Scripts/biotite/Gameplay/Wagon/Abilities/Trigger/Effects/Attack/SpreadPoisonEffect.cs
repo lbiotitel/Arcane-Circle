@@ -1,0 +1,38 @@
+using System;
+using Stats;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 부서진 적 기물에 쌓여 있던 독을 그 주변 8칸 적 기물에 모두 옮긴다
+    [Serializable]
+    public class SpreadPoisonEffect : TriggerEffect
+    {
+        [SerializeField, Min(0f)] private double damageMultiplier = 0.1d;   // 독 1겹의 초당 피해, 마차 공격력에 곱할 배율
+
+        /// <summary>부서진 적 기물의 독을 주변 적 기물에 쌓는다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(TriggerContext context)
+        {
+            PartBody broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
+            int stacks = broken != null ? broken.Status.ClearedStacks(EStatus.Poison) : 0;
+            if (stacks <= 0) return;
+            StatContainer stats = context.WagonController.Wagon.Stats;
+            double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
+            foreach (PartBody body in context.Rival.Bodies)
+            {
+                if (body == broken || body.Part.PartDuelState.IsBroken || !context.Rival.Layout.Board.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
+                body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
+                context.Raise(ETrigger.StatusApplied, body.Position, body, status: EStatus.Poison);
+            }
+        }
+
+        /// <summary>옮기는 독을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return "걸려 있던 독을 주변 8칸 기물에 모두 옮김";
+        }
+    }
+}

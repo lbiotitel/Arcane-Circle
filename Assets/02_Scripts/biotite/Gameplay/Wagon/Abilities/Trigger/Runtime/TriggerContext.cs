@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace WagonSystem
+{
+    // 능력이 한 번 발동할 때 효과가 쓰는 정보
+    public readonly struct TriggerContext
+    {
+        private readonly DuelEventQueue duelEventQueue;                   // 효과가 일으킨 사건을 넣을 줄
+        public readonly TriggerList TriggerList;                // 이번 대결의 능력, 능력을 베끼거나 앞당기는 효과가 쓴다
+        public readonly DuelTeam Team;                        // 능력을 가진 쪽
+        public readonly DuelTeam Rival;                       // 상대 쪽
+        public readonly PlacedPart Owner;                     // 능력을 가진 기물
+        public readonly DuelEvent Event;                      // 발동시킨 사건
+        public readonly IReadOnlyList<PartBody> Targets;    // 효과를 받을 남은 기물
+        public readonly IReadOnlyList<IStatusTarget> Receivers;   // 기물과 병사 모두에게 줄 수 있는 효과를 받을 것, Targets이거나 때린 병사
+        public readonly double Scale;                         // 수치 배율 (개수마다면 개수까지 곱한 값)
+
+        public float Clock => duelEventQueue.Clock;                   // 대결이 시작되고 지난 시간 (초)
+        public WagonController WagonController => Team.WagonController;
+        public WagonController Hostile => Rival.WagonController;
+        public PartBody OwnerBody => Team.FindBody(Owner);
+        public EffectAccount OwnerAccount => Team.Layout.EffectBank.Of(Owner);   // 능력을 가진 기물의 효과 통장
+        public PlacedPart Source => Event.Part;               // 사건을 일으킨 기물, 없으면 null
+        public Vector3 Position => Event.Position;
+        public IStatusTarget Target => Event.Target;          // 맞은 병사나 기물, 없으면 null
+
+        /// <summary>발동 정보를 담아 만든다.</summary>
+        /// <param name="duelEventQueue">사건 줄</param>
+        /// <param name="triggerList">이번 대결의 능력</param>
+        /// <param name="team">능력을 가진 쪽</param>
+        /// <param name="rival">상대 쪽</param>
+        /// <param name="owner">능력을 가진 기물</param>
+        /// <param name="duelEvent">발동시킨 사건</param>
+        /// <param name="targets">효과를 받을 기물</param>
+        /// <param name="receivers">효과를 받을 기물이나 병사</param>
+        /// <param name="scale">수치 배율</param>
+        public TriggerContext(DuelEventQueue duelEventQueue, TriggerList triggerList, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
+        {
+            this.duelEventQueue = duelEventQueue;
+            TriggerList = triggerList;
+            Team = team;
+            Rival = rival;
+            Owner = owner;
+            Event = duelEvent;
+            Targets = targets;
+            Receivers = receivers;
+            Scale = scale;
+        }
+
+        /// <summary>능력을 가진 기물이 일으킨 사건을 알린다.</summary>
+        /// <param name="trigger">사건 종류</param>
+        /// <param name="position">일어난 자리</param>
+        /// <param name="target">받은 병사나 기물, 없으면 null</param>
+        /// <param name="amount">사건의 크기</param>
+        /// <param name="status">건 상태이상</param>
+        public void Raise(ETrigger trigger, Vector3 position, IStatusTarget target = null, double amount = 1d, EStatus status = default)
+        {
+            duelEventQueue.Raise(new DuelEvent(trigger, Team.Side, Owner, position, target, amount, status));
+        }
+
+        /// <summary>배율에 개수를 더 곱한 정보를 만든다.</summary>
+        /// <param name="multiplier">곱할 값</param>
+        /// <returns>바꾼 정보</returns>
+        public TriggerContext Times(double multiplier)
+        {
+            return new TriggerContext(duelEventQueue, TriggerList, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
+        }
+    }
+}

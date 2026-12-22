@@ -101,7 +101,7 @@ namespace RunSystem
             hudPresenter = new WagonHUDPresenter(wagon, context.Wallet, playerHUD);
             energyBar.Show(wagon);
             statApplier = new WagonStatApplier(wagon.Stats);
-            layout = wagonData.CreateLayout();
+            layout = wagonData.CreateLayout(new EffectBank());
             layout.OnChanged += HandleLayoutChanged;
             workshop.Bind(layout, wagonController, map.Fusions);
         }

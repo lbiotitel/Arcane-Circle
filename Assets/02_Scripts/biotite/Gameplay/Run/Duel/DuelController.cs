@@ -180,6 +180,7 @@ namespace RunSystem
         public void Raise(WagonLayout layout, FactionData faction)
         {
             enemySide.Clear();
+            WagonLayout previous = EnemyLayout;
             EnemyLayout = layout;
             enemyFaction = faction;
             lane = playerWagonController.transform.position + Vector3.right * map.LaneGap;
@@ -193,6 +194,7 @@ namespace RunSystem
             enemyWagonController.CombatStats.RefreshActions();
             enemyWagonController.Refill();
             enemySide.Add(enemyWagon);
+            if (previous != null) previous.EffectBank.Close(previous.Board);   // 지난 적의 효과는 은행에서 지운다
         }
 
         /// <summary>적 마차를 옆 자리로 옮긴다.</summary>
@@ -327,7 +329,7 @@ namespace RunSystem
             if (killed) duelEventQueue.Raise(new DuelEvent(ETrigger.Killed, side, attacker.Part, target.Position, target, unit: dealer));
             if (killed && target is Unit flyer && flyer.IsAirborne) duelEventQueue.Raise(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target, unit: dealer));
             if (counted && body != null) duelEventQueue.Raise(new DuelEvent(ETrigger.Struck, hurtSide, body.Part, body.Position, striker));
-            if (dealer == null || dealer.Piece == dealer.Part.UnitPiece)
+            if (dealer == null || dealer.Piece == dealer.EffectAccount.UnitPiece)
             {
                 if (counted) duelEventQueue.Raise(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, dealt, unit: dealer));
                 if (counted && result.IsCritical) duelEventQueue.Raise(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target, unit: dealer));
@@ -360,8 +362,8 @@ namespace RunSystem
         {
             if (!(target is PartBody body)) return;
             PlacedPart owner = body.Part;
-            double thorns = owner.Applied.Thorns;
-            if (body.Shield > 0d) thorns += owner.Applied.Get(EStatType.ShieldThorns);
+            double thorns = body.EffectAccount.Thorns;
+            if (body.Shield > 0d) thorns += body.EffectAccount.Get(EStatType.ShieldThorns);
             if (thorns <= 0d || !(striker is IDamageable victim) || !striker.IsTargetable) return;
             victim.TakeDamage(DamageContext.Fixed(thorns, owner));
             duelEventQueue.Raise(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, thorns));
@@ -400,7 +402,15 @@ namespace RunSystem
         /// <param name="body">부서지거나 되살아난 기물</param>
         private void HandlePlayerPartChanged(PartBody body)
         {
-            if (enemyWagonController.Layout.Passives.Rival != null) enemyWagonController.CombatStats.Refresh();
+            if (HasRival(enemyWagonController)) enemyWagonController.CombatStats.Refresh();
+        }
+
+        /// <summary>그 마차가 상대를 보며 대결하는 중인지 확인한다.</summary>
+        /// <param name="wagonController">볼 마차</param>
+        /// <returns>대결 중인지</returns>
+        private static bool HasRival(WagonController wagonController)
+        {
+            return wagonController.Layout.EffectBank.RivalOf(wagonController.Layout.Board) != null;
         }
 
         /// <summary>우리 기물의 능력이 발동했으면 알린다.</summary>
@@ -416,7 +426,7 @@ namespace RunSystem
         /// <param name="body">부서지거나 되살아난 기물</param>
         private void HandleEnemyPartChanged(PartBody body)
         {
-            if (playerWagonController.Layout.Passives.Rival != null) playerWagonController.CombatStats.Refresh();
+            if (HasRival(playerWagonController)) playerWagonController.CombatStats.Refresh();
         }
 
         /// <summary>적 마차가 부서졌음을 알린다.</summary>

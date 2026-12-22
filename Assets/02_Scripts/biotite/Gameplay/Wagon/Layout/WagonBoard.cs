@@ -9,6 +9,8 @@ namespace WagonSystem
         private readonly HashSet<Vector2Int> chassis = new HashSet<Vector2Int>();   // 뗄 수 없는 기본 바닥
         private readonly List<PlacedPart> placed = new List<PlacedPart>();
 
+        public EffectBank EffectBank { get; }   // 놓인 기물의 효과를 보관하는 은행, 상대 마차와 함께 쓴다
+
         public Vector2Int GridSize { get; }
         public Vector2Int DriverCell { get; }   // 처음 차대의 가운데 칸, 모형 위치의 기준
         public IReadOnlyCollection<Vector2Int> Chassis => chassis;
@@ -18,8 +20,10 @@ namespace WagonSystem
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
         /// <param name="driverCell">가운데 칸 (차대 안)</param>
-        public WagonBoard(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell)
+        /// <param name="effectBank">두 마차가 함께 쓰는 효과 은행</param>
+        public WagonBoard(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell, EffectBank effectBank)
         {
+            EffectBank = effectBank;
             GridSize = gridSize;
             DriverCell = driverCell;
             foreach (Vector2Int cell in chassisRect.allPositionsWithin) chassis.Add(cell);
@@ -33,23 +37,26 @@ namespace WagonSystem
             return chassis.Contains(cell);
         }
 
-        /// <summary>자리를 확인하지 않고 기물을 올린다.</summary>
+        /// <summary>자리를 확인하지 않고 기물을 올리고 효과 통장을 연다.</summary>
         /// <param name="part">올릴 기물</param>
         internal void Add(PlacedPart part)
         {
             placed.Add(part);
+            EffectBank.Open(part);
         }
 
-        /// <summary>기물을 내린다.</summary>
+        /// <summary>기물을 내리고 효과 통장을 없앤다.</summary>
         /// <param name="part">내릴 기물</param>
         internal void Remove(PlacedPart part)
         {
             placed.Remove(part);
+            EffectBank.Close(part);
         }
 
-        /// <summary>기물을 모두 내린다.</summary>
+        /// <summary>기물을 모두 내리고 효과 통장도 없앤다.</summary>
         internal void Clear()
         {
+            foreach (PlacedPart part in placed) EffectBank.Close(part);
             placed.Clear();
         }
 
@@ -185,6 +192,16 @@ namespace WagonSystem
             return reached.Count == deck.Count;
         }
 
+        /// <summary>받는 기물이 준 기물의 보너스 범위 안에 있는지 확인한다 (범위를 넓히는 효과까지 본다).</summary>
+        /// <param name="giver">보너스를 주는 기물</param>
+        /// <param name="receiver">받는 기물</param>
+        /// <param name="area">범위</param>
+        /// <returns>범위 안인지</returns>
+        public bool IsInArea(PlacedPart giver, PlacedPart receiver, ENeighborArea area)
+        {
+            return PieceArea.IsInArea(giver, receiver, area, EffectBank.Of(giver).HasWideReach);
+        }
+
         /// <summary>판자를 뺀 부서지지 않은 기물을 센다.</summary>
         /// <returns>기물 수</returns>
         public int CountIntact()
@@ -200,7 +217,7 @@ namespace WagonSystem
         public int CountAdjacent(PlacedPart owner)
         {
             int count = 0;
-            foreach (PlacedPart part in placed) if (part.IsIntact && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
+            foreach (PlacedPart part in placed) if (part.IsIntact && IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
             return count;
         }
     }
