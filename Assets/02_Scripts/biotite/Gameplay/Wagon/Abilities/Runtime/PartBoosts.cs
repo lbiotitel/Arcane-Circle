@@ -1,10 +1,10 @@
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using Stats;
 
 namespace WagonSystem
 {
-    // 기물이나 마차 하나에 능력으로 쌓인 강화: 판이 끝날 때까지 남는 것과 이번 대결에만 쓰는 것
+    // 기물이나 마차 하나에 능력으로 쌓인 강화: 판이 끝날 때까지 남는 것과 이번 대결에만 쓰는 것 (바뀌면 알려서 스탯을 다시 걸게 한다)
     public class PartBoosts
     {
         // 이번 대결에만 쓰는 강화 하나
@@ -19,6 +19,7 @@ namespace WagonSystem
         private readonly List<DuelBoost> duel = new List<DuelBoost>();
 
         public IReadOnlyList<StatModifier> Run => run;
+        public event Action OnChanged;   // 강화가 붙거나 끝남 (대결 끝 정리는 알리지 않는다)
 
         /// <summary>판이 끝날 때까지 남는 강화를 쌓는다.</summary>
         /// <param name="stat">쌓을 스탯</param>
@@ -27,6 +28,7 @@ namespace WagonSystem
             int index = run.FindIndex(other => other.Type == stat.Type && other.ModType == stat.ModType);
             if (index < 0) run.Add(stat);
             else run[index] = new StatModifier(stat.Type, stat.ModType, run[index].Value + stat.Value);
+            OnChanged?.Invoke();
         }
 
         /// <summary>이번 대결에만 쓰는 강화를 건다.</summary>
@@ -41,15 +43,15 @@ namespace WagonSystem
             DuelBoost same = duration > 0f ? null : duel.Find(other => other.Source == source && other.Stat.Type == stat.Type && other.Stat.ModType == stat.ModType && float.IsPositiveInfinity(other.Remaining));
             if (same != null) same.Stat = new StatModifier(stat.Type, stat.ModType, same.Stat.Value + stat.Value);
             else duel.Add(new DuelBoost { Stat = stat, Remaining = duration > 0f ? duration : float.PositiveInfinity, Source = source });
+            OnChanged?.Invoke();
         }
 
-        /// <summary>시간이 정해진 강화를 줄이고 끝난 것을 뺀다.</summary>
+        /// <summary>시간이 정해진 강화를 줄이고 끝난 것을 빼며, 끝난 것이 있으면 알린다.</summary>
         /// <param name="deltaTime">지난 시간 (초)</param>
-        /// <returns>끝난 강화가 있는지</returns>
-        public bool Tick(float deltaTime)
+        public void Tick(float deltaTime)
         {
             foreach (DuelBoost boost in duel) boost.Remaining -= deltaTime;
-            return duel.RemoveAll(boost => boost.Remaining <= 0f) > 0;
+            if (duel.RemoveAll(boost => boost.Remaining <= 0f) > 0) OnChanged?.Invoke();
         }
 
         /// <summary>이번 대결에만 쓰는 강화를 모두 뺀다.</summary>

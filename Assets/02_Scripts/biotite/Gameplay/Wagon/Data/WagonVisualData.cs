@@ -3,7 +3,7 @@ using UnityEngine;
 namespace WagonSystem
 {
     // 모든 요새가 함께 쓰는 겉모습 에셋 묶음: 설치·파손·피격 연출과 병사 프리팹
-    [CreateAssetMenu(fileName = "NewWagonVisual", menuName = "Run/Wagon Visual Data")]
+    [CreateAssetMenu(fileName = "NewWagonVisual", menuName = "Wagon/Wagon Visual Data")]
     public class WagonVisualData : ScriptableObject
     {
         [SerializeField] private Material buildMaterial;           // 기물을 놓을 때 튀는 조각의 나무 재질

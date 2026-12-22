@@ -13,7 +13,7 @@ namespace UISystem
         private const float HELD_LIFT = 0.4f;      // 격자 밖에서 든 기물이 바닥에서 뜨는 높이 (m)
         private const float PLATE_HEIGHT = 0.04f;  // 모형 아래 깔리는 칸 판 두께 (m)
 
-        [SerializeField] private RunnerWagon wagon;
+        [SerializeField] private WagonController wagon;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Material boardMaterial;   // 반투명 무광 재질, 색은 칸마다 입힌다
 
@@ -107,7 +107,7 @@ namespace UISystem
             foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
             foreach (PlacedPart part in links.Givers)
             {
-                if (part.Data.Kind == EWagonPartKind.Plank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
+                if (part.Data.IsPlank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
                 else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
             }
         }
@@ -176,7 +176,7 @@ namespace UISystem
         public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
         {
             cell = default;
-            if (!WagonGrid.TryGetCellPoint(layout, wagon.Body, wagon.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
+            if (!WagonGrid.TryGetCellPoint(layout, wagon.ModelRoot, wagon.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }
@@ -268,7 +268,7 @@ namespace UISystem
         private Transform CreateRoot(string name)
         {
             Transform root = new GameObject(name).transform;
-            root.SetParent(wagon.Body, false);
+            root.SetParent(wagon.ModelRoot, false);
             return root;
         }
 

@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
@@ -8,19 +11,19 @@ namespace WagonSystem
     public class SpawnWaitEffect : TriggerEffect
     {
         [SerializeField, Min(0.1f)] private float seconds = 1f;   // 줄이거나 늘릴 소환 대기 시간 (초)
-        [SerializeField] private bool onEnemy;   // 무작위 적 막사 하나의 대기 시간을 늘릴지
+        [SerializeField, FormerlySerializedAs("onEnemy")] private bool isOnEnemy;   // 무작위 적 막사 하나의 대기 시간을 늘릴지
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>남은 대기 시간을 줄인다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            if (onEnemy)
+            if (isOnEnemy)
             {
-                System.Collections.Generic.List<PartBody> foes = new System.Collections.Generic.List<PartBody>();
+                List<PartBody> foes = new List<PartBody>();
                 foreach (PartBody body in context.Rival.Bodies) if (body.Action is Barracks && body.Hp > 0d) foes.Add(body);
-                if (foes.Count > 0) context.Abilities.AddActionTime(foes[UnityEngine.Random.Range(0, foes.Count)].Part, -seconds * context.Scale);
+                if (foes.Count > 0) context.Abilities.AddActionTime(foes[Random.Range(0, foes.Count)].Part, -seconds * context.Scale);
                 return;
             }
             foreach (PartBody body in context.Targets) context.Abilities.AddActionTime(body.Part, seconds * context.Scale);
@@ -31,7 +34,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return onEnemy ? $"적 막사 하나의 소환 대기 시간 +{seconds * scale:0.#}초" : $"소환 대기 시간 {seconds * scale:0.#}초 단축";
+            return isOnEnemy ? $"적 막사 하나의 소환 대기 시간 +{seconds * scale:0.#}초" : $"소환 대기 시간 {seconds * scale:0.#}초 단축";
         }
     }
 }

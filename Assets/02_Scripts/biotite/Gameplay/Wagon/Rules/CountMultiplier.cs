@@ -24,9 +24,9 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float max;    // 셀 수 있는 최대, 0이면 제한 없음
 
         public EAmountSource Source => source;
-        public bool CountsAdjacent => source == EAmountSource.AdjacentKindCount || source == EAmountSource.AdjacentTagCount || source == EAmountSource.AdjacentAttack;   // 맞닿은 기물을 세는지
+        public bool IsAdjacentCounted => source == EAmountSource.AdjacentKindCount || source == EAmountSource.AdjacentTagCount || source == EAmountSource.AdjacentAttack;   // 맞닿은 기물을 세는지
 
-        private bool NeedsDuel => source == EAmountSource.HeldGold || source == EAmountSource.LostHp || source == EAmountSource.EventPower || source == EAmountSource.EventPrice || source == EAmountSource.BlastCount || source == EAmountSource.EnemyStatusCount;   // 발동할 때만 셀 수 있는지
+        private bool IsDuelOnly => source == EAmountSource.HeldGold || source == EAmountSource.LostHp || source == EAmountSource.EventPower || source == EAmountSource.EventPrice || source == EAmountSource.BlastCount || source == EAmountSource.EnemyStatusCount;   // 발동할 때만 셀 수 있는지
 
         /// <summary>능력이 발동할 때 개수를 센다 (대결 중에만 있는 값도 센다).</summary>
         /// <param name="context">발동 정보</param>
@@ -70,28 +70,17 @@ namespace WagonSystem
         public double Count(WagonBoard board, PlacedPart owner)
         {
             if (source == EAmountSource.One) return 1d;
-            if (NeedsDuel)
+            if (IsDuelOnly)
             {
                 Debug.LogError($"{owner.Data.DisplayName}: {source}는 대결 중 능력에서만 셀 수 있어 규칙에는 쓰지 못한다.");
                 return 0d;
             }
             if (source == EAmountSource.Rounds) return Convert(owner.Growth - 1);
             if (source == EAmountSource.DistinctKindCount) return Convert(CountDistinct(board));
-            if (source == EAmountSource.AdjacentAlone) return CountAdjacent(board, owner) == 1 ? 1d : 0d;
+            if (source == EAmountSource.AdjacentAlone) return board.CountAdjacent(owner) == 1 ? 1d : 0d;
             double raw = 0d;
             foreach (PlacedPart part in board.Placed) raw += CountPart(part, owner);
             return Convert(raw);
-        }
-
-        /// <summary>맞닿은 기물을 센다 (판자 제외).</summary>
-        /// <param name="board">바닥판</param>
-        /// <param name="owner">가운데 기물</param>
-        /// <returns>기물 수</returns>
-        private static int CountAdjacent(WagonBoard board, PlacedPart owner)
-        {
-            int count = 0;
-            foreach (PlacedPart part in board.Placed) if (part != owner && !part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
-            return count;
         }
 
         /// <summary>그 종류 기물 중 이름이 다른 것을 센다.</summary>
@@ -110,7 +99,7 @@ namespace WagonSystem
         /// <returns>세어지는지</returns>
         public bool CountsNeighbor(PlacedPart owner, PlacedPart other)
         {
-            return CountsAdjacent && CountPart(other, owner) > 0d;
+            return IsAdjacentCounted && CountPart(other, owner) > 0d;
         }
 
         /// <summary>기물 하나가 개수에 더하는 값을 구한다.</summary>
@@ -132,7 +121,7 @@ namespace WagonSystem
                 case EAmountSource.AdjacentTagCount:
                     return part.Data.HasTag(tag) && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
                 case EAmountSource.PartCount:
-                    return part.Data.Kind != EWagonPartKind.Plank ? 1d : 0d;
+                    return part.Data.IsPlank ? 0d : 1d;
                 case EAmountSource.RowNameCount:
                     return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && PieceArea.IsInArea(owner, part, ENeighborArea.Row) ? 1d : 0d;
                 case EAmountSource.AdjacentAttack:

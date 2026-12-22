@@ -13,7 +13,7 @@ namespace WagonSystem
         private readonly List<StoredPart> storage = new List<StoredPart>();
 
         public WagonBoard Board { get; }       // 칸과 놓인 기물
-        public PassiveResolver Rules { get; }     // 기물마다 걸린 규칙
+        public PassiveResolver Passives { get; }     // 기물의 패시브를 계산해 기물마다 건다
         public PieceFusion Fusion { get; }     // 합체와 변화
         public Vector2Int GridSize => Board.GridSize;
         public Vector2Int DriverCell => Board.DriverCell;
@@ -29,7 +29,7 @@ namespace WagonSystem
         public WagonLayout(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell)
         {
             Board = new WagonBoard(gridSize, chassisRect, driverCell);
-            Rules = new PassiveResolver(Board);
+            Passives = new PassiveResolver(Board);
             Fusion = new PieceFusion(Board);
         }
 
@@ -54,12 +54,15 @@ namespace WagonSystem
         /// <summary>한 판이 끝나면 부서진 표시를 지우고 판마다 쌓이는 기물의 횟수를 하나씩 올린다.</summary>
         public void Grow()
         {
-            foreach (PlacedPart part in Board.Placed)
-            {
-                part.Duel.IsBroken = false;
-                if (HasGrowing(part.Data)) part.Growth++;
-            }
+            MendAll();
+            foreach (PlacedPart part in Board.Placed) if (HasGrowing(part.Data)) part.Growth++;
             NotifyChanged();
+        }
+
+        /// <summary>부서진 기물을 모두 멀쩡한 것으로 되돌린다.</summary>
+        public void MendAll()
+        {
+            foreach (PlacedPart part in Board.Placed) part.Duel.Mend();
         }
 
         /// <summary>때가 된 기물을 변하게 하고 맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
@@ -179,7 +182,7 @@ namespace WagonSystem
         public double GetRoundGold()
         {
             double gold = 0d;
-            foreach (PlacedPart part in Board.Placed) if (!part.Duel.IsBroken || !part.Data.GoldNeedsIntact) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
+            foreach (PlacedPart part in Board.Placed) if (!part.Duel.IsBroken || !part.Data.IsGoldIntactOnly) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
             return Math.Round(gold);
         }
 
@@ -188,15 +191,15 @@ namespace WagonSystem
         /// <returns>있는지</returns>
         private static bool HasGrowing(WagonPartData data)
         {
-            foreach (PassiveAbility rule in data.Rules) if (rule.CountsRounds) return true;
-            foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.CountsRounds) return true;
+            foreach (PassiveAbility rule in data.Passives) if (rule.IsRoundCounted) return true;
+            foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
             return false;
         }
 
         /// <summary>규칙을 다시 계산한 뒤 바뀌었다고 알린다.</summary>
         private void NotifyChanged()
         {
-            Rules.Refresh();
+            Passives.Refresh();
             OnChanged?.Invoke();
         }
     }

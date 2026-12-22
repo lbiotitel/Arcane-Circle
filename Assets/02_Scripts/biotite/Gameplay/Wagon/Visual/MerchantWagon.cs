@@ -141,18 +141,13 @@ namespace WagonSystem
         /// <summary>등딱지를 놓고 아래에 배, 앞뒤에 머리와 꼬리, 위에 짐, 양옆에 다리를 단다.</summary>
         private void BuildFortress()
         {
-            float deckBottom = fortress.DeckTop - FortressData.HeightOf(fortress.DeckModel);
-            float hullBottom = deckBottom - FortressData.HeightOf(fortress.HullModel);
             Vector2 half = (Vector2)deckSize * (WagonGrid.CELL_SIZE * 0.5f);
-            Spawn(fortress.DeckModel, Vector3.up * deckBottom);
-            Spawn(fortress.HullModel, Vector3.up * hullBottom);
-            Spawn(fortress.FrontModel, new Vector3(0f, hullBottom, half.y - FortressData.BoundsOf(fortress.FrontModel).min.z));
-            tail = Spawn(fortress.BackModel, new Vector3(0f, hullBottom, -half.y - FortressData.BoundsOf(fortress.BackModel).max.z));
+            Spawn(fortress.DeckModel, Vector3.up * fortress.DeckBottom);
+            Spawn(fortress.HullModel, Vector3.up * fortress.HullBottom);
+            Spawn(fortress.FrontModel, new Vector3(0f, fortress.HullBottom, fortress.FrontTrimZ(half.y)));
+            tail = Spawn(fortress.BackModel, new Vector3(0f, fortress.HullBottom, fortress.BackTrimZ(-half.y)));
             cargo = Spawn(cargoModel, Vector3.up * fortress.DeckTop);
-            GameObject root = new GameObject("Drive");
-            root.transform.SetParent(transform, false);
-            drive = FortressDrive.Attach(root, fortress);
-            drive.Init(fortress, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
+            drive = FortressDrive.Create(fortress, transform, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
         }
 
         /// <summary>모형 하나를 요새 아래에 놓는다.</summary>
@@ -172,8 +167,8 @@ namespace WagonSystem
         {
             int index = slots.Count;
             int rows = (total + COLUMNS - 1) / COLUMNS;
-            bool alone = index == total - 1 && index % COLUMNS == 0;
-            float x = alone ? 0f : (index % COLUMNS - (COLUMNS - 1) * 0.5f) * slotGap.x;
+            bool isAlone = index == total - 1 && index % COLUMNS == 0;
+            float x = isAlone ? 0f : (index % COLUMNS - (COLUMNS - 1) * 0.5f) * slotGap.x;
             float z = ((rows - 1) * 0.5f - index / COLUMNS) * slotGap.y;
             Transform slot = new GameObject($"Slot{index}").transform;
             slot.SetParent(transform, false);

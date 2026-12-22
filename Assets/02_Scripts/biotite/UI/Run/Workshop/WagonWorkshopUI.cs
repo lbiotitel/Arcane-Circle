@@ -43,7 +43,7 @@ namespace UISystem
 
         private WagonLayout layout;
         private IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
-        private RunnerWagon wagon;
+        private WagonController wagon;
 
         /// <summary>패 이벤트를 구독한다.</summary>
         private void Awake()
@@ -98,7 +98,7 @@ namespace UISystem
         /// <param name="target">마차 조립 모델</param>
         /// <param name="wagonModel">마차 모형 (툴팁의 전투 스탯)</param>
         /// <param name="recipes">합체 목록</param>
-        public void Bind(WagonLayout target, RunnerWagon wagonModel, IReadOnlyList<FusionRecipe> recipes)
+        public void Bind(WagonLayout target, WagonController wagonModel, IReadOnlyList<FusionRecipe> recipes)
         {
             fusions = recipes;
             wagon = wagonModel;
@@ -175,7 +175,7 @@ namespace UISystem
         /// <returns>쓸 것이 있는지</returns>
         private static bool HasInfo(WagonPartData data)
         {
-            return data.Kind != EWagonPartKind.Plank || data.Rules.Count > 0 || data.Abilities.Count > 0 || data.Stats.Count > 0 || data.RoundGold > 0f;
+            return !data.IsPlank || data.Passives.Count > 0 || data.Abilities.Count > 0 || data.Stats.Count > 0 || data.RoundGold > 0f;
         }
 
         /// <summary>놓인 기물의 스탯 툴팁을 띄운다.</summary>
@@ -289,7 +289,7 @@ namespace UISystem
             HideTooltip();
             linkedPart = null;
             board.SetFusable(layout.Fusion.GetFusable(data, fusions, placed));
-            board.SetEmptyVisible(data.Kind == EWagonPartKind.Plank);
+            board.SetEmptyVisible(data.IsPlank);
             if (source != EDragSource.Shop) shopUI.ShowSellHint(data, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
 

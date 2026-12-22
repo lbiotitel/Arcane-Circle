@@ -277,7 +277,7 @@ namespace PieceEditor
                     EditorGUI.DrawRect(CellRect(board, cell), color);
                 }
             }
-            foreach (PlacedPart part in layout.Placed) if (part.Data.Kind != EWagonPartKind.Plank) DrawPart(board, part);
+            foreach (PlacedPart part in layout.Placed) if (!part.Data.IsPlank) DrawPart(board, part);
             Event current = Event.current;
             if (!board.Contains(current.mousePosition)) return;
             Vector2Int pointed = Vector2Int.FloorToInt((current.mousePosition - board.position) / CELL);

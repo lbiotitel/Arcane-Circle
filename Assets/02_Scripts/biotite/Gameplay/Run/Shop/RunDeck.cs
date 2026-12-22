@@ -37,7 +37,7 @@ namespace RunSystem
             pieces.Clear();
             this.faction = faction.Faction;
             List<WagonPartData> pool = new List<WagonPartData>();
-            foreach (WagonPartData piece in allPieces) if (!piece.NotSold && (piece.Faction == EFaction.Common || piece.Faction == this.faction)) pool.Add(piece);
+            foreach (WagonPartData piece in allPieces) if (!piece.IsShopExcluded && (piece.Faction == EFaction.Common || piece.Faction == this.faction)) pool.Add(piece);
             PickPool(pool, faction.Starters);
             return faction.Starters;
         }
@@ -120,7 +120,7 @@ namespace RunSystem
             WagonPartData picked = null;
             foreach (WagonPartData piece in allPieces)
             {
-                if (piece.Kind != EWagonPartKind.Plank || piece.NotSold) continue;
+                if (!piece.IsPlank || piece.IsShopExcluded) continue;
                 double chance = map.GradeChance(round, piece.Grade);
                 total += chance;
                 if (random.NextDouble() * total < chance) picked = piece;

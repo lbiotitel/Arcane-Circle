@@ -10,7 +10,7 @@ namespace WagonSystem
         public PlacedPart Guardian { get; set; }            // 피해를 나눠 받을 기물, 없으면 null (기물만)
         public double GuardRatio { get; set; }              // 나눠 받을 비율
 
-        public bool Survives { get; set; }                  // 쓰러질 피해를 한 번 체력 1로 버티는지 (병사만)
+        public bool IsSurviving { get; set; }                  // 쓰러질 피해를 한 번 체력 1로 버티는지 (병사만)
 
         /// <summary>새 피해를 적고 지난 피해에서 고친 것을 지운다.</summary>
         /// <param name="target">맞는 기물이나 병사</param>
@@ -20,7 +20,7 @@ namespace WagonSystem
             Rate = 1d;
             Guardian = null;
             GuardRatio = 0d;
-            Survives = false;
+            IsSurviving = false;
         }
     }
 
@@ -29,7 +29,7 @@ namespace WagonSystem
     {
         public IStatusTarget Target { get; private set; }   // 회복하는 기물
         public double Cut { get; set; }                     // 줄어들 회복 비율
-        public bool KeepsExtra { get; set; }                // 넘친 회복이 보호막이 되는지
+        public bool IsExtraKept { get; set; }                // 넘친 회복이 보호막이 되는지
 
         /// <summary>새 회복을 적고 지난 회복에서 고친 것을 지운다.</summary>
         /// <param name="target">회복하는 기물</param>
@@ -37,7 +37,7 @@ namespace WagonSystem
         {
             Target = target;
             Cut = 0d;
-            KeepsExtra = false;
+            IsExtraKept = false;
         }
     }
 }

@@ -2,31 +2,50 @@ using System;
 using System.Collections.Generic;
 using Stats;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
+    // 스탯 규칙이 켜지는 조건
+    public enum EStatCondition
+    {
+        Always,
+        RowUnique,         // 같은 줄에 같은 기물이 없음
+        WagonUnique,       // 마차에 같은 기물이 없음
+        FewerThanEnemy,    // 남은 기물이 적보다 적음
+        MoreThanEnemy,     // 남은 기물이 적보다 많음
+    }
+
+    // 스탯 규칙을 받는 쪽
+    public enum EStatReceiver
+    {
+        Piece,   // 기물, 막사가 받은 공격력처럼 건물이 쓰지 않는 스탯은 병사가 쓴다
+        Unit,    // 그 기물이 부르는 병사
+        Both,    // 기물과 병사 둘 다
+    }
+
     // 스탯을 올리는 효과, 성장형이면 놓은 뒤 지난 판만큼 쌓인다
     [Serializable]
     public class StatPassive : PassiveEffect
     {
         [SerializeField] private StatModifier stat;   // 올려 줄 스탯과 값
         [SerializeField] private EStatReceiver receiver;   // 기물과 그 병사 중 누가 받는지
-        [SerializeField] private bool ignoresPower;   // 준 기물의 수치 배율을 곱하지 않는지 (인원·횟수·한도처럼 정해진 값)
-        [SerializeField] private bool growing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
+        [SerializeField, FormerlySerializedAs("ignoresPower")] private bool isPowerIgnored;   // 준 기물의 수치 배율을 곱하지 않는지 (인원·횟수·한도처럼 정해진 값)
+        [SerializeField, FormerlySerializedAs("growing")] private bool isGrowing;   // 놓은 뒤 지난 판만큼 값이 쌓이는지
         [SerializeField] private EStatCondition condition;   // 스탯이 켜지는 조립 조건, Always면 항상
 
-        public override bool CountsRounds => growing;
+        public override bool IsRoundCounted => isGrowing;
 
         /// <summary>받는 쪽이 맞으면 지금 주는 스탯을 더한다 (기물에게 주는 것 중 건물 몸에만 쓰는 것은 병사에게 새지 않게 뺀다).</summary>
         /// <param name="rule">이 효과를 담은 규칙</param>
         /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
         /// <param name="giver">규칙을 가진 기물</param>
-        /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
+        /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public override void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
+        public override void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
         {
-            if (toUnit ? receiver == EStatReceiver.Piece && AppliedPassives.IsPartStat(stat.Type) : receiver == EStatReceiver.Unit) return;
+            if (isForUnit ? receiver == EStatReceiver.Piece && StatRoute.StaysOnPiece(stat.Type) : receiver == EStatReceiver.Unit) return;
             StatModifier line = Evaluate(rule, board, rival, giver);
             if (line.Value != 0d) result.Add(line);
         }
@@ -40,7 +59,7 @@ namespace WagonSystem
         public StatModifier Evaluate(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver)
         {
             if (!IsMet(board, rival, giver)) return new StatModifier(stat.Type, stat.ModType, 0d);
-            return new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : giver.Rules.Power) * rule.GetAmount(board, giver) * (growing ? giver.Growth : 1));
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : giver.Applied.Power) * rule.GetAmount(board, giver) * (isGrowing ? giver.Growth : 1));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>
@@ -57,22 +76,12 @@ namespace WagonSystem
                 case EStatCondition.WagonUnique:
                     return IsUnique(board, giver, ENeighborArea.All);
                 case EStatCondition.FewerThanEnemy:
-                    return rival != null && CountIntact(board) < CountIntact(rival);
+                    return rival != null && board.CountIntact() < rival.CountIntact();
                 case EStatCondition.MoreThanEnemy:
-                    return rival != null && CountIntact(board) > CountIntact(rival);
+                    return rival != null && board.CountIntact() > rival.CountIntact();
                 default:
                     return true;
             }
-        }
-
-        /// <summary>부서지지 않은 기물 수를 센다.</summary>
-        /// <param name="board">바닥판</param>
-        /// <returns>판자를 뺀 기물 수</returns>
-        private static int CountIntact(WagonBoard board)
-        {
-            int count = 0;
-            foreach (PlacedPart part in board.Placed) if (!part.Duel.IsBroken && part.Data.Kind != EWagonPartKind.Plank) count++;
-            return count;
         }
 
         /// <summary>범위 안 기물이 모두 다른지 확인한다.</summary>
@@ -85,7 +94,7 @@ namespace WagonSystem
             HashSet<WagonPartData> seen = new HashSet<WagonPartData>();
             foreach (PlacedPart part in board.Placed)
             {
-                if (part.Data.Kind == EWagonPartKind.Plank || part.Duel.IsBroken || (part != giver && !PieceArea.IsInArea(giver, part, area))) continue;
+                if (!part.IsIntact || (part != giver && !PieceArea.IsInArea(giver, part, area))) continue;
                 if (!seen.Add(part.Data)) return false;
             }
             return true;
@@ -112,7 +121,7 @@ namespace WagonSystem
                 EStatCondition.MoreThanEnemy => "적보다 기물이 많으면 ",
                 _ => string.Empty,
             };
-            return $"{when}{Line(new StatModifier(stat.Type, stat.ModType, stat.Value * (ignoresPower ? 1d : scale)))}{(growing ? " (판마다 누적)" : string.Empty)}";
+            return $"{when}{Line(new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : scale)))}{(isGrowing ? " (판마다 누적)" : string.Empty)}";
         }
     }
 }

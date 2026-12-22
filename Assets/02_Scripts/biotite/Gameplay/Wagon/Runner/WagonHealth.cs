@@ -90,19 +90,19 @@ namespace WagonSystem
         /// <returns>맞은 기물이 부서졌는지</returns>
         public bool Take(PartBody struck, double amount, bool piercing, Vector3 center)
         {
-            bool broke = false;
+            bool isBroken = false;
             PartBody next = struck != null && struck.Hp > 0d ? struck : lineup.FindFront(center);
             while (amount > 0d && next != null)
             {
                 double left = next.Absorb(amount, piercing);
-                bool fell = ReportBroken(next);
-                broke |= fell && next == struck;
-                amount = fell && piercing ? left : 0d;
+                bool isFallen = ReportBroken(next);
+                isBroken |= isFallen && next == struck;
+                amount = isFallen && piercing ? left : 0d;
                 next = lineup.FindFront(center);
             }
             chassisHp = Math.Max(0d, chassisHp - amount);
             SyncHp();
-            return broke;
+            return isBroken;
         }
 
         /// <summary>기물이 대가로 체력을 잃는다 (보호막을 거치지 않고 다른 기물로 넘치지 않는다).</summary>
@@ -112,9 +112,9 @@ namespace WagonSystem
         public bool Drain(PartBody body, double amount)
         {
             body.Absorb(amount, true);
-            bool broke = ReportBroken(body);
+            bool isBroken = ReportBroken(body);
             SyncHp();
-            return broke;
+            return isBroken;
         }
 
         /// <summary>차체와 남은 기물을 저마다 최대 체력 비율만큼 깎는다 (보호막과 무적을 거치지 않는다).</summary>
@@ -198,8 +198,8 @@ namespace WagonSystem
         {
             double sum = chassisHp;
             foreach (PartBody body in lineup.All) sum += body.Hp;
-            bool alive = HasChassis || lineup.HasStanding;
-            double difference = alive ? sum - stats.GetValue(EStatType.Hp) : -stats.GetValue(EStatType.MaxHp);
+            bool isAlive = HasChassis || lineup.HasStanding;
+            double difference = isAlive ? sum - stats.GetValue(EStatType.Hp) : -stats.GetValue(EStatType.MaxHp);
             if (difference > 0d) stats.Increase(EStatType.Hp, difference);
             else if (difference < 0d) stats.Decrease(EStatType.Hp, -difference);
         }

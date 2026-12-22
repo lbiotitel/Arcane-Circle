@@ -19,7 +19,7 @@ namespace UISystem
         public static List<TooltipBlock> Blocks(WagonPartData data)
         {
             List<TooltipBlock> blocks = Effects(data);
-            if (data.Kind != EWagonPartKind.Plank) blocks.Add(BaseStats(data));
+            if (!data.IsPlank) blocks.Add(BaseStats(data));
             AddKeywords(blocks, data);
             return blocks;
         }
@@ -32,8 +32,8 @@ namespace UISystem
         /// <returns>위에서부터 보일 구역</returns>
         public static List<TooltipBlock> Blocks(WagonLayout layout, PlacedPart part, StatContainer combat, double energyRegen)
         {
-            List<TooltipBlock> blocks = Effects(part.Data, part.Rules.Power);
-            if (part.Data.Kind != EWagonPartKind.Plank) blocks.Add(CombatStats(part, combat, energyRegen));
+            List<TooltipBlock> blocks = Effects(part.Data, part.Applied.Power);
+            if (!part.Data.IsPlank) blocks.Add(CombatStats(part, combat, energyRegen));
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
             AddKeywords(blocks, part.Data);
@@ -93,12 +93,12 @@ namespace UISystem
         public static List<TooltipBlock> Effects(WagonPartData data, double power = 1d)
         {
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
-            if (data.Kind == EWagonPartKind.Plank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
+            if (data.IsPlank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
             foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
-            if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PassiveAbility rule in data.Rules) foreach (PassiveEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
+            if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}");
+            foreach (PassiveAbility rule in data.Passives) foreach (PassiveEffect effect in rule.Effects) AddLine(groups, rule.Header(), rule.Describe(effect, power));
             foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
-            if (data.Kind != EWagonPartKind.Plank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
+            if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
             foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(Highlight(string.Join("\n", lines)))));
             return blocks;
@@ -123,7 +123,7 @@ namespace UISystem
         {
             StatBlock defaults = Load<DefaultStats>(Defines.Resource.Data.DEFAULT_STATS)?.Stats;
             if (data is TurretPieceData turret) return turret.TurretStats.CreateStats(defaults);
-            if (data.Kind != EWagonPartKind.Barracks || !(data is BarracksPieceData barracks) || !barracks.CallsSquads) return null;
+            if (data.Kind != EWagonPartKind.Barracks || !(data is BarracksPieceData barracks) || !barracks.IsCallingSquads) return null;
             StatContainer unit = barracks.UnitStats.CreateStats(defaults);
             foreach (StatModifier stat in barracks.Stats) unit.AddModifier(stat, data);
             return unit;
@@ -166,8 +166,8 @@ namespace UISystem
             StringBuilder values = new StringBuilder();
             StatRows(names, values, part.Data, combat, energyRegen);
             AddRow(names, values, "hp", "체력", $"{part.MaxHp:0.#}");
-            if (part.Rules.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{part.Rules.Thorns:0.#}");
-            if (part.Rules.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{part.Rules.Evasion * 100d:0.#}%");
+            if (part.Applied.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{part.Applied.Thorns:0.#}");
+            if (part.Applied.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{part.Applied.Evasion * 100d:0.#}%");
             return StatBlockOf(names, values, (part.Data as BarracksPieceData)?.UnitIcon);
         }
 
@@ -193,7 +193,7 @@ namespace UISystem
             AddRow(names, values, "knockback", "넉백 확률", $"{stats.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
             double resist = stats.GetValue(EStatType.KnockbackResist);
             if (barracks != null && resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
-            if (energyRegen.HasValue && (turret is { EnergyCost: > 0f } || barracks is { CallsSquads: true })) AddRow(names, values, "energy", "행동력 회복", $"{energyRegen.Value:0.##}/초");
+            if (energyRegen.HasValue && (turret is { EnergyCost: > 0f } || barracks is { IsCallingSquads: true })) AddRow(names, values, "energy", "행동력 회복", $"{energyRegen.Value:0.##}/초");
         }
 
         /// <summary>다른 기물이 이 기물에 주는 효과를 준 기물마다 한 줄씩 쓴다.</summary>
@@ -203,21 +203,21 @@ namespace UISystem
         private static string Received(WagonLayout layout, PlacedPart part)
         {
             List<(PlacedPart giver, PassiveAbility rule)> received = new List<(PlacedPart giver, PassiveAbility rule)>();
-            layout.Rules.GetReceivedRules(part, received);
+            layout.Passives.GetReceivedRules(part, received);
             StringBuilder text = new StringBuilder();
             foreach ((PlacedPart giver, PassiveAbility rule) in received)
             foreach (PassiveEffect effect in rule.Effects)
             {
-                string line = rule.Describe(effect, giver.Rules.Power);
+                string line = rule.Describe(effect, giver.Applied.Power);
                 if (effect is StatPassive stat)
                 {
-                    StatModifier given = stat.Evaluate(rule, layout.Board, layout.Rules.Rival, giver);
+                    StatModifier given = stat.Evaluate(rule, layout.Board, layout.Passives.Rival, giver);
                     if (given.Value == 0d) continue;
                     line = stat.Line(given);
                 }
                 text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
             }
-            if (part.Data.Kind == EWagonPartKind.Plank) return text.ToString();
+            if (part.Data.IsPlank) return text.ToString();
             foreach (PlacedPart giver in layout.Placed)
             {
                 if (giver == part || giver.Duel.IsBroken) continue;
@@ -266,7 +266,7 @@ namespace UISystem
         /// <param name="barracks">막사</param>
         private static void AddSquad(StringBuilder names, StringBuilder values, BarracksPieceData barracks)
         {
-            if (!barracks.CallsSquads) return;
+            if (!barracks.IsCallingSquads) return;
             AddRow(names, values, "squad", "병사", $"{barracks.SquadSize}명");
             AddRow(names, values, "cooldown", "소환 간격", $"{barracks.UnitCooldown:0.#}초");
             AddRow(names, values, "energy", "행동력 소모", $"{barracks.EnergyCost:0.#}");

@@ -122,11 +122,11 @@ namespace WagonSystem
                 instance = StatusFactory.Create(status);
                 instances.Add(instance);
             }
-            bool added = !instance.IsActive;
+            bool isAdded = !instance.IsActive;
             instance.Add(stacks, damagePerSecond, attacker, duration);
             if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
             OnChanged?.Invoke();
-            if (added) OnAdded?.Invoke(instance.Data);
+            if (isAdded) OnAdded?.Invoke(instance.Data);
             return true;
         }
 
@@ -136,21 +136,21 @@ namespace WagonSystem
         public IReadOnlyList<StatusInstance> Tick(float deltaTime)
         {
             dueDots.Clear();
-            bool dotting = false;
+            bool isDotting = false;
             double pending = 0d;
             foreach (StatusInstance instance in instances)
             {
-                bool active = instance.IsActive;
+                bool isActive = instance.IsActive;
                 instance.Tick(deltaTime);
                 pending += instance.Pending;
-                dotting |= instance.Data.DealsDamage && instance.IsActive;
-                if (!active || instance.IsActive) continue;
+                isDotting |= instance.Data.IsDamageOverTime && instance.IsActive;
+                if (!isActive || instance.IsActive) continue;
                 OnChanged?.Invoke();
                 OnRemoved?.Invoke(instance.Data);
             }
             if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
             dotWait -= deltaTime;
-            if (pending <= 0d || (dotWait > 0f && dotting)) return dueDots;
+            if (pending <= 0d || (dotWait > 0f && isDotting)) return dueDots;
             foreach (StatusInstance instance in instances) if (instance.Pending > 0d) dueDots.Add(instance);
             dotWait = DOT_INTERVAL;
             return dueDots;

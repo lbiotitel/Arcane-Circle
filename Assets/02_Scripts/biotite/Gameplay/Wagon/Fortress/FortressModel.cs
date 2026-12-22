@@ -6,7 +6,6 @@ namespace WagonSystem
     // 종족의 이동 요새를 조립하고 간 거리만큼 걷게 한다 (타이틀 배경과 종족 선택이 함께 쓴다)
     public class FortressModel : MonoBehaviour
     {
-        private const float RAIL_INSET = 0.5f - 1f / 12f;   // 칸 가운데에서 난간까지 거리 (칸)
         private const float TOWER_SCALE = 2.2f;             // 타워만 보이니 크게 세우는 비율
 
         private static readonly Vector2Int DeckSize = new Vector2Int(3, 4);   // 바닥 가로·세로 칸 수
@@ -41,15 +40,14 @@ namespace WagonSystem
         {
             traveled += step;
             drive.Advance(step);
-            float bounce = Mathf.Abs(Mathf.Sin(traveled / (fortress.CycleLength * 0.5f) * Mathf.PI)) * fortress.BodyBounce;
-            body.localPosition = Vector3.up * (bounce + drive.Lift);
+            body.localPosition = Vector3.up * (fortress.BounceAt(traveled) + drive.Lift);
         }
 
         /// <summary>바닥 칸을 깔고 앞을 뺀 바깥 변에 난간을 두른다.</summary>
         private void BuildDeck()
         {
             Vector2 center = (Vector2)(DeckSize - Vector2Int.one) * 0.5f;
-            float bottom = fortress.DeckTop - FortressData.HeightOf(fortress.DeckModel);
+            float bottom = fortress.DeckBottom;
             for (int x = 0; x < DeckSize.x; x++)
             {
                 for (int y = 0; y < DeckSize.y; y++)
@@ -57,9 +55,9 @@ namespace WagonSystem
                     Vector3 cell = new Vector3(x - center.x, 0f, y - center.y);
                     Spawn(fortress.DeckModel, cell * WagonGrid.CELL_SIZE + Vector3.up * bottom, 0f);
                     if (fortress.RailModel == null) continue;
-                    if (x == 0) SpawnRail(cell + Vector3.left * RAIL_INSET, 90f);
-                    if (x == DeckSize.x - 1) SpawnRail(cell + Vector3.right * RAIL_INSET, 90f);
-                    if (y == 0) SpawnRail(cell + Vector3.back * RAIL_INSET, 0f);
+                    if (x == 0) SpawnRail(cell + Vector3.left * FortressBuilder.RAIL_INSET, 90f);
+                    if (x == DeckSize.x - 1) SpawnRail(cell + Vector3.right * FortressBuilder.RAIL_INSET, 90f);
+                    if (y == 0) SpawnRail(cell + Vector3.back * FortressBuilder.RAIL_INSET, 0f);
                 }
             }
         }
@@ -76,14 +74,11 @@ namespace WagonSystem
         private void BuildFortress()
         {
             Vector2 half = (Vector2)DeckSize * (WagonGrid.CELL_SIZE * 0.5f);
-            float bottom = fortress.DeckTop - FortressData.HeightOf(fortress.DeckModel) - FortressData.HeightOf(fortress.HullModel);
+            float bottom = fortress.HullBottom;
             Spawn(fortress.HullModel, Vector3.up * bottom, 0f);
-            if (fortress.FrontModel != null) Spawn(fortress.FrontModel, new Vector3(0f, bottom, half.y - FortressData.BoundsOf(fortress.FrontModel).min.z), 0f);
-            if (fortress.BackModel != null) Spawn(fortress.BackModel, new Vector3(0f, bottom, -half.y - FortressData.BoundsOf(fortress.BackModel).max.z), 0f);
-            GameObject root = new GameObject("Drive");
-            root.transform.SetParent(body, false);
-            drive = FortressDrive.Attach(root, fortress);
-            drive.Init(fortress, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
+            if (fortress.FrontModel != null) Spawn(fortress.FrontModel, new Vector3(0f, bottom, fortress.FrontTrimZ(half.y)), 0f);
+            if (fortress.BackModel != null) Spawn(fortress.BackModel, new Vector3(0f, bottom, fortress.BackTrimZ(-half.y)), 0f);
+            drive = FortressDrive.Create(fortress, body, transform, Rect.MinMaxRect(-half.x, -half.y, half.x, half.y), 0f);
         }
 
         /// <summary>몸통 아래에 모형 하나를 세운다.</summary>

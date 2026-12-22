@@ -16,7 +16,7 @@ namespace WagonSystem
         [SerializeField, Min(0.01f)] private float baseStrength = 1f;   // 바친 기물이 없을 때 공격력·체력 배율
         [SerializeField, Min(0f)] private float strengthPerGold;        // 바친 기물 가격 1마다 더하는 배율
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>자신과 타워를 뺀 대상을 모두 부수고, 그 가격 합으로 강해진 병사를 부른다.</summary>
         /// <param name="context">발동 정보</param>

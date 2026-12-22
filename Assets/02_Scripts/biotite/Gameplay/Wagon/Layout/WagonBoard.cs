@@ -62,7 +62,7 @@ namespace WagonSystem
             if (chassis.Contains(cell)) return true;
             foreach (PlacedPart part in placed)
             {
-                if (part != ignore && part.Data.Kind == EWagonPartKind.Plank && part.Covers(cell)) return true;
+                if (part != ignore && part.Data.IsPlank && part.Covers(cell)) return true;
             }
             return false;
         }
@@ -74,7 +74,7 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in placed)
             {
-                if (part.Data.Kind != EWagonPartKind.Plank && part.Covers(cell)) return part;
+                if (!part.Data.IsPlank && part.Covers(cell)) return part;
             }
             return null;
         }
@@ -111,23 +111,22 @@ namespace WagonSystem
         public bool CanPlace(WagonPartData data, Vector2Int position, int rotation, PlacedPart ignore = null)
         {
             if (ignore != null && !CanLift(ignore)) return false;
-            bool plank = data.Kind == EWagonPartKind.Plank;
-            bool touchesDeck = false;
+            bool isTouchingDeck = false;
             foreach (Vector2Int offset in data.GetCells(rotation))
             {
                 Vector2Int cell = position + offset;
                 if (!InGrid(cell)) return false;
-                if (plank)
+                if (data.IsPlank)
                 {
                     if (IsDeck(cell, ignore)) return false;
-                    if (TouchesDeck(cell, ignore)) touchesDeck = true;
+                    if (TouchesDeck(cell, ignore)) isTouchingDeck = true;
                     continue;
                 }
                 if (!IsDeck(cell)) return false;
                 PlacedPart occupant = GetTopAt(cell);
                 if (occupant != null && occupant != ignore) return false;
             }
-            return !plank || touchesDeck;
+            return !data.IsPlank || isTouchingDeck;
         }
 
         /// <summary>기물을 들어 올릴 수 있는지 확인한다. 판자는 위에 기물이 없고, 빼도 바닥이 차대와 이어져 있어야 한다.</summary>
@@ -135,7 +134,7 @@ namespace WagonSystem
         /// <returns>들 수 있는지</returns>
         public bool CanLift(PlacedPart part)
         {
-            if (part.Data.Kind != EWagonPartKind.Plank) return true;
+            if (!part.Data.IsPlank) return true;
             foreach (Vector2Int offset in part.Cells)
             {
                 if (GetTopAt(part.Position + offset) != null) return false;
@@ -168,7 +167,7 @@ namespace WagonSystem
             HashSet<Vector2Int> deck = new HashSet<Vector2Int>(chassis);
             foreach (PlacedPart part in placed)
             {
-                if (part == removed || part.Data.Kind != EWagonPartKind.Plank) continue;
+                if (part == removed || !part.Data.IsPlank) continue;
                 foreach (Vector2Int offset in part.Cells) deck.Add(part.Position + offset);
             }
             HashSet<Vector2Int> reached = new HashSet<Vector2Int>(chassis);
@@ -184,6 +183,25 @@ namespace WagonSystem
                 }
             }
             return reached.Count == deck.Count;
+        }
+
+        /// <summary>판자를 뺀 부서지지 않은 기물을 센다.</summary>
+        /// <returns>기물 수</returns>
+        public int CountIntact()
+        {
+            int count = 0;
+            foreach (PlacedPart part in placed) if (part.IsIntact) count++;
+            return count;
+        }
+
+        /// <summary>그 기물에 맞닿은 부서지지 않은 기물을 센다 (판자 제외).</summary>
+        /// <param name="owner">가운데 기물</param>
+        /// <returns>기물 수</returns>
+        public int CountAdjacent(PlacedPart owner)
+        {
+            int count = 0;
+            foreach (PlacedPart part in placed) if (part.IsIntact && PieceArea.IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
+            return count;
         }
     }
 }

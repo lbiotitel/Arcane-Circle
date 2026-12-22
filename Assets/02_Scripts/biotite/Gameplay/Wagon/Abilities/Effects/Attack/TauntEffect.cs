@@ -13,7 +13,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            context.Wagon.WagonEntity.Lineup.Taunt(context.OwnerBody, (int)(count * context.Scale));
+            context.Wagon.Entity.Lineup.Taunt(context.OwnerBody, (int)(count * context.Scale));
         }
 
         /// <summary>끌어올 횟수를 쓴다.</summary>

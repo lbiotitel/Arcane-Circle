@@ -19,12 +19,12 @@ namespace WagonSystem
             foreach (PlacedPart part in team.Layout.Placed)
             {
                 Copy(team, part, part, 1d);
-                if (part.Rules.Model != null) foreach (TriggerAbility ability in part.Rules.Model.Data.Abilities) if (!ability.IsAction) Add(team, part, ability, part.Rules.Power);
+                if (part.MimickedData != null) foreach (TriggerAbility ability in part.MimickedData.Abilities) if (!ability.IsAction) Add(team, part, ability, part.Applied.Power);
                 TriggerAbility action = part.Data.Kind == EWagonPartKind.Barracks ? part.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
-                if (action != null) Add(team, part, action, part.Rules.Power);
+                if (action != null) Add(team, part, action, part.Applied.Power);
                 List<TriggerAbility> borrowed = new List<TriggerAbility>();   // 걸린 규칙이 빌려 준 능력
-                part.Rules.CollectAbilities(part, team.Layout.Board, borrowed);
-                foreach (TriggerAbility ability in borrowed) Add(team, part, ability, part.Rules.Power);
+                part.Applied.CollectAbilities(part, team.Layout.Board, borrowed);
+                foreach (TriggerAbility ability in borrowed) Add(team, part, ability, part.Applied.Power);
             }
         }
 
@@ -42,7 +42,7 @@ namespace WagonSystem
         /// <param name="multiplier">베낀 능력의 배율</param>
         public void Copy(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
         {
-            foreach (TriggerAbility ability in from.Data.Abilities) if (!ability.IsAction) Add(team, owner, ability, from.Rules.Power * multiplier);
+            foreach (TriggerAbility ability in from.Data.Abilities) if (!ability.IsAction) Add(team, owner, ability, from.Applied.Power * multiplier);
         }
 
         /// <summary>그 편의 그 종류 기물이 가진 "N번마다" 능력의 횟수를 채운다.</summary>
@@ -52,7 +52,7 @@ namespace WagonSystem
         public void AdvanceCount(DuelTeam team, EWagonPartKind kind, double amount)
         {
             foreach (RunningTrigger active in abilities)
-                if (active.Team == team && active.Owner != null && active.Owner.Data.Kind == kind && active.Ability.Trigger != ETrigger.Timer && !active.Ability.CountsAmount) active.AddCount(amount);
+                if (active.Team == team && active.Owner != null && active.Owner.Data.Kind == kind && active.Ability.Trigger != ETrigger.Timer && !active.Ability.IsAmountBased) active.AddCount(amount);
         }
 
         /// <summary>그 기물이 본 행동(막사 소환)을 기다린 시간을 더하거나 뺀다.</summary>

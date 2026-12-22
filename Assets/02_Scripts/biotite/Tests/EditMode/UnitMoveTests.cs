@@ -43,7 +43,7 @@ namespace RunSystem.Tests
             BarracksPieceData twin = Barracks(EUnitMove.Ground);
             BarracksPieceData flying = Barracks(EUnitMove.Flying);
             PlacedPart owner = new PlacedPart(twin, Vector2Int.zero, 0);
-            typeof(AppliedPassives).GetProperty(nameof(AppliedPassives.Model)).SetValue(owner.Rules, new PlacedPart(flying, Vector2Int.one, 0));
+            typeof(AppliedPassives).GetProperty(nameof(AppliedPassives.Mimicked)).SetValue(owner.Applied, new PlacedPart(flying, Vector2Int.one, 0));
             Assert.AreEqual(EUnitMove.Flying, UnitArmy.MoveOf(owner, twin));
         }
 

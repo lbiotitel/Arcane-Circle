@@ -46,9 +46,9 @@ namespace EditorTools.PieceSheet
             }
             foreach (WagonPartData piece in pieces.Values)
             {
-                if (sheetIds.Contains(piece.Id) || piece.NotSold) continue;
+                if (sheetIds.Contains(piece.Id) || piece.IsShopExcluded) continue;
                 SerializedObject serialized = new SerializedObject(piece);
-                serialized.FindProperty("notSold").boolValue = true;
+                serialized.FindProperty("isShopExcluded").boolValue = true;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 hidden++;
             }
@@ -123,7 +123,7 @@ namespace EditorTools.PieceSheet
             SetList(serialized.FindProperty("tags"), row.Tags.Count, (element, i) => element.intValue = (int)row.Tags[i]);
             SetList(serialized.FindProperty("shape"), row.Shape.Count, (element, i) => element.vector2IntValue = row.Shape[i]);
             if (stats.Hp.HasValue) serialized.FindProperty("hp").floatValue = stats.Hp.Value;
-            if (piece.Abilities.Count == (piece.Action != null ? 1 : 0) && piece.Rules.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
+            if (piece.Abilities.Count == (piece.Action != null ? 1 : 0) && piece.Passives.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else if (row.Kind != EWagonPartKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
             WagonPartData sample = FindSample(samples, row.Faction, piece.GetType(), null);

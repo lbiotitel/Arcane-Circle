@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
@@ -14,7 +15,7 @@ namespace WagonSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            if (options.Count > 0) options[UnityEngine.Random.Range(0, options.Count)]?.Run(context);
+            if (options.Count > 0) options[Random.Range(0, options.Count)]?.Run(context);
         }
 
         /// <summary>고를 효과들을 쓴다.</summary>

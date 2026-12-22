@@ -21,7 +21,7 @@ namespace WagonSystem
         private Vector3 knockbackVelocity;                // 지금 밀려나는 속도, 0으로 줄어든다
         private float knockbackSlowdown;                  // 초마다 줄어드는 속도
 
-        public abstract bool Walks { get; }            // 땅을 걷는지
+        public abstract bool IsWalker { get; }            // 땅을 걷는지
         public abstract bool IsAirborne { get; }       // 지금 떠 있는지
         public bool IsMoving { get; private set; }     // 대상에게 다가가는 중인지
         public Vector3 Facing { get; private set; }    // 바라볼 방향 (높이 없음)
@@ -63,8 +63,8 @@ namespace WagonSystem
         public bool MoveTo(ITargetable target, float range, float step)
         {
             bool isRival = target is Unit;
-            bool atSide = Walks && !isRival;   // 지상군은 기물을 노려도 요새 옆면에서 때린다
-            float stop = isRival ? range * RIVAL_STOP : atSide ? HULL_DISTANCE : TOWER_DISTANCE;
+            bool isAtSide = IsWalker && !isRival;   // 지상군은 기물을 노려도 요새 옆면에서 때린다
+            float stop = isRival ? range * RIVAL_STOP : isAtSide ? HULL_DISTANCE : TOWER_DISTANCE;
             float reach = isRival ? range : TOWER_REACH;
 
             Vector3 offset = new Vector3(GoalX(target) - body.position.x, 0f, 0f);
@@ -73,7 +73,7 @@ namespace WagonSystem
 
             Vector3 toCenter = target.Position - body.position;
             toCenter.y = 0f;
-            Facing = atSide ? toCenter : offset;   // 옆면에서 때리면 대상 가운데를 본다
+            Facing = isAtSide ? toCenter : offset;   // 옆면에서 때리면 대상 가운데를 본다
             IsMoving = distance > stop + STOP_MARGIN;
             if (IsMoving) body.position += offset.normalized * Mathf.Min(step, distance - stop);
             if (Facing.sqrMagnitude > 0.001f) body.rotation = Quaternion.LookRotation(Facing);

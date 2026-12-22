@@ -73,7 +73,7 @@ namespace EditorTools.PieceSheet
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData", new[] { PIECE_FOLDER }))
             {
                 WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece == null || piece.NotSold) continue;
+                if (piece == null || piece.IsShopExcluded) continue;
                 if (pieces.ContainsKey(piece.DisplayName)) warnings.Add($"이름이 겹침: {piece.DisplayName} ({pieces[piece.DisplayName].Id}, {piece.Id})");
                 else pieces[piece.DisplayName] = piece;
             }

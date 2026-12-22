@@ -30,9 +30,9 @@ namespace WagonSystem
         /// <summary>빈 조립 모델에 적힌 기물을 놓는다 (바닥이 되는 판자부터, 이어진 순서대로).</summary>
         /// <param name="layout">기본 차대만 있는 조립 모델</param>
         /// <param name="pieces">기물 전체</param>
-        /// <param name="mirrored">좌우를 뒤집을지 (오른쪽 열이 앞인 플레이어 배치를 적으로 세울 때)</param>
+        /// <param name="isMirrored">좌우를 뒤집을지 (오른쪽 열이 앞인 플레이어 배치를 적으로 세울 때)</param>
         /// <returns>없어진 기물이나 놓을 수 없는 자리라 빠진 기물 수</returns>
-        public int Restore(WagonLayout layout, IReadOnlyList<WagonPartData> pieces, bool mirrored = false)
+        public int Restore(WagonLayout layout, IReadOnlyList<WagonPartData> pieces, bool isMirrored = false)
         {
             List<(PartSnapshot part, WagonPartData piece)> waiting = new List<(PartSnapshot part, WagonPartData piece)>();
             foreach (PartSnapshot part in parts)
@@ -41,19 +41,19 @@ namespace WagonSystem
                 if (piece != null) waiting.Add((part, piece));
             }
             int missing = parts.Count - waiting.Count;
-            bool changed = true;
-            while (changed)
+            bool isChanged = true;
+            while (isChanged)
             {
-                changed = false;
+                isChanged = false;
                 for (int i = 0; i < waiting.Count; i++)
                 {
                     (PartSnapshot part, WagonPartData piece) = waiting[i];
                     Vector2Int position = part.Position;
-                    int rotation = mirrored ? piece.GetMirroredRotation(part.Rotation) : part.Rotation;
-                    if (mirrored) position.x = layout.GridSize.x - position.x - piece.GetSize(part.Rotation).x;
+                    int rotation = isMirrored ? piece.GetMirroredRotation(part.Rotation) : part.Rotation;
+                    if (isMirrored) position.x = layout.GridSize.x - position.x - piece.GetSize(part.Rotation).x;
                     if (!layout.TryRestore(piece, position, rotation, part.Growth, part.KeptShield, part.Boosts)) continue;
                     waiting.RemoveAt(i--);
-                    changed = true;
+                    isChanged = true;
                 }
             }
             return missing + waiting.Count;

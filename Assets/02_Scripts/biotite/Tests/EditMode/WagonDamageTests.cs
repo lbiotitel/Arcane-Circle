@@ -262,7 +262,7 @@ namespace RunSystem.Tests
         public void Unit_LastStand_SurvivesOnce()
         {
             Unit unit = NewUnit(30d);
-            unit.Part.Rules.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
+            unit.Part.Applied.AddEffect(new SurviveOncePassive(), unit.Part, 1d);
             unit.TakeDamage(Damage(50d));
             Assert.AreEqual(1d, unit.Hp, 0.001d);
             unit.TakeDamage(Damage(50d));
@@ -298,7 +298,7 @@ namespace RunSystem.Tests
         private void SetRules(int index, PassiveAbility rule)
         {
             SetField(bodies[index].Part.Data, "rules", new List<PassiveAbility> { rule });
-            layout.Rules.Refresh();
+            layout.Passives.Refresh();
         }
 
         // 조립 모델의 한 줄에 기물을 놓고 그 X에 몸을 세운다

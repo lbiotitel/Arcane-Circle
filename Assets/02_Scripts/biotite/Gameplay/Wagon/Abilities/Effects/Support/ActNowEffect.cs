@@ -7,11 +7,13 @@ namespace WagonSystem
     [Serializable]
     public class ActNowEffect : TriggerEffect
     {
+        public const string ACT_NOW = "즉시 발동";   // 문구 끝말, 막사가 자기에게 걸면 AbilityText가 부대 출전으로 바꿔 쓴다
+
         [SerializeField, Min(1)] private int count = 1;   // 대상을 즉시 발동시킬 횟수
         [SerializeField, Min(0f)] private double damageMultiplier = 1d;   // 즉시 쏘는 공격의 피해 배율
         [SerializeField, Min(0f)] private float stagger;                  // 대상마다 차례로 늦출 시간 (초)
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>대상 기물을 즉시 발동시킨다.</summary>
         /// <param name="context">발동 정보</param>
@@ -27,7 +29,7 @@ namespace WagonSystem
         {
             string power = damageMultiplier != 1d ? $"{damageMultiplier:0.#}배 피해로 " : string.Empty;
             string order = stagger > 0f ? $"{stagger:0.#}초 간격으로 차례로 " : string.Empty;
-            return count > 1 ? $"{order}{power}{count}번 즉시 발동" : $"{order}{power}즉시 발동";
+            return count > 1 ? $"{order}{power}{count}번 {ACT_NOW}" : $"{order}{power}{ACT_NOW}";
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -11,7 +12,7 @@ namespace WagonSystem
         private const float HIDDEN_RATIO = 0.8f;     // 탄이 보이지 않는 동안의 비율, 나머지 동안 자라난다
 
         [SerializeField] private Transform part;
-        [SerializeField] private bool turns;         // 적을 따라 도는 머리 자신인지 (미는 방향이 머리를 따라간다)
+        [SerializeField, FormerlySerializedAs("turns")] private bool isTurning;         // 적을 따라 도는 머리 자신인지 (미는 방향이 머리를 따라간다)
 
         [SerializeField] private EPartMotion motion;
         [SerializeField] private Vector3 axis;
@@ -32,14 +33,14 @@ namespace WagonSystem
 
         /// <summary>움직일 부위와 동작을 정한다.</summary>
         /// <param name="part">움직일 부위</param>
-        /// <param name="turns">적을 따라 도는 머리 자신인지</param>
+        /// <param name="isTurning">적을 따라 도는 머리 자신인지</param>
         /// <param name="motion">동작</param>
         /// <param name="axis">동작 축</param>
         /// <param name="amount">동작 세기</param>
-        public PartMove(Transform part, bool turns, EPartMotion motion, Vector3 axis, float amount)
+        public PartMove(Transform part, bool isTurning, EPartMotion motion, Vector3 axis, float amount)
         {
             this.part = part;
-            this.turns = turns;
+            this.isTurning = isTurning;
             this.motion = motion;
             this.axis = axis;
             this.amount = amount;
@@ -81,7 +82,7 @@ namespace WagonSystem
                     part.localRotation = Quaternion.AngleAxis(amount * value, axis);
                     break;
                 case EPartMotion.Slide:
-                    part.localPosition = restPosition + (turns ? part.localRotation * axis : axis) * (amount * value);
+                    part.localPosition = restPosition + (isTurning ? part.localRotation * axis : axis) * (amount * value);
                     break;
                 case EPartMotion.Spin:
                     angle = Mathf.Lerp(startAngle, endAngle, EaseOut(progress));

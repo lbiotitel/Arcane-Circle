@@ -33,7 +33,7 @@ namespace RunSystem
         public WagonData WagonData { get; set; }   // 마차 초기 스탯·격자 규격
         public RunnerTreadmill Treadmill { get; set; }
         public RunnerScenery Scenery { get; set; }
-        public RunnerWagon Wagon { get; set; }
+        public WagonController Wagon { get; set; }
         public RunCamera Camera { get; set; }    // 준비·대결 시점으로 바꾼다
 
         public RunnerPrepPanel PrepPanel { get; set; }

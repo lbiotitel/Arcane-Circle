@@ -8,10 +8,10 @@ namespace WagonSystem
     {
         private readonly float groundHeight;
         private readonly Vector3 exit;   // 문을 나와 처음 설 자리
-        private bool emerged;
+        private bool isEmerged;
         private readonly float sideX;    // 때릴 때 다가갈 상대 요새 옆면의 X
 
-        public override bool Walks => true;
+        public override bool IsWalker => true;
         public override bool IsAirborne => false;
 
         /// <summary>땅 높이와 문을 나와 설 자리, 상대 요새 옆면을 받아 만든다.</summary>
@@ -38,10 +38,10 @@ namespace WagonSystem
         /// <returns>이미 다 나왔는지</returns>
         public override bool Emerge(float step)
         {
-            if (emerged) return true;
+            if (isEmerged) return true;
             Vector3 offset = exit - body.position;
             offset.y = 0f;
-            emerged = offset.magnitude <= step;
+            isEmerged = offset.magnitude <= step;
             body.position += Vector3.ClampMagnitude(offset, step);
             return false;
         }

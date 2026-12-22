@@ -55,7 +55,7 @@ namespace RunSystem
         /// <returns>판자가 있는지</returns>
         private bool HasPlank()
         {
-            return offers.Exists(piece => piece != null && piece.Kind == EWagonPartKind.Plank);
+            return offers.Exists(piece => piece != null && piece.IsPlank);
         }
 
         /// <summary>골드를 써서 진열을 다시 뽑는다.</summary>
@@ -88,7 +88,7 @@ namespace RunSystem
         public static double GetSellPrice(WagonPartData piece, int growth = 1)
         {
             double grown = 0d;
-            foreach (PassiveAbility rule in piece.Rules) foreach (PassiveEffect effect in rule.Effects) if (effect is SellPriceGrowthPassive sell) grown += sell.Gold * (growth - 1);
+            foreach (PassiveAbility rule in piece.Passives) foreach (PassiveEffect effect in rule.Effects) if (effect is SellPriceGrowthPassive sell) grown += sell.Gold * (growth - 1);
             return Math.Floor(piece.Price * SELL_RATE + grown);
         }
 

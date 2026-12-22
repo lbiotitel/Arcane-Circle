@@ -22,7 +22,7 @@ namespace UISystem
         [SerializeField] private TMP_Text energyText;
         [SerializeField] private TMP_Text useText;
 
-        private RunnerWagon wagon;
+        private WagonController wagon;
         private Wagon entity;
         private WagonLayout layout;
         private CurrencyContainer wallet;
@@ -34,7 +34,7 @@ namespace UISystem
         /// <param name="playerLayout">우리 요새 조립 모델</param>
         /// <param name="purse">지갑</param>
         /// <param name="record">판 성적</param>
-        public void Show(FactionData faction, RunnerWagon playerWagon, Wagon playerEntity, WagonLayout playerLayout, CurrencyContainer purse, RunRecord record)
+        public void Show(FactionData faction, WagonController playerWagon, Wagon playerEntity, WagonLayout playerLayout, CurrencyContainer purse, RunRecord record)
         {
             Hide();
             wagon = playerWagon;

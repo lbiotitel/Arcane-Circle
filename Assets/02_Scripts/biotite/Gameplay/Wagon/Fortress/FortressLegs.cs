@@ -18,7 +18,7 @@ namespace WagonSystem
             public float Side;          // 왼쪽 -1, 오른쪽 1
             public Vector3 Home;        // 서 있을 때 발바닥 자리 (마차 로컬)
             public float PhaseOffset;   // 함께 딛는 발끼리 같은 걸음 시작점
-            public bool Planted = true;
+            public bool IsPlanted = true;
         }
 
         private const float LAND_LEAD = 0.1f;        // 몸통이 가장 낮아지기 전에 발이 먼저 닿는 만큼 (주기 비율)
@@ -39,8 +39,8 @@ namespace WagonSystem
         /// <param name="pair">앞에서부터 쌍 번호</param>
         protected override void AddLimb(Transform shoulder, float side, float along, int pair)
         {
-            bool first = side > 0f == (Data.SidePace || pair % 2 == 0);
-            Leg leg = new Leg { Hip = shoulder, Side = side, PhaseOffset = first ? 0f : 0.5f };
+            bool isFirst = side > 0f == (Data.IsSameSideStep || pair % 2 == 0);
+            Leg leg = new Leg { Hip = shoulder, Side = side, PhaseOffset = isFirst ? 0f : 0.5f };
             float outward = Data.FootOut + MIDDLE_OUT * (1f - Mathf.Abs(along));
             leg.Home = new Vector3(shoulder.localPosition.x + side * outward, 0f, shoulder.localPosition.z + along * Data.FootSpread);
             leg.Thigh = Instantiate(Data.ThighModel, transform).transform;
@@ -67,9 +67,9 @@ namespace WagonSystem
             {
                 if (leg.Gear != null) leg.Gear.Rotate(Vector3.up, GEAR_IDLE_SPEED * deltaTime + step * GEAR_WALK_SPIN, Space.Self);
                 float phase = Mathf.Repeat(Traveled / Data.CycleLength + LAND_LEAD + leg.PhaseOffset, 1f);
-                bool planted = phase < Data.Stance;
-                if (planted && !leg.Planted && weight >= DUST_WEIGHT && leg.Dust != null) leg.Dust.Play();
-                leg.Planted = planted;
+                bool isPlanted = phase < Data.Stance;
+                if (isPlanted && !leg.IsPlanted && weight >= DUST_WEIGHT && leg.Dust != null) leg.Dust.Play();
+                leg.IsPlanted = isPlanted;
                 leg.Foot.SetPositionAndRotation(Wagon.TransformPoint(leg.Home + StepOffset(phase) * weight), Wagon.rotation);
                 Bend(leg);
             }

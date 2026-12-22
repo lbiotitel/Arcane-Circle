@@ -7,11 +7,11 @@ namespace WagonSystem
     {
         private const float PIECE_GAP_SCALE = 0.9f;   // 기물 사이에 틈이 보이게 줄이는 모형 배율
 
-        private readonly RunnerWagon owner;
+        private readonly WagonController owner;
 
         /// <summary>기물을 실을 마차를 받는다.</summary>
         /// <param name="owner">기물을 실을 마차</param>
-        public PartFactory(RunnerWagon owner)
+        public PartFactory(WagonController owner)
         {
             this.owner = owner;
         }
@@ -28,7 +28,7 @@ namespace WagonSystem
             root.localPosition = position;
             PartBody body = root.gameObject.AddComponent<PartBody>();
             root.gameObject.layer = owner.gameObject.layer;
-            body.Init(part, SpawnModel(part, root), owner.Events, owner.WagonEntity.Side);
+            body.Init(part, SpawnModel(part, root), owner.Events, owner.Entity.Side);
             body.SetAction(part.Data.CreateAction(body, owner));
             PartStatusIcons.Create(body);
             PartStatusVfx.Create(body);

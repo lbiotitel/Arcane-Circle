@@ -27,7 +27,7 @@ namespace WagonSystem
         /// <param name="body">기물의 몸</param>
         /// <param name="owner">기물을 실은 마차</param>
         /// <returns>행동, 없으면 null</returns>
-        public override IPartAction CreateAction(PartBody body, RunnerWagon owner)
+        public override IPartAction CreateAction(PartBody body, WagonController owner)
         {
             return new Turret(body, this, owner);
         }

@@ -6,7 +6,7 @@ namespace WagonSystem
     [Serializable]
     public class ReplayStartEffect : TriggerEffect
     {
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>대결 시작 능력을 다시 발동한다.</summary>
         /// <param name="context">발동 정보</param>

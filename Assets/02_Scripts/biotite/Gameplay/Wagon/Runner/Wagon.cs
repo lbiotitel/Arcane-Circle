@@ -36,14 +36,15 @@ namespace WagonSystem
         public double Shield => Health.Shield;   // 기물 보호막의 합
         public event Action OnShieldChanged;     // 보호막 합이 바뀜
         public event Action<PartBody> OnPartBroken;   // 기물 체력이 0이 됨
+        public event Action<PartBody> OnPartRevived;  // 부서진 기물이 되살아남
         public event Action OnRepaired;               // 기물을 모두 고치고 체력을 가득 채움
 
         public EnergyPool Energy { get; } = new EnergyPool();
-        private bool regenerating;
+        public double EnergyCostRate => Stats.GetValue(EStatType.EnergyCost);   // 포탑·막사의 행동력 비용에 곱할 마차 배율
+        private bool isRegenerating;
 
-        private static readonly EStatType[] GrowthTypes = { EStatType.Damage, EStatType.CritChance, EStatType.CritDamage };   // 포탑에 전파하는 스탯
-        private readonly Dictionary<EStatType, double> startValues = new Dictionary<EStatType, double>();
-        public static IReadOnlyList<EStatType> GrowthStats => GrowthTypes;
+        private static readonly EStatType[] GrowthTypes = { EStatType.Damage, EStatType.CritChance, EStatType.CritDamage };   // 포탑·병사에 전파하는 스탯
+        private readonly Dictionary<EStatType, double> startValues = new Dictionary<EStatType, double>();   // 대결을 시작할 때 값
 
         /// <summary>대결에서 맡은 진영과 사건을 넣을 줄을 받는다.</summary>
         /// <param name="duelEvents">대결의 사건 줄</param>
@@ -76,12 +77,24 @@ namespace WagonSystem
             return created;
         }
 
-        /// <summary>처음보다 오른 만큼을 구한다 (포탑에 전파할 피해·치명타 성장분).</summary>
-        /// <param name="type">피해·치명타 스탯</param>
-        /// <returns>지금 값 - 처음 값</returns>
-        public double GetGrowth(EStatType type)
+        /// <summary>전투원 가운데 아직 맞힐 수 있는 마차를 찾는다.</summary>
+        /// <param name="entities">찾아볼 전투원</param>
+        /// <returns>남은 마차, 없으면 null</returns>
+        public static Wagon FindAlive(IReadOnlyList<Entity> entities)
         {
-            return Stats.GetValue(type) - startValues[type];
+            foreach (Entity entity in entities) if (entity is Wagon wagon && wagon.IsTargetable) return wagon;
+            return null;
+        }
+
+        /// <summary>포탑·병사에 넘길 피해·치명타 성장분(처음보다 오른 만큼)을 덧붙인다.</summary>
+        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
+        public void AppendGrowth(List<StatModifier> result)
+        {
+            foreach (EStatType type in GrowthTypes)
+            {
+                double growth = Stats.GetValue(type) - startValues[type];
+                if (growth != 0d) result.Add(new StatModifier(type, EStatModType.Flat, growth));
+            }
         }
 
         /// <summary>조립이 바뀌면 몸 둘레와 갑판 높이, 지상군이 다가올 둘레를 맞춘다.</summary>
@@ -121,7 +134,7 @@ namespace WagonSystem
             }
         }
 
-        /// <summary>기물을 모두 고치고 체력과 행동력을 가득 채운다 (규칙까지 되살리려면 RunnerWagon.Refill을 부른다).</summary>
+        /// <summary>기물을 모두 고치고 체력과 행동력을 가득 채운다 (패시브까지 다시 걸려면 WagonController.Refill을 부른다).</summary>
         public void Refill()
         {
             Health.Refill();
@@ -138,16 +151,16 @@ namespace WagonSystem
         }
 
         /// <summary>체력 재생을 켜거나 끈다.</summary>
-        /// <param name="on">재생할지</param>
-        public void SetRegenerating(bool on)
+        /// <param name="isOn">재생할지</param>
+        public void SetRegenerating(bool isOn)
         {
-            regenerating = on;
+            isRegenerating = isOn;
         }
 
         /// <summary>재생 중이면 초당 재생만큼 행동력과 체력을 회복한다.</summary>
         private void Update()
         {
-            if (!regenerating || IsDead) return;
+            if (!isRegenerating || IsDead) return;
             Energy.Gain(Stats.GetValue(EStatType.EnergyRegen) * Time.deltaTime);
             Health.Regenerate(Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
         }
@@ -160,7 +173,7 @@ namespace WagonSystem
             return Health.Heal(amount);
         }
 
-        /// <summary>부서진 기물을 되살린다.</summary>
+        /// <summary>부서진 기물을 되살리고 알린다.</summary>
         /// <param name="placed">되살릴 기물</param>
         /// <param name="ratio">되살아날 체력 비율</param>
         /// <returns>되살렸는지</returns>
@@ -170,6 +183,7 @@ namespace WagonSystem
             if (IsDead || body == null || body.Hp > 0d) return false;
             Health.Revive(body, ratio);
             RefreshExposure();
+            OnPartRevived?.Invoke(body);
             return true;
         }
 
@@ -217,15 +231,15 @@ namespace WagonSystem
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
         private void HandlePartHit(PartBody body, DamageContext context)
         {
-            bool direct = !context.IsStatus && context.Attacker != null;
-            if (direct && context.HitWeight > 0) Lineup.CountTaunt(body);
+            bool isDirect = !context.IsStatus && context.Attacker != null;
+            if (isDirect && context.HitWeight > 0) Lineup.CountTaunt(body);
             if (body.IsInvincible) return;
-            if (direct && Random.value < body.Part.Rules.Get(EStatType.ReflectChance))
+            if (isDirect && Random.value < body.Part.Applied.Get(EStatType.ReflectChance))
             {
                 OnReflected?.Invoke(body, context);
                 return;
             }
-            if ((context.Attacker is Turret || context.Attacker is Unit) && Random.value < body.Part.Rules.Evasion)
+            if (CanDodge(context) && Random.value < body.Part.Applied.Evasion)
             {
                 events.Raise(new DuelEvent(ETrigger.Evaded, Side, body.Part, body.Position));
                 return;
@@ -233,21 +247,29 @@ namespace WagonSystem
             Strike(body, context);
         }
 
-        /// <summary>규칙이 고친 배율로 피해를 계산해 기물부터 깎고 알린다.</summary>
+        /// <summary>몸이 있는 공격자(포탑·병사)가 직접 때린 공격이라 피할 수 있는지 확인한다 (폭발은 못 피한다).</summary>
+        /// <param name="context">들어온 공격</param>
+        /// <returns>피할 수 있는지</returns>
+        private static bool CanDodge(DamageContext context)
+        {
+            return context.Attacker is IPartAttacker attacker && attacker.Striker != null;
+        }
+
+        /// <summary>패시브가 고친 배율로 피해를 계산해 기물부터 깎고 알린다.</summary>
         /// <param name="body">맞은 기물</param>
         /// <param name="context">피해 계산에 필요한 공격 정보</param>
         private void Strike(PartBody body, DamageContext context)
         {
             if (!CanTakeDamage) return;
             hitDraft.Begin(body);
-            body.Part.Rules.ModifyHit(hitDraft);
+            body.Part.Applied.ModifyHit(hitDraft);
             DamageResult rolled = DamageCalculator.Calculate(context);
             double before = Hp;
             double amount = rolled.Amount * DamageScale * hitDraft.Rate * body.Stats.GetValue(EStatType.DamageTaken);
             if (body.Hp > 0d) amount = Guard(body, amount);
-            bool piercing = context.Attacker is IPartAttacker attacker && attacker.Part.Rules.Get(EStatType.Piercing) > 0d;
-            bool broke = Health.Take(body, amount, piercing, Position);
-            Report(body, rolled.WithAmount(before - Hp), broke);
+            bool isPiercing = context.Attacker is IPartAttacker attacker && attacker.Part.Applied.Get(EStatType.Piercing) > 0d;
+            bool isBroken = Health.Take(body, amount, isPiercing, Position);
+            Report(body, rolled.WithAmount(before - Hp), isBroken);
         }
 
         /// <summary>한 번에 받는 피해를 자르고, 대신 받아 줄 기물이 있으면 나눈다.</summary>
@@ -256,7 +278,7 @@ namespace WagonSystem
         /// <returns>맞은 기물이 받을 피해</returns>
         private double Guard(PartBody body, double amount)
         {
-            double cap = body.Part.Rules.Get(EStatType.DamageCap);
+            double cap = body.Part.Applied.Get(EStatType.DamageCap);
             if (cap > 0d) amount = Math.Min(amount, cap);
             PartBody guard = hitDraft.Guardian != null ? Lineup.Find(hitDraft.Guardian) : null;
             if (guard == null || guard.Hp <= 0d) return amount;
@@ -275,8 +297,8 @@ namespace WagonSystem
             if (!CanTakeDamage || body.Hp <= 0d || amount <= 0d) return;
             double lost = Math.Min(body.Hp, amount);
             double before = Hp;
-            bool broke = Health.Drain(body, lost);
-            Report(body, new DamageResult(before - Hp, false, false, isStatus: true), broke);
+            bool isBroken = Health.Drain(body, lost);
+            Report(body, new DamageResult(before - Hp, false, false, isStatus: true), isBroken);
             events.Raise(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
         }
 
@@ -293,11 +315,11 @@ namespace WagonSystem
         /// <summary>받은 피해를 알린다, 모두 부서졌으면 죽음도 이어서 알린다.</summary>
         /// <param name="body">맞은 기물, 차체면 null</param>
         /// <param name="result">실제로 깎인 피해</param>
-        /// <param name="broke">그 기물이 부서졌는지</param>
-        private void Report(PartBody body, DamageResult result, bool broke)
+        /// <param name="isBroken">그 기물이 부서졌는지</param>
+        private void Report(PartBody body, DamageResult result, bool isBroken)
         {
             if (IsDead) RefreshExposure();
-            OnStruck?.Invoke(body, result, broke);
+            OnStruck?.Invoke(body, result, isBroken);
             NotifyDamaged(result);
         }
 

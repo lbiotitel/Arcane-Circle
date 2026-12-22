@@ -71,7 +71,7 @@ namespace UISystem
         /// <param name="theirName">상대 이름</param>
         /// <param name="theirs">상대 종족</param>
         /// <param name="theirWagon">상대 요새</param>
-        public void ShowFound(string mineName, FactionData mine, RunnerWagon myWagon, string theirName, FactionData theirs, RunnerWagon theirWagon)
+        public void ShowFound(string mineName, FactionData mine, WagonController myWagon, string theirName, FactionData theirs, WagonController theirWagon)
         {
             searchingGroup.SetActive(false);
             foundGroup.SetActive(true);

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -8,9 +9,9 @@ namespace WagonSystem
     public class SacrificeCheapestEffect : TriggerEffect
     {
         [SerializeField, Min(1f)] private double multiplier = 2d;   // 이어받은 능력의 배율
-        [SerializeField] private bool inherits = true;              // 부순 기물의 능력을 이어받을지
+        [SerializeField, FormerlySerializedAs("inherits")] private bool isInheriting = true;              // 부순 기물의 능력을 이어받을지
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>가장 싼 기물의 능력을 이어받고 부순다 (성은 제외).</summary>
         /// <param name="context">발동 정보</param>
@@ -23,7 +24,7 @@ namespace WagonSystem
                 if (victim == null || body.Part.Data.Price < victim.Part.Data.Price) victim = body;
             }
             if (victim == null) return;
-            if (inherits) context.Abilities.Copy(context.Team, context.Owner, victim.Part, multiplier);
+            if (isInheriting) context.Abilities.Copy(context.Team, context.Owner, victim.Part, multiplier);
             victim.Lose(victim.Hp);
         }
 
@@ -32,7 +33,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return inherits ? $"가장 싼 하나를 부수고 그 능력을 {multiplier:0.#}배로 이어받음" : "가장 싼 하나를 부숨";
+            return isInheriting ? $"가장 싼 하나를 부수고 그 능력을 {multiplier:0.#}배로 이어받음" : "가장 싼 하나를 부숨";
         }
     }
 }

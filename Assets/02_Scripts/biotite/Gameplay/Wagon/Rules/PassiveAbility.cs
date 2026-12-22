@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Items;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -15,15 +16,15 @@ namespace WagonSystem
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
-        [SerializeField] private bool duplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
+        [SerializeField, FormerlySerializedAs("duplicatesOnly")] private bool isDuplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
         [SerializeField] private CountMultiplier per;                                           // 수치에 곱할 개수
         [SerializeReference] private List<PassiveEffect> effects = new List<PassiveEffect>();    // 걸 효과들
 
         public ENeighborArea Area => area;
         public IReadOnlyList<EWagonPartKind> Kinds => kinds;
         public IReadOnlyList<PassiveEffect> Effects => effects;
-        public bool CountsAdjacent => per.CountsAdjacent;                          // 맞닿은 기물을 세는지
-        public bool CountsRounds => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.CountsRounds);   // 놓은 뒤 지난 판을 세는지
+        public bool IsAdjacentCounted => per.IsAdjacentCounted;                          // 맞닿은 기물을 세는지
+        public bool IsRoundCounted => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.IsRoundCounted);   // 놓은 뒤 지난 판을 세는지
 
         /// <summary>그 기물에 규칙이 걸리는지 확인한다.</summary>
         /// <param name="giver">규칙을 가진 기물</param>
@@ -42,10 +43,10 @@ namespace WagonSystem
         public bool Accepts(PlacedPart receiver, WagonBoard board)
         {
             WagonPartData data = receiver.Data;
-            if (data.Kind == EWagonPartKind.Plank || (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags))) return false;
+            if (data.IsPlank || (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags))) return false;
             if (grades.Count > 0 && !grades.Contains(data.Grade)) return false;
             if (!string.IsNullOrEmpty(nameKey) && !data.DisplayName.Contains(nameKey)) return false;
-            return !duplicatesOnly || (board.Placed.Contains(receiver) && board.Placed.Count(other => other.Data == data) >= 2);
+            return !isDuplicatesOnly || (board.Placed.Contains(receiver) && board.Placed.Count(other => other.Data == data) >= 2);
         }
 
         /// <summary>효과의 수치에 곱할 개수를 센다.</summary>
@@ -72,7 +73,7 @@ namespace WagonSystem
         {
             if (area == ENeighborArea.Self) return "항상";
             string grade = grades.Count == 0 ? string.Empty : $"{UISystem.GradeStyle.GetName(grades[0])}{(grades.Count > 1 ? " 이상" : string.Empty)} ";
-            if (duplicatesOnly) return "마차에 이름이 같은 기물이 2개 이상이면 그 기물들";
+            if (isDuplicatesOnly) return "마차에 이름이 같은 기물이 2개 이상이면 그 기물들";
             return $"{EquipmentText.AreaName(area)} {grade}{(string.IsNullOrEmpty(nameKey) ? PartFilter.Describe(kinds, tags) : nameKey)}";
         }
 

@@ -6,6 +6,17 @@ using Object = UnityEngine.Object;
 
 namespace WagonSystem
 {
+    // 상태이상을 걸 대상
+    public enum EStatusPlace
+    {
+        Target,         // 맞은 대상 (맞았을 때면 공격자)
+        EnemyFront,     // 적 앞줄 기물
+        EnemyTurrets,   // 모든 적 포탑
+        EnemyAll,       // 모든 적 기물
+        Source,         // 사건을 일으킨 기물 (적 기물이 발동했을 때 그 기물)
+        EnemyPicked,    // 기준으로 고른 적 기물 하나
+    }
+
     // 맞은 대상이나 적 기물에게 상태이상을 건다
     [Serializable]
     public class InflictStatusEffect : TriggerEffect
@@ -20,13 +31,13 @@ namespace WagonSystem
         [SerializeField, Min(1)] private int stacks = 1;                  // 한 번에 거는 겹 수
 
         public string Name => StatusStyle.GetName(status);
-        public override bool HitsEventTarget => place == EStatusPlace.Target;
+        public override bool IsOpponentTargeted => place == EStatusPlace.Target;
 
         /// <summary>남아 있는 대상에게 상태이상을 걸고 알린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            StatContainer stats = context.Wagon.WagonEntity.Stats;
+            StatContainer stats = context.Wagon.Entity.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * burnMultiplier * context.Scale;
             foreach (IStatusTarget target in CollectTargets(context))
             {
@@ -43,9 +54,9 @@ namespace WagonSystem
         {
             List<IStatusTarget> targets = new List<IStatusTarget>();
             if (place == EStatusPlace.Target) targets.Add(context.Target);
-            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.WagonEntity.Lineup.GetFrontRow());
+            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Entity.Lineup.GetFrontRow());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
-            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.WagonEntity.Lineup.Pick(pick));
+            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Entity.Lineup.Pick(pick));
             else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
             else foreach (PartBody body in context.Rival.Bodies) if (body.Action is Turret) targets.Add(body);
             return targets;
@@ -58,7 +69,7 @@ namespace WagonSystem
         private static IStatusTarget Redirect(DuelTeam team, IStatusTarget target)
         {
             if (!(target is PartBody body)) return target;
-            PlacedPart taker = body.Part.Rules.RedirectStatus();
+            PlacedPart taker = body.Part.Applied.RedirectStatus();
             return taker != null ? team.FindBody(taker) : target;
         }
 
@@ -99,7 +110,7 @@ namespace WagonSystem
         {
             StatusData data = StatusFactory.Get(status);
             float seconds = duration > 0f ? duration : data.Duration;
-            if (!data.DealsDamage) return data.Describe(seconds);
+            if (!data.IsDamageOverTime) return data.Describe(seconds);
             string text = $"{(data.MaxStacks == 0 ? "겹마다 " : string.Empty)}초당 피해 {burnMultiplier * scale * 100d:0}%";
             return seconds >= 999f ? $"{text}, 대결 끝까지" : text;
         }

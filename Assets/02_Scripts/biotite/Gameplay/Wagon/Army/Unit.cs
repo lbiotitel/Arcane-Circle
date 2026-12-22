@@ -1,4 +1,3 @@
-using Items;
 using System;
 using System.Collections.Generic;
 using Combat;
@@ -19,9 +18,11 @@ namespace WagonSystem
         public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
         public PartBody OwnerBody { get; set; }              // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
         public bool IsMain { get; private set; }               // 막사가 부대로 내보낸 병사인지
+        public IStatusTarget Striker => this;                  // 가시·반사는 병사 자신이 받는다
 
         public StatContainer BonusStats { get; private set; }  // 내보낸 막사가 주는 보너스, 없으면 null (바뀌면 다시 가져온다)
         public StatusHolder Status { get; } = new StatusHolder();
+        private StatusStatApplier statusStats;                  // 상태이상을 스탯에 거는 연결
         public PartBoosts Boosts { get; } = new PartBoosts();   // 능력으로 이 병사만 받은 강화
         private readonly object statSource = new object();
         private float ActionSpeed => (float)Stats.GetValue(EStatType.ActionSpeed);   // 상태이상에 걸려 느려지는 배율
@@ -31,7 +32,7 @@ namespace WagonSystem
         private UnitMover mover;
         public bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
         private float MoveSpeed => (float)Stats.GetValue(EStatType.MoveSpeed);   // 걷거나 날아가는 속도 (m/초)
-        public bool Walks => mover.Walks;              // 땅을 걷는 병사인지
+        public bool IsWalker => mover.IsWalker;              // 땅을 걷는 병사인지
         public bool IsWalking { get; private set; }    // 땅을 걸어 다가가는 중인지
         public Vector3 Facing => mover.Facing;         // 바라볼 방향
 
@@ -41,16 +42,16 @@ namespace WagonSystem
         public event Action OnAttacked;   // 평타를 때림
 
         private float lifeLeft;
-        public bool Expired => lifeLeft <= 0f || IsDead;
+        public bool IsExpired => lifeLeft <= 0f || IsDead;
 
         public const double ELITE_STRENGTH = 2d;   // 정예가 되면 곱할 배율
-        private bool elite;
+        private bool isElite;
         public double Strength { get; private set; } = 1d;   // 공격력·체력 배율
         public event Action OnPromoted;              // 정예가 됨
-        public event Action<Unit> OnBoosted;         // 정예가 되거나 강화가 끝나 스탯을 다시 걸어야 함
+        public event Action<Unit> OnBoosted;         // 정예가 되거나 강화가 붙거나 끝나 스탯을 다시 걸어야 함
 
         private readonly HitDraft hitDraft = new HitDraft();   // 이번 피해, 맞을 때마다 다시 적는다
-        private bool standUsed;         // 쓰러질 피해를 이미 버텼는지
+        private bool isStandUsed;         // 쓰러질 피해를 이미 버텼는지
         public event Action OnFell;     // 쓰러져 싸움을 멈춤
 
         /// <summary>내보낸 마차의 편이 되고, 막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
@@ -76,7 +77,8 @@ namespace WagonSystem
             Strength = strength;
             lifeLeft = piece.UnitLifetime;
             InitStats(piece.UnitStats);
-            _ = new StatusStatApplier(Status, Stats);
+            statusStats = new StatusStatApplier(Status, Stats);
+            Boosts.OnChanged += HandleBoostsChanged;
             Caster.SetBasicAttack(piece.UnitAttack);
             Caster.BuildIfDirty();
         }
@@ -101,7 +103,7 @@ namespace WagonSystem
             double hp = Hp;
             Stats.RemoveModifier(statSource);
             AddBonuses(Stats, bonuses, statSource);
-            Stats.Decrease(EStatType.Hp, System.Math.Max(0d, Hp - hp));   // 스탯을 다시 거는 동안 저절로 찬 체력을 되돌린다
+            Stats.Decrease(EStatType.Hp, Math.Max(0d, Hp - hp));   // 스탯을 다시 거는 동안 저절로 찬 체력을 되돌린다
         }
 
         /// <summary>나가기 전 병사의 스탯을 미리 계산한다 (툴팁용).</summary>
@@ -134,7 +136,7 @@ namespace WagonSystem
                 if (!Caster.HasPendingHit) Explode();
                 return;
             }
-            if (Expired || mover.TickKnockback(Time.deltaTime) || Status.HasFlag(EStatusFlag.StopsAction)) return;
+            if (IsExpired || mover.TickKnockback(Time.deltaTime) || Status.HasFlag(EStatusFlag.StopsAction)) return;
             float step = MoveSpeed * ActionSpeed * Time.deltaTime;
             if (!mover.Emerge(step))
             {
@@ -143,18 +145,18 @@ namespace WagonSystem
             }
             ITargetable target = targeting.Choose();
             if (target == null) Stop();
-            else if (Approach(target, step) && attacker.TryAttack(target, standUsed)) OnAttacked?.Invoke();
+            else if (Approach(target, step) && attacker.TryAttack(target, isStandUsed)) OnAttacked?.Invoke();
         }
 
         /// <summary>공격 대기·상태이상·회복·강화·남은 시간을 돌린다.</summary>
         private void TickSelf()
         {
-            float frenzy = 1f + (float)(Stats.GetValue(EStatType.Frenzy) * (1d - Hp / System.Math.Max(1d, MaxHp)));
+            float frenzy = 1f + (float)(Stats.GetValue(EStatType.Frenzy) * (1d - Hp / Math.Max(1d, MaxHp)));
             Caster.Tick(Time.deltaTime, ActionSpeed * frenzy);
             TickStatus();
             double regen = Stats.GetValue(EStatType.RegenRate);
             if (regen > 0d) Heal(MaxHp * regen * Time.deltaTime);
-            if (Boosts.Tick(Time.deltaTime)) OnBoosted?.Invoke(this);
+            Boosts.Tick(Time.deltaTime);
             lifeLeft -= Time.deltaTime;
         }
 
@@ -171,22 +173,22 @@ namespace WagonSystem
         /// <returns>다 다가가 때릴 수 있는지</returns>
         private bool Approach(ITargetable target, float step)
         {
-            bool inReach = mover.MoveTo(target, Range, step);
+            bool isInReach = mover.MoveTo(target, Range, step);
             SetWalking(mover.IsMoving);
-            return inReach;
+            return isInReach;
         }
 
         /// <summary>땅을 걷는 병사면 걷는 중인지 적어 둔다.</summary>
         /// <param name="isWalking">걷는 중인지</param>
         private void SetWalking(bool isWalking)
         {
-            IsWalking = mover.Walks && isWalking;
+            IsWalking = mover.IsWalker && isWalking;
         }
 
         /// <summary>자폭한 병사가 스스로 쓰러진다.</summary>
         private void Explode()
         {
-            Receive(new DamageContext(MaxHp * 100d, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true), LoseHp);
+            Receive(DamageContext.Fixed(MaxHp * 100d, null), LoseHp);
         }
 
         /// <summary>준 피해만큼 규칙이 있으면 자기 체력을 회복한다.</summary>
@@ -201,7 +203,7 @@ namespace WagonSystem
         /// <param name="amount">회복할 양</param>
         public void Heal(double amount)
         {
-            if (!IsDead) Stats.Increase(EStatType.Hp, System.Math.Min(MaxHp - Hp, amount));
+            if (!IsDead) Stats.Increase(EStatType.Hp, Math.Min(MaxHp - Hp, amount));
         }
 
         /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
@@ -218,11 +220,25 @@ namespace WagonSystem
             targeting.Challenge(rival);
         }
 
+        /// <summary>강화와 상태이상 연결을 풀고 시전기와 스탯을 정리한다.</summary>
+        protected override void OnDestroy()
+        {
+            Boosts.OnChanged -= HandleBoostsChanged;
+            statusStats?.Dispose();
+            base.OnDestroy();
+        }
+
+        /// <summary>강화가 붙거나 끝나면 스탯을 다시 걸게 알린다.</summary>
+        private void HandleBoostsChanged()
+        {
+            OnBoosted?.Invoke(this);
+        }
+
         /// <summary>정예가 되어 커지고 공격력·체력이 오르며 체력을 가득 채운다 (한 번만).</summary>
         public void Promote()
         {
-            if (elite) return;
-            elite = true;
+            if (isElite) return;
+            isElite = true;
             Strength *= ELITE_STRENGTH;
             OnPromoted?.Invoke();
             OnBoosted?.Invoke(this);
@@ -235,12 +251,12 @@ namespace WagonSystem
         {
             if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible) || Random.value < Stats.GetValue(EStatType.Evasion)) return;
             hitDraft.Begin(this);
-            Part.Rules.ModifyHit(hitDraft);
+            Part.Applied.ModifyHit(hitDraft);
             double shield = Stats.GetValue(EStatType.Shield);
-            if (!standUsed && hitDraft.Survives && amount - shield >= Hp)
+            if (!isStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)
             {
-                standUsed = true;
-                amount = shield + System.Math.Max(0d, Hp - 1d);
+                isStandUsed = true;
+                amount = shield + Math.Max(0d, Hp - 1d);
             }
             LoseHp(amount);
         }
@@ -249,7 +265,7 @@ namespace WagonSystem
         /// <param name="amount">받은 피해</param>
         private void LoseHp(double amount)
         {
-            double blocked = System.Math.Min(Stats.GetValue(EStatType.Shield), amount);
+            double blocked = Math.Min(Stats.GetValue(EStatType.Shield), amount);
             Stats.Decrease(EStatType.Shield, blocked);
             Stats.Decrease(EStatType.Hp, amount - blocked);
         }
@@ -260,7 +276,7 @@ namespace WagonSystem
             foreach (StatusInstance dot in Status.Tick(Time.deltaTime))
             {
                 double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
-                if (amount > 0d) Receive(new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, dot.Source, true, dot.Data.DamageKind), LoseHp);   // 도트는 피하거나 버틸 수 없다
+                if (amount > 0d) Receive(DamageContext.Fixed(amount, dot.Source, dot.Data.DamageKind), LoseHp);   // 도트는 피하거나 버틸 수 없다
             }
         }
 
@@ -275,7 +291,7 @@ namespace WagonSystem
         /// <returns>(±1, 0, 0)</returns>
         public Vector3 GetKnockbackDirection()
         {
-            Entity fort = targeting.FindFort();
+            Entity fort = targeting.FindHostileWagon();
             float side = fort != null ? transform.position.x - fort.Position.x : -transform.forward.x;
             if (Mathf.Abs(side) < 0.01f) side = -transform.forward.x;
             return new Vector3(Mathf.Sign(side), 0f, 0f);

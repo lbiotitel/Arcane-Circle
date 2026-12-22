@@ -9,34 +9,19 @@ namespace WagonSystem
     {
         private const double MAX_EVASION = 0.75d;   // 기물 하나의 회피 최대
 
-        private static readonly HashSet<EStatType> PartStats = new HashSet<EStatType>   // 마차나 병사에게 가지 않고 기물에 남는 스탯
-        {
-            EStatType.MaxHp, EStatType.Thorns, EStatType.BlastDamage, EStatType.Evasion,
-            EStatType.SquadSize, EStatType.SpawnHaste, EStatType.DamageCap, EStatType.ChanceBonus, EStatType.CountCut, EStatType.DeathDouble,
-            EStatType.DiceAdvantage, EStatType.DiceReroll, EStatType.ReflectChance, EStatType.ShieldThorns, EStatType.Piercing, EStatType.HoldsFire, EStatType.SpawnsBehind,
-        };
-
         private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> effects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
         private readonly StatContainer stats = new StatContainer();   // 규칙·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
         public double Power { get; internal set; } = 1d;        // 능력·규칙 수치에 곱할 배율
         public bool HasWideReach { get; internal set; }         // 맞닿은 범위가 주변 8칸인지
         public EAim Aim { get; internal set; }                  // 이 기물과 그 병사가 노릴 대상
-        public PlacedPart Model { get; internal set; }          // 따라 하는 기물, 없으면 null
+        public PlacedPart Mimicked { get; internal set; }          // 따라 하는 기물, 없으면 null
 
         internal double HpRate { get; private set; } = 1d;              // 규칙·강화로 곱해진 최대 체력 배율
         internal double HpBonus { get; private set; }                   // 규칙·강화로 더해진 최대 체력
         public double Thorns { get; private set; }             // 맞을 때 공격자에게 주는 피해
         public double BlastRate { get; private set; } = 1d;    // 폭발 피해 배율
         public double Evasion { get; private set; }            // 직접 공격을 피할 확률
-
-        /// <summary>그 스탯이 마차나 공격이 아니라 기물 몸에 남는 것인지 확인한다.</summary>
-        /// <param name="type">스탯</param>
-        /// <returns>기물에 남는지</returns>
-        public static bool IsPartStat(EStatType type)
-        {
-            return PartStats.Contains(type);
-        }
 
         /// <summary>규칙·강화로 기물에 남은 값을 읽는다.</summary>
         /// <param name="type">읽을 값의 종류</param>
@@ -53,7 +38,7 @@ namespace WagonSystem
             Power = 1d;
             HasWideReach = false;
             Aim = EAim.None;
-            Model = null;
+            Mimicked = null;
         }
 
         /// <summary>규칙·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피를 정한다.</summary>
@@ -69,13 +54,13 @@ namespace WagonSystem
             double evasion = 0d;
             foreach (StatModifier stat in modifiers)
             {
-                if (!IsPartStat(stat.Type)) continue;
+                if (!StatRoute.StaysOnPiece(stat.Type)) continue;
                 if (!stats.Contains(stat.Type)) stats.AddStat(new ModifierStat(stat.Type, 0d));
                 stats.AddModifier(stat, this);
-                bool flat = stat.ModType == EStatModType.Flat;
-                if (stat.Type == EStatType.MaxHp && flat) bonus += stat.Value;
+                bool isFlat = stat.ModType == EStatModType.Flat;
+                if (stat.Type == EStatType.MaxHp && isFlat) bonus += stat.Value;
                 else if (stat.Type == EStatType.MaxHp) rate += stat.Value;
-                else if (stat.Type == EStatType.Thorns && flat) thorns += stat.Value;
+                else if (stat.Type == EStatType.Thorns && isFlat) thorns += stat.Value;
                 else if (stat.Type == EStatType.Thorns) thornsRate += stat.Value;
                 else if (stat.Type == EStatType.BlastDamage) blast += stat.Value;
                 else if (stat.Type == EStatType.Evasion) evasion += stat.Value;

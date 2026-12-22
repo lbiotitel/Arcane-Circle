@@ -33,7 +33,7 @@ namespace WagonSystem
         {
             attackDraft.Begin(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
             attackDraft.HasSurvived = hasSurvived;
-            self.Part.Rules.ModifyAttack(attackDraft);
+            self.Part.Applied.ModifyAttack(attackDraft);
             double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;

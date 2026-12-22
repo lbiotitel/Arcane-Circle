@@ -9,7 +9,7 @@ namespace WagonSystem
     {
         [SerializeField, Min(1)] private int count = 3;   // 치명타로 만들 다음 공격 수
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>확정 치명타를 쌓는다.</summary>
         /// <param name="context">발동 정보</param>

@@ -28,7 +28,7 @@ namespace RunSystem
         [SerializeField] private RunnerTreadmill treadmill;
         [SerializeField] private RunnerDuel duel;            // 적 마차와 대결
         [SerializeField] private RunnerScenery scenery;      // 지역 테마로 배경을 꾸민다
-        [SerializeField] private RunnerWagon wagon;          // 마차 모형·포탑·막사
+        [SerializeField] private WagonController wagon;          // 마차 모형·포탑·막사
         [SerializeField] private Wagon wagonEntity;          // 플레이어 마차 전투 개체
         private WagonData wagonData;        // 마차 초기 스탯·격자 규격
         [SerializeField] private RunCamera viewCamera;   // 마차를 보는 고정 카메라, 마차 크기에 맞춰 물러나고 준비 중엔 내려다본다
@@ -190,7 +190,7 @@ namespace RunSystem
         private void RefreshStats()
         {
             statApplier.Apply(layout);
-            wagon.WagonStats.RefreshActions();
+            wagon.CombatStats.RefreshActions();
             wagon.Refill();
         }
 

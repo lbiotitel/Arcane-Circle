@@ -61,7 +61,7 @@ namespace WagonSystem
         /// <param name="pieces">불러온 기물</param>
         private void Layout(List<WagonPartData> pieces)
         {
-            pieces.RemoveAll(piece => piece.NotSold && !piece.IsTower);
+            pieces.RemoveAll(piece => piece.IsShopExcluded && !piece.IsTower);
             pieces.Sort(Compare);
             int row = -1;
             EFaction? faction = null;

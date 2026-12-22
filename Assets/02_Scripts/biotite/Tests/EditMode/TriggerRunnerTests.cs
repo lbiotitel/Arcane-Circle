@@ -243,7 +243,7 @@ namespace RunSystem.Tests
         public void Tick_QuietSelfChain_StopsAtMaxDepth()
         {
             TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
-            SetField(ability, "quiet", true);
+            SetField(ability, "isQuiet", true);
             PlacedPart owner = Place(player, 1, 1, ability);
             effect.OnApply = () => runner.Events.Raise(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
@@ -490,7 +490,7 @@ namespace RunSystem.Tests
         public void Tick_TimesPerUnit_FiresOncePerUnit()
         {
             TriggerAbility ability = new TriggerAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1);
-            SetField(ability, "timesPerUnit", true);
+            SetField(ability, "isLimitPerUnit", true);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit first = CreateUnit(10d);
             Unit second = CreateUnit(10d);
@@ -506,7 +506,7 @@ namespace RunSystem.Tests
             ChangeHpEffect heal = new ChangeHpEffect();
             SetField(heal, "ratio", 1f);
             TriggerAbility ability = new TriggerAbility(ETrigger.Killed, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, heal);
-            SetField(ability, "targetsUnit", true);
+            SetField(ability, "isUnitTargeted", true);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit killer = CreateUnit(10d);
             Unit other = CreateUnit(10d);
@@ -523,8 +523,8 @@ namespace RunSystem.Tests
         public void Tick_QuietAbility_ShieldsUnitWithoutActivated()
         {
             TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
-            SetField(ability, "targetsUnit", true);
-            SetField(ability, "quiet", true);
+            SetField(ability, "isUnitTargeted", true);
+            SetField(ability, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, ability);
             Place(player, 3, 3, new TriggerAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, effect));
             Unit unit = CreateUnit(10d);
@@ -540,8 +540,8 @@ namespace RunSystem.Tests
         public void Tick_QuietAbility_CoversAllUnitsSpawnedByEffect()
         {
             TriggerAbility guard = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
-            SetField(guard, "targetsUnit", true);
-            SetField(guard, "quiet", true);
+            SetField(guard, "isUnitTargeted", true);
+            SetField(guard, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, guard, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             Unit[] units = { CreateUnit(10d), CreateUnit(10d) };
             effect.OnApply = () => { foreach (Unit unit in units) runner.Events.Raise(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };

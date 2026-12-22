@@ -38,7 +38,7 @@ namespace WagonSystem
             Ability = ability;
             Scale = scale;
             every = ability.Every;
-            if (owner != null && !ability.CountsAmount && every > 2f) every = Mathf.Max(2f, every - (float)owner.Rules.Get(EStatType.CountCut));
+            if (owner != null && !ability.IsAmountBased && every > 2f) every = Mathf.Max(2f, every - (float)owner.Applied.Get(EStatType.CountCut));
             count = ability.IsAction ? every : 0d;
         }
 
@@ -57,12 +57,12 @@ namespace WagonSystem
         {
             if (Ability.Trigger != duelEvent.Trigger || IsSpent(SourceOf(duelEvent))) return false;
             if (IsSilent && (duelEvent.Trigger != ETrigger.Broken || duelEvent.Part != Owner)) return false;
-            bool ours = duelEvent.Side == Team.Side;
-            if (Ability.TriggerSide != ETriggerSide.Both && ours != (Ability.TriggerSide == ETriggerSide.Ours)) return false;
-            if (Ability.FiltersStatus && !HasTriggerStatus(duelEvent)) return false;
+            bool isOurs = duelEvent.Side == Team.Side;
+            if (Ability.TriggerSide != ETriggerSide.Both && isOurs != (Ability.TriggerSide == ETriggerSide.Ours)) return false;
+            if (Ability.IsStatusFiltered && !HasTriggerStatus(duelEvent)) return false;
             if (duelEvent.Part == null) return true;
             if (!PartFilter.Matches(duelEvent.Part.Data, Ability.TriggerKinds, Ability.TriggerTags)) return false;
-            return !ours || Owner == null || PieceArea.IsInArea(Owner, duelEvent.Part, Ability.TriggerArea);
+            return !isOurs || Owner == null || PieceArea.IsInArea(Owner, duelEvent.Part, Ability.TriggerArea);
         }
 
         /// <summary>사건을 세고 다 찼으면 비운다.</summary>
@@ -74,7 +74,7 @@ namespace WagonSystem
         {
             count += amount;
             if (count < every || (chained && !Ability.IsQuiet && clock < chainReady)) return false;   // 조용한 능력은 한꺼번에 나온 병사 모두에게 간다
-            count = Ability.CountsAmount ? count - every : 0d;
+            count = Ability.IsAmountBased ? count - every : 0d;
             chainReady = clock + CHAIN_COOLDOWN;
             return true;
         }
@@ -87,7 +87,7 @@ namespace WagonSystem
             if (Ability.IsAction) return TickAction(deltaTime);
             if (Ability.Trigger != ETrigger.Timer && Ability.Trigger != ETrigger.EnergyFull) return false;
             if (IsSilent || IsSpent(null)) return false;
-            if (Ability.Trigger == ETrigger.EnergyFull && !Team.Wagon.WagonEntity.Energy.IsFull)
+            if (Ability.Trigger == ETrigger.EnergyFull && !Team.Wagon.Entity.Energy.IsFull)
             {
                 count = 0d;
                 return false;
@@ -124,10 +124,10 @@ namespace WagonSystem
             foreach (PartBody body in Team.Bodies)
             {
                 PlacedPart part = body.Part;
-                if (Ability.TargetsSource && part != source) continue;
+                if (Ability.IsSourceTargeted && part != source) continue;
                 if (!part.Duel.IsBroken && PartFilter.Matches(part.Data, Ability.TargetKinds, Ability.TargetTags) && PieceArea.IsInArea(center, part, Ability.TargetArea)) targets.Add(body);
             }
-            if (!Ability.TargetsOne || targets.Count < 2) return targets;
+            if (!Ability.IsSingleTarget || targets.Count < 2) return targets;
             return new List<PartBody> { targets[Random.Range(0, targets.Count)] };
         }
 
@@ -137,7 +137,7 @@ namespace WagonSystem
         /// <returns>병사가 받는 능력이면 사건을 일으킨 살아 있는 병사, 아니면 받을 기물 그대로</returns>
         public IReadOnlyList<IStatusTarget> FindReceivers(DuelEvent duelEvent, IReadOnlyList<PartBody> targets)
         {
-            if (!Ability.TargetsUnit) return targets;
+            if (!Ability.IsUnitTargeted) return targets;
             Unit unit = duelEvent.Unit;
             return unit != null && !unit.IsDead ? new IStatusTarget[] { unit } : Array.Empty<IStatusTarget>();
         }
@@ -152,7 +152,7 @@ namespace WagonSystem
                 count = every;
                 return false;
             }
-            float interval = every * Mathf.Max(0.2f, 1f - (float)Owner.Rules.Get(EStatType.SpawnHaste));
+            float interval = every * Mathf.Max(0.2f, 1f - (float)Owner.Applied.Get(EStatType.SpawnHaste));
             PartBody body = Team.FindBody(Owner);
             float step = body != null ? deltaTime * (float)body.Stats.GetValue(EStatType.ActionSpeed) : deltaTime;
             if (count < interval && TryPay(step)) count += step;
@@ -167,8 +167,8 @@ namespace WagonSystem
         private bool TryPay(float step)
         {
             if (Team.Wagon == null) return true;
-            Wagon wagon = Team.Wagon.WagonEntity;
-            return wagon.Energy.TrySpend(Ability.EnergyCost / every * wagon.Stats.GetValue(EStatType.EnergyCost) * step);
+            Wagon wagon = Team.Wagon.Entity;
+            return wagon.Energy.TrySpend(Ability.EnergyPerSecond * wagon.EnergyCostRate * step);
         }
 
         /// <summary>대결마다 발동할 횟수를 다 썼는지 확인한다.</summary>
@@ -177,7 +177,7 @@ namespace WagonSystem
         private bool IsSpent(object source)
         {
             if (Ability.MaxTimes == 0) return false;
-            if ((!Ability.TimesPerPart && !Ability.TimesPerUnit) || source == null) return times >= Ability.MaxTimes;
+            if ((!Ability.IsLimitPerPart && !Ability.IsLimitPerUnit) || source == null) return times >= Ability.MaxTimes;
             return sourceTimes.TryGetValue(source, out int fired) && fired >= Ability.MaxTimes;
         }
 
@@ -186,7 +186,7 @@ namespace WagonSystem
         /// <returns>병사마다 세면 때린 병사, 아니면 사건을 일으킨 기물</returns>
         private object SourceOf(DuelEvent duelEvent)
         {
-            return Ability.TimesPerUnit ? (object)duelEvent.Unit : duelEvent.Part;
+            return Ability.IsLimitPerUnit ? (object)duelEvent.Unit : duelEvent.Part;
         }
 
         /// <summary>사건이 능력이 찾는 상태이상과 맞는지 확인한다 (부서진 기물은 부서질 때 걸려 있던 것으로 본다).</summary>

@@ -9,7 +9,7 @@ namespace WagonSystem
     [Serializable]
     public class PromoteUnitEffect : TriggerEffect
     {
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>사건을 일으킨 병사를 정예로 만든다.</summary>
         /// <param name="context">발동 정보</param>

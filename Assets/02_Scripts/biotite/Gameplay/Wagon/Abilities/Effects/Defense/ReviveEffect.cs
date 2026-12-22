@@ -9,14 +9,13 @@ namespace WagonSystem
     {
         [SerializeField, Range(0.01f, 1f)] private float hpRatio = 0.5f;   // 되살아날 때 체력 비율
 
-        public override bool TargetsSource => true;
+        public override bool IsSourceTargeted => true;
 
         /// <summary>부서진 기물을 되살린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            context.Wagon.Revive(context.Source, hpRatio);
-            context.Hostile.WagonStats.Refresh();   // 되살아난 기물이 적에게 거는 규칙도 다시 건다
+            context.Wagon.Entity.TryRevivePart(context.Source, hpRatio);
         }
 
         /// <summary>되살아날 때 체력을 쓴다.</summary>

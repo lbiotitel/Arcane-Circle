@@ -17,8 +17,8 @@ namespace WagonSystem
         public readonly double Scale;                         // 수치 배율 (개수마다면 개수까지 곱한 값)
 
         public float Clock => events.Clock;                   // 대결이 시작되고 지난 시간 (초)
-        public RunnerWagon Wagon => Team.Wagon;
-        public RunnerWagon Hostile => Rival.Wagon;
+        public WagonController Wagon => Team.Wagon;
+        public WagonController Hostile => Rival.Wagon;
         public PartBody OwnerBody => Team.FindBody(Owner);
         public PlacedPart Source => Event.Part;               // 사건을 일으킨 기물, 없으면 null
         public Vector3 Position => Event.Position;

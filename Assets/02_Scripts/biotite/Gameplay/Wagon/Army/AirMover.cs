@@ -10,7 +10,7 @@ namespace WagonSystem
         private const float FLY_SPREAD = 0.35f;     // 병사마다 다른 높이 폭 (m)
         private const float EMERGE_MARGIN = 0.3f;   // 뜰 높이에서 이만큼 남을 때까지는 위로만 오른다 (m)
         private readonly float flyHeight;           // 이 병사가 떠 있을 높이
-        private bool emerged;
+        private bool isEmerged;
 
         private const float BOB_HEIGHT = 0.1f;   // 위아래로 흔들리는 폭 (m)
         private const float BOB_SPEED = 4f;      // 위아래로 흔들리는 빠르기
@@ -20,12 +20,12 @@ namespace WagonSystem
         private const float TOWER_HEIGHT = 0.45f;   // 기물을 때릴 때 노리는 지점 위로 떠 있는 높이 (m)
         private readonly float deckHeight;          // 상대 갑판 높이, 요새를 때릴 때 이보다 내려가지 않는다
         private float diveHeight;                   // 때리려 내려올 높이
-        private bool diving;
+        private bool isDiving;
 
         private float pulledLeft;   // 끌어내려진 남은 시간 (초)
         private readonly float pullHeight;   // 끌어내려졌을 때 떠 있을 높이
 
-        public override bool Walks => false;
+        public override bool IsWalker => false;
         public override bool IsAirborne => pulledLeft <= 0f;
 
         /// <summary>떠 있을 높이와 흔들림을 병사마다 다르게 정해 만든다.</summary>
@@ -45,9 +45,9 @@ namespace WagonSystem
         public override void TickHeight(float deltaTime)
         {
             pulledLeft = Mathf.Max(0f, pulledLeft - deltaTime);
-            float height = pulledLeft > 0f ? pullHeight : diving ? diveHeight : flyHeight;
+            float height = pulledLeft > 0f ? pullHeight : isDiving ? diveHeight : flyHeight;
             Climb(height, Mathf.Sin(bobPhase + Time.time * BOB_SPEED) * BOB_HEIGHT, deltaTime);
-            emerged |= altitude >= flyHeight - EMERGE_MARGIN;
+            isEmerged |= altitude >= flyHeight - EMERGE_MARGIN;
         }
 
         /// <summary>다 떠올랐는지 확인한다 (오르기는 TickHeight가 한다).</summary>
@@ -55,14 +55,14 @@ namespace WagonSystem
         /// <returns>다 떠올랐는지</returns>
         public override bool Emerge(float step)
         {
-            return emerged;
+            return isEmerged;
         }
 
         /// <summary>제자리에 멈추고 원래 높이로 돌아간다.</summary>
         public override void Stop()
         {
             base.Stop();
-            diving = false;
+            isDiving = false;
         }
 
         /// <summary>정해진 시간 동안 땅으로 끌어내려진다 (끝나면 다시 떠오른다).</summary>
@@ -79,11 +79,11 @@ namespace WagonSystem
         {
             if (target is Unit rival)
             {
-                diving = !rival.IsAirborne;
+                isDiving = !rival.IsAirborne;
                 diveHeight = rival.Position.y + GROUND_DIVE;
                 return;
             }
-            diving = isNear;
+            isDiving = isNear;
             diveHeight = Mathf.Max(target.TargetPoint.position.y + TOWER_HEIGHT, deckHeight);
         }
     }

@@ -46,5 +46,15 @@ namespace Combat
             Kind = kind;
             HitWeight = hitWeight;
         }
+
+        /// <summary>배율·치명타 없이 그대로 들어가고 명중으로 세지 않는 피해를 만든다 (가시·도트·폭주 등).</summary>
+        /// <param name="amount">피해량</param>
+        /// <param name="attacker">준 개체나 기물, 모르면 null</param>
+        /// <param name="kind">화상·독인지</param>
+        /// <returns>피해 정보</returns>
+        public static DamageContext Fixed(double amount, object attacker, EDamageKind kind = EDamageKind.Normal)
+        {
+            return new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, attacker, true, kind);
+        }
     }
 }

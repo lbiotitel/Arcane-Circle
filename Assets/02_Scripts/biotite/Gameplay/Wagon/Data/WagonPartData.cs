@@ -3,11 +3,12 @@ using Items;
 using RunSystem;
 using Stats;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
     // 마차 기물, 출신 종족·종류·태그·격자 모양·스탯·규칙·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
-    [CreateAssetMenu(fileName = "NewWagonPart", menuName = "Prototype/Wagon Part")]
+    [CreateAssetMenu(fileName = "NewWagonPart", menuName = "Wagon/Wagon Part")]
     public class WagonPartData : ItemData
     {
         private const int ROTATION_COUNT = 4;
@@ -28,10 +29,10 @@ namespace WagonSystem
         [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
-        [SerializeField] private bool goldNeedsIntact;       // 지난 대결에서 부서지지 않아야 골드를 주는지
+        [SerializeField, FormerlySerializedAs("goldNeedsIntact")] private bool isGoldIntactOnly;       // 지난 대결에서 부서지지 않아야 골드를 주는지
         [SerializeField, Min(1)] private int goldEvery = 1;  // 골드를 몇 판마다 주는지
 
-        [SerializeField] private bool notSold;   // 상점에 나오지 않는지 (합체·변신·추가 기물)
+        [SerializeField, FormerlySerializedAs("notSold")] private bool isShopExcluded;   // 상점에 나오지 않는지 (합체·변신·추가 기물)
 
         [SerializeField] private List<GameObject> levelModels = new List<GameObject>();   // 3D 모형 (첫 칸만 씀, 레벨 시절 이름 유지), 비우면 종류별 임시 도형
 
@@ -40,16 +41,17 @@ namespace WagonSystem
         public Sprite BlockIcon => blockIcon;
         public Color Color => color;
         public EWagonPartKind Kind => kind;
+        public bool IsPlank => kind == EWagonPartKind.Plank;   // 바닥을 넓히는 판자인지
         public IReadOnlyList<EPieceTag> Tags => tags;
         public float Hp => hp;
         public IReadOnlyList<StatModifier> Stats => stats;
-        public IReadOnlyList<PassiveAbility> Rules => rules;
+        public IReadOnlyList<PassiveAbility> Passives => rules;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
         public TriggerAbility Action => abilities.Find(ability => ability.IsAction);   // 행동력을 내는 본 행동(막사 소환), 없으면 null
         public float RoundGold => roundGold;
-        public bool GoldNeedsIntact => goldNeedsIntact;
+        public bool IsGoldIntactOnly => isGoldIntactOnly;
         public int GoldEvery => Mathf.Max(1, goldEvery);
-        public bool NotSold => notSold;
+        public bool IsShopExcluded => isShopExcluded;
         public virtual StatBlock BodyStats => new StatBlock();   // 기물 몸의 기본 스탯, 빠진 스탯은 공용 기본값
         public virtual bool IsTower => false;   // 종족이 갖고 시작하는 타워인지
 
@@ -57,7 +59,7 @@ namespace WagonSystem
         /// <param name="body">기물의 몸</param>
         /// <param name="owner">기물을 실은 마차</param>
         /// <returns>행동, 없으면 null</returns>
-        public virtual IPartAction CreateAction(PartBody body, RunnerWagon owner)
+        public virtual IPartAction CreateAction(PartBody body, WagonController owner)
         {
             return null;
         }

@@ -10,7 +10,7 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float amount;         // 채울 체력 (시트 체력 단위)
         [SerializeField, Range(-1f, 1f)] private float ratio;   // 최대 체력 비율로 채울 양, 음수면 대가로 잃는다
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>대상의 체력을 바꾸고, 양으로 채웠으면 회복했다고 알린다 (비율로 채운 것은 회복 사건으로 세지 않는다).</summary>
         /// <param name="context">발동 정보</param>

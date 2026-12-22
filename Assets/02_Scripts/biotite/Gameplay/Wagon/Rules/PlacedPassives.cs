@@ -20,7 +20,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.Rules.Power += ratio * amount;
+            receiver.Applied.Power += ratio * amount;
         }
 
         /// <summary>올릴 배율을 쓴다.</summary>
@@ -44,7 +44,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.Rules.HasWideReach = true;
+            receiver.Applied.HasWideReach = true;
         }
 
         /// <summary>넓어지는 범위를 쓴다.</summary>
@@ -94,7 +94,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public override void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.Rules.Aim |= aim;
+            receiver.Applied.Aim |= aim;
         }
 
         /// <summary>노리는 대상을 쓴다.</summary>
@@ -147,7 +147,7 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float gold;   // 판마다 오를 골드
 
         public float Gold => gold;
-        public override bool CountsRounds => true;
+        public override bool IsRoundCounted => true;
 
         /// <summary>오르는 가격을 쓴다.</summary>
         /// <param name="scale">수치 배율</param>

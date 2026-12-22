@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using Combat;
 using Stats;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
     // 상태이상 한 종류의 정의: 이름·색, 지속·겹·대기 시간, 도트, 스탯 변화, 막는 동작, 함께 걸린 상태이상과의 조합
-    [CreateAssetMenu(fileName = "Status_", menuName = "Arcane Circle/Status Data")]
+    [CreateAssetMenu(fileName = "Status_", menuName = "Wagon/Status Data")]
     public class StatusData : ScriptableObject
     {
         [SerializeField] private EStatus type;
@@ -21,15 +22,15 @@ namespace WagonSystem
         [SerializeField, Min(0)] private int maxStacks = 1;         // 최대 겹, 0이면 제한 없음
         [SerializeField, Min(0f)] private float cooldown;           // 걸린 뒤 다시 걸릴 때까지 (초)
 
-        [SerializeField] private bool dealsDamage;                      // 겹마다 초당 피해를 주는지
-        [ShowIf(nameof(dealsDamage), true)]
+        [SerializeField, FormerlySerializedAs("dealsDamage")] private bool isDamageOverTime;                      // 겹마다 초당 피해를 주는지
+        [ShowIf(nameof(isDamageOverTime), true)]
         [SerializeField] private EDamageKind damageKind;                // 도트 피해의 종류 (연출·통계용)
-        [ShowIf(nameof(dealsDamage), true)]
+        [ShowIf(nameof(isDamageOverTime), true)]
         [SerializeField] private EStatType takenStat;                   // 받는 도트 피해에 곱할 스탯, None이면 곱하지 않음
         [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
         [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
 
-        [SerializeField] private bool moveOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
+        [SerializeField, FormerlySerializedAs("moveOnBreak")] private bool isMovingOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
         [SerializeField] private EPick movePick;     // 옮겨 갈 기물을 고르는 기준
 
         [SerializeField] private bool hasCombo;                       // 함께 걸린 상태이상이 있으면 받는 피해를 더 곱할지
@@ -46,11 +47,11 @@ namespace WagonSystem
         public float Duration => duration;
         public int MaxStacks => maxStacks;
         public float Cooldown => cooldown;
-        public bool DealsDamage => dealsDamage;
+        public bool IsDamageOverTime => isDamageOverTime;
         public EDamageKind DamageKind => damageKind;
         public IReadOnlyList<StatModifier> Modifiers => modifiers;
         public EStatusFlag Flags => flags;
-        public bool MoveOnBreak => moveOnBreak;
+        public bool IsMovingOnBreak => isMovingOnBreak;
         public EPick MovePick => movePick;
         public bool HasCombo => hasCombo;
         public EStatus ComboWith => comboWith;
@@ -76,9 +77,9 @@ namespace WagonSystem
             if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
             if ((flags & EStatusFlag.Invincible) != 0) parts.Add("피해를 받지 않음");
             foreach (StatModifier stat in modifiers)
-                if (stat.Type != Stats.EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
+                if (stat.Type != EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
             if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
-            if (moveOnBreak) parts.Add("부서지면 다음 기물로");
+            if (isMovingOnBreak) parts.Add("부서지면 다음 기물로");
             parts.Add(seconds >= 999f ? "대결 끝까지" : $"{seconds:0.#}초");
             return string.Join(", ", parts);
         }
@@ -88,7 +89,7 @@ namespace WagonSystem
         /// <returns>예: "받는 피해 +20%"</returns>
         private string DescribeStat(StatModifier stat)
         {
-            if (stat.Type == Stats.EStatType.DamageShare) return $"건 쪽 마차가 받는 피해의 {stat.Value * 100d:0}%를 같이 받음";
+            if (stat.Type == EStatType.DamageShare) return $"건 쪽 마차가 받는 피해의 {stat.Value * 100d:0}%를 같이 받음";
             string text = $"{EquipmentText.StatName(stat.Type)} {stat.Value * 100d:+0;-0}%";
             return maxStacks > 1 ? $"겹마다 {text} (최대 {maxStacks}겹)" : text;
         }

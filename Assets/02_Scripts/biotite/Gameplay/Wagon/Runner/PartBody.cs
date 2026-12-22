@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Combat;
-using Items;
 using Stats;
 using UnityEngine;
 
@@ -14,39 +13,38 @@ namespace WagonSystem
         private const float AIM_HEIGHT = 0.45f;    // 바닥에서 노릴 지점까지 높이 (m)
         private const float BODY_INSET = 0.86f;    // 차지 칸에서 판정 상자가 채우는 비율 (옆 기물과 겹치지 않게)
 
-        private DuelEventQueue events;   // 회복과 보호막을 알릴 사건 줄
-        private EDuelSide side;      // 실린 마차의 진영
-        public event Action<PartBody, DamageContext> OnHit;   // 공격에 맞음, 마차가 받아 피해를 나눈다
-        public event Action<PartBody, double> OnDrained;      // 대가로 체력을 잃어야 함, 마차가 받아 깎는다
-        private readonly List<BoxCollider> bodies = new List<BoxCollider>();   // 네모난 기물은 하나, 빈 칸이 있는 모양은 칸마다 하나
-        private Transform center;
-
         public PlacedPart Part { get; private set; }
         public IPartAction Action { get; private set; }   // 포탑의 공격이나 막사의 소환, 행동이 없는 기물이면 null
         public Transform Model { get; private set; }
         private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 렌더러
-        public StatusHolder Status => Part.Duel.Status;
-        public PartBoosts Boosts => Part.Boosts;
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
         private StatusStatApplier statusStats;
+        public StatusHolder Status => Part.Duel.Status;
+        public PartBoosts Boosts => Part.Boosts;
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }
         public double HpScale { get; private set; } = 1d;   // 시트 체력을 대결 체력으로 바꾸는 배율
         public float HpRatio => MaxHp > 0d ? (float)(Hp / MaxHp) : 0f;
-        private readonly HealDraft healDraft = new HealDraft();   // 이번 회복, 회복할 때마다 다시 적는다
         public double Shield { get; private set; }             // 체력보다 먼저 깎이는 보호막
         public bool IsInvincible => Status.HasFlag(EStatusFlag.Invincible);
+        private readonly HealDraft healDraft = new HealDraft();   // 이번 회복, 회복할 때마다 다시 적는다
 
-        public event Action<PartBody> OnHpChanged;             // 회복으로 체력이 바뀜
-        public event Action<PartBody> OnShieldChanged;         // 보호막 양이 바뀜
-
+        private readonly List<BoxCollider> hitBoxes = new List<BoxCollider>();   // 네모난 기물은 하나, 빈 칸이 있는 모양은 칸마다 하나
+        private Transform aimPoint;                    // 상대가 노릴 지점
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
         public float HalfDepth { get; private set; }   // 앞뒤 절반 폭 (m)
-        public Transform TargetPoint => center;
+        public Transform TargetPoint => aimPoint;
         public Vector3 Position => transform.position;
-        public bool IsTargetable => Hp > 0d && bodies.Count > 0 && bodies[0].enabled && gameObject.activeInHierarchy;
+        public bool IsTargetable => Hp > 0d && hitBoxes.Count > 0 && hitBoxes[0].enabled && gameObject.activeInHierarchy;
+
+        private DuelEventQueue events;   // 회복과 보호막을 알릴 사건 줄
+        private EDuelSide side;          // 실린 마차의 진영
+        public event Action<PartBody, DamageContext> OnHit;   // 공격에 맞음, 마차가 받아 피해를 나눈다
+        public event Action<PartBody, double> OnDrained;      // 대가로 체력을 잃어야 함, 마차가 받아 깎는다
+        public event Action<PartBody> OnHpChanged;            // 회복으로 체력이 바뀜
+        public event Action<PartBody> OnShieldChanged;        // 보호막 양이 바뀜
 
         /// <summary>기물과 모형을 받아 스탯과 차지 칸 크기의 판정 상자, 노릴 지점을 만든다.</summary>
         /// <param name="part">놓인 기물</param>
@@ -64,11 +62,11 @@ namespace WagonSystem
             Vector2 size = (Vector2)part.Size * WagonGrid.CELL_SIZE;
             HalfWidth = size.x * 0.5f;
             HalfDepth = size.y * 0.5f;
-            if (part.Cells.Count == part.Size.x * part.Size.y) AddBody(Vector2.zero, size);
-            else foreach (Vector2Int cell in part.Cells) AddBody(cell - (Vector2)(part.Size - Vector2Int.one) * 0.5f, Vector2.one * WagonGrid.CELL_SIZE);
-            center = new GameObject("AimPoint").transform;
-            center.SetParent(transform, false);
-            center.localPosition = Vector3.up * AIM_HEIGHT;
+            if (part.Cells.Count == part.Size.x * part.Size.y) AddHitBox(Vector2.zero, size);
+            else foreach (Vector2Int cell in part.Cells) AddHitBox(cell - (Vector2)(part.Size - Vector2Int.one) * 0.5f, Vector2.one * WagonGrid.CELL_SIZE);
+            aimPoint = new GameObject("AimPoint").transform;
+            aimPoint.SetParent(transform, false);
+            aimPoint.localPosition = Vector3.up * AIM_HEIGHT;
         }
 
         /// <summary>포탑의 공격이나 막사의 소환을 붙인다.</summary>
@@ -79,12 +77,12 @@ namespace WagonSystem
         }
 
         /// <summary>상점에서 집어 들면 자리의 모형을 숨기고, 놓으면 숨긴 것만 되돌린다.</summary>
-        /// <param name="on">집어 들었는지</param>
-        public void SetLifted(bool on)
+        /// <param name="isOn">집어 들었는지</param>
+        public void SetLifted(bool isOn)
         {
             foreach (Renderer hidden in liftedRenderers) if (hidden != null) hidden.enabled = true;
             liftedRenderers.Clear();
-            if (!on) return;
+            if (!isOn) return;
             foreach (Renderer shown in GetComponentsInChildren<Renderer>())
             {
                 if (!shown.enabled) continue;
@@ -96,12 +94,12 @@ namespace WagonSystem
         /// <summary>판정 상자 하나를 단다.</summary>
         /// <param name="cellOffset">기물 가운데에서 떨어진 칸 수 (y는 뒤쪽)</param>
         /// <param name="size">상자 크기 (m)</param>
-        private void AddBody(Vector2 cellOffset, Vector2 size)
+        private void AddHitBox(Vector2 cellOffset, Vector2 size)
         {
-            BoxCollider body = gameObject.AddComponent<BoxCollider>();
-            body.center = new Vector3(cellOffset.x * WagonGrid.CELL_SIZE, BODY_HEIGHT * 0.5f, -cellOffset.y * WagonGrid.CELL_SIZE);
-            body.size = new Vector3(size.x * BODY_INSET, BODY_HEIGHT, size.y * BODY_INSET);
-            bodies.Add(body);
+            BoxCollider box = gameObject.AddComponent<BoxCollider>();
+            box.center = new Vector3(cellOffset.x * WagonGrid.CELL_SIZE, BODY_HEIGHT * 0.5f, -cellOffset.y * WagonGrid.CELL_SIZE);
+            box.size = new Vector3(size.x * BODY_INSET, BODY_HEIGHT, size.y * BODY_INSET);
+            hitBoxes.Add(box);
         }
 
         /// <summary>공격이 날아온 쪽에서 가장 가까운 겉면 위치를 구한다.</summary>
@@ -111,11 +109,11 @@ namespace WagonSystem
         {
             Vector3 local = transform.InverseTransformPoint(from);
             local.y = AIM_HEIGHT;
-            Vector3 best = center.localPosition;
+            Vector3 best = aimPoint.localPosition;
             float nearest = float.MaxValue;
-            foreach (BoxCollider body in bodies)
+            foreach (BoxCollider box in hitBoxes)
             {
-                Vector3 point = new Bounds(body.center, body.size).ClosestPoint(local);
+                Vector3 point = new Bounds(box.center, box.size).ClosestPoint(local);
                 float distance = (point - local).sqrMagnitude;
                 if (distance >= nearest) continue;
                 nearest = distance;
@@ -144,7 +142,7 @@ namespace WagonSystem
         private void TakeDot(StatusInstance dot)
         {
             double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
-            if (amount > 0d && IsTargetable) TakeDamage(new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, dot.Source, true, dot.Data.DamageKind));
+            if (amount > 0d && IsTargetable) TakeDamage(DamageContext.Fixed(amount, dot.Source, dot.Data.DamageKind));
         }
 
         /// <summary>최대 체력을 정하고 가득 채워 고친다 (보호막·무적은 사라진다).</summary>
@@ -155,7 +153,8 @@ namespace WagonSystem
             HpScale = hpScale;
             MaxHp = maxHp;
             Hp = maxHp;
-            Part.Duel.IsBroken = maxHp <= 0d;
+            if (maxHp > 0d) Part.Duel.Mend();
+            else Part.Duel.Break();
             Status.Remove(EStatus.Invincible);
             SetShield(0d);
         }
@@ -174,14 +173,14 @@ namespace WagonSystem
         public void Revive(double ratio)
         {
             Hp = MaxHp * ratio;
-            Part.Duel.IsBroken = false;
+            Part.Duel.Mend();
         }
 
         /// <summary>상대가 맞힐 수 있는지 정한다 (성은 다른 기물이 다 부서져야 맞는다).</summary>
-        /// <param name="on">맞힐 수 있는지</param>
-        public void SetExposed(bool on)
+        /// <param name="isOn">맞힐 수 있는지</param>
+        public void SetExposed(bool isOn)
         {
-            foreach (BoxCollider body in bodies) body.enabled = on;
+            foreach (BoxCollider box in hitBoxes) box.enabled = isOn;
         }
 
         /// <summary>맞은 피해를 마차에 넘긴다.</summary>
@@ -200,11 +199,11 @@ namespace WagonSystem
 
         /// <summary>보호막, 체력 순서로 깎고 0이 되면 부서진 것으로 표시한다.</summary>
         /// <param name="amount">받을 피해</param>
-        /// <param name="piercing">보호막과 무적을 무시할지</param>
+        /// <param name="isPiercing">보호막과 무적을 무시할지</param>
         /// <returns>부서지고 남은 피해</returns>
-        public double Absorb(double amount, bool piercing = false)
+        public double Absorb(double amount, bool isPiercing = false)
         {
-            if (!piercing)
+            if (!isPiercing)
             {
                 if (IsInvincible) return 0d;
                 double blocked = Math.Min(Shield, amount);
@@ -215,7 +214,7 @@ namespace WagonSystem
             Hp -= taken;
             if (Hp <= 0d)
             {
-                Part.Duel.IsBroken = true;
+                Part.Duel.Break();
                 Status.Clear();
                 SetShield(0d);
             }
@@ -230,7 +229,7 @@ namespace WagonSystem
             double left = Restore(amount);
             OnHpChanged?.Invoke(this);
             if (Hp > before) events.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
-            if (left > 0d && Hp > 0d && healDraft.KeepsExtra) AddShield(left);
+            if (left > 0d && Hp > 0d && healDraft.IsExtraKept) AddShield(left);
         }
 
         /// <summary>부서지지 않았으면 알리지 않고 체력을 채운다.</summary>
@@ -241,7 +240,7 @@ namespace WagonSystem
             if (Hp <= 0d) return amount;
             amount *= Stats.GetValue(EStatType.HealTaken);
             healDraft.Begin(this);
-            Part.Rules.ModifyHeal(healDraft);
+            Part.Applied.ModifyHeal(healDraft);
             amount *= Math.Max(0d, 1d - healDraft.Cut);
             double healed = Math.Min(MaxHp - Hp, amount);
             Hp += healed;

@@ -1,9 +1,18 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
+    // 이동 요새가 움직이는 방식
+    public enum EFortressDrive
+    {
+        Legs,     // 다리로 걷는다
+        Wheels,   // 큰 바퀴로 구른다
+        Float,    // 떠 있는 수정으로 떠다닌다
+    }
+
     // 종족 이동 요새 하나의 겉모습: 바닥·몸통·앞뒤 장식과 움직임 모형·값 (바퀴를 넣으면 구르고, 수정을 넣으면 떠다니고, 아니면 다리로 걷는다)
-    [CreateAssetMenu(fileName = "NewFortress", menuName = "Run/Fortress Data")]
+    [CreateAssetMenu(fileName = "NewFortress", menuName = "Wagon/Fortress Data")]
     public class FortressData : ScriptableObject
     {
         [SerializeField] private GameObject deckModel;    // 바닥 한 칸
@@ -38,7 +47,7 @@ namespace WagonSystem
         [SerializeField, Min(0f)] private float footOut = 0.8f;       // 엉덩이에서 발까지 바깥쪽 거리 (m)
         [SerializeField, Min(0f)] private float footSpread = 0.85f;   // 맨 앞뒤 발을 앞뒤로 벌린 거리 (m)
 
-        [SerializeField] private bool sidePace;   // 같은 쪽 발끼리 함께 딛는지, 아니면 엇갈려 딛는다
+        [SerializeField, FormerlySerializedAs("sidePace")] private bool isSameSideStep;   // 같은 쪽 발끼리 함께 딛는지, 아니면 엇갈려 딛는다
         [SerializeField, Min(0.1f)] private float stride = 2.2f;             // 한 발이 땅에 붙어 밀리는 거리 (m)
         [SerializeField, Range(0.1f, 0.9f)] private float stance = 0.42f;    // 한 걸음 주기에서 발이 땅에 붙어 있는 비율
         [SerializeField, Min(0f)] private float footLift = 0.5f;             // 발을 드는 높이 (m)
@@ -50,6 +59,9 @@ namespace WagonSystem
         public GameObject FrontModel => frontModel;
         public GameObject BackModel => backModel;
         public float DeckTop => deckTop;
+        public float DeckBottom => deckTop - HeightOf(deckModel);     // 바닥판 아랫면 높이 (m)
+        public float HullBottom => DeckBottom - HeightOf(hullModel);  // 몸통 아랫면 높이 (m)
+        public EFortressDrive Drive => wheelModel != null ? EFortressDrive.Wheels : crystalModel != null ? EFortressDrive.Float : EFortressDrive.Legs;   // 넣은 모형으로 정한 움직이는 방식
 
         public GameObject GateModel => gateModel;
         public GameObject GateDoorModel => gateDoorModel;
@@ -76,23 +88,50 @@ namespace WagonSystem
         public float FootOut => footOut;
         public float FootSpread => footSpread;
 
-        public bool SidePace => sidePace;
+        public bool IsSameSideStep => isSameSideStep;
         public float Stride => stride;
         public float Stance => stance;
         public float CycleLength => stride / stance;   // 모든 발이 한 번씩 딛는 데 가는 거리 (m)
         public float FootLift => footLift;
-        public float BodyBounce => bodyBounce;
 
         // 바닥 옆 끝에서 다리·바퀴·수정 바깥 끝까지 거리 (m)
-        public float LimbSpan
+        public float LimbSpan => Drive switch
         {
-            get
-            {
-                Bounds shoulder = BoundsOf(shoulderModel);
-                if (wheelModel != null) return shoulder.size.x + HeightOf(wheelModel);
-                if (crystalModel != null) return shoulder.size.x + BoundsOf(crystalModel).size.x;
-                return shoulder.extents.x + footOut + BoundsOf(footModel).extents.x;
-            }
+            EFortressDrive.Wheels => BoundsOf(shoulderModel).size.x + HeightOf(wheelModel),
+            EFortressDrive.Float => BoundsOf(shoulderModel).size.x + BoundsOf(crystalModel).size.x,
+            _ => BoundsOf(shoulderModel).extents.x + footOut + BoundsOf(footModel).extents.x,
+        };
+
+        /// <summary>간 거리에서 걸음 주기의 위상을 구한다 (반 주기마다 한 번 딛는다).</summary>
+        /// <param name="traveled">지금까지 간 거리 (m)</param>
+        /// <returns>위상 (라디안, π마다 한 걸음)</returns>
+        public float StepPhase(float traveled)
+        {
+            return traveled / (CycleLength * 0.5f) * Mathf.PI;
+        }
+
+        /// <summary>간 거리에 맞춰 몸통이 오르내린 높이를 구한다.</summary>
+        /// <param name="traveled">지금까지 간 거리 (m)</param>
+        /// <returns>오른 높이 (m)</returns>
+        public float BounceAt(float traveled)
+        {
+            return Mathf.Abs(Mathf.Sin(StepPhase(traveled))) * bodyBounce;
+        }
+
+        /// <summary>앞 장식을 바닥 앞 끝에 붙일 앞뒤 자리를 구한다.</summary>
+        /// <param name="deckFront">바닥 앞 끝 (m)</param>
+        /// <returns>장식 원점의 앞뒤 자리 (m)</returns>
+        public float FrontTrimZ(float deckFront)
+        {
+            return deckFront - BoundsOf(frontModel).min.z;
+        }
+
+        /// <summary>뒤 장식을 바닥 뒤 끝에 붙일 앞뒤 자리를 구한다.</summary>
+        /// <param name="deckBack">바닥 뒤 끝 (m)</param>
+        /// <returns>장식 원점의 앞뒤 자리 (m)</returns>
+        public float BackTrimZ(float deckBack)
+        {
+            return deckBack - BoundsOf(backModel).max.z;
         }
 
         /// <summary>복셀 모형의 크기를 구한다.</summary>

@@ -27,26 +27,26 @@ namespace WagonSystem
         private readonly object bonusSource = new object();
         private readonly List<StatModifier> bonusBuffer = new List<StatModifier>();
 
-        private bool active;
+        private bool isActive;
 
         /// <summary>막사의 몸과 실린 마차를 받는다.</summary>
         /// <param name="body">막사의 몸</param>
         /// <param name="owner">병사 부대와 행동력을 가진 마차</param>
-        public Barracks(PartBody body, RunnerWagon owner)
+        public Barracks(PartBody body, WagonController owner)
         {
             part = body.Part;
             building = body.transform;
             layout = owner.Layout;
             army = owner.Army;
-            wagon = owner.WagonEntity;
+            wagon = owner.Entity;
             events = owner.Events;
         }
 
         /// <summary>부대를 부를지 정한다 (나가 있는 병사는 그대로 둔다).</summary>
-        /// <param name="on">부를지</param>
-        public void SetActive(bool on)
+        /// <param name="isOn">부를지</param>
+        public void SetActive(bool isOn)
         {
-            active = on;
+            isActive = isOn;
             pending = 0;
         }
 
@@ -56,13 +56,13 @@ namespace WagonSystem
         /// <param name="wait">쓰지 않음</param>
         public void Activate(int count, double multiplier, float wait)
         {
-            if (active) for (int i = 0; i < count; i++) CallSquad();
+            if (isActive) for (int i = 0; i < count; i++) CallSquad();
         }
 
         /// <summary>막사를 들썩이며 부대 수와 능력에 맞는 병사 수만큼 새 부대를 부른다.</summary>
         private void CallSquad()
         {
-            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.Duel.SquadBonus + (int)part.Rules.Get(EStatType.SquadSize)));
+            pending = Mathf.Min(MAX_PENDING, pending + Mathf.Max(1, part.UnitPiece.SquadSize + part.Duel.SquadBonus + (int)part.Applied.Get(EStatType.SquadSize)));
             building.DOKill(true);
             building.DOPunchScale(Vector3.one * SPAWN_PUNCH, SPAWN_DURATION, 6, 0.6f).SetLink(building.gameObject);
             events.Raise(new DuelEvent(ETrigger.SquadOut, wagon.Side, part, building.position));
@@ -72,7 +72,7 @@ namespace WagonSystem
         /// <param name="deltaTime">프레임 시간 (초)</param>
         public void Tick(float deltaTime)
         {
-            if (!active || !part.UnitPiece.CallsSquads) return;
+            if (!isActive || !part.UnitPiece.IsCallingSquads) return;
             spawnWait -= deltaTime;
             if (pending == 0 || spawnWait > 0f || !army.HasRoom) return;
             spawnWait = SPAWN_INTERVAL;
@@ -85,7 +85,7 @@ namespace WagonSystem
         public void RefreshStats()
         {
             bonusBuffer.Clear();
-            layout.Rules.GetUnitBonuses(part, bonusBuffer);
+            layout.Passives.GetUnitBonuses(part, bonusBuffer);
             UnitBonusStats.RemoveModifier(bonusSource);
             foreach (StatModifier bonus in bonusBuffer)
             {
@@ -116,8 +116,8 @@ namespace WagonSystem
         /// <returns>초당 행동력</returns>
         public double GetEnergyUse()
         {
-            if (!part.UnitPiece.CallsSquads) return 0d;
-            return part.UnitPiece.EnergyCost / part.UnitPiece.UnitCooldown * wagon.Stats.GetValue(EStatType.EnergyCost);
+            if (!part.UnitPiece.IsCallingSquads) return 0d;
+            return part.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate;
         }
     }
 }

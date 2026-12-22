@@ -23,7 +23,7 @@ namespace WagonSystem
         [SerializeReference] private TriggerEffect tripleEffect;   // 모두 같은 눈이면 내는 효과
         [SerializeField, Min(1)] private int tripleRepeat = 1;     // 모두 같을 때 몇 번 낼지
 
-        public override bool ShowsTarget => true;
+        public override bool IsTargetShown => true;
 
         /// <summary>주사위를 굴리고 눈에 맞는 효과를 낸다.</summary>
         /// <param name="context">발동 정보</param>
@@ -31,13 +31,13 @@ namespace WagonSystem
         {
             int sum = 0;
             int first = 0;
-            bool same = true;
+            bool isSame = true;
             for (int i = 0; i < count; i++)
             {
                 int roll = Roll(context);
                 sum += roll;
                 if (i == 0) first = roll;
-                else same &= roll == first;
+                else isSame &= roll == first;
                 context.Raise(ETrigger.DiceRolled, context.Position, amount: roll);
                 if (count > 1) continue;
                 perPip?.Run(context.Times(roll));
@@ -46,7 +46,7 @@ namespace WagonSystem
                 if (roll <= faces.Count) faces[roll - 1]?.Run(context);
             }
             if (sumAtLeast > 0 && sum >= sumAtLeast) sumEffect?.Run(context);
-            if (count > 1 && same && tripleEffect != null) for (int i = 0; i < tripleRepeat; i++) tripleEffect.Run(context);
+            if (count > 1 && isSame && tripleEffect != null) for (int i = 0; i < tripleRepeat; i++) tripleEffect.Run(context);
         }
 
         /// <summary>주사위 하나를 굴린다 (우리 편 기물에 따라 2번 굴려 높은 쪽, 1이면 다시 굴림).</summary>
@@ -55,8 +55,8 @@ namespace WagonSystem
         private static int Roll(TriggerContext context)
         {
             int roll = Random.Range(1, FACES + 1);
-            if (context.Team.Layout.Rules.SumStat(EStatType.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));
-            if (roll == 1 && context.Team.Layout.Rules.SumStat(EStatType.DiceReroll) > 0d) roll = Random.Range(1, FACES + 1);
+            if (context.Team.Layout.Passives.SumStat(EStatType.DiceAdvantage) > 0d) roll = Math.Max(roll, Random.Range(1, FACES + 1));
+            if (roll == 1 && context.Team.Layout.Passives.SumStat(EStatType.DiceReroll) > 0d) roll = Random.Range(1, FACES + 1);
             return roll;
         }
 

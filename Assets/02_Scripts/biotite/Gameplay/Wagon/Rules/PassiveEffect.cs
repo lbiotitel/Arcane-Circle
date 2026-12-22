@@ -17,7 +17,7 @@ namespace WagonSystem
     [Serializable]
     public abstract class PassiveEffect
     {
-        public virtual bool CountsRounds => false;               // 놓은 뒤 지난 판을 세는지
+        public virtual bool IsRoundCounted => false;               // 놓은 뒤 지난 판을 세는지
         public virtual EEffectStep Step => EEffectStep.Normal;   // 거는 차례
         public virtual bool IsMimic => false;                    // 맞닿은 기물을 따라 하는지
 
@@ -27,7 +27,7 @@ namespace WagonSystem
         /// <param name="amount">센 개수</param>
         public virtual void Attach(PlacedPart receiver, PlacedPart giver, double amount)
         {
-            receiver.Rules.AddEffect(this, giver, giver.Rules.Power * amount);
+            receiver.Applied.AddEffect(this, giver, giver.Applied.Power * amount);
         }
 
         /// <summary>조립할 때: 받는 기물에 줄 스탯을 더한다.</summary>
@@ -35,9 +35,9 @@ namespace WagonSystem
         /// <param name="board">규칙을 가진 기물이 놓인 바닥판</param>
         /// <param name="rival">그 상대의 바닥판, 대결 중이 아니면 null</param>
         /// <param name="giver">규칙을 가진 기물</param>
-        /// <param name="toUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
+        /// <param name="isForUnit">기물이 아니라 그 병사가 받을 스탯을 모으는지</param>
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public virtual void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool toUnit, List<StatModifier> result)
+        public virtual void CollectStats(PassiveAbility rule, WagonBoard board, WagonBoard rival, PlacedPart giver, bool isForUnit, List<StatModifier> result)
         {
         }
 

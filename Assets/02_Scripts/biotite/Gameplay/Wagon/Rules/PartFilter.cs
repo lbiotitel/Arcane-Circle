@@ -12,11 +12,11 @@ namespace WagonSystem
         /// <returns>맞는지</returns>
         public static bool Matches(WagonPartData data, IReadOnlyList<EWagonPartKind> kinds, IReadOnlyList<EPieceTag> tags)
         {
-            bool kindMatches = kinds.Count == 0;
-            foreach (EWagonPartKind kind in kinds) kindMatches |= kind == data.Kind;
-            bool tagMatches = tags.Count == 0;
-            foreach (EPieceTag tag in tags) tagMatches |= data.HasTag(tag);
-            return kindMatches && tagMatches;
+            bool isKindMatch = kinds.Count == 0;
+            foreach (EWagonPartKind kind in kinds) isKindMatch |= kind == data.Kind;
+            bool isTagMatch = tags.Count == 0;
+            foreach (EPieceTag tag in tags) isTagMatch |= data.HasTag(tag);
+            return isKindMatch && isTagMatch;
         }
 
         /// <summary>거르는 조건을 이름으로 쓴다.</summary>

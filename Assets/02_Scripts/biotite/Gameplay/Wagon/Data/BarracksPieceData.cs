@@ -20,8 +20,7 @@ namespace WagonSystem
 
         public BasicAttackSkillData UnitAttack => unitAttack;
         public RuntimeAnimatorController UnitAnimator => unitAnimator;
-        public int UnitSquad => unitSquad;
-        public bool CallsSquads => Action != null;   // 혼자 부대를 부르는지
+        public bool IsCallingSquads => Action != null;   // 혼자 부대를 부르는지
         public float UnitCooldown => Action != null ? Action.Every : 0f;      // 부대를 부르는 간격 (초)
         public float EnergyCost => Action != null ? Action.EnergyCost : 0f;   // 부대 하나를 준비하는 동안 나눠 쓰는 행동력
         public float UnitLifetime => unitLifetime;
@@ -36,7 +35,7 @@ namespace WagonSystem
         /// <param name="body">기물의 몸</param>
         /// <param name="owner">기물을 실은 마차</param>
         /// <returns>행동, 없으면 null</returns>
-        public override IPartAction CreateAction(PartBody body, RunnerWagon owner)
+        public override IPartAction CreateAction(PartBody body, WagonController owner)
         {
             return new Barracks(body, owner);
         }

@@ -9,12 +9,12 @@ namespace WagonSystem
     {
         [SerializeField] private CountMultiplier per;   // 효과 배율에 곱할 개수
         public string CountText => per.Describe();                        // 무엇마다인지 쓴 문구
-        public bool CountsAdjacent => per.CountsAdjacent;                  // 맞닿은 기물을 세는지
-        public bool CountsRounds => per.Source == EAmountSource.Rounds;   // 놓은 뒤 지난 판을 세는지
+        public bool IsAdjacentCounted => per.IsAdjacentCounted;                  // 맞닿은 기물을 세는지
+        public bool IsRoundCounted => per.Source == EAmountSource.Rounds;   // 놓은 뒤 지난 판을 세는지
 
-        public virtual bool ShowsTarget => false;       // 문구 앞에 누가 받는지 쓰는지 (대상 기물이나 병사에게 주는 효과)
-        public virtual bool TargetsSource => false;     // 대상과 상관없이 사건을 일으킨 기물에게 주는지
-        public virtual bool HitsEventTarget => false;   // 사건에서 맞거나 때린 상대에게 주는지
+        public virtual bool IsTargetShown => false;       // 문구 앞에 누가 받는지 쓰는지 (대상 기물이나 병사에게 주는 효과)
+        public virtual bool IsSourceTargeted => false;     // 대상과 상관없이 사건을 일으킨 기물에게 주는지
+        public virtual bool IsOpponentTargeted => false;   // 사건에서 맞거나 때린 상대에게 주는지
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
         /// <param name="owner">능력을 가진 기물</param>

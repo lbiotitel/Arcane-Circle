@@ -1,3 +1,5 @@
+using System;
+
 namespace WagonSystem
 {
     // 대상 하나에 걸려 있는 상태이상 한 종류: 자기 데이터로 시간·겹·도트를 처리한다
@@ -27,9 +29,9 @@ namespace WagonSystem
         public void Add(int stacks, double damagePerSecond, object source, float duration)
         {
             if (!IsActive) Stacks = 0;
-            DamagePerSecond = IsActive ? System.Math.Max(DamagePerSecond, damagePerSecond) : damagePerSecond;
-            Stacks = Data.MaxStacks > 0 ? System.Math.Min(Data.MaxStacks, Stacks + stacks) : Stacks + stacks;
-            Remaining = System.Math.Max(Remaining, duration > 0f ? duration : Data.Duration);
+            DamagePerSecond = IsActive ? Math.Max(DamagePerSecond, damagePerSecond) : damagePerSecond;
+            Stacks = Data.MaxStacks > 0 ? Math.Min(Data.MaxStacks, Stacks + stacks) : Stacks + stacks;
+            Remaining = Math.Max(Remaining, duration > 0f ? duration : Data.Duration);
             Source = source;
         }
 
@@ -38,7 +40,7 @@ namespace WagonSystem
         public void Tick(float deltaTime)
         {
             if (!IsActive) return;
-            if (Data.DealsDamage) Pending += DamagePerSecond * Stacks * System.Math.Min(deltaTime, Remaining);
+            if (Data.IsDamageOverTime) Pending += DamagePerSecond * Stacks * Math.Min(deltaTime, Remaining);
             Remaining -= deltaTime;
             if (!IsActive) Stacks = 0;
         }

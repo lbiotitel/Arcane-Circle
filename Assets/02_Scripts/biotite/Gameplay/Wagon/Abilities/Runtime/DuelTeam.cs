@@ -8,7 +8,7 @@ namespace WagonSystem
     {
         public EDuelSide Side { get; }
         public WagonLayout Layout { get; }
-        public RunnerWagon Wagon { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
+        public WagonController Wagon { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
         public IReadOnlyList<PartBody> Bodies { get; }   // 판자를 뺀 기물의 몸
         public IReadOnlyList<TriggerAbility> Traits { get; }
         public CurrencyContainer Wallet { get; }          // 적은 지갑이 없어 null
@@ -21,7 +21,7 @@ namespace WagonSystem
         /// <param name="bodies">기물의 몸</param>
         /// <param name="traits">종족 특성, 없으면 null</param>
         /// <param name="wallet">지갑, 없으면 null</param>
-        public DuelTeam(EDuelSide side, WagonLayout layout, RunnerWagon wagon, IReadOnlyList<PartBody> bodies, IReadOnlyList<TriggerAbility> traits = null, CurrencyContainer wallet = null)
+        public DuelTeam(EDuelSide side, WagonLayout layout, WagonController wagon, IReadOnlyList<PartBody> bodies, IReadOnlyList<TriggerAbility> traits = null, CurrencyContainer wallet = null)
         {
             Side = side;
             Layout = layout;
@@ -34,7 +34,7 @@ namespace WagonSystem
         /// <summary>적에게 받는 규칙까지 넣어 스탯을 다시 정하고, 지난 대결에서 남긴 보호막을 돌려준다.</summary>
         public void BeginDuel()
         {
-            if (Wagon != null) Wagon.WagonStats.Refresh();
+            if (Wagon != null) Wagon.CombatStats.Refresh();
             foreach (PartBody body in Bodies)
             {
                 double kept = body.Part.KeptShield;
@@ -47,17 +47,16 @@ namespace WagonSystem
         public void EndDuel()
         {
             foreach (PlacedPart part in Layout.Placed) part.ClearDuel();
-            if (Wagon != null) Wagon.WagonStats.Boosts.ClearDuel();
-            Layout.Rules.SetRival(null);
+            if (Wagon != null) Wagon.CombatStats.Boosts.ClearDuel();
+            Layout.Passives.SetRival(null);
         }
 
-        /// <summary>시간이 정해진 강화를 재고 끝난 것이 있으면 스탯을 다시 정한다.</summary>
+        /// <summary>시간이 정해진 강화를 잰다 (끝난 강화가 알려서 스탯은 스스로 다시 계산된다).</summary>
         /// <param name="deltaTime">지난 시간 (초)</param>
         public void TickBoosts(float deltaTime)
         {
-            bool expired = Wagon != null && Wagon.WagonStats.Boosts.Tick(deltaTime);
-            foreach (PlacedPart part in Layout.Placed) expired |= part.Boosts.Tick(deltaTime);
-            if (expired && Wagon != null) Wagon.WagonStats.Refresh();
+            if (Wagon != null) Wagon.CombatStats.Boosts.Tick(deltaTime);
+            foreach (PlacedPart part in Layout.Placed) part.Boosts.Tick(deltaTime);
         }
 
         /// <summary>놓인 기물의 몸을 찾는다.</summary>

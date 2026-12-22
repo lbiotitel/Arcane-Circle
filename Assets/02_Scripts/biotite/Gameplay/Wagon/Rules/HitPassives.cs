@@ -43,7 +43,7 @@ namespace WagonSystem
         /// <param name="scale">수치 배율</param>
         public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
         {
-            draft.Survives = true;
+            draft.IsSurviving = true;
         }
 
         /// <summary>쏠 때: 이미 버틴 병사면 피해를 더한다.</summary>
@@ -139,7 +139,7 @@ namespace WagonSystem
         /// <param name="draft">이번 회복</param>
         public override void ModifyHeal(HealDraft draft)
         {
-            draft.KeepsExtra = true;
+            draft.IsExtraKept = true;
         }
 
         /// <summary>보호막이 된다고 쓴다.</summary>

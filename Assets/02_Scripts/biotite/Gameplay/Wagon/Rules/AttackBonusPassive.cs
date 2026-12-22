@@ -63,7 +63,7 @@ namespace WagonSystem
                 case EAttackCondition.Chain:
                     return draft.Chain;
             }
-            bool matches = condition switch
+            bool isMatch = condition switch
             {
                 EAttackCondition.HasStatus => target is IStatusTarget holder && holder.Status.Has(status),
                 EAttackCondition.StatusKinds => target is IStatusTarget holder && holder.Status.Count() >= count,
@@ -77,7 +77,7 @@ namespace WagonSystem
                 EAttackCondition.Rested => draft.Idle >= count,
                 _ => false,
             };
-            return matches ? 1d : 0d;
+            return isMatch ? 1d : 0d;
         }
 
         /// <summary>조건과 스탯을 쓴다.</summary>

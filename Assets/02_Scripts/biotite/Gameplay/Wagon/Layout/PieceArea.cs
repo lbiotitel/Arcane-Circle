@@ -41,13 +41,13 @@ namespace WagonSystem
         /// <returns>범위 안인지</returns>
         public static bool ReachesCell(PlacedPart giver, Vector2Int cell, ENeighborArea area)
         {
-            if (area == ENeighborArea.Adjacent && giver.Rules.HasWideReach) area = ENeighborArea.Around;
+            if (area == ENeighborArea.Adjacent && giver.Applied.HasWideReach) area = ENeighborArea.Around;
             foreach (Vector2Int offset in giver.Cells)
             {
                 Vector2Int local = ToLocal(cell - giver.Position - offset, giver.Rotation);
                 int dx = Mathf.Abs(local.x);
                 int dy = Mathf.Abs(local.y);
-                bool hit = area switch
+                bool isHit = area switch
                 {
                     ENeighborArea.Around => dx <= 1 && dy <= 1,
                     ENeighborArea.Row => dy == 0,
@@ -55,7 +55,7 @@ namespace WagonSystem
                     ENeighborArea.Front => dx == 0 && local.y < 0,
                     _ => dx + dy == 1,
                 };
-                if (hit) return true;
+                if (isHit) return true;
             }
             return false;
         }

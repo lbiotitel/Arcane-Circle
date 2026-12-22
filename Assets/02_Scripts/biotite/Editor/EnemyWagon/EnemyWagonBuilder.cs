@@ -119,7 +119,7 @@ namespace PieceEditor
             for (int i = 0; i < DRAW_ATTEMPTS; i++)
             {
                 WagonPartData piece = deck.Draw(round);
-                if (piece != null && piece.Kind != EWagonPartKind.Plank && piece.Price <= gold && match(piece)) return piece;
+                if (piece != null && !piece.IsPlank && piece.Price <= gold && match(piece)) return piece;
             }
             return null;
         }
@@ -165,7 +165,7 @@ namespace PieceEditor
             float score = (IsFront(part.Data) ? -center * FRONT_WEIGHT : center * BACK_WEIGHT) + Random.value * RANDOM_SCORE;
             foreach (PlacedPart other in layout.Placed)
             {
-                if (other.Data.Kind == EWagonPartKind.Plank) continue;
+                if (other.Data.IsPlank) continue;
                 if (Helps(part, other)) score += LINK_SCORE;
                 if (Helps(other, part)) score += LINK_SCORE;
             }
@@ -187,7 +187,7 @@ namespace PieceEditor
         /// <returns>돕는지</returns>
         private bool Helps(PlacedPart giver, PlacedPart receiver)
         {
-            foreach (PassiveAbility rule in giver.Data.Rules) if (IsNear(rule.Area) && rule.Affects(giver, receiver, layout.Board)) return true;
+            foreach (PassiveAbility rule in giver.Data.Passives) if (IsNear(rule.Area) && rule.Affects(giver, receiver, layout.Board)) return true;
             foreach (TriggerAbility ability in giver.Data.Abilities)
             {
                 if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
@@ -210,7 +210,7 @@ namespace PieceEditor
         private bool TryExtend(double limit)
         {
             WagonPartData plank = null;
-            foreach (WagonPartData piece in allPieces) if (piece.Kind == EWagonPartKind.Plank && piece.Price <= limit && (plank == null || Random.value < 0.5f)) plank = piece;
+            foreach (WagonPartData piece in allPieces) if (piece.IsPlank && piece.Price <= limit && (plank == null || Random.value < 0.5f)) plank = piece;
             if (plank == null) return false;
             CollectSpots(plank);
             if (spots.Count == 0) return false;

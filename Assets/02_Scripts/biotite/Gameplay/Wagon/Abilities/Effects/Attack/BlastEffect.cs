@@ -9,6 +9,15 @@ using Object = UnityEngine.Object;
 
 namespace WagonSystem
 {
+    // 폭발이 터지는 자리
+    public enum EBlastPlace
+    {
+        Here,         // 사건이 일어난 자리
+        EnemyFront,   // 적 앞줄
+        EnemyAll,     // 모든 적 기물
+        EnemyLine,    // 맞은 적 기물의 한 줄 (없으면 앞의 적 기물부터)
+    }
+
     // 한 자리에 폭발을 일으켜 둘레의 적 병사와 기물에 피해를 준다
     [Serializable]
     public class BlastEffect : TriggerEffect
@@ -28,7 +37,7 @@ namespace WagonSystem
         /// <returns>한 줄의 기물</returns>
         private static IReadOnlyList<PartBody> FindLine(TriggerContext context)
         {
-            Wagon hostile = context.Hostile.WagonEntity;
+            Wagon hostile = context.Hostile.Entity;
             PartBody origin = context.Target as PartBody ?? hostile.GetTarget(context.OwnerBody != null ? context.OwnerBody.Position : context.Position) as PartBody;
             if (origin == null) return new List<PartBody>();
             List<PartBody> line = hostile.Lineup.GetLine(origin);
@@ -55,15 +64,15 @@ namespace WagonSystem
             {
                 if (place == EBlastPlace.EnemyFront)
                 {
-                    ITargetable front = context.Hostile.WagonEntity.GetTarget(context.OwnerBody.Position);
+                    ITargetable front = context.Hostile.Entity.GetTarget(context.OwnerBody.Position);
                     if (front == null) return;
                     point = front.TargetPoint.position;
                 }
                 PlayVfx(point);
                 Projectile.CollectCircle(point, radius, context.Wagon.HostileMask, hits, new List<Vector3>());
             }
-            double power = damageMultiplier * context.Scale * context.Owner.Rules.BlastRate;
-            StatContainer stats = context.Wagon.WagonEntity.Stats;
+            double power = damageMultiplier * context.Scale * context.Owner.Applied.BlastRate;
+            StatContainer stats = context.Wagon.Entity.Stats;
             DamageContext damage = new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
             foreach (IDamageable hit in hits) hit.TakeDamage(damage);
             context.Team.BlastCount++;

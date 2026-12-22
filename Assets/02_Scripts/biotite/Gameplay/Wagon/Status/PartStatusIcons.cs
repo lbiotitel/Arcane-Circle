@@ -67,9 +67,9 @@ namespace WagonSystem
             while (renderers.Count < sprites.Count) renderers.Add(AddRenderer());
             for (int i = 0; i < renderers.Count; i++)
             {
-                bool shown = i < sprites.Count;
-                renderers[i].enabled = shown;
-                if (!shown) continue;
+                bool isShown = i < sprites.Count;
+                renderers[i].enabled = isShown;
+                if (!isShown) continue;
                 int row = i / perRow;
                 int inRow = Mathf.Min(perRow, sprites.Count - row * perRow);
                 renderers[i].sprite = sprites[i];

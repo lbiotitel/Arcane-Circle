@@ -36,12 +36,12 @@ namespace WagonSystem
         private float tilt;                           // 가면서 기운 각도 (도)
         public float Rolled { get; private set; }     // 지금까지 구른 거리 (m)
 
-        private bool steady;       // 걸어도 몸통을 흔들지 않을지 (배치 중)
+        private bool isSteady;       // 걸어도 몸통을 흔들지 않을지 (배치 중)
         private float sway = 1f;   // 흔들리는 정도 (0~1)
 
-        private bool seated;       // 앉으려는지
+        private bool isSeated;       // 앉으려는지
         private float seat;        // 앉은 정도 (0~1)
-        public bool IsSettled => seated ? seat >= 1f && frame.Gate.IsOpen : seat <= 0f;   // 다 앉아 문을 열었거나 다 일어섰는지
+        public bool IsSettled => isSeated ? seat >= 1f && frame.Gate.IsOpen : seat <= 0f;   // 다 앉아 문을 열었거나 다 일어섰는지
 
         /// <summary>움직일 차체를 받고 연출을 준비한다.</summary>
         /// <param name="body">흔들릴 차체</param>
@@ -62,7 +62,7 @@ namespace WagonSystem
         public void ResetPose(FortressData data)
         {
             fortress = data;
-            seated = false;
+            isSeated = false;
             seat = 0f;
         }
 
@@ -71,29 +71,29 @@ namespace WagonSystem
         /// <param name="frame">새로 세운 요새</param>
         /// <param name="model">만든 모형의 부모</param>
         /// <param name="pieces">판자를 뺀 기물</param>
-        /// <param name="playEffects">설치 연출을 걸지</param>
-        public void Bind(WagonLayout layout, FortressFrame frame, Transform model, IReadOnlyList<PartBody> pieces, bool playEffects)
+        /// <param name="isPlayingEffects">설치 연출을 걸지</param>
+        public void Bind(WagonLayout layout, FortressFrame frame, Transform model, IReadOnlyList<PartBody> pieces, bool isPlayingEffects)
         {
             this.frame = frame;
             this.pieces = pieces;
-            if (playEffects) PlayBuild();
+            if (isPlayingEffects) PlayBuild();
             built.Clear();
             foreach (PlacedPart part in layout.Placed) built[part] = (part.Position, part.Rotation);
             hitEffect.Track(model, pieces);
         }
 
         /// <summary>몸을 내려 문을 열거나, 문을 닫고 일어서기 시작한다.</summary>
-        /// <param name="on">앉을지</param>
-        public void SetSeated(bool on)
+        /// <param name="isOn">앉을지</param>
+        public void SetSeated(bool isOn)
         {
-            seated = on;
+            isSeated = isOn;
         }
 
         /// <summary>걸어도 몸통을 흔들지 않을지 정한다.</summary>
-        /// <param name="on">흔들지 않을지</param>
-        public void SetSteady(bool on)
+        /// <param name="isOn">흔들지 않을지</param>
+        public void SetSteady(bool isOn)
         {
-            steady = on;
+            isSteady = isOn;
         }
 
         /// <summary>간 만큼 이동 요새를 움직이고, 간 거리에 맞춰 차체를 튀기고 기울인다.</summary>
@@ -103,9 +103,8 @@ namespace WagonSystem
             Rolled += step;
             if (frame == null) return;
             frame.Drive.Advance(step);
-            float phase = Rolled / (fortress.CycleLength * 0.5f) * Mathf.PI;
-            bounce = Mathf.Abs(Mathf.Sin(phase)) * fortress.BodyBounce;
-            tilt = Mathf.Sin(phase * 0.5f) * SWAY_ANGLE;
+            bounce = fortress.BounceAt(Rolled);
+            tilt = Mathf.Sin(fortress.StepPhase(Rolled) * 0.5f) * SWAY_ANGLE;
         }
 
         /// <summary>앉거나 일어서며 문을 여닫고, 차체를 흔들림과 앉은 높이에 맞춘다.</summary>
@@ -113,9 +112,9 @@ namespace WagonSystem
         public void Tick(float deltaTime)
         {
             if (frame == null) return;
-            frame.Gate.SetOpen(seated && seat >= 1f);
-            if (seated || frame.Gate.IsClosed) seat = Mathf.MoveTowards(seat, seated ? 1f : 0f, deltaTime / SIT_TIME);
-            sway = Mathf.MoveTowards(sway, steady || seated ? 0f : 1f, deltaTime / STEADY_TIME);
+            frame.Gate.SetOpen(isSeated && seat >= 1f);
+            if (isSeated || frame.Gate.IsClosed) seat = Mathf.MoveTowards(seat, isSeated ? 1f : 0f, deltaTime / SIT_TIME);
+            sway = Mathf.MoveTowards(sway, isSteady || isSeated ? 0f : 1f, deltaTime / STEADY_TIME);
             body.localPosition = bodyBase + Vector3.up * ((bounce + frame.Drive.Lift) * sway - frame.SitDepth * Mathf.SmoothStep(0f, 1f, seat));
             body.localRotation = Quaternion.Euler(0f, 0f, tilt * sway);
         }

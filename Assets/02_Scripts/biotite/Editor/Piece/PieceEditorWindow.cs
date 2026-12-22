@@ -245,7 +245,7 @@ namespace PieceEditor
             EditorGUILayout.BeginVertical(GUILayout.Width(PREVIEW_SIZE));
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, PREVIEW_SIZE, GUILayout.ExpandWidth(false));
             GameObject model = selected.Model;
-            bool usesDeck = model == null && selected.Kind == EWagonPartKind.Plank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
+            bool usesDeck = model == null && selected.IsPlank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
             if (usesDeck) model = AssetDatabase.LoadAssetAtPath<GameObject>(DECK_PATH);
             if (model != null)
             {
@@ -388,7 +388,7 @@ namespace PieceEditor
         /// <summary>공격력·병사 수·스탯·능력·규칙 값을 표로 그린다.</summary>
         private void DrawValueTable()
         {
-            if (selected.Kind == EWagonPartKind.Plank) return;
+            if (selected.IsPlank) return;
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("값", EditorStyles.boldLabel);
             if (selected is TurretPieceData turret)
@@ -400,7 +400,7 @@ namespace PieceEditor
             if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
             foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
             foreach (TriggerAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PassiveAbility rule in selected.Rules) foreach (PassiveEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
+            foreach (PassiveAbility rule in selected.Passives) foreach (PassiveEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
         }
 
         /// <summary>표 한 줄을 그린다.</summary>
@@ -477,7 +477,7 @@ namespace PieceEditor
             if (string.IsNullOrEmpty(piece.Id)) issues.Add("id가 비어 있습니다.");
             else if (idCounts.TryGetValue(piece.Id, out int count) && count > 1) issues.Add($"id '{piece.Id}'를 {count}개가 함께 씁니다.");
             if (piece.Icon == null) issues.Add("그림이 없습니다.");
-            bool needsModel = piece.Kind != EWagonPartKind.Plank;
+            bool needsModel = !piece.IsPlank;
             if (needsModel && piece.Model == null) issues.Add("모형이 없어 임시 도형으로 보입니다.");
             if (piece is TurretPieceData turret && turret.Attack == null) issues.Add("쏠 공격(attack)이 없습니다.");
             if (piece is BarracksPieceData barracks && barracks.UnitAttack == null) issues.Add("병사 공격(unitAttack)이 없습니다.");

@@ -13,33 +13,34 @@ namespace WagonSystem
     {
         private const string MODEL_HEAD = "Head";       // 포탑 모형에서 도는 머리 자식 이름
         private const string MODEL_MUZZLE = "Muzzle";   // 머리 아래 포구 자식 이름
-        private readonly Transform head;     // 적을 향해 도는 머리
-        private readonly Transform muzzle;   // 투사체가 나가는 곳
-        private readonly TurretMotion motion;   // 발사 동작, 동작이 없는 모형이면 null
-        private float attackRate;      // 지금 초당 공격 횟수
-
-        private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
-        private readonly WagonLayout layout;   // 기물 스탯과 이웃 보너스를 읽을 조립 모델
-        private readonly List<StatModifier> bonuses = new List<StatModifier>();
-        private readonly object statSource = new object();   // 기물 스탯·규칙·마차 성장분 수정자의 출처
-        private bool firing;
-
-        private readonly Wagon wagon;        // 행동력을 같이 쓰는 우리 마차
-        private readonly DuelEventQueue events;  // 쏜 것을 알릴 사건 줄
-        private readonly PartBody body;    // 이 포탑을 단 기물의 몸
-        public PartBody Body => body;
-        private readonly TurretPieceData piece;
-        private readonly double baseCost;    // 배율을 곱하기 전 한 발의 행동력
         private const double AIR_DAMAGE_BONUS = 0.5d;   // 떠 있는 공중군에게 주는 피해 증가
+        private const float EXTRA_INTERVAL = 0.1f;      // 능력으로 이어 쏘는 간격 (초)
 
-        private const float EXTRA_INTERVAL = 0.1f;   // 능력으로 이어 쏘는 간격 (초)
+        private readonly Transform head;        // 적을 향해 도는 머리
+        private readonly Transform muzzle;      // 투사체가 나가는 곳
+        private readonly TurretMotion motion;   // 발사 동작, 동작이 없는 모형이면 null
+
+        private readonly PartBody body;          // 이 포탑을 단 기물의 몸
+        public IStatusTarget Striker => body;    // 가시·반사는 포탑을 단 기물이 받는다
+        private readonly TurretPieceData piece;
+        private readonly Wagon wagon;            // 행동력을 같이 쓰는 우리 마차
+        private readonly DuelEventQueue events;  // 쏜 것을 알릴 사건 줄
+        private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
+        private readonly WagonLayout layout;     // 기물 스탯과 이웃 보너스를 읽을 조립 모델
+
+        private readonly List<StatModifier> bonuses = new List<StatModifier>();
+        private readonly object statSource = new object();   // 기물 스탯·패시브·마차 성장분 수정자의 출처
+        private float attackRate;                // 지금 초당 공격 횟수
+        private bool isFiring;                   // 싸우는 중인지
+
         private readonly Queue<double> extraShots = new Queue<double>();   // 능력으로 더 쏠 공격의 피해 배율
-        private float extraWait;
+        private float extraWait;                 // 다음 추가 발사까지 남은 시간 (초)
 
+        // 이번 대결의 기록 (ResetRecord가 비운다)
         private int shots;              // 이번 대결에서 쏜 횟수
         private float lastShotTime = float.NegativeInfinity;   // 마지막으로 쏜 시각 (쉬었는지 볼 때)
         private int sureCrits;          // 남은 확정 치명타
-        private bool? nextCritical;     // 다음 공격이 치명타인지, 아직 굴리지 않았으면 null
+        private bool? isNextCritical;     // 다음 공격이 치명타인지, 아직 굴리지 않았으면 null
         private int sinceCritical;      // 마지막 치명타 뒤로 쏜 횟수
         private int chain;              // 행동력이 마르지 않고 이어 쏜 횟수
         private double rushRate = 1d;   // 마지막 공격에 효과가 적은 공격 속도 배율
@@ -57,23 +58,23 @@ namespace WagonSystem
         public LayerMask TargetMask => wagon.TargetMask;
         public bool IsDead => false;   // 부서져도 이미 시작한 연발은 마저 쏜다
         private ETurretRole Role => piece.Role;   // 노리는 상대
+        private double ShotCost => piece.EnergyCost * Stats.GetValue(EStatType.EnergyCost) * wagon.EnergyCostRate;   // 기물·마차 배율을 곱한 한 발의 행동력
 
         /// <summary>기물의 몸에서 머리와 포구를 찾고 평타를 준비한다.</summary>
         /// <param name="body">이 포탑을 단 기물의 몸</param>
         /// <param name="piece">포탑 기물 데이터</param>
         /// <param name="owner">노릴 상대와 행동력을 가진 마차</param>
-        public Turret(PartBody body, TurretPieceData piece, RunnerWagon owner)
+        public Turret(PartBody body, TurretPieceData piece, WagonController owner)
         {
             this.body = body;
             this.piece = piece;
-            wagon = owner.WagonEntity;
+            wagon = owner.Entity;
             events = owner.Events;
             hostiles = owner.Hostiles;
             layout = owner.Layout;
             head = body.Model.Find(MODEL_HEAD);
             muzzle = head.Find(MODEL_MUZZLE);
             motion = body.Model.GetComponentInChildren<TurretMotion>();
-            baseCost = piece.EnergyCost;
             Caster = new SkillCaster(this);
             Caster.SetBasicAttack(piece.Attack);
             Caster.BuildIfDirty();
@@ -97,23 +98,19 @@ namespace WagonSystem
         public void RefreshStats()
         {
             CollectBonuses();
+            wagon.AppendGrowth(bonuses);
             Stats.RemoveModifier(statSource);
             foreach (StatModifier stat in bonuses) Stats.AddModifier(stat, statSource);
-            foreach (EStatType type in Wagon.GrowthStats)
-            {
-                double growth = wagon.GetGrowth(type);
-                if (growth != 0d) Stats.AddModifier(new StatModifier(type, EStatModType.Flat, growth), statSource);
-            }
         }
 
-        /// <summary>기물 스탯(타워는 마차로 가서 뺀다)·강화·받은 이웃 보너스를 모은다.</summary>
+        /// <summary>기물 스탯(타워는 마차로 가서 뺀다)·강화·받은 이웃 보너스 가운데 포탑에 쓰이는 것을 모은다.</summary>
         private void CollectBonuses()
         {
             bonuses.Clear();
             if (!Part.Data.IsTower) Part.AppendStats(bonuses);
             Part.Boosts.AppendTo(bonuses);
-            layout.Rules.GetReceivedBonuses(Part, bonuses);
-            bonuses.RemoveAll(stat => AppliedPassives.IsPartStat(stat.Type));
+            layout.Passives.GetReceivedBonuses(Part, bonuses);
+            bonuses.RemoveAll(stat => !StatRoute.ReachesTurret(stat.Type));
         }
 
         /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>
@@ -133,20 +130,26 @@ namespace WagonSystem
         /// <returns>초당 행동력</returns>
         public double GetEnergyUse()
         {
-            return baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost) * Stats.GetValue(EStatType.AttackSpeed);
+            return ShotCost * Stats.GetValue(EStatType.AttackSpeed);
         }
 
         /// <summary>쏠지 정하고 이번 대결에 쌓인 것을 비운다.</summary>
-        /// <param name="on">쏠지</param>
-        public void SetActive(bool on)
+        /// <param name="isOn">쏠지</param>
+        public void SetActive(bool isOn)
         {
-            firing = on;
-            if (!on) Caster.StopBeams();
+            isFiring = isOn;
+            if (!isOn) Caster.StopBeams();
             extraShots.Clear();
+            ResetRecord();
+        }
+
+        /// <summary>이번 대결에 쌓인 발사 기록을 비운다.</summary>
+        private void ResetRecord()
+        {
             shots = 0;
             lastShotTime = float.NegativeInfinity;
             sureCrits = 0;
-            nextCritical = null;
+            isNextCritical = null;
             sinceCritical = 0;
             chain = 0;
             rushRate = 1d;
@@ -194,12 +197,25 @@ namespace WagonSystem
             ITargetable target = FindTarget();
             if (target == null) return;
             Face(Caster.BeamPoint ?? target.Position);
-            if (extraShots.Count > 0 && extraWait <= 0f)
-            {
-                extraWait = EXTRA_INTERVAL;
-                PrepareShot(target);
-                Shoot(extraShots.Dequeue(), true);
-            }
+            ShootExtraIfReady(target);
+            ShootBasicIfReady(target, deltaTime);
+        }
+
+        /// <summary>능력으로 더 쏠 공격이 있고 간격이 지났으면 행동력 없이 한 발 쏜다.</summary>
+        /// <param name="target">쏠 대상</param>
+        private void ShootExtraIfReady(ITargetable target)
+        {
+            if (extraShots.Count == 0 || extraWait > 0f) return;
+            extraWait = EXTRA_INTERVAL;
+            PrepareShot(target);
+            Shoot(extraShots.Dequeue(), true);
+        }
+
+        /// <summary>평타가 준비됐으면 행동력을 내고 쏜다 (못 내면 기다리며 이어 쏘기가 끊긴다).</summary>
+        /// <param name="target">쏠 대상</param>
+        /// <param name="deltaTime">프레임 시간 (초)</param>
+        private void ShootBasicIfReady(ITargetable target, float deltaTime)
+        {
             if (!Caster.IsBasicAttackReady) return;
             PrepareShot(target);
             if (!TryPay())
@@ -217,15 +233,15 @@ namespace WagonSystem
         /// <returns>쏠 수 있는지</returns>
         private bool CanShoot()
         {
-            return firing && !Part.Duel.Status.HasFlag(EStatusFlag.StopsAction) && Part.Rules.Get(EStatType.HoldsFire) <= 0d;
+            return isFiring && !Part.Duel.Status.HasFlag(EStatusFlag.StopsAction) && Part.Applied.Get(EStatType.HoldsFire) <= 0d;
         }
 
-        /// <summary>한 발의 행동력을 낸다 (모자라면 규칙에 따라 자기 체력을 낸다).</summary>
+        /// <summary>한 발의 행동력을 낸다 (모자라면 패시브에 따라 자기 체력을 낸다).</summary>
         /// <returns>냈는지</returns>
         private bool TryPay()
         {
-            nextCritical ??= RollCritical();
-            double cost = nextCritical.Value && attackDraft.IsCriticalFree ? 0d : baseCost * Stats.GetValue(EStatType.EnergyCost) * wagon.Stats.GetValue(EStatType.EnergyCost);
+            isNextCritical ??= RollCritical();
+            double cost = isNextCritical.Value && attackDraft.IsCriticalFree ? 0d : ShotCost;
             if (wagon.Energy.TrySpend(cost * Math.Max(0d, 1d - attackDraft.CostCut))) return true;
             if (attackDraft.HpCost <= 0d) return false;
             body.Lose(body.MaxHp * attackDraft.HpCost);
@@ -234,29 +250,29 @@ namespace WagonSystem
 
         /// <summary>적힌 대로 한 번 공격한다: 빗나가지 않으면 피해 배율과 치명타를 정해 발 수만큼 쏜다.</summary>
         /// <param name="multiplier">피해 배율</param>
-        /// <param name="extra">능력으로 더 쏘는 공격인지</param>
-        private void Shoot(double multiplier, bool extra)
+        /// <param name="isExtra">능력으로 더 쏘는 공격인지</param>
+        private void Shoot(double multiplier, bool isExtra)
         {
             ITargetable target = attackDraft.Target;
             if (Part.Duel.Status.HasFlag(EStatusFlag.Misses))
             {
-                if (!extra) Caster.SkipBasicAttack();
+                if (!isExtra) Caster.SkipBasicAttack();
                 return;
             }
-            bool critical = extra ? RollCritical() : nextCritical ?? RollCritical();
-            if (!extra) nextCritical = null;
-            multiplier *= GetMultiplier(critical);
+            bool isCritical = isExtra ? RollCritical() : isNextCritical ?? RollCritical();
+            if (!isExtra) isNextCritical = null;
+            multiplier *= GetMultiplier(isCritical);
             shots++;
             streak = attackDraft.Streak;
             lastTarget = target;
             lastShotTime = Time.time;
-            double critChance = critical ? 1d : 0d;
-            if (extra) Caster.FireExtra(target, multiplier, critChance);
+            double critChance = isCritical ? 1d : 0d;
+            if (isExtra) Caster.FireExtra(target, multiplier, critChance);
             else Caster.TryBasicAttack(target.Position, target, multiplier, critChance);
             for (int i = attackDraft.Pellets; i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
             PlayMotion();
-            if (critical && sureCrits > 0) sureCrits--;
-            sinceCritical = critical ? 0 : sinceCritical + 1;
+            if (isCritical && sureCrits > 0) sureCrits--;
+            sinceCritical = isCritical ? 0 : sinceCritical + 1;
             chain++;
             rushRate = attackDraft.Get(EStatType.AttackSpeed, 1d);
             waited = 0f;
@@ -281,7 +297,7 @@ namespace WagonSystem
             attackDraft.SinceCritical = sinceCritical;
             attackDraft.Chain = chain + 1;
             if (target is Unit flyer && flyer.IsAirborne) attackDraft.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
-            Part.Rules.ModifyAttack(attackDraft);
+            Part.Applied.ModifyAttack(attackDraft);
         }
 
         /// <summary>이번 공격이 치명타인지 정한다.</summary>
@@ -295,12 +311,12 @@ namespace WagonSystem
         }
 
         /// <summary>이번 공격의 피해 배율을 구한다.</summary>
-        /// <param name="critical">치명타인지</param>
+        /// <param name="isCritical">치명타인지</param>
         /// <returns>피해 배율</returns>
-        private double GetMultiplier(bool critical)
+        private double GetMultiplier(bool isCritical)
         {
             double bonus = attackDraft.Get(EStatType.Damage, 1d);
-            if (critical) bonus *= CritDamageRate();
+            if (isCritical) bonus *= CritDamageRate();
             return bonus * Stats.GetValue(EStatType.DamageDealt);
         }
 
@@ -316,25 +332,17 @@ namespace WagonSystem
         /// <returns>쏠 대상, 없으면 null</returns>
         private ITargetable FindTarget()
         {
-            Wagon hostile = FindHostileWagon();
+            Wagon hostile = Wagon.FindAlive(hostiles);
             if (Role == ETurretRole.AntiUnit) hostile = null;   // 대인은 기물을 노리지 않는다
             PartBody marked = hostile?.Lineup.FindTargeted();
             if (marked != null) return marked;
-            ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Rules.Aim) : null;
+            ITargetable aimed = hostile != null ? hostile.FindAimed(Part.Applied.Aim) : null;
             if (aimed != null) return aimed;
             float range = (float)Stats.GetValue(EStatType.AttackRange);
             Entity flyer = FindNearest(Position, range, true);
             if (flyer != null) return flyer;
             Entity nearest = FindNearest(Position, range, false);
             return nearest is Wagon found ? found.GetTarget(Position) : nearest;
-        }
-
-        /// <summary>남은 적 마차를 찾는다.</summary>
-        /// <returns>적 마차, 없으면 null</returns>
-        private Wagon FindHostileWagon()
-        {
-            foreach (Entity enemy in hostiles) if (enemy is Wagon found && found.IsTargetable) return found;
-            return null;
         }
 
         /// <summary>머리를 그 점 쪽으로 돌린다.</summary>
@@ -349,9 +357,9 @@ namespace WagonSystem
         /// <summary>중심에서 반경 안의 가장 가까운 살아 있는 상대 전투원을 찾는다.</summary>
         /// <param name="center">중심</param>
         /// <param name="radius">반경 (m)</param>
-        /// <param name="airOnly">떠 있는 공중군만 볼지</param>
+        /// <param name="isAirOnly">떠 있는 공중군만 볼지</param>
         /// <returns>상대, 없으면 null</returns>
-        private Entity FindNearest(Vector3 center, float radius, bool airOnly)
+        private Entity FindNearest(Vector3 center, float radius, bool isAirOnly)
         {
             float nearestSqr = radius * radius;
             Entity nearest = null;
@@ -359,7 +367,7 @@ namespace WagonSystem
             {
                 if (enemy == null || !enemy.IsTargetable) continue;
                 if (Role == ETurretRole.Siege && enemy is Unit || Role == ETurretRole.AntiUnit && enemy is Wagon) continue;
-                if (airOnly && !(enemy is Unit flyer && flyer.IsAirborne)) continue;
+                if (isAirOnly && !(enemy is Unit flyer && flyer.IsAirborne)) continue;
                 float gap = Mathf.Max(0f, (enemy.Position - center).magnitude - enemy.BodyRadius);
                 float sqr = gap * gap;
                 if (sqr >= nearestSqr) continue;

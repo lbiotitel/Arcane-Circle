@@ -123,7 +123,7 @@ namespace RunSystem.Tests
             {
                 WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (piece.Kind == EWagonPartKind.Turret && !piece.IsTower) Assert.Greater(((TurretPieceData)piece).EnergyCost, 0f, piece.Id);
-                if (piece.Kind == EWagonPartKind.Barracks && ((BarracksPieceData)piece).CallsSquads) Assert.Greater(((BarracksPieceData)piece).EnergyCost, 0f, piece.Id);
+                if (piece.Kind == EWagonPartKind.Barracks && ((BarracksPieceData)piece).IsCallingSquads) Assert.Greater(((BarracksPieceData)piece).EnergyCost, 0f, piece.Id);
             }
         }
 

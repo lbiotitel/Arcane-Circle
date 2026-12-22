@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using RunSystem;
 using Stats;
 
@@ -174,7 +175,7 @@ namespace WagonSystem
         /// <returns>한 줄 문구</returns>
         public static string TypeLine(WagonPartData data)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeName(data));
+            StringBuilder text = new StringBuilder(TypeName(data));
             foreach (EPieceTag tag in data.Tags) text.Append($" #{TagName(tag)}");
             return text.ToString();
         }
@@ -185,15 +186,15 @@ namespace WagonSystem
         /// <returns>한 줄 문구</returns>
         public static string GoldLine(WagonPartData data, double scale)
         {
-            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}";
+            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}";
         }
 
         /// <summary>종류 이름들을 가운뎃점으로 잇는다.</summary>
         /// <param name="kinds">종류 목록</param>
         /// <returns>예: "포탑·막사"</returns>
-        public static string KindNames(System.Collections.Generic.IReadOnlyList<EWagonPartKind> kinds)
+        public static string KindNames(IReadOnlyList<EWagonPartKind> kinds)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder();
+            StringBuilder text = new StringBuilder();
             foreach (EWagonPartKind kind in kinds) text.Append(text.Length > 0 ? "·" : string.Empty).Append(KindName(kind));
             return text.ToString();
         }
@@ -212,20 +213,20 @@ namespace WagonSystem
         /// <returns>설명 글</returns>
         public static string PartSummary(WagonPartData data)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeLine(data));
+            StringBuilder text = new StringBuilder(TypeLine(data));
             switch (data.Kind)
             {
                 case EWagonPartKind.Turret:
                     if (data is TurretPieceData turret) text.Append($"\n{TurretLine(turret)}");
                     break;
                 case EWagonPartKind.Barracks:
-                    if (data is BarracksPieceData barracks && barracks.CallsSquads) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize}명 ({barracks.UnitLifetime:0}초간 싸움)");
+                    if (data is BarracksPieceData barracks && barracks.IsCallingSquads) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize}명 ({barracks.UnitLifetime:0}초간 싸움)");
                     break;
             }
-            if (data.Kind != EWagonPartKind.Plank) text.Append($"\n기물 체력 {data.Hp:0}");
+            if (!data.IsPlank) text.Append($"\n기물 체력 {data.Hp:0}");
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
-            foreach (PassiveAbility rule in data.Rules) foreach (PassiveEffect effect in rule.Effects) text.Append($"\n{rule.Header()}: {rule.Describe(effect, 1d)}");
+            foreach (PassiveAbility rule in data.Passives) foreach (PassiveEffect effect in rule.Effects) text.Append($"\n{rule.Header()}: {rule.Describe(effect, 1d)}");
             foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }

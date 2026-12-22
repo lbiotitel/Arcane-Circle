@@ -70,7 +70,7 @@ namespace WagonSystem
         private static IEnumerable<WagonPartData> SourcesOf(PlacedPart part)
         {
             yield return part.Data;
-            if (part.Rules.Model != null) yield return part.Rules.Model.Data;
+            if (part.MimickedData != null) yield return part.MimickedData;
         }
 
         /// <summary>칸으로 보여 줄 범위를 모은다 (자기 자신과 마차 전체는 뺀다).</summary>
@@ -78,16 +78,16 @@ namespace WagonSystem
         /// <param name="areas">담을 목록</param>
         private static void CollectAreas(WagonPartData data, HashSet<ENeighborArea> areas)
         {
-            foreach (PassiveAbility rule in data.Rules)
+            foreach (PassiveAbility rule in data.Passives)
             {
                 areas.Add(rule.Area);
-                if (rule.CountsAdjacent) areas.Add(ENeighborArea.Adjacent);
+                if (rule.IsAdjacentCounted) areas.Add(ENeighborArea.Adjacent);
             }
             foreach (TriggerAbility ability in data.Abilities)
             {
                 areas.Add(ability.TargetArea);
                 if (ability.TriggerSide != ETriggerSide.Enemy) areas.Add(ability.TriggerArea);
-                foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsAdjacent) areas.Add(ENeighborArea.Adjacent);
+                foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsAdjacentCounted) areas.Add(ENeighborArea.Adjacent);
             }
             areas.Remove(ENeighborArea.Self);
             areas.Remove(ENeighborArea.All);
@@ -101,14 +101,14 @@ namespace WagonSystem
         /// <returns>걸리는지</returns>
         private static bool Gives(PlacedPart giver, PlacedPart receiver, WagonBoard board)
         {
-            if (receiver.Data.Kind == EWagonPartKind.Plank) return false;
+            if (receiver.Data.IsPlank) return false;
             foreach (WagonPartData data in SourcesOf(giver))
             {
-                foreach (PassiveAbility rule in data.Rules) if (rule.Affects(giver, receiver, board)) return true;
+                foreach (PassiveAbility rule in data.Passives) if (rule.Affects(giver, receiver, board)) return true;
                 foreach (TriggerAbility ability in data.Abilities)
                 {
                     if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && PieceArea.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                    if (ability.TargetsUnit && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
+                    if (ability.IsUnitTargeted && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
                 }
             }
             return false;
@@ -120,14 +120,14 @@ namespace WagonSystem
         /// <returns>돕는지</returns>
         private static bool Feeds(PlacedPart helper, PlacedPart owner)
         {
-            if (helper.Data.Kind == EWagonPartKind.Plank) return false;
+            if (helper.Data.IsPlank) return false;
             foreach (WagonPartData data in SourcesOf(owner))
             {
-                foreach (PassiveAbility rule in data.Rules) if (rule.CountsNeighbor(owner, helper)) return true;
+                foreach (PassiveAbility rule in data.Passives) if (rule.CountsNeighbor(owner, helper)) return true;
                 foreach (TriggerAbility ability in data.Abilities)
                 {
                     foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(owner, helper)) return true;
-                    if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.TargetsUnit) continue;
+                    if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.IsUnitTargeted) continue;
                     if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && PieceArea.IsInArea(owner, helper, ability.TriggerArea)) return true;
                 }
             }

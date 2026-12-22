@@ -58,31 +58,69 @@ namespace WagonSystem
         public Unit Spawn(PlacedPart owner, BarracksPieceData piece, StatContainer bonuses, Vector3 position, Quaternion rotation, bool isMain, float size = 1f, float strength = 1f)
         {
             if (!HasRoom) return null;
-            Wagon hostile = FindHostileWagon();
-            bool ambush = isMain && hostile != null && owner.Rules.Get(EStatType.SpawnsBehind) > 0d;
+            Wagon hostile = Wagon.FindAlive(hostiles);
             EUnitMove move = MoveOf(owner, piece);
-            bool walks = move == EUnitMove.Ground;
-            bool gated = walks && !ambush && Gate != null && IsAboard(position);
-            if (ambush) position = walks ? hostile.GetGroundPoint(hostile.Position * 2f - wagon.Position) : hostile.GetBackTarget()?.Position ?? position;
-            else if (gated) position = Gate.Inside;
-            else if (walks) position.y = wagon.Position.y;
-            Vector2 spread = Random.insideUnitCircle * SPAWN_SPREAD;
-            Vector3 offset = gated ? Gate.transform.right * spread.x : new Vector3(spread.x, 0f, spread.y);   // 문에서는 폭 안에서만 흩는다
+            bool isWalker = move == EUnitMove.Ground;
+            bool isAmbush = isMain && hostile != null && owner.Applied.Get(EStatType.SpawnsBehind) > 0d;
+            bool isGated = isWalker && !isAmbush && Gate != null && IsAboard(position);
+            position = PickSpawnPoint(position, hostile, isWalker, isAmbush, isGated);
+            Vector3 offset = PickSpread(isGated);
             Unit unit = Object.Instantiate(prefab, position + offset, rotation);
-            unit.SetMover(walks ? CreateGroundMover(unit.transform, hostile, gated ? Gate.Exit + offset : unit.transform.position) : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y));
+            UnitMover mover = isWalker
+                ? CreateGroundMover(unit.transform, hostile, isGated ? Gate.Exit + offset : unit.transform.position)
+                : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y);
+            unit.SetMover(mover);
             unit.GetComponent<UnitVisual>().SetLook(piece, size, move);
             unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, events);
             unit.OwnerBody = wagon.Lineup.Find(owner);
+            ApplyStartStats(unit);
+            Join(unit);
+            return unit;
+        }
+
+        /// <summary>나올 자리를 정한다: 기습이면 상대 뒤, 문이 있으면 문 안, 걷는 병사는 땅 높이.</summary>
+        /// <param name="position">막사가 정한 자리</param>
+        /// <param name="hostile">상대 요새, 없으면 null</param>
+        /// <param name="isWalker">걷는 병사인지</param>
+        /// <param name="isAmbush">상대 뒤에서 나오는지</param>
+        /// <param name="isGated">우리 요새 문으로 나오는지</param>
+        /// <returns>나올 자리</returns>
+        private Vector3 PickSpawnPoint(Vector3 position, Wagon hostile, bool isWalker, bool isAmbush, bool isGated)
+        {
+            if (isAmbush) return isWalker ? hostile.GetGroundPoint(hostile.Position * 2f - wagon.Position) : hostile.GetBackTarget()?.Position ?? position;
+            if (isGated) return Gate.Inside;
+            if (isWalker) position.y = wagon.Position.y;
+            return position;
+        }
+
+        /// <summary>병사끼리 겹치지 않게 흩을 거리를 정한다 (문에서는 문 폭 안에서만 흩는다).</summary>
+        /// <param name="isGated">문으로 나오는지</param>
+        /// <returns>나올 자리에 더할 거리</returns>
+        private Vector3 PickSpread(bool isGated)
+        {
+            Vector2 spread = Random.insideUnitCircle * SPAWN_SPREAD;
+            return isGated ? Gate.transform.right * spread.x : new Vector3(spread.x, 0f, spread.y);
+        }
+
+        /// <summary>막사·마차 보너스를 모은 스탯을 걸고 체력을 채운 뒤 보호막 비율만큼 최대 보호막을 준다.</summary>
+        /// <param name="unit">새 병사</param>
+        private void ApplyStartStats(Unit unit)
+        {
             CollectStats(unit);
             unit.Configure(stats);
             unit.Refill();
             unit.Stats.AddModifier(new StatModifier(EStatType.MaxShield, EStatModType.Flat, unit.MaxHp * unit.Stats.GetValue(EStatType.ShieldRate)), this);
+        }
+
+        /// <summary>병사가 맞고 강화되는 것을 듣고 진영에 넣은 뒤 나왔다고 알린다.</summary>
+        /// <param name="unit">새 병사</param>
+        private void Join(Unit unit)
+        {
             unit.OnDamaged += HandleDamaged;
             unit.OnBoosted += RefreshStats;
             alive.Add(unit);
             allies.Add(unit);
             events.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
-            return unit;
         }
 
         /// <summary>상대 요새의 가까운 옆면으로 걸어갈 지상군의 이동을 만든다.</summary>
@@ -102,10 +140,10 @@ namespace WagonSystem
             for (int i = alive.Count - 1; i >= 0; i--)
             {
                 Unit unit = alive[i];
-                if (unit != null && !unit.Expired) continue;
+                if (unit != null && !unit.IsExpired) continue;
                 alive.RemoveAt(i);
-                bool died = unit != null && unit.IsDead;
-                if (died) events.Raise(new DuelEvent(ETrigger.UnitDied, wagon.Side, unit.Part, unit.Position, unit));
+                bool isDead = unit != null && unit.IsDead;
+                if (isDead) events.Raise(new DuelEvent(ETrigger.UnitDied, wagon.Side, unit.Part, unit.Position, unit));
                 Remove(unit);
             }
         }
@@ -144,7 +182,7 @@ namespace WagonSystem
         /// <returns>맞는지</returns>
         private static bool IsMainOf(Unit unit, PlacedPart part)
         {
-            return unit != null && !unit.Expired && unit.Part == part && unit.IsMain;
+            return unit != null && !unit.IsExpired && unit.Part == part && unit.IsMain;
         }
 
         /// <summary>나가 있는 병사의 스탯을 다시 건다.</summary>
@@ -169,14 +207,6 @@ namespace WagonSystem
         {
             foreach (Unit unit in alive) Remove(unit);
             alive.Clear();
-        }
-
-        /// <summary>남은 적 마차를 찾는다.</summary>
-        /// <returns>적 마차, 없으면 null</returns>
-        private Wagon FindHostileWagon()
-        {
-            foreach (Entity enemy in hostiles) if (enemy is Wagon found && found.IsTargetable) return found;
-            return null;
         }
 
         /// <summary>그 자리가 우리 요새 위인지 확인한다.</summary>
@@ -226,7 +256,7 @@ namespace WagonSystem
         {
             stats.Clear();
             foreach (StatModifier stat in piece.Stats) stats.Add(stat);
-            foreach (EStatType type in Wagon.GrowthStats) if (wagon.GetGrowth(type) != 0d) stats.Add(new StatModifier(type, EStatModType.Flat, wagon.GetGrowth(type)));   // 마차가 키운 피해·치명타는 포탑처럼 병사도 받는다
+            wagon.AppendGrowth(stats);   // 마차가 키운 피해·치명타는 포탑처럼 병사도 받는다
             bonuses?.CollectModifiers(stats);
         }
 

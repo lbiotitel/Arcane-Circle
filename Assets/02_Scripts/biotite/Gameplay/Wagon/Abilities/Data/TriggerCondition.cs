@@ -6,6 +6,22 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
+    // 능력이 발동하기 전에 확인하는 조건
+    public enum EAbilityCheck
+    {
+        None,
+        WagonHpBelow,    // 마차 체력 비율이 값보다 낮음
+        OwnerHpBelow,    // 자기 체력 비율이 값보다 낮음
+        EnergyBelow,     // 행동력이 값보다 적음
+        EnergyAtLeast,   // 행동력이 값 이상
+        HitsPart,        // 맞은 것이 병사가 아니라 기물
+        MainUnit,        // 막사가 부대로 내보낸 병사 (능력으로 부른 병사 제외)
+        TimeOver,        // 대결이 값(초)보다 오래됨
+        RollIs,          // 굴린 주사위 눈이 값과 같음
+        HitsFlyer,       // 맞은 것이 떠 있는 공중군
+        UnitsAlive,      // 자기가 부대로 내보낸 병사가 값 이상 살아 있음
+    }
+
     // 능력이 발동할 추가 조건: 상태 확인, 확률, 골드 지불
     [Serializable]
     public struct TriggerCondition
@@ -26,13 +42,13 @@ namespace WagonSystem
             switch (check)
             {
                 case EAbilityCheck.WagonHpBelow:
-                    return context.Wagon.WagonEntity.Hp < context.Wagon.WagonEntity.MaxHp * value;
+                    return context.Wagon.Entity.Hp < context.Wagon.Entity.MaxHp * value;
                 case EAbilityCheck.OwnerHpBelow:
                     return context.OwnerBody.HpRatio < value;
                 case EAbilityCheck.EnergyBelow:
-                    return context.Wagon.WagonEntity.Energy.Current < value;
+                    return context.Wagon.Entity.Energy.Current < value;
                 case EAbilityCheck.EnergyAtLeast:
-                    return context.Wagon.WagonEntity.Energy.Current >= value;
+                    return context.Wagon.Entity.Energy.Current >= value;
                 case EAbilityCheck.HitsPart:
                     return context.Target is PartBody;
                 case EAbilityCheck.HitsFlyer:
@@ -55,19 +71,9 @@ namespace WagonSystem
         /// <returns>발동해도 되는지</returns>
         public bool TryPay(TriggerContext context)
         {
-            double luck = context.Owner != null ? context.Owner.Rules.Get(EStatType.ChanceBonus) : 0d;
-            if (chance > 0f && Random.value >= chance + chancePerNeighbor * CountNeighbors(context) + luck) return false;
+            double luck = context.Owner != null ? context.Owner.Applied.Get(EStatType.ChanceBonus) : 0d;
+            if (chance > 0f && Random.value >= chance + chancePerNeighbor * context.Team.Layout.Board.CountAdjacent(context.Owner) + luck) return false;
             return goldCost <= 0f || (context.Team.Wallet != null && context.Team.Wallet.TrySpend(ECurrencyType.Gold, goldCost));
-        }
-
-        /// <summary>능력을 가진 기물에 맞닿은 남은 기물을 센다.</summary>
-        /// <param name="context">발동 정보</param>
-        /// <returns>기물 수</returns>
-        private static int CountNeighbors(TriggerContext context)
-        {
-            int count = 0;
-            foreach (PartBody body in context.Team.Bodies) if (!body.Part.Duel.IsBroken && PieceArea.IsInArea(context.Owner, body.Part, ENeighborArea.Adjacent)) count++;
-            return count;
         }
 
         /// <summary>조건을 쓴다 (체력 조건은 언제인지로 따로 쓴다).</summary>

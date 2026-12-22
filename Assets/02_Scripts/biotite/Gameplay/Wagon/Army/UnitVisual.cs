@@ -156,16 +156,16 @@ namespace WagonSystem
         private void Fall()
         {
             enabled = false;   // 병사를 그만 따라 그리고 남은 피격 연출을 끝낸다
-            bool walks = unit.Walks;
+            bool isWalker = unit.IsWalker;
             SetFlash(0f);
             animator.enabled = false;
             wings.enabled = false;
             Transform model = animator.transform;
             model.GetComponent<SpriteBillboard>().enabled = false;
             Quaternion facing = model.rotation;
-            float turn = (Random.value < 0.5f ? -1f : 1f) * (walks ? TOPPLE_ANGLE : FALL_SPIN);
+            float turn = (Random.value < 0.5f ? -1f : 1f) * (isWalker ? TOPPLE_ANGLE : FALL_SPIN);
             DOTween.Sequence().SetLink(gameObject)
-                .Append(transform.DOMoveY(walks ? 0f : -FALL_HEIGHT, FALL_DURATION).SetRelative().SetEase(Ease.InQuad))
+                .Append(transform.DOMoveY(isWalker ? 0f : -FALL_HEIGHT, FALL_DURATION).SetRelative().SetEase(Ease.InQuad))
                 .Join(DOVirtual.Float(0f, turn, FALL_DURATION, angle => model.rotation = facing * Quaternion.Euler(0f, 0f, angle)))
                 .Insert(FALL_DURATION * FALL_SHRINK_START, transform.DOScale(0f, FALL_DURATION * (1f - FALL_SHRINK_START)))
                 .OnComplete(() => Destroy(gameObject));

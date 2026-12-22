@@ -17,7 +17,7 @@ namespace WagonSystem
             PartBody broken = context.Source != null ? context.Rival.FindBody(context.Source) : null;
             int stacks = broken != null ? broken.Status.ClearedStacks(EStatus.Poison) : 0;
             if (stacks <= 0) return;
-            StatContainer stats = context.Wagon.WagonEntity.Stats;
+            StatContainer stats = context.Wagon.Entity.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
             foreach (PartBody body in context.Rival.Bodies)
             {

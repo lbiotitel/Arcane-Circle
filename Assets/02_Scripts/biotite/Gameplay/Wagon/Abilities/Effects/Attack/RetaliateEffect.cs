@@ -1,6 +1,5 @@
 using System;
 using Combat;
-using Items;
 using UnityEngine;
 
 namespace WagonSystem
@@ -17,8 +16,8 @@ namespace WagonSystem
         {
             double amount = context.Event.Amount * multiplier * context.Scale;
             if (amount <= 0d) return;
-            DamageContext damage = new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, context.Owner, true);
-            foreach (PartBody body in context.Hostile.WagonEntity.Lineup.GetFrontRow()) body.TakeDamage(damage);
+            DamageContext damage = DamageContext.Fixed(amount, context.Owner);
+            foreach (PartBody body in context.Hostile.Entity.Lineup.GetFrontRow()) body.TakeDamage(damage);
         }
 
         /// <summary>돌려줄 피해를 쓴다.</summary>

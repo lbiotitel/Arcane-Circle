@@ -8,7 +8,8 @@ namespace WagonSystem
     {
         private readonly StatContainer target;
         private readonly object source = new object();   // 이 반영기가 거는 수정자의 출처
-        private readonly List<StatModifier> buffer = new List<StatModifier>();
+        private readonly List<StatModifier> buffer = new List<StatModifier>();     // 기물 하나가 마차에 주는 스탯
+        private readonly List<StatModifier> received = new List<StatModifier>();   // 기물 하나가 규칙·강화로 받은 스탯
 
         /// <summary>스탯을 걸 대상을 받는다.</summary>
         /// <param name="target">마차 스탯</param>
@@ -24,37 +25,24 @@ namespace WagonSystem
             target.RemoveModifier(source);
             foreach (PlacedPart part in layout.Placed)
             {
-                if (part.Data.Kind != EWagonPartKind.Plank) target.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, part.MaxHp), source);
-                CollectWagonStats(layout, part, buffer);
+                if (!part.Data.IsPlank) target.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, part.MaxHp), source);
+                CollectWagonStats(layout, part);
                 foreach (StatModifier stat in buffer) target.AddModifier(stat, source);
             }
         }
 
-        /// <summary>기물이 마차에 주는 스탯을 모은다 (포탑·막사는 행동력만, 가시처럼 기물에 남는 것은 뺀다).</summary>
+        /// <summary>기물 자기 스탯과 규칙·강화로 받은 스탯 가운데 마차로 가는 것만 모은다 (어디로 갈지는 StatRoute가 정한다).</summary>
         /// <param name="layout">마차 조립 모델</param>
         /// <param name="part">놓인 기물</param>
-        /// <param name="result">담을 목록</param>
-        public static void CollectWagonStats(WagonLayout layout, PlacedPart part, List<StatModifier> result)
+        private void CollectWagonStats(WagonLayout layout, PlacedPart part)
         {
-            EWagonPartKind kind = part.Data.Kind;
-            bool tower = part.Data.IsTower;
-            bool fights = !tower && kind is EWagonPartKind.Turret or EWagonPartKind.Barracks;
-            List<StatModifier> extra = new List<StatModifier>();
-            layout.Rules.GetReceivedBonuses(part, extra);
-            part.Boosts.AppendTo(extra);
-            extra.RemoveAll(stat => !IsEnergyStat(stat.Type) && (fights || tower || AppliedPassives.IsPartStat(stat.Type)));
-            result.Clear();
-            part.AppendStats(result);
-            result.RemoveAll(stat => fights ? !IsEnergyStat(stat.Type) : AppliedPassives.IsPartStat(stat.Type) && stat.Type != EStatType.MaxHp);
-            result.AddRange(extra);
-        }
-
-        /// <summary>어느 기물이 받아도 마차에 쌓이는 행동력 스탯인지 확인한다.</summary>
-        /// <param name="type">스탯</param>
-        /// <returns>행동력 스탯인지</returns>
-        private static bool IsEnergyStat(EStatType type)
-        {
-            return type == EStatType.MaxEnergy || type == EStatType.EnergyRegen;
+            buffer.Clear();
+            part.AppendStats(buffer);
+            buffer.RemoveAll(stat => !StatRoute.OwnStatReachesWagon(part.Data, stat.Type));
+            received.Clear();
+            layout.Passives.GetReceivedBonuses(part, received);
+            part.Boosts.AppendTo(received);
+            foreach (StatModifier stat in received) if (StatRoute.ReceivedStatReachesWagon(part.Data, stat.Type)) buffer.Add(stat);
         }
     }
 }

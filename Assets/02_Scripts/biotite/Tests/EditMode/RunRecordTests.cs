@@ -46,7 +46,7 @@ namespace RunSystem.Tests
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             CollectionAssert.AreEqual(new[] { "orccastle", "goblincamp", "meat_oven" }, deck.Begin(orc).Select(piece => piece.Id));
             Assert.LessOrEqual(deck.Pieces.Count, 100);
-            Assert.IsFalse(deck.Pieces.Any(piece => piece.NotSold));
+            Assert.IsFalse(deck.Pieces.Any(piece => piece.IsShopExcluded));
             Assert.IsFalse(deck.Pieces.Any(piece => piece.IsTower));
             foreach (string guid in AssetDatabase.FindAssets("t:FactionData"))
             {
@@ -146,7 +146,7 @@ namespace RunSystem.Tests
         // 진열에 판자가 있는지 본다
         private static bool HasPlank(RunShop shop)
         {
-            return shop.Offers.Any(piece => piece != null && piece.Kind == EWagonPartKind.Plank);
+            return shop.Offers.Any(piece => piece != null && piece.IsPlank);
         }
 
         // 골드가 있으면 기물을 사서 창고에 넣고 칸을 비우며, 모자라면 못 산다

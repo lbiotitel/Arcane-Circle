@@ -9,7 +9,7 @@ namespace WagonSystem
         private const float CHAIN_DELAY = 0.05f;      // 사건이 일어나고 능력이 발동할 때까지 시간 (초)
 
         private readonly Queue<(DuelEvent duelEvent, int depth, float due)> pending = new Queue<(DuelEvent duelEvent, int depth, float due)>();
-        private bool open;   // 대결 중이라 사건을 받는지
+        private bool isOpen;   // 대결 중이라 사건을 받는지
 
         public float Clock { get; private set; }        // 대결이 시작되고 지난 시간 (초)
         public int ApplyingDepth { get; set; } = -1;    // 지금 적용 중인 효과의 단계, 적용 중이 아니면 -1
@@ -19,14 +19,14 @@ namespace WagonSystem
         {
             pending.Clear();
             Clock = 0f;
-            open = true;
+            isOpen = true;
         }
 
         /// <summary>남은 사건을 버리고 더 받지 않는다.</summary>
         public void Close()
         {
             pending.Clear();
-            open = false;
+            isOpen = false;
         }
 
         /// <summary>대결 시간을 흘린다.</summary>
@@ -40,7 +40,7 @@ namespace WagonSystem
         /// <param name="duelEvent">일어난 사건</param>
         public void Raise(DuelEvent duelEvent)
         {
-            if (!open || ApplyingDepth + 1 > MAX_DEPTH) return;
+            if (!isOpen || ApplyingDepth + 1 > MAX_DEPTH) return;
             pending.Enqueue((duelEvent, ApplyingDepth + 1, Clock + CHAIN_DELAY));
         }
 

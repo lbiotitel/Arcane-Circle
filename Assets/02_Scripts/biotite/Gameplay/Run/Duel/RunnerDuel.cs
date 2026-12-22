@@ -4,7 +4,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Combat;
 using Currencies;
-using Items;
 using DG.Tweening;
 using Stats;
 using UnityEngine;
@@ -15,9 +14,9 @@ namespace RunSystem
     // 마차 대결 한 판: 두 진영의 전투원 목록을 들고, 매칭된 적 마차를 오른쪽에 세워 나란히 달리게 하고, 싸움을 켜고 끄며 맞은 연출을 띄우고 준 피해를 모은다
     public class RunnerDuel : MonoBehaviour
     {
-        [SerializeField] private RunnerWagon enemyWagon;    // 적 마차 모형·포탑·막사
+        [SerializeField] private WagonController enemyWagon;    // 적 마차 모형·포탑·막사
         [SerializeField] private Wagon enemyEntity;         // 적 마차 전투 개체
-        public RunnerWagon EnemyWagon => enemyWagon;
+        public WagonController EnemyWagon => enemyWagon;
         public Wagon EnemyEntity => enemyEntity;
 
         [SerializeField, Min(1f)] private float prepDistance = 16f;   // 적 마차가 나타나는 오른쪽 화면 밖 거리 (m)
@@ -32,7 +31,7 @@ namespace RunSystem
         private const float WRECK_BEHIND = 35f;       // 부서진 마차가 뒤로 처지는 거리 (m)
         private const float WRECK_DURATION = 1.6f;    // 부서진 마차가 뒤로 처지는 시간 (초)
 
-        private RunnerWagon playerWagon;
+        private WagonController playerWagon;
         private bool sharing;   // 이어진 상대 기물에 피해를 나눠 주는 중인지
         private Wagon playerEntity;
         private FactionData playerFaction;   // 종족 특성
@@ -80,7 +79,7 @@ namespace RunSystem
         /// <param name="road">적 마차 바퀴도 굴릴 배경</param>
         /// <param name="purse">플레이어 지갑</param>
         /// <param name="duelEvents">플레이어 마차와 함께 쓸 사건 줄</param>
-        public void Init(RunnerWagon wagon, Wagon entity, FactionData faction, WagonData data, RunMapData rules, RunnerTreadmill road, CurrencyContainer purse, DuelEventQueue duelEvents)
+        public void Init(WagonController wagon, Wagon entity, FactionData faction, WagonData data, RunMapData rules, RunnerTreadmill road, CurrencyContainer purse, DuelEventQueue duelEvents)
         {
             events = duelEvents;
             abilities = new TriggerRunner(events);
@@ -103,8 +102,10 @@ namespace RunSystem
             playerEntity.Lineup.FrontSide = 1f;
             enemyEntity.Lineup.FrontSide = -1f;
             enemyWagon.Init(road, events, EDuelSide.Enemy);
-            playerEntity.OnPartBroken += HandlePlayerPartBroken;   // 부서진 마차가 자기 보너스를 다시 건 다음에 불리게 Init 뒤에 구독한다
-            enemyEntity.OnPartBroken += HandleEnemyPartBroken;
+            playerEntity.OnPartBroken += HandlePlayerPartChanged;   // 그 마차가 자기 보너스를 다시 건 다음에 불리게 Init 뒤에 구독한다
+            playerEntity.OnPartRevived += HandlePlayerPartChanged;
+            enemyEntity.OnPartBroken += HandleEnemyPartChanged;
+            enemyEntity.OnPartRevived += HandleEnemyPartChanged;
             Clear();
         }
 
@@ -115,7 +116,8 @@ namespace RunSystem
             {
                 playerEntity.OnStruck -= HandlePlayerStruck;
                 playerEntity.OnReflected -= HandleReflected;
-                playerEntity.OnPartBroken -= HandlePlayerPartBroken;
+                playerEntity.OnPartBroken -= HandlePlayerPartChanged;
+                playerEntity.OnPartRevived -= HandlePlayerPartChanged;
             }
             if (playerWagon != null)
             {
@@ -128,7 +130,8 @@ namespace RunSystem
             if (enemyEntity == null) return;
             enemyEntity.OnStruck -= HandleEnemyStruck;
             enemyEntity.OnReflected -= HandleReflected;
-            enemyEntity.OnPartBroken -= HandleEnemyPartBroken;
+            enemyEntity.OnPartBroken -= HandleEnemyPartChanged;
+            enemyEntity.OnPartRevived -= HandleEnemyPartChanged;
             enemyEntity.OnDied -= HandleEnemyDied;
         }
 
@@ -187,7 +190,7 @@ namespace RunSystem
             enemyWagon.SetFortress(faction.Fortress);
             enemyWagon.Rebuild(layout, playerSide, enemySide, false);
             new WagonStatApplier(enemyEntity.Stats).Apply(layout);
-            enemyWagon.WagonStats.RefreshActions();
+            enemyWagon.CombatStats.RefreshActions();
             enemyWagon.Refill();
             enemySide.Add(enemyEntity);
         }
@@ -313,7 +316,7 @@ namespace RunSystem
             EDuelSide hurtSide = side == EDuelSide.Player ? EDuelSide.Enemy : EDuelSide.Player;
             PartBody body = target as PartBody;
             IPartAttacker attacker = result.Attacker as IPartAttacker;
-            IStatusTarget striker = attacker is Turret turret ? turret.Body : attacker as Unit;
+            IStatusTarget striker = attacker?.Striker;
             bool counted = result.HitWeight > 0;
             double dealt = result.Amount * result.HitWeight;   // 빔은 첫 타격에서 한 번 뿜는 피해를 모두 센다
             if (body != null && dealt > 0d) events.Raise(new DuelEvent(ETrigger.Hurt, hurtSide, body.Part, body.Position, striker, dealt));
@@ -339,12 +342,12 @@ namespace RunSystem
         private void ShareToLink(EDuelSide side, double amount)
         {
             if (sharing) return;
-            Wagon other = (side == EDuelSide.Player ? enemyWagon : playerWagon).WagonEntity;
+            Wagon other = (side == EDuelSide.Player ? enemyWagon : playerWagon).Entity;
             sharing = true;
             foreach (PartBody linked in other.Lineup.All)
             {
                 double ratio = linked.Stats.GetValue(EStatType.DamageShare);
-                if (linked.Hp > 0d && ratio > 0d) linked.TakeDamage(new DamageContext(amount * ratio, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
+                if (linked.Hp > 0d && ratio > 0d) linked.TakeDamage(DamageContext.Fixed(amount * ratio, null));
             }
             sharing = false;
         }
@@ -357,10 +360,10 @@ namespace RunSystem
         {
             if (!(target is PartBody body)) return;
             PlacedPart owner = body.Part;
-            double thorns = owner.Rules.Thorns;
-            if (body.Shield > 0d) thorns += owner.Rules.Get(EStatType.ShieldThorns);
+            double thorns = owner.Applied.Thorns;
+            if (body.Shield > 0d) thorns += owner.Applied.Get(EStatType.ShieldThorns);
             if (thorns <= 0d || !(striker is IDamageable victim) || !striker.IsTargetable) return;
-            victim.TakeDamage(new DamageContext(thorns, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, owner, true));
+            victim.TakeDamage(DamageContext.Fixed(thorns, owner));
             events.Raise(new DuelEvent(ETrigger.ThornsDealt, side, owner, target.Position, striker, thorns));
         }
 
@@ -369,7 +372,7 @@ namespace RunSystem
         /// <param name="context">막은 공격</param>
         private void HandleReflected(PartBody body, DamageContext context)
         {
-            IDamageable striker = context.Attacker is Turret turret ? turret.Body : context.Attacker as Unit;
+            IDamageable striker = (context.Attacker as IPartAttacker)?.Striker as IDamageable;
             if (striker == null) return;
             striker.TakeDamage(new DamageContext(context.Attack, context.SkillMultiplier, context.Grade, context.DamageRate, context.Multiplier, context.CritChance, context.CritDamage, 0d, body.Part, true));
         }
@@ -386,18 +389,18 @@ namespace RunSystem
         /// <param name="wagon">맞은 마차 모형</param>
         /// <param name="body">맞은 기물, 차체면 null</param>
         /// <param name="result">피해 결과</param>
-        private void PlayHit(RunnerWagon wagon, PartBody body, DamageResult result)
+        private void PlayHit(WagonController wagon, PartBody body, DamageResult result)
         {
             wagon.Animation.PlayHit(body, result);
-            if (result.Amount > 0d) damageText.Show((body != null ? body.TargetPoint : wagon.WagonEntity.TargetPoint).position, result, wagon == playerWagon);
+            if (result.Amount > 0d) damageText.Show((body != null ? body.TargetPoint : wagon.Entity.TargetPoint).position, result, wagon == playerWagon);
             if (result.HitWeight > 0) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
         }
 
-        /// <summary>우리 기물이 부서지면 상대의 남은 기물 수를 보는 적 마차의 규칙을 다시 계산한다.</summary>
-        /// <param name="body">부서진 기물</param>
-        private void HandlePlayerPartBroken(PartBody body)
+        /// <summary>우리 기물이 부서지거나 되살아나면 상대 기물을 보는 적 마차의 규칙을 다시 계산한다.</summary>
+        /// <param name="body">부서지거나 되살아난 기물</param>
+        private void HandlePlayerPartChanged(PartBody body)
         {
-            if (enemyWagon.Layout.Rules.Rival != null) enemyWagon.WagonStats.Refresh();
+            if (enemyWagon.Layout.Passives.Rival != null) enemyWagon.CombatStats.Refresh();
         }
 
         /// <summary>우리 기물의 능력이 발동했으면 알린다.</summary>
@@ -409,11 +412,11 @@ namespace RunSystem
             if (side == EDuelSide.Player) OnPartActed?.Invoke(part, ability);
         }
 
-        /// <summary>적 기물이 부서지면 상대의 남은 기물 수를 보는 우리 마차의 규칙을 다시 계산한다.</summary>
-        /// <param name="body">부서진 기물</param>
-        private void HandleEnemyPartBroken(PartBody body)
+        /// <summary>적 기물이 부서지거나 되살아나면 상대 기물을 보는 우리 마차의 규칙을 다시 계산한다.</summary>
+        /// <param name="body">부서지거나 되살아난 기물</param>
+        private void HandleEnemyPartChanged(PartBody body)
         {
-            if (playerWagon.Layout.Rules.Rival != null) playerWagon.WagonStats.Refresh();
+            if (playerWagon.Layout.Passives.Rival != null) playerWagon.CombatStats.Refresh();
         }
 
         /// <summary>적 마차가 부서졌음을 알린다.</summary>
