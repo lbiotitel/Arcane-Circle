@@ -3,6 +3,8 @@
     "rootNamespace": "",
     "references": [
         "Game",
+        "Biotite.Editor",
+        "Unity.Addressables.Editor",
         "UniTask"
     ],
     "includePlatforms": [
