@@ -43,6 +43,13 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 4dc355a062229bb4b9836d8fc7536e7f
+    m_Address: Data/Status/Charm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 549c5314f803c0d42a08b246bda72b00
     m_Address: Data/Status/Burn
     m_ReadOnly: 0
@@ -129,6 +136,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: dda03ac5183356f47afaaef02924177f
     m_Address: Data/Status/Stun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eec727d8dff6c784c958acfd489da65e
+    m_Address: Data/Status/Bless
     m_ReadOnly: 0
     m_SerializedLabels:
     - Status

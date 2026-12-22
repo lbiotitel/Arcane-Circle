@@ -29,7 +29,7 @@ namespace WagonSystem
     {
         public IStatusTarget Target { get; private set; }   // 회복하는 기물
         public double Cut { get; set; }                     // 줄어들 회복 비율
-        public bool IsExtraKept { get; set; }                // 넘친 회복이 보호막이 되는지
+        public double ShieldLimit { get; set; }             // 넘친 회복으로 채울 수 있는 보호막 한도, 0이면 보호막이 안 됨
 
         /// <summary>새 회복을 적고 지난 회복에서 고친 것을 지운다.</summary>
         /// <param name="target">회복하는 기물</param>
@@ -37,7 +37,7 @@ namespace WagonSystem
         {
             Target = target;
             Cut = 0d;
-            IsExtraKept = false;
+            ShieldLimit = 0d;
         }
     }
 }

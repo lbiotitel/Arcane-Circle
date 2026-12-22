@@ -17,7 +17,7 @@ namespace WagonSystem
 
         private readonly Unit prefab;
         private readonly Wagon wagon;                        // 병사에게 피해·치명타 성장분을 주는 마차
-        private readonly IReadOnlyList<Entity> hostiles;     // 상대 진영 전투원
+        private readonly List<Entity> hostiles;              // 상대 진영 전투원, 매혹된 병사가 잠깐 들어간다
         private readonly List<Entity> allies;                // 우리 진영 전투원, 살아 있는 병사를 넣고 뺀다
         private readonly EffectBank effectBank;               // 내보낸 기물의 효과를 꺼낼 은행
         private readonly DuelEventQueue duelEventQueue;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
@@ -40,7 +40,7 @@ namespace WagonSystem
         /// <param name="allies">우리 진영 전투원</param>
         /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public UnitArmy(Unit prefab, Wagon wagon, IReadOnlyList<Entity> hostiles, List<Entity> allies, EffectBank effectBank, DuelEventQueue duelEventQueue)
+        public UnitArmy(Unit prefab, Wagon wagon, List<Entity> hostiles, List<Entity> allies, EffectBank effectBank, DuelEventQueue duelEventQueue)
         {
             this.prefab = prefab;
             this.wagon = wagon;
@@ -124,6 +124,7 @@ namespace WagonSystem
         {
             unit.OnDamaged += HandleDamaged;
             unit.OnBoosted += RefreshStats;
+            unit.OnSideChanged += HandleSideChanged;
             alive.Add(unit);
             allies.Add(unit);
             duelEventQueue.Raise(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
@@ -184,6 +185,16 @@ namespace WagonSystem
                 Remove(unit);
             }
             Spawn(part, effectBank.Of(part).UnitPiece, bonuses, new Vector3(point.x, wagon.Position.y, point.z), rotation, false, GIANT_SIZE, strength);
+        }
+
+        /// <summary>살아 있는 병사를 상대 뒤로 순간이동시킨다.</summary>
+        /// <param name="unit">옮길 병사</param>
+        public void Leap(Unit unit)
+        {
+            Wagon hostile = Wagon.FindAlive(hostiles);
+            if (unit == null || unit.IsExpired || unit.IsTurned || hostile == null) return;
+            Vector3 position = PickSpawnPoint(unit.Position, hostile, unit.IsWalker, true, false) + PickSpread(false);
+            unit.Leap(position, hostile.GetGroundPoint(position).x);
         }
 
         /// <summary>그 막사가 부대로 내보내 아직 싸우는 병사인지 확인한다.</summary>
@@ -279,14 +290,29 @@ namespace WagonSystem
             OnUnitDamaged?.Invoke(unit, result);
         }
 
+        /// <summary>매혹되거나 풀린 병사를 새 진영으로 옮기고 그 편으로 싸우게 한다.</summary>
+        /// <param name="unit">편이 바뀐 병사</param>
+        private void HandleSideChanged(Unit unit)
+        {
+            Wagon hostile = Wagon.FindAlive(hostiles);
+            List<Entity> from = unit.IsTurned ? allies : hostiles;
+            List<Entity> to = unit.IsTurned ? hostiles : allies;
+            if (hostile == null || !from.Remove(unit)) return;
+            to.Add(unit);
+            Wagon target = unit.IsTurned ? wagon : hostile;
+            unit.Join(unit.IsTurned ? hostile : wagon, from, target.GetGroundPoint(unit.Position).x);
+        }
+
         /// <summary>병사를 진영에서 빼고 치운다 (쓰러졌으면 떨어지는 연출).</summary>
         /// <param name="unit">치울 병사</param>
         private void Remove(Unit unit)
         {
             allies.Remove(unit);
+            hostiles.Remove(unit);
             if (unit == null) return;
             unit.OnDamaged -= HandleDamaged;
             unit.OnBoosted -= RefreshStats;
+            unit.OnSideChanged -= HandleSideChanged;
             if (unit.IsDead) unit.Fall();
             else Object.Destroy(unit.gameObject);
         }

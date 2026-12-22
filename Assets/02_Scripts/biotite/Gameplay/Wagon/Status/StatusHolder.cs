@@ -25,14 +25,15 @@ namespace WagonSystem
 
         #region 걸고 지우기
 
-        /// <summary>상태이상을 건다, 최대 겹은 데이터를 따른다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
+        /// <summary>상태이상을 건다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
         /// <param name="status">상태이상 종류</param>
         /// <param name="damagePerSecond">도트 1겹의 초당 피해</param>
         /// <param name="attacker">건 기물</param>
         /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
         /// <param name="stacks">한 번에 거는 겹 수 (1 이상)</param>
+        /// <param name="maxStacks">거는 쪽이 늘린 최대 겹, 데이터보다 작으면 데이터를 따른다</param>
         /// <returns>걸렸는지</returns>
-        public bool TryAdd(EStatus status, double damagePerSecond, object attacker, float duration = -1f, int stacks = 1)
+        public bool TryAdd(EStatus status, double damagePerSecond, object attacker, float duration = -1f, int stacks = 1, int maxStacks = 0)
         {
             if (cooldowns.TryGetValue(status, out float wait) && wait > 0f) return false;
             StatusInstance instance = Find(status);
@@ -42,7 +43,7 @@ namespace WagonSystem
                 instances.Add(instance);
             }
             bool isAdded = !instance.IsActive;
-            instance.Add(stacks, damagePerSecond, attacker, duration);
+            instance.Add(stacks, damagePerSecond, attacker, duration, maxStacks);
             if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
             OnChanged?.Invoke();
             if (isAdded) OnAdded?.Invoke(instance.Data);

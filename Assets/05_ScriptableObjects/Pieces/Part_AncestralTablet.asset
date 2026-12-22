@@ -31,13 +31,14 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 40
   stats: []
-  rules:
+  passives:
   - area: 5
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 1
       kind: 6
@@ -48,11 +49,28 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278118620168659
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278188686016646
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5379315326532885757, guid: 50ec0df8ba5556c4ea26c19e03114dfb, type: 3}
   references:
@@ -66,6 +84,9 @@ MonoBehaviour:
           modType: 1
           value: 0.05
         receiver: 0
-        ignoresPower: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0
+    - rid: 5861278188686016646
+      type: {class: GrowRunePassive, ns: WagonSystem, asm: Game}
+      data: 

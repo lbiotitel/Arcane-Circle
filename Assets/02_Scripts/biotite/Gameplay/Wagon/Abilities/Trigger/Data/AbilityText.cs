@@ -110,6 +110,8 @@ namespace WagonSystem
                     return $"{(isSelf ? string.Empty : isFiltered ? part : source)}부대 출전{times}";
                 case ETrigger.UnitSpawned:
                     return $"{units} 등장{times}";
+                case ETrigger.UnitRevived:
+                    return $"{units} 되살아남{times}";
                 case ETrigger.ChampionWon:
                     return "투사 승리";
                 case ETrigger.EnergySpent:

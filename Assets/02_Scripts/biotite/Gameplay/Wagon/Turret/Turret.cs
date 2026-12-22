@@ -242,6 +242,7 @@ namespace WagonSystem
             attackDraft.Streak = target == lastTarget ? streak + 1 : 0;
             attackDraft.SinceCritical = sinceCritical;
             attackDraft.Chain = chain + 1;
+            attackDraft.SpeedRate = Stats.GetValue(EStatType.AttackSpeed) / piece.TurretStats.GetBaseValue(EStatType.AttackSpeed);
             if (target is Unit flyer && flyer.IsAirborne) attackDraft.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
             body.EffectAccount.ModifyAttack(attackDraft);
         }
@@ -280,12 +281,23 @@ namespace WagonSystem
             if (isExtra) Caster.FireExtra(target, multiplier, critChance);
             else Caster.TryBasicAttack(target.Position, target, multiplier, critChance);
             for (int i = attackDraft.Pellets; i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
+            if (attackDraft.IsSplit) FireSplit(target, multiplier, critChance);
             PlayMotion();
             if (isCritical && sureCrits > 0) sureCrits--;
             sinceCritical = isCritical ? 0 : sinceCritical + 1;
             chain++;
             rushRate = attackDraft.Get(EStatType.AttackSpeed, 1d);
             waited = 0f;
+        }
+
+        /// <summary>기물을 쏘는 중이면 가장 가까운 다른 기물에도 같은 피해로 한 발 쏜다.</summary>
+        /// <param name="target">쏜 대상</param>
+        /// <param name="multiplier">피해 배율</param>
+        /// <param name="critChance">크리티컬 확률</param>
+        private void FireSplit(ITargetable target, double multiplier, double critChance)
+        {
+            PartBody other = target is PartBody hit ? Wagon.FindAlive(hostiles)?.Lineup.FindNearest(hit) : null;
+            if (other != null) Caster.FireExtra(other, multiplier, critChance);
         }
 
         /// <summary>모형에 발사 동작이 있으면 연발 수와 지금 공격 속도에 맞춰 움직인다.</summary>

@@ -9,7 +9,7 @@ namespace WagonSystem
         private readonly float groundHeight;
         private readonly Vector3 exit;   // 문을 나와 처음 설 자리
         private bool isEmerged;
-        private readonly float sideX;    // 때릴 때 다가갈 상대 요새 옆면의 X
+        private float sideX;             // 때릴 때 다가갈 상대 요새 옆면의 X
 
         public override bool IsWalker => true;
         public override bool IsAirborne => false;
@@ -44,6 +44,13 @@ namespace WagonSystem
             isEmerged = offset.magnitude <= step;
             body.position += Vector3.ClampMagnitude(offset, step);
             return false;
+        }
+
+        /// <summary>걸어갈 상대 요새 옆면을 바꾼다.</summary>
+        /// <param name="x">상대 요새 옆면의 X</param>
+        public override void SetSide(float x)
+        {
+            sideX = x;
         }
 
         /// <summary>병사가 아니면 기물을 노려도 요새 옆면으로 간다.</summary>

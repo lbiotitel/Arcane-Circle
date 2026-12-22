@@ -15,14 +15,11 @@ MonoBehaviour:
   id: steel_legion_arsenal
   displayName: "\uAC15\uCCA0 \uAD70\uB2E8 \uACF5\uCC3D"
   grade: 4
-  description: "\uC791\uC740 \uD3EC\uD0D1\uC774 \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uAC00\uC6B4\uB370
-    \uAC00\uC7A5 \uBE44\uC2FC \uD3EC\uD0D1\uC758 \uB2A5\uB825\uC744 \uB530\uB77C
-    \uD55C\uB2E4 ; \uB300\uACB0 \uC2DC\uC791 \uC2DC: \uC791\uC740 \uD3EC\uD0D1 2\uAC1C\uB97C
-    \uC138\uC6B4\uB2E4"
+  description: "\uB9C8\uCC28\uC758 \uD3EC\uD0D1 \uD558\uB098\uB9C8\uB2E4: \uBAA8\uB4E0
+    \uD3EC\uD0D1 \uACF5\uACA9\uB825 +6% ; \uB300\uACB0 \uC2DC\uC791 \uC2DC: \uBAA8\uB4E0
+    \uD3EC\uD0D1 3\uBC88 \uC989\uC2DC \uBC1C\uB3D9"
   price: 10
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: c43ad11b5a7329244acce827ab3b5378, type: 3}
   blockIcon: {fileID: 21300000, guid: 13bac30ace395ae4daa0cb6543d1c192, type: 3}
@@ -37,13 +34,87 @@ MonoBehaviour:
   - {x: 2, y: 1}
   hp: 60
   stats: []
-  rules: []
-  abilities: []
+  passives:
+  - area: 5
+    kinds: 01000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 1
+      kind: 1
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278188686016643
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 5
+    targetKinds: 01000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016644
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 6596374944265115086, guid: 7f0d4613ed3224b40bc31142c8c6d6cc, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5861278188686016643
+      type: {class: StatPassive, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 6
+          modType: 1
+          value: 0.06
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278188686016644
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 3
+        damageMultiplier: 1
+        stagger: 0

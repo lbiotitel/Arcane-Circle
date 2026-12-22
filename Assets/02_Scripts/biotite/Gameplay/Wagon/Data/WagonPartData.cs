@@ -64,6 +64,16 @@ namespace WagonSystem
             return null;
         }
 
+        /// <summary>놓은 뒤 지난 판 수를 세야 하는 기물인지 확인한다 (판마다 쌓이는 효과나 몇 판마다 주는 골드).</summary>
+        /// <returns>세야 하는지</returns>
+        public bool CountsRounds()
+        {
+            if (GoldEvery > 1) return true;   // 몇 판마다 골드를 주는지 세어야 한다
+            foreach (PassiveAbility passive in Passives) if (passive.IsRoundCounted) return true;
+            foreach (TriggerAbility ability in Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
+            return false;
+        }
+
         /// <summary>그 태그가 있는지 확인한다.</summary>
         /// <param name="tag">역할 태그</param>
         /// <returns>있는지</returns>

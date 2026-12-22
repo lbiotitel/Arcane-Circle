@@ -10,7 +10,7 @@ namespace WagonSystem
         private const float ENGAGE_RADIUS = 2.5f;   // 이 안에 상대 병사가 있으면 기물보다 먼저 싸운다 (m)
         private const float GUARD_RADIUS = 4f;      // 지키는 병사가 막으러 나서는 거리 (m)
         private readonly Unit self;
-        private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
+        private IReadOnlyList<Entity> hostiles;            // 상대 진영 전투원
         private ITargetable tower;                         // 때리러 갈 기물, 부서지면 다시 고른다
 
         private Unit challenger;   // 결투 상대, 있으면 그 병사만 노린다
@@ -22,6 +22,21 @@ namespace WagonSystem
         {
             this.self = self;
             this.hostiles = hostiles;
+        }
+
+        /// <summary>노릴 상대 진영을 바꾸고 노리던 대상을 잊는다.</summary>
+        /// <param name="targets">상대 진영 전투원</param>
+        public void SetHostiles(IReadOnlyList<Entity> targets)
+        {
+            hostiles = targets;
+            Forget();
+        }
+
+        /// <summary>노리던 기물과 결투 상대를 잊어 다음에 새로 고르게 한다.</summary>
+        public void Forget()
+        {
+            tower = null;
+            challenger = null;
         }
 
         /// <summary>그 병사하고만 싸우게 한다.</summary>

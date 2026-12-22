@@ -20,6 +20,8 @@ namespace WagonSystem
         RollIs,          // 굴린 주사위 눈이 값과 같음
         HitsFlyer,       // 맞은 것이 떠 있는 공중군
         UnitsAlive,      // 자기가 부대로 내보낸 병사가 값 이상 살아 있음
+        UnitIs,          // 사건의 병사가 그 막사의 병사
+        SummonedUnit,    // 사건의 병사가 능력으로 부른 그 막사의 병사 (부대로 나온 병사 제외)
     }
 
     // 능력이 발동할 추가 조건: 상태 확인, 확률, 골드 지불
@@ -29,6 +31,10 @@ namespace WagonSystem
         [SerializeField] private EAbilityCheck check;   // 발동하기 전에 확인할 상태 (체력·행동력·시간 등), None이면 안 봄
         [ShowIf(nameof(check), EAbilityCheck.WagonHpBelow, EAbilityCheck.OwnerHpBelow, EAbilityCheck.EnergyBelow, EAbilityCheck.EnergyAtLeast, EAbilityCheck.TimeOver, EAbilityCheck.RollIs, EAbilityCheck.UnitsAlive)]
         [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 주사위는 눈, 병사는 명)
+        [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
+        [SerializeField] private BarracksPieceData unitPiece;   // 찾는 병사를 가진 막사 기물
+        [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
+        [SerializeField] private string unitName;               // 문구에 쓸 병사 이름
         [SerializeField, Range(0f, 1f)] private float chance;              // 발동할 확률, 0이면 항상
         [ShowIf(nameof(chance), 0f, Not = true)]
         [SerializeField, Range(0f, 1f)] private float chancePerNeighbor;   // 맞닿은 기물마다 더할 확률
@@ -57,6 +63,10 @@ namespace WagonSystem
                     return context.Target is Unit unit && unit.IsMain;
                 case EAbilityCheck.UnitsAlive:
                     return context.WagonController.Army.CountMain(context.Owner) >= value;
+                case EAbilityCheck.UnitIs:
+                    return context.Event.Unit?.Piece == unitPiece;
+                case EAbilityCheck.SummonedUnit:
+                    return context.Event.Unit is Unit summoned && summoned.Piece == unitPiece && !summoned.IsMain;
                 case EAbilityCheck.TimeOver:
                     return context.Clock >= value;
                 case EAbilityCheck.RollIs:
@@ -87,6 +97,8 @@ namespace WagonSystem
                 EAbilityCheck.HitsPart => "기물 명중 시 ",
                 EAbilityCheck.HitsFlyer => "적 공중군이면 ",
                 EAbilityCheck.UnitsAlive => value > 1f ? $"이곳 병사 {value:0}명이 모이면 " : "이곳 병사가 살아 있으면 ",
+                EAbilityCheck.UnitIs => $"{unitName}일 때 ",
+                EAbilityCheck.SummonedUnit => $"{unitName}일 때 ",
                 EAbilityCheck.TimeOver => $"{value:0}초 후 ",
                 EAbilityCheck.RollIs => $"{value:0}이 나오면 ",
                 _ => string.Empty,

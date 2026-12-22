@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c580dfdf93187a0488c63bf0f3f9bc37, type: 3}
+  m_Name: Status_Bless
+  m_EditorClassIdentifier: Game::WagonSystem.StatusData
+  type: 19
+  displayName: "\uCD95\uBCF5"
+  isBuff: 1
+  icon: {fileID: 690869321, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  vfxPrefab: {fileID: 0}
+  color: {r: 1, g: 0.92, b: 0.6, a: 1}
+  colorPriority: 11
+  duration: 2
+  maxStacks: 1
+  stackStat: 0
+  cooldown: 0
+  isDamageOverTime: 0
+  damageKind: 0
+  takenStat: 0
+  modifiers:
+  - type: 39
+    modType: 1
+    value: -0.1
+  flags: 0
+  isMovingOnBreak: 0
+  movePick: 0
+  hasCombo: 0
+  comboWith: 0
+  comboDamageRate: 1

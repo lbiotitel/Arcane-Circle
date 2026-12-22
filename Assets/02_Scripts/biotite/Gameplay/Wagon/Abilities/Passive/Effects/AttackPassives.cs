@@ -189,6 +189,29 @@ namespace WagonSystem
         }
     }
 
+    // 공격 속도가 충분히 오르면 가까운 다른 기물도 함께 맞힘
+    [Serializable]
+    public class SplitShotPassive : PassiveEffect
+    {
+        [SerializeField, Min(1f)] private float speedRate = 2f;   // 필요한 공격 속도 (기본의 몇 배)
+
+        /// <summary>쏠 때: 공격 속도가 충분하면 나뉘어 꽂히게 적는다.</summary>
+        /// <param name="draft">이번 공격</param>
+        /// <param name="scale">수치 배율 (조건이라 쓰지 않는다)</param>
+        public override void ModifyAttack(AttackDraft draft, double scale)
+        {
+            if (draft.SpeedRate >= speedRate) draft.IsSplit = true;
+        }
+
+        /// <summary>조건과 하는 일을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return $"공격 속도가 기본의 {speedRate:0.#}배가 되면 가까운 적 기물 하나도 함께 맞힌다";
+        }
+    }
+
     // 행동력이 모자라면 체력으로 쏨
     [Serializable]
     public class PayWithHpPassive : PassiveEffect

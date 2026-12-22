@@ -256,7 +256,8 @@ namespace WagonSystem
             double left = Restore(amount);
             OnHpChanged?.Invoke(this);
             if (Hp > before) duelEventQueue.Raise(new DuelEvent(ETrigger.Restored, side, Part, Position, null, Hp - before));
-            if (left > 0d && Hp > 0d && healDraft.IsExtraKept) AddShield(left);
+            double extra = Math.Min(left, healDraft.ShieldLimit - Shield);
+            if (extra > 0d && Hp > 0d) AddShield(extra);
         }
 
         /// <summary>부서지지 않았으면 알리지 않고 체력을 채운다.</summary>

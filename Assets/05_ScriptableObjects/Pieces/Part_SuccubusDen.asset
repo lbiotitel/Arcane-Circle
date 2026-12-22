@@ -31,23 +31,25 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
-  - trigger: 6
+  - trigger: 4
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
-    every: 14
-    energyCost: 5.5
+    every: 5
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -55,17 +57,48 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016648
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 14
+    energyCost: 5.5
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168449
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7320888846311269015, guid: 8a16b477aa94f944684fa3f507486d2d, type: 3}
   unitAttack: {fileID: 11400000, guid: 6b16895cb53d5e3408aee17c8f3ca989, type: 2}
@@ -135,3 +168,20 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278188686016648
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 18
+        place: 6
+        burnMultiplier: 0.5
+        duration: 3
+        pick: 0
+        stacks: 1

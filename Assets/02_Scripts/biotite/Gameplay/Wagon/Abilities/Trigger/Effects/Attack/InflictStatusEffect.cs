@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Stats;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
@@ -15,6 +16,7 @@ namespace WagonSystem
         EnemyAll,       // 모든 적 기물
         Source,         // 사건을 일으킨 기물 (적 기물이 발동했을 때 그 기물)
         EnemyPicked,    // 기준으로 고른 적 기물 하나
+        EnemyUnit,      // 맞은 적 병사, 병사가 아니면 무작위 적 병사 하나
     }
 
     // 맞은 대상이나 적 기물에게 상태이상을 건다
@@ -39,10 +41,12 @@ namespace WagonSystem
         {
             StatContainer stats = context.WagonController.Wagon.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * burnMultiplier * context.Scale;
+            EStatType stackStat = StatusFactory.Get(status).StackStat;
+            int maxStacks = stackStat == EStatType.None ? 0 : (int)context.Team.MaxStat(stackStat);
             foreach (IStatusTarget target in CollectTargets(context))
             {
                 IStatusTarget taker = Redirect(context.Rival, target);
-                if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks)) continue;
+                if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks, maxStacks)) continue;
                 context.Raise(ETrigger.StatusApplied, taker.Position, taker, status: status);
             }
         }
@@ -57,9 +61,29 @@ namespace WagonSystem
             else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Wagon.Lineup.GetFrontRow());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
             else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Wagon.Lineup.Pick(pick));
+            else if (place == EStatusPlace.EnemyUnit) targets.Add(PickUnit(context));
             else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
             else foreach (PartBody body in context.Rival.Bodies) if (body.PartAction is Turret) targets.Add(body);
             return targets;
+        }
+
+        /// <summary>맞은 적 병사를 고르고, 병사가 아니면 싸우는 적 병사 중 하나를 고른다.</summary>
+        /// <param name="context">발동 정보</param>
+        /// <returns>적 병사, 없으면 null</returns>
+        private static Unit PickUnit(TriggerContext context)
+        {
+            if (context.Target is Unit hit && IsFoe(hit)) return hit;
+            List<Unit> foes = new List<Unit>();
+            foreach (Unit unit in context.Hostile.Army.Alive) if (IsFoe(unit)) foes.Add(unit);
+            return foes.Count > 0 ? foes[Random.Range(0, foes.Count)] : null;
+        }
+
+        /// <summary>아직 적으로 싸우는 병사인지 확인한다 (이미 우리 편이 된 병사는 뺀다).</summary>
+        /// <param name="unit">병사</param>
+        /// <returns>적인지</returns>
+        private static bool IsFoe(Unit unit)
+        {
+            return unit != null && unit.IsTargetable && !unit.IsTurned;
         }
 
         /// <summary>상태이상을 대신 받아 줄 기물이 있으면 그 기물로 바꾼다.</summary>
@@ -92,6 +116,7 @@ namespace WagonSystem
                 EStatusPlace.EnemyTurrets => "모든 적 포탑에 ",
                 EStatusPlace.EnemyAll => "모든 적 기물에 ",
                 EStatusPlace.Source => "그 적 기물에 ",
+                EStatusPlace.EnemyUnit => "적 병사 1명에 ",
                 EStatusPlace.EnemyPicked => pick switch
                 {
                     EPick.Weakest => "체력이 가장 낮은 적 기물에 ",

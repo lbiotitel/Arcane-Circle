@@ -78,6 +78,13 @@ namespace WagonSystem
             return null;
         }
 
+        /// <summary>판이 끝날 때: 마차의 기물에 쌓인 것을 바꾼다.</summary>
+        /// <param name="owner">패시브를 가진 기물</param>
+        /// <param name="board">그 기물이 놓인 바닥판</param>
+        public virtual void EndRound(PlacedPart owner, WagonBoard board)
+        {
+        }
+
         /// <summary>효과가 하는 일을 쓴다.</summary>
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>

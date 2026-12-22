@@ -17,6 +17,7 @@ namespace WagonSystem
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
         [SerializeField, FormerlySerializedAs("duplicatesOnly")] private bool isDuplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
+        [SerializeField] private bool isPriciestOnly;                                       // 받을 수 있는 기물 중 가장 비싼 하나만
         [SerializeField] private CountMultiplier per;                                           // 수치에 곱할 개수
         [SerializeReference] private List<PassiveEffect> effects = new List<PassiveEffect>();    // 걸 효과들
 
@@ -33,7 +34,20 @@ namespace WagonSystem
         /// <returns>걸리는지</returns>
         public bool Affects(PlacedPart giver, PlacedPart receiver, WagonBoard board)
         {
-            return Accepts(receiver, board) && board.IsInArea(giver, receiver, area);
+            if (!Accepts(receiver, board) || !board.IsInArea(giver, receiver, area)) return false;
+            return !isPriciestOnly || receiver == FindPriciest(giver, board);
+        }
+
+        /// <summary>패시브를 받을 수 있는 기물 중 가장 비싼 것을 찾는다 (값이 같으면 먼저 놓은 것).</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="board">바닥판</param>
+        /// <returns>가장 비싼 기물, 없으면 null</returns>
+        private PlacedPart FindPriciest(PlacedPart giver, WagonBoard board)
+        {
+            PlacedPart priciest = null;
+            foreach (PlacedPart part in board.Placed)
+                if (Accepts(part, board) && board.IsInArea(giver, part, area) && (priciest == null || part.Data.Price > priciest.Data.Price)) priciest = part;
+            return priciest;
         }
 
         /// <summary>자리와 상관없이 그 기물이 패시브를 받을 조건에 맞는지 확인한다.</summary>
@@ -75,7 +89,7 @@ namespace WagonSystem
             if (area == ENeighborArea.Self) return "항상";
             string grade = grades.Count == 0 ? string.Empty : $"{UISystem.GradeStyle.GetName(grades[0])}{(grades.Count > 1 ? " 이상" : string.Empty)} ";
             if (isDuplicatesOnly) return "마차에 이름이 같은 기물이 2개 이상이면 그 기물들";
-            return $"{EquipmentText.AreaName(area)} {grade}{(string.IsNullOrEmpty(nameKey) ? PartFilter.Describe(kinds, tags) : nameKey)}";
+            return $"{EquipmentText.AreaName(area)} {(isPriciestOnly ? "가장 비싼 " : string.Empty)}{grade}{(string.IsNullOrEmpty(nameKey) ? PartFilter.Describe(kinds, tags) : nameKey)}";
         }
 
         /// <summary>효과 하나가 하는 일을 무엇을 세는지와 함께 쓴다.</summary>

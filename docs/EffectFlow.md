@@ -126,12 +126,11 @@ DuelEventQueue (사건 줄)
 | 메서드 | 순간 | 부르는 곳 |
 |---|---|---|
 | `Attach` | 다시 계산할 때, 통장에 붙을 때 | `EffectBank.cs:96` |
-| `CollectStats` | 다시 계산할 때, 숫자를 모을 때 | `EffectBank.cs:224` |
 | `CollectAbilities` | 대결이 시작될 때 | `TriggerList.cs:27` |
-| `ModifyAttack` | 쏠 때 | `Turret.cs:249` · `UnitAttacker.cs:36` |
-| `ModifyHit` | 맞을 때 | `Wagon.cs:279` · `Unit.cs:272` |
-| `ModifyHeal` | 회복할 때 | `PartBody.cs:270` |
-| `RedirectStatus` | 상태이상이 걸릴 때 | `InflictStatusEffect.cs:72` |
+| `ModifyAttack` | 쏠 때 | `Turret.cs:247` · `UnitAttacker.cs:36` |
+| `ModifyHit` | 맞을 때 | `Wagon.cs:279` · `Unit.cs:299` |
+| `ModifyHeal` | 회복할 때 | `PartBody.cs:271` |
+| `RedirectStatus` | 상태이상이 걸릴 때 | `InflictStatusEffect.cs:96` |
 
 
 ## 3. 은행은 언제 채워지나
@@ -148,7 +147,7 @@ internal void Add(PlacedPart part)
 }
 ```
 
-지난 적의 통장은 새 적을 세울 때 한꺼번에 지운다. `DuelController.cs:246`
+지난 적의 통장은 새 적을 세울 때 한꺼번에 지운다. `DuelController.cs:247`
 
 
 ### 걸린 효과를 다시 계산한다
@@ -185,7 +184,7 @@ public void RefreshPassives(WagonBoard board)
 
 ### 누가 누구에게 주는지 찾는다
 
-`EffectBank.cs:123`의 `PassivesOn`이 "이 기물에 지금 걸리는 패시브"를 찾는다. 두 군데를 본다.
+`EffectBank.cs:121`의 `PassivesOn`이 "이 기물에 지금 걸리는 패시브"를 찾는다. 두 군데를 본다.
 
 1. **우리 바닥판**의 남은 기물이 가진 패시브 중 나에게 닿는 것
 2. **상대 바닥판**(`RivalOf`)의 남은 기물이 가진 패시브 중 범위가 `Enemies`(모든 적)인 것
@@ -243,19 +242,18 @@ StatPassive      stat = DamageCap +15,  isPowerIgnored = 켬
 
 ### ② 숫자를 모은다
 
-은행이 포탑에 걸리는 패시브를 돌며 숫자를 모아 통장에 넣는다. `EffectBank.cs:104`
+은행이 포탑에 걸리는 패시브를 돌며 숫자를 모아 통장에 넣는다. `EffectBank.cs:103`
 
 ```csharp
 EffectAccount account = Of(part);
 buffer.Clear();
 account.AppendOwnStats(buffer);
 buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);
-GetReceivedBonuses(board, part, buffer);
-account.PartBoosts.AppendTo(buffer);
+account.AppendPieceStats(buffer);
 account.SetStats(buffer);
 ```
 
-값 하나는 이렇게 정해진다. `StatPassive.cs:59`
+값 하나는 이렇게 정해진다. `StatPassive.cs:50`
 
 ```
 적힌 값  ×  준 기물의 배율(Power)  ×  센 개수  ×  놓아 둔 판 수(성장형만)
@@ -294,9 +292,9 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 | 어디에 담기나 | 누가 읽나 | 무엇이 들어가나 | 채우는 곳 |
 |---|---|---|---|
-| 통장의 `stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `EffectAccount.cs:80` |
-| `Turret.Stats` | 포탑 | 공격력, 피해, 공격 속도, 사거리 … | `Turret.cs:136` |
-| `Unit.Stats` | 병사 | 공격력, 체력, 흡혈 … | `Barracks.cs:75` |
+| 통장의 `stats` | 기물 자신 | 부대 인원, 피해 한도, 반사 확률, 철갑 … | `EffectAccount.cs:121` |
+| `Turret.Stats` | 포탑 | 공격력, 피해, 공격 속도, 사거리 … | `Turret.cs:134` |
+| `Unit.Stats` | 병사 | 공격력, 체력, 흡혈 … | `Barracks.cs:73` |
 
 어느 쪽인지는 `StatRoute`(`StatRoute.cs:7`)가 정한다. `PieceStats` 목록에 있으면 통장에만 남는다.
 
@@ -414,14 +412,14 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 
 | 사건 | 넣는 곳 |
 |---|---|
-| 포탑이 쏨 `Fired` | `Turret.cs:196` |
+| 포탑이 쏨 `Fired` | `Turret.cs:193` |
 | 병사가 공격함 `Fired` | `UnitAttacker.cs:40` |
-| 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:129` |
-| 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:156` |
-| 막사가 부대를 부름 `SquadOut` | `Barracks.cs:119` |
-| 맞음·명중·치명타·처치 | `DuelController.cs:368` |
+| 병사가 나옴 `UnitSpawned` | `UnitArmy.cs:130` |
+| 병사가 쓰러짐 `UnitDied` | `UnitArmy.cs:157` |
+| 막사가 부대를 부름 `SquadOut` | `Barracks.cs:117` |
+| 맞음·명중·치명타·처치 | `DuelController.cs:369` |
 | 기물이 부서짐 `Broken` | `WagonController.cs:223` |
-| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:258` · `PartBody.cs:297` |
+| 회복 `Restored` · 보호막 `Shielded` | `PartBody.cs:258` · `PartBody.cs:298` |
 | 대결 시작 `DuelStart` | `TriggerRunner.cs:44` |
 
 
@@ -489,20 +487,18 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 
 ### ① 두 길이 합쳐지는 코드
 
-`Turret.cs:136`
+`Turret.cs:134`
 
 ```csharp
 bonuses.Clear();
 if (!Part.Data.IsTower) body.EffectAccount.AppendOwnStats(bonuses);
-body.Boosts.AppendTo(bonuses);
-body.EffectBank.GetReceivedBonuses(layout.Board, Part, bonuses);
+body.EffectAccount.AppendPieceStats(bonuses);
 ```
 
 | 줄 | 가져오는 것 | 이 예시에서 |
 |---|---|---|
 | `AppendOwnStats` | 포탑 자기 스탯 | 공격력 2 |
-| `Boosts.AppendTo` | **사건**으로 쌓인 강화 | 공격력 +15% |
-| `GetReceivedBonuses` | 다른 기물이 주는 **스탯** 효과 | 피해 +40% |
+| `AppendPieceStats` | 통장에 적힌 **스탯** 효과와 **사건** 강화 | 피해 +40%, 공격력 +15% |
 
 포탑은 어느 것이 스탯에서 왔고 어느 것이 사건에서 왔는지 모른다. 모아서 자기 스탯에 걸 뿐이다.
 
@@ -595,7 +591,7 @@ public override void ModifyAttack(AttackDraft draft, double scale)
 }
 ```
 
-**맞을 때** 병사가 쪽지를 보고 따른다. `Unit.cs:268`
+**맞을 때** 병사가 쪽지를 보고 따른다. `Unit.cs:295`
 
 ```csharp
 hitDraft.Reset(this);
@@ -617,7 +613,7 @@ self.EffectAccount.ModifyAttack(attackDraft);
 
 ### 포탑이 한 발을 쏘는 순서
 
-`Turret.cs:165`
+`Turret.cs:162`
 
 ```
 CanShoot       쏠 수 있나?  (부서짐, 기절, HoldsFire)

@@ -1,4 +1,5 @@
 using System;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -17,9 +18,10 @@ namespace WagonSystem
         public override void Apply(TriggerContext context)
         {
             if (ratio < 0f) foreach (PartBody body in context.Targets) body.Lose(body.MaxHp * -ratio);
+            double healing = amount * context.Scale * (1d + context.OwnerAccount.Get(EStatType.HealPower));
             foreach (IStatusTarget receiver in context.Receivers)
             {
-                double healed = amount * context.Scale * receiver.HpScale + receiver.MaxHp * Math.Max(0f, ratio);
+                double healed = healing * receiver.HpScale + receiver.MaxHp * Math.Max(0f, ratio);
                 if (healed > 0d) receiver.Heal(healed);
             }
             if (amount > 0f) context.Raise(ETrigger.Healed, context.Position);

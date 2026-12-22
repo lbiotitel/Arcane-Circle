@@ -99,7 +99,7 @@ namespace WagonSystem
         /// <param name="hostiles">포탑·병사가 노릴 상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원, 막사가 병사를 넣고 뺀다</param>
         /// <param name="isPlayingEffects">새 기물에 설치 연출을 걸지 (적 마차는 조립된 채 나타난다)</param>
-        public void Rebuild(WagonLayout layout, IReadOnlyList<Entity> hostiles, List<Entity> allies, bool isPlayingEffects)
+        public void Rebuild(WagonLayout layout, List<Entity> hostiles, List<Entity> allies, bool isPlayingEffects)
         {
             Layout = layout;
             Hostiles = hostiles;
@@ -126,7 +126,7 @@ namespace WagonSystem
         /// <summary>지난 병사를 치우고 새 조립을 따르는 부대를 만든다.</summary>
         /// <param name="hostiles">병사가 노릴 상대 진영 전투원</param>
         /// <param name="allies">병사를 넣고 뺄 우리 진영 전투원</param>
-        private void CreateArmy(IReadOnlyList<Entity> hostiles, List<Entity> allies)
+        private void CreateArmy(List<Entity> hostiles, List<Entity> allies)
         {
             Army?.Clear();
             Army = new UnitArmy(visual.UnitPrefab, Wagon, hostiles, allies, Layout.EffectBank, DuelEventQueue);

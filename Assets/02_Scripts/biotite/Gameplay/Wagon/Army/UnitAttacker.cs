@@ -37,7 +37,7 @@ namespace WagonSystem
             double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
-            if (self.Piece == self.EffectAccount.UnitPiece) duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));   // 막사가 자기 병사로 한 공격만 센다
+            if (!self.IsTurned && self.Piece == self.EffectAccount.UnitPiece) duelEventQueue.Raise(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));   // 막사가 자기 병사로 한 공격만 센다
             IsSpent = attackDraft.IsLast;
             return true;
         }

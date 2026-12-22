@@ -33,23 +33,25 @@ MonoBehaviour:
   - {x: 1, y: 1}
   hp: 50
   stats: []
-  rules: []
+  passives: []
   abilities:
-  - trigger: 6
+  - trigger: 30
     triggerSide: 0
-    triggerArea: 4
+    triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
-    every: 12
-    energyCost: 7
+    every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -57,17 +59,81 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016653
+    - rid: 5861278188686016654
+    - rid: 5861278188686016655
+  - trigger: 30
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0.3
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016656
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 12
+    energyCost: 7
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168458
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7295049525089075650, guid: cb2f89bd89300574a87778d283e1f4dc, type: 3}
   unitAttack: {fileID: 11400000, guid: 940510cacb4e4864ebb750c56c14507f, type: 2}
@@ -137,3 +203,69 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278188686016653
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.5
+        duration: 0
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278188686016654
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 23
+          modType: 1
+          value: 0.5
+        duration: 0
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278188686016655
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 0
+        ratio: 1
+    - rid: 5861278188686016656
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        mode: 2
+        unitPiece: {fileID: 0}
+        unitName: 
+        count: 1
+        size: 1
+        strength: 1

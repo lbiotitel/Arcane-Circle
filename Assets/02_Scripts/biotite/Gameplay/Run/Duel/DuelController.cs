@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Combat;
@@ -333,7 +334,7 @@ namespace RunSystem
         /// <param name="toUnit">적 병사가 받은 피해인지</param>
         private void Record(DamageResult result, bool toUnit)
         {
-            if (result.Attacker is IPartAttacker attacker) tally.Add(attacker.Part, result.Amount, toUnit);
+            if (result.Attacker is IPartAttacker attacker && Owns(playerWagonController, attacker.Part)) tally.Add(attacker.Part, result.Amount, toUnit);
         }
 
         /// <summary>맞은 기물이나 요새에 맞은 연출을 틀고 맞는 소리를 낸다.</summary>
@@ -367,7 +368,7 @@ namespace RunSystem
             double dealt = result.Amount * result.HitWeight;   // 빔은 첫 타격에서 한 번 뿜는 피해를 모두 센다
             if (body != null && dealt > 0d) duelEventQueue.Raise(new DuelEvent(ETrigger.Hurt, hurtSide, body.Part, body.Position, striker, dealt));
             if (body != null && dealt > 0d) ShareToLink(hurtSide, dealt);
-            if (result.IsStatus || attacker == null) return;
+            if (result.IsStatus || attacker == null || !Owns(side == EDuelSide.Player ? playerWagonController : enemyWagonController, attacker.Part)) return;
             Unit dealer = attacker as Unit;
             if (dealer != null) dealer.Leech(result.Amount);
             if (killed) duelEventQueue.Raise(new DuelEvent(ETrigger.Killed, side, attacker.Part, target.Position, target, unit: dealer));
@@ -380,6 +381,15 @@ namespace RunSystem
                 if (killed && body != null) duelEventQueue.Raise(new DuelEvent(ETrigger.Destroyed, side, attacker.Part, target.Position, target, unit: dealer));
             }
             if (counted) DealThorns(hurtSide, target, striker);
+        }
+
+        /// <summary>그 마차에 놓인 기물인지 확인한다 (매혹된 병사가 같은 편과 싸운 것을 가려낸다).</summary>
+        /// <param name="wagonController">마차 모형</param>
+        /// <param name="part">때린 기물</param>
+        /// <returns>놓여 있는지</returns>
+        private static bool Owns(WagonController wagonController, PlacedPart part)
+        {
+            return wagonController.Layout.Placed.Contains(part);
         }
 
         /// <summary>맞은 편이 받은 피해 일부를 나눠 받는 상태이상이 걸린 상대 기물에게 준다 (나눈 피해는 다시 나누지 않는다).</summary>

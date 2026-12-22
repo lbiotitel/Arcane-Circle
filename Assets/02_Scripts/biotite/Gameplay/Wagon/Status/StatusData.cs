@@ -20,6 +20,7 @@ namespace WagonSystem
 
         [SerializeField, Min(0.01f)] private float duration = 3f;   // 기본 지속 시간 (초)
         [SerializeField, Min(0)] private int maxStacks = 1;         // 최대 겹, 0이면 제한 없음
+        [SerializeField] private EStatType stackStat;               // 거는 쪽 기물에 이 스탯이 있으면 최대 겹이 그 값까지 늘어남, None이면 그대로
         [SerializeField, Min(0f)] private float cooldown;           // 걸린 뒤 다시 걸릴 때까지 (초)
 
         [SerializeField, FormerlySerializedAs("dealsDamage")] private bool isDamageOverTime;                      // 겹마다 초당 피해를 주는지
@@ -46,6 +47,7 @@ namespace WagonSystem
         public int ColorPriority => colorPriority;
         public float Duration => duration;
         public int MaxStacks => maxStacks;
+        public EStatType StackStat => stackStat;
         public float Cooldown => cooldown;
         public bool IsDamageOverTime => isDamageOverTime;
         public EDamageKind DamageKind => damageKind;
@@ -76,6 +78,7 @@ namespace WagonSystem
             if ((flags & EStatusFlag.Misses) != 0) parts.Add("공격이 빗나감");
             if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
             if ((flags & EStatusFlag.Invincible) != 0) parts.Add("피해를 받지 않음");
+            if ((flags & EStatusFlag.SwitchesSide) != 0) parts.Add("자기편을 공격");
             foreach (StatModifier stat in modifiers)
                 if (stat.Type != EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
             if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");

@@ -33,5 +33,6 @@ namespace WagonSystem
         AirKilled,       // 떠 있는 적 공중군을 쓰러뜨림
         DiceRolled,      // 우리 주사위가 굴러감 (양은 나온 눈)
         Killed,          // 자기 공격으로 적 병사나 기물을 쓰러뜨림
+        UnitRevived,     // 쓰러진 병사가 우리 편으로 되살아남
     }
 }

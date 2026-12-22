@@ -524,7 +524,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_QuietAbility_ShieldsUnitWithoutActivated()
         {
-            TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
+            TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new GrantStatusEffect());
             SetField(ability, "isUnitTargeted", true);
             SetField(ability, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, ability);
@@ -541,7 +541,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_QuietAbility_CoversAllUnitsSpawnedByEffect()
         {
-            TriggerAbility guard = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new InvincibleEffect());
+            TriggerAbility guard = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new GrantStatusEffect());
             SetField(guard, "isUnitTargeted", true);
             SetField(guard, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, guard, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
@@ -551,6 +551,79 @@ namespace RunSystem.Tests
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             runner.Tick(0.1f);
             foreach (Unit unit in units) Assert.IsTrue(unit.Status.HasFlag(EStatusFlag.Invincible));
+        }
+
+        // 능력 되풀이를 받은 기물은 한 번 발동할 때 효과를 두 번 낸다
+        [Test]
+        public void Tick_AbilityRepeat_AppliesEffectTwice()
+        {
+            PlacedPart owner = Place(player, 2, 2, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            AddPassive(owner, new StatModifier(EStatType.AbilityRepeat, EStatModType.Flat, 1d));
+            Begin();
+            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 본 행동(소환)은 되풀이하지 않는다
+        [Test]
+        public void Tick_AbilityRepeat_SkipsAction()
+        {
+            AddPassive(PlaceBarracks(2f), new StatModifier(EStatType.AbilityRepeat, EStatModType.Flat, 1d));
+            Begin();
+            Assert.AreEqual(1, effect.Calls);
+        }
+
+        // 화상을 겹치게 하는 기물이 부서지면 최대 겹이 돌아온다
+        [Test]
+        public void MaxStat_GiverBroken_ReturnsZero()
+        {
+            PlacedPart gate = Place(player, 2, 2);
+            AddPassive(gate, new StatModifier(EStatType.BurnStacks, EStatModType.Flat, 3d));
+            DuelTeam team = Team(EDuelSide.Player, player);
+            player.EffectBank.RefreshPassives(player.Board);
+            Assert.AreEqual(3d, team.MaxStat(EStatType.BurnStacks));
+            SetBroken(gate);
+            Assert.AreEqual(0d, team.MaxStat(EStatType.BurnStacks));
+        }
+
+        // 정한 막사의 병사가 일으킨 사건에만 발동하고, 부대로 나온 병사를 뺄 수도 있다
+        [TestCase(EAbilityCheck.UnitIs, true, true, 1)]
+        [TestCase(EAbilityCheck.UnitIs, false, false, 0)]
+        [TestCase(EAbilityCheck.SummonedUnit, true, false, 1)]
+        [TestCase(EAbilityCheck.SummonedUnit, true, true, 0)]
+        public void Tick_UnitCondition_ChecksPieceAndMain(EAbilityCheck check, bool isSamePiece, bool isMain, int expected)
+        {
+            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(camp);
+            object condition = new TriggerCondition();
+            SetField(condition, "check", check);
+            SetField(condition, "unitPiece", camp);
+            TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect);
+            SetField(ability, "condition", condition);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Unit unit = CreateUnit(10d);
+            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(unit, isSamePiece ? camp : null);
+            typeof(Unit).GetProperty(nameof(Unit.IsMain)).SetValue(unit, isMain);
+            Begin();
+            RaiseBy(ETrigger.UnitSpawned, owner, unit);
+            Assert.AreEqual(expected, effect.Calls);
+        }
+
+        // 회복량이 오른 기물은 더 많이 회복시킨다
+        [Test]
+        public void ChangeHp_HealPower_HealsMore()
+        {
+            ChangeHpEffect heal = new ChangeHpEffect();
+            SetField(heal, "amount", 2f);
+            TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, heal);
+            SetField(ability, "isUnitTargeted", true);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            AddPassive(owner, new StatModifier(EStatType.HealPower, EStatModType.Flat, 0.5d));
+            Unit unit = CreateUnit(10d);
+            unit.Stats.Decrease(EStatType.Hp, 8d);
+            Begin();
+            RaiseBy(ETrigger.UnitSpawned, owner, unit);
+            Assert.AreEqual(5d, unit.Hp, 0.0001d);
         }
 
         // 그 병사가 일으킨 사건을 넣고 처리한다

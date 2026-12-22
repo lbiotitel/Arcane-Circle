@@ -26,11 +26,12 @@ namespace WagonSystem
         /// <param name="damagePerSecond">겹당 초당 피해</param>
         /// <param name="source">건 기물</param>
         /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
-        public void Add(int stacks, double damagePerSecond, object source, float duration)
+        /// <param name="maxStacks">거는 쪽이 늘린 최대 겹, 데이터보다 작으면 데이터를 따른다</param>
+        public void Add(int stacks, double damagePerSecond, object source, float duration, int maxStacks)
         {
             if (!IsActive) Stacks = 0;
             DamagePerSecond = IsActive ? Math.Max(DamagePerSecond, damagePerSecond) : damagePerSecond;
-            Stacks = Data.MaxStacks > 0 ? Math.Min(Data.MaxStacks, Stacks + stacks) : Stacks + stacks;
+            Stacks = Data.MaxStacks > 0 ? Math.Min(Math.Max(Data.MaxStacks, maxStacks), Stacks + stacks) : Stacks + stacks;
             Remaining = Math.Max(Remaining, duration > 0f ? duration : Data.Duration);
             Source = source;
         }

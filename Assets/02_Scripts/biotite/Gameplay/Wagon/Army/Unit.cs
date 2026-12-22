@@ -43,6 +43,9 @@ namespace WagonSystem
         private UnitAttacker attacker;
         public event Action OnAttacked;   // 평타를 때림
 
+        public bool IsTurned { get; private set; }    // 매혹되어 상대편으로 싸우는 중인지
+        public event Action<Unit> OnSideChanged;     // 상대편이 되거나 돌아옴
+
         private float lifeLeft;
         public bool IsExpired => lifeLeft <= 0f || IsDead;
 
@@ -85,6 +88,7 @@ namespace WagonSystem
             InitStats(piece.UnitStats);
             statusStats = new StatusStatApplier(Status, Stats);
             Boosts.OnChanged += HandleBoostsChanged;
+            Status.OnChanged += HandleStatusChanged;
             Caster.SetBasicAttack(piece.UnitAttack);
             Caster.BuildIfDirty();
         }
@@ -106,6 +110,7 @@ namespace WagonSystem
         protected override void OnDestroy()
         {
             Boosts.OnChanged -= HandleBoostsChanged;
+            Status.OnChanged -= HandleStatusChanged;
             statusStats?.Dispose();
             base.OnDestroy();
         }
@@ -231,6 +236,28 @@ namespace WagonSystem
             targeting.Challenge(rival);
         }
 
+        /// <summary>싸울 편을 바꾼다: 그 편의 레이어를 쓰고 새 상대를 노린다.</summary>
+        /// <param name="leader">편이 될 마차</param>
+        /// <param name="targets">노릴 상대 전투원 목록</param>
+        /// <param name="sideX">걸어갈 상대 요새 옆면의 X</param>
+        public void Join(Entity leader, IReadOnlyList<Entity> targets, float sideX)
+        {
+            gameObject.layer = leader.gameObject.layer;
+            TargetMask = leader.TargetMask;
+            targeting.SetHostiles(targets);
+            mover.SetSide(sideX);
+        }
+
+        /// <summary>다른 자리로 순간이동해 그 자리에서 대상을 새로 고른다.</summary>
+        /// <param name="position">옮길 자리</param>
+        /// <param name="sideX">걸어갈 상대 요새 옆면의 X</param>
+        public void Leap(Vector3 position, float sideX)
+        {
+            transform.position = position;
+            mover.SetSide(sideX);
+            targeting.Forget();
+        }
+
         /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
         /// <param name="seconds">끌어내릴 시간 (초)</param>
         public void PullDown(float seconds)
@@ -286,6 +313,15 @@ namespace WagonSystem
             double blocked = Math.Min(Stats.GetValue(EStatType.Shield), amount);
             Stats.Decrease(EStatType.Shield, blocked);
             Stats.Decrease(EStatType.Hp, amount - blocked);
+        }
+
+        /// <summary>상태이상이 바뀌면 편이 달라졌는지 보고 알린다.</summary>
+        private void HandleStatusChanged()
+        {
+            bool isTurned = Status.HasFlag(EStatusFlag.SwitchesSide);
+            if (isTurned == IsTurned) return;
+            IsTurned = isTurned;
+            OnSideChanged?.Invoke(this);
         }
 
         /// <summary>걸린 상태이상의 시간을 재고 도트 피해를 받는다.</summary>

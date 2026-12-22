@@ -151,7 +151,8 @@ namespace WagonSystem
             if (runningTrigger.IsShown) ShowFired(runningTrigger, duelEvent);
             int previousDepth = DuelEventQueue.ApplyingDepth;
             DuelEventQueue.ApplyingDepth = runningTrigger.Ability.IsAction ? -1 : depth;   // 본 행동이 일으킨 사건은 연쇄로 치지 않는다
-            foreach (TriggerEffect effect in runningTrigger.Ability.Effects) if (isActive) effect.Run(context);
+            int times = runningTrigger.Owner == null || runningTrigger.Ability.IsAction ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);   // 본 행동은 되풀이하지 않는다
+            for (int i = 0; i < times; i++) foreach (TriggerEffect effect in runningTrigger.Ability.Effects) if (isActive) effect.Run(context);
             FireReplays();
             if (isActive && CountsAsActivation(runningTrigger)) DuelEventQueue.Raise(new DuelEvent(ETrigger.Activated, runningTrigger.Team.Side, runningTrigger.Owner, duelEvent.Position));
             DuelEventQueue.ApplyingDepth = previousDepth;

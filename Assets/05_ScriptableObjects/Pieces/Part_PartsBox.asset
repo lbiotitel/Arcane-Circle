@@ -15,12 +15,10 @@ MonoBehaviour:
   id: parts_box
   displayName: "\uBD80\uD488 \uC0C1\uC790"
   grade: 0
-  description: "\uC791\uC740 \uD3EC\uD0D1\uC774 \uC138\uC6CC\uC9C8 \uB54C\uB9C8\uB2E4:
-    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825 +4% (\uB300\uACB0 \uB3D9\uC548)"
+  description: "5\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825
+    +4% (\uB300\uACB0 \uB3D9\uC548)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 5f5c5402737282544b8fda09224b186b, type: 3}
   blockIcon: {fileID: 21300000, guid: 939b1e2be2f1e1b4d9879915f504a0fd, type: 3}
@@ -31,13 +29,63 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules: []
-  abilities: []
+  passives: []
+  abilities:
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 5
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016638
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 8160764562395901606, guid: 0817979ad7f028e45a7d69fe80795964, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5861278188686016638
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.04
+        duration: 0
+        isWholeRun: 0
+        max: 0

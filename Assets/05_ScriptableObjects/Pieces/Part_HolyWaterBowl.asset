@@ -19,8 +19,6 @@ MonoBehaviour:
     \uBC1B\uB294 \uD53C\uD574 -10% (2\uCD08)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: e3563223407363545ba92536af1ee72f, type: 3}
   blockIcon: {fileID: 21300000, guid: 498e72e18a83f72438b15ee157bab6be, type: 3}
@@ -31,13 +29,58 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules: []
-  abilities: []
+  passives: []
+  abilities:
+  - trigger: 25
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 0
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 1
+    isUnitTargeted: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016649
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 3802798587002832113, guid: 2b6bab661969f9c4e81a0956902ae5bf, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5861278188686016649
+      type: {class: GrantStatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 19
+        duration: 2

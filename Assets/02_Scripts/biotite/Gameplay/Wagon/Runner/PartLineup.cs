@@ -92,6 +92,17 @@ namespace WagonSystem
             return back;
         }
 
+        /// <summary>그 기물과 가장 가까운 다른 남은 기물을 찾는다.</summary>
+        /// <param name="origin">기준 기물</param>
+        /// <returns>기물, 없으면 null</returns>
+        public PartBody FindNearest(PartBody origin)
+        {
+            PartBody nearest = null;
+            foreach (PartBody body in parts)
+                if (body != origin && IsStanding(body) && (nearest == null || (body.Position - origin.Position).sqrMagnitude < (nearest.Position - origin.Position).sqrMagnitude)) nearest = body;
+            return nearest;
+        }
+
         /// <summary>남은 기물 중 체력이 가장 낮은 것을 찾는다.</summary>
         /// <returns>기물, 없으면 null</returns>
         public PartBody FindWeakest()

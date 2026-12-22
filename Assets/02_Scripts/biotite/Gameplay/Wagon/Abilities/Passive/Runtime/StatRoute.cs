@@ -11,6 +11,7 @@ namespace WagonSystem
             EStatType.MaxHp, EStatType.Thorns, EStatType.BlastDamage, EStatType.Evasion,
             EStatType.SquadSize, EStatType.SpawnHaste, EStatType.DamageCap, EStatType.ChanceBonus, EStatType.CountCut, EStatType.DeathDouble,
             EStatType.DiceAdvantage, EStatType.DiceReroll, EStatType.ReflectChance, EStatType.ShieldThorns, EStatType.Piercing, EStatType.HoldsFire, EStatType.SpawnsBehind,
+            EStatType.BurnStacks, EStatType.HealPower, EStatType.AbilityRepeat,
         };
 
         /// <summary>마차·포탑·병사로 가지 않고 기물 몸에 남는 스탯인지 확인한다 (가시·회피·부대 인원 등).</summary>

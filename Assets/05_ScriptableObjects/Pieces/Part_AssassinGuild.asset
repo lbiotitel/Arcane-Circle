@@ -15,7 +15,9 @@ MonoBehaviour:
   id: assassin_guild
   displayName: "\uC554\uC0B4\uB2E8 \uC9C0\uBD80"
   grade: 2
-  description: 
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uC801 \uB4B7\uC904\uB85C \uC21C\uAC04\uC774\uB3D9,
+    \uD06C\uB9AC\uD2F0\uCEEC \uB370\uBBF8\uC9C0 +0.5 ; \uC801\uC744 \uC4F0\uB7EC\uB728\uB9B4
+    \uB54C\uB9C8\uB2E4: \uB2E4\uC2DC \uC21C\uAC04\uC774\uB3D9"
   price: 6
   prefab: {fileID: 0}
   faction: 6
@@ -32,13 +34,14 @@ MonoBehaviour:
   - type: 9
     modType: 0
     value: 0.5
-  rules:
+  passives:
   - area: 4
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -52,21 +55,23 @@ MonoBehaviour:
     - rid: 5861278146661711957
     - rid: 5861278118620168664
   abilities:
-  - trigger: 6
+  - trigger: 29
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
-    every: 13
-    energyCost: 6.5
+    every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
-    timesPerUnit: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -74,17 +79,48 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    targetsUnit: 0
-    quiet: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016657
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 13
+    energyCost: 6.5
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168359
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7135594931848201723, guid: 559d49bf7a4d3e040b6c9301a9001c1b, type: 3}
   unitAttack: {fileID: 11400000, guid: c40009c7932a09d448cfed17ea9b999f, type: 2}
@@ -173,10 +209,21 @@ MonoBehaviour:
           modType: 0
           value: 1
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0
     - rid: 5861278146661711957
       type: {class: AimPassive, ns: WagonSystem, asm: Game}
       data:
         aim: 2
+    - rid: 5861278188686016657
+      type: {class: LeapEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0

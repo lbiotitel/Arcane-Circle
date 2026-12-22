@@ -21,6 +21,7 @@ namespace WagonSystem
         Streak,        // 같은 적을 이어 때린 횟수만큼 쌓임 (포탑만)
         Waited,        // 행동력을 기다린 초만큼 쌓임 (포탑만)
         Chain,         // 행동력이 마르지 않고 이어 쏜 횟수만큼 쌓임 (포탑만)
+        Idle,          // 직전 공격부터 쉰 초만큼 쌓임 (포탑만)
     }
 
     // 조건에 맞는 공격을 할 때만 스탯을 올리는 효과
@@ -34,7 +35,7 @@ namespace WagonSystem
         [SerializeField] private int count = 1;    // 조건의 기준 (가짓수·횟수·초)
 
         [SerializeField] private StatModifier stat;   // 올릴 스탯과 값 (피해·크리티컬 확률·크리티컬 데미지·다음 공격까지의 공격 속도)
-        [ShowIf(nameof(condition), EAttackCondition.Streak, EAttackCondition.Waited, EAttackCondition.Chain)]
+        [ShowIf(nameof(condition), EAttackCondition.Streak, EAttackCondition.Waited, EAttackCondition.Chain, EAttackCondition.Idle)]
         [SerializeField] private float max;        // 쌓일 수 있는 최대, 0이면 제한 없음
 
         /// <summary>조건에 맞는 공격이면 스탯을 더하거나 곱한다.</summary>
@@ -62,6 +63,8 @@ namespace WagonSystem
                     return Math.Floor(draft.Waited);
                 case EAttackCondition.Chain:
                     return draft.Chain;
+                case EAttackCondition.Idle:
+                    return float.IsInfinity(draft.Idle) ? 0d : Math.Floor(draft.Idle);   // 첫 공격은 쉰 시간이 없다
             }
             bool isMatch = condition switch
             {
@@ -107,6 +110,7 @@ namespace WagonSystem
                 EAttackCondition.Streak => "같은 적을 이어서 공격할 때마다",
                 EAttackCondition.Waited => "행동력이 모자라 기다린 1초마다 다음 공격",
                 EAttackCondition.Chain => "행동력이 바닥나지 않고 공격할 때마다",
+                EAttackCondition.Idle => "다음 공격까지 1초마다",
                 _ => string.Empty,
             };
         }

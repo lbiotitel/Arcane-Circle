@@ -596,6 +596,83 @@ namespace RunSystem.Tests
             return layout.Placed[layout.Placed.Count - 1];
         }
 
+        // 쉰 초만큼 피해가 쌓이고, 쉰 적이 없는 첫 공격에는 붙지 않는다
+        [TestCase(3.9f, 1.45d)]
+        [TestCase(0.5f, 1d)]
+        [TestCase(float.PositiveInfinity, 1d)]
+        public void IdleBonus_ModifyAttack_CountsWholeSeconds(float idle, double expected)
+        {
+            AttackDraft draft = NewDraft(1);
+            draft.Idle = idle;
+            Bonus(EAttackCondition.Idle, 1, 0f, EStatModType.PercentAdd, 0.15d).ModifyAttack(draft, 1d);
+            Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
+        }
+
+        // 공격 속도가 기본의 두 배가 되어야 나뉘어 꽂힌다
+        [TestCase(1.9d, false)]
+        [TestCase(2d, true)]
+        public void SplitShot_ModifyAttack_NeedsDoubleSpeed(double rate, bool isSplit)
+        {
+            AttackDraft draft = NewDraft(1);
+            draft.SpeedRate = rate;
+            new SplitShotPassive().ModifyAttack(draft, 1d);
+            Assert.AreEqual(isSplit, draft.IsSplit);
+        }
+
+        // 넘친 회복은 정한 비율까지만 보호막이 되고, 0이면 제한이 없다
+        [TestCase(0.3f, 6d)]
+        [TestCase(0f, 50d)]
+        public void Overheal_Heal_CapsShieldAtRatio(float maxRatio, double expected)
+        {
+            OverhealShieldPassive effect = new OverhealShieldPassive();
+            SetField(effect, "maxRatio", maxRatio);
+            HealDraft draft = new HealDraft();
+            draft.Reset(Body(20d));
+            effect.ModifyHeal(draft);
+            Assert.AreEqual(expected, Math.Min(50d, draft.ShieldLimit), 0.0001d);
+        }
+
+        // 받을 수 있는 이웃 중 가장 비싼 기물 하나만 받는다
+        [Test]
+        public void PriciestOnly_TwoNeighbors_AffectsPricierOne()
+        {
+            WagonPartData giver = Piece();
+            PassiveAbility passive = Passive(Stat(EStatType.AbilityRepeat, 1d), ENeighborArea.Adjacent);
+            SetField(passive, "isPriciestOnly", true);
+            SetField(giver, "passives", new List<PassiveAbility> { passive });
+            WagonPartData cheap = Piece();
+            WagonPartData pricey = Piece();
+            SetField(cheap, "price", 2);
+            SetField(pricey, "price", 6);
+            Place(giver, 3, 3);
+            PlacedPart low = Place(cheap, 2, 3);
+            PlacedPart high = Place(pricey, 4, 3);
+            layout.EffectBank.RefreshPassives(layout.Board);
+            Assert.AreEqual(0d, layout.EffectBank.Of(low).Get(EStatType.AbilityRepeat));
+            Assert.AreEqual(1d, layout.EffectBank.Of(high).Get(EStatType.AbilityRepeat));
+        }
+
+        // 판이 끝나면 판마다 쌓이는 룬석만 누적이 하나 더 오른다
+        [Test]
+        public void GrowRune_Grow_AddsExtraGrowthToGrowingRune()
+        {
+            WagonPartData tablet = Piece();
+            SetField(tablet, "passives", new List<PassiveAbility> { Passive(new GrowRunePassive()) });
+            StatPassive growing = Stat(EStatType.Thorns, 1d);
+            SetField(growing, "isGrowing", true);
+            WagonPartData rune = Piece();
+            SetField(rune, "kind", EWagonPartKind.Rune);
+            SetField(rune, "passives", new List<PassiveAbility> { Passive(growing) });
+            WagonPartData plain = Piece();
+            SetField(plain, "kind", EWagonPartKind.Rune);
+            Place(tablet, 3, 3);
+            PlacedPart grown = Place(rune, 2, 3);
+            PlacedPart still = Place(plain, 4, 3);
+            layout.Grow();
+            Assert.AreEqual(3, grown.Growth);
+            Assert.AreEqual(1, still.Growth);
+        }
+
         // 효과 하나를 그 범위에 거는 패시브를 만든다
         private static PassiveAbility Passive(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
         {

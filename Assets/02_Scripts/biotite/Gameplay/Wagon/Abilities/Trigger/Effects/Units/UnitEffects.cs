@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 병사에게만 하는 특이한 일들, 스탯·무적·회복은 StatBoostEffect·InvincibleEffect·ChangeHpEffect를 쓴다
+    // 병사에게만 하는 특이한 일들, 스탯·무적·회복은 StatBoostEffect·GrantStatusEffect·ChangeHpEffect를 쓴다
 
     // 병사를 정예로 만듦
     [Serializable]
@@ -46,6 +46,26 @@ namespace WagonSystem
         public override string Describe(double scale)
         {
             return $"하나로 합쳐진다 (공격력·체력 {strength:0}배)";
+        }
+    }
+
+    // 병사를 상대 뒤로 순간이동시킴
+    [Serializable]
+    public class LeapEffect : TriggerEffect
+    {
+        /// <summary>사건을 일으킨 병사를 상대 뒤로 옮긴다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(TriggerContext context)
+        {
+            context.WagonController.Army.Leap(context.Event.Unit);
+        }
+
+        /// <summary>순간이동한다고 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return "적 뒷줄로 순간이동";
         }
     }
 

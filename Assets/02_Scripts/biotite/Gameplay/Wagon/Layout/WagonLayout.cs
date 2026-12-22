@@ -179,19 +179,9 @@ namespace WagonSystem
         public void Grow()
         {
             MendAll();
-            foreach (PlacedPart part in Board.Placed) if (HasGrowing(part.Data)) part.Growth++;
+            foreach (PlacedPart part in Board.Placed) if (part.Data.CountsRounds()) part.Growth++;
+            foreach (PlacedPart part in Board.Placed) foreach (PassiveAbility passive in part.Data.Passives) foreach (PassiveEffect effect in passive.Effects) effect.EndRound(part, Board);
             NotifyChanged();
-        }
-
-        /// <summary>판 수를 세야 하는 기물인지(판마다 쌓이는 효과나 몇 판마다 주는 골드) 확인한다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>있는지</returns>
-        private static bool HasGrowing(WagonPartData data)
-        {
-            if (data.GoldEvery > 1) return true;   // 몇 판마다 골드를 주는지 세어야 한다
-            foreach (PassiveAbility passive in data.Passives) if (passive.IsRoundCounted) return true;
-            foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
-            return false;
         }
 
         /// <summary>부서진 기물을 모두 멀쩡한 것으로 되돌린다.</summary>

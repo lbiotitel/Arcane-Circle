@@ -86,5 +86,8 @@ namespace Stats
         Piercing = 61,          // 켜지면 공격이 보호막을 무시하고 넘친 피해가 뒤로 이어짐
         HoldsFire = 62,         // 켜지면 포탑이 쏘지 않음
         SpawnsBehind = 63,      // 켜지면 병사가 적 뒷줄에서 나옴
+        BurnStacks = 64,        // 우리가 거는 화상이 겹칠 수 있는 최대
+        HealPower = 65,         // 이 기물의 능력이 채우는 체력 증가 비율
+        AbilityRepeat = 66,     // 능력이 발동할 때 효과를 더 내는 횟수
     }
 }

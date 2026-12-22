@@ -33,6 +33,7 @@ namespace UISystem
         {
             ("즉시 발동", "기다리지 않고 바로 행동한다. 포탑은 바로 쏘고, 막사는 바로 부대를 내보낸다"),
             ("즉시 출전", "소환 간격을 기다리지 않고 바로 부대를 내보낸다"),
+            ("매혹", "걸린 병사가 잠깐 자기편을 공격한다"),
         };
 
         private static readonly Regex wordPattern = BuildPattern();

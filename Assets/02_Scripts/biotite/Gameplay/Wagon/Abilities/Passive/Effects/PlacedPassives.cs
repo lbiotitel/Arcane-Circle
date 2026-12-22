@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
@@ -143,6 +144,29 @@ namespace WagonSystem
         public override string Describe(double scale)
         {
             return "맞닿은 포탑이 거는 상태이상을 같이 건다";
+        }
+    }
+
+    // 판이 끝날 때마다 무작위 룬석 하나가 한 판 더 쌓임
+    [Serializable]
+    public class GrowRunePassive : PassiveEffect
+    {
+        /// <summary>판이 끝날 때: 판마다 쌓이는 룬석 하나를 골라 누적을 1 올린다.</summary>
+        /// <param name="owner">패시브를 가진 기물</param>
+        /// <param name="board">그 기물이 놓인 바닥판</param>
+        public override void EndRound(PlacedPart owner, WagonBoard board)
+        {
+            List<PlacedPart> runes = new List<PlacedPart>();
+            foreach (PlacedPart part in board.Placed) if (part.Data.Kind == EWagonPartKind.Rune && part.Data.CountsRounds()) runes.Add(part);
+            if (runes.Count > 0) runes[Random.Range(0, runes.Count)].Growth++;
+        }
+
+        /// <summary>누적이 오른다고 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return "판마다 무작위 룬석의 누적 +1";
         }
     }
 

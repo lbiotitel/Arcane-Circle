@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Currencies;
 using Stats;
@@ -70,6 +71,16 @@ namespace WagonSystem
         public double SumStat(EStatType type)
         {
             return Layout.EffectBank.SumStat(Layout.Board, type);
+        }
+
+        /// <summary>남은 기물에 남아 있는 그 스탯 가운데 가장 큰 값을 찾는다.</summary>
+        /// <param name="type">스탯</param>
+        /// <returns>가장 큰 값, 없으면 0</returns>
+        public double MaxStat(EStatType type)
+        {
+            double best = 0d;
+            foreach (PlacedPart part in Layout.Placed) if (part.IsIntact) best = Math.Max(best, Layout.EffectBank.Of(part).Get(type));
+            return best;
         }
 
         /// <summary>놓인 기물의 몸을 찾는다.</summary>

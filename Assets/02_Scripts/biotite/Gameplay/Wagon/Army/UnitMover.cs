@@ -114,6 +114,12 @@ namespace WagonSystem
         {
         }
 
+        /// <summary>걸어갈 상대 요새 옆면을 바꾼다 (날아다니면 쓰지 않는다).</summary>
+        /// <param name="x">상대 요새 옆면의 X</param>
+        public virtual void SetSide(float x)
+        {
+        }
+
         /// <summary>대상을 때리러 갈 X를 구한다.</summary>
         /// <param name="target">때릴 대상</param>
         /// <returns>다가갈 X</returns>

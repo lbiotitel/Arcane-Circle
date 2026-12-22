@@ -78,11 +78,13 @@ namespace RunSystem.Tests
             Assert.IsFalse(holder.Has(EStatus.Burn));
         }
 
-        // 화상은 세 겹까지만 쌓인다
+        // 화상은 평소 한 겹이고, 거는 쪽이 최대 겹을 늘리면 그만큼 쌓인다
         [Test]
-        public void TryAdd_FiveBurns_CapsAtThreeStacks()
+        public void TryAdd_FiveBurns_CapsAtGivenMaxStacks()
         {
             for (int i = 0; i < 5; i++) holder.TryAdd(EStatus.Burn, 1d, this);
+            Assert.AreEqual(1, holder.Stacks(EStatus.Burn));
+            for (int i = 0; i < 5; i++) holder.TryAdd(EStatus.Burn, 1d, this, maxStacks: 3);
             Assert.AreEqual(9d, TickAll(5f), 0.001d);
         }
 
@@ -204,7 +206,7 @@ namespace RunSystem.Tests
             holder.TryAdd(EStatus.Burn, 1d, this, stacks: 10);
             holder.TryAdd(EStatus.Poison, 1d, this, stacks: 10);
             holder.TryAdd(EStatus.Slow, 0d, this, stacks: 10);
-            Assert.AreEqual(3, holder.Stacks(EStatus.Burn));
+            Assert.AreEqual(1, holder.Stacks(EStatus.Burn));
             Assert.AreEqual(10, holder.Stacks(EStatus.Poison));
             Assert.AreEqual(1, holder.Stacks(EStatus.Slow));
         }

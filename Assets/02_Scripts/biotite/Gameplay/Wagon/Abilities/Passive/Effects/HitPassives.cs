@@ -135,11 +135,13 @@ namespace WagonSystem
     [Serializable]
     public class OverhealShieldPassive : PassiveEffect
     {
-        /// <summary>회복할 때: 넘친 만큼 보호막으로 남기게 적는다.</summary>
+        [SerializeField, Range(0f, 1f)] private float maxRatio;   // 채울 수 있는 보호막 (최대 체력 비율), 0이면 제한 없음
+
+        /// <summary>회복할 때: 넘친 만큼 채울 수 있는 보호막 한도를 적는다.</summary>
         /// <param name="draft">이번 회복</param>
         public override void ModifyHeal(HealDraft draft)
         {
-            draft.IsExtraKept = true;
+            draft.ShieldLimit = Math.Max(draft.ShieldLimit, maxRatio > 0f ? draft.Target.MaxHp * maxRatio : double.PositiveInfinity);
         }
 
         /// <summary>보호막이 된다고 쓴다.</summary>
@@ -147,7 +149,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return "넘친 회복이 보호막이 된다";
+            return $"넘친 회복이 보호막이 된다{(maxRatio > 0f ? $" (최대 체력의 {maxRatio * 100f:0}%까지)" : string.Empty)}";
         }
     }
 }
