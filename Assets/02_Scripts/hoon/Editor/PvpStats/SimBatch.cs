@@ -30,7 +30,7 @@ namespace PvpStats
         /// <param name="processCount">동시에 띄울 프로세스 수</param>
         public void Start(SimSettings settings, int processCount)
         {
-            folder = $"{SimStore.BATCH_FOLDER}/{DateTime.Now:yyyyMMdd_HHmmss}_{settings.Style}";
+            folder = $"{SimStore.BATCH_FOLDER}/{DateTime.Now:yyyyMMdd_HHmmss}_{string.Join("+", settings.Styles)}";
             Directory.CreateDirectory(folder);
             workers.Clear();
             int seed = Environment.TickCount;

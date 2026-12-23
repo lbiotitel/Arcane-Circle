@@ -18,9 +18,9 @@ namespace PvpStats
         private const float ROW_HEIGHT = 28f;
         private const float CHART_MARGIN = 40f;
         private const string COMMON_NAME = "공용";   // 공용은 종족 에셋이 없어 이름을 따로 둔다
-        private static readonly string[] TABS = { "기물", "산점도", "종족", "판", "배치" };
-        private static readonly string[] SOURCES = { "서버 (유저)", "Play 시뮬 (무작위)", "Play 시뮬 (등급 우선)", "시뮬 묶음" };
-        private static readonly string[] STYLES = { "무작위", "등급 우선" };
+        private static readonly string[] TABS = { "기물", "산점도", "종족", "판", "배치", "런" };
+        private static readonly string[] SOURCES = { "서버 (유저)", "Play 시뮬 (무작위)", "Play 시뮬 (등급 우선)", "Play 시뮬 (점수형)", "시뮬 묶음" };
+        private static readonly string[] STYLES = { "무작위", "등급 우선", "점수형" };   // EBotStyle 순서
         private static readonly EFaction[] PLAYABLE = { EFaction.Orc, EFaction.Elf, EFaction.Demon, EFaction.Dwarf, EFaction.Human, EFaction.Pirate, EFaction.Undead };
         private static readonly string[] COLUMNS = { "", "이름", "종족", "등급", "선택률", "승률", "승률 차", "±", "피해 비중", "표본" };
         private static readonly float[] WIDTHS = { 32f, 170f, 70f, 60f, 70f, 70f, 70f, 60f, 80f, 60f };
@@ -30,6 +30,9 @@ namespace PvpStats
         private const int TAB_PIECES = 0;
         private const int TAB_SCATTER = 1;
         private const int TAB_LAYOUTS = 4;
+        private const float BALANCE_CHART_HEIGHT = 220f;   // 런 탭의 버틴 비율 꺾은선 높이
+        private static readonly float[] GROUP_WIDTHS = { 110f, 60f, 60f, 70f, 90f, 80f };
+        private static readonly float[] ECONOMY_WIDTHS = { 40f, 50f, 70f, 60f, 60f, 70f, 50f, 50f, 50f, 70f, 60f };
         private static readonly Color[] factionColors =
         {
             new Color(0.95f, 0.45f, 0.35f), new Color(0.45f, 0.75f, 0.95f), new Color(0.55f, 0.9f, 0.45f), new Color(0.95f, 0.8f, 0.3f),
@@ -46,6 +49,9 @@ namespace PvpStats
         [SerializeField] private string batchFolder = "";   // 통계를 볼 묶음 폴더
         private List<DuelRow> simRows = new List<DuelRow>();
         private List<RunRow> runs = new List<RunRow>();   // 시뮬 런 결과와 마지막 배치, 서버면 비어 있음
+        private List<RoundRow> rounds = new List<RoundRow>();   // 시뮬 판마다 준비·결과, 서버면 비어 있음
+        private string runStyle = "";   // 런 탭에서 볼 봇 성향, 비면 전체
+        private Vector2 balanceScroll;
         private bool batchWasRunning;
         private readonly StatsFilter filter = new StatsFilter();
         private readonly Dictionary<string, WagonPartData> pieces = new Dictionary<string, WagonPartData>();
@@ -71,7 +77,7 @@ namespace PvpStats
         private string status = "";
 
         private List<DuelRow> Rows => source == EDataSource.Server ? cache.Rows : simRows;   // 지금 고른 출처의 기록 (시뮬이면 Play 파일이나 묶음 폴더)
-        private EBotStyle SimStyle => source == EDataSource.SimRandom ? EBotStyle.Random : EBotStyle.Grade;
+        private EBotStyle SimStyle => source == EDataSource.SimRandom ? EBotStyle.Random : source == EDataSource.SimScore ? EBotStyle.Score : EBotStyle.Grade;
 
         // 통계를 볼 기록 출처
         private enum EDataSource
@@ -79,6 +85,7 @@ namespace PvpStats
             Server,      // 서버에 쌓인 유저 기록
             SimRandom,   // 무작위 봇 시뮬레이션
             SimGrade,    // 등급 우선 봇 시뮬레이션
+            SimScore,    // 점수형 봇 시뮬레이션
             Batch,       // 시뮬 빌드 묶음
         }
 
@@ -101,6 +108,10 @@ namespace PvpStats
             if (batchSettings.Factions.Count == 0)
             {
                 batchSettings.Factions.AddRange(PLAYABLE);
+            }
+            if (batchSettings.Styles.Count == 0)
+            {
+                batchSettings.Styles.Add(EBotStyle.Score);
             }
             batchWasRunning = batch.IsRunning;
             cache.Load();
@@ -206,8 +217,11 @@ namespace PvpStats
                 case 3:
                     DrawRounds();
                     break;
-                default:
+                case TAB_LAYOUTS:
                     DrawLayouts();
+                    break;
+                default:
+                    DrawRunBalance();
                     break;
             }
         }
@@ -265,6 +279,7 @@ namespace PvpStats
             {
                 status = $"저장된 기록 {cache.Rows.Count}판";
                 runs = new List<RunRow>();
+                rounds = new List<RoundRow>();
                 SelectRun(null);
             }
             else
@@ -279,6 +294,8 @@ namespace PvpStats
         {
             simRows = source == EDataSource.Batch ? SimStore.LoadFolder(batchFolder) : SimStore.Load(SimStore.PathOf(SimStyle));
             runs = source == EDataSource.Batch ? SimStore.LoadRunsFolder(batchFolder) : SimStore.LoadRuns(SimStore.PathOf(SimStyle));
+            rounds = source == EDataSource.Batch ? SimStore.LoadRoundsFolder(batchFolder) : SimStore.LoadRounds(SimStore.PathOf(SimStyle));
+            runStyle = "";
             SelectRun(null);
             status = $"시뮬 기록 {simRows.Count}판";
             dirty = true;
@@ -310,7 +327,8 @@ namespace PvpStats
                     }
                     if (GUILayout.Button("시작", GUILayout.Width(60f)))
                     {
-                        simSettings.Style = SimStyle;
+                        simSettings.Styles.Clear();
+                        simSettings.Styles.Add(SimStyle);
                         simSettings.Seed = Environment.TickCount;
                         SimLauncher.Start(simSettings);
                     }
@@ -354,6 +372,29 @@ namespace PvpStats
             }
         }
 
+        /// <summary>섞어 돌릴 봇 성향 버튼을 그린다 (하나는 꼭 남는다, 여럿이면 서로 맞붙는다).</summary>
+        /// <param name="settings">고친 성향을 담을 설정</param>
+        private void DrawStyleToggles(SimSettings settings)
+        {
+            for (int i = 0; i < STYLES.Length; i++)
+            {
+                EBotStyle style = (EBotStyle)i;
+                bool on = settings.Styles.Contains(style);
+                if (GUILayout.Toggle(on, STYLES[i], EditorStyles.miniButton, GUILayout.Width(64f)) == on)
+                {
+                    continue;
+                }
+                if (!on)
+                {
+                    settings.Styles.Add(style);
+                }
+                else if (settings.Styles.Count > 1)
+                {
+                    settings.Styles.Remove(style);
+                }
+            }
+        }
+
         /// <summary>통계를 볼 묶음 폴더를 고르는 목록을 그린다 (새것이 위).</summary>
         private void DrawBatchPopup()
         {
@@ -385,7 +426,7 @@ namespace PvpStats
             {
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    batchSettings.Style = (EBotStyle)GUILayout.Toolbar((int)batchSettings.Style, STYLES, GUILayout.Width(160f));
+                    DrawStyleToggles(batchSettings);
                     GUILayout.FlexibleSpace();
                     GUILayout.Label(SimBuilder.Exists ? $"빌드 {SimBuilder.BuiltAt}" : "빌드 없음", EditorStyles.miniLabel);
                     if (GUILayout.Button(SimBuilder.Exists ? "다시 빌드" : "빌드", GUILayout.Width(80f))
@@ -663,7 +704,7 @@ namespace PvpStats
                 {
                     Color old = GUI.backgroundColor;
                     GUI.backgroundColor = run == selectedRun ? new Color(0.45f, 0.65f, 1f) : old;
-                    string style = run.Style == EBotStyle.Random.ToString() ? "무작위" : "등급 우선";
+                    string style = StyleName(run.Style);
                     if (GUILayout.Button($"{(run.Cleared ? "★ " : "")}{FactionName(run.Faction)} · {style} · {run.Rounds}판 · 하트 {run.Hearts} · 트로피 {run.Trophies}", EditorStyles.miniButton))
                     {
                         SelectRun(run);
@@ -1082,6 +1123,168 @@ namespace PvpStats
             Color color = Color.Lerp(new Color(0.75f, 0.2f, 0.2f), new Color(0.2f, 0.65f, 0.25f), Mathf.InverseLerp(0.35f, 0.65f, rate));
             color.a = games >= filter.MinSamples ? 0.8f : 0.3f;
             return color;
+        }
+
+        /// <summary>런 탭: 종족·성향별 성적, 성향끼리 맞붙은 승률, 판마다 버틴 비율, 판별 평균 경제를 그린다.</summary>
+        private void DrawRunBalance()
+        {
+            if (source == EDataSource.Server)
+            {
+                EditorGUILayout.HelpBox("런 기록은 시뮬에만 있습니다. 출처를 시뮬로 바꿔 주세요.", MessageType.Info);
+                return;
+            }
+            if (runs.Count == 0)
+            {
+                EditorGUILayout.HelpBox("이 기록에는 끝난 런이 없습니다.", MessageType.Info);
+                return;
+            }
+            List<string> styles = new List<string>();
+            foreach (RunRow run in runs)
+            {
+                if (!styles.Contains(run.Style))
+                {
+                    styles.Add(run.Style);
+                }
+            }
+            if (styles.Count > 1)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    GUILayout.Label("성향", GUILayout.Width(40f));
+                    if (GUILayout.Toggle(runStyle == "", "전체", EditorStyles.miniButton, GUILayout.Width(64f)))
+                    {
+                        runStyle = "";
+                    }
+                    foreach (string style in styles)
+                    {
+                        if (GUILayout.Toggle(runStyle == style, StyleName(style), EditorStyles.miniButton, GUILayout.Width(64f)))
+                        {
+                            runStyle = style;
+                        }
+                    }
+                    GUILayout.FlexibleSpace();
+                }
+            }
+            List<RunRow> shownRuns = runs.FindAll(run => (filter.Version == "" || run.Version == filter.Version) && (filter.Faction == "" || run.Faction == filter.Faction)
+                && (runStyle == "" || run.Style == runStyle));
+            List<RoundRow> shownRounds = rounds.FindAll(row => (filter.Faction == "" || row.Faction == filter.Faction) && (runStyle == "" || row.Style == runStyle)
+                && row.Round >= filter.MinRound && row.Round <= filter.MaxRound);
+            balanceScroll = EditorGUILayout.BeginScrollView(balanceScroll);
+            EditorGUILayout.LabelField($"종족별 (런 {shownRuns.Count}개)", EditorStyles.boldLabel);
+            DrawGroupTable("종족", RunBalance.ByGroup(shownRuns, run => run.Faction), FactionName, RunBalance.Summarize("전체", shownRuns));
+            if (styles.Count > 1)
+            {
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField("성향별 (버전·종족 거르기만 적용)", EditorStyles.boldLabel);
+                List<RunRow> byVersion = runs.FindAll(run => (filter.Version == "" || run.Version == filter.Version) && (filter.Faction == "" || run.Faction == filter.Faction));
+                DrawGroupTable("성향", RunBalance.ByGroup(byVersion, run => run.Style), StyleName, null);
+                EditorGUILayout.LabelField("성향끼리 맞붙은 승률 (봇 사다리: 새 봇이 50%를 넘어야 나아진 것)", EditorStyles.boldLabel);
+                foreach (StyleMatchup pair in RunBalance.HeadToHead(Rows, runs))
+                {
+                    EditorGUILayout.LabelField($"{StyleName(pair.Style)} → {StyleName(pair.Opponent)} : 승률 {Percent(pair.WinRate)} ({pair.Games}판)");
+                }
+            }
+            EditorGUILayout.Space();
+            DrawSurvival(shownRuns);
+            EditorGUILayout.Space();
+            DrawEconomy(shownRounds);
+            EditorGUILayout.EndScrollView();
+        }
+
+        /// <summary>런 묶음 성적 표를 그린다.</summary>
+        /// <param name="title">첫 칸 머리글</param>
+        /// <param name="groups">묶음마다 성적</param>
+        /// <param name="nameOf">묶음 이름을 보여 줄 글로</param>
+        /// <param name="total">맨 아래 합계 줄, 없으면 null</param>
+        private void DrawGroupTable(string title, List<RunGroupStat> groups, Func<string, string> nameOf, RunGroupStat total)
+        {
+            DrawTextRow(GROUP_WIDTHS, true, title, "런", "클리어", "클리어율", "평균 트로피", "평균 판");
+            foreach (RunGroupStat group in groups)
+            {
+                DrawTextRow(GROUP_WIDTHS, false, nameOf(group.Name), group.Runs.ToString(), group.Cleared.ToString(), Percent(group.ClearRate), group.AvgTrophies.ToString("0.0"), group.AvgRounds.ToString("0.0"));
+            }
+            if (total != null)
+            {
+                DrawTextRow(GROUP_WIDTHS, true, total.Name, total.Runs.ToString(), total.Cleared.ToString(), Percent(total.ClearRate), total.AvgTrophies.ToString("0.0"), total.AvgRounds.ToString("0.0"));
+            }
+        }
+
+        /// <summary>종족마다 판별로 아직 탈락하지 않은 런 비율 꺾은선과 범례를 그린다.</summary>
+        /// <param name="shownRuns">거른 런 기록</param>
+        private void DrawSurvival(List<RunRow> shownRuns)
+        {
+            EditorGUILayout.LabelField("판마다 버틴 비율 (어느 판에서 런이 무너지는지, 클리어는 끝까지 버틴 것)", EditorStyles.boldLabel);
+            int maxRound = 1;
+            List<string> factions = new List<string>();
+            foreach (RunRow run in shownRuns)
+            {
+                maxRound = Mathf.Max(maxRound, run.Rounds);
+                if (!factions.Contains(run.Faction))
+                {
+                    factions.Add(run.Faction);
+                }
+            }
+            factions.Sort(string.CompareOrdinal);
+            List<(Color color, List<Vector2> points)> series = new List<(Color color, List<Vector2> points)>();
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                for (int i = 0; i < factions.Count; i++)
+                {
+                    string faction = factions[i];
+                    Color color = factionColors[i % factionColors.Length];
+                    series.Add((color, RunBalance.Survival(shownRuns.FindAll(run => run.Faction == faction), maxRound)));
+                    Color old = GUI.contentColor;
+                    GUI.contentColor = color;
+                    GUILayout.Label("■ " + FactionName(faction), GUILayout.ExpandWidth(false));
+                    GUI.contentColor = old;
+                }
+                GUILayout.FlexibleSpace();
+            }
+            Rect area = GUILayoutUtility.GetRect(0f, BALANCE_CHART_HEIGHT, GUILayout.ExpandWidth(true));
+            Rect chart = new Rect(area.x + CHART_MARGIN, area.y + 6f, area.width - CHART_MARGIN * 2f, area.height - 30f);
+            StatsChart.Lines(chart, series, maxRound);
+            GUI.Label(new Rect(chart.x, chart.yMax + 4f, chart.width, 18f), $"판 1 ~ {maxRound} →   세로 = 아직 하트가 남은 런 비율", EditorStyles.miniLabel);
+        }
+
+        /// <summary>판별 평균 경제·배치 표를 그린다 (판 기록이 없는 예전 기록이면 안내만).</summary>
+        /// <param name="shownRounds">거른 판 기록</param>
+        private void DrawEconomy(List<RoundRow> shownRounds)
+        {
+            EditorGUILayout.LabelField("판별 평균 (준비를 마친 때, 골드는 준비 시작에 받은 것 포함)", EditorStyles.boldLabel);
+            if (shownRounds.Count == 0)
+            {
+                EditorGUILayout.LabelField("판 기록이 없습니다 (판 기록을 넣기 전에 돌린 시뮬).", EditorStyles.miniLabel);
+                return;
+            }
+            DrawTextRow(ECONOMY_WIDTHS, true, "판", "표본", "시작 골드", "사용", "남김", "다시 뽑기", "판 수", "합체", "빈 칸", "배치 점수", "승률");
+            foreach (RoundEconomy row in RunBalance.ByRound(shownRounds))
+            {
+                DrawTextRow(ECONOMY_WIDTHS, false, row.Round.ToString(), row.Samples.ToString(), row.GoldStart.ToString("0.0"), row.GoldSpent.ToString("0.0"), row.GoldLeft.ToString("0.0"),
+                    row.Rerolls.ToString("0.0"), row.Sold.ToString("0.0"), row.Fusions.ToString("0.00"), row.CellsFree.ToString("0.0"), row.BoardScore.ToString("0.0"), Percent(row.WinRate));
+            }
+        }
+
+        /// <summary>정해진 폭의 칸에 글을 한 줄 그린다.</summary>
+        /// <param name="widths">칸 폭</param>
+        /// <param name="bold">머리글처럼 굵게</param>
+        /// <param name="cells">칸 글</param>
+        private static void DrawTextRow(float[] widths, bool bold, params string[] cells)
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                for (int i = 0; i < cells.Length && i < widths.Length; i++)
+                {
+                    GUILayout.Label(cells[i], bold ? EditorStyles.boldLabel : EditorStyles.label, GUILayout.Width(widths[i]));
+                }
+            }
+        }
+
+        /// <summary>봇 성향 이름을 한글로 바꾼다.</summary>
+        /// <param name="style">EBotStyle 이름</param>
+        /// <returns>한글 이름, 모르면 그대로</returns>
+        private static string StyleName(string style)
+        {
+            return Enum.TryParse(style, out EBotStyle parsed) && (int)parsed < STYLES.Length ? STYLES[(int)parsed] : style;
         }
 
         /// <summary>종족 영어 이름을 한글 이름으로 바꾼다.</summary>
