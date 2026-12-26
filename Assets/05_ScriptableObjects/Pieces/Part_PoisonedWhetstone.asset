@@ -15,8 +15,8 @@ MonoBehaviour:
   id: poisoned_whetstone
   displayName: "\uB3C5 \uBC14\uB978 \uC22B\uB3CC"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uD06C\uB9AC\uD2F0\uCEEC
-    \uD655\uB960 +8% ; \uCE58\uBA85\uD0C0\uAC00 \uB0A0 \uB54C\uB9C8\uB2E4: \uBD80\uC2DD\uC744
+  description: "\u2605 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960
+    +8% ; \uCE58\uBA85\uD0C0\uAC00 \uB0A0 \uB54C\uB9C8\uB2E4: \uBD80\uC2DD\uC744
     \uAC74\uB2E4"
   price: 2
   prefab: {fileID: 0}

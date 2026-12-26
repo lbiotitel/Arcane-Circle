@@ -15,9 +15,8 @@ MonoBehaviour:
   id: rune_engraver
   displayName: "\uB8EC \uAC01\uC778\uC0AC"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uB8EC\uC11D\uC774 3\uAC1C \uC774\uC0C1\uC774\uBA74:
-    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825\xB7\uACF5\uACA9 \uC18D\uB3C4
-    +25%"
+  description: "\u2605 \uB8EC\uC11D\uC774 3\uAC1C \uC774\uC0C1\uC774\uBA74: \u2605
+    \uD3EC\uD0D1 \uACF5\uACA9\uB825\xB7\uACF5\uACA9 \uC18D\uB3C4 +25%"
   price: 4
   prefab: {fileID: 0}
   faction: 4

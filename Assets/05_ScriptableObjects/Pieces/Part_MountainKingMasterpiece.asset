@@ -15,8 +15,8 @@ MonoBehaviour:
   id: mountain_king_masterpiece
   displayName: "\uC0B0\uC655\uC758 \uAC78\uC791"
   grade: 4
-  description: "\uB9DE\uB2FF\uC740 \uAC00\uC7A5 \uBE44\uC2FC \uD3EC\uD0D1: \uB2A5\uB825\uC744
-    2\uBC88 \uBC1C\uB3D9 ; \uB9DE\uB2FF\uC740 \uB8EC\uC11D: \uB204\uC801 +100%"
+  description: "\u2605 \uAC00\uC7A5 \uBE44\uC2FC \uD3EC\uD0D1: \uB2A5\uB825\uC744
+    2\uBC88 \uBC1C\uB3D9 ; \u2605 \uB8EC\uC11D: \uB204\uC801 +100%"
   price: 10
   prefab: {fileID: 0}
   faction: 4

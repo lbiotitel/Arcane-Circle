@@ -15,8 +15,8 @@ MonoBehaviour:
   id: steel_bulwark
   displayName: "\uAC15\uCCA0 \uC694\uC0C8\uBCBD"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC774 10\uBC88 \uACF5\uACA9\uD560
-    \uB54C\uB9C8\uB2E4: \uC790\uAE30 \uBCF4\uD638\uB9C9 8"
+  description: "\u2605 \uD3EC\uD0D1\uC774 10\uBC88 \uACF5\uACA9\uD560 \uB54C\uB9C8\uB2E4:
+    \uC790\uAE30 \uBCF4\uD638\uB9C9 8"
   price: 4
   prefab: {fileID: 0}
   faction: 4

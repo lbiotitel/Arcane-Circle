@@ -15,8 +15,8 @@ MonoBehaviour:
   id: wrestling_pit
   displayName: "\uC528\uB984\uD130"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300
-    \uCCB4\uB825\uC758 4%\uB9CC\uD07C \uACF5\uACA9 \uD53C\uD574 \uCD94\uAC00"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300 \uCCB4\uB825\uC758
+    4%\uB9CC\uD07C \uACF5\uACA9 \uD53C\uD574 \uCD94\uAC00"
   price: 4
   prefab: {fileID: 0}
   faction: 1

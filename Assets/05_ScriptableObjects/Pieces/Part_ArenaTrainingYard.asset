@@ -15,9 +15,8 @@ MonoBehaviour:
   id: arena_training_yard
   displayName: "\uD22C\uAE30\uC7A5 \uD6C8\uB828\uC18C"
   grade: 2
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: 10\uCD08 \uB118\uAC8C
-    \uC0B4\uC544\uB0A8\uC73C\uBA74 \uC815\uC608\uAC00 \uB41C\uB2E4 (\uACF5\uACA9\uB825\xB7\uCCB4\uB825
-    2\uBC30)"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: 10\uCD08 \uB118\uAC8C \uC0B4\uC544\uB0A8\uC73C\uBA74
+    \uC815\uC608\uAC00 \uB41C\uB2E4 (\uACF5\uACA9\uB825\xB7\uCCB4\uB825 2\uBC30)"
   price: 6
   prefab: {fileID: 0}
   faction: 1

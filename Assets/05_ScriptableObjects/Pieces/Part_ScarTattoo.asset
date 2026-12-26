@@ -15,9 +15,8 @@ MonoBehaviour:
   id: scar_tattoo
   displayName: "\uD749\uD130 \uBB38\uC2E0"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC774 \uCCB4\uB825\uC744 30 \uC783\uC744
-    \uB54C\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825
-    +5% (\uB300\uACB0 \uB3D9\uC548)"
+  description: "\u2605 \uAE30\uBB3C\uC774 \uCCB4\uB825\uC744 30 \uC783\uC744 \uB54C\uB9C8\uB2E4:
+    \u2605 \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825 +5% (\uB300\uACB0 \uB3D9\uC548)"
   price: 4
   prefab: {fileID: 0}
   faction: 1

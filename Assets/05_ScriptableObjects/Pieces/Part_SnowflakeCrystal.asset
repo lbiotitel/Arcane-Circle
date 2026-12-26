@@ -15,7 +15,7 @@ MonoBehaviour:
   id: snowflake_crystal
   displayName: "\uB208\uAF43 \uC218\uC815"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC774 4\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4:
+  description: "\u2605 \uD3EC\uD0D1\uC774 4\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4:
     \uB454\uD654\uB97C \uAC74\uB2E4"
   price: 4
   prefab: {fileID: 0}

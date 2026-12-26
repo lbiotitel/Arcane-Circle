@@ -15,8 +15,8 @@ MonoBehaviour:
   id: steam_engine
   displayName: "\uC99D\uAE30 \uC5D4\uC9C4"
   grade: 1
-  description: "\uCD08\uB2F9 \uD589\uB3D9\uB825 \uD68C\uBCF5 +0.5 ; \uB9DE\uB2FF\uC740
-    \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uACF5\uACA9 \uC18D\uB3C4 +5%"
+  description: "\uCD08\uB2F9 \uD589\uB3D9\uB825 \uD68C\uBCF5 +0.5 ; \u2605 \uD3EC\uD0D1\xB7\uB9C9\uC0AC:
+    \uACF5\uACA9 \uC18D\uB3C4 +5%"
   price: 4
   prefab: {fileID: 0}
   faction: 0

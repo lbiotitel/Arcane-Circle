@@ -15,8 +15,8 @@ MonoBehaviour:
   id: windflower_garden
   displayName: "\uBC14\uB78C\uAF43 \uD654\uC6D0"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC774 8\uBC88 \uACF5\uACA9\uD560
-    \uB54C\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uC7A5\uAC11 \uD68C\uD53C +10% (3\uCD08)"
+  description: "\u2605 \uD3EC\uD0D1\uC774 8\uBC88 \uACF5\uACA9\uD560 \uB54C\uB9C8\uB2E4:
+    \u2605 \uC7A5\uAC11 \uD68C\uD53C +10% (3\uCD08)"
   price: 4
   prefab: {fileID: 0}
   faction: 2

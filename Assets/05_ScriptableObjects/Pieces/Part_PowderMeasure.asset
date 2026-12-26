@@ -15,7 +15,7 @@ MonoBehaviour:
   id: powder_measure
   displayName: "\uD654\uC57D \uC815\uB7C9\uAE30"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC758 3\uBC88\uC9F8 \uACF5\uACA9\uB9C8\uB2E4:
+  description: "\u2605 \uD3EC\uD0D1\uC758 3\uBC88\uC9F8 \uACF5\uACA9\uB9C8\uB2E4:
     \uD53C\uD574 +80%"
   price: 4
   prefab: {fileID: 0}

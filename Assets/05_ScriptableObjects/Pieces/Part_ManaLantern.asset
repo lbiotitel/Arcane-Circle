@@ -15,8 +15,8 @@ MonoBehaviour:
   id: mana_lantern
   displayName: "\uB9C8\uB098 \uCD08\uB871"
   grade: 0
-  description: "\uCD5C\uB300 \uD589\uB3D9\uB825 +2 ; \uB9DE\uB2FF\uC740 \uD3EC\uD0D1:
-    \uACF5\uACA9\uB825 +5%"
+  description: "\uCD5C\uB300 \uD589\uB3D9\uB825 +2 ; \u2605 \uD3EC\uD0D1: \uACF5\uACA9\uB825
+    +5%"
   price: 2
   prefab: {fileID: 0}
   faction: 5

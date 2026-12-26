@@ -15,8 +15,8 @@ MonoBehaviour:
   id: spring_winder
   displayName: "\uD0DC\uC5FD \uAC10\uAC1C"
   grade: 0
-  description: "5\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uD558\uB098
-    \uC989\uC2DC \uBC1C\uB3D9"
+  description: "5\uCD08\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uD558\uB098 \uC989\uC2DC
+    \uBC1C\uB3D9"
   price: 2
   prefab: {fileID: 0}
   faction: 4

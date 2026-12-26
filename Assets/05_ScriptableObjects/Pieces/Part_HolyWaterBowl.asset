@@ -15,7 +15,7 @@ MonoBehaviour:
   id: holy_water_bowl
   displayName: "\uC131\uC218 \uADF8\uB987"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC774 \uD68C\uBCF5\uB420 \uB54C\uB9C8\uB2E4:
+  description: "\u2605 \uAE30\uBB3C\uC774 \uD68C\uBCF5\uB420 \uB54C\uB9C8\uB2E4:
     \uBC1B\uB294 \uD53C\uD574 -10% (2\uCD08)"
   price: 2
   prefab: {fileID: 0}

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: parts_box
   displayName: "\uBD80\uD488 \uC0C1\uC790"
   grade: 0
-  description: "5\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825
-    +4% (\uB300\uACB0 \uB3D9\uC548)"
+  description: "5\uCD08\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uACF5\uACA9\uB825 +4% (\uB300\uACB0
+    \uB3D9\uC548)"
   price: 2
   prefab: {fileID: 0}
   faction: 4

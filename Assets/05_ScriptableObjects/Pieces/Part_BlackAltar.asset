@@ -15,8 +15,8 @@ MonoBehaviour:
   id: black_altar
   displayName: "\uAC80\uC740 \uC81C\uB2E8"
   grade: 0
-  description: "\uB300\uACB0 \uC2DC\uC791 \uC2DC: \uB9DE\uB2FF\uC740 \uAC00\uC7A5
-    \uC2FC \uAE30\uBB3C\uC744 \uBD80\uC218\uACE0 \uD589\uB3D9\uB825 5 \uD68C\uBCF5"
+  description: "\uB300\uACB0 \uC2DC\uC791 \uC2DC: \u2605 \uAE30\uBB3C \uD558\uB098\uB97C
+    \uBD80\uC218\uACE0 \uD589\uB3D9\uB825 5 \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 3

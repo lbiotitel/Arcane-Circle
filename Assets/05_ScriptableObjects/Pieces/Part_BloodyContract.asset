@@ -15,9 +15,8 @@ MonoBehaviour:
   id: bloody_contract
   displayName: "\uD53C \uBB3B\uC740 \uACC4\uC57D\uC11C"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uACF5\uACA9\uB825
-    +20% ; \uB300\uACB0 \uC2DC\uC791 \uC2DC: \uB9DE\uB2FF\uC740 \uAE30\uBB3C \uCCB4\uB825
-    10% \uC783\uC74C"
+  description: "\u2605 \uD3EC\uD0D1\xB7\uB9C9\uC0AC: \uACF5\uACA9\uB825 +20% ; \uB300\uACB0
+    \uC2DC\uC791 \uC2DC: \u2605 \uAE30\uBB3C \uCCB4\uB825 10% \uC783\uC74C"
   price: 2
   prefab: {fileID: 0}
   faction: 3

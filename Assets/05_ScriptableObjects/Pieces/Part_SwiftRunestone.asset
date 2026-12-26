@@ -15,8 +15,8 @@ MonoBehaviour:
   id: swift_runestone
   displayName: "\uC9C8\uC8FC\uC758 \uB8EC\uC11D"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9 \uC18D\uB3C4 +1.5%
-    (\uD310\uB9C8\uB2E4 \uB204\uC801)"
+  description: "\u2605 \uD3EC\uD0D1: \uACF5\uACA9 \uC18D\uB3C4 +1.5% (\uD310\uB9C8\uB2E4
+    \uB204\uC801)"
   price: 4
   prefab: {fileID: 0}
   faction: 4

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: coolant_barrel
   displayName: "\uB0C9\uAC01\uC218 \uD1B5"
   grade: 0
-  description: "5\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uAE30\uBB3C \uCCB4\uB825
-    5% \uD68C\uBCF5 ; \uCD5C\uB300 \uD589\uB3D9\uB825 +1"
+  description: "5\uCD08\uB9C8\uB2E4: \u2605 \uAE30\uBB3C \uCCB4\uB825 5% \uD68C\uBCF5
+    ; \uCD5C\uB300 \uD589\uB3D9\uB825 +1"
   price: 2
   prefab: {fileID: 0}
   faction: 4

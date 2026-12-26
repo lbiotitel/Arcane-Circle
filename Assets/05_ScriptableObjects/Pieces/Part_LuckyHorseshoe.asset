@@ -15,9 +15,8 @@ MonoBehaviour:
   id: lucky_horseshoe
   displayName: "\uD589\uC6B4\uC758 \uD3B8\uC790"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC758 \uD655\uB960 \uD6A8\uACFC:
-    \uD655\uB960 +10% ; \uC8FC\uC0AC\uC704\uAC00 1\uC774\uBA74: \uD55C \uBC88 \uB2E4\uC2DC
-    \uAD74\uB9B0\uB2E4"
+  description: "\u2605 \uAE30\uBB3C\uC758 \uD655\uB960 \uD6A8\uACFC: \uD655\uB960
+    +10% ; \uC8FC\uC0AC\uC704\uAC00 1\uC774\uBA74: \uD55C \uBC88 \uB2E4\uC2DC \uAD74\uB9B0\uB2E4"
   price: 2
   prefab: {fileID: 0}
   faction: 6

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: turret_assembly
   displayName: "\uD3EC\uD0D1 \uC870\uB9BD\uC18C"
   grade: 1
-  description: "10\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uBAA8\uB450
-    2\uBC88 \uC989\uC2DC \uBC1C\uB3D9"
+  description: "10\uCD08\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uBAA8\uB450 2\uBC88 \uC989\uC2DC
+    \uBC1C\uB3D9"
   price: 4
   prefab: {fileID: 0}
   faction: 4

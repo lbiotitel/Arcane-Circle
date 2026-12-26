@@ -15,8 +15,8 @@ MonoBehaviour:
   id: blood_chalice
   displayName: "\uD53C\uC758 \uC794"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC774 \uC900 \uD53C\uD574\uC758 4%\uB9CC\uD07C:
-    \uB9DE\uB2FF\uC740 \uAE30\uBB3C \uCCB4\uB825 \uD68C\uBCF5"
+  description: "\u2605 \uD3EC\uD0D1\uC774 \uC900 \uD53C\uD574\uC758 4%\uB9CC\uD07C:
+    \u2605 \uAE30\uBB3C \uCCB4\uB825 \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 7

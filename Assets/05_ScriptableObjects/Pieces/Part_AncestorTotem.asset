@@ -15,9 +15,9 @@ MonoBehaviour:
   id: ancestor_totem
   displayName: "\uC870\uC0C1 \uD1A0\uD15C"
   grade: 3
-  description: "\uAC19\uC740 \uC904 \uD1A0\uD15C: \uB2A5\uB825 \uC218\uCE58 +60%
-    ; \uC6B0\uB9AC \uBCD1\uC0AC 20\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uC870\uC0C1
-    \uC815\uB839 2\uBA85 \uC18C\uD658"
+  description: "\u2605 \uD1A0\uD15C: \uB2A5\uB825 \uC218\uCE58 +60% ; \uC6B0\uB9AC
+    \uBCD1\uC0AC 20\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uC870\uC0C1 \uC815\uB839
+    2\uBA85 \uC18C\uD658"
   price: 8
   prefab: {fileID: 0}
   faction: 1

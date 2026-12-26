@@ -15,8 +15,8 @@ MonoBehaviour:
   id: fairy_pond
   displayName: "\uC694\uC815 \uC5F0\uBABB"
   grade: 2
-  description: "\uC8FC\uBCC0 8\uCE78 \uAE30\uBB3C\uC774 \uD68C\uD53C\uD558\uAC70\uB098
-    \uD68C\uBCF5\uD560 \uB54C\uB9C8\uB2E4: \uD589\uB3D9\uB825 0.3 \uD68C\uBCF5"
+  description: "\u2605 \uAE30\uBB3C\uC774 \uD68C\uD53C\uD558\uAC70\uB098 \uD68C\uBCF5\uD560
+    \uB54C\uB9C8\uB2E4: \uD589\uB3D9\uB825 0.3 \uD68C\uBCF5"
   price: 6
   prefab: {fileID: 0}
   faction: 2

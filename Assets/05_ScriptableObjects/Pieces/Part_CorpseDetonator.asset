@@ -15,8 +15,8 @@ MonoBehaviour:
   id: corpse_detonator
   displayName: "\uC2DC\uCCB4 \uD3ED\uD30C \uC7A5\uCE58"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC\uAC00 \uC8FD\uC744
-    \uB54C\uB9C8\uB2E4: \uADF8 \uC790\uB9AC\uC5D0 \uD3ED\uBC1C (\uD53C\uD574 200%)"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC\uAC00 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
+    \uADF8 \uC790\uB9AC\uC5D0 \uD3ED\uBC1C (\uD53C\uD574 200%)"
   price: 4
   prefab: {fileID: 0}
   faction: 7

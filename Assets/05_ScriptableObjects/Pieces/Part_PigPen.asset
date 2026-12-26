@@ -15,8 +15,8 @@ MonoBehaviour:
   id: pig_pen
   displayName: "\uB3FC\uC9C0 \uC6B0\uB9AC"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300
-    \uCCB4\uB825 +20%"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300 \uCCB4\uB825
+    +20%"
   price: 2
   prefab: {fileID: 0}
   faction: 1

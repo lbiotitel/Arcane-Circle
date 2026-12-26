@@ -15,8 +15,8 @@ MonoBehaviour:
   id: bonfire_altar
   displayName: "\uBAA8\uB2E5\uBD88 \uC81C\uB2E8"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC\uAC00 4\uBC88
-    \uB9DE\uD790 \uB54C\uB9C8\uB2E4: \uD654\uC0C1\uC744 \uAC74\uB2E4"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC\uAC00 4\uBC88 \uB9DE\uD790
+    \uB54C\uB9C8\uB2E4: \uD654\uC0C1\uC744 \uAC74\uB2E4"
   price: 2
   prefab: {fileID: 0}
   faction: 1

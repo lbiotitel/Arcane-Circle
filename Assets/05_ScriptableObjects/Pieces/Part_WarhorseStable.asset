@@ -15,8 +15,8 @@ MonoBehaviour:
   id: warhorse_stable
   displayName: "\uAD70\uB9C8 \uB9C8\uAD6C\uAC04"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9
-    \uC18D\uB3C4 +30%, \uCCAB \uACF5\uACA9 \uD53C\uD574 +50%"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9 \uC18D\uB3C4
+    +30%, \uCCAB \uACF5\uACA9 \uD53C\uD574 +50%"
   price: 2
   prefab: {fileID: 0}
   faction: 5

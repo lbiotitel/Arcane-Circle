@@ -15,8 +15,8 @@ MonoBehaviour:
   id: master_workbench
   displayName: "\uC7A5\uC778\uC758 \uC791\uC5C5\uB300"
   grade: 2
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC774 \uD558\uB098\uBFD0\uC774\uBA74:
-    \uADF8 \uAE30\uBB3C\uC758 \uB2A5\uB825 \uC218\uCE58 +60%"
+  description: "\u2605 \uAE30\uBB3C\uC774 \uD558\uB098\uBFD0\uC774\uBA74: \uADF8
+    \uAE30\uBB3C\uC758 \uB2A5\uB825 \uC218\uCE58 +60%"
   price: 6
   prefab: {fileID: 0}
   faction: 4

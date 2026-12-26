@@ -15,8 +15,7 @@ MonoBehaviour:
   id: power_runestone
   displayName: "\uD798\uC758 \uB8EC\uC11D"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +2% (\uD310\uB9C8\uB2E4
-    \uB204\uC801)"
+  description: "\u2605 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +2% (\uD310\uB9C8\uB2E4 \uB204\uC801)"
   price: 2
   prefab: {fileID: 0}
   faction: 4

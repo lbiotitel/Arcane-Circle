@@ -15,9 +15,8 @@ MonoBehaviour:
   id: matchbox
   displayName: "\uC131\uB0E5 \uC0C1\uC790"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 #\uD3ED\uBC1C\uC774 \uD130\uC9C8 \uB54C\uB9C8\uB2E4:
-    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9 \uC18D\uB3C4 +10% (4\uCD08, \uCD5C\uB300
-    +40%)"
+  description: "\u2605 #\uD3ED\uBC1C\uC774 \uD130\uC9C8 \uB54C\uB9C8\uB2E4: \u2605
+    \uD3EC\uD0D1 \uACF5\uACA9 \uC18D\uB3C4 +10% (4\uCD08, \uCD5C\uB300 +40%)"
   price: 2
   prefab: {fileID: 0}
   faction: 6

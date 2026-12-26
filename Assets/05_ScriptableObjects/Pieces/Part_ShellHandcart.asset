@@ -15,8 +15,8 @@ MonoBehaviour:
   id: shell_handcart
   displayName: "\uD3EC\uD0C4 \uC190\uC218\uB808"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC758 \uCC98\uC74C 3\uBC88 \uACF5\uACA9:
-    \uD53C\uD574 +60%"
+  description: "\u2605 \uD3EC\uD0D1\uC758 \uCC98\uC74C 3\uBC88 \uACF5\uACA9: \uD53C\uD574
+    +60%"
   price: 2
   prefab: {fileID: 0}
   faction: 5

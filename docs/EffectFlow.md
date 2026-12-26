@@ -95,7 +95,7 @@ EffectAccount (통장)
  ◆── effects                   걸린 효과와 그것을 준 기물, 배율
  ◆── stats                     기물에만 남는 숫자 (피해 한도, 부대 인원 …)
  ◆── StatBoosts                사건으로 쌓인 강화
-      Power, Aim, Mimicked     효과가 바꾼 성질
+      Power, Aim               효과가 바꾼 성질
       Get(종류)                              숫자를 읽는다
       ModifyAttack, ModifyHit, ModifyHeal    걸린 효과들이 쪽지를 고치게 한다
 
@@ -162,9 +162,7 @@ internal void Add(PlacedPart part)
 public void RefreshPassives(WagonBoard board)
 {
     foreach (PlacedPart part in board.Placed) Of(part).ClearPassives();
-    AttachEffects(board, EEffectStep.Reach);
     AttachEffects(board, EEffectStep.Power);
-    foreach (PlacedPart part in board.Placed) if (IsMimic(part.Data)) Of(part).Mimicked = FindMimicked(board, part);
     AttachEffects(board, EEffectStep.Normal);
     foreach (PlacedPart part in board.Placed) RefreshPartStats(board, part);
 }
@@ -175,11 +173,9 @@ public void RefreshPassives(WagonBoard board)
 
 **왜 순서가 있나?**
 
-"맞닿은 범위를 넓힌다"를 나중에 하면, 다른 기물들이 좁은 범위로 이미 계산을 끝낸 뒤다.
-
 "수치 +50%"를 나중에 하면, 이미 원래 수치로 더해진 뒤다.
 
-그래서 **범위(Reach) → 배율(Power) → 따라 하기 → 나머지(Normal)** 순서다.
+그래서 **배율(Power) → 나머지(Normal)** 순서다.
 
 
 ### 누가 누구에게 주는지 찾는다
@@ -200,7 +196,7 @@ if (giver.PartDuelState.IsBroken) continue;
 
 ## 4. 예시 하나: 스탯 효과
 
-**수호석**: "맞닿은 기물이 한 번에 받는 피해가 최대 15"
+**수호석**: "★ 기물이 한 번에 받는 피해가 최대 15"
 
 
 ### 그림
@@ -214,7 +210,7 @@ if (giver.PartDuelState.IsBroken) continue;
               v
    WagonLayout.NotifyChanged ─> EffectBank.RefreshPassives
                                        |
-                                       |  포탑이 수호석과 맞닿아 있나?  예
+                                       |  포탑이 수호석의 별 칸에 있나?  예
                                        v
                               포탑의 통장에  DamageCap = 15
 
@@ -233,7 +229,7 @@ if (giver.PartDuelState.IsBroken) continue;
 ### ① 에셋에 적힌 것
 
 ```
-PassiveAbility   area = 맞닿은 (Adjacent)
+PassiveAbility   area = 별 칸 (Star)
 StatPassiveEffect  stat = DamageCap +15,  isPowerIgnored = 켬
 ```
 
@@ -303,7 +299,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 ## 5. 예시 둘: 사건 효과
 
-**전투 식량**: "맞닿은 막사의 병사가 나오면 4초 동안 속도 ×1.5"
+**전투 식량**: "★ 막사의 병사가 나오면 4초 동안 속도 ×1.5"
 
 
 ### 그림
@@ -323,7 +319,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
         |
         |-- 대장간      "10초마다"인데?                 아니오, 넘어간다
         |-- 불꽃 제단   "기물이 부서지면"인데?          아니오, 넘어간다
-        +-- 전투 식량   "맞닿은 막사의 병사가 나오면"   맞다!
+        +-- 전투 식량   "★ 막사의 병사가 나오면"   맞다!
                               |
                               v
                       StatBoostEffect.Apply
@@ -340,7 +336,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 ### ① 에셋에 적힌 것
 
 ```
-TriggerAbility    trigger = UnitSpawned    triggerArea = 맞닿은    triggerKinds = 막사
+TriggerAbility    trigger = UnitSpawned    triggerArea = 별 칸    triggerKinds = 막사
                   isUnitTargeted = 켬      기물이 아니라 그 병사에게
                   isQuiet = 켬             조용히
 StatBoostEffect   stat = ActionSpeed ×1.5,  duration = 4
@@ -699,7 +695,7 @@ public class LuckyGuardPassiveEffect : PassiveEffect
 | SquadSize, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 스탯 |
 | Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 스탯 |
 | HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassiveEffect` (+ 이동 속도, `SpawnsBehind`) | 스탯(성질) |
-| PowerUp, Mimic, ShareStatus, SellGrow | `AbilityPowerPassiveEffect`, `CopyNeighborPassiveEffect`, `BorrowStatusPassiveEffect`, `SellPriceGrowthPassiveEffect` (`PlacedPassiveEffects.cs`) | 스탯(성질) |
+| PowerUp, ShareStatus, SellGrow | `AbilityPowerPassiveEffect`, `BorrowStatusPassiveEffect`, `SellPriceGrowthPassiveEffect` (`PlacedPassiveEffects.cs`) | 스탯(성질) |
 | SpawnGuard, Sprint, Veteran, Gather | 능력 "병사가 나오면 …" | 사건 |
 | DreadAura | 능력 "0.5초마다 …" | 사건 |
 | BloodPay, SelfDestruct, Overheat | `ModifyAttack` | 순간 고치기 |

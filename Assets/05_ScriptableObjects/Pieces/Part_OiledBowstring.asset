@@ -15,7 +15,7 @@ MonoBehaviour:
   id: oiled_bowstring
   displayName: "\uAE30\uB984\uCE60\uD55C \uD65C\uC2DC\uC704"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC758 \uCE58\uBA85\uD0C0: \uD589\uB3D9\uB825\uC744
+  description: "\u2605 \uD3EC\uD0D1\uC758 \uCE58\uBA85\uD0C0: \uD589\uB3D9\uB825\uC744
     \uC4F0\uC9C0 \uC54A\uB294\uB2E4"
   price: 2
   prefab: {fileID: 0}

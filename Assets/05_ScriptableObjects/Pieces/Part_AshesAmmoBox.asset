@@ -16,8 +16,7 @@ MonoBehaviour:
   displayName: "\uC720\uACE8 \uD0C4\uC57D\uD1B5"
   grade: 0
   description: "\uC6B0\uB9AC \uBCD1\uC0AC 5\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
-    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC758 \uB2E4\uC74C \uACF5\uACA9 \uD53C\uD574
-    +60%"
+    \u2605 \uD3EC\uD0D1\uC758 \uB2E4\uC74C \uACF5\uACA9 \uD53C\uD574 +60%"
   price: 2
   prefab: {fileID: 0}
   faction: 7

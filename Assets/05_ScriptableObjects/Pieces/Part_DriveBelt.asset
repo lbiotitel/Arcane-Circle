@@ -15,9 +15,8 @@ MonoBehaviour:
   id: drive_belt
   displayName: "\uC804\uB3D9 \uBCA8\uD2B8"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC774 \uC989\uC2DC \uBC1C\uB3D9\uD560
-    \uB54C\uB9C8\uB2E4: \uBC18\uB300\uD3B8\uC5D0 \uB9DE\uB2FF\uC740 \uD3EC\uD0D1
-    \uACF5\uACA9 \uC18D\uB3C4 +5% (5\uCD08, \uCD5C\uB300 +40%)"
+  description: "\u2605 \uAE30\uBB3C\uC774 \uC989\uC2DC \uBC1C\uB3D9\uD560 \uB54C\uB9C8\uB2E4:
+    \u2605 \uD3EC\uD0D1 \uACF5\uACA9 \uC18D\uB3C4 +5% (5\uCD08, \uCD5C\uB300 +40%)"
   price: 4
   prefab: {fileID: 0}
   faction: 4

@@ -15,8 +15,7 @@ MonoBehaviour:
   id: mechanic_hut
   displayName: "\uC218\uB9AC\uACF5 \uC624\uB450\uB9C9"
   grade: 0
-  description: "6\uCD08\uB9C8\uB2E4: \uC8FC\uBCC0 8\uCE78 \uD3EC\uD0D1 \uCCB4\uB825
-    4% \uD68C\uBCF5"
+  description: "6\uCD08\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uCCB4\uB825 4% \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 4

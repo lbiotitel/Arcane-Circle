@@ -15,8 +15,7 @@ MonoBehaviour:
   id: bone_flute
   displayName: "\uBF08 \uD53C\uB9AC"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC: \uC18C\uD658 \uB300\uAE30 \uC2DC\uAC04
-    -8%"
+  description: "\u2605 \uB9C9\uC0AC: \uC18C\uD658 \uB300\uAE30 \uC2DC\uAC04 -8%"
   price: 2
   prefab: {fileID: 0}
   faction: 1

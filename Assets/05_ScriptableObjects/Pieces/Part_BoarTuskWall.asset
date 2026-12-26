@@ -15,8 +15,7 @@ MonoBehaviour:
   id: boar_tusk_wall
   displayName: "\uBA67\uB3FC\uC9C0 \uC774\uBE68\uBCBD"
   grade: 0
-  description: "\uBD80\uC11C\uC9C8 \uB54C: \uB9DE\uB2FF\uC740 \uB9C9\uC0AC \uC989\uC2DC
-    \uBC1C\uB3D9"
+  description: "\uBD80\uC11C\uC9C8 \uB54C: \u2605 \uB9C9\uC0AC \uC989\uC2DC \uBC1C\uB3D9"
   price: 2
   prefab: {fileID: 0}
   faction: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: iron_cannon
   displayName: "\uBB34\uC1E0 \uB300\uD3EC"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uD558\uB098\uB9C8\uB2E4: \uACF5\uACA9\uB825
+  description: "\u2605 \uD3EC\uD0D1 \uD558\uB098\uB9C8\uB2E4: \uACF5\uACA9\uB825
     +10%"
   price: 2
   prefab: {fileID: 0}

@@ -15,8 +15,7 @@ MonoBehaviour:
   id: light_quiver
   displayName: "\uAC00\uBCBC\uC6B4 \uD654\uC0B4\uD1B5"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uD589\uB3D9\uB825 \uC18C\uBAA8
-    -15%"
+  description: "\u2605 \uD3EC\uD0D1: \uD589\uB3D9\uB825 \uC18C\uBAA8 -15%"
   price: 2
   prefab: {fileID: 0}
   faction: 2

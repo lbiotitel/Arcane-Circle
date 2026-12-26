@@ -15,8 +15,8 @@ MonoBehaviour:
   id: bellows
   displayName: "\uD480\uBB34"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9 \uC18D\uB3C4 +20%,
-    4\uCD08\uB9C8\uB2E4 \uCCB4\uB825 3% \uC783\uC74C"
+  description: "\u2605 \uD3EC\uD0D1: \uACF5\uACA9 \uC18D\uB3C4 +20%, 4\uCD08\uB9C8\uB2E4
+    \uCCB4\uB825 3% \uC783\uC74C"
   price: 2
   prefab: {fileID: 0}
   faction: 4

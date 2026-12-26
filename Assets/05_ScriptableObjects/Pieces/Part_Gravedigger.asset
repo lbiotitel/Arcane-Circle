@@ -15,8 +15,8 @@ MonoBehaviour:
   id: gravedigger
   displayName: "\uBB34\uB364 \uD30C\uB294 \uC790"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC: \uBD80\uB300 +1\uBA85, \uBCD1\uC0AC
-    \uCD5C\uB300 \uCCB4\uB825 -10%"
+  description: "\u2605 \uB9C9\uC0AC: \uBD80\uB300 +1\uBA85, \uBCD1\uC0AC \uCD5C\uB300
+    \uCCB4\uB825 -10%"
   price: 2
   prefab: {fileID: 0}
   faction: 7

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: archmage_library
   displayName: "\uB300\uB9C8\uBC95\uC0AC\uC758 \uC11C\uACE0"
   grade: 3
-  description: "\uD589\uB3D9\uB825\uC744 20 \uC4F8 \uB54C\uB9C8\uB2E4: \uAC19\uC740
-    \uC904 \uD3EC\uD0D1 \uBAA8\uB450 \uC989\uC2DC \uBC1C\uB3D9"
+  description: "\uD589\uB3D9\uB825\uC744 20 \uC4F8 \uB54C\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1
+    \uBAA8\uB450 \uC989\uC2DC \uBC1C\uB3D9"
   price: 8
   prefab: {fileID: 0}
   faction: 5

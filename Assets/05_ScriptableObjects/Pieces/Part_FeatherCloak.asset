@@ -15,7 +15,7 @@ MonoBehaviour:
   id: feather_cloak
   displayName: "\uAE43\uD138 \uB9DD\uD1A0"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C: \uD68C\uD53C +6%"
+  description: "\u2605 \uAE30\uBB3C: \uD68C\uD53C +6%"
   price: 2
   prefab: {fileID: 0}
   faction: 2

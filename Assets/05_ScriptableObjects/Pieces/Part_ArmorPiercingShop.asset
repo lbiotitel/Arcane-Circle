@@ -15,7 +15,7 @@ MonoBehaviour:
   id: armor_piercing_shop
   displayName: "\uCCA0\uAC11\uD0C4 \uACF5\uBC29"
   grade: 2
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uBCF4\uD638\uB9C9\uC744 \uBB34\uC2DC\uD558\uACE0,
+  description: "\u2605 \uD3EC\uD0D1: \uBCF4\uD638\uB9C9\uC744 \uBB34\uC2DC\uD558\uACE0,
     \uB118\uCE5C \uD53C\uD574\uAC00 \uB4A4 \uAE30\uBB3C\uB85C \uC774\uC5B4\uC9C4\uB2E4"
   price: 6
   prefab: {fileID: 0}

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: hide_drum_wall
   displayName: "\uAC00\uC8FD \uBD81\uBCBD"
   grade: 1
-  description: "12\uBC88 \uB9DE\uC744 \uB54C\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uB9C9\uC0AC
-    \uC989\uC2DC \uBC1C\uB3D9"
+  description: "12\uBC88 \uB9DE\uC744 \uB54C\uB9C8\uB2E4: \u2605 \uB9C9\uC0AC \uC989\uC2DC
+    \uBC1C\uB3D9"
   price: 4
   prefab: {fileID: 0}
   faction: 1

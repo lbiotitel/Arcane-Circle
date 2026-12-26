@@ -15,8 +15,8 @@ MonoBehaviour:
   id: flower_spring
   displayName: "\uAF43\uC758 \uC0D8"
   grade: 1
-  description: "6\uCD08\uB9C8\uB2E4: \uC8FC\uBCC0 8\uCE78 \uAE30\uBB3C \uCCB4\uB825
-    2 \uD68C\uBCF5 ; \uC232 \uC815\uB839\uC774 \uB098\uC62C \uB54C\uB9C8\uB2E4: \uD68C\uBCF5\uB7C9
+  description: "6\uCD08\uB9C8\uB2E4: \u2605 \uAE30\uBB3C \uCCB4\uB825 2 \uD68C\uBCF5
+    ; \uC232 \uC815\uB839\uC774 \uB098\uC62C \uB54C\uB9C8\uB2E4: \uD68C\uBCF5\uB7C9
     +5% (\uB300\uACB0 \uB3D9\uC548)"
   price: 4
   prefab: {fileID: 0}

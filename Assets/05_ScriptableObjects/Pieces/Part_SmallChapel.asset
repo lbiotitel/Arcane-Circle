@@ -15,8 +15,7 @@ MonoBehaviour:
   id: small_chapel
   displayName: "\uC791\uC740 \uC608\uBC30\uB2F9"
   grade: 0
-  description: "5\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uAE30\uBB3C \uCCB4\uB825
-    4% \uD68C\uBCF5"
+  description: "5\uCD08\uB9C8\uB2E4: \u2605 \uAE30\uBB3C \uCCB4\uB825 4% \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 5

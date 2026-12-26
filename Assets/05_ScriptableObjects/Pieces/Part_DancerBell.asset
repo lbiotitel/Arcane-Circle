@@ -15,8 +15,8 @@ MonoBehaviour:
   id: dancer_bell
   displayName: "\uBB34\uD76C\uC758 \uBC29\uC6B8"
   grade: 0
-  description: "\uD68C\uD53C\uD560 \uB54C\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1
-    \uACF5\uACA9 \uC18D\uB3C4 +6% (4\uCD08, \uCD5C\uB300 +30%)"
+  description: "\uD68C\uD53C\uD560 \uB54C\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uACF5\uACA9
+    \uC18D\uB3C4 +6% (4\uCD08, \uCD5C\uB300 +30%)"
   price: 2
   prefab: {fileID: 0}
   faction: 2

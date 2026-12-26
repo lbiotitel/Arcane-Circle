@@ -15,9 +15,8 @@ MonoBehaviour:
   id: battle_ration
   displayName: "\uC804\uD22C \uC2DD\uB7C9"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uB098\uC628
-    \uB4A4 4\uCD08 \uB3D9\uC548 \uACF5\uACA9 \uC18D\uB3C4\xB7\uC774\uB3D9 \uC18D\uB3C4
-    +50%"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uB098\uC628 \uB4A4 4\uCD08
+    \uB3D9\uC548 \uACF5\uACA9 \uC18D\uB3C4\xB7\uC774\uB3D9 \uC18D\uB3C4 +50%"
   price: 4
   prefab: {fileID: 0}
   faction: 1

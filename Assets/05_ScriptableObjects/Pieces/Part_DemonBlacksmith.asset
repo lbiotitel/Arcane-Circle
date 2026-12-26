@@ -15,7 +15,7 @@ MonoBehaviour:
   id: demon_blacksmith
   displayName: "\uC545\uB9C8 \uB300\uC7A5\uC7A5\uC774"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +15%, \uC0C1\uD0DC\uC774\uC0C1\uC5D0
+  description: "\u2605 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +15%, \uC0C1\uD0DC\uC774\uC0C1\uC5D0
     \uAC78\uB9B0 \uC801\uC5D0\uAC8C +30%"
   price: 4
   prefab: {fileID: 0}

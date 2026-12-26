@@ -15,7 +15,7 @@ MonoBehaviour:
   id: shield_tinker
   displayName: "\uBC29\uD328 \uC815\uBE44\uACF5"
   grade: 0
-  description: "6\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9
+  description: "6\uCD08\uB9C8\uB2E4: \u2605 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9
     5"
   price: 2
   prefab: {fileID: 0}

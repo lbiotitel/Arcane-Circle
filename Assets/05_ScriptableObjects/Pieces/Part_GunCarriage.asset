@@ -15,8 +15,8 @@ MonoBehaviour:
   id: gun_carriage
   displayName: "\uD3EC\uAC00 \uBC1B\uCE68"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uD53C\uD574 +20%, \uACF5\uACA9
-    \uC18D\uB3C4 -15%"
+  description: "\u2605 \uD3EC\uD0D1: \uD53C\uD574 +20%, \uACF5\uACA9 \uC18D\uB3C4
+    -15%"
   price: 2
   prefab: {fileID: 0}
   faction: 4

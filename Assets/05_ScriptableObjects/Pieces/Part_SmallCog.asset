@@ -15,8 +15,8 @@ MonoBehaviour:
   id: small_cog
   displayName: "\uC791\uC740 \uD1B1\uB2C8"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC774 8\uBC88 \uACF5\uACA9\uD560
-    \uB54C\uB9C8\uB2E4: \uD589\uB3D9\uB825 1 \uD68C\uBCF5"
+  description: "\u2605 \uD3EC\uD0D1\uC774 8\uBC88 \uACF5\uACA9\uD560 \uB54C\uB9C8\uB2E4:
+    \uD589\uB3D9\uB825 1 \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 4

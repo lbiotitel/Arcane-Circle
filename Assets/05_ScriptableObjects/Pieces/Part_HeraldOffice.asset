@@ -15,7 +15,7 @@ MonoBehaviour:
   id: herald_office
   displayName: "\uC804\uB839 \uBCF8\uBD80"
   grade: 2
-  description: "\uB300\uACB0 \uC2DC\uC791 10\uCD08 \uD6C4: \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC758
+  description: "\uB300\uACB0 \uC2DC\uC791 10\uCD08 \uD6C4: \u2605 \uAE30\uBB3C\uC758
     \uB300\uACB0 \uC2DC\uC791 \uD6A8\uACFC\uB97C \uB2E4\uC2DC \uBC1C\uB3D9 (1\uBC88)"
   price: 6
   prefab: {fileID: 0}

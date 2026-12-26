@@ -15,8 +15,8 @@ MonoBehaviour:
   id: old_sailcloth_wall
   displayName: "\uB0A1\uC740 \uB3DB\uCC9C \uBCBD"
   grade: 0
-  description: "\uBD80\uC11C\uC9C8 \uB54C: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 2\uBC88
-    \uC989\uC2DC \uBC1C\uB3D9"
+  description: "\uBD80\uC11C\uC9C8 \uB54C: \u2605 \uD3EC\uD0D1 2\uBC88 \uC989\uC2DC
+    \uBC1C\uB3D9"
   price: 2
   prefab: {fileID: 0}
   faction: 6

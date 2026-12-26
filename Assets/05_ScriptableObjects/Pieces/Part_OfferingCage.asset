@@ -15,8 +15,8 @@ MonoBehaviour:
   id: offering_cage
   displayName: "\uC81C\uBB3C \uC6B0\uB9AC"
   grade: 0
-  description: "\uBD80\uC11C\uC9C8 \uB54C: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC
-    \uACF5\uACA9\uB825 +15% (\uB300\uACB0 \uB3D9\uC548)"
+  description: "\uBD80\uC11C\uC9C8 \uB54C: \u2605 \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825
+    +15% (\uB300\uACB0 \uB3D9\uC548)"
   price: 2
   prefab: {fileID: 0}
   faction: 3

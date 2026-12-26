@@ -15,8 +15,8 @@ MonoBehaviour:
   id: pilgrim_tent
   displayName: "\uC21C\uB840\uC790 \uCC9C\uB9C9"
   grade: 0
-  description: "\uBD80\uB300\uAC00 \uB098\uC62C \uB54C\uB9C8\uB2E4: \uB9DE\uB2FF\uC740
-    \uAE30\uBB3C \uCCB4\uB825 3% \uD68C\uBCF5"
+  description: "\uBD80\uB300\uAC00 \uB098\uC62C \uB54C\uB9C8\uB2E4: \u2605 \uAE30\uBB3C
+    \uCCB4\uB825 3% \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 5

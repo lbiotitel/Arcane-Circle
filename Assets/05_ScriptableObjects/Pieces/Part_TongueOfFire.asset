@@ -15,7 +15,7 @@ MonoBehaviour:
   id: tongue_of_fire
   displayName: "\uBD88\uC758 \uD600"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uD654\uC0C1 \uAC78\uB9B0 \uC801\uC5D0\uAC8C
+  description: "\u2605 \uD3EC\uD0D1: \uD654\uC0C1 \uAC78\uB9B0 \uC801\uC5D0\uAC8C
     \uD53C\uD574 +15%"
   price: 2
   prefab: {fileID: 0}

@@ -15,9 +15,9 @@ MonoBehaviour:
   id: grapple_ladder
   displayName: "\uAC08\uACE0\uB9AC \uC0AC\uB2E4\uB9AC"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9
-    \uC18D\uB3C4 +30% ; \uC801 \uAE30\uBB3C\uC744 5\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4:
-    \uD589\uB3D9\uB825 1 \uD68C\uBCF5"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9 \uC18D\uB3C4
+    +30% ; \uC801 \uAE30\uBB3C\uC744 5\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4: \uD589\uB3D9\uB825
+    1 \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
   faction: 6

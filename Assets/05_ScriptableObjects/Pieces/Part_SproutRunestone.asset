@@ -15,7 +15,7 @@ MonoBehaviour:
   id: sprout_runestone
   displayName: "\uC0C8\uC2F9 \uB8EC\uC11D"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC: \uCD5C\uB300 \uCCB4\uB825 +3% (\uD310\uB9C8\uB2E4
+  description: "\u2605 \uB9C9\uC0AC: \uCD5C\uB300 \uCCB4\uB825 +3% (\uD310\uB9C8\uB2E4
     \uB204\uC801)"
   price: 2
   prefab: {fileID: 0}
