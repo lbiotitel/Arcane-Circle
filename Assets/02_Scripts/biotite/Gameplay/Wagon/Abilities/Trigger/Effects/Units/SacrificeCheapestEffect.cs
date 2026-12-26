@@ -32,7 +32,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return isInheriting ? $"가장 싼 하나를 부수고 그 능력을 {multiplier:0.#}배로 이어받음" : "가장 싼 하나를 부숨";
+            return isInheriting ? $"하나를 부수고 그 능력을 {multiplier:0.#}배로 이어받음" : "하나를 부숨";
         }
     }
 }

@@ -8,8 +8,8 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 매칭을 누르면 화면을 덮어 맞댄 칼을 돌리고, 찾으면 두 요새와 이름을 마주 세운다
-    public class MatchmakingUI : MonoBehaviour
+    // 매칭 팝업, 매칭을 누르면 화면을 덮어 맞댄 칼을 돌리고, 찾으면 두 요새와 이름을 마주 세운다
+    public class MatchmakingUI : UIBase
     {
         private const float SPIN_SPEED = 240f;     // 맞댄 칼이 도는 속도 (도/초)
         private const float VS_DELAY = 0.3f;       // 매칭 완료 뒤 VS가 나타나기까지 (초)
@@ -55,13 +55,13 @@ namespace UISystem
             if (searchingGroup.activeSelf) swordIcon.Rotate(0f, SPIN_SPEED * Time.unscaledDeltaTime, 0f);
         }
 
-        /// <summary>화면을 덮고 맞댄 칼과 취소 버튼을 보여 준다.</summary>
+        /// <summary>화면을 덮고 맞댄 칼과 취소 버튼을 보여 주며 매칭 소리를 낸다.</summary>
         public void ShowSearching()
         {
-            gameObject.SetActive(true);
             searchingGroup.SetActive(true);
             foundGroup.SetActive(false);
             swordIcon.localRotation = Quaternion.identity;
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_START_MATCHING);
         }
 
         /// <summary>두 요새와 이름을 마주 세운다 (이때부터는 취소할 수 없다).</summary>
@@ -82,13 +82,12 @@ namespace UISystem
             PlayVs();
         }
 
-        /// <summary>카메라와 연출을 끄고 닫는다.</summary>
-        public void Hide()
+        /// <summary>닫히기 전에 카메라와 연출을 끈다.</summary>
+        protected override void OnClose()
         {
             vsSequence?.Kill();
             leftView.Hide();
             rightView.Hide();
-            gameObject.SetActive(false);
         }
 
         /// <summary>VS를 잠시 뒤 제자리에서 나타나게 한다 (움직이지 않는다).</summary>
@@ -117,10 +116,16 @@ namespace UISystem
             emblem.enabled = emblem.sprite != null;
         }
 
-        /// <summary>클릭 소리를 내고 찾는 중일 때만 취소를 알린다.</summary>
+        /// <summary>클릭 소리를 내고 취소한다.</summary>
         private void HandleCancel()
         {
             Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            OnBack();
+        }
+
+        /// <summary>찾는 중일 때만 취소를 알린다 (상대를 찾은 뒤에는 무시하고, 닫는 것은 연 쪽이 한다).</summary>
+        protected internal override void OnBack()
+        {
             if (searchingGroup.activeSelf) OnCancelClicked?.Invoke();
         }
     }

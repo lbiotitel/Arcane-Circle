@@ -86,7 +86,7 @@ namespace UISystem
         public void ShowEnd(RunRecord record)
         {
             string title = record.IsCleared ? "우승" : "도전 끝";
-            Open(title, record.IsCleared ? WinColor : LoseColor, $"{record.Round}판 동안 트로피 {record.Trophies}개", "종족 선택으로", true);
+            Open(title, record.IsCleared ? WinColor : LoseColor, $"{record.Round}판 동안 트로피 {record.Trophies}개", "타이틀로", true);
             DrawTrophies(record.Trophies);
             for (int i = 0; i < record.Trophies; i++)
             {

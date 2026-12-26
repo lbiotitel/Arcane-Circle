@@ -20,7 +20,7 @@ namespace WagonSystem
         public int Streak { get; set; }                     // 같은 대상을 이어 때린 횟수 (포탑만)
         public int Chain { get; set; }                      // 행동력이 마르지 않고 이어 쏜 횟수, 이번 포함 (포탑만)
         public bool HasSurvived { get; set; }               // 쓰러질 피해를 이미 버텼는지 (병사만)
-        public double SpeedRate { get; set; }               // 지금 공격 속도가 기본의 몇 배인지 (포탑만)
+        public double SpeedRate { get; set; }               // 받은 효과로 빨라진 속도 배율 (포탑만)
         public int SinceCritical { get; set; }              // 마지막 치명타 뒤로 때린 횟수 (포탑만)
 
         private readonly Dictionary<EStatType, double> added = new Dictionary<EStatType, double>();   // 이번 공격에만 더할 값

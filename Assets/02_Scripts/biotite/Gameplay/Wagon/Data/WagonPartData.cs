@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Items;
 using RunSystem;
@@ -19,7 +20,10 @@ namespace WagonSystem
         [SerializeField] private EWagonPartKind kind;
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();   // 역할 태그
         [SerializeField] private List<Vector2Int> shape = new List<Vector2Int> { Vector2Int.zero };   // 차지하는 칸 (왼쪽 위 기준, y는 뒤쪽)
-        private Vector2Int[][] rotatedCells;   // 회전 단계별 칸, 처음 쓸 때 만든다
+        [SerializeField] private List<Vector2Int> stars = new List<Vector2Int>();   // 별 칸 (모양과 같은 기준, 모양 밖이면 음수도 된다)
+        private Vector2Int[][] rotatedCells;    // 회전 단계별 칸, 처음 쓸 때 만든다
+        private Vector2Int[][] rotatedStars;    // 회전 단계별 별 칸
+        private Vector2Int[][] mirroredStars;   // 좌우로 뒤집어 놓았을 때의 회전 단계별 별 칸
 
         [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 마차 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
@@ -89,7 +93,25 @@ namespace WagonSystem
         public IReadOnlyList<Vector2Int> GetCells(int rotation)
         {
             if (rotatedCells == null) BuildRotations();
-            return rotatedCells[((rotation % ROTATION_COUNT) + ROTATION_COUNT) % ROTATION_COUNT];
+            return rotatedCells[WrapRotation(rotation)];
+        }
+
+        /// <summary>회전과 좌우 뒤집기를 반영한 별 칸을 돌려준다.</summary>
+        /// <param name="rotation">시계 방향 90° 단계 (0~3)</param>
+        /// <param name="isMirrored">좌우로 뒤집어 놓았는지</param>
+        /// <returns>차지 칸의 왼쪽 위를 0으로 본 별 칸 목록</returns>
+        public IReadOnlyList<Vector2Int> GetStars(int rotation, bool isMirrored)
+        {
+            if (rotatedCells == null) BuildRotations();
+            return (isMirrored ? mirroredStars : rotatedStars)[WrapRotation(rotation)];
+        }
+
+        /// <summary>회전 단계를 0~3으로 맞춘다.</summary>
+        /// <param name="rotation">회전 단계</param>
+        /// <returns>0~3</returns>
+        private static int WrapRotation(int rotation)
+        {
+            return ((rotation % ROTATION_COUNT) + ROTATION_COUNT) % ROTATION_COUNT;
         }
 
         /// <summary>회전을 반영한 감싸는 크기를 돌려준다.</summary>
@@ -121,34 +143,49 @@ namespace WagonSystem
             rotatedCells = null;
         }
 
-        /// <summary>겹친 칸을 빼고 왼쪽 위로 붙인 모양에서 네 방향 회전을 만든다 (LootData와 같은 방식).</summary>
+        /// <summary>겹친 칸을 빼고 왼쪽 위로 붙인 모양과 그 별 칸에서 네 방향 회전을 만든다.</summary>
         private void BuildRotations()
         {
             List<Vector2Int> cells = new List<Vector2Int>();
             if (shape != null) foreach (Vector2Int cell in shape) if (!cells.Contains(cell)) cells.Add(cell);
             if (cells.Count == 0) cells.Add(Vector2Int.zero);
             rotatedCells = new Vector2Int[ROTATION_COUNT][];
-            rotatedCells[0] = Normalize(cells);
+            rotatedCells[0] = MoveBy(cells, -FindCorner(cells));
+            rotatedStars = new Vector2Int[ROTATION_COUNT][];
+            rotatedStars[0] = MoveBy(stars, -FindCorner(cells));
             for (int i = 1; i < ROTATION_COUNT; i++)
             {
-                int height = 0;
-                foreach (Vector2Int cell in rotatedCells[i - 1]) height = Mathf.Max(height, cell.y + 1);
-                List<Vector2Int> turned = new List<Vector2Int>();
-                foreach (Vector2Int cell in rotatedCells[i - 1]) turned.Add(new Vector2Int(height - 1 - cell.y, cell.x));
-                rotatedCells[i] = Normalize(turned);
+                int height = GetSize(i - 1).y;
+                rotatedCells[i] = Array.ConvertAll(rotatedCells[i - 1], cell => new Vector2Int(height - 1 - cell.y, cell.x));
+                rotatedStars[i] = Array.ConvertAll(rotatedStars[i - 1], star => new Vector2Int(height - 1 - star.y, star.x));
+            }
+            mirroredStars = new Vector2Int[ROTATION_COUNT][];
+            for (int i = 0; i < ROTATION_COUNT; i++)
+            {
+                int width = GetSize(i).x;
+                mirroredStars[i] = Array.ConvertAll(rotatedStars[GetMirroredRotation(i)], star => new Vector2Int(width - 1 - star.x, star.y));
             }
         }
 
-        /// <summary>가장 왼쪽·위 칸이 0이 되게 옮긴다.</summary>
+        /// <summary>칸들을 감싸는 네모의 왼쪽 위 칸을 찾는다.</summary>
         /// <param name="cells">칸 목록</param>
-        /// <returns>옮긴 칸</returns>
-        private static Vector2Int[] Normalize(List<Vector2Int> cells)
+        /// <returns>왼쪽 위 칸</returns>
+        private static Vector2Int FindCorner(List<Vector2Int> cells)
         {
-            Vector2Int min = cells[0];
-            foreach (Vector2Int cell in cells) min = Vector2Int.Min(min, cell);
-            Vector2Int[] result = new Vector2Int[cells.Count];
-            for (int i = 0; i < cells.Count; i++) result[i] = cells[i] - min;
-            return result;
+            Vector2Int corner = cells[0];
+            foreach (Vector2Int cell in cells) corner = Vector2Int.Min(corner, cell);
+            return corner;
+        }
+
+        /// <summary>칸들을 같은 만큼 옮긴다.</summary>
+        /// <param name="cells">칸 목록</param>
+        /// <param name="offset">옮길 거리</param>
+        /// <returns>옮긴 칸</returns>
+        private static Vector2Int[] MoveBy(List<Vector2Int> cells, Vector2Int offset)
+        {
+            Vector2Int[] moved = new Vector2Int[cells.Count];
+            for (int i = 0; i < cells.Count; i++) moved[i] = cells[i] + offset;
+            return moved;
         }
     }
 }

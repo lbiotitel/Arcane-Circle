@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Stats;
 using UnityEngine;
 
 namespace WagonSystem
@@ -8,6 +9,8 @@ namespace WagonSystem
     [Serializable]
     public class TriggerAbility
     {
+        private const float MIN_EVERY = 2f;   // 횟수를 줄이는 효과로 줄어들 수 있는 최소 횟수
+
         [SerializeField] private ETrigger trigger;   // 반응할 대결 사건 (발사·명중·파괴·시간 등)
         [SerializeField] private ETriggerSide triggerSide;   // 누구의 사건에 반응할지 (우리·적·둘 다)
         [SerializeField] private ENeighborArea triggerArea = ENeighborArea.Self;   // 우리 편 사건 중 반응할 범위
@@ -99,5 +102,15 @@ namespace WagonSystem
 
         public float Every => IsAmountBased ? every : Mathf.Max(1f, every);   // 발동에 필요한 사건 수나 양 (횟수면 1 이상)
         public float EnergyPerSecond => energyCost / Every;   // 본 행동을 준비하는 동안 1초에 나눠 쓰는 행동력 (마차 배율 전)
+        public bool IsTimed => trigger == ETrigger.Timer || trigger == ETrigger.EnergyFull;   // 시간으로 세는지
+
+        /// <summary>그 기물이 쓸 때 발동에 필요한 사건 수나 양을 구한다 (횟수를 줄이는 효과를 받으면 최소 2까지 줄어든다).</summary>
+        /// <param name="account">능력을 가진 기물의 효과 통장, 없으면 null</param>
+        /// <returns>사건 수나 양</returns>
+        public float EveryFor(EffectAccount account)
+        {
+            if (account == null || IsAmountBased || Every <= MIN_EVERY) return Every;
+            return Mathf.Max(MIN_EVERY, Every - (float)account.Get(EStatType.CountCut));
+        }
     }
 }

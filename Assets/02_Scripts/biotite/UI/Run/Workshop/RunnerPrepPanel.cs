@@ -1,11 +1,12 @@
 using System;
+using GameInput;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 출발 준비·기물 붙이기 창, 매칭 버튼을 이벤트로 내보낸다 (PrepState가 직접 부른다)
+    // 출발 준비·기물 붙이기 창, 매칭 버튼(패드는 RT 길게)을 이벤트로 내보낸다 (PrepState가 직접 부른다)
     public class RunnerPrepPanel : MonoBehaviour
     {
         [SerializeField] private Button departButton;
@@ -26,6 +27,12 @@ namespace UISystem
         private void OnDestroy()
         {
             departButton.onClick.RemoveListener(Depart);
+        }
+
+        /// <summary>패드로 매칭을 길게 누르면 버튼을 누른 것으로 친다 (찾는 중이거나 팝업이 열려 있으면 무시).</summary>
+        private void Update()
+        {
+            if (departButton.interactable && !Managers.UI.IsOpen && Managers.Input.WasPressed(EPadButton.Depart)) Depart();
         }
 
         /// <summary>버튼 글자를 바꿔 창을 띄운다.</summary>

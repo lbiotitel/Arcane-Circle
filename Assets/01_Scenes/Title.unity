@@ -1694,6 +1694,8 @@ GameObject:
   m_Component:
   - component: {fileID: 411252527}
   - component: {fileID: 411252529}
+  - component: {fileID: 411252530}
+  - component: {fileID: 411252531}
   m_Layer: 0
   m_Name: Frame
   m_TagString: Untagged
@@ -1736,6 +1738,49 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 411252526}
   m_CullTransparentMesh: 1
+--- !u!114 &411252530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411252526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d7ec513a893eae48b8a95a62f136c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::RunSystem.TitleMeteor
+  view: {fileID: 1782840280}
+  shakeDuration: 0.5
+  shakeStrength: 0.048
+  minInterval: 8
+  maxInterval: 12
+  fallDuration: 5
+  distance: 40
+  startArea:
+    serializedVersion: 2
+    x: 0.05
+    y: 1.03
+    width: 0.95
+    height: 0.05
+  drift: {x: 0.25, y: 0.55}
+  horizon: {x: 0.565, y: 0.58}
+  meteorScale: {x: 1.5, y: 4.5}
+  explosionRatio: 2
+  tailLength: 5
+--- !u!114 &411252531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411252526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c725762e8db99864bb5d365eb53199fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::UISystem.PadFocus
+  first: {fileID: 439792020}
 --- !u!1 &432015588
 GameObject:
   m_ObjectHideFlags: 0

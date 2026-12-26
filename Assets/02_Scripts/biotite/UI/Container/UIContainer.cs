@@ -1,3 +1,4 @@
+using System;
 using GameEvents;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace UISystem
 
         public IUIContainer Sheet => sheet;
         public IUIContainer Popup => popup;
+        public bool IsOpen => sheet.IsOpen || popup.IsOpen;   // 조작을 막는 UI가 열려 있는지
+
+        public Func<bool> BackHandler { get; set; }   // 열린 팝업이 없을 때 뒤로를 먼저 받을 곳, 받았으면 true (든 기물 놓기)
 
         /// <summary>이름으로 시트·팝업 부모를 찾아 각 컨테이너를 만든다.</summary>
         /// <param name="events">UI 열림·모두 닫힘 이벤트를 보낼 이벤트 매니저</param>
@@ -28,14 +32,14 @@ namespace UISystem
             popup = new PopupContainer(FindRoot(POPUP_ROOT_NAME), Refresh);
         }
 
-        /// <summary>뒤로를 맨 위 팝업에 전하고, 받은 팝업이 없으면 뒤로 눌림 이벤트를 보낸다 (글자 입력 중이면 무시).</summary>
+        /// <summary>뒤로를 맨 위 팝업, 먼저 받을 곳 순서로 전하고, 받은 곳이 없으면 뒤로 눌림 이벤트를 보낸다 (글자 입력 중이면 무시).</summary>
         public void Back()
         {
             if (IsTyping())
             {
                 return;
             }
-            if (!popup.Back())
+            if (!popup.Back() && !(BackHandler?.Invoke() ?? false))
             {
                 events?.Publish(new BackPressedEvent());
             }
@@ -60,7 +64,7 @@ namespace UISystem
         /// <summary>열린 UI 수가 0↔1로 바뀌었으면 열림 또는 모두 닫힘 이벤트를 보낸다.</summary>
         private void Refresh()
         {
-            bool isOpen = sheet.IsOpen || popup.IsOpen;
+            bool isOpen = IsOpen;
             if (isOpen == wasOpen)
             {
                 return;

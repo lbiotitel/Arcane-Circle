@@ -27,6 +27,11 @@ MonoBehaviour:
   tags: 04000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 1, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
   passives:
@@ -61,9 +66,9 @@ MonoBehaviour:
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 52
-          modType: 0
-          value: 0.07999999821186066
+          type: 37
+          modType: 1
+          value: 0.08
         receiver: 0
         isPowerIgnored: 1
         isGrowing: 0

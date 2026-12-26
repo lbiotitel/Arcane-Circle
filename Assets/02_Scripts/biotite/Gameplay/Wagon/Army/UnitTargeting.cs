@@ -7,7 +7,7 @@ namespace WagonSystem
     // 병사가 때릴 대상을 고른다: 결투 상대 → 가까운 상대 병사 → 기물 순서다
     public class UnitTargeting
     {
-        private const float ENGAGE_RADIUS = 2.5f;   // 이 안에 상대 병사가 있으면 기물보다 먼저 싸운다 (m)
+        private const float ENGAGE_RADIUS = 2.5f;   // 이 안에 상대 병사가 있으면 기물보다 먼저 싸운다, 사거리가 더 길면 사거리 (m)
         private const float GUARD_RADIUS = 4f;      // 지키는 병사가 막으러 나서는 거리 (m)
         private readonly Unit self;
         private IReadOnlyList<Entity> hostiles;            // 상대 진영 전투원
@@ -51,7 +51,8 @@ namespace WagonSystem
         public ITargetable Choose()
         {
             if (self.EffectAccount.Aim.HasFlag(EAim.GuardFort)) return Guard();
-            Unit rival = PickRival(ENGAGE_RADIUS, false);
+            float engageRadius = Mathf.Max(ENGAGE_RADIUS, self.Range);
+            Unit rival = PickRival(engageRadius, false);
             if (rival != null) return rival;
             if (tower == null || !tower.IsTargetable || tower is Wagon) tower = PickTower();
             return tower;

@@ -172,7 +172,7 @@ namespace WagonSystem
                 WagonPartData material = left[i];
                 foreach (PlacedPart part in board.Placed)
                 {
-                    if (part.Data != material || part.IsLocked || made.Contains(part) || group.Contains(part) || !TouchesGroup(part, group)) continue;
+                    if (part.Data != material || made.Contains(part) || group.Contains(part) || !TouchesGroup(part, group)) continue;
                     group.Add(part);
                     left.RemoveAt(i);
                     if (FillGroup(left, made, group)) return true;

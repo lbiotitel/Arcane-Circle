@@ -5,13 +5,14 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 저장한 배치의 기물 하나: 기물 id, 왼쪽 위 칸, 회전 단계, 지금까지 쌓인 성장·보호막·강화
+    // 저장한 배치의 기물 하나: 기물 id, 왼쪽 위 칸, 회전 단계, 뒤집힘, 지금까지 쌓인 성장·보호막·강화
     [Serializable]
     public class PartSnapshot
     {
         [SerializeField] private string pieceId;
         [SerializeField] private Vector2Int position;
         [SerializeField] private int rotation;
+        [SerializeField] private bool isMirrored;   // 좌우로 뒤집어 놓았는지, 옛 파일에 없으면 false
 
         [SerializeField] private int growth = 1;       // 성장 횟수, 옛 파일에 없으면 놓을 때 1로 맞춘다
         [SerializeField] private double keptShield;    // 다음 대결로 가져갈 보호막
@@ -20,6 +21,7 @@ namespace WagonSystem
         public string PieceId => pieceId;
         public Vector2Int Position => position;
         public int Rotation => rotation;
+        public bool IsMirrored => isMirrored;
 
         public int Growth => growth;
         public double KeptShield => keptShield;
@@ -33,6 +35,7 @@ namespace WagonSystem
             pieceId = part.Data.Id;
             position = part.Position;
             rotation = part.Rotation;
+            isMirrored = part.IsMirrored;
             growth = part.Growth;
             keptShield = part.KeptShield;
             this.boosts.AddRange(boosts);

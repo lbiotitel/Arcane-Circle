@@ -10,21 +10,23 @@ namespace WagonSystem
     public struct CountMultiplier
     {
         [SerializeField] private EAmountSource source;   // 무엇을 세어 수치에 곱할지, One이면 곱하지 않음
-        [ShowIf(nameof(source), EAmountSource.KindCount, EAmountSource.AdjacentKindCount, EAmountSource.DistinctKindCount)]
+        [ShowIf(nameof(source), EAmountSource.KindCount, EAmountSource.StarKindCount, EAmountSource.DistinctKindCount)]
         [SerializeField] private EWagonPartKind kind;   // 셀 기물 종류
-        [ShowIf(nameof(source), EAmountSource.TagCount, EAmountSource.AdjacentTagCount)]
+        [ShowIf(nameof(source), EAmountSource.TagCount, EAmountSource.StarTagCount)]
         [SerializeField] private EPieceTag tag;   // 셀 기물 태그
         [ShowIf(nameof(source), EAmountSource.EnemyStatusCount)]
         [SerializeField] private EStatus status;   // 셀 적 기물에 걸린 상태이상
-        [ShowIf(nameof(source), EAmountSource.RowNameCount)]
-        [SerializeField] private string nameKey;        // 이름에 이 글자가 든 기물만 센다 (같은 줄 이름 세기)
-        [ShowIf(nameof(source), EAmountSource.One, EAmountSource.AdjacentAlone, Not = true)]
+        [ShowIf(nameof(source), EAmountSource.StarNameCount)]
+        [SerializeField] private string nameKey;        // 이름에 이 글자가 든 기물만 센다 (별 칸 이름 세기)
+        [ShowIf(nameof(source), EAmountSource.One, EAmountSource.StarAlone, Not = true)]
         [SerializeField, Min(0f)] private float unit;   // 이만큼마다 1로 센다, 0이면 1
-        [ShowIf(nameof(source), EAmountSource.One, EAmountSource.AdjacentAlone, Not = true)]
+        [ShowIf(nameof(source), EAmountSource.One, EAmountSource.StarAlone, Not = true)]
         [SerializeField, Min(0f)] private float max;    // 셀 수 있는 최대, 0이면 제한 없음
 
         public EAmountSource Source => source;
-        public bool IsAdjacentCounted => source == EAmountSource.AdjacentKindCount || source == EAmountSource.AdjacentTagCount || source == EAmountSource.AdjacentAttack;   // 맞닿은 기물을 세는지
+        public bool IsCounted => source != EAmountSource.One;                                  // 무언가를 세는지
+        public bool IsSwitch => max == 1f || source == EAmountSource.StarAlone;   // 개수가 아니라 켜지고 꺼지기만 하는지
+        private bool IsStarCounted => source == EAmountSource.StarKindCount || source == EAmountSource.StarTagCount || source == EAmountSource.StarAttack || source == EAmountSource.StarNameCount;   // 별 칸에 놓인 기물을 세는지
 
         private bool IsDuelOnly => source == EAmountSource.HeldGold || source == EAmountSource.LostHp || source == EAmountSource.EventPower || source == EAmountSource.EventPrice || source == EAmountSource.BlastCount || source == EAmountSource.EnemyStatusCount;   // 발동할 때만 셀 수 있는지
 
@@ -77,7 +79,7 @@ namespace WagonSystem
             }
             if (source == EAmountSource.Rounds) return Convert(owner.Growth - 1);
             if (source == EAmountSource.DistinctKindCount) return Convert(CountDistinct(board));
-            if (source == EAmountSource.AdjacentAlone) return board.CountAdjacent(owner) == 1 ? 1d : 0d;
+            if (source == EAmountSource.StarAlone) return board.CountStarred(owner) == 1 ? 1d : 0d;
             double raw = 0d;
             foreach (PlacedPart part in board.Placed) raw += CountPart(board, part, owner);
             return Convert(raw);
@@ -100,7 +102,7 @@ namespace WagonSystem
         /// <returns>세어지는지</returns>
         public bool CountsNeighbor(WagonBoard board, PlacedPart owner, PlacedPart other)
         {
-            return IsAdjacentCounted && CountPart(board, other, owner) > 0d;
+            return IsStarCounted && CountPart(board, other, owner) > 0d;
         }
 
         /// <summary>기물 하나가 개수에 더하는 값을 구한다.</summary>
@@ -118,16 +120,16 @@ namespace WagonSystem
                     return part.Data.Kind == kind ? 1d : 0d;
                 case EAmountSource.TagCount:
                     return part.Data.HasTag(tag) ? 1d : 0d;
-                case EAmountSource.AdjacentKindCount:
-                    return part.Data.Kind == kind && board.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
-                case EAmountSource.AdjacentTagCount:
-                    return part.Data.HasTag(tag) && board.IsInArea(owner, part, ENeighborArea.Adjacent) ? 1d : 0d;
+                case EAmountSource.StarKindCount:
+                    return part.Data.Kind == kind && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
+                case EAmountSource.StarTagCount:
+                    return part.Data.HasTag(tag) && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
                 case EAmountSource.PartCount:
                     return part.Data.IsPlank ? 0d : 1d;
-                case EAmountSource.RowNameCount:
-                    return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && board.IsInArea(owner, part, ENeighborArea.Row) ? 1d : 0d;
-                case EAmountSource.AdjacentAttack:
-                    return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && board.IsInArea(owner, part, ENeighborArea.Adjacent) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
+                case EAmountSource.StarNameCount:
+                    return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
+                case EAmountSource.StarAttack:
+                    return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && board.IsInArea(owner, part, ENeighborArea.Star) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
                 default:
                     return 0d;
             }
@@ -142,9 +144,9 @@ namespace WagonSystem
                 EAmountSource.One => string.Empty,
                 EAmountSource.KindCount => $"{EquipmentText.KindName(kind)}당",
                 EAmountSource.TagCount => $"#{EquipmentText.TagName(tag)}당",
-                EAmountSource.AdjacentKindCount => $"맞닿은 {EquipmentText.KindName(kind)}당",
-                EAmountSource.AdjacentTagCount => $"맞닿은 #{EquipmentText.TagName(tag)} 있으면",
-                EAmountSource.AdjacentAttack => "맞닿은 포탑 공격력 1당",
+                EAmountSource.StarKindCount => $"★ {EquipmentText.KindName(kind)}당",
+                EAmountSource.StarTagCount => $"★ #{EquipmentText.TagName(tag)} 있으면",
+                EAmountSource.StarAttack => "★ 포탑 공격력 1당",
                 EAmountSource.BrokenCount => "부서진 우리 기물당",
                 EAmountSource.Rounds => "지난 판당",
                 EAmountSource.HeldGold => $"가진 골드 {Math.Max(1f, unit):0}당",
@@ -154,8 +156,8 @@ namespace WagonSystem
                 EAmountSource.BlastCount => "터진 폭발당",
                 EAmountSource.DistinctKindCount => $"이름이 다른 {EquipmentText.KindName(kind)}당",
                 EAmountSource.PartCount => "마차의 기물당",
-                EAmountSource.RowNameCount => $"같은 줄 {nameKey}당",
-                EAmountSource.AdjacentAlone => "맞닿은 기물이 하나뿐이면",
+                EAmountSource.StarNameCount => $"★ {nameKey}당",
+                EAmountSource.StarAlone => "★ 기물이 하나뿐이면",
                 _ => $"{StatusStyle.GetName(status)} 걸린 적 기물당",
             };
             if (text.Length == 0) return text;

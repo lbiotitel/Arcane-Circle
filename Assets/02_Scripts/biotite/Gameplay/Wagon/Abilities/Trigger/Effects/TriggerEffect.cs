@@ -9,7 +9,6 @@ namespace WagonSystem
     {
         [SerializeField] private CountMultiplier per;   // 효과 배율에 곱할 개수
         public string CountText => per.Describe();                        // 무엇마다인지 쓴 문구
-        public bool IsAdjacentCounted => per.IsAdjacentCounted;                  // 맞닿은 기물을 세는지
         public bool IsRoundCounted => per.Source == EAmountSource.Rounds;   // 놓은 뒤 지난 판을 세는지
 
         public virtual bool IsTargetShown => false;       // 문구 앞에 누가 받는지 쓰는지 (대상 기물이나 병사에게 주는 효과)

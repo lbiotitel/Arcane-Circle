@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PowderRocket_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 9037635112748754124, guid: df33d2ef6db0d2d4a8fcb333f20d10f2, type: 3}
-  scale: 1.62
+  scale: 1.42
   spawnOrigin: 0
   motionType: 1
   duration: 0.8
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 5174379631589320929, guid: 05420e4c3e8bdd147b9a6b547d651f3f, type: 3}
-  impactScale: 0.64
+  impactScale: 0.42
   impactLifetime: 2

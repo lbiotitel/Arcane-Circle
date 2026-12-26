@@ -28,10 +28,13 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: 2, y: 0}
+  - {x: 1, y: 1}
   hp: 40
   stats: []
   passives:
-  - area: 1
+  - area: 0
     kinds: 
     tags: 02000000
     grades: 
@@ -51,7 +54,7 @@ MonoBehaviour:
   abilities:
   - trigger: 2
     triggerSide: 0
-    triggerArea: 1
+    triggerArea: 0
     triggerKinds: 
     triggerTags: 02000000
     isStatusFiltered: 0

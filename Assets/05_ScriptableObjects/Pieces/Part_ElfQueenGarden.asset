@@ -52,7 +52,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278118620168701
   - area: 5
-    kinds: 0100000008000000
+    kinds: 
     tags: 
     grades: 
     nameKey: 
@@ -93,7 +93,7 @@ MonoBehaviour:
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.2
         receiver: 0

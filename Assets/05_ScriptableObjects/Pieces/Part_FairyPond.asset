@@ -28,13 +28,20 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 0, y: -1}
+  - {x: 1, y: -1}
+  - {x: 2, y: -1}
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
   hp: 30
   stats: []
   passives: []
   abilities:
   - trigger: 22
     triggerSide: 0
-    triggerArea: 1
+    triggerArea: 0
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
@@ -65,7 +72,7 @@ MonoBehaviour:
     - rid: 5861278071001448739
   - trigger: 25
     triggerSide: 0
-    triggerArea: 1
+    triggerArea: 0
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0

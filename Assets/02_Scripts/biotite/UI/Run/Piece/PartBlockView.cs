@@ -25,14 +25,18 @@ namespace UISystem
         [SerializeField] private Image gradeLine;      // 블록 바로 아래 등급 색 줄
         [SerializeField] private TMP_Text badgeText;   // 등급 줄 아래 가격·개수
         [SerializeField] private RectTransform badgePlate;   // 3D 기물 위에 겹칠 때만 켜는 글자 뒤 어두운 판
+        [SerializeField] private RectTransform lockIcon;     // 상점에서 잠근 기물에만 켜는 자물쇠
+        [SerializeField] private GameObject focusFrame;      // 패드로 고른 블록에만 켜는 테두리
         [SerializeField] private CanvasGroup group;
         private bool interactable = true;
 
         public WagonPartData Data { get; private set; }
         public int Tag { get; set; }   // 쓰는 쪽이 붙이는 번호 (창고 번호·진열 칸 번호)
+        public bool IsInteractable => interactable;
         public RectTransform Rect => (RectTransform)transform;
 
         public event Action<PartBlockView> OnClicked;
+        public event Action<PartBlockView> OnRightClicked;         // 못 누르는 블록에서도 알린다
         public event Action<PartBlockView> OnBeginDragged;
         public event Action<Vector2> OnDragged;                    // 포인터 화면 좌표
         public event Action<PartBlockView, Vector2> OnEndDragged;
@@ -95,6 +99,21 @@ namespace UISystem
             Rect.localScale = Vector3.one * (cellPixels / (CELL * Rect.parent.lossyScale.x));
             badgeText.rectTransform.localScale = Vector3.one * (OVER_BADGE_SCALE / Rect.localScale.x);
             badgePlate.localScale = badgeText.rectTransform.localScale;
+            lockIcon.localScale = badgeText.rectTransform.localScale;
+        }
+
+        /// <summary>자물쇠를 켜거나 끈다.</summary>
+        /// <param name="visible">켤지</param>
+        public void ShowLock(bool visible)
+        {
+            lockIcon.gameObject.SetActive(visible);
+        }
+
+        /// <summary>패드로 고른 테두리를 켜거나 끈다.</summary>
+        /// <param name="visible">켤지</param>
+        public void ShowFocus(bool visible)
+        {
+            focusFrame.SetActive(visible);
         }
 
         /// <summary>칸 판 하나를 만든다.</summary>
@@ -131,11 +150,12 @@ namespace UISystem
 
         #region 마우스 입력
 
-        /// <summary>끌지 않은 좌클릭이면 알린다.</summary>
+        /// <summary>끌지 않은 좌클릭이나 우클릭이면 알린다.</summary>
         /// <param name="eventData">포인터 정보</param>
         public void OnPointerClick(PointerEventData eventData)
         {
             if (interactable && eventData.button == PointerEventData.InputButton.Left && !eventData.dragging) OnClicked?.Invoke(this);
+            else if (eventData.button == PointerEventData.InputButton.Right) OnRightClicked?.Invoke(this);
         }
 
         /// <summary>좌클릭 끌기 시작을 알린다.</summary>
@@ -159,11 +179,11 @@ namespace UISystem
             OnEndDragged?.Invoke(this, eventData.position);
         }
 
-        /// <summary>마우스가 올라왔음을 알린다.</summary>
+        /// <summary>마우스가 올라왔음을 알린다 (패드를 쓰는 동안 멈춰 있는 커서는 무시한다).</summary>
         /// <param name="eventData">포인터 정보</param>
         public void OnPointerEnter(PointerEventData eventData)
         {
-            OnHoverEntered?.Invoke(this);
+            if (!Managers.Input.IsPad) OnHoverEntered?.Invoke(this);
         }
 
         /// <summary>마우스가 나갔음을 알린다.</summary>

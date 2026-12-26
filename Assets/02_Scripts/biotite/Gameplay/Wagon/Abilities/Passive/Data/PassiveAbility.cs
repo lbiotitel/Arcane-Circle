@@ -22,7 +22,6 @@ namespace WagonSystem
 
         public ENeighborArea Area => area;
         public IReadOnlyList<PassiveEffect> Effects => effects;
-        public bool IsAdjacentCounted => per.IsAdjacentCounted;                          // 맞닿은 기물을 세는지
         public bool IsRoundCounted => per.Source == EAmountSource.Rounds || effects.Exists(effect => effect.IsRoundCounted);   // 놓은 뒤 지난 판을 세는지
 
         /// <summary>그 기물에 패시브가 걸리는지 확인한다.</summary>
@@ -81,7 +80,7 @@ namespace WagonSystem
         }
 
         /// <summary>누구에게 걸리는지 쓴다.</summary>
-        /// <returns>예: "맞닿은 포탑·막사", 자기 자신이면 "항상"</returns>
+        /// <returns>예: "★ 포탑·막사", 자기 자신이면 "항상"</returns>
         public string Header()
         {
             if (area == ENeighborArea.Self) return "항상";
@@ -97,6 +96,21 @@ namespace WagonSystem
         public string Describe(PassiveEffect effect, double scale)
         {
             return per.Describe() + effect.Describe(scale);
+        }
+
+        /// <summary>효과 문구 뒤에 지금 배치와 지난 판으로 계산한 값을 붙인다 (늘 같은 효과면 문구 그대로).</summary>
+        /// <param name="effect">이 패시브의 효과</param>
+        /// <param name="power">수치 배율</param>
+        /// <param name="board">바닥판</param>
+        /// <param name="giver">패시브를 가진 놓인 기물</param>
+        /// <returns>예: "짐칸당 공격력 +10% (지금 +30%)"</returns>
+        public string DescribeNow(PassiveEffect effect, double power, WagonBoard board, PlacedPart giver)
+        {
+            string text = Describe(effect, power);
+            if (!per.IsCounted && !effect.IsRoundCounted) return text;
+            double amount = GetAmount(board, giver);
+            string now = !per.IsSwitch ? effect.DescribeValue(giver, power, amount) : amount > 0d ? "켜짐" : "꺼짐";
+            return text.EndsWith(")") ? $"{text.Substring(0, text.Length - 1)}, 지금 {now})" : $"{text} (지금 {now})";
         }
     }
 }

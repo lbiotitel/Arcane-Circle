@@ -24,6 +24,7 @@ namespace WagonSystem
         public EffectBank EffectBank { get; private set; }              // 두 마차의 효과를 보관하는 은행
         public EffectAccount EffectAccount => EffectBank.Of(Part);      // 이 기물의 효과 통장
         public StatBoosts Boosts => EffectAccount.StatBoosts;
+        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed);   // 하는 일의 지금 속도 배율 (받은 속도 × 둔화·기절)
 
         public double Hp { get; private set; }
         public double MaxHp { get; private set; }

@@ -306,21 +306,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(result, layout.Placed[0].Data);
         }
 
-        // 맞닿은 범위가 넓어진 기물도 대각선 재료와는 합체하지 않는다
-        [Test]
-        public void Evolve_WideReachDiagonal_DoesNotFuse()
-        {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
-            SetField(first, "passives", new List<PassiveAbility> { Passive(new WideReachPassiveEffect()) });
-            Place(first, 2, 2);
-            Place(second, 3, 3);
-            layout.EffectBank.RefreshPassives(layout.Board);
-            Assert.IsTrue(layout.EffectBank.Of(layout.Placed[0]).HasWideReach);
-            layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
-            Assert.AreEqual(2, layout.Placed.Count);
-        }
-
         // 재료 셋이 한 줄로 이어져 있으면 양끝이 떨어져 있어도 합쳐진다
         [Test]
         public void Evolve_ThreeMaterialsInChain_FuseIntoResult()
@@ -368,16 +353,14 @@ namespace RunSystem.Tests
             Assert.IsTrue(Recipe(Piece(), piece, other).Matches(other, piece));
         }
 
-        // 떨어져 있거나 잠근 재료는 합쳐지지 않는다
-        [TestCase(4, false)]
-        [TestCase(3, true)]
-        public void Evolve_FarOrLocked_DoesNotFuse(int x, bool locked)
+        // 떨어져 있는 재료는 합쳐지지 않는다
+        [Test]
+        public void Evolve_Far_DoesNotFuse()
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            PlacedPart part = Place(first, 2, 2);
-            Place(second, x, 2);
-            if (locked) layout.ToggleLock(part);
+            Place(first, 2, 2);
+            Place(second, 4, 2);
             layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
             Assert.AreEqual(2, layout.Placed.Count);
         }
@@ -396,16 +379,14 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, layout.Placed.Count);
         }
 
-        // 떨어져 있거나 잠근 재료는 합체될 묶음이 아니다
-        [TestCase(4, false)]
-        [TestCase(3, true)]
-        public void GetFusionGroups_FarOrLocked_ReturnsNone(int x, bool locked)
+        // 떨어져 있는 재료는 합체될 묶음이 아니다
+        [Test]
+        public void GetFusionGroups_Far_ReturnsNone()
         {
             WagonPartData first = Piece();
             WagonPartData second = Piece();
-            PlacedPart part = Place(first, 2, 2);
-            Place(second, x, 2);
-            if (locked) layout.ToggleLock(part);
+            Place(first, 2, 2);
+            Place(second, 4, 2);
             Assert.AreEqual(0, layout.Fusion.GetGroups(new[] { Recipe(Piece(), first, second) }).Count);
         }
 
@@ -435,7 +416,7 @@ namespace RunSystem.Tests
             WagonPartData booster = Piece();
             AbilityPowerPassiveEffect power = new AbilityPowerPassiveEffect();
             SetField(power, "ratio", 1f);
-            SetField(booster, "passives", new List<PassiveAbility> { Passive(power, ENeighborArea.Adjacent) });
+            SetField(booster, "passives", new List<PassiveAbility> { Passive(power, ENeighborArea.Star) });
             WagonPartData piece = Piece();
             StatPassiveEffect cap = Stat(EStatType.DamageCap, 15d);
             SetField(cap, "isPowerIgnored", true);
@@ -522,7 +503,7 @@ namespace RunSystem.Tests
             GuardNeighborPassiveEffect share = new GuardNeighborPassiveEffect();
             SetField(share, "ratio", 0.5f);
             WagonPartData wall = Piece();
-            SetField(wall, "passives", new List<PassiveAbility> { Passive(share, ENeighborArea.Adjacent), Passive(new TakeStatusPassiveEffect(), ENeighborArea.Adjacent) });
+            SetField(wall, "passives", new List<PassiveAbility> { Passive(share, ENeighborArea.Star), Passive(new TakeStatusPassiveEffect(), ENeighborArea.Star) });
             PlacedPart giver = Place(wall, 2, 2);
             PlacedPart near = Place(Piece(), 3, 2);
             PlacedPart far = Place(Piece(), 4, 4);
@@ -578,6 +559,7 @@ namespace RunSystem.Tests
             WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Armor);
+            SetField(data, "stars", PieceStarsTests.Cross());
             return data;
         }
 
@@ -637,7 +619,7 @@ namespace RunSystem.Tests
         public void PriciestOnly_TwoNeighbors_AffectsPricierOne()
         {
             WagonPartData giver = Piece();
-            PassiveAbility passive = Passive(Stat(EStatType.AbilityRepeat, 1d), ENeighborArea.Adjacent);
+            PassiveAbility passive = Passive(Stat(EStatType.AbilityRepeat, 1d), ENeighborArea.Star);
             SetField(passive, "isPriciestOnly", true);
             SetField(giver, "passives", new List<PassiveAbility> { passive });
             WagonPartData cheap = Piece();

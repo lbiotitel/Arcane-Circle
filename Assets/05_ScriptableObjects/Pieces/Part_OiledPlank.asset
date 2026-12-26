@@ -31,7 +31,7 @@ MonoBehaviour:
   stats: []
   passives:
   - area: 6
-    kinds: 0100000008000000
+    kinds: 
     tags: 
     grades: 
     nameKey: 
@@ -61,7 +61,7 @@ MonoBehaviour:
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.08
         receiver: 0

@@ -89,6 +89,24 @@ namespace RunSystem.Tests
             Assert.AreEqual(2.9f, body.position.x, 0.02f);
         }
 
+        // 요새를 때릴 때 근접 병사는 붙고, 사거리가 긴 병사는 근접 사거리를 넘는 만큼 떨어져 멈춘다
+        [TestCase(2f, 0.1f)]
+        [TestCase(3f, 0.1f)]
+        [TestCase(6f, 3f)]
+        [TestCase(9f, 6f)]
+        public void MoveTo_FortTarget_KeepsRangeDistance(float range, float expected)
+        {
+            const float SIDE_X = 20f;      // 요새 옆면 자리 (m)
+            const float WALK_STEP = 1f;    // 한 번에 걷는 거리 (m)
+            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, SIDE_X);
+            FakeTarget target = new FakeTarget(new Vector3(SIDE_X, 0f, 0f), 0f);
+            for (float walked = 0f; walked < SIDE_X; walked += WALK_STEP) mover.MoveTo(target, range, WALK_STEP);
+            bool isInReach = mover.MoveTo(target, range, WALK_STEP);
+            target.Clear();
+            Assert.IsTrue(isInReach);
+            Assert.AreEqual(expected, SIDE_X - body.position.x, 0.02f);
+        }
+
         // 공중군은 대상까지 날아가되 노리는 지점이 낮아도 갑판 아래로 내려가지 않는다
         [Test]
         public void MoveTo_AirLowTarget_StaysAboveDeck()

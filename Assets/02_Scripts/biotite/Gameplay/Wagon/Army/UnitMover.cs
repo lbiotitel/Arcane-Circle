@@ -13,6 +13,8 @@ namespace WagonSystem
         private const float TOWER_DISTANCE = 0.6f;   // 기물을 때릴 때 다가가는 거리 (m)
         private const float HULL_DISTANCE = 0.1f;    // 요새 옆면에 다가가는 거리 (m)
         private const float TOWER_REACH = 1f;        // 요새를 때릴 수 있는 거리 (m)
+        private const float MELEE_RANGE = 3f;        // 사거리가 이만큼까지면 요새에 붙고, 넘는 만큼 떨어져 선다 (m)
+        private const float DIVE_DISTANCE = 1.4f;    // 설 자리까지 이만큼 남으면 내려오기 시작한다 (m)
         private const float RIVAL_STOP = 0.8f;       // 병사와 싸울 때 멈추는 거리 (사거리 비율)
         private const float STOP_MARGIN = 0.01f;     // 다 다가간 것으로 보는 오차 (m)
 
@@ -55,21 +57,22 @@ namespace WagonSystem
             body.position = position;
         }
 
-        /// <summary>때릴 자리까지 X로만 다가가며 대상을 바라본다.</summary>
+        /// <summary>때릴 자리까지 X로만 다가가며 대상을 바라본다 (사거리가 길면 그만큼 떨어져 선다).</summary>
         /// <param name="target">때릴 대상</param>
-        /// <param name="range">병사끼리 싸울 때의 사거리 (m)</param>
+        /// <param name="range">병사의 사거리 (m)</param>
         /// <param name="step">이번 프레임에 움직일 거리 (m)</param>
         /// <returns>다 다가가 때릴 수 있는지</returns>
         public bool MoveTo(ITargetable target, float range, float step)
         {
             bool isRival = target is Unit;
             bool isAtSide = IsWalker && !isRival;   // 지상군은 기물을 노려도 요새 옆면에서 때린다
-            float stop = isRival ? range * RIVAL_STOP : isAtSide ? HULL_DISTANCE : TOWER_DISTANCE;
-            float reach = isRival ? range : TOWER_REACH;
+            float contact = isAtSide ? HULL_DISTANCE : TOWER_DISTANCE;
+            float stop = isRival ? range * RIVAL_STOP : Mathf.Max(contact, range - MELEE_RANGE);
+            float reach = isRival ? range : Mathf.Max(TOWER_REACH, range);
 
             Vector3 offset = new Vector3(GoalX(target) - body.position.x, 0f, 0f);
             float distance = offset.magnitude;
-            AimHeight(target, distance <= reach * 2f);
+            AimHeight(target, distance <= stop + DIVE_DISTANCE);
 
             Vector3 toCenter = target.Position - body.position;
             toCenter.y = 0f;

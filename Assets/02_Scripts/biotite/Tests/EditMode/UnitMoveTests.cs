@@ -36,17 +36,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(EUnitMove.Ground, UnitArmy.MoveOf(new EffectAccount(new PlacedPart(turret, Vector2Int.zero, 0)), Barracks(EUnitMove.Flying)));
         }
 
-        // 다른 막사를 따라 하면 따라 한 막사의 이동을 따른다
-        [Test]
-        public void MoveOf_CopyingBarracks_FollowsModelMove()
-        {
-            BarracksPieceData twin = Barracks(EUnitMove.Ground);
-            BarracksPieceData flying = Barracks(EUnitMove.Flying);
-            EffectAccount owner = new EffectAccount(new PlacedPart(twin, Vector2Int.zero, 0));
-            typeof(EffectAccount).GetProperty(nameof(EffectAccount.Mimicked)).SetValue(owner, new PlacedPart(flying, Vector2Int.one, 0));
-            Assert.AreEqual(EUnitMove.Flying, UnitArmy.MoveOf(owner, twin));
-        }
-
         // 그 이동을 가진 막사 기물을 만든다
         private BarracksPieceData Barracks(EUnitMove move)
         {

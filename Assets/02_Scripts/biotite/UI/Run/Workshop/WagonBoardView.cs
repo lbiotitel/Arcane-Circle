@@ -23,6 +23,9 @@ namespace UISystem
         private Transform tileRoot;
         private bool showsEmpty;   // 바닥이 없는 칸도 보일지 (판자를 끄는 동안만)
 
+        [SerializeField] private Color cursorColor = new Color(1f, 1f, 1f, 0.55f);   // 패드로 고른 칸
+        private Renderer cursorTile;   // 처음 고를 때 만든다
+
         [SerializeField] private Color reachColor = new Color(0.4f, 1f, 0.45f, 0.35f);      // 효과가 닿는 칸
         [SerializeField] private Color receiverColor = new Color(0.05f, 0.85f, 0.15f, 1f);    // 효과를 받는 기물
         [SerializeField] private Color giverColor = new Color(0.05f, 0.35f, 1f, 1f);     // 효과를 주는 기물
@@ -32,6 +35,8 @@ namespace UISystem
         [SerializeField] private Material outlineMaterial;
         private readonly List<PieceOutline> outlines = new List<PieceOutline>();
         private int outlineCount;   // 켜진 아웃라인 수
+
+        [SerializeField] private StarView starView;   // 볼 기물의 별 칸에 띄우는 별 그림
 
         [SerializeField] private Color validColor = new Color(0.4f, 1f, 0.45f, 0.45f);
         [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.45f);
@@ -67,9 +72,10 @@ namespace UISystem
             SetVisible(false);
         }
 
-        /// <summary>켜진 아웃라인을 그린다.</summary>
+        /// <summary>켜진 아웃라인을 그리고 별을 흔들리는 마차의 칸에 맞춘다.</summary>
         private void LateUpdate()
         {
+            starView.Follow(this);
             for (int i = 0; i < outlineCount; i++) outlines[i].Draw();
         }
 
@@ -95,6 +101,7 @@ namespace UISystem
             }
             foreach (PieceOutline outline in outlines) outline.Hide();
             outlineCount = 0;
+            starView.Hide();
             foreach (PlacedPart part in fusable) Outline(part, fusionColor, fusionColor);
         }
 
@@ -159,15 +166,44 @@ namespace UISystem
 
         #endregion
 
+        #region 패드로 고른 칸
+
+        /// <summary>고른 칸에 밝은 타일을 얹는다.</summary>
+        /// <param name="cell">격자 칸</param>
+        public void ShowCursor(Vector2Int cell)
+        {
+            if (cursorTile == null) cursorTile = CreateBox(tileRoot, Vector3.zero, new Vector3(WagonGrid.CELL_SIZE, TILE_HEIGHT, WagonGrid.CELL_SIZE));
+            cursorTile.gameObject.SetActive(true);
+            cursorTile.transform.localPosition = WagonGrid.CellToLocal(layout, cell, wagonController.DeckTop + TILE_HEIGHT * 2f);
+            Paint(cursorTile, cursorColor);
+        }
+
+        /// <summary>고른 칸 표시를 끈다.</summary>
+        public void HideCursor()
+        {
+            if (cursorTile != null) cursorTile.gameObject.SetActive(false);
+        }
+
+        /// <summary>칸 가운데가 화면 어디에 보이는지 구한다.</summary>
+        /// <param name="cell">격자 칸 (소수 가능)</param>
+        /// <returns>화면 좌표</returns>
+        public Vector2 ToScreen(Vector2 cell)
+        {
+            return viewCamera.WorldToScreenPoint(wagonController.ModelRoot.TransformPoint(WagonGrid.CellToLocal(layout, cell, wagonController.DeckTop)));
+        }
+
+        #endregion
+
         #region 이어진 기물 표시
 
-        /// <summary>효과가 닿는 칸을 칠하고 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
+        /// <summary>효과가 닿는 칸을 칠하고 별을 띄운 뒤 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
         /// <param name="links">기물의 연결</param>
         /// <param name="source">기준 기물, 끄는 중이면 유령 모형에 켠다</param>
         public void ShowLinks(PieceLinks links, PlacedPart source)
         {
             Refresh();
             foreach (Vector2Int cell in links.Cells) PaintTile(cell, reachColor);
+            starView.Show(links.Stars, links.LitStars);
             Outline(source, sourceColor, sourceColor);
             foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
             foreach (PlacedPart part in links.Givers)

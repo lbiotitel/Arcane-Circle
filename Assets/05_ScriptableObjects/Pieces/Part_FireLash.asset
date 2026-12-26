@@ -28,6 +28,9 @@ MonoBehaviour:
   tags: 04000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
   hp: 20
   stats: []
   passives: []
@@ -84,7 +87,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.2
         duration: 0

@@ -3,6 +3,7 @@ using Currencies;
 using Cysharp.Threading.Tasks;
 using RunSystem;
 using StateMachineSystem;
+using UISystem;
 using UnityEngine;
 using WagonSystem;
 
@@ -16,6 +17,7 @@ namespace RunStates
         private const float START_DELAY = 4f;   // 매칭 완료를 보여 준 뒤 대결을 시작할 때까지 (초)
 
         private CancellationTokenSource matching;   // 매칭 진행, 찾는 중이 아니면 null
+        private MatchmakingUI matchmakingUI;        // 떠 있는 매칭 팝업, 없으면 null
 
         /// <summary>판 묶음을 받는다.</summary>
         /// <param name="context">판 묶음</param>
@@ -42,16 +44,14 @@ namespace RunStates
             context.ShopUI.Show(context.Shop);
             context.ResultUI.Show(context.Duel.Tally);
             context.PrepPanel.OnDepartClicked += StartMatch;
-            context.MatchUI.OnCancelClicked += CancelSearch;
         }
 
         /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 체력 막대를 켜고 달리기 시점으로 돌린다.</summary>
         public override void Exit()
         {
             StopMatch();
-            context.MatchUI.Hide();
+            CloseMatchUI();
             context.PrepPanel.OnDepartClicked -= StartMatch;
-            context.MatchUI.OnCancelClicked -= CancelSearch;
             context.PrepPanel.Hide();
             context.InfoUI.Hide();
             context.PlayerHUD.SetBattleVisible(true);
@@ -79,8 +79,25 @@ namespace RunStates
         private void CancelSearch()
         {
             StopMatch();
-            context.MatchUI.Hide();
+            CloseMatchUI();
             context.PrepPanel.SetSearching(false);
+        }
+
+        /// <summary>매칭 팝업을 열어 찾는 중을 보이고 취소를 구독한다.</summary>
+        private void OpenMatchUI()
+        {
+            matchmakingUI = Managers.UI.Popup.Open<MatchmakingUI>();
+            matchmakingUI.OnCancelClicked += CancelSearch;
+            matchmakingUI.ShowSearching();
+        }
+
+        /// <summary>떠 있는 매칭 팝업을 닫는다.</summary>
+        private void CloseMatchUI()
+        {
+            if (matchmakingUI == null) return;
+            matchmakingUI.OnCancelClicked -= CancelSearch;
+            Managers.UI.Popup.Close(matchmakingUI);
+            matchmakingUI = null;
         }
 
         /// <summary>상대를 찾아 보여 주고 잠시 뒤 대결로 넘긴다.</summary>
@@ -88,7 +105,7 @@ namespace RunStates
         private async UniTaskVoid MatchAsync(CancellationToken token)
         {
             context.PrepPanel.SetSearching(true);
-            context.MatchUI.ShowSearching();
+            OpenMatchUI();
             UniTask shortest = WaitAsync(MIN_SEARCH, token);   // 찾기와 함께 흐른다
             WagonSnapshot enemy = await FindAsync(token);
             await shortest;
@@ -134,7 +151,7 @@ namespace RunStates
             context.Scenery.SetTheme(context.Map.ThemeOf(enemy.Faction), false);
             FactionData enemyFaction = context.FactionOf(enemy.Faction);
             context.Duel.Raise(layout, enemyFaction);
-            context.MatchUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.WagonController, enemy.Name, enemyFaction, context.Duel.EnemyWagonController);
+            matchmakingUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.WagonController, enemy.Name, enemyFaction, context.Duel.EnemyWagonController);
         }
     }
 }

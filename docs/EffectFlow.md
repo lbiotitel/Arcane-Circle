@@ -95,7 +95,7 @@ EffectAccount (통장)
  ◆── effects                   걸린 효과와 그것을 준 기물, 배율
  ◆── stats                     기물에만 남는 숫자 (피해 한도, 부대 인원 …)
  ◆── StatBoosts                사건으로 쌓인 강화
-      Power, HasWideReach, Aim, Mimicked     효과가 바꾼 성질
+      Power, Aim, Mimicked     효과가 바꾼 성질
       Get(종류)                              숫자를 읽는다
       ModifyAttack, ModifyHit, ModifyHeal    걸린 효과들이 쪽지를 고치게 한다
 
@@ -696,10 +696,10 @@ public class LuckyGuardPassiveEffect : PassiveEffect
 | 예전 이름표 | 지금 | 방법 |
 |---|---|---|
 | UnitShield, UnitLeech, UnitRegen, Frenzy | 병사 스탯 `ShieldRate`, `Leech`, `RegenRate`, `Frenzy` | 스탯 |
-| SquadSize, SpawnHaste, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `SpawnHaste`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 스탯 |
+| SquadSize, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 스탯 |
 | Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 스탯 |
 | HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassiveEffect` (+ 이동 속도, `SpawnsBehind`) | 스탯(성질) |
-| PowerUp, WideReach, Mimic, ShareStatus, SellGrow | `AbilityPowerPassiveEffect`, `WideReachPassiveEffect`, `CopyNeighborPassiveEffect`, `BorrowStatusPassiveEffect`, `SellPriceGrowthPassiveEffect` (`PlacedPassiveEffects.cs`) | 스탯(성질) |
+| PowerUp, Mimic, ShareStatus, SellGrow | `AbilityPowerPassiveEffect`, `CopyNeighborPassiveEffect`, `BorrowStatusPassiveEffect`, `SellPriceGrowthPassiveEffect` (`PlacedPassiveEffects.cs`) | 스탯(성질) |
 | SpawnGuard, Sprint, Veteran, Gather | 능력 "병사가 나오면 …" | 사건 |
 | DreadAura | 능력 "0.5초마다 …" | 사건 |
 | BloodPay, SelfDestruct, Overheat | `ModifyAttack` | 순간 고치기 |

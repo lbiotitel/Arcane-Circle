@@ -28,10 +28,15 @@ MonoBehaviour:
   tags: 0400000005000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -2, y: 0}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
   hp: 20
   stats: []
   passives:
-  - area: 2
+  - area: 0
     kinds: 08000000
     tags: 
     grades: 
@@ -70,7 +75,7 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 2
+    targetArea: 0
     targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
@@ -101,7 +106,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.15
         duration: 5

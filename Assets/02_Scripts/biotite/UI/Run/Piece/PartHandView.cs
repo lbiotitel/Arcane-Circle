@@ -25,6 +25,7 @@ namespace UISystem
 
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
         private int shownCount;
+        public IReadOnlyList<PartBlockView> Blocks => blocks;   // 꺼진 블록 포함
         private PartBlockView hovered;
         private PartBlockView dragged;
 
@@ -89,6 +90,30 @@ namespace UISystem
         public bool IsOverDropZone(Vector2 screenPosition)
         {
             return RectTransformUtility.RectangleContainsScreenPoint(dropZone.rectTransform, screenPosition);
+        }
+
+        #endregion
+
+        #region 패드로 고르기
+
+        public Vector2 DropPosition => dropZone.rectTransform.TransformPoint(dropZone.rectTransform.rect.center);   // 창고 자리 가운데 화면 좌표
+
+        /// <summary>고른 블록에 테두리와 툴팁을 띄우고 나머지는 끈다.</summary>
+        /// <param name="target">고른 블록, 없으면 null</param>
+        public void Focus(PartBlockView target)
+        {
+            foreach (PartBlockView block in blocks) block.ShowFocus(block == target);
+            if (hovered != null) HandleHoverExited(hovered);
+            if (target != null) HandleHoverEntered(target);
+        }
+
+        /// <summary>든 블록을 숨기고 먼저 든 블록은 되돌린다.</summary>
+        /// <param name="target">든 블록, 없으면 null</param>
+        public void SetHeld(PartBlockView target)
+        {
+            if (dragged != null) dragged.transform.localScale = Vector3.one;
+            dragged = target;
+            if (dragged != null) dragged.transform.localScale = Vector3.zero;
         }
 
         #endregion

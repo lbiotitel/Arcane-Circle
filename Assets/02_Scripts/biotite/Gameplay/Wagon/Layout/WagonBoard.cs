@@ -206,14 +206,14 @@ namespace WagonSystem
 
         #region 이웃과 개수 세기
 
-        /// <summary>받는 기물이 준 기물의 보너스 범위 안에 있는지 확인한다 (범위를 넓히는 효과까지 본다).</summary>
+        /// <summary>받는 기물이 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
         /// <param name="giver">보너스를 주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <param name="area">범위</param>
         /// <returns>범위 안인지</returns>
         public bool IsInArea(PlacedPart giver, PlacedPart receiver, ENeighborArea area)
         {
-            return PieceArea.IsInArea(giver, receiver, area, EffectBank.Of(giver).HasWideReach);
+            return PieceArea.IsInArea(giver, receiver, area);
         }
 
         /// <summary>판자를 뺀 부서지지 않은 기물을 센다.</summary>
@@ -225,13 +225,13 @@ namespace WagonSystem
             return count;
         }
 
-        /// <summary>그 기물에 맞닿은 부서지지 않은 기물을 센다 (판자 제외).</summary>
-        /// <param name="owner">가운데 기물</param>
+        /// <summary>그 기물의 별 칸에 놓인 부서지지 않은 기물을 센다 (판자 제외).</summary>
+        /// <param name="owner">별을 가진 기물</param>
         /// <returns>기물 수</returns>
-        public int CountAdjacent(PlacedPart owner)
+        public int CountStarred(PlacedPart owner)
         {
             int count = 0;
-            foreach (PlacedPart part in placed) if (part.IsIntact && IsInArea(owner, part, ENeighborArea.Adjacent)) count++;
+            foreach (PlacedPart part in placed) if (part.IsIntact && IsInArea(owner, part, ENeighborArea.Star)) count++;
             return count;
         }
 

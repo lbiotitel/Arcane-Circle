@@ -20,13 +20,17 @@ namespace PieceEditor
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
         private const string DUMMY_PATH = "Assets/03_Prefabs/Wagon/Common/TrainingDummy.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
 
-        private const int MAX_SHAPE = 4;          // 칸 모양 편집 격자의 한 변
+        private const int MAX_SHAPE = 4;          // 몸이 차지할 수 있는 칸의 한 변
+        private const int STAR_REACH = 2;         // 몸 바깥으로 별을 그릴 수 있는 칸 수
+        private const int LEFT_BUTTON = 0;
+        private const int RIGHT_BUTTON = 1;
 
         private const float LIST_RATIO = 0.42f;   // 창 너비에서 목록이 차지하는 비율
         private const float CELL_WIDTH = 92f;
         private const float CELL_HEIGHT = 112f;
         private const float PREVIEW_SIZE = 220f;
         private const float SHAPE_CELL = 22f;
+        private const float SHAPE_GAP = 2f;       // 칸 모양 격자의 칸 사이 간격
         private const float VALUE_COLUMN = 120f;
         private const float VFX_PREVIEW_HEIGHT = 200f;
         private const float VFX_DISTANCE = 3f;   // 미리보기에서 적까지 거리, 탄이 작아서 가깝게 본다
@@ -41,9 +45,12 @@ namespace PieceEditor
         {
             EFaction.Human, EFaction.Dwarf, EFaction.Elf, EFaction.Orc, EFaction.Pirate, EFaction.Undead, EFaction.Demon, EFaction.Common,
         };
+        private static readonly Color bodyAreaColor = new Color(0.17f, 0.17f, 0.17f);   // 몸을 그릴 수 있는 빈 칸
+        private static readonly Color starAreaColor = new Color(0.12f, 0.12f, 0.12f);   // 별만 그릴 수 있는 바깥 칸
+
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
-            "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
+            "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape", "stars",
             "grade", "description", "prefab", "passives",
         };
 
@@ -329,39 +336,66 @@ namespace PieceEditor
             }
         }
 
-        /// <summary>차지하는 칸을 눌러 켜고 끄는 격자를 그린다 (마지막 한 칸은 못 끈다).</summary>
+        /// <summary>왼쪽 클릭으로 몸, 오른쪽 클릭으로 별을 켜고 끄는 격자를 그린다.</summary>
         private void DrawShape()
         {
-            EditorGUILayout.LabelField("칸 모양 (위가 마차 앞)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("칸 모양과 별 (위가 마차 앞, 왼쪽 클릭 = 몸, 오른쪽 클릭 = 별)", EditorStyles.boldLabel);
             SerializedProperty shape = serialized.FindProperty("shape");
-            Rect area = GUILayoutUtility.GetRect(MAX_SHAPE * SHAPE_CELL, MAX_SHAPE * SHAPE_CELL, GUILayout.ExpandWidth(false));
-            for (int i = 0; i < MAX_SHAPE * MAX_SHAPE; i++)
+            SerializedProperty stars = serialized.FindProperty("stars");
+            int side = MAX_SHAPE + STAR_REACH * 2;
+            Rect area = GUILayoutUtility.GetRect(side * SHAPE_CELL, side * SHAPE_CELL, GUILayout.ExpandWidth(false));
+            for (int i = 0; i < side * side; i++)
             {
-                Vector2Int cell = new Vector2Int(i % MAX_SHAPE, i / MAX_SHAPE);
-                int index = IndexOfCell(shape, cell);
-                Rect rect = new Rect(area.x + cell.x * SHAPE_CELL, area.y + cell.y * SHAPE_CELL, SHAPE_CELL - 2f, SHAPE_CELL - 2f);
-                EditorGUI.DrawRect(rect, index >= 0 ? GradeStyle.GetColor(selected.Grade) : new Color(0.17f, 0.17f, 0.17f));
-                if (!GUI.Button(rect, GUIContent.none, GUIStyle.none)) continue;
-                if (index < 0)
-                {
-                    shape.arraySize++;
-                    shape.GetArrayElementAtIndex(shape.arraySize - 1).vector2IntValue = cell;
-                }
-                else if (shape.arraySize > 1)
-                {
-                    shape.DeleteArrayElementAtIndex(index);
-                }
+                Vector2Int spot = new Vector2Int(i % side, i / side);
+                Vector2Int cell = spot - Vector2Int.one * STAR_REACH;
+                bool isBodyArea = cell.x >= 0 && cell.y >= 0 && cell.x < MAX_SHAPE && cell.y < MAX_SHAPE;
+                Rect rect = new Rect(area.x + spot.x * SHAPE_CELL, area.y + spot.y * SHAPE_CELL, SHAPE_CELL - SHAPE_GAP, SHAPE_CELL - SHAPE_GAP);
+                EditorGUI.DrawRect(rect, IndexOfCell(shape, cell) >= 0 ? GradeStyle.GetColor(selected.Grade) : isBodyArea ? bodyAreaColor : starAreaColor);
+                if (IndexOfCell(stars, cell) >= 0) GUI.Label(rect, "★", EditorStyles.centeredGreyMiniLabel);
+                Event input = Event.current;
+                if (input.type != EventType.MouseDown || !rect.Contains(input.mousePosition)) continue;
+                if (input.button == LEFT_BUTTON && isBodyArea) ToggleBody(shape, stars, cell);
+                else if (input.button == RIGHT_BUTTON && IndexOfCell(shape, cell) < 0) ToggleCell(stars, cell);
+                else continue;
+                GUI.changed = true;
+                input.Use();
             }
         }
 
+        /// <summary>몸 칸을 켜고 끈다 (마지막 한 칸은 못 끄고, 켠 칸의 별은 지운다).</summary>
+        /// <param name="shape">몸 칸 목록</param>
+        /// <param name="stars">별 칸 목록</param>
+        /// <param name="cell">누른 칸</param>
+        private static void ToggleBody(SerializedProperty shape, SerializedProperty stars, Vector2Int cell)
+        {
+            if (shape.arraySize == 1 && IndexOfCell(shape, cell) >= 0) return;
+            ToggleCell(shape, cell);
+            if (IndexOfCell(stars, cell) >= 0) ToggleCell(stars, cell);
+        }
+
+        /// <summary>칸이 목록에 있으면 빼고 없으면 넣는다.</summary>
+        /// <param name="cells">칸 목록</param>
+        /// <param name="cell">누른 칸</param>
+        private static void ToggleCell(SerializedProperty cells, Vector2Int cell)
+        {
+            int index = IndexOfCell(cells, cell);
+            if (index >= 0)
+            {
+                cells.DeleteArrayElementAtIndex(index);
+                return;
+            }
+            cells.arraySize++;
+            cells.GetArrayElementAtIndex(cells.arraySize - 1).vector2IntValue = cell;
+        }
+
         /// <summary>칸 목록에서 그 칸의 번호를 찾는다.</summary>
-        /// <param name="shape">칸 목록 속성</param>
+        /// <param name="cells">칸 목록 속성</param>
         /// <param name="cell">찾을 칸</param>
         /// <returns>번호, 없으면 -1</returns>
-        private static int IndexOfCell(SerializedProperty shape, Vector2Int cell)
+        private static int IndexOfCell(SerializedProperty cells, Vector2Int cell)
         {
-            for (int i = 0; i < shape.arraySize; i++)
-                if (shape.GetArrayElementAtIndex(i).vector2IntValue == cell) return i;
+            for (int i = 0; i < cells.arraySize; i++)
+                if (cells.GetArrayElementAtIndex(i).vector2IntValue == cell) return i;
             return -1;
         }
 

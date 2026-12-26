@@ -11,6 +11,9 @@ namespace EditorTools.PieceSheet
     // 기물 시트 '기물 개편안' 탭 한 줄 (CSV로 내보낸 것을 머리글 이름으로 읽는다)
     public class PieceSheetRow
     {
+        private const char BODY = '■';   // 모양·별 자리 그림에서 몸이 차지하는 칸
+        private const char STAR = '★';   // 별 자리 그림의 별 칸
+
         private static readonly Dictionary<string, EItemGrade> grades = new Dictionary<string, EItemGrade>
         {
             { "노말", EItemGrade.Normal }, { "레어", EItemGrade.Rare }, { "유니크", EItemGrade.Unique }, { "레전드", EItemGrade.Legend }, { "신화", EItemGrade.Mythic },
@@ -37,6 +40,7 @@ namespace EditorTools.PieceSheet
         public EWagonPartKind Kind { get; private set; }
         public List<EPieceTag> Tags { get; } = new List<EPieceTag>();
         public List<Vector2Int> Shape { get; } = new List<Vector2Int>();   // 왼쪽 위 기준, y는 뒤쪽 (시트 모양의 줄 번호)
+        public List<Vector2Int> Stars { get; private set; }                 // 모양과 같은 기준의 별 칸, 시트가 비었거나 잘못됐으면 null
         public int Price { get; private set; }
         public EFaction Faction { get; private set; }
 
@@ -61,8 +65,13 @@ namespace EditorTools.PieceSheet
                 string id = Cell(cells, columns, "id");
                 if (string.IsNullOrEmpty(id)) continue;
                 PieceSheetRow row = FromCells(cells, columns, out string error);
-                if (row == null) warnings.Add($"{id}: {error}");
-                else rows.Add(row);
+                if (row == null)
+                {
+                    warnings.Add($"{id}: {error}");
+                    continue;
+                }
+                if (!row.ReadStars(Cell(cells, columns, "별 자리"))) warnings.Add($"{id}: 별 자리의 ■가 모양과 달라 별을 바꾸지 않음");
+                rows.Add(row);
             }
             return rows;
         }
@@ -88,9 +97,7 @@ namespace EditorTools.PieceSheet
             row.Kind = kinds[kind];
             row.Faction = factions[faction];
             foreach (string tag in Cell(cells, columns, "태그").Split(' ')) if (tags.TryGetValue(tag.Trim(), out EPieceTag value)) row.Tags.Add(value);
-            string[] lines = Cell(cells, columns, "모양").Split('/');
-            for (int y = 0; y < lines.Length; y++)
-                for (int x = 0; x < lines[y].Length; x++) if (lines[y][x] == '■') row.Shape.Add(new Vector2Int(x, y));
+            row.Shape.AddRange(FindCells(Cell(cells, columns, "모양"), BODY));
             if (row.Shape.Count == 0) row.Shape.Add(Vector2Int.zero);
             row.Price = (int)ToFloat(Cell(cells, columns, "가격"));
             row.Stats = Cell(cells, columns, "기본 수치");
@@ -98,6 +105,43 @@ namespace EditorTools.PieceSheet
             row.Effect = Cell(cells, columns, "효과");
             row.Flying = Cell(cells, columns, "이동") == "공중";
             return row;
+        }
+
+        /// <summary>별 자리 그림을 읽는다 (비었으면 그대로 둔다).</summary>
+        /// <param name="picture">별 자리 글 (예: ".★./★■./...")</param>
+        /// <returns>비었거나 그림의 몸이 모양과 같은지</returns>
+        private bool ReadStars(string picture)
+        {
+            if (picture.Length == 0) return true;
+            List<Vector2Int> body = FindCells(picture, BODY);
+            if (body.Count == 0) return false;
+            Vector2Int shift = FindCorner(Shape) - FindCorner(body);   // 그림은 별 때문에 몸이 안쪽에서 시작한다
+            if (!new HashSet<Vector2Int>(Shape).SetEquals(body.ConvertAll(cell => cell + shift))) return false;
+            Stars = FindCells(picture, STAR).ConvertAll(cell => cell + shift);
+            return true;
+        }
+
+        /// <summary>그림에서 그 글자가 있는 칸을 찾는다.</summary>
+        /// <param name="picture">'/'로 줄을 나눈 그림</param>
+        /// <param name="mark">찾을 글자</param>
+        /// <returns>칸 (x는 글자, y는 줄 번호)</returns>
+        private static List<Vector2Int> FindCells(string picture, char mark)
+        {
+            List<Vector2Int> found = new List<Vector2Int>();
+            string[] lines = picture.Split('/');
+            for (int y = 0; y < lines.Length; y++)
+                for (int x = 0; x < lines[y].Length; x++) if (lines[y][x] == mark) found.Add(new Vector2Int(x, y));
+            return found;
+        }
+
+        /// <summary>칸들을 감싸는 네모의 왼쪽 위를 찾는다.</summary>
+        /// <param name="cells">칸 (하나 이상)</param>
+        /// <returns>왼쪽 위 칸</returns>
+        private static Vector2Int FindCorner(List<Vector2Int> cells)
+        {
+            Vector2Int corner = cells[0];
+            foreach (Vector2Int cell in cells) corner = Vector2Int.Min(corner, cell);
+            return corner;
         }
 
         /// <summary>머리글마다 칸 번호를 적는다 (같은 이름이 둘이면 앞의 것).</summary>

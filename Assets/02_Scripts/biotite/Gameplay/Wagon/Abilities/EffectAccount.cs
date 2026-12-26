@@ -8,6 +8,7 @@ namespace WagonSystem
     public class EffectAccount
     {
         private const double MAX_EVASION = 0.75d;   // 기물 하나의 회피 최대
+        private const double MIN_SPEED = 0.2d;      // 느려져도 이만큼은 움직이는 속도 배율
 
         public PlacedPart Part { get; }                              // 통장 주인
         public StatBoosts StatBoosts { get; } = new StatBoosts();   // 사건 능력으로 쌓인 강화
@@ -16,11 +17,8 @@ namespace WagonSystem
         private readonly StatContainer stats = new StatContainer();   // 패시브·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
         public double Power { get; internal set; } = 1d;        // 능력·패시브 수치에 곱할 배율
-        public bool HasWideReach { get; internal set; }         // 맞닿은 범위가 주변 8칸인지
         public EAim Aim { get; internal set; }                  // 이 기물과 그 병사가 노릴 대상
-        public PlacedPart Mimicked { get; internal set; }          // 따라 하는 기물, 없으면 null
-        public WagonPartData MimickedData => Mimicked?.Data;       // 따라 하는 기물의 데이터, 없으면 null
-        public BarracksPieceData UnitPiece => MimickedData as BarracksPieceData ?? Part.Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물 (막사를 따라 하면 그 막사)
+        public BarracksPieceData UnitPiece => Part.Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물, 막사가 아니면 null
 
         private double hpRate = 1d;   // 패시브·강화로 곱해진 최대 체력 배율
         private double hpBonus;       // 패시브·강화로 더해진 최대 체력
@@ -28,6 +26,7 @@ namespace WagonSystem
         public double Thorns { get; private set; }             // 맞을 때 공격자에게 주는 피해
         public double BlastRate { get; private set; } = 1d;    // 폭발 피해 배율
         public double Evasion { get; private set; }            // 직접 공격을 피할 확률
+        public double Speed { get; private set; } = 1d;        // 하는 일의 속도 배율 (둔화·기절은 PartBody.Speed에서 곱한다)
 
         #region 걸기와 지우기
 
@@ -62,9 +61,7 @@ namespace WagonSystem
             effects.Clear();
             receivedStats.Clear();
             Power = 1d;
-            HasWideReach = false;
             Aim = EAim.None;
-            Mimicked = null;
         }
 
         #endregion
@@ -116,7 +113,7 @@ namespace WagonSystem
             return stats.GetValue(type);
         }
 
-        /// <summary>패시브·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피를 정한다.</summary>
+        /// <summary>패시브·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피·속도를 정한다.</summary>
         /// <param name="modifiers">모은 스탯</param>
         internal void SetStats(IReadOnlyList<StatModifier> modifiers)
         {
@@ -127,6 +124,7 @@ namespace WagonSystem
             double thornsRate = 1d;
             double blast = 1d;
             double evasion = 0d;
+            double speed = 1d;
             foreach (StatModifier stat in modifiers)
             {
                 if (!StatRoute.StaysOnPiece(stat.Type)) continue;
@@ -139,12 +137,14 @@ namespace WagonSystem
                 else if (stat.Type == EStatType.Thorns) thornsRate += stat.Value;
                 else if (stat.Type == EStatType.BlastDamage) blast += stat.Value;
                 else if (stat.Type == EStatType.Evasion) evasion += stat.Value;
+                else if (stat.Type == EStatType.ActionSpeed) speed += stat.Value;
             }
             hpBonus = bonus;
             hpRate = Math.Max(0.1d, rate);
             Thorns = thorns * thornsRate;
             BlastRate = Math.Max(0d, blast);
             Evasion = Math.Clamp(evasion, 0d, MAX_EVASION);
+            Speed = Math.Max(MIN_SPEED, speed);
         }
 
         #endregion
@@ -182,14 +182,6 @@ namespace WagonSystem
                 if (proxy != null && !proxy.PartDuelState.IsBroken) return proxy;
             }
             return null;
-        }
-
-        /// <summary>걸린 효과들이 빌려 주는 능력을 모은다.</summary>
-        /// <param name="board">이 기물이 놓인 바닥판</param>
-        /// <param name="result">능력을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void CollectAbilities(WagonBoard board, List<TriggerAbility> result)
-        {
-            foreach ((PassiveEffect effect, PlacedPart _, double _) in effects) effect.CollectAbilities(Part, board, result);
         }
 
         #endregion

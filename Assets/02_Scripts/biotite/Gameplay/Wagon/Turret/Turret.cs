@@ -42,7 +42,7 @@ namespace WagonSystem
         private bool? isNextCritical;     // 다음 공격이 치명타인지, 아직 굴리지 않았으면 null
         private int sinceCritical;      // 마지막 치명타 뒤로 쏜 횟수
         private int chain;              // 행동력이 마르지 않고 이어 쏜 횟수
-        private double rushRate = 1d;   // 마지막 공격에 효과가 적은 공격 속도 배율
+        private double rushRate = 1d;   // 마지막 공격에 효과가 적은 속도 배율
         private float waited;           // 행동력을 기다린 시간 (초)
         private ITargetable lastTarget;   // 직전에 쏜 대상
         private int streak;               // 같은 대상을 이어 쏜 횟수
@@ -150,7 +150,7 @@ namespace WagonSystem
         /// <returns>초당 행동력</returns>
         public double GetEnergyUse()
         {
-            return ShotCost * Stats.GetValue(EStatType.AttackSpeed);
+            return ShotCost * Stats.GetValue(EStatType.AttackSpeed) * body.Speed;
         }
 
         #endregion
@@ -161,7 +161,7 @@ namespace WagonSystem
         /// <param name="deltaTime">프레임 시간 (초)</param>
         public void Tick(float deltaTime)
         {
-            float speedRate = (float)(Stats.GetValue(EStatType.ActionSpeed) * rushRate);
+            float speedRate = (float)(body.Speed * rushRate);
             attackRate = (float)Stats.GetValue(EStatType.AttackSpeed) * speedRate;
             Caster.Tick(deltaTime, speedRate);
             extraWait -= deltaTime;
@@ -242,7 +242,7 @@ namespace WagonSystem
             attackDraft.Streak = target == lastTarget ? streak + 1 : 0;
             attackDraft.SinceCritical = sinceCritical;
             attackDraft.Chain = chain + 1;
-            attackDraft.SpeedRate = Stats.GetValue(EStatType.AttackSpeed) / piece.TurretStats.GetBaseValue(EStatType.AttackSpeed);
+            attackDraft.SpeedRate = body.EffectAccount.Speed;
             if (target is Unit flyer && flyer.IsAirborne) attackDraft.Add(EStatType.Damage, AIR_DAMAGE_BONUS);
             body.EffectAccount.ModifyAttack(attackDraft);
         }
@@ -286,7 +286,7 @@ namespace WagonSystem
             if (isCritical && sureCrits > 0) sureCrits--;
             sinceCritical = isCritical ? 0 : sinceCritical + 1;
             chain++;
-            rushRate = attackDraft.Get(EStatType.AttackSpeed, 1d);
+            rushRate = attackDraft.Get(EStatType.ActionSpeed, 1d);
             waited = 0f;
         }
 
@@ -351,12 +351,17 @@ namespace WagonSystem
 
         #region 대상 찾기
 
-        /// <summary>대인 포탑이면 병사만 맞힌다.</summary>
+        /// <summary>대인 포탑은 병사만, 공성 포탑은 병사를 뺀 상대만 맞힌다.</summary>
         /// <param name="hit">공격이 닿은 적</param>
         /// <returns>피해를 주는지</returns>
         public bool CanHit(IDamageable hit)
         {
-            return Role != ETurretRole.AntiUnit || hit is Unit;
+            return Role switch
+            {
+                ETurretRole.AntiUnit => hit is Unit,
+                ETurretRole.Siege => hit is not Unit,
+                _ => true,
+            };
         }
 
         /// <summary>표식이 걸린 기물, 가장 약한 기물(패시브가 있으면), 사거리 안 가장 가까운 공중군, 가장 가까운 상대 순서로 고른다 (공성은 병사를, 대인은 기물을 건너뛴다).</summary>

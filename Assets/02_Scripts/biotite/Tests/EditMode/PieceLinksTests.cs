@@ -27,11 +27,11 @@ namespace RunSystem.Tests
             created.Clear();
         }
 
-        // 맞닿은 포탑만 받는 기물로 잡고 칸은 맞닿은 네 칸이다
+        // 별 칸의 포탑만 받는 기물로 잡고 칸은 별 네 칸이다
         [Test]
-        public void Find_AdjacentTurretTarget_ListsOnlyMatchingNeighbor()
+        public void Find_StarTurretTarget_ListsOnlyMatchingNeighbor()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Adjacent, EWagonPartKind.Turret));
+            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
             PlacedPart turret = Place(EWagonPartKind.Turret, 4, 3);
             Place(EWagonPartKind.Armor, 2, 3);
             Place(EWagonPartKind.Turret, 4, 4);
@@ -54,9 +54,9 @@ namespace RunSystem.Tests
 
         // 이웃의 공격에 반응하는 기물은 그 이웃을 주는 기물로 본다
         [Test]
-        public void Find_AdjacentTrigger_ListsTriggeringNeighborAsGiver()
+        public void Find_StarTrigger_ListsTriggeringNeighborAsGiver()
         {
-            PlacedPart owner = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.Fired, ENeighborArea.Adjacent, ENeighborArea.Self, EWagonPartKind.Turret));
+            PlacedPart owner = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.Fired, ENeighborArea.Star, ENeighborArea.Self, EWagonPartKind.Turret));
             PlacedPart turret = Place(EWagonPartKind.Turret, 3, 4);
             CollectionAssert.AreEqual(new[] { turret }, new PieceLinks(layout.Board, owner).Givers);
         }
@@ -65,51 +65,59 @@ namespace RunSystem.Tests
         [Test]
         public void Find_GhostWithIgnored_SkipsOriginalPart()
         {
-            PlacedPart origin = Place(EWagonPartKind.Turret, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Adjacent, EWagonPartKind.Turret));
+            PlacedPart origin = Place(EWagonPartKind.Turret, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
             PlacedPart other = Place(EWagonPartKind.Turret, 4, 3);
             PlacedPart ghost = new PlacedPart(origin.Data, new Vector2Int(3, 3), 0);
             CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout.Board, ghost, origin).Receivers);
         }
 
-        // 툴팁의 범위는 맞닿은 칸은 넷, 앞쪽은 두 칸까지, 마차 전체는 없다
-        [TestCase(ENeighborArea.Adjacent, 4)]
-        [TestCase(ENeighborArea.Around, 8)]
-        [TestCase(ENeighborArea.Front, 2)]
-        [TestCase(ENeighborArea.Row, 4)]
+        // 툴팁의 범위는 별 칸 넷이고, 위를 보는 기물은 자기 칸이며, 마차 전체는 없다
+        [TestCase(ENeighborArea.Star, 4)]
         [TestCase(ENeighborArea.OnTop, 1)]
         [TestCase(ENeighborArea.All, 0)]
-        public void Reach_EachArea_CountsCellsWithinLimit(ENeighborArea area, int expected)
+        public void Reach_EachArea_CountsCells(ENeighborArea area, int expected)
         {
             PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
-            Assert.AreEqual(expected, PieceLinks.Reach(new EffectAccount(giver)).Count);
+            Assert.AreEqual(expected, PieceLinks.Reach(giver).Count);
         }
 
-        // 앞쪽 범위는 기물이 바라보는 방향으로 두 칸이다
-        [TestCase(0, 0, -1)]
-        [TestCase(1, 1, 0)]
-        [TestCase(2, 0, 1)]
-        [TestCase(3, -1, 0)]
-        public void Reach_Front_FollowsRotation(int rotation, int x, int y)
+        // 알맞은 기물이 놓인 별만 켜지고 다른 종류가 놓인 별은 꺼져 있다
+        [Test]
+        public void LitStars_StarTurretTarget_LightsOnlyTurretCell()
         {
-            CollectionAssert.AreEquivalent(new[] { new Vector2Int(x, y), new Vector2Int(x, y) * 2 }, ReachOf(ENeighborArea.Front, rotation));
+            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
+            PlacedPart turret = Place(EWagonPartKind.Turret, 4, 3);
+            Place(EWagonPartKind.Armor, 2, 3);
+            PieceLinks links = new PieceLinks(layout.Board, giver);
+            Assert.AreEqual(4, links.Stars.Count);
+            CollectionAssert.AreEqual(new[] { turret.Position }, links.LitStars);
         }
 
-        // 같은 줄 범위는 90° 돌리면 세로줄이 된다
-        [TestCase(0, 1, 0)]
-        [TestCase(1, 0, 1)]
-        [TestCase(2, 1, 0)]
-        [TestCase(3, 0, 1)]
-        public void Reach_Row_FollowsRotation(int rotation, int x, int y)
+        // 마차 전체에 주는 효과를 받을 뿐인 기물은 별 칸에 있어도 별을 켜지 않는다
+        [Test]
+        public void LitStars_OnlyAllAreaMatches_StaysEmpty()
         {
-            Vector2Int step = new Vector2Int(x, y);
-            CollectionAssert.AreEquivalent(new[] { step * -2, step * -1, step, step * 2 }, ReachOf(ENeighborArea.Row, rotation));
+            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3,
+                Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.All, EWagonPartKind.Armor),
+                Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
+            PlacedPart armor = Place(EWagonPartKind.Armor, 4, 3);
+            PieceLinks links = new PieceLinks(layout.Board, giver);
+            CollectionAssert.AreEqual(new[] { armor }, links.Receivers);
+            Assert.IsEmpty(links.LitStars);
         }
 
-        // 그 범위에 효과를 주는 한 칸 기물을 돌려 닿는 칸을 구한다
-        private List<Vector2Int> ReachOf(ENeighborArea area, int rotation)
+        // 별 두 개를 덮은 큰 기물은 별을 하나만 켠다
+        [Test]
+        public void LitStars_PieceOnTwoStars_LightsOne()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
-            return PieceLinks.Reach(new EffectAccount(new PlacedPart(giver.Data, giver.Position, rotation)));
+            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
+            SetField(giver.Data, "stars", new List<Vector2Int> { Vector2Int.right, new Vector2Int(1, 1) });
+            WagonPartData tall = ScriptableObject.CreateInstance<WagonPartData>();
+            created.Add(tall);
+            SetField(tall, "kind", EWagonPartKind.Turret);
+            SetField(tall, "shape", new List<Vector2Int> { Vector2Int.zero, Vector2Int.up });
+            Assert.IsTrue(layout.TryRestore(tall, new Vector2Int(4, 3), 0));
+            Assert.AreEqual(1, new PieceLinks(layout.Board, giver).LitStars.Count);
         }
 
         // 우리 편 사건에 반응하는 능력을 만든다
@@ -127,6 +135,7 @@ namespace RunSystem.Tests
             created.Add(data);
             SetField(data, "kind", kind);
             SetField(data, "abilities", new List<TriggerAbility>(abilities));
+            if (PieceStarsTests.UsesStar(data)) SetField(data, "stars", PieceStarsTests.Cross());
             Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0));
             return layout.Placed[layout.Placed.Count - 1];
         }

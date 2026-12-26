@@ -26,7 +26,7 @@ MonoBehaviour:
   shotInterval: 0.06
   range: 8.02
   radius: 1
-  lineHalfWidth: 0.6
+  lineHalfWidth: 0.4
   impactPrefab: {fileID: 7133298800578810401, guid: 1eb899d11cb9cc942933e65f220fd41c, type: 3}
-  impactScale: 0.56
+  impactScale: 0.42
   impactLifetime: 2

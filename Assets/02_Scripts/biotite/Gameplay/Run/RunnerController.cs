@@ -47,7 +47,6 @@ namespace RunSystem
         [SerializeField] private EnemyHudUI enemyHud;             // 대결 중 적 마차 체력·행동력
 
         [SerializeField] private DuelSpeedUI speedUI;             // 대결 중 멈춤·재생·빠르게 버튼
-        [SerializeField] private MatchmakingUI matchUI;           // 매칭 기다림·매칭 완료 창
 
         private WagonHUDPresenter hudPresenter;
 
@@ -136,7 +135,6 @@ namespace RunSystem
             context.EnemyHud = enemyHud;
             context.ClockUI = clockUI;
             context.LogUI = logUI;
-            context.MatchUI = matchUI;
         }
 
         #endregion
@@ -156,19 +154,12 @@ namespace RunSystem
             machine = new StateMachine(new PrepState(context));
             machine.AddState(new DuelState(context));
             machine.AddState(new ResultState(context));
-            machine.AddState(new RunEndState(context, ReturnToSelect));
+            machine.AddState(new RunEndState(context, QuitToTitle));
             context.Machine = machine;
         }
 
-        /// <summary>판을 버리고 타이틀 첫 화면으로 돌아간다 (고른 종족을 지워 종족 선택을 열지 않는다).</summary>
+        /// <summary>판을 끝내거나 버리고, 이 씬의 에셋을 쓰던 창을 치운 뒤 타이틀로 돌아간다.</summary>
         public void QuitToTitle()
-        {
-            Managers.Player.SelectedFaction = null;
-            ReturnToSelect();
-        }
-
-        /// <summary>판을 끝내고 이 씬의 에셋을 쓰던 창을 치운 뒤 타이틀의 종족 선택으로 돌아간다.</summary>
-        private void ReturnToSelect()
         {
             if (Managers.Scene.IsTransitioning) return;
             Managers.UI.Clear();

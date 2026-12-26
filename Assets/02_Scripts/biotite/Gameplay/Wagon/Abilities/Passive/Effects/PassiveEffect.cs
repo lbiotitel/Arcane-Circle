@@ -1,14 +1,12 @@
 using System;
-using System.Collections.Generic;
 using Items;
 using Stats;
 
 namespace WagonSystem
 {
-    // 효과를 거는 차례: 앞의 것이 뒤의 것이 닿는 범위나 수치를 바꾼다
+    // 효과를 거는 차례: 앞의 것이 뒤의 것의 수치를 바꾼다
     public enum EEffectStep
     {
-        Reach,    // 닿는 범위
         Power,    // 수치 배율
         Normal,   // 나머지
     }
@@ -19,7 +17,6 @@ namespace WagonSystem
     {
         public virtual bool IsRoundCounted => false;               // 놓은 뒤 지난 판을 세는지
         public virtual EEffectStep Step => EEffectStep.Normal;   // 거는 차례
-        public virtual bool IsMimic => false;                    // 맞닿은 기물을 따라 하는지
 
         /// <summary>조립할 때: 받는 기물에 효과를 건다 (기물의 성질을 바꾸는 효과는 여기서 바로 바꾼다).</summary>
         /// <param name="receiver">받는 기물의 통장</param>
@@ -61,14 +58,6 @@ namespace WagonSystem
             return null;
         }
 
-        /// <summary>대결 시작: 기물이 더 쓸 능력을 담는다.</summary>
-        /// <param name="owner">받는 기물</param>
-        /// <param name="board">받는 기물이 놓인 바닥판</param>
-        /// <param name="result">능력을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public virtual void CollectAbilities(PlacedPart owner, WagonBoard board, List<TriggerAbility> result)
-        {
-        }
-
         /// <summary>판이 끝날 때: 기물이 변할 때가 됐으면 무엇으로 변할지 정한다.</summary>
         /// <param name="part">패시브를 가진 기물</param>
         /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
@@ -89,5 +78,15 @@ namespace WagonSystem
         /// <param name="scale">수치 배율</param>
         /// <returns>문구</returns>
         public abstract string Describe(double scale);
+
+        /// <summary>센 개수와 지난 판까지 반영한 지금 값을 쓴다 (따로 짧게 쓰지 않으면 전체 문구).</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="power">수치 배율</param>
+        /// <param name="amount">센 개수</param>
+        /// <returns>예: "+30%"</returns>
+        public virtual string DescribeValue(PlacedPart giver, double power, double amount)
+        {
+            return Describe(power * amount);
+        }
     }
 }

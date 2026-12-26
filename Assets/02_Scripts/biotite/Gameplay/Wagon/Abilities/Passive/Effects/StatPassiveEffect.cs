@@ -9,7 +9,7 @@ namespace WagonSystem
     public enum EStatCondition
     {
         Always,
-        RowUnique,         // 같은 줄에 같은 기물이 없음
+        StarUnique,        // 별 칸에 놓인 기물과 자기 중에 같은 기물이 없음
         WagonUnique,       // 마차에 같은 기물이 없음
         FewerThanEnemy,    // 남은 기물이 적보다 적음
         MoreThanEnemy,     // 남은 기물이 적보다 많음
@@ -46,8 +46,18 @@ namespace WagonSystem
         public override void Attach(EffectAccount receiver, EffectAccount giver, double amount, WagonBoard giverBoard, WagonBoard giverRival)
         {
             if (!IsMet(giverBoard, giverRival, giver.Part)) return;
-            double value = stat.Value * (isPowerIgnored ? 1d : giver.Power) * amount * (isGrowing ? giver.Part.Growth : 1);
-            if (value != 0d) receiver.AddStat(this, giver.Part, new StatModifier(stat.Type, stat.ModType, value));
+            StatModifier given = Calculate(giver.Part, giver.Power, amount);
+            if (given.Value != 0d) receiver.AddStat(this, giver.Part, given);
+        }
+
+        /// <summary>수치 배율·센 개수·지난 판을 모두 곱한 스탯을 구한다.</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="power">수치 배율</param>
+        /// <param name="amount">센 개수</param>
+        /// <returns>줄 스탯</returns>
+        private StatModifier Calculate(PlacedPart giver, double power, double amount)
+        {
+            return new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : power) * amount * (isGrowing ? giver.Growth : 1));
         }
 
         /// <summary>조건이 맞는지 확인한다.</summary>
@@ -59,8 +69,8 @@ namespace WagonSystem
         {
             switch (condition)
             {
-                case EStatCondition.RowUnique:
-                    return IsUnique(board, giver, ENeighborArea.Row);
+                case EStatCondition.StarUnique:
+                    return IsUnique(board, giver, ENeighborArea.Star);
                 case EStatCondition.WagonUnique:
                     return IsUnique(board, giver, ENeighborArea.All);
                 case EStatCondition.FewerThanEnemy:
@@ -103,13 +113,23 @@ namespace WagonSystem
         {
             string when = condition switch
             {
-                EStatCondition.RowUnique => "같은 줄 기물이 모두 다르면 ",
+                EStatCondition.StarUnique => "★ 기물이 모두 다르면 ",
                 EStatCondition.WagonUnique => "마차 기물이 모두 다르면 ",
                 EStatCondition.FewerThanEnemy => "적보다 기물이 적으면 ",
                 EStatCondition.MoreThanEnemy => "적보다 기물이 많으면 ",
                 _ => string.Empty,
             };
             return $"{when}{Line(new StatModifier(stat.Type, stat.ModType, stat.Value * (isPowerIgnored ? 1d : scale)))}{(isGrowing ? " (판마다 누적)" : string.Empty)}";
+        }
+
+        /// <summary>대결에서 주는 것과 같은 계산으로 지금 값만 쓴다.</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="power">수치 배율</param>
+        /// <param name="amount">센 개수</param>
+        /// <returns>예: "+30%"</returns>
+        public override string DescribeValue(PlacedPart giver, double power, double amount)
+        {
+            return EquipmentText.FormatValue(Calculate(giver, power, amount));
         }
     }
 }

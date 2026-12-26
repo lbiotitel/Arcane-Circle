@@ -179,7 +179,8 @@ namespace WagonSystem
         private void ShowFired(RunningTrigger runningTrigger, DuelEvent duelEvent)
         {
             WagonController wagonController = runningTrigger.Team.WagonController;
-            if (wagonController != null && duelEvent.Trigger != ETrigger.Hit) wagonController.Animation.PlayTrigger(wagonController.FindBody(runningTrigger.Owner));
+            PartBody body = wagonController != null ? wagonController.FindBody(runningTrigger.Owner) : null;   // 판자는 몸이 없다
+            if (body != null && duelEvent.Trigger != ETrigger.Hit) wagonController.Animation.PlayTrigger(body);
             OnFired?.Invoke(runningTrigger.Team.Side, runningTrigger.Owner, runningTrigger.Ability);
         }
 

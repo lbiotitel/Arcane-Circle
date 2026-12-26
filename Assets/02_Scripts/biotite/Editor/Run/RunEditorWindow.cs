@@ -204,7 +204,7 @@ namespace RunEditor
             EditorGUILayout.LabelField("골드", EditorStyles.boldLabel);
             DrawCurve("goldByRound", "준비 때 주는 골드 (판)");
             DrawProperties("loseGold");
-            EditorGUILayout.PropertyField(serialized.FindProperty("gradeOdds"), new GUIContent("상점 등급 확률 (판)"), true);
+            EditorGUILayout.PropertyField(serialized.FindProperty("gradeOdds"), new GUIContent("상점 등급·할인 확률 (판)"), true);
             EditorGUILayout.Space();
 
             serialized.ApplyModifiedProperties();

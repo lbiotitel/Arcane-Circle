@@ -157,7 +157,7 @@ MonoBehaviour:
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.4
         receiver: 0

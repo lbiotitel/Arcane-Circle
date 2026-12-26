@@ -11,7 +11,8 @@ namespace WagonSystem
         public int Rotation { get; internal set; }                            // 시계 방향 90° 단위 (0~3)
         public IReadOnlyList<Vector2Int> Cells => Data.GetCells(Rotation);   // 회전을 반영한 차지 칸 (Position 기준)
         public Vector2Int Size => Data.GetSize(Rotation);
-        public bool IsLocked { get; internal set; }             // 합체하지 않게 잠갔는지
+        public bool IsMirrored { get; }                                       // 좌우로 뒤집어 놓은 기물인지 (별 칸도 뒤집힌다)
+        public IReadOnlyList<Vector2Int> Stars => Data.GetStars(Rotation, IsMirrored);   // 회전·뒤집기를 반영한 별 칸 (Position 기준)
         public int Growth { get; internal set; } = 1;           // 성장형 보너스가 쌓인 횟수 (놓을 때 1, 판마다 +1)
 
         public PartDuelState PartDuelState { get; } = new PartDuelState();   // 대결 중 상태
@@ -25,11 +26,13 @@ namespace WagonSystem
         /// <param name="data">기물</param>
         /// <param name="position">왼쪽 위 칸</param>
         /// <param name="rotation">회전 단계</param>
-        public PlacedPart(WagonPartData data, Vector2Int position, int rotation)
+        /// <param name="isMirrored">좌우로 뒤집어 놓는지</param>
+        public PlacedPart(WagonPartData data, Vector2Int position, int rotation, bool isMirrored = false)
         {
             Data = data;
             Position = position;
             Rotation = rotation;
+            IsMirrored = isMirrored;
         }
 
         /// <summary>이 기물이 그 칸을 차지하는지 확인한다.</summary>

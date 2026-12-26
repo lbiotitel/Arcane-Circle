@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using WagonSystem;
 
-// 타이틀 씬 진입점, 메뉴(게임 시작·도감·옵션·게임 종료)를 잇고 종족과 계약하면 RunScene으로 전환한다 (판에서 돌아오면 종족 선택부터)
+// 타이틀 씬 진입점, 메뉴(게임 시작·도감·옵션·게임 종료)를 잇고 종족과 계약하면 RunScene으로 전환한다
 public class TitleController : MonoBehaviour
 {
     [SerializeField] private GameObject titleFrame;   // 제목·메뉴 묶음
@@ -33,9 +33,10 @@ public class TitleController : MonoBehaviour
         pieceBook.OnClosed += HandleBookClosed;
     }
 
-    /// <summary>올라온 종족으로 배경과 종족 선택을 채우고 PvP 서버에 로그인하고 닉네임이 없으면 정하게 한 뒤, 판에서 돌아왔으면 종족 선택을 바로 연다.</summary>
+    /// <summary>배경음을 틀고 올라온 종족으로 배경과 종족 선택을 채우고 PvP 서버에 로그인하고 닉네임이 없으면 정하게 한다.</summary>
     private void Start()
     {
+        Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_TITLE);
         List<FactionData> factions = Managers.Resource.GetAll<FactionData>();
         factions.Sort((a, b) => a.Faction.CompareTo(b.Faction));
         List<MapThemeData> themes = Managers.Resource.GetAll<MapThemeData>();
@@ -43,7 +44,6 @@ public class TitleController : MonoBehaviour
         factionSelect.Init(factions);
         Pvp.PvpServer.SignIn();   // 계정 탭의 플레이어 ID와 매칭을 위해 미리 로그인
         if (Pvp.PvpServer.Nickname == "") Managers.UI.Popup.Open<SettingsSystem.UI.NicknameUI>();   // 닉네임을 정할 때까지 닫히지 않는다
-        if (Managers.Player.SelectedFaction.HasValue) OpenSelect();
     }
 
     /// <summary>구독을 푼다.</summary>
@@ -65,7 +65,7 @@ public class TitleController : MonoBehaviour
         if (!bookLoading && !Managers.Scene.IsTransitioning) OpenSelect();
     }
 
-    /// <summary>제목을 숨기고 종족 선택을 연다.</summary>
+    /// <summary>제목을 숨기고 지난번에 고른 종족부터 종족 선택을 연다.</summary>
     private void OpenSelect()
     {
         titleFrame.SetActive(false);
@@ -119,12 +119,13 @@ public class TitleController : MonoBehaviour
         Managers.UI.Popup.Open<OptionUI>();
     }
 
-    /// <summary>고른 종족을 기억하고 이 씬의 에셋을 쓰던 창을 치운 뒤 RunScene으로 전환한다.</summary>
+    /// <summary>고른 종족을 기억하고 배경음과 이 씬의 에셋을 쓰던 창을 치운 뒤 RunScene으로 전환한다.</summary>
     /// <param name="faction">계약한 종족</param>
     public void StartRun(EFaction faction)
     {
         if (Managers.Scene.IsTransitioning) return;
         Managers.Player.SelectedFaction = faction;
+        Managers.Audio.StopBgm();
         Managers.UI.Clear();
         Managers.Scene.NewTransition()
             .WithOverlay()

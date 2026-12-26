@@ -124,7 +124,7 @@ namespace RunSystem.Tests
         {
             GuardNeighborPassiveEffect share = new GuardNeighborPassiveEffect();
             SetField(share, "ratio", 0.5f);
-            SetPassives(0, Passive(share, ENeighborArea.Adjacent));
+            SetPassives(0, Passive(share, ENeighborArea.Star));
             bodies[1].TakeDamage(Damage(10d));
             Assert.AreEqual(PART - 5d, bodies[1].Hp, 0.001d);
             Assert.AreEqual(PART - 5d, bodies[0].Hp, 0.001d);
@@ -358,6 +358,7 @@ namespace RunSystem.Tests
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Armor);
             SetField(data, "hp", (float)PART);
+            SetField(data, "stars", PieceStarsTests.Cross());
             return data;
         }
 

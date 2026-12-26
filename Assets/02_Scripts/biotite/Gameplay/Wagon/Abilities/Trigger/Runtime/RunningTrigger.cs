@@ -39,8 +39,7 @@ namespace WagonSystem
             Owner = owner;
             Ability = ability;
             Scale = scale;
-            every = ability.Every;
-            if (owner != null && !ability.IsAmountBased && every > 2f) every = Mathf.Max(2f, every - (float)team.Layout.EffectBank.Of(owner).Get(EStatType.CountCut));
+            every = ability.EveryFor(owner != null ? team.Layout.EffectBank.Of(owner) : null);
             count = ability.IsAction ? every : 0d;
         }
 
@@ -96,40 +95,40 @@ namespace WagonSystem
             return true;
         }
 
-        /// <summary>시간으로 세는 능력이면 시간을 잰다 (가득 찬 행동력은 끊기면 처음부터 센다).</summary>
+        /// <summary>시간으로 세는 능력이면 기물의 속도만큼 시간을 잰다 (가득 찬 행동력은 끊기면 처음부터 센다).</summary>
         /// <param name="deltaTime">지난 시간 (초)</param>
         /// <returns>발동할 때가 됐는지</returns>
         public bool TickTime(float deltaTime)
         {
-            if (Ability.IsAction) return TickAction(deltaTime);
-            if (Ability.Trigger != ETrigger.Timer && Ability.Trigger != ETrigger.EnergyFull) return false;
+            if (!Ability.IsTimed) return false;
+            PartBody body = Team.FindBody(Owner);
+            float speed = body != null ? (float)body.Speed : 1f;   // 종족 특성은 몸이 없어 속도를 받지 않는다
+            float step = deltaTime * speed;
+            if (Ability.IsAction) return TickAction(step);
             if (IsSilent || IsSpent(null)) return false;
             if (Ability.Trigger == ETrigger.EnergyFull && !Team.WagonController.Wagon.Energy.IsFull)
             {
                 count = 0d;
                 return false;
             }
-            count += deltaTime;
+            count += step;
             if (count < every) return false;
             count -= every;
             return true;
         }
 
         /// <summary>행동력을 나눠 낸 만큼 본 행동을 준비한다 (부서진 동안은 되살아날 때 바로 하게 채워 둔다).</summary>
-        /// <param name="deltaTime">지난 시간 (초)</param>
+        /// <param name="step">속도를 곱한 지난 시간 (초)</param>
         /// <returns>발동할 때가 됐는지</returns>
-        private bool TickAction(float deltaTime)
+        private bool TickAction(float step)
         {
             if (Owner.PartDuelState.IsBroken)
             {
                 count = every;
                 return false;
             }
-            float interval = every * Mathf.Max(0.2f, 1f - (float)Team.Layout.EffectBank.Of(Owner).Get(EStatType.SpawnHaste));
-            PartBody body = Team.FindBody(Owner);
-            float step = body != null ? deltaTime * (float)body.Stats.GetValue(EStatType.ActionSpeed) : deltaTime;
-            if (count < interval && TryPay(step)) count += step;
-            if (count < interval) return false;
+            if (count < every && TryPay(step)) count += step;
+            if (count < every) return false;
             count = 0d;
             return true;
         }

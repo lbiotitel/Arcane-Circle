@@ -27,6 +27,9 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
   passives:

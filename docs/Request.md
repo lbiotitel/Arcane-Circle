@@ -12,6 +12,14 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 봇이 별 방향을 모두 시험하게 (2026-12-26)
+- 내용: 이웃 범위(맞닿은·주변 8칸·같은 줄·앞쪽)를 기물마다 그린 별 칸으로 바꿨다. `BoardEval.RotationsOf`가 패시브 없는 기물은 모양이 같은 회전을 건너뛴다. 이제 능력만 있는 기물도 별 칸이 회전을 따라 도니, `piece.Passives.Count == 0` 대신 `piece.GetStars(0, false).Count == 0`일 때만 건너뛰게 바꿔 달라
+- 관련 파일: `hoon/Sim/BoardEval.cs`, `biotite/Gameplay/Wagon/Data/WagonPartData.cs`
+
+### [biotite → hoon] 시뮬레이션 봇이 할인된 값으로 사게 (2026-12-26)
+- 내용: 상점 기물이 일정 확률로 반값에 나오고(`RunShop.PriceOf(칸 번호)`), 잠근 칸은 다시 뽑아도 남는다(`ToggleLock`·`IsLocked`). `RunBot`은 정가(`offer.Price`)로 살 수 있는지 보고 있어 할인된 기물을 놓칠 수 있다. `Affordable`의 `offer.Price <= shop.Gold`와 `ShouldReroll`의 `cheapest`를 `shop.PriceOf(i)`로 바꿔 달라. 그대로 두어도 컴파일은 되고, 실제로 내는 골드는 할인된 값이다. 합체 잠금(`WagonLayout.ToggleLock`, `PlacedPart.IsLocked`)은 없앴다
+- 관련 파일: `hoon/Sim/RunBot.cs`, `biotite/Gameplay/Run/Shop/RunShop.cs`
+
 ### [biotite → hoon] 버튼에 클릭 소리 넣기 (2026-12-26)
 - 내용: 버튼 클릭 소리를 추가했다. 버튼을 받는 메서드 첫 줄에 `Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);` 한 줄을 넣어 달라 (옵션의 인터페이스 볼륨을 따른다). ESC로도 불리는 `CloseSelf`에 바로 이어진 버튼은 버튼 전용 메서드를 따로 두어야 ESC에서 소리가 나지 않는다. `SimRunner`가 부르는 `Depart()`·`Next()`에서도 이제 클릭 소리가 난다
 - 관련 파일: `hoon/Pause/PauseMenuUI.cs`, `hoon/Settings/UI/` (`AccountTab`, `ConfirmUI`, `GraphicsTab`, `NicknameUI`, `SegmentedControl`, `SoundTab`)

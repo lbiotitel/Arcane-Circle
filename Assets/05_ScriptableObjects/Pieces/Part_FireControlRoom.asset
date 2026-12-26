@@ -27,6 +27,11 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: -2, y: 0}
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 3, y: 0}
   hp: 30
   stats: []
   passives: []
@@ -52,7 +57,7 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 2
+    targetArea: 0
     targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0

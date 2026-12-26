@@ -26,10 +26,12 @@ MonoBehaviour:
   tags: 00000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
   hp: 20
   stats: []
   passives:
-  - area: 4
+  - area: 0
     kinds: 
     tags: 
     grades: 
@@ -45,7 +47,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278146661712014
+    - rid: 5861278281095709044
   abilities: []
   roundGold: 0
   isGoldIntactOnly: 0
@@ -56,6 +58,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278146661712014
-      type: {class: CopyNeighborPassiveEffect, ns: WagonSystem, asm: Game}
-      data: 
+    - rid: 5861278281095709044
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 66
+          modType: 0
+          value: 1
+        receiver: 0
+        isPowerIgnored: 1
+        isGrowing: 0
+        condition: 0

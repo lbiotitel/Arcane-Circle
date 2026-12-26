@@ -63,14 +63,14 @@ MonoBehaviour:
     isAmountBased: 0
     effects:
     - rid: 5861278050403483807
-  - trigger: 2
+  - trigger: 3
     triggerSide: 1
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 1
     triggerStatus: 0
-    every: 1
+    every: 6
     energyCost: 0
     maxTimes: 0
     isLimitPerPart: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 18
+      baseValue: 9
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -131,7 +131,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.4
-  role: 0
+  role: 2
   isTower: 0
   references:
     version: 2

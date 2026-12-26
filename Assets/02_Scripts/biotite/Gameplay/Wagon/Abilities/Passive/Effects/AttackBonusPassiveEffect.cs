@@ -34,7 +34,7 @@ namespace WagonSystem
         [ShowIf(nameof(condition), EAttackCondition.StatusKinds, EAttackCondition.FirstAttacks, EAttackCondition.EveryNth, EAttackCondition.Rested)]
         [SerializeField] private int count = 1;    // 조건의 기준 (가짓수·횟수·초)
 
-        [SerializeField] private StatModifier stat;   // 올릴 스탯과 값 (피해·크리티컬 확률·크리티컬 데미지·다음 공격까지의 공격 속도)
+        [SerializeField] private StatModifier stat;   // 올릴 스탯과 값 (피해·크리티컬 확률·크리티컬 데미지·다음 공격까지의 속도)
         [ShowIf(nameof(condition), EAttackCondition.Streak, EAttackCondition.Waited, EAttackCondition.Chain, EAttackCondition.Idle)]
         [SerializeField] private float max;        // 쌓일 수 있는 최대, 0이면 제한 없음
 

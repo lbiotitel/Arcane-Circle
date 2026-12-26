@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretRiftTurret_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2143087902550967678, guid: c67592cc9de947d45bf4d96252d3b1b3, type: 3}
-  scale: 1.1
+  scale: 0.78
   spawnOrigin: 0
   motionType: 0
   duration: 0.6

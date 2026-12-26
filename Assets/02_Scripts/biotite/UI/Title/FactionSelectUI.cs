@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using GameInput;
 using RunSystem;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·패시브·이동 요새·시작 기물을 보여 주며 계약·뒤로를 알린다
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·패시브·이동 요새·시작 기물을 보여 주며 계약·뒤로를 알린다 (패드는 좌우로 고르고 A로 계약, B로 뒤로)
     public class FactionSelectUI : MonoBehaviour
     {
         private const float PANEL_TINT = 0.45f;   // 왕과 요새 뒤 면에 섞을 종족색 비율
@@ -35,6 +36,7 @@ namespace UISystem
         [SerializeField] private Image accentPanel;   // 큰 왕 뒤 종족색 면
         [SerializeField] private Image accentLine;    // 이름 아래 종족색 선
         private FactionData selected;
+        private UIContainer uiContainer;   // 뒤로를 받겠다고 알린 곳
 
         [SerializeField, Min(0f)] private float switchDuration = 0.25f;   // 종족을 바꿀 때 움직이는 시간 (초)
         [SerializeField] private float kingSlide = 90f;                   // 큰 왕이 미끄러져 들어오는 거리
@@ -50,6 +52,8 @@ namespace UISystem
 
         [SerializeField] private List<PieceBookCell> starterPieces = new List<PieceBookCell>();   // 갖고 시작하는 기물, 첫째가 타워
         [SerializeField] private PartInfoTooltip tooltip;
+
+        private int shownFrame;   // 창을 연 프레임, 창을 연 A로 바로 계약하지 않는다
 
         public event Action<EFaction> OnConfirmed;   // 고른 종족과 계약함
         public event Action OnBack;                  // 타이틀로 돌아감
@@ -103,6 +107,7 @@ namespace UISystem
                 piece.OnHoverExited -= tooltip.Hide;
             }
             switchSequence?.Kill();
+            ReleaseBack();
         }
 
         #endregion
@@ -114,6 +119,9 @@ namespace UISystem
         public void Show(EFaction? previous)
         {
             root.SetActive(true);
+            shownFrame = Time.frameCount;
+            uiContainer = Managers.UI;
+            uiContainer.BackHandler = HandleBackPressed;
             confirmButton.interactable = true;
             LayoutRebuilder.ForceRebuildLayoutImmediate(kingRow);
             FactionData first = factions.Count > 0 ? factions[0] : null;
@@ -125,6 +133,7 @@ namespace UISystem
         /// <summary>요새 촬영과 툴팁을 끄고 창을 닫는다.</summary>
         public void Hide()
         {
+            ReleaseBack();
             selected = null;   // 다시 열 때 요새를 새로 세운다
             fortressView.Hide();
             tooltip.Hide();
@@ -137,6 +146,7 @@ namespace UISystem
             Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             if (selected == null) return;
             confirmButton.interactable = false;
+            ReleaseBack();
             OnConfirmed?.Invoke(selected.Faction);
         }
 
@@ -147,9 +157,40 @@ namespace UISystem
             OnBack?.Invoke();
         }
 
+        /// <summary>B나 ESC를 누르면 뒤로를 알린다.</summary>
+        /// <returns>늘 받는다</returns>
+        private bool HandleBackPressed()
+        {
+            OnBack?.Invoke();
+            return true;
+        }
+
+        /// <summary>이 창이 뒤로를 받고 있으면 그만 받는다.</summary>
+        private void ReleaseBack()
+        {
+            if (uiContainer != null && uiContainer.BackHandler == HandleBackPressed) uiContainer.BackHandler = null;
+        }
+
         #endregion
 
         #region 종족 보여 주기
+
+        /// <summary>패드 좌우로 옆 종족을 고르고(끝에서는 반대쪽으로) A로 계약한다.</summary>
+        private void Update()
+        {
+            if (selected == null || !confirmButton.interactable || uiContainer.IsOpen || Time.frameCount == shownFrame) return;
+            if (Managers.Input.WasPressed(EPadButton.Confirm)) HandleConfirm();
+            else if (Managers.Input.Move.x != 0) HandleKingClicked(factions[(IndexOf(selected) + Managers.Input.Move.x + factions.Count) % factions.Count]);
+        }
+
+        /// <summary>종족이 몇 번째 칸인지 찾는다.</summary>
+        /// <param name="faction">종족</param>
+        /// <returns>칸 번호, 없으면 0</returns>
+        private int IndexOf(FactionData faction)
+        {
+            for (int i = 0; i < factions.Count; i++) if (factions[i] == faction) return i;
+            return 0;
+        }
 
         /// <summary>왕 칸을 누르면 클릭 소리를 내고 그 종족을 고른다.</summary>
         /// <param name="faction">누른 종족</param>
@@ -165,11 +206,7 @@ namespace UISystem
         {
             if (selected == faction) return;
             selected = faction;
-            int index = 0;
-            for (int i = 0; i < kingButtons.Count; i++)
-            {
-                if (factions[i] == faction) index = i;
-            }
+            int index = IndexOf(faction);
             for (int i = 0; i < kingButtons.Count; i++)
             {
                 kingButtons[i].image.color = i == index ? SelectedPlate : UnselectedPlate;

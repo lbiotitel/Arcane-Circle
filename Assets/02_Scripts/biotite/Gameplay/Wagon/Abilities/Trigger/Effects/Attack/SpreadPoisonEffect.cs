@@ -21,7 +21,7 @@ namespace WagonSystem
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * damageMultiplier * context.Scale;
             foreach (PartBody body in context.Rival.Bodies)
             {
-                if (body == broken || body.Part.PartDuelState.IsBroken || !context.Rival.Layout.Board.IsInArea(context.Source, body.Part, ENeighborArea.Around)) continue;
+                if (body == broken || body.Part.PartDuelState.IsBroken || !PieceArea.IsAround(context.Source, body.Part)) continue;
                 body.Status.TryAdd(EStatus.Poison, damage, context.Owner, stacks: stacks);
                 context.EnqueueEvent(ETrigger.StatusApplied, body.Position, body, status: EStatus.Poison);
             }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretElementalFusionTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 1616939028459116643, guid: c5f3d275f45b7d94391c7d19da79b2ff, type: 3}
-  scale: 0.8
+  scale: 0.67
   spawnOrigin: 0
   motionType: 0
   duration: 0.4
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 1676593046681096133, guid: f9f506ae5597e3e499df1b4f9596370f, type: 3}
-  impactScale: 0.4
+  impactScale: 0.27
   impactLifetime: 2

@@ -28,26 +28,12 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: 0, y: -1}
+  - {x: 1, y: 1}
   hp: 35
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278146661712025
+  passives: []
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -80,6 +66,37 @@ MonoBehaviour:
     isAmountBased: 0
     effects:
     - rid: 5861278118620168456
+  - trigger: 15
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 08000000
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 2
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278281095709046
   roundGold: 0
   isGoldIntactOnly: 0
   goldEvery: 1
@@ -153,6 +170,17 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278146661712025
-      type: {class: CopyNeighborPassiveEffect, ns: WagonSystem, asm: Game}
-      data: 
+    - rid: 5861278281095709046
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

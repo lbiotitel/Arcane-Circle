@@ -39,7 +39,7 @@ namespace WagonSystem
         public Vector3 Facing => mover.Facing;         // 바라볼 방향
 
         private UnitTargeting targeting;
-        private float Range => (float)Stats.GetValue(EStatType.AttackRange);   // 병사와 싸울 때 닿는 거리 (m)
+        public float Range => (float)Stats.GetValue(EStatType.AttackRange);   // 공격이 닿는 거리 (m)
         private UnitAttacker attacker;
         public event Action OnAttacked;   // 평타를 때림
 

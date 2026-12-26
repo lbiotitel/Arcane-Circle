@@ -87,7 +87,7 @@ MonoBehaviour:
         status: 0
         count: 1
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.019999999552965164
         max: 1

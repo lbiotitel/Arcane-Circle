@@ -26,10 +26,15 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -2, y: 0}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
   hp: 20
   stats: []
   passives:
-  - area: 2
+  - area: 0
     kinds: 0100000008000000
     tags: 
     grades: 

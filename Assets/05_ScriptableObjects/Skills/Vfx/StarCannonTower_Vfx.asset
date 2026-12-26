@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StarCannonTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4079424525502581209, guid: 485235351b2fcec4eb9092f84e4671d8, type: 3}
-  scale: 1.4
+  scale: 0.96
   spawnOrigin: 0
   motionType: 1
   duration: 1.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 3817019537890429252, guid: a69bcb8141184754abfbc0ef5a5bec64, type: 3}
-  impactScale: 0.7
+  impactScale: 0.46
   impactLifetime: 2

@@ -32,5 +32,15 @@ namespace WagonSystem
             string target = result != null ? result.DisplayName : $"무작위 {UISystem.GradeStyle.GetName(randomGrade)} 기물";
             return $"놓아 둔 채 {rounds}판이 지나면 변한다: {target}";
         }
+
+        /// <summary>지금까지 지난 판 수를 쓴다.</summary>
+        /// <param name="giver">패시브를 가진 기물</param>
+        /// <param name="power">수치 배율 (판 수라 쓰지 않는다)</param>
+        /// <param name="amount">센 개수 (쓰지 않는다)</param>
+        /// <returns>예: "2판 지남"</returns>
+        public override string DescribeValue(PlacedPart giver, double power, double amount)
+        {
+            return $"{giver.Growth - 1}판 지남";
+        }
     }
 }

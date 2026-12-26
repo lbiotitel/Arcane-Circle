@@ -6,13 +6,15 @@ namespace WagonSystem
     // 기물 하나가 효과를 주는 칸·기물과, 그 기물에 효과를 주는 기물을 찾은 결과 (그리지 않고 계산만 한다)
     public class PieceLinks
     {
-        private const int REACH_LIMIT = 2;   // 줄·앞쪽처럼 끝까지 닿는 범위를 그림에 보일 칸 수
-
         private readonly List<Vector2Int> cells = new List<Vector2Int>();
+        private readonly List<Vector2Int> stars = new List<Vector2Int>();
+        private readonly List<Vector2Int> litStars = new List<Vector2Int>();
         private readonly List<PlacedPart> receivers = new List<PlacedPart>();
         private readonly List<PlacedPart> givers = new List<PlacedPart>();
 
-        public IReadOnlyList<Vector2Int> Cells => cells;             // 효과가 닿는 바닥 칸 (범위가 마차 전체면 비운다)
+        public IReadOnlyList<Vector2Int> Cells => cells;             // 별 칸과 위를 보는 기물의 자기 칸 중 바닥이 있는 칸
+        public IReadOnlyList<Vector2Int> Stars => stars;             // 바닥이 있는 별 칸
+        public IReadOnlyList<Vector2Int> LitStars => litStars;       // 알맞은 기물이 놓여 켜진 별 칸 (기물 하나에 하나)
         public IReadOnlyList<PlacedPart> Receivers => receivers;     // 효과를 받는 기물
         public IReadOnlyList<PlacedPart> Givers => givers;           // 효과를 주거나 발동·수치를 돕는 기물
 
@@ -22,77 +24,59 @@ namespace WagonSystem
         /// <param name="ignore">없는 셈 칠 기물 (옮기는 중인 원래 자리), 없으면 null</param>
         public PieceLinks(WagonBoard board, PlacedPart part, PlacedPart ignore = null)
         {
-            HashSet<ENeighborArea> areas = new HashSet<ENeighborArea>();
-            foreach (WagonPartData data in SourcesOf(board.EffectBank.Of(part))) CollectAreas(data, areas);
-            for (int i = 0; i < board.GridSize.x * board.GridSize.y; i++)
+            foreach (Vector2Int offset in Reach(part))
             {
-                Vector2Int cell = new Vector2Int(i % board.GridSize.x, i / board.GridSize.x);
-                if (!board.IsDeck(cell, ignore)) continue;
-                if (Reaches(board.EffectBank.Of(part), cell, areas)) cells.Add(cell);
+                Vector2Int cell = part.Position + offset;
+                if (board.IsDeck(cell, ignore)) cells.Add(cell);
             }
+            foreach (Vector2Int star in part.Stars) if (board.IsDeck(part.Position + star, ignore)) stars.Add(part.Position + star);
             foreach (PlacedPart other in board.Placed)
             {
                 if (other == part || other == ignore) continue;
                 if (Gives(part, other, board)) receivers.Add(other);
                 if (Gives(other, part, board) || Feeds(other, part, board)) givers.Add(other);
+                int lit = Lights(part, other, board) ? stars.FindIndex(other.Covers) : -1;   // 여러 별을 덮어도 하나만 켠다
+                if (lit >= 0) litStars.Add(stars[lit]);
             }
         }
 
-        /// <summary>조립판과 상관없이 효과가 닿는 칸을 기물의 왼쪽 위 칸 기준으로 찾는다 (기물에서 2칸까지).</summary>
-        /// <param name="account">볼 기물의 효과 통장, 아직 안 놓은 기물이면 빈 통장</param>
-        /// <returns>닿는 칸, 자기 자신이나 마차 전체에만 주면 빈 목록</returns>
-        public static List<Vector2Int> Reach(EffectAccount account)
+        /// <summary>조립판과 상관없이 효과가 닿는 칸을 기물의 왼쪽 위 칸 기준으로 찾는다.</summary>
+        /// <param name="part">볼 기물</param>
+        /// <returns>별 칸, 위에 놓인 기물을 보면 자기 칸까지</returns>
+        public static List<Vector2Int> Reach(PlacedPart part)
         {
-            PlacedPart part = account.Part;
-            HashSet<ENeighborArea> areas = new HashSet<ENeighborArea>();
-            foreach (WagonPartData data in SourcesOf(account)) CollectAreas(data, areas);
-            Vector2Int size = part.Data.GetSize(part.Rotation);
-            List<Vector2Int> reach = new List<Vector2Int>();
-            for (int y = -REACH_LIMIT; y < size.y + REACH_LIMIT; y++)
-                for (int x = -REACH_LIMIT; x < size.x + REACH_LIMIT; x++)
-                    if (Reaches(account, part.Position + new Vector2Int(x, y), areas)) reach.Add(new Vector2Int(x, y));
+            List<Vector2Int> reach = new List<Vector2Int>(part.Stars);
+            if (SeesTop(part.Data)) reach.AddRange(part.Cells);
             return reach;
         }
 
-        /// <summary>범위 중 하나라도 그 칸에 닿는지 확인한다 (기물이 차지한 칸은 위에 놓인 기물을 볼 때만 센다).</summary>
-        /// <param name="account">효과를 주는 기물의 통장</param>
-        /// <param name="cell">격자 칸</param>
-        /// <param name="areas">범위들</param>
-        /// <returns>닿는지</returns>
-        private static bool Reaches(EffectAccount account, Vector2Int cell, HashSet<ENeighborArea> areas)
+        /// <summary>자기 위에 놓인 기물을 보는 기물인지 확인한다.</summary>
+        /// <param name="data">기물</param>
+        /// <returns>위를 보는지</returns>
+        private static bool SeesTop(WagonPartData data)
         {
-            foreach (ENeighborArea area in areas) if ((!account.Part.Covers(cell) || area == ENeighborArea.OnTop) && PieceArea.ReachesCell(account.Part, cell, area, account.HasWideReach)) return true;
+            foreach (PassiveAbility passive in data.Passives) if (passive.Area == ENeighborArea.OnTop) return true;
+            foreach (TriggerAbility ability in data.Abilities) if (ability.TargetArea == ENeighborArea.OnTop || ability.TriggerArea == ENeighborArea.OnTop) return true;
             return false;
         }
 
-        /// <summary>그 기물이 쓰는 패시브·능력의 주인 데이터를 모은다 (따라 하는 기물이면 그 기물까지).</summary>
-        /// <param name="account">볼 기물의 효과 통장</param>
-        /// <returns>기물 데이터들</returns>
-        private static IEnumerable<WagonPartData> SourcesOf(EffectAccount account)
+        /// <summary>앞 기물의 별 칸에 놓인 뒤 기물이 별을 켜는지 확인한다 (별을 보는 패시브·능력이 하나라도 받아 주면 켜진다).</summary>
+        /// <param name="owner">별을 가진 기물</param>
+        /// <param name="other">별 칸에 놓인 기물</param>
+        /// <param name="board">바닥판</param>
+        /// <returns>켜는지</returns>
+        private static bool Lights(PlacedPart owner, PlacedPart other, WagonBoard board)
         {
-            yield return account.Part.Data;
-            if (account.MimickedData != null) yield return account.MimickedData;
-        }
-
-        /// <summary>칸으로 보여 줄 범위를 모은다 (자기 자신과 마차 전체는 뺀다).</summary>
-        /// <param name="data">기물</param>
-        /// <param name="areas">담을 목록</param>
-        private static void CollectAreas(WagonPartData data, HashSet<ENeighborArea> areas)
-        {
-            foreach (PassiveAbility passive in data.Passives)
+            if (other.Data.IsPlank || !board.IsInArea(owner, other, ENeighborArea.Star)) return false;
+            foreach (PassiveAbility passive in owner.Data.Passives)
+                if (passive.CountsNeighbor(board, owner, other) || (passive.Area == ENeighborArea.Star && passive.Affects(owner, other, board))) return true;
+            foreach (TriggerAbility ability in owner.Data.Abilities)
             {
-                areas.Add(passive.Area);
-                if (passive.IsAdjacentCounted) areas.Add(ENeighborArea.Adjacent);
+                foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(board, owner, other)) return true;
+                if (ability.TargetArea == ENeighborArea.Star && PartFilter.Matches(other.Data, ability.TargetKinds, ability.TargetTags)) return true;
+                if (ability.TriggerArea == ENeighborArea.Star && ability.TriggerSide != ETriggerSide.Enemy && PartFilter.Matches(other.Data, ability.TriggerKinds, ability.TriggerTags)) return true;
             }
-            foreach (TriggerAbility ability in data.Abilities)
-            {
-                areas.Add(ability.TargetArea);
-                if (ability.TriggerSide != ETriggerSide.Enemy) areas.Add(ability.TriggerArea);
-                foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsAdjacentCounted) areas.Add(ENeighborArea.Adjacent);
-            }
-            areas.Remove(ENeighborArea.Self);
-            areas.Remove(ENeighborArea.All);
-            areas.Remove(ENeighborArea.Enemies);
+            return false;
         }
 
         /// <summary>앞 기물의 패시브나 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
@@ -103,14 +87,11 @@ namespace WagonSystem
         private static bool Gives(PlacedPart giver, PlacedPart receiver, WagonBoard board)
         {
             if (receiver.Data.IsPlank) return false;
-            foreach (WagonPartData data in SourcesOf(board.EffectBank.Of(giver)))
+            foreach (PassiveAbility passive in giver.Data.Passives) if (passive.Affects(giver, receiver, board)) return true;
+            foreach (TriggerAbility ability in giver.Data.Abilities)
             {
-                foreach (PassiveAbility passive in data.Passives) if (passive.Affects(giver, receiver, board)) return true;
-                foreach (TriggerAbility ability in data.Abilities)
-                {
-                    if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && board.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                    if (ability.IsUnitTargeted && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
-                }
+                if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && board.IsInArea(giver, receiver, ability.TargetArea)) return true;
+                if (ability.IsUnitTargeted && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
             }
             return false;
         }
@@ -123,15 +104,12 @@ namespace WagonSystem
         private static bool Feeds(PlacedPart helper, PlacedPart owner, WagonBoard board)
         {
             if (helper.Data.IsPlank) return false;
-            foreach (WagonPartData data in SourcesOf(board.EffectBank.Of(owner)))
+            foreach (PassiveAbility passive in owner.Data.Passives) if (passive.CountsNeighbor(board, owner, helper)) return true;
+            foreach (TriggerAbility ability in owner.Data.Abilities)
             {
-                foreach (PassiveAbility passive in data.Passives) if (passive.CountsNeighbor(board, owner, helper)) return true;
-                foreach (TriggerAbility ability in data.Abilities)
-                {
-                    foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(board, owner, helper)) return true;
-                    if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.IsUnitTargeted) continue;
-                    if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(owner, helper, ability.TriggerArea)) return true;
-                }
+                foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(board, owner, helper)) return true;
+                if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.IsUnitTargeted) continue;
+                if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(owner, helper, ability.TriggerArea)) return true;
             }
             return false;
         }

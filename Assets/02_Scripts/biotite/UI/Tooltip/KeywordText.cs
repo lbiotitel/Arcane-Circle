@@ -14,7 +14,7 @@ namespace UISystem
         {
             ("attack", "공격력", "한 번 맞힐 때 주는 피해", new[] { "공격력" }),
             ("damage", "피해", "공격으로 깎는 체력", new[] { "피해" }),
-            ("speed", "공격 속도", "1초에 공격하는 횟수", new[] { "공격 속도" }),
+            ("speed", "속도", "하는 일이 빨라진다. 포탑은 발사, 막사는 소환, 병사는 공격과 이동, 그 밖의 기물은 N초마다 쓰는 능력", new[] { "속도" }),
             ("cooldown", "소환 간격", "막사가 부대를 부르는 간격", new[] { "소환 간격" }),
             ("range", "사거리", "이 거리 안의 적을 공격한다", new[] { "사거리" }),
             ("hp", "체력", "다 잃으면 기물이 부서진다", new[] { "최대 체력", "체력" }),
@@ -29,11 +29,17 @@ namespace UISystem
             ("corrode", "부식", "받는 피해가 커진다", new[] { "부식" }),
         };
 
-        private static readonly (string name, string info)[] actions =   // 아이콘 없이 글자 그대로 찾는 행동 낱말
+        private static readonly (string word, string name, string info)[] terms =   // 아이콘 없이 글자 그대로 찾는 낱말
         {
-            ("즉시 발동", "기다리지 않고 바로 행동한다. 포탑은 바로 쏘고, 막사는 바로 부대를 내보낸다"),
-            ("즉시 출전", "소환 간격을 기다리지 않고 바로 부대를 내보낸다"),
-            ("매혹", "걸린 병사가 잠깐 자기편을 공격한다"),
+            ("즉시 발동", "즉시 발동", "기다리지 않고 바로 행동한다. 포탑은 바로 쏘고, 막사는 바로 부대를 내보낸다"),
+            ("즉시 출전", "즉시 출전", "소환 간격을 기다리지 않고 바로 부대를 내보낸다"),
+            ("폭발", "폭발", "터진 자리의 적들에게 한꺼번에 피해를 준다"),
+            ("회피", "회피", "공격을 피해 피해를 입지 않는다"),
+            ("이동 속도", "이동 속도", "병사가 움직이는 빠르기"),
+            ("소환 대기 시간", "소환 대기 시간", "막사가 다음 부대를 내보낼 때까지 걸리는 시간"),
+            ("능력 발동", "능력 발동", "기물이 조건을 채워 능력을 쓰는 것"),
+            ("흡혈", "흡혈", "적에게 준 피해로 체력을 회복한다"),
+            ("독이", "독", "겹마다 계속 피해를 입고 대결이 끝날 때까지 남는다"),   // 독을 걸지 않고 말하기만 하는 기물용
         };
 
         private static readonly Regex wordPattern = BuildPattern();
@@ -55,30 +61,33 @@ namespace UISystem
             return wordPattern.Replace(text, match => Icon(FindIcon(match.Groups[1].Value)));
         }
 
-        /// <summary>글에 나온 아이콘마다 이름과 설명을 한 줄씩 쓴다.</summary>
+        /// <summary>글에 나온 아이콘·상태이상·낱말마다 이름과 설명을 한 줄씩 쓴다.</summary>
         /// <param name="text">아이콘 태그가 든 글</param>
-        /// <param name="named">아이콘 옆에 이름이 적혀 있어 설명이 필요 없는 글</param>
-        /// <param name="statuses">"화상: 초당 피해 40%"처럼 한 줄씩 쓴 상태이상 수치, 없으면 빈 글</param>
-        /// <returns>설명 글, 아이콘이 없으면 빈 글</returns>
-        public static string Explain(string text, string named, string statuses)
+        /// <param name="statuses">"화상: 초당 피해 40%"처럼 한 줄씩 쓴 상태이상 설명, 없으면 빈 글</param>
+        /// <returns>설명 글, 설명할 것이 없으면 빈 글</returns>
+        public static string Explain(string text, string statuses)
         {
             HashSet<string> shown = new HashSet<string>();
             foreach (Match match in iconPattern.Matches(text)) shown.Add(match.Groups[1].Value);
-            foreach (Match match in iconPattern.Matches(named)) shown.Remove(match.Groups[1].Value);
-            StringBuilder lines = new StringBuilder();
+            List<string> lines = new List<string>();
             foreach ((string icon, string name, string info, string[] _) in keywords)
+                if (shown.Contains(icon)) lines.Add($"{Icon(icon)} {Name(name)}  {info}{FindDetail(name, statuses)}");
+            foreach (string status in statuses.Split('\n'))
             {
-                if (!shown.Contains(icon)) continue;
-                if (lines.Length > 0) lines.Append('\n');
-                lines.Append($"{Icon(icon)} <color=#5CE0E6>{name}</color>  {info}{FindDetail(name, statuses)}");
+                int colon = status.IndexOf(": ", StringComparison.Ordinal);
+                if (colon > 0 && FindIcon(status.Substring(0, colon)).Length == 0) lines.Add($"{Name(status.Substring(0, colon))}  {status.Substring(colon + 2)}");
             }
-            foreach ((string name, string info) in actions)
-            {
-                if (!text.Contains(name)) continue;
-                if (lines.Length > 0) lines.Append('\n');
-                lines.Append($"<color=#5CE0E6>{name}</color>  {info}");
-            }
-            return lines.ToString();
+            foreach ((string word, string name, string info) in terms)
+                if (text.Contains(word) && !statuses.Contains(name + ": ")) lines.Add($"{Name(name)}  {info}");
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>설명 줄 앞에 쓸 이름에 색을 입힌다.</summary>
+        /// <param name="name">키워드 이름</param>
+        /// <returns>색을 입힌 이름</returns>
+        private static string Name(string name)
+        {
+            return $"<color=#5CE0E6>{name}</color>";
         }
 
         /// <summary>그 상태이상의 수치를 찾아 괄호로 감싼다.</summary>
@@ -101,13 +110,13 @@ namespace UISystem
             return string.Empty;
         }
 
-        /// <summary>모든 키워드 낱말과 뒤따르는 조사를 찾는 식을 만든다.</summary>
+        /// <summary>모든 키워드 낱말과 뒤따르는 조사를 찾는 식을 만든다 ("이동 속도"는 병사만의 스탯이라 뺀다).</summary>
         /// <returns>낱말 찾기 식</returns>
         private static Regex BuildPattern()
         {
             List<string> all = new List<string>();
             foreach ((string _, string _, string _, string[] words) in keywords) all.AddRange(words);
-            return new Regex($"({string.Join("|", all)})(?:[이가을를은는의에](?= ))?");
+            return new Regex($"(?<!이동 )({string.Join("|", all)})(?:[이가을를은는의에](?= ))?");
         }
     }
 }

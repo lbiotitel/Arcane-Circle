@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_ShieldPlank
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: shield_plank
+  displayName: "\uBC29\uD328 \uD310\uC790"
+  grade: 0
+  description: 
+  price: 2
+  prefab: {fileID: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 0c5c88719aab70645846f7a0de9646ba, type: 3}
+  blockIcon: {fileID: 21300000, guid: 14e271380c1608640a5baa513b96d321, type: 3}
+  color: {r: 0.48, g: 0.55, b: 0.2, a: 1}
+  kind: 0
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  hp: 0
+  stats: []
+  passives: []
+  abilities:
+  - trigger: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 6
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278281095708976
+  roundGold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 5042306784019291952, guid: b08140f3409599247ba176d330b8488c, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278281095708976
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 8
+        isSourceTargeted: 0

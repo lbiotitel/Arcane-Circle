@@ -8,7 +8,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 오른쪽 상점, 상인 요새에 실린 3D 기물 위에 투명한 진열 블록을 겹쳐 누르거나 끌어 놓으면 사고, 마우스를 올리면 툴팁을 띄우며, 꼬리 방울 팻말을 누르면 다시 뽑고 거북 위에 기물을 놓으면 판다 (PrepState가 직접 부른다)
+    // 준비 화면 오른쪽 상점, 상인 요새에 실린 3D 기물 위에 투명한 진열 블록을 겹쳐 누르거나 끌어 놓으면 사고, 우클릭하면 잠그고, 마우스를 올리면 툴팁을 띄우며, 꼬리 방울 팻말을 누르면 다시 뽑고 거북 위에 기물을 놓으면 판다 (PrepState가 직접 부른다)
     public class RunShopUI : MonoBehaviour
     {
         [SerializeField] private Button rerollButton;
@@ -26,6 +26,7 @@ namespace UISystem
         private const float SELL_HOVER_SCALE = 1.3f;   // 거북 위에 들고 있을 때 판매 팻말이 커지는 비율
 
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
+        public IReadOnlyList<PartBlockView> Blocks => blocks;   // 팔려서 꺼진 블록 포함
         private bool dragging;   // 진열 기물을 끄는 중인지
 
         public event Action<PartBlockView> OnOfferBeginDragged;
@@ -42,18 +43,19 @@ namespace UISystem
         {
             view = Camera.main;
             for (int i = 0; i < RunShop.OFFER_COUNT; i++) blocks.Add(CreateBlock(i));
-            rerollButton.onClick.AddListener(HandleReroll);
+            rerollButton.onClick.AddListener(Reroll);
             HideSellHint();
         }
 
         /// <summary>버튼·블록·상점 구독을 푼다.</summary>
         private void OnDestroy()
         {
-            rerollButton.onClick.RemoveListener(HandleReroll);
+            rerollButton.onClick.RemoveListener(Reroll);
             if (shop != null) shop.OnChanged -= Refresh;
             foreach (PartBlockView block in blocks)
             {
                 block.OnClicked -= HandleClicked;
+                block.OnRightClicked -= HandleRightClicked;
                 block.OnHoverEntered -= HandleHoverEntered;
                 block.OnHoverExited -= HandleHoverExited;
                 block.OnBeginDragged -= HandleBeginDrag;
@@ -98,7 +100,7 @@ namespace UISystem
             Refresh();
         }
 
-        /// <summary>진열 블록을 다시 그린다 (팔린 칸은 비우고, 골드가 모자라면 흐리게).</summary>
+        /// <summary>진열 블록을 다시 그린다 (팔린 칸은 비우고, 골드가 모자라면 흐리게, 할인이면 원래 값에 줄을 긋는다).</summary>
         private void Refresh()
         {
             tooltip.Hide();
@@ -110,9 +112,11 @@ namespace UISystem
                 WagonPartData data = i < shop.Offers.Count ? shop.Offers[i] : null;
                 blocks[i].gameObject.SetActive(data != null);
                 if (data == null) continue;
-                blocks[i].Show(data, $"<color=#FFD54A>{data.Price}G</color>");
+                int price = shop.PriceOf(i);
+                blocks[i].Show(data, price < data.Price ? $"<color=#9AA3B5><s>{data.Price}G</s></color> <color=#7CFF8A>{price}G</color>" : $"<color=#FFD54A>{price}G</color>");
                 blocks[i].ShowBadgeOnly();
-                blocks[i].SetInteractable(shop.Gold >= data.Price);
+                blocks[i].ShowLock(shop.IsLocked(i));
+                blocks[i].SetInteractable(shop.Gold >= price);
             }
         }
 
@@ -124,6 +128,7 @@ namespace UISystem
             PartBlockView block = Instantiate(blockPrefab, blockGrid);
             block.Tag = index;
             block.OnClicked += HandleClicked;
+            block.OnRightClicked += HandleRightClicked;
             block.OnHoverEntered += HandleHoverEntered;
             block.OnHoverExited += HandleHoverExited;
             block.OnBeginDragged += HandleBeginDrag;
@@ -195,11 +200,41 @@ namespace UISystem
             sellSign.localScale = Vector3.one * (hovered ? SELL_HOVER_SCALE : 1f);
         }
 
+        /// <summary>클릭 소리를 내고 진열 기물을 잠그거나 푼다.</summary>
+        /// <param name="block">진열 블록</param>
+        public void ToggleLock(PartBlockView block)
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            shop.ToggleLock(block.Tag);
+        }
+
         /// <summary>클릭 소리를 내고 진열을 다시 뽑아 상인의 방울을 흔든다.</summary>
-        private void HandleReroll()
+        public void Reroll()
         {
             Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             if (shop.TryReroll()) merchant.RingBell();
+        }
+
+        #endregion
+
+        #region 패드로 고르기
+
+        public Vector2 SellPosition => sellSign.position;   // 판매 팻말의 화면 좌표
+
+        /// <summary>고른 블록에 테두리와 툴팁을 띄우고 나머지는 끈다.</summary>
+        /// <param name="target">고른 블록, 없으면 null</param>
+        public void Focus(PartBlockView target)
+        {
+            foreach (PartBlockView block in blocks) block.ShowFocus(block == target);
+            if (target != null) HandleHoverEntered(target);
+            else HandleHoverExited(null);
+        }
+
+        /// <summary>든 진열 기물을 거북 위에서 숨긴다.</summary>
+        /// <param name="index">진열 칸 번호, 음수면 모두 보인다</param>
+        public void SetHeld(int index)
+        {
+            merchant.SetHeld(index);
         }
 
         #endregion
@@ -211,6 +246,14 @@ namespace UISystem
         private void HandleClicked(PartBlockView block)
         {
             TryBuy(block.Tag);
+        }
+
+        /// <summary>우클릭한 블록의 기물을 잠그거나 푼다.</summary>
+        /// <param name="block">우클릭한 블록</param>
+        private void HandleRightClicked(PartBlockView block)
+        {
+            if (dragging) return;   // 끄는 중 우클릭은 회전이다
+            ToggleLock(block);
         }
 
         /// <summary>끄는 진열 기물을 거북 위에서 숨기고 알린다.</summary>
@@ -253,7 +296,7 @@ namespace UISystem
         }
 
         /// <summary>툴팁을 닫는다.</summary>
-        /// <param name="block">마우스가 나간 블록</param>
+        /// <param name="block">마우스가 나간 블록, 패드로 고른 것을 풀 때는 null</param>
         private void HandleHoverExited(PartBlockView block)
         {
             tooltip.Hide();

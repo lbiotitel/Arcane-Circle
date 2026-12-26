@@ -5,25 +5,30 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 매 판 준비 때 여는 상점: 덱에서 뽑힌 기물을 골드로 사서 창고에 넣는다 (다시 뽑기·되팔기 가능)
+    // 매 판 준비 때 여는 상점: 덱에서 뽑힌 기물을 골드로 사서 창고에 넣는다 (다시 뽑기·되팔기·할인·잠금)
     public class RunShop
     {
         public const int OFFER_COUNT = 5;    // 진열 기물 수
         public const int REROLL_COST = 1;    // 다시 뽑기 비용 (골드)
         private const double SELL_RATE = 0.5d;   // 되팔 때 가격 비율
+        private const double DISCOUNT_RATE = 0.5d;   // 할인된 기물의 가격 비율 (소수점 올림)
         public const int PLANK_GAP = 2;      // 판자 없이 지나갈 수 있는 최대 판 수
 
         private readonly RunDeck deck;
         private readonly CurrencyContainer wallet;
         private readonly WagonLayout layout;
-        private readonly List<WagonPartData> offers = new List<WagonPartData>();   // 팔린 칸은 null
+
+        private readonly List<WagonPartData> offers = new List<WagonPartData>(new WagonPartData[OFFER_COUNT]);   // 팔린 칸은 null
+        private readonly int[] prices = new int[OFFER_COUNT];        // 칸마다 파는 값 (할인 반영)
+        private readonly bool[] isLocked = new bool[OFFER_COUNT];    // 칸마다 새로 뽑아도 남길지
+
         private int round;   // 지금 진열의 판 번호
         private int lastPlankRound;   // 판자를 마지막으로 진열한 판
 
         public IReadOnlyList<WagonPartData> Offers => offers;
         public double Gold => wallet.Get(ECurrencyType.Gold);
 
-        public bool CanReroll => Gold >= REROLL_COST;
+        public bool CanReroll => Gold >= REROLL_COST && Array.IndexOf(isLocked, false) >= 0;   // 모두 잠갔으면 뽑을 칸이 없다
 
         public event Action OnChanged;   // 진열이나 골드가 바뀜
 
@@ -38,16 +43,51 @@ namespace RunSystem
             this.layout = layout;
         }
 
-        /// <summary>그 판의 등급 확률로 기물을 새로 진열한다 (판자가 오래 안 나왔으면 새 판의 첫 진열에 하나 넣는다).</summary>
+        /// <summary>그 판의 등급 확률로 잠그지 않은 칸을 새로 진열한다 (판자가 오래 안 나왔으면 새 판의 첫 진열에 하나 넣는다).</summary>
         /// <param name="targetRound">판 번호</param>
         public void Roll(int targetRound)
         {
             bool isNewRound = round != targetRound;
             round = targetRound;
-            offers.Clear();
-            for (int i = 0; i < OFFER_COUNT; i++) offers.Add(deck.Draw(round));
-            if (isNewRound && !HasPlank() && round - lastPlankRound > PLANK_GAP) offers[OFFER_COUNT - 1] = deck.DrawPlank(round);
+            for (int i = 0; i < OFFER_COUNT; i++) if (!isLocked[i]) SetOffer(i, deck.Draw(round));
+            int lastOpen = Array.LastIndexOf(isLocked, false);
+            if (isNewRound && !HasPlank() && round - lastPlankRound > PLANK_GAP && lastOpen >= 0) SetOffer(lastOpen, deck.DrawPlank(round));
             if (HasPlank()) lastPlankRound = round;
+            OnChanged?.Invoke();
+        }
+
+        /// <summary>칸에 기물을 놓고 할인할지 뽑아 값을 정한다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <param name="piece">기물, 없으면 null</param>
+        private void SetOffer(int index, WagonPartData piece)
+        {
+            offers[index] = piece;
+            if (piece == null) prices[index] = 0;
+            else prices[index] = deck.RollDiscount(round) ? (int)Math.Ceiling(piece.Price * DISCOUNT_RATE) : piece.Price;
+        }
+
+        /// <summary>진열 기물을 지금 파는 값을 준다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <returns>골드 (할인 반영)</returns>
+        public int PriceOf(int index)
+        {
+            return prices[index];
+        }
+
+        /// <summary>새로 뽑아도 남게 잠근 칸인지 본다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <returns>잠갔는지</returns>
+        public bool IsLocked(int index)
+        {
+            return isLocked[index];
+        }
+
+        /// <summary>진열 기물을 새로 뽑아도 남게 잠그거나 푼다 (팔린 칸은 그대로).</summary>
+        /// <param name="index">진열 칸 번호</param>
+        public void ToggleLock(int index)
+        {
+            if (offers[index] == null) return;
+            isLocked[index] = !isLocked[index];
             OnChanged?.Invoke();
         }
 
@@ -58,11 +98,11 @@ namespace RunSystem
             return offers.Exists(piece => piece != null && piece.IsPlank);
         }
 
-        /// <summary>골드를 써서 진열을 다시 뽑는다.</summary>
+        /// <summary>골드를 써서 잠그지 않은 칸을 다시 뽑는다 (모두 잠갔으면 뽑지 않는다).</summary>
         /// <returns>다시 뽑았는지</returns>
         public bool TryReroll()
         {
-            if (!wallet.TrySpend(ECurrencyType.Gold, REROLL_COST)) return false;
+            if (!CanReroll || !wallet.TrySpend(ECurrencyType.Gold, REROLL_COST)) return false;
             Roll(round);
             return true;
         }
@@ -74,8 +114,9 @@ namespace RunSystem
         {
             if (index < 0 || index >= offers.Count || offers[index] == null) return false;
             WagonPartData piece = offers[index];
-            if (!wallet.TrySpend(ECurrencyType.Gold, piece.Price)) return false;
+            if (!wallet.TrySpend(ECurrencyType.Gold, prices[index])) return false;
             offers[index] = null;
+            isLocked[index] = false;
             layout.AddToStorage(piece);
             OnChanged?.Invoke();
             return true;

@@ -73,9 +73,7 @@ namespace WagonSystem
         public void RefreshPassives(WagonBoard board)
         {
             foreach (PlacedPart part in board.Placed) Of(part).ClearPassives();
-            AttachEffects(board, EEffectStep.Reach);
             AttachEffects(board, EEffectStep.Power);
-            foreach (PlacedPart part in board.Placed) if (IsMimic(part.Data)) Of(part).Mimicked = FindMimicked(board, part);
             AttachEffects(board, EEffectStep.Normal);
             foreach (PlacedPart part in board.Placed) RefreshPartStats(part);
         }
@@ -123,7 +121,7 @@ namespace WagonSystem
             foreach (PlacedPart giver in board.Placed)
             {
                 if (giver.PartDuelState.IsBroken) continue;
-                foreach (PassiveAbility passive in PassivesOf(giver)) 
+                foreach (PassiveAbility passive in giver.Data.Passives) 
                     if (passive.Affects(giver, part, board)) 
                         yield return (giver, passive, board);
             }
@@ -132,45 +130,10 @@ namespace WagonSystem
             foreach (PlacedPart giver in rival.Placed)
             {
                 if (giver.PartDuelState.IsBroken) continue;
-                foreach (PassiveAbility passive in PassivesOf(giver)) 
+                foreach (PassiveAbility passive in giver.Data.Passives) 
                     if (passive.Area == ENeighborArea.Enemies && passive.Accepts(part, board)) 
                         yield return (giver, passive, rival);
             }
-        }
-
-        /// <summary>그 기물이 쓰는 패시브를 모은다 (따라 하는 기물이면 그 패시브까지).</summary>
-        /// <param name="part">놓인 기물</param>
-        /// <returns>패시브들</returns>
-        private IEnumerable<PassiveAbility> PassivesOf(PlacedPart part)
-        {
-            foreach (PassiveAbility passive in part.Data.Passives) yield return passive;
-            WagonPartData mimicked = Of(part).MimickedData;
-            if (mimicked != null) foreach (PassiveAbility passive in mimicked.Passives) yield return passive;
-        }
-
-        /// <summary>따라 할 기물을 찾는다: 맞닿은 기물 중 가장 비싼 것 (타워·판자와 따라 하는 기물은 제외, 막사는 막사만 따라 한다).</summary>
-        /// <param name="board">바닥판</param>
-        /// <param name="part">따라 하는 기물</param>
-        /// <returns>따라 할 기물, 없으면 null</returns>
-        private static PlacedPart FindMimicked(WagonBoard board, PlacedPart part)
-        {
-            PlacedPart model = null;
-            foreach (PlacedPart other in board.Placed)
-            {
-                if (other.Data.IsPlank || other.Data.IsTower || IsMimic(other.Data)) continue;
-                if (part.Data.Kind == EWagonPartKind.Barracks && other.Data.Kind != EWagonPartKind.Barracks) continue;
-                if (board.IsInArea(part, other, ENeighborArea.Adjacent) && (model == null || other.Data.Price > model.Data.Price)) model = other;
-            }
-            return model;
-        }
-
-        /// <summary>다른 기물을 따라 하는 기물인지 확인한다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>따라 하는지</returns>
-        private static bool IsMimic(WagonPartData data)
-        {
-            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect.IsMimic) return true;
-            return false;
         }
 
         #endregion

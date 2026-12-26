@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CursedArrowStand_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7514803667682831432, guid: 84ffeb7a8666f664c825a5a7c2ca9fa8, type: 3}
-  scale: 1
+  scale: 0.73
   spawnOrigin: 0
   motionType: 0
   duration: 0.7

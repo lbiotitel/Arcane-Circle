@@ -26,6 +26,11 @@ MonoBehaviour:
   tags: 00000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 1, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 30
   stats: []
   passives: []
@@ -112,7 +117,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 9
+      baseValue: 3.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

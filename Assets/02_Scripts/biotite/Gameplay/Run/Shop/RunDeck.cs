@@ -128,6 +128,14 @@ namespace RunSystem
             return picked;
         }
 
+        /// <summary>진열 기물 하나를 할인할지 그 판의 확률로 정한다.</summary>
+        /// <param name="round">판 번호</param>
+        /// <returns>할인할지</returns>
+        public bool RollDiscount(int round)
+        {
+            return random.NextDouble() < map.DiscountChance(round);
+        }
+
         /// <summary>그 판의 확률로 등급을 정한다.</summary>
         /// <param name="round">판 번호</param>
         /// <returns>등급</returns>

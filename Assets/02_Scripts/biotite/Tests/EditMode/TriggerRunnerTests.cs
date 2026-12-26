@@ -59,6 +59,22 @@ namespace RunSystem.Tests
             created.Clear();
         }
 
+        // 판자의 능력은 위에 놓인 기물의 사건만 세고 위에 놓인 기물만 대상으로 한다
+        [Test]
+        public void Tick_PlankOwner_ReactsAndTargetsOnlyOnTop()
+        {
+            PlacedPart plank = Place(player, 2, 2, new TriggerAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.OnTop, 1, ENeighborArea.OnTop, effect));
+            SetField(plank.Data, "kind", EWagonPartKind.Plank);
+            PlacedPart onTop = Place(player, 2, 2);
+            PlacedPart beside = Place(player, 3, 2);
+            Begin();
+            Raise(ETrigger.Broken, EDuelSide.Player, beside, 1);
+            Assert.AreEqual(0, effect.Calls);
+            Raise(ETrigger.Broken, EDuelSide.Player, onTop, 1);
+            Assert.AreEqual(1, effect.Calls);
+            CollectionAssert.AreEqual(new[] { onTop }, effect.Targets);
+        }
+
         // 세 번째 사건마다 한 번 발동한다
         [Test]
         public void Tick_EveryThird_FiresOncePerThreeEvents()
@@ -110,9 +126,9 @@ namespace RunSystem.Tests
 
         // 이웃 사건에 반응하는 능력은 떨어진 기물과 자기 자신의 사건을 무시한다
         [Test]
-        public void Tick_AdjacentArea_OnlyReactsToNeighbors()
+        public void Tick_StarArea_OnlyReactsToNeighbors()
         {
-            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Adjacent, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Star, 1, ENeighborArea.Self, effect));
             PlacedPart near = Place(player, 2, 1);
             PlacedPart far = Place(player, 4, 4);
             Begin();
@@ -143,7 +159,7 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_Targets_SkipBrokenAndOutOfArea()
         {
-            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, effect));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Star, effect));
             PlacedPart near = Place(player, 2, 1);
             PlacedPart broken = Place(player, 1, 2);
             Place(player, 4, 4);
@@ -272,7 +288,7 @@ namespace RunSystem.Tests
         public void Replay_FiresOnlyStartAbilitiesOfTargets()
         {
             RecordEffect fired = new RecordEffect();
-            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, new ReplayStartEffect()));
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Star, new ReplayStartEffect()));
             Place(player, 2, 1,
                 new TriggerAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect),
                 new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, fired));
@@ -324,7 +340,7 @@ namespace RunSystem.Tests
             ChangeHpEffect heal = new ChangeHpEffect();
             SetField(heal, "amount", 1f);
             RecordEffect ours = new RecordEffect();
-            PlacedPart foe = Place(enemy, 2, 2, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Adjacent, heal));
+            PlacedPart foe = Place(enemy, 2, 2, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Star, heal));
             Place(player, 1, 1,
                 new TriggerAbility(ETrigger.Healed, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect),
                 new TriggerAbility(ETrigger.Healed, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, ours));
@@ -377,13 +393,13 @@ namespace RunSystem.Tests
             Assert.AreEqual(2, effect.Calls);
         }
 
-        // 기물 자신에게 스탯을 주는 패시브를 단다
-        private static void AddPassive(PlacedPart part, StatModifier stat)
+        // 자신이나 그 범위의 기물에 스탯을 주는 패시브를 단다
+        private static void AddPassive(PlacedPart part, StatModifier stat, ENeighborArea area = ENeighborArea.Self)
         {
             StatPassiveEffect line = new StatPassiveEffect();
             SetField(line, "stat", stat);
             PassiveAbility passive = new PassiveAbility();
-            SetField(passive, "area", ENeighborArea.Self);
+            SetField(passive, "area", area);
             SetField(passive, "effects", new List<PassiveEffect> { line });
             SetField(part.Data, "passives", new List<PassiveAbility> { passive });
         }
@@ -403,6 +419,45 @@ namespace RunSystem.Tests
             Begin();
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
             Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 속도를 받으면 시간으로 세는 능력도 그만큼 자주 발동하고, 둔화되면 느려진다
+        [TestCase(1d, 0d, 5)]
+        [TestCase(1d, -0.5d, 2)]
+        public void Tick_TimerWithSpeed_FiresFaster(double speed, double slow, int expected)
+        {
+            const float INTERVAL = 2f;    // 능력 간격 (초)
+            const float DURATION = 5f;    // 지켜볼 시간 (초)
+            const float TICK = 0.25f;     // 한 번에 흘릴 시간 (초)
+            TriggerAbility ability = new TriggerAbility(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, INTERVAL, ENeighborArea.Self, effect);
+            PlacedPart owner = Place(player, 1, 1, ability);
+            Begin();
+            player.EffectBank.Of(owner).StatBoosts.AddDuelBoost(new StatModifier(EStatType.ActionSpeed, EStatModType.PercentAdd, speed), 0f);
+            player.EffectBank.RefreshPassives(player.Board);
+            StatModifier slowed = new StatModifier(EStatType.ActionSpeed, EStatModType.PercentMult, slow);
+            foreach (Object item in created)
+            {
+                GameObject bodyObject = item as GameObject;
+                if (bodyObject == null) continue;
+                PartBody body = bodyObject.GetComponent<PartBody>();
+                body.Stats.AddModifier(slowed, this);
+            }
+            for (float time = 0f; time < DURATION; time += TICK) runner.Tick(TICK);
+            Assert.AreEqual(expected, effect.Calls);
+        }
+
+        // 막사가 받은 속도는 병사에게 가지 않고 소환만 빠르게 한다
+        [Test]
+        public void ActionSpeed_OnBarracks_StaysOnPiece()
+        {
+            PlacedPart camp = PlaceBarracks(2f);
+            EffectAccount account = player.EffectBank.Of(camp);
+            account.StatBoosts.AddDuelBoost(new StatModifier(EStatType.ActionSpeed, EStatModType.PercentAdd, 0.5d), 0f);
+            player.EffectBank.RefreshPassives(player.Board);
+            List<StatModifier> unitStats = new List<StatModifier>();
+            account.AppendUnitStats(unitStats);
+            Assert.AreEqual(1.5d, account.Speed, 0.001d);
+            Assert.IsEmpty(unitStats);
         }
 
         // 본 행동은 대결이 시작되자마자 한 번, 그 뒤 정한 초마다 발동한다
@@ -476,6 +531,7 @@ namespace RunSystem.Tests
             List<PartBody> bodies = new List<PartBody>();
             foreach (PlacedPart part in layout.Placed)
             {
+                if (part.Data.IsPlank) continue;
                 GameObject item = new GameObject("Body");
                 created.Add(item);
                 PartBody body = item.AddComponent<PartBody>();
@@ -562,6 +618,38 @@ namespace RunSystem.Tests
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 별로 되풀이를 주면 별 칸의 기물만 효과를 두 번 낸다
+        [Test]
+        public void Tick_StarAbilityRepeat_RepeatsOnlyStarredPiece()
+        {
+            RecordEffect far = new RecordEffect();
+            PlacedPart mirror = Place(player, 1, 1);
+            PlacedPart starred = Place(player, 2, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
+            PlacedPart other = Place(player, 4, 4, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, far));
+            AddPassive(mirror, new StatModifier(EStatType.AbilityRepeat, EStatModType.Flat, 1d), ENeighborArea.Star);
+            Begin();
+            Raise(ETrigger.Fired, EDuelSide.Player, starred, 1);
+            Raise(ETrigger.Fired, EDuelSide.Player, other, 1);
+            Assert.AreEqual(2, effect.Calls);
+            Assert.AreEqual(1, far.Calls);
+        }
+
+        // 서로의 출전을 두 번마다 따라 하는 막사 둘은 끝없이 이어지지 않는다
+        [Test]
+        public void Tick_TwoSquadFollowers_StopAfterOneFollow()
+        {
+            RecordEffect second = new RecordEffect();
+            PlacedPart first = Place(player, 1, 1, new TriggerAbility(ETrigger.SquadOut, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, effect));
+            PlacedPart other = Place(player, 2, 1, new TriggerAbility(ETrigger.SquadOut, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, second));
+            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, EDuelSide.Player, first, Vector3.zero));
+            second.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, EDuelSide.Player, other, Vector3.zero));
+            Begin();
+            Raise(ETrigger.SquadOut, EDuelSide.Player, other, 2);
+            for (int i = 0; i < 50; i++) runner.Tick(0.1f);
+            Assert.AreEqual(1, effect.Calls);
+            Assert.AreEqual(0, second.Calls);
         }
 
         // 본 행동(소환)은 되풀이하지 않는다
@@ -661,6 +749,7 @@ namespace RunSystem.Tests
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Turret);
             SetField(data, "abilities", new List<TriggerAbility>(abilities));
+            SetField(data, "stars", PieceStarsTests.Cross());
             PlacedPart part = new PlacedPart(data, new Vector2Int(x, y), 0);
             ((List<PlacedPart>)layout.Placed).Add(part);
             layout.EffectBank.Open(part);

@@ -17,16 +17,7 @@ namespace WagonSystem
         {
             if (team.Traits != null) foreach (TriggerAbility trait in team.Traits) Add(team, null, trait, 1d);
             foreach (PlacedPart part in team.Layout.Placed)
-            {
-                EffectAccount account = team.Layout.EffectBank.Of(part);
-                Copy(team, part, part, 1d);
-                if (account.MimickedData != null) foreach (TriggerAbility ability in account.MimickedData.Abilities) if (!ability.IsAction) Add(team, part, ability, account.Power);
-                TriggerAbility action = part.Data.Kind == EWagonPartKind.Barracks ? account.UnitPiece?.Action : null;   // 다른 막사를 따라 하면 그 막사의 소환만 한다
-                if (action != null) Add(team, part, action, account.Power);
-                List<TriggerAbility> borrowed = new List<TriggerAbility>();   // 걸린 패시브가 빌려 준 능력
-                account.CollectAbilities(team.Layout.Board, borrowed);
-                foreach (TriggerAbility ability in borrowed) Add(team, part, ability, account.Power);
-            }
+                foreach (TriggerAbility ability in part.Data.Abilities) Add(team, part, ability, team.Layout.EffectBank.Of(part).Power);
         }
 
         /// <summary>모은 능력을 모두 버린다.</summary>

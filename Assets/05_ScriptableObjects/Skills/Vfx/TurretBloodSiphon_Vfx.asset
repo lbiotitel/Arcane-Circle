@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretBloodSiphon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5036570544896545795, guid: 91097670d7cfa2640bea6f2f0378682c, type: 3}
-  scale: 0.8
+  scale: 0.68
   spawnOrigin: 0
   motionType: 0
   duration: 0.35

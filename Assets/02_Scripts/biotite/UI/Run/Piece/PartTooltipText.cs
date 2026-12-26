@@ -7,10 +7,12 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 기물 툴팁의 글을 구역별로 만든다: 조건마다 효과, 능력치, 받는 효과, 아이콘 설명 (수치는 강조색, 키워드는 아이콘)
+    // 기물 툴팁의 글을 구역별로 만든다: 조건마다 효과, 능력치, 받는 효과, 병사, 아이콘 설명 (수치는 강조색, 키워드는 아이콘)
     public static class PartTooltipText
     {
         private const string NO_ICON = "<space=1.5em>";   // 아이콘 없는 능력치 이름을 다른 줄과 맞추는 빈칸
+        private const string NUMBER_COLOR = "#FFD54A";    // 수치 강조색
+        private const string CHANGED_COLOR = "#5CE08A";   // 배율로 달라진 수치 색
         private static readonly Regex numbers = new Regex(@"[+\-×]?\d+(?:\.\d+)?(?:%|배)?(?!칸)");   // "8칸" 같은 범위 이름은 뺀다
 
         #region 툴팁 칸 만들기
@@ -22,6 +24,7 @@ namespace UISystem
         {
             List<TooltipBlock> blocks = Effects(data);
             if (!data.IsPlank) blocks.Add(BaseStats(data));
+            if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) blocks.Add(UnitStats(barracks, unit));
             AddKeywords(blocks, data);
             return blocks;
         }
@@ -35,11 +38,12 @@ namespace UISystem
         public static List<TooltipBlock> Blocks(WagonLayout layout, PlacedPart part, StatContainer combat, double energyRegen)
         {
             EffectAccount account = layout.EffectBank.Of(part);
-            List<TooltipBlock> blocks = Effects(part.Data, account.Power);
+            List<TooltipBlock> blocks = Effects(part.Data, account, layout.Board);
             if (!part.Data.IsPlank) blocks.Add(CombatStats(account, combat, energyRegen));
+            if (account.UnitPiece != null && combat != null) blocks.Add(UnitStats(account.UnitPiece, combat));
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
-            AddKeywords(blocks, part.Data);
+            AddKeywords(blocks, part.Data, account.Power);
             return blocks;
         }
 
@@ -51,37 +55,39 @@ namespace UISystem
             return data.IsTower ? EquipmentText.TypeName(data) : $"{GradeStyle.GetName(data.Grade)} · {EquipmentText.TypeName(data)}";
         }
 
-        /// <summary>주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다.</summary>
+        /// <summary>주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다 (놓인 기물이면 배율·개수·누적을 계산한 지금 값).</summary>
         /// <param name="data">기물</param>
-        /// <param name="power">스탯과 패시브 수치에 곱할 배율</param>
+        /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
+        /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
         /// <returns>조건이 제목인 구역들</returns>
-        public static List<TooltipBlock> Effects(WagonPartData data, double power = 1d)
+        public static List<TooltipBlock> Effects(WagonPartData data, EffectAccount account = null, WagonBoard board = null)
         {
+            double power = account?.Power ?? 1d;
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             if (data.IsPlank) AddLine(groups, string.Empty, "마차 바닥을 넓힌다");
-            foreach (StatModifier stat in data.Stats) AddLine(groups, data.Kind == EWagonPartKind.Barracks ? "소환한 병사" : "마차 전체", EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * power)));
-            if (data.RoundGold > 0f) AddLine(groups, "매 판", $"골드 +{data.RoundGold:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}");
-            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), passive.Describe(effect, power));
-            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability), AbilityText.ShortEffect(ability, data));
-            if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", data.Description);   // 능력을 짜기 전엔 시트 효과 글
+            foreach (StatModifier stat in data.Stats)
+            {
+                if (data.Kind == EWagonPartKind.Barracks) AddLine(groups, "소환한 병사", Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
+                else AddLine(groups, "마차 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
+            }
+            if (data.RoundGold > 0f) AddLine(groups, "매 판", Highlight($"골드 +{data.RoundGold:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}"));
+            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), Compare(scale => board != null ? passive.DescribeNow(effect, scale, board, account.Part) : passive.Describe(effect, scale), power));
+            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) AddLine(groups, AbilityText.Condition(ability, account), Compare(scale => AbilityText.ShortEffect(ability, data, scale), power));
+            if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
-            foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(Highlight(string.Join("\n", lines)))));
+            foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(string.Join("\n", lines))));
             return blocks;
         }
 
-        /// <summary>효과에 나왔지만 능력치에 이름이 없는 아이콘의 설명 구역을 더한다.</summary>
+        /// <summary>효과에 나온 아이콘·상태이상·낱말의 설명 구역을 더한다.</summary>
         /// <param name="blocks">지금까지 만든 구역</param>
         /// <param name="data">기물</param>
-        private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data)
+        /// <param name="power">수치 배율</param>
+        private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data, double power = 1d)
         {
             string shown = string.Empty;
-            string named = string.Empty;
-            foreach (TooltipBlock block in blocks)
-            {
-                if (block.Kind == ETooltipBlock.Stat) named += block.Body;
-                else shown += block.Title + block.Body;
-            }
-            string text = KeywordText.Explain(shown, named, Statuses(data));
+            foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat && block.Kind != ETooltipBlock.Unit) shown += $"{block.Title}\n{block.Body}\n";
+            string text = KeywordText.Explain(shown, Statuses(data, power));
             if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
         }
 
@@ -138,9 +144,9 @@ namespace UISystem
         {
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
-            StatRows(names, values, data, PreviewStats(data), null);
+            StatRows(names, values, new EffectAccount(new PlacedPart(data, UnityEngine.Vector2Int.zero, 0)), PreviewStats(data), null);
             AddRow(names, values, "hp", "체력", $"{data.Hp:0}");
-            return StatBlockOf(names, values, (data as BarracksPieceData)?.UnitIcon);
+            return new TooltipBlock(ETooltipBlock.Stat, "능력치", names.ToString(), values.ToString());
         }
 
         /// <summary>놓기 전 기물의 기본 전투 스탯을 만든다 (포탑은 포탑 스탯, 막사는 병사 스탯 시트의 병사 하나).</summary>
@@ -165,47 +171,69 @@ namespace UISystem
         {
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
-            StatRows(names, values, account.Part.Data, combat, energyRegen);
+            StatRows(names, values, account, combat, energyRegen);
             AddRow(names, values, "hp", "체력", $"{account.MaxHp:0.#}");
             if (account.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{account.Thorns:0.#}");
             if (account.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{account.Evasion * 100d:0.#}%");
-            return StatBlockOf(names, values, (account.Part.Data as BarracksPieceData)?.UnitIcon);
+            return new TooltipBlock(ETooltipBlock.Stat, "능력치", names.ToString(), values.ToString());
         }
 
-        /// <summary>상점과 설치 툴팁이 함께 쓰는 능력치 줄을 더한다 (피해 배율만 1배가 아닐 때 쓴다).</summary>
+        /// <summary>막사가 부르는 병사 하나의 능력치 구역을 만든다.</summary>
+        /// <param name="barracks">병사를 가진 막사 기물</param>
+        /// <param name="stats">병사 스탯</param>
+        /// <returns>병사 그림이 붙은 이름과 값 구역</returns>
+        private static TooltipBlock UnitStats(BarracksPieceData barracks, StatContainer stats)
+        {
+            StringBuilder names = new StringBuilder();
+            StringBuilder values = new StringBuilder();
+            AddRow(names, values, "hp", "체력", $"{stats.GetValue(EStatType.MaxHp):0.#}");
+            FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed));
+            double resist = stats.GetValue(EStatType.KnockbackResist);
+            if (resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
+            return new TooltipBlock(ETooltipBlock.Unit, "병사", names.ToString(), values.ToString(), barracks.UnitIcon);
+        }
+
+        /// <summary>상점과 설치 툴팁이 함께 쓰는 기물의 소환·공격 줄을 더한다.</summary>
         /// <param name="names">이름 글</param>
         /// <param name="values">값 글</param>
-        /// <param name="data">기물</param>
+        /// <param name="account">기물의 효과 통장, 놓기 전이면 빈 통장</param>
         /// <param name="stats">전투 스탯, 싸우지 않는 기물이면 null</param>
         /// <param name="energyRegen">요새의 초당 행동력 회복, 놓기 전이면 null</param>
-        private static void StatRows(StringBuilder names, StringBuilder values, WagonPartData data, StatContainer stats, double? energyRegen)
+        private static void StatRows(StringBuilder names, StringBuilder values, EffectAccount account, StatContainer stats, double? energyRegen)
         {
-            BarracksPieceData barracks = data.Kind == EWagonPartKind.Barracks ? data as BarracksPieceData : null;
-            if (barracks != null) AddSquad(names, values, barracks);
+            if (account.UnitPiece is { IsCallingSquads: true }) AddSquad(names, values, account);
             if (stats == null) return;
-            TurretPieceData turret = data as TurretPieceData;
+            TurretPieceData turret = account.Part.Data as TurretPieceData;
             if (turret != null && turret.EnergyCost > 0f) AddRow(names, values, "energy", "행동력 소모", $"{turret.EnergyCost * (energyRegen.HasValue ? stats.GetValue(EStatType.EnergyCost) : 1d):0.##}");
+            if (turret != null) FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed) * account.Speed);
+            if (energyRegen.HasValue && (turret is { EnergyCost: > 0f } || account.UnitPiece is { IsCallingSquads: true })) AddRow(names, values, "energy", "행동력 회복", $"{energyRegen.Value:0.##}/초");
+        }
+
+        /// <summary>포탑과 병사가 함께 쓰는 공격 줄을 더한다 (피해 배율은 1배가 아닐 때만 쓴다).</summary>
+        /// <param name="names">이름 글</param>
+        /// <param name="values">값 글</param>
+        /// <param name="stats">전투 스탯</param>
+        /// <param name="attackRate">속도까지 곱한 초당 공격 횟수</param>
+        private static void FightRows(StringBuilder names, StringBuilder values, StatContainer stats, double attackRate)
+        {
             AddRow(names, values, "attack", "공격력", $"{stats.GetValue(EStatType.Attack):0.##}");
             double damage = stats.GetValue(EStatType.Damage);
             if (stats.Contains(EStatType.Damage) && Math.Abs(damage - 1d) > 0.001d) AddRow(names, values, "damage", "피해 배율", $"×{damage:0.##}");
-            AddRow(names, values, "speed", "공격 속도", $"{stats.GetValue(EStatType.AttackSpeed):0.##}/초");
+            AddRow(names, values, "speed", "초당 공격", $"{attackRate:0.##}회");
             AddRow(names, values, "range", "사거리", $"{stats.GetValue(EStatType.AttackRange):0.#}m");
             AddRow(names, values, "crit", "치명타", $"{stats.GetValue(EStatType.CritChance) * 100d:0.#}% ×{stats.GetValue(EStatType.CritDamage):0.##}");
             AddRow(names, values, "knockback", "넉백 확률", $"{stats.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
-            double resist = stats.GetValue(EStatType.KnockbackResist);
-            if (barracks != null && resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
-            if (energyRegen.HasValue && (turret is { EnergyCost: > 0f } || barracks is { IsCallingSquads: true })) AddRow(names, values, "energy", "행동력 회복", $"{energyRegen.Value:0.##}/초");
         }
 
-        /// <summary>막사의 병사 수·소환 간격·행동력 줄을 더한다.</summary>
+        /// <summary>막사의 병사 수·소환 간격·행동력 줄을 더한다 (받은 인원과 속도까지 반영한다).</summary>
         /// <param name="names">이름 글</param>
         /// <param name="values">값 글</param>
-        /// <param name="barracks">막사</param>
-        private static void AddSquad(StringBuilder names, StringBuilder values, BarracksPieceData barracks)
+        /// <param name="account">막사의 효과 통장</param>
+        private static void AddSquad(StringBuilder names, StringBuilder values, EffectAccount account)
         {
-            if (!barracks.IsCallingSquads) return;
-            AddRow(names, values, "squad", "병사", $"{barracks.SquadSize}명");
-            AddRow(names, values, "cooldown", "소환 간격", $"{barracks.UnitCooldown:0.#}초");
+            BarracksPieceData barracks = account.UnitPiece;
+            AddRow(names, values, "squad", "병사", $"{Math.Max(1, barracks.SquadSize + (int)account.Get(EStatType.SquadSize))}명");
+            AddRow(names, values, "cooldown", "소환 간격", $"{barracks.Action.EveryFor(account) / account.Speed:0.#}초");
             AddRow(names, values, "energy", "행동력 소모", $"{barracks.EnergyCost:0.#}");
         }
 
@@ -223,8 +251,9 @@ namespace UISystem
 
         /// <summary>능력이 거는 상태이상마다 설명 한 줄을 쓴다.</summary>
         /// <param name="data">기물</param>
+        /// <param name="power">수치 배율</param>
         /// <returns>예: "화상: 초당 피해 40%", 없으면 빈 글</returns>
-        public static string Statuses(WagonPartData data)
+        public static string Statuses(WagonPartData data, double power = 1d)
         {
             List<string> lines = new List<string>();
             foreach (TriggerAbility ability in data.Abilities)
@@ -232,7 +261,7 @@ namespace UISystem
                 foreach (TriggerEffect effect in ability.Effects)
                 {
                     if (!(effect is InflictStatusEffect status)) continue;
-                    string line = $"{status.Name}: {Highlight(status.Detail(1d))}";
+                    string line = $"{status.Name}: {Compare(status.Detail, power)}";
                     if (!lines.Contains(line)) lines.Add(line);
                 }
             }
@@ -265,7 +294,7 @@ namespace UISystem
                 foreach (TriggerAbility ability in giver.Data.Abilities)
                 {
                     if (!Receives(layout.Board, giver, part, ability)) continue;
-                    string line = AbilityText.ReceivedLine(ability);
+                    string line = AbilityText.ReceivedLine(ability, layout.EffectBank.Of(giver));
                     if (line.Length > 0) text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
                 }
             }
@@ -307,16 +336,6 @@ namespace UISystem
             values.Append(value);
         }
 
-        /// <summary>모은 이름과 값으로 능력치 구역을 만든다.</summary>
-        /// <param name="names">이름 글</param>
-        /// <param name="values">값 글</param>
-        /// <param name="icon">옆에 띄울 병사 그림, 없으면 null</param>
-        /// <returns>능력치 구역</returns>
-        private static TooltipBlock StatBlockOf(StringBuilder names, StringBuilder values, UnityEngine.Sprite icon)
-        {
-            return new TooltipBlock(ETooltipBlock.Stat, "능력치", names.ToString(), values.ToString(), icon);
-        }
-
         /// <summary>같은 조건이 있으면 그 밑에, 없으면 새 묶음에 한 줄을 더한다.</summary>
         /// <param name="groups">조건 묶음 목록</param>
         /// <param name="header">조건</param>
@@ -333,7 +352,25 @@ namespace UISystem
         /// <returns>색 태그를 넣은 글</returns>
         private static string Highlight(string text)
         {
-            return numbers.Replace(text, "<color=#FFD54A>$0</color>");
+            return numbers.Replace(text, $"<color={NUMBER_COLOR}>$0</color>");
+        }
+
+        /// <summary>배율을 넣어 쓴 글에서 원래와 달라진 수치는 초록색, 나머지는 강조색으로 감싼다.</summary>
+        /// <param name="write">배율을 받아 글을 쓰는 함수</param>
+        /// <param name="power">수치 배율</param>
+        /// <returns>색 태그를 넣은 글</returns>
+        private static string Compare(Func<double, string> write, double power)
+        {
+            string text = write(power);
+            if (power == 1d) return Highlight(text);
+            MatchCollection before = numbers.Matches(write(1d));
+            int index = 0;
+            return numbers.Replace(text, match =>
+            {
+                bool isChanged = index < before.Count && before[index].Value != match.Value;
+                index++;
+                return $"<color={(isChanged ? CHANGED_COLOR : NUMBER_COLOR)}>{match.Value}</color>";
+            });
         }
 
         #endregion

@@ -46,7 +46,6 @@ namespace RunSystem
         public DuelLogUI LogUI { get; set; }           // 대결 중 발동한 우리 기물
         public EnemyHudUI EnemyHud { get; set; }       // 대결 중 적 마차 체력·행동력
         public DuelOutcomeUI OutcomeUI { get; set; }   // 대결 결과·정산 창
-        public MatchmakingUI MatchUI { get; set; }     // 매칭 기다림·매칭 완료 창
 
 
         /// <summary>이동 속도 스탯에 배율을 곱한 달리는 속도를 구한다.</summary>

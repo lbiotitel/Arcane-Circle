@@ -110,7 +110,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 3.4
-  role: 0
+  role: 1
   isTower: 0
   references:
     version: 2

@@ -4,24 +4,28 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 기물 툴팁 옆에 붙는 조합 상자, 이 기물로 하는 합체와 이 기물을 만드는 법을 늘어놓는다
-    public class FusionPanelView : MonoBehaviour
+    // 기물 툴팁 옆에 붙는 상자, 막사의 병사와 이 기물로 하는 합체, 이 기물을 만드는 법을 늘어놓는다
+    public class TooltipSidePanel : MonoBehaviour
     {
         private const float GAP = 8f;   // 툴팁과 상자 사이 (UI 단위)
 
+        [SerializeField] private TooltipSection unitSection;     // 막사가 부르는 병사
         [SerializeField] private TooltipSection fusionSection;   // 이 기물이 재료인 조합
         [SerializeField] private TooltipSection sourceSection;   // 이 기물이 결과인 조합
 
         public Vector2 Size => gameObject.activeSelf ? ((RectTransform)transform).rect.size + new Vector2(GAP, 0f) : Vector2.zero;   // 툴팁 옆에 더 차지하는 크기
 
-        /// <summary>기물의 조합을 그리고 하나도 없으면 상자를 끈다.</summary>
+        /// <summary>병사와 조합을 그리고 하나도 없으면 상자를 끈다.</summary>
         /// <param name="data">기물</param>
-        public void Show(WagonPartData data)
+        /// <param name="units">병사 구역, 막사가 아니면 빈 목록</param>
+        public void Show(WagonPartData data, IReadOnlyList<TooltipBlock> units)
         {
             IReadOnlyList<FusionRecipe> recipes = Managers.Resource.TryGet(Defines.Resource.Data.FUSION_TABLE, out FusionTable table) ? table.Recipes : System.Array.Empty<FusionRecipe>();
             string fusions = PartTooltipText.Fusions(data, recipes);
             string sources = PartTooltipText.Sources(data, recipes);
-            gameObject.SetActive(fusions.Length > 0 || sources.Length > 0);
+            gameObject.SetActive(units.Count > 0 || fusions.Length > 0 || sources.Length > 0);
+            if (units.Count > 0) unitSection.Show(units[0]);
+            else unitSection.gameObject.SetActive(false);
             ShowSection(fusionSection, "합체", fusions);
             ShowSection(sourceSection, "만드는 법", sources);
         }

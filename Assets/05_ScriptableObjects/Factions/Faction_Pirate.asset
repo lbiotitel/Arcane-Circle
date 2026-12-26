@@ -75,7 +75,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.2
         duration: 5

@@ -116,11 +116,12 @@ namespace WagonSystem
         /// <param name="growth">성장 횟수 (1보다 작으면 1)</param>
         /// <param name="keptShield">다음 대결로 가져갈 보호막</param>
         /// <param name="boosts">게임이 끝날 때까지 남는 강화, 없으면 null</param>
+        /// <param name="isMirrored">좌우로 뒤집어 놓는지</param>
         /// <returns>놓았는지</returns>
-        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, double keptShield = 0d, IReadOnlyList<StatModifier> boosts = null)
+        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, double keptShield = 0d, IReadOnlyList<StatModifier> boosts = null, bool isMirrored = false)
         {
             if (!Board.CanPlace(piece, position, rotation)) return false;
-            PlacedPart part = new PlacedPart(piece, position, rotation) { Growth = Mathf.Max(1, growth), KeptShield = keptShield };
+            PlacedPart part = new PlacedPart(piece, position, rotation, isMirrored) { Growth = Mathf.Max(1, growth), KeptShield = keptShield };
             Board.Add(part);
             if (boosts != null) foreach (StatModifier stat in boosts) EffectBank.Of(part).StatBoosts.AddRunBoost(stat);
             NotifyChanged();
@@ -162,13 +163,6 @@ namespace WagonSystem
             Board.Remove(part);
             NotifyChanged();
             return true;
-        }
-
-        /// <summary>합체하지 않게 잠그거나 푼다.</summary>
-        /// <param name="part">놓인 기물</param>
-        public void ToggleLock(PlacedPart part)
-        {
-            part.IsLocked = !part.IsLocked;
         }
 
         #endregion

@@ -11,7 +11,7 @@ namespace WagonSystem
         /// <summary>능력 한 줄을 쓴다.</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
-        /// <returns>예: "병사 사망 ×10: 주변 8칸 포탑 공격력 +5%"</returns>
+        /// <returns>예: "병사 사망 ×10: ★ 포탑 공격력 +5%"</returns>
         public static string Line(TriggerAbility ability, WagonPartData owner = null)
         {
             return $"{Condition(ability)}: {ShortEffect(ability, owner)}";
@@ -20,11 +20,12 @@ namespace WagonSystem
         /// <summary>누구에게 무엇을 하는지만 쓴다 (상태이상은 이름만 쓰고 설명은 따로 보여 준다).</summary>
         /// <param name="ability">기물 능력</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
-        /// <returns>예: "주변 8칸 포탑 공격력 +5%"</returns>
-        public static string ShortEffect(TriggerAbility ability, WagonPartData owner = null)
+        /// <param name="power">수치 배율</param>
+        /// <returns>예: "★ 포탑 공격력 +5%"</returns>
+        public static string ShortEffect(TriggerAbility ability, WagonPartData owner = null, double power = 1d)
         {
             List<string> lines = new List<string>();
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner, power));
             if (lines.Count == 0) return "효과 없음";
             string wait = ability.Delay > 0f ? $"{ability.Delay:0.#}초 뒤 " : string.Empty;
             return $"{ability.Condition.Describe()}{wait}{string.Join(", ", lines)}{Limit(ability)}";
@@ -32,25 +33,28 @@ namespace WagonSystem
 
         /// <summary>받는 기물 쪽에서 보는 능력 한 줄을 쓴다 (기물에 거는 효과만, 대상은 뺀다).</summary>
         /// <param name="ability">다른 기물의 능력</param>
+        /// <param name="giver">능력을 가진 기물의 효과 통장</param>
         /// <returns>예: "부대 출전: 체력 3% 회복", 기물에 거는 효과가 없으면 빈 글</returns>
-        public static string ReceivedLine(TriggerAbility ability)
+        public static string ReceivedLine(TriggerAbility ability, EffectAccount giver)
         {
             List<string> lines = new List<string>();
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null && (effect.IsTargetShown || effect.IsSourceTargeted)) lines.Add(effect.Line(1d).Replace(SOURCE_OBJECT, string.Empty));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null && (effect.IsTargetShown || effect.IsSourceTargeted)) lines.Add(effect.Line(giver.Power).Replace(SOURCE_OBJECT, string.Empty));
             if (lines.Count == 0) return string.Empty;
-            return $"{Condition(ability)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
+            return $"{Condition(ability, giver)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
         }
 
         #endregion
 
         #region 언제 발동하는지
 
-        /// <summary>언제 발동하는지만 쓴다.</summary>
+        /// <summary>언제 발동하는지만 쓴다 (통장을 주면 줄어든 횟수와 속도를 반영한 지금 값).</summary>
         /// <param name="ability">기물 능력</param>
+        /// <param name="account">능력을 가진 기물의 효과 통장, 없으면 null</param>
         /// <returns>예: "병사 사망 ×10"</returns>
-        public static string Condition(TriggerAbility ability)
+        public static string Condition(TriggerAbility ability, EffectAccount account = null)
         {
-            return TriggerText(ability, ability.Every);
+            float every = ability.EveryFor(account);
+            return TriggerText(ability, ability.IsTimed && account != null ? every / (float)account.Speed : every);
         }
 
         /// <summary>언제 발동하는지 "무엇 ×몇 번"으로 짧게 쓴다.</summary>
@@ -160,13 +164,14 @@ namespace WagonSystem
         /// <param name="ability">능력</param>
         /// <param name="effect">효과</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
-        /// <returns>예: "맞닿은 포탑 공격력 +5%"</returns>
-        private static string EffectText(TriggerAbility ability, TriggerEffect effect, WagonPartData owner)
+        /// <param name="power">수치 배율</param>
+        /// <returns>예: "★ 포탑 공격력 +5%"</returns>
+        private static string EffectText(TriggerAbility ability, TriggerEffect effect, WagonPartData owner, double power)
         {
             if (ability.IsAction) return "부대 출전";
             string target = effect.IsTargetShown ? TargetText(ability) : string.Empty;
             string attacker = effect.IsOpponentTargeted && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty;
-            string line = $"{target}{effect.CountText}{attacker}{effect.Short(1d)}";
+            string line = $"{target}{effect.CountText}{attacker}{effect.Short(power)}";
             bool isOwnSquad = ability.TargetArea == ENeighborArea.Self && !ability.IsSourceTargeted && owner is BarracksPieceData { IsCallingSquads: true };
             return isOwnSquad ? line.Replace(ActNowEffect.ACT_NOW, "부대 즉시 출전") : line;   // 막사가 자기를 발동시키면 부대가 나온다
         }

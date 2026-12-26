@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975c869fdad29c444bcf7b68c745af04, type: 3}
+  m_Name: Part_PowderPlank
+  m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
+  id: powder_plank
+  displayName: "\uD654\uC57D \uD310\uC790"
+  grade: 2
+  description: 
+  price: 4
+  prefab: {fileID: 0}
+  faction: 0
+  icon: {fileID: 21300000, guid: 588fa79ee2433894988de4ca099e65ab, type: 3}
+  blockIcon: {fileID: 21300000, guid: ff8a1780a9e1f3541ae412a8b3735cde, type: 3}
+  color: {r: 0.6, g: 0.54, b: 0.38, a: 1}
+  kind: 0
+  tags: 
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  hp: 0
+  stats: []
+  passives:
+  - area: 6
+    kinds: 
+    tags: 02000000
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278281095708982
+  abilities: []
+  roundGold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 6699248566027285202, guid: b391042fd941b8149a6dcc413878b188, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278281095708982
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 35
+          modType: 1
+          value: 0.25
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

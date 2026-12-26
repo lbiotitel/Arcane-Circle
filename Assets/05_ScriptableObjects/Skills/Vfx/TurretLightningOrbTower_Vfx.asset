@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretLightningOrbTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 991721430914735036, guid: 93c6d496ed5bae747a559021258b93a4, type: 3}
-  scale: 0.7
+  scale: 0.6
   spawnOrigin: 0
   motionType: 0
   duration: 0.2

@@ -29,6 +29,11 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 0, y: -1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
   hp: 25
   stats: []
   passives: []
@@ -85,7 +90,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.05
         duration: 5

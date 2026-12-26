@@ -92,7 +92,7 @@ namespace WagonSystem
         public double GetEnergyUse()
         {
             if (!body.EffectAccount.UnitPiece.IsCallingSquads) return 0d;
-            return body.EffectAccount.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate;
+            return body.EffectAccount.UnitPiece.Action.EnergyPerSecond * wagon.EnergyCostRate * body.Speed;
         }
 
         #endregion

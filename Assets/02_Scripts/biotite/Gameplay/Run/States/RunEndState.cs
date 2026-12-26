@@ -5,7 +5,7 @@ using StateMachineSystem;
 
 namespace RunStates
 {
-    // 정산: 판 안의 골드를 비우고 모은 트로피와 판 수를 띄운 뒤, "종족 선택으로"를 누르면 끝낸다
+    // 정산: 판 안의 골드를 비우고 모은 트로피와 판 수를 띄운 뒤, "타이틀로"를 누르면 끝낸다
     public class RunEndState : State
     {
         private readonly RunContext context;
@@ -13,7 +13,7 @@ namespace RunStates
 
         /// <summary>판 묶음과 판을 끝낼 콜백을 받는다.</summary>
         /// <param name="context">판 묶음</param>
-        /// <param name="finish">정산을 닫으면 부를 콜백 (종족 선택으로 돌아감)</param>
+        /// <param name="finish">정산을 닫으면 부를 콜백 (타이틀로 돌아감)</param>
         public RunEndState(RunContext context, Action finish)
         {
             this.context = context;
