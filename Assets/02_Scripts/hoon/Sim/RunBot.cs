@@ -7,7 +7,7 @@ using Random = System.Random;
 namespace Sim
 {
     // 시뮬레이션 봇: 준비 화면에서 성향대로 기물을 사서 놓을 자리를 찾아 놓고, 살 게 없으면 몇 번 다시 뽑는다
-    public class RunBot
+    public class RunBot : IRunBot
     {
         private const int MAX_REROLLS = 3;       // 준비 한 번에 다시 뽑는 최대 횟수
         private const int ROTATIONS = 4;         // 회전 단계 수 (시계 방향 90°)
@@ -17,6 +17,7 @@ namespace Sim
         private readonly EBotStyle style;
         private readonly Random random;
         private IReadOnlyList<FusionRecipe> recipes;   // 이번 런 합체 목록, 등급 우선 봇이 짝 옆에 놓을 때 쓴다
+        private PrepLog log;   // 지금 준비 기록
 
         /// <summary>성향과 난수 씨앗을 받는다.</summary>
         /// <param name="style">봇 성향</param>
@@ -29,8 +30,10 @@ namespace Sim
 
         /// <summary>창고 기물을 놓고, 골드가 되는 만큼 사서 놓고, 살 게 없으면 다시 뽑는다 (못 놓는 창고 기물은 판다).</summary>
         /// <param name="context">판 데이터</param>
-        public void PlayPrep(RunContext context)
+        /// <param name="log">이번 준비 기록</param>
+        public void PlayPrep(RunContext context, PrepLog log)
         {
+            this.log = log;
             RunShop shop = context.Shop;
             WagonLayout layout = context.Layout;
             recipes = context.Map.Fusions;
@@ -47,6 +50,7 @@ namespace Sim
                 {
                     break;
                 }
+                log.Reroll();
             }
         }
 
@@ -74,7 +78,13 @@ namespace Sim
                     }
                 }
             }
-            return shop.TryBuy(index);
+            WagonPartData piece = shop.Offers[index];
+            if (!shop.TryBuy(index))
+            {
+                return false;
+            }
+            log.Buy(piece);
+            return true;
         }
 
         /// <summary>지금 골드로 살 수 있고 놓을 자리가 있는 진열 칸을 모은다.</summary>
@@ -119,9 +129,15 @@ namespace Sim
         {
             for (int i = layout.Storage.Count - 1; i >= 0; i--)
             {
-                if (!TryPlace(layout, i))
+                if (TryPlace(layout, i))
                 {
-                    shop.TrySellStored(i);
+                    continue;
+                }
+                StoredPart stored = layout.Storage[i];
+                double gold = RunShop.GetSellPrice(stored.Data, stored.Growth);
+                if (shop.TrySellStored(i))
+                {
+                    log.Sell(stored.Data, gold);
                 }
             }
         }

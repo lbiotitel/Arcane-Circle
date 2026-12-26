@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Sim
 {
-    // 시뮬레이션 대결 기록(서버와 같은 DuelRow 모양)과 런마다 마지막 배치를 JSON 파일 하나에 쌓고, 끝낸 런 수를 옆의 진행 파일에 남긴다
+    // 시뮬레이션 대결 기록(서버와 같은 DuelRow 모양), 런마다 마지막 배치, 판마다 준비·결과 기록을 JSON 파일 하나에 쌓고, 끝낸 런 수를 옆의 진행 파일에 남긴다
     public class SimStore
     {
         private const string FOLDER = "Library/PvpStats";
@@ -16,6 +16,7 @@ namespace Sim
 
         private readonly List<DuelRow> rows;
         private readonly List<RunRow> runs;
+        private readonly List<RoundRow> rounds;
 
         public string FilePath { get; }
         public int Count => rows.Count;
@@ -28,6 +29,7 @@ namespace Sim
             Book book = ReadBook(path);
             rows = book.Rows;
             runs = book.Runs;
+            rounds = book.Rounds;
         }
 
         /// <summary>대결 기록 한 줄을 더한다.</summary>
@@ -49,13 +51,20 @@ namespace Sim
             runs.Add(run);
         }
 
+        /// <summary>판 하나의 준비·결과 기록을 더한다 (저장은 Save).</summary>
+        /// <param name="round">판 기록</param>
+        public void AddRound(RoundRow round)
+        {
+            rounds.Add(round);
+        }
+
         /// <summary>쌓은 기록을 임시 파일에 쓴 뒤 바꿔 끼우고, 끝낸 런 수를 진행 파일에 쓴다 (읽는 쪽이 반쯤 쓴 파일을 보지 않게).</summary>
         /// <param name="runsDone">끝낸 런 수</param>
         public void Save(int runsDone)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(FilePath)));
             string temp = FilePath + ".tmp";
-            File.WriteAllText(temp, JsonUtility.ToJson(new Book(rows, runs)));
+            File.WriteAllText(temp, JsonUtility.ToJson(new Book(rows, runs, rounds)));
             if (File.Exists(FilePath))
             {
                 File.Replace(temp, FilePath, null);
@@ -81,6 +90,14 @@ namespace Sim
         public static List<RunRow> LoadRuns(string path)
         {
             return ReadBook(path).Runs;
+        }
+
+        /// <summary>파일 하나의 판 기록을 읽는다 (판 기록을 넣기 전 파일이면 빈 목록).</summary>
+        /// <param name="path">기록 파일 경로</param>
+        /// <returns>판 기록</returns>
+        public static List<RoundRow> LoadRounds(string path)
+        {
+            return ReadBook(path).Rounds;
         }
 
         /// <summary>묶음 폴더의 기록 파일을 모두 읽어 합친다.</summary>
@@ -113,6 +130,23 @@ namespace Sim
             foreach (string path in Directory.GetFiles(folder, "*.json"))
             {
                 all.AddRange(LoadRuns(path));
+            }
+            return all;
+        }
+
+        /// <summary>묶음 폴더의 모든 기록 파일에서 판 기록을 모은다.</summary>
+        /// <param name="folder">묶음 폴더</param>
+        /// <returns>판 기록 전체</returns>
+        public static List<RoundRow> LoadRoundsFolder(string folder)
+        {
+            List<RoundRow> all = new List<RoundRow>();
+            if (!Directory.Exists(folder))
+            {
+                return all;
+            }
+            foreach (string path in Directory.GetFiles(folder, "*.json"))
+            {
+                all.AddRange(LoadRounds(path));
             }
             return all;
         }
@@ -165,7 +199,7 @@ namespace Sim
                     Debug.LogWarning($"[Sim] 시뮬 기록을 읽지 못함: {path}");
                 }
             }
-            return new Book(book?.Rows ?? new List<DuelRow>(), book?.Runs ?? new List<RunRow>());
+            return new Book(book?.Rows ?? new List<DuelRow>(), book?.Runs ?? new List<RunRow>(), book?.Rounds ?? new List<RoundRow>());
         }
 
         // 저장 파일 모양
@@ -174,17 +208,21 @@ namespace Sim
         {
             [SerializeField] private List<DuelRow> rows;
             [SerializeField] private List<RunRow> runs;
+            [SerializeField] private List<RoundRow> rounds;
 
             public List<DuelRow> Rows => rows;
             public List<RunRow> Runs => runs;
+            public List<RoundRow> Rounds => rounds;
 
             /// <summary>저장할 기록을 담는다.</summary>
             /// <param name="rows">대결 기록</param>
             /// <param name="runs">런 결과</param>
-            public Book(List<DuelRow> rows, List<RunRow> runs)
+            /// <param name="rounds">판 기록</param>
+            public Book(List<DuelRow> rows, List<RunRow> runs, List<RoundRow> rounds)
             {
                 this.rows = rows;
                 this.runs = runs;
+                this.rounds = rounds;
             }
         }
     }

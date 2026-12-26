@@ -22,7 +22,7 @@ namespace Sim
         public static string ToArgs(SimSettings settings)
         {
             CultureInfo culture = CultureInfo.InvariantCulture;
-            return $"{FLAG} {STYLE} {settings.Style} {FACTIONS} {string.Join(",", settings.Factions)} {RUNS} {settings.RunsPerFaction.ToString(culture)} "
+            return $"{FLAG} {STYLE} {string.Join(",", settings.Styles)} {FACTIONS} {string.Join(",", settings.Factions)} {RUNS} {settings.RunsPerFaction.ToString(culture)} "
                 + $"{STEP} {settings.StepSeconds.ToString("R", culture)} {SEED} {settings.Seed.ToString(culture)} {OUT} \"{settings.OutputPath}\"";
         }
 
@@ -33,6 +33,7 @@ namespace Sim
         public static bool TryParse(string[] args, out SimSettings settings)
         {
             settings = new SimSettings();
+            settings.Styles.Clear();
             Dictionary<string, string> values = new Dictionary<string, string>();
             bool found = false;
             for (int i = 0; i < args.Length; i++)
@@ -52,10 +53,18 @@ namespace Sim
                 return false;
             }
             CultureInfo culture = CultureInfo.InvariantCulture;
-            if (!Enum.TryParse(style, out EBotStyle parsedStyle) || !int.TryParse(runs, NumberStyles.Integer, culture, out int parsedRuns)
+            if (!int.TryParse(runs, NumberStyles.Integer, culture, out int parsedRuns)
                 || !float.TryParse(step, NumberStyles.Float, culture, out float parsedStep) || !int.TryParse(seed, NumberStyles.Integer, culture, out int parsedSeed))
             {
                 return false;
+            }
+            foreach (string name in style.Split(','))
+            {
+                if (!Enum.TryParse(name, out EBotStyle parsedStyle))
+                {
+                    return false;
+                }
+                settings.Styles.Add(parsedStyle);
             }
             foreach (string name in factions.Split(','))
             {
@@ -65,12 +74,11 @@ namespace Sim
                 }
                 settings.Factions.Add(faction);
             }
-            settings.Style = parsedStyle;
             settings.RunsPerFaction = parsedRuns;
             settings.StepSeconds = parsedStep;
             settings.Seed = parsedSeed;
             settings.OutputPath = output;
-            return settings.Factions.Count > 0 && parsedRuns > 0 && parsedStep > 0f && output != "";
+            return settings.Styles.Count > 0 && settings.Factions.Count > 0 && parsedRuns > 0 && parsedStep > 0f && output != "";
         }
     }
 }

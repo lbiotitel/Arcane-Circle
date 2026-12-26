@@ -11,16 +11,23 @@ using WagonSystem;
 
 namespace Sim
 {
-    // 밸런스 시뮬레이션 진행: 타이틀에서 런을 시작하고, 판 상태를 보며 봇이 사고 놓고 매칭·다음을 눌러 정한 런 수만큼 빠르게 돌린다
+    // 밸런스 시뮬레이션 진행: 타이틀에서 런을 시작하고, 판 상태를 보며 런마다 성향에 맞는 봇이 사고 놓고 매칭·다음을 눌러 정한 런 수만큼 빠르게 돌리며 판마다 기록을 남긴다
     public class SimRunner : MonoBehaviour
     {
         private const int TITLE_WAIT_FRAMES = 2;   // 타이틀이 Start를 마칠 때까지 기다릴 프레임
         private const float STALL_SECONDS = 60f;   // 한 단계가 실제 시간으로 이만큼 넘으면 그때 상황을 로그로 남긴다
+        private const int RUN_SEED_STEP = 7919;    // 런마다 봇 씨앗 간격
 
         private static SimRunner instance;
 
         private SimSettings settings;
-        private RunBot bot;
+        private IRunBot bot;         // 이번 런 봇
+        private EBotStyle style;     // 이번 런 봇 성향
+        private BoardEval meter;     // 모든 봇의 배치를 같은 점수표로 매긴다
+        private PrepLog log;         // 이번 판 준비 기록
+        private RoundRow pending;    // 준비를 마치고 대결 결과를 기다리는 판 기록
+        private readonly HashSet<PlacedPart> beforeDuel = new HashSet<PlacedPart>();   // 대결 전에 놓여 있던 기물, 대결 뒤 합체를 센다
+        private int recordedRound;   // 결과까지 적은 판
         private SimMatcher matcher;
         private SimStore store;
         private RunnerController runner;   // 지금 런, 타이틀이면 null
@@ -52,9 +59,8 @@ namespace Sim
             instance = this;
             DontDestroyOnLoad(gameObject);
             this.settings = settings;
-            bot = new RunBot(settings.Style, settings.Seed);
             matcher = new SimMatcher(settings.Seed);
-            store = new SimStore(settings.OutputPath != "" ? settings.OutputPath : SimStore.PathOf(settings.Style));
+            store = new SimStore(settings.OutputPath != "" ? settings.OutputPath : SimStore.PathOf(settings.StyleOf(0)));
             runIndex = 0;
             Progress = 0f;
             Status = $"시작 · {settings.TotalRuns}런";
@@ -98,7 +104,7 @@ namespace Sim
             Track(title != null ? "타이틀" : "타이틀 기다림", null);
             if (title != null && ++titleFrames > TITLE_WAIT_FRAMES && !Managers.Scene.IsTransitioning)
             {
-                EFaction faction = settings.Factions[runIndex % settings.Factions.Count];
+                EFaction faction = settings.FactionOf(runIndex);
                 title.StartRun(faction);
                 title = null;
             }
@@ -121,12 +127,17 @@ namespace Sim
             Track($"판 {context.Record.Round} {state.GetType().Name}", context);
             if (state is PrepState && preppedRound != context.Record.Round)
             {
-                bot.PlayPrep(context);
+                log = new PrepLog(context.Shop.Gold);
+                bot.PlayPrep(context, log);
                 preppedRound = context.Record.Round;
+                pending = CaptureRound(context);
+                beforeDuel.Clear();
+                beforeDuel.UnionWith(context.Layout.Placed);
                 context.PrepPanel.Depart();
             }
             else if (state is ResultState)
             {
+                FinishRound(context);
                 context.OutcomeUI.Next();
             }
             else if (state is RunEndState && !runEnded)
@@ -185,8 +196,60 @@ namespace Sim
             TextAsset wagons = Managers.Resource.Get<TextAsset>(Defines.Resource.Data.ENEMY_WAGONS);
             EnemyMatcher local = new EnemyMatcher(JsonUtility.FromJson<WagonSnapshotBook>(wagons.text).Wagons);
             context.Matcher = new PvpMatcher(local, context.Pieces, matcher.Upload, matcher.FindOpponent);
+            style = settings.StyleOf(runIndex);
+            bot = CreateBot(style, context);
+            meter = new BoardEval(PieceValues.FromPrices(context.Pieces), ScoreWeights.Default, context.Map.Fusions);
+            pending = null;
+            recordedRound = 0;
             attached = true;
             runEnded = false;
+        }
+
+        /// <summary>성향에 맞는 봇을 만든다 (런마다 씨앗을 달리한다).</summary>
+        /// <param name="botStyle">봇 성향</param>
+        /// <param name="context">이번 런 판 묶음</param>
+        /// <returns>봇</returns>
+        private IRunBot CreateBot(EBotStyle botStyle, RunContext context)
+        {
+            if (botStyle == EBotStyle.Score)
+            {
+                ScoreWeights weights = ScoreWeights.Default;
+                return new ScoreBot(new BoardEval(PieceValues.FromPrices(context.Pieces), weights, context.Map.Fusions), weights);
+            }
+            return new RunBot(botStyle, settings.Seed + runIndex * RUN_SEED_STEP);
+        }
+
+        /// <summary>준비를 마친 때의 골드·칸·배치 점수로 판 기록을 만든다.</summary>
+        /// <param name="context">지금 판 묶음</param>
+        /// <returns>대결 결과를 기다리는 판 기록</returns>
+        private RoundRow CaptureRound(RunContext context)
+        {
+            int round = context.Record.Round;
+            int free = BoardEval.CountDeck(context.Layout, out int used);
+            return new RoundRow(matcher.BotId, style.ToString(), context.Faction.ToString(), round, log, context.Shop.Gold, used, free, meter.Score(context.Layout, round));
+        }
+
+        /// <summary>대결 결과와 대결 뒤 생긴 합체·변신 기물 수를 판 기록에 채워 쌓는다 (판마다 한 번).</summary>
+        /// <param name="context">지금 판 묶음</param>
+        private void FinishRound(RunContext context)
+        {
+            RunRecord record = context.Record;
+            if (pending == null || recordedRound == record.Round)
+            {
+                return;
+            }
+            int fusions = 0;
+            foreach (PlacedPart part in context.Layout.Placed)
+            {
+                if (!beforeDuel.Contains(part))
+                {
+                    fusions++;
+                }
+            }
+            pending.Finish(fusions, context.Won, record.Trophies, record.Hearts);
+            store.AddRound(pending);
+            recordedRound = record.Round;
+            pending = null;
         }
 
         /// <summary>런을 세어 저장하고, 남았으면 정산을 넘겨 타이틀로 돌아간다.</summary>
@@ -196,7 +259,7 @@ namespace Sim
             runEnded = true;
             runIndex++;
             Progress = (float)runIndex / settings.TotalRuns;
-            Status = $"{runIndex}/{settings.TotalRuns}런 · 대결 {store.Count}판 · 봇 배치 {matcher.PoolCount}개";
+            Status = $"{runIndex}/{settings.TotalRuns}런 · 대결 {store.Count}판 · 봇 배치 {matcher.PoolCount}개 · 방금 {style}";
             store.AddRun(CaptureRun(context));
             store.Save(runIndex);
             if (runIndex >= settings.TotalRuns)
@@ -230,7 +293,7 @@ namespace Sim
                 }
             }
             string time = DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
-            return new RunRow(matcher.BotId, Application.version, settings.Style.ToString(), context.Faction.ToString(), record.Round, record.Trophies, record.Hearts,
+            return new RunRow(matcher.BotId, Application.version, style.ToString(), context.Faction.ToString(), record.Round, record.Trophies, record.Hearts,
                 record.IsCleared, layout.GridSize, chassis, JsonUtility.ToJson(snapshot), time);
         }
 

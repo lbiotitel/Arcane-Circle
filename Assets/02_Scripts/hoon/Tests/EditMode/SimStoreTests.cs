@@ -54,6 +54,30 @@ namespace Sim.Tests
             Assert.AreEqual(0, SimStore.Load(path).Count);
         }
 
+        // 판 기록도 저장 뒤 다시 읽히고, 예전 파일이면 빈 목록이다
+        [Test]
+        public void AddRound_SaveAndLoad_RoundTrips()
+        {
+            File.WriteAllText(path, "{\"rows\":[]}");
+            Assert.AreEqual(0, SimStore.LoadRounds(path).Count);
+
+            SimStore store = new SimStore(path);
+            PrepLog log = new PrepLog(7d);
+            log.Reroll();
+            RoundRow row = new RoundRow("bot-1", "Score", "Orc", 3, log, 2d, 9, 4, 31.5d);
+            row.Finish(1, true, 2, 5);
+            store.AddRound(row);
+            store.Save(0);
+
+            List<RoundRow> rounds = SimStore.LoadRounds(path);
+            Assert.AreEqual(1, rounds.Count);
+            Assert.AreEqual("Score", rounds[0].Style);
+            Assert.AreEqual(1, rounds[0].Rerolls);
+            Assert.AreEqual(31.5d, rounds[0].BoardScore, 1e-9);
+            Assert.IsTrue(rounds[0].Won);
+            Assert.AreEqual(1, rounds[0].Fusions);
+        }
+
         // 이어 쌓을 때 예전 런을 지우지 않는다
         [Test]
         public void Reopen_KeepsEarlierRuns()
