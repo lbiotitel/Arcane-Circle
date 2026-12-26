@@ -56,6 +56,14 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 5940e4715c6c2654aa339d672f61bd23
+    m_Address: Audio/SFX/Click
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    - Title
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e
     m_Address: Audio/SFX/Skill/ArcaneBolt_Cast
     m_ReadOnly: 0

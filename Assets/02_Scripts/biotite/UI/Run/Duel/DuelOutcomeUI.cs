@@ -149,9 +149,10 @@ namespace UISystem
                 .Join(band.DOScaleY(1f, OPEN_DURATION).SetEase(Ease.OutCubic));
         }
 
-        /// <summary>다음을 알린다.</summary>
+        /// <summary>클릭 소리를 내고 다음을 알린다.</summary>
         public void Next()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             OnNextClicked?.Invoke();
         }
 

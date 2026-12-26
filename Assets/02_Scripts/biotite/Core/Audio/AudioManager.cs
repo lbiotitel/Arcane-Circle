@@ -85,6 +85,13 @@ namespace AudioSystem
             lastSfxStart[clip] = now;
         }
 
+        /// <summary>인터페이스 소리를 원래 음높이로 한 번 재생한다.</summary>
+        /// <param name="key">인터페이스 소리 클립 주소</param>
+        public void PlayUi(string key)
+        {
+            if (TryGetClip(key, out AudioClip clip)) uiSource.PlayOneShot(clip);
+        }
+
         /// <summary>같은 클립을 재생 중인 효과음 소스 수를 센다.</summary>
         /// <param name="clip">셀 클립</param>
         /// <returns>재생 중인 소스 수</returns>

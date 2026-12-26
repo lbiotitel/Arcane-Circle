@@ -23,16 +23,16 @@ namespace UISystem
             for (int i = 0; i < tabButtons.Length; i++)
             {
                 int index = i;
-                tabButtons[i].onClick.AddListener(() => ShowTab(index));
+                tabButtons[i].onClick.AddListener(() => HandleTabClicked(index));
             }
-            closeButton.onClick.AddListener(CloseSelf);
+            closeButton.onClick.AddListener(HandleCloseClicked);
         }
 
         /// <summary>버튼 이벤트 연결을 푼다.</summary>
         private void OnDestroy()
         {
             foreach (Button button in tabButtons) button.onClick.RemoveAllListeners();
-            closeButton.onClick.RemoveListener(CloseSelf);
+            closeButton.onClick.RemoveListener(HandleCloseClicked);
         }
 
         /// <summary>맨 위 팝업이고 글자를 입력하는 중이 아니면 Q/E로 탭을 넘긴다 (ESC는 UIContainer.Back이 전한다).</summary>
@@ -54,6 +54,21 @@ namespace UISystem
         protected override void OnClose()
         {
             Managers.Settings.Save();
+        }
+
+        /// <summary>탭 버튼을 누르면 클릭 소리를 내고 그 탭을 보인다.</summary>
+        /// <param name="index">탭 번호</param>
+        private void HandleTabClicked(int index)
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            ShowTab(index);
+        }
+
+        /// <summary>닫기 버튼을 누르면 클릭 소리를 내고 창을 닫는다.</summary>
+        private void HandleCloseClicked()
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            CloseSelf();
         }
 
         /// <summary>탭 하나만 켜고 버튼 색과 제목을 바꾼다.</summary>

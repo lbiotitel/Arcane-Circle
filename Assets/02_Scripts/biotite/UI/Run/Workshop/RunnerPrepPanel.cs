@@ -51,9 +51,10 @@ namespace UISystem
             gameObject.SetActive(false);
         }
 
-        /// <summary>출발을 알린다.</summary>
+        /// <summary>클릭 소리를 내고 출발을 알린다.</summary>
         public void Depart()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             OnDepartClicked?.Invoke();
         }
     }

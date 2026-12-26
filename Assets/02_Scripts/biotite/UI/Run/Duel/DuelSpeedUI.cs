@@ -53,21 +53,24 @@ namespace UISystem
             Time.timeScale = NORMAL_SPEED;
         }
 
-        /// <summary>멈춘다.</summary>
+        /// <summary>클릭 소리를 내고 멈춘다.</summary>
         private void HandlePause()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             SetSpeed(PAUSED);
         }
 
-        /// <summary>보통 속도로 재생한다.</summary>
+        /// <summary>클릭 소리를 내고 보통 속도로 재생한다.</summary>
         private void HandlePlay()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             SetSpeed(NORMAL_SPEED);
         }
 
-        /// <summary>빠르게 재생한다.</summary>
+        /// <summary>클릭 소리를 내고 빠르게 재생한다.</summary>
         private void HandleFast()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             SetSpeed(FAST_SPEED);
         }
 

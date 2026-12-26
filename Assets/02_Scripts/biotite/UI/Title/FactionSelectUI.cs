@@ -66,7 +66,7 @@ namespace UISystem
                 Button button = Instantiate(kingTemplate, kingRow);
                 button.gameObject.SetActive(true);
                 FactionData captured = faction;
-                button.onClick.AddListener(() => Select(captured));
+                button.onClick.AddListener(() => HandleKingClicked(captured));
                 kingButtons.Add(button);
                 UISpriteAnimator king = button.GetComponentInChildren<UISpriteAnimator>();
                 king.Play(faction.KingFrames);
@@ -131,23 +131,33 @@ namespace UISystem
             root.SetActive(false);
         }
 
-        /// <summary>고른 종족과 계약을 알린다.</summary>
+        /// <summary>클릭 소리를 내고 고른 종족과 계약을 알린다.</summary>
         private void HandleConfirm()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             if (selected == null) return;
             confirmButton.interactable = false;
             OnConfirmed?.Invoke(selected.Faction);
         }
 
-        /// <summary>뒤로를 알린다.</summary>
+        /// <summary>클릭 소리를 내고 뒤로를 알린다.</summary>
         private void HandleBack()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             OnBack?.Invoke();
         }
 
         #endregion
 
         #region 종족 보여 주기
+
+        /// <summary>왕 칸을 누르면 클릭 소리를 내고 그 종족을 고른다.</summary>
+        /// <param name="faction">누른 종족</param>
+        private void HandleKingClicked(FactionData faction)
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            Select(faction);
+        }
 
         /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·패시브·이동 요새·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>

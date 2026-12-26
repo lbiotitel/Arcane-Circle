@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 버튼에 클릭 소리 넣기 (2026-12-26)
+- 내용: 버튼 클릭 소리를 추가했다. 버튼을 받는 메서드 첫 줄에 `Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);` 한 줄을 넣어 달라 (옵션의 인터페이스 볼륨을 따른다). ESC로도 불리는 `CloseSelf`에 바로 이어진 버튼은 버튼 전용 메서드를 따로 두어야 ESC에서 소리가 나지 않는다. `SimRunner`가 부르는 `Depart()`·`Next()`에서도 이제 클릭 소리가 난다
+- 관련 파일: `hoon/Pause/PauseMenuUI.cs`, `hoon/Settings/UI/` (`AccountTab`, `ConfirmUI`, `GraphicsTab`, `NicknameUI`, `SegmentedControl`, `SoundTab`)
+
 ### [biotite → hoon] 푸시하지 않은 기물·종족 에셋 알려 주기 (2026-12-22)
 - 내용: 기물 효과 클래스 이름이 모두 바뀌었고(`~Passive` → `~PassiveEffect`) 옛 이름을 이어 주는 표시도 지웠다. 아직 푸시하지 않은 기물·종족 에셋이 있으면 합치기 전에 알려 달라 (그대로 합치면 값이 사라진다)
 - 관련 파일: `05_ScriptableObjects/Pieces/`, `05_ScriptableObjects/Factions/`

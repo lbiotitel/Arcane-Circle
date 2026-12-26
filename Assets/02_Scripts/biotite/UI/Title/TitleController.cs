@@ -58,9 +58,10 @@ public class TitleController : MonoBehaviour
         pieceBook.OnClosed -= HandleBookClosed;
     }
 
-    /// <summary>시작 버튼을 누르면 종족 선택을 연다.</summary>
+    /// <summary>시작 버튼을 누르면 클릭 소리를 내고 종족 선택을 연다.</summary>
     private void HandleGameStart()
     {
+        Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
         if (!bookLoading && !Managers.Scene.IsTransitioning) OpenSelect();
     }
 
@@ -78,9 +79,10 @@ public class TitleController : MonoBehaviour
         titleFrame.SetActive(true);
     }
 
-    /// <summary>도감 버튼을 누르면 도감을 연다.</summary>
+    /// <summary>도감 버튼을 누르면 클릭 소리를 내고 도감을 연다.</summary>
     private void HandleBook()
     {
+        Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
         if (!bookLoading && !Managers.Scene.IsTransitioning) OpenBookAsync().Forget();
     }
 
@@ -110,9 +112,10 @@ public class TitleController : MonoBehaviour
         titleFrame.SetActive(true);
     }
 
-    /// <summary>옵션 버튼을 누르면 옵션 창을 연다.</summary>
+    /// <summary>옵션 버튼을 누르면 클릭 소리를 내고 옵션 창을 연다.</summary>
     private void HandleOption()
     {
+        Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
         Managers.UI.Popup.Open<OptionUI>();
     }
 

@@ -67,9 +67,10 @@ namespace UISystem
             Refresh();
         }
 
-        /// <summary>칸을 모두 지워 기물을 놓아주고 창을 닫는다.</summary>
+        /// <summary>클릭 소리를 내고 칸을 모두 지워 기물을 놓아준 뒤 창을 닫는다.</summary>
         private void Close()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             foreach (PieceBookCell cell in cells) Destroy(cell.gameObject);
             cells.Clear();
             HideTooltip();
@@ -117,6 +118,7 @@ namespace UISystem
             button.gameObject.SetActive(true);
             button.onClick.AddListener(() =>
             {
+                Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
                 select();
                 Refresh();
             });

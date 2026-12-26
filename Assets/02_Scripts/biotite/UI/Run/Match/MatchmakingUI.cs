@@ -117,9 +117,10 @@ namespace UISystem
             emblem.enabled = emblem.sprite != null;
         }
 
-        /// <summary>찾는 중일 때만 취소를 알린다.</summary>
+        /// <summary>클릭 소리를 내고 찾는 중일 때만 취소를 알린다.</summary>
         private void HandleCancel()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             if (searchingGroup.activeSelf) OnCancelClicked?.Invoke();
         }
     }

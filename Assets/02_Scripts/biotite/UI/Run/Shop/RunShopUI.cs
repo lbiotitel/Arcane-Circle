@@ -195,9 +195,10 @@ namespace UISystem
             sellSign.localScale = Vector3.one * (hovered ? SELL_HOVER_SCALE : 1f);
         }
 
-        /// <summary>진열을 다시 뽑고 상인의 방울을 흔든다.</summary>
+        /// <summary>클릭 소리를 내고 진열을 다시 뽑아 상인의 방울을 흔든다.</summary>
         private void HandleReroll()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             if (shop.TryReroll()) merchant.RingBell();
         }
 
