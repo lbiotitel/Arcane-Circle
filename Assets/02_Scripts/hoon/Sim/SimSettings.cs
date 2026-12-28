@@ -15,6 +15,7 @@ namespace Sim
         [SerializeField] private float stepSeconds = 1f / 30f;   // 한 프레임에 흐를 게임 시간 (초), 화면과 상관없이 이만큼씩 진행한다
         [SerializeField] private int seed = 1;
         [SerializeField] private string outputPath = "";   // 기록 파일 경로, 비면 성향마다의 에디터 시뮬 파일
+        [SerializeField] private string valuesPath = "";   // 배운 가치 봇이 읽을 가치표 파일, 배운 가치 성향이 없으면 비어도 된다
 
         public List<EBotStyle> Styles => styles;
         public List<EFaction> Factions => factions;
@@ -22,6 +23,7 @@ namespace Sim
         public float StepSeconds { get => stepSeconds; set => stepSeconds = value; }
         public int Seed { get => seed; set => seed = value; }
         public string OutputPath { get => outputPath; set => outputPath = value; }
+        public string ValuesPath { get => valuesPath; set => valuesPath = value ?? ""; }
         public int TotalRuns => factions.Count * runsPerFaction * Mathf.Max(1, styles.Count);
 
         /// <summary>몇 번째 런의 봇 성향을 정한다 (런마다 번갈아 바꿔 성향끼리 같은 봇 풀에서 만나게 한다).</summary>

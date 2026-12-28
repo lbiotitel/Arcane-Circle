@@ -151,6 +151,45 @@ namespace Sim
             return all;
         }
 
+        /// <summary>여러 묶음 폴더의 대결 기록을 모두 합친다.</summary>
+        /// <param name="folders">묶음 폴더들</param>
+        /// <returns>대결 기록</returns>
+        public static List<DuelRow> LoadFolders(IEnumerable<string> folders)
+        {
+            List<DuelRow> all = new List<DuelRow>();
+            foreach (string folder in folders)
+            {
+                all.AddRange(LoadFolder(folder));
+            }
+            return all;
+        }
+
+        /// <summary>여러 묶음 폴더의 런 결과를 모두 합친다.</summary>
+        /// <param name="folders">묶음 폴더들</param>
+        /// <returns>런 결과</returns>
+        public static List<RunRow> LoadRunsFolders(IEnumerable<string> folders)
+        {
+            List<RunRow> all = new List<RunRow>();
+            foreach (string folder in folders)
+            {
+                all.AddRange(LoadRunsFolder(folder));
+            }
+            return all;
+        }
+
+        /// <summary>여러 묶음 폴더의 판 기록을 모두 합친다.</summary>
+        /// <param name="folders">묶음 폴더들</param>
+        /// <returns>판 기록</returns>
+        public static List<RoundRow> LoadRoundsFolders(IEnumerable<string> folders)
+        {
+            List<RoundRow> all = new List<RoundRow>();
+            foreach (string folder in folders)
+            {
+                all.AddRange(LoadRoundsFolder(folder));
+            }
+            return all;
+        }
+
         /// <summary>그 기록 파일의 끝낸 런 수를 읽는다.</summary>
         /// <param name="path">기록 파일 경로</param>
         /// <returns>끝낸 런 수, 아직 없거나 쓰는 중이면 -1</returns>

@@ -15,6 +15,7 @@ namespace Sim
         private const string STEP = "-simStep";
         private const string SEED = "-simSeed";
         private const string OUT = "-simOut";
+        private const string VALUES = "-simValues";
 
         /// <summary>설정을 명령줄 인자 글로 바꾼다.</summary>
         /// <param name="settings">시뮬레이션 설정</param>
@@ -23,13 +24,14 @@ namespace Sim
         {
             CultureInfo culture = CultureInfo.InvariantCulture;
             return $"{FLAG} {STYLE} {string.Join(",", settings.Styles)} {FACTIONS} {string.Join(",", settings.Factions)} {RUNS} {settings.RunsPerFaction.ToString(culture)} "
-                + $"{STEP} {settings.StepSeconds.ToString("R", culture)} {SEED} {settings.Seed.ToString(culture)} {OUT} \"{settings.OutputPath}\"";
+                + $"{STEP} {settings.StepSeconds.ToString("R", culture)} {SEED} {settings.Seed.ToString(culture)} {OUT} \"{settings.OutputPath}\""
+                + (settings.ValuesPath != "" ? $" {VALUES} \"{settings.ValuesPath}\"" : "");
         }
 
         /// <summary>명령줄에서 설정을 읽는다.</summary>
         /// <param name="args">명령줄 인자</param>
         /// <param name="settings">읽은 설정</param>
-        /// <returns>-sim이 있고 모든 값을 읽었는지</returns>
+        /// <returns>-sim이 있고 모든 값을 읽었는지 (배운 가치 성향이면 가치표 경로도)</returns>
         public static bool TryParse(string[] args, out SimSettings settings)
         {
             settings = new SimSettings();
@@ -78,6 +80,11 @@ namespace Sim
             settings.StepSeconds = parsedStep;
             settings.Seed = parsedSeed;
             settings.OutputPath = output;
+            settings.ValuesPath = values.TryGetValue(VALUES, out string valuesPath) ? valuesPath : "";
+            if (settings.Styles.Contains(EBotStyle.Learned) && settings.ValuesPath == "")
+            {
+                return false;
+            }
             return settings.Styles.Count > 0 && settings.Factions.Count > 0 && parsedRuns > 0 && parsedStep > 0f && output != "";
         }
     }

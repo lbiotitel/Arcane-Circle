@@ -21,6 +21,25 @@ namespace Sim
             return table;
         }
 
+        /// <summary>배운 가치표로 가치표를 만든다 (표에 없는 기물은 가격, 판자는 0).</summary>
+        /// <param name="book">배운 가치표</param>
+        /// <param name="pieces">기물 전체</param>
+        /// <returns>가치표</returns>
+        public static PieceValues FromBook(PieceValueBook book, IReadOnlyList<WagonPartData> pieces)
+        {
+            Dictionary<string, double> learned = new Dictionary<string, double>();
+            foreach (PieceValueEntry entry in book.Entries)
+            {
+                learned[entry.Id] = entry.Value;
+            }
+            PieceValues table = new PieceValues();
+            foreach (WagonPartData piece in pieces)
+            {
+                table.values[piece] = piece.Kind == EWagonPartKind.Plank ? 0d : learned.TryGetValue(piece.Id, out double value) ? value : piece.Price;
+            }
+            return table;
+        }
+
         /// <summary>기물 가치를 찾는다.</summary>
         /// <param name="piece">기물</param>
         /// <returns>가치, 표에 없으면 가격</returns>

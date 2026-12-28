@@ -23,6 +23,7 @@ namespace Sim
         private SimSettings settings;
         private IRunBot bot;         // 이번 런 봇
         private EBotStyle style;     // 이번 런 봇 성향
+        private PieceValueBook learnedBook;   // 배운 가치 봇이 쓸 가치표, 그 성향이 없으면 null
         private BoardEval meter;     // 모든 봇의 배치를 같은 점수표로 매긴다
         private PrepLog log;         // 이번 판 준비 기록
         private RoundRow pending;    // 준비를 마치고 대결 결과를 기다리는 판 기록
@@ -61,6 +62,11 @@ namespace Sim
             this.settings = settings;
             matcher = new SimMatcher(settings.Seed);
             store = new SimStore(settings.OutputPath != "" ? settings.OutputPath : SimStore.PathOf(settings.StyleOf(0)));
+            learnedBook = settings.Styles.Contains(EBotStyle.Learned) ? PieceValueBook.Load(settings.ValuesPath) : null;
+            if (settings.Styles.Contains(EBotStyle.Learned) && learnedBook == null)
+            {
+                Debug.LogError($"[Sim] 배운 가치 성향인데 가치표를 읽지 못함: {settings.ValuesPath}");
+            }
             runIndex = 0;
             Progress = 0f;
             Status = $"시작 · {settings.TotalRuns}런";
@@ -211,10 +217,15 @@ namespace Sim
         /// <returns>봇</returns>
         private IRunBot CreateBot(EBotStyle botStyle, RunContext context)
         {
-            if (botStyle == EBotStyle.Score)
+            if (botStyle == EBotStyle.Score || botStyle == EBotStyle.Learned)
             {
+                if (botStyle == EBotStyle.Learned && learnedBook == null)
+                {
+                    throw new InvalidOperationException("배운 가치 봇에 쓸 가치표가 없습니다: " + settings.ValuesPath);
+                }
                 ScoreWeights weights = ScoreWeights.Default;
-                return new ScoreBot(new BoardEval(PieceValues.FromPrices(context.Pieces), weights, context.Map.Fusions), weights);
+                PieceValues values = botStyle == EBotStyle.Learned ? PieceValues.FromBook(learnedBook, context.Pieces) : PieceValues.FromPrices(context.Pieces);
+                return new ScoreBot(new BoardEval(values, weights, context.Map.Fusions), weights);
             }
             return new RunBot(botStyle, settings.Seed + runIndex * RUN_SEED_STEP);
         }

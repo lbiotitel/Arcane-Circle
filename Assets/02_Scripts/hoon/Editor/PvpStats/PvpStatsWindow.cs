@@ -18,9 +18,9 @@ namespace PvpStats
         private const float ROW_HEIGHT = 28f;
         private const float CHART_MARGIN = 40f;
         private const string COMMON_NAME = "공용";   // 공용은 종족 에셋이 없어 이름을 따로 둔다
-        private static readonly string[] TABS = { "기물", "산점도", "종족", "판", "배치", "런" };
-        private static readonly string[] SOURCES = { "서버 (유저)", "Play 시뮬 (무작위)", "Play 시뮬 (등급 우선)", "Play 시뮬 (점수형)", "시뮬 묶음" };
-        private static readonly string[] STYLES = { "무작위", "등급 우선", "점수형" };   // EBotStyle 순서
+        private static readonly string[] TABS = { "기물", "산점도", "종족", "판", "배치", "런", "가치" };
+        private static readonly string[] SOURCES = { "서버 (유저)", "Play 시뮬 (무작위)", "Play 시뮬 (등급 우선)", "Play 시뮬 (점수형)", "시뮬 묶음", "시뮬 누적 (밸런스별)" };
+        private static readonly string[] STYLES = { "무작위", "등급 우선", "점수형", "배운 가치" };   // EBotStyle 순서
         private static readonly EFaction[] PLAYABLE = { EFaction.Orc, EFaction.Elf, EFaction.Demon, EFaction.Dwarf, EFaction.Human, EFaction.Pirate, EFaction.Undead };
         private static readonly string[] COLUMNS = { "", "이름", "종족", "등급", "선택률", "승률", "승률 차", "±", "피해 비중", "표본" };
         private static readonly float[] WIDTHS = { 32f, 170f, 70f, 60f, 70f, 70f, 70f, 60f, 80f, 60f };
@@ -30,6 +30,9 @@ namespace PvpStats
         private const int TAB_PIECES = 0;
         private const int TAB_SCATTER = 1;
         private const int TAB_LAYOUTS = 4;
+        private const int TAB_VALUES = 6;
+        private const string VALUES_FOLDER = "Library/PvpStats/values";   // 저장한 가치표
+        private static readonly float[] VALUE_WIDTHS = { 170f, 60f, 60f, 50f, 70f, 70f, 70f };
         private const float BALANCE_CHART_HEIGHT = 220f;   // 런 탭의 버틴 비율 꺾은선 높이
         private static readonly float[] GROUP_WIDTHS = { 110f, 60f, 60f, 70f, 90f, 80f };
         private static readonly float[] ECONOMY_WIDTHS = { 40f, 50f, 70f, 60f, 60f, 70f, 50f, 50f, 50f, 70f, 60f };
@@ -47,6 +50,17 @@ namespace PvpStats
         [SerializeField] private int processCount = 6;
         [SerializeField] private SimBatch batch = new SimBatch();
         [SerializeField] private string batchFolder = "";   // 통계를 볼 묶음 폴더
+        [SerializeField] private string poolHash = "";      // 누적에서 볼 밸런스 지문
+        [SerializeField] private List<string> excludedBatches = new List<string>();   // 누적에서 뺀 묶음 이름
+        private List<PoolEntry> poolEntries = new List<PoolEntry>();
+        private List<BalanceVersion> versions = new List<BalanceVersion>();
+        private string currentHash = "";   // 지금 프로젝트의 밸런스 지문
+        private string currentCommit = "";
+        private string buildHash = "";     // 시뮬 빌드에 들어간 밸런스 지문, 예전 빌드면 ""
+        private string versionName = "";   // 이름 칸에 적는 중인 값
+        private Vector2 poolScroll;
+        private LearnResult learned;   // 「가치」 탭에서 마지막으로 배운 결과
+        private Vector2 valuesScroll;
         private List<DuelRow> simRows = new List<DuelRow>();
         private List<RunRow> runs = new List<RunRow>();   // 시뮬 런 결과와 마지막 배치, 서버면 비어 있음
         private List<RoundRow> rounds = new List<RoundRow>();   // 시뮬 판마다 준비·결과, 서버면 비어 있음
@@ -87,6 +101,7 @@ namespace PvpStats
             SimGrade,    // 등급 우선 봇 시뮬레이션
             SimScore,    // 점수형 봇 시뮬레이션
             Batch,       // 시뮬 빌드 묶음
+            Pool,        // 같은 밸런스 지문의 묶음을 모두 합친 누적
         }
 
         /// <summary>메뉴에서 창을 연다.</summary>
@@ -117,6 +132,10 @@ namespace PvpStats
             cache.Load();
             LoadAssets();
             status = cache.Rows.Count > 0 ? $"저장된 기록 {cache.Rows.Count}판" : "새로고침을 눌러 기록을 받으세요";
+            if (source == EDataSource.Batch || source == EDataSource.Pool)
+            {
+                RefreshPool();
+            }
             if (source != EDataSource.Server)
             {
                 LoadSim();
@@ -148,8 +167,9 @@ namespace PvpStats
             if (!batch.IsRunning)
             {
                 batchWasRunning = false;
-                if (source == EDataSource.Batch && batchFolder == batch.Folder)
+                if ((source == EDataSource.Batch && batchFolder == batch.Folder) || source == EDataSource.Pool)
                 {
+                    RefreshPool();
                     LoadSim();
                 }
             }
@@ -174,9 +194,13 @@ namespace PvpStats
             }
             DrawToolbar();
             DrawSearchBar();
-            if (source == EDataSource.Batch)
+            if (source == EDataSource.Batch || source == EDataSource.Pool)
             {
                 DrawBatchPanel();
+                if (source == EDataSource.Pool)
+                {
+                    DrawPoolPanel();
+                }
             }
             else if (source != EDataSource.Server)
             {
@@ -220,6 +244,9 @@ namespace PvpStats
                 case TAB_LAYOUTS:
                     DrawLayouts();
                     break;
+                case TAB_VALUES:
+                    DrawValues();
+                    break;
                 default:
                     DrawRunBalance();
                     break;
@@ -240,6 +267,10 @@ namespace PvpStats
                 if (source == EDataSource.Batch)
                 {
                     DrawBatchPopup();
+                }
+                else if (source == EDataSource.Pool)
+                {
+                    DrawVersionPopup();
                 }
                 using (new EditorGUI.DisabledScope(cache.IsFetching))
                 {
@@ -284,17 +315,31 @@ namespace PvpStats
             }
             else
             {
+                if (source == EDataSource.Batch || source == EDataSource.Pool)
+                {
+                    RefreshPool();
+                }
                 LoadSim();
             }
             dirty = true;
         }
 
-        /// <summary>고른 성향의 Play 시뮬 파일이나 고른 묶음 폴더의 기록을 읽는다.</summary>
+        /// <summary>고른 성향의 Play 시뮬 파일, 고른 묶음 폴더, 또는 고른 밸런스의 누적 묶음 기록을 읽는다.</summary>
         private void LoadSim()
         {
-            simRows = source == EDataSource.Batch ? SimStore.LoadFolder(batchFolder) : SimStore.Load(SimStore.PathOf(SimStyle));
-            runs = source == EDataSource.Batch ? SimStore.LoadRunsFolder(batchFolder) : SimStore.LoadRuns(SimStore.PathOf(SimStyle));
-            rounds = source == EDataSource.Batch ? SimStore.LoadRoundsFolder(batchFolder) : SimStore.LoadRounds(SimStore.PathOf(SimStyle));
+            if (source == EDataSource.Pool)
+            {
+                List<string> folders = BatchPool.FoldersOf(poolEntries, poolHash, excludedBatches);
+                simRows = SimStore.LoadFolders(folders);
+                runs = SimStore.LoadRunsFolders(folders);
+                rounds = SimStore.LoadRoundsFolders(folders);
+            }
+            else
+            {
+                simRows = source == EDataSource.Batch ? SimStore.LoadFolder(batchFolder) : SimStore.Load(SimStore.PathOf(SimStyle));
+                runs = source == EDataSource.Batch ? SimStore.LoadRunsFolder(batchFolder) : SimStore.LoadRuns(SimStore.PathOf(SimStyle));
+                rounds = source == EDataSource.Batch ? SimStore.LoadRoundsFolder(batchFolder) : SimStore.LoadRounds(SimStore.PathOf(SimStyle));
+            }
             runStyle = "";
             SelectRun(null);
             status = $"시뮬 기록 {simRows.Count}판";
@@ -433,10 +478,23 @@ namespace PvpStats
                         && EditorUtility.DisplayDialog("시뮬 빌드", "Addressables와 시뮬 전용 빌드를 만듭니다 (처음엔 10~20분). 코드나 기물을 바꿨으면 다시 빌드해야 반영됩니다.", "빌드", "취소"))
                     {
                         SimBuilder.Build();
+                        RefreshPool();
                         GUIUtility.ExitGUI();
                     }
                 }
+                if (SimBuilder.Exists && buildHash == "")
+                {
+                    EditorGUILayout.HelpBox("이 빌드에는 밸런스 지문이 없습니다 (예전 빌드). 다시 빌드해야 묶음이 누적에 들어갑니다.", MessageType.Warning);
+                }
+                else if (SimBuilder.Exists && buildHash != currentHash)
+                {
+                    EditorGUILayout.HelpBox("빌드가 지금 기물 데이터와 다릅니다. 이대로 돌리면 빌드 때 밸런스로 쌓이니, 지금 데이터로 쌓으려면 다시 빌드하세요.", MessageType.Warning);
+                }
                 DrawFactionToggles(batchSettings);
+                if (batchSettings.Styles.Contains(EBotStyle.Learned))
+                {
+                    DrawValuesPopup();
+                }
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     EditorGUIUtility.labelWidth = 90f;
@@ -448,7 +506,7 @@ namespace PvpStats
                     EditorGUIUtility.labelWidth = 0f;
                     GUILayout.Label($"= {batchSettings.TotalRuns}런", EditorStyles.miniLabel);
                     GUILayout.FlexibleSpace();
-                    using (new EditorGUI.DisabledScope(batchFolder == "" || !Directory.Exists(batchFolder)))
+                    using (new EditorGUI.DisabledScope(source != EDataSource.Batch || batchFolder == "" || !Directory.Exists(batchFolder)))
                     {
                         if (GUILayout.Button("묶음 지우기", GUILayout.Width(80f)) && EditorUtility.DisplayDialog("시뮬 묶음 지우기", $"{Path.GetFileName(batchFolder)} 기록 {simRows.Count}판을 지울까요?", "지우기", "취소"))
                         {
@@ -457,13 +515,15 @@ namespace PvpStats
                             LoadSim();
                         }
                     }
-                    using (new EditorGUI.DisabledScope(!SimBuilder.Exists || batchSettings.Factions.Count == 0))
+                    bool missingValues = batchSettings.Styles.Contains(EBotStyle.Learned) && (batchSettings.ValuesPath == "" || !File.Exists(batchSettings.ValuesPath));
+                    using (new EditorGUI.DisabledScope(!SimBuilder.Exists || batchSettings.Factions.Count == 0 || missingValues))
                     {
                         if (GUILayout.Button("시작", GUILayout.Width(60f)))
                         {
                             batch.Start(batchSettings, processCount);
                             batchWasRunning = true;
                             batchFolder = batch.Folder;
+                            RefreshPool();
                             LoadSim();
                         }
                     }
@@ -472,11 +532,252 @@ namespace PvpStats
             DrawBatchProgress(running);
         }
 
+        /// <summary>지금 지문·커밋·빌드 지문과 묶음 목록을 다시 읽고, 새 지문에 버전 번호를 붙인다.</summary>
+        private void RefreshPool()
+        {
+            currentHash = BalancePrint.Current();
+            currentCommit = BalancePrint.Commit();
+            BatchInfo build = BatchInfo.Load(BalancePrint.BUILD_PRINT_PATH);
+            buildHash = build != null ? build.BalanceHash ?? "" : "";
+            poolEntries = BatchPool.Scan(SimStore.BATCH_FOLDER);
+            versions = BatchPool.LoadVersions(BatchPool.VERSIONS_PATH);
+            if (BatchPool.Number(versions, poolEntries))
+            {
+                BatchPool.SaveVersions(BatchPool.VERSIONS_PATH, versions);
+            }
+            if (poolHash == "" || (poolHash != currentHash && BatchPool.Find(versions, poolHash) == null))
+            {
+                poolHash = currentHash;
+            }
+            BalanceVersion picked = BatchPool.Find(versions, poolHash);
+            versionName = picked != null ? picked.Name : "";
+        }
+
+        /// <summary>누적에서 볼 밸런스 버전을 고르는 목록을 그린다 (새 번호가 위, 지금 데이터 표시).</summary>
+        private void DrawVersionPopup()
+        {
+            List<string> hashes = new List<string>();
+            List<string> names = new List<string>();
+            if (BatchPool.Find(versions, currentHash) == null)
+            {
+                hashes.Add(currentHash);
+                names.Add("새 밸런스 · 지금 · 아직 묶음 없음");
+            }
+            for (int i = versions.Count - 1; i >= 0; i--)
+            {
+                BalanceVersion version = versions[i];
+                hashes.Add(version.Hash);
+                names.Add($"밸런스 {version.Number}" + (version.Name != "" ? $" · {version.Name}" : "") + $" ({version.Since}~)" + (version.Hash == currentHash ? " · 지금" : ""));
+            }
+            int index = hashes.IndexOf(poolHash);
+            int picked = EditorGUILayout.Popup(index, names.ToArray(), EditorStyles.toolbarPopup, GUILayout.Width(260f));
+            if (picked != index && picked >= 0)
+            {
+                poolHash = hashes[picked];
+                BalanceVersion version = BatchPool.Find(versions, poolHash);
+                versionName = version != null ? version.Name : "";
+                filter.Version = "";
+                filter.Faction = "";
+                LoadSim();
+            }
+        }
+
+        /// <summary>누적 버전의 이름·합친 양, 그 버전 묶음의 넣기/빼기, 지문 없는 묶음을 그린다.</summary>
+        private void DrawPoolPanel()
+        {
+            BalanceVersion version = BatchPool.Find(versions, poolHash);
+            List<PoolEntry> mine = poolEntries.FindAll(entry => entry.Hash == poolHash && poolHash != "");
+            List<PoolEntry> unknown = poolEntries.FindAll(entry => entry.Hash == "");
+            int included = mine.FindAll(entry => !excludedBatches.Contains(entry.Name)).Count;
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                GUILayout.Label(version != null ? $"밸런스 {version.Number} · 지문 {poolHash}" : $"새 밸런스 · 지문 {poolHash}", EditorStyles.boldLabel, GUILayout.Width(220f));
+                GUILayout.Label($"묶음 {included}/{mine.Count}개 · 런 {runs.Count} · 대결 {simRows.Count}판", EditorStyles.miniLabel);
+                GUILayout.FlexibleSpace();
+                using (new EditorGUI.DisabledScope(version == null))
+                {
+                    EditorGUIUtility.labelWidth = 30f;
+                    versionName = EditorGUILayout.TextField("이름", versionName, GUILayout.Width(200f));
+                    EditorGUIUtility.labelWidth = 0f;
+                    if (GUILayout.Button("이름 저장", GUILayout.Width(70f)) && version != null)
+                    {
+                        version.Name = versionName.Trim();
+                        BatchPool.SaveVersions(BatchPool.VERSIONS_PATH, versions);
+                    }
+                }
+            }
+            if (poolHash != currentHash)
+            {
+                EditorGUILayout.HelpBox("지금 기물 데이터와 다른 예전 밸런스입니다. 새로 돌린 묶음은 여기에 쌓이지 않습니다.", MessageType.Info);
+            }
+            poolScroll = EditorGUILayout.BeginScrollView(poolScroll, GUILayout.MaxHeight(110f));
+            foreach (PoolEntry entry in mine)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    bool on = !excludedBatches.Contains(entry.Name);
+                    bool now = EditorGUILayout.ToggleLeft(entry.Name, on, GUILayout.Width(260f));
+                    if (now != on)
+                    {
+                        if (now)
+                        {
+                            excludedBatches.Remove(entry.Name);
+                        }
+                        else
+                        {
+                            excludedBatches.Add(entry.Name);
+                        }
+                        LoadSim();
+                    }
+                    string commit = entry.Info.Commit;
+                    GUILayout.Label($"런 {entry.RunsDone}/{entry.Info.Runs} · 커밋 {(commit != "" ? commit : "모름")}" + (commit != currentCommit ? " · 지금과 다른 코드" : ""), EditorStyles.miniLabel);
+                }
+            }
+            foreach (PoolEntry entry in unknown)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    GUILayout.Label($"기준 모름: {entry.Name} (런 {entry.RunsDone})", EditorStyles.miniLabel, GUILayout.Width(330f));
+                    if (GUILayout.Button("지금 밸런스로 표시", GUILayout.Width(120f)))
+                    {
+                        HandleStampClicked(entry);
+                    }
+                }
+            }
+            EditorGUILayout.EndScrollView();
+        }
+
+        /// <summary>지문 없는 묶음을 지금 밸런스에서 돌린 것으로 표시한다 (그 뒤로 기물 데이터를 안 바꿨을 때만).</summary>
+        /// <param name="entry">지문 없는 묶음</param>
+        private void HandleStampClicked(PoolEntry entry)
+        {
+            if (!EditorUtility.DisplayDialog("지금 밸런스로 표시", $"{entry.Name}을(를) 지금 기물 데이터(지문 {currentHash})로 돌린 묶음으로 표시할까요? 그 묶음을 돌린 뒤로 기물 데이터를 바꾸지 않았을 때만 하세요.", "표시", "취소"))
+            {
+                return;
+            }
+            string styles = entry.Name.Length > 16 ? entry.Name.Substring(16) : "";
+            new BatchInfo(styles, entry.RunsDone, Directory.GetCreationTime(entry.Folder).ToString("yyyy-MM-dd HH:mm"), currentHash, "").Save(BatchInfo.PathIn(entry.Folder));
+            RefreshPool();
+            LoadSim();
+        }
+
+        /// <summary>배운 가치 봇이 읽을 가치표 파일을 고르는 목록을 그린다 (새것이 위).</summary>
+        private void DrawValuesPopup()
+        {
+            string[] files = Directory.Exists(VALUES_FOLDER) ? Directory.GetFiles(VALUES_FOLDER, "*.json") : new string[0];
+            Array.Sort(files);
+            Array.Reverse(files);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                GUILayout.Label("배운 가치 봇 가치표", GUILayout.Width(110f));
+                if (files.Length == 0)
+                {
+                    GUILayout.Label("없음 (「가치」 탭에서 배우고 저장하세요)", EditorStyles.miniLabel);
+                    return;
+                }
+                string[] paths = Array.ConvertAll(files, file => file.Replace('\\', '/'));
+                int index = Array.IndexOf(paths, batchSettings.ValuesPath);
+                if (index < 0)
+                {
+                    index = 0;
+                    batchSettings.ValuesPath = paths[0];
+                }
+                int picked = EditorGUILayout.Popup(index, Array.ConvertAll(paths, path => Path.GetFileNameWithoutExtension(path)), GUILayout.Width(170f));
+                batchSettings.ValuesPath = paths[picked];
+                PieceValueBook book = PieceValueBook.Load(batchSettings.ValuesPath);
+                GUILayout.Label(book != null ? book.Source : "읽지 못함", EditorStyles.miniLabel);
+            }
+        }
+
+        /// <summary>가치 탭: 배우기·저장 버튼, 학습 요약, 기물마다 가격과 배운 가치 표(차이가 큰 순)를 그린다.</summary>
+        private void DrawValues()
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                using (new EditorGUI.DisabledScope(filtered.Count == 0))
+                {
+                    if (GUILayout.Button("배우기", GUILayout.Width(70f)))
+                    {
+                        HandleLearnClicked();
+                    }
+                }
+                using (new EditorGUI.DisabledScope(learned == null || !learned.IsBetter))
+                {
+                    if (GUILayout.Button("가치표 저장", GUILayout.Width(90f)))
+                    {
+                        HandleSaveValuesClicked();
+                    }
+                }
+                GUILayout.Label(learned == null ? $"지금 출처·거르기의 대결 {filtered.Count}판으로 기물 가치를 배웁니다" : LearnSummary(learned), EditorStyles.miniLabel);
+            }
+            if (learned == null)
+            {
+                return;
+            }
+            if (!learned.IsBetter)
+            {
+                EditorGUILayout.HelpBox("남겨 둔 대결에서 가격만 쓴 예측보다 나아지지 않았습니다. 기록이 더 쌓인 뒤 다시 배우세요 (저장 막음).", MessageType.Warning);
+            }
+            string[] header = { "이름", "종족", "등급", "가격", "배운 가치", "차이", "나온 판" };
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                for (int i = 0; i < header.Length; i++)
+                {
+                    GUILayout.Label(header[i], EditorStyles.boldLabel, GUILayout.Width(VALUE_WIDTHS[i]));
+                }
+            }
+            List<PieceValue> shown = learned.Values.FindAll(value => pieces.TryGetValue(value.Id, out WagonPartData data) && filter.MatchesPiece(value.Id, data.DisplayName, data.Grade, data.Faction));
+            shown.Sort((a, b) => Math.Abs(b.Gap).CompareTo(Math.Abs(a.Gap)));
+            valuesScroll = EditorGUILayout.BeginScrollView(valuesScroll);
+            foreach (PieceValue value in shown)
+            {
+                WagonPartData data = pieces[value.Id];
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    GUILayout.Label(data.DisplayName, GUILayout.Width(VALUE_WIDTHS[0]));
+                    GUILayout.Label(FactionName(data.Faction.ToString()), GUILayout.Width(VALUE_WIDTHS[1]));
+                    GUILayout.Label(GradeStyle.GetName(data.Grade), GUILayout.Width(VALUE_WIDTHS[2]));
+                    GUILayout.Label(value.Price.ToString(), GUILayout.Width(VALUE_WIDTHS[3]));
+                    GUILayout.Label(value.Value.ToString("0.0"), GUILayout.Width(VALUE_WIDTHS[4]));
+                    GUILayout.Label((value.Gap > 0d ? "+" : "") + value.Gap.ToString("0.0"), GUILayout.Width(VALUE_WIDTHS[5]));
+                    GUILayout.Label(value.Games.ToString(), GUILayout.Width(VALUE_WIDTHS[6]));
+                }
+            }
+            EditorGUILayout.EndScrollView();
+        }
+
+        /// <summary>학습 결과를 한 줄로 요약한다.</summary>
+        /// <param name="result">학습 결과</param>
+        /// <returns>요약 글</returns>
+        private static string LearnSummary(LearnResult result)
+        {
+            double side = 1d / (1d + Math.Exp(-result.SideBias));
+            return $"학습 {result.TrainSamples}판 · 시험 {result.TestSamples}판 · 가격 1 = 로짓 {result.PriceScale:0.000} · 같은 배치면 우리 쪽 {side:P1} 승 · "
+                + $"정확도 {result.Accuracy:P1} (가격만 {result.BaselineAccuracy:P1}) · 로그 손실 {result.LogLoss:0.0000} (가격만 {result.BaselineLogLoss:0.0000})";
+        }
+
+        /// <summary>지금 출처·거르기의 대결 기록으로 기물 가치를 배운다.</summary>
+        private void HandleLearnClicked()
+        {
+            learned = ValueLearner.Learn(filtered, pieces, ValueLearner.RIDGE);
+            status = learned.IsBetter ? "가치 학습 끝: 가격만 쓴 예측보다 나음" : "가치 학습 끝: 가격만 쓴 예측보다 낫지 않음";
+        }
+
+        /// <summary>배운 가치를 가치표 파일로 저장하고 묶음의 배운 가치 봇이 쓰게 고른다.</summary>
+        private void HandleSaveValuesClicked()
+        {
+            string from = source == EDataSource.Pool ? $"밸런스 {BatchPool.Find(versions, poolHash)?.Number.ToString() ?? "새"}" : source == EDataSource.Batch ? Path.GetFileName(batchFolder) : SOURCES[(int)source];
+            string path = $"{VALUES_FOLDER}/{DateTime.Now:yyyyMMdd_HHmmss}.json";
+            learned.ToBook($"{from} · 대결 {filtered.Count}판 · 시험 정확도 {learned.Accuracy:P1} (가격만 {learned.BaselineAccuracy:P1})").Save(path);
+            batchSettings.ValuesPath = path;
+            status = "가치표 저장: " + path;
+        }
+
         /// <summary>묶음 전체와 프로세스별 진행 막대를 그린다.</summary>
         /// <param name="running">묶음이 도는 중인지</param>
         private void DrawBatchProgress(bool running)
         {
-            if (batch.Workers.Count == 0 || batch.Folder != batchFolder)
+            if (batch.Workers.Count == 0 || (source == EDataSource.Batch && batch.Folder != batchFolder))
             {
                 return;
             }

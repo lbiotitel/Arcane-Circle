@@ -25,13 +25,16 @@ namespace PvpStats
         public int RunsDone => Sum(worker => worker.RunsDone);
         public int RunsTotal => Sum(worker => worker.RunsTotal);
 
-        /// <summary>종족마다 런 수를 프로세스에 나눠 시뮬 빌드를 띄운다 (묶음 폴더는 시각_성향).</summary>
+        /// <summary>종족마다 런 수를 프로세스에 나눠 시뮬 빌드를 띄우고, 빌드의 밸런스 지문을 묶음 정보로 남긴다 (묶음 폴더는 시각_성향).</summary>
         /// <param name="settings">묶음 전체 설정</param>
         /// <param name="processCount">동시에 띄울 프로세스 수</param>
         public void Start(SimSettings settings, int processCount)
         {
             folder = $"{SimStore.BATCH_FOLDER}/{DateTime.Now:yyyyMMdd_HHmmss}_{string.Join("+", settings.Styles)}";
             Directory.CreateDirectory(folder);
+            BatchInfo build = BatchInfo.Load(BalancePrint.BUILD_PRINT_PATH);
+            new BatchInfo(string.Join("+", settings.Styles), settings.TotalRuns, DateTime.Now.ToString("yyyy-MM-dd HH:mm"), build?.BalanceHash ?? "", build?.Commit ?? "")
+                .Save(BatchInfo.PathIn(folder));
             workers.Clear();
             int seed = Environment.TickCount;
             for (int i = 0; i < processCount; i++)
@@ -45,6 +48,7 @@ namespace PvpStats
                 part.RunsPerFaction = runs;
                 part.Seed = seed + i * SEED_STEP;
                 part.OutputPath = Path.GetFullPath($"{folder}/{i}.json");
+                part.ValuesPath = settings.ValuesPath != "" ? Path.GetFullPath(settings.ValuesPath) : "";
                 string log = Path.ChangeExtension(part.OutputPath, ".log");
                 ProcessStartInfo info = new ProcessStartInfo(Path.GetFullPath(SimBuilder.EXE_PATH), $"-batchmode -nographics -logFile \"{log}\" {SimArgs.ToArgs(part)}")
                 {
