@@ -29,6 +29,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 35
   stats: []
   passives:
@@ -50,41 +51,10 @@ MonoBehaviour:
     effects:
     - rid: 5861278146661712026
     - rid: 5861278118620168860
-  abilities:
-  - trigger: 6
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 14
-    energyCost: 5.5
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278118620168459
+  abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5072150833319519846, guid: d0c718480f55b754787f25d18fd8478a, type: 3}
@@ -102,7 +72,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 2
+      baseValue: 1.2
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -122,7 +92,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 6.400000095367432
+      baseValue: 19.2
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -131,9 +101,13 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
-  unitSquad: 2
-  unitLifetime: 20
+  unitSquad: 6
   unitAnimator: {fileID: 22100000, guid: 474de90b6cc4d7f479f3cba5803066c6, type: 2}
   unitMove: 0
   unitScale: 1
@@ -141,20 +115,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168459
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
     - rid: 5861278118620168860
       type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:

@@ -181,7 +181,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -571,7 +571,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -1016,7 +1016,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -1027,7 +1027,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -1593,7 +1593,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -1604,7 +1604,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -2247,7 +2247,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -2258,7 +2258,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -2934,7 +2934,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -2945,7 +2945,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -2967,7 +2967,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 4,
                         "y": 6
@@ -3731,7 +3731,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -3742,7 +3742,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -3797,7 +3797,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 6,
                         "y": 5
@@ -4583,7 +4583,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -4594,7 +4594,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -4682,7 +4682,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 6,
                         "y": 5
@@ -5688,7 +5688,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -5699,7 +5699,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -5710,7 +5710,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 4,
                         "y": 4
@@ -5798,7 +5798,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 3,
                         "y": 6
@@ -6694,7 +6694,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -6705,7 +6705,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -6815,7 +6815,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 7,
                         "y": 5
@@ -6826,7 +6826,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 2,
                         "y": 5
@@ -7810,7 +7810,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -9135,7 +9135,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -10526,7 +10526,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -10537,7 +10537,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 6
@@ -10669,7 +10669,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 2,
                         "y": 5
@@ -11972,7 +11972,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "shieldbarracks",
                     "position": {
                         "x": 5,
                         "y": 5
@@ -11983,7 +11983,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "rune_anvil",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 5,
                         "y": 4
@@ -12159,7 +12159,7 @@
                     "boosts": []
                 },
                 {
-                    "pieceId": "repeater_turret",
+                    "pieceId": "rifle_barracks",
                     "position": {
                         "x": 7,
                         "y": 4

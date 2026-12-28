@@ -50,14 +50,6 @@ namespace WagonSystem
         {
         }
 
-        /// <summary>상태이상이 걸릴 때: 대신 받을 기물을 정한다.</summary>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <returns>대신 받을 기물, 그대로 받으면 null</returns>
-        public virtual PlacedPart RedirectStatus(PlacedPart giver)
-        {
-            return null;
-        }
-
         /// <summary>판이 끝날 때: 기물이 변할 때가 됐으면 무엇으로 변할지 정한다.</summary>
         /// <param name="part">패시브를 가진 기물</param>
         /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
@@ -67,7 +59,7 @@ namespace WagonSystem
             return null;
         }
 
-        /// <summary>판이 끝날 때: 마차의 기물에 쌓인 것을 바꾼다.</summary>
+        /// <summary>판이 끝날 때: 성의 기물에 쌓인 것을 바꾼다.</summary>
         /// <param name="owner">패시브를 가진 기물</param>
         /// <param name="board">그 기물이 놓인 바닥판</param>
         public virtual void EndRound(PlacedPart owner, WagonBoard board)

@@ -42,10 +42,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,27 +53,34 @@ MonoBehaviour:
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
-    delay: 0
+    delay: 2
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
-    isQuiet: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448595
+    - rid: 5861278334631281030
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5207491161006809680, guid: e8f147ed4b941724e8ae24dee792501b, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448595
+    - rid: 5861278334631281030
       type: {class: BlastEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -87,7 +93,7 @@ MonoBehaviour:
           max: 0
         place: 0
         damageMultiplier: 2
-        radius: 1.2
+        radius: 1.5
         knockbackChance: 0
-        vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}
-        vfxScale: 0.3
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.6

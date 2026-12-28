@@ -8,8 +8,8 @@ namespace WagonSystem
     // 사건과 시간을 흘려보내며 발동할 때가 된 능력의 효과를 차례로 낸다 (발동할지는 RunningTrigger가 정한다)
     public class TriggerRunner
     {
-        public DuelEventQueue DuelEventQueue { get; }     // 두 마차와 효과가 사건을 넣는 줄
-        public float Clock => DuelEventQueue.Clock;   // 대결이 시작되고 지난 시간 (초)
+        public DuelEventQueue DuelEventQueue { get; }     // 두 성과 효과가 사건을 넣는 줄
+        public float Clock => DuelEventQueue.Clock;   // 돌격하고 지난 시간 (초)
 
         private readonly DuelTeam[] teams = new DuelTeam[2];   // EDuelSide 순서
         private readonly TriggerList triggerList = new TriggerList();
@@ -41,7 +41,16 @@ namespace WagonSystem
             enemy.Layout.EffectBank.SetRival(enemy.Layout.Board, player.Layout.Board);
             foreach (DuelTeam team in teams) team.BeginDuel();
             foreach (DuelTeam team in teams) triggerList.AddTeam(team);
-            foreach (DuelTeam team in teams) DuelEventQueue.Enqueue(new DuelEvent(ETrigger.DuelStart, team.Side, null, Vector3.zero));
+            foreach (DuelTeam team in teams) triggerList.LimitSquads(team);
+            Announce(ETrigger.DuelStart);
+        }
+
+        /// <summary>대결이 끝난 것을 알리고 그 능력을 바로 낸다.</summary>
+        public void Finish()
+        {
+            if (!isActive) return;
+            Announce(ETrigger.DuelEnded);
+            HandleEvents(DuelEventQueue.CHAIN_DELAY, false);
         }
 
         /// <summary>남은 사건과 능력을 버리고 이번 대결에만 쓰는 강화를 지운다.</summary>
@@ -67,11 +76,33 @@ namespace WagonSystem
         public void Tick(float deltaTime)
         {
             if (!isActive) return;
-            DuelEventQueue.Advance(deltaTime);
-            while (DuelEventQueue.TryDequeue(out DuelEvent duelEvent, out int depth)) Handle(duelEvent, depth);
+            HandleEvents(deltaTime, true);
             TickDelayed();
             TickTimers(deltaTime);
             for (int i = 0; i < teams.Length && isActive; i++) teams[i].TickBoosts(deltaTime);
+        }
+
+        /// <summary>돌격하기 전에는 사건만 처리한다 (대결 시간·시간 능력·강화는 흐르지 않는다).</summary>
+        /// <param name="deltaTime">지난 시간 (초)</param>
+        public void TickWaiting(float deltaTime)
+        {
+            if (isActive) HandleEvents(deltaTime, false);
+        }
+
+        /// <summary>시간을 흘리고 때가 된 사건을 차례로 처리한다.</summary>
+        /// <param name="deltaTime">지난 시간 (초)</param>
+        /// <param name="isFighting">돌격한 뒤인지</param>
+        private void HandleEvents(float deltaTime, bool isFighting)
+        {
+            DuelEventQueue.Advance(deltaTime, isFighting);
+            while (DuelEventQueue.TryDequeue(out DuelEvent duelEvent, out int depth)) Handle(duelEvent, depth);
+        }
+
+        /// <summary>양쪽 진영에 같은 사건을 하나씩 알린다 (줄을 섬·돌격).</summary>
+        /// <param name="trigger">사건</param>
+        public void Announce(ETrigger trigger)
+        {
+            foreach (DuelTeam team in teams) DuelEventQueue.Enqueue(new DuelEvent(trigger, team.Side, null, Vector3.zero));
         }
 
         /// <summary>사건에 맞는 능력이 세게 하고 다 찬 것을 발동한다.</summary>
@@ -84,8 +115,7 @@ namespace WagonSystem
                 RunningTrigger runningTrigger = triggerList[i];
                 if (!runningTrigger.ReactsTo(duelEvent) || !runningTrigger.Ability.Condition.IsMet(CreateContext(runningTrigger, duelEvent, null))) continue;
                 double amount = runningTrigger.Ability.IsAmountBased ? duelEvent.Amount : GetTimes(duelEvent);
-                if (runningTrigger.TryCount(amount, depth > 0, Clock)) 
-                    TryFire(runningTrigger, duelEvent, depth);
+                if (runningTrigger.TryCount(duelEvent, amount, depth > 0, Clock)) TryFire(runningTrigger, duelEvent, depth);
             }
         }
 
@@ -108,8 +138,20 @@ namespace WagonSystem
             for (int i = 0; i < triggerList.Count && isActive; i++)
             {
                 RunningTrigger runningTrigger = triggerList[i];
-                if (runningTrigger.TickTime(deltaTime)) TryFire(runningTrigger, new DuelEvent(runningTrigger.Ability.Trigger, runningTrigger.Team.Side, runningTrigger.Owner, runningTrigger.GetPosition()), 0);
+                if (!runningTrigger.TickTime(deltaTime)) continue;
+                if (runningTrigger.Ability.Trigger == ETrigger.UnitTick) FireUnits(runningTrigger);
+                else TryFire(runningTrigger, new DuelEvent(runningTrigger.Ability.Trigger, runningTrigger.Team.Side, runningTrigger.Owner, runningTrigger.GetPosition()), 0);
             }
+        }
+
+        /// <summary>그 막사의 살아 있는 병사마다 한 번씩 발동을 시도한다.</summary>
+        /// <param name="runningTrigger">병사마다 시간을 재는 능력</param>
+        private void FireUnits(RunningTrigger runningTrigger)
+        {
+            WagonController wagonController = runningTrigger.Team.WagonController;
+            BarracksPieceData piece = runningTrigger.Owner.Data as BarracksPieceData;
+            foreach (Unit unit in new List<Unit>(wagonController.Army.Alive))
+                if (isActive && UnitArmy.IsFighting(unit) && unit.Part == runningTrigger.Owner && unit.Piece == piece) TryFire(runningTrigger, new DuelEvent(ETrigger.UnitTick, runningTrigger.Team.Side, runningTrigger.Owner, unit.Position, unit: unit), 0);
         }
 
         /// <summary>사건 하나를 몇 번으로 셀지 구한다 (대결이 오래되면 우리 병사 죽음을 2명으로 세는 기물).</summary>
@@ -136,6 +178,7 @@ namespace WagonSystem
             TriggerCondition condition = runningTrigger.Ability.Condition;
             if (context.Owner == null || !condition.IsMet(context) || !condition.TryPay(context)) return;
             runningTrigger.MarkFired(duelEvent);
+            for (int i = 1; i <= runningTrigger.Ability.Repeats; i++) delayed.Add((runningTrigger, duelEvent, depth, Clock + runningTrigger.Ability.Delay + i));
             if (runningTrigger.Ability.Delay > 0f) delayed.Add((runningTrigger, duelEvent, depth, Clock + runningTrigger.Ability.Delay));
             else Apply(runningTrigger, duelEvent, depth);
         }
@@ -151,8 +194,8 @@ namespace WagonSystem
             TriggerContext context = CreateContext(runningTrigger, duelEvent, runningTrigger.FindTargets(center, duelEvent.Part));
             if (runningTrigger.IsShown) ShowFired(runningTrigger, duelEvent);
             int previousDepth = DuelEventQueue.ApplyingDepth;
-            DuelEventQueue.ApplyingDepth = runningTrigger.Ability.IsAction ? -1 : depth;   // 본 행동이 일으킨 사건은 연쇄로 치지 않는다
-            int times = runningTrigger.Owner == null || runningTrigger.Ability.IsAction ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);   // 본 행동은 되풀이하지 않는다
+            DuelEventQueue.ApplyingDepth = depth;
+            int times = runningTrigger.Owner == null ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);
             for (int i = 0; i < times; i++) foreach (TriggerEffect effect in runningTrigger.Ability.Effects) if (isActive) effect.Run(context);
             FireReplays();
             if (isActive && CountsAsActivation(runningTrigger)) DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Activated, runningTrigger.Team.Side, runningTrigger.Owner, duelEvent.Position));
@@ -165,12 +208,12 @@ namespace WagonSystem
             while (isActive && triggerList.TryTakeReplay(out RunningTrigger replay)) TryFire(replay, new DuelEvent(ETrigger.DuelStart, replay.Team.Side, null, Vector3.zero), DuelEventQueue.ApplyingDepth + 1);
         }
 
-        /// <summary>이 발동을 "능력 발동"으로 세는지 확인한다 (보이는 능력만, 본 행동과 능력 발동에 반응한 능력은 끝없이 이어지지 않게 뺀다).</summary>
+        /// <summary>이 발동을 "능력 발동"으로 세는지 확인한다 (보이는 능력만, 능력 발동에 반응한 능력은 끝없이 이어지지 않게 뺀다).</summary>
         /// <param name="runningTrigger">발동한 능력</param>
         /// <returns>능력 발동으로 세는지</returns>
         private static bool CountsAsActivation(RunningTrigger runningTrigger)
         {
-            return runningTrigger.IsShown && !runningTrigger.Ability.IsAction && runningTrigger.Ability.Trigger != ETrigger.Activated;
+            return runningTrigger.IsShown && runningTrigger.Ability.Trigger != ETrigger.Activated;
         }
 
         /// <summary>발동한 기물을 튀기고 화면에 알린다.</summary>
@@ -196,7 +239,7 @@ namespace WagonSystem
         private TriggerContext CreateContext(RunningTrigger runningTrigger, DuelEvent duelEvent, IReadOnlyList<PartBody> targets)
         {
             DuelTeam team = runningTrigger.Team;
-            return new TriggerContext(DuelEventQueue, triggerList, team, OpponentOf(team), AnchorOf(runningTrigger), duelEvent, targets, runningTrigger.FindReceivers(duelEvent, targets), runningTrigger.Scale);
+            return new TriggerContext(DuelEventQueue, triggerList, team, OpponentOf(team), AnchorOf(runningTrigger), duelEvent, targets, runningTrigger.FindReceivers(OpponentOf(team), duelEvent, targets), runningTrigger.FiredCount, runningTrigger.Scale);
         }
 
         /// <summary>그 진영의 상대 진영을 구한다.</summary>
@@ -215,12 +258,12 @@ namespace WagonSystem
             return runningTrigger.Owner ?? FindAnchor(runningTrigger.Team.Layout);
         }
 
-        /// <summary>종족 특성이 병사를 부를 자리로 쓸 남은 기물을 찾는다.</summary>
+        /// <summary>종족 특성이 병사를 부를 자리로 쓸 기물을 찾는다.</summary>
         /// <param name="layout">조립 모델</param>
-        /// <returns>남은 기물, 없으면 null</returns>
+        /// <returns>기물, 없으면 null</returns>
         private static PlacedPart FindAnchor(WagonLayout layout)
         {
-            foreach (PlacedPart part in layout.Placed) if (part.IsIntact) return part;
+            foreach (PlacedPart part in layout.Placed) if (!part.Data.IsPlank) return part;
             return null;
         }
 

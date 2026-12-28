@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 공중군의 이동: 막사 위로 떠올라 흔들리며 날고 때릴 때 내려오며, 끌어내려지면 잠시 지상군이 된다
+    // 공중군의 이동: 땅 위로 떠올라 흔들리며 날고 때릴 때 내려오며, 끌어내려지면 잠시 지상군이 된다
     public class AirMover : UnitMover
     {
-        private const float FLY_HEIGHT = 1.4f;      // 막사 바닥에서 떠오르는 높이 (m)
+        private const float FLY_HEIGHT = 1.4f;      // 땅에서 떠오르는 높이 (m)
         private const float FLY_SPREAD = 0.35f;     // 병사마다 다른 높이 폭 (m)
         private const float EMERGE_MARGIN = 0.3f;   // 뜰 높이에서 이만큼 남을 때까지는 위로만 오른다 (m)
         private readonly float flyHeight;           // 이 병사가 떠 있을 높이
@@ -17,8 +17,6 @@ namespace WagonSystem
         private readonly float bobPhase;
 
         private const float GROUND_DIVE = 0.3f;     // 지상군과 싸우거나 끌어내려졌을 때 떠 있는 높이 (m)
-        private const float TOWER_HEIGHT = 0.45f;   // 기물을 때릴 때 노리는 지점 위로 떠 있는 높이 (m)
-        private readonly float deckHeight;          // 상대 갑판 높이, 요새를 때릴 때 이보다 내려가지 않는다
         private float diveHeight;                   // 때리려 내려올 높이
         private bool isDiving;
 
@@ -31,12 +29,10 @@ namespace WagonSystem
         /// <summary>떠 있을 높이와 흔들림을 병사마다 다르게 정해 만든다.</summary>
         /// <param name="body">움직일 몸</param>
         /// <param name="groundHeight">땅 높이</param>
-        /// <param name="deckHeight">상대 갑판 높이</param>
-        public AirMover(Transform body, float groundHeight, float deckHeight) : base(body)
+        public AirMover(Transform body, float groundHeight) : base(body)
         {
             pullHeight = groundHeight + GROUND_DIVE;
-            this.deckHeight = deckHeight;
-            flyHeight = altitude + FLY_HEIGHT + Random.Range(-FLY_SPREAD, FLY_SPREAD);
+            flyHeight = groundHeight + FLY_HEIGHT + Random.Range(-FLY_SPREAD, FLY_SPREAD);
             bobPhase = Random.value * Mathf.PI * 2f;
         }
 
@@ -51,9 +47,8 @@ namespace WagonSystem
         }
 
         /// <summary>다 떠올랐는지 확인한다 (오르기는 TickHeight가 한다).</summary>
-        /// <param name="step">쓰지 않는다</param>
         /// <returns>다 떠올랐는지</returns>
-        public override bool Emerge(float step)
+        public override bool Emerge()
         {
             return isEmerged;
         }
@@ -72,19 +67,12 @@ namespace WagonSystem
             pulledLeft = Mathf.Max(pulledLeft, seconds);
         }
 
-        /// <summary>지상군이나 가까워진 기물·차체를 때릴 때 내려올 높이를 정한다.</summary>
+        /// <summary>지상군이나 가까워진 기물을 때릴 때 내려올 높이를 정한다.</summary>
         /// <param name="target">때릴 대상</param>
-        /// <param name="isNear">때릴 자리에 거의 다 왔는지</param>
-        protected override void AimHeight(ITargetable target, bool isNear)
+        protected override void AimHeight(ITargetable target)
         {
-            if (target is Unit rival)
-            {
-                isDiving = !rival.IsAirborne;
-                diveHeight = rival.Position.y + GROUND_DIVE;
-                return;
-            }
-            isDiving = isNear;
-            diveHeight = Mathf.Max(target.TargetPoint.position.y + TOWER_HEIGHT, deckHeight);
+            isDiving = !target.IsAirborne;
+            diveHeight = target.Position.y + GROUND_DIVE;
         }
     }
 }

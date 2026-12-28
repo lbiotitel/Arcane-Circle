@@ -3,18 +3,17 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 맞은 적 기물의 보호막을 빼앗아 자기 보호막으로 삼는다
+    // 적 병사들의 보호막을 빼앗아 우리 보호막으로 삼는다
     [Serializable]
     public class StealShieldEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private double amount = 10d;   // 빼앗을 보호막의 최대 양
 
-        /// <summary>맞은 기물의 보호막을 빼앗아 자기에게 준다.</summary>
+        /// <summary>적의 보호막을 빼앗아 우리 성에 준다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            if (!(context.Target is PartBody victim) || victim == null) return;
-            double taken = victim.TakeShield(amount * context.Scale);
+            double taken = context.Hostile.Castle.TakeShield(amount * context.Scale);
             PartBody owner = context.OwnerBody;
             if (owner != null) owner.AddShield(taken);
         }
@@ -24,7 +23,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return $"맞은 적 보호막 {amount * scale:0.#}을 빼앗는다";
+            return $"적 보호막 {amount * scale:0.#}을 빼앗는다";
         }
     }
 }

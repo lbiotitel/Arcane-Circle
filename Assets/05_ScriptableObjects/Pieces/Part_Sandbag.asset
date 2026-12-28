@@ -42,10 +42,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -55,35 +54,42 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 0
-    targetKinds: 01000000
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483884
+    - rid: 5861278334631280865
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 78578169862068320, guid: 2e105b9b1ea65fc41a2ac94f523c7ef6, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483884
+    - rid: 5861278334631280865
       type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
       data:
         per:
-          source: 0
-          kind: 0
+          source: 3
+          kind: 1
           tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        amount: 8
+        amount: 5
         isSourceTargeted: 0

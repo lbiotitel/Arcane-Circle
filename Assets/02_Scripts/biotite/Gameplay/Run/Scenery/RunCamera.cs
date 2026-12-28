@@ -1,109 +1,78 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace RunSystem
 {
-    // 마차를 보는 고정 카메라, 달릴 때는 뒤 위에서, 준비 중에는 조립 격자 가운데를 거의 위에서 내려다보며, 대결 중에는 두 마차를 함께 담고, 시점 사이를 부드럽게 옮긴다
+    // 성을 내려다보는 직교 카메라, 준비 중에는 우리 성을 바로 위에서, 대결 중에는 비스듬히 우리 성을 왼쪽 아래·적 성을 오른쪽 위에 담고 시점 사이를 부드럽게 돌며 옮긴다
     public class RunCamera : MonoBehaviour
     {
-        [SerializeField] private float runPitch = 32f;   // 달릴 때 내려다보는 각도 (도)
-
-        [SerializeField, Range(30f, 90f)] private float prepPitch = 75f;   // 준비 중 내려다보는 각도 (도, 90이면 바로 위)
-        [SerializeField, Min(1f)] private float prepMargin = 1.15f;   // 준비 중 격자 위아래에 남길 여유 배율
-        [SerializeField, Min(0f)] private float prepShift = 1.7f;      // 오른쪽 상인 요새까지 담으려고 시점을 오른쪽으로 옮기는 거리 (m)
-        private Vector3 prepCenter;   // 조립 격자 가운데 (월드)
-        private Vector2 prepSize;     // 담을 격자 가로·세로 (m)
-        private Camera view;
-
-        [SerializeField, Range(20f, 90f)] private float duelPitch = 42f;   // 대결 중 내려다보는 각도 (도)
-        [SerializeField, Min(1f)] private float duelMargin = 1.2f;         // 두 마차 둘레에 남길 여유 배율
-        private Vector3 duelCenter;   // 두 마차 가운데 (월드)
-        private float duelWidth;      // 두 마차를 감싸는 폭 (m)
-        private bool duelView;
-
+        [SerializeField, Min(1f)] private float distance = 45f;   // 보는 곳에서 물러나는 거리, 직교라 크기는 바뀌지 않는다 (m)
         [SerializeField, Min(0.1f)] private float followSpeed = 4f;   // 시점을 따라가는 빠르기
-        private float reach;
-        private float deckTop;
-        private bool prepView;
 
-        /// <summary>카메라를 찾아 둔다.</summary>
+        [SerializeField, Range(1f, 90f)] private float prepPitch = 90f;   // 준비 중 내려다보는 각도 (도), 90이면 바로 위
+        [SerializeField] private float prepYaw;   // 준비 중 도는 각도 (도)
+        [SerializeField] private Vector3 prepCenter = new Vector3(1.76f, 0f, -0.49f);   // 준비 중 보는 곳 (월드)
+        [SerializeField, Min(0.1f)] private float prepSize = 4.42f;   // 준비 중 화면 세로 절반 (m)
+
+        [FormerlySerializedAs("pitch")]
+        [SerializeField, Range(1f, 90f)] private float duelPitch = 30f;   // 대결 중 내려다보는 각도 (도)
+        [SerializeField] private float duelYaw = 45f;   // 대결 중 도는 각도 (도)
+        [SerializeField, Min(1f)] private float duelMargin = 1.25f;   // 대결 중 두 성 둘레에 남길 여유 배율
+
+        private Camera view;
+        private Vector3 targetCenter;   // 옮겨 갈 시점: 보는 곳 (월드)
+        private float targetPitch;      // 내려다보는 각도 (도)
+        private float targetYaw;        // 도는 각도 (도)
+        private float targetSize;       // 화면 세로 절반 (m)
+        private Vector3 center;         // 지금 시점
+        private float pitch;
+        private float yaw;
+
+        /// <summary>카메라를 찾고 준비 시점에서 시작한다.</summary>
         private void Awake()
         {
             view = GetComponent<Camera>();
+            SetPrepView();
+            Move(1f);
         }
 
-        /// <summary>준비 중 내려다볼 조립 격자의 가운데와 크기를 정한다.</summary>
-        /// <param name="center">격자 가운데 (월드)</param>
-        /// <param name="size">담을 격자 가로·세로 (m)</param>
-        public void FramePrep(Vector3 center, Vector2 size)
+        /// <summary>우리 성을 바로 위에서 크게 보는 준비 시점으로 바꾼다.</summary>
+        public void SetPrepView()
         {
-            prepCenter = center;
-            prepSize = size;
+            targetCenter = prepCenter;
+            targetPitch = prepPitch;
+            targetYaw = prepYaw;
+            targetSize = prepSize;
         }
 
-        /// <summary>마차 크기를 받아 달릴 때 시점이 물러날 거리를 정한다.</summary>
-        /// <param name="wagonReach">마부 자리에서 바닥 끝까지 가장 먼 거리 (m)</param>
-        /// <param name="wagonDeckTop">바닥 윗면 높이 (m)</param>
-        public void Frame(float wagonReach, float wagonDeckTop)
+        /// <summary>두 성이 대각선으로 모두 들어오는 대결 시점으로 바꾼다.</summary>
+        /// <param name="duelCenter">두 성 가운데 (월드)</param>
+        /// <param name="width">두 성을 감싸는 폭 (m)</param>
+        public void SetDuelView(Vector3 duelCenter, float width)
         {
-            reach = wagonReach;
-            deckTop = wagonDeckTop;
+            targetCenter = duelCenter;
+            targetPitch = duelPitch;
+            targetYaw = duelYaw;
+            float shownWidth = width * Mathf.Cos(duelYaw * Mathf.Deg2Rad);   // 비스듬히 보아 화면에서 줄어든 폭
+            targetSize = shownWidth * 0.5f / view.aspect * duelMargin;
         }
 
-        /// <summary>준비 시점과 달리기 시점을 바꾼다.</summary>
-        /// <param name="on">준비 시점인지</param>
-        public void SetPrepView(bool on)
-        {
-            prepView = on;
-        }
-
-        /// <summary>두 마차가 모두 들어오는 대결 시점으로 바꾼다.</summary>
-        /// <param name="center">두 마차 가운데 (월드)</param>
-        /// <param name="width">두 마차를 감싸는 폭 (m)</param>
-        public void SetDuelView(Vector3 center, float width)
-        {
-            duelCenter = center;
-            duelWidth = width;
-            duelView = true;
-        }
-
-        /// <summary>대결 시점을 끝내고 달리기 시점으로 돌린다.</summary>
-        public void SetRunView()
-        {
-            duelView = false;
-        }
-
-        /// <summary>고른 시점으로 위치·각도를 부드럽게 옮긴다 (시간 배율과 무관).</summary>
+        /// <summary>고른 시점으로 부드럽게 옮긴다 (시간 배율과 무관).</summary>
         private void LateUpdate()
         {
-            Vector3 position;
-            Quaternion rotation;
-            if (prepView)
-            {
-                rotation = Quaternion.Euler(prepPitch, 0f, 0f);
-                position = prepCenter + Vector3.right * prepShift - rotation * Vector3.forward * FitDistance(prepSize * prepMargin);
-            }
-            else if (duelView)
-            {
-                rotation = Quaternion.Euler(duelPitch, 0f, 0f);
-                position = duelCenter - rotation * Vector3.forward * FitDistance(new Vector2(duelWidth, 0f)) * duelMargin;
-            }
-            else
-            {
-                rotation = Quaternion.Euler(runPitch, 0f, 0f);
-                position = new Vector3(0f, 2.2f + deckTop + reach, -(2.6f + deckTop + reach * 1.3f));
-            }
-            float step = 1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime);
-            transform.SetPositionAndRotation(Vector3.Lerp(transform.position, position, step), Quaternion.Slerp(transform.rotation, rotation, step));
+            Move(1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime));
         }
 
-        /// <summary>지금 화면 비율에서 그 크기가 모두 들어오는 거리를 구한다.</summary>
-        /// <param name="size">가로·세로 (m)</param>
-        /// <returns>가운데에서 카메라까지 거리 (m)</returns>
-        private float FitDistance(Vector2 size)
+        /// <summary>고른 시점 쪽으로 보는 곳·각도·크기를 옮기고, 보는 곳을 가운데 둔 채 돈다.</summary>
+        /// <param name="step">옮길 비율 (0~1)</param>
+        private void Move(float step)
         {
-            float halfVertical = Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad);
-            float halfHorizontal = halfVertical * view.aspect;
-            return Mathf.Max(size.y * 0.5f / halfVertical, size.x * 0.5f / halfHorizontal);
+            center = Vector3.Lerp(center, targetCenter, step);
+            pitch = Mathf.Lerp(pitch, targetPitch, step);
+            yaw = Mathf.Lerp(yaw, targetYaw, step);
+            view.orthographicSize = Mathf.Lerp(view.orthographicSize, targetSize, step);
+            Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+            transform.SetPositionAndRotation(center - rotation * Vector3.forward * distance, rotation);
         }
     }
 }

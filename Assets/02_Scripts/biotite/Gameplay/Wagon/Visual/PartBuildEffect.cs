@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 기물 설치 연출: 기물이 바닥에서 솟아오르고, 판자가 떨어져 자리 잡는다
+    // 성 기물 설치 연출: 기물이 바닥에서 솟아오르고, 판자가 떨어져 자리 잡는다
     public class PartBuildEffect
     {
         private const float DURATION = 0.35f;     // 솟아오르기·떨어지기 시간 (초)

@@ -28,22 +28,25 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 55
   stats: []
   passives: []
   abilities:
-  - trigger: 2
+  - trigger: 3
     triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
+    triggerArea: 0
+    triggerKinds: 08000000
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    countBy: 0
+    maxTimes: 3
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -52,28 +55,35 @@ MonoBehaviour:
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
-    delay: 4
+    delay: 5
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
-    isQuiet: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448756
+    - rid: 5861278334631280920
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7980788919086509043, guid: e17680d53aaaae3448ac01edb060d0cd, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448756
-      type: {class: ReviveEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280920
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -83,4 +93,16 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        hpRatio: 0.3
+        mode: 1
+        unitPiece: {fileID: 0}
+        unitName: 
+        count: 1
+        size: 1
+        strength: 1
+        share: 0
+        place: 0
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

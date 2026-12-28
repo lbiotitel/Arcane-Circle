@@ -15,7 +15,7 @@ namespace WagonSystem
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();              // 하나라도 있으면 된다, 비우면 전부
         [SerializeField] private List<EItemGrade> grades = new List<EItemGrade>();          // 비우면 전부
         [SerializeField] private string nameKey;                                            // 이름에 이 글자가 든 기물만, 비우면 전부
-        [SerializeField] private bool isDuplicatesOnly;                                       // 마차에 같은 이름이 2개 이상인 기물만
+        [SerializeField] private bool isDuplicatesOnly;                                       // 성에 같은 이름이 2개 이상인 기물만
         [SerializeField] private bool isPriciestOnly;                                       // 받을 수 있는 기물 중 가장 비싼 하나만
         [SerializeField] private CountMultiplier per;                                           // 수치에 곱할 개수
         [SerializeReference] private List<PassiveEffect> effects = new List<PassiveEffect>();    // 걸 효과들
@@ -85,7 +85,7 @@ namespace WagonSystem
         {
             if (area == ENeighborArea.Self) return "항상";
             string grade = grades.Count == 0 ? string.Empty : $"{UISystem.GradeStyle.GetName(grades[0])}{(grades.Count > 1 ? " 이상" : string.Empty)} ";
-            if (isDuplicatesOnly) return "마차에 이름이 같은 기물이 2개 이상이면 그 기물들";
+            if (isDuplicatesOnly) return "성에 이름이 같은 기물이 2개 이상이면 그 기물들";
             return $"{EquipmentText.AreaName(area)} {(isPriciestOnly ? "가장 비싼 " : string.Empty)}{grade}{(string.IsNullOrEmpty(nameKey) ? PartFilter.Describe(kinds, tags) : nameKey)}";
         }
 

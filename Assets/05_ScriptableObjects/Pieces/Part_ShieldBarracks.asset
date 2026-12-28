@@ -15,7 +15,9 @@ MonoBehaviour:
   id: shieldbarracks
   displayName: "\uBC29\uD328\uBCD1 \uB9C9\uC0AC"
   grade: 0
-  description: 
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uB9E8 \uC55E\uC904\uC5D0 \uC11C\uACE0
+    \uCCB4\uB825 30%\uC758 \uBCF4\uD638\uB9C9\uC744 \uAC16\uB294\uB2E4, \uCCAB \uCDA9\uB3CC\uC5D0
+    \uBC00\uB9AC\uAC70\uB098 \uB118\uC5B4\uC9C0\uC9C0 \uC54A\uB294\uB2E4"
   price: 2
   prefab: {fileID: 0}
   faction: 4
@@ -26,62 +28,20 @@ MonoBehaviour:
   tags: 0000000003000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 30
-  stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278146661712011
-    - rid: 5861278146661712012
-  abilities:
-  - trigger: 6
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 12
-    energyCost: 3.5
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278118620168441
+  stats:
+  - type: 47
+    modType: 0
+    value: 0.3
+  - type: 44
+    modType: 0
+    value: 1
+  passives: []
+  abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5257949744000505559, guid: 35103f32133e47143814d2a7a94ef9a0, type: 3}
@@ -99,7 +59,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 2
+      baseValue: 1.2
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -119,7 +79,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 9
+      baseValue: 27
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -128,42 +88,17 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
-  unitSquad: 4
-  unitLifetime: 24
+  unitSquad: 13
   unitAnimator: {fileID: 22100000, guid: 1511c312c74e4034da91ee93164bfd65, type: 2}
   unitMove: 0
   unitScale: 1
   unitIcon: {fileID: -444838036, guid: 825e8cfe0684af24eb8016c6d5cdcf1e, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278118620168441
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
-    - rid: 5861278146661712011
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        stat:
-          type: 47
-          modType: 0
-          value: 0.30000001192092896
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
-    - rid: 5861278146661712012
-      type: {class: AimPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        aim: 8
+    RefIds: []

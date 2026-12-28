@@ -15,7 +15,7 @@ MonoBehaviour:
   id: judgement_belfry
   displayName: "\uC2EC\uD310\uC758 \uC885\uD0D1"
   grade: 3
-  description: "\uB9C8\uCC28\uAC00 \uCCB4\uB825\uC744 100 \uD68C\uBCF5\uD560 \uB54C\uB9C8\uB2E4:
+  description: "\uC131\uC774 \uCCB4\uB825\uC744 100 \uD68C\uBCF5\uD560 \uB54C\uB9C8\uB2E4:
     \uC801 \uC55E\uC904\uC5D0 \uD3ED\uBC1C (\uD53C\uD574 800%)"
   price: 8
   prefab: {fileID: 0}
@@ -29,6 +29,7 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
   - {x: 0, y: 2}
+  stars: []
   hp: 45
   stats: []
   passives: []
@@ -41,10 +42,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 100
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,19 +54,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 1
     effects:
     - rid: 5861278071001448742
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7225763823929946208, guid: 3131529461b78f044893679affe68183, type: 3}
@@ -74,12 +81,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 4
+      baseValue: 4.8
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.800000011920929
+      baseValue: 0.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -89,7 +96,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.6
+  energyCost: 1.9
   role: 0
   isTower: 0
   references:

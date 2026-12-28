@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Combat;
 using Stats;
 
@@ -11,7 +12,10 @@ namespace WagonSystem
         private readonly EDuelSide side;      // 싸우는 진영
 
         private readonly AttackDraft attackDraft = new AttackDraft();   // 이번 공격, 때릴 때마다 다시 적는다
+        private const int MAX_STRIKES = 3;         // 쌓아 둘 수 있는 추가 공격 수
+        private readonly Queue<double> strikes = new Queue<double>();   // 능력으로 더 때릴 공격의 피해 배율
         private int attacks;                       // 공격한 횟수
+        private bool isClashed;                    // 상대 병사와 처음 부딪혔는지
         public bool IsSpent { get; private set; }  // 마지막 공격을 했는지, 공격이 닿으면 쓰러진다
 
         /// <summary>때릴 병사와 사건을 넣을 줄을 받아 만든다.</summary>
@@ -25,6 +29,15 @@ namespace WagonSystem
             this.side = side;
         }
 
+        /// <summary>상대 병사와 처음 맞붙으면 한 번만 알린다.</summary>
+        /// <param name="rival">맞붙은 병사</param>
+        public void Clash(IStatusTarget rival)
+        {
+            if (isClashed) return;
+            isClashed = true;
+            if (!self.IsTurned) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Clashed, side, self.Part, rival.Position, rival, unit: self));
+        }
+
         /// <summary>평타가 준비됐으면 대상을 때리고, 마지막 공격이면 표시한다.</summary>
         /// <param name="target">때릴 대상</param>
         /// <param name="hasSurvived">쓰러질 피해를 버틴 적이 있는지</param>
@@ -35,11 +48,25 @@ namespace WagonSystem
             attackDraft.HasSurvived = hasSurvived;
             self.EffectAccount.ModifyAttack(attackDraft);
             double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
+            if (strikes.Count > 0)
+            {
+                self.Caster.FireExtra(target, GetMultiplier() * strikes.Dequeue(), critChance);
+                return true;
+            }
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
-            if (!self.IsTurned && self.Piece == self.EffectAccount.UnitPiece) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));   // 막사가 자기 병사로 한 공격만 센다
+            BarracksPieceData squadPiece = self.EffectAccount.UnitPiece;
+            bool isCounted = squadPiece == null || self.Piece == squadPiece;   // 막사는 자기 병사가 한 공격만 센다
+            if (!self.IsTurned && isCounted) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
             IsSpent = attackDraft.IsLast;
             return true;
+        }
+
+        /// <summary>간격을 기다리지 않고 때릴 공격을 하나 더 쌓는다.</summary>
+        /// <param name="multiplier">그 공격의 피해 배율</param>
+        public void AddStrike(double multiplier)
+        {
+            if (strikes.Count < MAX_STRIKES) strikes.Enqueue(multiplier);
         }
 
         /// <summary>이번 공격과 병사·막사의 스탯으로 피해 배율을 구한다.</summary>

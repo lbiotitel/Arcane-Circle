@@ -55,7 +55,7 @@ namespace RunSystem.Tests
             for (int i = 0; i < 20; i++)
             {
                 WagonSnapshot found = null;
-                matcher.Find(1, wagon => found = wagon);
+                matcher.Find(1, castle => found = castle);
                 Assert.AreNotSame(last, found);
                 last = found;
             }
@@ -71,12 +71,12 @@ namespace RunSystem.Tests
             TextAsset file = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/04_Data/EnemyWagons.json");
             WagonSnapshotBook book = JsonUtility.FromJson<WagonSnapshotBook>(file.text);
             Assert.IsNotEmpty(book.Wagons);
-            foreach (WagonSnapshot wagon in book.Wagons)
+            foreach (WagonSnapshot castle in book.Wagons)
             {
                 WagonLayout layout = data.CreateLayout(new EffectBank());
-                Assert.AreEqual(0, wagon.Restore(layout, pieces), $"{wagon.Round}판 {wagon.Faction} {wagon.Name}");
-                foreach (PartSnapshot saved in wagon.Parts)
-                    Assert.IsTrue(Exists(layout, saved), $"{wagon.Round}판 {wagon.Faction} {saved.PieceId}");
+                Assert.AreEqual(0, castle.Restore(layout, pieces), $"{castle.Round}판 {castle.Faction} {castle.Name}");
+                foreach (PartSnapshot saved in castle.Parts)
+                    Assert.IsTrue(Exists(layout, saved), $"{castle.Round}판 {castle.Faction} {saved.PieceId}");
             }
         }
 
@@ -87,12 +87,12 @@ namespace RunSystem.Tests
             List<WagonPartData> pieces = new List<WagonPartData>();
             foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
             WagonData data = AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
-            foreach (WagonSnapshot wagon in JsonUtility.FromJson<WagonSnapshotBook>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/04_Data/EnemyWagons.json").text).Wagons)
+            foreach (WagonSnapshot castle in JsonUtility.FromJson<WagonSnapshotBook>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/04_Data/EnemyWagons.json").text).Wagons)
             {
                 WagonLayout normal = data.CreateLayout(new EffectBank());
                 WagonLayout mirrored = data.CreateLayout(new EffectBank());
-                wagon.Restore(normal, pieces);
-                Assert.AreEqual(0, wagon.Restore(mirrored, pieces, true));
+                castle.Restore(normal, pieces);
+                Assert.AreEqual(0, castle.Restore(mirrored, pieces, true));
                 foreach (PlacedPart part in normal.Placed)
                 {
                     Vector2Int cell = part.Position + part.Cells[0];
@@ -102,20 +102,19 @@ namespace RunSystem.Tests
             }
         }
 
-        // 성장·보호막·강화가 JSON을 거쳐도 그대로 돌아온다
+        // 성장·강화가 JSON을 거쳐도 그대로 돌아온다
         [Test]
         public void Restore_AfterJson_KeepsGrownState()
         {
             WagonPartData tower = FindTower();
             WagonLayout layout = LoadWagonData().CreateLayout(new EffectBank());
             StatModifier boost = new StatModifier(EStatType.Damage, EStatModType.Flat, 2.5d);
-            Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 5, 30d, new[] { boost }));
+            Assert.IsTrue(layout.TryRestore(tower, FindSpot(layout, tower), 0, 5, new[] { boost }));
             WagonSnapshot saved = new WagonSnapshot();
             saved.Capture(layout);
             EffectBank effectBank = new EffectBank();
             PlacedPart restored = RestoreTower(effectBank, JsonUtility.ToJson(saved), tower);
             Assert.AreEqual(5, restored.Growth);
-            Assert.AreEqual(30d, restored.KeptShield);
             Assert.AreEqual(1, effectBank.Of(restored).StatBoosts.RunBoosts.Count);
             Assert.AreEqual(boost, effectBank.Of(restored).StatBoosts.RunBoosts[0]);
         }
@@ -130,11 +129,10 @@ namespace RunSystem.Tests
             EffectBank effectBank = new EffectBank();
             PlacedPart restored = RestoreTower(effectBank, json, tower);
             Assert.AreEqual(1, restored.Growth);
-            Assert.AreEqual(0d, restored.KeptShield);
             Assert.IsEmpty(effectBank.Of(restored).StatBoosts.RunBoosts);
         }
 
-        // 마차 초기 데이터를 읽는다
+        // 성 초기 데이터를 읽는다
         private static WagonData LoadWagonData()
         {
             return AssetDatabase.LoadAssetAtPath<WagonData>("Assets/05_ScriptableObjects/Wagon/WagonData.asset");
@@ -161,7 +159,7 @@ namespace RunSystem.Tests
             return default;
         }
 
-        // JSON 배치를 빈 마차에 펼쳐 타워를 돌려준다
+        // JSON 배치를 빈 성에 펼쳐 타워를 돌려준다
         private static PlacedPart RestoreTower(EffectBank effectBank, string json, WagonPartData tower)
         {
             WagonLayout layout = LoadWagonData().CreateLayout(effectBank);
@@ -181,16 +179,16 @@ namespace RunSystem.Tests
         // 배치 하나를 후보에 넣는다
         private WagonSnapshot Add(int round, EFaction faction)
         {
-            WagonSnapshot wagon = new WagonSnapshot { Round = round, Faction = faction };
-            wagons.Add(wagon);
-            return wagon;
+            WagonSnapshot castle = new WagonSnapshot { Round = round, Faction = faction };
+            wagons.Add(castle);
+            return castle;
         }
 
         // 매칭 결과를 바로 돌려준다
         private WagonSnapshot Find(int round)
         {
             WagonSnapshot found = null;
-            new EnemyMatcher(wagons).Find(round, wagon => found = wagon);
+            new EnemyMatcher(wagons).Find(round, castle => found = castle);
             return found;
         }
     }

@@ -27,11 +27,12 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 30
   stats: []
   passives: []
   abilities:
-  - trigger: 8
+  - trigger: 31
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -39,12 +40,11 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
-      check: 2
+      check: 1
       value: 0.5
       unitPiece: {fileID: 0}
       unitName: 
@@ -52,19 +52,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095828
+    - rid: 5861278334631281084
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4274939277010543287, guid: 15ce7f2457734914580d34571273b366, type: 3}
@@ -72,12 +79,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 4.5
+      baseValue: 5.4
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.800000011920929
+      baseValue: 0.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -87,13 +94,13 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.3
+  energyCost: 1.55
   role: 2
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095828
+    - rid: 5861278334631281084
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:

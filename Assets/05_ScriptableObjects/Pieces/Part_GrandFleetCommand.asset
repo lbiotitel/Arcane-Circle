@@ -15,7 +15,7 @@ MonoBehaviour:
   id: grand_fleet_command
   displayName: "\uB300\uD568\uB300 \uC0AC\uB839\uBD80"
   grade: 3
-  description: "\uB9C8\uCC28\uC758 \uAE30\uBB3C \uD558\uB098\uB9C8\uB2E4: \uBAA8\uB4E0
+  description: "\uC131\uC758 \uAE30\uBB3C \uD558\uB098\uB9C8\uB2E4: \uBAA8\uB4E0
     \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825 +1.5%"
   price: 8
   prefab: {fileID: 0}
@@ -30,6 +30,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  stars: []
   hp: 50
   stats: []
   passives:
@@ -52,8 +53,8 @@ MonoBehaviour:
     - rid: 5861278118620168726
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 9188638767216412193, guid: 784065d399514c2469bf2ff19114659c, type: 3}

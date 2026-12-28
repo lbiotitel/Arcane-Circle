@@ -35,18 +35,17 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 2
+  - trigger: 3
     triggerSide: 0
     triggerArea: 0
-    triggerKinds: 
+    triggerKinds: 08000000
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
-    maxTimes: 2
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    countBy: 0
+    maxTimes: 5
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,28 +55,35 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 2
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448762
-    - rid: 5861278071001448763
+    - rid: 5861278334631280802
+    - rid: 5861278334631280803
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3764706330062517935, guid: 5339f3d9f28662d4ab5cf2fb0c261893, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448762
-      type: {class: ReviveEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280802
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -87,8 +93,20 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
+        mode: 1
+        unitPiece: {fileID: 0}
+        unitName: 
+        count: 1
+        size: 1
+        strength: 1
+        share: 0
+        place: 0
         hpRatio: 0.4
-    - rid: 5861278071001448763
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0
+    - rid: 5861278334631280803
       type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -100,7 +118,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         status: 0
-        place: 1
+        place: 7
         burnMultiplier: 0.4
         duration: 0
         pick: 0

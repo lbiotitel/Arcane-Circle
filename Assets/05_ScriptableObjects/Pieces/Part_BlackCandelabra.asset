@@ -35,7 +35,7 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 23
+  - trigger: 30
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -43,10 +43,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 10
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,16 +55,23 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448735
+    - rid: 5861278334631281079
   - trigger: 16
     triggerSide: 0
     triggerArea: 5
@@ -74,12 +80,11 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 10
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
-      check: 0
+      check: 12
       value: 0
       unitPiece: {fileID: 0}
       unitName: 
@@ -87,26 +92,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448736
+    - rid: 5861278334631281080
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7961928350533319670, guid: 61aaf575de18968498312f460d0acd09, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448735
+    - rid: 5861278334631281079
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -120,7 +132,7 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278071001448736
+    - rid: 5861278334631281080
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:

@@ -1,0 +1,49 @@
+# 붉은 바위기둥: 바람에 깎인 층
+size 28 58 28
+levels 1
+
+1 box 3 0 8 23 1 18 red_low
+1 box 7 0 4 19 1 22 red_low
+1 box 2 2 7 23 3 20 red_rock
+1 box 6 2 3 18 3 24 red_rock
+1 box 6 3 5 18 3 22 red_high
+1 box 3 4 9 20 5 19 red_rock
+1 box 7 4 6 16 5 22 red_rock
+1 box 7 5 7 16 5 20 red_high
+1 box 5 6 9 18 7 17 red_rock
+1 box 7 6 7 15 7 20 red_rock
+1 box 7 7 8 15 7 19 red_high
+1 box 6 7 9 20 11 17 red_low
+1 box 9 7 6 17 11 20 red_low
+1 box 6 12 10 19 16 17 red_low
+1 box 9 12 7 16 16 19 red_low
+1 box 7 17 10 19 21 17 red_rock
+1 box 10 17 7 16 21 20 red_rock
+1 box 5 22 10 19 26 18 red_rock
+1 box 8 22 7 16 26 20 red_rock
+1 box 6 27 11 18 31 17 red_rock
+1 box 8 27 8 15 31 20 red_rock
+1 box 8 32 11 17 36 17 red_rock
+1 box 10 32 9 15 36 20 red_rock
+1 box 10 36 10 15 36 18 red_high
+1 box 9 37 12 17 40 17 red_rock
+1 box 10 37 10 15 40 19 red_rock
+1 box 10 40 11 15 40 18 red_high
+1 box 4 40 8 22 41 18 red_low
+1 box 8 40 4 18 41 22 red_low
+1 box 4 42 8 22 43 17 red_rock
+1 box 8 42 5 18 43 20 red_rock
+1 box 7 44 8 21 45 17 red_rock
+1 box 10 44 4 18 45 21 red_rock
+1 box 7 46 8 21 47 17 red_rock
+1 box 10 46 5 18 47 20 red_rock
+1 box 10 47 6 18 47 19 red_high
+1 box 7 48 11 17 49 17 red_low
+1 box 9 48 9 15 49 19 red_low
+1 box 7 50 12 18 51 17 red_rock
+1 box 9 50 10 15 51 19 red_rock
+1 box 7 52 13 17 53 17 red_rock
+1 box 9 52 11 15 53 18 red_rock
+1 box 9 54 13 15 54 16 red_rock
+1 box 11 54 12 14 54 18 red_rock
+1 box 11 54 12 14 54 17 red_high

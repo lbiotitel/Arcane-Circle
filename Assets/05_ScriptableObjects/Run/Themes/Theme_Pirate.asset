@@ -15,43 +15,40 @@ MonoBehaviour:
   groundMaterial: {fileID: 2100000, guid: 05e321049dfffa643b656fc061b18fa4, type: 2}
   propGroups:
   - name: "\uC57C\uC790\uC218"
-    sprites:
-    - {fileID: 21300000, guid: 9154df4f45dda6e42898c51c17375496, type: 3}
-    - {fileID: 21300000, guid: a62d84bc50b10894e91ad0c419bd6ab6, type: 3}
-    - {fileID: 21300000, guid: c25e99a523a33774d9c89cbbcfbf72d4, type: 3}
-    countPerChunk: 60
-    sideRange: {x: 6.5, y: 29}
-    sizeRange: {x: 2, y: 3.8}
-    brightnessRange: {x: 0.65, y: 1}
-  - name: "\uBC14\uC704"
-    sprites:
-    - {fileID: 21300000, guid: e43098dac99679e42b025a6bd8a49cd5, type: 3}
-    - {fileID: 21300000, guid: 7e497c366b56f484db4ceb761a988ac9, type: 3}
-    - {fileID: 21300000, guid: aafb5b237074e2d49be1e19f7fc1db15, type: 3}
-    - {fileID: 21300000, guid: 5496762c3042e8b458dd3db5cf5f611b, type: 3}
-    countPerChunk: 20
-    sideRange: {x: 5, y: 29}
-    sizeRange: {x: 1, y: 2.4}
-    brightnessRange: {x: 0.7, y: 1}
+    models:
+    - {fileID: 4300000, guid: 2d61790d87084524a8982f541fee2a84, type: 2}
+    - {fileID: 4300000, guid: 507778094670a7040aee73065ad1793a, type: 2}
+    countPerChunk: 28
+    sideRange: {x: 8.5, y: 29}
+    sizeRange: {x: 0.9, y: 1.3}
+  - name: "\uB09C\uD30C\uC120"
+    models:
+    - {fileID: 4300000, guid: f1426fc1bb42b2341a49061be6fbd0bd, type: 2}
+    countPerChunk: 1
+    sideRange: {x: 12, y: 22}
+    sizeRange: {x: 1, y: 1.15}
+  - name: "\uD574\uC548 \uBC14\uC704"
+    models:
+    - {fileID: 4300000, guid: 0d71bd3e68d355043a39dc044b64d084, type: 2}
+    countPerChunk: 12
+    sideRange: {x: 8, y: 29}
+    sizeRange: {x: 0.8, y: 1.3}
   - name: "\uC120\uC6D0 \uC9D0"
-    sprites:
-    - {fileID: 21300000, guid: b5ce3219f894ae14a8684ec15eea51e7, type: 3}
-    - {fileID: 21300000, guid: 7b2d367d7c2521647b191ee88cf630c3, type: 3}
-    - {fileID: 21300000, guid: 8300b57a80e87c54b80f2ee58dfc0574, type: 3}
-    - {fileID: 21300000, guid: 55b5be866fdf37e41bee22a7b50bf8b1, type: 3}
-    - {fileID: 21300000, guid: 465c911224f3e8c4b9f9227688e99428, type: 3}
-    countPerChunk: 8
-    sideRange: {x: 3.5, y: 15}
-    sizeRange: {x: 1, y: 1.4}
-    brightnessRange: {x: 0.9, y: 1}
+    models:
+    - {fileID: 4300000, guid: 299b8c16b0ea81e428b7ec5e7fde035c, type: 2}
+    - {fileID: 4300000, guid: 5ebb69e82d91a224c9cb8835f462df4e, type: 2}
+    - {fileID: 4300000, guid: 98d9f53a9f2f2d942ae160ef847998dc, type: 2}
+    countPerChunk: 10
+    sideRange: {x: 8, y: 18}
+    sizeRange: {x: 0.9, y: 1.15}
   - name: "\uD480"
-    sprites:
-    - {fileID: 21300000, guid: bc24566a5b266414cb0141246759270b, type: 3}
-    - {fileID: 21300000, guid: f71d4962e6611b9459dce4bd36eb7913, type: 3}
-    - {fileID: 21300000, guid: d7b5c79f269f52c4aa1b0ae68fea011e, type: 3}
-    - {fileID: 21300000, guid: e101e2118cdf5934b930d148da04a2eb, type: 3}
-    countPerChunk: 26
-    sideRange: {x: 1.8, y: 19}
-    sizeRange: {x: 0.9, y: 1.4}
-    brightnessRange: {x: 0.85, y: 1}
+    models:
+    - {fileID: 4300000, guid: 19bed0b8b46390546b3a66158cb79d0f, type: 2}
+    countPerChunk: 34
+    sideRange: {x: 7.5, y: 22}
+    sizeRange: {x: 0.8, y: 1.2}
+  wallModels:
+  - {fileID: 4300000, guid: 1152939b403286544ad4891a18c1ea90, type: 2}
+  - {fileID: 4300000, guid: bc4af358531eb7b499e19be78bed9900, type: 2}
+  - {fileID: 4300000, guid: aea355d8bb1ca8a4b8d5930b0bec4748, type: 2}
   fogColor: {r: 0.15, g: 0.31, b: 0.4, a: 1}

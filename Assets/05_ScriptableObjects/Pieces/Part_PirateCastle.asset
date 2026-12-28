@@ -26,11 +26,12 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 50
   stats: []
   passives:
   - area: 5
-    kinds: 01000000
+    kinds: 0100000008000000
     tags: 
     grades: 
     nameKey: 
@@ -45,20 +46,19 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168790
+    - rid: 5861278334631281150
   abilities:
-  - trigger: 2
-    triggerSide: 2
-    triggerArea: 5
+  - trigger: 31
+    triggerSide: 0
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
-    energyCost: 0
+    every: 2
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -68,19 +68,63 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483751
+    - rid: 5861278334631281151
+  - trigger: 31
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 2
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281152
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 1
   levelModels:
   - {fileID: 7269779622151635911, guid: 4150938bc45f7f94eb62972a0eba133a, type: 3}
@@ -88,12 +132,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 2
+      baseValue: 3
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 2.5
+      baseValue: 1.25
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -119,7 +163,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483751
+    - rid: 5861278334631281150
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 9
+          modType: 0
+          value: 0.5
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278334631281151
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -133,14 +188,17 @@ MonoBehaviour:
         count: 3
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278118620168790
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281152
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
-        stat:
-          type: 9
-          modType: 0
-          value: 0.5
-        receiver: 0
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 3
+        damageMultiplier: 1
+        stagger: 0

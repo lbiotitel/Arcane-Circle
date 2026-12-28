@@ -6,12 +6,13 @@ namespace WagonSystem
     public class DuelEventQueue
     {
         private const int MAX_DEPTH = 8;              // 효과가 일으킨 사건이 이어질 수 있는 단계 수
-        private const float CHAIN_DELAY = 0.05f;      // 사건이 일어나고 능력이 발동할 때까지 시간 (초)
+        public const float CHAIN_DELAY = 0.05f;      // 사건이 일어나고 능력이 발동할 때까지 시간 (초)
 
         private readonly Queue<(DuelEvent duelEvent, int depth, float due)> pending = new Queue<(DuelEvent duelEvent, int depth, float due)>();
-        private bool isOpen;   // 대결 중이라 사건을 받는지
+        private bool isOpen;     // 대결 중이라 사건을 받는지
+        private float elapsed;   // 사건을 받기 시작하고 지난 시간, 줄 서는 동안도 흐른다 (초)
 
-        public float Clock { get; private set; }        // 대결이 시작되고 지난 시간 (초)
+        public float Clock { get; private set; }        // 돌격하고 지난 시간 (초)
         public int ApplyingDepth { get; set; } = -1;    // 지금 적용 중인 효과의 단계, 적용 중이 아니면 -1
 
         /// <summary>시간을 처음으로 돌리고 사건을 받기 시작한다.</summary>
@@ -19,6 +20,7 @@ namespace WagonSystem
         {
             pending.Clear();
             Clock = 0f;
+            elapsed = 0f;
             isOpen = true;
         }
 
@@ -29,11 +31,13 @@ namespace WagonSystem
             isOpen = false;
         }
 
-        /// <summary>대결 시간을 흘린다.</summary>
+        /// <summary>사건을 기다리는 시간을 흘리고, 싸우는 중이면 대결 시간도 흘린다.</summary>
         /// <param name="deltaTime">지난 시간 (초)</param>
-        public void Advance(float deltaTime)
+        /// <param name="isFighting">돌격한 뒤인지</param>
+        public void Advance(float deltaTime, bool isFighting)
         {
-            Clock += deltaTime;
+            elapsed += deltaTime;
+            if (isFighting) Clock += deltaTime;
         }
 
         /// <summary>사건을 줄에 넣는다 (대결 중이 아니거나 연쇄가 너무 깊으면 버린다).</summary>
@@ -41,7 +45,7 @@ namespace WagonSystem
         public void Enqueue(DuelEvent duelEvent)
         {
             if (!isOpen || ApplyingDepth + 1 > MAX_DEPTH) return;
-            pending.Enqueue((duelEvent, ApplyingDepth + 1, Clock + CHAIN_DELAY));
+            pending.Enqueue((duelEvent, ApplyingDepth + 1, elapsed + CHAIN_DELAY));
         }
 
         /// <summary>때가 된 사건을 하나 꺼낸다.</summary>
@@ -52,7 +56,7 @@ namespace WagonSystem
         {
             duelEvent = default;
             depth = 0;
-            if (pending.Count == 0 || pending.Peek().due > Clock) return false;
+            if (pending.Count == 0 || pending.Peek().due > elapsed) return false;
             (duelEvent, depth, _) = pending.Dequeue();
             return true;
         }

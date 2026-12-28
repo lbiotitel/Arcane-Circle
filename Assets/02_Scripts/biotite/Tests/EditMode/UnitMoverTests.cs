@@ -24,124 +24,128 @@ namespace RunSystem.Tests
             Object.DestroyImmediate(body.gameObject);
         }
 
-        // 저항만큼 밀려나는 거리가 줄고 1 이상이면 밀리지 않는다
-        [TestCase(0f, 1.2f)]
-        [TestCase(0.5f, 0.6f)]
-        [TestCase(1f, 0f)]
-        [TestCase(1.5f, 0f)]
-        public void Knockback_Resist_ShortensDistance(float resist, float expected)
+        // 민 거리만큼 밀려나고 멈춘다
+        [TestCase(2f)]
+        [TestCase(-3f)]
+        [TestCase(0f)]
+        public void Push_Distance_MovesThatFar(float distance)
         {
-            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, 0f);
-            mover.Knockback(Vector3.right, resist);
-            Assert.AreEqual(expected > 0f, mover.TickKnockback(STEP));
+            UnitMover mover = new GroundMover(body, 0f);
+            mover.Push(Vector3.right * distance);
+            Assert.AreEqual(distance != 0f, mover.TickKnockback(STEP));
             for (int i = 0; i < 1000; i++) mover.TickKnockback(STEP);
-            Assert.AreEqual(expected, body.position.x, 0.02f);
+            Assert.AreEqual(distance, body.position.x, 0.05f);
             Assert.AreEqual(0f, body.position.z);
+        }
+
+        // 던져지면 떠올랐다가 정한 자리에 내려앉는다
+        [Test]
+        public void Throw_ToPlace_LandsThere()
+        {
+            Vector3 landing = new Vector3(7f, 0f, 2f);
+            UnitMover mover = new GroundMover(body, 0f);
+            mover.Throw(landing);
+            mover.TickThrow(0.1f);
+            Assert.Greater(body.position.y, 0f);
+            for (int i = 0; i < 100 && mover.IsThrown; i++) mover.TickThrow(0.1f);
+            Assert.IsFalse(mover.IsThrown);
+            Assert.AreEqual(0f, Vector3.Distance(landing, body.position), 0.01f);
         }
 
         // 밀리는 중에 또 맞아도 더 밀리지 않는다
         [Test]
-        public void Knockback_WhilePushed_Ignored()
+        public void Push_WhilePushed_Ignored()
         {
-            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, 0f);
-            mover.Knockback(Vector3.right, 0.5f);
+            UnitMover mover = new GroundMover(body, 0f);
+            mover.Push(Vector3.right * 0.6f);
             mover.TickKnockback(STEP);
-            mover.Knockback(Vector3.left, 0f);
+            mover.Push(Vector3.left);
             for (int i = 0; i < 1000; i++) mover.TickKnockback(STEP);
             Assert.AreEqual(0.6f, body.position.x, 0.02f);
         }
 
-        // 지상군은 문 앞자리까지 걸어간 다음부터 싸운다
+        // 줄 자리까지 뛰어가 서고 상대 쪽을 본다
         [Test]
-        public void Emerge_Ground_WalksToExitFirst()
+        public void March_ToSlot_StopsThereFacingFront()
         {
-            UnitMover mover = new GroundMover(body, 0f, new Vector3(0f, 0f, 1f), 0f);
-            Assert.IsFalse(mover.Emerge(0.6f));
-            Assert.IsFalse(mover.Emerge(0.6f));
-            Assert.AreEqual(1f, body.position.z, 0.0001f);
-            Assert.IsTrue(mover.Emerge(0.6f));
+            Vector3 slot = new Vector3(3f, 0f, 2f);
+            UnitMover mover = new GroundMover(body, 0f);
+            mover.LineUp(slot, Vector3.right);
+            Assert.IsTrue(mover.IsHolding);
+            Assert.IsTrue(mover.March(STEP));
+            for (int i = 0; i < 1000; i++) mover.March(STEP);
+            Assert.IsTrue(mover.IsInLine);
+            Assert.AreEqual(0f, Vector3.Distance(slot, body.position), 0.02f);
+            Assert.AreEqual(1f, Vector3.Dot(body.forward, Vector3.right), 0.001f);
+            mover.Charge();
+            Assert.IsFalse(mover.IsHolding);
         }
 
         // 공중군은 떠오른 뒤 싸우고, 끌어내려진 동안만 지상군이다
         [Test]
         public void PullDown_Air_GroundedUntilTimeEnds()
         {
-            UnitMover mover = new AirMover(body, 0f, 0f);
-            Assert.IsFalse(mover.Emerge(0f));
+            UnitMover mover = new AirMover(body, 0f);
+            Assert.IsFalse(mover.Emerge());
             for (int i = 0; i < 20; i++) mover.TickHeight(0.1f);
-            Assert.IsTrue(mover.Emerge(0f));
+            Assert.IsTrue(mover.Emerge());
             mover.PullDown(1f);
             Assert.IsFalse(mover.IsAirborne);
             for (int i = 0; i < 11; i++) mover.TickHeight(0.1f);
             Assert.IsTrue(mover.IsAirborne);
         }
 
-        // 지상군은 요새의 기물을 노려도 옆면 앞에서 멈춰 때린다
+        // 앞뒤로 비켜 선 대상에게도 곧장 다가간다
         [Test]
-        public void MoveTo_GroundFortTarget_StopsAtSide()
+        public void MoveTo_DiagonalTarget_WalksStraight()
         {
-            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, 3f);
-            FakeTarget target = new FakeTarget(new Vector3(6f, 0f, 0f), 0f);
-            Assert.IsFalse(mover.MoveTo(target, 1f, 1f));
-            for (int i = 0; i < 10; i++) mover.MoveTo(target, 1f, 1f);
-            Assert.IsTrue(mover.MoveTo(target, 1f, 1f));
-            target.Clear();
-            Assert.AreEqual(2.9f, body.position.x, 0.02f);
+            UnitMover mover = new GroundMover(body, 0f);
+            mover.MoveTo(new FakeTarget(new Vector3(6f, 0f, 6f)), 1f, 1f);
+            Assert.AreEqual(1f, body.position.magnitude, 0.001f);
+            Assert.AreEqual(body.position.x, body.position.z, 0.001f);
         }
 
-        // 요새를 때릴 때 근접 병사는 붙고, 사거리가 긴 병사는 근접 사거리를 넘는 만큼 떨어져 멈춘다
-        [TestCase(2f, 0.1f)]
-        [TestCase(3f, 0.1f)]
-        [TestCase(6f, 3f)]
-        [TestCase(9f, 6f)]
-        public void MoveTo_FortTarget_KeepsRangeDistance(float range, float expected)
+        // 사거리의 80% 거리까지 다가가 멈추고 때릴 수 있다
+        [TestCase(1f, 0.8f)]
+        [TestCase(6f, 4.8f)]
+        public void MoveTo_Target_StopsWithinRange(float range, float expected)
         {
-            const float SIDE_X = 20f;      // 요새 옆면 자리 (m)
+            const float SIDE_X = 20f;      // 대상 자리 (m)
             const float WALK_STEP = 1f;    // 한 번에 걷는 거리 (m)
-            UnitMover mover = new GroundMover(body, 0f, Vector3.zero, SIDE_X);
-            FakeTarget target = new FakeTarget(new Vector3(SIDE_X, 0f, 0f), 0f);
+            UnitMover mover = new GroundMover(body, 0f);
+            FakeTarget target = new FakeTarget(new Vector3(SIDE_X, 0f, 0f));
             for (float walked = 0f; walked < SIDE_X; walked += WALK_STEP) mover.MoveTo(target, range, WALK_STEP);
-            bool isInReach = mover.MoveTo(target, range, WALK_STEP);
-            target.Clear();
-            Assert.IsTrue(isInReach);
+            Assert.IsTrue(mover.MoveTo(target, range, WALK_STEP));
             Assert.AreEqual(expected, SIDE_X - body.position.x, 0.02f);
         }
 
-        // 공중군은 대상까지 날아가되 노리는 지점이 낮아도 갑판 아래로 내려가지 않는다
+        // 공중군은 땅에 있는 병사를 때리러 내려온다
         [Test]
-        public void MoveTo_AirLowTarget_StaysAboveDeck()
+        public void MoveTo_AirGroundTarget_Dives()
         {
-            UnitMover mover = new AirMover(body, 0f, 1.6f);
-            FakeTarget target = new FakeTarget(new Vector3(6f, 0f, 0f), 0.6f);
+            const float DIVE_HEIGHT = 0.3f;   // 지상군과 싸울 때 떠 있는 높이 (m)
+            UnitMover mover = new AirMover(body, 0f);
+            FakeTarget target = new FakeTarget(new Vector3(6f, 0f, 0f));
             for (int i = 0; i < 50; i++)
             {
                 mover.MoveTo(target, 1f, 1f);
                 mover.TickHeight(0.1f);
             }
-            target.Clear();
-            Assert.AreEqual(5.4f, body.position.x, 0.02f);
-            Assert.AreEqual(1.6f, body.position.y, 0.11f);
+            Assert.AreEqual(DIVE_HEIGHT, body.position.y, 0.11f);
         }
 
-        // 자리와 노릴 높이만 가진 가짜 대상
+        // 땅에 선 가짜 대상
         private class FakeTarget : ITargetable
         {
-            public Transform TargetPoint { get; }
+            public Transform TargetPoint => null;
             public Vector3 Position { get; }
             public bool IsTargetable => true;
+            public bool IsAirborne => false;
 
-            // 노릴 지점을 그 높이에 만든다
-            public FakeTarget(Vector3 position, float aimHeight)
+            // 설 자리를 받는다
+            public FakeTarget(Vector3 position)
             {
                 Position = position;
-                TargetPoint = new GameObject("Aim").transform;
-                TargetPoint.position = position + Vector3.up * aimHeight;
-            }
-
-            // 만든 노릴 지점을 지운다
-            public void Clear()
-            {
-                Object.DestroyImmediate(TargetPoint.gameObject);
             }
         }
     }

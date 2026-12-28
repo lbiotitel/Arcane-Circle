@@ -29,6 +29,13 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 1a716b2f4b79c0f49b2f46a25bd46bf3
+    m_Address: Data/Status/Flee
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1aba12a3e71f5be4dbd5d49dd665625c
     m_Address: Data/Status/Plague
     m_ReadOnly: 0
@@ -36,8 +43,36 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 1bb715538802e524aa6c5e19ee5adfc5
+    m_Address: Data/Status/Lure
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1dcc0f2c144fff2489ab9ac285635e20
+    m_Address: Data/Status/Taunt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 270eeaade09870c46807435b01ae2813
+    m_Address: Data/Status/Root
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 307c66607e39cf44496a7c65ce252490
     m_Address: Data/Status/Acid
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e1b3add9fb263d459e8e3634b671649
+    m_Address: Data/Status/Down
     m_ReadOnly: 0
     m_SerializedLabels:
     - Status

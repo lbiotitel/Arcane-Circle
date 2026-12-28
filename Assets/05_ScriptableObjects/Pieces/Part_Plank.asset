@@ -15,7 +15,7 @@ MonoBehaviour:
   id: plank
   displayName: "\uD310\uC790"
   grade: 0
-  description: "\uB9C8\uCC28 \uBC14\uB2E5\uC744 \uB113\uD78C\uB2E4 (1\uCE78)"
+  description: "\uC131 \uBC14\uB2E5\uC744 \uB113\uD78C\uB2E4 (1\uCE78)"
   price: 1
   prefab: {fileID: 0}
   faction: 0
@@ -26,13 +26,14 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 0
   stats: []
   passives: []
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels: []
   references:

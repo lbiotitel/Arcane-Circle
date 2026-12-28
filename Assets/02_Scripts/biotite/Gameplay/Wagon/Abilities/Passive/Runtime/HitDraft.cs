@@ -7,9 +7,8 @@ namespace WagonSystem
 
         public double Rate { get; set; }                    // 받는 피해에 곱할 배율 (기물만)
 
-        public PlacedPart Guardian { get; set; }            // 피해를 나눠 받을 기물, 없으면 null (기물만)
-        public double GuardRatio { get; set; }              // 나눠 받을 비율
-
+        public bool IsFirst { get; set; }                   // 처음 맞는 것인지 (병사만)
+        public bool IsBlocked { get; set; }                 // 피해를 튕겨내는지 (병사만)
         public bool IsSurviving { get; set; }                  // 쓰러질 피해를 한 번 체력 1로 버티는지 (병사만)
 
         /// <summary>새 피해를 적고 지난 피해에서 고친 것을 지운다.</summary>
@@ -18,9 +17,9 @@ namespace WagonSystem
         {
             Target = target;
             Rate = 1d;
-            Guardian = null;
-            GuardRatio = 0d;
             IsSurviving = false;
+            IsFirst = false;
+            IsBlocked = false;
         }
     }
 

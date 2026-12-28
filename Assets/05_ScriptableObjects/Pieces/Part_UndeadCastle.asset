@@ -26,25 +26,25 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 50
   stats:
   - type: 26
     modType: 0
-    value: 2
+    value: 3
   passives: []
   abilities:
-  - trigger: 3
+  - trigger: 35
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,19 +54,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 5
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483754
+    - rid: 5861278334631281149
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 1
   levelModels:
   - {fileID: 3449147019777860618, guid: a2e3017d78175884b8649a4ef4428e27, type: 3}
@@ -74,12 +81,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 2
+      baseValue: 3
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 2.5
+      baseValue: 1.25
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -105,7 +112,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483754
+    - rid: 5861278334631281149
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -116,5 +123,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 1
-        ratio: 0
+        amount: 0
+        ratio: 0.02

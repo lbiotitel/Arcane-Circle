@@ -34,34 +34,34 @@ MonoBehaviour:
   hp: 20
   stats: []
   passives:
-  - area: 0
-    kinds: 02000000
+  - area: 4
+    kinds: 
     tags: 
     grades: 
     nameKey: 
     isDuplicatesOnly: 0
     isPriciestOnly: 0
     per:
-      source: 0
-      kind: 0
+      source: 3
+      kind: 2
       tag: 0
       status: 0
       nameKey: 
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168865
+    - rid: 5861278334631280961
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7865502929748651880, guid: 6bb6df242fa724447b3339093b72f472, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168865
+    - rid: 5861278334631280961
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:

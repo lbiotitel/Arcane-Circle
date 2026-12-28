@@ -29,6 +29,13 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 1}
+  - {x: 1, y: -1}
+  - {x: 2, y: 0}
   hp: 40
   stats: []
   passives: []
@@ -41,10 +48,9 @@ MonoBehaviour:
     isStatusFiltered: 1
     triggerStatus: 1
     every: 10
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,28 +60,35 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 4
-    targetKinds: 
+    repeats: 0
+    targetArea: 0
+    targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448709
-    - rid: 5861278071001448710
+    - rid: 5861278334631281399
+    - rid: 5861278334631281400
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1080246163164943421, guid: e1eabbc6c0a845b428860465db6ecd17, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448709
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281399
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -85,10 +98,14 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        mode: 0
-        amount: 3
-    - rid: 5861278071001448710
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+        status: 3
+        place: 0
+        burnMultiplier: 0.5
+        duration: 0
+        pick: 0
+        stacks: 1
+    - rid: 5861278334631281400
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -98,5 +115,6 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        mode: 1
-        amount: 1
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

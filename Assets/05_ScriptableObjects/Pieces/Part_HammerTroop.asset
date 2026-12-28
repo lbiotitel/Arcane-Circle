@@ -27,11 +27,12 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 30
   stats: []
   passives: []
   abilities:
-  - trigger: 4
+  - trigger: 1
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -39,10 +40,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 5
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -52,50 +52,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 2
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095867
-  - trigger: 6
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 12
-    energyCost: 3.5
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278118620168398
+    - rid: 5861278334631281208
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 636350576036997599, guid: a5a51dfddada4494986271eeb18b3f7c, type: 3}
@@ -113,7 +89,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 2
+      baseValue: 1.2
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -133,7 +109,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 4.5
+      baseValue: 13.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -142,9 +118,13 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
-  unitSquad: 3
-  unitLifetime: 24
+  unitSquad: 10
   unitAnimator: {fileID: 22100000, guid: 4804bc77afd9a6c40924985141c22650, type: 2}
   unitMove: 0
   unitScale: 1
@@ -152,7 +132,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095867
+    - rid: 5861278334631281208
       type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -163,23 +143,9 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        status: 3
-        place: 0
-        burnMultiplier: 0.5
-        duration: 0
+        status: 20
+        place: 7
+        burnMultiplier: 0
+        duration: 1
         pick: 0
         stacks: 1
-    - rid: 5861278118620168398
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0

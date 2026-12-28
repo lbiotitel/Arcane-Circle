@@ -130,7 +130,7 @@ namespace EditorTools.PieceSheet
             SetList(serialized.FindProperty("shape"), row.Shape.Count, (element, i) => element.vector2IntValue = row.Shape[i]);
             if (row.Stars != null) SetList(serialized.FindProperty("stars"), row.Stars.Count, (element, i) => element.vector2IntValue = row.Stars[i]);
             if (stats.Hp.HasValue) serialized.FindProperty("hp").floatValue = stats.Hp.Value;
-            if (piece.Abilities.Count == (piece.Action != null ? 1 : 0) && piece.Passives.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
+            if (piece.Abilities.Count == 0 && piece.Passives.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else if (row.Kind != EWagonPartKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
             WagonPartData sample = FindSample(samples, row.Faction, piece.GetType(), null);
@@ -141,7 +141,7 @@ namespace EditorTools.PieceSheet
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        /// <summary>포탑 공격 수치·행동력·타워 여부를 쓰고, 공격이 비었으면 같은 종족 포탑의 것을 빌린다.</summary>
+        /// <summary>포탑 공격 수치·타워 여부를 쓰고, 공격이 비었으면 같은 종족 포탑의 것을 빌린다.</summary>
         /// <param name="serialized">포탑 데이터</param>
         /// <param name="row">시트 줄</param>
         /// <param name="stats">읽은 수치</param>
@@ -154,7 +154,6 @@ namespace EditorTools.PieceSheet
             if (stats.AttackSpeed.HasValue) SetStat(list, EStatType.AttackSpeed, stats.AttackSpeed.Value);
             if (stats.Range.HasValue) SetStat(list, EStatType.AttackRange, stats.Range.Value);
             if (!stats.Attack.HasValue) warnings.Add($"{row.Id}: 공격력을 못 읽음 '{row.Stats}'");
-            serialized.FindProperty("energyCost").floatValue = row.Energy;
             serialized.FindProperty("isTower").boolValue = row.IsTower;
             SerializedProperty attack = serialized.FindProperty("attack");
             if (attack.objectReferenceValue != null) return;
@@ -162,7 +161,7 @@ namespace EditorTools.PieceSheet
             if (sample != null) attack.objectReferenceValue = SkillAssetCopier.Copy(sample.Attack, serialized.targetObject.name.Replace("Part_", string.Empty));
         }
 
-        /// <summary>막사 소환 수치·이동·행동력을 쓰고, 병사 평타가 비었으면 같은 종족 막사의 것을 복사하고 모습은 빌린다.</summary>
+        /// <summary>막사의 병사 수·크기·이동을 쓰고, 병사 평타가 비었으면 같은 종족 막사의 것을 복사하고 모습은 빌린다.</summary>
         /// <param name="serialized">막사 데이터</param>
         /// <param name="row">시트 줄</param>
         /// <param name="stats">읽은 수치</param>
@@ -170,7 +169,6 @@ namespace EditorTools.PieceSheet
         /// <param name="warnings">못 맞춘 것을 적을 목록</param>
         private static void ApplyBarracks(SerializedObject serialized, PieceSheetRow row, PieceStats stats, List<WagonPartData> samples, List<string> warnings)
         {
-            SetAction(serialized.FindProperty("abilities"), stats.UnitCooldown, row.Energy);
             if (stats.UnitSquad.HasValue) serialized.FindProperty("unitSquad").intValue = stats.UnitSquad.Value;
             serialized.FindProperty("unitScale").floatValue = stats.UnitScale ?? 1f;
             SerializedProperty move = serialized.FindProperty("unitMove");
@@ -183,23 +181,6 @@ namespace EditorTools.PieceSheet
             if (sample == null) return;
             if (attack.objectReferenceValue == null) attack.objectReferenceValue = SkillAssetCopier.Copy(sample.UnitAttack, "Unit_" + serialized.targetObject.name.Replace("Part_", string.Empty));   // 빌리지 않고 복사한다
             if (animator.objectReferenceValue == null) animator.objectReferenceValue = sample.UnitAnimator;
-        }
-
-        /// <summary>막사의 본 행동(소환) 능력을 새 간격과 행동력으로 바꾼다.</summary>
-        /// <param name="abilities">능력 목록</param>
-        /// <param name="interval">시트의 "N초마다", 없으면 다른 능력으로만 부르게 소환을 뺀다</param>
-        /// <param name="energy">준비하는 동안 나눠 쓸 행동력</param>
-        private static void SetAction(SerializedProperty abilities, float? interval, float energy)
-        {
-            int index = 0;
-            while (index < abilities.arraySize && !((TriggerAbility)abilities.GetArrayElementAtIndex(index).boxedValue).IsAction) index++;
-            if (!interval.HasValue)
-            {
-                if (index < abilities.arraySize) abilities.DeleteArrayElementAtIndex(index);
-                return;
-            }
-            if (index == abilities.arraySize) abilities.InsertArrayElementAtIndex(index);
-            abilities.GetArrayElementAtIndex(index).boxedValue = new TriggerAbility(interval.Value, energy, new ActNowEffect());
         }
 
         /// <summary>빌려 올 기물을 같은 종족에서 먼저, 없으면 아무 종족에서 찾는다.</summary>

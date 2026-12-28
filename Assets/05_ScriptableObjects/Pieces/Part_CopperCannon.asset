@@ -15,7 +15,7 @@ MonoBehaviour:
   id: copper_cannon
   displayName: "\uAD6C\uB9AC \uB300\uD3EC"
   grade: 0
-  description: "\uB9C8\uCC28\uC758 \uC9D0\uCE78 \uD558\uB098\uB9C8\uB2E4: \uACF5\uACA9\uB825
+  description: "\uC131\uC758 \uC9D0\uCE78 \uD558\uB098\uB9C8\uB2E4: \uACF5\uACA9\uB825
     +10%"
   price: 2
   prefab: {fileID: 0}
@@ -27,6 +27,7 @@ MonoBehaviour:
   tags: 0100000005000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives:
@@ -49,8 +50,8 @@ MonoBehaviour:
     - rid: 5861278118620168683
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1550686165710285331, guid: 8b106bd96f388c147968dc768115b602, type: 3}
@@ -58,12 +59,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 4.5
+      baseValue: 5.4
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.699999988079071
+      baseValue: 0.45
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -73,7 +74,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.2
+  energyCost: 1.45
   role: 1
   isTower: 0
   references:

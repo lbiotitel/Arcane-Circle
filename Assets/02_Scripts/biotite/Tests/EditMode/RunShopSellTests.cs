@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace RunSystem.Tests
 {
-    // 상점 되팔기: 값 계산, 창고·마차 판매, 성과 판자 거절
+    // 상점 되팔기: 값 계산, 창고·성 판매, 성과 판자 거절
     public class RunShopSellTests
     {
         private WagonPartData piece;
@@ -67,7 +67,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(17d, wallet.Get(ECurrencyType.Gold));
         }
 
-        // 타워는 마차에서도 창고에서도 팔 수 없다
+        // 타워는 성에서도 창고에서도 팔 수 없다
         [Test]
         public void TrySell_Tower_ReturnsFalse()
         {

@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: "\uC6D0\uD0C1\uC758 \uAE30\uC0AC\uB4E4"
   grade: 4
   description: "\uBD80\uB300\uB9C8\uB2E4 \uC11C\uB85C \uB2E4\uB978 \uC601\uC6C5 3\uBA85
-    \uC18C\uD658 ; \uB9C8\uCC28\uC5D0 \uC774\uB984\uC774 \uB2E4\uB978 \uB9C9\uC0AC
-    \uD558\uB098\uB9C8\uB2E4: \uC601\uC6C5 \uACF5\uACA9\uB825 +20%"
+    \uC18C\uD658 ; \uC131\uC5D0 \uC774\uB984\uC774 \uB2E4\uB978 \uB9C9\uC0AC \uD558\uB098\uB9C8\uB2E4:
+    \uC601\uC6C5 \uACF5\uACA9\uB825 +20%"
   price: 10
   prefab: {fileID: 0}
   faction: 5
@@ -33,6 +33,7 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 1, y: 1}
   - {x: 2, y: 1}
+  stars: []
   hp: 80
   stats: []
   passives:
@@ -52,22 +53,21 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168803
+    - rid: 5861278334631280889
   abilities:
-  - trigger: 6
+  - trigger: 36
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 20
-    energyCost: 8
+    every: 1
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
-      check: 0
+      check: 17
       value: 0
       unitPiece: {fileID: 0}
       unitName: 
@@ -75,19 +75,100 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 3
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631280890
+  - trigger: 36
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 17
+      value: 2
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 3
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631280891
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 17
+      value: 1
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
-    isQuiet: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278118620168436
+    - rid: 5861278334631280892
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8815971416543146433, guid: 95533abe5c0723e4d9c59585e2ed968b, type: 3}
@@ -105,7 +186,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 2.5
+      baseValue: 1.4
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -125,7 +206,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 75.5999984741211
+      baseValue: 453.6
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -134,18 +215,33 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
   unitSquad: 3
-  unitLifetime: 20
   unitAnimator: {fileID: 22100000, guid: 27932c374aca70044b1f1c0a69c532af, type: 2}
   unitMove: 0
-  unitScale: 1.2
+  unitScale: 1.4
   unitIcon: {fileID: 2035293822, guid: c517ae656746fb842a422182dddaf63f, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168436
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280889
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 6
+          modType: 1
+          value: 0.2
+        receiver: 1
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278334631280890
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -155,17 +251,45 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
-    - rid: 5861278118620168803
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+        stat:
+          type: 39
+          modType: 2
+          value: -0.2
+        duration: 0.98
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278334631280891
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
         stat:
           type: 6
           modType: 1
           value: 0.2
-        receiver: 0
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
+        duration: 0.98
+        isWholeRun: 0
+        max: 0.2
+    - rid: 5861278334631280892
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 3
+        damageMultiplier: 1
+        radius: 0.7
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.4

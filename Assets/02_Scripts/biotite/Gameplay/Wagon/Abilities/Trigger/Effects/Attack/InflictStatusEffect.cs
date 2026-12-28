@@ -11,12 +11,14 @@ namespace WagonSystem
     public enum EStatusPlace
     {
         Target,         // 맞은 대상 (맞았을 때면 공격자)
-        EnemyFront,     // 적 앞줄 기물
+        EnemyFront,     // 적 앞줄 병사
         EnemyTurrets,   // 모든 적 포탑
         EnemyAll,       // 모든 적 기물
         Source,         // 사건을 일으킨 기물 (적 기물이 발동했을 때 그 기물)
         EnemyPicked,    // 기준으로 고른 적 기물 하나
-        EnemyUnit,      // 맞은 적 병사, 병사가 아니면 무작위 적 병사 하나
+        EnemyUnit,      // 맞은 적 병사, 없으면 무작위 적 병사 하나
+        Receivers,      // 능력이 고른 병사나 기물
+        EnemyStrongest,   // 체력이 가장 많은 적 병사 하나
     }
 
     // 맞은 대상이나 적 기물에게 상태이상을 건다
@@ -26,7 +28,7 @@ namespace WagonSystem
         [SerializeField] private EStatus status;   // 걸 상태이상 종류
         [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄·모든 적 등)
         [ShowIf(nameof(status), EStatus.Burn, EStatus.Poison)]
-        [SerializeField, Min(0f)] private double burnMultiplier = 0.5d;   // 화상·독 1겹의 초당 피해, 마차 공격력에 곱할 배율
+        [SerializeField, Min(0f)] private double burnMultiplier = 0.5d;   // 화상·독 1겹의 초당 피해, 성 공격력에 곱할 배율
         [SerializeField, Min(0f)] private float duration;                 // 지속 시간 (초), 0이면 상태이상 데이터를 따른다
         [ShowIf(nameof(place), EStatusPlace.EnemyPicked)]
         [SerializeField] private EPick pick;                              // 고른 적 기물 하나에 걸 때의 기준
@@ -34,18 +36,18 @@ namespace WagonSystem
 
         public string Name => StatusStyle.GetName(status);
         public override bool IsOpponentTargeted => place == EStatusPlace.Target;
+        public override bool IsTargetShown => place == EStatusPlace.Receivers;
 
         /// <summary>남아 있는 대상에게 상태이상을 걸고 알린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            StatContainer stats = context.WagonController.Wagon.Stats;
+            StatContainer stats = context.WagonController.Castle.Stats;
             double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * burnMultiplier * context.Scale;
             EStatType stackStat = StatusFactory.Get(status).StackStat;
             int maxStacks = stackStat == EStatType.None ? 0 : (int)context.Team.MaxStat(stackStat);
-            foreach (IStatusTarget target in CollectTargets(context))
+            foreach (IStatusTarget taker in CollectTargets(context))
             {
-                IStatusTarget taker = Redirect(context.Rival, target);
                 if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks, maxStacks)) continue;
                 context.EnqueueEvent(ETrigger.StatusApplied, taker.Position, taker, status: status);
             }
@@ -58,10 +60,12 @@ namespace WagonSystem
         {
             List<IStatusTarget> targets = new List<IStatusTarget>();
             if (place == EStatusPlace.Target) targets.Add(context.Target);
-            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Wagon.Lineup.GetFrontRow());
+            else if (place == EStatusPlace.Receivers) targets.AddRange(context.Receivers);
+            else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Army.FindFrontUnits());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
-            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Wagon.Lineup.Pick(pick));
+            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Castle.Lineup.Pick(pick));
             else if (place == EStatusPlace.EnemyUnit) targets.Add(PickUnit(context));
+            else if (place == EStatusPlace.EnemyStrongest) targets.Add(context.WagonController.Army.HostileField.FindAimed(EAim.Strongest, context.Position, float.PositiveInfinity));
             else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
             else foreach (PartBody body in context.Rival.Bodies) if (body.PartAction is Turret) targets.Add(body);
             return targets;
@@ -72,29 +76,10 @@ namespace WagonSystem
         /// <returns>적 병사, 없으면 null</returns>
         private static Unit PickUnit(TriggerContext context)
         {
-            if (context.Target is Unit hit && IsFoe(hit)) return hit;
+            if (context.Target is Unit hit && UnitArmy.IsFighting(hit)) return hit;
             List<Unit> foes = new List<Unit>();
-            foreach (Unit unit in context.Hostile.Army.Alive) if (IsFoe(unit)) foes.Add(unit);
+            foreach (Unit unit in context.Hostile.Army.Alive) if (UnitArmy.IsFighting(unit)) foes.Add(unit);
             return foes.Count > 0 ? foes[Random.Range(0, foes.Count)] : null;
-        }
-
-        /// <summary>아직 적으로 싸우는 병사인지 확인한다 (이미 우리 편이 된 병사는 뺀다).</summary>
-        /// <param name="unit">병사</param>
-        /// <returns>적인지</returns>
-        private static bool IsFoe(Unit unit)
-        {
-            return unit != null && unit.IsTargetable && !unit.IsTurned;
-        }
-
-        /// <summary>상태이상을 대신 받아 줄 기물이 있으면 그 기물로 바꾼다.</summary>
-        /// <param name="team">걸릴 쪽</param>
-        /// <param name="target">걸 대상</param>
-        /// <returns>실제로 걸릴 대상</returns>
-        private static IStatusTarget Redirect(DuelTeam team, IStatusTarget target)
-        {
-            if (!(target is PartBody body)) return target;
-            PlacedPart taker = body.EffectAccount.RedirectStatus();
-            return taker != null ? team.FindBody(taker) : target;
         }
 
         /// <summary>효과를 문구로 쓴다.</summary>
@@ -117,9 +102,9 @@ namespace WagonSystem
                 EStatusPlace.EnemyAll => "모든 적 기물에 ",
                 EStatusPlace.Source => "그 적 기물에 ",
                 EStatusPlace.EnemyUnit => "적 병사 1명에 ",
+                EStatusPlace.EnemyStrongest => "체력이 가장 많은 적 병사에 ",
                 EStatusPlace.EnemyPicked => pick switch
                 {
-                    EPick.Weakest => "체력이 가장 낮은 적 기물에 ",
                     EPick.Priciest => "가장 비싼 적 기물에 ",
                     _ => "무작위 적 기물에 ",
                 },

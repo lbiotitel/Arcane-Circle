@@ -29,6 +29,7 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 40
   stats: []
   passives: []
@@ -41,10 +42,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 15
-    energyCost: 0
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    countBy: 0
+    maxTimes: 1
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,26 +54,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 4
-    targetKinds: 
+    repeats: 0
+    targetArea: 5
+    targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095613
+    - rid: 5861278334631280856
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4519534230462010885, guid: ae83395b448ddc740948878a7ca80d5d, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095613
+    - rid: 5861278334631280856
       type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -84,9 +91,16 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        mode: 0
-        unitPiece: {fileID: 11400000, guid: 1c88999884a99774591f2212628a1ac3, type: 2}
-        unitName: "\uC232 \uC815\uB839"
-        count: 5
+        mode: 3
+        unitPiece: {fileID: 0}
+        unitName: 
+        count: 0
         size: 1
         strength: 1
+        share: 0.3
+        place: 0
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

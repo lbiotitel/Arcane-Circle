@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 
 namespace WagonSystem
 {
-    // 막사가 부른 작은 병사, 정해진 시간 동안 고른 대상에게 다가가 때린다 (이동은 UnitMover, 대상은 UnitTargeting, 공격은 UnitAttacker가 맡고, UnitVisual이 이 병사를 보고 그린다)
+    // 막사나 능력이 내보낸 병사, 줄을 섰다가 돌격해 쓰러질 때까지 고른 대상에게 다가가 때린다 (이동은 UnitMover, 대상은 UnitTargeting, 공격은 UnitAttacker가 맡고, UnitVisual이 이 병사를 보고 그린다)
     public class Unit : Entity, IPartAttacker, IStatusTarget
     {
         [SerializeField] private Transform hand;   // 공격 이펙트가 나오는 몸 앞
@@ -20,6 +20,7 @@ namespace WagonSystem
         public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
         public PartBody OwnerBody { get; set; }              // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
         public bool IsMain { get; private set; }               // 막사가 부대로 내보낸 병사인지
+        public int Order { get; set; }                         // 부대에서 몇 번째로 섰는지 (0부터)
         public IStatusTarget Striker => this;                  // 가시·반사는 병사 자신이 받는다
 
         public StatContainer BonusStats { get; private set; }  // 내보낸 막사가 주는 보너스, 없으면 null (바뀌면 다시 가져온다)
@@ -27,64 +28,93 @@ namespace WagonSystem
         private StatusStatApplier statusStats;                  // 상태이상을 스탯에 거는 연결
         public StatBoosts Boosts { get; } = new StatBoosts();   // 능력으로 이 병사만 받은 강화
         private readonly object statSource = new object();
-        private float ActionSpeed => (float)Stats.GetValue(EStatType.ActionSpeed);   // 상태이상에 걸려 느려지는 배율
-        protected override double DamageTakenRate => Stats.GetValue(EStatType.DamageTaken);
-        public double HpScale => 1d;   // 병사 체력은 시트 값 그대로 쓴다
+        private float ActionSpeed => (float)(Stats.GetValue(EStatType.ActionSpeed) * (OwnerBody != null ? OwnerBody.Speed : 1d));   // 움직이고 때리는 속도 배율 (상태이상 × 막사 속도)
+        private bool isShot;                                    // 지금 맞는 것이 원거리 공격인지
+        protected override double DamageTakenRate => Stats.GetValue(EStatType.DamageTaken) * (castle != null ? castle.DamageScale : 1d) * (isShot ? Stats.GetValue(EStatType.RangedTaken) : 1d);
 
         private UnitMover mover;
-        public bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
+        public override bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
         private float MoveSpeed => (float)Stats.GetValue(EStatType.MoveSpeed);   // 걷거나 날아가는 속도 (m/초)
         public bool IsWalker => mover.IsWalker;              // 땅을 걷는 병사인지
         public bool IsWalking { get; private set; }    // 땅을 걸어 다가가는 중인지
         public Vector3 Facing => mover.Facing;         // 바라볼 방향
+        public bool IsLinedUp => !mover.IsHolding || mover.IsInLine;   // 줄 자리에 섰는지 (줄 서지 않는 병사면 항상 참)
+
+        private const float KNOCKBACK_DISTANCE = 1.2f;   // 넉백에 밀려나는 거리 (m)
+        private const float GIANT_SIZE = 1.6f;           // 이 크기 배율부터 거대 병사로 다룬다
+        public float Size { get; private set; } = 1f;  // 크기 배율
+        public bool IsGiant => Size >= GIANT_SIZE;     // 밀리지 않고 여럿에게 맞아도 흔들리지 않는 병사인지
 
         private UnitTargeting targeting;
+        public const float MELEE_RANGE = 3f;                   // 사거리가 이만큼까지면 근접 병사다 (m)
         public float Range => (float)Stats.GetValue(EStatType.AttackRange);   // 공격이 닿는 거리 (m)
+        public bool IsRanged => Range > MELEE_RANGE;           // 멀리서 때리는 병사인지
+        public ITargetable Target { get; private set; }   // 지금 때리러 가는 대상
         private UnitAttacker attacker;
         public event Action OnAttacked;   // 평타를 때림
+        public bool IsAttacking { get; set; }   // 공격 동작이 아직 안 끝났는지, 끝날 때까지 걷지 않는다 (UnitVisual이 적는다)
 
+        private EDuelSide side;                      // 내보낸 성의 진영
         public bool IsTurned { get; private set; }    // 매혹되어 상대편으로 싸우는 중인지
+        public bool IsEnemy => (side == EDuelSide.Enemy) != IsTurned;   // 지금 적 편으로 싸우는지
         public event Action<Unit> OnSideChanged;     // 상대편이 되거나 돌아옴
 
-        private float lifeLeft;
-        public bool IsExpired => lifeLeft <= 0f || IsDead;
-
-        public const double ELITE_STRENGTH = 2d;   // 정예가 되면 곱할 배율
-        private bool isElite;
+        private double baseStrength = 1d;            // 나올 때 공격력·체력 배율
         public double Strength { get; private set; } = 1d;   // 공격력·체력 배율
-        public event Action OnPromoted;              // 정예가 됨
-        public event Action<Unit> OnBoosted;         // 정예가 되거나 강화가 붙거나 끝나 스탯을 다시 걸어야 함
+        public event Action<float> OnGrown;          // 몸이 커지거나 작아짐 (곱할 크기)
+        public event Action<Unit> OnBoosted;         // 변신하거나 강화가 붙거나 끝나 스탯을 다시 걸어야 함
 
+        private Castle castle;                                 // 방어 효과를 나눠 주는 우리 성
+        public event Action<Unit> OnEvaded;                    // 공격을 피함
+        public double Shield => Stats.GetValue(EStatType.Shield);   // 남은 보호막
+        private bool isPierced;                                // 지금 맞는 것이 보호막을 무시하는지
+        private readonly HealDraft healDraft = new HealDraft();   // 이번 회복, 회복할 때마다 다시 적는다
         private readonly HitDraft hitDraft = new HitDraft();   // 이번 피해, 맞을 때마다 다시 적는다
+        private bool isHit;               // 한 번이라도 맞았는지
         private bool isStandUsed;         // 쓰러질 피해를 이미 버텼는지
+        private bool isGuardUsed;         // 옆 병사의 피해를 이미 대신 받았는지
+        public bool CanGuard => !isGuardUsed && Stats.GetValue(EStatType.Guard) > 0d;   // 옆 병사가 쓰러질 피해를 대신 받을 수 있는지
+        public Func<Unit, Unit> FindGuard { get; set; }   // 이 병사를 대신해 맞아 줄 옆 병사를 찾는 방법
+        private const double HALF_HP = 0.5d;
+        private bool isHalved;            // 체력이 절반 아래로 내려간 적이 있는지
+        public event Action<Unit> OnHalved;     // 체력이 처음으로 절반 아래가 됨
+
+        public bool IsRevived { get; set; }                  // 되살아난 병사인지, 다시 되살아나지 않는다
+        private float lifeLeft = float.PositiveInfinity;     // 저절로 쓰러질 때까지 (초)
+        private Action onLanded;                             // 던져진 뒤 내려앉으면 할 일
+
         public event Action OnFell;     // 쓰러져 싸움을 멈춤
 
         #region 준비와 정리
 
-        /// <summary>내보낸 마차의 편이 되고, 막사 기물의 평타·공격 거리·싸우는 시간으로 스탯과 시전기를 만든다.</summary>
-        /// <param name="owner">내보낸 마차</param>
+        /// <summary>내보낸 성의 편이 되고, 막사 기물의 평타·공격 거리로 스탯과 시전기를 만든다.</summary>
+        /// <param name="owner">내보낸 성</param>
         /// <param name="ownerSide">싸우는 진영</param>
         /// <param name="part">내보낸 기물</param>
         /// <param name="piece">병사 정보를 가진 막사 기물</param>
         /// <param name="bonuses">막사가 주는 보너스, 없으면 null</param>
-        /// <param name="targets">노릴 상대 전투원 목록</param>
+        /// <param name="rivals">노릴 상대 진영</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
+        /// <param name="size">크기 배율</param>
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public void Init(Entity owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, IReadOnlyList<Entity> targets, bool isMain, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
+        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
         {
+            castle = owner;
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
+            side = ownerSide;
             Part = part;
             this.effectBank = effectBank;
             Piece = piece;
             BonusStats = bonuses;
-            targeting = new UnitTargeting(this, targets);
+            targeting = new UnitTargeting(this, rivals);
             attacker = new UnitAttacker(this, duelEventQueue, ownerSide);
             IsMain = isMain;
+            Size = size;
             Strength = strength;
-            lifeLeft = piece.UnitLifetime;
+            baseStrength = strength;
             InitStats(piece.UnitStats);
             statusStats = new StatusStatApplier(Status, Stats);
             Boosts.OnChanged += HandleBoostsChanged;
@@ -119,8 +149,8 @@ namespace WagonSystem
 
         #region 스탯과 강화
 
-        /// <summary>막사·마차가 주는 스탯을 다시 건다.</summary>
-        /// <param name="bonuses">걸 스탯 (막사 자기 스탯·이웃 보너스·마차 성장분)</param>
+        /// <summary>막사·성이 주는 스탯을 다시 건다.</summary>
+        /// <param name="bonuses">걸 스탯 (막사 자기 스탯·이웃 보너스·성 성장분)</param>
         public void Configure(IReadOnlyList<StatModifier> bonuses)
         {
             double hp = Hp;
@@ -155,44 +185,82 @@ namespace WagonSystem
             OnBoosted?.Invoke(this);
         }
 
-        /// <summary>정예가 되어 커지고 공격력·체력이 오르며 체력을 가득 채운다 (한 번만).</summary>
-        public void Promote()
+        /// <summary>체력 비율은 그대로 두고 공격력·체력과 크기를 바꾼다.</summary>
+        /// <param name="bonus">나올 때 배율에 더할 비율 (1이면 2배, 음수면 약해진다)</param>
+        /// <param name="sizeBonus">늘어날 크기 비율</param>
+        /// <param name="max">커질 수 있는 최대 배율, 0이면 제한 없음</param>
+        public void Grow(double bonus, float sizeBonus, double max)
         {
-            if (isElite) return;
-            isElite = true;
-            Strength *= ELITE_STRENGTH;
-            OnPromoted?.Invoke();
+            if (IsDead || (max > 0d && Strength >= baseStrength * max)) return;
+            double ratio = Hp / MaxHp;
+            Strength += baseStrength * bonus;
+            if (max > 0d) Strength = Math.Min(Strength, baseStrength * max);
+            Size *= 1f + sizeBonus;
+            OnGrown?.Invoke(1f + sizeBonus);
             OnBoosted?.Invoke(this);
-            Refill();
+            SetHpRatio(ratio);
+        }
+
+        /// <summary>남은 체력을 최대 체력의 비율로 맞춘다.</summary>
+        /// <param name="ratio">남길 비율 (0~1)</param>
+        public void SetHpRatio(double ratio)
+        {
+            double difference = MaxHp * ratio - Hp;
+            if (difference > 0d) Stats.Increase(EStatType.Hp, difference);
+            else Stats.Decrease(EStatType.Hp, -difference);
+        }
+
+        /// <summary>정해진 시간만 싸우고 쓰러지게 한다.</summary>
+        /// <param name="seconds">싸울 시간 (초)</param>
+        public void SetLifetime(float seconds)
+        {
+            lifeLeft = seconds;
         }
 
         #endregion
 
         #region 움직이고 싸우기
 
-        /// <summary>자기 상태를 돌린 뒤, 마지막 공격을 했거나 밀리거나 멈추거나 나오는 중이 아니면 대상을 골라 다가가 때린다.</summary>
+        /// <summary>자기 상태를 돌린 뒤, 마지막 공격을 했거나 밀리거나 멈추거나 줄을 서거나 떠오르는 중이 아니면 대상을 골라 다가가 때린다.</summary>
         private void Update()
         {
             TickSelf();
+            if (mover.IsThrown)
+            {
+                TickThrow();
+                return;
+            }
             mover.TickHeight(Time.deltaTime);
             if (attacker.IsSpent)
             {
-                if (!Caster.HasPendingHit) Explode();
+                if (!Caster.HasPendingHit) Perish();
                 return;
             }
-            if (IsExpired || mover.TickKnockback(Time.deltaTime) || Status.HasFlag(EStatusFlag.StopsAction)) return;
-            float step = MoveSpeed * ActionSpeed * Time.deltaTime;
-            if (!mover.Emerge(step))
+            if (IsDead || mover.TickKnockback(Time.deltaTime) || Status.HasFlag(EStatusFlag.StopsAction)) return;
+            if (mover.IsHolding)
             {
-                SetWalking(true);
+                SetWalking(mover.March(Time.deltaTime));
                 return;
             }
-            ITargetable target = targeting.Choose();
-            if (target == null) Stop();
-            else if (Approach(target, step) && attacker.TryAttack(target, isStandUsed)) OnAttacked?.Invoke();
+            if (!mover.Emerge()) return;
+            if (Status.HasFlag(EStatusFlag.RunsAway | EStatusFlag.Lured))
+            {
+                if (!IsAttacking) Wander();
+                return;
+            }
+            ITargetable target = Target = targeting.Choose();
+            if (target == null)
+            {
+                Stop();
+                return;
+            }
+            float step = IsAttacking || Status.HasFlag(EStatusFlag.StopsMove) ? 0f : MoveSpeed * ActionSpeed * Time.deltaTime;
+            if (!Approach(target, step)) return;
+            if (target is IStatusTarget rival) attacker.Clash(rival);
+            if (attacker.TryAttack(target, isStandUsed)) OnAttacked?.Invoke();
         }
 
-        /// <summary>공격 대기·상태이상·회복·강화·남은 시간을 돌린다.</summary>
+        /// <summary>공격 대기·상태이상·회복·강화를 돌린다.</summary>
         private void TickSelf()
         {
             float frenzy = 1f + (float)(Stats.GetValue(EStatType.Frenzy) * (1d - Hp / Math.Max(1d, MaxHp)));
@@ -202,6 +270,26 @@ namespace WagonSystem
             if (regen > 0d) Heal(MaxHp * regen * Time.deltaTime);
             Boosts.Tick(Time.deltaTime);
             lifeLeft -= Time.deltaTime;
+            if (lifeLeft <= 0f && !IsDead) Perish();
+        }
+
+        /// <summary>도망치거나 홀린 방향으로 걷는다.</summary>
+        private void Wander()
+        {
+            float side = Status.HasFlag(EStatusFlag.RunsAway) ? 1f : -1f;
+            mover.Wander(GetKnockbackDirection() * (side * MoveSpeed * ActionSpeed * Time.deltaTime));
+            SetWalking(true);
+        }
+
+        /// <summary>던져진 만큼 날고, 내려앉으면 할 일을 한다.</summary>
+        private void TickThrow()
+        {
+            mover.TickThrow(Time.deltaTime);
+            if (mover.IsThrown) return;
+            targeting.Forget();
+            Action landed = onLanded;
+            onLanded = null;
+            landed?.Invoke();
         }
 
         /// <summary>대상이 없어 제자리에 멈춘다.</summary>
@@ -229,6 +317,12 @@ namespace WagonSystem
             IsWalking = mover.IsWalker && isWalking;
         }
 
+        /// <summary>줄 서기를 끝내고 싸우러 간다.</summary>
+        public void Charge()
+        {
+            mover.Charge();
+        }
+
         /// <summary>그 병사하고만 싸우게 한다.</summary>
         /// <param name="rival">결투 상대</param>
         public void Challenge(Unit rival)
@@ -237,25 +331,52 @@ namespace WagonSystem
         }
 
         /// <summary>싸울 편을 바꾼다: 그 편의 레이어를 쓰고 새 상대를 노린다.</summary>
-        /// <param name="leader">편이 될 마차</param>
-        /// <param name="targets">노릴 상대 전투원 목록</param>
-        /// <param name="sideX">걸어갈 상대 요새 옆면의 X</param>
-        public void Join(Entity leader, IReadOnlyList<Entity> targets, float sideX)
+        /// <param name="leader">편이 될 성</param>
+        /// <param name="rivals">노릴 상대 진영</param>
+        public void Join(Entity leader, RivalField rivals)
         {
             gameObject.layer = leader.gameObject.layer;
             TargetMask = leader.TargetMask;
-            targeting.SetHostiles(targets);
-            mover.SetSide(sideX);
+            targeting.SetRivals(rivals);
         }
 
         /// <summary>다른 자리로 순간이동해 그 자리에서 대상을 새로 고른다.</summary>
         /// <param name="position">옮길 자리</param>
-        /// <param name="sideX">걸어갈 상대 요새 옆면의 X</param>
-        public void Leap(Vector3 position, float sideX)
+        public void Leap(Vector3 position)
         {
             transform.position = position;
-            mover.SetSide(sideX);
             targeting.Forget();
+        }
+
+        /// <summary>포물선으로 날려 보낸다, 큰 병사는 날지 않는다.</summary>
+        /// <param name="position">내려앉을 자리</param>
+        /// <param name="landed">내려앉으면 할 일</param>
+        public void Throw(Vector3 position, Action landed)
+        {
+            if (IsDead || IsGiant || mover.IsThrown) return;
+            onLanded = landed;
+            mover.Throw(position);
+        }
+
+        /// <summary>싸우는 상대 성에서 멀어지게 민다, 큰 병사는 밀리지 않는다.</summary>
+        /// <param name="distance">밀 거리 (m), 음수면 상대 성 쪽으로 끌려간다</param>
+        public void Push(float distance)
+        {
+            if (!IsDead && !IsGiant) mover.Push(GetKnockbackDirection() * distance);
+        }
+
+        /// <summary>바라보는 쪽으로 대상을 스쳐 지나간다.</summary>
+        /// <param name="distance">지나갈 거리 (m)</param>
+        public void Dash(float distance)
+        {
+            if (!IsDead) mover.Push(Facing.normalized * distance);
+        }
+
+        /// <summary>대상에게 닿으면 한 번 더 때리게 한다.</summary>
+        /// <param name="multiplier">그 공격의 피해 배율</param>
+        public void AddStrike(double multiplier)
+        {
+            attacker.AddStrike(multiplier);
         }
 
         /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
@@ -266,7 +387,7 @@ namespace WagonSystem
         }
 
         /// <summary>자폭한 병사가 스스로 쓰러진다.</summary>
-        private void Explode()
+        public void Perish()
         {
             Receive(DamageContext.Fixed(MaxHp * 100d, null), LoseHp);
         }
@@ -287,21 +408,72 @@ namespace WagonSystem
         /// <param name="amount">회복할 양</param>
         public void Heal(double amount)
         {
-            if (!IsDead) Stats.Increase(EStatType.Hp, Math.Min(MaxHp - Hp, amount));
+            if (IsDead) return;
+            healDraft.Reset(this);
+            EffectAccount.ModifyHeal(healDraft);
+            amount *= Stats.GetValue(EStatType.HealTaken) * Math.Max(0d, 1d - healDraft.Cut);
+            Stats.Increase(EStatType.Hp, Math.Min(MaxHp - Hp, amount));
+        }
+
+        /// <summary>성의 반사로 돌려주지 못하면, 원거리인지와 보호막을 무시하는지 보고 맞는다.</summary>
+        /// <param name="context">공격 정보</param>
+        public override void TakeDamage(DamageContext context)
+        {
+            if (TryReflect(context)) return;
+            isShot = context.Attacker != null && context.Attacker is not Unit { IsRanged: false };
+            isPierced = context.Attacker is IPartAttacker attacker && effectBank.Of(attacker.Part).Get(EStatType.Piercing) > 0d;
+            base.TakeDamage(context);
+            isShot = false;
+            isPierced = false;
+        }
+
+        /// <summary>성의 반사 확률이 되면 적 병사의 공격을 막고 그 피해를 돌려준다 (돌려준 피해는 다시 반사하지 않는다).</summary>
+        /// <param name="context">공격 정보</param>
+        /// <returns>돌려줬는지</returns>
+        private bool TryReflect(DamageContext context)
+        {
+            if (castle == null || !CanTakeDamage || context.IsStatus || !(context.Attacker is Unit striker) || striker == null) return false;
+            if (Random.value >= castle.ReflectChance) return false;
+            striker.TakeDamage(new DamageContext(context.Attack, context.SkillMultiplier, context.Grade, context.DamageRate, context.Multiplier, context.CritChance, context.CritDamage, 0d, Part, true));
+            return true;
+        }
+
+        /// <summary>옆 병사가 쓰러질 피해를 한 번 대신 받는다.</summary>
+        /// <param name="amount">대신 받을 피해</param>
+        private void TakeInstead(double amount)
+        {
+            isGuardUsed = true;
+            Receive(DamageContext.Fixed(amount, null), LoseHp);
         }
 
         /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 남은 피해를 받는다.</summary>
         /// <param name="amount">받은 피해</param>
         protected override void ApplyDamage(double amount)
         {
-            if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible) || Random.value < Stats.GetValue(EStatType.Evasion)) return;
+            if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible)) return;
+            if (Random.value < Stats.GetValue(EStatType.Evasion) + (castle != null ? castle.Evasion : 0d))
+            {
+                OnEvaded?.Invoke(this);
+                return;
+            }
             hitDraft.Reset(this);
+            hitDraft.IsFirst = !isHit;
+            isHit = true;
             EffectAccount.ModifyHit(hitDraft);
-            double shield = Stats.GetValue(EStatType.Shield);
+            if (hitDraft.IsBlocked) return;
+            amount *= hitDraft.Rate;
+            if (castle != null && castle.DamageCap > 0d) amount = Math.Min(amount, castle.DamageCap);
+            double shield = isPierced ? 0d : Shield;
             if (!isStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)
             {
                 isStandUsed = true;
                 amount = shield + Math.Max(0d, Hp - 1d);
+            }
+            Unit guard = amount - shield >= Hp ? FindGuard?.Invoke(this) : null;
+            if (guard != null)
+            {
+                guard.TakeInstead(amount);
+                return;
             }
             LoseHp(amount);
         }
@@ -310,9 +482,41 @@ namespace WagonSystem
         /// <param name="amount">받은 피해</param>
         private void LoseHp(double amount)
         {
-            double blocked = Math.Min(Stats.GetValue(EStatType.Shield), amount);
-            Stats.Decrease(EStatType.Shield, blocked);
-            Stats.Decrease(EStatType.Hp, amount - blocked);
+            double blocked = isPierced ? 0d : Math.Min(Shield, amount);
+            LoseShield(blocked);
+            Pay(amount - blocked);
+        }
+
+        /// <summary>보호막을 거치지 않고 체력을 잃는다.</summary>
+        /// <param name="amount">잃을 체력</param>
+        public void Pay(double amount)
+        {
+            Stats.Decrease(EStatType.Hp, amount);
+            if (isHalved || IsDead || Hp > MaxHp * HALF_HP) return;
+            isHalved = true;
+            OnHalved?.Invoke(this);
+        }
+
+        /// <summary>최대 체력 비율만큼 피해를 받는다, 피할 수 없다.</summary>
+        /// <param name="ratio">최대 체력에 곱할 비율</param>
+        public void Wear(double ratio)
+        {
+            Receive(DamageContext.Fixed(MaxHp * ratio, null), LoseHp);
+        }
+
+        /// <summary>보호막을 잃는다.</summary>
+        /// <param name="amount">잃을 양</param>
+        public void LoseShield(double amount)
+        {
+            Stats.Decrease(EStatType.Shield, amount);
+        }
+
+        /// <summary>보호막을 그 양까지 채운다.</summary>
+        /// <param name="amount">채울 보호막</param>
+        public void AddShield(double amount)
+        {
+            double missing = amount - Shield;
+            if (missing > 0d && !IsDead) Stats.AddModifier(new StatModifier(EStatType.MaxShield, EStatModType.Flat, missing), this);
         }
 
         /// <summary>상태이상이 바뀌면 편이 달라졌는지 보고 알린다.</summary>
@@ -338,18 +542,18 @@ namespace WagonSystem
 
         #region 맞고 쓰러지는 연출
 
-        /// <summary>넉백이 터졌으면 상대 요새 반대쪽으로 밀려난다.</summary>
+        /// <summary>넉백이 터졌으면 상대 성 반대쪽으로 밀려난다 (거대 병사는 밀리지 않는다).</summary>
         /// <param name="result">받은 피해</param>
         protected override void PlayHitFeedback(DamageResult result)
         {
-            if (result.IsKnockback) mover.Knockback(GetKnockbackDirection(), (float)Stats.GetValue(EStatType.KnockbackResist));
+            if (result.IsKnockback) Push(KNOCKBACK_DISTANCE * (1f - Mathf.Clamp01((float)Stats.GetValue(EStatType.KnockbackResist))));
         }
 
-        /// <summary>넉백 방향을 정한다: 상대 요새 반대쪽으로 X축으로만 밀린다 (Z는 고정).</summary>
+        /// <summary>넉백 방향을 정한다: 상대 성 반대쪽으로 X축으로만 밀린다 (Z는 고정).</summary>
         /// <returns>(±1, 0, 0)</returns>
         public Vector3 GetKnockbackDirection()
         {
-            Entity fort = targeting.FindHostileWagon();
+            Entity fort = targeting.FindHostileCastle();
             float side = fort != null ? transform.position.x - fort.Position.x : -transform.forward.x;
             if (Mathf.Abs(side) < 0.01f) side = -transform.forward.x;
             return new Vector3(Mathf.Sign(side), 0f, 0f);

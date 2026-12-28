@@ -10,12 +10,15 @@ namespace WagonSystem
     public class RandomEffect : TriggerEffect
     {
         [SerializeReference] private List<TriggerEffect> options = new List<TriggerEffect>();   // 이 중 무작위로 하나를 내는 효과 후보
+        [SerializeField] private bool isInOrder;   // 무작위 대신 차례로 하나씩 낼지
 
         /// <summary>효과 하나를 골라 낸다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            if (options.Count > 0) options[Random.Range(0, options.Count)]?.Run(context);
+            if (options.Count == 0) return;
+            int index = isInOrder ? (context.FiredCount - 1) % options.Count : Random.Range(0, options.Count);
+            options[index]?.Run(context);
         }
 
         /// <summary>고를 효과들을 쓴다.</summary>
@@ -24,7 +27,7 @@ namespace WagonSystem
         public override string Describe(double scale)
         {
             List<string> lines = options.ConvertAll(option => option != null ? option.Line(scale) : string.Empty);
-            return $"{options.Count}개 중 하나: {string.Join(" / ", lines)}";
+            return $"{options.Count}개 {(isInOrder ? "차례로" : "중 하나")}: {string.Join(" / ", lines)}";
         }
     }
 }

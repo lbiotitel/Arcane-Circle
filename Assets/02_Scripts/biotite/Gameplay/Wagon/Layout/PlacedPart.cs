@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 격자에 놓인 기물 한 자리: 기물, 왼쪽 위 칸, 회전 단계, 놓은 뒤 지난 판 (걸린 효과는 EffectBank가 보관하고, 대결 중 상태는 PartDuelState가 든다)
+    // 성 격자에 놓인 기물 한 자리: 기물, 왼쪽 위 칸, 회전 단계, 놓은 뒤 지난 판 (걸린 효과는 EffectBank가 보관하고, 대결 중 상태는 PartDuelState가 든다)
     public class PlacedPart : IPartAttacker
     {
         public WagonPartData Data { get; }
@@ -16,9 +16,7 @@ namespace WagonSystem
         public int Growth { get; internal set; } = 1;           // 성장형 보너스가 쌓인 횟수 (놓을 때 1, 판마다 +1)
 
         public PartDuelState PartDuelState { get; } = new PartDuelState();   // 대결 중 상태
-        public bool IsIntact => !Data.IsPlank && !PartDuelState.IsBroken;   // 싸울 수 있는 기물인지 (판자가 아니고 부서지지 않음)
 
-        public double KeptShield { get; internal set; }         // 다음 대결로 가져갈 보호막
         PlacedPart IPartAttacker.Part => this;                  // 폭발처럼 기물이 직접 준 피해를 자기 몫으로 센다
         IStatusTarget IPartAttacker.Striker => null;            // 기물이 직접 준 피해는 맞받아칠 몸이 없다
 
@@ -52,29 +50,14 @@ namespace WagonSystem
     // 놓인 기물 하나의 대결 중 상태
     public class PartDuelState
     {
-        public bool IsBroken { get; private set; }                  // 부서졌는지, 부서지면 공격·소환·패시브가 멈춘다
         public StatusHolder Status { get; } = new StatusHolder();   // 걸린 상태이상
 
-        public int SquadBonus { get; internal set; }   // 부대마다 더 나오는 병사 수
         public double Gold { get; internal set; }      // 능력으로 번 골드
 
-        /// <summary>부서진 것으로 표시한다.</summary>
-        public void Break()
-        {
-            IsBroken = true;
-        }
-
-        /// <summary>다시 멀쩡한 것으로 표시한다.</summary>
-        public void Mend()
-        {
-            IsBroken = false;
-        }
-
-        /// <summary>이번 대결에만 쓰는 값을 비운다 (부서진 표시는 판이 끝날 때 지운다).</summary>
+        /// <summary>이번 대결에만 쓰는 값을 비운다.</summary>
         public void Clear()
         {
             Status.Clear();
-            SquadBonus = 0;
             Gold = 0d;
         }
     }

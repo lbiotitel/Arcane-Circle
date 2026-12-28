@@ -1,0 +1,450 @@
+# 언데드 자연벽 2: 메마른 바위에 죽은 나무뿌리가 뒤엉켰다
+size 52 52 28
+levels 1
+
+1 box 8 0 2 19 2 21 grave_dark
+1 box 28 0 2 35 2 25 grave_dark
+1 box 4 0 4 7 2 21 grave_dark
+1 box 20 0 4 27 2 23 grave_dark
+1 box 36 0 4 43 2 23 grave_dark
+1 box 2 0 6 3 2 19 grave_dark
+1 box 44 0 6 45 2 23 grave_dark
+1 box 46 0 8 47 2 23 grave_dark
+1 box 0 0 10 1 2 15 grave_dark
+1 box 48 0 10 49 2 19 grave_dark
+1 box 50 0 12 51 2 17 grave_dark
+1 box 10 0 22 19 2 23 grave_dark
+1 box 22 0 24 27 2 25 grave_dark
+1 box 36 0 24 41 2 25 grave_dark
+1 box 28 0 26 31 2 27 grave_dark
+1 box 36 0 26 37 2 27 grave_dark
+1 box 20 0 2 21 0 3 grave_dark
+1 box 50 0 18 51 0 19 grave_dark
+1 box 6 0 22 7 0 23 grave_dark
+1 box 26 0 26 27 1 27 grave_dark
+1 box 10 3 2 19 5 23 grave_dark
+1 box 30 3 2 35 5 25 grave_dark
+1 box 6 3 4 9 5 21 grave_dark
+1 box 20 3 4 21 5 23 grave_dark
+1 box 24 3 4 29 5 25 grave_dark
+1 box 36 3 4 41 5 25 grave_dark
+1 box 4 3 6 5 5 19 grave_dark
+1 box 22 3 6 23 5 25 grave_dark
+1 box 42 3 6 45 5 23 grave_dark
+1 box 2 3 8 3 5 17 grave_dark
+1 box 46 3 8 47 5 21 grave_dark
+1 box 48 3 10 49 5 19 grave_dark
+1 box 30 3 26 31 5 27 grave_dark
+1 box 8 3 2 9 3 3 grave_dark
+1 box 4 3 4 5 3 5 grave_dark
+1 box 2 3 6 3 3 7 grave_dark
+1 box 0 3 12 1 3 13 grave_dark
+1 box 50 3 12 51 3 13 grave_dark
+1 box 50 3 16 51 3 17 grave_dark
+1 box 4 3 20 5 3 21 grave_dark
+1 box 46 3 22 47 3 23 grave_dark
+1 box 28 3 26 29 3 27 grave_dark
+1 box 36 3 26 37 3 27 grave_dark
+1 box 28 3 2 29 4 3 grave_dark
+1 box 22 3 4 23 4 5 grave_dark
+1 box 42 3 4 43 4 5 grave_dark
+1 box 50 3 14 51 4 15 grave_dark
+1 box 16 6 2 17 8 23 grave_dark
+1 box 6 6 4 15 8 19 grave_dark
+1 box 18 6 4 21 8 21 grave_dark
+1 box 24 6 4 41 8 25 grave_dark
+1 box 4 6 6 5 8 19 grave_dark
+1 box 22 6 6 23 8 23 grave_dark
+1 box 42 6 6 45 8 23 grave_dark
+1 box 46 6 8 47 8 21 grave_dark
+1 box 2 6 10 3 8 15 grave_dark
+1 box 48 6 12 49 8 17 grave_dark
+1 box 8 6 20 15 8 21 grave_dark
+1 box 10 6 22 15 8 23 grave_dark
+1 box 20 6 22 21 8 23 grave_dark
+1 box 10 6 2 11 6 3 grave_dark
+1 box 2 6 8 3 6 9 grave_dark
+1 box 2 6 16 3 6 17 grave_dark
+1 box 12 6 2 15 7 3 grave_dark
+1 box 48 6 10 49 7 11 grave_dark
+1 box 48 6 18 49 7 19 grave_dark
+1 box 6 6 20 7 7 21 grave_dark
+1 box 10 9 4 19 11 21 grave_dark
+1 box 26 9 4 39 11 25 grave_dark
+1 box 6 9 6 9 11 19 grave_dark
+1 box 20 9 6 25 11 21 grave_dark
+1 box 40 9 6 43 11 23 grave_dark
+1 box 4 9 8 5 11 17 grave_dark
+1 box 44 9 8 45 11 21 grave_dark
+1 box 46 9 10 47 11 19 grave_dark
+1 box 2 9 12 3 11 13 grave_dark
+1 box 48 9 14 49 11 15 grave_dark
+1 box 8 9 20 9 11 21 grave_dark
+1 box 22 9 22 25 11 23 grave_dark
+1 box 20 9 4 21 9 5 grave_dark
+1 box 24 9 4 25 9 5 grave_dark
+1 box 40 9 4 41 9 5 grave_dark
+1 box 46 9 8 47 9 9 grave_dark
+1 box 2 9 10 3 9 11 grave_dark
+1 box 46 9 20 47 9 21 grave_dark
+1 box 12 9 22 15 9 23 grave_dark
+1 box 24 9 24 25 9 25 grave_dark
+1 box 40 9 24 41 9 25 grave_dark
+1 box 8 9 4 9 10 5 grave_dark
+1 box 48 9 12 49 10 13 grave_dark
+1 box 2 9 14 3 10 15 grave_dark
+1 box 48 9 16 49 10 17 grave_dark
+1 box 12 12 4 17 14 21 grave
+1 box 28 12 4 37 14 25 grave
+1 box 8 12 6 11 14 19 grave
+1 box 18 12 6 27 14 19 grave
+1 box 38 12 6 43 14 23 grave
+1 box 6 12 8 7 14 17 grave
+1 box 44 12 8 45 14 21 grave
+1 box 4 12 10 5 14 15 grave
+1 box 46 12 10 47 14 19 grave
+1 box 10 12 20 11 14 21 grave
+1 box 20 12 20 27 14 21 grave
+1 box 24 12 22 27 14 23 grave
+1 box 10 12 4 11 12 5 grave
+1 box 18 12 4 19 12 5 grave
+1 box 26 12 4 27 12 5 grave
+1 box 38 12 4 39 12 5 grave
+1 box 4 12 8 5 12 9 grave
+1 box 4 12 16 5 12 17 grave
+1 box 26 12 24 27 12 25 grave
+1 box 38 12 24 39 12 25 grave
+1 box 6 12 6 7 13 7 grave
+1 box 6 12 18 7 13 19 grave
+1 box 8 12 20 9 13 21 grave
+1 box 18 12 20 19 13 21 grave
+1 box 22 12 22 23 13 23 grave
+1 box 10 15 6 19 17 19 grave
+1 box 24 15 6 41 17 23 grave
+1 box 6 15 8 9 17 15 grave
+1 box 22 15 8 23 17 21 grave
+1 box 42 15 8 43 17 21 grave
+1 box 20 15 10 21 17 19 grave
+1 box 44 15 10 45 17 19 grave
+1 box 46 15 12 47 17 15 grave
+1 box 8 15 16 9 17 17 grave
+1 box 30 15 4 31 15 5 grave
+1 box 8 15 6 9 15 7 grave
+1 box 20 15 6 21 15 7 grave
+1 box 44 15 8 45 15 9 grave
+1 box 4 15 10 5 15 11 grave
+1 box 8 15 18 9 15 19 grave
+1 box 20 15 20 21 15 21 grave
+1 box 44 15 20 45 15 21 grave
+1 box 32 15 4 35 16 5 grave
+1 box 20 15 8 21 16 9 grave
+1 box 4 15 12 5 16 15 grave
+1 box 6 15 16 7 16 17 grave
+1 box 46 15 16 47 16 17 grave
+1 box 10 15 20 17 16 21 grave
+1 box 30 15 24 35 16 25 grave
+1 box 16 18 6 17 20 19 grave
+1 box 26 18 6 39 20 23 grave
+1 box 8 18 8 15 20 15 grave
+1 box 18 18 8 19 20 17 grave
+1 box 24 18 8 25 20 21 grave
+1 box 40 18 8 43 20 21 grave
+1 box 22 18 10 23 20 21 grave
+1 box 6 18 12 7 20 15 grave
+1 box 20 18 12 21 20 19 grave
+1 box 44 18 12 45 20 17 grave
+1 box 10 18 16 15 20 17 grave
+1 box 12 18 18 15 20 19 grave
+1 box 24 18 6 25 18 7 grave
+1 box 40 18 6 41 18 7 grave
+1 box 46 18 14 47 18 15 grave
+1 box 10 18 18 11 18 19 grave
+1 box 24 18 22 25 18 23 grave
+1 box 40 18 22 41 18 23 grave
+1 box 12 18 6 15 19 7 grave
+1 box 22 18 8 23 19 9 grave
+1 box 6 18 10 7 19 11 grave
+1 box 20 18 10 21 19 11 grave
+1 box 44 18 10 45 19 11 grave
+1 box 8 18 16 9 19 17 grave
+1 box 18 18 18 19 19 19 grave
+1 box 44 18 18 45 19 19 grave
+1 box 30 21 6 37 23 21 grave_dark
+1 box 10 21 8 19 23 11 grave_dark
+1 box 24 21 8 29 23 21 grave_dark
+1 box 38 21 8 41 23 21 grave_dark
+1 box 8 21 10 9 23 11 grave_dark
+1 box 22 21 10 23 23 19 grave_dark
+1 box 42 21 10 43 23 19 grave_dark
+1 box 12 21 12 19 23 17 grave_dark
+1 box 44 21 12 45 23 15 grave_dark
+1 box 20 21 14 21 23 17 grave_dark
+1 box 30 21 22 35 23 23 grave_dark
+1 box 26 21 6 27 21 7 grave_dark
+1 box 42 21 8 43 21 9 grave_dark
+1 box 6 21 12 9 21 13 grave_dark
+1 box 10 21 16 11 21 17 grave_dark
+1 box 12 21 18 17 21 19 grave_dark
+1 box 20 21 18 21 21 19 grave_dark
+1 box 26 21 22 27 21 23 grave_dark
+1 box 28 21 6 29 22 7 grave_dark
+1 box 8 21 8 9 22 9 grave_dark
+1 box 10 21 12 11 22 15 grave_dark
+1 box 20 21 12 21 22 13 grave_dark
+1 box 44 21 16 45 22 17 grave_dark
+1 box 28 21 22 29 22 23 grave_dark
+1 box 36 21 22 37 22 23 grave_dark
+1 box 32 24 6 33 26 23 grave_dark
+1 box 12 24 8 17 26 11 grave_dark
+1 box 28 24 8 31 26 21 grave_dark
+1 box 34 24 8 39 26 21 grave_dark
+1 box 10 24 10 11 26 11 grave_dark
+1 box 18 24 10 19 26 11 grave_dark
+1 box 24 24 10 27 26 19 grave_dark
+1 box 40 24 10 43 26 17 grave_dark
+1 box 12 24 12 15 26 15 grave_dark
+1 box 22 24 12 23 26 19 grave_dark
+1 box 40 24 18 41 26 19 grave_dark
+1 box 26 24 20 27 26 21 grave_dark
+1 box 10 24 8 11 24 9 grave_dark
+1 box 8 24 10 9 24 11 grave_dark
+1 box 22 24 10 23 24 11 grave_dark
+1 box 44 24 14 45 24 15 grave_dark
+1 box 12 24 16 15 24 17 grave_dark
+1 box 20 24 16 21 24 17 grave_dark
+1 box 34 24 6 35 25 7 grave_dark
+1 box 26 24 8 27 25 9 grave_dark
+1 box 40 24 8 41 25 9 grave_dark
+1 box 16 24 12 17 25 17 grave_dark
+1 box 42 24 18 43 25 19 grave_dark
+1 box 24 24 20 25 25 21 grave_dark
+1 box 40 24 20 41 25 21 grave_dark
+1 box 34 24 22 35 25 23 grave_dark
+1 box 28 27 8 35 29 19 grave_dark
+1 box 12 27 10 15 29 11 grave_dark
+1 box 26 27 10 27 29 19 grave_dark
+1 box 36 27 10 41 29 19 grave_dark
+1 box 24 27 12 25 29 19 grave_dark
+1 box 22 27 16 23 29 17 grave_dark
+1 box 30 27 20 35 29 21 grave_dark
+1 box 24 27 10 25 27 11 grave_dark
+1 box 22 27 12 23 27 15 grave_dark
+1 box 42 27 12 43 27 13 grave_dark
+1 box 12 27 8 15 28 9 grave_dark
+1 box 36 27 8 37 28 9 grave_dark
+1 box 16 27 10 17 28 11 grave_dark
+1 box 12 27 12 15 28 15 grave_dark
+1 box 42 27 14 43 28 17 grave_dark
+1 box 26 27 20 29 28 21 grave_dark
+1 box 36 27 20 37 28 21 grave_dark
+1 box 32 30 8 35 32 21 grave_dark
+1 box 28 30 10 31 32 19 grave_dark
+1 box 36 30 10 37 32 19 grave_dark
+1 box 38 30 12 39 32 17 grave_dark
+1 box 26 30 14 27 32 19 grave_dark
+1 box 24 30 16 25 32 17 grave_dark
+1 box 28 30 8 29 30 9 grave_dark
+1 box 12 30 10 15 30 11 grave_dark
+1 box 38 30 10 39 30 11 grave_dark
+1 box 40 30 12 41 30 13 grave_dark
+1 box 24 30 14 25 30 15 grave_dark
+1 box 24 30 18 25 30 19 grave_dark
+1 box 30 30 8 31 31 9 grave_dark
+1 box 40 30 10 41 31 11 grave_dark
+1 box 26 30 12 27 31 13 grave_dark
+1 box 40 30 14 41 31 17 grave_dark
+1 box 38 30 18 39 31 19 grave_dark
+1 box 30 33 10 35 35 17 grave
+1 box 28 33 12 29 35 19 grave
+1 box 26 33 16 27 35 17 grave
+1 box 36 33 16 37 35 17 grave
+1 box 30 33 18 31 35 19 grave
+1 box 38 33 14 39 33 17 grave
+1 box 24 33 16 25 33 17 grave
+1 box 26 33 18 27 33 19 grave
+1 box 36 33 18 37 33 19 grave
+1 box 28 33 10 29 34 11 grave
+1 box 36 33 12 37 34 15 grave
+1 box 32 33 18 35 34 19 grave
+1 box 28 36 12 35 38 15 grave
+1 box 30 36 16 31 38 17 grave
+1 box 26 36 16 27 36 17 grave
+1 box 34 36 16 35 36 17 grave
+1 box 30 36 18 31 36 19 grave
+1 box 32 36 10 35 37 11 grave
+1 box 28 36 16 29 37 17 grave
+1 box 32 36 16 33 37 17 grave
+1 box 30 39 14 31 41 15 grave
+1 box 28 39 14 29 39 15 grave
+1 box 32 39 14 35 39 15 grave
+1 box 30 39 16 31 39 17 grave
+1 box 30 39 12 31 40 13 grave
+1 cyl 7 25 0 2 2.4 bark_burnt
+1 cyl 7 24.4 0 5 2.3 bark_burnt
+1 cyl 7 23.7 3 8 2.3 bark_burnt
+1 cyl 7 23.1 6 11 2.2 bark_burnt
+1 cyl 7 22.4 9 14 2.1 bark_burnt
+1 cyl 7 21.8 12 16 2 bark_burnt
+1 cyl 7 21.1 14 18 2 bark_burnt
+1 cyl 7 20.5 16 20 1.9 bark_burnt
+1 cyl 7 19.8 18 22 1.8 bark_burnt
+1 cyl 7 19.2 19 23 1.8 bark_burnt
+1 cyl 7 18.5 20 24 1.7 bark_burnt
+1 cyl 7 17.9 21 24 1.6 bark_burnt
+1 cyl 7 17.2 21 25 1.6 bark_burnt
+1 cyl 7 16.6 22 25 1.5 bark_burnt
+1 cyl 7 15.9 21 24 1.4 bark_burnt
+1 cyl 7 15.3 21 24 1.3 bark_burnt
+1 cyl 7 14.6 21 23 1.3 bark_burnt
+1 cyl 7 14 20 23 1.2 bark_burnt
+1 cyl 14 2 0 2 2.4 bark_burnt
+1 cyl 13.6 2.7 1 6 2.3 bark_burnt
+1 cyl 13.3 3.4 5 9 2.3 bark_burnt
+1 cyl 12.9 4.1 8 12 2.2 bark_burnt
+1 cyl 12.6 4.8 11 16 2.1 bark_burnt
+1 cyl 12.2 5.5 14 18 2 bark_burnt
+1 cyl 11.9 6.2 17 21 2 bark_burnt
+1 cyl 11.5 6.9 19 23 1.9 bark_burnt
+1 cyl 11.2 7.6 21 25 1.8 bark_burnt
+1 cyl 10.8 8.4 22 26 1.8 bark_burnt
+1 cyl 10.5 9.1 23 27 1.7 bark_burnt
+1 cyl 10.1 9.8 24 27 1.6 bark_burnt
+1 cyl 9.8 10.5 24 27 1.6 bark_burnt
+1 cyl 9.4 11.2 24 27 1.5 bark_burnt
+1 cyl 9.1 11.9 23 26 1.4 bark_burnt
+1 cyl 8.7 12.6 22 25 1.3 bark_burnt
+1 cyl 8.4 13.3 21 24 1.3 bark_burnt
+1 cyl 8 14 20 23 1.2 bark_burnt
+1 cyl 23 25 0 2 2.4 bark_burnt
+1 cyl 23 24.5 0 4 2.4 bark_burnt
+1 cyl 23.1 24.1 2 7 2.3 bark_burnt
+1 cyl 23.1 23.6 5 9 2.2 bark_burnt
+1 cyl 23.2 23.2 7 12 2.2 bark_burnt
+1 cyl 23.2 22.7 9 14 2.1 bark_burnt
+1 cyl 23.2 22.2 12 16 2.1 bark_burnt
+1 cyl 23.3 21.8 14 18 2 bark_burnt
+1 cyl 23.3 21.3 16 20 2 bark_burnt
+1 cyl 23.4 20.9 18 22 1.9 bark_burnt
+1 cyl 23.4 20.4 20 23 1.9 bark_burnt
+1 cyl 23.5 20 21 25 1.9 bark_burnt
+1 cyl 23.5 19.5 23 26 1.8 bark_burnt
+1 cyl 23.5 19 24 28 1.8 bark_burnt
+1 cyl 23.6 18.6 25 29 1.7 bark_burnt
+1 cyl 23.6 18.1 26 29 1.6 bark_burnt
+1 cyl 23.7 17.7 27 30 1.6 bark_burnt
+1 cyl 23.7 17.2 28 31 1.5 bark_burnt
+1 cyl 23.8 16.8 28 31 1.5 bark_burnt
+1 cyl 23.8 16.3 29 32 1.4 bark_burnt
+1 cyl 23.8 15.8 29 32 1.4 bark_burnt
+1 cyl 23.9 15.4 30 32 1.3 bark_burnt
+1 cyl 23.9 14.9 30 32 1.3 bark_burnt
+1 cyl 24 14.5 30 33 1.2 bark_burnt
+1 cyl 24 14 30 33 1.2 bark_burnt
+1 cyl 31 2 0 2 2.4 bark_burnt
+1 cyl 30.8 2.5 0 4 2.4 bark_burnt
+1 cyl 30.5 3 2 7 2.3 bark_burnt
+1 cyl 30.2 3.5 5 9 2.2 bark_burnt
+1 cyl 30 4 7 12 2.2 bark_burnt
+1 cyl 29.8 4.5 9 14 2.1 bark_burnt
+1 cyl 29.5 5 12 16 2.1 bark_burnt
+1 cyl 29.2 5.5 14 18 2 bark_burnt
+1 cyl 29 6 16 20 2 bark_burnt
+1 cyl 28.8 6.5 18 22 1.9 bark_burnt
+1 cyl 28.5 7 20 23 1.9 bark_burnt
+1 cyl 28.2 7.5 21 25 1.9 bark_burnt
+1 cyl 28 8 23 26 1.8 bark_burnt
+1 cyl 27.8 8.5 24 28 1.8 bark_burnt
+1 cyl 27.5 9 25 29 1.7 bark_burnt
+1 cyl 27.2 9.5 26 29 1.6 bark_burnt
+1 cyl 27 10 27 30 1.6 bark_burnt
+1 cyl 26.8 10.5 28 31 1.5 bark_burnt
+1 cyl 26.5 11 28 31 1.5 bark_burnt
+1 cyl 26.2 11.5 29 32 1.4 bark_burnt
+1 cyl 26 12 29 32 1.4 bark_burnt
+1 cyl 25.8 12.5 30 32 1.3 bark_burnt
+1 cyl 25.5 13 30 32 1.3 bark_burnt
+1 cyl 25.2 13.5 30 33 1.2 bark_burnt
+1 cyl 25 14 30 33 1.2 bark_burnt
+1 cyl 36 25 0 2 2.4 bark_burnt
+1 cyl 35.5 24.5 0 5 2.4 bark_burnt
+1 cyl 35 24.1 3 8 2.3 bark_burnt
+1 cyl 34.5 23.6 6 11 2.2 bark_burnt
+1 cyl 34 23.2 9 14 2.2 bark_burnt
+1 cyl 33.5 22.7 12 16 2.1 bark_burnt
+1 cyl 33 22.2 15 19 2.1 bark_burnt
+1 cyl 32.5 21.8 17 21 2 bark_burnt
+1 cyl 32 21.3 19 23 2 bark_burnt
+1 cyl 31.5 20.9 22 25 1.9 bark_burnt
+1 cyl 31 20.4 23 27 1.9 bark_burnt
+1 cyl 30.5 20 25 29 1.9 bark_burnt
+1 cyl 30 19.5 27 30 1.8 bark_burnt
+1 cyl 29.5 19 28 31 1.8 bark_burnt
+1 cyl 29 18.6 29 32 1.7 bark_burnt
+1 cyl 28.5 18.1 30 33 1.6 bark_burnt
+1 cyl 28 17.7 30 34 1.6 bark_burnt
+1 cyl 27.5 17.2 31 34 1.5 bark_burnt
+1 cyl 27 16.8 31 34 1.5 bark_burnt
+1 cyl 26.5 16.3 31 34 1.4 bark_burnt
+1 cyl 26 15.8 31 34 1.4 bark_burnt
+1 cyl 25.5 15.4 31 34 1.3 bark_burnt
+1 cyl 25 14.9 31 33 1.3 bark_burnt
+1 cyl 24.5 14.5 31 33 1.2 bark_burnt
+1 cyl 24 14 30 33 1.2 bark_burnt
+1 cyl 44 25 0 2 2.4 bark_burnt
+1 cyl 44.5 24 2 7 2.3 bark_burnt
+1 cyl 44.9 23 7 11 2.2 bark_burnt
+1 cyl 45.4 22 11 15 2.1 bark_burnt
+1 cyl 45.8 21 14 18 2 bark_burnt
+1 cyl 46.3 20 16 20 1.9 bark_burnt
+1 cyl 46.7 19 18 21 1.7 bark_burnt
+1 cyl 47.2 18 18 21 1.6 bark_burnt
+1 cyl 47.6 17 17 20 1.5 bark_burnt
+1 cyl 48.1 16 16 19 1.4 bark_burnt
+1 cyl 48.5 15 14 16 1.3 bark_burnt
+1 cyl 49 14 11 14 1.2 bark_burnt
+1 cyl 33 15 36 39 1.7 bark_burnt
+1 cyl 32.8 14.8 38 41 1.6 bark_burnt
+1 cyl 32.5 14.5 39 42 1.6 bark_burnt
+1 cyl 32.3 14.3 41 44 1.5 bark_burnt
+1 cyl 32.1 14.1 42 45 1.4 bark_burnt
+1 cyl 31.8 13.8 44 46 1.4 bark_burnt
+1 cyl 31.6 13.6 45 48 1.3 bark_burnt
+1 cyl 31.4 13.4 46 49 1.2 bark_burnt
+1 cyl 31.2 13.2 47 50 1.1 bark_burnt
+1 cyl 30.9 12.9 48 51 1.1 bark_burnt
+1 cyl 30.7 12.7 49 51 1 bark_burnt
+1 cyl 30.5 12.5 50 52 0.9 bark_burnt
+1 cyl 30.2 12.2 51 53 0.9 bark_burnt
+1 cyl 30 12 52 53 0.8 bark_burnt
+1 cyl 39 13 29 32 1.7 bark_burnt
+1 cyl 38.6 13.3 31 34 1.6 bark_burnt
+1 cyl 38.2 13.6 32 35 1.6 bark_burnt
+1 cyl 37.8 13.9 34 37 1.5 bark_burnt
+1 cyl 37.5 14.2 35 38 1.4 bark_burnt
+1 cyl 37.1 14.5 37 39 1.4 bark_burnt
+1 cyl 36.7 14.8 38 41 1.3 bark_burnt
+1 cyl 36.3 15.2 39 42 1.2 bark_burnt
+1 cyl 35.9 15.5 40 43 1.1 bark_burnt
+1 cyl 35.5 15.8 41 44 1.1 bark_burnt
+1 cyl 35.2 16.1 42 44 1 bark_burnt
+1 cyl 34.8 16.4 43 45 0.9 bark_burnt
+1 cyl 34.4 16.7 44 46 0.9 bark_burnt
+1 cyl 34 17 45 46 0.8 bark_burnt
+1 cyl 31 17 36 39 1.7 bark_burnt
+1 cyl 31.5 17.2 38 41 1.6 bark_burnt
+1 cyl 32.1 17.3 39 42 1.6 bark_burnt
+1 cyl 32.6 17.5 41 44 1.5 bark_burnt
+1 cyl 33.2 17.6 42 45 1.4 bark_burnt
+1 cyl 33.7 17.8 44 46 1.4 bark_burnt
+1 cyl 34.2 17.9 45 48 1.3 bark_burnt
+1 cyl 34.8 18.1 46 49 1.2 bark_burnt
+1 cyl 35.3 18.2 47 50 1.1 bark_burnt
+1 cyl 35.8 18.4 48 51 1.1 bark_burnt
+1 cyl 36.4 18.5 49 51 1 bark_burnt
+1 cyl 36.9 18.7 50 52 0.9 bark_burnt
+1 cyl 37.5 18.8 51 53 0.9 bark_burnt
+1 cyl 38 19 52 53 0.8 bark_burnt
+1 box 35 17 25 36 18 26 glow_soul
+1 box 45 25 15 46 26 16 glow_soul
+1 box 9 11 5 10 12 6 glow_soul
+1 box 29 15 25 30 16 26 glow_soul

@@ -92,7 +92,7 @@ namespace RunSystem.Tests
             PvpMatcher matcher = new PvpMatcher(new EnemyMatcher(new List<WagonSnapshot> { localWagon }), pieces, Upload, (round, trophies, found) => found(serverJson));
             WagonSnapshot mine = new WagonSnapshot { Faction = EFaction.Demon, Round = 3 };
             WagonSnapshot result = null;
-            matcher.Find(mine, 4, wagon => result = wagon);
+            matcher.Find(mine, 4, castle => result = castle);
             return result;
         }
 

@@ -42,10 +42,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -55,27 +54,34 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 1
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448627
+    - rid: 5861278334631280855
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8743742100395116702, guid: 1928a693404764c45b4b695312727e3f, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448627
-      type: {class: SquadSizeEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280855
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -85,6 +91,10 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        add: 1
+        stat:
+          type: 63
+          modType: 0
+          value: 0.5
+        duration: 0
+        isWholeRun: 0
         max: 0
-        isDoubling: 1

@@ -31,39 +31,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 0, y: 2}
   - {x: 0, y: 3}
+  stars: []
   hp: 50
-  stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278118620168774
+  stats:
+  - type: 8
+    modType: 0
+    value: 1
+  passives: []
   abilities:
-  - trigger: 11
-    triggerSide: 0
+  - trigger: 31
+    triggerSide: 1
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
-    energyCost: 0
+    every: 2
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -73,20 +59,27 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448633
-    - rid: 5861278071001448634
+    - rid: 5861278334631280860
+    - rid: 5861278334631280861
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3312814953746164513, guid: ff40c37b58b032e4aa2e2281a3746e70, type: 3}
@@ -99,7 +92,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.4000000059604645
+      baseValue: 0.35
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -115,7 +108,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448633
+    - rid: 5861278334631280860
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -129,11 +122,11 @@ MonoBehaviour:
         stat:
           type: 9
           modType: 0
-          value: 0.3
+          value: 0.1
         duration: 0
         isWholeRun: 1
         max: 0
-    - rid: 5861278071001448634
+    - rid: 5861278334631280861
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -147,14 +140,3 @@ MonoBehaviour:
         count: 1
         damageMultiplier: 1
         stagger: 0
-    - rid: 5861278118620168774
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        stat:
-          type: 8
-          modType: 0
-          value: 1
-        receiver: 0
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0

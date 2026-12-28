@@ -26,22 +26,22 @@ MonoBehaviour:
   tags: 010000000300000004000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives: []
   abilities:
-  - trigger: 2
-    triggerSide: 1
+  - trigger: 4
+    triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
-    energyCost: 0
+    every: 4
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -51,47 +51,24 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 1
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483737
-  - trigger: 4
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 4
-    energyCost: 0
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 5
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095475
+    - rid: 5861278334631281156
+    - rid: 5861278334631281157
   - trigger: 4
     triggerSide: 0
     triggerArea: 4
@@ -100,10 +77,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 9
       value: 0
@@ -113,19 +89,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278146661711946
+    - rid: 5861278334631281158
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5762273879255244672, guid: 1a7c2ae60c0953743a42edd1e4e2166c, type: 3}
@@ -133,12 +116,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 3
+      baseValue: 3.6
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.800000011920929
+      baseValue: 0.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -163,14 +146,14 @@ MonoBehaviour:
       max: 1
       parent: 0
     resources: []
-  energyCost: 1.3
+  energyCost: 1.55
   role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483737
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281156
+      type: {class: PushEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -180,10 +163,9 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
-    - rid: 5861278098295095475
+        distance: -4
+        isDash: 0
+    - rid: 5861278334631281157
       type: {class: StealShieldEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -195,7 +177,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 10
-    - rid: 5861278146661711946
+    - rid: 5861278334631281158
       type: {class: PullDownEffect, ns: WagonSystem, asm: Game}
       data:
         per:

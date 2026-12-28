@@ -9,7 +9,7 @@ using WagonSystem;
 
 namespace RunStates
 {
-    // 준비: 몸통을 흔들지 않고 걸으며 상점과 조립 창을 띄워 기물을 사서 붙이게 하고, 매칭을 누르면 상대를 찾아 오른쪽 화면 밖에 세운 뒤 대결로 넘긴다
+    // 준비: 상점과 조립 창을 띄워 기물을 사서 성을 짓게 하고, 매칭을 누르면 상대를 찾아 맞은편에 세운 뒤 대결로 넘긴다
     public class PrepState : State
     {
         private readonly RunContext context;
@@ -26,19 +26,16 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>다음 판으로 넘겨 골드를 주고 마차를 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
+        /// <summary>다음 판으로 넘겨 골드를 주고 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
         public override void Enter()
         {
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
             context.Duel.Clear();
             context.WagonController.Refill();
-            context.WagonController.Animation.SetSteady(true);
-            context.WagonController.Animation.SetSeated(false);
-            context.Treadmill.Speed = context.WalkSpeed();
             context.PlayerHUD.SetBattleVisible(false);
-            context.InfoUI.Show(context.FactionOf(context.Faction), context.WagonController, context.Wagon, context.Layout, context.Wallet, context.Record);
-            context.Camera.SetPrepView(true);
+            context.InfoUI.Show(context.FactionOf(context.Faction), context.Castle, context.Layout, context.Wallet, context.Record);
+            context.Camera.SetPrepView();
             context.PrepPanel.Show("매칭");
             context.Shop.Roll(context.Record.Round);
             context.ShopUI.Show(context.Shop);
@@ -46,7 +43,7 @@ namespace RunStates
             context.PrepPanel.OnDepartClicked += StartMatch;
         }
 
-        /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 체력 막대를 켜고 달리기 시점으로 돌린다.</summary>
+        /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 체력 막대를 켠다.</summary>
         public override void Exit()
         {
             StopMatch();
@@ -55,8 +52,6 @@ namespace RunStates
             context.PrepPanel.Hide();
             context.InfoUI.Hide();
             context.PlayerHUD.SetBattleVisible(true);
-            context.WagonController.Animation.SetSteady(false);
-            context.Camera.SetPrepView(false);
         }
 
         /// <summary>매칭을 시작한다 (이미 하는 중이면 무시한다).</summary>
@@ -141,14 +136,13 @@ namespace RunStates
             return UniTask.Delay(System.TimeSpan.FromSeconds(seconds), cancellationToken: token);
         }
 
-        /// <summary>상대 요새를 화면 밖에 세우고 배경을 그 종족의 땅으로 바꾼 뒤, 두 요새를 매칭 완료로 보여 준다 (이때부터 취소할 수 없다).</summary>
+        /// <summary>상대 성을 화면 밖 맞은편에 세우고, 두 성을 매칭 완료로 보여 준다 (이때부터 취소할 수 없다).</summary>
         /// <param name="enemy">찾은 배치</param>
         private void Present(WagonSnapshot enemy)
         {
             WagonLayout layout = context.WagonData.CreateLayout(context.Layout.EffectBank);
             int lost = enemy.Restore(layout, context.Pieces);
             if (lost > 0) Debug.LogWarning($"적 배치 '{enemy.Name}'에서 기물 {lost}개를 놓지 못했습니다.");
-            context.Scenery.SetTheme(context.Map.ThemeOf(enemy.Faction), false);
             FactionData enemyFaction = context.FactionOf(enemy.Faction);
             context.Duel.Raise(layout, enemyFaction);
             matchmakingUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.WagonController, enemy.Name, enemyFaction, context.Duel.EnemyWagonController);

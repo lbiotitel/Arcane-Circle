@@ -33,10 +33,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -46,12 +45,19 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
     targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
@@ -59,8 +65,13 @@ MonoBehaviour:
   starters:
   - {fileID: 11400000, guid: 6e62308a0650d214396a02e2d4411fd1, type: 2}
   - {fileID: 11400000, guid: de2d581314758ce4393f295a0fd52343, type: 2}
-  - {fileID: 11400000, guid: 161eefeda59c03b4c9809c12f79727d7, type: 2}
-  fortress: {fileID: 11400000, guid: d982f12de7008dc46a64173a9d983fcd, type: 2}
+  - {fileID: 11400000, guid: b50e22beca62fdc459f2b6e911501cfa, type: 2}
+  ground:
+    tiles:
+    - {fileID: 4663682273641757223, guid: e3b26e0035eb00e44addac6348ee7bac, type: 3}
+    edges: []
+    corners: []
+    sinkDepth: 0.23333333
   references:
     version: 2
     RefIds:

@@ -35,18 +35,17 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 2
+  - trigger: 33
     triggerSide: 0
-    triggerArea: 4
+    triggerArea: 5
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,27 +55,34 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
-    targetKinds: 01000000
+    targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 5
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448606
+    - rid: 5861278334631280814
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8372875680276902383, guid: 66fb34653905f3346942b725624c3a20, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448606
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280814
+      type: {class: LeapEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -86,6 +92,8 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 2
-        damageMultiplier: 1
-        stagger: 0
+        place: 0
+        isThrown: 1
+        landingDamage: 0
+        landingRadius: 1
+        downTime: 0

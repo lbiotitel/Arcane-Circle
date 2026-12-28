@@ -176,7 +176,7 @@ namespace Sim
             {
                 DuelController duel = context.Duel;
                 detail += $" · 싸움 {duel.IsFighting} · 시계 {duel.Clock:0.0} · 둘 다 앉음 {duel.IsSeated} · 우리 자세 끝 {context.WagonController.Animation.IsSettled}"
-                    + $" · 적 자세 끝 {(duel.EnemyWagonController != null ? duel.EnemyWagonController.Animation.IsSettled.ToString() : "없음")} · 달리기 {context.Treadmill.Speed:0.0}";
+                    + $" · 적 자세 끝 {(duel.EnemyWagonController != null ? duel.EnemyWagonController.Animation.IsSettled.ToString() : "없음")}";
             }
             Debug.LogWarning($"[Sim] {phase}에서 {STALL_SECONDS:0}초 넘게 멈춤 · {detail}");
         }

@@ -4,7 +4,7 @@ using StateMachineSystem;
 
 namespace RunStates
 {
-    // 대결 결과: 이기면 트로피를 얻고, 지면 하트를 잃고 위로금을 받으며, 결과를 다 보면 다음 준비로 (끝났으면 정산으로) 넘긴다
+    // 대결 결과: 이기면 트로피를 얻고, 지면 하트를 잃고 위로금을 받으며, 비기면 그대로 두고, 결과를 다 보면 다음 준비로 (끝났으면 정산으로) 넘긴다
     public class ResultState : State
     {
         private readonly RunContext context;
@@ -21,7 +21,8 @@ namespace RunStates
         {
             Pvp.PvpServer.RecordDuel(Pvp.DuelRecord.From(context));   // 트로피·하트 반영 전 상태로 통계 기록
             if (context.Won) ApplyWin();
-            else ApplyLose();
+            else if (context.Outcome == EDuelOutcome.Lose) ApplyLose();
+            else context.OutcomeUI.ShowDraw(context.Record);
             context.Layout.Grow();
             context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
             context.OutcomeUI.OnNextClicked += HandleNext;

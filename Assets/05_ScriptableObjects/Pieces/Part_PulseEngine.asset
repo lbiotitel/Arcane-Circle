@@ -44,10 +44,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 6
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -57,28 +56,71 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281389
+  - trigger: 6
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 6
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484102
-    - rid: 5861278050403484103
+    - rid: 5861278334631281187
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5437495812836033402, guid: e45411e89a49e3248a6a9b485ecc7b55, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484102
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281187
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -88,10 +130,15 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        mode: 0
-        amount: 4
-    - rid: 5861278050403484103
-      type: {class: SpawnWaitEffect, ns: WagonSystem, asm: Game}
+        stat:
+          type: 25
+          modType: 1
+          value: 0.5
+        duration: 2
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278334631281389
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -101,5 +148,6 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        seconds: 1
-        isOnEnemy: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

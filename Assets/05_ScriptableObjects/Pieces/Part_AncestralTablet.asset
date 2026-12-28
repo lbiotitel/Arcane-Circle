@@ -15,7 +15,7 @@ MonoBehaviour:
   id: ancestral_tablet
   displayName: "\uC120\uC870\uC758 \uC11D\uD310"
   grade: 3
-  description: "\uB9C8\uCC28\uC758 \uB8EC\uC11D \uD558\uB098\uB9C8\uB2E4: \uBAA8\uB4E0
+  description: "\uC131\uC758 \uB8EC\uC11D \uD558\uB098\uB9C8\uB2E4: \uBAA8\uB4E0
     \uD3EC\uD0D1 \uACF5\uACA9\uB825 +5% ; \uD310\uB9C8\uB2E4: \uBB34\uC791\uC704
     \uB8EC\uC11D\uC758 \uB204\uC801\uC744 1 \uB354\uD55C\uB2E4"
   price: 8
@@ -29,6 +29,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 40
   stats: []
   passives:
@@ -68,8 +69,8 @@ MonoBehaviour:
     - rid: 5861278188686016646
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5379315326532885757, guid: 50ec0df8ba5556c4ea26c19e03114dfb, type: 3}

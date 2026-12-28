@@ -8,8 +8,8 @@ namespace RunSystem
     [CreateAssetMenu(fileName = "NewRunMap", menuName = "Run/Run Map Data")]
     public class RunMapData : ScriptableObject
     {
-        [SerializeField, Min(5f)] private float laneGap = 13f;   // 대결할 때 두 마차 사이 거리 (m)
-        [SerializeField, Min(1f)] private float hpScale = 6f;    // 두 마차 최대 체력에 같이 거는 배율, 클수록 대결이 길다
+        [SerializeField, Min(5f)] private float laneGap = 13f;   // 대결할 때 두 성 사이 거리 (m)
+        [SerializeField, Min(1f)] private float hpScale = 6f;    // 두 성 최대 체력에 같이 거는 배율, 클수록 대결이 길다
 
         [SerializeField, Min(0f)] private float budgetRate = 0.9f;   // 적 예산 비율, 플레이어가 그 판까지 받는 골드에 곱한다
 

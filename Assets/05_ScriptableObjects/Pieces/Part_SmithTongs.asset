@@ -15,8 +15,8 @@ MonoBehaviour:
   id: smith_tongs
   displayName: "\uB300\uC7A5\uC7A5\uC774\uC758 \uC9D1\uAC8C"
   grade: 1
-  description: "\uB9C8\uCC28\uC5D0 \uC774\uB984\uC774 \uAC19\uC740 \uAE30\uBB3C\uC774
-    2\uAC1C \uC774\uC0C1\uC774\uBA74: \uADF8 \uAE30\uBB3C\uB4E4\uC758 \uACF5\uACA9\uB825\xB7\uCD5C\uB300
+  description: "\uC131\uC5D0 \uC774\uB984\uC774 \uAC19\uC740 \uAE30\uBB3C\uC774 2\uAC1C
+    \uC774\uC0C1\uC774\uBA74: \uADF8 \uAE30\uBB3C\uB4E4\uC758 \uACF5\uACA9\uB825\xB7\uCD5C\uB300
     \uCCB4\uB825 +15%"
   price: 4
   prefab: {fileID: 0}
@@ -28,6 +28,7 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives:
@@ -47,19 +48,19 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168826
-    - rid: 5861278118620168827
+    - rid: 5861278334631281162
+    - rid: 5861278334631281163
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6956783687983783462, guid: 792ed2371f1b204458449dc86f529cb1, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168826
+    - rid: 5861278334631281162
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
@@ -70,14 +71,14 @@ MonoBehaviour:
         isPowerIgnored: 0
         isGrowing: 0
         condition: 0
-    - rid: 5861278118620168827
+    - rid: 5861278334631281163
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
-          modType: 1
-          value: 0.15
-        receiver: 2
+          modType: 0
+          value: 5
+        receiver: 0
         isPowerIgnored: 0
         isGrowing: 0
         condition: 0

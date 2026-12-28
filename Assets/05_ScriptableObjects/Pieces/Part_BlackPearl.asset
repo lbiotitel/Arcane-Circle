@@ -30,22 +30,22 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 2, y: 0}
   - {x: 1, y: 1}
+  stars: []
   hp: 50
   stats: []
   passives: []
   abilities:
-  - trigger: 2
-    triggerSide: 2
+  - trigger: 39
+    triggerSide: 1
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 3
-    energyCost: 0
+    every: 1
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -55,26 +55,70 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
-    targetKinds: 0100000008000000
+    targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448683
+    - rid: 5861278334631280948
+  - trigger: 39
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631280949
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8934333874163397381, guid: c75dc6958aa6a964f84df971e7d5fad4, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448683
+    - rid: 5861278334631280948
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -85,6 +129,24 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 1
+        count: 2
         damageMultiplier: 1
         stagger: 0
+    - rid: 5861278334631280949
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.5
+        duration: 3
+        isWholeRun: 0
+        max: 0

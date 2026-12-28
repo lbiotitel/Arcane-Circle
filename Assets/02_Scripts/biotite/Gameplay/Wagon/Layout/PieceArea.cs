@@ -20,22 +20,7 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>두 기물이 대각선까지 한 칸 안에 있는지 확인한다.</summary>
-        /// <param name="a">기물</param>
-        /// <param name="b">다른 기물</param>
-        /// <returns>한 칸 안인지</returns>
-        public static bool IsAround(PlacedPart a, PlacedPart b)
-        {
-            foreach (Vector2Int from in a.Cells)
-                foreach (Vector2Int to in b.Cells)
-                {
-                    Vector2Int gap = a.Position + from - (b.Position + to);
-                    if (Mathf.Abs(gap.x) <= 1 && Mathf.Abs(gap.y) <= 1) return true;
-                }
-            return false;
-        }
-
-        /// <summary>받는 기물이 같은 마차에 놓인 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
+        /// <summary>받는 기물이 같은 성에 놓인 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
         /// <param name="giver">보너스를 주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <param name="area">범위</param>

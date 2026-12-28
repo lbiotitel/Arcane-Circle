@@ -44,10 +44,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 12
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -57,50 +56,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
     - rid: 5861278098295095870
-  - trigger: 6
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 13
-    energyCost: 5
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278118620168397
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4222889658771693047, guid: af149eeb6b76fd84e83b324459ad8238, type: 3}
@@ -138,7 +113,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 4.300000190734863
+      baseValue: 12.9
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -147,9 +122,13 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
-  unitSquad: 2
-  unitLifetime: 18
+  unitSquad: 6
   unitAnimator: {fileID: 22100000, guid: 54c3fb311c8580646b22dd4d24af0341, type: 2}
   unitMove: 2
   unitScale: 1.2
@@ -174,17 +153,10 @@ MonoBehaviour:
         count: 1
         size: 1
         strength: 1
-    - rid: 5861278118620168397
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
+        share: 0
+        place: 0
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

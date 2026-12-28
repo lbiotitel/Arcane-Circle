@@ -34,10 +34,7 @@ MonoBehaviour:
   - {x: -1, y: 1}
   - {x: 2, y: 1}
   hp: 25
-  stats:
-  - type: 32
-    modType: 0
-    value: 0.5
+  stats: []
   passives:
   - area: 0
     kinds: 
@@ -58,8 +55,8 @@ MonoBehaviour:
     - rid: 5861278118620168835
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6336066358833773479, guid: 10d70fab65558264daffea7940107e27, type: 3}
@@ -72,7 +69,7 @@ MonoBehaviour:
         stat:
           type: 37
           modType: 1
-          value: 0.05
+          value: 0.08
         receiver: 0
         isPowerIgnored: 0
         isGrowing: 0

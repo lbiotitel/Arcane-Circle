@@ -29,26 +29,10 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 40
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278118620168781
+  passives: []
   abilities:
   - trigger: 4
     triggerSide: 0
@@ -57,11 +41,10 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 3
-    energyCost: 0
+    every: 5
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -71,50 +54,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 1
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448621
-  - trigger: 6
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 16
-    energyCost: 6.5
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278118620168421
+    - rid: 5861278334631281078
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1169617364727466016, guid: 617efac170446b8498c91c169e38b378, type: 3}
@@ -132,7 +91,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 3
+      baseValue: 1.8
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -152,7 +111,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 6.099999904632568
+      baseValue: 91.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -161,9 +120,13 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
     resources: []
-  unitSquad: 2
-  unitLifetime: 20
+  unitSquad: 3
   unitAnimator: {fileID: 22100000, guid: cbc173406d35e074086817ad5bac3d6c, type: 2}
   unitMove: 0
   unitScale: 1.7
@@ -171,8 +134,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448621
-      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281078
+      type: {class: LeapEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -182,34 +145,8 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        status: 3
         place: 0
-        burnMultiplier: 0
-        duration: 0
-        pick: 0
-        stacks: 1
-    - rid: 5861278118620168421
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
-    - rid: 5861278118620168781
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        stat:
-          type: 23
-          modType: 1
-          value: 2
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
+        isThrown: 1
+        landingDamage: 2
+        landingRadius: 1.2
+        downTime: 0

@@ -15,10 +15,10 @@ MonoBehaviour:
   id: bloodthirst_idol
   displayName: "\uD53C\uC5D0 \uAD76\uC8FC\uB9B0 \uC6B0\uC0C1"
   grade: 3
-  description: "\uB9C8\uCC28 \uCCB4\uB825\uC774 10% \uC904 \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0
+  description: "\uC131 \uCCB4\uB825\uC774 10% \uC904 \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0
     \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825 +6% (\uB300\uACB0 \uB3D9\uC548)
-    ; \uC801 \uBCD1\uC0AC 5\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uB9C8\uCC28
-    \uCCB4\uB825 1% \uD68C\uBCF5"
+    ; \uC801 \uBCD1\uC0AC 5\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uC131 \uCCB4\uB825
+    1% \uD68C\uBCF5"
   price: 8
   prefab: {fileID: 0}
   faction: 1
@@ -30,301 +30,22 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 40
   stats: []
   passives: []
   abilities:
-  - trigger: 8
+  - trigger: 31
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.9
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095626
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.8
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095627
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.7
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095628
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.6
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095629
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.5
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095630
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.39999998
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095631
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.29999998
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095632
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.19999999
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095633
-  - trigger: 8
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 1
-      value: 0.09999999
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 5
-    targetKinds: 0100000008000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095634
-  - trigger: 3
-    triggerSide: 1
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 5
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -334,26 +55,70 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
+    targetKinds: 0100000008000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281115
+  - trigger: 35
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095635
+    - rid: 5861278334631281116
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5404931967433888429, guid: 61e66a870cde94847ad46420744b6acc, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095626
+    - rid: 5861278334631281115
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -371,151 +136,7 @@ MonoBehaviour:
         duration: 0
         isWholeRun: 0
         max: 0
-    - rid: 5861278098295095627
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095628
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095629
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095630
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095631
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095632
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095633
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095634
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: 0.06
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278098295095635
+    - rid: 5861278334631281116
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -526,5 +147,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 1
-        ratio: 0
+        amount: 0
+        ratio: 0.01

@@ -20,9 +20,6 @@ namespace WagonSystem
         public event Action<StatusData> OnAdded;     // 없던 상태이상이 걸림 (겹이나 시간만 늘면 알리지 않는다)
         public event Action<StatusData> OnRemoved;   // 걸린 상태이상이 풀림 (시간이 다 되거나 없앰)
 
-        private readonly List<(StatusData data, object source, int stacks)> lastCleared = new List<(StatusData, object, int)>();
-        public IReadOnlyList<(StatusData data, object source, int stacks)> LastCleared => lastCleared;   // 마지막으로 모두 없앨 때 걸려 있던 것
-
         #region 걸고 지우기
 
         /// <summary>상태이상을 건다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
@@ -87,11 +84,11 @@ namespace WagonSystem
             OnRemoved?.Invoke(instance.Data);
         }
 
-        /// <summary>걸린 것을 모두 없애고 무엇이 몇 겹 걸려 있었는지 남겨 둔다.</summary>
+        /// <summary>걸린 것을 모두 없앤다.</summary>
         public void Clear()
         {
-            lastCleared.Clear();
-            foreach (StatusInstance instance in instances) if (instance.IsActive) lastCleared.Add((instance.Data, instance.Source, instance.Stacks));
+            List<StatusData> cleared = new List<StatusData>();
+            CollectActive(cleared);
             foreach (StatusInstance instance in instances)
             {
                 instance.Clear();
@@ -99,7 +96,7 @@ namespace WagonSystem
             }
             cooldowns.Clear();
             OnChanged?.Invoke();
-            foreach ((StatusData data, object _, int _) in lastCleared) OnRemoved?.Invoke(data);
+            foreach (StatusData data in cleared) OnRemoved?.Invoke(data);
         }
 
         #endregion
@@ -122,14 +119,6 @@ namespace WagonSystem
         {
             StatusInstance instance = Find(status);
             return instance != null && instance.IsActive ? instance.Stacks : 0;
-        }
-
-        /// <summary>그 상태이상을 마지막으로 건 기물을 찾는다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>건 기물, 걸린 적이 없으면 null</returns>
-        public object SourceOf(EStatus status)
-        {
-            return Find(status)?.Source;
         }
 
         /// <summary>걸린 것 중 그 동작을 막거나 바꾸는 것이 있는지 확인한다.</summary>
@@ -179,27 +168,6 @@ namespace WagonSystem
         {
             foreach (StatusInstance instance in instances) if (instance.Data.Type == status) return instance;
             return null;
-        }
-
-        #endregion
-
-        #region 방금 지워진 것 보기
-
-        /// <summary>마지막으로 모두 없앨 때 그 상태이상이 걸려 있었는지 확인한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>걸려 있었는지</returns>
-        public bool WasCleared(EStatus status)
-        {
-            return ClearedStacks(status) > 0;
-        }
-
-        /// <summary>마지막으로 모두 없앨 때 쌓여 있던 그 상태이상의 겹 수를 구한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>겹 수, 안 걸려 있었으면 0</returns>
-        public int ClearedStacks(EStatus status)
-        {
-            foreach ((StatusData data, object _, int stacks) in lastCleared) if (data.Type == status) return stacks;
-            return 0;
         }
 
         #endregion

@@ -25,7 +25,7 @@ namespace UISystem
         private readonly WagonLayout layout;
         private readonly PieceCarrier pieceCarrier;
 
-        private readonly WagonBoardView board;
+        private readonly CastleBoardView board;
         private readonly PartHandView hand;
         private readonly RunShopUI shopUI;
 
@@ -40,12 +40,12 @@ namespace UISystem
 
         /// <summary>입력과 조작할 대상을 받고 조립판 가운데를 고른다.</summary>
         /// <param name="inputManager">게임 입력</param>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="layout">성 조립 모델</param>
         /// <param name="pieceCarrier">기물을 들고 놓는 것</param>
         /// <param name="board">3D 조립판</param>
         /// <param name="hand">창고 블록 줄</param>
         /// <param name="shopUI">상점 창</param>
-        public PiecePadInput(InputManager inputManager, WagonLayout layout, PieceCarrier pieceCarrier, WagonBoardView board, PartHandView hand, RunShopUI shopUI)
+        public PiecePadInput(InputManager inputManager, WagonLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
         {
             this.inputManager = inputManager;
             this.layout = layout;

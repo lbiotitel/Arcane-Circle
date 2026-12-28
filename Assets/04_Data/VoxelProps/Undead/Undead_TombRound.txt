@@ -1,0 +1,12 @@
+# 둥근 묘비
+size 14 18 10
+levels 1
+
+1 box 1 0 2 12 1 9 grave_dark
+1 box 2 2 4 11 11 6 grave
+1 box 3 12 4 10 13 6 grave
+1 box 5 14 4 8 14 6 grave
+1 box 6 5 3 7 11 3 grave_dark
+1 box 4 8 3 9 9 3 grave_dark
+1 box 2 2 4 3 4 4 moss
+1 box 9 12 4 10 13 5 moss

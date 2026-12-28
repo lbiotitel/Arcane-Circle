@@ -33,10 +33,10 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
     maxTimes: 0
     isLimitPerPart: 0
     isLimitPerUnit: 0
+    isLimitPerTarget: 0
     condition:
       check: 0
       value: 0
@@ -46,26 +46,38 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
     targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483874
+    - rid: 5861278331245953158
   starters:
   - {fileID: 11400000, guid: 7e614a11e278a044e8d5985bac1abe84, type: 2}
   - {fileID: 11400000, guid: b577a840bd06c4c498149636363ad7aa, type: 2}
   - {fileID: 11400000, guid: 6a583a95fcb481648bcdd51c92578a1c, type: 2}
-  fortress: {fileID: 11400000, guid: 49e15c492572a6b48ae43390279d685d, type: 2}
+  ground:
+    tiles:
+    - {fileID: 3918030292799391178, guid: dfeb12175d64d1d4f9f7918f3e1f60bf, type: 3}
+    edges: []
+    corners: []
+    sinkDepth: 0.23333333
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483874
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278331245953158
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -75,6 +87,10 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0
+        stat:
+          type: 63
+          modType: 0
+          value: 0.2
+        duration: 0
+        isWholeRun: 0
+        max: 0

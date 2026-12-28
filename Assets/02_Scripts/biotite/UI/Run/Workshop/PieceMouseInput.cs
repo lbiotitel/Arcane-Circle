@@ -11,26 +11,27 @@ namespace UISystem
         private readonly WagonLayout layout;
         private readonly PieceCarrier pieceCarrier;
 
-        private readonly WagonBoardView board;
+        private readonly CastleBoardView board;
         private readonly PartHandView hand;
         private readonly RunShopUI shopUI;
 
         private readonly float dragThreshold;   // 놓인 기물을 끌기로 보는 포인터 이동 (화면 픽셀)
         private PlacedPart pressedPart;         // 좌클릭을 누른 놓인 기물, 끌기 전이면 끌기 후보
         private Vector2 pressPosition;
+        private Vector2 grabOffset;             // 누른 자리에서 기물 가운데까지 (화면 픽셀), 블록을 끌면 0
 
         private Vector2 pointer;   // 끄는 포인터 화면 좌표
 
         public Vector2 TooltipPosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
 
         /// <summary>조작할 대상을 받고 창고·상점 블록의 끌기를 구독한다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="layout">성 조립 모델</param>
         /// <param name="pieceCarrier">기물을 들고 놓는 것</param>
         /// <param name="board">3D 조립판</param>
         /// <param name="hand">창고 블록 줄</param>
         /// <param name="shopUI">상점 창</param>
         /// <param name="dragThreshold">끌기로 보는 포인터 이동 (화면 픽셀)</param>
-        public PieceMouseInput(WagonLayout layout, PieceCarrier pieceCarrier, WagonBoardView board, PartHandView hand, RunShopUI shopUI, float dragThreshold)
+        public PieceMouseInput(WagonLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI, float dragThreshold)
         {
             this.layout = layout;
             this.pieceCarrier = pieceCarrier;
@@ -59,7 +60,7 @@ namespace UISystem
 
         #region 매 프레임
 
-        /// <summary>기물을 든 동안 우클릭 회전, 포인터 따라가기, 마차에서 든 기물 놓기를 처리한다.</summary>
+        /// <summary>기물을 든 동안 우클릭 회전, 포인터 따라가기, 성에서 든 기물 놓기를 처리한다.</summary>
         public void TickCarry()
         {
             Mouse mouse = Mouse.current;
@@ -88,6 +89,7 @@ namespace UISystem
             {
                 pressedPart = hovered;
                 pressPosition = position;
+                if (hovered != null) grabOffset = board.ToScreen(hovered.Position + (Vector2)(hovered.Size - Vector2Int.one) * 0.5f) - position;
             }
             if (pressedPart != null && mouse.leftButton.isPressed && (position - pressPosition).magnitude > dragThreshold)
             {
@@ -117,6 +119,7 @@ namespace UISystem
         /// <param name="block">끌기 시작한 블록</param>
         private void HandleBlockBeginDrag(PartBlockView block)
         {
+            grabOffset = Vector2.zero;
             pieceCarrier.LiftStored(block.Tag);
         }
 
@@ -124,6 +127,7 @@ namespace UISystem
         /// <param name="block">끌기 시작한 블록</param>
         private void HandleOfferBeginDrag(PartBlockView block)
         {
+            grabOffset = Vector2.zero;
             pieceCarrier.LiftOffer(block.Data, block.Tag);
         }
 
@@ -149,34 +153,30 @@ namespace UISystem
 
         #region 포인터 아래 찾기
 
-        /// <summary>커서 아래 칸의 윗층 기물, 없으면 그 칸의 판자를 찾는다.</summary>
+        /// <summary>커서 아래에 보이는 기물을 찾는다 (UI 위면 없음).</summary>
         /// <returns>기물, 없으면 null</returns>
         public PlacedPart FindHovered()
         {
-            return Mouse.current != null && TryGetBoardCell(Mouse.current.position.ReadValue(), Vector2Int.one, out Vector2Int cell) ? layout.Board.GetPartAt(cell) : null;
+            return Mouse.current != null && !IsOverUi() ? board.FindPart(Mouse.current.position.ReadValue()) : null;
         }
 
-        /// <summary>포인터 아래가 상점·창고·조립판 중 어디인지 찾아 든 기물을 옮긴다.</summary>
+        /// <summary>포인터 아래가 상점·창고·조립판 중 어디인지 찾아, 잡은 자리를 지키며 든 기물을 옮긴다.</summary>
         private void MoveToPointer()
         {
             Vector2Int cell = default;
+            Vector2 center = pointer + grabOffset;   // 든 기물 가운데가 놓일 화면 좌표
             EDropTarget target = EDropTarget.None;
             if (shopUI.IsOverSellArea(pointer)) target = EDropTarget.Shop;
             else if (hand.IsOverDropZone(pointer)) target = EDropTarget.Hand;
-            else if (TryGetBoardCell(pointer, pieceCarrier.Data.GetSize(pieceCarrier.Rotation), out cell)) target = EDropTarget.Board;
-            pieceCarrier.MoveTo(target, cell, pointer);
+            else if (!IsOverUi() && board.TryGetCell(center, pieceCarrier.Data.GetSize(pieceCarrier.Rotation), out cell)) target = EDropTarget.Board;
+            pieceCarrier.MoveTo(target, cell, center);
         }
 
-        /// <summary>포인터가 UI 위가 아니면 조립판에서 칸을 구한다.</summary>
-        /// <param name="screenPosition">포인터 화면 좌표</param>
-        /// <param name="size">기물 감싸는 크기</param>
-        /// <param name="cell">왼쪽 위 칸</param>
-        /// <returns>마차 격자 위인지</returns>
-        private bool TryGetBoardCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
+        /// <summary>포인터가 UI 위인지 확인한다.</summary>
+        /// <returns>UI 위인지</returns>
+        private static bool IsOverUi()
         {
-            cell = default;
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return false;
-            return board.TryGetCell(screenPosition, size, out cell);
+            return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
 
         #endregion

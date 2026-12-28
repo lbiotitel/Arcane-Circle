@@ -28,6 +28,7 @@ namespace WagonSystem
             foreach (TriggerEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner, power));
             if (lines.Count == 0) return "효과 없음";
             string wait = ability.Delay > 0f ? $"{ability.Delay:0.#}초 뒤 " : string.Empty;
+            if (ability.Repeats > 0) wait += $"{ability.Repeats}초 동안 1초마다 ";
             return $"{ability.Condition.Describe()}{wait}{string.Join(", ", lines)}{Limit(ability)}";
         }
 
@@ -65,7 +66,8 @@ namespace WagonSystem
         {
             string hp = ability.Condition.DescribeHp();
             if (hp.Length > 0) return hp;
-            string times = every > 1f ? $" ×{every:0}" : string.Empty;
+            string counter = ability.CountBy == ECountBy.Unit ? "병사마다 " : ability.CountBy == ECountBy.Target ? "같은 적 " : string.Empty;
+            string times = every > 1f ? $" {counter}×{every:0}" : string.Empty;
             bool isOurs = ability.TriggerSide == ETriggerSide.Ours;
             bool isSelf = isOurs && ability.TriggerArea == ENeighborArea.Self;
             bool isAll = isOurs && ability.TriggerArea == ENeighborArea.All;
@@ -88,8 +90,6 @@ namespace WagonSystem
                     return ability.MaxTimes == 1 ? $"{every:0.#}초 후" : $"{every:0.#}초마다";
                 case ETrigger.Fired:
                     return $"{who}공격{times}";
-                case ETrigger.Broken:
-                    return $"{(ability.IsStatusFiltered ? $"{status} 걸린 " : string.Empty)}{who}파괴{times}";
                 case ETrigger.Hit:
                     return $"{who}{(ability.IsStatusFiltered ? $"{status} 걸린 적 " : string.Empty)}명중{times}";
                 case ETrigger.StatusApplied:
@@ -102,8 +102,6 @@ namespace WagonSystem
                     return $"{who}치명타{times}";
                 case ETrigger.Blasted:
                     return $"{part}폭발{times}";
-                case ETrigger.Destroyed:
-                    return $"{(isAll && !isFiltered ? string.Empty : who)}적 기물 파괴{times}";
                 case ETrigger.ThornsDealt:
                     return $"{who}가시 피해{times}";
                 case ETrigger.Activated:
@@ -118,24 +116,36 @@ namespace WagonSystem
                     return $"{units} 되살아남{times}";
                 case ETrigger.ChampionWon:
                     return "투사 승리";
-                case ETrigger.EnergySpent:
-                    return $"행동력 {every:0} 소모";
-                case ETrigger.EnergyFull:
-                    return $"행동력 가득 {every:0.#}초";
                 case ETrigger.Shielded:
                     return $"{who}보호막 {every:0} 획득";
-                case ETrigger.DamageShared:
-                    return $"대신 받은 피해 {every:0}";
                 case ETrigger.Evaded:
                     return $"{who}회피{times}";
-                case ETrigger.Revived:
-                    return $"{who}되살아남{times}";
+                case ETrigger.HpStep:
+                    return $"{source}전체 체력 {every * 10f:0}% 감소마다";
                 case ETrigger.Leeched:
                     return ability.IsAmountBased ? $"흡혈 {every:0} 회복" : $"흡혈{times}";
                 case ETrigger.Restored:
                     return ability.IsAmountBased ? $"{who}체력 {every:0} 회복" : $"{who}체력 회복{times}";
                 case ETrigger.Drained:
                     return ability.IsAmountBased ? $"{who}효과로 체력 {every:0} 손실" : $"{who}효과로 체력 손실{times}";
+                case ETrigger.UnitTick:
+                    return $"이곳 병사마다 {every:0.#}초마다";
+                case ETrigger.UnitHalved:
+                    return $"{units} 체력 절반 이하";
+                case ETrigger.UnitHurt:
+                    return $"{units} 피해 {every:0} 받음";
+                case ETrigger.UnitsLost:
+                    return $"{source}병사 {every * 10f:0}% 쓰러질 때마다";
+                case ETrigger.SquadLost:
+                    return $"{source}분대 전멸{times}";
+                case ETrigger.DuelEnded:
+                    return "대결 끝";
+                case ETrigger.LinedUp:
+                    return "줄을 설 때";
+                case ETrigger.Charged:
+                    return "돌격할 때";
+                case ETrigger.Clashed:
+                    return $"{units} 첫 충돌";
                 case ETrigger.AirKilled:
                     return $"적 공중군 처치{times}";
                 case ETrigger.Killed:
@@ -153,7 +163,14 @@ namespace WagonSystem
         private static string Limit(TriggerAbility ability)
         {
             if (ability.MaxTimes == 0 || (ability.Trigger == ETrigger.Timer && ability.MaxTimes == 1)) return string.Empty;
-            return $" ({(ability.IsLimitPerPart ? "기물마다" : ability.IsLimitPerUnit ? "병사마다" : "최대")} {ability.MaxTimes}번)";
+            string who = ability.LimitBy switch
+            {
+                ECountBy.Part => "기물마다",
+                ECountBy.Target => "적마다",
+                ECountBy.Unit => "병사마다",
+                _ => "최대",
+            };
+            return $" ({who} {ability.MaxTimes}번)";
         }
 
         #endregion
@@ -168,12 +185,9 @@ namespace WagonSystem
         /// <returns>예: "★ 포탑 공격력 +5%"</returns>
         private static string EffectText(TriggerAbility ability, TriggerEffect effect, WagonPartData owner, double power)
         {
-            if (ability.IsAction) return "부대 출전";
             string target = effect.IsTargetShown ? TargetText(ability) : string.Empty;
             string attacker = effect.IsOpponentTargeted && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty;
-            string line = $"{target}{effect.CountText}{attacker}{effect.Short(power)}";
-            bool isOwnSquad = ability.TargetArea == ENeighborArea.Self && !ability.IsSourceTargeted && owner is BarracksPieceData { IsCallingSquads: true };
-            return isOwnSquad ? line.Replace(ActNowEffect.ACT_NOW, "부대 즉시 출전") : line;   // 막사가 자기를 발동시키면 부대가 나온다
+            return $"{target}{effect.CountText}{attacker}{effect.Short(power)}";
         }
 
         /// <summary>효과를 받는 기물을 쓴다.</summary>
@@ -181,7 +195,7 @@ namespace WagonSystem
         /// <returns>문구 뒤에 빈칸을 붙인 글, 자기 자신이면 빈 글</returns>
         private static string TargetText(TriggerAbility ability)
         {
-            if (ability.IsUnitTargeted) return "그 병사 ";
+            if (ability.IsUnitTargeted) return ability.UnitPick.Describe(ability.TargetArea == ENeighborArea.Self ? "이곳" : $"{EquipmentText.AreaName(ability.TargetArea)} 막사의");
             if (ability.IsSourceTargeted) return "그 기물 ";
             if (ability.TargetArea == ENeighborArea.Self) return string.Empty;
             return $"{EquipmentText.AreaName(ability.TargetArea)} {PartFilter.Describe(ability.TargetKinds, ability.TargetTags)}{(ability.IsSingleTarget ? " 하나" : string.Empty)} ";

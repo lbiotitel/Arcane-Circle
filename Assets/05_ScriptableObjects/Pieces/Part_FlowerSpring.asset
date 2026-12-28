@@ -38,37 +38,6 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 16
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 11
-      value: 0
-      unitPiece: {fileID: 11400000, guid: 1c88999884a99774591f2212628a1ac3, type: 2}
-      unitName: "\uC232 \uC815\uB839"
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278188686016651
   - trigger: 6
     triggerSide: 0
     triggerArea: 4
@@ -77,10 +46,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 6
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -90,26 +58,120 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 0
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095636
+    - rid: 5861278334631280989
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 11
+      value: 0
+      unitPiece: {fileID: 11400000, guid: 1c88999884a99774591f2212628a1ac3, type: 2}
+      unitName: "\uC232 \uC815\uB839"
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 2.5
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631280990
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 11
+      value: 0
+      unitPiece: {fileID: 11400000, guid: c07e8d4250403c54282018a569179b81, type: 2}
+      unitName: "\uC232 \uC815\uB839"
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 2.5
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631280991
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1435086412864146830, guid: 867b52e02956ddc45b33ab371a86243c, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095636
+    - rid: 5861278334631280989
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 21
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 1
+        ratio: 0
+    - rid: 5861278334631280990
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -120,10 +182,10 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 2
-        ratio: 0
-    - rid: 5861278188686016651
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+        amount: 0
+        ratio: 0.1
+    - rid: 5861278334631280991
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -133,10 +195,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        stat:
-          type: 65
-          modType: 0
-          value: 0.05
-        duration: 0
-        isWholeRun: 0
-        max: 0
+        amount: 0
+        ratio: 0.1

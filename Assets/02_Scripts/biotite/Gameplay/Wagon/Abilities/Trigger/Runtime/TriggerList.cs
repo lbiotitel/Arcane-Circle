@@ -1,23 +1,39 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace WagonSystem
 {
-    // 이번 대결에서 쓰는 모든 트리거 능력, 능력을 베끼거나 앞당기거나 다시 쓰는 효과가 여기에 부탁한다
+    // 이번 대결에서 쓰는 모든 트리거 능력, 횟수를 채우거나 다시 쓰는 효과가 여기에 부탁한다
     public class TriggerList
     {
+        private const int SQUAD_EFFECTS = 3;   // 한 분대에 행동 효과를 붙일 수 있는 다른 기물 수
+
         private readonly List<RunningTrigger> abilities = new List<RunningTrigger>();
         private readonly Queue<RunningTrigger> replays = new Queue<RunningTrigger>();   // 다시 발동해 달라고 부탁받은 능력
 
         public int Count => abilities.Count;
         public RunningTrigger this[int index] => abilities[index];
 
-        /// <summary>한쪽의 종족 특성와 놓인 기물의 능력을 모은다.</summary>
+        /// <summary>한쪽의 종족 특성과 놓인 기물의 능력을 모은다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
         public void AddTeam(DuelTeam team)
         {
             if (team.Traits != null) foreach (TriggerAbility trait in team.Traits) Add(team, null, trait, 1d);
             foreach (PlacedPart part in team.Layout.Placed)
                 foreach (TriggerAbility ability in part.Data.Abilities) Add(team, part, ability, team.Layout.EffectBank.Of(part).Power);
+        }
+
+        /// <summary>막사마다 등급이 높은 기물 셋까지만 행동 효과를 붙인다 (등급이 같으면 먼저 놓은 것부터).</summary>
+        /// <param name="team">막사를 가진 쪽</param>
+        public void LimitSquads(DuelTeam team)
+        {
+            foreach (PlacedPart squad in team.Layout.Placed)
+            {
+                if (squad.Data.Kind != EWagonPartKind.Barracks) continue;
+                List<RunningTrigger> attached = abilities.FindAll(active => active.Team == team && active.AttachesTo(squad));
+                HashSet<PlacedPart> kept = attached.Select(active => active.Owner).Distinct().OrderByDescending(owner => owner.Data.Grade).Take(SQUAD_EFFECTS).ToHashSet();
+                foreach (RunningTrigger active in attached) if (!kept.Contains(active.Owner)) active.CloseTo(squad);
+            }
         }
 
         /// <summary>모은 능력을 모두 버린다.</summary>
@@ -27,14 +43,15 @@ namespace WagonSystem
             replays.Clear();
         }
 
-        /// <summary>기물의 능력을 다른 기물이 이번 대결 동안 쓰게 한다 (본 행동은 빼고).</summary>
+        /// <summary>기물의 능력을 다른 기물이 이번 대결 동안 쓰게 한다.</summary>
         /// <param name="team">쓸 쪽</param>
         /// <param name="owner">쓸 기물</param>
         /// <param name="from">능력을 가진 기물</param>
-        /// <param name="multiplier">베낀 능력의 배율</param>
-        public void Copy(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
+        /// <param name="multiplier">물려받은 능력의 배율</param>
+        public void Inherit(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
         {
-            foreach (TriggerAbility ability in from.Data.Abilities) if (!ability.IsAction) Add(team, owner, ability, team.Layout.EffectBank.Of(from).Power * multiplier);
+            double scale = team.Layout.EffectBank.Of(from).Power * multiplier;
+            foreach (TriggerAbility ability in from.Data.Abilities) Add(team, owner, ability, scale);
         }
 
         /// <summary>그 편의 그 종류 기물이 가진 "N번마다" 능력의 횟수를 채운다.</summary>
@@ -45,14 +62,6 @@ namespace WagonSystem
         {
             foreach (RunningTrigger active in abilities)
                 if (active.Team == team && active.Owner != null && active.Owner.Data.Kind == kind && active.Ability.Trigger != ETrigger.Timer && !active.Ability.IsAmountBased) active.AddCount(amount);
-        }
-
-        /// <summary>그 기물이 본 행동(막사 소환)을 기다린 시간을 더하거나 뺀다.</summary>
-        /// <param name="part">기물</param>
-        /// <param name="seconds">더할 시간 (초), 음수면 늦춘다</param>
-        public void AddActionTime(PlacedPart part, double seconds)
-        {
-            foreach (RunningTrigger active in abilities) if (active.Owner == part && active.Ability.IsAction) active.AddCount(seconds);
         }
 
         /// <summary>기물들의 대결 시작 능력을 다시 발동해 달라고 적어 둔다 (TriggerRunner가 꺼내 발동한다).</summary>

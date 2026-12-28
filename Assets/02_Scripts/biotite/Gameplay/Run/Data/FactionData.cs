@@ -4,7 +4,7 @@ using WagonSystem;
 
 namespace RunSystem
 {
-    // 종족 선택 화면에 보일 종족 하나: 이름·설명·문장·왕 그림·패시브·종족 기물·이동 요새 (색은 FactionStyle)
+    // 종족 선택 화면에 보일 종족 하나: 이름·설명·문장·왕 그림·패시브·종족 기물·땅 (색은 FactionStyle)
     [CreateAssetMenu(fileName = "NewFaction", menuName = "Run/Faction Data")]
     public class FactionData : ScriptableObject
     {
@@ -20,7 +20,7 @@ namespace RunSystem
 
         [SerializeField] private List<WagonPartData> starters = new List<WagonPartData>();   // 시작할 때 주는 기물, 첫째가 타워
 
-        [SerializeField] private FortressData fortress;   // 이 종족이 타는 이동 요새, 비우면 바퀴 마차
+        [SerializeField] private GroundModels ground = new GroundModels();   // 이 종족의 성을 지을 땅
 
         public EFaction Faction => faction;
         public string DisplayName => displayName;
@@ -30,6 +30,6 @@ namespace RunSystem
         public IReadOnlyList<Sprite> KingFrames => kingFrames;
         public IReadOnlyList<TriggerAbility> Traits => traits;
         public IReadOnlyList<WagonPartData> Starters => starters;
-        public FortressData Fortress => fortress;
+        public GroundModels Ground => ground;
     }
 }

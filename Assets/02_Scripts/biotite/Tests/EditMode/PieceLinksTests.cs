@@ -41,7 +41,7 @@ namespace RunSystem.Tests
             CollectionAssert.AreEqual(new[] { giver }, new PieceLinks(layout.Board, turret).Givers);
         }
 
-        // 마차 전체에 주는 효과는 칸 없이 받는 기물만 보인다
+        // 성 전체에 주는 효과는 칸 없이 받는 기물만 보인다
         [Test]
         public void Find_AllArea_HasNoCells()
         {
@@ -71,7 +71,7 @@ namespace RunSystem.Tests
             CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout.Board, ghost, origin).Receivers);
         }
 
-        // 툴팁의 범위는 별 칸 넷이고, 위를 보는 기물은 자기 칸이며, 마차 전체는 없다
+        // 툴팁의 범위는 별 칸 넷이고, 위를 보는 기물은 자기 칸이며, 성 전체는 없다
         [TestCase(ENeighborArea.Star, 4)]
         [TestCase(ENeighborArea.OnTop, 1)]
         [TestCase(ENeighborArea.All, 0)]
@@ -93,7 +93,18 @@ namespace RunSystem.Tests
             CollectionAssert.AreEqual(new[] { turret.Position }, links.LitStars);
         }
 
-        // 마차 전체에 주는 효과를 받을 뿐인 기물은 별 칸에 있어도 별을 켜지 않는다
+        // 땅 끝에 놓아도 땅이 없는 칸의 별까지 모두 나오고 칠할 칸은 땅만 나온다
+        [Test]
+        public void Stars_AtDeckEdge_ListsStarsOffDeck()
+        {
+            PlacedPart giver = Place(EWagonPartKind.Support, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
+            PieceLinks links = new PieceLinks(layout.Board, giver);
+            Assert.AreEqual(giver.Stars.Count, links.Stars.Count);
+            Assert.AreEqual(2, links.Cells.Count);
+            Assert.IsEmpty(links.LitStars);
+        }
+
+        // 성 전체에 주는 효과를 받을 뿐인 기물은 별 칸에 있어도 별을 켜지 않는다
         [Test]
         public void LitStars_OnlyAllAreaMatches_StaysEmpty()
         {

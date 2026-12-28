@@ -1,0 +1,33 @@
+# 무너진 석탑
+size 28 60 28
+levels 1
+
+1 cyl 14 14 0 4 13 grave_brick
+1 cyl 14 14 5 44 10.5 grave_brick
+1 cyl 14 14 5 48 8 air
+1 cyl 14 14 34 36 11.6 grave_dark
+1 box 21 45 12 25 56 16 grave_brick
+1 box 19 45 16 23 54 20 grave_brick
+1 box 16 45 19 20 50 23 grave_brick
+1 box 10 44 20 16 60 26 air
+1 box 6 38 18 12 60 24 air
+1 box 3 35 15 9 60 21 air
+1 box 1 38 10 7 60 16 air
+1 box 3 44 6 9 60 12 air
+1 box 7 45 4 11 48 8 grave_brick
+1 box 12 45 2 16 52 6 grave_brick
+1 box 16 45 4 20 55 8 grave_brick
+1 box 19 45 7 23 57 11 grave_brick
+1 cyl 14 14 5 6 8 dirt
+1 box 11 0 0 16 11 6 grave_dark
+1 box 12 0 0 15 10 6 window
+1 box 12 20 2 15 25 6 window
+1 box 12 20 4 15 25 4 window
+1 box 13 21 3 14 23 4 glow_soul
+1 box 12 28 2 15 33 6 window
+1 box 12 28 4 15 33 4 window
+1 box 13 29 3 14 31 4 glow_soul
+1 box 22 20 12 26 25 15 window
+1 box 24 21 13 25 23 14 glow_soul
+1 box 0 0 2 5 3 6 grave_brick
+1 box 22 0 22 27 2 26 grave_brick

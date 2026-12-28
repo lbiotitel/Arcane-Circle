@@ -15,7 +15,8 @@ MonoBehaviour:
   id: mobile_vault
   displayName: "\uC774\uB3D9 \uAE08\uACE0"
   grade: 2
-  description: 
+  description: "\uB9E4 \uD310: \uACE8\uB4DC +2 (\uB300\uACB0\uC5D0\uC11C \uC9C0\uBA74
+    \uBABB \uBC1B\uC74C)"
   price: 6
   prefab: {fileID: 0}
   faction: 0
@@ -29,13 +30,14 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  stars: []
   hp: 80
   stats: []
   passives: []
   abilities: []
   roundGold: 2
-  isGoldIntactOnly: 1
   goldEvery: 1
+  isGoldOnWin: 1
   isShopExcluded: 0
   levelModels:
   - {fileID: 1684689989530205001, guid: 1e1db0416dad7d440bc8cf4d30a1eace, type: 3}

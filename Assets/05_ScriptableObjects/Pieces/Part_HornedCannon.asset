@@ -27,6 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 25
   stats: []
   passives:
@@ -49,8 +50,8 @@ MonoBehaviour:
     - rid: 5861278118620168743
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8535619156749793973, guid: 15a74dfe9d50317458a0d459501cbec8, type: 3}
@@ -63,7 +64,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.5
+      baseValue: 0.45
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

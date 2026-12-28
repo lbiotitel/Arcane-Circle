@@ -38,18 +38,17 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 18
+  - trigger: 1
     triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
+    triggerArea: 0
+    triggerKinds: 01000000
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 20
-    energyCost: 0
+    every: 12
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -59,19 +58,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
     - rid: 5861278071001448631
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 648196350484201506, guid: cbe6218857a2b5045bae7ff916dcfddf, type: 3}

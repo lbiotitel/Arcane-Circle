@@ -14,6 +14,7 @@ namespace WagonSystem
         public readonly DuelEvent Event;                      // 발동시킨 사건
         public readonly IReadOnlyList<PartBody> Targets;    // 효과를 받을 남은 기물
         public readonly IReadOnlyList<IStatusTarget> Receivers;   // 기물과 병사 모두에게 줄 수 있는 효과를 받을 것, Targets이거나 때린 병사
+        public readonly int FiredCount;                       // 이번까지 발동한 횟수
         public readonly double Scale;                         // 수치 배율 (개수마다면 개수까지 곱한 값)
 
         public float Clock => duelEventQueue.Clock;                   // 대결이 시작되고 지난 시간 (초)
@@ -34,8 +35,9 @@ namespace WagonSystem
         /// <param name="duelEvent">발동시킨 사건</param>
         /// <param name="targets">효과를 받을 기물</param>
         /// <param name="receivers">효과를 받을 기물이나 병사</param>
+        /// <param name="firedCount">이번까지 발동한 횟수</param>
         /// <param name="scale">수치 배율</param>
-        public TriggerContext(DuelEventQueue duelEventQueue, TriggerList triggerList, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, double scale)
+        public TriggerContext(DuelEventQueue duelEventQueue, TriggerList triggerList, DuelTeam team, DuelTeam rival, PlacedPart owner, DuelEvent duelEvent, IReadOnlyList<PartBody> targets, IReadOnlyList<IStatusTarget> receivers, int firedCount, double scale)
         {
             this.duelEventQueue = duelEventQueue;
             TriggerList = triggerList;
@@ -45,6 +47,7 @@ namespace WagonSystem
             Event = duelEvent;
             Targets = targets;
             Receivers = receivers;
+            FiredCount = firedCount;
             Scale = scale;
         }
 
@@ -60,12 +63,20 @@ namespace WagonSystem
             duelEventQueue.Enqueue(new DuelEvent(trigger, Team.Side, Owner, position, target, amount, status, unit));
         }
 
+        /// <summary>하나만 받게 한 정보를 만든다.</summary>
+        /// <param name="receiver">받을 기물이나 병사</param>
+        /// <returns>바꾼 정보</returns>
+        public TriggerContext For(IStatusTarget receiver)
+        {
+            return new TriggerContext(duelEventQueue, TriggerList, Team, Rival, Owner, Event, Targets, new[] { receiver }, FiredCount, Scale);
+        }
+
         /// <summary>배율에 개수를 더 곱한 정보를 만든다.</summary>
         /// <param name="multiplier">곱할 값</param>
         /// <returns>바꾼 정보</returns>
         public TriggerContext Times(double multiplier)
         {
-            return new TriggerContext(duelEventQueue, TriggerList, Team, Rival, Owner, Event, Targets, Receivers, Scale * multiplier);
+            return new TriggerContext(duelEventQueue, TriggerList, Team, Rival, Owner, Event, Targets, Receivers, FiredCount, Scale * multiplier);
         }
     }
 }

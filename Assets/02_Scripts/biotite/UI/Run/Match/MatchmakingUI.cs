@@ -8,10 +8,12 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 매칭 팝업, 매칭을 누르면 화면을 덮어 맞댄 칼을 돌리고, 찾으면 두 요새와 이름을 마주 세운다
+    // 매칭 팝업, 매칭을 누르면 화면을 덮어 맞댄 칼을 돌리고, 찾으면 두 성과 이름을 마주 세운다
     public class MatchmakingUI : UIBase
     {
         private const float SPIN_SPEED = 240f;     // 맞댄 칼이 도는 속도 (도/초)
+        private const float LEFT_YAW = -45f;       // 우리 성을 찍는 각도, 앞(+x)이 화면 오른쪽 아래를 본다 (도)
+        private const float RIGHT_YAW = 45f;       // 상대 성을 찍는 각도, 앞(-x)이 화면 왼쪽 아래를 본다 (도)
         private const float VS_DELAY = 0.3f;       // 매칭 완료 뒤 VS가 나타나기까지 (초)
         private const float VS_FADE = 0.2f;        // VS가 나타나는 시간 (초)
 
@@ -24,12 +26,12 @@ namespace UISystem
         [SerializeField] private TMP_Text leftName;
         [SerializeField] private TMP_Text leftFaction;
         [SerializeField] private Image leftCorners;     // 명판 모서리 꺾쇠, 종족 색
-        [SerializeField] private FortressCameraView leftView;
+        [SerializeField] private CastleCameraView leftView;
         [SerializeField] private Image rightEmblem;
         [SerializeField] private TMP_Text rightName;
         [SerializeField] private TMP_Text rightFaction;
         [SerializeField] private Image rightCorners;
-        [SerializeField] private FortressCameraView rightView;
+        [SerializeField] private CastleCameraView rightView;
         [SerializeField] private CanvasGroup vsGroup;   // VS 글과 그림자
 
         public event Action OnCancelClicked;
@@ -64,21 +66,21 @@ namespace UISystem
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_START_MATCHING);
         }
 
-        /// <summary>두 요새와 이름을 마주 세운다 (이때부터는 취소할 수 없다).</summary>
+        /// <summary>두 성과 이름을 마주 세운다 (이때부터는 취소할 수 없다).</summary>
         /// <param name="mineName">우리 이름</param>
         /// <param name="mine">우리 종족</param>
-        /// <param name="myWagon">우리 요새</param>
+        /// <param name="myCastle">우리 성</param>
         /// <param name="theirName">상대 이름</param>
         /// <param name="theirs">상대 종족</param>
-        /// <param name="theirWagon">상대 요새</param>
-        public void ShowFound(string mineName, FactionData mine, WagonController myWagon, string theirName, FactionData theirs, WagonController theirWagon)
+        /// <param name="theirCastle">상대 성</param>
+        public void ShowFound(string mineName, FactionData mine, WagonController myCastle, string theirName, FactionData theirs, WagonController theirCastle)
         {
             searchingGroup.SetActive(false);
             foundGroup.SetActive(true);
             ShowSide(leftEmblem, leftName, leftFaction, leftCorners, mineName, mine);
             ShowSide(rightEmblem, rightName, rightFaction, rightCorners, theirName, theirs);
-            leftView.Show(myWagon);
-            rightView.Show(theirWagon);
+            leftView.Show(myCastle, LEFT_YAW);
+            rightView.Show(theirCastle, RIGHT_YAW);
             PlayVs();
         }
 

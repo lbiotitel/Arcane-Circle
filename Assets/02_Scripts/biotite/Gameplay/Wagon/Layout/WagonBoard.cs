@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 바닥판: 기본 차대와 판자가 바닥층, 나머지는 바닥 위에 겹치지 않게 놓인다. 어디에 놓을 수 있는지와 무엇이 놓였는지만 안다 (y는 뒤쪽)
+    // 성 바닥판: 기본 차대와 판자가 바닥층, 나머지는 바닥 위에 겹치지 않게 놓인다. 어디에 놓을 수 있는지와 무엇이 놓였는지만 안다 (y는 뒤쪽)
     public class WagonBoard
     {
         private readonly HashSet<Vector2Int> chassis = new HashSet<Vector2Int>();   // 뗄 수 없는 기본 바닥
         private readonly List<PlacedPart> placed = new List<PlacedPart>();
 
-        public EffectBank EffectBank { get; }   // 놓인 기물의 효과를 보관하는 은행, 상대 마차와 함께 쓴다
+        public EffectBank EffectBank { get; }   // 놓인 기물의 효과를 보관하는 은행, 상대 성과 함께 쓴다
 
         public Vector2Int GridSize { get; }
         public Vector2Int DriverCell { get; }   // 처음 차대의 가운데 칸, 모형 위치의 기준
@@ -22,7 +22,7 @@ namespace WagonSystem
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
         /// <param name="driverCell">가운데 칸 (차대 안)</param>
-        /// <param name="effectBank">두 마차가 함께 쓰는 효과 은행</param>
+        /// <param name="effectBank">두 성이 함께 쓰는 효과 은행</param>
         public WagonBoard(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell, EffectBank effectBank)
         {
             EffectBank = effectBank;
@@ -216,22 +216,22 @@ namespace WagonSystem
             return PieceArea.IsInArea(giver, receiver, area);
         }
 
-        /// <summary>판자를 뺀 부서지지 않은 기물을 센다.</summary>
+        /// <summary>판자를 뺀 기물을 센다.</summary>
         /// <returns>기물 수</returns>
-        public int CountIntact()
+        public int CountPieces()
         {
             int count = 0;
-            foreach (PlacedPart part in placed) if (part.IsIntact) count++;
+            foreach (PlacedPart part in placed) if (!part.Data.IsPlank) count++;
             return count;
         }
 
-        /// <summary>그 기물의 별 칸에 놓인 부서지지 않은 기물을 센다 (판자 제외).</summary>
+        /// <summary>그 기물의 별 칸에 놓인 기물을 센다 (판자 제외).</summary>
         /// <param name="owner">별을 가진 기물</param>
         /// <returns>기물 수</returns>
         public int CountStarred(PlacedPart owner)
         {
             int count = 0;
-            foreach (PlacedPart part in placed) if (part.IsIntact && IsInArea(owner, part, ENeighborArea.Star)) count++;
+            foreach (PlacedPart part in placed) if (!part.Data.IsPlank && IsInArea(owner, part, ENeighborArea.Star)) count++;
             return count;
         }
 

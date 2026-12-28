@@ -38,13 +38,13 @@ namespace RunSystem
         {
             candidates.Clear();
             int nearest = int.MaxValue;
-            foreach (WagonSnapshot wagon in wagons)
+            foreach (WagonSnapshot castle in wagons)
             {
-                int gap = Mathf.Abs(wagon.Round - round);
+                int gap = Mathf.Abs(castle.Round - round);
                 if (gap > nearest) continue;
                 if (gap < nearest) candidates.Clear();
                 nearest = gap;
-                candidates.Add(wagon);
+                candidates.Add(castle);
             }
         }
     }

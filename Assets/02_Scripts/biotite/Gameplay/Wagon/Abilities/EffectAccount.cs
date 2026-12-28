@@ -18,7 +18,10 @@ namespace WagonSystem
 
         public double Power { get; internal set; } = 1d;        // 능력·패시브 수치에 곱할 배율
         public EAim Aim { get; internal set; }                  // 이 기물과 그 병사가 노릴 대상
-        public BarracksPieceData UnitPiece => Part.Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물, 막사가 아니면 null
+        public BarracksPieceData MimicPiece { get; set; }       // 이번 대결에 병사를 따라 할 막사 기물, 없으면 null
+        public BarracksPieceData UnitPiece => MimicPiece != null ? MimicPiece : Part.Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물, 막사가 아니면 null
+
+        public IReadOnlyList<PassiveAbility> Passives => MimicPiece != null ? MimicPiece.Passives : Part.Data.Passives;   // 지금 쓰는 패시브, 막사를 따라 하면 그 막사의 것
 
         private double hpRate = 1d;   // 패시브·강화로 곱해진 최대 체력 배율
         private double hpBonus;       // 패시브·강화로 더해진 최대 체력
@@ -170,18 +173,6 @@ namespace WagonSystem
         public void ModifyHeal(HealDraft draft)
         {
             foreach ((PassiveEffect effect, PlacedPart _, double _) in effects) effect.ModifyHeal(draft);
-        }
-
-        /// <summary>이 기물이 받을 상태이상을 누가 받을지 정한다.</summary>
-        /// <returns>대신 받을 기물, 없으면 null</returns>
-        public PlacedPart RedirectStatus()
-        {
-            foreach ((PassiveEffect effect, PlacedPart giver, double _) in effects)
-            {
-                PlacedPart proxy = effect.RedirectStatus(giver);
-                if (proxy != null && !proxy.PartDuelState.IsBroken) return proxy;
-            }
-            return null;
         }
 
         #endregion

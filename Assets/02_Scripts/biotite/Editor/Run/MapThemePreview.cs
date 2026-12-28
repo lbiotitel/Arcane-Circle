@@ -39,13 +39,11 @@ namespace RunEditor
                 Color color = GroupColor(g);
                 for (int i = 0; i < group.CountPerChunk; i++)
                 {
-                    var (_, position, size, brightness, _) = group.Roll(random, CHUNK_LENGTH);
+                    var (_, position, size, _) = group.Roll(random, CHUNK_LENGTH);
                     float x = rect.x + position.z / CHUNK_LENGTH * rect.width;
                     float y = rect.center.y - position.x / (HALF_WIDTH * 2f) * rect.height;
                     float dot = DOT_SIZE * Mathf.Clamp(size, 0.5f, 2f);
-                    Color shade = color * Mathf.Clamp(brightness, 0.4f, 1f);
-                    shade.a = 1f;
-                    EditorGUI.DrawRect(new Rect(x - dot * 0.5f, y - dot * 0.5f, dot, dot), shade);
+                    EditorGUI.DrawRect(new Rect(x - dot * 0.5f, y - dot * 0.5f, dot, dot), color);
                 }
             }
             GUI.Label(new Rect(rect.x + 4f, rect.y + 2f, rect.width, 16f), "← 뒤      위에서 본 배경 조각 40 m      앞 →", EditorStyles.whiteMiniLabel);

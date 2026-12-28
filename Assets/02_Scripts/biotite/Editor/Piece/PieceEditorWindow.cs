@@ -339,7 +339,7 @@ namespace PieceEditor
         /// <summary>왼쪽 클릭으로 몸, 오른쪽 클릭으로 별을 켜고 끄는 격자를 그린다.</summary>
         private void DrawShape()
         {
-            EditorGUILayout.LabelField("칸 모양과 별 (위가 마차 앞, 왼쪽 클릭 = 몸, 오른쪽 클릭 = 별)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("칸 모양과 별 (위가 성 앞, 왼쪽 클릭 = 몸, 오른쪽 클릭 = 별)", EditorStyles.boldLabel);
             SerializedProperty shape = serialized.FindProperty("shape");
             SerializedProperty stars = serialized.FindProperty("stars");
             int side = MAX_SHAPE + STAR_REACH * 2;
@@ -409,12 +409,12 @@ namespace PieceEditor
             EditorGUILayout.BeginVertical(GUILayout.Width(PREVIEW_SIZE));
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, PREVIEW_SIZE, GUILayout.ExpandWidth(false));
             GameObject model = selected.Model;
-            bool usesDeck = model == null && selected.IsPlank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
+            bool usesDeck = model == null && selected.IsPlank;   // 이런 판자는 종족 성의 바닥으로 깔린다
             if (usesDeck) model = AssetDatabase.LoadAssetAtPath<GameObject>(DECK_PATH);
             if (model != null)
             {
                 preview.Draw(rect, model);
-                if (usesDeck) GUI.Label(rect, "종족 요새의 바닥 모형을 씁니다", EditorStyles.centeredGreyMiniLabel);
+                if (usesDeck) GUI.Label(rect, "종족 성의 바닥 모형을 씁니다", EditorStyles.centeredGreyMiniLabel);
             }
             else
             {
@@ -468,7 +468,7 @@ namespace PieceEditor
             EditorGUILayout.EndVertical();
             string move = barracks.UnitMove == EUnitMove.Ground ? "걷는 병사" : "나는 병사";
             string info = $"{(controller != null ? controller.name : "-")}\n{move} · {barracks.SquadSize}명\n"
-                + $"{barracks.UnitCooldown:0.#}초마다 · {barracks.UnitLifetime:0.#}초 싸움 · 사거리 {barracks.UnitRange:0.#}m\n"
+                + $"사거리 {barracks.UnitRange:0.#}m\n"
                 + $"크기 ×{barracks.UnitScale:0.##} · 체력 {barracks.UnitStats.GetBaseValue(Stats.EStatType.MaxHp):0.#}";
             EditorGUILayout.LabelField(info, EditorStyles.wordWrappedLabel);
             EditorGUILayout.EndHorizontal();

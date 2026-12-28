@@ -19,7 +19,7 @@ namespace UISystem
 
         /// <summary>기물이 준 피해를 그린다.</summary>
         /// <param name="data">기물</param>
-        /// <param name="siege">적 기물·요새에 준 피해</param>
+        /// <param name="siege">적 기물·성에 준 피해</param>
         /// <param name="unit">적 병사에게 준 피해</param>
         /// <param name="most">가장 많이 준 기물의 피해 합계</param>
         public void Show(WagonPartData data, double siege, double unit, double most)

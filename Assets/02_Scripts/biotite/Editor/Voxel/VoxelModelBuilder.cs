@@ -6,7 +6,7 @@ using WagonSystem;
 
 namespace EditorTools.Voxel
 {
-    // 04_Data/Voxel의 복셀 모형 텍스트를 레벨별 메시·프리팹으로 굽고 기물의 레벨 모형에 연결한다
+    // 04_Data/Voxel의 복셀 모형 텍스트를 레벨별 메시·프리팹으로 굽고 기물의 레벨 모형에 연결한다, 배경 소품은 메시만 굽는다
     public static class VoxelModelBuilder
     {
         private const string DATA_ROOT = "Assets/04_Data/Voxel";
@@ -16,8 +16,17 @@ namespace EditorTools.Voxel
         private const string TEXTURE_PATH = "Assets/06_Art/Textures/Voxel/VoxelPalette.png";
         private const string EMISSION_PATH = "Assets/06_Art/Textures/Voxel/VoxelPaletteEmission.png";
         private const string MATERIAL_PATH = "Assets/06_Art/Materials/Voxel.mat";
+
+        private const string PROP_DATA_ROOT = "Assets/04_Data/VoxelProps";
+        private const string PROP_PALETTE_PATH = PROP_DATA_ROOT + "/palette.txt";
+        private const string PROP_MESH_ROOT = "Assets/06_Art/Models/VoxelProps";
+        private const string PROP_TEXTURE_PATH = "Assets/06_Art/Textures/Voxel/VoxelPropPalette.png";
+        private const string PROP_EMISSION_PATH = "Assets/06_Art/Textures/Voxel/VoxelPropPaletteEmission.png";
+        private const string PROP_MATERIAL_PATH = "Assets/06_Art/Materials/VoxelProp.mat";
+        private static readonly Color propTint = new Color(0.86f, 0.86f, 0.88f);   // 성이 돋보이게 배경을 살짝 어둡게 하는 색
+
         private const int LEVEL_COUNT = 5;
-        private const float VOXEL_SIZE = WagonGrid.CELL_SIZE / 12f;   // 격자 한 칸에 복셀 12개
+        private const float VOXEL_SIZE = CastleGrid.CELL_SIZE / 12f;   // 격자 한 칸에 복셀 12개
 
         #region 모형 굽기
 
@@ -26,7 +35,7 @@ namespace EditorTools.Voxel
         public static void BakeAll()
         {
             VoxelPalette palette = VoxelPalette.Parse(File.ReadAllText(PALETTE_PATH));
-            Material material = BakeMaterial(palette);
+            Material material = BakeMaterial(palette, TEXTURE_PATH, EMISSION_PATH, MATERIAL_PATH, Color.white);
             int count = 0;
             foreach (string path in Directory.GetFiles(DATA_ROOT, "*.txt", SearchOption.AllDirectories))
             {
@@ -39,6 +48,36 @@ namespace EditorTools.Voxel
             VoxelPieceIconBaker.BakeBlocks();
             AssetDatabase.SaveAssets();
             Debug.Log($"[Voxel] 모형 {count}개를 굽고 기물 그림 {icons}장을 찍었다");
+        }
+
+        /// <summary>배경 소품만 다시 굽는다, 기물 모형과 팔레트는 건드리지 않는다.</summary>
+        [MenuItem("Tools/Arcane Circle/Voxel/Bake Props")]
+        public static void BakeProps()
+        {
+            VoxelPalette palette = VoxelPalette.Parse(File.ReadAllText(PROP_PALETTE_PATH));
+            BakeMaterial(palette, PROP_TEXTURE_PATH, PROP_EMISSION_PATH, PROP_MATERIAL_PATH, propTint);
+            int count = 0;
+            foreach (string path in Directory.GetFiles(PROP_DATA_ROOT, "*.txt", SearchOption.AllDirectories))
+            {
+                string assetPath = path.Replace('\\', '/');
+                if (assetPath == PROP_PALETTE_PATH) continue;
+                BakeProp(assetPath, palette);
+                count++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Voxel] 배경 소품 {count}개를 구웠다");
+        }
+
+        /// <summary>배경 소품 파일 하나를 바닥 가운데가 원점인 메시로 굽는다.</summary>
+        /// <param name="path">소품 텍스트 경로</param>
+        /// <param name="palette">배경 팔레트</param>
+        private static void BakeProp(string path, VoxelPalette palette)
+        {
+            VoxelModelFile file = VoxelModelFile.Parse(File.ReadAllText(path), palette);
+            string folder = Path.GetDirectoryName(path).Replace('\\', '/').Substring(PROP_DATA_ROOT.Length);
+            Vector3 origin = new Vector3(file.Size.x * 0.5f, 0f, file.Size.z * 0.5f);
+            Mesh mesh = VoxelMesher.Build(file.Rasterize(1, false), palette, origin, VOXEL_SIZE, Path.GetFileNameWithoutExtension(path));
+            SaveMesh(mesh, PROP_MESH_ROOT + folder);
         }
 
         /// <summary>모형 파일 하나를 레벨마다(levels 1이면 하나만) 메시·프리팹으로 굽고 기물에 연결한다.</summary>
@@ -139,19 +178,23 @@ namespace EditorTools.Voxel
 
         /// <summary>팔레트 텍스처 두 장(색·발광)과 URP Lit 재질을 만들거나 갱신한다.</summary>
         /// <param name="palette">팔레트</param>
+        /// <param name="texturePath">색 텍스처 경로</param>
+        /// <param name="emissionPath">발광 텍스처 경로</param>
+        /// <param name="materialPath">재질 경로</param>
+        /// <param name="tint">재질 전체에 곱할 색</param>
         /// <returns>복셀 재질</returns>
-        private static Material BakeMaterial(VoxelPalette palette)
+        private static Material BakeMaterial(VoxelPalette palette, string texturePath, string emissionPath, string materialPath, Color tint)
         {
-            Texture2D baseMap = SaveTexture(palette.CreateTexture(false), TEXTURE_PATH);
-            Texture2D emissionMap = SaveTexture(palette.CreateTexture(true), EMISSION_PATH);
-            Material material = AssetDatabase.LoadAssetAtPath<Material>(MATERIAL_PATH);
+            Texture2D baseMap = SaveTexture(palette.CreateTexture(false), texturePath);
+            Texture2D emissionMap = SaveTexture(palette.CreateTexture(true), emissionPath);
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
             if (material == null)
             {
                 material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                AssetDatabase.CreateAsset(material, MATERIAL_PATH);
+                AssetDatabase.CreateAsset(material, materialPath);
             }
             material.SetTexture("_BaseMap", baseMap);
-            material.SetColor("_BaseColor", Color.white);
+            material.SetColor("_BaseColor", tint);
             material.SetFloat("_Smoothness", 0f);
             material.SetTexture("_EmissionMap", emissionMap);
             material.SetColor("_EmissionColor", Color.white * 1.5f);

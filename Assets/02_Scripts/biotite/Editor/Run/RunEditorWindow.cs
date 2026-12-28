@@ -138,6 +138,9 @@ namespace RunEditor
             EditorGUILayout.LabelField("소품 묶음", EditorStyles.boldLabel);
             DrawThemeProperties("propGroups");
             EditorGUILayout.Space();
+            EditorGUILayout.LabelField("자연벽", EditorStyles.boldLabel);
+            DrawThemeProperties("wallModels");
+            EditorGUILayout.Space();
             EditorGUILayout.LabelField("분위기", EditorStyles.boldLabel);
             DrawThemeProperties("fogColor");
 
@@ -146,7 +149,7 @@ namespace RunEditor
             EditorGUILayout.EndVertical();
         }
 
-        /// <summary>소품 묶음마다 점 색·이름·개수와 스프라이트 썸네일을 한 줄씩 그린다.</summary>
+        /// <summary>소품 묶음마다 점 색·이름·개수와 모형 썸네일을 한 줄씩 그린다.</summary>
         private void DrawThemeLegend()
         {
             for (int g = 0; g < selectedTheme.PropGroups.Count; g++)
@@ -156,11 +159,11 @@ namespace RunEditor
                 Rect swatch = GUILayoutUtility.GetRect(12f, 12f, GUILayout.Width(12f));
                 EditorGUI.DrawRect(new Rect(swatch.x, swatch.y + 3f, 10f, 10f), MapThemePreview.GroupColor(g));
                 EditorGUILayout.LabelField($"{group.Name}  ×{group.CountPerChunk}", GUILayout.Width(120f));
-                foreach (Sprite sprite in group.Sprites)
+                foreach (Mesh model in group.Models)
                 {
                     Rect thumb = GUILayoutUtility.GetRect(THUMB_SIZE, THUMB_SIZE, GUILayout.Width(THUMB_SIZE));
-                    if (sprite == null) continue;
-                    Texture2D texture = AssetPreview.GetAssetPreview(sprite);
+                    if (model == null) continue;
+                    Texture2D texture = AssetPreview.GetAssetPreview(model);
                     if (texture != null) GUI.DrawTexture(thumb, texture, ScaleMode.ScaleToFit);
                 }
                 EditorGUILayout.EndHorizontal();

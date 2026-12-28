@@ -40,10 +40,12 @@ namespace WagonSystem
     public enum EAim
     {
         None = 0,
-        Weakest = 1,       // 체력이 가장 낮은 적 기물
-        BackRow = 2,       // 적 뒷줄 기물
-        PiecesOnly = 4,    // 적 병사를 무시하고 기물만 (병사만)
-        GuardFort = 8,     // 우리 요새 앞을 지키며 다가온 적 병사만 (병사만)
+        BackRow = 4,       // 적 성에 가장 가까운 병사 먼저
+        GuardFort = 8,     // 우리 성 앞을 지키며 다가온 적 병사만 (병사만)
+        Shooters = 16,     // 적 원거리 병사 먼저
+        Weakest = 32,      // 체력이 가장 낮은 적 병사 먼저
+        WithUnits = 64,    // 우리 병사가 때리는 적 먼저 (포탑만)
+        Strongest = 256,   // 체력이 가장 높은 적 병사 먼저
     }
 
     // 포탑이나 병사가 노리는 대상을 바꿈
@@ -70,10 +72,12 @@ namespace WagonSystem
         {
             return aim switch
             {
-                EAim.Weakest => "체력이 가장 낮은 적 기물을 노린다",
-                EAim.BackRow => "적 뒷줄 기물을 노린다",
-                EAim.PiecesOnly => "병사가 적 병사를 무시하고 기물만 공격한다",
-                EAim.GuardFort => "병사가 우리 요새 앞을 지키며 공중군도 막는다",
+                EAim.BackRow => "적 뒷줄 병사를 먼저 노린다",
+                EAim.GuardFort => $"병사가 처음 {UnitTargeting.GUARD_TIME:0}초 동안 우리 성 앞을 지키며 공중군도 막는다",
+                EAim.Shooters => "적 원거리 병사를 먼저 노린다",
+                EAim.Weakest => "체력이 가장 낮은 적을 먼저 노린다",
+                EAim.WithUnits => "우리 병사가 때리는 적을 먼저 쏜다",
+                EAim.Strongest => "체력이 가장 높은 적을 먼저 노린다",
                 _ => string.Empty,
             };
         }

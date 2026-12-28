@@ -80,11 +80,24 @@ namespace RunSystem.Tests
             double[] gold = new double[4];
             for (int i = 0; i < gold.Length; i++)
             {
-                gold[i] = layout.GetRoundGold();
+                gold[i] = layout.GetRoundGold(true);
                 layout.Grow();
             }
 
             Assert.AreEqual(new[] { 0d, 1d, 0d, 1d }, gold);
+        }
+
+        // 이긴 대결에서만 주는 골드는 지면 받지 못한다
+        [TestCase(true, 2d)]
+        [TestCase(false, 0d)]
+        public void GetRoundGold_OnlyOnWin_PaysWhenWon(bool isWon, double expected)
+        {
+            SerializedObject serialized = new SerializedObject(piece);
+            serialized.FindProperty("roundGold").floatValue = 2f;
+            serialized.FindProperty("isGoldOnWin").boolValue = true;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Place(new Vector2Int(2, 2));
+            Assert.AreEqual(expected, layout.GetRoundGold(isWon));
         }
 
         // 그 자리에 기물을 놓는다

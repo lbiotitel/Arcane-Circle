@@ -1,0 +1,650 @@
+# 엘프 자연벽 3: 굵은 뿌리가 얽힌 덤불 둔덕과 빛나는 버섯
+size 52 52 28
+levels 1
+
+1 box 16 0 2 37 2 25 bark_dark
+1 box 42 0 2 45 2 23 bark_dark
+1 box 6 0 4 15 2 23 bark_dark
+1 box 38 0 4 41 2 23 bark_dark
+1 box 46 0 4 49 2 21 bark_dark
+1 box 2 0 6 5 2 21 bark_dark
+1 box 50 0 6 51 2 17 bark_dark
+1 box 0 0 8 1 2 19 bark_dark
+1 box 4 0 22 5 2 23 bark_dark
+1 box 38 0 24 39 2 25 bark_dark
+1 box 8 0 2 11 0 3 bark_dark
+1 box 28 0 0 29 1 1 bark_dark
+1 box 46 0 2 47 1 3 bark_dark
+1 box 46 0 22 47 1 23 bark_dark
+1 box 28 0 26 29 1 27 bark_dark
+1 box 16 3 2 35 5 23 bark_dark
+1 box 44 3 2 45 5 23 bark_dark
+1 box 6 3 4 15 5 23 bark_dark
+1 box 36 3 4 43 5 23 bark_dark
+1 box 46 3 4 47 5 21 bark_dark
+1 box 2 3 6 5 5 19 bark_dark
+1 box 48 3 6 49 5 19 bark_dark
+1 box 50 3 8 51 5 15 bark_dark
+1 box 0 3 10 1 5 17 bark_dark
+1 box 4 3 20 5 5 21 bark_dark
+1 box 18 3 24 37 5 25 bark_dark
+1 box 36 3 2 37 3 3 bark_dark
+1 box 42 3 2 43 3 3 bark_dark
+1 box 48 3 4 49 3 5 bark_dark
+1 box 0 3 8 1 3 9 bark_dark
+1 box 0 3 18 1 3 19 bark_dark
+1 box 48 3 20 49 3 21 bark_dark
+1 box 16 3 24 17 3 25 bark_dark
+1 box 50 3 16 51 4 17 bark_dark
+1 box 2 3 20 3 4 21 bark_dark
+1 box 4 3 22 5 4 23 bark_dark
+1 box 22 6 2 31 8 23 bark_dark
+1 box 8 6 4 21 8 23 bark_dark
+1 box 32 6 4 47 8 21 bark_dark
+1 box 4 6 6 7 8 21 bark_dark
+1 box 48 6 6 49 8 19 bark_dark
+1 box 2 6 8 3 8 19 bark_dark
+1 box 50 6 10 51 8 15 bark_dark
+1 box 32 6 22 37 8 23 bark_dark
+1 box 24 6 24 31 8 25 bark_dark
+1 box 20 6 2 21 6 3 bark_dark
+1 box 6 6 4 7 6 5 bark_dark
+1 box 0 6 10 1 6 11 bark_dark
+1 box 38 6 22 41 6 23 bark_dark
+1 box 18 6 24 21 6 25 bark_dark
+1 box 18 6 2 19 7 3 bark_dark
+1 box 32 6 2 33 7 3 bark_dark
+1 box 50 6 8 51 7 9 bark_dark
+1 box 0 6 12 1 7 17 bark_dark
+1 box 6 6 22 7 7 23 bark_dark
+1 box 22 6 24 23 7 25 bark_dark
+1 box 32 6 24 33 7 25 bark_dark
+1 box 24 9 2 29 11 25 bark_dark
+1 box 14 9 4 23 11 23 bark_dark
+1 box 30 9 4 37 11 21 bark_dark
+1 box 40 9 4 45 11 21 bark_dark
+1 box 6 9 6 13 11 21 bark_dark
+1 box 38 9 6 39 11 21 bark_dark
+1 box 46 9 6 47 11 19 bark_dark
+1 box 4 9 8 5 11 21 bark_dark
+1 box 48 9 8 49 11 17 bark_dark
+1 box 2 9 10 3 11 17 bark_dark
+1 box 50 9 12 51 11 13 bark_dark
+1 box 12 9 22 13 11 23 bark_dark
+1 box 30 9 22 35 11 23 bark_dark
+1 box 30 9 24 31 11 25 bark_dark
+1 box 38 9 4 39 9 5 bark_dark
+1 box 30 9 2 31 10 3 bark_dark
+1 box 12 9 4 13 10 5 bark_dark
+1 box 46 9 4 47 10 5 bark_dark
+1 box 4 9 6 5 10 7 bark_dark
+1 box 48 9 6 49 10 7 bark_dark
+1 box 2 9 8 3 10 9 bark_dark
+1 box 50 9 10 51 10 11 bark_dark
+1 box 50 9 14 51 10 15 bark_dark
+1 box 2 9 18 3 10 19 bark_dark
+1 box 46 9 20 47 10 21 bark_dark
+1 box 36 9 22 37 10 23 bark_dark
+1 box 18 12 4 35 14 23 jade_low
+1 box 42 12 4 43 14 21 jade_low
+1 box 8 12 6 17 14 21 jade_low
+1 box 36 12 6 41 14 19 jade_low
+1 box 44 12 6 47 14 19 jade_low
+1 box 4 12 8 7 14 19 jade_low
+1 box 48 12 8 49 14 17 jade_low
+1 box 2 12 10 3 14 17 jade_low
+1 box 6 12 20 7 14 21 jade_low
+1 box 36 12 20 39 14 21 jade_low
+1 box 14 12 22 15 14 23 jade_low
+1 box 36 12 4 37 12 5 jade_low
+1 box 28 12 24 29 12 25 jade_low
+1 box 14 12 4 17 13 5 jade_low
+1 box 40 12 4 41 13 5 jade_low
+1 box 44 12 4 45 13 5 jade_low
+1 box 6 12 6 7 13 7 jade_low
+1 box 40 12 20 41 13 21 jade_low
+1 box 44 12 20 45 13 21 jade_low
+1 box 16 12 22 17 13 23 jade_low
+1 box 20 15 4 33 17 21 jade_low
+1 box 12 15 6 19 17 21 jade_low
+1 box 34 15 6 37 17 21 jade_low
+1 box 40 15 6 45 17 19 jade_low
+1 box 6 15 8 11 17 19 jade_low
+1 box 38 15 8 39 17 19 jade_low
+1 box 46 15 8 47 17 17 jade_low
+1 box 4 15 10 5 17 17 jade_low
+1 box 48 15 10 49 17 15 jade_low
+1 box 20 15 22 31 17 23 jade_low
+1 box 18 15 4 19 15 5 jade_low
+1 box 34 15 4 35 15 5 jade_low
+1 box 8 15 6 11 15 7 jade_low
+1 box 4 15 8 5 15 9 jade_low
+1 box 48 15 8 49 15 9 jade_low
+1 box 2 15 12 3 15 15 jade_low
+1 box 4 15 18 5 15 19 jade_low
+1 box 8 15 20 11 15 21 jade_low
+1 box 18 15 22 19 15 23 jade_low
+1 box 38 15 6 39 16 7 jade_low
+1 box 46 15 6 47 16 7 jade_low
+1 box 46 15 18 47 16 19 jade_low
+1 box 32 15 22 33 16 23 jade_low
+1 box 22 18 4 23 20 23 jade_low
+1 box 14 18 6 21 20 21 jade_low
+1 box 24 18 6 35 20 21 jade_low
+1 box 42 18 6 43 20 19 jade_low
+1 box 8 18 8 13 20 19 jade_low
+1 box 36 18 8 41 20 17 jade_low
+1 box 44 18 8 47 20 17 jade_low
+1 box 6 18 10 7 20 17 jade_low
+1 box 4 18 12 5 20 15 jade_low
+1 box 36 18 18 39 20 19 jade_low
+1 box 24 18 22 27 20 23 jade_low
+1 box 48 18 12 49 18 13 jade_low
+1 box 12 18 20 13 18 21 jade_low
+1 box 36 18 20 37 18 21 jade_low
+1 box 30 18 22 31 18 23 jade_low
+1 box 20 18 4 21 19 5 jade_low
+1 box 24 18 4 31 19 5 jade_low
+1 box 36 18 6 37 19 7 jade_low
+1 box 40 18 6 41 19 7 jade_low
+1 box 44 18 6 45 19 7 jade_low
+1 box 6 18 8 7 19 9 jade_low
+1 box 4 18 10 5 19 11 jade_low
+1 box 4 18 16 5 19 17 jade_low
+1 box 6 18 18 7 19 19 jade_low
+1 box 40 18 18 41 19 19 jade_low
+1 box 44 18 18 45 19 19 jade_low
+1 box 20 18 22 21 19 23 jade_low
+1 box 28 18 22 29 19 23 jade_low
+1 box 18 21 6 33 23 21 jade_low
+1 box 12 21 8 17 23 19 jade_low
+1 box 34 21 8 37 23 19 jade_low
+1 box 42 21 8 45 23 15 jade_low
+1 box 8 21 10 11 23 17 jade_low
+1 box 38 21 10 41 23 17 jade_low
+1 box 6 21 12 7 23 15 jade_low
+1 box 46 21 12 47 23 13 jade_low
+1 box 42 21 16 43 23 17 jade_low
+1 box 16 21 6 17 21 7 jade_low
+1 box 38 21 8 39 21 9 jade_low
+1 box 6 21 16 7 21 17 jade_low
+1 box 38 21 18 39 21 19 jade_low
+1 box 16 21 20 17 21 21 jade_low
+1 box 34 21 20 35 21 21 jade_low
+1 box 24 21 22 27 21 23 jade_low
+1 box 34 21 6 35 22 7 jade_low
+1 box 40 21 8 41 22 9 jade_low
+1 box 6 21 10 7 22 11 jade_low
+1 box 46 21 10 47 22 11 jade_low
+1 box 46 21 14 47 22 15 jade_low
+1 box 44 21 16 45 22 17 jade_low
+1 box 22 24 6 29 26 21 jade_low
+1 box 16 24 8 21 26 19 jade_low
+1 box 30 24 8 35 26 19 jade_low
+1 box 14 24 10 15 26 17 jade_low
+1 box 36 24 10 37 26 17 jade_low
+1 box 12 24 12 13 26 15 jade_low
+1 box 38 24 12 43 26 13 jade_low
+1 box 38 24 14 39 26 15 jade_low
+1 box 42 24 14 43 26 15 jade_low
+1 box 36 24 8 37 24 9 jade_low
+1 box 40 24 10 43 24 11 jade_low
+1 box 8 24 12 11 24 17 jade_low
+1 box 44 24 14 45 24 15 jade_low
+1 box 36 24 18 37 24 19 jade_low
+1 box 20 24 6 21 25 7 jade_low
+1 box 30 24 6 31 25 7 jade_low
+1 box 14 24 8 15 25 9 jade_low
+1 box 12 24 10 13 25 11 jade_low
+1 box 38 24 10 39 25 11 jade_low
+1 box 44 24 10 45 25 13 jade_low
+1 box 40 24 14 41 25 15 jade_low
+1 box 12 24 16 13 25 17 jade_low
+1 box 38 24 16 39 25 17 jade_low
+1 box 14 24 18 15 25 19 jade_low
+1 box 20 24 20 21 25 21 jade_low
+1 box 30 24 20 31 25 21 jade_low
+1 box 20 27 8 31 29 19 jade_low
+1 box 16 27 10 19 29 17 jade_low
+1 box 32 27 10 35 29 17 jade_low
+1 box 14 27 12 15 29 15 jade_low
+1 box 36 27 12 37 29 15 jade_low
+1 box 16 27 8 17 27 9 jade_low
+1 box 34 27 8 35 27 9 jade_low
+1 box 14 27 10 15 27 11 jade_low
+1 box 36 27 10 37 27 11 jade_low
+1 box 12 27 12 13 27 15 jade_low
+1 box 42 27 12 43 27 13 jade_low
+1 box 14 27 16 15 27 17 jade_low
+1 box 36 27 16 37 27 17 jade_low
+1 box 16 27 18 17 27 19 jade_low
+1 box 34 27 18 35 27 19 jade_low
+1 box 18 27 8 19 28 9 jade_low
+1 box 32 27 8 33 28 9 jade_low
+1 box 18 27 18 19 28 19 jade_low
+1 box 32 27 18 33 28 19 jade_low
+1 box 20 30 10 31 32 15 jade_low
+1 box 32 30 12 33 32 15 jade_low
+1 box 22 30 16 31 32 17 jade_low
+1 box 22 30 8 23 30 9 jade_low
+1 box 28 30 8 29 30 9 jade_low
+1 box 32 30 10 33 30 11 jade_low
+1 box 16 30 12 17 30 15 jade_low
+1 box 32 30 16 33 30 17 jade_low
+1 box 22 30 18 23 30 19 jade_low
+1 box 28 30 18 29 30 19 jade_low
+1 box 24 30 8 27 31 9 jade_low
+1 box 18 30 10 19 31 17 jade_low
+1 box 34 30 12 35 31 15 jade_low
+1 box 20 30 16 21 31 17 jade_low
+1 box 24 30 18 27 31 19 jade_low
+1 box 28 33 12 29 35 15 jade_low
+1 box 20 33 10 29 33 11 jade_low
+1 box 22 33 12 27 33 15 jade_low
+1 box 24 33 16 29 33 17 jade_low
+1 box 30 33 12 31 34 15 jade_low
+1 box 50 3 16 51 4 17 moss
+1 box 2 3 20 3 4 21 moss
+1 box 4 3 22 5 4 23 moss
+1 box 16 4 2 17 5 3 moss
+1 box 34 4 2 35 5 3 moss
+1 box 44 4 2 45 5 3 moss
+1 box 2 4 6 3 5 7 moss
+1 box 42 4 22 45 5 23 moss
+1 box 34 4 24 37 5 25 moss
+1 box 20 5 2 21 6 3 moss
+1 box 6 5 4 7 6 5 moss
+1 box 0 5 10 1 6 11 moss
+1 box 38 5 22 41 6 23 moss
+1 box 18 5 24 21 6 25 moss
+1 box 18 6 2 19 7 3 moss
+1 box 32 6 2 33 7 3 moss
+1 box 50 6 8 51 7 9 moss
+1 box 0 6 12 1 7 17 moss
+1 box 6 6 22 7 7 23 moss
+1 box 22 6 24 23 7 25 moss
+1 box 32 6 24 33 7 25 moss
+1 box 22 7 2 23 8 3 moss
+1 box 8 7 4 11 8 5 moss
+1 box 48 7 18 49 8 19 moss
+1 box 8 7 22 11 8 23 moss
+1 box 38 8 4 39 9 5 moss
+1 box 30 9 2 31 10 3 moss
+1 box 12 9 4 13 10 5 moss
+1 box 46 9 4 47 10 5 moss
+1 box 4 9 6 5 10 7 moss
+1 box 48 9 6 49 10 7 moss
+1 box 2 9 8 3 10 9 moss
+1 box 50 9 10 51 10 11 moss
+1 box 50 9 14 51 10 15 moss
+1 box 2 9 18 3 10 19 moss
+1 box 46 9 20 47 10 21 moss
+1 box 36 9 22 37 10 23 moss
+1 box 24 10 2 29 11 3 moss
+1 box 50 10 12 51 11 13 moss
+1 box 4 10 20 5 11 21 moss
+1 box 12 10 22 13 11 23 moss
+1 box 24 10 24 27 11 25 moss
+1 box 30 10 24 31 11 25 moss
+1 box 36 11 4 37 12 5 moss
+1 box 28 11 24 29 12 25 moss
+1 box 14 12 4 17 13 5 moss
+1 box 40 12 4 41 13 5 moss
+1 box 44 12 4 45 13 5 moss
+1 box 6 12 6 7 13 7 moss
+1 box 40 12 20 41 13 21 moss
+1 box 44 12 20 45 13 21 moss
+1 box 16 12 22 17 13 23 moss
+1 box 42 13 4 43 14 5 moss
+1 box 2 13 10 3 14 11 moss
+1 box 2 13 16 3 14 17 moss
+1 box 48 13 16 49 14 17 moss
+1 box 6 13 20 7 14 21 moss
+1 box 38 13 20 39 14 21 moss
+1 box 42 13 20 43 14 21 moss
+1 box 14 13 22 15 14 23 moss
+1 box 34 13 22 35 14 23 moss
+1 box 18 14 4 19 15 5 moss
+1 box 34 14 4 35 15 5 moss
+1 box 8 14 6 11 15 7 moss
+1 box 4 14 8 5 15 9 moss
+1 box 48 14 8 49 15 9 moss
+1 box 2 14 12 3 15 15 moss
+1 box 4 14 18 5 15 19 moss
+1 box 8 14 20 11 15 21 moss
+1 box 18 14 22 19 15 23 moss
+1 box 38 15 6 39 16 7 moss
+1 box 46 15 6 47 16 7 moss
+1 box 46 15 18 47 16 19 moss
+1 box 32 15 22 33 16 23 moss
+1 box 32 16 4 33 17 5 moss
+1 box 12 16 6 13 17 7 moss
+1 box 48 16 10 49 17 11 moss
+1 box 48 16 14 49 17 15 moss
+1 box 48 17 12 49 18 13 moss
+1 box 12 17 20 13 18 21 moss
+1 box 36 17 20 37 18 21 moss
+1 box 30 17 22 31 18 23 moss
+1 box 20 18 4 21 19 5 moss
+1 box 24 18 4 31 19 5 moss
+1 box 36 18 6 37 19 7 moss
+1 box 40 18 6 41 19 7 moss
+1 box 44 18 6 45 19 7 moss
+1 box 6 18 8 7 19 9 moss
+1 box 4 18 10 5 19 11 moss
+1 box 4 18 16 5 19 17 moss
+1 box 6 18 18 7 19 19 moss
+1 box 40 18 18 41 19 19 moss
+1 box 44 18 18 45 19 19 moss
+1 box 20 18 22 21 19 23 moss
+1 box 28 18 22 29 19 23 moss
+1 box 22 19 4 23 20 5 moss
+1 box 14 19 6 15 20 7 moss
+1 box 42 19 6 43 20 7 moss
+1 box 8 19 8 11 20 9 moss
+1 box 46 19 8 47 20 9 moss
+1 box 4 19 12 5 20 15 moss
+1 box 46 19 16 47 20 17 moss
+1 box 8 19 18 11 20 19 moss
+1 box 42 19 18 43 20 19 moss
+1 box 14 19 20 15 20 21 moss
+1 box 22 19 22 23 20 23 moss
+1 box 16 20 6 17 21 7 moss
+1 box 38 20 8 39 21 9 moss
+1 box 6 20 16 7 21 17 moss
+1 box 38 20 18 39 21 19 moss
+1 box 16 20 20 17 21 21 moss
+1 box 34 20 20 35 21 21 moss
+1 box 24 20 22 27 21 23 moss
+1 box 34 21 6 35 22 7 moss
+1 box 40 21 8 41 22 9 moss
+1 box 6 21 10 7 22 11 moss
+1 box 46 21 10 47 22 11 moss
+1 box 46 21 14 47 22 15 moss
+1 box 44 21 16 45 22 17 moss
+1 box 18 22 6 19 23 7 moss
+1 box 32 22 6 33 23 7 moss
+1 box 12 22 8 13 23 9 moss
+1 box 42 22 8 45 23 9 moss
+1 box 8 22 10 11 23 11 moss
+1 box 6 22 12 7 23 15 moss
+1 box 46 22 12 47 23 13 moss
+1 box 40 22 16 43 23 17 moss
+1 box 12 22 18 13 23 19 moss
+1 box 18 22 20 19 23 21 moss
+1 box 32 22 20 33 23 21 moss
+1 box 36 23 8 37 24 9 moss
+1 box 40 23 10 43 24 11 moss
+1 box 8 23 12 11 24 17 moss
+1 box 44 23 14 45 24 15 moss
+1 box 36 23 18 37 24 19 moss
+1 box 20 24 6 21 25 7 moss
+1 box 30 24 6 31 25 7 moss
+1 box 14 24 8 15 25 9 moss
+1 box 12 24 10 13 25 11 moss
+1 box 38 24 10 39 25 11 moss
+1 box 44 24 10 45 25 13 moss
+1 box 40 24 14 41 25 15 moss
+1 box 12 24 16 13 25 17 moss
+1 box 38 24 16 39 25 17 moss
+1 box 14 24 18 15 25 19 moss
+1 box 20 24 20 21 25 21 moss
+1 box 30 24 20 31 25 21 moss
+1 box 22 25 6 29 26 7 moss
+1 box 38 25 12 41 26 13 moss
+1 box 38 25 14 39 26 15 moss
+1 box 42 25 14 43 26 15 moss
+1 box 22 25 20 29 26 21 moss
+1 box 16 26 8 17 27 9 moss
+1 box 34 26 8 35 27 9 moss
+1 box 14 26 10 15 27 11 moss
+1 box 36 26 10 37 27 11 moss
+1 box 12 26 12 13 27 15 moss
+1 box 42 26 12 43 27 13 moss
+1 box 14 26 16 15 27 17 moss
+1 box 36 26 16 37 27 17 moss
+1 box 16 26 18 17 27 19 moss
+1 box 34 26 18 35 27 19 moss
+1 box 18 27 8 19 28 9 moss
+1 box 32 27 8 33 28 9 moss
+1 box 18 27 18 19 28 19 moss
+1 box 32 27 18 33 28 19 moss
+1 box 20 28 8 21 29 9 moss
+1 box 30 28 8 31 29 9 moss
+1 box 16 28 10 17 29 11 moss
+1 box 34 28 10 35 29 11 moss
+1 box 14 28 12 15 29 15 moss
+1 box 36 28 12 37 29 15 moss
+1 box 16 28 16 17 29 17 moss
+1 box 34 28 16 35 29 17 moss
+1 box 20 28 18 21 29 19 moss
+1 box 30 28 18 31 29 19 moss
+1 box 22 29 8 23 30 9 moss
+1 box 28 29 8 29 30 9 moss
+1 box 32 29 10 33 30 11 moss
+1 box 16 29 12 17 30 15 moss
+1 box 32 29 16 33 30 17 moss
+1 box 22 29 18 23 30 19 moss
+1 box 28 29 18 29 30 19 moss
+1 box 24 30 8 27 31 9 moss
+1 box 18 30 10 19 31 17 moss
+1 box 34 30 12 35 31 15 moss
+1 box 20 30 16 21 31 17 moss
+1 box 24 30 18 27 31 19 moss
+1 box 30 31 10 31 32 11 moss
+1 box 20 31 12 21 32 15 moss
+1 box 32 31 12 33 32 15 moss
+1 box 22 31 16 23 32 17 moss
+1 box 30 31 16 31 32 17 moss
+1 box 20 32 10 29 33 11 moss
+1 box 22 32 12 27 33 15 moss
+1 box 24 32 16 29 33 17 moss
+1 box 30 33 12 31 34 15 moss
+1 box 28 34 12 29 35 15 moss
+1 cyl 25 15 30 30 2.9 leaf_low
+1 cyl 25 15 31 31 4 leaf_low
+1 cyl 25 15 32 32 4.7 leaf_low
+1 cyl 25 15 33 33 5.1 leaf_low
+1 cyl 25 15 34 34 5.3 leaf_low
+1 cyl 25 15 35 35 5.3 leaf_low
+1 cyl 25 15 36 36 5.1 leaf_low
+1 cyl 25 15 37 37 4.7 jade
+1 cyl 25 15 38 38 4 jade
+1 cyl 25 15 39 39 2.9 jade
+1 cyl 11 7 12 12 2.6 jade
+1 cyl 11 7 13 13 3.9 jade
+1 cyl 11 7 14 14 4.6 jade
+1 cyl 11 7 15 15 5 jade
+1 cyl 11 7 16 16 5.2 jade
+1 cyl 11 7 17 17 5.2 jade
+1 cyl 11 7 18 18 5 jade
+1 cyl 11 7 19 19 4.6 jade_high
+1 cyl 11 7 20 20 3.9 jade_high
+1 cyl 11 7 21 21 2.6 jade_high
+1 cyl 49 11 13 13 2.2 jade
+1 cyl 49 11 14 14 3.9 jade
+1 cyl 49 11 15 15 4.8 jade
+1 cyl 49 11 16 16 5.4 jade
+1 cyl 49 11 17 17 5.7 jade
+1 cyl 49 11 18 18 5.9 jade
+1 cyl 49 11 19 19 5.9 jade
+1 cyl 49 11 20 20 5.7 jade
+1 cyl 49 11 21 21 5.4 jade
+1 cyl 49 11 22 22 4.8 jade
+1 cyl 49 11 23 23 3.9 jade
+1 cyl 49 11 24 24 2.2 jade
+1 cyl 31 17 28 28 1.6 jade_low
+1 cyl 31 17 29 29 3.5 jade_low
+1 cyl 31 17 30 30 4.5 jade_low
+1 cyl 31 17 31 31 5.2 jade_low
+1 cyl 31 17 32 32 5.5 jade_low
+1 cyl 31 17 33 33 5.7 jade_low
+1 cyl 31 17 34 34 5.7 jade_low
+1 cyl 31 17 35 35 5.5 jade_low
+1 cyl 31 17 36 36 5.2 jade
+1 cyl 31 17 37 37 4.5 jade
+1 cyl 31 17 38 38 3.5 jade
+1 cyl 31 17 39 39 1.6 jade
+1 cyl 7 13 19 19 2.9 jade
+1 cyl 7 13 20 20 4.3 jade
+1 cyl 7 13 21 21 5.2 jade
+1 cyl 7 13 22 22 5.7 jade
+1 cyl 7 13 23 23 6.1 jade
+1 cyl 7 13 24 24 6.2 jade
+1 cyl 7 13 25 25 6.2 jade
+1 cyl 7 13 26 26 6.1 jade
+1 cyl 7 13 27 27 5.7 jade
+1 cyl 7 13 28 28 5.2 jade
+1 cyl 7 13 29 29 4.3 jade
+1 cyl 7 13 30 30 2.9 jade
+1 cyl 21 13 28 28 3.5 jade_low
+1 cyl 21 13 29 29 4.7 jade_low
+1 cyl 21 13 30 30 5.5 jade_low
+1 cyl 21 13 31 31 6 jade_low
+1 cyl 21 13 32 32 6.3 jade_low
+1 cyl 21 13 33 33 6.5 jade_low
+1 cyl 21 13 34 34 6.5 jade_low
+1 cyl 21 13 35 35 6.3 jade_low
+1 cyl 21 13 36 36 6 jade_high
+1 cyl 21 13 37 37 5.5 jade_high
+1 cyl 21 13 38 38 4.7 jade_high
+1 cyl 21 13 39 39 3.5 jade_high
+1 cyl 15 21 17 17 2.3 leaf_low
+1 cyl 15 21 18 18 3.7 leaf_low
+1 cyl 15 21 19 19 4.4 leaf_low
+1 cyl 15 21 20 20 4.8 leaf_low
+1 cyl 15 21 21 21 5 leaf_low
+1 cyl 15 21 22 22 5 leaf_low
+1 cyl 15 21 23 23 4.8 leaf_low
+1 cyl 15 21 24 24 4.4 jade_high
+1 cyl 15 21 25 25 3.7 jade_high
+1 cyl 15 21 26 26 2.3 jade_high
+1 cyl 35 17 27 27 2.3 jade
+1 cyl 35 17 28 28 3.4 jade
+1 cyl 35 17 29 29 3.9 jade
+1 cyl 35 17 30 30 4.2 jade
+1 cyl 35 17 31 31 4.2 jade
+1 cyl 35 17 32 32 3.9 jade
+1 cyl 35 17 33 33 3.4 jade
+1 cyl 35 17 34 34 2.3 jade
+1 cyl 15 11 23 23 3.2 jade
+1 cyl 15 11 24 24 4.5 jade
+1 cyl 15 11 25 25 5.3 jade
+1 cyl 15 11 26 26 5.9 jade
+1 cyl 15 11 27 27 6.2 jade
+1 cyl 15 11 28 28 6.4 jade
+1 cyl 15 11 29 29 6.4 jade
+1 cyl 15 11 30 30 6.2 jade
+1 cyl 15 11 31 31 5.9 jade
+1 cyl 15 11 32 32 5.3 jade
+1 cyl 15 11 33 33 4.5 jade
+1 cyl 15 11 34 34 3.2 jade
+1 cyl 37 13 26 26 2.4 jade_low
+1 cyl 37 13 27 27 3.7 jade_low
+1 cyl 37 13 28 28 4.4 jade_low
+1 cyl 37 13 29 29 4.9 jade_low
+1 cyl 37 13 30 30 5.1 jade_low
+1 cyl 37 13 31 31 5.1 jade_low
+1 cyl 37 13 32 32 4.9 jade_low
+1 cyl 37 13 33 33 4.4 jade_high
+1 cyl 37 13 34 34 3.7 jade_high
+1 cyl 37 13 35 35 2.4 jade_high
+1 cyl 25 5 17 17 2.8 leaf_low
+1 cyl 25 5 18 18 3.7 leaf_low
+1 cyl 25 5 19 19 4.2 leaf_low
+1 cyl 25 5 20 20 4.4 leaf_low
+1 cyl 25 5 21 21 4.4 leaf_low
+1 cyl 25 5 22 22 4.2 leaf_low
+1 cyl 25 5 23 23 3.7 jade_high
+1 cyl 25 5 24 24 2.8 jade_high
+1 cyl 10 25 0 2 2.6 bark
+1 cyl 10.1 24.3 0 5 2.5 bark
+1 cyl 10.2 23.6 3 8 2.5 bark
+1 cyl 10.4 22.9 5 10 2.4 bark
+1 cyl 10.5 22.2 8 13 2.4 bark
+1 cyl 10.6 21.6 10 15 2.3 bark
+1 cyl 10.8 20.9 12 17 2.2 bark
+1 cyl 10.9 20.2 14 18 2.2 bark
+1 cyl 11 19.5 15 20 2.1 bark
+1 cyl 11.1 18.8 17 21 2 bark
+1 cyl 11.2 18.1 17 21 2 bark
+1 cyl 11.4 17.4 18 22 1.9 bark
+1 cyl 11.5 16.8 18 22 1.9 bark
+1 cyl 11.6 16.1 18 22 1.8 bark
+1 cyl 11.8 15.4 18 22 1.7 bark
+1 cyl 11.9 14.7 18 21 1.7 bark
+1 cyl 12 14 18 21 1.6 bark
+1 cyl 19 25 0 2 2.6 bark
+1 cyl 18.7 24.4 0 5 2.6 bark
+1 cyl 18.4 23.9 2 7 2.5 bark
+1 cyl 18.1 23.4 5 9 2.5 bark
+1 cyl 17.8 22.8 7 12 2.4 bark
+1 cyl 17.5 22.2 9 14 2.4 bark
+1 cyl 17.2 21.7 11 16 2.3 bark
+1 cyl 16.9 21.1 13 18 2.2 bark
+1 cyl 16.6 20.6 15 20 2.2 bark
+1 cyl 16.3 20.1 17 21 2.1 bark
+1 cyl 16 19.5 18 22 2.1 bark
+1 cyl 15.7 18.9 19 24 2 bark
+1 cyl 15.4 18.4 20 24 2 bark
+1 cyl 15.1 17.9 21 25 2 bark
+1 cyl 14.8 17.3 22 26 1.9 bark
+1 cyl 14.5 16.8 23 26 1.9 bark
+1 cyl 14.2 16.2 23 26 1.8 bark
+1 cyl 13.9 15.7 23 27 1.8 bark
+1 cyl 13.6 15.1 23 27 1.7 bark
+1 cyl 13.3 14.6 23 27 1.7 bark
+1 cyl 13 14 24 27 1.6 bark
+1 cyl 31 25 0 2 2.6 bark
+1 cyl 30.8 24.5 0 5 2.6 bark
+1 cyl 30.5 24 2 7 2.5 bark
+1 cyl 30.3 23.4 5 9 2.5 bark
+1 cyl 30 22.9 7 12 2.4 bark
+1 cyl 29.8 22.4 9 14 2.4 bark
+1 cyl 29.6 21.9 11 16 2.3 bark
+1 cyl 29.3 21.3 13 18 2.3 bark
+1 cyl 29.1 20.8 15 20 2.2 bark
+1 cyl 28.9 20.3 17 21 2.2 bark
+1 cyl 28.6 19.8 19 23 2.1 bark
+1 cyl 28.4 19.2 20 24 2.1 bark
+1 cyl 28.1 18.7 21 25 2 bark
+1 cyl 27.9 18.2 22 26 2 bark
+1 cyl 27.7 17.7 23 27 1.9 bark
+1 cyl 27.4 17.1 24 28 1.9 bark
+1 cyl 27.2 16.6 24 28 1.8 bark
+1 cyl 27 16.1 25 28 1.8 bark
+1 cyl 26.7 15.6 25 29 1.7 bark
+1 cyl 26.5 15 25 29 1.7 bark
+1 cyl 26.2 14.5 26 29 1.6 bark
+1 cyl 26 14 26 29 1.6 bark
+1 cyl 44 3 0 2 2.6 bark
+1 cyl 43.6 3.7 0 5 2.5 bark
+1 cyl 43.1 4.4 3 8 2.5 bark
+1 cyl 42.7 5.1 5 10 2.4 bark
+1 cyl 42.2 5.8 8 13 2.4 bark
+1 cyl 41.8 6.4 10 15 2.3 bark
+1 cyl 41.4 7.1 12 17 2.2 bark
+1 cyl 40.9 7.8 14 18 2.2 bark
+1 cyl 40.5 8.5 15 20 2.1 bark
+1 cyl 40.1 9.2 17 21 2 bark
+1 cyl 39.6 9.9 17 21 2 bark
+1 cyl 39.2 10.6 18 22 1.9 bark
+1 cyl 38.8 11.2 18 22 1.9 bark
+1 cyl 38.3 11.9 18 22 1.8 bark
+1 cyl 37.9 12.6 18 22 1.7 bark
+1 cyl 37.4 13.3 18 21 1.7 bark
+1 cyl 37 14 18 21 1.6 bark
+1 box 7 24 15 8 30 16 mush_white
+1 cyl 8 16 31 32 2.6 glow_jade
+1 box 17 30 11 18 36 12 mush_white
+1 cyl 18 12 37 38 2.6 glow_jade
+1 box 43 28 13 44 34 14 mush_white
+1 cyl 44 14 35 36 2.6 glow_jade
+1 box 11 25 15 12 31 16 mush_white
+1 cyl 12 16 32 33 2.6 glow_jade
+1 box 15 21 21 16 27 22 mush_white
+1 cyl 16 22 28 29 2.6 glow_jade
+1 box 23 34 15 24 40 16 mush_white
+1 cyl 24 16 41 42 2.6 glow_jade
+1 box 43 15 5 44 21 6 mush_white
+1 cyl 44 6 22 23 2.6 glow_jade

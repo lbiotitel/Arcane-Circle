@@ -9,13 +9,15 @@ namespace WagonSystem
     [Serializable]
     public struct CountMultiplier
     {
+        private const float NEARBY_RADIUS = 2.5f;   // 주변으로 보는 거리 (m)
+
         [SerializeField] private EAmountSource source;   // 무엇을 세어 수치에 곱할지, One이면 곱하지 않음
         [ShowIf(nameof(source), EAmountSource.KindCount, EAmountSource.StarKindCount, EAmountSource.DistinctKindCount)]
         [SerializeField] private EWagonPartKind kind;   // 셀 기물 종류
         [ShowIf(nameof(source), EAmountSource.TagCount, EAmountSource.StarTagCount)]
         [SerializeField] private EPieceTag tag;   // 셀 기물 태그
         [ShowIf(nameof(source), EAmountSource.EnemyStatusCount)]
-        [SerializeField] private EStatus status;   // 셀 적 기물에 걸린 상태이상
+        [SerializeField] private EStatus status;   // 셀 적 병사에 걸린 상태이상
         [ShowIf(nameof(source), EAmountSource.StarNameCount)]
         [SerializeField] private string nameKey;        // 이름에 이 글자가 든 기물만 센다 (별 칸 이름 세기)
         [ShowIf(nameof(source), EAmountSource.One, EAmountSource.StarAlone, Not = true)]
@@ -26,9 +28,10 @@ namespace WagonSystem
         public EAmountSource Source => source;
         public bool IsCounted => source != EAmountSource.One;                                  // 무언가를 세는지
         public bool IsSwitch => max == 1f || source == EAmountSource.StarAlone;   // 개수가 아니라 켜지고 꺼지기만 하는지
-        private bool IsStarCounted => source == EAmountSource.StarKindCount || source == EAmountSource.StarTagCount || source == EAmountSource.StarAttack || source == EAmountSource.StarNameCount;   // 별 칸에 놓인 기물을 세는지
-
-        private bool IsDuelOnly => source == EAmountSource.HeldGold || source == EAmountSource.LostHp || source == EAmountSource.EventPower || source == EAmountSource.EventPrice || source == EAmountSource.BlastCount || source == EAmountSource.EnemyStatusCount;   // 발동할 때만 셀 수 있는지
+        private bool IsStarCounted => source is EAmountSource.StarKindCount or EAmountSource.StarTagCount or EAmountSource.StarAttack   // 별 칸에 놓인 기물을 세는지
+            or EAmountSource.StarNameCount or EAmountSource.StarPrice or EAmountSource.StarPieces;
+        private bool IsDuelOnly => source is EAmountSource.HeldGold or EAmountSource.LostHp or EAmountSource.EventPower or EAmountSource.EventPrice   // 발동할 때만 셀 수 있는지
+            or EAmountSource.BlastCount or EAmountSource.EnemyStatusCount or EAmountSource.NearbyUnits or EAmountSource.UnitsAlive or EAmountSource.SquadUnits;
 
         /// <summary>능력이 발동할 때 개수를 센다 (대결 중에만 있는 값도 센다).</summary>
         /// <param name="context">발동 정보</param>
@@ -40,7 +43,7 @@ namespace WagonSystem
                 case EAmountSource.HeldGold:
                     return context.Team.Wallet != null ? Convert(context.Team.Wallet.Get(ECurrencyType.Gold)) : 0d;
                 case EAmountSource.LostHp:
-                    return Convert(context.OwnerBody.MaxHp - context.OwnerBody.Hp);
+                    return Convert(Math.Max(0d, context.OwnerBody.MaxHp - context.OwnerBody.Hp));
                 case EAmountSource.EventPower:
                     return Convert(context.Event.Amount);
                 case EAmountSource.EventPrice:
@@ -49,11 +52,28 @@ namespace WagonSystem
                     return Convert(context.Team.BlastCount);
                 case EAmountSource.EnemyStatusCount:
                     int afflicted = 0;
-                    foreach (PartBody body in context.Rival.Bodies) if (!body.Part.PartDuelState.IsBroken && body.Status.Has(status)) afflicted++;
+                    foreach (Unit unit in context.Hostile.Army.Alive) if (UnitArmy.IsFighting(unit) && unit.Status.Has(status)) afflicted++;
                     return Convert(afflicted);
+                case EAmountSource.NearbyUnits:
+                    return Convert(CountNearby(context));
+                case EAmountSource.UnitsAlive:
+                    return Convert(context.WagonController.Army.Alive.Count);
+                case EAmountSource.SquadUnits:
+                    return Convert(context.WagonController.Army.CountMain(context.Owner));
                 default:
                     return Count(context.Team.Layout.Board, context.Owner);
             }
+        }
+
+        /// <summary>사건의 병사 주변에 같은 막사 병사가 몇인지 센다.</summary>
+        /// <param name="context">발동 정보</param>
+        /// <returns>자기를 뺀 수</returns>
+        private static int CountNearby(TriggerContext context)
+        {
+            int count = 0;
+            foreach (Unit unit in context.WagonController.Army.Alive)
+                if (UnitArmy.IsFighting(unit) && unit != context.Event.Unit && unit.Part == context.Owner && (unit.Position - context.Position).sqrMagnitude <= NEARBY_RADIUS * NEARBY_RADIUS) count++;
+            return count;
         }
 
         /// <summary>센 값을 단위로 나누고 최대로 자른다.</summary>
@@ -91,7 +111,7 @@ namespace WagonSystem
         private int CountDistinct(WagonBoard board)
         {
             HashSet<WagonPartData> names = new HashSet<WagonPartData>();
-            foreach (PlacedPart part in board.Placed) if (!part.PartDuelState.IsBroken && part.Data.Kind == kind) names.Add(part.Data);
+            foreach (PlacedPart part in board.Placed) if (part.Data.Kind == kind) names.Add(part.Data);
             return names.Count;
         }
 
@@ -112,8 +132,6 @@ namespace WagonSystem
         /// <returns>더할 값</returns>
         private double CountPart(WagonBoard board, PlacedPart part, PlacedPart owner)
         {
-            if (source == EAmountSource.BrokenCount) return part.PartDuelState.IsBroken ? 1d : 0d;
-            if (part.PartDuelState.IsBroken) return 0d;
             switch (source)
             {
                 case EAmountSource.KindCount:
@@ -128,6 +146,12 @@ namespace WagonSystem
                     return part.Data.IsPlank ? 0d : 1d;
                 case EAmountSource.StarNameCount:
                     return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
+                case EAmountSource.StarPrice:
+                    return part != owner && board.IsInArea(owner, part, ENeighborArea.Star) ? part.Data.Price : 0d;
+                case EAmountSource.StarPieces:
+                    return part != owner && !part.Data.IsPlank && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
+                case EAmountSource.OnTopPieces:
+                    return !part.Data.IsPlank && board.IsInArea(owner, part, ENeighborArea.OnTop) ? 1d : 0d;
                 case EAmountSource.StarAttack:
                     return part.Data.Kind == EWagonPartKind.Turret && part.Data is TurretPieceData turret && board.IsInArea(owner, part, ENeighborArea.Star) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
                 default:
@@ -136,7 +160,7 @@ namespace WagonSystem
         }
 
         /// <summary>무엇마다인지 쓴다.</summary>
-        /// <returns>예: "마차의 #방어 하나마다 ", 고정이면 빈 글</returns>
+        /// <returns>예: "성의 #방어 하나마다 ", 고정이면 빈 글</returns>
         public string Describe()
         {
             string text = source switch
@@ -147,7 +171,6 @@ namespace WagonSystem
                 EAmountSource.StarKindCount => $"★ {EquipmentText.KindName(kind)}당",
                 EAmountSource.StarTagCount => $"★ #{EquipmentText.TagName(tag)} 있으면",
                 EAmountSource.StarAttack => "★ 포탑 공격력 1당",
-                EAmountSource.BrokenCount => "부서진 우리 기물당",
                 EAmountSource.Rounds => "지난 판당",
                 EAmountSource.HeldGold => $"가진 골드 {Math.Max(1f, unit):0}당",
                 EAmountSource.LostHp => "잃은 체력만큼",
@@ -155,10 +178,16 @@ namespace WagonSystem
                 EAmountSource.EventPrice => "그 기물 가격만큼",
                 EAmountSource.BlastCount => "터진 폭발당",
                 EAmountSource.DistinctKindCount => $"이름이 다른 {EquipmentText.KindName(kind)}당",
-                EAmountSource.PartCount => "마차의 기물당",
+                EAmountSource.PartCount => "성의 기물당",
                 EAmountSource.StarNameCount => $"★ {nameKey}당",
+                EAmountSource.NearbyUnits => "주변의 같은 분대 병사당",
+                EAmountSource.UnitsAlive => "살아남은 병사당",
+                EAmountSource.SquadUnits => $"이곳 병사 {Math.Max(1f, unit):0}명당",
+                EAmountSource.StarPrice => "★ 기물 가격당",
+                EAmountSource.StarPieces => "★ 기물당",
+                EAmountSource.OnTopPieces => "위에 놓인 기물당",
                 EAmountSource.StarAlone => "★ 기물이 하나뿐이면",
-                _ => $"{StatusStyle.GetName(status)} 걸린 적 기물당",
+                _ => $"{StatusStyle.GetName(status)} 걸린 적 병사당",
             };
             if (text.Length == 0) return text;
             if (unit > 1f && max == 1f && text.EndsWith("당")) return $"{text.Substring(0, text.Length - 1)} {unit:0}개 이상이면 ";

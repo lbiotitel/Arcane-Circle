@@ -13,7 +13,7 @@ namespace WagonSystem
         private readonly List<PlacedPart> givers = new List<PlacedPart>();
 
         public IReadOnlyList<Vector2Int> Cells => cells;             // 별 칸과 위를 보는 기물의 자기 칸 중 바닥이 있는 칸
-        public IReadOnlyList<Vector2Int> Stars => stars;             // 바닥이 있는 별 칸
+        public IReadOnlyList<Vector2Int> Stars => stars;             // 기물의 별 칸 전부 (땅이 없는 칸도 넣는다)
         public IReadOnlyList<Vector2Int> LitStars => litStars;       // 알맞은 기물이 놓여 켜진 별 칸 (기물 하나에 하나)
         public IReadOnlyList<PlacedPart> Receivers => receivers;     // 효과를 받는 기물
         public IReadOnlyList<PlacedPart> Givers => givers;           // 효과를 주거나 발동·수치를 돕는 기물
@@ -29,7 +29,7 @@ namespace WagonSystem
                 Vector2Int cell = part.Position + offset;
                 if (board.IsDeck(cell, ignore)) cells.Add(cell);
             }
-            foreach (Vector2Int star in part.Stars) if (board.IsDeck(part.Position + star, ignore)) stars.Add(part.Position + star);
+            foreach (Vector2Int star in part.Stars) stars.Add(part.Position + star);
             foreach (PlacedPart other in board.Placed)
             {
                 if (other == part || other == ignore) continue;
@@ -96,7 +96,7 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>앞 기물이 뒤 기물의 능력을 발동시키거나 수치를 키우는지 확인한다 (마차 전체를 보는 조건은 뺀다).</summary>
+        /// <summary>앞 기물이 뒤 기물의 능력을 발동시키거나 수치를 키우는지 확인한다 (성 전체를 보는 조건은 뺀다).</summary>
         /// <param name="helper">돕는 기물</param>
         /// <param name="owner">능력을 가진 기물</param>
         /// <param name="board">바닥판</param>

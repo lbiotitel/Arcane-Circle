@@ -1,0 +1,23 @@
+# 오크 땅 가장자리 (z 앞쪽이 바깥, 레벨 = 무늬 2가지) — 흙더미와 비스듬한 말뚝
+levels 2
+size 12 8 12
+1-2 box 0 0 0 11 0 5 soil
+1 box 0 0 6 4 0 8 soil
+1 box 5 0 6 9 0 9 dirt
+1 box 10 0 6 11 0 7 moss
+1 box 0 1 4 11 1 6 dirt
+1 box 1 1 4 2 4 5 wood_crude
+1 box 1 5 5 2 6 6 bone
+1 box 5 1 4 6 5 5 wood_crude
+1 box 5 6 5 6 7 6 bone
+1 box 9 1 4 10 3 5 wood_crude
+1 box 9 4 5 10 5 6 bone
+1 box 0 3 4 11 3 4 rope
+2 box 1 0 6 6 0 8 dirt
+2 box 7 0 6 11 0 7 soil
+2 box 3 0 1 5 0 3 dirt
+2 box 1 1 5 4 1 7 orc_stone
+2 box 2 2 5 3 2 6 orc_stone
+2 box 7 1 4 10 1 5 moss
+2 box 8 1 2 8 1 2 bone
+2 box 10 1 6 10 1 6 orc_stone

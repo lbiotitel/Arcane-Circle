@@ -6,6 +6,6 @@ namespace SceneSystem
         None = 0,
         Bootstrap,          // Managers가 있는 바닥 씬, 항상 로드돼 있다
         Title,              // 타이틀
-        RunScene = 7,       // 마차 러너 한 판
+        RunScene = 7,       // 성 러너 한 판
     }
 }

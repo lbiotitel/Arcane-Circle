@@ -28,11 +28,12 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 25
   stats: []
   passives: []
   abilities:
-  - trigger: 2
+  - trigger: 31
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -40,53 +41,46 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    countBy: 0
+    maxTimes: 1
+    limitBy: 0
     condition:
-      check: 0
-      value: 0
+      check: 1
+      value: 0.5
       unitPiece: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095563
-    - rid: 5861278098295095564
+    - rid: 5861278334631281383
+    - rid: 5861278334631280883
   roundGold: 1
-  isGoldIntactOnly: 0
   goldEvery: 2
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5930211690055647767, guid: c5dec6b68d8290d4ebd84f32b5472e21, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095563
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 0
-        amount: 5
-    - rid: 5861278098295095564
+    - rid: 5861278334631280883
       type: {class: GoldEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -98,4 +92,16 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 1
-        limit: 1
+        limit: 5
+    - rid: 5861278334631281383
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 20

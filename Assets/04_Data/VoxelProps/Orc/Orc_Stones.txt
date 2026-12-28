@@ -1,0 +1,12 @@
+# 붉은 돌
+size 12 5 12
+levels 1
+
+1 box 1 0 2 7 1 6 red_low
+1 box 2 0 1 6 1 7 red_low
+1 box 2 2 2 7 3 5 red_rock
+1 box 3 2 1 6 3 7 red_rock
+1 box 3 3 1 6 3 6 red_high
+1 box 7 0 7 9 1 9 red_low
+1 box 7 1 7 9 1 9 red_high
+1 box 1 0 9 2 0 10 red_rock

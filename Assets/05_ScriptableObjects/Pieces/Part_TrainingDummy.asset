@@ -26,6 +26,10 @@ MonoBehaviour:
   tags: 03000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
   passives: []
@@ -38,10 +42,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -51,27 +54,34 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484097
+    - rid: 5861278334631281177
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1438057762884884881, guid: 057af81ed4f4656479bc33908140248d, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484097
-      type: {class: TauntEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281177
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -81,4 +91,16 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 10
+        mode: 0
+        unitPiece: {fileID: 11400000, guid: ee814908eb61de045946fa4baf76299e, type: 2}
+        unitName: "\uD5C8\uC218\uC544\uBE44"
+        count: 5
+        size: 1
+        strength: 1
+        share: 0
+        place: 1
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

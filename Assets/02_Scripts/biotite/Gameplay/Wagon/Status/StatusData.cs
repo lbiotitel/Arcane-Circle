@@ -30,9 +30,6 @@ namespace WagonSystem
         [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
         [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
 
-        [SerializeField] private bool isMovingOnBreak;   // 부서지면 다음 기물로 옮겨 가는지
-        [SerializeField] private EPick movePick;     // 옮겨 갈 기물을 고르는 기준
-
         [SerializeField] private bool hasCombo;                       // 함께 걸린 상태이상이 있으면 받는 피해를 더 곱할지
         [SerializeField] private EStatus comboWith;
         [SerializeField, Min(0f)] private float comboDamageRate = 1f;
@@ -52,8 +49,6 @@ namespace WagonSystem
         public EDamageKind DamageKind => damageKind;
         public IReadOnlyList<StatModifier> Modifiers => modifiers;
         public EStatusFlag Flags => flags;
-        public bool IsMovingOnBreak => isMovingOnBreak;
-        public EPick MovePick => movePick;
         public bool HasCombo => hasCombo;
         public EStatus ComboWith => comboWith;
         public float ComboDamageRate => comboDamageRate;
@@ -78,10 +73,12 @@ namespace WagonSystem
             if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
             if ((flags & EStatusFlag.Invincible) != 0) parts.Add("피해를 받지 않음");
             if ((flags & EStatusFlag.SwitchesSide) != 0) parts.Add("자기편을 공격");
+            if ((flags & EStatusFlag.StopsMove) != 0) parts.Add("움직이지 못함");
+            if ((flags & EStatusFlag.RunsAway) != 0) parts.Add("자기 성 쪽으로 도망침");
+            if ((flags & EStatusFlag.Lured) != 0) parts.Add("상대 성 쪽으로 걸어감");
             foreach (StatModifier stat in modifiers)
                 if (stat.Type != EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
             if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
-            if (isMovingOnBreak) parts.Add("부서지면 다음 기물로");
             parts.Add(seconds >= 999f ? "대결 끝까지" : $"{seconds:0.#}초");
             return string.Join(", ", parts);
         }
@@ -91,7 +88,7 @@ namespace WagonSystem
         /// <returns>예: "받는 피해 +20%"</returns>
         private string DescribeStat(StatModifier stat)
         {
-            if (stat.Type == EStatType.DamageShare) return $"건 쪽 마차가 받는 피해의 {stat.Value * 100d:0}%를 같이 받음";
+            if (stat.Type == EStatType.DamageShare) return $"건 쪽 성이 받는 피해의 {stat.Value * 100d:0}%를 같이 받음";
             string text = $"{EquipmentText.StatName(stat.Type)} {stat.Value * 100d:+0;-0}%";
             return maxStacks > 1 ? $"겹마다 {text} (최대 {maxStacks}겹)" : text;
         }

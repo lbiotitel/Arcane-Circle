@@ -33,7 +33,24 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 20
   stats: []
-  passives: []
+  passives:
+  - area: 0
+    kinds: 08000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 7
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 5
+    effects:
+    - rid: 5861278334631281006
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -43,10 +60,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 5
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,40 +72,44 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
-    targetKinds: 
+    targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483995
-    - rid: 5861278050403483996
+    - rid: 5861278334631281360
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4473458139363550215, guid: b9394451f5d70ce4dbde4f373d9484ae, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483995
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281006
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 0
-        amount: 2
-    - rid: 5861278050403483996
+        stat:
+          type: 51
+          modType: 0
+          value: 1
+        receiver: 0
+        isPowerIgnored: 1
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278334631281360
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -100,5 +120,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 1
-        ratio: 0
+        amount: 0
+        ratio: 0.04

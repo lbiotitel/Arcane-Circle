@@ -27,22 +27,22 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 20
   stats: []
   passives: []
   abilities:
-  - trigger: 3
+  - trigger: 35
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 6
-    energyCost: 0
+    every: 1
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -52,19 +52,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095905
+    - rid: 5861278334631281216
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3725686643020089376, guid: 6fb9c94e9e8c1a246b40cfdf626b4b78, type: 3}
@@ -72,12 +79,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 3
+      baseValue: 3.6
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 1
+      baseValue: 0.65
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -87,14 +94,14 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 0.8
+  energyCost: 0.95
   role: 2
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095905
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281216
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -104,6 +111,16 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        count: 2
-        damageMultiplier: 1
-        stagger: 0
+        mode: 0
+        unitPiece: {fileID: 11400000, guid: 3c5e71a8fadff1440ae6eefbea4c6088, type: 2}
+        unitName: "\uD574\uACE8 \uAD81\uC218"
+        count: 1
+        size: 1
+        strength: 1
+        share: 0
+        place: 4
+        hpRatio: 1
+        seconds: 5
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // JSON으로 저장하는 마차 배치 하나: 종족, 만나는 판, 놓인 기물 (적으로 선 모습 그대로라 왼쪽 열이 상대 쪽)
+    // JSON으로 저장하는 성 배치 하나: 종족, 만나는 판, 놓인 기물 (적으로 선 모습 그대로라 왼쪽 열이 상대 쪽)
     [Serializable]
     public class WagonSnapshot
     {
@@ -51,7 +51,7 @@ namespace WagonSystem
                     Vector2Int position = part.Position;
                     int rotation = isMirrored ? piece.GetMirroredRotation(part.Rotation) : part.Rotation;
                     if (isMirrored) position.x = layout.GridSize.x - position.x - piece.GetSize(part.Rotation).x;
-                    if (!layout.TryRestore(piece, position, rotation, part.Growth, part.KeptShield, part.Boosts, part.IsMirrored != isMirrored)) continue;
+                    if (!layout.TryRestore(piece, position, rotation, part.Growth, part.Boosts, part.IsMirrored != isMirrored)) continue;
                     waiting.RemoveAt(i--);
                     isChanged = true;
                 }

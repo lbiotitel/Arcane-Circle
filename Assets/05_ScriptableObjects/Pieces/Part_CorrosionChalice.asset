@@ -37,15 +37,14 @@ MonoBehaviour:
   - trigger: 4
     triggerSide: 0
     triggerArea: 0
-    triggerKinds: 0100000008000000
+    triggerKinds: 08000000
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 5
-    energyCost: 0
+    every: 3
+    countBy: 2
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -55,27 +54,34 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
-    isQuiet: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484074
-    - rid: 5861278098295095532
+    - rid: 5861278334631281117
+    - rid: 5861278334631281118
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5280200790909354344, guid: fc01e95d462eaee4d9b9b2ba5398cda4, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484074
+    - rid: 5861278334631281117
       type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -92,7 +98,7 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
-    - rid: 5861278098295095532
+    - rid: 5861278334631281118
       type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -105,7 +111,7 @@ MonoBehaviour:
           max: 0
         status: 15
         place: 0
-        burnMultiplier: 0.5
+        burnMultiplier: 0
         duration: 0
         pick: 0
         stacks: 1

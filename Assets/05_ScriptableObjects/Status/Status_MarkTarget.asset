@@ -31,7 +31,7 @@ MonoBehaviour:
     modType: 0
     value: 0.2
   flags: 8
-  isMovingOnBreak: 1
+  isMovingOnBreak: 0
   movePick: 0
   hasCombo: 0
   comboWith: 0

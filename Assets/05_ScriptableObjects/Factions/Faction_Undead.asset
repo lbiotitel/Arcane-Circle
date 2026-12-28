@@ -15,7 +15,7 @@ MonoBehaviour:
   faction: 7
   displayName: "\uC5B8\uB370\uB4DC"
   summary: "\uC8FD\uC744\uC218\uB85D \uB298\uC5B4\uB098\uB294 \uD574\uACE8"
-  description: "\uD574\uACE8 \uC655\uC88C\uAC00 \uB9C8\uCC28\uB97C \uACC4\uC18D \uD68C\uBCF5\uC2DC\uD0A4\uACE0,
+  description: "\uD574\uACE8 \uC655\uC88C\uAC00 \uC131\uC744 \uACC4\uC18D \uD68C\uBCF5\uC2DC\uD0A4\uACE0,
     \uBF08 \uB8EC\uC11D\uC740 \uB2EC\uB9B4\uC218\uB85D \uC606 \uD3EC\uD0D1\uC744
     \uAC15\uD558\uAC8C \uD55C\uB2E4."
   emblem: {fileID: 21300000, guid: c70c3c7e121384646839b4f637eff33f, type: 3}
@@ -33,10 +33,10 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 10
-    energyCost: 0
     maxTimes: 0
     isLimitPerPart: 0
     isLimitPerUnit: 0
+    isLimitPerTarget: 0
     condition:
       check: 0
       value: 0
@@ -46,12 +46,19 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
@@ -60,7 +67,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 442f43310bce4504e98e2a40cfd51261, type: 2}
   - {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
   - {fileID: 11400000, guid: faef68f3e607fe743ba2ba13afd9c051, type: 2}
-  fortress: {fileID: 11400000, guid: bb61c07f39f56d64c8204adbcfa45c0b, type: 2}
+  ground:
+    tiles:
+    - {fileID: 2494244313304179707, guid: f6535db268790254b997ceef6101e1b0, type: 3}
+    edges: []
+    corners: []
+    sinkDepth: 0.23333333
   references:
     version: 2
     RefIds:
@@ -81,3 +93,10 @@ MonoBehaviour:
         count: 2
         size: 1
         strength: 1
+        share: 0
+        place: 0
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

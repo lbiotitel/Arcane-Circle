@@ -27,22 +27,22 @@ MonoBehaviour:
   tags: 00000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives: []
   abilities:
-  - trigger: 3
+  - trigger: 35
     triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 08000000
+    triggerArea: 4
+    triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 8
-    energyCost: 0
+    every: 1
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -52,26 +52,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448586
+    - rid: 5861278334631281020
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5707677612953344343, guid: 8ea2858f29bb9204bafd2410311b1a25, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448586
+    - rid: 5861278334631281020
       type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -85,6 +92,13 @@ MonoBehaviour:
         mode: 0
         unitPiece: {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
         unitName: "\uD574\uACE8"
-        count: 2
+        count: 3
         size: 1
         strength: 1
+        share: 0
+        place: 0
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

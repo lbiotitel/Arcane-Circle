@@ -14,6 +14,7 @@ namespace UISystem
         private const float OPEN_DURATION = 0.3f;   // 띠가 펼쳐지는 시간 (초)
         private static readonly Color WinColor = new Color(1f, 0.84f, 0.3f, 1f);
         private static readonly Color LoseColor = new Color(1f, 0.38f, 0.38f, 1f);
+        private static readonly Color DrawColor = new Color(0.75f, 0.8f, 0.9f, 1f);
         private static readonly Color EmptyCupColor = new Color(0.16f, 0.18f, 0.26f, 1f);
 
         [SerializeField] private CanvasGroup group;
@@ -115,6 +116,15 @@ namespace UISystem
                 .AppendCallback(() => Crack(lost))
                 .Append(Fall(leftHalf, -1f))
                 .Join(Fall(rightHalf, 1f));
+        }
+
+        /// <summary>두 부대가 함께 쓰러져 비긴 결과를 띄운다, 트로피와 생명은 그대로다.</summary>
+        /// <param name="record">지금 성적</param>
+        public void ShowDraw(RunRecord record)
+        {
+            Open("무승부", DrawColor, "두 부대가 함께 쓰러졌다", "다음", true);
+            SetChanges(string.Empty, string.Empty);
+            DrawTrophies(record.Trophies);
         }
 
         /// <summary>창을 닫는다.</summary>

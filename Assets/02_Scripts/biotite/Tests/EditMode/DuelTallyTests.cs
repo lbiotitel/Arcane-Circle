@@ -36,9 +36,9 @@ namespace RunSystem.Tests
         {
             tally.Add(turret, 10d, false);
             tally.Add(turret, 5d, false);
-            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
+            List<(PlacedPart part, double piece, double unit)> ranking = tally.GetRanking();
             Assert.AreEqual(1, ranking.Count);
-            Assert.AreEqual(15d, ranking[0].siege, 0.0001d);
+            Assert.AreEqual(15d, ranking[0].piece, 0.0001d);
         }
 
         // 합계는 모든 기물이 준 피해의 합이다
@@ -56,7 +56,7 @@ namespace RunSystem.Tests
         {
             tally.Add(turret, 3d, false);
             tally.Add(barracks, 9d, false);
-            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
+            List<(PlacedPart part, double piece, double unit)> ranking = tally.GetRanking();
             Assert.AreSame(barracks, ranking[0].part);
             Assert.AreSame(turret, ranking[1].part);
         }
@@ -68,11 +68,11 @@ namespace RunSystem.Tests
             tally.Add(turret, 10d, false);
             tally.Add(barracks, 4d, false);
             tally.Add(barracks, 8d, true);
-            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
+            List<(PlacedPart part, double piece, double unit)> ranking = tally.GetRanking();
             Assert.AreSame(barracks, ranking[0].part);
-            Assert.AreEqual(4d, ranking[0].siege, 0.0001d);
+            Assert.AreEqual(4d, ranking[0].piece, 0.0001d);
             Assert.AreEqual(8d, ranking[0].unit, 0.0001d);
-            Assert.AreEqual(14d, tally.Siege, 0.0001d);
+            Assert.AreEqual(14d, tally.Piece, 0.0001d);
             Assert.AreEqual(8d, tally.Unit, 0.0001d);
         }
 

@@ -40,11 +40,10 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 3
-    energyCost: 0
+    every: 5
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,26 +53,70 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484009
+    - rid: 5861278334631281028
+  - trigger: 3
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 1
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 2
+      order: 0
+      count: 1
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281029
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8247301321230706969, guid: 6b2a4d03e3ac4bb4e8c5a85030ce936c, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484009
+    - rid: 5861278334631281028
       type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -86,7 +129,24 @@ MonoBehaviour:
           max: 0
         status: 0
         place: 0
-        burnMultiplier: 0.5
+        burnMultiplier: 0.4
+        duration: 0
+        pick: 0
+        stacks: 1
+    - rid: 5861278334631281029
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 0
+        place: 7
+        burnMultiplier: 0.4
         duration: 0
         pick: 0
         stacks: 1

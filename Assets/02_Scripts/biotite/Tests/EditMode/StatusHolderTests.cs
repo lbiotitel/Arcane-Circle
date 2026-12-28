@@ -88,7 +88,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(9d, TickAll(5f), 0.001d);
         }
 
-        // 화상과 독은 피해와 건 기물을 따로 돌려준다
+        // 화상과 독은 피해를 따로 돌려준다
         [Test]
         public void Tick_BurnAndPoison_AreSeparate()
         {
@@ -99,8 +99,6 @@ namespace RunSystem.Tests
             (double burn, double poison) = TickDots(1f);
             Assert.AreEqual(2d, burn, 0.001d);
             Assert.AreEqual(3d, poison, 0.001d);
-            Assert.AreSame(burner, holder.SourceOf(EStatus.Burn));
-            Assert.AreSame(poisoner, holder.SourceOf(EStatus.Poison));
         }
 
         // 둔화는 느리게, 기절은 멈추게, 부식은 더 아프게 한다
@@ -174,19 +172,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(0.2d, stats.GetValue(EStatType.CritTaken), 0.001d);
         }
 
-        // 모두 없앨 때 걸려 있던 것을 기억한다
-        [Test]
-        public void Clear_RemembersClearedStatuses()
-        {
-            holder.TryAdd(EStatus.Burn, 1d, this);
-            holder.TryAdd(EStatus.MarkBounty, 0d, this);
-            holder.Clear();
-            Assert.IsFalse(holder.Has(EStatus.Burn));
-            Assert.IsTrue(holder.WasCleared(EStatus.Burn));
-            Assert.IsTrue(holder.WasCleared(EStatus.MarkBounty));
-            Assert.IsFalse(holder.WasCleared(EStatus.Seal));
-        }
-
         // 역병은 받는 회복을, 산성은 받는 독 피해를 바꾼다
         [Test]
         public void Rates_PlagueAndAcid_ChangeHealAndPoison()
@@ -209,19 +194,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, holder.Stacks(EStatus.Burn));
             Assert.AreEqual(10, holder.Stacks(EStatus.Poison));
             Assert.AreEqual(1, holder.Stacks(EStatus.Slow));
-        }
-
-        // 모두 없앤 뒤에도 걸려 있던 겹 수를 알 수 있다
-        [Test]
-        public void Clear_Stacked_KeepsClearedStacks()
-        {
-            holder.TryAdd(EStatus.Poison, 1d, this, stacks: 4);
-            holder.TryAdd(EStatus.Weaken, 0d, this, stacks: 2);
-            holder.Clear();
-            Assert.AreEqual(4, holder.ClearedStacks(EStatus.Poison));
-            Assert.AreEqual(2, holder.ClearedStacks(EStatus.Weaken));
-            Assert.AreEqual(0, holder.ClearedStacks(EStatus.Burn));
-            Assert.AreEqual(0, holder.Stacks(EStatus.Poison));
         }
 
         // 처음 걸릴 때만 알리고 겹이 늘 때는 알리지 않는다

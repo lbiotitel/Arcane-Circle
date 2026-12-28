@@ -25,7 +25,7 @@ namespace UISystem
         private float sparkBudget;   // 아직 못 뿜은 불티 몫
 
         /// <summary>묶음 안에서 맞닿은 재료 짝마다 호를 그린다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="layout">성 조립 모델</param>
         /// <param name="groups">합체될 묶음들</param>
         public void Show(WagonLayout layout, List<List<PlacedPart>> groups)
         {
@@ -74,13 +74,13 @@ namespace UISystem
         }
 
         /// <summary>기물 가운데 위, 호 끝이 놓일 자리를 구한다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
+        /// <param name="layout">성 조립 모델</param>
         /// <param name="part">놓인 기물</param>
         /// <returns>차체 기준 위치</returns>
         private Vector3 CenterOf(WagonLayout layout, PlacedPart part)
         {
             Vector2 center = part.Position + (Vector2)(part.Size - Vector2Int.one) * 0.5f;
-            return WagonGrid.CellToLocal(layout, center, wagonController.DeckTop + LINK_HEIGHT);
+            return CastleGrid.CellToLocal(layout, center, CastleGrid.GROUND_TOP + LINK_HEIGHT);
         }
 
         /// <summary>호 위의 한 점을 구한다 (가운데가 가장 높다).</summary>

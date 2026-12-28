@@ -37,8 +37,8 @@ MonoBehaviour:
   hp: 150
   stats: []
   passives:
-  - area: 0
-    kinds: 
+  - area: 5
+    kinds: 08000000
     tags: 
     grades: 
     nameKey: 
@@ -53,20 +53,19 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278146661711958
+    - rid: 5861278334631280806
   abilities:
-  - trigger: 21
+  - trigger: 38
     triggerSide: 0
-    triggerArea: 4
+    triggerArea: 5
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 50
-    energyCost: 0
+    every: 450
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -76,26 +75,58 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448562
+    - rid: 5861278334631280807
+    - rid: 5861278334631280808
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 9168469282827945033, guid: 41d5e1865aae7b4418d576fe22196034, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448562
+    - rid: 5861278334631280806
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 39
+          modType: 2
+          value: -0.1
+        receiver: 1
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278334631280807
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: -50
+        ratio: 0
+    - rid: 5861278334631280808
       type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -108,7 +139,3 @@ MonoBehaviour:
           max: 0
         amount: 10
         isSourceTargeted: 0
-    - rid: 5861278146661711958
-      type: {class: GuardNeighborPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        ratio: 0.5

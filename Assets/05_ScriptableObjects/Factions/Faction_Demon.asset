@@ -33,7 +33,6 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
     maxTimes: 0
     isLimitPerPart: 0
     isLimitPerUnit: 0
@@ -64,7 +63,6 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
     maxTimes: 0
     isLimitPerPart: 0
     isLimitPerUnit: 0
@@ -91,7 +89,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b5cfb44c58f7af149ab5b8f2239ae450, type: 2}
   - {fileID: 11400000, guid: aa82d14227583a34db7e5df637920006, type: 2}
   - {fileID: 11400000, guid: bade83fb56d10e14cac819a1dfcb24ad, type: 2}
-  fortress: {fileID: 11400000, guid: 1dba15d20abcd9c49bc3300de3b8ebe7, type: 2}
+  ground:
+    tiles:
+    - {fileID: 3677516531589562406, guid: d4066af707c8e3b4cb49a71f4df476d7, type: 3}
+    - {fileID: 4096159917154854603, guid: 4070d29ba12c1e2489248af255978fdb, type: 3}
+    - {fileID: 415986154791091312, guid: 2137bdd6b94bf484da49e57a71120a7a, type: 3}
+    edges:
+    - {fileID: 3921299912693879199, guid: e3fad13d9db77c543811781c7b8ab50a, type: 3}
+    - {fileID: 4137092046982988955, guid: f59f66b59f7c8d44f9b24ebe966d50ac, type: 3}
+    corners:
+    - {fileID: 3482361726262336697, guid: 654e553ccf4a13a41ab6aeda8cb3bd78, type: 3}
+    sinkDepth: 0.0583
   references:
     version: 2
     RefIds:

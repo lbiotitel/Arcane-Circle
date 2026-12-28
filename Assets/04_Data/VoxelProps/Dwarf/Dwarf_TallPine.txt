@@ -1,0 +1,110 @@
+# 눈 덮인 큰 소나무
+size 26 62 26
+levels 1
+
+1 cyl 13 13 0 8 2.2 bark_dark
+1 cone 13 13 6 18 12 pine
+1 cone 13 13 10 14 8.6 snow
+1 box 23 7 13 24 7 13 pine
+1 box 23 7 15 24 7 15 snow_blue
+1 box 22 7 17 23 7 17 pine
+1 box 21 7 19 22 7 19 snow_blue
+1 box 19 7 21 20 7 21 pine
+1 box 17 7 22 18 7 22 snow_blue
+1 box 15 7 23 16 7 23 pine
+1 box 13 7 23 14 7 23 snow_blue
+1 box 10 7 23 11 7 23 pine
+1 box 8 7 22 9 7 22 snow_blue
+1 box 6 7 21 7 7 21 pine
+1 box 4 7 19 5 7 19 snow_blue
+1 box 3 7 17 4 7 17 pine
+1 box 2 7 15 3 7 15 snow_blue
+1 box 2 7 13 3 7 13 pine
+1 box 2 7 10 3 7 10 snow_blue
+1 box 3 7 8 4 7 8 pine
+1 box 4 7 6 5 7 6 snow_blue
+1 box 6 7 4 7 7 4 pine
+1 box 8 7 3 9 7 3 snow_blue
+1 box 10 7 2 11 7 2 pine
+1 box 12 7 2 13 7 2 snow_blue
+1 box 15 7 2 16 7 2 pine
+1 box 17 7 3 18 7 3 snow_blue
+1 box 19 7 4 20 7 4 pine
+1 box 21 7 6 22 7 6 snow_blue
+1 box 22 7 8 23 7 8 pine
+1 box 23 7 10 24 7 10 snow_blue
+1 cone 13 13 17 17 10 pine
+1 cone 13 13 21 13 7.2 snow
+1 box 21 18 13 22 18 13 pine
+1 box 21 18 15 22 18 15 snow_blue
+1 box 20 18 17 21 18 17 pine
+1 box 19 18 19 20 18 19 snow_blue
+1 box 17 18 20 18 18 20 pine
+1 box 15 18 21 16 18 21 snow_blue
+1 box 13 18 21 14 18 21 pine
+1 box 10 18 21 11 18 21 snow_blue
+1 box 8 18 20 9 18 20 pine
+1 box 6 18 19 7 18 19 snow_blue
+1 box 5 18 17 6 18 17 pine
+1 box 4 18 15 5 18 15 snow_blue
+1 box 4 18 13 5 18 13 pine
+1 box 4 18 10 5 18 10 snow_blue
+1 box 5 18 8 6 18 8 pine
+1 box 6 18 6 7 18 6 snow_blue
+1 box 8 18 5 9 18 5 pine
+1 box 10 18 4 11 18 4 snow_blue
+1 box 12 18 4 13 18 4 pine
+1 box 15 18 4 16 18 4 snow_blue
+1 box 17 18 5 18 18 5 pine
+1 box 19 18 6 20 18 6 snow_blue
+1 box 20 18 8 21 18 8 pine
+1 box 21 18 10 22 18 10 snow_blue
+1 cone 13 13 28 16 8 pine
+1 cone 13 13 32 12 5.8 snow
+1 box 19 29 13 20 29 13 pine
+1 box 19 29 15 20 29 15 snow_blue
+1 box 18 29 17 19 29 17 pine
+1 box 16 29 18 17 29 18 snow_blue
+1 box 14 29 19 15 29 19 pine
+1 box 12 29 19 13 29 19 snow_blue
+1 box 10 29 19 11 29 19 pine
+1 box 8 29 18 9 29 18 snow_blue
+1 box 6 29 16 7 29 16 pine
+1 box 6 29 14 7 29 14 snow_blue
+1 box 6 29 11 7 29 11 pine
+1 box 6 29 9 7 29 9 snow_blue
+1 box 8 29 7 9 29 7 pine
+1 box 10 29 6 11 29 6 snow_blue
+1 box 12 29 6 13 29 6 pine
+1 box 14 29 6 15 29 6 snow_blue
+1 box 16 29 7 17 29 7 pine
+1 box 18 29 8 19 29 8 snow_blue
+1 box 19 29 10 20 29 10 pine
+1 cone 13 13 38 14 6 pine
+1 cone 13 13 41 11 4.3 snow
+1 box 18 39 13 19 39 13 pine
+1 box 17 39 15 18 39 15 snow_blue
+1 box 16 39 17 17 39 17 pine
+1 box 14 39 18 15 39 18 snow_blue
+1 box 11 39 18 12 39 18 pine
+1 box 9 39 17 10 39 17 snow_blue
+1 box 8 39 15 9 39 15 pine
+1 box 7 39 13 8 39 13 snow_blue
+1 box 8 39 10 9 39 10 pine
+1 box 9 39 8 10 39 8 snow_blue
+1 box 11 39 7 12 39 7 pine
+1 box 14 39 7 15 39 7 snow_blue
+1 box 16 39 8 17 39 8 pine
+1 box 17 39 10 18 39 10 snow_blue
+1 cone 13 13 47 13 4 pine
+1 cone 13 13 50 10 2.9 snow
+1 box 16 48 13 17 48 13 pine
+1 box 15 48 15 16 48 15 snow_blue
+1 box 13 48 16 14 48 16 pine
+1 box 11 48 15 12 48 15 snow_blue
+1 box 9 48 14 10 48 14 pine
+1 box 9 48 11 10 48 11 snow_blue
+1 box 11 48 10 12 48 10 pine
+1 box 13 48 9 14 48 9 snow_blue
+1 box 15 48 10 16 48 10 pine
+1 cyl 13 13 0 0 6 snow

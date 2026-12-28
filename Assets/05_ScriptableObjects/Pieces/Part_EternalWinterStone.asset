@@ -28,6 +28,7 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 2, y: 0}
+  stars: []
   hp: 50
   stats: []
   passives: []
@@ -40,10 +41,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 5
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -53,12 +53,19 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
@@ -71,10 +78,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -84,19 +90,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 4
-    targetKinds: 
+    repeats: 0
+    targetArea: 5
+    targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
-    isQuiet: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484071
+    - rid: 5861278334631281381
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7483488212044157086, guid: 7ea7cf50d5e842c43b714e617519607d, type: 3}
@@ -120,21 +133,21 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
-    - rid: 5861278050403484071
-      type: {class: WagonStatBoostEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281381
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 13
-          kind: 1
+          kind: 0
           tag: 0
           status: 1
           nameKey: 
           unit: 0
-          max: 6.25
+          max: 30
         stat:
-          type: 32
+          type: 7
           modType: 1
-          value: -0.08
+          value: 0.01
         duration: 1
         isWholeRun: 0
-        isOnEnemy: 1
+        max: 0

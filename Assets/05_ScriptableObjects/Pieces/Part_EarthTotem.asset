@@ -51,7 +51,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168697
+    - rid: 5861278334631280970
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -61,10 +61,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 8
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -74,39 +73,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 0
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448695
+    - rid: 5861278334631280971
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4769230862227492199, guid: af82518e7ba20de4c8b2143bc4fd642a, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448695
-      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        amount: 4
-        isSourceTargeted: 0
-    - rid: 5861278118620168697
+    - rid: 5861278334631280970
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
@@ -117,3 +110,16 @@ MonoBehaviour:
         isPowerIgnored: 0
         isGrowing: 0
         condition: 0
+    - rid: 5861278334631280971
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 21
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 2
+        isSourceTargeted: 0

@@ -51,25 +51,25 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168833
+    - rid: 5861278334631281044
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6570607278357041820, guid: e63ad96b8001c4b40894ffb417d23572, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168833
+    - rid: 5861278334631281044
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
           modType: 1
           value: 0.03
-        receiver: 2
+        receiver: 1
         isPowerIgnored: 0
         isGrowing: 1
         condition: 0

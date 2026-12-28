@@ -49,49 +49,49 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278146661711990
-    - rid: 5861278118620168757
-    - rid: 5861278118620168758
+    - rid: 5861278334631281035
+    - rid: 5861278334631281036
+    - rid: 5861278334631281037
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 676192162949063180, guid: 231c376b2c378ec40854f8fb914c2fb9, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168757
+    - rid: 5861278334631281035
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 63
+          modType: 0
+          value: -0.5
+        receiver: 0
+        isPowerIgnored: 1
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278334631281036
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 6
           modType: 1
-          value: 0.5
-        receiver: 0
+          value: 1.2
+        receiver: 1
         isPowerIgnored: 0
         isGrowing: 0
         condition: 0
-    - rid: 5861278118620168758
+    - rid: 5861278334631281037
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
           modType: 1
-          value: 0.5
+          value: 1.2
         receiver: 1
         isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
-    - rid: 5861278146661711990
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        stat:
-          type: 51
-          modType: 0
-          value: -1
-        receiver: 0
-        isPowerIgnored: 1
         isGrowing: 0
         condition: 0

@@ -1,10 +1,11 @@
 using System;
+using System.Collections.Generic;
 using Combat;
 using UnityEngine;
 
 namespace WagonSystem
 {
-    // 사건에서 잃은 체력의 몇 배를 적 앞줄 기물에 피해로 준다
+    // 사건에서 잃은 체력의 몇 배를 적 앞줄 병사들에게 나눠 피해로 준다
     [Serializable]
     public class RetaliateEffect : TriggerEffect
     {
@@ -16,8 +17,8 @@ namespace WagonSystem
         {
             double amount = context.Event.Amount * multiplier * context.Scale;
             if (amount <= 0d) return;
-            DamageContext damage = DamageContext.Fixed(amount, context.Owner);
-            foreach (PartBody body in context.Hostile.Wagon.Lineup.GetFrontRow()) body.TakeDamage(damage);
+            List<Unit> front = context.Hostile.Army.FindFrontUnits();
+            foreach (Unit unit in front) unit.TakeDamage(DamageContext.Fixed(amount / front.Count, context.Owner));
         }
 
         /// <summary>돌려줄 피해를 쓴다.</summary>
@@ -25,7 +26,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return $"적 앞줄에 잃은 체력의 {multiplier * scale:0.#}배 피해";
+            return $"적 앞줄 병사들에게 잃은 체력의 {multiplier * scale:0.#}배 피해를 나눠 준다";
         }
     }
 }

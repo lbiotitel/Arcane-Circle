@@ -26,19 +26,70 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
-  stats:
-  - type: 31
-    modType: 0
-    value: 3
+  stats: []
   passives: []
-  abilities: []
+  abilities:
+  - trigger: 1
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 01000000
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 20
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 0
+    targetKinds: 08000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281377
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1029231876396766724, guid: 2977206c4eefa5243b1a55d355dfe9d7, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5861278334631281377
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 0.1

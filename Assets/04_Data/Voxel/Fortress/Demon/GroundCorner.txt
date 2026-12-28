@@ -1,0 +1,14 @@
+# 데몬 땅 모서리 (x·z 앞쪽이 바깥) — 용암 웅덩이와 굽은 큰 뿔
+levels 1
+size 12 9 12
+1 box 0 0 0 8 0 3 basalt
+1 box 0 0 4 7 0 7 basalt
+1 box 0 0 8 4 0 9 obsidian
+1 box 9 0 0 10 0 1 obsidian
+1 cyl 4 4 0 0 2.6 lava
+1 box 6 1 2 7 1 5 obsidian
+1 box 2 1 7 5 1 8 obsidian
+1 box 5 1 5 8 2 8 basalt
+1 box 6 3 6 7 5 7 horn
+1 box 5 6 5 6 7 6 horn
+1 box 4 8 4 4 8 4 horn

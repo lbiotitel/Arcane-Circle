@@ -11,10 +11,10 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·패시브·이동 요새·시작 기물을 보여 주며 계약·뒤로를 알린다 (패드는 좌우로 고르고 A로 계약, B로 뒤로)
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·패시브·성·시작 기물을 보여 주며 계약·뒤로를 알린다 (패드는 좌우로 고르고 A로 계약, B로 뒤로)
     public class FactionSelectUI : MonoBehaviour
     {
-        private const float PANEL_TINT = 0.45f;   // 왕과 요새 뒤 면에 섞을 종족색 비율
+        private const float PANEL_TINT = 0.45f;   // 왕과 성 뒤 면에 섞을 종족색 비율
 
         private static readonly Color DarkBase = new Color(0.03f, 0.05f, 0.09f, 1f);
         private static readonly Color SelectedPlate = new Color(0.36f, 0.52f, 0.8f, 1f);
@@ -48,7 +48,7 @@ namespace UISystem
         [SerializeField] private Button backButton;
 
         [SerializeField] private TMP_Text passiveText;
-        [SerializeField] private FactionFortressView fortressView;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("fortressView")] private FactionCastleView factionCastleView;
 
         [SerializeField] private List<PieceBookCell> starterPieces = new List<PieceBookCell>();   // 갖고 시작하는 기물, 첫째가 타워
         [SerializeField] private PartInfoTooltip tooltip;
@@ -130,12 +130,12 @@ namespace UISystem
             switchSequence?.Complete();
         }
 
-        /// <summary>요새 촬영과 툴팁을 끄고 창을 닫는다.</summary>
+        /// <summary>성 촬영과 툴팁을 끄고 창을 닫는다.</summary>
         public void Hide()
         {
             ReleaseBack();
-            selected = null;   // 다시 열 때 요새를 새로 세운다
-            fortressView.Hide();
+            selected = null;   // 다시 열 때 성을 새로 세운다
+            factionCastleView.Hide();
             tooltip.Hide();
             root.SetActive(false);
         }
@@ -200,7 +200,7 @@ namespace UISystem
             Select(faction);
         }
 
-        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·패시브·이동 요새·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
+        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·패시브·성·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
         private void Select(FactionData faction)
         {
@@ -218,7 +218,7 @@ namespace UISystem
             for (int i = 0; i < starterPieces.Count; i++) starterPieces[i].Show(faction.Starters[i]);
             passiveText.text = string.Join("\n", faction.Traits.Select(trait => AbilityText.Line(trait)));
             Color color = FactionStyle.GetColor(faction.Faction);
-            fortressView.Show(faction, Color.Lerp(DarkBase, color, PANEL_TINT));
+            factionCastleView.Show(faction, Color.Lerp(DarkBase, color, PANEL_TINT));
             PlaySwitch(color, kingButtons[index].transform.localPosition);
         }
 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Part_ThriftyGear
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: thrifty_gear
-  displayName: "\uC808\uC57D \uD1B1\uB2C8"
+  displayName: "\uB9DE\uBB3C\uB9B0 \uD1B1\uB2C8"
   grade: 1
   description: 
   price: 4
@@ -51,8 +51,8 @@ MonoBehaviour:
     - rid: 5861278118620168848
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3895507629401723431, guid: e91ee29fbf379cb49bd13bbed77a1de4, type: 3}
@@ -63,9 +63,9 @@ MonoBehaviour:
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 33
+          type: 37
           modType: 1
-          value: -0.2
+          value: 0.12
         receiver: 0
         isPowerIgnored: 0
         isGrowing: 0

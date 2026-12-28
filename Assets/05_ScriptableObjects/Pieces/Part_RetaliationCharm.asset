@@ -35,18 +35,17 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 2
+  - trigger: 31
     triggerSide: 0
-    triggerArea: 0
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
-    energyCost: 0
+    every: 2
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,27 +55,84 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 0
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483926
+    - rid: 5861278334631280936
+  - trigger: 31
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 2
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 0
+      order: 3
+      count: 15
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631280937
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1773246035464484297, guid: addbd94e28e0d224a90d14c603082f20, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483926
+    - rid: 5861278334631280936
       type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 21
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 8
+        isSourceTargeted: 0
+    - rid: 5861278334631280937
+      type: {class: PushEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -86,5 +142,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 15
-        isSourceTargeted: 0
+        distance: 2
+        isDash: 0

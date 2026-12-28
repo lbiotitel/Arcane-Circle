@@ -3,7 +3,7 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 효과 은행: 두 마차의 모든 기물에 지금 걸린 효과를 한곳에 보관하고, 배치가 바뀌면 패시브를 다시 계산해 넣는다 (강화는 사건 능력이 통장에 넣는다)
+    // 효과 은행: 두 성의 모든 기물에 지금 걸린 효과를 한곳에 보관하고, 배치가 바뀌면 패시브를 다시 계산해 넣는다 (강화는 사건 능력이 통장에 넣는다)
     public class EffectBank
     {
         private readonly Dictionary<PlacedPart, EffectAccount> accounts = new Dictionary<PlacedPart, EffectAccount>();   // 놓인 기물마다 통장 하나
@@ -44,7 +44,7 @@ namespace WagonSystem
 
         #endregion
 
-        #region 상대 마차
+        #region 상대 성
 
         /// <summary>대결 상대의 바닥판을 찾는다.</summary>
         /// <param name="board">바닥판</param>
@@ -112,7 +112,7 @@ namespace WagonSystem
 
         #region 걸린 패시브 찾기
 
-        /// <summary>그 기물에 지금 걸리는 패시브를 모은다: 우리 남은 기물의 패시브와, 상대가 적에게 거는 패시브다.</summary>
+        /// <summary>그 기물에 지금 걸리는 패시브를 모은다: 우리 기물의 패시브와, 상대가 적에게 거는 패시브다.</summary>
         /// <param name="board">받는 기물이 놓인 바닥판</param>
         /// <param name="part">받는 기물</param>
         /// <returns>패시브를 가진 기물과 패시브, 그 기물이 놓인 바닥판</returns>
@@ -120,8 +120,7 @@ namespace WagonSystem
         {
             foreach (PlacedPart giver in board.Placed)
             {
-                if (giver.PartDuelState.IsBroken) continue;
-                foreach (PassiveAbility passive in giver.Data.Passives) 
+                foreach (PassiveAbility passive in Of(giver).Passives) 
                     if (passive.Affects(giver, part, board)) 
                         yield return (giver, passive, board);
             }
@@ -129,8 +128,7 @@ namespace WagonSystem
             if (rival == null) yield break;
             foreach (PlacedPart giver in rival.Placed)
             {
-                if (giver.PartDuelState.IsBroken) continue;
-                foreach (PassiveAbility passive in giver.Data.Passives) 
+                foreach (PassiveAbility passive in Of(giver).Passives) 
                     if (passive.Area == ENeighborArea.Enemies && passive.Accepts(part, board)) 
                         yield return (giver, passive, rival);
             }

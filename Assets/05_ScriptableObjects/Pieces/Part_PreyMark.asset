@@ -28,22 +28,39 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 20
   stats: []
-  passives: []
+  passives:
+  - area: 5
+    kinds: 0100000008000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278334631281012
   abilities:
-  - trigger: 0
+  - trigger: 33
     triggerSide: 0
-    triggerArea: 4
+    triggerArea: 5
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -53,26 +70,81 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 0
+      order: 2
+      count: 1
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095530
+    - rid: 5861278334631281013
+  - trigger: 3
+    triggerSide: 1
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 1
+    triggerStatus: 10
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 0
+      order: 2
+      count: 1
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281014
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 916407667501185786, guid: 97230789d485d35479fc3af956a3c1ad, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095530
+    - rid: 5861278334631281012
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        condition: 0
+        status: 10
+        count: 1
+        stat:
+          type: 7
+          modType: 1
+          value: 0.25
+        max: 0
+    - rid: 5861278334631281013
       type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -84,8 +156,25 @@ MonoBehaviour:
           unit: 0
           max: 0
         status: 10
-        place: 5
-        burnMultiplier: 0.5
-        duration: 0
-        pick: 1
+        place: 7
+        burnMultiplier: 0
+        duration: 999
+        pick: 0
+        stacks: 1
+    - rid: 5861278334631281014
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 10
+        place: 7
+        burnMultiplier: 0
+        duration: 999
+        pick: 0
         stacks: 1

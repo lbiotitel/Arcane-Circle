@@ -1,0 +1,19 @@
+# 오크 땅 모서리 (x·z 앞쪽이 바깥) — 짐승 머리뼈와 모닥불
+levels 1
+size 12 6 12
+1 box 0 0 0 8 0 4 soil
+1 box 0 0 5 7 0 7 soil
+1 box 0 0 8 4 0 9 dirt
+1 box 9 0 0 10 0 2 moss
+1 cyl 4 4 0 0 2.6 coal
+1 box 1 1 3 5 1 3 wood_crude
+1 box 3 1 1 3 1 5 wood_crude
+1 box 2 2 2 4 2 4 fire
+1 box 3 3 3 3 3 3 fire
+1 box 6 1 6 9 2 9 bone
+1 box 6 3 6 8 3 8 bone
+1 box 9 1 9 10 1 10 bone
+1 box 9 2 7 9 2 7 coal
+1 box 7 2 9 7 2 9 coal
+1 box 5 3 8 5 4 8 horn
+1 box 8 3 5 8 4 5 horn

@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 포탑·성은 기다리지 않고 쏘게 하고 막사는 부대를 부르게 한다
+    // 포탑을 기다리지 않고 쏘게 한다
     [Serializable]
     public class ActNowEffect : TriggerEffect
     {
-        public const string ACT_NOW = "즉시 발동";   // 문구 끝말, 막사가 자기에게 걸면 AbilityText가 부대 출전으로 바꿔 쓴다
+        private const string ACT_NOW = "즉시 발동";   // 문구 끝말
 
         [SerializeField, Min(1)] private int count = 1;   // 대상을 즉시 발동시킬 횟수
         [SerializeField, Min(0f)] private double damageMultiplier = 1d;   // 즉시 쏘는 공격의 피해 배율

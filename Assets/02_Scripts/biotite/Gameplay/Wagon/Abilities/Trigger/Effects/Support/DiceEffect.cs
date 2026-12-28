@@ -17,6 +17,7 @@ namespace WagonSystem
         [SerializeReference] private TriggerEffect highest;   // 6이 나오면 내는 효과, 비워도 됨
         [SerializeReference] private List<TriggerEffect> faces = new List<TriggerEffect>();   // 눈마다 내는 효과 (1번부터), 비워도 됨
 
+        [SerializeField] private bool isPerReceiver;               // 받을 병사마다 따로 굴릴지
         [SerializeField, Min(1)] private int count = 1;            // 한 번에 굴리는 주사위 수
         [SerializeField, Min(0)] private int sumAtLeast;           // 합이 이 값 이상이면 sumEffect, 0이면 안 봄
         [SerializeReference] private TriggerEffect sumEffect;   // 눈의 합이 sumAtLeast 이상이면 내는 효과
@@ -25,9 +26,17 @@ namespace WagonSystem
 
         public override bool IsTargetShown => true;
 
-        /// <summary>주사위를 굴리고 눈에 맞는 효과를 낸다.</summary>
+        /// <summary>한꺼번에, 또는 받을 병사마다 주사위를 굴린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
+        {
+            if (!isPerReceiver) RollAll(context);
+            else foreach (IStatusTarget receiver in context.Receivers) RollAll(context.For(receiver));
+        }
+
+        /// <summary>주사위를 굴리고 눈에 맞는 효과를 낸다.</summary>
+        /// <param name="context">발동 정보</param>
+        private void RollAll(TriggerContext context)
         {
             int sum = 0;
             int first = 0;
@@ -72,7 +81,7 @@ namespace WagonSystem
             for (int i = 0; i < faces.Count; i++) if (faces[i] != null) parts.Add($"{i + 1}이면 {faces[i].Line(scale)}");
             if (sumEffect != null) parts.Add($"합이 {sumAtLeast} 이상이면 {sumEffect.Line(scale)}");
             if (tripleEffect != null) parts.Add($"모두 같으면 {tripleEffect.Line(scale)}{(tripleRepeat > 1 ? $" {tripleRepeat}번" : string.Empty)}");
-            return $"{(count > 1 ? $"주사위 {count}개를" : "주사위를")} 굴린다: {string.Join(", ", parts)}";
+            return $"{(isPerReceiver ? "저마다 " : string.Empty)}{(count > 1 ? $"주사위 {count}개를" : "주사위를")} 굴린다: {string.Join(", ", parts)}";
         }
     }
 }

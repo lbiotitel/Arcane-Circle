@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Part_ThriftyPlank
   m_EditorClassIdentifier: Game::WagonSystem.WagonPartData
   id: thrifty_plank
-  displayName: "\uC808\uC57D \uD310\uC790"
+  displayName: "\uD1B1\uB2C8 \uD310\uC790"
   grade: 2
   description: 
   price: 4
@@ -29,6 +29,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  stars: []
   hp: 0
   stats: []
   passives:
@@ -51,8 +52,8 @@ MonoBehaviour:
     - rid: 5861278281095708981
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 2969303145105996059, guid: b592370ba87565f4ba380d932ecc40c9, type: 3}
@@ -63,9 +64,9 @@ MonoBehaviour:
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 33
+          type: 37
           modType: 1
-          value: -0.15
+          value: 0.1
         receiver: 0
         isPowerIgnored: 0
         isGrowing: 0

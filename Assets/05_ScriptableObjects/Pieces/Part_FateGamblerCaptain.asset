@@ -32,6 +32,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  stars: []
   hp: 60
   stats: []
   passives:
@@ -61,10 +62,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -74,19 +74,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
     - rid: 5861278098295095617
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6514529676733681620, guid: ba8da99042494b04a9b06b7a7b1c6c00, type: 3}
@@ -114,11 +121,12 @@ MonoBehaviour:
           rid: -2
         faces:
         - rid: 5861278098295095618
-        - rid: 5861278098295095619
+        - rid: 5861278334631281380
         - rid: 5861278098295095620
         - rid: 5861278098295095621
         - rid: 5861278098295095622
         - rid: 5861278098295095623
+        isPerReceiver: 0
         count: 1
         sumAtLeast: 0
         sumEffect:
@@ -138,20 +146,6 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 15
-        isSourceTargeted: 0
-    - rid: 5861278098295095619
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 0
-        amount: 10
     - rid: 5861278098295095620
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
@@ -235,3 +229,20 @@ MonoBehaviour:
         isPowerIgnored: 1
         isGrowing: 0
         condition: 0
+    - rid: 5861278334631281380
+      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 4
+        damageMultiplier: 8
+        radius: 2
+        knockbackChance: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 1

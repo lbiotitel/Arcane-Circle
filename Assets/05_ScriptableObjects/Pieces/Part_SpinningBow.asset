@@ -28,6 +28,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 25
   stats: []
   passives:
@@ -50,8 +51,8 @@ MonoBehaviour:
     - rid: 5861278146661712017
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6889114670828132190, guid: 2a4e8b3ee7bef634fb5dac0f58d89f1c, type: 3}
@@ -59,12 +60,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 1.5
+      baseValue: 2.25
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 2.799999952316284
+      baseValue: 1.4
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -74,7 +75,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 0.4
+  energyCost: 0.6
   role: 2
   isTower: 0
   references:
@@ -83,11 +84,11 @@ MonoBehaviour:
     - rid: 5861278146661712017
       type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
-        condition: 12
+        condition: 10
         status: 0
         count: 1
         stat:
           type: 37
           modType: 1
-          value: 0.019999999552965164
+          value: 0.04
         max: 1

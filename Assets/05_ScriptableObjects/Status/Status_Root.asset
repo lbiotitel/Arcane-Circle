@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c580dfdf93187a0488c63bf0f3f9bc37, type: 3}
+  m_Name: Status_Root
+  m_EditorClassIdentifier: Game::WagonSystem.StatusData
+  type: 21
+  displayName: "\uBB36\uC784"
+  isBuff: 0
+  icon: {fileID: -838317265, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
+  vfxPrefab: {fileID: 0}
+  color: {r: 0.5, g: 0.8, b: 0.4, a: 1}
+  colorPriority: 7
+  duration: 2
+  maxStacks: 1
+  stackStat: 0
+  cooldown: 0
+  isDamageOverTime: 0
+  damageKind: 0
+  takenStat: 0
+  modifiers: []
+  flags: 64
+  hasCombo: 0
+  comboWith: 0
+  comboDamageRate: 1

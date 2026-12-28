@@ -13,8 +13,8 @@ namespace Combat
         public StatContainer Stats { get; private set; }
         public SkillCaster Caster { get; private set; }
         public LayerMask TargetMask { get => targetMask; protected set => targetMask = value; }
-        public double Hp => Stats != null ? Stats.GetValue(EStatType.Hp) : 0d;
-        public double MaxHp => Stats != null ? Stats.GetValue(EStatType.MaxHp) : 0d;
+        public virtual double Hp => Stats != null ? Stats.GetValue(EStatType.Hp) : 0d;
+        public virtual double MaxHp => Stats != null ? Stats.GetValue(EStatType.MaxHp) : 0d;
         public bool IsDead => Hp <= 0d;
         public virtual Transform TargetPoint => transform;   // 단일 투사체가 날아가 맞힐 지점
         public virtual Transform CastPoint => null;          // 스킬이 나가는 손, null이면 발밑 + 스킬 데이터의 시작 오프셋
@@ -22,6 +22,7 @@ namespace Combat
         protected virtual double DamageTakenRate => 1d;      // 받는 피해 배율 (부식)
         public Vector3 Position => transform.position;
         public bool IsTargetable => !IsDead && gameObject.activeInHierarchy;
+        public virtual bool IsAirborne => false;
         protected virtual string DefaultStatsKey => Defines.Resource.Data.DEFAULT_STATS;   // 빠진 스탯을 채울 기본 스탯 에셋 주소
 
         public event Action<Entity, DamageResult> OnDamaged;   // 피해를 받음

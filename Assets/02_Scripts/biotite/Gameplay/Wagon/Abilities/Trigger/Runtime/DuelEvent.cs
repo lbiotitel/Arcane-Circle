@@ -10,7 +10,7 @@ namespace WagonSystem
         public readonly PlacedPart Part;    // 사건을 일으킨 기물, 대결 시작이면 null
         public readonly Vector3 Position;   // 일어난 자리 (쏠 때는 노린 자리)
         public readonly IStatusTarget Target;   // 맞거나 쓰러진 병사나 기물, 맞은 사건이면 공격자, 없으면 null
-        public readonly double Amount;      // 사건의 크기 (준 피해·잃은 체력·쓴 행동력·폭발 배율·주사위 눈), 크기가 없으면 1
+        public readonly double Amount;      // 사건의 크기 (준 피해·잃은 체력·폭발 배율·주사위 눈), 크기가 없으면 1
         public readonly EStatus Status;     // 건 상태이상 (상태이상 사건에만)
         public readonly Unit Unit;          // 때리거나 쓰러뜨리거나 나온 병사 (공격·등장 사건에만), 포탑이면 null
 

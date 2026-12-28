@@ -3,7 +3,7 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 창고에 있는 기물 하나: 산 기물이나 마차에서 꺼낸 기물의 성장 횟수·쌓인 강화
+    // 창고에 있는 기물 하나: 산 기물이나 성에서 꺼낸 기물의 성장 횟수·쌓인 강화
     public class StoredPart
     {
         public WagonPartData Data { get; }
@@ -17,7 +17,7 @@ namespace WagonSystem
             Data = data;
         }
 
-        /// <summary>마차에서 꺼낸 기물의 상태를 그대로 옮긴다.</summary>
+        /// <summary>성에서 꺼낸 기물의 상태를 그대로 옮긴다.</summary>
         /// <param name="part">꺼낸 기물</param>
         /// <param name="boosts">게임이 끝날 때까지 남는 강화</param>
         public StoredPart(PlacedPart part, IReadOnlyList<StatModifier> boosts)

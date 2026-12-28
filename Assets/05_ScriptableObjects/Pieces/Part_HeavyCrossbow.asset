@@ -27,6 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 25
   stats: []
   passives:
@@ -49,8 +50,8 @@ MonoBehaviour:
     - rid: 5861278118620168737
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 9111553428126451013, guid: 1064c369790cad94585af1f1f4944a70, type: 3}
@@ -63,7 +64,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.6000000238418579
+      baseValue: 0.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -92,11 +93,11 @@ MonoBehaviour:
     - rid: 5861278118620168737
       type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
-        condition: 11
+        condition: 8
         status: 0
-        count: 1
+        count: 3
         stat:
           type: 7
           modType: 1
-          value: 0.5
-        max: 3
+          value: 1.5
+        max: 0

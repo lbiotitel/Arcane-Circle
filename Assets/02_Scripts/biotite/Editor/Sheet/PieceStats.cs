@@ -7,10 +7,9 @@ namespace EditorTools.PieceSheet
         public float? AttackSpeed { get; set; }
         public float? Range { get; set; }
 
-        public float? UnitCooldown { get; set; }
         public int? UnitSquad { get; set; }
         public float? UnitScale { get; set; }
 
-        public float? Hp { get; set; }   // 기물 체력
+        public float? Hp { get; set; }   // 전체 체력에 더하는 양
     }
 }

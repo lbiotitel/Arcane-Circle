@@ -32,34 +32,65 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 20
   stats: []
-  passives:
-  - area: 0
-    kinds: 01000000
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  abilities:
+  - trigger: 9
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 01000000
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 5
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 1
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
-    - rid: 5861278118620168889
-  abilities: []
+    - rid: 5861278334631281398
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1694517289883282027, guid: 9faa4bdb633b11345ab5e6ada4c049f4, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168889
-      type: {class: FreeCriticalShotPassiveEffect, ns: WagonSystem, asm: Game}
-      data: 
+    - rid: 5861278334631281398
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

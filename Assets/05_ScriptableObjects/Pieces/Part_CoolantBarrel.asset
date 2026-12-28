@@ -33,11 +33,25 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   hp: 20
-  stats:
-  - type: 31
-    modType: 0
-    value: 1
-  passives: []
+  stats: []
+  passives:
+  - area: 0
+    kinds: 01000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278334631281361
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -47,10 +61,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 5
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -60,26 +73,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 0
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448593
+    - rid: 5861278334631280785
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8938454449381783917, guid: a30db48830786b044b29fc820a60eeb5, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448593
+    - rid: 5861278334631280785
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -90,5 +110,16 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 2
+        amount: 3
         ratio: 0
+    - rid: 5861278334631281361
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 37
+          modType: 1
+          value: 0.05
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

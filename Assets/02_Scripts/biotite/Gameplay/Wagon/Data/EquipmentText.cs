@@ -13,25 +13,21 @@ namespace WagonSystem
             { EStatType.Attack, "공격력" },
             { EStatType.Damage, "피해" },
             { EStatType.AttackSpeed, "초당 공격" },
-            { EStatType.CooldownAcceleration, "평타당 스킬 충전" },
             { EStatType.CritChance, "크리티컬 확률" },
             { EStatType.CritDamage, "크리티컬 데미지" },
             { EStatType.MaxHp, "최대 체력" },
             { EStatType.HpRegen, "체력 재생" },
             { EStatType.MoveSpeed, "이동 속도" },
-            { EStatType.BackpackSlots, "적재량" },
             { EStatType.AttackRange, "사거리" },
             { EStatType.KnockbackChance, "넉백 확률" },
             { EStatType.KnockbackResist, "넉백 저항" },
-            { EStatType.MaxEnergy, "최대 행동력" },
-            { EStatType.EnergyRegen, "초당 행동력 회복" },
-            { EStatType.EnergyCost, "행동력 소모" },
             { EStatType.Thorns, "가시" },
             { EStatType.BlastDamage, "폭발 피해" },
             { EStatType.Evasion, "회피" },
             { EStatType.ActionSpeed, "속도" },
             { EStatType.DamageDealt, "주는 피해" },
             { EStatType.DamageTaken, "받는 피해" },
+            { EStatType.RangedTaken, "받는 원거리 피해" },
             { EStatType.HealTaken, "받는 회복" },
             { EStatType.PoisonTaken, "받는 독 피해" },
             { EStatType.CritTaken, "노리는 포탑 크리티컬 확률" },
@@ -44,8 +40,10 @@ namespace WagonSystem
             { EStatType.ShieldRate, "체력 {1:0.#}%의 보호막을 갖고 나온다" },
             { EStatType.Leech, "준 피해의 {1:0.#}%만큼 자기 체력 회복" },
             { EStatType.RegenRate, "1초마다 체력 {1:0.#}% 회복" },
+            { EStatType.Guard, "옆의 우리 병사가 쓰러질 피해를 한 번 대신 받는다" },
             { EStatType.Frenzy, "잃은 체력만큼 공격이 빨라진다 (최대 +{1:0.#}%)" },
             { EStatType.SquadSize, "부대 {0:+0;-0}명" },
+            { EStatType.SquadRate, "병사 수 {1:+0;-0}%" },
             { EStatType.DamageCap, "한 번에 받는 피해가 최대 {0:0.#}" },
             { EStatType.ChanceBonus, "확률 효과 확률 +{1:0.#}%" },
             { EStatType.CountCut, "N번마다 발동하는 능력의 N이 {0:0} 줄어든다 (최소 2)" },
@@ -56,7 +54,6 @@ namespace WagonSystem
             { EStatType.ShieldThorns, "자기 보호막이 있는 동안 가시 +{0:0.#}" },
             { EStatType.Piercing, "보호막을 무시하고, 넘친 피해가 뒤 기물로 이어진다" },
             { EStatType.HoldsFire, "공격하지 않는다" },
-            { EStatType.SpawnsBehind, "병사가 적 뒷줄에서 나온다" },
             { EStatType.BurnStacks, "우리가 거는 화상이 적마다 {0:0}번까지 겹친다" },
             { EStatType.HealPower, "회복량 +{1:0.#}%" },
             { EStatType.AbilityRepeat, "능력이 발동할 때마다 {0:0}번 더 발동한다" },
@@ -64,7 +61,7 @@ namespace WagonSystem
 
         #region 이름
 
-        /// <summary>마차 기물 종류 한글 이름을 돌려준다.</summary>
+        /// <summary>성 기물 종류 한글 이름을 돌려준다.</summary>
         /// <param name="kind">기물 종류</param>
         /// <returns>이름</returns>
         public static string KindName(EWagonPartKind kind)
@@ -200,7 +197,7 @@ namespace WagonSystem
         /// <returns>한 줄 문구</returns>
         public static string GoldLine(WagonPartData data, double scale)
         {
-            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}";
+            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.IsGoldOnWin ? " (이긴 대결만)" : string.Empty)}";
         }
 
         /// <summary>포탑 기물의 공격력·초당 공격·사거리를 한 줄로 만든다.</summary>
@@ -224,14 +221,14 @@ namespace WagonSystem
                     if (data is TurretPieceData turret) text.Append($"\n{TurretLine(turret)}");
                     break;
                 case EWagonPartKind.Barracks:
-                    if (data is BarracksPieceData barracks && barracks.IsCallingSquads) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize}명 ({barracks.UnitLifetime:0}초간 싸움)");
+                    if (data is BarracksPieceData barracks) text.Append($"\n대결 시작 시 병사 {barracks.SquadSize}명");
                     break;
             }
-            if (!data.IsPlank) text.Append($"\n기물 체력 {data.Hp:0}");
+            if (!data.IsPlank) text.Append($"\n전체 체력 +{data.Hp:0}");
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
             foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
-            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
+            foreach (TriggerAbility ability in data.Abilities) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }
 

@@ -1,0 +1,27 @@
+# 버려진 광차: 석탄과 눈
+size 28 18 16
+levels 1
+
+1 box 0 1 4 27 1 4 iron
+1 box 0 1 11 27 1 11 iron
+1 box 1 0 2 2 0 13 wood_dark
+1 box 6 0 2 7 0 13 wood_dark
+1 box 11 0 2 12 0 13 wood_dark
+1 box 16 0 2 17 0 13 wood_dark
+1 box 21 0 2 22 0 13 wood_dark
+1 box 26 0 2 27 0 13 wood_dark
+1 box 7 2 3 10 4 3 iron
+1 box 7 2 12 10 4 12 iron
+1 box 17 2 3 20 4 3 iron
+1 box 17 2 12 20 4 12 iron
+1 box 5 5 3 22 6 12 iron
+1 box 4 7 2 23 13 13 wood
+1 box 6 9 4 21 13 11 air
+1 box 4 7 2 4 13 13 iron
+1 box 23 7 2 23 13 13 iron
+1 box 4 13 2 23 13 2 iron
+1 box 4 13 13 23 13 13 iron
+1 box 5 9 3 22 12 12 coal
+1 box 9 13 5 17 14 10 coal
+1 box 13 14 6 19 14 11 snow
+1 box 11 13 8 12 13 9 brass

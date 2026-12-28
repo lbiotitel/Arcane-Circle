@@ -10,7 +10,7 @@ namespace WagonSystem
     {
         Always,
         StarUnique,        // 별 칸에 놓인 기물과 자기 중에 같은 기물이 없음
-        WagonUnique,       // 마차에 같은 기물이 없음
+        WagonUnique,       // 성에 같은 기물이 없음
         FewerThanEnemy,    // 남은 기물이 적보다 적음
         MoreThanEnemy,     // 남은 기물이 적보다 많음
     }
@@ -74,9 +74,9 @@ namespace WagonSystem
                 case EStatCondition.WagonUnique:
                     return IsUnique(board, giver, ENeighborArea.All);
                 case EStatCondition.FewerThanEnemy:
-                    return rival != null && board.CountIntact() < rival.CountIntact();
+                    return rival != null && board.CountPieces() < rival.CountPieces();
                 case EStatCondition.MoreThanEnemy:
-                    return rival != null && board.CountIntact() > rival.CountIntact();
+                    return rival != null && board.CountPieces() > rival.CountPieces();
                 default:
                     return true;
             }
@@ -92,7 +92,7 @@ namespace WagonSystem
             HashSet<WagonPartData> seen = new HashSet<WagonPartData>();
             foreach (PlacedPart part in board.Placed)
             {
-                if (!part.IsIntact || (part != giver && !board.IsInArea(giver, part, area))) continue;
+                if (part.Data.IsPlank || (part != giver && !board.IsInArea(giver, part, area))) continue;
                 if (!seen.Add(part.Data)) return false;
             }
             return true;
@@ -114,7 +114,7 @@ namespace WagonSystem
             string when = condition switch
             {
                 EStatCondition.StarUnique => "★ 기물이 모두 다르면 ",
-                EStatCondition.WagonUnique => "마차 기물이 모두 다르면 ",
+                EStatCondition.WagonUnique => "성 기물이 모두 다르면 ",
                 EStatCondition.FewerThanEnemy => "적보다 기물이 적으면 ",
                 EStatCondition.MoreThanEnemy => "적보다 기물이 많으면 ",
                 _ => string.Empty,

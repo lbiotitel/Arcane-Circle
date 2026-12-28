@@ -44,10 +44,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 6
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -57,26 +56,49 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483864
+    - rid: 5861278334631280837
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1860426873805649773, guid: 7020d56c7d3250f48a018c8f96939182, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483864
+    - rid: 5861278334631280837
+      type: {class: RandomEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        options:
+        - rid: 5861278334631280838
+        - rid: 5861278334631280839
+        - rid: 5861278334631280840
+        isInOrder: 1
+    - rid: 5861278334631280838
       type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -88,9 +110,45 @@ MonoBehaviour:
           unit: 0
           max: 0
         stat:
-          type: 37
+          type: 6
           modType: 1
-          value: 0.1
-        duration: 0
+          value: 0.2
+        duration: 6
         isWholeRun: 0
-        max: 0.5
+        max: 0
+    - rid: 5861278334631280839
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 39
+          modType: 2
+          value: -0.2
+        duration: 6
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278334631280840
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 25
+          modType: 1
+          value: 0.2
+        duration: 6
+        isWholeRun: 0
+        max: 0

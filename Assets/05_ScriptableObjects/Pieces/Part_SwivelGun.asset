@@ -27,6 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 25
   stats: []
   passives:
@@ -49,8 +50,8 @@ MonoBehaviour:
     - rid: 5861278118620168844
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1382868859370599448, guid: 036455798d5f6324295ceb18c4f167de, type: 3}
@@ -58,12 +59,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 1.5
+      baseValue: 2.25
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 2.5999999046325684
+      baseValue: 1.3
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -73,7 +74,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 0.5
+  energyCost: 0.75
   role: 2
   isTower: 0
   references:

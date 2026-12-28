@@ -29,6 +29,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  stars: []
   hp: 40
   stats: []
   passives:
@@ -48,7 +49,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278146661711982
+    - rid: 5861278334631280992
   abilities:
   - trigger: 6
     triggerSide: 0
@@ -58,10 +59,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 4
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -71,26 +71,37 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 5
+    repeats: 0
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483985
+    - rid: 5861278334631280993
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7763452885313856329, guid: 557f47e85dc745d4bace1a0c069ac454, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483985
+    - rid: 5861278334631280992
+      type: {class: OverhealShieldPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        maxRatio: 0
+    - rid: 5861278334631280993
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -101,9 +112,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 1
-        ratio: 0
-    - rid: 5861278146661711982
-      type: {class: OverhealShieldPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        maxRatio: 0
+        amount: 0
+        ratio: 0.02

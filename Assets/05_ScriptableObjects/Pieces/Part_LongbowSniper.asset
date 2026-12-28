@@ -28,6 +28,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 20
   stats:
   - type: 29
@@ -53,8 +54,8 @@ MonoBehaviour:
     - rid: 5861278118620168761
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 972663237289359674, guid: 8146d9fa01209d64589cb803dd7c13cf, type: 3}
@@ -67,7 +68,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.4000000059604645
+      baseValue: 0.35
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

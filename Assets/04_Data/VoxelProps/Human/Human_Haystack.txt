@@ -1,0 +1,25 @@
+# 건초 더미와 갈퀴
+size 18 14 18
+levels 1
+
+1 cyl 8 9 0 5 7 hay
+1 cyl 8 9 6 8 6 hay
+1 cyl 8 9 9 10 4 wheat
+1 cyl 8 9 11 11 2 wheat
+1 cyl 8 9 4 4 7.4 rope
+1 box 16 0 6 16 0 6 wood_dark
+1 box 16 1 6 16 1 6 wood_dark
+1 box 16 2 7 16 2 7 wood_dark
+1 box 16 3 7 16 3 7 wood_dark
+1 box 15 4 7 15 4 7 wood_dark
+1 box 15 5 7 15 5 7 wood_dark
+1 box 15 6 8 15 6 8 wood_dark
+1 box 15 7 8 15 7 8 wood_dark
+1 box 15 8 8 15 8 8 wood_dark
+1 box 15 9 8 15 9 8 wood_dark
+1 box 14 10 9 14 10 9 wood_dark
+1 box 14 11 9 14 11 9 wood_dark
+1 box 14 12 9 14 12 9 wood_dark
+1 box 13 12 9 16 12 9 iron
+1 box 13 13 9 13 13 9 iron
+1 box 16 13 9 16 13 9 iron

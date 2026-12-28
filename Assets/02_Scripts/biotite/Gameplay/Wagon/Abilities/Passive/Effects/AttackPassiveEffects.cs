@@ -73,50 +73,6 @@ namespace WagonSystem
         }
     }
 
-    // 치명타는 행동력을 쓰지 않음
-    [Serializable]
-    public class FreeCriticalShotPassiveEffect : PassiveEffect
-    {
-        /// <summary>치명타면 공짜로 만든다.</summary>
-        /// <param name="draft">이번 공격</param>
-        /// <param name="scale">수치 배율</param>
-        public override void ModifyAttack(AttackDraft draft, double scale)
-        {
-            draft.IsCriticalFree = true;
-        }
-
-        /// <summary>효과가 하는 일을 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return "치명타는 행동력을 쓰지 않는다";
-        }
-    }
-
-    // 공중군을 쏠 때 행동력을 아낌
-    [Serializable]
-    public class CheapAirShotPassiveEffect : PassiveEffect
-    {
-        [SerializeField, Range(0f, 1f)] private float ratio;   // 줄일 비율
-
-        /// <summary>떠 있는 공중군이면 행동력 소모를 줄인다.</summary>
-        /// <param name="draft">이번 공격</param>
-        /// <param name="scale">수치 배율</param>
-        public override void ModifyAttack(AttackDraft draft, double scale)
-        {
-            if (draft.Target is Unit flyer && flyer.IsAirborne) draft.CostCut += ratio;
-        }
-
-        /// <summary>효과가 하는 일을 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return $"떠 있는 적 공중군을 쏠 때 행동력 소모 -{ratio * 100f:0.#}%";
-        }
-    }
-
     // 치명타가 날 때까지 크리티컬 확률이 쌓임
     [Serializable]
     public class CriticalBuildupPassiveEffect : PassiveEffect
@@ -164,32 +120,7 @@ namespace WagonSystem
         }
     }
 
-    // 체력이 낮은 적 기물을 한 번에 부숨
-    [Serializable]
-    public class ExecutePassiveEffect : PassiveEffect
-    {
-        private const double KILL_DAMAGE = 1000d;   // 한 번에 부술 만큼의 피해 배율
-
-        [SerializeField, Range(0f, 1f)] private float threshold;   // 이 체력 비율 아래면 부순다
-
-        /// <summary>체력이 기준보다 낮은 적 기물이면 부술 만큼 피해를 더한다.</summary>
-        /// <param name="draft">이번 공격</param>
-        /// <param name="scale">수치 배율</param>
-        public override void ModifyAttack(AttackDraft draft, double scale)
-        {
-            if (draft.Target is PartBody weak && weak.HpRatio < threshold) draft.Add(EStatType.Damage, KILL_DAMAGE);
-        }
-
-        /// <summary>효과가 하는 일을 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return $"병사가 체력이 {threshold * 100f:0}% 아래인 적 기물을 한 번에 부순다";
-        }
-    }
-
-    // 속도가 충분히 오르면 가까운 다른 기물도 함께 맞힘
+    // 속도가 충분히 오르면 가까운 다른 병사도 함께 맞힘
     [Serializable]
     public class SplitShotPassiveEffect : PassiveEffect
     {
@@ -208,30 +139,7 @@ namespace WagonSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return $"속도가 기본의 {speedRate:0.#}배가 되면 가까운 적 기물 하나도 함께 맞힌다";
-        }
-    }
-
-    // 행동력이 모자라면 체력으로 쏨
-    [Serializable]
-    public class PayWithHpPassiveEffect : PassiveEffect
-    {
-        [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 낼 최대 체력 비율
-
-        /// <summary>쏠 때: 행동력 대신 낼 체력을 적는다.</summary>
-        /// <param name="draft">이번 공격</param>
-        /// <param name="scale">수치 배율 (대가라 쓰지 않는다)</param>
-        public override void ModifyAttack(AttackDraft draft, double scale)
-        {
-            draft.HpCost += ratio;
-        }
-
-        /// <summary>대신 낼 체력을 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return $"행동력이 모자라면 자기 체력 {ratio * 100f:0.#}%를 대신 쓴다";
+            return $"속도가 기본의 {speedRate:0.#}배가 되면 가까운 다른 적 하나도 함께 맞힌다";
         }
     }
 

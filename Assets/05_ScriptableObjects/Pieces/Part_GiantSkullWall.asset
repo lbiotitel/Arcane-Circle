@@ -28,22 +28,22 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 2, y: 0}
+  stars: []
   hp: 90
   stats: []
   passives: []
   abilities:
-  - trigger: 3
+  - trigger: 35
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 10
-    energyCost: 0
+    every: 1
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -53,26 +53,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095829
+    - rid: 5861278334631281113
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3076951793808099945, guid: b7e46f0eaf406ed469e07e77faf3083d, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095829
+    - rid: 5861278334631281113
       type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
       data:
         per:

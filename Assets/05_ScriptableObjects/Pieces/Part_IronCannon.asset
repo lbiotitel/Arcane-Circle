@@ -55,8 +55,8 @@ MonoBehaviour:
     - rid: 5861278118620168746
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7259491018253873799, guid: 30eb78a104261ff4d8f105055a5ab0a5, type: 3}
@@ -69,7 +69,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.4000000059604645
+      baseValue: 0.35
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

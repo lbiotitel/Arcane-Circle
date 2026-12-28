@@ -41,10 +41,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 4
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -54,27 +53,34 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403483892
-    - rid: 5861278050403483893
+    - rid: 5861278334631280880
+    - rid: 5861278334631280881
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6882920012969996966, guid: bfc8d858a7c4f2b499d1204d8425b622, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483892
+    - rid: 5861278334631280880
       type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -86,8 +92,8 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 0
-        ratio: -0.05
-    - rid: 5861278050403483893
+        ratio: -0.01
+    - rid: 5861278334631280881
       type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:

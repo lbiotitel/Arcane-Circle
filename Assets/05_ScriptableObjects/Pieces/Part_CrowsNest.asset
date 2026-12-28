@@ -31,59 +31,47 @@ MonoBehaviour:
   - {x: 0, y: -1}
   hp: 20
   stats: []
-  passives: []
-  abilities:
-  - trigger: 2
-    triggerSide: 1
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 0
-    targetKinds: 01000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
+  passives:
+  - area: 0
+    kinds: 01000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
     effects:
-    - rid: 5861278050403483905
+    - rid: 5861278334631280908
+    - rid: 5861278334631280909
+  abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8123136025737011975, guid: 0d9dbdf73a2a60748b8778db8286e399, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483905
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280908
+      type: {class: AimPassiveEffect, ns: WagonSystem, asm: Game}
       data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 2
-        damageMultiplier: 1
-        stagger: 0
+        aim: 64
+    - rid: 5861278334631280909
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        condition: 15
+        status: 0
+        count: 1
+        stat:
+          type: 7
+          modType: 1
+          value: 0.3
+        max: 0

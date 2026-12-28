@@ -3343,7 +3343,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.FactionFortressView
   image: {fileID: 773736293}
-  walkSpeed: 1.6
 --- !u!114 &773736293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3530,10 +3529,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ebf4a55cca819843a2cc9c7cc8c7249, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::RunSystem.TitleBackdrop
-  treadmill: {fileID: 913284017}
   scenery: {fileID: 913284016}
   view: {fileID: 1782840280}
-  walkSpeed: 1.6
 --- !u!4 &812492141
 Transform:
   m_ObjectHideFlags: 0
@@ -3954,10 +3951,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 913284018}
-  - component: {fileID: 913284017}
   - component: {fileID: 913284016}
   m_Layer: 0
-  m_Name: Treadmill
+  m_Name: Scenery
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3975,24 +3971,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54c74bd95375f8140b6c485e731e2276, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::RunSystem.RunnerScenery
-  treadmill: {fileID: 913284017}
-  propMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  duelClearing: 0
-  tallHeight: 1.5
-  buryDepth: 0.12
-  fogBlendTime: 4
---- !u!114 &913284017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 913284015}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c7197ca7e20da34da06ea8473da6cc2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game::Prototype.Runner.RunnerTreadmill
   chunks:
   - {fileID: 1977002308}
   - {fileID: 357221905}
@@ -4003,7 +3981,9 @@ MonoBehaviour:
   - {fileID: 1907764101}
   - {fileID: 1867357924}
   chunkLength: 40
-  recycleBehind: 60
+  propMaterial: {fileID: 2100000, guid: 1d1632230bc892641b6c3657fe0f308d, type: 2}
+  duelClearing: 0
+  tallHeight: 0.4
 --- !u!4 &913284018
 Transform:
   m_ObjectHideFlags: 0

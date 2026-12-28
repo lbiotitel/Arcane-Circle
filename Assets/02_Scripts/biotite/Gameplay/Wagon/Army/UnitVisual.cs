@@ -14,8 +14,10 @@ namespace WagonSystem
 
         private const float EMERGE_SCALE = 0.1f;      // 막사에서 나오기 시작할 때 크기 비율
         private const float EMERGE_DURATION = 0.35f;  // 막사에서 나오며 커지는 시간 (초)
-        private const float ELITE_SIZE = 1.3f;        // 정예의 크기 배율
         private Vector3 baseScale;
+
+        private const float GIANT_FALL_SLOW = 3f;     // 거대 병사가 쓰러지는 시간 배율
+        private const float GIANT_FLASH = 0.35f;      // 거대 병사가 맞을 때 하얘지는 정도
 
         private const float FACE_THRESHOLD = 0.05f;   // 이보다 좌우 차이가 작으면 보는 방향을 바꾸지 않는다 (m)
 
@@ -25,6 +27,7 @@ namespace WagonSystem
         private const float PUNCH_DURATION = 0.15f;   // 튀었다 돌아오는 시간 (초)
         private const float PUSH_DISTANCE = 0.5f;     // 맞을 때 그림이 뒤로 밀렸다 돌아오는 거리 (크기 1 기준, m)
         [SerializeField] private ParticleSystem hitSpark;   // 맞을 때 튀는 불꽃
+        private static readonly int OutlineId = Shader.PropertyToID("_Outline");   // 적 병사에 두르는 빨간 외곽선
         private MaterialPropertyBlock block;
         private Tween flash;
         private Tween punch;
@@ -46,8 +49,9 @@ namespace WagonSystem
             block = new MaterialPropertyBlock();
             unit.OnAttacked += PlayAttack;
             unit.OnDamaged += HandleDamaged;
-            unit.OnPromoted += HandlePromoted;
+            unit.OnGrown += Grow;
             unit.OnFell += Fall;
+            unit.OnSideChanged += HandleSideChanged;
             baseScale = transform.localScale;
             transform.localScale = baseScale * EMERGE_SCALE;
             PlayGrow();
@@ -67,28 +71,44 @@ namespace WagonSystem
             if (unit == null) return;
             unit.OnAttacked -= PlayAttack;
             unit.OnDamaged -= HandleDamaged;
-            unit.OnPromoted -= HandlePromoted;
+            unit.OnGrown -= Grow;
             unit.OnFell -= Fall;
+            unit.OnSideChanged -= HandleSideChanged;
         }
 
-        /// <summary>막사 기물의 병사 그림·크기로 바꾼다.</summary>
-        /// <param name="piece">병사의 모습을 가진 막사 기물</param>
-        /// <param name="size">크기 배율</param>
-        public void SetLook(BarracksPieceData piece, float size)
+        /// <summary>병사 그림과 크기를 자기 막사 기물에 맞추고 적이면 외곽선을 두른다 (병사를 준비한 뒤 부른다).</summary>
+        public void RefreshLook()
         {
-            if (piece.UnitAnimator != null) animator.runtimeAnimatorController = piece.UnitAnimator;
-            float scale = piece.UnitScale * size;
-            if (scale != 1f) Grow(scale);
+            if (unit.Piece.UnitAnimator != null) animator.runtimeAnimatorController = unit.Piece.UnitAnimator;
+            else if (unit.Piece.UnitIcon != null) ShowStill(unit.Piece.UnitIcon);
+            if (unit.Size != 1f) Grow(unit.Size);
+            HandleSideChanged(unit);
+        }
+
+        /// <summary>지금 적 편이면 외곽선을 켜고 아니면 끈다.</summary>
+        /// <param name="changed">편을 볼 병사</param>
+        private void HandleSideChanged(Unit changed)
+        {
+            SetShaderValue(OutlineId, changed.IsEnemy ? 1f : 0f);
         }
 
         #endregion
 
         #region 움직임과 방향
 
-        /// <summary>병사의 걷기·방향·상태이상 색을 그림에 옮긴다.</summary>
+        /// <summary>움직이지 않는 그림 하나로 보인다 (방책·허수아비).</summary>
+        /// <param name="picture">보일 그림</param>
+        private void ShowStill(Sprite picture)
+        {
+            animator.enabled = false;
+            spriteRenderer.sprite = picture;
+        }
+
+        /// <summary>병사의 걷기·방향·상태이상 색을 그림에 옮기고, 공격 동작이 끝났는지 병사에 적는다.</summary>
         private void LateUpdate()
         {
-            animator.SetBool(Defines.AnimatorParam.IsWalkingId, unit.IsWalking);
+            if (animator.enabled) animator.SetBool(Defines.AnimatorParam.IsWalkingId, unit.IsWalking);
+            unit.IsAttacking = animator.enabled && animator.GetCurrentAnimatorStateInfo(0).shortNameHash == Defines.AnimatorParam.AttackId;
             Face(unit.Facing);
             spriteRenderer.color = StatusStyle.GetColor(unit.Status);
         }
@@ -125,25 +145,20 @@ namespace WagonSystem
         /// <summary>공격 동작을 튼다.</summary>
         private void PlayAttack()
         {
-            animator.SetTrigger(Defines.AnimatorParam.AttackId);
-        }
-
-        /// <summary>정예가 되면 커진다.</summary>
-        private void HandlePromoted()
-        {
-            Grow(ELITE_SIZE);
+            if (animator.enabled) animator.SetTrigger(Defines.AnimatorParam.AttackId);
         }
 
         #endregion
 
         #region 맞고 쓰러지기
 
-        /// <summary>맞으면 상대 요새 반대쪽으로 튀는 연출을 한다.</summary>
+        /// <summary>맞으면 상대 성 반대쪽으로 튀고, 거대 병사는 살짝 번쩍이기만 한다.</summary>
         /// <param name="entity">맞은 병사</param>
         /// <param name="result">받은 피해</param>
         private void HandleDamaged(Entity entity, DamageResult result)
         {
-            PlayHit(unit.GetKnockbackDirection());
+            if (unit.IsGiant) PlayFlash(GIANT_FLASH);
+            else PlayHit(unit.GetKnockbackDirection());
         }
 
         /// <summary>맞으면 톡 튀고 그림이 뒤로 살짝 밀리며 하얗게 번쩍이고 불꽃이 튄다.</summary>
@@ -157,8 +172,15 @@ namespace WagonSystem
             animator.transform.localPosition = Vector3.zero;
             push = animator.transform.DOPunchPosition(transform.InverseTransformDirection(away) * PUSH_DISTANCE, PUNCH_DURATION, 1, 0f);
             hitSpark.Play();
+            PlayFlash(1f);
+        }
+
+        /// <summary>하얗게 번쩍였다가 원래 색으로 돌아온다.</summary>
+        /// <param name="amount">하얘지는 정도 (0~1)</param>
+        private void PlayFlash(float amount)
+        {
             flash?.Kill();
-            flash = DOVirtual.Float(1f, 0f, FLASH_DURATION, SetFlash).SetLink(gameObject);   // 쓰러진 뒤 시작돼도 사라질 때 함께 멈춘다
+            flash = DOVirtual.Float(amount, 0f, FLASH_DURATION, SetFlash).SetLink(gameObject);   // 쓰러진 뒤 시작돼도 사라질 때 함께 멈춘다
         }
 
         /// <summary>공중군은 빙글 돌며 떨어지고 지상군은 옆으로 넘어진 뒤 작아져 사라진다.</summary>
@@ -166,6 +188,7 @@ namespace WagonSystem
         {
             enabled = false;   // 병사를 그만 따라 그리고 남은 피격 연출을 끝낸다
             bool isWalker = unit.IsWalker;
+            float duration = unit.IsGiant ? FALL_DURATION * GIANT_FALL_SLOW : FALL_DURATION;
             SetFlash(0f);
             animator.enabled = false;
             Transform model = animator.transform;
@@ -173,9 +196,9 @@ namespace WagonSystem
             Quaternion facing = model.rotation;
             float turn = (Random.value < 0.5f ? -1f : 1f) * (isWalker ? TOPPLE_ANGLE : FALL_SPIN);
             DOTween.Sequence().SetLink(gameObject)
-                .Append(transform.DOMoveY(isWalker ? 0f : -FALL_HEIGHT, FALL_DURATION).SetRelative().SetEase(Ease.InQuad))
-                .Join(DOVirtual.Float(0f, turn, FALL_DURATION, angle => model.rotation = facing * Quaternion.Euler(0f, 0f, angle)))
-                .Insert(FALL_DURATION * FALL_SHRINK_START, transform.DOScale(0f, FALL_DURATION * (1f - FALL_SHRINK_START)))
+                .Append(transform.DOMoveY(isWalker ? 0f : -FALL_HEIGHT, duration).SetRelative().SetEase(Ease.InQuad))
+                .Join(DOVirtual.Float(0f, turn, duration, angle => model.rotation = facing * Quaternion.Euler(0f, 0f, angle)))
+                .Insert(duration * FALL_SHRINK_START, transform.DOScale(0f, duration * (1f - FALL_SHRINK_START)))
                 .OnComplete(() => Destroy(gameObject));
         }
 
@@ -183,8 +206,16 @@ namespace WagonSystem
         /// <param name="amount">0 = 원래 색, 1 = 완전히 흰색</param>
         private void SetFlash(float amount)
         {
+            SetShaderValue(FlashAmountId, amount);
+        }
+
+        /// <summary>이 병사 그림에만 셰이더 값을 넣는다.</summary>
+        /// <param name="id">셰이더 속성 번호</param>
+        /// <param name="value">넣을 값</param>
+        private void SetShaderValue(int id, float value)
+        {
             spriteRenderer.GetPropertyBlock(block);
-            block.SetFloat(FlashAmountId, amount);
+            block.SetFloat(id, value);
             spriteRenderer.SetPropertyBlock(block);
         }
 

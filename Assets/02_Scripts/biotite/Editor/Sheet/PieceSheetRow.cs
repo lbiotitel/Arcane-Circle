@@ -45,7 +45,6 @@ namespace EditorTools.PieceSheet
         public EFaction Faction { get; private set; }
 
         public string Stats { get; private set; }    // 기본 수치 글
-        public float Energy { get; private set; }    // 행동력, 비었으면 0
         public string Effect { get; private set; }   // 효과 글
         public bool Flying { get; private set; }     // 이동 열이 공중인지
 
@@ -101,7 +100,6 @@ namespace EditorTools.PieceSheet
             if (row.Shape.Count == 0) row.Shape.Add(Vector2Int.zero);
             row.Price = (int)ToFloat(Cell(cells, columns, "가격"));
             row.Stats = Cell(cells, columns, "기본 수치");
-            row.Energy = ToFloat(Cell(cells, columns, "행동력"));
             row.Effect = Cell(cells, columns, "효과");
             row.Flying = Cell(cells, columns, "이동") == "공중";
             return row;

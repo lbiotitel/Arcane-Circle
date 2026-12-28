@@ -15,7 +15,7 @@ namespace RunSystem.Tests
         private EffectBank effectBank;
         private WagonLayout layout;
 
-        // 은행 하나를 쓰는 빈 마차를 만든다
+        // 은행 하나를 쓰는 빈 성을 만든다
         [SetUp]
         public void SetUp()
         {
@@ -31,7 +31,7 @@ namespace RunSystem.Tests
             created.Clear();
         }
 
-        // 두 마차의 기물이 은행 하나에 함께 들어간다
+        // 두 성의 기물이 은행 하나에 함께 들어간다
         [Test]
         public void Open_TwoWagons_ShareOneBank()
         {
@@ -73,7 +73,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(2d, effectBank.Of(layout.Placed[0]).StatBoosts.RunBoosts[0].Value);
         }
 
-        // 지난 적을 닫으면 그 마차의 통장과 상대 기록만 없어진다
+        // 지난 적을 닫으면 그 성의 통장과 상대 기록만 없어진다
         [Test]
         public void Close_Board_RemovesOnlyItsAccounts()
         {
@@ -102,7 +102,7 @@ namespace RunSystem.Tests
             return ((IDictionary)typeof(EffectBank).GetField("accounts", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(effectBank)).Count;
         }
 
-        // 같은 은행을 쓰는 빈 3×3 마차를 만든다
+        // 같은 은행을 쓰는 빈 3×3 성을 만든다
         private WagonLayout NewLayout()
         {
             return new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), effectBank);

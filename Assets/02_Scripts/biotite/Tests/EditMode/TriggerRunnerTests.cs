@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Items;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
@@ -41,7 +42,7 @@ namespace RunSystem.Tests
         private TriggerRunner runner;
         private RecordEffect effect;
 
-        // 빈 마차 둘과 능력 실행기를 준비한다
+        // 빈 성 둘과 능력 실행기를 준비한다
         [SetUp]
         public void SetUp()
         {
@@ -63,14 +64,14 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_PlankOwner_ReactsAndTargetsOnlyOnTop()
         {
-            PlacedPart plank = Place(player, 2, 2, new TriggerAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.OnTop, 1, ENeighborArea.OnTop, effect));
+            PlacedPart plank = Place(player, 2, 2, new TriggerAbility(ETrigger.Struck, ETriggerSide.Ours, ENeighborArea.OnTop, 1, ENeighborArea.OnTop, effect));
             SetField(plank.Data, "kind", EWagonPartKind.Plank);
             PlacedPart onTop = Place(player, 2, 2);
             PlacedPart beside = Place(player, 3, 2);
             Begin();
-            Raise(ETrigger.Broken, EDuelSide.Player, beside, 1);
+            Raise(ETrigger.Struck, EDuelSide.Player, beside, 1);
             Assert.AreEqual(0, effect.Calls);
-            Raise(ETrigger.Broken, EDuelSide.Player, onTop, 1);
+            Raise(ETrigger.Struck, EDuelSide.Player, onTop, 1);
             Assert.AreEqual(1, effect.Calls);
             CollectionAssert.AreEqual(new[] { onTop }, effect.Targets);
         }
@@ -115,12 +116,12 @@ namespace RunSystem.Tests
         [Test]
         public void Tick_EnemySide_IgnoresOwnEvents()
         {
-            PlacedPart owner = Place(player, 2, 2, new TriggerAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect));
+            PlacedPart owner = Place(player, 2, 2, new TriggerAbility(ETrigger.Struck, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, effect));
             PlacedPart other = Place(enemy, 2, 2);
             Begin();
-            Raise(ETrigger.Broken, EDuelSide.Player, owner, 1);
+            Raise(ETrigger.Struck, EDuelSide.Player, owner, 1);
             Assert.AreEqual(0, effect.Calls);
-            Raise(ETrigger.Broken, EDuelSide.Enemy, other, 1);
+            Raise(ETrigger.Struck, EDuelSide.Enemy, other, 1);
             Assert.AreEqual(1, effect.Calls);
         }
 
@@ -139,32 +140,14 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, effect.Calls);
         }
 
-        // 부서진 기물은 자기가 부서진 사건에만 반응한다
+        // 효과는 범위 안의 기물만 받는다
         [Test]
-        public void Tick_BrokenOwner_ReactsOnlyToItsOwnBreak()
-        {
-            RecordEffect died = new RecordEffect();
-            PlacedPart owner = Place(player, 1, 1,
-                new TriggerAbility(ETrigger.Broken, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect),
-                new TriggerAbility(ETrigger.UnitDied, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, died));
-            Begin();
-            SetBroken(owner);
-            Raise(ETrigger.Broken, EDuelSide.Player, owner, 1);
-            Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 1);
-            Assert.AreEqual(1, effect.Calls);
-            Assert.AreEqual(0, died.Calls);
-        }
-
-        // 효과는 범위 안의 부서지지 않은 기물만 받는다
-        [Test]
-        public void Tick_Targets_SkipBrokenAndOutOfArea()
+        public void Tick_Targets_SkipOutOfArea()
         {
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Star, effect));
             PlacedPart near = Place(player, 2, 1);
-            PlacedPart broken = Place(player, 1, 2);
             Place(player, 4, 4);
             Begin();
-            SetBroken(broken);
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             CollectionAssert.AreEqual(new[] { near }, effect.Targets);
         }
@@ -240,7 +223,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, stats.Count);
         }
 
-        // 종족 특성는 기물 없이도 우리 편 어디서 난 사건이든 센다
+        // 종족 특성은 기물 없이도 우리 편 어디서 난 사건이든 센다
         [Test]
         public void Trait_CountsEventsFromAnyOwnPart()
         {
@@ -297,22 +280,6 @@ namespace RunSystem.Tests
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             Assert.AreEqual(2, effect.Calls);
             Assert.AreEqual(0, fired.Calls);
-        }
-
-        // 부서진 적 기물의 능력을 가져오면 그 뒤로는 자기 능력처럼 센다
-        [Test]
-        public void Inherit_BrokenEnemy_OwnerUsesItsAbility()
-        {
-            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Broken, ETriggerSide.Enemy, ENeighborArea.All, 1, ENeighborArea.Self, new CopyAbilityEffect(), 1));
-            PlacedPart foe = Place(enemy, 2, 2, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
-            Begin();
-            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
-            Assert.AreEqual(0, effect.Calls);
-            SetBroken(foe);
-            Raise(ETrigger.Broken, EDuelSide.Enemy, foe, 1);
-            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
-            Assert.AreEqual(1, effect.Calls);
-            CollectionAssert.AreEqual(new[] { owner }, effect.Targets);
         }
 
         // 횟수 채우기는 우리 편 그 종류 기물의 횟수만 채운다
@@ -401,10 +368,10 @@ namespace RunSystem.Tests
             PassiveAbility passive = new PassiveAbility();
             SetField(passive, "area", area);
             SetField(passive, "effects", new List<PassiveEffect> { line });
-            SetField(part.Data, "passives", new List<PassiveAbility> { passive });
+            SetField(part.Data, "passives", new List<PassiveAbility>(part.Data.Passives) { passive });
         }
 
-        // 마차 모형 없이 대결을 시작하고 시작 사건을 흘려보낸다
+        // 성 모형 없이 대결을 시작하고 시작 사건을 흘려보낸다
         private void Begin()
         {
             runner.Begin(Team(EDuelSide.Player, player), Team(EDuelSide.Enemy, enemy));
@@ -446,11 +413,11 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, effect.Calls);
         }
 
-        // 막사가 받은 속도는 병사에게 가지 않고 소환만 빠르게 한다
+        // 막사가 받은 속도는 막사에 남고 병사 스탯으로 옮겨 가지 않는다 (병사는 막사의 속도를 직접 읽는다)
         [Test]
         public void ActionSpeed_OnBarracks_StaysOnPiece()
         {
-            PlacedPart camp = PlaceBarracks(2f);
+            PlacedPart camp = PlaceBarracks();
             EffectAccount account = player.EffectBank.Of(camp);
             account.StatBoosts.AddDuelBoost(new StatModifier(EStatType.ActionSpeed, EStatModType.PercentAdd, 0.5d), 0f);
             player.EffectBank.RefreshPassives(player.Board);
@@ -460,65 +427,12 @@ namespace RunSystem.Tests
             Assert.IsEmpty(unitStats);
         }
 
-        // 본 행동은 대결이 시작되자마자 한 번, 그 뒤 정한 초마다 발동한다
-        [Test]
-        public void Tick_Action_FiresAtStartAndEveryInterval()
-        {
-            PlaceBarracks(2f);
-            Begin();
-            Assert.AreEqual(1, effect.Calls);
-            for (int i = 0; i < 45; i++) runner.Tick(0.1f);
-            Assert.AreEqual(3, effect.Calls);
-        }
-
-        // 본 행동은 능력 발동에 반응하는 기물이 세지 않는다
-        [Test]
-        public void Tick_Action_NotCountedAsActivation()
-        {
-            PlaceBarracks(2f);
-            RecordEffect reaction = new RecordEffect();
-            Place(player, 3, 3, new TriggerAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1f, ENeighborArea.Self, reaction));
-            Begin();
-            for (int i = 0; i < 10; i++) runner.Tick(0.1f);
-            Assert.AreEqual(1, effect.Calls);
-            Assert.AreEqual(0, reaction.Calls);
-        }
-
-        // 부서진 막사는 멈추고 되살아나면 바로 본 행동을 한다
-        [Test]
-        public void Tick_ActionOwnerBroken_StopsThenFiresOnRevive()
-        {
-            PlacedPart camp = PlaceBarracks(2f);
-            Begin();
-            SetBroken(camp);
-            for (int i = 0; i < 50; i++) runner.Tick(0.1f);
-            Assert.AreEqual(1, effect.Calls);
-            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(camp.PartDuelState, false);
-            runner.Tick(0.1f);
-            Assert.AreEqual(2, effect.Calls);
-        }
-
-        // 기다린 시간을 더하면 본 행동이 그만큼 빨라진다
-        [Test]
-        public void Hasten_Action_FiresEarlier()
-        {
-            SpawnWaitEffect hasten = new SpawnWaitEffect();
-            SetField(hasten, "seconds", 9.95f);
-            PlaceBarracks(10f);
-            PlacedPart owner = Place(player, 3, 3, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.All, hasten));
-            Begin();
-            Assert.AreEqual(1, effect.Calls);
-            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
-            Assert.AreEqual(2, effect.Calls);
-        }
-
-        // 본 행동을 가진 막사를 만들어 놓는다
-        private PlacedPart PlaceBarracks(float interval)
+        // 능력이 없는 막사를 만들어 놓는다
+        private PlacedPart PlaceBarracks()
         {
             BarracksPieceData data = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(data);
             SetField(data, "kind", EWagonPartKind.Barracks);
-            SetField(data, "abilities", new List<TriggerAbility> { new TriggerAbility(interval, 1f, effect) });
             PlacedPart part = new PlacedPart(data, new Vector2Int(1, 1), 0);
             ((List<PlacedPart>)player.Placed).Add(part);
             player.EffectBank.Open(part);
@@ -548,7 +462,7 @@ namespace RunSystem.Tests
         public void Tick_TimesPerUnit_FiresOncePerUnit()
         {
             TriggerAbility ability = new TriggerAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1);
-            SetField(ability, "isLimitPerUnit", true);
+            SetField(ability, "limitBy", ECountBy.Unit);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit first = CreateUnit(10d);
             Unit second = CreateUnit(10d);
@@ -652,28 +566,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, second.Calls);
         }
 
-        // 본 행동(소환)은 되풀이하지 않는다
-        [Test]
-        public void Tick_AbilityRepeat_SkipsAction()
-        {
-            AddPassive(PlaceBarracks(2f), new StatModifier(EStatType.AbilityRepeat, EStatModType.Flat, 1d));
-            Begin();
-            Assert.AreEqual(1, effect.Calls);
-        }
-
-        // 화상을 겹치게 하는 기물이 부서지면 최대 겹이 돌아온다
-        [Test]
-        public void MaxStat_GiverBroken_ReturnsZero()
-        {
-            PlacedPart gate = Place(player, 2, 2);
-            AddPassive(gate, new StatModifier(EStatType.BurnStacks, EStatModType.Flat, 3d));
-            DuelTeam team = Team(EDuelSide.Player, player);
-            player.EffectBank.RefreshPassives(player.Board);
-            Assert.AreEqual(3d, team.MaxStat(EStatType.BurnStacks));
-            SetBroken(gate);
-            Assert.AreEqual(0d, team.MaxStat(EStatType.BurnStacks));
-        }
-
         // 정한 막사의 병사가 일으킨 사건에만 발동하고, 부대로 나온 병사를 뺄 수도 있다
         [TestCase(EAbilityCheck.UnitIs, true, true, 1)]
         [TestCase(EAbilityCheck.UnitIs, false, false, 0)]
@@ -714,6 +606,147 @@ namespace RunSystem.Tests
             Assert.AreEqual(5d, unit.Hp, 0.0001d);
         }
 
+        // 적마다 한 번이면 같은 적에게는 다시 발동하지 않는다
+        [Test]
+        public void Tick_TimesPerTarget_FiresOncePerTarget()
+        {
+            TriggerAbility ability = new TriggerAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect, 1);
+            SetField(ability, "limitBy", ECountBy.Target);
+            SetField(ability, "isQuiet", true);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Unit first = CreateUnit(10d);
+            Unit second = CreateUnit(10d);
+            Begin();
+            foreach (Unit target in new[] { first, first, second }) runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero, target));
+            runner.Tick(0.1f);
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 병사마다 따로 세면 한 병사가 다 채워야 발동한다
+        [TestCase(ECountBy.All, 1)]
+        [TestCase(ECountBy.Unit, 0)]
+        public void Tick_CountByUnit_NeedsSameUnit(ECountBy countBy, int expected)
+        {
+            TriggerAbility ability = new TriggerAbility(ETrigger.Killed, ETriggerSide.Ours, ENeighborArea.Self, 2, ENeighborArea.Self, effect);
+            SetField(ability, "countBy", countBy);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Unit first = CreateUnit(10d);
+            Begin();
+            RaiseBy(ETrigger.Killed, owner, first);
+            RaiseBy(ETrigger.Killed, owner, CreateUnit(10d));
+            Assert.AreEqual(expected, effect.Calls);
+            RaiseBy(ETrigger.Killed, owner, first);
+            Assert.AreEqual(1, effect.Calls);
+        }
+
+        // 막사 하나에는 등급이 높은 기물 셋의 행동 효과만 붙는다
+        [Test]
+        public void Begin_FourSquadEffects_KeepsHighestGrades()
+        {
+            PlacedPart squad = Place(player, 0, 0);
+            SetField(squad.Data, "kind", EWagonPartKind.Barracks);
+            EItemGrade[] grades = { EItemGrade.Normal, EItemGrade.Legend, EItemGrade.Rare, EItemGrade.Unique };
+            List<RecordEffect> effects = new List<RecordEffect>();
+            for (int i = 0; i < grades.Length; i++)
+            {
+                RecordEffect record = new RecordEffect();
+                effects.Add(record);
+                TriggerAbility ability = new TriggerAbility(ETrigger.Clashed, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, record);
+                SetField(ability, "isUnitTargeted", true);
+                PlacedPart giver = Place(player, i + 1, 0, ability);
+                typeof(ItemData).GetField("grade", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(giver.Data, grades[i]);
+            }
+            Begin();
+            RaiseBy(ETrigger.Clashed, squad, CreateUnit(10d));
+            CollectionAssert.AreEqual(new[] { 0, 1, 1, 1 }, effects.ConvertAll(record => record.Calls));
+        }
+
+        // 따라 하는 막사는 대결 동안 그 막사의 패시브를 쓴다
+        [Test]
+        public void MimicPiece_Set_UsesItsPassives()
+        {
+            const double POWER = 0.4d;
+            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(camp);
+            PlacedPart twin = Place(player, 2, 2);
+            PlacedPart model = Place(player, 3, 2);
+            AddPassive(model, new StatModifier(EStatType.HealPower, EStatModType.Flat, POWER));
+            SetField(camp, "passives", new List<PassiveAbility>(model.Data.Passives));
+            player.EffectBank.Of(twin).MimicPiece = camp;
+            Begin();
+            Assert.AreEqual(POWER, player.EffectBank.Of(twin).Get(EStatType.HealPower), 0.0001d);
+            runner.End();
+            Assert.AreEqual(0d, player.EffectBank.Of(twin).Get(EStatType.HealPower), 0.0001d);
+        }
+
+        // 되풀이하는 능력은 바로 한 번, 그 뒤 1초마다 정한 횟수만큼 더 나온다
+        [Test]
+        public void Tick_Repeats_AppliesEverySecond()
+        {
+            TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            SetField(ability, "repeats", 3);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Begin();
+            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
+            Assert.AreEqual(1, effect.Calls);
+            for (int i = 0; i < 100; i++) runner.Tick(0.1f);
+            Assert.AreEqual(4, effect.Calls);
+        }
+
+        // 차례로 내는 효과는 발동할 때마다 다음 것으로 넘어가고 끝나면 처음부터다
+        [Test]
+        public void Random_InOrder_CyclesOptions()
+        {
+            RecordEffect second = new RecordEffect();
+            RandomEffect cycle = new RandomEffect();
+            SetField(cycle, "options", new List<TriggerEffect> { effect, second });
+            SetField(cycle, "isInOrder", true);
+            Place(player, 2, 2, new TriggerAbility(ETrigger.Timer, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, cycle));
+            Begin();
+            for (int i = 0; i < 31; i++) runner.Tick(0.1f);
+            Assert.AreEqual(2, effect.Calls);
+            Assert.AreEqual(1, second.Calls);
+        }
+
+        // 변신은 체력 비율을 그대로 두고 최대 배율에서 멈춘다
+        [Test]
+        public void Grow_Repeated_StopsAtMax()
+        {
+            Unit unit = CreateUnit(10d);
+            unit.Stats.Decrease(EStatType.Hp, 5d);
+            for (int i = 0; i < 5; i++) unit.Grow(0.4d, 0f, 2d);
+            Assert.AreEqual(2d, unit.Strength, 0.0001d);
+            Assert.AreEqual(5d, unit.Hp, 0.0001d);
+        }
+
+        // 대결이 끝나면 끝날 때의 능력이 한 번 나온다
+        [Test]
+        public void Finish_DuelEnded_FiresOnce()
+        {
+            Place(player, 2, 2, new TriggerAbility(ETrigger.DuelEnded, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect));
+            Begin();
+            runner.Tick(0.1f);
+            runner.Finish();
+            runner.End();
+            Assert.AreEqual(1, effect.Calls);
+        }
+
+        // 막사의 병사 수는 더한 뒤 비율을 곱하고 1명 아래로 내려가지 않는다
+        [TestCase(10, 2d, 0.5d, 18)]
+        [TestCase(10, 0d, -0.5d, 5)]
+        [TestCase(1, 0d, -0.9d, 1)]
+        public void CountSquad_Bonuses_AddsThenMultiplies(int squad, double add, double rate, int expected)
+        {
+            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(camp);
+            typeof(BarracksPieceData).GetField("unitSquad", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(camp, squad);
+            PlacedPart owner = Place(player, 2, 2);
+            AddPassive(owner, new StatModifier(EStatType.SquadSize, EStatModType.Flat, add));
+            AddPassive(owner, new StatModifier(EStatType.SquadRate, EStatModType.Flat, rate));
+            Begin();
+            Assert.AreEqual(expected, Barracks.CountSquad(camp, player.EffectBank.Of(owner)));
+        }
+
         // 그 병사가 일으킨 사건을 넣고 처리한다
         private void RaiseBy(ETrigger trigger, PlacedPart part, Unit unit)
         {
@@ -731,7 +764,13 @@ namespace RunSystem.Tests
             ModifierStat maxHp = new ModifierStat(EStatType.MaxHp, hp);
             stats.AddStat(maxHp);
             stats.AddStat(new ResourceStat(EStatType.Hp, maxHp));
+            stats.AddStat(new ModifierStat(EStatType.HealTaken, 1d));
             typeof(Combat.Entity).GetProperty(nameof(Combat.Entity.Stats)).SetValue(unit, stats);
+            PlacedPart squad = new PlacedPart(ScriptableObject.CreateInstance<WagonPartData>(), Vector2Int.zero, 0);
+            created.Add(squad.Data);
+            player.EffectBank.Open(squad);
+            typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(unit, squad);
+            SetField(unit, "effectBank", player.EffectBank);
             return unit;
         }
 
@@ -760,12 +799,6 @@ namespace RunSystem.Tests
         private static StatModifier Attack(double value)
         {
             return new StatModifier(EStatType.Attack, EStatModType.PercentAdd, value);
-        }
-
-        // 기물을 부서진 상태로 만든다
-        private static void SetBroken(PlacedPart part)
-        {
-            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(part.PartDuelState, true);
         }
 
         // 기물의 비공개 필드를 채운다

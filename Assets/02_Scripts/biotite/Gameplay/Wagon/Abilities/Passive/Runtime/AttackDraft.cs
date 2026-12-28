@@ -16,22 +16,19 @@ namespace WagonSystem
         public int Number { get; private set; }             // 이번 대결에서 몇 번째 공격인지 (1부터)
 
         public float Idle { get; set; }                     // 직전 공격부터 지난 시간 (초, 포탑만)
-        public float Waited { get; set; }                   // 행동력을 기다린 시간 (초, 포탑만)
         public int Streak { get; set; }                     // 같은 대상을 이어 때린 횟수 (포탑만)
-        public int Chain { get; set; }                      // 행동력이 마르지 않고 이어 쏜 횟수, 이번 포함 (포탑만)
         public bool HasSurvived { get; set; }               // 쓰러질 피해를 이미 버텼는지 (병사만)
         public double SpeedRate { get; set; }               // 받은 효과로 빨라진 속도 배율 (포탑만)
         public int SinceCritical { get; set; }              // 마지막 치명타 뒤로 때린 횟수 (포탑만)
+        public double FortLoss { get; set; }                // 적 성이 잃은 체력 비율 (포탑만)
+        public bool IsAllyTarget { get; set; }              // 우리 병사도 때리는 대상인지 (포탑만)
 
         private readonly Dictionary<EStatType, double> added = new Dictionary<EStatType, double>();   // 이번 공격에만 더할 값
         private readonly Dictionary<EStatType, double> rates = new Dictionary<EStatType, double>();   // 이번 공격에만 곱할 배율
 
         public int Pellets { get; set; }                    // 한 번에 쏠 발 수 (포탑만)
         public bool IsSplit { get; set; }                   // 가까운 다른 기물도 함께 맞히는지 (포탑만)
-        public double HpCost { get; set; }                  // 행동력이 모자라면 대신 낼 최대 체력 비율, 0이면 못 냄 (포탑만)
         public bool IsLast { get; set; }                    // 때린 뒤 쓰러지는 공격인지 (병사만)
-        public double CostCut { get; set; }                 // 행동력 소모를 줄일 비율 (포탑만)
-        public bool IsCriticalFree { get; set; }            // 치명타면 행동력을 안 쓰는지 (포탑만)
 
         /// <summary>앞 공격의 것을 지우고 새 공격의 정보를 적는다.</summary>
         /// <param name="target">때릴 대상</param>
@@ -49,20 +46,17 @@ namespace WagonSystem
             MaxHp = maxHp;
             Number = number;
             Idle = 0f;
-            Waited = 0f;
             Streak = 0;
             SinceCritical = 0;
-            Chain = 0;
+            FortLoss = 0d;
+            IsAllyTarget = false;
             HasSurvived = false;
             SpeedRate = 1d;
             added.Clear();
             rates.Clear();
             Pellets = 1;
             IsSplit = false;
-            CostCut = 0d;
-            HpCost = 0d;
             IsLast = false;
-            IsCriticalFree = false;
         }
 
         /// <summary>이번 공격에만 스탯을 더한다.</summary>

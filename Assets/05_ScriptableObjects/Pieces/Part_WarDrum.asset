@@ -43,10 +43,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 4
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,27 +55,34 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 0
     targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484028
+    - rid: 5861278334631281051
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3736317165121421679, guid: befb9020d54b78e498fecbf00f614055, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484028
-      type: {class: SpawnWaitEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281051
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -86,5 +92,6 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        seconds: 1
-        isOnEnemy: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

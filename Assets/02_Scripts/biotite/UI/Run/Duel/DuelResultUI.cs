@@ -17,12 +17,12 @@ namespace UISystem
         public void Show(DuelTally tally)
         {
             gameObject.SetActive(tally.Total > 0d);
-            totalText.text = $"{KeywordText.Icon("damage")} {tally.Total:N0}  <size=60%>{Legend("공성", tally.Siege, rows[0].SiegeColor)} {Legend("대인", tally.Unit, rows[0].UnitColor)}</size>";
-            List<(PlacedPart part, double siege, double unit)> ranking = tally.GetRanking();
-            double most = ranking.Count > 0 ? ranking[0].siege + ranking[0].unit : 0d;
+            totalText.text = $"{KeywordText.Icon("damage")} {tally.Total:N0}  <size=60%>{Legend("기물", tally.Piece, rows[0].SiegeColor)} {Legend("병사", tally.Unit, rows[0].UnitColor)}</size>";
+            List<(PlacedPart part, double piece, double unit)> ranking = tally.GetRanking();
+            double most = ranking.Count > 0 ? ranking[0].piece + ranking[0].unit : 0d;
             for (int i = 0; i < rows.Count; i++)
             {
-                if (i < ranking.Count) rows[i].Show(ranking[i].part.Data, ranking[i].siege, ranking[i].unit, most);
+                if (i < ranking.Count) rows[i].Show(ranking[i].part.Data, ranking[i].piece, ranking[i].unit, most);
                 else rows[i].gameObject.SetActive(false);
             }
         }

@@ -16,7 +16,7 @@ namespace UISystem
         private const float PLATE_SHADE = 0.55f;   // 그림이 보이도록 색 판을 어둡게 하는 비율
         private const float FLOOR_ALPHA = 0.35f;   // 앞면 그림 밑에 까는 바닥 판의 투명도
         private const float DISABLED_ALPHA = 0.4f;
-        private const float OVER_BADGE_SCALE = 0.85f;   // 3D 기물 위에 겹칠 때 표시 글자의 크기 비율
+        private const float BADGE_SPACE = 44f;      // 블록 아래 등급 줄과 표시가 차지하는 높이 (UI 단위)
 
         [SerializeField] private RectTransform cellRoot;   // 칸을 만들 곳
         private readonly List<Image> cells = new List<Image>();   // 차지한 칸마다 포인터를 받는 바닥 판
@@ -24,7 +24,6 @@ namespace UISystem
         [SerializeField] private Image icon;
         [SerializeField] private Image gradeLine;      // 블록 바로 아래 등급 색 줄
         [SerializeField] private TMP_Text badgeText;   // 등급 줄 아래 가격·개수
-        [SerializeField] private RectTransform badgePlate;   // 3D 기물 위에 겹칠 때만 켜는 글자 뒤 어두운 판
         [SerializeField] private RectTransform lockIcon;     // 상점에서 잠근 기물에만 켜는 자물쇠
         [SerializeField] private GameObject focusFrame;      // 패드로 고른 블록에만 켜는 테두리
         [SerializeField] private CanvasGroup group;
@@ -81,24 +80,16 @@ namespace UISystem
             }
         }
 
-        /// <summary>판·그림·등급 줄을 숨기고 어두운 판 위의 표시만 남긴다 (포인터는 그대로 칸 모양에서 받는다).</summary>
-        public void ShowBadgeOnly()
+        /// <summary>자리 아래쪽 가운데에 놓고, 솟은 그림과 표시까지 안 들어가면 줄인다 (표시 글자와 자물쇠 크기는 그대로 둔다).</summary>
+        /// <param name="area">자리 크기 (UI 단위)</param>
+        public void FitTo(Vector2 area)
         {
-            icon.enabled = false;
-            gradeLine.enabled = false;
-            badgePlate.gameObject.SetActive(true);
-            foreach (Image cell in cells) cell.color = Color.clear;
-        }
-
-        /// <summary>3D 기물 위에 겹치도록 화면 자리와 크기를 맞춘다 (표시 글자 크기는 칸과 상관없이 같다).</summary>
-        /// <param name="screenPosition">기물 가운데 화면 좌표</param>
-        /// <param name="cellPixels">화면에 보이는 한 칸의 픽셀 크기</param>
-        public void PlaceOver(Vector2 screenPosition, float cellPixels)
-        {
-            Rect.position = screenPosition;
-            Rect.localScale = Vector3.one * (cellPixels / (CELL * Rect.parent.lossyScale.x));
-            badgeText.rectTransform.localScale = Vector3.one * (OVER_BADGE_SCALE / Rect.localScale.x);
-            badgePlate.localScale = badgeText.rectTransform.localScale;
+            Vector2 size = (Vector2)Data.GetSize(0) * CELL;
+            float scale = Mathf.Min(1f, area.x / size.x, (area.y - BADGE_SPACE) / (size.y + CELL));
+            Rect.anchorMin = Rect.anchorMax = new Vector2(0.5f, 0f);
+            Rect.anchoredPosition = Vector2.up * (BADGE_SPACE + size.y * scale * 0.5f);
+            Rect.localScale = Vector3.one * scale;
+            badgeText.rectTransform.localScale = Vector3.one / scale;
             lockIcon.localScale = badgeText.rectTransform.localScale;
         }
 

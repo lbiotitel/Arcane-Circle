@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 기물, 출신 종족·종류·태그·격자 모양·스탯·패시브·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
+    // 성 기물, 출신 종족·종류·태그·격자 모양·스탯·패시브·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
     [CreateAssetMenu(fileName = "NewWagonPart", menuName = "Wagon/Wagon Part")]
     public class WagonPartData : ItemData
     {
@@ -25,15 +25,15 @@ namespace WagonSystem
         private Vector2Int[][] rotatedStars;    // 회전 단계별 별 칸
         private Vector2Int[][] mirroredStars;   // 좌우로 뒤집어 놓았을 때의 회전 단계별 별 칸
 
-        [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 마차 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
+        [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 성 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
-        [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 마차에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
+        [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 성에 거는 스탯 (포탑은 포탑 자신에, 막사는 병사에)
         [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 걸려 있는 패시브
         [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
-        [SerializeField] private bool isGoldIntactOnly;       // 지난 대결에서 부서지지 않아야 골드를 주는지
         [SerializeField, Min(1)] private int goldEvery = 1;  // 골드를 몇 판마다 주는지
+        [SerializeField] private bool isGoldOnWin;   // 이긴 대결에서만 골드를 주는지
 
         [SerializeField] private bool isShopExcluded;   // 상점에 나오지 않는지 (합체·변신·추가 기물)
 
@@ -50,9 +50,8 @@ namespace WagonSystem
         public IReadOnlyList<StatModifier> Stats => stats;
         public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
-        public TriggerAbility Action => abilities.Find(ability => ability.IsAction);   // 행동력을 내는 본 행동(막사 소환), 없으면 null
         public float RoundGold => roundGold;
-        public bool IsGoldIntactOnly => isGoldIntactOnly;
+        public bool IsGoldOnWin => isGoldOnWin;
         public int GoldEvery => Mathf.Max(1, goldEvery);
         public bool IsShopExcluded => isShopExcluded;
         public virtual StatBlock BodyStats => new StatBlock();   // 기물 몸의 기본 스탯, 빠진 스탯은 공용 기본값
@@ -60,7 +59,7 @@ namespace WagonSystem
 
         /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
         /// <param name="body">기물의 몸</param>
-        /// <param name="owner">기물을 실은 마차</param>
+        /// <param name="owner">기물을 실은 성</param>
         /// <returns>행동, 없으면 null</returns>
         public virtual IPartAction CreateAction(PartBody body, WagonController owner)
         {

@@ -50,18 +50,18 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168850
+    - rid: 5861278334631280931
   abilities: []
   roundGold: 1
-  isGoldIntactOnly: 1
   goldEvery: 1
+  isGoldOnWin: 1
   isShopExcluded: 0
   levelModels:
   - {fileID: 6973430081381074248, guid: 5a990edb77849094a8ed74aeddd07d97, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168850
+    - rid: 5861278334631280931
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:

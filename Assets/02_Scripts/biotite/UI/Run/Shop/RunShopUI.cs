@@ -8,26 +8,23 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 오른쪽 상점, 상인 요새에 실린 3D 기물 위에 투명한 진열 블록을 겹쳐 누르거나 끌어 놓으면 사고, 우클릭하면 잠그고, 마우스를 올리면 툴팁을 띄우며, 꼬리 방울 팻말을 누르면 다시 뽑고 거북 위에 기물을 놓으면 판다 (PrepState가 직접 부른다)
+    // 준비 화면 오른쪽 상점 판, 자리마다 기물 블록을 놓아 누르거나 끌어 놓으면 사고, 우클릭하면 잠그고, 마우스를 올리면 툴팁을 띄우며, 판 위에 우리 기물을 놓으면 판다 (PrepState가 직접 부른다)
     public class RunShopUI : MonoBehaviour
     {
         [SerializeField] private Button rerollButton;
         [SerializeField] private TMP_Text rerollText;
 
         [SerializeField] private PartBlockView blockPrefab;
-        [SerializeField] private RectTransform blockGrid;   // 블록을 만들 곳
-        [SerializeField] private MerchantWagon merchant;    // 기물 모형을 등에 실은 상인 요새
-        private Camera view;
+        [SerializeField] private RectTransform[] slots;   // 블록을 하나씩 놓을 자리
         [SerializeField] private PartInfoTooltip tooltip;
-        [SerializeField] private RectTransform sellArea;   // 기물을 놓으면 팔리는 자리
-        [SerializeField] private RectTransform sellSign;   // 상인의 궤짝에 붙는 판매 팻말
-        [SerializeField] private TMP_Text sellText;
 
-        private const float SELL_HOVER_SCALE = 1.3f;   // 거북 위에 들고 있을 때 판매 팻말이 커지는 비율
+        [SerializeField] private RectTransform sellSign;   // 우리 기물을 드는 동안 판 가운데 뜨는 판매 팻말
+        [SerializeField] private TMP_Text sellText;
+        private const float SELL_HOVER_SCALE = 1.3f;   // 판 위에 들고 있을 때 판매 팻말이 커지는 비율
 
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
         public IReadOnlyList<PartBlockView> Blocks => blocks;   // 팔려서 꺼진 블록 포함
-        private bool dragging;   // 진열 기물을 끄는 중인지
+        private PartBlockView dragged;   // 끄는 진열 블록, 없으면 null
 
         public event Action<PartBlockView> OnOfferBeginDragged;
         public event Action<Vector2> OnOfferDragged;                  // 포인터 화면 좌표
@@ -38,10 +35,9 @@ namespace UISystem
 
         #region 준비와 정리
 
-        /// <summary>진열 블록를 만들고 버튼을 구독한다.</summary>
+        /// <summary>진열 블록을 만들고 버튼을 구독한다.</summary>
         private void Awake()
         {
-            view = Camera.main;
             for (int i = 0; i < RunShop.OFFER_COUNT; i++) blocks.Add(CreateBlock(i));
             rerollButton.onClick.AddListener(Reroll);
             HideSellHint();
@@ -64,27 +60,6 @@ namespace UISystem
             }
         }
 
-        /// <summary>창이 닫히면 상인 요새도 치운다.</summary>
-        private void OnDisable()
-        {
-            if (merchant != null) merchant.Hide();
-        }
-
-        /// <summary>움직이는 카메라에 맞춰 블록을 진열 기물에, 팻말을 방울과 궤짝에 겹친다.</summary>
-        private void LateUpdate()
-        {
-            if (shop == null) return;
-            rerollButton.transform.position = (Vector2)view.WorldToScreenPoint(merchant.BellPosition);
-            sellSign.position = (Vector2)view.WorldToScreenPoint(merchant.ChestPosition);
-            for (int i = 0; i < blocks.Count; i++)
-            {
-                Vector3 slot = merchant.SlotPosition(i);
-                Vector2 screen = view.WorldToScreenPoint(slot);
-                Vector2 side = view.WorldToScreenPoint(slot + Vector3.right * merchant.CellSizeOf(i));
-                blocks[i].PlaceOver(screen, side.x - screen.x);
-            }
-        }
-
         #endregion
 
         #region 상점 보여 주기
@@ -104,7 +79,6 @@ namespace UISystem
         private void Refresh()
         {
             tooltip.Hide();
-            merchant.Show(shop.Offers);
             rerollButton.interactable = shop.CanReroll;
             rerollText.text = $"다시 뽑기 {RunShop.REROLL_COST}G";
             for (int i = 0; i < blocks.Count; i++)
@@ -114,7 +88,7 @@ namespace UISystem
                 if (data == null) continue;
                 int price = shop.PriceOf(i);
                 blocks[i].Show(data, price < data.Price ? $"<color=#9AA3B5><s>{data.Price}G</s></color> <color=#7CFF8A>{price}G</color>" : $"<color=#FFD54A>{price}G</color>");
-                blocks[i].ShowBadgeOnly();
+                blocks[i].FitTo(slots[i].rect.size);
                 blocks[i].ShowLock(shop.IsLocked(i));
                 blocks[i].SetInteractable(shop.Gold >= price);
             }
@@ -125,7 +99,7 @@ namespace UISystem
         /// <returns>만든 블록</returns>
         private PartBlockView CreateBlock(int index)
         {
-            PartBlockView block = Instantiate(blockPrefab, blockGrid);
+            PartBlockView block = Instantiate(blockPrefab, slots[index]);
             block.Tag = index;
             block.OnClicked += HandleClicked;
             block.OnRightClicked += HandleRightClicked;
@@ -135,13 +109,6 @@ namespace UISystem
             block.OnDragged += HandleDrag;
             block.OnEndDragged += HandleEndDrag;
             return block;
-        }
-
-        /// <summary>판 기물의 모형을 상인이 궤짝에 넣게 한다.</summary>
-        /// <param name="model">모형, 없으면 null</param>
-        public void TakeIn(Transform model)
-        {
-            if (model != null) merchant.TakeIn(model);
         }
 
         #endregion
@@ -158,8 +125,8 @@ namespace UISystem
             return true;
         }
 
-        /// <summary>마차에서 든 기물이나 창고 기물을 판다.</summary>
-        /// <param name="placed">마차에서 든 기물, 창고 기물이면 null</param>
+        /// <summary>성에서 든 기물이나 창고 기물을 판다.</summary>
+        /// <param name="placed">성에서 든 기물, 창고 기물이면 null</param>
         /// <param name="storageIndex">창고 기물이면 창고 번호</param>
         /// <returns>팔았는지</returns>
         public bool Sell(PlacedPart placed, int storageIndex)
@@ -169,32 +136,33 @@ namespace UISystem
             return sold;
         }
 
-        /// <summary>화면 좌표가 기물을 파는 자리 위인지 확인한다.</summary>
+        /// <summary>화면 좌표가 상점 판 위인지 확인한다.</summary>
         /// <param name="screenPosition">화면 좌표</param>
-        /// <returns>파는 자리 위인지</returns>
+        /// <returns>상점 판 위인지</returns>
         public bool IsOverSellArea(Vector2 screenPosition)
         {
-            return RectTransformUtility.RectangleContainsScreenPoint(sellArea, screenPosition);
+            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, screenPosition);
         }
 
-        /// <summary>끄는 기물을 팔면 받을 골드를 판매 팻말에 적는다.</summary>
+        /// <summary>판매 팻말을 띄우고 끄는 기물을 팔면 받을 골드를 적는다.</summary>
         /// <param name="piece">끄는 기물</param>
         /// <param name="growth">성장 횟수</param>
         public void ShowSellHint(WagonPartData piece, int growth)
         {
             if (piece.IsTower) return;
-            sellText.text = $"<color=#FFD54A>+{RunShop.GetSellPrice(piece, growth):0}G</color>";
+            sellText.text = $"판매 <color=#FFD54A>+{RunShop.GetSellPrice(piece, growth):0}G</color>";
+            sellSign.gameObject.SetActive(true);
         }
 
-        /// <summary>판매 팻말을 처음 글로 되돌린다.</summary>
+        /// <summary>판매 팻말을 숨긴다.</summary>
         public void HideSellHint()
         {
-            sellText.text = "판매";
+            sellSign.gameObject.SetActive(false);
             SetSellHovered(false);
         }
 
-        /// <summary>팔 기물을 거북 위에 들고 있으면 판매 팻말을 키운다.</summary>
-        /// <param name="hovered">거북 위인지</param>
+        /// <summary>팔 기물을 판 위에 들고 있으면 판매 팻말을 키운다.</summary>
+        /// <param name="hovered">판 위인지</param>
         public void SetSellHovered(bool hovered)
         {
             sellSign.localScale = Vector3.one * (hovered ? SELL_HOVER_SCALE : 1f);
@@ -208,11 +176,11 @@ namespace UISystem
             shop.ToggleLock(block.Tag);
         }
 
-        /// <summary>클릭 소리를 내고 진열을 다시 뽑아 상인의 방울을 흔든다.</summary>
+        /// <summary>클릭 소리를 내고 진열을 다시 뽑는다.</summary>
         public void Reroll()
         {
             Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
-            if (shop.TryReroll()) merchant.RingBell();
+            shop.TryReroll();
         }
 
         #endregion
@@ -230,11 +198,20 @@ namespace UISystem
             else HandleHoverExited(null);
         }
 
-        /// <summary>든 진열 기물을 거북 위에서 숨긴다.</summary>
+        /// <summary>든 진열 기물의 블록을 숨긴다.</summary>
         /// <param name="index">진열 칸 번호, 음수면 모두 보인다</param>
         public void SetHeld(int index)
         {
-            merchant.SetHeld(index);
+            for (int i = 0; i < blocks.Count; i++) if (blocks[i].gameObject.activeSelf) ShowInSlot(i, i != index);
+        }
+
+        /// <summary>블록을 자기 자리에 놓거나 숨긴다 (끄는 이벤트가 이어지도록 끄지 않고 크기만 없앤다).</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <param name="visible">보일지</param>
+        private void ShowInSlot(int index, bool visible)
+        {
+            if (visible) blocks[index].FitTo(slots[index].rect.size);
+            else blocks[index].transform.localScale = Vector3.zero;
         }
 
         #endregion
@@ -252,26 +229,29 @@ namespace UISystem
         /// <param name="block">우클릭한 블록</param>
         private void HandleRightClicked(PartBlockView block)
         {
-            if (dragging) return;   // 끄는 중 우클릭은 회전이다
+            if (dragged != null) return;   // 끄는 중 우클릭은 회전이다
             ToggleLock(block);
         }
 
-        /// <summary>끄는 진열 기물을 거북 위에서 숨기고 알린다.</summary>
+        /// <summary>끄는 진열 기물을 다른 자리보다 앞에 그리고 알린다.</summary>
         /// <param name="block">끌기 시작한 블록</param>
         private void HandleBeginDrag(PartBlockView block)
         {
-            dragging = true;
+            dragged = block;
             tooltip.Hide();
             block.SetRaycast(false);
-            merchant.SetHeld(block.Tag);
+            slots[block.Tag].SetAsLastSibling();
             OnOfferBeginDragged?.Invoke(block);
         }
 
-        /// <summary>끄는 포인터를 알린다.</summary>
+        /// <summary>판 위에서는 블록이 포인터를 따라가고 벗어나면 3D 모형에 맡기며, 포인터를 알린다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
         private void HandleDrag(Vector2 screenPosition)
         {
-            if (dragging) OnOfferDragged?.Invoke(screenPosition);
+            if (dragged == null) return;
+            ShowInSlot(dragged.Tag, IsOverSellArea(screenPosition));
+            dragged.transform.position = screenPosition;
+            OnOfferDragged?.Invoke(screenPosition);
         }
 
         /// <summary>놓은 자리를 알리고 진열을 되돌린다 (샀으면 그 칸은 비어 있다).</summary>
@@ -279,18 +259,18 @@ namespace UISystem
         /// <param name="screenPosition">놓은 화면 좌표</param>
         private void HandleEndDrag(PartBlockView block, Vector2 screenPosition)
         {
-            if (!dragging) return;
-            dragging = false;
+            if (dragged == null) return;
+            dragged = null;
             block.SetRaycast(true);
-            merchant.SetHeld(-1);
+            ShowInSlot(block.Tag, true);
             OnOfferEndDragged?.Invoke(block, screenPosition);
         }
 
-        /// <summary>블록 오른쪽에 툴팁을 띄운다.</summary>
+        /// <summary>블록 옆에 툴팁을 띄운다.</summary>
         /// <param name="block">마우스를 올린 블록</param>
         private void HandleHoverEntered(PartBlockView block)
         {
-            if (dragging) return;
+            if (dragged != null) return;
             tooltip.Show(block, false);
             OnOfferHovered?.Invoke(block.Data);
         }
@@ -300,7 +280,7 @@ namespace UISystem
         private void HandleHoverExited(PartBlockView block)
         {
             tooltip.Hide();
-            if (!dragging) OnOfferHovered?.Invoke(null);
+            if (dragged == null) OnOfferHovered?.Invoke(null);
         }
 
         #endregion

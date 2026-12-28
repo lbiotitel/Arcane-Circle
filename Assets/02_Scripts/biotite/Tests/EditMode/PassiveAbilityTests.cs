@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Combat;
 using Items;
 using NUnit.Framework;
 using Stats;
@@ -10,7 +11,7 @@ using Object = UnityEngine.Object;
 
 namespace RunSystem.Tests
 {
-    // 행동력·보호막·가시·합체·변신 규칙 검증
+    // 보호막·가시·합체·변신 규칙 검증
     public class PassiveAbilityTests
     {
         private readonly List<Object> created = new List<Object>();
@@ -29,88 +30,6 @@ namespace RunSystem.Tests
         {
             foreach (Object item in created) Object.DestroyImmediate(item);
             created.Clear();
-        }
-
-        // 행동력이 모자라면 쓰지 않고 그대로 둔다
-        [Test]
-        public void TrySpend_NotEnoughEnergy_KeepsCurrent()
-        {
-            EnergyPool energy = new EnergyPool();
-            energy.Refill(10d);
-            Assert.IsTrue(energy.TrySpend(8d));
-            Assert.IsFalse(energy.TrySpend(3d));
-            Assert.AreEqual(2d, energy.Current);
-        }
-
-        // 행동력은 최대를 넘게 차지 않는다
-        [Test]
-        public void Gain_OverMax_StopsAtMax()
-        {
-            EnergyPool energy = new EnergyPool();
-            energy.Refill(10d);
-            energy.TrySpend(1d);
-            energy.Gain(5d);
-            Assert.AreEqual(10d, energy.Current);
-        }
-
-        // 보호막이 체력보다 먼저 깎인다
-        [Test]
-        public void Absorb_WithShield_SpendsShieldFirst()
-        {
-            PartBody body = Body(20d);
-            body.AddShield(5d);
-            body.Absorb(8d);
-            Assert.AreEqual(0d, body.Shield);
-            Assert.AreEqual(17d, body.Hp);
-        }
-
-        // 대가로 잃는 체력은 보호막을 거치지 않는다
-        [Test]
-        public void Absorb_Piercing_IgnoresShield()
-        {
-            PartBody body = Body(20d);
-            body.AddShield(5d);
-            body.Absorb(8d, true);
-            Assert.AreEqual(5d, body.Shield);
-            Assert.AreEqual(12d, body.Hp);
-        }
-
-        // 보호막이 남아 있는 동안만 보호막 상태가 걸린다
-        [Test]
-        public void Shield_GainedAndSpent_TogglesStatus()
-        {
-            PartBody body = Body(20d);
-            body.AddShield(5d);
-            body.Absorb(3d);
-            Assert.IsTrue(body.Status.Has(EStatus.Shield));
-            body.Absorb(2d);
-            Assert.IsFalse(body.Status.Has(EStatus.Shield));
-        }
-
-        // 무적이면 피해를 막고 시간이 다 되면 다시 맞는다
-        [Test]
-        public void Invincible_UntilExpired_BlocksDamage()
-        {
-            PartBody body = Body(20d);
-            body.Status.TryAdd(EStatus.Invincible, 0d, body.Part, 2f);
-            body.Absorb(8d);
-            Assert.AreEqual(20d, body.Hp);
-            body.Status.Tick(2.1f);
-            body.Absorb(8d);
-            Assert.AreEqual(12d, body.Hp);
-        }
-
-        // 고치면 보호막과 무적이 함께 사라진다
-        [Test]
-        public void Repair_WithShieldAndInvincible_ClearsBoth()
-        {
-            PartBody body = Body(20d);
-            body.AddShield(5d);
-            body.Status.TryAdd(EStatus.Invincible, 0d, body.Part, 2f);
-            body.Repair(20d);
-            Assert.AreEqual(0d, body.Shield);
-            Assert.IsFalse(body.Status.Has(EStatus.Shield));
-            Assert.IsFalse(body.IsInvincible);
         }
 
         // 기물의 가시 스탯은 적힌 값 그대로 걸린다
@@ -153,7 +72,7 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.StatusKinds, EStatus.Burn, 1, EStatus.Slow, 0.3d)]
         [TestCase(EAttackCondition.StatusKinds, EStatus.Burn, 2, EStatus.Slow, 0d)]
         [TestCase(EAttackCondition.Shielded, EStatus.Burn, 1, EStatus.Slow, 0d)]
-        [TestCase(EAttackCondition.Piece, EStatus.Burn, 1, EStatus.Slow, 0.3d)]
+        [TestCase(EAttackCondition.Unhurt, EStatus.Burn, 1, EStatus.Slow, 0d)]
         [TestCase(EAttackCondition.Healthier, EStatus.Burn, 1, EStatus.Slow, 0d)]
         public void AttackBonus_ModifyShot_OnlyWhenTargetMatches(EAttackCondition kind, EStatus wanted, int count, EStatus given, double expected)
         {
@@ -166,7 +85,7 @@ namespace RunSystem.Tests
             SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
             layout.EffectBank.RefreshPassives(layout.Board);
-            PartBody target = Body(20d);
+            PartBody target = Body();
             target.Status.TryAdd(given, 1d, null);
             AttackDraft draft = NewDraft(1, target);
             layout.EffectBank.Of(layout.Placed[0]).ModifyAttack(draft);
@@ -184,12 +103,10 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.Rested, 5, 0f, 1d)]
         [TestCase(EAttackCondition.Streak, 1, 0f, 3d)]
         [TestCase(EAttackCondition.Streak, 1, 1f, 2d)]
-        [TestCase(EAttackCondition.Waited, 1, 0f, 2d)]
         public void AttackBonus_ModifyShot_FollowsAttackerState(EAttackCondition condition, int count, float max, double expected)
         {
             AttackDraft draft = NewDraft(6);
             draft.Idle = 4f;
-            draft.Waited = 2.9f;
             draft.Streak = 4;
             Bonus(condition, count, max, EStatModType.PercentAdd, 0.5d).ModifyAttack(draft, 1d);
             Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
@@ -225,7 +142,7 @@ namespace RunSystem.Tests
         [TestCase(10f, 1)]
         public void Scatter_ModifyShot_FiresMoreWhenClose(float distance, int expected)
         {
-            PartBody target = Body(20d);
+            PartBody target = Body();
             target.transform.position = Vector3.forward * distance;
             StatContainer stats = new StatContainer();
             stats.AddStat(new ModifierStat(EStatType.AttackRange, 10d));
@@ -247,29 +164,15 @@ namespace RunSystem.Tests
             Assert.AreEqual(0.25d, draft.Get(EStatType.CritChance, 0.1d), 0.0001d);
         }
 
-        // 체력이 기준 아래인 기물만 한 번에 부술 만큼 세게 때린다
-        [TestCase(4d, true)]
-        [TestCase(6d, false)]
-        public void Execute_ModifyShot_OnlyWeakPart(double left, bool kills)
-        {
-            ExecutePassiveEffect effect = new ExecutePassiveEffect();
-            SetField(effect, "threshold", 0.25f);
-            PartBody target = Body(20d);
-            target.Absorb(20d - left);
-            AttackDraft draft = NewDraft(1, target);
-            effect.ModifyAttack(draft, 1d);
-            Assert.AreEqual(kills, draft.Get(EStatType.Damage, 1d) > 100d);
-        }
-
         // 새 공격을 적으면 앞 공격에서 고친 것이 남지 않는다
         [Test]
         public void Shot_Begin_ClearsPreviousChanges()
         {
             AttackDraft draft = NewDraft(1);
-            foreach (PassiveEffect effect in new PassiveEffect[] { new CoinFlipPassiveEffect(), new DoubleShotPassiveEffect(), new FreeCriticalShotPassiveEffect() }) effect.ModifyAttack(draft, 1d);
-            Assert.IsTrue(draft.Pellets == 2 && draft.IsCriticalFree);
+            foreach (PassiveEffect effect in new PassiveEffect[] { new CoinFlipPassiveEffect(), new DoubleShotPassiveEffect() }) effect.ModifyAttack(draft, 1d);
+            Assert.AreEqual(2, draft.Pellets);
             draft.Reset(null, Vector3.zero, null, 1d, 1d, 2);
-            Assert.IsTrue(draft.Pellets == 1 && !draft.IsCriticalFree);
+            Assert.AreEqual(1, draft.Pellets);
             Assert.AreEqual(1d, draft.Get(EStatType.Damage, 1d));
         }
 
@@ -428,9 +331,9 @@ namespace RunSystem.Tests
             Assert.AreEqual(15d, layout.EffectBank.Of(part).Get(EStatType.DamageCap), 0.0001d);
         }
 
-        // 적에게 거는 패시브는 상대 기물에만 걸리고, 준 기물이 부서지면 풀린다
+        // 적에게 거는 패시브는 상대 기물에만 걸린다
         [Test]
-        public void EnemyPassive_HitsRivalOnly_UntilGiverBreaks()
+        public void EnemyPassive_HitsRivalOnly()
         {
             PoisonWeaknessPassiveEffect frailty = new PoisonWeaknessPassiveEffect();
             SetField(frailty, "ratio", 0.5f);
@@ -443,13 +346,10 @@ namespace RunSystem.Tests
             rival.EffectBank.SetRival(rival.Board, layout.Board);
             layout.EffectBank.RefreshPassives(layout.Board);
             rival.EffectBank.RefreshPassives(rival.Board);
-            PartBody poisoned = Body(20d);
+            PartBody poisoned = Body();
             poisoned.Status.TryAdd(EStatus.Poison, 1d, giver, 0f, 20);
             Assert.AreEqual(1.5d, HitRate(rival.Placed[0], poisoned), 0.0001d);
             Assert.AreEqual(1d, HitRate(giver, poisoned), 0.0001d);
-            typeof(PartDuelState).GetProperty(nameof(PartDuelState.IsBroken)).SetValue(giver.PartDuelState, true);
-            rival.EffectBank.RefreshPassives(rival.Board);
-            Assert.AreEqual(1d, HitRate(rival.Placed[0], poisoned), 0.0001d);
         }
 
         // 적에게 거는 스탯의 조건은 받는 쪽이 아니라 준 기물 쪽에서 본다
@@ -496,27 +396,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(4d, PieceStats(part)[0].Value, 0.0001d);
         }
 
-        // 나눠 받기와 상태이상 대신 받기는 패시브를 가진 기물을 가리킨다
-        [Test]
-        public void GuardPassives_PointToGiver()
-        {
-            GuardNeighborPassiveEffect share = new GuardNeighborPassiveEffect();
-            SetField(share, "ratio", 0.5f);
-            WagonPartData wall = Piece();
-            SetField(wall, "passives", new List<PassiveAbility> { Passive(share, ENeighborArea.Star), Passive(new TakeStatusPassiveEffect(), ENeighborArea.Star) });
-            PlacedPart giver = Place(wall, 2, 2);
-            PlacedPart near = Place(Piece(), 3, 2);
-            PlacedPart far = Place(Piece(), 4, 4);
-            layout.EffectBank.RefreshPassives(layout.Board);
-            HitDraft draft = new HitDraft();
-            draft.Reset(null);
-            layout.EffectBank.Of(near).ModifyHit(draft);
-            Assert.AreEqual(giver, draft.Guardian);
-            Assert.AreEqual(0.5d, draft.GuardRatio, 0.0001d);
-            Assert.AreEqual(giver, layout.EffectBank.Of(near).RedirectStatus());
-            Assert.IsNull(layout.EffectBank.Of(far).RedirectStatus());
-        }
-
         // 그 기물이 맞을 때 효과들이 정한 피해 배율을 구한다
         private double HitRate(PlacedPart part, PartBody target)
         {
@@ -540,17 +419,41 @@ namespace RunSystem.Tests
             return new FusionRecipe(materials, result);
         }
 
-        // 체력을 가득 채운 기물 몸을 만든다
-        private PartBody Body(double hp)
+        // 최대 체력이 그 값인 병사를 만든다
+        private Unit NewUnit(double maxHp)
+        {
+            GameObject item = new GameObject("Unit");
+            created.Add(item);
+            Unit unit = item.AddComponent<Unit>();
+            StatContainer stats = TestStats.Create();
+            stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, maxHp - stats.GetValue(EStatType.MaxHp)), this);
+            typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(unit, stats);
+            return unit;
+        }
+
+        // 기물 몸을 만든다
+        private PartBody Body()
         {
             GameObject item = new GameObject("Body");
             created.Add(item);
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "duelEventQueue", new DuelEventQueue());
-            body.Repair(hp);
+            SetField(body, "castle", NewCastle());
             return body;
+        }
+
+        // 전체 체력 20을 가득 채운 성을 만든다
+        private Castle NewCastle()
+        {
+            GameObject item = new GameObject("Castle");
+            created.Add(item);
+            Castle castle = item.AddComponent<Castle>();
+            StatContainer stats = TestStats.Create();
+            stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, 20d - stats.GetValue(EStatType.MaxHp)), this);
+            typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(castle, stats);
+            castle.Refill(0d);
+            return castle;
         }
 
         // 한 칸 기물을 만든다
@@ -609,7 +512,7 @@ namespace RunSystem.Tests
             OverhealShieldPassiveEffect effect = new OverhealShieldPassiveEffect();
             SetField(effect, "maxRatio", maxRatio);
             HealDraft draft = new HealDraft();
-            draft.Reset(Body(20d));
+            draft.Reset(NewUnit(20d));
             effect.ModifyHeal(draft);
             Assert.AreEqual(expected, Math.Min(50d, draft.ShieldLimit), 0.0001d);
         }

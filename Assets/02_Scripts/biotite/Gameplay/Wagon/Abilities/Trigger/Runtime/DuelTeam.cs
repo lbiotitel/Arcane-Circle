@@ -5,12 +5,12 @@ using Stats;
 
 namespace WagonSystem
 {
-    // 대결하는 한쪽: 진영, 조립 모델, 마차, 기물의 몸, 종족 특성, 지갑
+    // 대결하는 한쪽: 진영, 조립 모델, 성, 기물의 몸, 종족 특성, 지갑
     public class DuelTeam
     {
         public EDuelSide Side { get; }
         public WagonLayout Layout { get; }
-        public WagonController WagonController { get; }                 // 마차 모형, 테스트처럼 모형 없이 돌리면 null
+        public WagonController WagonController { get; }                 // 성 모형, 테스트처럼 모형 없이 돌리면 null
         public IReadOnlyList<PartBody> Bodies { get; }   // 판자를 뺀 기물의 몸
         public IReadOnlyList<TriggerAbility> Traits { get; }
         public CurrencyContainer Wallet { get; }          // 적은 지갑이 없어 null
@@ -18,8 +18,8 @@ namespace WagonSystem
 
         /// <summary>한쪽 정보를 담아 만든다.</summary>
         /// <param name="side">진영</param>
-        /// <param name="layout">마차 조립 모델</param>
-        /// <param name="wagonController">마차 모형</param>
+        /// <param name="layout">성 조립 모델</param>
+        /// <param name="wagonController">성 모형</param>
         /// <param name="bodies">기물의 몸</param>
         /// <param name="traits">종족 특성, 없으면 null</param>
         /// <param name="wallet">지갑, 없으면 null</param>
@@ -33,16 +33,10 @@ namespace WagonSystem
             Wallet = wallet;
         }
 
-        /// <summary>적에게 받는 패시브까지 넣어 스탯을 다시 정하고, 지난 대결에서 남긴 보호막을 돌려준다.</summary>
+        /// <summary>적에게 받는 패시브까지 넣어 스탯을 다시 정한다.</summary>
         public void BeginDuel()
         {
             if (WagonController != null) WagonController.CombatStats.Refresh();
-            foreach (PartBody body in Bodies)
-            {
-                double kept = body.Part.KeptShield;
-                body.Part.KeptShield = 0d;
-                body.AddShield(kept);
-            }
         }
 
         /// <summary>이번 대결에만 쓰는 강화와 적에게 받던 패시브를 지운다.</summary>
@@ -50,7 +44,9 @@ namespace WagonSystem
         {
             foreach (PlacedPart part in Layout.Placed)
             {
-                Layout.EffectBank.Of(part).StatBoosts.ClearDuelBoosts();
+                EffectAccount account = Layout.EffectBank.Of(part);
+                account.StatBoosts.ClearDuelBoosts();
+                account.MimicPiece = null;
                 part.PartDuelState.Clear();
             }
             if (WagonController != null) WagonController.CombatStats.Boosts.ClearDuelBoosts();
@@ -65,13 +61,13 @@ namespace WagonSystem
             foreach (PlacedPart part in Layout.Placed) Layout.EffectBank.Of(part).StatBoosts.Tick(deltaTime);
         }
 
-        /// <summary>남은 기물에 남아 있는 그 스탯을 이 마차 전체에서 더한다.</summary>
+        /// <summary>남은 기물에 남아 있는 그 스탯을 이 성 전체에서 더한다.</summary>
         /// <param name="type">스탯</param>
         /// <returns>합</returns>
         public double SumStat(EStatType type)
         {
             double sum = 0d;
-            foreach (PlacedPart part in Layout.Placed) if (part.IsIntact) sum += Layout.EffectBank.Of(part).Get(type);
+            foreach (PlacedPart part in Layout.Placed) if (!part.Data.IsPlank) sum += Layout.EffectBank.Of(part).Get(type);
             return sum;
         }
 
@@ -81,7 +77,7 @@ namespace WagonSystem
         public double MaxStat(EStatType type)
         {
             double best = 0d;
-            foreach (PlacedPart part in Layout.Placed) if (part.IsIntact) best = Math.Max(best, Layout.EffectBank.Of(part).Get(type));
+            foreach (PlacedPart part in Layout.Placed) if (!part.Data.IsPlank) best = Math.Max(best, Layout.EffectBank.Of(part).Get(type));
             return best;
         }
 

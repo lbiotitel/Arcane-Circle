@@ -9,8 +9,8 @@ namespace WagonSystem
 
         private readonly WagonController owner;
 
-        /// <summary>기물을 실을 마차를 받는다.</summary>
-        /// <param name="owner">기물을 실을 마차</param>
+        /// <summary>기물을 실을 성을 받는다.</summary>
+        /// <param name="owner">기물을 실을 성</param>
         public PartFactory(WagonController owner)
         {
             this.owner = owner;
@@ -28,7 +28,7 @@ namespace WagonSystem
             root.localPosition = position;
             PartBody body = root.gameObject.AddComponent<PartBody>();
             root.gameObject.layer = owner.gameObject.layer;
-            body.Init(part, SpawnModel(part, root), owner.Layout.EffectBank, owner.DuelEventQueue, owner.Wagon.Side);
+            body.Init(part, SpawnModel(part, root), owner.Layout.EffectBank, owner.Castle);
             body.SetAction(part.Data.CreateAction(body, owner));
             PartStatusIcons.Create(body);
             PartStatusVfx.Create(body);

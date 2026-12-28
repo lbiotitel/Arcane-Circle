@@ -15,7 +15,7 @@ MonoBehaviour:
   id: tribal_council
   displayName: "\uBD80\uC871 \uD68C\uC758\uC7A5"
   grade: 2
-  description: "\uB9C8\uCC28\uC5D0 \uC774\uB984\uC774 \uB2E4\uB978 \uB9C9\uC0AC \uD558\uB098\uB9C8\uB2E4:
+  description: "\uC131\uC5D0 \uC774\uB984\uC774 \uB2E4\uB978 \uB9C9\uC0AC \uD558\uB098\uB9C8\uB2E4:
     \uBAA8\uB4E0 \uB9C9\uC0AC \uACF5\uACA9\uB825 +4%"
   price: 6
   prefab: {fileID: 0}
@@ -29,6 +29,7 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars: []
   hp: 35
   stats: []
   passives:
@@ -51,8 +52,8 @@ MonoBehaviour:
     - rid: 5861278118620168851
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6973685428260471915, guid: ce7e480b7bf590b4fac222c7fd035114, type: 3}

@@ -35,7 +35,7 @@ namespace RunSystem
         /// <summary>기물을 뽑을 덱, 값을 낼 지갑, 산 기물을 넣을 조립을 받는다.</summary>
         /// <param name="deck">이번 판 덱</param>
         /// <param name="wallet">지갑</param>
-        /// <param name="layout">마차 조립</param>
+        /// <param name="layout">성 조립</param>
         public RunShop(RunDeck deck, CurrencyContainer wallet, WagonLayout layout)
         {
             this.deck = deck;
@@ -133,7 +133,7 @@ namespace RunSystem
             return Math.Floor(piece.Price * SELL_RATE + grown);
         }
 
-        /// <summary>마차에 놓인 기물을 판다.</summary>
+        /// <summary>성에 놓인 기물을 판다.</summary>
         /// <param name="part">팔 기물</param>
         /// <returns>팔았는지 (타워나 들 수 없는 판자면 false)</returns>
         public bool TrySell(PlacedPart part)

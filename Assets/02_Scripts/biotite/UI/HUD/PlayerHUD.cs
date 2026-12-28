@@ -1,4 +1,3 @@
-using Combat;
 using Currencies;
 using DG.Tweening;
 using TMPro;
@@ -13,13 +12,10 @@ public class PlayerHUD : MonoBehaviour
 
     [SerializeField] private float countUpDuration = 0.2f;   // 얻은 숫자가 굴러 올라가는 시간
 
-    [SerializeField] private GameObject battleRoot;   // 체력·행동력 막대 등 묶음 (전투 중에만)
+    [SerializeField] private GameObject battleRoot;   // 체력 막대 등 묶음 (전투 중에만)
     [SerializeField] private HpBarView hpBar;
 
-    [SerializeField] private DamageTextSpawner damageText;   // 체력 막대 위에 띄울 받은 피해 숫자
-    private readonly Vector3[] hpBarCorners = new Vector3[4];
-
-    /// <summary>전투 중에만 쓰는 체력·행동력 막대 등을 보이거나 숨긴다.</summary>
+    /// <summary>전투 중에만 쓰는 체력 막대 등을 보이거나 숨긴다.</summary>
     /// <param name="visible">보일지</param>
     public void SetBattleVisible(bool visible)
     {
@@ -39,15 +35,6 @@ public class PlayerHUD : MonoBehaviour
     public void SetShield(double amount)
     {
         hpBar.SetShield(amount);
-    }
-
-    /// <summary>체력 막대 아래 가운데에 받은 피해 숫자를 띄운다 (막대가 화면 맨 위라 아래로 떨어뜨림).</summary>
-    /// <param name="result">받은 피해</param>
-    public void ShowDamage(DamageResult result)
-    {
-        ((RectTransform)hpBar.transform).GetWorldCorners(hpBarCorners);   // 0: 왼쪽 아래, 3: 오른쪽 아래
-        Vector3 bottom = (hpBarCorners[0] + hpBarCorners[3]) * 0.5f;
-        damageText.ShowOnScreen(RectTransformUtility.WorldToScreenPoint(null, bottom), result, true);
     }
 
     /// <summary>재화 보유량을 그린다.</summary>

@@ -33,42 +33,75 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 20
   stats: []
-  passives:
-  - area: 0
-    kinds: 08000000
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 0
+    triggerKinds: 08000000
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
     effects:
-    - rid: 5861278146661711965
-  abilities: []
+    - rid: 5861278334631280758
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6269240489926042557, guid: dcf89a3ba71b0df48b2bd0e1e7d68074, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278146661711965
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280758
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
       data:
-        stat:
-          type: 37
-          modType: 1
-          value: 0.08
-        receiver: 0
-        isPowerIgnored: 1
-        isGrowing: 0
-        condition: 0
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        mode: 1
+        unitPiece: {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
+        unitName: "\uD574\uACE8"
+        count: 1
+        size: 1
+        strength: 1
+        share: 0
+        place: 0
+        hpRatio: 1
+        seconds: 3
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

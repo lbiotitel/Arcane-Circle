@@ -8,7 +8,7 @@ namespace UISystem
     // 든 기물을 놓을 곳
     public enum EDropTarget
     {
-        None,    // 어디도 아님 (마차에서 든 기물이면 꺼낸다)
+        None,    // 어디도 아님 (성에서 든 기물이면 꺼낸다)
         Board,
         Hand,
         Shop,
@@ -21,7 +21,7 @@ namespace UISystem
         private readonly WagonController wagonController;
         private readonly IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
 
-        private readonly WagonBoardView board;
+        private readonly CastleBoardView board;
         private readonly PartHandView hand;
         private readonly RunShopUI shopUI;
 
@@ -32,7 +32,7 @@ namespace UISystem
         private EDropTarget target;
 
         public WagonPartData Data { get; private set; }    // 든 기물, 들지 않았으면 null
-        public PlacedPart Placed { get; private set; }     // 마차에서 든 기물, 창고·상점 기물이면 null
+        public PlacedPart Placed { get; private set; }     // 성에서 든 기물, 창고·상점 기물이면 null
         public bool IsCarrying => Data != null;
 
         public int Rotation { get; private set; }
@@ -42,13 +42,13 @@ namespace UISystem
         public event Action OnCarryChanged;   // 기물을 들었거나 내려놓음
 
         /// <summary>다룰 모델과 놓을 곳들을 받는다.</summary>
-        /// <param name="layout">마차 조립 모델</param>
-        /// <param name="wagonController">마차 모형</param>
+        /// <param name="layout">성 조립 모델</param>
+        /// <param name="wagonController">성 모형</param>
         /// <param name="fusions">합체 목록</param>
         /// <param name="board">3D 조립판</param>
         /// <param name="hand">창고 블록 줄</param>
         /// <param name="shopUI">상점 창</param>
-        public PieceCarrier(WagonLayout layout, WagonController wagonController, IReadOnlyList<FusionRecipe> fusions, WagonBoardView board, PartHandView hand, RunShopUI shopUI)
+        public PieceCarrier(WagonLayout layout, WagonController wagonController, IReadOnlyList<FusionRecipe> fusions, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
         {
             this.layout = layout;
             this.wagonController = wagonController;
@@ -60,7 +60,7 @@ namespace UISystem
 
         #region 들기
 
-        /// <summary>들 수 있는 놓인 기물이면 마차에서 든다.</summary>
+        /// <summary>들 수 있는 놓인 기물이면 성에서 든다.</summary>
         /// <param name="part">놓인 기물</param>
         public void LiftPlaced(PlacedPart part)
         {
@@ -86,7 +86,7 @@ namespace UISystem
 
         /// <summary>든 기물을 정하고, 합체 짝을 금색으로 보이고, 판자면 빈 칸을 보이고, 우리 기물이면 팔 값을 보인다.</summary>
         /// <param name="data">든 기물</param>
-        /// <param name="placed">마차에서 든 기물, 창고·상점 기물이면 null</param>
+        /// <param name="placed">성에서 든 기물, 창고·상점 기물이면 null</param>
         /// <param name="sourceIndex">창고 번호나 진열 칸 번호</param>
         /// <param name="isFromShop">상점 진열 기물인지</param>
         private void Lift(WagonPartData data, PlacedPart placed, int sourceIndex, bool isFromShop)
@@ -140,7 +140,7 @@ namespace UISystem
             else board.ShowHeld(screenPosition, Data, Rotation);
         }
 
-        /// <summary>지금 놓으면 마차에서 꺼내는 것인지 확인한다 (조립판 밖이거나, 놓을 수 없고 모두 바닥 밖).</summary>
+        /// <summary>지금 놓으면 성에서 꺼내는 것인지 확인한다 (조립판 밖이거나, 놓을 수 없고 모두 바닥 밖).</summary>
         /// <returns>꺼내는 것인지</returns>
         private bool IsTakingOut()
         {
@@ -153,7 +153,7 @@ namespace UISystem
 
         #region 놓기
 
-        /// <summary>든 기물을 지금 놓을 곳에 따라 팔거나, 창고에 넣거나, 마차에서 꺼내거나, 마차에 놓는다.</summary>
+        /// <summary>든 기물을 지금 놓을 곳에 따라 팔거나, 창고에 넣거나, 성에서 꺼내거나, 성에 놓는다.</summary>
         public void Drop()
         {
             WagonPartData data = Data;
@@ -189,15 +189,15 @@ namespace UISystem
             board.HideGhost();
         }
 
-        /// <summary>우리 기물이면 팔고 든 모형을 상인에게 준다 (상점 기물이면 사지 않는다).</summary>
-        /// <param name="placed">마차에서 든 기물, 창고·상점 기물이면 null</param>
+        /// <summary>우리 기물이면 판다 (상점 기물이면 사지 않는다).</summary>
+        /// <param name="placed">성에서 든 기물, 창고·상점 기물이면 null</param>
         private void Sell(PlacedPart placed)
         {
-            if (!isOffer && shopUI.Sell(placed, index)) shopUI.TakeIn(board.ReleaseModel());
+            if (!isOffer) shopUI.Sell(placed, index);
         }
 
         /// <summary>상점 기물이면 사고 놓인 기물이면 떼어 창고에 넣는다.</summary>
-        /// <param name="placed">마차에서 든 기물, 창고·상점 기물이면 null</param>
+        /// <param name="placed">성에서 든 기물, 창고·상점 기물이면 null</param>
         private void Store(PlacedPart placed)
         {
             if (isOffer) shopUI.TryBuy(index);
@@ -206,7 +206,7 @@ namespace UISystem
 
         /// <summary>지금 칸에 놓거나 옮긴다 (상점 기물이면 놓을 수 있을 때만 산다).</summary>
         /// <param name="data">들었던 기물</param>
-        /// <param name="placed">마차에서 든 기물, 창고·상점 기물이면 null</param>
+        /// <param name="placed">성에서 든 기물, 창고·상점 기물이면 null</param>
         private void Place(WagonPartData data, PlacedPart placed)
         {
             if (placed != null) layout.TryMove(placed, Cell, Rotation);

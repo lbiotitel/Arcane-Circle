@@ -28,26 +28,13 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 60
-  stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278118620168685
+  stats:
+  - type: 34
+    modType: 0
+    value: 1
+  passives: []
   abilities:
   - trigger: 12
     triggerSide: 0
@@ -57,10 +44,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -70,26 +56,33 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
-    isQuiet: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448730
+    - rid: 5861278334631280761
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 6846491915666504891, guid: 8193d4d9307376047835faa08356cee4, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448730
+    - rid: 5861278334631280761
       type: {class: LifestealEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -101,15 +94,3 @@ MonoBehaviour:
           unit: 0
           max: 0
         ratio: 1
-        isWagonHealed: 0
-    - rid: 5861278118620168685
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
-      data:
-        stat:
-          type: 34
-          modType: 0
-          value: 1
-        receiver: 0
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0

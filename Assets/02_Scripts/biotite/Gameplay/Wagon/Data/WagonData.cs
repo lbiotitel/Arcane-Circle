@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 모든 마차가 같이 쓰는 초기 스탯(빠진 스탯은 공용 기본값)과 조립 격자 규격
+    // 모든 성이 같이 쓰는 초기 스탯(빠진 스탯은 공용 기본값)과 조립 격자 규격
     [CreateAssetMenu(fileName = "WagonData", menuName = "Wagon/Wagon Data")]
     public class WagonData : ScriptableObject
     {
@@ -16,7 +16,7 @@ namespace WagonSystem
         public StatBlock Stats => statBlock;
 
         /// <summary>기본 차대만 있는 빈 조립 모델을 만든다.</summary>
-        /// <param name="effectBank">두 마차가 함께 쓰는 효과 은행</param>
+        /// <param name="effectBank">두 성이 함께 쓰는 효과 은행</param>
         /// <returns>빈 조립 모델</returns>
         public WagonLayout CreateLayout(EffectBank effectBank)
         {

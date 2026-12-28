@@ -28,25 +28,39 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 2, y: 0}
+  stars: []
   hp: 45
-  stats:
-  - type: 32
-    modType: 0
-    value: 1
-  passives: []
+  stats: []
+  passives:
+  - area: 5
+    kinds: 01000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278334631281362
   abilities:
-  - trigger: 8
+  - trigger: 31
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 1
       value: 0.5
@@ -56,19 +70,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
     - rid: 5861278050403484010
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4100764629978325274, guid: cfe774bf7f4d73c46b9ad9756353b830, type: 3}
@@ -93,3 +114,14 @@ MonoBehaviour:
         duration: 10
         isWholeRun: 0
         max: 0
+    - rid: 5861278334631281362
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 37
+          modType: 1
+          value: 0.08
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

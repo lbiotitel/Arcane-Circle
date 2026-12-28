@@ -36,77 +36,54 @@ MonoBehaviour:
   - {x: 2, y: 1}
   hp: 30
   stats: []
-  passives: []
-  abilities:
-  - trigger: 2
-    triggerSide: 2
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 0
-    targetKinds: 08000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
+  passives:
+  - area: 0
+    kinds: 08000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
     effects:
-    - rid: 5861278071001448589
-    - rid: 5861278071001448590
+    - rid: 5861278334631280819
+    - rid: 5861278334631280820
+  abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7086279198691443229, guid: f74dddebd89586b458c84e0e55919810, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448589
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631280819
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 0
-        amount: 2
-    - rid: 5861278071001448590
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
         stat:
-          type: 37
+          type: 36
+          modType: 0
+          value: 0.25
+        receiver: 1
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0
+    - rid: 5861278334631280820
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 7
           modType: 1
-          value: 0.15
-        duration: 5
-        isWholeRun: 0
-        max: 0
+          value: -0.1
+        receiver: 1
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

@@ -50,68 +50,46 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278118620168858
-  abilities:
-  - trigger: 2
-    triggerSide: 0
-    triggerArea: 0
-    triggerKinds: 
-    triggerTags: 02000000
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    energyCost: 0
-    maxTimes: 1
-    isLimitPerPart: 1
-    isLimitPerUnit: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    isQuiet: 0
-    isAmountBased: 0
+    - rid: 5861278334631280830
+  - area: 0
+    kinds: 08000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
     effects:
-    - rid: 5861278050403483856
+    - rid: 5861278334631280831
+  abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 5367449881093233933, guid: f9d9b28a5f02f1b42b0c02a7c0bc44f2, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403483856
-      type: {class: ReviveEffect, ns: WagonSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        hpRatio: 0.01
-    - rid: 5861278118620168858
+    - rid: 5861278334631280830
       type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 35
-          modType: 1
+          modType: 0
           value: 0.4
         receiver: 0
         isPowerIgnored: 0
         isGrowing: 0
         condition: 0
+    - rid: 5861278334631280831
+      type: {class: SurviveOncePassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        bonus: 0

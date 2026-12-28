@@ -26,6 +26,7 @@ MonoBehaviour:
   tags: 01000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives:
@@ -45,11 +46,48 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278146661711968
-  abilities: []
+    - rid: 5861278334631281132
+  abilities:
+  - trigger: 4
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 4
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278334631281133
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 727214431752254062, guid: 67468be9256670940ba2f34e0d466551, type: 3}
@@ -57,12 +95,12 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 2
+      baseValue: 2.4
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 1
+      baseValue: 0.65
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -72,13 +110,30 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 0.8
+  energyCost: 0.95
   role: 1
   isTower: 0
   references:
     version: 2
     RefIds:
-    - rid: 5861278146661711968
+    - rid: 5861278334631281132
       type: {class: AimPassiveEffect, ns: WagonSystem, asm: Game}
       data:
-        aim: 2
+        aim: 16
+    - rid: 5861278334631281133
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 3
+        place: 0
+        burnMultiplier: 0
+        duration: 1
+        pick: 0
+        stacks: 1

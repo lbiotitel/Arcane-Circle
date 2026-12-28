@@ -12,10 +12,10 @@ namespace EditorTools.PieceSheet
         private static readonly Regex attackSpeed = new Regex(@"초당\s*" + NUMBER + @"\s*회");
         private static readonly Regex range = new Regex(@"사거리\s*" + NUMBER + @"\s*m");
 
-        private static readonly Regex squad = new Regex(NUMBER + @"\s*초마다\s*[^\d,(]*?(\d+)\s*명");
-        private static readonly Regex unitScale = new Regex(@"크기\s*" + NUMBER + @"\s*배");
+        private static readonly Regex squad = new Regex(@"대결 시작 시\s*[^\d,(]*?(\d+)\s*명");
+        private static readonly Regex unitScale = new Regex(@"\(크기\s*" + NUMBER + @"\s*배");
 
-        private static readonly Regex hp = new Regex(@"체력\s*" + NUMBER + @"(?![\d.])(?!\s*배)");
+        private static readonly Regex hp = new Regex(@"체력\s*\+?" + NUMBER + @"(?![\d.])(?!\s*배)");
 
         /// <summary>기본 수치 글을 읽는다.</summary>
         /// <param name="text">시트의 기본 수치 글</param>
@@ -28,11 +28,7 @@ namespace EditorTools.PieceSheet
             stats.AttackSpeed = First(attackSpeed, text);
             stats.Range = First(range, text);
             Match squadMatch = squad.Match(text);
-            if (squadMatch.Success)
-            {
-                stats.UnitCooldown = ToFloat(squadMatch.Groups[1].Value);
-                stats.UnitSquad = int.Parse(squadMatch.Groups[2].Value, CultureInfo.InvariantCulture);
-            }
+            if (squadMatch.Success) stats.UnitSquad = int.Parse(squadMatch.Groups[1].Value, CultureInfo.InvariantCulture);
             stats.UnitScale = First(unitScale, text);
             MatchCollection hpMatches = hp.Matches(text);
             if (hpMatches.Count > 0) stats.Hp = ToFloat(hpMatches[hpMatches.Count - 1].Groups[1].Value);

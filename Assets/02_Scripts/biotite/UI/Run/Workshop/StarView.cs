@@ -39,7 +39,7 @@ namespace UISystem
 
         /// <summary>띄운 별을 조립판 칸이 보이는 자리로 옮긴다.</summary>
         /// <param name="board">칸의 화면 좌표를 아는 조립판</param>
-        public void Follow(WagonBoardView board)
+        public void Follow(CastleBoardView board)
         {
             for (int i = 0; i < cells.Count; i++) images[i].transform.position = board.ToScreen(cells[i]);
         }

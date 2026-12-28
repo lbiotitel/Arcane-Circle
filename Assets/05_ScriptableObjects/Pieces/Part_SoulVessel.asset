@@ -26,22 +26,26 @@ MonoBehaviour:
   tags: 0000000004000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
   passives: []
   abilities:
-  - trigger: 3
+  - trigger: 35
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 4
-    energyCost: 0
+    every: 1
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -51,27 +55,35 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 4
-    targetKinds: 
+    repeats: 0
+    targetArea: 0
+    targetKinds: 01000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278050403484057
+    - rid: 5861278334631281371
+    - rid: 5861278334631281372
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8778414974485016667, guid: 7271b2c2197cd154b8e21420ef6e21d5, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 5861278050403484057
-      type: {class: EnergyEffect, ns: WagonSystem, asm: Game}
+    - rid: 5861278334631281371
+      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -81,5 +93,18 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        mode: 0
-        amount: 1
+        amount: 4
+    - rid: 5861278334631281372
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1
+        stagger: 0

@@ -6,31 +6,6 @@ namespace WagonSystem
 {
     // 맞거나 회복하거나 상태이상에 걸릴 때 끼어드는 특이한 효과들
 
-    // 이웃이 받는 피해를 나눠 받음
-    [Serializable]
-    public class GuardNeighborPassiveEffect : PassiveEffect
-    {
-        [SerializeField, Range(0f, 1f)] private float ratio;   // 대신 받을 비율
-
-        /// <summary>맞을 때: 패시브를 가진 기물이 피해를 나눠 받게 적는다.</summary>
-        /// <param name="draft">이번 피해</param>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <param name="scale">수치 배율 (비율이라 쓰지 않는다)</param>
-        public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
-        {
-            draft.Guardian ??= giver;
-            draft.GuardRatio += ratio;
-        }
-
-        /// <summary>나눠 받는 비율을 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return $"받는 피해의 {ratio * 100f:0.#}%를 대신 받는다";
-        }
-    }
-
     // 병사가 쓰러질 피해를 한 번 버티고, 그 뒤 더 세게 때림
     [Serializable]
     public class SurviveOncePassiveEffect : PassiveEffect
@@ -63,7 +38,29 @@ namespace WagonSystem
         }
     }
 
-    // 독이 많이 쌓인 기물이 더 아프게 맞음
+    // 병사가 처음 맞는 공격을 튕겨냄
+    [Serializable]
+    public class BlockFirstHitPassiveEffect : PassiveEffect
+    {
+        /// <summary>처음 맞는 피해면 튕겨낸다.</summary>
+        /// <param name="draft">이번 피해</param>
+        /// <param name="giver">효과를 준 기물</param>
+        /// <param name="scale">수치 배율</param>
+        public override void ModifyHit(HitDraft draft, PlacedPart giver, double scale)
+        {
+            draft.IsBlocked |= draft.IsFirst;
+        }
+
+        /// <summary>처음 맞는 공격을 튕겨낸다고 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return "병사가 처음 맞는 공격을 튕겨낸다";
+        }
+    }
+
+    // 독이 많이 쌓인 병사가 더 아프게 맞음
     [Serializable]
     public class PoisonWeaknessPassiveEffect : PassiveEffect
     {
@@ -88,28 +85,7 @@ namespace WagonSystem
         }
     }
 
-    // 이웃이 받을 상태이상을 대신 받음
-    [Serializable]
-    public class TakeStatusPassiveEffect : PassiveEffect
-    {
-        /// <summary>상태이상이 걸릴 때: 패시브를 가진 기물이 대신 받는다.</summary>
-        /// <param name="giver">패시브를 가진 기물</param>
-        /// <returns>대신 받을 기물</returns>
-        public override PlacedPart RedirectStatus(PlacedPart giver)
-        {
-            return giver;
-        }
-
-        /// <summary>대신 받는다고 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return "받을 상태이상을 대신 받는다";
-        }
-    }
-
-    // 부식된 기물의 회복을 줄임
+    // 부식된 병사의 회복을 줄임
     [Serializable]
     public class CorrodeHealCutPassiveEffect : PassiveEffect
     {

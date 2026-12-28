@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 마차 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 패시브를 다시 계산해 알린다
+    // 성 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 패시브를 다시 계산해 알린다
     public class WagonLayout
     {
         private readonly List<StoredPart> storage = new List<StoredPart>();
@@ -28,7 +28,7 @@ namespace WagonSystem
         /// <param name="gridSize">격자 가로·세로 칸 수</param>
         /// <param name="chassisRect">기본 차대 칸 범위</param>
         /// <param name="driverCell">가운데 칸 (차대 안)</param>
-        /// <param name="effectBank">두 마차가 함께 쓰는 효과 은행</param>
+        /// <param name="effectBank">두 성이 함께 쓰는 효과 은행</param>
         public WagonLayout(Vector2Int gridSize, RectInt chassisRect, Vector2Int driverCell, EffectBank effectBank)
         {
             Board = new WagonBoard(gridSize, chassisRect, driverCell, effectBank);
@@ -114,14 +114,13 @@ namespace WagonSystem
         /// <param name="position">왼쪽 위 칸</param>
         /// <param name="rotation">회전 단계</param>
         /// <param name="growth">성장 횟수 (1보다 작으면 1)</param>
-        /// <param name="keptShield">다음 대결로 가져갈 보호막</param>
         /// <param name="boosts">게임이 끝날 때까지 남는 강화, 없으면 null</param>
         /// <param name="isMirrored">좌우로 뒤집어 놓는지</param>
         /// <returns>놓았는지</returns>
-        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, double keptShield = 0d, IReadOnlyList<StatModifier> boosts = null, bool isMirrored = false)
+        public bool TryRestore(WagonPartData piece, Vector2Int position, int rotation, int growth = 1, IReadOnlyList<StatModifier> boosts = null, bool isMirrored = false)
         {
             if (!Board.CanPlace(piece, position, rotation)) return false;
-            PlacedPart part = new PlacedPart(piece, position, rotation, isMirrored) { Growth = Mathf.Max(1, growth), KeptShield = keptShield };
+            PlacedPart part = new PlacedPart(piece, position, rotation, isMirrored) { Growth = Mathf.Max(1, growth) };
             Board.Add(part);
             if (boosts != null) foreach (StatModifier stat in boosts) EffectBank.Of(part).StatBoosts.AddRunBoost(stat);
             NotifyChanged();
@@ -169,19 +168,12 @@ namespace WagonSystem
 
         #region 판이 끝날 때
 
-        /// <summary>한 판이 끝나면 부서진 표시를 지우고 판마다 쌓이는 기물의 횟수를 하나씩 올린다.</summary>
+        /// <summary>한 판이 끝나면 판마다 쌓이는 기물의 횟수를 하나씩 올린다.</summary>
         public void Grow()
         {
-            MendAll();
             foreach (PlacedPart part in Board.Placed) if (part.Data.CountsRounds()) part.Growth++;
             foreach (PlacedPart part in Board.Placed) foreach (PassiveAbility passive in part.Data.Passives) foreach (PassiveEffect effect in passive.Effects) effect.EndRound(part, Board);
             NotifyChanged();
-        }
-
-        /// <summary>부서진 기물을 모두 멀쩡한 것으로 되돌린다.</summary>
-        public void MendAll()
-        {
-            foreach (PlacedPart part in Board.Placed) part.PartDuelState.Mend();
         }
 
         /// <summary>때가 된 기물을 변하게 하고 맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
@@ -193,12 +185,13 @@ namespace WagonSystem
             NotifyChanged();
         }
 
-        /// <summary>놓인 기물이 이번 판에 주는 골드를 더한다 (부서지면 안 주는 기물은 뺀다).</summary>
+        /// <summary>놓인 기물이 이번 판에 주는 골드를 더한다.</summary>
+        /// <param name="isWon">대결에서 이겼는지</param>
         /// <returns>골드 (반올림)</returns>
-        public double GetRoundGold()
+        public double GetRoundGold(bool isWon)
         {
             double gold = 0d;
-            foreach (PlacedPart part in Board.Placed) if (!part.PartDuelState.IsBroken || !part.Data.IsGoldIntactOnly) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
+            foreach (PlacedPart part in Board.Placed) if (isWon || !part.Data.IsGoldOnWin) gold += part.Growth % part.Data.GoldEvery == 0 ? part.Data.RoundGold : 0d;
             return Math.Round(gold);
         }
 

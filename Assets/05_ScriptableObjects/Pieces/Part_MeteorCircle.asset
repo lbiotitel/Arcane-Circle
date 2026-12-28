@@ -31,22 +31,22 @@ MonoBehaviour:
   - {x: 1, y: 1}
   - {x: 2, y: 1}
   - {x: 1, y: 2}
+  stars: []
   hp: 60
   stats: []
   passives: []
   abilities:
-  - trigger: 18
+  - trigger: 1
     triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
+    triggerArea: 5
+    triggerKinds: 01000000
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
     every: 40
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,19 +56,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448655
+    - rid: 5861278334631281136
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3922210184509249283, guid: ad9c23613129d3142bec42a040e62ad7, type: 3}
@@ -81,7 +88,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.5
+      baseValue: 0.45
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -97,7 +104,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448655
+    - rid: 5861278334631281136
       type: {class: BlastEffect, ns: WagonSystem, asm: Game}
       data:
         per:
@@ -108,9 +115,9 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        place: 2
+        place: 4
         damageMultiplier: 6
-        radius: 1.5
+        radius: 2
         knockbackChance: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 0.68

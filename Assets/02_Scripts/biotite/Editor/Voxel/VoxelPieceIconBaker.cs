@@ -23,7 +23,7 @@ namespace EditorTools.Voxel
         private const float MARGIN = 1.04f;            // 모형 둘레 여백 배율
         private const float CAMERA_DISTANCE = 10f;     // 카메라와 모형 거리 (m)
         private static readonly Quaternion cameraRotation = Quaternion.Euler(33f, 28f, 0f);   // 뒤 왼쪽 위에서 내려다봄
-        private static readonly Quaternion blockRotation = Quaternion.Euler(BLOCK_PITCH, 0f, 0f);   // 마차 뒤에서 앞면을 내려다봄
+        private static readonly Quaternion blockRotation = Quaternion.Euler(BLOCK_PITCH, 0f, 0f);   // 성 뒤에서 앞면을 내려다봄
 
         #region 굽기 시작
 
@@ -132,9 +132,9 @@ namespace EditorTools.Voxel
         /// <param name="size">가로·세로 칸 수</param>
         private static void FrameCells(Camera camera, Vector2Int size)
         {
-            float cellHeight = WagonGrid.CELL_SIZE * Mathf.Sin(BLOCK_PITCH * Mathf.Deg2Rad);   // 기울어 보이는 한 칸의 세로 길이
+            float cellHeight = CastleGrid.CELL_SIZE * Mathf.Sin(BLOCK_PITCH * Mathf.Deg2Rad);   // 기울어 보이는 한 칸의 세로 길이
             camera.orthographicSize = (size.y + 1) * cellHeight * 0.5f;
-            camera.aspect = size.x * WagonGrid.CELL_SIZE / ((size.y + 1) * cellHeight);
+            camera.aspect = size.x * CastleGrid.CELL_SIZE / ((size.y + 1) * cellHeight);
             camera.transform.position = blockRotation * new Vector3(0f, cellHeight * 0.5f, -CAMERA_DISTANCE);
         }
 

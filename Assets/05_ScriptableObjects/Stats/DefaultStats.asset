@@ -39,11 +39,6 @@ MonoBehaviour:
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
-    - type: 10
-      baseValue: 1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
     - type: 25
       baseValue: 1
       min: 0
@@ -58,21 +53,6 @@ MonoBehaviour:
       baseValue: 0.25
       min: 0
       max: 1
-      parent: 0
-    - type: 31
-      baseValue: 10
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 32
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 33
-      baseValue: 1
-      min: 0
-      max: 3.4028234663852886e+38
       parent: 0
     - type: 34
       baseValue: 0
@@ -151,6 +131,16 @@ MonoBehaviour:
       parent: 0
     - type: 50
       baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 67
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 68
+      baseValue: 1
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
