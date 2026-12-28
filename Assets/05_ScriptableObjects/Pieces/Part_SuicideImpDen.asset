@@ -27,6 +27,7 @@ MonoBehaviour:
   tags: 0000000002000000
   shape:
   - {x: 0, y: 0}
+  stars: []
   hp: 25
   stats: []
   passives:
@@ -132,7 +133,7 @@ MonoBehaviour:
   unitSquad: 3
   unitLifetime: 20
   unitAnimator: {fileID: 22100000, guid: 7229e3be6143b5d40b0225d9f68456f7, type: 2}
-  unitMove: 1
+  unitMove: 2
   unitScale: 0.8
   unitIcon: {fileID: -937153781, guid: 5e6bb2142ebe41c4eb24515ed39318d1, type: 3}
   references:
