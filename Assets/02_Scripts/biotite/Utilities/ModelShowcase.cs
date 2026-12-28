@@ -29,7 +29,7 @@ namespace WagonSystem
         private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
 
         [SerializeField] private TMP_FontAsset labelFont;
-        [SerializeField] private GameObject unitPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
+        [SerializeField] private GameObject unitPrefab;   // 전투 병사 프리팹, 그림(Model)만 복사한다
 
         private readonly ResourceTable resources = new ResourceTable(new ResourceLoader());
         private bool loaded;
@@ -155,7 +155,7 @@ namespace WagonSystem
 
         #region 병사와 포탑 보여 주기
 
-        /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세우고 오른쪽 과녁을 공격하게 한다, 공중군은 하늘에 띄우고 날개를 단다.</summary>
+        /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세우고 오른쪽 과녁을 공격하게 한다, 공중군은 하늘에 띄운다.</summary>
         /// <param name="root">막사 루트</param>
         /// <param name="barracks">막사 기물</param>
         /// <param name="width">막사 좌우 폭 (m)</param>
@@ -171,9 +171,6 @@ namespace WagonSystem
             Animator animator = model.GetComponent<Animator>();
             animator.runtimeAnimatorController = barracks.UnitAnimator;
             model.GetComponent<SpriteRenderer>().sprite = barracks.UnitIcon;
-            UnitWings wings = model.GetComponentInChildren<UnitWings>(true);
-            wings.SetFaction(barracks.Faction);
-            wings.gameObject.SetActive(barracks.UnitMove == EUnitMove.Flying);
             SkillVfxData vfx = barracks.UnitAttack != null ? barracks.UnitAttack.Vfx : null;
             if (vfx == null || vfx.Prefab == null) return;
             Transform hand = new GameObject(MODEL_HAND).transform;

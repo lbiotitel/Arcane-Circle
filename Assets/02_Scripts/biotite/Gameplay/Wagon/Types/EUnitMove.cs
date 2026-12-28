@@ -4,7 +4,6 @@ namespace WagonSystem
     public enum EUnitMove
     {
         Ground = 0,    // 요새 옆문으로 나와 걸어간다
-        Flying = 1,    // 날개를 달고 막사 위로 날아오른다
-        Winged = 2,    // 그림에 날개가 있거나 떠다녀서 날개를 달지 않고 난다
+        Flying = 2,    // 막사 위로 날아오른다 (날개는 병사 그림에 있다)
     }
 }

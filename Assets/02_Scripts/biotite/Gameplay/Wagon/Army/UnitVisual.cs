@@ -9,7 +9,6 @@ namespace WagonSystem
     public class UnitVisual : MonoBehaviour
     {
         [SerializeField] private Animator animator;   // 스프라이트 모형 (Idle·Walk·Attack)
-        [SerializeField] private UnitWings wings;
         private SpriteRenderer spriteRenderer;        // 보는 방향으로 뒤집을 그림
         private Unit unit;                            // 보고 그릴 병사
 
@@ -72,16 +71,12 @@ namespace WagonSystem
             unit.OnFell -= Fall;
         }
 
-        /// <summary>막사 기물의 병사 그림·날개·크기로 바꾼다 (날개를 다는 공중군만 날개를 단다).</summary>
+        /// <summary>막사 기물의 병사 그림·크기로 바꾼다.</summary>
         /// <param name="piece">병사의 모습을 가진 막사 기물</param>
         /// <param name="size">크기 배율</param>
-        /// <param name="move">이 병사의 이동</param>
-        public void SetLook(BarracksPieceData piece, float size, EUnitMove move)
+        public void SetLook(BarracksPieceData piece, float size)
         {
             if (piece.UnitAnimator != null) animator.runtimeAnimatorController = piece.UnitAnimator;
-            wings.SetFaction(piece.Faction);
-            wings.enabled = move == EUnitMove.Flying;
-            wings.Renderer.enabled = wings.enabled;
             float scale = piece.UnitScale * size;
             if (scale != 1f) Grow(scale);
         }
@@ -173,7 +168,6 @@ namespace WagonSystem
             bool isWalker = unit.IsWalker;
             SetFlash(0f);
             animator.enabled = false;
-            wings.enabled = false;
             Transform model = animator.transform;
             model.GetComponent<SpriteBillboard>().enabled = false;
             Quaternion facing = model.rotation;
@@ -185,22 +179,13 @@ namespace WagonSystem
                 .OnComplete(() => Destroy(gameObject));
         }
 
-        /// <summary>몸과 날개의 피격 흰색 정도를 바꾼다.</summary>
+        /// <summary>그림의 피격 흰색 정도를 바꾼다.</summary>
         /// <param name="amount">0 = 원래 색, 1 = 완전히 흰색</param>
         private void SetFlash(float amount)
         {
-            SetFlash(spriteRenderer, amount);
-            SetFlash(wings.Renderer, amount);
-        }
-
-        /// <summary>그림 하나의 피격 흰색 정도를 바꾼다.</summary>
-        /// <param name="renderer">몸이나 날개 그림</param>
-        /// <param name="amount">0 = 원래 색, 1 = 완전히 흰색</param>
-        private void SetFlash(SpriteRenderer renderer, float amount)
-        {
-            renderer.GetPropertyBlock(block);
+            spriteRenderer.GetPropertyBlock(block);
             block.SetFloat(FlashAmountId, amount);
-            renderer.SetPropertyBlock(block);
+            spriteRenderer.SetPropertyBlock(block);
         }
 
         #endregion

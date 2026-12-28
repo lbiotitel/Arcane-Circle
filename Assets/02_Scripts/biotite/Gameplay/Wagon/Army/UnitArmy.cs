@@ -65,8 +65,7 @@ namespace WagonSystem
             if (!HasRoom) return null;
             Wagon hostile = Wagon.FindAlive(hostiles);
             EffectAccount account = effectBank.Of(owner);
-            EUnitMove move = MoveOf(account, piece);
-            bool isWalker = move == EUnitMove.Ground;
+            bool isWalker = MoveOf(account, piece) == EUnitMove.Ground;
             bool isAmbush = isMain && hostile != null && account.Get(EStatType.SpawnsBehind) > 0d;
             bool isGated = isWalker && !isAmbush && Gate != null && IsAboard(position);
             position = PickSpawnPoint(position, hostile, isWalker, isAmbush, isGated);
@@ -76,7 +75,7 @@ namespace WagonSystem
                 ? CreateGroundMover(unit.transform, hostile, isGated ? Gate.Exit + offset : unit.transform.position)
                 : new AirMover(unit.transform, wagon.Position.y, hostile != null ? hostile.DeckHeight : position.y);
             unit.SetMover(mover);
-            unit.GetComponent<UnitVisual>().SetLook(piece, size, move);
+            unit.GetComponent<UnitVisual>().SetLook(piece, size);
             unit.Init(wagon, wagon.Side, owner, piece, bonuses, hostiles, isMain, strength, effectBank, duelEventQueue);
             unit.OwnerBody = wagon.Lineup.Find(owner);
             ApplyStartStats(unit);
