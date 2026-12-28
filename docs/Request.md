@@ -68,6 +68,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 적 데이터 id를 옛 파괴 대상 이름(`breakable_*`)에서 몬스터 이름으로 바꿨다: `goblin`, `goblin_thief`, `orc`, `wolf_rider`, `orc_axe_thrower`, `orc_warrior`, `orc_veteran`, `orc_berserker`, `warg_rider`, `orc_warchief`(보스). 유물 `Relic_ArchmageCrown`의 `bossId`도 `breakable_stage10` → `orc_warchief`로 함께 고쳤다. `docs/hoon/Relic.md`에 옛 id가 남아 있으면 바꿔 달라. 또 어드레서블을 `UI`·`Audio`·`Prefab`·`Data`·`Data_Enemy`·`Data_Loot`·`Data_Item`·`Data_Skill` 그룹으로 나눴다 (주소·라벨은 그대로, 전리품만 주소가 `Data/Loot/<이름>`). 새 에셋을 등록할 때 맞는 그룹에 넣어 달라
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
 
+### [hoon → biotite] 공중 병사 5종 날개를 그림에 그림, UnitWings 정리 (2026-12-28)
+- 내용: 코드로 붙이던 날개가 몸 동작과 따로 놀아 어색해서, 막사 5개(고위 악마 소환문·임프 소환진·자폭 임프 굴·밤의 여왕·겨울 마녀의 탑)의 병사 그림에 프레임마다 날개를 직접 그리고 기물의 `unitMove`를 `Flying` → `Winged`로 바꿨다 (ec0c88e9, main에 있음). 이 기물이나 병사 그림을 작업 중이면 main을 먼저 받아 달라. 이제 `Flying`을 쓰는 막사가 없으니, 날개를 붙이는 `UnitWings`와 `Unit.prefab`의 `Wings`를 지울지 정해 달라. 지운다면 `PieceSheetImporter`가 지상군을 공중군으로 바꿀 때 `Flying`을 넣는 부분도 같이 고쳐 달라. 그대로 두어도 지금 게임은 문제없다
+- 관련 파일: `biotite/Gameplay/Wagon/Army/UnitWings.cs`, `biotite/Gameplay/Wagon/Army/UnitVisual.cs`, `biotite/Gameplay/Wagon/Types/EUnitMove.cs`, `biotite/Editor/Sheet/PieceSheetImporter.cs`, `biotite/Utilities/ModelShowcase.cs`, `03_Prefabs/Run/Unit.prefab`
+
 ## 완료
 
 ### [biotite → hoon] main에 biotite를 합칠 때 시뮬레이션 수정 (2026-12-21, 2026-12-22 완료)
