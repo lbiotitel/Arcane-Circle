@@ -29,6 +29,8 @@ namespace PieceEditor
         private double gold;          // 남은 예산
         private double plankGold;     // 판자에 더 쓸 수 있는 골드
 
+        #region 마차 짜기
+
         /// <summary>기물 전체와 격자 규격, 판 규칙, 종족 목록을 받아 둔다.</summary>
         /// <param name="allPieces">공용·종족 기물 전체</param>
         /// <param name="wagonData">마차 초기 데이터</param>
@@ -49,7 +51,7 @@ namespace PieceEditor
         /// <returns>새 조립 모델</returns>
         public WagonLayout Build(EFaction faction, int round, double budget)
         {
-            layout = wagonData.CreateLayout();
+            layout = wagonData.CreateLayout(new EffectBank());
             gold = budget;
             plankGold = budget * PLANK_RATE;
             deck = new RunDeck(allPieces, map);
@@ -67,49 +69,6 @@ namespace PieceEditor
             return layout;
         }
 
-        /// <summary>기물이 그 종족의 컨셉에 맞는지 본다 (오크·언데드 소환, 해적·드워프 포격, 데몬 상태이상, 엘프 속도, 인간 방어).</summary>
-        /// <param name="faction">종족</param>
-        /// <param name="data">기물</param>
-        /// <returns>맞는지</returns>
-        private static bool FitsTheme(EFaction faction, WagonPartData data)
-        {
-            switch (faction)
-            {
-                case EFaction.Orc:
-                case EFaction.Undead:
-                    return data.HasTag(EPieceTag.Summon);
-                case EFaction.Pirate:
-                    return data.HasTag(EPieceTag.Artillery) || data.HasTag(EPieceTag.Explosion);
-                case EFaction.Dwarf:
-                    return data.HasTag(EPieceTag.Artillery);
-                case EFaction.Elf:
-                    return data.HasTag(EPieceTag.Speed);
-                case EFaction.Human:
-                    return data.HasTag(EPieceTag.Defense);
-                default:
-                    foreach (PieceAbility ability in data.Abilities) foreach (AbilityEffect effect in ability.Effects) if (effect is StatusEffect) return true;
-                    return false;
-            }
-        }
-
-
-        /// <summary>종족 데이터를 찾는다.</summary>
-        /// <param name="faction">종족</param>
-        /// <returns>종족 데이터, 없으면 null</returns>
-        private FactionData FindFaction(EFaction faction)
-        {
-            foreach (FactionData data in factions) if (data.Faction == faction) return data;
-            return null;
-        }
-
-        /// <summary>포탑이나 막사인지 본다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>무기인지</returns>
-        private static bool IsWeapon(WagonPartData data)
-        {
-            return data.Kind == EWagonPartKind.Turret || data.Kind == EWagonPartKind.Barracks;
-        }
-
         /// <summary>그 판 상점처럼 뽑아 조건에 맞고 살 수 있는 기물을 찾는다 (판자와 성은 뺀다).</summary>
         /// <param name="round">판 번호</param>
         /// <param name="match">조건</param>
@@ -119,7 +78,7 @@ namespace PieceEditor
             for (int i = 0; i < DRAW_ATTEMPTS; i++)
             {
                 WagonPartData piece = deck.Draw(round);
-                if (piece != null && piece.Kind != EWagonPartKind.Plank && piece.Price <= gold && match(piece)) return piece;
+                if (piece != null && !piece.IsPlank && piece.Price <= gold && match(piece)) return piece;
             }
             return null;
         }
@@ -156,61 +115,13 @@ namespace PieceEditor
             return true;
         }
 
-        /// <summary>놓으려는 자리의 점수를 매긴다 (방어는 앞, 나머지는 뒤, 서로 돕는 기물 옆).</summary>
-        /// <param name="part">그 자리에 놓았다고 본 기물</param>
-        /// <returns>점수</returns>
-        private float GetScore(PlacedPart part)
-        {
-            float center = part.Position.x + part.Size.x * 0.5f;
-            float score = (IsFront(part.Data) ? -center * FRONT_WEIGHT : center * BACK_WEIGHT) + Random.value * RANDOM_SCORE;
-            foreach (PlacedPart other in layout.Placed)
-            {
-                if (other.Data.Kind == EWagonPartKind.Plank) continue;
-                if (Helps(part, other)) score += LINK_SCORE;
-                if (Helps(other, part)) score += LINK_SCORE;
-            }
-            return score;
-        }
-
-        /// <summary>앞에서 맞아야 좋은 기물인지 본다 (장갑이거나 부서질 때 발동).</summary>
-        /// <param name="data">기물</param>
-        /// <returns>앞에 둘지</returns>
-        private static bool IsFront(WagonPartData data)
-        {
-            foreach (PieceAbility ability in data.Abilities) if (ability.Trigger == ETrigger.Broken && ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self) return true;
-            return data.Kind == EWagonPartKind.Armor;
-        }
-
-        /// <summary>범위 규칙이나 능력이 상대 기물에 닿는지 본다.</summary>
-        /// <param name="giver">주는 기물</param>
-        /// <param name="receiver">받는 기물</param>
-        /// <returns>돕는지</returns>
-        private static bool Helps(PlacedPart giver, PlacedPart receiver)
-        {
-            foreach (PieceRule rule in giver.Data.Rules) if (IsNear(rule.Area) && rule.Affects(giver, receiver)) return true;
-            foreach (PieceAbility ability in giver.Data.Abilities)
-            {
-                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && WagonLayout.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && WagonLayout.IsInArea(giver, receiver, ability.TriggerArea)) return true;
-            }
-            return false;
-        }
-
-        /// <summary>자리에 따라 닿는 기물이 달라지는 범위인지 본다.</summary>
-        /// <param name="area">범위</param>
-        /// <returns>자기 자신과 전체가 아닌지</returns>
-        private static bool IsNear(ENeighborArea area)
-        {
-            return area != ENeighborArea.Self && area != ENeighborArea.All && area != ENeighborArea.Enemies;
-        }
-
         /// <summary>마부 칸에 가장 가까운 자리에 판자를 붙여 넓힌다.</summary>
         /// <param name="limit">판자에 쓸 수 있는 골드, 끝이 없으면 거저 놓는다</param>
         /// <returns>판자를 놓았는지</returns>
         private bool TryExtend(double limit)
         {
             WagonPartData plank = null;
-            foreach (WagonPartData piece in allPieces) if (piece.Kind == EWagonPartKind.Plank && piece.Price <= limit && (plank == null || Random.value < 0.5f)) plank = piece;
+            foreach (WagonPartData piece in allPieces) if (piece.IsPlank && piece.Price <= limit && (plank == null || Random.value < 0.5f)) plank = piece;
             if (plank == null) return false;
             CollectSpots(plank);
             if (spots.Count == 0) return false;
@@ -226,6 +137,104 @@ namespace PieceEditor
                 plankGold -= plank.Price;
             }
             return true;
+        }
+
+        #endregion
+
+        #region 종족과 기물 고르기
+
+        /// <summary>기물이 그 종족의 컨셉에 맞는지 본다 (오크·언데드 소환, 해적·드워프 포격, 데몬 상태이상, 엘프 속도, 인간 방어).</summary>
+        /// <param name="faction">종족</param>
+        /// <param name="data">기물</param>
+        /// <returns>맞는지</returns>
+        private static bool FitsTheme(EFaction faction, WagonPartData data)
+        {
+            switch (faction)
+            {
+                case EFaction.Orc:
+                case EFaction.Undead:
+                    return data.HasTag(EPieceTag.Summon);
+                case EFaction.Pirate:
+                    return data.HasTag(EPieceTag.Artillery) || data.HasTag(EPieceTag.Explosion);
+                case EFaction.Dwarf:
+                    return data.HasTag(EPieceTag.Artillery);
+                case EFaction.Elf:
+                    return data.HasTag(EPieceTag.Speed);
+                case EFaction.Human:
+                    return data.HasTag(EPieceTag.Defense);
+                default:
+                    foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect is InflictStatusEffect) return true;
+                    return false;
+            }
+        }
+
+        /// <summary>종족 데이터를 찾는다.</summary>
+        /// <param name="faction">종족</param>
+        /// <returns>종족 데이터, 없으면 null</returns>
+        private FactionData FindFaction(EFaction faction)
+        {
+            foreach (FactionData data in factions) if (data.Faction == faction) return data;
+            return null;
+        }
+
+        /// <summary>포탑이나 막사인지 본다.</summary>
+        /// <param name="data">기물</param>
+        /// <returns>무기인지</returns>
+        private static bool IsWeapon(WagonPartData data)
+        {
+            return data.Kind == EWagonPartKind.Turret || data.Kind == EWagonPartKind.Barracks;
+        }
+
+        #endregion
+
+        #region 좋은 자리 고르기
+
+        /// <summary>놓으려는 자리의 점수를 매긴다 (방어는 앞, 나머지는 뒤, 서로 돕는 기물 옆).</summary>
+        /// <param name="part">그 자리에 놓았다고 본 기물</param>
+        /// <returns>점수</returns>
+        private float GetScore(PlacedPart part)
+        {
+            float center = part.Position.x + part.Size.x * 0.5f;
+            float score = (IsFront(part.Data) ? -center * FRONT_WEIGHT : center * BACK_WEIGHT) + Random.value * RANDOM_SCORE;
+            foreach (PlacedPart other in layout.Placed)
+            {
+                if (other.Data.IsPlank) continue;
+                if (Helps(part, other)) score += LINK_SCORE;
+                if (Helps(other, part)) score += LINK_SCORE;
+            }
+            return score;
+        }
+
+        /// <summary>앞에서 맞아야 좋은 기물인지 본다 (장갑이거나 부서질 때 발동).</summary>
+        /// <param name="data">기물</param>
+        /// <returns>앞에 둘지</returns>
+        private static bool IsFront(WagonPartData data)
+        {
+            foreach (TriggerAbility ability in data.Abilities) if (ability.Trigger == ETrigger.Broken && ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self) return true;
+            return data.Kind == EWagonPartKind.Armor;
+        }
+
+        /// <summary>범위 패시브나 능력이 상대 기물에 닿는지 본다.</summary>
+        /// <param name="giver">주는 기물</param>
+        /// <param name="receiver">받는 기물</param>
+        /// <returns>돕는지</returns>
+        private bool Helps(PlacedPart giver, PlacedPart receiver)
+        {
+            foreach (PassiveAbility passive in giver.Data.Passives) if (IsNear(passive.Area) && passive.Affects(giver, receiver, layout.Board)) return true;
+            foreach (TriggerAbility ability in giver.Data.Abilities)
+            {
+                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && layout.Board.IsInArea(giver, receiver, ability.TargetArea)) return true;
+                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && layout.Board.IsInArea(giver, receiver, ability.TriggerArea)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>자리에 따라 닿는 기물이 달라지는 범위인지 본다.</summary>
+        /// <param name="area">범위</param>
+        /// <returns>자기 자신과 전체가 아닌지</returns>
+        private static bool IsNear(ENeighborArea area)
+        {
+            return area != ENeighborArea.Self && area != ENeighborArea.All && area != ENeighborArea.Enemies;
         }
 
         /// <summary>기물을 놓을 수 있는 자리와 회전을 모두 모은다.</summary>
@@ -254,5 +263,7 @@ namespace PieceEditor
             layout.AddToStorage(piece);
             layout.TryInstall(layout.Storage.Count - 1, spot.position, spot.rotation);
         }
+
+        #endregion
     }
 }

@@ -8,7 +8,7 @@ using WagonSystem;
 
 namespace UISystem
 {
-    // 준비 화면 오른쪽 상점, 상인 요새에 실린 3D 기물 위에 투명한 진열 블록을 겹쳐 누르거나 끌어 놓으면 사고, 마우스를 올리면 툴팁을 띄우며, 꼬리 방울 팻말을 누르면 다시 뽑고 거북 위에 기물을 놓으면 판다 (PrepState가 직접 부른다)
+    // 준비 화면 오른쪽 상점, 상인 요새에 실린 3D 기물 위에 투명한 진열 블록을 겹쳐 누르거나 끌어 놓으면 사고, 우클릭하면 잠그고, 마우스를 올리면 툴팁을 띄우며, 꼬리 방울 팻말을 누르면 다시 뽑고 거북 위에 기물을 놓으면 판다 (PrepState가 직접 부른다)
     public class RunShopUI : MonoBehaviour
     {
         [SerializeField] private Button rerollButton;
@@ -26,6 +26,7 @@ namespace UISystem
         private const float SELL_HOVER_SCALE = 1.3f;   // 거북 위에 들고 있을 때 판매 팻말이 커지는 비율
 
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
+        public IReadOnlyList<PartBlockView> Blocks => blocks;   // 팔려서 꺼진 블록 포함
         private bool dragging;   // 진열 기물을 끄는 중인지
 
         public event Action<PartBlockView> OnOfferBeginDragged;
@@ -35,23 +36,26 @@ namespace UISystem
 
         private RunShop shop;
 
+        #region 준비와 정리
+
         /// <summary>진열 블록를 만들고 버튼을 구독한다.</summary>
         private void Awake()
         {
             view = Camera.main;
             for (int i = 0; i < RunShop.OFFER_COUNT; i++) blocks.Add(CreateBlock(i));
-            rerollButton.onClick.AddListener(HandleReroll);
+            rerollButton.onClick.AddListener(Reroll);
             HideSellHint();
         }
 
         /// <summary>버튼·블록·상점 구독을 푼다.</summary>
         private void OnDestroy()
         {
-            rerollButton.onClick.RemoveListener(HandleReroll);
+            rerollButton.onClick.RemoveListener(Reroll);
             if (shop != null) shop.OnChanged -= Refresh;
             foreach (PartBlockView block in blocks)
             {
                 block.OnClicked -= HandleClicked;
+                block.OnRightClicked -= HandleRightClicked;
                 block.OnHoverEntered -= HandleHoverEntered;
                 block.OnHoverExited -= HandleHoverExited;
                 block.OnBeginDragged -= HandleBeginDrag;
@@ -81,6 +85,10 @@ namespace UISystem
             }
         }
 
+        #endregion
+
+        #region 상점 보여 주기
+
         /// <summary>그릴 상점을 받아 창을 띄운다.</summary>
         /// <param name="target">상점</param>
         public void Show(RunShop target)
@@ -90,6 +98,75 @@ namespace UISystem
             shop.OnChanged += Refresh;
             gameObject.SetActive(true);
             Refresh();
+        }
+
+        /// <summary>진열 블록을 다시 그린다 (팔린 칸은 비우고, 골드가 모자라면 흐리게, 할인이면 원래 값에 줄을 긋는다).</summary>
+        private void Refresh()
+        {
+            tooltip.Hide();
+            merchant.Show(shop.Offers);
+            rerollButton.interactable = shop.CanReroll;
+            rerollText.text = $"다시 뽑기 {RunShop.REROLL_COST}G";
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                WagonPartData data = i < shop.Offers.Count ? shop.Offers[i] : null;
+                blocks[i].gameObject.SetActive(data != null);
+                if (data == null) continue;
+                int price = shop.PriceOf(i);
+                blocks[i].Show(data, price < data.Price ? $"<color=#9AA3B5><s>{data.Price}G</s></color> <color=#7CFF8A>{price}G</color>" : $"<color=#FFD54A>{price}G</color>");
+                blocks[i].ShowBadgeOnly();
+                blocks[i].ShowLock(shop.IsLocked(i));
+                blocks[i].SetInteractable(shop.Gold >= price);
+            }
+        }
+
+        /// <summary>블록 하나를 만들고 이벤트를 잇는다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <returns>만든 블록</returns>
+        private PartBlockView CreateBlock(int index)
+        {
+            PartBlockView block = Instantiate(blockPrefab, blockGrid);
+            block.Tag = index;
+            block.OnClicked += HandleClicked;
+            block.OnRightClicked += HandleRightClicked;
+            block.OnHoverEntered += HandleHoverEntered;
+            block.OnHoverExited += HandleHoverExited;
+            block.OnBeginDragged += HandleBeginDrag;
+            block.OnDragged += HandleDrag;
+            block.OnEndDragged += HandleEndDrag;
+            return block;
+        }
+
+        /// <summary>판 기물의 모형을 상인이 궤짝에 넣게 한다.</summary>
+        /// <param name="model">모형, 없으면 null</param>
+        public void TakeIn(Transform model)
+        {
+            if (model != null) merchant.TakeIn(model);
+        }
+
+        #endregion
+
+        #region 사고팔기
+
+        /// <summary>진열 기물을 사서 창고 맨 뒤에 넣는다.</summary>
+        /// <param name="index">진열 칸 번호</param>
+        /// <returns>샀는지</returns>
+        public bool TryBuy(int index)
+        {
+            if (!shop.TryBuy(index)) return false;
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
+            return true;
+        }
+
+        /// <summary>마차에서 든 기물이나 창고 기물을 판다.</summary>
+        /// <param name="placed">마차에서 든 기물, 창고 기물이면 null</param>
+        /// <param name="storageIndex">창고 기물이면 창고 번호</param>
+        /// <returns>팔았는지</returns>
+        public bool Sell(PlacedPart placed, int storageIndex)
+        {
+            bool sold = placed != null ? shop.TrySell(placed) : shop.TrySellStored(storageIndex);
+            if (sold) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
+            return sold;
         }
 
         /// <summary>화면 좌표가 기물을 파는 자리 위인지 확인한다.</summary>
@@ -123,73 +200,60 @@ namespace UISystem
             sellSign.localScale = Vector3.one * (hovered ? SELL_HOVER_SCALE : 1f);
         }
 
-        /// <summary>마차에서 든 기물이나 창고 기물을 판다.</summary>
-        /// <param name="placed">마차에서 든 기물, 창고 기물이면 null</param>
-        /// <param name="storageIndex">창고 기물이면 창고 번호</param>
-        /// <returns>팔았는지</returns>
-        public bool Sell(PlacedPart placed, int storageIndex)
+        /// <summary>클릭 소리를 내고 진열 기물을 잠그거나 푼다.</summary>
+        /// <param name="block">진열 블록</param>
+        public void ToggleLock(PartBlockView block)
         {
-            bool sold = placed != null ? shop.TrySell(placed) : shop.TrySellStored(storageIndex);
-            if (sold) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
-            return sold;
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            shop.ToggleLock(block.Tag);
         }
 
-        /// <summary>판 기물의 모형을 상인이 궤짝에 넣게 한다.</summary>
-        /// <param name="model">모형, 없으면 null</param>
-        public void TakeIn(Transform model)
+        /// <summary>클릭 소리를 내고 진열을 다시 뽑아 상인의 방울을 흔든다.</summary>
+        public void Reroll()
         {
-            if (model != null) merchant.TakeIn(model);
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            if (shop.TryReroll()) merchant.RingBell();
         }
 
-        /// <summary>진열 기물을 사서 창고 맨 뒤에 넣는다.</summary>
-        /// <param name="index">진열 칸 번호</param>
-        /// <returns>샀는지</returns>
-        public bool TryBuy(int index)
+        #endregion
+
+        #region 패드로 고르기
+
+        public Vector2 SellPosition => sellSign.position;   // 판매 팻말의 화면 좌표
+
+        /// <summary>고른 블록에 테두리와 툴팁을 띄우고 나머지는 끈다.</summary>
+        /// <param name="target">고른 블록, 없으면 null</param>
+        public void Focus(PartBlockView target)
         {
-            if (!shop.TryBuy(index)) return false;
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
-            return true;
+            foreach (PartBlockView block in blocks) block.ShowFocus(block == target);
+            if (target != null) HandleHoverEntered(target);
+            else HandleHoverExited(null);
         }
 
-        /// <summary>진열 블록을 다시 그린다 (팔린 칸은 비우고, 골드가 모자라면 흐리게).</summary>
-        private void Refresh()
+        /// <summary>든 진열 기물을 거북 위에서 숨긴다.</summary>
+        /// <param name="index">진열 칸 번호, 음수면 모두 보인다</param>
+        public void SetHeld(int index)
         {
-            tooltip.Hide();
-            merchant.Show(shop.Offers);
-            rerollButton.interactable = shop.CanReroll;
-            rerollText.text = $"다시 뽑기 {RunShop.REROLL_COST}G";
-            for (int i = 0; i < blocks.Count; i++)
-            {
-                WagonPartData data = i < shop.Offers.Count ? shop.Offers[i] : null;
-                blocks[i].gameObject.SetActive(data != null);
-                if (data == null) continue;
-                blocks[i].Show(data, $"<color=#FFD54A>{data.Price}G</color>");
-                blocks[i].ShowBadgeOnly();
-                blocks[i].SetInteractable(shop.Gold >= data.Price);
-            }
+            merchant.SetHeld(index);
         }
 
-        /// <summary>블록 하나를 만들고 이벤트를 잇는다.</summary>
-        /// <param name="index">진열 칸 번호</param>
-        /// <returns>만든 블록</returns>
-        private PartBlockView CreateBlock(int index)
-        {
-            PartBlockView block = Instantiate(blockPrefab, blockGrid);
-            block.Tag = index;
-            block.OnClicked += HandleClicked;
-            block.OnHoverEntered += HandleHoverEntered;
-            block.OnHoverExited += HandleHoverExited;
-            block.OnBeginDragged += HandleBeginDrag;
-            block.OnDragged += HandleDrag;
-            block.OnEndDragged += HandleEndDrag;
-            return block;
-        }
+        #endregion
+
+        #region 마우스 입력
 
         /// <summary>누른 블록을 산다.</summary>
         /// <param name="block">누른 블록</param>
         private void HandleClicked(PartBlockView block)
         {
             TryBuy(block.Tag);
+        }
+
+        /// <summary>우클릭한 블록의 기물을 잠그거나 푼다.</summary>
+        /// <param name="block">우클릭한 블록</param>
+        private void HandleRightClicked(PartBlockView block)
+        {
+            if (dragging) return;   // 끄는 중 우클릭은 회전이다
+            ToggleLock(block);
         }
 
         /// <summary>끄는 진열 기물을 거북 위에서 숨기고 알린다.</summary>
@@ -232,17 +296,13 @@ namespace UISystem
         }
 
         /// <summary>툴팁을 닫는다.</summary>
-        /// <param name="block">마우스가 나간 블록</param>
+        /// <param name="block">마우스가 나간 블록, 패드로 고른 것을 풀 때는 null</param>
         private void HandleHoverExited(PartBlockView block)
         {
             tooltip.Hide();
             if (!dragging) OnOfferHovered?.Invoke(null);
         }
 
-        /// <summary>진열을 다시 뽑고 상인의 방울을 흔든다.</summary>
-        private void HandleReroll()
-        {
-            if (shop.TryReroll()) merchant.RingBell();
-        }
+        #endregion
     }
 }

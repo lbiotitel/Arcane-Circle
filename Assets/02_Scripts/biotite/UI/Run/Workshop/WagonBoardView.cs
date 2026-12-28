@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using WagonSystem;
 
@@ -12,7 +13,7 @@ namespace UISystem
         private const float HELD_LIFT = 0.4f;      // 격자 밖에서 든 기물이 바닥에서 뜨는 높이 (m)
         private const float PLATE_HEIGHT = 0.04f;  // 모형 아래 깔리는 칸 판 두께 (m)
 
-        [SerializeField] private RunnerWagon wagon;
+        [SerializeField] private WagonController wagonController;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Material boardMaterial;   // 반투명 무광 재질, 색은 칸마다 입힌다
 
@@ -21,6 +22,9 @@ namespace UISystem
         private readonly List<Renderer> tiles = new List<Renderer>();
         private Transform tileRoot;
         private bool showsEmpty;   // 바닥이 없는 칸도 보일지 (판자를 끄는 동안만)
+
+        [SerializeField] private Color cursorColor = new Color(1f, 1f, 1f, 0.55f);   // 패드로 고른 칸
+        private Renderer cursorTile;   // 처음 고를 때 만든다
 
         [SerializeField] private Color reachColor = new Color(0.4f, 1f, 0.45f, 0.35f);      // 효과가 닿는 칸
         [SerializeField] private Color receiverColor = new Color(0.05f, 0.85f, 0.15f, 1f);    // 효과를 받는 기물
@@ -31,6 +35,8 @@ namespace UISystem
         [SerializeField] private Material outlineMaterial;
         private readonly List<PieceOutline> outlines = new List<PieceOutline>();
         private int outlineCount;   // 켜진 아웃라인 수
+
+        [SerializeField] private StarView starView;   // 볼 기물의 별 칸에 띄우는 별 그림
 
         [SerializeField] private Color validColor = new Color(0.4f, 1f, 0.45f, 0.45f);
         [SerializeField] private Color invalidColor = new Color(1f, 0.3f, 0.3f, 0.45f);
@@ -45,6 +51,8 @@ namespace UISystem
         private WagonLayout layout;
         private MaterialPropertyBlock block;
 
+        #region 준비와 정리
+
         /// <summary>그릴 조립 모델을 받아 차체 아래에 타일·유령 부모와 격자 타일을 만든다.</summary>
         /// <param name="target">마차 조립 모델</param>
         public void Bind(WagonLayout target)
@@ -57,12 +65,29 @@ namespace UISystem
             {
                 for (int x = 0; x < layout.GridSize.x; x++)
                 {
-                    Vector3 position = WagonGrid.CellToLocal(layout, new Vector2(x, y), wagon.DeckTop + TILE_HEIGHT);
+                    Vector3 position = WagonGrid.CellToLocal(layout, new Vector2(x, y), wagonController.DeckTop + TILE_HEIGHT);
                     tiles.Add(CreateBox(tileRoot, position, new Vector3(WagonGrid.CELL_SIZE * 0.9f, TILE_HEIGHT, WagonGrid.CELL_SIZE * 0.9f)));
                 }
             }
             SetVisible(false);
         }
+
+        /// <summary>켜진 아웃라인을 그리고 별을 흔들리는 마차의 칸에 맞춘다.</summary>
+        private void LateUpdate()
+        {
+            starView.Follow(this);
+            for (int i = 0; i < outlineCount; i++) outlines[i].Draw();
+        }
+
+        /// <summary>아웃라인 재질을 지운다.</summary>
+        private void OnDestroy()
+        {
+            foreach (PieceOutline outline in outlines) outline.Dispose();
+        }
+
+        #endregion
+
+        #region 바닥 칸 그리기
 
         /// <summary>효과 표시를 지우고 타일을 바닥·빈 칸에 맞춰 다시 칠한 뒤 합체 짝만 금색으로 남긴다 (빈 칸은 판자를 끌 때만 보인다).</summary>
         public void Refresh()
@@ -70,12 +95,13 @@ namespace UISystem
             for (int i = 0; i < tiles.Count; i++)
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
-                bool deck = layout.IsDeck(cell);
+                bool deck = layout.Board.IsDeck(cell);
                 tiles[i].gameObject.SetActive(deck || showsEmpty);
                 Paint(tiles[i], deck ? deckColor : emptyColor);
             }
             foreach (PieceOutline outline in outlines) outline.Hide();
             outlineCount = 0;
+            starView.Hide();
             foreach (PlacedPart part in fusable) Outline(part, fusionColor, fusionColor);
         }
 
@@ -95,46 +121,16 @@ namespace UISystem
             Refresh();
         }
 
-        /// <summary>효과가 닿는 칸을 칠하고 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
-        /// <param name="links">기물의 연결</param>
-        /// <param name="source">기준 기물, 끄는 중이면 유령 모형에 켠다</param>
-        public void ShowLinks(PieceLinks links, PlacedPart source)
+        /// <summary>격자 타일을 보이거나 숨기고, 숨길 때는 유령과 효과 표시도 지운다.</summary>
+        /// <param name="visible">보일지</param>
+        public void SetVisible(bool visible)
         {
+            if (tileRoot == null) return;
+            tileRoot.gameObject.SetActive(visible);
+            if (visible) return;
+            showsEmpty = false;
+            HideGhost();
             Refresh();
-            foreach (Vector2Int cell in links.Cells) PaintTile(cell, reachColor);
-            Outline(source, sourceColor, sourceColor);
-            foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
-            foreach (PlacedPart part in links.Givers)
-            {
-                if (part.Data.Kind == EWagonPartKind.Plank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
-                else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
-            }
-        }
-
-
-        /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>
-        /// <param name="part">기물</param>
-        /// <param name="main">색</param>
-        /// <param name="swap">번갈아 보일 색</param>
-        private void Outline(PlacedPart part, Color main, Color swap)
-        {
-            RunnerPart body = wagon.FindBody(part);
-            Transform model = body != null ? body.transform : part.Layout == null && ghostModel != null ? ghostModel.transform : null;
-            if (model == null) return;
-            if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
-            outlines[outlineCount++].Show(model, main, swap);
-        }
-
-        /// <summary>켜진 아웃라인을 그린다.</summary>
-        private void LateUpdate()
-        {
-            for (int i = 0; i < outlineCount; i++) outlines[i].Draw();
-        }
-
-        /// <summary>아웃라인 재질을 지운다.</summary>
-        private void OnDestroy()
-        {
-            foreach (PieceOutline outline in outlines) outline.Dispose();
         }
 
         /// <summary>칸의 타일에 색을 입힌다.</summary>
@@ -155,18 +151,6 @@ namespace UISystem
             return false;
         }
 
-        /// <summary>격자 타일을 보이거나 숨기고, 숨길 때는 유령과 효과 표시도 지운다.</summary>
-        /// <param name="visible">보일지</param>
-        public void SetVisible(bool visible)
-        {
-            if (tileRoot == null) return;
-            tileRoot.gameObject.SetActive(visible);
-            if (visible) return;
-            showsEmpty = false;
-            HideGhost();
-            Refresh();
-        }
-
         /// <summary>화면 좌표를 바닥 평면에 비춰, 감싸는 크기 가운데 기준 왼쪽 위 칸을 구한다.</summary>
         /// <param name="screenPosition">화면 좌표</param>
         /// <param name="size">기물 감싸는 크기</param>
@@ -175,10 +159,76 @@ namespace UISystem
         public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
         {
             cell = default;
-            if (!WagonGrid.TryGetCellPoint(layout, wagon.Body, wagon.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
+            if (!WagonGrid.TryGetCellPoint(layout, wagonController.ModelRoot, wagonController.DeckTop, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }
+
+        #endregion
+
+        #region 패드로 고른 칸
+
+        /// <summary>고른 칸에 밝은 타일을 얹는다.</summary>
+        /// <param name="cell">격자 칸</param>
+        public void ShowCursor(Vector2Int cell)
+        {
+            if (cursorTile == null) cursorTile = CreateBox(tileRoot, Vector3.zero, new Vector3(WagonGrid.CELL_SIZE, TILE_HEIGHT, WagonGrid.CELL_SIZE));
+            cursorTile.gameObject.SetActive(true);
+            cursorTile.transform.localPosition = WagonGrid.CellToLocal(layout, cell, wagonController.DeckTop + TILE_HEIGHT * 2f);
+            Paint(cursorTile, cursorColor);
+        }
+
+        /// <summary>고른 칸 표시를 끈다.</summary>
+        public void HideCursor()
+        {
+            if (cursorTile != null) cursorTile.gameObject.SetActive(false);
+        }
+
+        /// <summary>칸 가운데가 화면 어디에 보이는지 구한다.</summary>
+        /// <param name="cell">격자 칸 (소수 가능)</param>
+        /// <returns>화면 좌표</returns>
+        public Vector2 ToScreen(Vector2 cell)
+        {
+            return viewCamera.WorldToScreenPoint(wagonController.ModelRoot.TransformPoint(WagonGrid.CellToLocal(layout, cell, wagonController.DeckTop)));
+        }
+
+        #endregion
+
+        #region 이어진 기물 표시
+
+        /// <summary>효과가 닿는 칸을 칠하고 별을 띄운 뒤 기준 기물은 흰색, 받는 기물과 주는 기물은 각자 색의 아웃라인을 켠다 (둘 다면 번갈아).</summary>
+        /// <param name="links">기물의 연결</param>
+        /// <param name="source">기준 기물, 끄는 중이면 유령 모형에 켠다</param>
+        public void ShowLinks(PieceLinks links, PlacedPart source)
+        {
+            Refresh();
+            foreach (Vector2Int cell in links.Cells) PaintTile(cell, reachColor);
+            starView.Show(links.Stars, links.LitStars);
+            Outline(source, sourceColor, sourceColor);
+            foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
+            foreach (PlacedPart part in links.Givers)
+            {
+                if (part.Data.IsPlank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
+                else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
+            }
+        }
+
+        /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>
+        /// <param name="part">기물</param>
+        /// <param name="main">색</param>
+        /// <param name="swap">번갈아 보일 색</param>
+        private void Outline(PlacedPart part, Color main, Color swap)
+        {
+            PartBody body = wagonController.FindBody(part);
+            Transform model = body != null ? body.transform : !layout.Placed.Contains(part) && ghostModel != null ? ghostModel.transform : null;
+            if (model == null) return;
+            if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
+            outlines[outlineCount++].Show(model, main, swap);
+        }
+
+        #endregion
+
+        #region 드래그 중인 기물
 
         /// <summary>기물 모양대로 칸에 유령을 띄우고 놓을 수 있는지에 따라 칠한다. 모형이 있으면 얇은 칸 판 위에 복셀 모형을, 없으면 상자를 띄운다.</summary>
         /// <param name="cells">차지 칸 (왼쪽 위 기준)</param>
@@ -195,11 +245,11 @@ namespace UISystem
                 if (ghostCells.Count <= i) ghostCells.Add(CreateBox(ghostRoot, Vector3.zero, Vector3.one));
                 ghostCells[i].gameObject.SetActive(true);
                 ghostCells[i].transform.localScale = new Vector3(WagonGrid.CELL_SIZE * 0.92f, height, WagonGrid.CELL_SIZE * 0.92f);
-                ghostCells[i].transform.localPosition = WagonGrid.CellToLocal(layout, position + cells[i], wagon.DeckTop + height * 0.5f);
+                ghostCells[i].transform.localPosition = WagonGrid.CellToLocal(layout, position + cells[i], wagonController.DeckTop + height * 0.5f);
                 Paint(ghostCells[i], valid ? validColor : invalidColor);
             }
             for (int i = cells.Count; i < ghostCells.Count; i++) ghostCells[i].gameObject.SetActive(false);
-            ShowModel(model, WagonGrid.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagon.DeckTop), rotation, valid);
+            ShowModel(model, WagonGrid.CellToLocal(layout, position + (Vector2)(size - Vector2Int.one) * 0.5f, wagonController.DeckTop), rotation, valid);
         }
 
         /// <summary>격자 밖에서도 든 기물을 포인터 아래에 띄운다 (모형이 없으면 상자).</summary>
@@ -209,7 +259,7 @@ namespace UISystem
         public void ShowHeld(Vector2 screenPosition, WagonPartData data, int rotation)
         {
             HideGhost();
-            float height = wagon.DeckTop + HELD_LIFT;
+            float height = wagonController.DeckTop + HELD_LIFT;
             Ray ray = viewCamera.ScreenPointToRay(screenPosition);
             if (!new Plane(Vector3.up, ghostRoot.TransformPoint(Vector3.up * height)).Raycast(ray, out float distance)) return;
             Vector3 point = ghostRoot.InverseTransformPoint(ray.GetPoint(distance));
@@ -261,13 +311,17 @@ namespace UISystem
             foreach (Renderer renderer in ghostModelRenderers) Paint(renderer, valid ? Color.white : invalidModelTint);
         }
 
+        #endregion
+
+        #region 모형 만들기
+
         /// <summary>차체 아래에 빈 부모를 만든다 (차체와 함께 흔들린다).</summary>
         /// <param name="name">이름</param>
         /// <returns>만든 부모</returns>
         private Transform CreateRoot(string name)
         {
             Transform root = new GameObject(name).transform;
-            root.SetParent(wagon.Body, false);
+            root.SetParent(wagonController.ModelRoot, false);
             return root;
         }
 
@@ -298,5 +352,7 @@ namespace UISystem
             block.SetColor("_BaseColor", color);
             renderer.SetPropertyBlock(block);
         }
+
+        #endregion
     }
 }

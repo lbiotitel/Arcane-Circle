@@ -16,11 +16,9 @@ MonoBehaviour:
   displayName: "\uC131\uAE30\uC0AC \uD68C\uB2F9"
   grade: 2
   description: "\uC774\uACF3\uC758 \uBCD1\uC0AC\uAC00 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
-    \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9 4, \uCCB4\uB825 2% \uD68C\uBCF5"
+    \u2605 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9 4, \uCCB4\uB825 2% \uD68C\uBCF5"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: c13649e4abd869f49a14fe88b5a10cf6, type: 3}
   blockIcon: {fileID: 21300000, guid: 294d07605ba398841af709244a7a5b75, type: 3}
@@ -31,24 +29,32 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 1, y: 1}
   hp: 45
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 3
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -56,9 +62,11 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448656
     - rid: 5861278071001448657
@@ -67,15 +75,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 14
     energyCost: 7
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -83,15 +94,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168422
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 8209034390033809074, guid: 268a53f40e2960442b03228bade9f2ce, type: 3}
   unitAttack: {fileID: 11400000, guid: ab131d56e38a2a74c83e0bd696c5e44a, type: 2}
@@ -159,9 +172,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 4
-        toSource: 0
+        isSourceTargeted: 0
     - rid: 5861278071001448657
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -174,7 +187,7 @@ MonoBehaviour:
         amount: 1
         ratio: 0
     - rid: 5861278118620168422
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

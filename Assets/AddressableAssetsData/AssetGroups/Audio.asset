@@ -36,6 +36,13 @@ MonoBehaviour:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 37fc33e722f460c4a8994006d8165729
+    m_Address: Audio/SFX/StartMatching
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 40e0bc3ffaee3e343aaecb6576365bee
     m_Address: Audio/SFX/Skill/Lightning_Cast
     m_ReadOnly: 0
@@ -54,6 +61,21 @@ MonoBehaviour:
     m_Address: Audio/SFX/LootMove
     m_ReadOnly: 0
     m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5940e4715c6c2654aa339d672f61bd23
+    m_Address: Audio/SFX/Click
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    - Title
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 87e4ea2cabb441f429b9fb3dd5450d53
+    m_Address: Audio/BGM/Title
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e

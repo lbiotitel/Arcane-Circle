@@ -15,12 +15,10 @@ MonoBehaviour:
   id: master_workbench
   displayName: "\uC7A5\uC778\uC758 \uC791\uC5C5\uB300"
   grade: 2
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC774 \uD558\uB098\uBFD0\uC774\uBA74:
-    \uADF8 \uAE30\uBB3C\uC758 \uB2A5\uB825 \uC218\uCE58 +60%"
+  description: "\u2605 \uAE30\uBB3C\uC774 \uD558\uB098\uBFD0\uC774\uBA74: \uADF8
+    \uAE30\uBB3C\uC758 \uB2A5\uB825 \uC218\uCE58 +60%"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 1206ca888a6052e4a85acd4f63be3035, type: 3}
   blockIcon: {fileID: 21300000, guid: 9b1988a41a239c0498feb5a25b5cf5c4, type: 3}
@@ -30,15 +28,21 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: 1, y: -1}
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
   hp: 30
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 17
       kind: 0
@@ -51,15 +55,15 @@ MonoBehaviour:
     - rid: 5861278146661711994
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 3258150158794999493, guid: ccba42b0a3c27924a8cf66c734925d40, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711994
-      type: {class: PowerUpEffect, ns: WagonSystem, asm: Game}
+      type: {class: AbilityPowerPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.6

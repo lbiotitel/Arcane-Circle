@@ -15,12 +15,10 @@ MonoBehaviour:
   id: ward_runestone
   displayName: "\uBCF4\uD638\uC758 \uB8EC\uC11D"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uC7A5\uAC11: \uCD5C\uB300 \uCCB4\uB825 +4 (\uD310\uB9C8\uB2E4
+  description: "\u2605 \uC7A5\uAC11: \uCD5C\uB300 \uCCB4\uB825 +4 (\uD310\uB9C8\uB2E4
     \uB204\uC801)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 4d0080ce608cc0a4e90dbce3aa2eed24, type: 3}
   blockIcon: {fileID: 21300000, guid: 8e21543785b03674eb7c7070f6a33e8d, type: 3}
@@ -29,15 +27,20 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 0, y: -1}
+  - {x: 1, y: -1}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 02000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,21 +53,22 @@ MonoBehaviour:
     - rid: 5861278118620168865
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7865502929748651880, guid: 6bb6df242fa724447b3339093b72f472, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168865
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
           modType: 0
           value: 4
         receiver: 0
-        growing: 1
+        isPowerIgnored: 0
+        isGrowing: 1
         condition: 0

@@ -33,7 +33,7 @@ namespace Sim.Tests
         public void Score_TouchingFusionPair_AddsFusionWeight()
         {
             (WagonPartData a, WagonPartData b) = FindPlainPair();
-            WagonLayout layout = wagonData.CreateLayout();
+            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, a, out PlacedPart placedA));
 
             double touching = ScoreWith(layout, b, placedA, true);
@@ -47,22 +47,22 @@ namespace Sim.Tests
         public void TryBestSpot_PrefersFusionPartner()
         {
             (WagonPartData a, WagonPartData b) = FindPlainPair();
-            WagonLayout layout = wagonData.CreateLayout();
+            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, a, out PlacedPart placedA));
 
             Assert.IsTrue(eval.TryBestSpot(layout, b, 1, out Vector2Int position, out int rotation, out _));
             Assert.IsTrue(layout.TryRestore(b, position, rotation));
 
-            Assert.IsTrue(WagonLayout.IsTouching(placedA, layout.Placed[layout.Placed.Count - 1]));
+            Assert.IsTrue(PieceArea.IsTouching(placedA, layout.Placed[layout.Placed.Count - 1]));
         }
 
         // 골드 기물은 남은 판이 많을수록 점수가 높다
         [Test]
         public void Score_GoldPiece_WorthMoreEarly()
         {
-            WagonPartData gold = pieces.Find(piece => piece.RoundGold > 0f && piece.Rules.Count == 0 && piece.Kind != EWagonPartKind.Plank);
+            WagonPartData gold = pieces.Find(piece => piece.RoundGold > 0f && piece.Passives.Count == 0 && piece.Kind != EWagonPartKind.Plank);
             Assume.That(gold, Is.Not.Null, "판마다 골드를 주는 기물이 없음");
-            WagonLayout layout = wagonData.CreateLayout();
+            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, gold, out _));
 
             double early = eval.Score(layout, 1);
@@ -75,7 +75,7 @@ namespace Sim.Tests
         [Test]
         public void Score_EmptyDeck_SpaceCapped()
         {
-            WagonLayout layout = wagonData.CreateLayout();
+            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
             Assume.That(BoardEval.CountDeck(layout, out _), Is.GreaterThan(weights.SpaceCap));
 
             Assert.AreEqual(weights.Space * weights.SpaceCap, eval.Score(layout, 1), 1e-6d);
@@ -86,7 +86,7 @@ namespace Sim.Tests
         public void PlayPrep_SeveralRounds_SpendsAndPlaces()
         {
             FactionData faction = LoadAll<FactionData>().Find(data => data.Starters.Count > 0);
-            RunContext context = new RunContext { Map = map, WagonData = wagonData, Pieces = pieces, Layout = wagonData.CreateLayout(), Wallet = new CurrencyContainer() };
+            RunContext context = new RunContext { Map = map, WagonData = wagonData, Pieces = pieces, Layout = wagonData.CreateLayout(new EffectBank()), Wallet = new CurrencyContainer() };
             context.Deck = new RunDeck(pieces, map);
             context.Layout.Reset(context.Deck.Begin(faction));
             context.Shop = new RunShop(context.Deck, context.Wallet, context.Layout);
@@ -156,7 +156,7 @@ namespace Sim.Tests
         /// <returns>단순한 기물인지</returns>
         private static bool IsPlain(WagonPartData piece)
         {
-            return piece.Rules.Count == 0 && piece.RoundGold == 0f && piece.GetCells(0).Count == 1 && piece.Kind != EWagonPartKind.Plank && !piece.IsTower;
+            return piece.Passives.Count == 0 && piece.RoundGold == 0f && piece.GetCells(0).Count == 1 && piece.Kind != EWagonPartKind.Plank && !piece.IsTower;
         }
 
         /// <summary>기물을 놓을 수 있는 첫 칸에 놓는다.</summary>
@@ -198,7 +198,7 @@ namespace Sim.Tests
                         continue;
                     }
                     PlacedPart added = layout.Placed[layout.Placed.Count - 1];
-                    if (WagonLayout.IsTouching(added, other) == touching)
+                    if (PieceArea.IsTouching(added, other) == touching)
                     {
                         double score = eval.Score(layout, 1);
                         layout.TryRemove(added);

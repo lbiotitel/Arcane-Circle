@@ -21,7 +21,7 @@ namespace Combat
                 amount *= context.CritDamage;
             }
             bool isKnockback = Random.value < context.KnockbackChance;
-            return new DamageResult(amount, isCritical, isKnockback);
+            return new DamageResult(amount, isCritical, isKnockback, context.Attacker, context.IsStatus, context.Kind, context.HitWeight);
         }
     }
 }

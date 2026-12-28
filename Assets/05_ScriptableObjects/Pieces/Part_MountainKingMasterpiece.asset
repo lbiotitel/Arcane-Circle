@@ -15,12 +15,10 @@ MonoBehaviour:
   id: mountain_king_masterpiece
   displayName: "\uC0B0\uC655\uC758 \uAC78\uC791"
   grade: 4
-  description: "\uB9DE\uB2FF\uC740 \uAC00\uC7A5 \uBE44\uC2FC \uD3EC\uD0D1: \uB2A5\uB825\uC744
-    2\uBC88 \uBC1C\uB3D9 ; \uB9DE\uB2FF\uC740 \uB8EC\uC11D: \uB204\uC801 +100%"
+  description: "\u2605 \uAC00\uC7A5 \uBE44\uC2FC \uD3EC\uD0D1: \uB2A5\uB825\uC744
+    2\uBC88 \uBC1C\uB3D9 ; \u2605 \uB8EC\uC11D: \uB204\uC801 +100%"
   price: 10
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 7b243b5e87741454e8a93cca2fdc4658, type: 3}
   blockIcon: {fileID: 21300000, guid: aef0fed84a1baee4eacb37abb2c2e0cf, type: 3}
@@ -31,15 +29,20 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 1}
   hp: 50
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 06000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,17 +53,45 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278146661712000
+  - area: 0
+    kinds: 01000000
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 1
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278188686016645
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7369868187293752635, guid: 603ad7cbdb12bbc4b9473f8d6f437dd6, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661712000
-      type: {class: PowerUpEffect, ns: WagonSystem, asm: Game}
+      type: {class: AbilityPowerPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         ratio: 1
+    - rid: 5861278188686016645
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      data:
+        stat:
+          type: 66
+          modType: 0
+          value: 1
+        receiver: 0
+        isPowerIgnored: 1
+        isGrowing: 0
+        condition: 0

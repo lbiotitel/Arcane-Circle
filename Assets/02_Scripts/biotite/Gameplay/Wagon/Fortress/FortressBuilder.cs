@@ -10,7 +10,7 @@ namespace WagonSystem
         private const float SIT_CLEARANCE = 0.03f;    // 앉았을 때 몸통과 땅 사이 틈 (m)
 
         private static readonly Vector2Int[] railSides = { Vector2Int.left, Vector2Int.right, Vector2Int.up };   // 난간을 놓을 변 (좌·우·뒤, 앞은 시야를 위해 비움)
-        private const float RAIL_INSET = 0.5f - 1f / 12f;   // 칸 가운데에서 난간까지 거리 (칸)
+        public const float RAIL_INSET = 0.5f - 1f / 12f;    // 칸 가운데에서 난간까지 거리 (칸)
 
         private const float GATE_MIN_WIDTH = 0.65f;   // 어깨 사이가 이보다 좁으면 어깨 밑으로 낸다 (m)
         private const float GATE_OVERLAP = 0.1f;      // 어깨 밑 문틀이 어깨에 묻혀도 되는 높이 (m)
@@ -19,6 +19,8 @@ namespace WagonSystem
         private FortressData data;     // 지금 만드는 요새
         private WagonLayout layout;    // 지금 만드는 조립 모델
         private Transform root;        // 만든 모형의 부모
+
+        #region 바닥과 난간
 
         /// <summary>조립 모델의 바닥에 맞춰 요새 전체를 만든다 (기물은 만들지 않는다).</summary>
         /// <param name="fortress">요새 겉모습</param>
@@ -33,20 +35,21 @@ namespace WagonSystem
             data = fortress;
             layout = wagonLayout;
             root = parent;
-            HashSet<Vector2Int> cells = new HashSet<Vector2Int>(layout.Chassis);
-            foreach (Vector2Int cell in layout.Chassis) BuildDeckTile(cell);
+            HashSet<Vector2Int> cells = new HashSet<Vector2Int>(layout.Board.Chassis);
+            foreach (Vector2Int cell in layout.Board.Chassis) BuildDeckTile(cell);
             List<(PlacedPart part, Transform model)> planks = new List<(PlacedPart part, Transform model)>();
             foreach (PlacedPart part in layout.Placed)
             {
-                if (part.Data.Kind != EWagonPartKind.Plank) continue;
+                if (!part.Data.IsPlank) continue;
                 foreach (Vector2Int offset in part.Cells) cells.Add(part.Position + offset);
                 BuildPlank(part, planks);
             }
             BuildRails(cells);
             (Rect deck, float reach) = Measure(cells);
-            float bottom = data.DeckTop - FortressData.HeightOf(data.DeckModel) - FortressData.HeightOf(data.HullModel);
+            float bottom = data.HullBottom;
             BuildHull(deck, bottom);
-            return new FortressFrame(deck, reach, bottom - SIT_CLEARANCE, BuildDrive(deck, wagon, traveled), BuildGate(deck, bottom, frontSide), planks);
+            FortressDrive drive = FortressDrive.Create(data, root, wagon, deck, traveled);
+            return new FortressFrame(deck, reach, bottom - SIT_CLEARANCE, drive, BuildGate(deck, bottom, frontSide), planks);
         }
 
         /// <summary>바닥 한 칸을 깐다.</summary>
@@ -54,7 +57,7 @@ namespace WagonSystem
         /// <returns>만든 바닥</returns>
         private Transform BuildDeckTile(Vector2Int cell)
         {
-            return SpawnTrim(data.DeckModel, CellToLocal(cell, data.DeckTop - FortressData.HeightOf(data.DeckModel)), 0f);
+            return SpawnTrim(data.DeckModel, CellToLocal(cell, data.DeckBottom), 0f);
         }
 
         /// <summary>판자 모형을 차지 칸 가운데에 회전에 맞춰 깔고, 모형이 없으면 칸마다 기본 바닥을 깐다.</summary>
@@ -81,6 +84,10 @@ namespace WagonSystem
                     if (!cells.Contains(cell + side)) SpawnTrim(data.RailModel, CellToLocal(cell + (Vector2)side * RAIL_INSET, data.DeckTop), side.x != 0 ? 90f : 0f);
         }
 
+        #endregion
+
+        #region 몸통과 옆문
+
         /// <summary>바닥 바깥 둘레와 마부 자리에서 바닥 끝까지 거리를 잰다.</summary>
         /// <param name="cells">바닥 칸 전부</param>
         /// <returns>둘레 (x는 좌우, y는 앞뒤, m)와 거리 (m)</returns>
@@ -106,22 +113,8 @@ namespace WagonSystem
         private void BuildHull(Rect deck, float bottom)
         {
             SpawnTrim(data.HullModel, Vector3.up * bottom, 0f);
-            if (data.FrontModel != null) SpawnTrim(data.FrontModel, new Vector3(deck.center.x, bottom, deck.yMax - FortressData.BoundsOf(data.FrontModel).min.z), 0f);
-            if (data.BackModel != null) SpawnTrim(data.BackModel, new Vector3(deck.center.x, bottom, deck.yMin - FortressData.BoundsOf(data.BackModel).max.z), 0f);
-        }
-
-        /// <summary>양옆에 다리나 큰 바퀴, 수정을 단다.</summary>
-        /// <param name="deck">바닥 바깥 둘레 (x는 좌우, y는 앞뒤, m)</param>
-        /// <param name="wagon">마차 루트</param>
-        /// <param name="traveled">지금까지 간 거리 (m)</param>
-        /// <returns>요새를 움직이는 것</returns>
-        private FortressDrive BuildDrive(Rect deck, Transform wagon, float traveled)
-        {
-            GameObject item = new GameObject("Drive");
-            item.transform.SetParent(root, false);
-            FortressDrive drive = FortressDrive.Attach(item, data);
-            drive.Init(data, wagon, deck, traveled);
-            return drive;
+            if (data.FrontModel != null) SpawnTrim(data.FrontModel, new Vector3(deck.center.x, bottom, data.FrontTrimZ(deck.yMax)), 0f);
+            if (data.BackModel != null) SpawnTrim(data.BackModel, new Vector3(deck.center.x, bottom, data.BackTrimZ(deck.yMin)), 0f);
         }
 
         /// <summary>상대 쪽 옆면 밑, 어깨 사이 가장 넓은 틈에 문을 자리에 맞춰 줄여 세우고 다리 바깥까지 발판을 잇는다.</summary>
@@ -135,9 +128,9 @@ namespace WagonSystem
             Vector3 size = FortressData.BoundsOf(data.GateModel).size;
             float spacing = (deck.height - data.ShoulderInset * 2f) / (data.Pairs - 1);
             float gap = spacing - shoulder.size.z;
-            bool under = gap < GATE_MIN_WIDTH;   // 어깨 사이가 좁으면 어깨 밑으로 낮게 낸다
-            float width = under ? 1f : Mathf.Min(1f, gap / size.x);
-            float height = under ? Mathf.Min(1f, (data.HipHeight - shoulder.extents.y - bottom + GATE_OVERLAP) / size.y) : 1f;
+            bool isUnderShoulder = gap < GATE_MIN_WIDTH;   // 어깨 사이가 좁으면 어깨 밑으로 낮게 낸다
+            float width = isUnderShoulder ? 1f : Mathf.Min(1f, gap / size.x);
+            float height = isUnderShoulder ? Mathf.Min(1f, (data.HipHeight - shoulder.extents.y - bottom + GATE_OVERLAP) / size.y) : 1f;
             float wall = side * FortressData.BoundsOf(data.HullModel).extents.x;
             float edge = side < 0f ? deck.xMin : deck.xMax;
             float z = deck.center.y + (data.Pairs % 2 == 0 ? 0f : spacing * 0.5f);
@@ -154,6 +147,10 @@ namespace WagonSystem
             gate.Init(doorPivot, rampPivot, length);
             return gate;
         }
+
+        #endregion
+
+        #region 모형 놓기
 
         /// <summary>문에서 움직일 부분의 축을 만들고 그 아래에 모형을 단다.</summary>
         /// <param name="frame">문틀</param>
@@ -192,5 +189,7 @@ namespace WagonSystem
         {
             return WagonGrid.CellToLocal(layout, cell, height);
         }
+
+        #endregion
     }
 }

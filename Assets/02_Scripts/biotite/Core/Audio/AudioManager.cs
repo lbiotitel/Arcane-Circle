@@ -70,6 +70,22 @@ namespace AudioSystem
             uiSource.volume = volume;
         }
 
+        /// <summary>배경음을 처음부터 반복 재생한다.</summary>
+        /// <param name="key">배경음 클립 주소</param>
+        public void PlayBgm(string key)
+        {
+            if (!TryGetClip(key, out AudioClip clip)) return;
+            bgmSource.clip = clip;
+            bgmSource.Play();
+        }
+
+        /// <summary>배경음을 멈추고 클립을 놓는다.</summary>
+        public void StopBgm()
+        {
+            bgmSource.Stop();
+            bgmSource.clip = null;
+        }
+
         /// <summary>효과음을 쉬는 소스에서 랜덤 피치로 한 번 재생한다. 같은 클립은 최소 간격 안이거나 동시 재생 한도면 건너뛴다.</summary>
         /// <param name="key">효과음 클립 주소</param>
         public void PlaySfx(string key)
@@ -83,6 +99,13 @@ namespace AudioSystem
             source.clip = clip;
             source.Play();
             lastSfxStart[clip] = now;
+        }
+
+        /// <summary>인터페이스 소리를 원래 음높이로 한 번 재생한다.</summary>
+        /// <param name="key">인터페이스 소리 클립 주소</param>
+        public void PlayUi(string key)
+        {
+            if (TryGetClip(key, out AudioClip clip)) uiSource.PlayOneShot(clip);
         }
 
         /// <summary>같은 클립을 재생 중인 효과음 소스 수를 센다.</summary>

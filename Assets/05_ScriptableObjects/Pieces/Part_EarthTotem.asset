@@ -15,13 +15,10 @@ MonoBehaviour:
   id: earth_totem
   displayName: "\uB300\uC9C0 \uD1A0\uD15C"
   grade: 1
-  description: "\uAC19\uC740 \uC904 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300
-    \uCCB4\uB825 +15% ; 8\uCD08\uB9C8\uB2E4: \uAC19\uC740 \uC904 \uAE30\uBB3C\uC5D0
-    \uBCF4\uD638\uB9C9 4"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300 \uCCB4\uB825
+    +15% ; 8\uCD08\uB9C8\uB2E4: \u2605 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9 4"
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: e49cd42d2517585409a161d649df65d3, type: 3}
   blockIcon: {fileID: 21300000, guid: 6159b544a47bcc94b9374721cb18a552, type: 3}
@@ -30,15 +27,21 @@ MonoBehaviour:
   tags: 03000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -2, y: 0}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
   hp: 25
   stats: []
-  rules:
-  - area: 2
+  passives:
+  - area: 0
     kinds: 08000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -55,31 +58,36 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 8
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 2
+    targetArea: 0
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448695
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 4769230862227492199, guid: af82518e7ba20de4c8b2143bc4fd642a, type: 3}
   references:
@@ -97,14 +105,15 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 4
-        toSource: 0
+        isSourceTargeted: 0
     - rid: 5861278118620168697
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
           modType: 1
           value: 0.15
         receiver: 1
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

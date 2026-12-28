@@ -16,7 +16,6 @@ namespace Sim
         private readonly ScoreWeights weights;
         private readonly HashSet<(WagonPartData, WagonPartData)> fusionPairs = new HashSet<(WagonPartData, WagonPartData)>();   // 맞닿으면 합체가 되는 두 재료
         private readonly Dictionary<WagonPartData, List<int>> rotations = new Dictionary<WagonPartData, List<int>>();          // 기물마다 살펴볼 회전
-        private readonly List<(PlacedPart giver, PieceRule rule)> ruleBuffer = new List<(PlacedPart giver, PieceRule rule)>();
 
         /// <summary>가치표·가중치·합체 목록으로 만든다.</summary>
         /// <param name="values">기물 가치표</param>
@@ -155,11 +154,11 @@ namespace Sim
                 for (int y = 0; y < layout.GridSize.y; y++)
                 {
                     Vector2Int cell = new Vector2Int(x, y);
-                    if (!layout.IsDeck(cell))
+                    if (!layout.Board.IsDeck(cell))
                     {
                         continue;
                     }
-                    if (layout.GetTopAt(cell) != null)
+                    if (layout.Board.GetTopAt(cell) != null)
                     {
                         used++;
                     }
@@ -180,9 +179,8 @@ namespace Sim
             int links = 0;
             foreach (PlacedPart part in layout.Placed)
             {
-                ruleBuffer.Clear();
-                layout.GetReceivedRules(part, ruleBuffer);
-                links += ruleBuffer.Count;
+                foreach ((PlacedPart giver, PassiveAbility _, WagonBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
+                    if (giver != part && home == layout.Board) links++;
             }
             return weights.Link * links;
         }
@@ -198,7 +196,7 @@ namespace Sim
             {
                 for (int j = i + 1; j < placed.Count; j++)
                 {
-                    if (fusionPairs.Contains((placed[i].Data, placed[j].Data)) && WagonLayout.IsTouching(placed[i], placed[j]))
+                    if (fusionPairs.Contains((placed[i].Data, placed[j].Data)) && PieceArea.IsTouching(placed[i], placed[j]))
                     {
                         pairs++;
                     }
@@ -243,7 +241,7 @@ namespace Sim
             for (int turn = 0; turn < ROTATIONS; turn++)
             {
                 HashSet<Vector2Int> shape = new HashSet<Vector2Int>(piece.GetCells(turn));
-                if (piece.Rules.Count == 0 && shapes.Exists(other => other.SetEquals(shape)))
+                if (piece.Passives.Count == 0 && shapes.Exists(other => other.SetEquals(shape)))
                 {
                     continue;
                 }

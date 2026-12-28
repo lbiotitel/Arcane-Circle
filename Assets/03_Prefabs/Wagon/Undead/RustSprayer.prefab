@@ -198,12 +198,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.TurretMotion
   moves:
   - part: {fileID: 5359851215779778405}
-    turns: 0
+    isTurning: 0
     motion: 3
     axis: {x: 1, y: 1, z: 1}
     amount: 1.2
   - part: {fileID: 578033086247320039}
-    turns: 1
+    isTurning: 1
     motion: 1
     axis: {x: 0, y: 0, z: 1}
     amount: -0.058333334

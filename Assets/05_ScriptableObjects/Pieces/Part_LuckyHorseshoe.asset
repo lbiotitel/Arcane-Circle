@@ -15,13 +15,10 @@ MonoBehaviour:
   id: lucky_horseshoe
   displayName: "\uD589\uC6B4\uC758 \uD3B8\uC790"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC758 \uD655\uB960 \uD6A8\uACFC:
-    \uD655\uB960 +10% ; \uC8FC\uC0AC\uC704\uAC00 1\uC774\uBA74: \uD55C \uBC88 \uB2E4\uC2DC
-    \uAD74\uB9B0\uB2E4"
+  description: "\u2605 \uAE30\uBB3C\uC758 \uD655\uB960 \uD6A8\uACFC: \uD655\uB960
+    +10% ; \uC8FC\uC0AC\uC704\uAC00 1\uC774\uBA74: \uD55C \uBC88 \uB2E4\uC2DC \uAD74\uB9B0\uB2E4"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: e1204833dbd9c5a4e9276f206a630619, type: 3}
   blockIcon: {fileID: 21300000, guid: cda481fe4aa56c941a03094ff35e7a6f, type: 3}
@@ -30,15 +27,21 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 1}
+  - {x: 1, y: 1}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -54,7 +57,8 @@ MonoBehaviour:
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -67,33 +71,33 @@ MonoBehaviour:
     - rid: 5861278146661711992
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 191617299566700228, guid: 197e956013a08554298f175de9fb3f79, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711991
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 54
           modType: 0
           value: 0.10000000149011612
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0
     - rid: 5861278146661711992
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 58
           modType: 0
           value: 1
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0

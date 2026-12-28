@@ -44,6 +44,8 @@ namespace UISystem
 
         public event Action OnNextClicked;   // 결과를 다 봄
 
+        #region 준비와 정리
+
         /// <summary>다음 버튼을 구독한다.</summary>
         private void Awake()
         {
@@ -56,6 +58,10 @@ namespace UISystem
             sequence?.Kill();
             nextButton.onClick.RemoveListener(Next);
         }
+
+        #endregion
+
+        #region 결과 화면 열고 닫기
 
         /// <summary>이긴 결과를 띄우고 새 트로피를 박는다.</summary>
         /// <param name="record">트로피를 더한 뒤의 성적</param>
@@ -80,7 +86,7 @@ namespace UISystem
         public void ShowEnd(RunRecord record)
         {
             string title = record.IsCleared ? "우승" : "도전 끝";
-            Open(title, record.IsCleared ? WinColor : LoseColor, $"{record.Round}판 동안 트로피 {record.Trophies}개", "종족 선택으로", true);
+            Open(title, record.IsCleared ? WinColor : LoseColor, $"{record.Round}판 동안 트로피 {record.Trophies}개", "타이틀로", true);
             DrawTrophies(record.Trophies);
             for (int i = 0; i < record.Trophies; i++)
             {
@@ -143,6 +149,17 @@ namespace UISystem
                 .Join(band.DOScaleY(1f, OPEN_DURATION).SetEase(Ease.OutCubic));
         }
 
+        /// <summary>클릭 소리를 내고 다음을 알린다.</summary>
+        public void Next()
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            OnNextClicked?.Invoke();
+        }
+
+        #endregion
+
+        #region 하트와 트로피
+
         /// <summary>얻은 것과 잃은 것을 칸에 쓰고 빈 칸은 숨긴다.</summary>
         /// <param name="gain">얻은 것</param>
         /// <param name="loss">잃은 것</param>
@@ -198,10 +215,6 @@ namespace UISystem
                 .OnStart(() => start = half.rectTransform.localPosition);
         }
 
-        /// <summary>다음을 알린다.</summary>
-        public void Next()
-        {
-            OnNextClicked?.Invoke();
-        }
+        #endregion
     }
 }

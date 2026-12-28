@@ -11,8 +11,10 @@ namespace WagonSystem
         protected float altitude;                    // 흔들림을 뺀 지금 높이
 
         private const float TOWER_DISTANCE = 0.6f;   // 기물을 때릴 때 다가가는 거리 (m)
-        private const float HULL_DISTANCE = 0.1f;    // 차체를 때릴 때 벽 바깥 자리에 다가가는 거리 (m)
-        private const float TOWER_REACH = 1f;        // 기물·차체를 때릴 수 있는 거리 (m)
+        private const float HULL_DISTANCE = 0.1f;    // 요새 옆면에 다가가는 거리 (m)
+        private const float TOWER_REACH = 1f;        // 요새를 때릴 수 있는 거리 (m)
+        private const float MELEE_RANGE = 3f;        // 사거리가 이만큼까지면 요새에 붙고, 넘는 만큼 떨어져 선다 (m)
+        private const float DIVE_DISTANCE = 1.4f;    // 설 자리까지 이만큼 남으면 내려오기 시작한다 (m)
         private const float RIVAL_STOP = 0.8f;       // 병사와 싸울 때 멈추는 거리 (사거리 비율)
         private const float STOP_MARGIN = 0.01f;     // 다 다가간 것으로 보는 오차 (m)
 
@@ -21,7 +23,7 @@ namespace WagonSystem
         private Vector3 knockbackVelocity;                // 지금 밀려나는 속도, 0으로 줄어든다
         private float knockbackSlowdown;                  // 초마다 줄어드는 속도
 
-        public abstract bool Walks { get; }            // 땅을 걷는지
+        public abstract bool IsWalker { get; }            // 땅을 걷는지
         public abstract bool IsAirborne { get; }       // 지금 떠 있는지
         public bool IsMoving { get; private set; }     // 대상에게 다가가는 중인지
         public Vector3 Facing { get; private set; }    // 바라볼 방향 (높이 없음)
@@ -55,27 +57,26 @@ namespace WagonSystem
             body.position = position;
         }
 
-        /// <summary>때릴 자리까지 X로만 다가가며 대상을 바라본다.</summary>
+        /// <summary>때릴 자리까지 X로만 다가가며 대상을 바라본다 (사거리가 길면 그만큼 떨어져 선다).</summary>
         /// <param name="target">때릴 대상</param>
-        /// <param name="fort">상대 요새, 없으면 null</param>
-        /// <param name="range">병사끼리 싸울 때의 사거리 (m)</param>
+        /// <param name="range">병사의 사거리 (m)</param>
         /// <param name="step">이번 프레임에 움직일 거리 (m)</param>
         /// <returns>다 다가가 때릴 수 있는지</returns>
-        public bool MoveTo(ITargetable target, Wagon fort, float range, float step)
+        public bool MoveTo(ITargetable target, float range, float step)
         {
             bool isRival = target is Unit;
-            Wagon hull = isRival ? null : HullOf(target, fort);
-            Vector3 goal = hull != null ? HullPoint(hull) : target.Position;
-            float stop = isRival ? range * RIVAL_STOP : hull != null ? HULL_DISTANCE : TOWER_DISTANCE;
-            float reach = isRival ? range : TOWER_REACH;
+            bool isAtSide = IsWalker && !isRival;   // 지상군은 기물을 노려도 요새 옆면에서 때린다
+            float contact = isAtSide ? HULL_DISTANCE : TOWER_DISTANCE;
+            float stop = isRival ? range * RIVAL_STOP : Mathf.Max(contact, range - MELEE_RANGE);
+            float reach = isRival ? range : Mathf.Max(TOWER_REACH, range);
 
-            Vector3 offset = new Vector3(goal.x - body.position.x, 0f, 0f);
+            Vector3 offset = new Vector3(GoalX(target) - body.position.x, 0f, 0f);
             float distance = offset.magnitude;
-            AimHeight(target, goal, distance <= reach * 2f);
+            AimHeight(target, distance <= stop + DIVE_DISTANCE);
 
             Vector3 toCenter = target.Position - body.position;
             toCenter.y = 0f;
-            Facing = hull != null ? toCenter : offset;   // 차체를 때리면 대상 가운데를 본다
+            Facing = isAtSide ? toCenter : offset;   // 옆면에서 때리면 대상 가운데를 본다
             IsMoving = distance > stop + STOP_MARGIN;
             if (IsMoving) body.position += offset.normalized * Mathf.Min(step, distance - stop);
             if (Facing.sqrMagnitude > 0.001f) body.rotation = Quaternion.LookRotation(Facing);
@@ -112,27 +113,28 @@ namespace WagonSystem
 
         /// <summary>떠 있는 병사면 정해진 시간 동안 땅으로 끌어내린다.</summary>
         /// <param name="seconds">끌어내릴 시간 (초)</param>
-        /// <param name="fort">땅 높이를 잴 상대 요새, 없으면 null</param>
-        public virtual void PullDown(float seconds, Wagon fort)
+        public virtual void PullDown(float seconds)
         {
         }
 
-        /// <summary>대상 대신 차체 벽으로 가야 하면 그 요새를 준다.</summary>
-        /// <param name="target">때릴 기물이나 요새</param>
-        /// <param name="fort">상대 요새, 없으면 null</param>
-        /// <returns>벽으로 갈 요새, 대상에게 바로 가면 null</returns>
-        protected abstract Wagon HullOf(ITargetable target, Wagon fort);
+        /// <summary>걸어갈 상대 요새 옆면을 바꾼다 (날아다니면 쓰지 않는다).</summary>
+        /// <param name="x">상대 요새 옆면의 X</param>
+        public virtual void SetSide(float x)
+        {
+        }
 
-        /// <summary>요새를 때리러 갈 자리를 구한다.</summary>
-        /// <param name="hull">때릴 요새</param>
-        /// <returns>벽 바깥 자리</returns>
-        protected abstract Vector3 HullPoint(Wagon hull);
+        /// <summary>대상을 때리러 갈 X를 구한다.</summary>
+        /// <param name="target">때릴 대상</param>
+        /// <returns>다가갈 X</returns>
+        protected virtual float GoalX(ITargetable target)
+        {
+            return target.Position.x;
+        }
 
         /// <summary>때릴 대상에 맞춰 높이를 정한다 (땅을 걸으면 그대로다).</summary>
         /// <param name="target">때릴 대상</param>
-        /// <param name="goal">다가갈 자리</param>
         /// <param name="isNear">때릴 자리에 거의 다 왔는지</param>
-        protected virtual void AimHeight(ITargetable target, Vector3 goal, bool isNear)
+        protected virtual void AimHeight(ITargetable target, bool isNear)
         {
         }
     }

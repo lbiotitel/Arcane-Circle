@@ -10,7 +10,7 @@ namespace WagonSystem
         private Transform door;
         private Transform ramp;
         private float length;   // 발판 길이 (m)
-        private bool opening;
+        private bool isOpening;
         private float open;     // 열린 정도 (0~1)
 
         public bool IsOpen => open >= 1f;
@@ -31,16 +31,16 @@ namespace WagonSystem
         }
 
         /// <summary>문을 열거나 닫기 시작한다.</summary>
-        /// <param name="on">열지</param>
-        public void SetOpen(bool on)
+        /// <param name="isOn">열지</param>
+        public void SetOpen(bool isOn)
         {
-            opening = on;
+            isOpening = isOn;
         }
 
         /// <summary>문을 정한 쪽으로 조금씩 움직인다.</summary>
         private void Update()
         {
-            open = Mathf.MoveTowards(open, opening ? 1f : 0f, Time.deltaTime / OPEN_TIME);
+            open = Mathf.MoveTowards(open, isOpening ? 1f : 0f, Time.deltaTime / OPEN_TIME);
             Pose();
         }
 

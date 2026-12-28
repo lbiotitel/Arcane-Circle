@@ -15,12 +15,10 @@ MonoBehaviour:
   id: armor_piercing_shop
   displayName: "\uCCA0\uAC11\uD0C4 \uACF5\uBC29"
   grade: 2
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uBCF4\uD638\uB9C9\uC744 \uBB34\uC2DC\uD558\uACE0,
+  description: "\u2605 \uD3EC\uD0D1: \uBCF4\uD638\uB9C9\uC744 \uBB34\uC2DC\uD558\uACE0,
     \uB118\uCE5C \uD53C\uD574\uAC00 \uB4A4 \uAE30\uBB3C\uB85C \uC774\uC5B4\uC9C4\uB2E4"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: e1f9a4408f710bc4aa6bc03d53f69b12, type: 3}
   blockIcon: {fileID: 21300000, guid: 3f5829c4b2d57b145bb19f99c9de93af, type: 3}
@@ -30,15 +28,19 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: 2, y: 0}
   hp: 30
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -51,22 +53,22 @@ MonoBehaviour:
     - rid: 5861278146661711955
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1665042466529014276, guid: 8daf7d24d66050144aa06f0f9962d963, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711955
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 61
           modType: 0
           value: 1
         receiver: 0
-        ignoresPower: 1
-        growing: 0
+        isPowerIgnored: 1
+        isGrowing: 0
         condition: 0

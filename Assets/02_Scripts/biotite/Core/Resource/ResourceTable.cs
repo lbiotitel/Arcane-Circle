@@ -16,6 +16,8 @@ namespace ResourceSystem
         // 로드 중인 라벨, 같은 라벨 요청은 완료 신호만 기다린다
         private readonly Dictionary<string, UniTaskCompletionSource> loading = new Dictionary<string, UniTaskCompletionSource>();
 
+        #region 올리고 내리기
+
         /// <summary>에셋을 실제로 로드·해제할 로더를 받아 생성한다.</summary>
         /// <param name="loader">라벨 단위 에셋 로더</param>
         public ResourceTable(IResourceLoader loader)
@@ -53,6 +55,40 @@ namespace ResourceSystem
                 signal.TrySetResult();
             }
         }
+
+        /// <summary>라벨이 등록한 항목을 빼고 로더에 해제를 요청한다. 다른 라벨도 등록한 항목은 남긴다.</summary>
+        /// <param name="label">Addressables 라벨</param>
+        public void Unload(string label)
+        {
+            if (!labels.Remove(label, out IReadOnlyList<(string address, Object asset)> loaded))
+            {
+                return;
+            }
+            foreach ((string address, Object asset) in loaded)
+            {
+                if (asset != null)
+                {
+                    RemoveOwner(asset.GetType(), address);
+                }
+            }
+            loader.Release(label);
+        }
+
+        /// <summary>로드된 모든 라벨을 해제하고 테이블을 비운다.</summary>
+        public void Clear()
+        {
+            foreach (string label in labels.Keys)
+            {
+                loader.Release(label);
+            }
+            labels.Clear();
+            assets.Clear();
+            ownerCounts.Clear();
+        }
+
+        #endregion
+
+        #region 꺼내기
 
         /// <summary>등록된 에셋을 꺼낸다. 없거나 타입이 다르면 KeyNotFoundException을 던진다.</summary>
         /// <param name="address">에셋 주소</param>
@@ -100,35 +136,9 @@ namespace ResourceSystem
             return result;
         }
 
-        /// <summary>라벨이 등록한 항목을 빼고 로더에 해제를 요청한다. 다른 라벨도 등록한 항목은 남긴다.</summary>
-        /// <param name="label">Addressables 라벨</param>
-        public void Unload(string label)
-        {
-            if (!labels.Remove(label, out IReadOnlyList<(string address, Object asset)> loaded))
-            {
-                return;
-            }
-            foreach ((string address, Object asset) in loaded)
-            {
-                if (asset != null)
-                {
-                    RemoveOwner(asset.GetType(), address);
-                }
-            }
-            loader.Release(label);
-        }
+        #endregion
 
-        /// <summary>로드된 모든 라벨을 해제하고 테이블을 비운다.</summary>
-        public void Clear()
-        {
-            foreach (string label in labels.Keys)
-            {
-                loader.Release(label);
-            }
-            labels.Clear();
-            assets.Clear();
-            ownerCounts.Clear();
-        }
+        #region 주인 세기
 
         /// <summary>로드 결과를 타입별 딕셔너리에 넣고 라벨 소유 수를 올린다.</summary>
         /// <param name="label">Addressables 라벨</param>
@@ -174,5 +184,7 @@ namespace ResourceSystem
                 byAddress.Remove(address);
             }
         }
+
+        #endregion
     }
 }

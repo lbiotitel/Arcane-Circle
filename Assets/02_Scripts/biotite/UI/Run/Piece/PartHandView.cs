@@ -25,6 +25,7 @@ namespace UISystem
 
         private readonly List<PartBlockView> blocks = new List<PartBlockView>();
         private int shownCount;
+        public IReadOnlyList<PartBlockView> Blocks => blocks;   // 꺼진 블록 포함
         private PartBlockView hovered;
         private PartBlockView dragged;
 
@@ -32,6 +33,8 @@ namespace UISystem
         public event Action<Vector2> OnBlockDragged;                  // 포인터 화면 좌표
         public event Action<PartBlockView, Vector2> OnBlockEndDragged;
         public event Action<WagonPartData> OnBlockHovered;            // 마우스를 올린 블록의 기물, 벗어나면 null
+
+        #region 블록 보여 주기
 
         /// <summary>패의 index번째 블록을 켜서 돌려준다 (모자라면 만든다).</summary>
         /// <param name="index">블록 번호</param>
@@ -53,6 +56,24 @@ namespace UISystem
             tooltip.Hide();
         }
 
+        /// <summary>블록을 만들고 이벤트를 붙인다.</summary>
+        /// <returns>만든 블록</returns>
+        private PartBlockView CreateBlock()
+        {
+            PartBlockView block = Instantiate(blockPrefab, transform);
+            block.transform.localPosition = Vector3.zero;
+            block.OnBeginDragged += HandleBeginDrag;
+            block.OnDragged += HandleDrag;
+            block.OnEndDragged += HandleEndDrag;
+            block.OnHoverEntered += HandleHoverEntered;
+            block.OnHoverExited += HandleHoverExited;
+            return block;
+        }
+
+        #endregion
+
+        #region 내려놓는 자리
+
         /// <summary>끄는 동안 창고 자리를 보이고, 포인터가 위에 있으면 밝히며 안내 글을 띄운다.</summary>
         /// <param name="visible">보일지</param>
         /// <param name="hovered">포인터가 위에 있는지</param>
@@ -71,12 +92,33 @@ namespace UISystem
             return RectTransformUtility.RectangleContainsScreenPoint(dropZone.rectTransform, screenPosition);
         }
 
-        /// <summary>창이 닫히면 올림과 툴팁을 버린다.</summary>
-        private void OnDisable()
+        #endregion
+
+        #region 패드로 고르기
+
+        public Vector2 DropPosition => dropZone.rectTransform.TransformPoint(dropZone.rectTransform.rect.center);   // 창고 자리 가운데 화면 좌표
+
+        /// <summary>고른 블록에 테두리와 툴팁을 띄우고 나머지는 끈다.</summary>
+        /// <param name="target">고른 블록, 없으면 null</param>
+        public void Focus(PartBlockView target)
         {
-            hovered = null;
-            tooltip.Hide();
+            foreach (PartBlockView block in blocks) block.ShowFocus(block == target);
+            if (hovered != null) HandleHoverExited(hovered);
+            if (target != null) HandleHoverEntered(target);
         }
+
+        /// <summary>든 블록을 숨기고 먼저 든 블록은 되돌린다.</summary>
+        /// <param name="target">든 블록, 없으면 null</param>
+        public void SetHeld(PartBlockView target)
+        {
+            if (dragged != null) dragged.transform.localScale = Vector3.one;
+            dragged = target;
+            if (dragged != null) dragged.transform.localScale = Vector3.zero;
+        }
+
+        #endregion
+
+        #region 매 프레임과 정리
 
         /// <summary>블록을 가운데 정렬한 한 줄 자리로 부드럽게 옮긴다 (끄는 블록은 둔다).</summary>
         private void Update()
@@ -98,19 +140,16 @@ namespace UISystem
             }
         }
 
-        /// <summary>블록을 만들고 이벤트를 붙인다.</summary>
-        /// <returns>만든 블록</returns>
-        private PartBlockView CreateBlock()
+        /// <summary>창이 닫히면 올림과 툴팁을 버린다.</summary>
+        private void OnDisable()
         {
-            PartBlockView block = Instantiate(blockPrefab, transform);
-            block.transform.localPosition = Vector3.zero;
-            block.OnBeginDragged += HandleBeginDrag;
-            block.OnDragged += HandleDrag;
-            block.OnEndDragged += HandleEndDrag;
-            block.OnHoverEntered += HandleHoverEntered;
-            block.OnHoverExited += HandleHoverExited;
-            return block;
+            hovered = null;
+            tooltip.Hide();
         }
+
+        #endregion
+
+        #region 마우스 입력
 
         /// <summary>끄는 블록으로 정하고 숨긴 뒤 알린다.</summary>
         /// <param name="block">끌기 시작한 블록</param>
@@ -162,5 +201,7 @@ namespace UISystem
             tooltip.Hide();
             OnBlockHovered?.Invoke(null);
         }
+
+        #endregion
     }
 }

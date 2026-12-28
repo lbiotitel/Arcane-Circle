@@ -39,36 +39,6 @@ MonoBehaviour:
       min: 0
       max: 3.4028235e+38
       parent: 0
-    - type: 16
-      baseValue: 1
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
-    - type: 11
-      baseValue: 1
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
-    - type: 12
-      baseValue: 1
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
-    - type: 13
-      baseValue: 1
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
-    - type: 14
-      baseValue: 1
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
-    - type: 15
-      baseValue: 1
-      min: 0
-      max: 3.4028235e+38
-      parent: 0
     - type: 17
       baseValue: 1
       min: 0
@@ -120,3 +90,10 @@ MonoBehaviour:
       max: 66
       parent: 0
     resources: []
+  gridSize: {x: 9, y: 11}
+  chassis:
+    x: 3
+    y: 4
+    width: 3
+    height: 3
+  driverCell: {x: 4, y: 5}

@@ -25,15 +25,15 @@ namespace RunSystem
         public CurrencyContainer Wallet { get; set; }
         public RunShop Shop { get; set; }
 
-        public Wagon WagonEntity { get; set; }   // 플레이어 마차 (체력·스탯)
+        public Wagon Wagon { get; set; }   // 플레이어 마차 (체력·스탯)
         public float WalkSpeedScale { get; set; }   // 이동 속도 스탯에 곱할 배율
-        public RunnerDuel Duel { get; set; }     // 마차 대결 (적 마차와 두 진영)
+        public DuelController Duel { get; set; }     // 마차 대결 (적 마차와 두 진영)
         public PvpMatcher Matcher { get; set; }   // 서버에서 상대를 찾고, 못 찾으면 저장된 배치에서 찾는다
         public IReadOnlyList<WagonPartData> Pieces { get; set; }   // 공용·종족 기물 전체
         public WagonData WagonData { get; set; }   // 마차 초기 스탯·격자 규격
         public RunnerTreadmill Treadmill { get; set; }
         public RunnerScenery Scenery { get; set; }
-        public RunnerWagon Wagon { get; set; }
+        public WagonController WagonController { get; set; }
         public RunCamera Camera { get; set; }    // 준비·대결 시점으로 바꾼다
 
         public RunnerPrepPanel PrepPanel { get; set; }
@@ -46,17 +46,16 @@ namespace RunSystem
         public DuelLogUI LogUI { get; set; }           // 대결 중 발동한 우리 기물
         public EnemyHudUI EnemyHud { get; set; }       // 대결 중 적 마차 체력·행동력
         public DuelOutcomeUI OutcomeUI { get; set; }   // 대결 결과·정산 창
-        public MatchmakingUI MatchUI { get; set; }     // 매칭 기다림·매칭 완료 창
 
 
         /// <summary>이동 속도 스탯에 배율을 곱한 달리는 속도를 구한다.</summary>
         /// <returns>달리는 속도 (m/초)</returns>
         public float WalkSpeed()
         {
-            return (float)WagonEntity.Stats.GetValue(EStatType.MoveSpeed) * WalkSpeedScale;
+            return (float)Wagon.Stats.GetValue(EStatType.MoveSpeed) * WalkSpeedScale;
         }
 
-        /// <summary>종족 데이터(이동 요새·패시브)를 찾는다.</summary>
+        /// <summary>종족 데이터(이동 요새·특성)를 찾는다.</summary>
         /// <param name="faction">종족</param>
         /// <returns>종족 데이터, 없으면 null</returns>
         public FactionData FactionOf(EFaction faction)

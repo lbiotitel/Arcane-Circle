@@ -15,12 +15,10 @@ MonoBehaviour:
   id: oiled_bowstring
   displayName: "\uAE30\uB984\uCE60\uD55C \uD65C\uC2DC\uC704"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC758 \uCE58\uBA85\uD0C0: \uD589\uB3D9\uB825\uC744
+  description: "\u2605 \uD3EC\uD0D1\uC758 \uCE58\uBA85\uD0C0: \uD589\uB3D9\uB825\uC744
     \uC4F0\uC9C0 \uC54A\uB294\uB2E4"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 6accf59a1969e9f4386b26cdec0ca398, type: 3}
   blockIcon: {fileID: 21300000, guid: d5da76c610cf1aa4eadbf1d6f2cd3368, type: 3}
@@ -29,15 +27,19 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,14 +52,14 @@ MonoBehaviour:
     - rid: 5861278118620168889
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1694517289883282027, guid: 9faa4bdb633b11345ab5e6ada4c049f4, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168889
-      type: {class: FreeCriticalEffect, ns: WagonSystem, asm: Game}
+      type: {class: FreeCriticalShotPassiveEffect, ns: WagonSystem, asm: Game}
       data: 

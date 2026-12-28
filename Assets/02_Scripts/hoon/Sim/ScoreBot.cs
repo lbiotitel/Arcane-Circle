@@ -70,7 +70,7 @@ namespace Sim
         /// <returns>복사본 배치</returns>
         private static WagonLayout Scratch(RunContext context)
         {
-            WagonLayout scratch = context.WagonData.CreateLayout();
+            WagonLayout scratch = context.WagonData.CreateLayout(new EffectBank());
             WagonSnapshot snapshot = new WagonSnapshot();
             snapshot.Capture(context.Layout);
             int lost = snapshot.Restore(scratch, context.Pieces);
@@ -196,7 +196,7 @@ namespace Sim
             List<(PlacedPart part, double loss)> losses = new List<(PlacedPart part, double loss)>();
             foreach (PlacedPart part in new List<PlacedPart>(scratch.Placed))
             {
-                if (part.Data.Kind == EWagonPartKind.Plank || part.Data.IsTower || !scratch.CanLift(part))
+                if (part.Data.Kind == EWagonPartKind.Plank || part.Data.IsTower || !scratch.Board.CanLift(part))
                 {
                     continue;
                 }
@@ -269,7 +269,7 @@ namespace Sim
         {
             foreach (PlacedPart part in new List<PlacedPart>(scratch.Placed))
             {
-                if (part.Data.Kind == EWagonPartKind.Plank || !scratch.CanLift(part))
+                if (part.Data.Kind == EWagonPartKind.Plank || !scratch.Board.CanLift(part))
                 {
                     continue;
                 }

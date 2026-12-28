@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using RunSystem;
 using Stats;
 
@@ -11,7 +12,7 @@ namespace WagonSystem
         {
             { EStatType.Attack, "공격력" },
             { EStatType.Damage, "피해" },
-            { EStatType.AttackSpeed, "공격 속도" },
+            { EStatType.AttackSpeed, "초당 공격" },
             { EStatType.CooldownAcceleration, "평타당 스킬 충전" },
             { EStatType.CritChance, "크리티컬 확률" },
             { EStatType.CritDamage, "크리티컬 데미지" },
@@ -43,9 +44,8 @@ namespace WagonSystem
             { EStatType.ShieldRate, "체력 {1:0.#}%의 보호막을 갖고 나온다" },
             { EStatType.Leech, "준 피해의 {1:0.#}%만큼 자기 체력 회복" },
             { EStatType.RegenRate, "1초마다 체력 {1:0.#}% 회복" },
-            { EStatType.Frenzy, "잃은 체력만큼 공격 속도 증가 (최대 +{1:0.#}%)" },
+            { EStatType.Frenzy, "잃은 체력만큼 공격이 빨라진다 (최대 +{1:0.#}%)" },
             { EStatType.SquadSize, "부대 {0:+0;-0}명" },
-            { EStatType.SpawnHaste, "소환 대기 시간 -{1:0.#}%" },
             { EStatType.DamageCap, "한 번에 받는 피해가 최대 {0:0.#}" },
             { EStatType.ChanceBonus, "확률 효과 확률 +{1:0.#}%" },
             { EStatType.CountCut, "N번마다 발동하는 능력의 N이 {0:0} 줄어든다 (최소 2)" },
@@ -57,16 +57,12 @@ namespace WagonSystem
             { EStatType.Piercing, "보호막을 무시하고, 넘친 피해가 뒤 기물로 이어진다" },
             { EStatType.HoldsFire, "공격하지 않는다" },
             { EStatType.SpawnsBehind, "병사가 적 뒷줄에서 나온다" },
+            { EStatType.BurnStacks, "우리가 거는 화상이 적마다 {0:0}번까지 겹친다" },
+            { EStatType.HealPower, "회복량 +{1:0.#}%" },
+            { EStatType.AbilityRepeat, "능력이 발동할 때마다 {0:0}번 더 발동한다" },
         };
 
-        /// <summary>스탯 한 줄을 "이름 값"으로 쓴다 (문장이 따로 있으면 그 문장).</summary>
-        /// <param name="stat">스탯 한 줄</param>
-        /// <returns>문구</returns>
-        public static string Line(StatModifier stat)
-        {
-            if (StatSentences.TryGetValue(stat.Type, out string sentence)) return string.Format(sentence, stat.Value, stat.Value * 100d);
-            return $"{StatName(stat.Type)} {FormatValue(stat)}";
-        }
+        #region 이름
 
         /// <summary>마차 기물 종류 한글 이름을 돌려준다.</summary>
         /// <param name="kind">기물 종류</param>
@@ -120,13 +116,10 @@ namespace WagonSystem
         {
             return area switch
             {
-                ENeighborArea.Around => "주변 8칸",
-                ENeighborArea.Row => "같은 줄",
-                ENeighborArea.Front => "앞쪽",
                 ENeighborArea.All => "모든",
                 ENeighborArea.OnTop => "위에 놓인",
                 ENeighborArea.Enemies => "모든 적",
-                _ => "맞닿은",
+                _ => "★",
             };
         }
 
@@ -169,64 +162,13 @@ namespace WagonSystem
             return data.IsTower ? $"{FactionName(data.Faction)} · 타워" : RoleName(data) + KindName(data.Kind);
         }
 
-        /// <summary>종류·태그 한 줄을 만든다 (타워만 종족 이름을 앞에 쓴다).</summary>
-        /// <param name="data">기물</param>
-        /// <returns>한 줄 문구</returns>
-        public static string TypeLine(WagonPartData data)
-        {
-            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeName(data));
-            foreach (EPieceTag tag in data.Tags) text.Append($" #{TagName(tag)}");
-            return text.ToString();
-        }
-
-        /// <summary>매 판 얻는 골드 한 줄을 쓴다.</summary>
-        /// <param name="data">기물</param>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>한 줄 문구</returns>
-        public static string GoldLine(WagonPartData data, double scale)
-        {
-            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.GoldNeedsIntact ? " (부서지면 못 받음)" : string.Empty)}";
-        }
-
         /// <summary>종류 이름들을 가운뎃점으로 잇는다.</summary>
         /// <param name="kinds">종류 목록</param>
         /// <returns>예: "포탑·막사"</returns>
-        public static string KindNames(System.Collections.Generic.IReadOnlyList<EWagonPartKind> kinds)
+        public static string KindNames(IReadOnlyList<EWagonPartKind> kinds)
         {
-            System.Text.StringBuilder text = new System.Text.StringBuilder();
+            StringBuilder text = new StringBuilder();
             foreach (EWagonPartKind kind in kinds) text.Append(text.Length > 0 ? "·" : string.Empty).Append(KindName(kind));
-            return text.ToString();
-        }
-
-        /// <summary>포탑 기물의 공격력·공속·사거리를 한 줄로 만든다.</summary>
-        /// <param name="piece">포탑 기물</param>
-        /// <returns>예: "공격력 2 · 공속 1/초 · 사거리 16m"</returns>
-        private static string TurretLine(TurretPieceData piece)
-        {
-            StatBlock block = piece.TurretStats;
-            return $"공격력 {block.GetBaseValue(EStatType.Attack):0.#} · 공속 {block.GetBaseValue(EStatType.AttackSpeed):0.#}/초 · 사거리 {block.GetBaseValue(EStatType.AttackRange):0}m";
-        }
-
-        /// <summary>기물·설명 칸에 쓸 종류·스탯·이웃 보너스 여러 줄을 만든다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>설명 글</returns>
-        public static string PartSummary(WagonPartData data)
-        {
-            System.Text.StringBuilder text = new System.Text.StringBuilder(TypeLine(data));
-            switch (data.Kind)
-            {
-                case EWagonPartKind.Turret:
-                    if (data is TurretPieceData turret) text.Append($"\n{TurretLine(turret)}");
-                    break;
-                case EWagonPartKind.Barracks:
-                    if (data is BarracksPieceData barracks && barracks.CallsSquads) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize}명 ({barracks.UnitLifetime:0}초간 싸움)");
-                    break;
-            }
-            if (data.Kind != EWagonPartKind.Plank) text.Append($"\n기물 체력 {data.Hp:0}");
-            foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
-            if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
-            foreach (PieceRule rule in data.Rules) foreach (PieceEffect effect in rule.Effects) text.Append($"\n{rule.Header()}: {rule.Describe(effect, 1d)}");
-            foreach (PieceAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }
 
@@ -238,10 +180,78 @@ namespace WagonSystem
             return StatNames.TryGetValue(type, out string name) ? name : type.ToString();
         }
 
+        #endregion
+
+        #region 설명 줄
+
+        /// <summary>종류·태그 한 줄을 만든다 (타워만 종족 이름을 앞에 쓴다).</summary>
+        /// <param name="data">기물</param>
+        /// <returns>한 줄 문구</returns>
+        public static string TypeLine(WagonPartData data)
+        {
+            StringBuilder text = new StringBuilder(TypeName(data));
+            foreach (EPieceTag tag in data.Tags) text.Append($" #{TagName(tag)}");
+            return text.ToString();
+        }
+
+        /// <summary>매 판 얻는 골드 한 줄을 쓴다.</summary>
+        /// <param name="data">기물</param>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>한 줄 문구</returns>
+        public static string GoldLine(WagonPartData data, double scale)
+        {
+            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.IsGoldIntactOnly ? " (부서지면 못 받음)" : string.Empty)}";
+        }
+
+        /// <summary>포탑 기물의 공격력·초당 공격·사거리를 한 줄로 만든다.</summary>
+        /// <param name="piece">포탑 기물</param>
+        /// <returns>예: "공격력 2 · 초당 1회 · 사거리 16m"</returns>
+        private static string TurretLine(TurretPieceData piece)
+        {
+            StatBlock block = piece.TurretStats;
+            return $"공격력 {block.GetBaseValue(EStatType.Attack):0.#} · 초당 {block.GetBaseValue(EStatType.AttackSpeed):0.#}회 · 사거리 {block.GetBaseValue(EStatType.AttackRange):0}m";
+        }
+
+        /// <summary>기물·설명 칸에 쓸 종류·스탯·이웃 보너스 여러 줄을 만든다.</summary>
+        /// <param name="data">기물</param>
+        /// <returns>설명 글</returns>
+        public static string PartSummary(WagonPartData data)
+        {
+            StringBuilder text = new StringBuilder(TypeLine(data));
+            switch (data.Kind)
+            {
+                case EWagonPartKind.Turret:
+                    if (data is TurretPieceData turret) text.Append($"\n{TurretLine(turret)}");
+                    break;
+                case EWagonPartKind.Barracks:
+                    if (data is BarracksPieceData barracks && barracks.IsCallingSquads) text.Append($"\n{barracks.UnitCooldown:0}초마다 병사 {barracks.SquadSize}명 ({barracks.UnitLifetime:0}초간 싸움)");
+                    break;
+            }
+            if (!data.IsPlank) text.Append($"\n기물 체력 {data.Hp:0}");
+            foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
+            if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
+            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
+            foreach (TriggerAbility ability in data.Abilities) if (!ability.IsAction) text.Append($"\n{AbilityText.Line(ability, data)}");
+            return text.ToString();
+        }
+
+        #endregion
+
+        #region 스탯 한 줄
+
+        /// <summary>스탯 한 줄을 "이름 값"으로 쓴다 (문장이 따로 있으면 그 문장).</summary>
+        /// <param name="stat">스탯 한 줄</param>
+        /// <returns>문구</returns>
+        public static string Line(StatModifier stat)
+        {
+            if (StatSentences.TryGetValue(stat.Type, out string sentence)) return string.Format(sentence, stat.Value, stat.Value * 100d);
+            return $"{StatName(stat.Type)} {FormatValue(stat)}";
+        }
+
         /// <summary>합산 방식에 맞게 값을 +n / +n% / ×n으로 쓴다.</summary>
         /// <param name="stat">스탯 한 줄</param>
         /// <returns>표시 문자열</returns>
-        private static string FormatValue(StatModifier stat)
+        public static string FormatValue(StatModifier stat)
         {
             return stat.ModType switch
             {
@@ -251,5 +261,7 @@ namespace WagonSystem
                 _ => $"×{1d + stat.Value:0.##}",
             };
         }
+
+        #endregion
     }
 }

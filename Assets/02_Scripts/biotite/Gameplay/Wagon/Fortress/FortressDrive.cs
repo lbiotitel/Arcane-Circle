@@ -14,15 +14,25 @@ namespace WagonSystem
         protected float Traveled { get; private set; }    // 지금까지 간 거리 (m)
         public virtual float Lift => 0f;                  // 차체를 더 띄울 높이 (m)
 
-        /// <summary>요새 모형에 맞는 움직임을 붙인다 (바퀴, 떠 있는 수정, 없으면 다리).</summary>
-        /// <param name="root">붙일 오브젝트</param>
+        /// <summary>부모 아래에 "Drive" 오브젝트를 만들고 요새의 움직이는 방식에 맞는 움직임을 붙여 세운다.</summary>
         /// <param name="data">요새 겉모습</param>
-        /// <returns>붙인 움직임</returns>
-        public static FortressDrive Attach(GameObject root, FortressData data)
+        /// <param name="parent">Drive를 둘 부모</param>
+        /// <param name="wagon">마차 루트</param>
+        /// <param name="deck">바닥 바깥 둘레 (x는 좌우, y는 앞뒤, 마차 로컬 m)</param>
+        /// <param name="traveled">지금까지 간 거리 (m)</param>
+        /// <returns>세운 움직임</returns>
+        public static FortressDrive Create(FortressData data, Transform parent, Transform wagon, Rect deck, float traveled)
         {
-            if (data.WheelModel != null) return root.AddComponent<FortressWheels>();
-            if (data.CrystalModel != null) return root.AddComponent<FortressFloat>();
-            return root.AddComponent<FortressLegs>();
+            GameObject root = new GameObject("Drive");
+            root.transform.SetParent(parent, false);
+            FortressDrive drive = data.Drive switch
+            {
+                EFortressDrive.Wheels => root.AddComponent<FortressWheels>(),
+                EFortressDrive.Float => root.AddComponent<FortressFloat>(),
+                _ => root.AddComponent<FortressLegs>(),
+            };
+            drive.Init(data, wagon, deck, traveled);
+            return drive;
         }
 
         /// <summary>바닥 크기에 맞춰 어깨·들보·기둥과 다리나 바퀴를 만들고 선 자세를 잡는다.</summary>

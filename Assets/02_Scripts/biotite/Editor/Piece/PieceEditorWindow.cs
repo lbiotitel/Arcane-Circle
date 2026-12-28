@@ -20,13 +20,17 @@ namespace PieceEditor
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
         private const string DUMMY_PATH = "Assets/03_Prefabs/Wagon/Common/TrainingDummy.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
 
-        private const int MAX_SHAPE = 4;          // 칸 모양 편집 격자의 한 변
+        private const int MAX_SHAPE = 4;          // 몸이 차지할 수 있는 칸의 한 변
+        private const int STAR_REACH = 2;         // 몸 바깥으로 별을 그릴 수 있는 칸 수
+        private const int LEFT_BUTTON = 0;
+        private const int RIGHT_BUTTON = 1;
 
         private const float LIST_RATIO = 0.42f;   // 창 너비에서 목록이 차지하는 비율
         private const float CELL_WIDTH = 92f;
         private const float CELL_HEIGHT = 112f;
         private const float PREVIEW_SIZE = 220f;
         private const float SHAPE_CELL = 22f;
+        private const float SHAPE_GAP = 2f;       // 칸 모양 격자의 칸 사이 간격
         private const float VALUE_COLUMN = 120f;
         private const float VFX_PREVIEW_HEIGHT = 200f;
         private const float VFX_DISTANCE = 3f;   // 미리보기에서 적까지 거리, 탄이 작아서 가깝게 본다
@@ -41,10 +45,13 @@ namespace PieceEditor
         {
             EFaction.Human, EFaction.Dwarf, EFaction.Elf, EFaction.Orc, EFaction.Pirate, EFaction.Undead, EFaction.Demon, EFaction.Common,
         };
+        private static readonly Color bodyAreaColor = new Color(0.17f, 0.17f, 0.17f);   // 몸을 그릴 수 있는 빈 칸
+        private static readonly Color starAreaColor = new Color(0.12f, 0.12f, 0.12f);   // 별만 그릴 수 있는 바깥 칸
+
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
-            "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape",
-            "grade", "description", "prefab", "rules",
+            "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape", "stars",
+            "grade", "description", "prefab", "passives",
         };
 
         private readonly List<WagonPartData> pieces = new List<WagonPartData>();
@@ -68,6 +75,8 @@ namespace PieceEditor
 
         private Vector2 listScroll;
         private Vector2 detailScroll;
+
+        #region 창 열고 닫기
 
         /// <summary>기물 에디터 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Piece Editor")]
@@ -120,6 +129,17 @@ namespace PieceEditor
             else DrawDetail();
             EditorGUILayout.EndHorizontal();
         }
+
+        /// <summary>실행 취소로 값이 바뀌면 id 수를 다시 세고 다시 그린다.</summary>
+        private void HandleUndo()
+        {
+            CountIds();
+            Repaint();
+        }
+
+        #endregion
+
+        #region 목록
 
         /// <summary>종족 버튼 줄과 종류·검색칸을 그린다.</summary>
         private void DrawFilters()
@@ -214,6 +234,36 @@ namespace PieceEditor
             EditorGUILayout.LabelField($"{(raceFilter > 0 ? EquipmentText.FactionName(races[raceFilter - 1]) : "전체")} 기물 {counted.Count}개{detail}", EditorStyles.boldLabel);
         }
 
+        /// <summary>거르기 조건에 맞는 기물인지 확인한다.</summary>
+        /// <param name="piece">볼 기물</param>
+        /// <returns>보일지</returns>
+        private bool IsVisible(WagonPartData piece)
+        {
+            if (piece == null || !IsRaceShown(piece)) return false;
+            if (typeFilter > 0 && piece.Kind != kinds[typeFilter - 1]) return false;
+            return string.IsNullOrEmpty(search) || Matches(piece.DisplayName) || Matches(piece.Id);
+        }
+
+        /// <summary>고른 종족의 기물인지 확인한다.</summary>
+        /// <param name="piece">볼 기물</param>
+        /// <returns>모든 종족을 보거나 종족이 같은지</returns>
+        private bool IsRaceShown(WagonPartData piece)
+        {
+            return piece != null && (raceFilter == 0 || piece.Faction == races[raceFilter - 1]);
+        }
+
+        /// <summary>글에 검색어가 들어 있는지 대소문자 없이 확인한다.</summary>
+        /// <param name="text">볼 글</param>
+        /// <returns>들어 있는지</returns>
+        private bool Matches(string text)
+        {
+            return text != null && text.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        #endregion
+
+        #region 상세
+
         /// <summary>고른 기물의 모형, 설명, 값, 경고, 편집칸을 그린다.</summary>
         private void DrawDetail()
         {
@@ -239,13 +289,127 @@ namespace PieceEditor
             if (serialized.ApplyModifiedProperties()) CountIds();
         }
 
+        /// <summary>공격력·병사 수·스탯·능력·패시브 값을 표로 그린다.</summary>
+        private void DrawValueTable()
+        {
+            if (selected.IsPlank) return;
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("값", EditorStyles.boldLabel);
+            if (selected is TurretPieceData turret)
+            {
+                StatBlock block = turret.TurretStats;
+                DrawRow("공격력", $"{block.GetBaseValue(EStatType.Attack):0.##}");
+                DrawRow("초당 피해 (치명타 제외)", $"{block.GetBaseValue(EStatType.Attack) * block.GetBaseValue(EStatType.AttackSpeed):0.##}");
+            }
+            if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
+            foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
+            foreach (TriggerAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
+            foreach (PassiveAbility passive in selected.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect != null) EditorGUILayout.LabelField($"{passive.Header()}: {passive.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
+        }
+
+        /// <summary>표 한 줄을 그린다.</summary>
+        /// <param name="label">줄 이름</param>
+        /// <param name="value">값 글</param>
+        private static void DrawRow(string label, string value)
+        {
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField(label, GUILayout.MinWidth(120f));
+            EditorGUILayout.LabelField(value, GUILayout.Width(VALUE_COLUMN));
+            EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>기본 정보, 칸 모양, 나머지 필드(스탯·보너스·종류별 값)를 그린다.</summary>
+        private void DrawFields()
+        {
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
+            foreach (string field in new[] { "id", "displayName", "faction", "grade", "price", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
+            EditorGUILayout.Space();
+            DrawShape();
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("효과", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(serialized.FindProperty("passives"), new GUIContent("패시브 (늘 걸려 있음)"));
+            SerializedProperty property = serialized.GetIterator();
+            for (bool enter = true; property.NextVisible(enter); enter = false)
+            {
+                if (!handledFields.Contains(property.name)) linkedData.Draw(property, selected);
+            }
+        }
+
+        /// <summary>왼쪽 클릭으로 몸, 오른쪽 클릭으로 별을 켜고 끄는 격자를 그린다.</summary>
+        private void DrawShape()
+        {
+            EditorGUILayout.LabelField("칸 모양과 별 (위가 마차 앞, 왼쪽 클릭 = 몸, 오른쪽 클릭 = 별)", EditorStyles.boldLabel);
+            SerializedProperty shape = serialized.FindProperty("shape");
+            SerializedProperty stars = serialized.FindProperty("stars");
+            int side = MAX_SHAPE + STAR_REACH * 2;
+            Rect area = GUILayoutUtility.GetRect(side * SHAPE_CELL, side * SHAPE_CELL, GUILayout.ExpandWidth(false));
+            for (int i = 0; i < side * side; i++)
+            {
+                Vector2Int spot = new Vector2Int(i % side, i / side);
+                Vector2Int cell = spot - Vector2Int.one * STAR_REACH;
+                bool isBodyArea = cell.x >= 0 && cell.y >= 0 && cell.x < MAX_SHAPE && cell.y < MAX_SHAPE;
+                Rect rect = new Rect(area.x + spot.x * SHAPE_CELL, area.y + spot.y * SHAPE_CELL, SHAPE_CELL - SHAPE_GAP, SHAPE_CELL - SHAPE_GAP);
+                EditorGUI.DrawRect(rect, IndexOfCell(shape, cell) >= 0 ? GradeStyle.GetColor(selected.Grade) : isBodyArea ? bodyAreaColor : starAreaColor);
+                if (IndexOfCell(stars, cell) >= 0) GUI.Label(rect, "★", EditorStyles.centeredGreyMiniLabel);
+                Event input = Event.current;
+                if (input.type != EventType.MouseDown || !rect.Contains(input.mousePosition)) continue;
+                if (input.button == LEFT_BUTTON && isBodyArea) ToggleBody(shape, stars, cell);
+                else if (input.button == RIGHT_BUTTON && IndexOfCell(shape, cell) < 0) ToggleCell(stars, cell);
+                else continue;
+                GUI.changed = true;
+                input.Use();
+            }
+        }
+
+        /// <summary>몸 칸을 켜고 끈다 (마지막 한 칸은 못 끄고, 켠 칸의 별은 지운다).</summary>
+        /// <param name="shape">몸 칸 목록</param>
+        /// <param name="stars">별 칸 목록</param>
+        /// <param name="cell">누른 칸</param>
+        private static void ToggleBody(SerializedProperty shape, SerializedProperty stars, Vector2Int cell)
+        {
+            if (shape.arraySize == 1 && IndexOfCell(shape, cell) >= 0) return;
+            ToggleCell(shape, cell);
+            if (IndexOfCell(stars, cell) >= 0) ToggleCell(stars, cell);
+        }
+
+        /// <summary>칸이 목록에 있으면 빼고 없으면 넣는다.</summary>
+        /// <param name="cells">칸 목록</param>
+        /// <param name="cell">누른 칸</param>
+        private static void ToggleCell(SerializedProperty cells, Vector2Int cell)
+        {
+            int index = IndexOfCell(cells, cell);
+            if (index >= 0)
+            {
+                cells.DeleteArrayElementAtIndex(index);
+                return;
+            }
+            cells.arraySize++;
+            cells.GetArrayElementAtIndex(cells.arraySize - 1).vector2IntValue = cell;
+        }
+
+        /// <summary>칸 목록에서 그 칸의 번호를 찾는다.</summary>
+        /// <param name="cells">칸 목록 속성</param>
+        /// <param name="cell">찾을 칸</param>
+        /// <returns>번호, 없으면 -1</returns>
+        private static int IndexOfCell(SerializedProperty cells, Vector2Int cell)
+        {
+            for (int i = 0; i < cells.arraySize; i++)
+                if (cells.GetArrayElementAtIndex(i).vector2IntValue == cell) return i;
+            return -1;
+        }
+
+        #endregion
+
+        #region 미리보기
+
         /// <summary>기물 모형을 그린다.</summary>
         private void DrawModel()
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(PREVIEW_SIZE));
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, PREVIEW_SIZE, GUILayout.ExpandWidth(false));
             GameObject model = selected.Model;
-            bool usesDeck = model == null && selected.Kind == EWagonPartKind.Plank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
+            bool usesDeck = model == null && selected.IsPlank;   // 이런 판자는 종족 요새의 바닥으로 깔린다
             if (usesDeck) model = AssetDatabase.LoadAssetAtPath<GameObject>(DECK_PATH);
             if (model != null)
             {
@@ -359,6 +523,10 @@ namespace PieceEditor
             return turret.Attack.Vfx;
         }
 
+        #endregion
+
+        #region 문제 찾기
+
         /// <summary>데이터 경고와 빠진 등록을 채우는 버튼을 그린다.</summary>
         private void DrawIssues()
         {
@@ -385,89 +553,6 @@ namespace PieceEditor
             return clicked;
         }
 
-        /// <summary>공격력·병사 수·스탯·능력·규칙 값을 표로 그린다.</summary>
-        private void DrawValueTable()
-        {
-            if (selected.Kind == EWagonPartKind.Plank) return;
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("값", EditorStyles.boldLabel);
-            if (selected is TurretPieceData turret)
-            {
-                StatBlock block = turret.TurretStats;
-                DrawRow("공격력", $"{block.GetBaseValue(EStatType.Attack):0.##}");
-                DrawRow("초당 피해 (치명타 제외)", $"{block.GetBaseValue(EStatType.Attack) * block.GetBaseValue(EStatType.AttackSpeed):0.##}");
-            }
-            if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
-            foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
-            foreach (PieceAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PieceRule rule in selected.Rules) foreach (PieceEffect effect in rule.Effects) if (effect != null) EditorGUILayout.LabelField($"{rule.Header()}: {rule.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
-        }
-
-        /// <summary>표 한 줄을 그린다.</summary>
-        /// <param name="label">줄 이름</param>
-        /// <param name="value">값 글</param>
-        private static void DrawRow(string label, string value)
-        {
-            EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.LabelField(label, GUILayout.MinWidth(120f));
-            EditorGUILayout.LabelField(value, GUILayout.Width(VALUE_COLUMN));
-            EditorGUILayout.EndHorizontal();
-        }
-
-        /// <summary>기본 정보, 칸 모양, 나머지 필드(스탯·보너스·종류별 값)를 그린다.</summary>
-        private void DrawFields()
-        {
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
-            foreach (string field in new[] { "id", "displayName", "faction", "grade", "price", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
-            EditorGUILayout.Space();
-            DrawShape();
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("효과", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(serialized.FindProperty("rules"), new GUIContent("규칙 (늘 걸려 있음)"));
-            SerializedProperty property = serialized.GetIterator();
-            for (bool enter = true; property.NextVisible(enter); enter = false)
-            {
-                if (!handledFields.Contains(property.name)) linkedData.Draw(property, selected);
-            }
-        }
-
-        /// <summary>차지하는 칸을 눌러 켜고 끄는 격자를 그린다 (마지막 한 칸은 못 끈다).</summary>
-        private void DrawShape()
-        {
-            EditorGUILayout.LabelField("칸 모양 (위가 마차 앞)", EditorStyles.boldLabel);
-            SerializedProperty shape = serialized.FindProperty("shape");
-            Rect area = GUILayoutUtility.GetRect(MAX_SHAPE * SHAPE_CELL, MAX_SHAPE * SHAPE_CELL, GUILayout.ExpandWidth(false));
-            for (int i = 0; i < MAX_SHAPE * MAX_SHAPE; i++)
-            {
-                Vector2Int cell = new Vector2Int(i % MAX_SHAPE, i / MAX_SHAPE);
-                int index = IndexOfCell(shape, cell);
-                Rect rect = new Rect(area.x + cell.x * SHAPE_CELL, area.y + cell.y * SHAPE_CELL, SHAPE_CELL - 2f, SHAPE_CELL - 2f);
-                EditorGUI.DrawRect(rect, index >= 0 ? GradeStyle.GetColor(selected.Grade) : new Color(0.17f, 0.17f, 0.17f));
-                if (!GUI.Button(rect, GUIContent.none, GUIStyle.none)) continue;
-                if (index < 0)
-                {
-                    shape.arraySize++;
-                    shape.GetArrayElementAtIndex(shape.arraySize - 1).vector2IntValue = cell;
-                }
-                else if (shape.arraySize > 1)
-                {
-                    shape.DeleteArrayElementAtIndex(index);
-                }
-            }
-        }
-
-        /// <summary>칸 목록에서 그 칸의 번호를 찾는다.</summary>
-        /// <param name="shape">칸 목록 속성</param>
-        /// <param name="cell">찾을 칸</param>
-        /// <returns>번호, 없으면 -1</returns>
-        private static int IndexOfCell(SerializedProperty shape, Vector2Int cell)
-        {
-            for (int i = 0; i < shape.arraySize; i++)
-                if (shape.GetArrayElementAtIndex(i).vector2IntValue == cell) return i;
-            return -1;
-        }
-
         /// <summary>기물 데이터 자체의 문제를 모은다 (등록 여부는 빼고).</summary>
         /// <param name="piece">볼 기물</param>
         /// <returns>문제 글 목록</returns>
@@ -477,7 +562,7 @@ namespace PieceEditor
             if (string.IsNullOrEmpty(piece.Id)) issues.Add("id가 비어 있습니다.");
             else if (idCounts.TryGetValue(piece.Id, out int count) && count > 1) issues.Add($"id '{piece.Id}'를 {count}개가 함께 씁니다.");
             if (piece.Icon == null) issues.Add("그림이 없습니다.");
-            bool needsModel = piece.Kind != EWagonPartKind.Plank;
+            bool needsModel = !piece.IsPlank;
             if (needsModel && piece.Model == null) issues.Add("모형이 없어 임시 도형으로 보입니다.");
             if (piece is TurretPieceData turret && turret.Attack == null) issues.Add("쏠 공격(attack)이 없습니다.");
             if (piece is BarracksPieceData barracks && barracks.UnitAttack == null) issues.Add("병사 공격(unitAttack)이 없습니다.");
@@ -501,6 +586,10 @@ namespace PieceEditor
             if (piece is TurretPieceData turret) return turret.Attack;
             return piece is BarracksPieceData barracks ? barracks.UnitAttack : null;
         }
+
+        #endregion
+
+        #region 만들고 지우기
 
         /// <summary>만들 기물 종류를 고르는 메뉴를 띄운다.</summary>
         private void ShowCreateMenu()
@@ -590,32 +679,9 @@ namespace PieceEditor
             Refresh();
         }
 
-        /// <summary>거르기 조건에 맞는 기물인지 확인한다.</summary>
-        /// <param name="piece">볼 기물</param>
-        /// <returns>보일지</returns>
-        private bool IsVisible(WagonPartData piece)
-        {
-            if (piece == null || !IsRaceShown(piece)) return false;
-            if (typeFilter > 0 && piece.Kind != kinds[typeFilter - 1]) return false;
-            return string.IsNullOrEmpty(search) || Matches(piece.DisplayName) || Matches(piece.Id);
-        }
+        #endregion
 
-        /// <summary>고른 종족의 기물인지 확인한다.</summary>
-        /// <param name="piece">볼 기물</param>
-        /// <returns>모든 종족을 보거나 종족이 같은지</returns>
-        private bool IsRaceShown(WagonPartData piece)
-        {
-            return piece != null && (raceFilter == 0 || piece.Faction == races[raceFilter - 1]);
-        }
-
-        /// <summary>글에 검색어가 들어 있는지 대소문자 없이 확인한다.</summary>
-        /// <param name="text">볼 글</param>
-        /// <returns>들어 있는지</returns>
-        private bool Matches(string text)
-        {
-            return text != null && text.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-
+        #region 에셋 읽기
 
         /// <summary>기물과 종족 데이터를 다시 읽고 종족·종류·등급·가격순으로 놓는다.</summary>
         private void Refresh()
@@ -665,13 +731,6 @@ namespace PieceEditor
             }
         }
 
-        /// <summary>실행 취소로 값이 바뀌면 id 수를 다시 세고 다시 그린다.</summary>
-        private void HandleUndo()
-        {
-            CountIds();
-            Repaint();
-        }
-
         /// <summary>편집할 기물을 바꾼다.</summary>
         /// <param name="piece">고를 기물, 없으면 null</param>
         private void Select(WagonPartData piece)
@@ -682,5 +741,7 @@ namespace PieceEditor
             detailScroll = Vector2.zero;
             GUI.FocusControl(null);
         }
+
+        #endregion
     }
 }

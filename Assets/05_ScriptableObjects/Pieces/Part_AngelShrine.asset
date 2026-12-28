@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: 7518b39de3a8bb94aaf6abb706dec7fc, type: 3}
   blockIcon: {fileID: 21300000, guid: 3208ebb19a7bf5146a7a8bc0ce73c00a, type: 3}
@@ -31,22 +29,25 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 35
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 14
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 10
     energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -54,9 +55,11 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095939
   - trigger: 6
@@ -64,15 +67,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 13
     energyCost: 5
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -80,15 +86,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168357
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 3806204816876842408, guid: d987e6affb6ff3a47bb09d2a08da606d, type: 3}
   unitAttack: {fileID: 11400000, guid: cd00cd0f651efa04fb360001205ca090, type: 2}
@@ -155,13 +163,14 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
+        mode: 0
         unitPiece: {fileID: 11400000}
         unitName: "\uCC9C\uC0AC"
         count: 1
         size: 1
         strength: 1
     - rid: 5861278118620168357
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

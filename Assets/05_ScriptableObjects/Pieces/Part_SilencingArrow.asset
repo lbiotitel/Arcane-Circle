@@ -19,8 +19,6 @@ MonoBehaviour:
     \uC801 \uAE30\uBB3C\uC758 \uB2A5\uB825\uC744 2\uCD08 \uB3D9\uC548 \uBD09\uC778"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: b7809dd2e3f05404b84eb5592152e7ee, type: 3}
   blockIcon: {fileID: 21300000, guid: eccf630a54d16fa4f8dbadca8a5dfe19, type: 3}
@@ -31,21 +29,25 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 9
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 5
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -53,14 +55,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095513
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1787492546580588147, guid: f57b629f6d54cf94da4780c24541b297, type: 3}
   attack: {fileID: 11400000, guid: 900e5703e63a43b49a04257fc283a4f9, type: 2}
@@ -83,18 +88,20 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.5
+  role: 1
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278098295095513
-      type: {class: StatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         status: 4
@@ -102,3 +109,4 @@ MonoBehaviour:
         burnMultiplier: 0.5
         duration: 2
         pick: 0
+        stacks: 1

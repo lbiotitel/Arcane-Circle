@@ -15,12 +15,10 @@ MonoBehaviour:
   id: demon_blacksmith
   displayName: "\uC545\uB9C8 \uB300\uC7A5\uC7A5\uC774"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +15%, \uC0C1\uD0DC\uC774\uC0C1\uC5D0
+  description: "\u2605 \uD3EC\uD0D1: \uACF5\uACA9\uB825 +15%, \uC0C1\uD0DC\uC774\uC0C1\uC5D0
     \uAC78\uB9B0 \uC801\uC5D0\uAC8C +30%"
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: 4532ddf80c6b65849adc1d68a870097c, type: 3}
   blockIcon: {fileID: 21300000, guid: ab2d94f426dd6a4449480dc985f57440, type: 3}
@@ -29,15 +27,19 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -51,26 +53,27 @@ MonoBehaviour:
     - rid: 5861278118620168690
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7023155484484140478, guid: 0891e3e3b56490042b9d755f1beac918, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168689
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 6
           modType: 1
           value: 0.15
         receiver: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0
     - rid: 5861278118620168690
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 1
         status: 0

@@ -20,8 +20,6 @@ MonoBehaviour:
     (\uD53C\uD574 1500%), \uC14B\uC774 \uAC19\uC73C\uBA74 10\uBC88 \uD3ED\uBC1C"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 9d8e4b39e42a8bb459ac54f52e49d6ff, type: 3}
   blockIcon: {fileID: 21300000, guid: 920a37aa368a1234bb80d39d18c6fd1c, type: 3}
@@ -34,21 +32,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 40
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 6
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 6
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -56,15 +58,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095607
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 236099871531178029, guid: 613b859866e6dd143b00c0e2ed5a320f, type: 3}
   references:

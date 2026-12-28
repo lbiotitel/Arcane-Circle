@@ -15,13 +15,11 @@ MonoBehaviour:
   id: ancestor_totem
   displayName: "\uC870\uC0C1 \uD1A0\uD15C"
   grade: 3
-  description: "\uAC19\uC740 \uC904 \uD1A0\uD15C: \uB2A5\uB825 \uC218\uCE58 +60%
-    ; \uC6B0\uB9AC \uBCD1\uC0AC 20\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uC870\uC0C1
-    \uC815\uB839 2\uBA85 \uC18C\uD658"
+  description: "\u2605 \uD1A0\uD15C: \uB2A5\uB825 \uC218\uCE58 +60% ; \uC6B0\uB9AC
+    \uBCD1\uC0AC 20\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4: \uC870\uC0C1 \uC815\uB839
+    2\uBA85 \uC18C\uD658"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 208e603ee5fd3d142a9e6cef45b0286b, type: 3}
   blockIcon: {fileID: 21300000, guid: df54ec37fa9ef9c4e8e7488c15e4c0c4, type: 3}
@@ -31,15 +29,21 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: -2, y: 0}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
   hp: 40
   stats: []
-  rules:
-  - area: 2
+  passives:
+  - area: 0
     kinds: 
     tags: 
     grades: 
     nameKey: "\uD1A0\uD15C"
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,17 +54,65 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278146661711953
-  abilities: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 20
+    energyCost: 0
+    maxTimes: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 5861278188686016659
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5029876373952516214, guid: 4e1ca8987157c1141b311bcf6ef6ee1f, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711953
-      type: {class: PowerUpEffect, ns: WagonSystem, asm: Game}
+      type: {class: AbilityPowerPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.6
+    - rid: 5861278188686016659
+      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        mode: 0
+        unitPiece: {fileID: 11400000, guid: ac8cde2e90b07674599d90024246ed84, type: 2}
+        unitName: "\uC870\uC0C1 \uC815\uB839"
+        count: 2
+        size: 1
+        strength: 1

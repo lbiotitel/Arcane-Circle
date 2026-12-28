@@ -13,8 +13,8 @@ namespace WagonSystem
         public void Tick(float deltaTime);
 
         /// <summary>행동을 켜거나 끄고 이번 대결에 쌓인 것을 비운다.</summary>
-        /// <param name="on">행동할지</param>
-        public void SetActive(bool on);
+        /// <param name="isOn">행동할지</param>
+        public void SetActive(bool isOn);
 
         /// <summary>기다리지 않고 바로 행동한다.</summary>
         /// <param name="count">횟수</param>

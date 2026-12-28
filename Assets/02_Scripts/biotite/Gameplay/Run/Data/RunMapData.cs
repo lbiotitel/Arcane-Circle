@@ -62,6 +62,16 @@ namespace RunSystem
             return chance;
         }
 
+        /// <summary>그 판 상점에서 진열 기물 하나가 할인될 확률을 구한다.</summary>
+        /// <param name="round">판 번호</param>
+        /// <returns>할인 확률 (0~1)</returns>
+        public float DiscountChance(int round)
+        {
+            float chance = 0f;
+            foreach (GradeOdds odds in gradeOdds) if (round >= odds.FromRound) chance = odds.Discount;
+            return chance;
+        }
+
         /// <summary>그 종족 땅의 겉모습을 찾는다.</summary>
         /// <param name="faction">종족</param>
         /// <returns>겉모습, 없으면 null</returns>

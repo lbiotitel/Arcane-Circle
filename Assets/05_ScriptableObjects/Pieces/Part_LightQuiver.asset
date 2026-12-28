@@ -15,12 +15,9 @@ MonoBehaviour:
   id: light_quiver
   displayName: "\uAC00\uBCBC\uC6B4 \uD654\uC0B4\uD1B5"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uD589\uB3D9\uB825 \uC18C\uBAA8
-    -15%"
+  description: "\u2605 \uD3EC\uD0D1: \uD589\uB3D9\uB825 \uC18C\uBAA8 -15%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 6860cda21ab2d6d4bb219963a7351d80, type: 3}
   blockIcon: {fileID: 21300000, guid: d1467ecf93b4c864bbd424535a559b9d, type: 3}
@@ -29,15 +26,20 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,21 +52,22 @@ MonoBehaviour:
     - rid: 5861278118620168760
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1264217136491595470, guid: 343b861b704b45e4db44db412cfc527b, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168760
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 33
           modType: 1
           value: -0.15
         receiver: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

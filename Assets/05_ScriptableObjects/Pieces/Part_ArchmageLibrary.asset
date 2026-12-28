@@ -15,12 +15,10 @@ MonoBehaviour:
   id: archmage_library
   displayName: "\uB300\uB9C8\uBC95\uC0AC\uC758 \uC11C\uACE0"
   grade: 3
-  description: "\uD589\uB3D9\uB825\uC744 20 \uC4F8 \uB54C\uB9C8\uB2E4: \uAC19\uC740
-    \uC904 \uD3EC\uD0D1 \uBAA8\uB450 \uC989\uC2DC \uBC1C\uB3D9"
+  description: "\uD589\uB3D9\uB825\uC744 20 \uC4F8 \uB54C\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1
+    \uBAA8\uB450 \uC989\uC2DC \uBC1C\uB3D9"
   price: 8
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: f74e59a91e524774e8119677fa2c6f9a, type: 3}
   blockIcon: {fileID: 21300000, guid: 274657a5d90784f4a903d87089cf0163, type: 3}
@@ -31,49 +29,64 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
+  stars:
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
+  - {x: -1, y: 1}
+  - {x: 1, y: 1}
   hp: 40
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 18
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 20
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 2
+    targetArea: 0
     targetKinds: 01000000
     targetTags: 
-    targetsOne: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448631
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 648196350484201506, guid: cbe6218857a2b5045bae7ff916dcfddf, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448631
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         count: 1

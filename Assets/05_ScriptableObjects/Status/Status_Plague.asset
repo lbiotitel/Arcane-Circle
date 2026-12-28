@@ -14,20 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::WagonSystem.StatusData
   type: 14
   displayName: "\uC5ED\uBCD1"
+  isBuff: 0
   icon: {fileID: -988118060, guid: da1332c523ea3b3418351bde9dae7064, type: 3}
   vfxPrefab: {fileID: 0}
   color: {r: 0.4, g: 0.5, b: 0.25, a: 1}
   colorPriority: 0
   duration: 9999
   maxStacks: 1
+  stackStat: 0
   cooldown: 0
-  dealsDamage: 0
+  isDamageOverTime: 0
+  damageKind: 0
+  takenStat: 0
   modifiers:
   - type: 40
     modType: 2
     value: -0.4
   flags: 0
-  moveOnBreak: 0
+  isMovingOnBreak: 0
   movePick: 0
   hasCombo: 0
   comboWith: 0

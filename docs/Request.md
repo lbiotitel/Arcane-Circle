@@ -12,6 +12,22 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 봇이 별 방향을 모두 시험하게 (2026-12-26)
+- 내용: 이웃 범위(맞닿은·주변 8칸·같은 줄·앞쪽)를 기물마다 그린 별 칸으로 바꿨다. `BoardEval.RotationsOf`가 패시브 없는 기물은 모양이 같은 회전을 건너뛴다. 이제 능력만 있는 기물도 별 칸이 회전을 따라 도니, `piece.Passives.Count == 0` 대신 `piece.GetStars(0, false).Count == 0`일 때만 건너뛰게 바꿔 달라
+- 관련 파일: `hoon/Sim/BoardEval.cs`, `biotite/Gameplay/Wagon/Data/WagonPartData.cs`
+
+### [biotite → hoon] 시뮬레이션 봇이 할인된 값으로 사게 (2026-12-26)
+- 내용: 상점 기물이 일정 확률로 반값에 나오고(`RunShop.PriceOf(칸 번호)`), 잠근 칸은 다시 뽑아도 남는다(`ToggleLock`·`IsLocked`). `RunBot`은 정가(`offer.Price`)로 살 수 있는지 보고 있어 할인된 기물을 놓칠 수 있다. `Affordable`의 `offer.Price <= shop.Gold`와 `ShouldReroll`의 `cheapest`를 `shop.PriceOf(i)`로 바꿔 달라. 그대로 두어도 컴파일은 되고, 실제로 내는 골드는 할인된 값이다. 합체 잠금(`WagonLayout.ToggleLock`, `PlacedPart.IsLocked`)은 없앴다
+- 관련 파일: `hoon/Sim/RunBot.cs`, `biotite/Gameplay/Run/Shop/RunShop.cs`
+
+### [biotite → hoon] 버튼에 클릭 소리 넣기 (2026-12-26)
+- 내용: 버튼 클릭 소리를 추가했다. 버튼을 받는 메서드 첫 줄에 `Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);` 한 줄을 넣어 달라 (옵션의 인터페이스 볼륨을 따른다). ESC로도 불리는 `CloseSelf`에 바로 이어진 버튼은 버튼 전용 메서드를 따로 두어야 ESC에서 소리가 나지 않는다. `SimRunner`가 부르는 `Depart()`·`Next()`에서도 이제 클릭 소리가 난다
+- 관련 파일: `hoon/Pause/PauseMenuUI.cs`, `hoon/Settings/UI/` (`AccountTab`, `ConfirmUI`, `GraphicsTab`, `NicknameUI`, `SegmentedControl`, `SoundTab`)
+
+### [biotite → hoon] 푸시하지 않은 기물·종족 에셋 알려 주기 (2026-12-22)
+- 내용: 기물 효과 클래스 이름이 모두 바뀌었고(`~Passive` → `~PassiveEffect`) 옛 이름을 이어 주는 표시도 지웠다. 아직 푸시하지 않은 기물·종족 에셋이 있으면 합치기 전에 알려 달라 (그대로 합치면 값이 사라진다)
+- 관련 파일: `05_ScriptableObjects/Pieces/`, `05_ScriptableObjects/Factions/`
+
 ### [biotite → hoon] 비동기 PvP용 배치 올리기·상대 받기 (2026-12-16)
 - 내용: 다른 플레이어가 저장한 마차 배치와 싸우는 비동기 PvP를 준비한다. 로그인·통신·서버는 hoon, 배치 JSON을 만들고 그 JSON으로 적을 세우는 것은 biotite가 맡는다. 필요한 기능은 두 가지다. (1) 올리기: 매칭을 누를 때 배치 JSON과 검색용 값(게임 버전, 판 번호, 트로피 수)을 넘기면 로그인한 플레이어 것으로 저장한다. (2) 상대 받기: 게임 버전이 같고 판 번호가 같은(없으면 가까운) 다른 플레이어의 배치 JSON 하나를 무작위로 준다. 자기 배치는 뺀다. 결과는 콜백으로 주고, 실패·시간 초과(3초 정도)·상대 없음은 null로 알려 주면 biotite가 로컬 배치(`EnemyWagons.json`)로 대신한다. 배치 JSON은 기물 정보가 계속 늘어나니 서버에서 해석하거나 고치지 말고 글자 그대로 저장하고, 크기 제한만 둔다. 어떤 서버를 쓸지, 이 방식에 문제가 없는지 의견을 달라. 아래 옛 오두막·마법서 정리 요청보다 이것을 먼저 봐 달라
 - 관련 파일: `biotite/Gameplay/Run/EnemyMatcher.cs`, `biotite/Gameplay/Wagon/WagonSnapshot.cs`, `04_Data/EnemyWagons.json`
@@ -53,6 +69,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
 
 ## 완료
+
+### [biotite → hoon] main에 biotite를 합칠 때 시뮬레이션 수정 (2026-12-21, 2026-12-22 완료)
+- 내용: main을 biotite에 합치면서 biotite가 다섯 줄을 바뀐 이름으로 고쳤다. `layout.Fusion.GetFusable`, `DuelController`, `context.WagonController.Animation`, `duel.EnemyWagonController`, `layout.Board.IsChassis`
+- 관련 파일: `hoon/Sim/RunBot.cs`, `hoon/Sim/SimRunner.cs`
 
 ### [hoon → biotite] 밸런스 시뮬레이션용 버튼 동작을 코드로 부를 수 있게 (2026-12-20)
 - 내용: 봇이 런을 처음부터 끝까지 실제 대결 코드로 빠르게 돌려 기물 선택률·승률을 모으는 시뮬레이션(개발자용, 에디터 Play에서만)을 hoon이 만든다. 봇은 `RunnerController.Context`로 판 상태를 읽고 `RunShop`·`WagonLayout`(`TryBuy`·`TryReroll`·`CanPlace`·`TryInstall`)으로 사고 놓는다. 매칭은 `RunContext.Matcher`를 봇 배치용 `PvpMatcher`로 바꿔 끼우고, 대결 기록은 hoon `PvpServer`에서 서버 대신 PC 파일로 돌린다. 그래서 biotite 흐름은 그대로 두고, 사람이 버튼을 누르는 세 곳만 코드로 부를 수 있게 public 메서드를 열어 달라. 동작은 지금 버튼 핸들러와 똑같으면 된다. (1) `RunnerPrepPanel.Depart()`: "매칭" 버튼과 같이 `OnDepartClicked`를 알린다. (2) `DuelOutcomeUI.Next()`: "다음" 버튼과 같이 `OnNextClicked`를 알린다. (3) `TitleController.StartRun(EFaction faction)`: 지금 `HandleConfirmed`가 하는 일(고른 종족 기억 → RunScene 전환)을 public으로. 런이 끝나면 정산의 "다음"으로 타이틀에 돌아간 뒤 다음 종족으로 다시 `StartRun`을 부를 것이다. 이 세 곳의 이름이나 흐름이 바뀌면 알려 달라 (봇도 같이 고쳐야 함)

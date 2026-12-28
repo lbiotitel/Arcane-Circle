@@ -20,6 +20,8 @@ namespace EditorTools.PieceSheet
 
         private static readonly Regex pieceLine = new Regex(@"^piece\s+(\S+)", RegexOptions.Multiline);
 
+        #region 시트 읽어 오기
+
         /// <summary>시트 CSV를 읽어 피스 데이터에 반영하고 기물 그림을 다시 굽는다.</summary>
         [MenuItem("Tools/Arcane Circle/Import Piece Sheet")]
         public static void Import()
@@ -46,9 +48,9 @@ namespace EditorTools.PieceSheet
             }
             foreach (WagonPartData piece in pieces.Values)
             {
-                if (sheetIds.Contains(piece.Id) || piece.NotSold) continue;
+                if (sheetIds.Contains(piece.Id) || piece.IsShopExcluded) continue;
                 SerializedObject serialized = new SerializedObject(piece);
-                serialized.FindProperty("notSold").boolValue = true;
+                serialized.FindProperty("isShopExcluded").boolValue = true;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 hidden++;
             }
@@ -104,6 +106,10 @@ namespace EditorTools.PieceSheet
             return piece;
         }
 
+        #endregion
+
+        #region 기물에 적기
+
         /// <summary>시트 줄의 기본 정보·수치·모델을 피스 데이터에 쓴다.</summary>
         /// <param name="row">시트 줄</param>
         /// <param name="piece">쓸 피스 데이터</param>
@@ -122,8 +128,9 @@ namespace EditorTools.PieceSheet
             serialized.FindProperty("kind").intValue = (int)row.Kind;
             SetList(serialized.FindProperty("tags"), row.Tags.Count, (element, i) => element.intValue = (int)row.Tags[i]);
             SetList(serialized.FindProperty("shape"), row.Shape.Count, (element, i) => element.vector2IntValue = row.Shape[i]);
+            if (row.Stars != null) SetList(serialized.FindProperty("stars"), row.Stars.Count, (element, i) => element.vector2IntValue = row.Stars[i]);
             if (stats.Hp.HasValue) serialized.FindProperty("hp").floatValue = stats.Hp.Value;
-            if (piece.Abilities.Count == (piece.Action != null ? 1 : 0) && piece.Rules.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
+            if (piece.Abilities.Count == (piece.Action != null ? 1 : 0) && piece.Passives.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else if (row.Kind != EWagonPartKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
             WagonPartData sample = FindSample(samples, row.Faction, piece.GetType(), null);
@@ -185,14 +192,14 @@ namespace EditorTools.PieceSheet
         private static void SetAction(SerializedProperty abilities, float? interval, float energy)
         {
             int index = 0;
-            while (index < abilities.arraySize && !((PieceAbility)abilities.GetArrayElementAtIndex(index).boxedValue).IsAction) index++;
+            while (index < abilities.arraySize && !((TriggerAbility)abilities.GetArrayElementAtIndex(index).boxedValue).IsAction) index++;
             if (!interval.HasValue)
             {
                 if (index < abilities.arraySize) abilities.DeleteArrayElementAtIndex(index);
                 return;
             }
             if (index == abilities.arraySize) abilities.InsertArrayElementAtIndex(index);
-            abilities.GetArrayElementAtIndex(index).boxedValue = new PieceAbility(interval.Value, energy, new ActivateEffect());
+            abilities.GetArrayElementAtIndex(index).boxedValue = new TriggerAbility(interval.Value, energy, new ActNowEffect());
         }
 
         /// <summary>빌려 올 기물을 같은 종족에서 먼저, 없으면 아무 종족에서 찾는다.</summary>
@@ -212,6 +219,10 @@ namespace EditorTools.PieceSheet
             }
             return fallback;
         }
+
+        #endregion
+
+        #region 값 쓰기
 
         /// <summary>포탑 기본 스탯 목록에서 그 스탯 값을 바꾸고, 없으면 더한다.</summary>
         /// <param name="list">turretStats.stats 목록</param>
@@ -243,5 +254,7 @@ namespace EditorTools.PieceSheet
             list.arraySize = count;
             for (int i = 0; i < count; i++) write(list.GetArrayElementAtIndex(i), i);
         }
+
+        #endregion
     }
 }

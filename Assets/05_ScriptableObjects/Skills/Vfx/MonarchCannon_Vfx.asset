@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MonarchCannon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 9076559799116747684, guid: 9850da2215eaad94f9887ca4e52feeb4, type: 3}
-  scale: 1
+  scale: 0.76
   spawnOrigin: 0
   motionType: 1
   duration: 0.7
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 6582867357485244218, guid: 61b8e75f4f8e8a945a4a63ebea50c462, type: 3}
-  impactScale: 0.3
+  impactScale: 0.22
   impactLifetime: 2

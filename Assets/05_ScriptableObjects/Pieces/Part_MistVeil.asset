@@ -19,8 +19,6 @@ MonoBehaviour:
     +25% (6\uCD08) ; 12\uCD08\uB9C8\uB2E4: \uB2E4\uC2DC 2\uCD08"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 26e0c47dcc0108b44999ad20592dcf22, type: 3}
   blockIcon: {fileID: 21300000, guid: 3c87876e600d9114c9a0d1eccf601b74, type: 3}
@@ -32,21 +30,25 @@ MonoBehaviour:
   - {x: 1, y: 0}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -54,9 +56,11 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448745
   - trigger: 6
@@ -64,14 +68,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 12
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -79,27 +87,31 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448746
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7549271561856021148, guid: b62e0f77370edda4a8938600695b140b, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448745
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
@@ -107,16 +119,17 @@ MonoBehaviour:
           modType: 1
           value: 0.25
         duration: 6
-        wholeRun: 0
+        isWholeRun: 0
         max: 0
     - rid: 5861278071001448746
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
@@ -124,5 +137,5 @@ MonoBehaviour:
           modType: 1
           value: 0.25
         duration: 2
-        wholeRun: 0
+        isWholeRun: 0
         max: 0

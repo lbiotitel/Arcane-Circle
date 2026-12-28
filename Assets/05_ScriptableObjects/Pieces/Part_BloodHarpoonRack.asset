@@ -20,8 +20,6 @@ MonoBehaviour:
     \uACF5\uACA9 \uC18D\uB3C4 +15% (\uB300\uACB0 \uB3D9\uC548)"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 0ee4e27f644a6d343a0df9744da9407c, type: 3}
   blockIcon: {fileID: 21300000, guid: 419174e095f9af7489bb80c4f1d6f2f4, type: 3}
@@ -33,21 +31,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 40
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 1
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -55,7 +57,11 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448685
   - trigger: 3
@@ -63,14 +69,18 @@ MonoBehaviour:
     triggerArea: 5
     triggerKinds: 08000000
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 10
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -78,12 +88,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448686
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5648264068992200723, guid: 6c34d145e71f0714c8f62a8d87afd7fb, type: 3}
   attack: {fileID: 11400000, guid: eb78e82a516e148429a4a3ccaaac58bd, type: 2}
@@ -106,35 +121,39 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 1.5
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448685
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -0.02
     - rid: 5861278071001448686
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.15
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0

@@ -15,12 +15,10 @@ MonoBehaviour:
   id: warhorse_stable
   displayName: "\uAD70\uB9C8 \uB9C8\uAD6C\uAC04"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9
-    \uC18D\uB3C4 +30%, \uCCAB \uACF5\uACA9 \uD53C\uD574 +50%"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uC774\uB3D9 \uC18D\uB3C4
+    +30%, \uCCAB \uACF5\uACA9 \uD53C\uD574 +50%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: bf981d02d700c984b9fee168f11ff63b, type: 3}
   blockIcon: {fileID: 21300000, guid: 497e72f727bd99d4c9072d2568450dfc, type: 3}
@@ -29,15 +27,19 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 1, y: 0}
+  - {x: 1, y: 1}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 08000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -51,26 +53,27 @@ MonoBehaviour:
     - rid: 5861278118620168867
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 6568010557169801845, guid: 2876e3ba0213a6b489d8524c028b5873, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168866
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 19
           modType: 1
           value: 0.3
         receiver: 1
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0
     - rid: 5861278118620168867
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 7
         status: 0

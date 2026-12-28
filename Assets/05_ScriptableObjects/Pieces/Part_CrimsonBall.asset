@@ -16,12 +16,9 @@ MonoBehaviour:
   displayName: "\uD54F\uBE5B \uBB34\uB3C4\uD68C"
   grade: 2
   description: "\uB9C8\uCC28\uAC00 \uD761\uD608\uB85C 80 \uD68C\uBCF5\uD560 \uB54C\uB9C8\uB2E4:
-    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825 +8% (\uB300\uACB0
-    \uB3D9\uC548)"
+    \u2605 \uD3EC\uD0D1\xB7\uB9C9\uC0AC \uACF5\uACA9\uB825 +8% (\uB300\uACB0 \uB3D9\uC548)"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: 2403d609ed9a4ee4eb2b5b1fb59b48f1, type: 3}
   blockIcon: {fileID: 21300000, guid: 222250c46460e74469d3291e1fb6e1be, type: 3}
@@ -31,23 +28,32 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 1, y: 1}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 24
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 80
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -55,27 +61,31 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 0100000008000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 1
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 1
     effects:
     - rid: 5861278071001448733
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 2228807074500874097, guid: c50c026a32c613f4dbb522cfba15acdc, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448733
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
@@ -83,5 +93,5 @@ MonoBehaviour:
           modType: 1
           value: 0.08
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0

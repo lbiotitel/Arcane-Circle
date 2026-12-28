@@ -19,8 +19,6 @@ MonoBehaviour:
     \uB2E4\uC74C \uACF5\uACA9 \uD53C\uD574 +120%"
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: bc6e0e9ccbe73cf47ad4c8c3fa98445a, type: 3}
   blockIcon: {fileID: 21300000, guid: 9852c56ffa3683e438f2d21c20e6eef3, type: 3}
@@ -35,13 +33,14 @@ MonoBehaviour:
   - type: 29
     modType: 0
     value: 8
-  rules:
+  passives:
   - area: 4
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -54,9 +53,9 @@ MonoBehaviour:
     - rid: 5861278118620168761
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 972663237289359674, guid: 8146d9fa01209d64589cb803dd7c13cf, type: 3}
   attack: {fileID: 11400000, guid: 7c45c434a94c1a841b328712540e5f3e, type: 2}
@@ -85,7 +84,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168761
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 9
         status: 0

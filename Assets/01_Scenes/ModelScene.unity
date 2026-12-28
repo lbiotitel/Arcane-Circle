@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::WagonSystem.ModelShowcase
   labelFont: {fileID: 11400000, guid: 62d19e01b1f4fd34ab0398e5680b3b16, type: 2}
-  escortPrefab: {fileID: 7175068927433214855, guid: ab54d095ca790c845824fd8dbdc2bbe9, type: 3}
+  unitPrefab: {fileID: 7175068927433214855, guid: ab54d095ca790c845824fd8dbdc2bbe9, type: 3}
 --- !u!4 &663229283
 Transform:
   m_ObjectHideFlags: 0

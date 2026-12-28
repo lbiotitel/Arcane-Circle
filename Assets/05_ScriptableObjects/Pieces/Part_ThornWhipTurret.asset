@@ -20,8 +20,6 @@ MonoBehaviour:
     (\uCD5C\uB300 +60%)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: 845790a20899ccb4cbd6b4526c80d636, type: 3}
   blockIcon: {fileID: 21300000, guid: 2349976ec307c7644a1280caf6346787, type: 3}
@@ -32,21 +30,25 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 1
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -54,15 +56,18 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095431
     - rid: 5861278098295095432
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 4676347325912777828, guid: 98c926399944e42408a57e08a3354592, type: 3}
   attack: {fileID: 11400000, guid: a093313f232fdb349afa0995c146cd22, type: 2}
@@ -85,29 +90,33 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 0.8
+  role: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278098295095431
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
+        amount: 0
         ratio: -0.01
     - rid: 5861278098295095432
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
@@ -115,5 +124,5 @@ MonoBehaviour:
           modType: 1
           value: 0.01
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0.6

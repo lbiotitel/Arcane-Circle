@@ -23,7 +23,7 @@ namespace RunSystem.Tests
             piece = CreatePiece(EWagonPartKind.Armor);
             tower = CreateTower();
             plank = CreatePiece(EWagonPartKind.Plank);
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3));
+            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
             wallet = new CurrencyContainer();
             shop = new RunShop(null, wallet, layout);
         }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurretScreamingTower_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 4342055861898439711, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
-  scale: 0.9
+  scale: 0.7
   spawnOrigin: 0
   motionType: 1
   duration: 0.7
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.8
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 2782069568082390294, guid: b512323560c91754790e68c0f94fd5d4, type: 3}
-  impactScale: 0.8
+  impactScale: 0.56
   impactLifetime: 2

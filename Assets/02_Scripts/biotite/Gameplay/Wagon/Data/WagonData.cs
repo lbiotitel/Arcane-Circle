@@ -16,10 +16,11 @@ namespace WagonSystem
         public StatBlock Stats => statBlock;
 
         /// <summary>기본 차대만 있는 빈 조립 모델을 만든다.</summary>
+        /// <param name="effectBank">두 마차가 함께 쓰는 효과 은행</param>
         /// <returns>빈 조립 모델</returns>
-        public WagonLayout CreateLayout()
+        public WagonLayout CreateLayout(EffectBank effectBank)
         {
-            return new WagonLayout(gridSize, chassis, driverCell);
+            return new WagonLayout(gridSize, chassis, driverCell, effectBank);
         }
     }
 }

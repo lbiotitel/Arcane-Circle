@@ -8,19 +8,22 @@ namespace WagonSystem
     {
         private readonly float groundHeight;
         private readonly Vector3 exit;   // 문을 나와 처음 설 자리
-        private bool emerged;
+        private bool isEmerged;
+        private float sideX;             // 때릴 때 다가갈 상대 요새 옆면의 X
 
-        public override bool Walks => true;
+        public override bool IsWalker => true;
         public override bool IsAirborne => false;
 
-        /// <summary>땅 높이와 문을 나와 설 자리를 받아 만든다.</summary>
+        /// <summary>땅 높이와 문을 나와 설 자리, 상대 요새 옆면을 받아 만든다.</summary>
         /// <param name="body">움직일 몸</param>
         /// <param name="groundHeight">땅 높이</param>
         /// <param name="exit">문을 나와 처음 설 자리</param>
-        public GroundMover(Transform body, float groundHeight, Vector3 exit) : base(body)
+        /// <param name="sideX">상대 요새 옆면의 X</param>
+        public GroundMover(Transform body, float groundHeight, Vector3 exit, float sideX) : base(body)
         {
             this.groundHeight = groundHeight;
             this.exit = exit;
+            this.sideX = sideX;
         }
 
         /// <summary>땅으로 내려온다.</summary>
@@ -35,29 +38,27 @@ namespace WagonSystem
         /// <returns>이미 다 나왔는지</returns>
         public override bool Emerge(float step)
         {
-            if (emerged) return true;
+            if (isEmerged) return true;
             Vector3 offset = exit - body.position;
             offset.y = 0f;
-            emerged = offset.magnitude <= step;
+            isEmerged = offset.magnitude <= step;
             body.position += Vector3.ClampMagnitude(offset, step);
             return false;
         }
 
-        /// <summary>기물을 노려도 요새 옆면으로 간다.</summary>
-        /// <param name="target">때릴 기물이나 요새</param>
-        /// <param name="fort">상대 요새, 없으면 null</param>
-        /// <returns>벽으로 갈 요새, 없으면 null</returns>
-        protected override Wagon HullOf(ITargetable target, Wagon fort)
+        /// <summary>걸어갈 상대 요새 옆면을 바꾼다.</summary>
+        /// <param name="x">상대 요새 옆면의 X</param>
+        public override void SetSide(float x)
         {
-            return target is Wagon hull ? hull : fort;
+            sideX = x;
         }
 
-        /// <summary>땅에서 가까운 요새 옆면을 구한다.</summary>
-        /// <param name="hull">때릴 요새</param>
-        /// <returns>땅 위의 자리</returns>
-        protected override Vector3 HullPoint(Wagon hull)
+        /// <summary>병사가 아니면 기물을 노려도 요새 옆면으로 간다.</summary>
+        /// <param name="target">때릴 대상</param>
+        /// <returns>다가갈 X</returns>
+        protected override float GoalX(ITargetable target)
         {
-            return hull.GetGroundPoint(body.position);
+            return target is Unit ? base.GoalX(target) : sideX;
         }
     }
 }

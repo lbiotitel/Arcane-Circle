@@ -31,15 +31,15 @@ namespace UISystem
         private readonly List<Row> rows = new List<Row>();   // 보이는 줄, 먼저 적은 것부터
         private readonly Stack<TMP_Text> spares = new Stack<TMP_Text>();   // 다시 쓸 줄
 
-        private RunnerDuel duel;
+        private DuelController duelController;
 
         /// <summary>창을 비우고 대결의 기물 발동을 받기 시작한다.</summary>
         /// <param name="target">보여 줄 대결</param>
-        public void Show(RunnerDuel target)
+        public void Show(DuelController target)
         {
             Hide();
-            duel = target;
-            duel.OnPartActed += HandlePartActed;
+            duelController = target;
+            duelController.OnPartActed += HandlePartActed;
             rowTemplate.gameObject.SetActive(false);
             background.enabled = false;
             gameObject.SetActive(true);
@@ -70,7 +70,7 @@ namespace UISystem
         /// <summary>발동한 기물을 맨 아래 줄에 적는다, 조금 전에 같은 내용을 적었으면 그 줄의 횟수만 올린다.</summary>
         /// <param name="part">발동한 기물</param>
         /// <param name="ability">발동한 능력</param>
-        private void HandlePartActed(PlacedPart part, PieceAbility ability)
+        private void HandlePartActed(PlacedPart part, TriggerAbility ability)
         {
             string text = $"<color=#{ColorUtility.ToHtmlStringRGB(GradeStyle.GetColor(part.Data.Grade))}>{part.Data.DisplayName}</color> 발동  {KeywordText.WithIcons(AbilityText.ShortEffect(ability, part.Data))}";
             Row same = rows.Find(row => row.text == text && Time.time - row.start < mergeTime);
@@ -101,8 +101,8 @@ namespace UISystem
         /// <summary>대결 구독을 푼다.</summary>
         private void Release()
         {
-            if (duel != null) duel.OnPartActed -= HandlePartActed;
-            duel = null;
+            if (duelController != null) duelController.OnPartActed -= HandlePartActed;
+            duelController = null;
         }
     }
 }

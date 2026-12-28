@@ -15,12 +15,10 @@ MonoBehaviour:
   id: shell_handcart
   displayName: "\uD3EC\uD0C4 \uC190\uC218\uB808"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1\uC758 \uCC98\uC74C 3\uBC88 \uACF5\uACA9:
-    \uD53C\uD574 +60%"
+  description: "\u2605 \uD3EC\uD0D1\uC758 \uCC98\uC74C 3\uBC88 \uACF5\uACA9: \uD53C\uD574
+    +60%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: 88462c50b72dbbc498c0d1015eace513, type: 3}
   blockIcon: {fileID: 21300000, guid: 4ee8fabe3f8df3b43b64294bbcee7c6b, type: 3}
@@ -29,15 +27,19 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: 0}
+  - {x: -1, y: 1}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,16 +52,16 @@ MonoBehaviour:
     - rid: 5861278118620168816
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 4764721786645196895, guid: ec96bcc4a10d63e4188a58cb841e19ed, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168816
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 7
         status: 0

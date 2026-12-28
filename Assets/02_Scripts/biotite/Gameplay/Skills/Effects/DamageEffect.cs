@@ -16,39 +16,17 @@ namespace Skills
             IDamageable damageable = context.Target;
             if (damageable == null || (damageable as UnityEngine.Object) == null) return;
             StatContainer stats = context.Self.Stats;
-            double elementRate = stats.GetValue(EStatType.AllElementDamage) + stats.GetValue(ToElementStat(context.Data.Element)) - 1d;   // 1 + 전 속성% + 자기 속성%
-            double damageRate = stats.GetValue(EStatType.Damage) * elementRate;
             damageable.TakeDamage(new DamageContext(
                 stats.GetValue(EStatType.Attack),
                 context.SkillDamage,
                 context.Data.Grade,
-                damageRate,
+                stats.GetValue(EStatType.Damage),
                 1d,
                 context.CritChance >= 0d ? context.CritChance : stats.GetValue(EStatType.CritChance),
                 stats.GetValue(EStatType.CritDamage),
                 stats.GetValue(EStatType.KnockbackChance),
                 context.Self,
                 hitWeight: context.HitWeight));
-        }
-
-        /// <summary>스킬 원소에 맞는 속성 데미지 스탯을 고른다.</summary>
-        /// <param name="element">스킬 원소</param>
-        /// <returns>속성 데미지 스탯 종류</returns>
-        private static EStatType ToElementStat(EElementType element)
-        {
-            switch (element)
-            {
-                case EElementType.Water:
-                    return EStatType.WaterDamage;
-                case EElementType.Fire:
-                    return EStatType.FireDamage;
-                case EElementType.Earth:
-                    return EStatType.EarthDamage;
-                case EElementType.Light:
-                    return EStatType.LightDamage;
-                default:
-                    return EStatType.DarkDamage;
-            }
         }
     }
 }

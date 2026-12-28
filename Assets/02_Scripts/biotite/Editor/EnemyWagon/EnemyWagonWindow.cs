@@ -45,6 +45,8 @@ namespace PieceEditor
         private Vector2 boardScroll;
         private Vector2 paletteScroll;
 
+        #region 창 열기와 저장
+
         /// <summary>적 배치 에디터 창을 연다.</summary>
         [MenuItem("Tools/Arcane Circle/Enemy Wagon Editor")]
         private static void Open()
@@ -102,26 +104,6 @@ namespace PieceEditor
             hasUnsavedChanges = value;
         }
 
-        /// <summary>배치를 골라 격자에 펼친다.</summary>
-        /// <param name="wagon">배치, 없으면 null</param>
-        private void Select(WagonSnapshot wagon)
-        {
-            selected = wagon;
-            picked = null;
-            layout = null;
-            if (wagon == null) return;
-            layout = wagonData.CreateLayout();
-            lost = wagon.Restore(layout, pieces);
-        }
-
-        /// <summary>격자에서 바꾼 조립을 배치에 옮겨 적는다.</summary>
-        private void Commit()
-        {
-            selected.Capture(layout);
-            lost = 0;
-            SetUnsaved(true);
-        }
-
         /// <summary>목록·격자·기물 칸을 나란히 그린다.</summary>
         private void OnGUI()
         {
@@ -138,16 +120,9 @@ namespace PieceEditor
             EditorGUILayout.EndHorizontal();
         }
 
-        /// <summary>R 키로 놓을 기물을 돌리고 Esc로 기물 놓기를 그만둔다.</summary>
-        private void HandleRotateKey()
-        {
-            Event current = Event.current;
-            if (current.type != EventType.KeyDown || EditorGUIUtility.editingTextField) return;
-            if (current.keyCode == KeyCode.R) brushRotation = (brushRotation + 1) % 4;
-            else if (current.keyCode == KeyCode.Escape) brush = null;
-            else return;
-            current.Use();
-        }
+        #endregion
+
+        #region 마차 목록
 
         /// <summary>저장·추가 버튼과 배치 목록을 그린다.</summary>
         private void DrawList()
@@ -185,6 +160,26 @@ namespace PieceEditor
             EditorGUILayout.EndVertical();
         }
 
+        /// <summary>배치를 골라 격자에 펼친다.</summary>
+        /// <param name="wagon">배치, 없으면 null</param>
+        private void Select(WagonSnapshot wagon)
+        {
+            selected = wagon;
+            picked = null;
+            layout = null;
+            if (wagon == null) return;
+            layout = wagonData.CreateLayout(new EffectBank());
+            lost = wagon.Restore(layout, pieces);
+        }
+
+        /// <summary>격자에서 바꾼 조립을 배치에 옮겨 적는다.</summary>
+        private void Commit()
+        {
+            selected.Capture(layout);
+            lost = 0;
+            SetUnsaved(true);
+        }
+
         /// <summary>배치를 목록에 넣고 고른다.</summary>
         /// <param name="wagon">넣을 배치</param>
         private void AddWagon(WagonSnapshot wagon)
@@ -193,6 +188,10 @@ namespace PieceEditor
             SetUnsaved(true);
             Select(wagon);
         }
+
+        #endregion
+
+        #region 편집 화면
 
         /// <summary>배치 정보와 격자, 고른 기물을 그린다.</summary>
         private void DrawEditor()
@@ -251,7 +250,7 @@ namespace PieceEditor
         /// <summary>배치의 좌우를 뒤집고, 놓지 못하는 기물이 생기면 그대로 둔다.</summary>
         private void Flip()
         {
-            WagonLayout flipped = wagonData.CreateLayout();
+            WagonLayout flipped = wagonData.CreateLayout(new EffectBank());
             int failed = selected.Restore(flipped, pieces, true);
             if (failed > 0)
             {
@@ -261,86 +260,6 @@ namespace PieceEditor
             layout = flipped;
             picked = null;
             Commit();
-        }
-
-        /// <summary>격자와 놓인 기물, 놓을 자리 미리보기를 그리고 클릭을 처리한다.</summary>
-        private void DrawBoard()
-        {
-            Vector2Int grid = layout.GridSize;
-            Rect board = GUILayoutUtility.GetRect(grid.x * CELL, grid.y * CELL, GUILayout.ExpandWidth(false), GUILayout.ExpandHeight(false));
-            for (int y = 0; y < grid.y; y++)
-            {
-                for (int x = 0; x < grid.x; x++)
-                {
-                    Vector2Int cell = new Vector2Int(x, y);
-                    Color color = layout.IsChassis(cell) ? new Color(0.42f, 0.32f, 0.22f) : layout.IsDeck(cell) ? new Color(0.55f, 0.43f, 0.28f) : new Color(0.17f, 0.17f, 0.19f);
-                    EditorGUI.DrawRect(CellRect(board, cell), color);
-                }
-            }
-            foreach (PlacedPart part in layout.Placed) if (part.Data.Kind != EWagonPartKind.Plank) DrawPart(board, part);
-            Event current = Event.current;
-            if (!board.Contains(current.mousePosition)) return;
-            Vector2Int pointed = Vector2Int.FloorToInt((current.mousePosition - board.position) / CELL);
-            if (brush != null)
-            {
-                bool fits = layout.CanPlace(brush, pointed, brushRotation);
-                foreach (Vector2Int offset in brush.GetCells(brushRotation)) EditorGUI.DrawRect(CellRect(board, pointed + offset), fits ? new Color(0.3f, 1f, 0.4f, 0.45f) : new Color(1f, 0.3f, 0.3f, 0.45f));
-            }
-            if (current.type == EventType.MouseDown) HandleClick(pointed, current.button);
-            if (current.type == EventType.MouseDown || current.type == EventType.MouseMove) Repaint();
-            wantsMouseMove = true;
-        }
-
-        /// <summary>놓인 기물의 칸 색·그림을 그린다.</summary>
-        /// <param name="board">격자 영역</param>
-        /// <param name="part">놓인 기물</param>
-        private void DrawPart(Rect board, PlacedPart part)
-        {
-            Color color = GradeStyle.GetColor(part.Data.Grade);
-            foreach (Vector2Int offset in part.Cells) EditorGUI.DrawRect(CellRect(board, part.Position + offset), part == picked ? Color.Lerp(color, Color.white, 0.45f) : color);
-            Rect first = CellRect(board, part.Position);
-            Rect last = CellRect(board, part.Position + part.Size - Vector2Int.one);
-            Rect area = Rect.MinMaxRect(first.xMin, first.yMin, last.xMax, last.yMax);
-            float side = Mathf.Min(area.width, area.height) - 4f;
-            DrawIcon(new Rect(area.center.x - side * 0.5f, area.center.y - side * 0.5f, side, side), part.Data);
-        }
-
-        /// <summary>칸의 사각형을 구한다.</summary>
-        /// <param name="board">격자 영역</param>
-        /// <param name="cell">칸</param>
-        /// <returns>사각형</returns>
-        private static Rect CellRect(Rect board, Vector2Int cell)
-        {
-            return new Rect(board.x + cell.x * CELL, board.y + cell.y * CELL, CELL - 1f, CELL - 1f);
-        }
-
-        /// <summary>오른쪽 클릭은 떼고, 왼쪽 클릭은 든 기물을 놓거나 기물을 고른다.</summary>
-        /// <param name="cell">누른 칸</param>
-        /// <param name="button">마우스 버튼 번호</param>
-        private void HandleClick(Vector2Int cell, int button)
-        {
-            PlacedPart target = layout.GetPartAt(cell);
-            if (button == 1)
-            {
-                if (target != null && layout.TryUninstall(target))
-                {
-                    picked = null;
-                    Commit();
-                }
-            }
-            else if (button == 0 && brush == null) picked = target;
-            else if (button == 0 && TryUseBrush(cell)) Commit();
-            Event.current.Use();
-        }
-
-        /// <summary>든 기물을 그 칸에 놓는다.</summary>
-        /// <param name="cell">누른 칸</param>
-        /// <returns>놓았는지</returns>
-        private bool TryUseBrush(Vector2Int cell)
-        {
-            if (!layout.CanPlace(brush, cell, brushRotation)) return false;
-            layout.AddToStorage(brush);
-            return layout.TryInstall(layout.Storage.Count - 1, cell, brushRotation);
         }
 
         /// <summary>고른 기물의 이름과 설명을 그린다.</summary>
@@ -388,5 +307,102 @@ namespace PieceEditor
             Rect source = piece.Icon.textureRect;
             GUI.DrawTextureWithTexCoords(rect, texture, new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height));
         }
+
+        #endregion
+
+        #region 바닥판
+
+        /// <summary>격자와 놓인 기물, 놓을 자리 미리보기를 그리고 클릭을 처리한다.</summary>
+        private void DrawBoard()
+        {
+            Vector2Int grid = layout.GridSize;
+            Rect board = GUILayoutUtility.GetRect(grid.x * CELL, grid.y * CELL, GUILayout.ExpandWidth(false), GUILayout.ExpandHeight(false));
+            for (int y = 0; y < grid.y; y++)
+            {
+                for (int x = 0; x < grid.x; x++)
+                {
+                    Vector2Int cell = new Vector2Int(x, y);
+                    Color color = layout.Board.IsChassis(cell) ? new Color(0.42f, 0.32f, 0.22f) : layout.Board.IsDeck(cell) ? new Color(0.55f, 0.43f, 0.28f) : new Color(0.17f, 0.17f, 0.19f);
+                    EditorGUI.DrawRect(CellRect(board, cell), color);
+                }
+            }
+            foreach (PlacedPart part in layout.Placed) if (!part.Data.IsPlank) DrawPart(board, part);
+            Event current = Event.current;
+            if (!board.Contains(current.mousePosition)) return;
+            Vector2Int pointed = Vector2Int.FloorToInt((current.mousePosition - board.position) / CELL);
+            if (brush != null)
+            {
+                bool fits = layout.CanPlace(brush, pointed, brushRotation);
+                foreach (Vector2Int offset in brush.GetCells(brushRotation)) EditorGUI.DrawRect(CellRect(board, pointed + offset), fits ? new Color(0.3f, 1f, 0.4f, 0.45f) : new Color(1f, 0.3f, 0.3f, 0.45f));
+            }
+            if (current.type == EventType.MouseDown) HandleClick(pointed, current.button);
+            if (current.type == EventType.MouseDown || current.type == EventType.MouseMove) Repaint();
+            wantsMouseMove = true;
+        }
+
+        /// <summary>놓인 기물의 칸 색·그림을 그린다.</summary>
+        /// <param name="board">격자 영역</param>
+        /// <param name="part">놓인 기물</param>
+        private void DrawPart(Rect board, PlacedPart part)
+        {
+            Color color = GradeStyle.GetColor(part.Data.Grade);
+            foreach (Vector2Int offset in part.Cells) EditorGUI.DrawRect(CellRect(board, part.Position + offset), part == picked ? Color.Lerp(color, Color.white, 0.45f) : color);
+            Rect first = CellRect(board, part.Position);
+            Rect last = CellRect(board, part.Position + part.Size - Vector2Int.one);
+            Rect area = Rect.MinMaxRect(first.xMin, first.yMin, last.xMax, last.yMax);
+            float side = Mathf.Min(area.width, area.height) - 4f;
+            DrawIcon(new Rect(area.center.x - side * 0.5f, area.center.y - side * 0.5f, side, side), part.Data);
+        }
+
+        /// <summary>칸의 사각형을 구한다.</summary>
+        /// <param name="board">격자 영역</param>
+        /// <param name="cell">칸</param>
+        /// <returns>사각형</returns>
+        private static Rect CellRect(Rect board, Vector2Int cell)
+        {
+            return new Rect(board.x + cell.x * CELL, board.y + cell.y * CELL, CELL - 1f, CELL - 1f);
+        }
+
+        /// <summary>R 키로 놓을 기물을 돌리고 Esc로 기물 놓기를 그만둔다.</summary>
+        private void HandleRotateKey()
+        {
+            Event current = Event.current;
+            if (current.type != EventType.KeyDown || EditorGUIUtility.editingTextField) return;
+            if (current.keyCode == KeyCode.R) brushRotation = (brushRotation + 1) % 4;
+            else if (current.keyCode == KeyCode.Escape) brush = null;
+            else return;
+            current.Use();
+        }
+
+        /// <summary>오른쪽 클릭은 떼고, 왼쪽 클릭은 든 기물을 놓거나 기물을 고른다.</summary>
+        /// <param name="cell">누른 칸</param>
+        /// <param name="button">마우스 버튼 번호</param>
+        private void HandleClick(Vector2Int cell, int button)
+        {
+            PlacedPart target = layout.Board.GetPartAt(cell);
+            if (button == 1)
+            {
+                if (target != null && layout.TryUninstall(target))
+                {
+                    picked = null;
+                    Commit();
+                }
+            }
+            else if (button == 0 && brush == null) picked = target;
+            else if (button == 0 && TryUseBrush(cell)) Commit();
+            Event.current.Use();
+        }
+
+        /// <summary>든 기물을 그 칸에 놓는다.</summary>
+        /// <param name="cell">누른 칸</param>
+        /// <returns>놓았는지</returns>
+        private bool TryUseBrush(Vector2Int cell)
+        {
+            if (!layout.CanPlace(brush, cell, brushRotation)) return false;
+            layout.AddToStorage(brush);
+            return layout.TryInstall(layout.Storage.Count - 1, cell, brushRotation);
+        }
+
+        #endregion
     }
 }

@@ -15,12 +15,10 @@ MonoBehaviour:
   id: herald_office
   displayName: "\uC804\uB839 \uBCF8\uBD80"
   grade: 2
-  description: "\uB300\uACB0 \uC2DC\uC791 10\uCD08 \uD6C4: \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC758
+  description: "\uB300\uACB0 \uC2DC\uC791 10\uCD08 \uD6C4: \u2605 \uAE30\uBB3C\uC758
     \uB300\uACB0 \uC2DC\uC791 \uD6A8\uACFC\uB97C \uB2E4\uC2DC \uBC1C\uB3D9 (1\uBC88)"
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: a2e14eb6ef8a8e7488e43a14780a1ba6, type: 3}
   blockIcon: {fileID: 21300000, guid: e4b07fd29bd44af439995bb30e8d5a5a, type: 3}
@@ -30,23 +28,30 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: 2, y: 1}
   hp: 30
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 1
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -54,26 +59,30 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095416
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 2173367402242741273, guid: d0dda610374d7334280139ab26597df6, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278098295095416
-      type: {class: ReplayEffect, ns: WagonSystem, asm: Game}
+      type: {class: ReplayStartEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0

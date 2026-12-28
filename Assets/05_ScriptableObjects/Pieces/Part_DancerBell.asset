@@ -15,12 +15,10 @@ MonoBehaviour:
   id: dancer_bell
   displayName: "\uBB34\uD76C\uC758 \uBC29\uC6B8"
   grade: 0
-  description: "\uD68C\uD53C\uD560 \uB54C\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uD3EC\uD0D1
-    \uACF5\uACA9 \uC18D\uB3C4 +6% (4\uCD08, \uCD5C\uB300 +30%)"
+  description: "\uD68C\uD53C\uD560 \uB54C\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uACF5\uACA9
+    \uC18D\uB3C4 +6% (4\uCD08, \uCD5C\uB300 +30%)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 2
   icon: {fileID: 21300000, guid: 25176e16ee2eb5e46a760e47bd7cb7a9, type: 3}
   blockIcon: {fileID: 21300000, guid: c694c4b13cd0c404f9e70dee7677c385, type: 3}
@@ -29,23 +27,31 @@ MonoBehaviour:
   tags: 04000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 1, y: -1}
+  - {x: 0, y: 1}
   hp: 20
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 22
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -53,33 +59,37 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 01000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448737
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1389251489336785154, guid: 3c784d71eb0958a4f8e1d27dff052160, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448737
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.06
         duration: 4
-        wholeRun: 0
+        isWholeRun: 0
         max: 0.3

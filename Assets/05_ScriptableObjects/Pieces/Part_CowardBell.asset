@@ -20,8 +20,6 @@ MonoBehaviour:
     +2\uCD08"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: c433e6fc5836e6c468fcc1dafaa02d4f, type: 3}
   blockIcon: {fileID: 21300000, guid: c953f52bed3f711488451305baf982fe, type: 3}
@@ -32,21 +30,25 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 3
     triggerSide: 1
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 8
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -54,22 +56,24 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095598
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 7261060684409633724, guid: a66841d6f4059be41892c211d76aec89, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278098295095598
-      type: {class: HastenEffect, ns: WagonSystem, asm: Game}
+      type: {class: SpawnWaitEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -80,4 +84,4 @@ MonoBehaviour:
           unit: 0
           max: 0
         seconds: 2
-        onEnemy: 1
+        isOnEnemy: 1

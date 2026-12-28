@@ -36,6 +36,8 @@ namespace UISystem
 
         public event Action OnClosed;
 
+        #region 준비와 정리
+
         /// <summary>원본을 숨기고 닫기 버튼을 잇는다.</summary>
         private void Awake()
         {
@@ -65,15 +67,20 @@ namespace UISystem
             Refresh();
         }
 
-        /// <summary>칸을 모두 지워 기물을 놓아주고 창을 닫는다.</summary>
+        /// <summary>클릭 소리를 내고 칸을 모두 지워 기물을 놓아준 뒤 창을 닫는다.</summary>
         private void Close()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             foreach (PieceBookCell cell in cells) Destroy(cell.gameObject);
             cells.Clear();
             HideTooltip();
             root.SetActive(false);
             OnClosed?.Invoke();
         }
+
+        #endregion
+
+        #region 기물 목록과 거르기
 
         /// <summary>기물 칸 하나를 만든다.</summary>
         /// <param name="piece">기물</param>
@@ -111,6 +118,7 @@ namespace UISystem
             button.gameObject.SetActive(true);
             button.onClick.AddListener(() =>
             {
+                Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
                 select();
                 Refresh();
             });
@@ -136,6 +144,10 @@ namespace UISystem
             scroll.verticalNormalizedPosition = 1f;
         }
 
+        #endregion
+
+        #region 툴팁
+
         /// <summary>마우스를 올린 기물의 설명을 칸 옆에 띄운다.</summary>
         /// <param name="cell">마우스를 올린 칸</param>
         private void ShowTooltip(PieceBookCell cell)
@@ -150,5 +162,7 @@ namespace UISystem
             tooltip.Hide();
             scroll.enabled = true;
         }
+
+        #endregion
     }
 }

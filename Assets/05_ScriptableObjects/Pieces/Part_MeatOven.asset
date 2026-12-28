@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 905a92edc973b0748b597e29c431efb0, type: 3}
   blockIcon: {fileID: 21300000, guid: fe8dc5625c5af954295d547665a6f2b5, type: 3}
@@ -28,15 +26,20 @@ MonoBehaviour:
   tags: 03000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
   hp: 20
   stats: []
-  rules:
-  - area: 1
+  passives:
+  - area: 0
     kinds: 08000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -49,22 +52,22 @@ MonoBehaviour:
     - rid: 5861278146661711995
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5330293154769490232, guid: df1943a8202a15b4f83fa292d96362f9, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711995
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 47
           modType: 0
           value: 0.25
         receiver: 1
-        ignoresPower: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

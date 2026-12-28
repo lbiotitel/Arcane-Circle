@@ -24,20 +24,24 @@ MonoBehaviour:
   - {fileID: 1748691637, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
   - {fileID: 1276091977, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
   - {fileID: -877381228, guid: 0e3fbce8f001db940aec713f57627c2c, type: 3}
-  passives:
+  traits:
   - trigger: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -45,7 +49,11 @@ MonoBehaviour:
     targetArea: 5
     targetKinds: 08000000
     targetTags: 
-    targetsOne: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278050403483874
   starters:
@@ -57,13 +65,14 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278050403483874
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         count: 1

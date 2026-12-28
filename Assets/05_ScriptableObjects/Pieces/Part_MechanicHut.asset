@@ -15,12 +15,9 @@ MonoBehaviour:
   id: mechanic_hut
   displayName: "\uC218\uB9AC\uACF5 \uC624\uB450\uB9C9"
   grade: 0
-  description: "6\uCD08\uB9C8\uB2E4: \uC8FC\uBCC0 8\uCE78 \uD3EC\uD0D1 \uCCB4\uB825
-    4% \uD68C\uBCF5"
+  description: "6\uCD08\uB9C8\uB2E4: \u2605 \uD3EC\uD0D1 \uCCB4\uB825 4% \uD68C\uBCF5"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 04a89f55493d3414b953dfbd46b6db94, type: 3}
   blockIcon: {fileID: 21300000, guid: 2cc7ba28017f57b47a0215f7e33b8580, type: 3}
@@ -29,46 +26,59 @@ MonoBehaviour:
   tags: 03000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 1, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 1}
+  - {x: 1, y: 1}
   hp: 20
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 6
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 6
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
-    targetArea: 1
+    targetArea: 0
     targetKinds: 01000000
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448610
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 994761453095598435, guid: fec33bd707b187641b84b388f083352f, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448610
-      type: {class: HealthEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

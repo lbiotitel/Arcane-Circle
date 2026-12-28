@@ -34,7 +34,7 @@ namespace UISystem
         {
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
-            body.Show(new PlacedPart(data, Vector2Int.zero, 0), PartTooltipText.SubLine(data), PartTooltipText.Blocks(data));
+            body.Show(new EffectAccount(new PlacedPart(data, Vector2Int.zero, 0)), PartTooltipText.SubLine(data), PartTooltipText.Blocks(data));
             RectTransform rect = (RectTransform)transform;
             LayoutRebuilder.ForceRebuildLayoutImmediate(rect);   // 글 길이에 맞춘 높이로 자리를 잡는다
             RectTransform parent = (RectTransform)transform.parent;

@@ -174,9 +174,9 @@ namespace Sim
             string detail = $"게임 {Time.time - phaseGameStart:0}초 · 씬 전환 {Managers.Scene.IsTransitioning} · 타이틀 {title != null} · 씬 [{LoadedScenes()}]";
             if (context != null)
             {
-                RunnerDuel duel = context.Duel;
-                detail += $" · 싸움 {duel.IsFighting} · 시계 {duel.Clock:0.0} · 둘 다 앉음 {duel.IsSeated} · 우리 자세 끝 {context.Wagon.Animation.IsSettled}"
-                    + $" · 적 자세 끝 {(duel.EnemyWagon != null ? duel.EnemyWagon.Animation.IsSettled.ToString() : "없음")} · 달리기 {context.Treadmill.Speed:0.0}";
+                DuelController duel = context.Duel;
+                detail += $" · 싸움 {duel.IsFighting} · 시계 {duel.Clock:0.0} · 둘 다 앉음 {duel.IsSeated} · 우리 자세 끝 {context.WagonController.Animation.IsSettled}"
+                    + $" · 적 자세 끝 {(duel.EnemyWagonController != null ? duel.EnemyWagonController.Animation.IsSettled.ToString() : "없음")} · 달리기 {context.Treadmill.Speed:0.0}";
             }
             Debug.LogWarning($"[Sim] {phase}에서 {STALL_SECONDS:0}초 넘게 멈춤 · {detail}");
         }
@@ -297,7 +297,7 @@ namespace Sim
             {
                 for (int y = 0; y < layout.GridSize.y; y++)
                 {
-                    if (layout.IsChassis(new Vector2Int(x, y)))
+                    if (layout.Board.IsChassis(new Vector2Int(x, y)))
                     {
                         chassis.Add(new Vector2Int(x, y));
                     }

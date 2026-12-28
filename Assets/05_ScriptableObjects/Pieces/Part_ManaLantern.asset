@@ -15,12 +15,10 @@ MonoBehaviour:
   id: mana_lantern
   displayName: "\uB9C8\uB098 \uCD08\uB871"
   grade: 0
-  description: "\uCD5C\uB300 \uD589\uB3D9\uB825 +2 ; \uB9DE\uB2FF\uC740 \uD3EC\uD0D1:
-    \uACF5\uACA9\uB825 +5%"
+  description: "\uCD5C\uB300 \uD589\uB3D9\uB825 +2 ; \u2605 \uD3EC\uD0D1: \uACF5\uACA9\uB825
+    +5%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: fda9ce3ea927de541a6a90f68163e6fc, type: 3}
   blockIcon: {fileID: 21300000, guid: 7136717c271e804408a04de554a2cd38, type: 3}
@@ -29,18 +27,24 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
   hp: 20
   stats:
   - type: 31
     modType: 0
     value: 2
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -53,21 +57,22 @@ MonoBehaviour:
     - rid: 5861278118620168765
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 2340712286939841698, guid: 2ceb97d7c8a3dcf488db0c20e873a89d, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168765
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 6
           modType: 1
           value: 0.05
         receiver: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

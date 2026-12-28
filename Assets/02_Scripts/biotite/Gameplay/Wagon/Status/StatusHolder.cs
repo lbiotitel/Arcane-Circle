@@ -12,8 +12,8 @@ namespace WagonSystem
         private readonly List<StatusInstance> instances = new List<StatusInstance>();   // 한 번이라도 걸린 종류마다 하나
         public IReadOnlyList<StatusInstance> Instances => instances;
         private readonly Dictionary<EStatus, float> cooldowns = new Dictionary<EStatus, float>();
-        private double burnPending;     // 아직 주지 않은 화상 피해
-        private double poisonPending;   // 아직 주지 않은 독 피해
+
+        private readonly List<StatusInstance> dueDots = new List<StatusInstance>();   // 이번에 피해를 줄 인스턴스, Tick마다 다시 채운다
         private float dotWait;
 
         public event Action OnChanged;               // 걸리거나 풀리거나 겹·시간이 바뀜 (걸림·풀림보다 먼저 알린다)
@@ -22,6 +22,89 @@ namespace WagonSystem
 
         private readonly List<(StatusData data, object source, int stacks)> lastCleared = new List<(StatusData, object, int)>();
         public IReadOnlyList<(StatusData data, object source, int stacks)> LastCleared => lastCleared;   // 마지막으로 모두 없앨 때 걸려 있던 것
+
+        #region 걸고 지우기
+
+        /// <summary>상태이상을 건다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <param name="damagePerSecond">도트 1겹의 초당 피해</param>
+        /// <param name="attacker">건 기물</param>
+        /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
+        /// <param name="stacks">한 번에 거는 겹 수 (1 이상)</param>
+        /// <param name="maxStacks">거는 쪽이 늘린 최대 겹, 데이터보다 작으면 데이터를 따른다</param>
+        /// <returns>걸렸는지</returns>
+        public bool TryAdd(EStatus status, double damagePerSecond, object attacker, float duration = -1f, int stacks = 1, int maxStacks = 0)
+        {
+            if (cooldowns.TryGetValue(status, out float wait) && wait > 0f) return false;
+            StatusInstance instance = Find(status);
+            if (instance == null)
+            {
+                instance = StatusFactory.Create(status);
+                instances.Add(instance);
+            }
+            bool isAdded = !instance.IsActive;
+            instance.Add(stacks, damagePerSecond, attacker, duration, maxStacks);
+            if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
+            OnChanged?.Invoke();
+            if (isAdded) OnAdded?.Invoke(instance.Data);
+            return true;
+        }
+
+        /// <summary>시간을 흘려보내고 간격이 되면 도트 피해가 쌓인 인스턴스를 돌려준다.</summary>
+        /// <param name="deltaTime">흐른 시간 (초)</param>
+        /// <returns>피해를 줄 인스턴스 (다음 Tick에서 다시 채우니 바로 쓴다), 없으면 빈 목록</returns>
+        public IReadOnlyList<StatusInstance> Tick(float deltaTime)
+        {
+            dueDots.Clear();
+            bool isDotting = false;
+            double pending = 0d;
+            foreach (StatusInstance instance in instances)
+            {
+                bool isActive = instance.IsActive;
+                instance.Tick(deltaTime);
+                pending += instance.Pending;
+                isDotting |= instance.Data.IsDamageOverTime && instance.IsActive;
+                if (!isActive || instance.IsActive) continue;
+                OnChanged?.Invoke();
+                OnRemoved?.Invoke(instance.Data);
+            }
+            if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
+            dotWait -= deltaTime;
+            if (pending <= 0d || (dotWait > 0f && isDotting)) return dueDots;
+            foreach (StatusInstance instance in instances) if (instance.Pending > 0d) dueDots.Add(instance);
+            dotWait = DOT_INTERVAL;
+            return dueDots;
+        }
+
+        /// <summary>걸려 있으면 그 상태이상만 없앤다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        public void Remove(EStatus status)
+        {
+            StatusInstance instance = Find(status);
+            if (instance == null || !instance.IsActive) return;
+            instance.Clear();
+            OnChanged?.Invoke();
+            OnRemoved?.Invoke(instance.Data);
+        }
+
+        /// <summary>걸린 것을 모두 없애고 무엇이 몇 겹 걸려 있었는지 남겨 둔다.</summary>
+        public void Clear()
+        {
+            lastCleared.Clear();
+            foreach (StatusInstance instance in instances) if (instance.IsActive) lastCleared.Add((instance.Data, instance.Source, instance.Stacks));
+            foreach (StatusInstance instance in instances)
+            {
+                instance.Clear();
+                instance.TakePending();
+            }
+            cooldowns.Clear();
+            OnChanged?.Invoke();
+            foreach ((StatusData data, object _, int _) in lastCleared) OnRemoved?.Invoke(data);
+        }
+
+        #endregion
+
+        #region 지금 걸린 것 보기
 
         /// <summary>그 상태이상이 걸려 있는지 확인한다.</summary>
         /// <param name="status">상태이상 종류</param>
@@ -58,23 +141,6 @@ namespace WagonSystem
             return false;
         }
 
-        /// <summary>마지막으로 모두 없앨 때 그 상태이상이 걸려 있었는지 확인한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>걸려 있었는지</returns>
-        public bool WasCleared(EStatus status)
-        {
-            return ClearedStacks(status) > 0;
-        }
-
-        /// <summary>마지막으로 모두 없앨 때 쌓여 있던 그 상태이상의 겹 수를 구한다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <returns>겹 수, 안 걸려 있었으면 0</returns>
-        public int ClearedStacks(EStatus status)
-        {
-            foreach ((StatusData data, object _, int stacks) in lastCleared) if (data.Type == status) return stacks;
-            return 0;
-        }
-
         /// <summary>걸려 있는 해로운 상태이상 가짓수를 센다.</summary>
         /// <returns>가짓수</returns>
         public int Count()
@@ -106,81 +172,6 @@ namespace WagonSystem
             return top;
         }
 
-        /// <summary>상태이상을 건다, 최대 겹은 데이터를 따른다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
-        /// <param name="status">상태이상 종류</param>
-        /// <param name="damagePerSecond">도트 1겹의 초당 피해</param>
-        /// <param name="attacker">건 기물</param>
-        /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
-        /// <param name="stacks">한 번에 거는 겹 수 (1 이상)</param>
-        /// <returns>걸렸는지</returns>
-        public bool TryAdd(EStatus status, double damagePerSecond, object attacker, float duration = -1f, int stacks = 1)
-        {
-            if (cooldowns.TryGetValue(status, out float wait) && wait > 0f) return false;
-            StatusInstance instance = Find(status);
-            if (instance == null)
-            {
-                instance = StatusFactory.Create(status);
-                instances.Add(instance);
-            }
-            bool added = !instance.IsActive;
-            instance.Add(stacks, damagePerSecond, attacker, duration);
-            if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
-            OnChanged?.Invoke();
-            if (added) OnAdded?.Invoke(instance.Data);
-            return true;
-        }
-
-        /// <summary>시간을 흘려보내고 간격마다 모인 화상·독 피해를 나눠 돌려준다.</summary>
-        /// <param name="deltaTime">흐른 시간 (초)</param>
-        /// <returns>이번에 줄 피해, 없으면 0</returns>
-        public (double burn, double poison) Tick(float deltaTime)
-        {
-            bool dotting = false;
-            foreach (StatusInstance instance in instances)
-            {
-                bool active = instance.IsActive;
-                double dealt = instance.Tick(deltaTime);
-                if (instance.Data.Type == EStatus.Poison) poisonPending += dealt;
-                else burnPending += dealt;
-                dotting |= instance.Data.DealsDamage && instance.IsActive;
-                if (!active || instance.IsActive) continue;
-                OnChanged?.Invoke();
-                OnRemoved?.Invoke(instance.Data);
-            }
-            if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
-            dotWait -= deltaTime;
-            if (burnPending + poisonPending <= 0d || (dotWait > 0f && dotting)) return default;
-            (double burn, double poison) due = (burnPending, poisonPending);
-            burnPending = 0d;
-            poisonPending = 0d;
-            dotWait = DOT_INTERVAL;
-            return due;
-        }
-
-        /// <summary>걸려 있으면 그 상태이상만 없앤다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        public void Remove(EStatus status)
-        {
-            StatusInstance instance = Find(status);
-            if (instance == null || !instance.IsActive) return;
-            instance.Clear();
-            OnChanged?.Invoke();
-            OnRemoved?.Invoke(instance.Data);
-        }
-
-        /// <summary>걸린 것을 모두 없애고 무엇이 몇 겹 걸려 있었는지 남겨 둔다.</summary>
-        public void Clear()
-        {
-            lastCleared.Clear();
-            foreach (StatusInstance instance in instances) if (instance.IsActive) lastCleared.Add((instance.Data, instance.Source, instance.Stacks));
-            foreach (StatusInstance instance in instances) instance.Clear();
-            cooldowns.Clear();
-            burnPending = 0d;
-            poisonPending = 0d;
-            OnChanged?.Invoke();
-            foreach ((StatusData data, object _, int _) in lastCleared) OnRemoved?.Invoke(data);
-        }
-
         /// <summary>걸린 인스턴스를 찾는다.</summary>
         /// <param name="status">상태이상 종류</param>
         /// <returns>인스턴스, 한 번도 안 걸렸으면 null</returns>
@@ -189,5 +180,28 @@ namespace WagonSystem
             foreach (StatusInstance instance in instances) if (instance.Data.Type == status) return instance;
             return null;
         }
+
+        #endregion
+
+        #region 방금 지워진 것 보기
+
+        /// <summary>마지막으로 모두 없앨 때 그 상태이상이 걸려 있었는지 확인한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>걸려 있었는지</returns>
+        public bool WasCleared(EStatus status)
+        {
+            return ClearedStacks(status) > 0;
+        }
+
+        /// <summary>마지막으로 모두 없앨 때 쌓여 있던 그 상태이상의 겹 수를 구한다.</summary>
+        /// <param name="status">상태이상 종류</param>
+        /// <returns>겹 수, 안 걸려 있었으면 0</returns>
+        public int ClearedStacks(EStatus status)
+        {
+            foreach ((StatusData data, object _, int stacks) in lastCleared) if (data.Type == status) return stacks;
+            return 0;
+        }
+
+        #endregion
     }
 }

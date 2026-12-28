@@ -7,7 +7,6 @@ using Skills;
 using Stats;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace WagonSystem
 {
@@ -30,10 +29,12 @@ namespace WagonSystem
         private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
 
         [SerializeField] private TMP_FontAsset labelFont;
-        [SerializeField, FormerlySerializedAs("escortPrefab")] private GameObject unitPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
+        [SerializeField] private GameObject unitPrefab;   // 전투 병사 프리팹, 날개가 달린 그림(Model)만 복사한다
 
         private readonly ResourceTable resources = new ResourceTable(new ResourceLoader());
         private bool loaded;
+
+        #region 준비와 정리
 
         /// <summary>기물을 불러와 늘어놓기 시작한다.</summary>
         private void Start()
@@ -58,11 +59,15 @@ namespace WagonSystem
             Layout(resources.GetAll<WagonPartData>());
         }
 
+        #endregion
+
+        #region 늘어놓기
+
         /// <summary>상점 기물과 타워를 종족마다 한 줄, 줄 안은 타워 → 종류 → 등급 순으로 놓는다.</summary>
         /// <param name="pieces">불러온 기물</param>
         private void Layout(List<WagonPartData> pieces)
         {
-            pieces.RemoveAll(piece => piece.NotSold && !piece.IsTower);
+            pieces.RemoveAll(piece => piece.IsShopExcluded && !piece.IsTower);
             pieces.Sort(Compare);
             int row = -1;
             EFaction? faction = null;
@@ -127,6 +132,28 @@ namespace WagonSystem
             box.GetComponent<Renderer>().material.color = piece.Color;
             return box;
         }
+
+        /// <summary>바닥에 눕혀 카메라 쪽으로 기운 이름 글자를 놓는다.</summary>
+        /// <param name="parent">부모</param>
+        /// <param name="position">부모 기준 자리</param>
+        /// <param name="text">글</param>
+        /// <param name="size">글자 크기</param>
+        private void Label(Transform parent, Vector3 position, string text, float size)
+        {
+            TextMeshPro label = new GameObject("Label").AddComponent<TextMeshPro>();
+            label.transform.SetParent(parent, false);
+            label.transform.localPosition = position + Vector3.up * 0.05f;
+            label.transform.localRotation = Quaternion.Euler(50f, 0f, 0f);
+            label.rectTransform.sizeDelta = new Vector2(SLOT_MIN + SLOT_GAP, 1.5f);
+            if (labelFont != null) label.font = labelFont;
+            label.fontSize = size;
+            label.alignment = TextAlignmentOptions.Top;
+            label.text = text;
+        }
+
+        #endregion
+
+        #region 병사와 포탑 보여 주기
 
         /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세우고 오른쪽 과녁을 공격하게 한다, 공중군은 하늘에 띄우고 날개를 단다.</summary>
         /// <param name="root">막사 루트</param>
@@ -205,22 +232,6 @@ namespace WagonSystem
             root.gameObject.AddComponent<ShowcaseTurret>().Init(turret.Attack, head, shooter, target, speed);
         }
 
-        /// <summary>바닥에 눕혀 카메라 쪽으로 기운 이름 글자를 놓는다.</summary>
-        /// <param name="parent">부모</param>
-        /// <param name="position">부모 기준 자리</param>
-        /// <param name="text">글</param>
-        /// <param name="size">글자 크기</param>
-        private void Label(Transform parent, Vector3 position, string text, float size)
-        {
-            TextMeshPro label = new GameObject("Label").AddComponent<TextMeshPro>();
-            label.transform.SetParent(parent, false);
-            label.transform.localPosition = position + Vector3.up * 0.05f;
-            label.transform.localRotation = Quaternion.Euler(50f, 0f, 0f);
-            label.rectTransform.sizeDelta = new Vector2(SLOT_MIN + SLOT_GAP, 1.5f);
-            if (labelFont != null) label.font = labelFont;
-            label.fontSize = size;
-            label.alignment = TextAlignmentOptions.Top;
-            label.text = text;
-        }
+        #endregion
     }
 }

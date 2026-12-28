@@ -15,12 +15,10 @@ MonoBehaviour:
   id: shield_tinker
   displayName: "\uBC29\uD328 \uC815\uBE44\uACF5"
   grade: 0
-  description: "6\uCD08\uB9C8\uB2E4: \uB9DE\uB2FF\uC740 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9
+  description: "6\uCD08\uB9C8\uB2E4: \u2605 \uAE30\uBB3C\uC5D0 \uBCF4\uD638\uB9C9
     5"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 5
   icon: {fileID: 21300000, guid: 5bc61996413fcec4890f788960dcf0aa, type: 3}
   blockIcon: {fileID: 21300000, guid: e0b10f2eda014cf48b40b6ff305ca11a, type: 3}
@@ -29,23 +27,31 @@ MonoBehaviour:
   tags: 03000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
   hp: 20
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 6
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 6
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -53,12 +59,17 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 
     targetTags: 
-    targetsOne: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448637
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1855307048075970576, guid: c86ec284b5523aa48ab7ecc66f8d92c6, type: 3}
   references:
@@ -72,7 +83,8 @@ MonoBehaviour:
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         amount: 5
-        toSource: 0
+        isSourceTargeted: 0

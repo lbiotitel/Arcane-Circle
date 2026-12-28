@@ -12,5 +12,6 @@ namespace WagonSystem
         Misses = 4,          // 포탑 공격이 빗나감
         Targeted = 8,        // 상대 포탑이 먼저 노림
         Invincible = 16,     // 피해를 받지 않음
+        SwitchesSide = 32,   // 병사가 상대편이 되어 싸움
     }
 }

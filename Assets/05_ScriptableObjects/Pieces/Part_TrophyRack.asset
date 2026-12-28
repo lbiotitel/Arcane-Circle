@@ -16,11 +16,9 @@ MonoBehaviour:
   displayName: "\uC804\uB9AC\uD488 \uAC78\uC774"
   grade: 0
   description: "\uC801 \uBCD1\uC0AC 8\uBA85\uC774 \uC8FD\uC744 \uB54C\uB9C8\uB2E4:
-    \uB9DE\uB2FF\uC740 \uB9C9\uC0AC \uACF5\uACA9\uB825 +4% (\uB300\uACB0 \uB3D9\uC548)"
+    \u2605 \uB9C9\uC0AC \uACF5\uACA9\uB825 +4% (\uB300\uACB0 \uB3D9\uC548)"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 83133c179c6e11246b6345a9553dadd0, type: 3}
   blockIcon: {fileID: 21300000, guid: ec9ad322386ff2d4aaab75cdbe836649, type: 3}
@@ -29,23 +27,32 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
   hp: 20
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 3
     triggerSide: 1
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 8
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -53,25 +60,31 @@ MonoBehaviour:
     targetArea: 0
     targetKinds: 08000000
     targetTags: 
-    targetsOne: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278071001448666
   roundGold: 0
-  goldNeedsIntact: 0
-  notSold: 0
+  isGoldIntactOnly: 0
+  goldEvery: 1
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1862834277109448289, guid: 4851276298bed634f9e6c1b2724bdbad, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278071001448666
-      type: {class: BoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
           tag: 0
           status: 0
+          nameKey: 
           unit: 0
           max: 0
         stat:
@@ -79,5 +92,5 @@ MonoBehaviour:
           modType: 1
           value: 0.04
         duration: 0
-        wholeRun: 0
+        isWholeRun: 0
         max: 0

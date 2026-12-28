@@ -15,12 +15,10 @@ MonoBehaviour:
   id: pig_pen
   displayName: "\uB3FC\uC9C0 \uC6B0\uB9AC"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300
-    \uCCB4\uB825 +20%"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300 \uCCB4\uB825
+    +20%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 3427c648a19857543b69716fa5286fd8, type: 3}
   blockIcon: {fileID: 21300000, guid: fde7a7e2a796221479d5d40c5092ef49, type: 3}
@@ -29,15 +27,20 @@ MonoBehaviour:
   tags: 
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 1, y: -1}
+  - {x: 1, y: 0}
+  - {x: 1, y: 1}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 08000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,21 +53,22 @@ MonoBehaviour:
     - rid: 5861278118620168789
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 1485762242349654608, guid: d7eb60b05e9d30b4c9331b2a3c45b913, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168789
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
           modType: 1
           value: 0.2
         receiver: 1
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

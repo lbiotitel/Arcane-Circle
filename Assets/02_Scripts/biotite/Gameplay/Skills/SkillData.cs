@@ -11,13 +11,11 @@ namespace Skills
         [SerializeField, TextArea(2, 4)] private string description;   // 툴팁에 보일 한 줄 설명
         [SerializeField] private EItemGrade grade;
         [SerializeField] private Sprite icon;
-        [SerializeField] private EElementType element;
 
         public string Id => id;
         public string DisplayName => displayName;
         public string Description => description;
         public EItemGrade Grade => grade;
         public Sprite Icon => icon;
-        public EElementType Element => element;
     }
 }

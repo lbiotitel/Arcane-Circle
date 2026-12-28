@@ -25,6 +25,8 @@ namespace EditorTools.Voxel
         private static readonly Quaternion cameraRotation = Quaternion.Euler(33f, 28f, 0f);   // 뒤 왼쪽 위에서 내려다봄
         private static readonly Quaternion blockRotation = Quaternion.Euler(BLOCK_PITCH, 0f, 0f);   // 마차 뒤에서 앞면을 내려다봄
 
+        #region 굽기 시작
+
         /// <summary>모형이 있는 모든 기물의 비스듬한 그림을 찍어 연결한다.</summary>
         /// <returns>찍은 장수</returns>
         public static int BakeAll()
@@ -74,6 +76,10 @@ namespace EditorTools.Voxel
             }
             return pieces;
         }
+
+        #endregion
+
+        #region 사진 찍기
 
         /// <summary>촬영 카메라와 조명을 맞춘다.</summary>
         /// <param name="preview">촬영 무대</param>
@@ -204,6 +210,10 @@ namespace EditorTools.Voxel
             return result;
         }
 
+        #endregion
+
+        #region 파일로 남기기
+
         /// <summary>PNG를 스프라이트로 가져온다.</summary>
         /// <param name="path">PNG 경로</param>
         /// <returns>가져온 스프라이트</returns>
@@ -231,5 +241,7 @@ namespace EditorTools.Voxel
             serialized.FindProperty(field).objectReferenceValue = sprite;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        #endregion
     }
 }

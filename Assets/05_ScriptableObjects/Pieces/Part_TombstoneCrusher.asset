@@ -18,8 +18,6 @@ MonoBehaviour:
   description: 
   price: 6
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 7
   icon: {fileID: 21300000, guid: eb446b5ee100abd4592a429fedaa3abd, type: 3}
   blockIcon: {fileID: 21300000, guid: 88e34b2720654994aae1a5093912385b, type: 3}
@@ -32,21 +30,25 @@ MonoBehaviour:
   - {x: 0, y: 1}
   hp: 35
   stats: []
-  rules: []
+  passives: []
   abilities:
   - trigger: 23
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 1
+    energyCost: 0
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -54,15 +56,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278098295095912
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 8828123391835538429, guid: 2bfce0b3d348a7f428decb75efcbc8f5, type: 3}
   attack: {fileID: 11400000, guid: 59ccee2b1abc9df4ab5121e2bdc7ba94, type: 2}
@@ -91,7 +95,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278098295095912
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0

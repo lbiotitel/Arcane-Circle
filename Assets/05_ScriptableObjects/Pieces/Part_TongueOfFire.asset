@@ -15,12 +15,10 @@ MonoBehaviour:
   id: tongue_of_fire
   displayName: "\uBD88\uC758 \uD600"
   grade: 0
-  description: "\uB9DE\uB2FF\uC740 \uD3EC\uD0D1: \uD654\uC0C1 \uAC78\uB9B0 \uC801\uC5D0\uAC8C
+  description: "\u2605 \uD3EC\uD0D1: \uD654\uC0C1 \uAC78\uB9B0 \uC801\uC5D0\uAC8C
     \uD53C\uD574 +15%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 3
   icon: {fileID: 21300000, guid: 1ca7c2ff28b457c44aac8618f5278150, type: 3}
   blockIcon: {fileID: 21300000, guid: 89ae915fd92269649b8b9d82a09ba091, type: 3}
@@ -29,15 +27,20 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -50,16 +53,16 @@ MonoBehaviour:
     - rid: 5861278118620168849
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 758983358679631339, guid: a09aa2267a07ba149953d272953352c4, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168849
-      type: {class: AttackBonusEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         condition: 0
         status: 0

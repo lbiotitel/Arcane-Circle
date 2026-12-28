@@ -169,7 +169,7 @@ namespace Sim
         /// <returns>고른 자리</returns>
         private (Vector2Int position, int rotation) BestSpot(WagonLayout layout, WagonPartData data, List<(Vector2Int position, int rotation)> spots)
         {
-            List<PlacedPart> partners = layout.GetFusable(data, recipes);
+            List<PlacedPart> partners = layout.Fusion.GetFusable(data, recipes);
             (Vector2Int position, int rotation) best = spots[0];
             int bestTouch = -1;
             float bestDistance = float.MaxValue;

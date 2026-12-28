@@ -15,13 +15,10 @@ MonoBehaviour:
   id: rune_engraver
   displayName: "\uB8EC \uAC01\uC778\uC0AC"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uB8EC\uC11D\uC774 3\uAC1C \uC774\uC0C1\uC774\uBA74:
-    \uB9DE\uB2FF\uC740 \uD3EC\uD0D1 \uACF5\uACA9\uB825\xB7\uACF5\uACA9 \uC18D\uB3C4
-    +25%"
+  description: "\u2605 \uB8EC\uC11D\uC774 3\uAC1C \uC774\uC0C1\uC774\uBA74: \u2605
+    \uD3EC\uD0D1 \uACF5\uACA9\uB825\xB7\uACF5\uACA9 \uC18D\uB3C4 +25%"
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 4
   icon: {fileID: 21300000, guid: 53ac5550d117a304a976691bde151980, type: 3}
   blockIcon: {fileID: 21300000, guid: a60a5d072c5bb10409f3f7c36554f72d, type: 3}
@@ -30,15 +27,22 @@ MonoBehaviour:
   tags: 0400000005000000
   shape:
   - {x: 0, y: 0}
+  stars:
+  - {x: -1, y: -1}
+  - {x: 0, y: -1}
+  - {x: 1, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 01000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 3
       kind: 6
@@ -52,31 +56,33 @@ MonoBehaviour:
     - rid: 5861278118620168808
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 5130720147493845774, guid: 8e3e272b4622db74c84854b9f94630d2, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168807
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 6
           modType: 1
           value: 0.25
         receiver: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0
     - rid: 5861278118620168808
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
-          type: 25
+          type: 37
           modType: 1
           value: 0.25
         receiver: 0
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

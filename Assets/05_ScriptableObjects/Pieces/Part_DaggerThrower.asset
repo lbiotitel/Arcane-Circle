@@ -18,8 +18,6 @@ MonoBehaviour:
   description: "\uC801 \uB4B7\uC904 \uAE30\uBB3C\uC744 \uB178\uB9B0\uB2E4"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 6
   icon: {fileID: 21300000, guid: 9f819421bafed864984e63930258ce0e, type: 3}
   blockIcon: {fileID: 21300000, guid: 05fa1bbcb103e834fb660f92a4592550, type: 3}
@@ -30,13 +28,14 @@ MonoBehaviour:
   - {x: 0, y: 0}
   hp: 20
   stats: []
-  rules:
+  passives:
   - area: 4
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -49,9 +48,9 @@ MonoBehaviour:
     - rid: 5861278146661711968
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 727214431752254062, guid: 67468be9256670940ba2f34e0d466551, type: 3}
   attack: {fileID: 11400000, guid: 9bf9b1c059d034749b4eb714a7cda15a, type: 2}
@@ -74,12 +73,12 @@ MonoBehaviour:
       parent: 0
     resources: []
   energyCost: 0.8
-  role: 0
+  role: 1
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278146661711968
-      type: {class: AimEffect, ns: WagonSystem, asm: Game}
+      type: {class: AimPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         aim: 2

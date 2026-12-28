@@ -37,6 +37,8 @@ namespace Skills
         public bool HasArrived => arrived;    // 다 날아가 판정을 마쳤는지
         public bool IsBeaming => !arrived && Context.Data.Vfx.MotionType == ESkillMotionType.Beam;   // 빔을 뿜는 중인지
 
+        #region 쏘고 나아가기
+
         /// <summary>시전 정보와 풀에서 꺼낸 VFX로 만들고 시작 위치에서 파티클을 처음부터 재생한다.</summary>
         /// <param name="context">시전 정보</param>
         /// <param name="instance">VFX 인스턴스</param>
@@ -131,6 +133,45 @@ namespace Skills
             else CollectCircle(end, vfx.Radius, hitMask, hits, impacts);
         }
 
+        /// <summary>진행도에 맞게 VFX를 옮기고 진행 방향을 보게 한다. 빔은 끝을 바라보게만 한다.</summary>
+        /// <param name="vfx">움직임 데이터</param>
+        private void Move(SkillVfxData vfx)
+        {
+            if (followsHand) return;
+            if (vfx.MotionType == ESkillMotionType.Beam)
+            {
+                FaceEnd();
+                return;
+            }
+            Vector3 previous = Instance.transform.position;
+            Vector3 next = SkillMotion.Evaluate(vfx, selfPosition, endPosition, elapsed / duration, jitter, !fromHand);
+            Instance.transform.position = next;
+            if ((next - previous).sqrMagnitude > 0.000001f) Instance.transform.rotation = Quaternion.LookRotation(next - previous);
+        }
+
+        /// <summary>도착 처리: 판정을 끝내고 방출을 멈춘 뒤, 날아온 탄이면 핵 입자만 지운다 (남은 꼬리는 자연스럽게 사라진다).</summary>
+        public void Arrive()
+        {
+            arrived = true;
+            if (particle == null) return;
+            particle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            ESkillMotionType motion = Context.Data.Vfx.MotionType;
+            if (motion != ESkillMotionType.Straight && motion != ESkillMotionType.Bezier) return;
+            foreach (ParticleSystem part in Instance.GetComponentsInChildren<ParticleSystem>())
+                if (part.main.simulationSpace == ParticleSystemSimulationSpace.Local) part.Clear(false);   // 로컬 = 탄을 따라다니는 핵
+        }
+
+        /// <summary>VFX가 끝 위치를 바라보게 한다.</summary>
+        private void FaceEnd()
+        {
+            Vector3 direction = endPosition - Instance.transform.position;
+            if (direction.sqrMagnitude > 0.000001f) Instance.transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        #endregion
+
+        #region 도착할 곳 정하기
+
         /// <summary>대상이 있으면 단일·광역은 대상 몸 가운데, 빔은 대상 방향 사거리 끝(판정 높이)을, 대상이 없으면 조준점 기준으로 반환한다.</summary>
         /// <param name="vfx">범위 데이터</param>
         /// <param name="self">시전자 위치</param>
@@ -164,13 +205,25 @@ namespace Skills
             return start + (end - start).normalized * reach;
         }
 
-        /// <summary>이번 명중을 세는 무게를 구한다: 적마다 첫 타격은 한 번에 때리는 횟수, 그 뒤는 0.</summary>
-        /// <param name="hit">맞은 적</param>
-        /// <returns>명중으로 세는 무게</returns>
-        public int TakeHitWeight(IDamageable hit)
+        /// <summary>시전자의 손 위치를, 손이 없으면 발밑을 반환한다.</summary>
+        /// <param name="self">시전자</param>
+        /// <returns>시전 위치</returns>
+        private static Vector3 GetCastPosition(ISkillUser self)
         {
-            return struck.Add(hit) ? Context.Data.Vfx.HitsPerCast : 0;
+            return self.CastPoint != null ? self.CastPoint.position : self.Position;
         }
+
+        /// <summary>대상이 있을 때 그 대상만 맞히는 단일 직선 투사체인지 (빔은 제외).</summary>
+        /// <param name="vfx">범위 데이터</param>
+        /// <returns>대상을 따라가는 투사체인지</returns>
+        private static bool IsHoming(SkillVfxData vfx)
+        {
+            return vfx.IsLine && vfx.MotionType != ESkillMotionType.Beam;
+        }
+
+        #endregion
+
+        #region 맞은 상대 모으기
 
         /// <summary>범위 모양에 맞춰 한 번 때린다 (직선 빔은 처음 맞은 적마다, 원은 중심에 도착 VFX).</summary>
         /// <param name="vfx">범위 데이터</param>
@@ -180,6 +233,23 @@ namespace Skills
         {
             if (vfx.IsLine) CollectBeam(vfx.LineHalfWidth, hits, impacts);
             else CollectCircle(endPosition, vfx.Radius, hitMask, hits, impacts);
+        }
+
+        /// <summary>도착한 자리에 VFX를 내고, 대상이 아직 살아 있으면 그 대상만 맞힌다.</summary>
+        /// <param name="hits">맞은 적을 채울 목록</param>
+        /// <param name="impacts">도착 VFX 위치를 채울 목록</param>
+        private void HitTarget(List<IDamageable> hits, List<Vector3> impacts)
+        {
+            if (target.IsTargetable && target is IDamageable damageable) hits.Add(damageable);
+            impacts.Add(endPosition);
+        }
+
+        /// <summary>이번 명중을 세는 무게를 구한다: 적마다 첫 타격은 한 번에 때리는 횟수, 그 뒤는 0.</summary>
+        /// <param name="hit">맞은 적</param>
+        /// <returns>명중으로 세는 무게</returns>
+        public int TakeHitWeight(IDamageable hit)
+        {
+            return struck.Add(hit) ? Context.Data.Vfx.HitsPerCast : 0;
         }
 
         /// <summary>바닥 원(높이 AREA_HEIGHT 기둥) 안의 적을 모두 넣고 중심에 도착 VFX를 둔다.</summary>
@@ -264,64 +334,6 @@ namespace Skills
             return target != null;
         }
 
-        /// <summary>시전자의 손 위치를, 손이 없으면 발밑을 반환한다.</summary>
-        /// <param name="self">시전자</param>
-        /// <returns>시전 위치</returns>
-        private static Vector3 GetCastPosition(ISkillUser self)
-        {
-            return self.CastPoint != null ? self.CastPoint.position : self.Position;
-        }
-
-        /// <summary>대상이 있을 때 그 대상만 맞히는 단일 직선 투사체인지 (빔은 제외).</summary>
-        /// <param name="vfx">범위 데이터</param>
-        /// <returns>대상을 따라가는 투사체인지</returns>
-        private static bool IsHoming(SkillVfxData vfx)
-        {
-            return vfx.IsLine && vfx.MotionType != ESkillMotionType.Beam;
-        }
-
-        /// <summary>도착한 자리에 VFX를 내고, 대상이 아직 살아 있으면 그 대상만 맞힌다.</summary>
-        /// <param name="hits">맞은 적을 채울 목록</param>
-        /// <param name="impacts">도착 VFX 위치를 채울 목록</param>
-        private void HitTarget(List<IDamageable> hits, List<Vector3> impacts)
-        {
-            if (target.IsTargetable && target is IDamageable damageable) hits.Add(damageable);
-            impacts.Add(endPosition);
-        }
-
-        /// <summary>도착 처리: 판정을 끝내고 방출을 멈춘 뒤, 날아온 탄이면 핵 입자만 지운다 (남은 꼬리는 자연스럽게 사라진다).</summary>
-        public void Arrive()
-        {
-            arrived = true;
-            if (particle == null) return;
-            particle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-            ESkillMotionType motion = Context.Data.Vfx.MotionType;
-            if (motion != ESkillMotionType.Straight && motion != ESkillMotionType.Bezier) return;
-            foreach (ParticleSystem part in Instance.GetComponentsInChildren<ParticleSystem>())
-                if (part.main.simulationSpace == ParticleSystemSimulationSpace.Local) part.Clear(false);   // 로컬 = 탄을 따라다니는 핵
-        }
-
-        /// <summary>진행도에 맞게 VFX를 옮기고 진행 방향을 보게 한다. 빔은 끝을 바라보게만 한다.</summary>
-        /// <param name="vfx">움직임 데이터</param>
-        private void Move(SkillVfxData vfx)
-        {
-            if (followsHand) return;
-            if (vfx.MotionType == ESkillMotionType.Beam)
-            {
-                FaceEnd();
-                return;
-            }
-            Vector3 previous = Instance.transform.position;
-            Vector3 next = SkillMotion.Evaluate(vfx, selfPosition, endPosition, elapsed / duration, jitter, !fromHand);
-            Instance.transform.position = next;
-            if ((next - previous).sqrMagnitude > 0.000001f) Instance.transform.rotation = Quaternion.LookRotation(next - previous);
-        }
-
-        /// <summary>VFX가 끝 위치를 바라보게 한다.</summary>
-        private void FaceEnd()
-        {
-            Vector3 direction = endPosition - Instance.transform.position;
-            if (direction.sqrMagnitude > 0.000001f) Instance.transform.rotation = Quaternion.LookRotation(direction);
-        }
+        #endregion
     }
 }

@@ -9,6 +9,7 @@ namespace UISystem
         Stat,
         Received,
         Keyword,
+        Unit,   // 막사가 부르는 병사, 본문 옆 상자에 그린다
     }
 
     // 툴팁 구역 하나에 쓸 글: 제목, 왼쪽 글, 같은 줄 수의 오른쪽 값

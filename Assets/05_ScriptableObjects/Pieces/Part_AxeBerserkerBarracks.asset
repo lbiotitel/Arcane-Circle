@@ -19,8 +19,6 @@ MonoBehaviour:
     \uCCB4\uB825 -20%"
   price: 2
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 651614fe66bb3414d9aed3610acffa59, type: 3}
   blockIcon: {fileID: 21300000, guid: 5592e1f8ded1d0945959371d34d4f5ad, type: 3}
@@ -34,13 +32,14 @@ MonoBehaviour:
   - type: 6
     modType: 1
     value: 0.5
-  rules:
+  passives:
   - area: 4
     kinds: 
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -57,15 +56,18 @@ MonoBehaviour:
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
-    filtersStatus: 0
+    isStatusFiltered: 0
     triggerStatus: 0
     every: 11
     energyCost: 3.5
     maxTimes: 0
-    timesPerPart: 0
+    isLimitPerPart: 0
+    isLimitPerUnit: 0
     condition:
       check: 0
       value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -73,15 +75,17 @@ MonoBehaviour:
     targetArea: 4
     targetKinds: 
     targetTags: 
-    targetsOne: 0
-    targetsSource: 0
-    countsAmount: 0
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
     - rid: 5861278118620168360
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 2614537507246538165, guid: a6b75fa860a1c3b4e9fca462292f793b, type: 3}
   unitAttack: {fileID: 11400000, guid: cdf07d97d2e1c2449ad3ecfc18073f19, type: 2}
@@ -138,7 +142,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168360
-      type: {class: ActivateEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
       data:
         per:
           source: 0
@@ -152,12 +156,13 @@ MonoBehaviour:
         damageMultiplier: 1
         stagger: 0
     - rid: 5861278118620168667
-      type: {class: StatEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
       data:
         stat:
           type: 23
           modType: 1
           value: -0.2
         receiver: 1
-        growing: 0
+        isPowerIgnored: 0
+        isGrowing: 0
         condition: 0

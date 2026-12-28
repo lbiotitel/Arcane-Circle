@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoulHarvester_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 437769674007439996, guid: ba4d88fda243a524584d84df894b63d4, type: 3}
-  scale: 0.9
+  scale: 0.77
   spawnOrigin: 0
   motionType: 0
   duration: 0.35

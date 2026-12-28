@@ -38,7 +38,7 @@ MonoBehaviour:
   kneeDirection: {x: 0.6, y: 1, z: 0}
   footOut: 0.8
   footSpread: 0.85
-  sidePace: 0
+  isSameSideStep: 0
   stride: 2.2
   stance: 0.6
   footLift: 0.5

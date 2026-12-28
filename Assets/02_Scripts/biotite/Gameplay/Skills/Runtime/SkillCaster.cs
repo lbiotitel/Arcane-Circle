@@ -36,6 +36,8 @@ namespace Skills
         }
         public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
+        #region 준비와 정리
+
         /// <summary>시전자를 받아 만든다.</summary>
         /// <param name="self">시전자</param>
         public SkillCaster(ISkillUser self)
@@ -58,6 +60,56 @@ namespace Skills
             dirty = false;
             basicAttack = basicAttackSource != null ? new BasicAttackSkill(basicAttackSource, this) : null;
         }
+
+        /// <summary>남은 연발을 버리고 날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
+        public void Stop()
+        {
+            bursts.Clear();
+            followUps.Clear();
+            foreach (Projectile projectile in projectiles)
+            {
+                if (projectile.Instance != null) pools[projectile.Prefab].Release(projectile.Instance);
+            }
+            projectiles.Clear();
+            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
+            {
+                if (impact.instance != null) pools[impact.prefab].Release(impact.instance);
+            }
+            impacts.Clear();
+        }
+
+        /// <summary>풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
+        public void Dispose()
+        {
+            bursts.Clear();
+            followUps.Clear();
+            foreach (Projectile projectile in projectiles)
+            {
+                if (projectile.Instance != null)
+                {
+                    Object.Destroy(projectile.Instance);
+                }
+            }
+            projectiles.Clear();
+            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
+            {
+                if (impact.instance != null)
+                {
+                    Object.Destroy(impact.instance);
+                }
+            }
+            impacts.Clear();
+            foreach (ObjectPool<GameObject> pool in pools.Values)
+            {
+                pool.Dispose();
+            }
+            pools.Clear();
+            basicAttack = null;
+        }
+
+        #endregion
+
+        #region 평타
 
         /// <summary>평타 간격이 지났으면 평타를 친다.</summary>
         /// <param name="aimPoint">평타를 노린 대상이 없을 때 쏠 조준점</param>
@@ -88,6 +140,10 @@ namespace Skills
         {
             basicAttack?.Skip(self);
         }
+
+        #endregion
+
+        #region 투사체 날리기
 
         /// <summary>평타 간격을 돌리고 투사체를 움직이며, 판정이 나면 도착 VFX를 내고 맞은 적에게 효과를 주고, 시간이 끝난 VFX는 풀에 돌려준다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
@@ -191,51 +247,27 @@ namespace Skills
             foreach (Projectile projectile in projectiles) if (projectile.IsBeaming) projectile.Arrive();
         }
 
-        /// <summary>남은 연발을 버리고 날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
-        public void Stop()
+        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
+        /// <param name="context">시전 정보</param>
+        /// <param name="projectile">때린 투사체, 바로 판정했으면 null</param>
+        private void ApplyStrike(SkillContext context, Projectile projectile)
         {
-            bursts.Clear();
-            followUps.Clear();
-            foreach (Projectile projectile in projectiles)
+            if (impactBuffer.Count == 0 && hitBuffer.Count == 0) return;
+            foreach (Vector3 position in impactBuffer) SpawnImpact(context.Data.Vfx, position);
+            PlaySfx(context.Data.HitSfxKey);
+            double perHit = context.SkillDamage / context.Data.Vfx.HitsPerCast;
+            foreach (IDamageable target in hitBuffer)
             {
-                if (projectile.Instance != null) pools[projectile.Prefab].Release(projectile.Instance);
+                if (!self.CanHit(target)) continue;
+                SkillContext hit = context.WithHit(target, perHit, projectile != null ? projectile.TakeHitWeight(target) : 1);
+                foreach (SkillEffect effect in context.Data.Effects)
+                    if (effect != null) effect.Apply(hit);
             }
-            projectiles.Clear();
-            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
-            {
-                if (impact.instance != null) pools[impact.prefab].Release(impact.instance);
-            }
-            impacts.Clear();
         }
 
-        /// <summary>풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
-        public void Dispose()
-        {
-            bursts.Clear();
-            followUps.Clear();
-            foreach (Projectile projectile in projectiles)
-            {
-                if (projectile.Instance != null)
-                {
-                    Object.Destroy(projectile.Instance);
-                }
-            }
-            projectiles.Clear();
-            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
-            {
-                if (impact.instance != null)
-                {
-                    Object.Destroy(impact.instance);
-                }
-            }
-            impacts.Clear();
-            foreach (ObjectPool<GameObject> pool in pools.Values)
-            {
-                pool.Dispose();
-            }
-            pools.Clear();
-            basicAttack = null;
-        }
+        #endregion
+
+        #region 소리와 VFX
 
         /// <summary>도착 VFX가 있으면 풀에서 꺼내 그 자리에서 처음부터 재생한다.</summary>
         /// <param name="vfx">스킬 VFX 데이터, 없으면 무시</param>
@@ -260,24 +292,6 @@ namespace Skills
                 particle.Play(true);
             }
             impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
-        }
-
-        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
-        /// <param name="context">시전 정보</param>
-        /// <param name="projectile">때린 투사체, 바로 판정했으면 null</param>
-        private void ApplyStrike(SkillContext context, Projectile projectile)
-        {
-            if (impactBuffer.Count == 0 && hitBuffer.Count == 0) return;
-            foreach (Vector3 position in impactBuffer) SpawnImpact(context.Data.Vfx, position);
-            PlaySfx(context.Data.HitSfxKey);
-            double perHit = context.SkillDamage / context.Data.Vfx.HitsPerCast;
-            foreach (IDamageable target in hitBuffer)
-            {
-                if (!self.CanHit(target)) continue;
-                SkillContext hit = context.WithHit(target, perHit, projectile != null ? projectile.TakeHitWeight(target) : 1);
-                foreach (SkillEffect effect in context.Data.Effects)
-                    if (effect != null) effect.Apply(hit);
-            }
         }
 
         /// <summary>주소가 있으면 효과음을 낸다.</summary>
@@ -330,5 +344,7 @@ namespace Skills
             }
             return pool;
         }
+
+        #endregion
     }
 }

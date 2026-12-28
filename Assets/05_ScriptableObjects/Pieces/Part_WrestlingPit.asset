@@ -15,12 +15,10 @@ MonoBehaviour:
   id: wrestling_pit
   displayName: "\uC528\uB984\uD130"
   grade: 1
-  description: "\uB9DE\uB2FF\uC740 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300
-    \uCCB4\uB825\uC758 4%\uB9CC\uD07C \uACF5\uACA9 \uD53C\uD574 \uCD94\uAC00"
+  description: "\u2605 \uB9C9\uC0AC\uC758 \uBCD1\uC0AC: \uCD5C\uB300 \uCCB4\uB825\uC758
+    4%\uB9CC\uD07C \uACF5\uACA9 \uD53C\uD574 \uCD94\uAC00"
   price: 4
   prefab: {fileID: 0}
-  holdPosition: {x: 0, y: 0, z: 0}
-  holdRotation: {x: 0, y: 0, z: 0}
   faction: 1
   icon: {fileID: 21300000, guid: 3e664639d507ece4cb9638bc6ec24e4a, type: 3}
   blockIcon: {fileID: 21300000, guid: cec758f396e571748a65cc1ba083181b, type: 3}
@@ -30,15 +28,19 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars:
+  - {x: -1, y: 0}
+  - {x: 2, y: 0}
   hp: 25
   stats: []
-  rules:
+  passives:
   - area: 0
     kinds: 08000000
     tags: 
     grades: 
     nameKey: 
-    duplicatesOnly: 0
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
     per:
       source: 0
       kind: 0
@@ -51,15 +53,15 @@ MonoBehaviour:
     - rid: 5861278118620168892
   abilities: []
   roundGold: 0
-  goldNeedsIntact: 0
+  isGoldIntactOnly: 0
   goldEvery: 1
-  notSold: 0
+  isShopExcluded: 0
   levelModels:
   - {fileID: 6194906526706282065, guid: bea6dd236d870934dabcaec98e9e8a2d, type: 3}
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168892
-      type: {class: HpStrikeEffect, ns: WagonSystem, asm: Game}
+      type: {class: MaxHpDamagePassiveEffect, ns: WagonSystem, asm: Game}
       data:
         ratio: 0.04

@@ -2,6 +2,7 @@ using System;
 using AudioSystem;
 using DG.Tweening;
 using GameEvents;
+using GameInput;
 using ResourceSystem;
 using SceneSystem;
 using SettingsSystem;
@@ -10,6 +11,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // 앱 전체 유일 싱글톤, 항상 로드돼 있는 Bootstrap 씬에 두고 하위 시스템은 순수 클래스로 합성한다
+[DefaultExecutionOrder(-100)]   // 입력을 다른 스크립트보다 먼저 갱신한다
 public class Managers : MonoBehaviour
 {
     private const int TWEEN_CAPACITY = 1500;      // 동시에 돌 수 있는 트윈 수 (보상 DOJump가 몰릴 때 500까지 늘어난 적 있음)
@@ -25,6 +27,7 @@ public class Managers : MonoBehaviour
     private UIContainer ui;
     private AudioManager audioManager;
     private GameSettings settings;
+    private InputManager inputManager;
     private InputAction cancelAction;
 
     public static EventManager Event => Instance.events;
@@ -34,6 +37,7 @@ public class Managers : MonoBehaviour
     public static UIContainer UI => Instance.ui;
     public static AudioManager Audio => Instance.audioManager;
     public static GameSettings Settings => Instance.settings;
+    public static InputManager Input => Instance.inputManager;
 
     private static Managers Instance
     {
@@ -68,8 +72,15 @@ public class Managers : MonoBehaviour
         audioManager.Init(transform);
         settings = new GameSettings(audioManager);
         settings.Load();
+        inputManager = new InputManager(InputSystem.actions);
         cancelAction = InputSystem.actions.FindAction(CANCEL_ACTION);
         cancelAction.performed += HandleCancel;
+    }
+
+    /// <summary>쓰는 장치와 패드 입력을 갱신한다.</summary>
+    private void Update()
+    {
+        inputManager.Tick();
     }
 
     /// <summary>유일 인스턴스면 뒤로 입력 구독과 로드된 리소스를 풀고 등록을 푼다.</summary>
