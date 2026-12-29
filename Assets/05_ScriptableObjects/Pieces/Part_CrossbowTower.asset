@@ -123,6 +123,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   role: 2
+  attackLayer: 2
   isTower: 0
   references:
     version: 2

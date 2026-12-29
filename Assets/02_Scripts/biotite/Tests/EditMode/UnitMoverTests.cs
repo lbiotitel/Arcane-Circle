@@ -132,6 +132,23 @@ namespace RunSystem.Tests
                 mover.TickHeight(0.1f);
             }
             Assert.AreEqual(DIVE_HEIGHT, body.position.y, 0.11f);
+            Assert.IsTrue(mover.IsLow);
+        }
+
+        // 멀리서 쏘는 공중군은 내려오지 않아 대지 공격이 닿지 않는다
+        [Test]
+        public void MoveTo_RangedAir_StaysHigh()
+        {
+            const float RANGED = 3.5f;   // 원거리 병사의 공격 거리 (m)
+            const int STEPS = 50;        // 다 떠오르고 다가갈 때까지 흘릴 횟수
+            UnitMover mover = new AirMover(body, 0f);
+            FakeTarget target = new FakeTarget(new Vector3(6f, 0f, 0f));
+            for (int i = 0; i < STEPS; i++)
+            {
+                mover.MoveTo(target, RANGED, 1f);
+                mover.TickHeight(0.1f);
+            }
+            Assert.IsFalse(mover.IsLow);
         }
 
         // 땅에 선 가짜 대상
@@ -141,6 +158,7 @@ namespace RunSystem.Tests
             public Vector3 Position { get; }
             public bool IsTargetable => true;
             public bool IsAirborne => false;
+            public bool IsLow => true;
 
             // 설 자리를 받는다
             public FakeTarget(Vector3 position)

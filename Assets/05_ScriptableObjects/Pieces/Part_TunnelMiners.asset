@@ -166,6 +166,7 @@ MonoBehaviour:
   unitSquad: 9
   unitAnimator: {fileID: 22100000, guid: 117f4fe93483fff478983ba33f31ecb8, type: 2}
   unitMove: 0
+  attackLayer: 1
   unitScale: 1
   unitIcon: {fileID: -1058406781, guid: b10d7c1a7c8302547ba85e9366f2594b, type: 3}
   references:

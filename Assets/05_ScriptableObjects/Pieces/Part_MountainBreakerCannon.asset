@@ -116,6 +116,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   role: 1
+  attackLayer: 1
   isTower: 0
   references:
     version: 2
@@ -145,6 +146,6 @@ MonoBehaviour:
         place: 3
         damageMultiplier: 7
         radius: 1.2
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14

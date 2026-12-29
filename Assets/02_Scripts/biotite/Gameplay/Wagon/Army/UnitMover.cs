@@ -35,6 +35,7 @@ namespace WagonSystem
 
         public abstract bool IsWalker { get; }            // 땅을 걷는지
         public abstract bool IsAirborne { get; }       // 지금 떠 있는지
+        public virtual bool IsLow => true;             // 대지 공격이 닿는 높이인지
         public bool IsMoving { get; private set; }     // 대상에게 다가가는 중인지
         public Vector3 Facing { get; private set; }    // 바라볼 방향 (높이 없음)
 
@@ -113,7 +114,7 @@ namespace WagonSystem
             Vector3 offset = target.Position - body.position;
             offset.y = 0f;
             float distance = offset.magnitude;
-            AimHeight(target);
+            AimHeight(target, range, distance);
             Facing = offset;
             IsMoving = distance > stop + STOP_MARGIN;
             if (IsMoving) body.position += offset.normalized * Mathf.Min(step, distance - stop);
@@ -186,7 +187,9 @@ namespace WagonSystem
 
         /// <summary>때릴 대상에 맞춰 높이를 정한다 (땅을 걸으면 그대로다).</summary>
         /// <param name="target">때릴 대상</param>
-        protected virtual void AimHeight(ITargetable target)
+        /// <param name="range">공격 거리 (m)</param>
+        /// <param name="distance">대상까지 거리 (m)</param>
+        protected virtual void AimHeight(ITargetable target, float range, float distance)
         {
         }
     }

@@ -34,6 +34,7 @@ namespace WagonSystem
 
         private UnitMover mover;
         public override bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
+        public override bool IsLow => mover.IsLow;              // 대지 공격이 닿는 높이인지
         private float MoveSpeed => (float)Stats.GetValue(EStatType.MoveSpeed);   // 걷거나 날아가는 속도 (m/초)
         public bool IsWalker => mover.IsWalker;              // 땅을 걷는 병사인지
         public bool IsWalking { get; private set; }    // 땅을 걸어 다가가는 중인지
@@ -45,6 +46,7 @@ namespace WagonSystem
         public bool IsGiant => Size >= GIANT_SIZE;     // 밀리지 않고 여럿에게 맞아도 흔들리지 않는 병사인지
 
         private UnitTargeting targeting;
+        public EAttackLayer AttackLayer => Piece != null ? Piece.AttackLayer : EAttackLayer.Both;   // 때릴 수 있는 층
         public const float MELEE_RANGE = 3f;                   // 사거리가 이만큼까지면 근접 병사다 (m)
         public float Range => (float)Stats.GetValue(EStatType.AttackRange);   // 공격이 닿는 거리 (m)
         public bool IsRanged => Range > MELEE_RANGE;           // 멀리서 때리는 병사인지
@@ -126,6 +128,14 @@ namespace WagonSystem
         public void Refill()
         {
             Stats.Increase(EStatType.Hp, MaxHp);
+        }
+
+        /// <summary>때릴 수 있는 층의 적에게만 피해를 준다 (범위에 함께 든 적도 거른다).</summary>
+        /// <param name="hit">공격이 닿은 적</param>
+        /// <returns>피해를 주는지</returns>
+        public override bool CanHit(IDamageable hit)
+        {
+            return hit is not ITargetable target || AttackLayer.CanReach(target);
         }
 
         /// <summary>지상이나 공중 이동을 넣는다 (만든 바로 다음에 부른다).</summary>

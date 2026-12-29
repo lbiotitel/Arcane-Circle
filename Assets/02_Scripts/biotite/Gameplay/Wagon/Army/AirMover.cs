@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WagonSystem
 {
-    // 공중군의 이동: 땅 위로 떠올라 흔들리며 날고 때릴 때 내려오며, 끌어내려지면 잠시 지상군이 된다
+    // 공중군의 이동: 땅 위로 떠올라 흔들리며 날고 근접 병사만 때릴 때 내려오며, 끌어내려지면 잠시 지상군이 된다
     public class AirMover : UnitMover
     {
         private const float FLY_HEIGHT = 1.4f;      // 땅에서 떠오르는 높이 (m)
@@ -17,6 +17,8 @@ namespace WagonSystem
         private readonly float bobPhase;
 
         private const float GROUND_DIVE = 0.3f;     // 지상군과 싸우거나 끌어내려졌을 때 떠 있는 높이 (m)
+        private const float DIVE_DISTANCE = 3f;     // 대상에 이만큼 다가가면 내려오기 시작한다 (m)
+        private const float LOW_HEIGHT = 0.6f;      // 땅에서 이 높이까지는 대지 공격이 닿는다 (m)
         private float diveHeight;                   // 때리려 내려올 높이
         private bool isDiving;
 
@@ -25,6 +27,7 @@ namespace WagonSystem
 
         public override bool IsWalker => false;
         public override bool IsAirborne => pulledLeft <= 0f;
+        public override bool IsLow => pulledLeft > 0f || altitude <= pullHeight - GROUND_DIVE + LOW_HEIGHT;
 
         /// <summary>떠 있을 높이와 흔들림을 병사마다 다르게 정해 만든다.</summary>
         /// <param name="body">움직일 몸</param>
@@ -67,11 +70,13 @@ namespace WagonSystem
             pulledLeft = Mathf.Max(pulledLeft, seconds);
         }
 
-        /// <summary>지상군이나 가까워진 기물을 때릴 때 내려올 높이를 정한다.</summary>
+        /// <summary>근접 병사가 지상군 가까이 가면 내려올 높이를 정한다, 멀리서 쏘는 병사는 내려오지 않는다.</summary>
         /// <param name="target">때릴 대상</param>
-        protected override void AimHeight(ITargetable target)
+        /// <param name="range">공격 거리 (m)</param>
+        /// <param name="distance">대상까지 거리 (m)</param>
+        protected override void AimHeight(ITargetable target, float range, float distance)
         {
-            isDiving = !target.IsAirborne;
+            isDiving = !target.IsAirborne && range <= Unit.MELEE_RANGE && distance <= DIVE_DISTANCE;
             diveHeight = target.Position.y + GROUND_DIVE;
         }
     }

@@ -185,7 +185,7 @@ namespace UISystem
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
             AddRow(names, values, "hp", "체력", $"{stats.GetValue(EStatType.MaxHp):0.#}");
-            FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed));
+            FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed), barracks.AttackLayer);
             double resist = stats.GetValue(EStatType.KnockbackResist);
             if (resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
             return new TooltipBlock(ETooltipBlock.Unit, "병사", names.ToString(), values.ToString(), barracks.UnitIcon);
@@ -201,7 +201,7 @@ namespace UISystem
             if (account.UnitPiece != null) AddSquad(names, values, account);
             if (stats == null) return;
             TurretPieceData turret = account.Part.Data as TurretPieceData;
-            if (turret != null) FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed) * account.Speed);
+            if (turret != null) FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed) * account.Speed, turret.AttackLayer);
         }
 
         /// <summary>포탑과 병사가 함께 쓰는 공격 줄을 더한다 (피해 배율은 1배가 아닐 때만 쓴다).</summary>
@@ -209,8 +209,10 @@ namespace UISystem
         /// <param name="values">값 글</param>
         /// <param name="stats">전투 스탯</param>
         /// <param name="attackRate">속도까지 곱한 초당 공격 횟수</param>
-        private static void FightRows(StringBuilder names, StringBuilder values, StatContainer stats, double attackRate)
+        /// <param name="layer">때릴 수 있는 층</param>
+        private static void FightRows(StringBuilder names, StringBuilder values, StatContainer stats, double attackRate, EAttackLayer layer)
         {
+            AddRow(names, values, string.Empty, "공격 대상", layer switch { EAttackLayer.Ground => "지상", EAttackLayer.Air => "공중", _ => "지상·공중" });
             AddRow(names, values, "attack", "공격력", $"{stats.GetValue(EStatType.Attack):0.##}");
             double damage = stats.GetValue(EStatType.Damage);
             if (stats.Contains(EStatType.Damage) && Math.Abs(damage - 1d) > 0.001d) AddRow(names, values, "damage", "피해 배율", $"×{damage:0.##}");

@@ -94,8 +94,8 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.6
   role: 1
+  attackLayer: 1
   isTower: 0
   references:
     version: 2

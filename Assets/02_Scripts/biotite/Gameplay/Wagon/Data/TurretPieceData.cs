@@ -12,6 +12,7 @@ namespace WagonSystem
         [SerializeField] private BasicAttackSkillData attack;   // 쏘는 투사체
         [SerializeField] private StatBlock turretStats = new StatBlock();   // 포탑 기본 스탯, 빠진 스탯은 공용 기본값
         [SerializeField] private ETurretRole role;            // 노리는 상대
+        [SerializeField] private EAttackLayer attackLayer;    // 때릴 수 있는 층
 
         [SerializeField] private bool isTower;   // 종족이 갖고 시작하는 타워인지 (자기 스탯을 성 전체에 주고 팔 수 없다)
 
@@ -19,6 +20,7 @@ namespace WagonSystem
         public StatBlock TurretStats => turretStats;
         public override StatBlock BodyStats => turretStats;
         public ETurretRole Role => role;
+        public EAttackLayer AttackLayer => attackLayer;
         public override bool IsTower => isTower;
 
         /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>

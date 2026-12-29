@@ -95,6 +95,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   role: 1
+  attackLayer: 1
   isTower: 0
   references:
     version: 2

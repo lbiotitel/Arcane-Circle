@@ -589,6 +589,29 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, effect.Calls);
         }
 
+        // 병사가 직접 맞힌 것에만 꿰뚫고, 꿰뚫은 피해가 다시 맞힘으로 세어져도 이어지지 않는다
+        [Test]
+        public void Tick_PierceOnUnitHit_FiresOnce()
+        {
+            const int TICKS = 30;   // 연쇄가 있으면 다 이어질 횟수
+            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(camp);
+            object condition = new TriggerCondition();
+            SetField(condition, "check", EAbilityCheck.UnitIs);
+            SetField(condition, "unitPiece", camp);
+            TriggerAbility ability = new TriggerAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            SetField(ability, "isQuiet", true);
+            SetField(ability, "condition", condition);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Unit unit = CreateUnit(10d);
+            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(unit, camp);
+            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero));
+            Begin();
+            RaiseBy(ETrigger.Hit, owner, unit);
+            for (int i = 0; i < TICKS; i++) runner.Tick(0.1f);
+            Assert.AreEqual(1, effect.Calls);
+        }
+
         // 회복량이 오른 기물은 더 많이 회복시킨다
         [Test]
         public void ChangeHp_HealPower_HealsMore()

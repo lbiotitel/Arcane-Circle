@@ -327,12 +327,12 @@ namespace WagonSystem
 
         #region 대상 찾기
 
-        /// <summary>병사만 맞힌다.</summary>
+        /// <summary>때릴 수 있는 층의 병사만 맞힌다.</summary>
         /// <param name="hit">공격이 닿은 적</param>
         /// <returns>피해를 주는지</returns>
         public bool CanHit(IDamageable hit)
         {
-            return hit is Unit;
+            return hit is Unit unit && piece.AttackLayer.CanReach(unit);
         }
 
 
@@ -343,14 +343,15 @@ namespace WagonSystem
             RivalField rivals = wagonController.Army.HostileField;
             float range = (float)Stats.GetValue(EStatType.AttackRange);
             EAim aim = body.EffectAccount.Aim;
-            Unit aimed = rivals.FindAimed(aim, Position, range);
+            EAttackLayer layer = piece.AttackLayer;
+            Unit aimed = rivals.FindAimed(aim, Position, range, layer);
             if (aimed != null) return aimed;
             Unit shared = aim.HasFlag(EAim.WithUnits) ? FindAllyTarget(range) : null;
             if (shared != null) return shared;
-            Unit favored = rivals.FindAimed(RoleAim, Position, range);
+            Unit favored = rivals.FindAimed(RoleAim, Position, range, layer);
             if (favored != null) return favored;
-            Unit flyer = rivals.FindNearest(Position, range, true, false);
-            return flyer != null ? flyer : rivals.FindNearest(Position, range, false, false);
+            Unit flyer = rivals.FindNearest(Position, range, true, false, layer);
+            return flyer != null ? flyer : rivals.FindNearest(Position, range, false, false, layer);
         }
 
 
@@ -363,7 +364,7 @@ namespace WagonSystem
             float nearestSqr = range * range;
             foreach (Unit ally in wagonController.Army.Alive)
             {
-                if (ally == null || !(ally.Target is Unit foe) || !UnitArmy.IsFighting(foe)) continue;
+                if (ally == null || !(ally.Target is Unit foe) || !UnitArmy.IsFighting(foe) || !piece.AttackLayer.CanReach(foe)) continue;
                 float sqr = (foe.Position - Position).sqrMagnitude;
                 if (sqr >= nearestSqr) continue;
                 nearestSqr = sqr;

@@ -60,10 +60,10 @@ MonoBehaviour:
     maxTimes: 0
     limitBy: 0
     condition:
-      check: 0
+      check: 11
       value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
+      unitPiece: {fileID: 11400000}
+      unitName: "\uD22C\uCC3D\uBCD1"
       chance: 0
       chancePerNeighbor: 0
       goldCost: 0
@@ -143,6 +143,7 @@ MonoBehaviour:
   unitSquad: 15
   unitAnimator: {fileID: 22100000, guid: 43c91c4a0b24c904cadbdb9a3abffa28, type: 2}
   unitMove: 0
+  attackLayer: 0
   unitScale: 1
   unitIcon: {fileID: -467571541, guid: 944a56136aaa1e24995b4971622297a4, type: 3}
   references:

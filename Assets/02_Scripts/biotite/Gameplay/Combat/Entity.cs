@@ -23,6 +23,7 @@ namespace Combat
         public Vector3 Position => transform.position;
         public bool IsTargetable => !IsDead && gameObject.activeInHierarchy;
         public virtual bool IsAirborne => false;
+        public virtual bool IsLow => true;
         protected virtual string DefaultStatsKey => Defines.Resource.Data.DEFAULT_STATS;   // 빠진 스탯을 채울 기본 스탯 에셋 주소
 
         public event Action<Entity, DamageResult> OnDamaged;   // 피해를 받음

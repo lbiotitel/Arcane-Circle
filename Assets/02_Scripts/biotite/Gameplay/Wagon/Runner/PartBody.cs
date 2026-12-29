@@ -36,6 +36,7 @@ namespace WagonSystem
         public Vector3 Position => transform.position;
         public bool IsTargetable => gameObject.activeInHierarchy;
         public bool IsAirborne => false;
+        public bool IsLow => true;
 
         #region 준비와 정리
 

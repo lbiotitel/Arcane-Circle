@@ -37,13 +37,14 @@ namespace WagonSystem
         /// <param name="radius">찾을 거리 (m)</param>
         /// <param name="isAirborne">찾는 병사가 떠 있는지</param>
         /// <param name="isAnyLayer">지상·공중을 가리지 않을지</param>
+        /// <param name="layer">때릴 수 있는 층</param>
         /// <returns>가장 가까운 병사, 없으면 null</returns>
-        public Unit FindNearest(Vector3 from, float radius, bool isAirborne, bool isAnyLayer)
+        public Unit FindNearest(Vector3 from, float radius, bool isAirborne, bool isAnyLayer, EAttackLayer layer = EAttackLayer.Both)
         {
             Refresh();
             while (true)
             {
-                int index = FindIndex(from, radius, isAirborne, isAnyLayer);
+                int index = FindIndex(from, radius, isAirborne, isAnyLayer, layer);
                 if (index < 0) return null;
                 Unit nearest = rivals[index].Unit;
                 if (nearest != null && nearest.IsTargetable) return nearest;
@@ -55,8 +56,9 @@ namespace WagonSystem
         /// <param name="aim">노리는 대상</param>
         /// <param name="from">찾는 자리</param>
         /// <param name="radius">찾을 반경 (m)</param>
+        /// <param name="layer">때릴 수 있는 층</param>
         /// <returns>고른 병사, 정한 것이 없거나 맞는 병사가 없으면 null</returns>
-        public Unit FindAimed(EAim aim, Vector3 from, float radius)
+        public Unit FindAimed(EAim aim, Vector3 from, float radius, EAttackLayer layer = EAttackLayer.Both)
         {
             Refresh();
             Castle castle = Castle.Find(entities);
@@ -65,7 +67,7 @@ namespace WagonSystem
             foreach (Rival rival in rivals)
             {
                 Unit unit = rival.Unit;
-                if (unit == null || !unit.IsTargetable) continue;
+                if (unit == null || !unit.IsTargetable || !layer.CanReach(unit)) continue;
                 float sqr = (unit.Position - from).sqrMagnitude;
                 if (sqr > radius * radius) continue;
                 float score = unit.Status.HasFlag(EStatusFlag.Targeted) ? sqr - MARKED : Score(aim, unit, sqr, castle);
@@ -116,8 +118,9 @@ namespace WagonSystem
         /// <param name="radius">찾을 거리 (m)</param>
         /// <param name="isAirborne">찾는 병사가 떠 있는지</param>
         /// <param name="isAnyLayer">지상·공중을 가리지 않을지</param>
+        /// <param name="layer">때릴 수 있는 층</param>
         /// <returns>병사 번호, 없으면 -1</returns>
-        private int FindIndex(Vector3 from, float radius, bool isAirborne, bool isAnyLayer)
+        private int FindIndex(Vector3 from, float radius, bool isAirborne, bool isAnyLayer, EAttackLayer layer)
         {
             float nearestSqr = radius * radius;
             int nearest = -1;
@@ -125,6 +128,7 @@ namespace WagonSystem
             {
                 Rival rival = rivals[i];
                 if (!isAnyLayer && rival.IsAirborne != isAirborne) continue;
+                if (layer != EAttackLayer.Both && (rival.Unit == null || !layer.CanReach(rival.Unit))) continue;
                 float x = rival.X - from.x;
                 float z = rival.Z - from.z;
                 float sqr = x * x + z * z;
