@@ -87,7 +87,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 9
+      baseValue: 22.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -102,7 +102,6 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 3.4
   role: 1
   isTower: 0
   references:

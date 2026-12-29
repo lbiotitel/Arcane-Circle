@@ -127,7 +127,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  unitSquad: 13
+  unitSquad: 18
   unitAnimator: {fileID: 22100000, guid: dacf79705132a094a99b68d9a06c3297, type: 2}
   unitMove: 0
   unitScale: 1
