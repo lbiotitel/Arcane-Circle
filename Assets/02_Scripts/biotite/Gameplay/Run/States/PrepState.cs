@@ -32,6 +32,7 @@ namespace RunStates
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
             context.Duel.Clear();
+            context.WagonController.HideRoyalCastle();
             context.WagonController.Refill();
             context.PlayerHUD.SetBattleVisible(false);
             context.InfoUI.Show(context.FactionOf(context.Faction), context.Castle, context.Layout, context.Wallet, context.Record);

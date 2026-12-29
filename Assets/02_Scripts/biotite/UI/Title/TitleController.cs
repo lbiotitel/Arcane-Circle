@@ -39,8 +39,7 @@ public class TitleController : MonoBehaviour
         Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_TITLE);
         List<FactionData> factions = Managers.Resource.GetAll<FactionData>();
         factions.Sort((a, b) => a.Faction.CompareTo(b.Faction));
-        List<MapThemeData> themes = Managers.Resource.GetAll<MapThemeData>();
-        backdrop.Show(factions[Random.Range(0, factions.Count)], themes[Random.Range(0, themes.Count)]);
+        backdrop.Show(factions[Random.Range(0, factions.Count)]);
         factionSelect.Init(factions);
         Pvp.PvpServer.SignIn();   // 계정 탭의 플레이어 ID와 매칭을 위해 미리 로그인
         if (Pvp.PvpServer.Nickname == "") Managers.UI.Popup.Open<SettingsSystem.UI.NicknameUI>();   // 닉네임을 정할 때까지 닫히지 않는다

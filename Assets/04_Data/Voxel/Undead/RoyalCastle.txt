@@ -1,0 +1,206 @@
+# 언데드 왕성 — 거대한 해골의 묘석 대성당 (겉모습) — 앞(z 낮은 쪽)이 정문
+size 60 82 30
+levels 1
+
+# 무덤 흙 받침과 계단
+1 box 0 0 0 59 1 29 dirt
+1 box 2 2 4 57 3 28 grave_dark
+1 box 22 2 1 37 2 4 grave
+1 box 24 3 2 35 3 4 grave
+
+# 대성당 몸통과 뾰족 지붕
+1 box 17 4 8 42 38 27 grave
+1 box 16 20 7 43 21 28 grave_bone
+1 box 16 38 7 43 39 28 bone
+1 box 16 40 8 43 40 28 roof_purple
+1 box 17 41 8 42 41 28 roof_purple
+1 box 18 42 8 41 42 28 roof_purple
+1 box 19 43 8 40 43 28 roof_purple
+1 box 20 44 8 39 44 28 roof_purple
+1 box 21 45 8 38 45 28 roof_purple
+1 box 22 46 8 37 46 28 roof_purple
+1 box 23 47 8 36 47 28 roof_purple
+1 box 24 48 8 35 48 28 roof_purple
+1 box 25 49 8 34 49 28 roof_purple
+1 box 26 50 8 33 50 28 roof_purple
+1 box 27 51 8 32 51 28 roof_purple
+1 box 28 52 8 31 52 28 roof_purple
+1 box 29 53 8 30 54 28 bone
+
+# 양옆 회랑
+1 box 8 4 11 16 20 26 grave
+1 box 43 4 11 51 20 26 grave
+1 box 7 20 10 16 21 27 bone
+1 box 43 20 10 52 21 27 bone
+1 box 8 22 11 16 22 26 roof_purple
+1 box 43 22 11 51 22 26 roof_purple
+1 box 9 23 11 16 23 26 roof_purple
+1 box 43 23 11 50 23 26 roof_purple
+1 box 10 24 11 16 24 26 roof_purple
+1 box 43 24 11 49 24 26 roof_purple
+1 box 11 25 11 16 25 26 roof_purple
+1 box 43 25 11 48 25 26 roof_purple
+1 box 12 26 11 16 26 26 roof_purple
+1 box 43 26 11 47 26 26 roof_purple
+1 box 7 8 13 8 16 14 glow_purple
+1 box 51 8 13 52 16 14 glow_purple
+1 box 7 8 18 8 16 19 glow_purple
+1 box 51 8 18 52 16 19 glow_purple
+1 box 7 8 23 8 16 24 glow_purple
+1 box 51 8 23 52 16 24 glow_purple
+
+# 갈비뼈 버팀벽
+1 box 3 2 11 5 16 12 bone
+1 box 54 2 11 56 16 12 bone
+1 box 4 16 11 6 23 12 bone
+1 box 53 16 11 55 23 12 bone
+1 box 6 22 11 8 28 12 bone
+1 box 51 22 11 53 28 12 bone
+1 box 9 27 11 11 32 12 bone
+1 box 48 27 11 50 32 12 bone
+1 box 12 31 11 14 35 12 bone
+1 box 45 31 11 47 35 12 bone
+1 box 15 34 11 17 37 12 bone
+1 box 42 34 11 44 37 12 bone
+1 box 3 2 17 5 16 18 bone
+1 box 54 2 17 56 16 18 bone
+1 box 4 16 17 6 23 18 bone
+1 box 53 16 17 55 23 18 bone
+1 box 6 22 17 8 28 18 bone
+1 box 51 22 17 53 28 18 bone
+1 box 9 27 17 11 32 18 bone
+1 box 48 27 17 50 32 18 bone
+1 box 12 31 17 14 35 18 bone
+1 box 45 31 17 47 35 18 bone
+1 box 15 34 17 17 37 18 bone
+1 box 42 34 17 44 37 18 bone
+1 box 3 2 23 5 16 24 bone
+1 box 54 2 23 56 16 24 bone
+1 box 4 16 23 6 23 24 bone
+1 box 53 16 23 55 23 24 bone
+1 box 6 22 23 8 28 24 bone
+1 box 51 22 23 53 28 24 bone
+1 box 9 27 23 11 32 24 bone
+1 box 48 27 23 50 32 24 bone
+1 box 12 31 23 14 35 24 bone
+1 box 45 31 23 47 35 24 bone
+1 box 15 34 23 17 37 24 bone
+1 box 42 34 23 44 37 24 bone
+
+# 쌍둥이 종탑
+1 box 9 2 3 19 44 12 grave
+1 box 40 2 3 50 44 12 grave
+1 box 8 2 2 10 42 4 grave_dark
+1 box 49 2 2 51 42 4 grave_dark
+1 box 18 2 2 20 42 4 grave_dark
+1 box 39 2 2 41 42 4 grave_dark
+1 box 8 15 2 20 16 13 grave_bone
+1 box 39 15 2 51 16 13 grave_bone
+1 box 8 30 2 20 31 13 grave_bone
+1 box 39 30 2 51 31 13 grave_bone
+1 box 8 44 2 20 45 13 bone
+1 box 39 44 2 51 45 13 bone
+1 box 12 33 3 16 41 3 window
+1 box 43 33 3 47 41 3 window
+1 box 13 34 3 15 39 3 glow_soul
+1 box 44 34 3 46 39 3 glow_soul
+1 box 13 42 3 15 42 3 window
+1 box 44 42 3 46 42 3 window
+1 box 12 18 3 16 26 3 glow_purple
+1 box 43 18 3 47 26 3 glow_purple
+1 box 14 18 2 14 27 2 bone
+1 box 45 18 2 45 27 2 bone
+1 box 12 22 2 16 22 2 bone
+1 box 43 22 2 47 22 2 bone
+1 box 9 46 3 19 47 12 roof_purple
+1 box 40 46 3 50 47 12 roof_purple
+1 box 9 48 3 19 49 12 roof_purple
+1 box 40 48 3 50 49 12 roof_purple
+1 box 10 50 4 18 51 11 roof_purple
+1 box 41 50 4 49 51 11 roof_purple
+1 box 10 52 4 18 53 11 roof_purple
+1 box 41 52 4 49 53 11 roof_purple
+1 box 11 54 5 17 55 10 roof_purple
+1 box 42 54 5 48 55 10 roof_purple
+1 box 11 56 5 17 57 10 roof_purple
+1 box 42 56 5 48 57 10 roof_purple
+1 box 12 58 6 16 59 9 roof_purple
+1 box 43 58 6 47 59 9 roof_purple
+1 box 12 60 6 16 61 9 roof_purple
+1 box 43 60 6 47 61 9 roof_purple
+1 box 13 62 7 15 63 8 roof_purple
+1 box 44 62 7 46 63 8 roof_purple
+1 box 13 64 7 15 67 8 roof_purple
+1 box 44 64 7 46 67 8 roof_purple
+1 box 14 68 7 14 74 7 bone
+1 box 45 68 7 45 74 7 bone
+1 box 13 71 7 15 71 7 bone
+1 box 44 71 7 46 71 7 bone
+1 box 8 46 2 9 50 3 grave_dark
+1 box 50 46 2 51 50 3 grave_dark
+1 box 8 51 2 8 53 2 bone
+1 box 51 51 2 51 53 2 bone
+1 box 19 46 2 20 50 3 grave_dark
+1 box 39 46 2 40 50 3 grave_dark
+1 box 19 51 2 19 53 2 bone
+1 box 40 51 2 40 53 2 bone
+
+# 가운데 영혼 첨탑
+1 cyl 30 19 46 60 6 grave
+1 cyl 30 19 59 60 7 bone
+1 box 28 50 12 31 57 13 glow_soul
+1 box 23 50 18 24 57 20 glow_soul
+1 box 35 50 18 36 57 20 glow_soul
+1 cone 30 19 61 17 7.4 roof_purple
+1 box 29 77 18 30 81 19 glow_soul
+
+# 정면을 덮은 거대한 해골
+1 box 20 4 5 39 40 8 grave_dark
+1 box 18 24 2 41 39 5 bone
+1 box 16 26 3 43 37 6 bone
+1 box 20 40 3 39 41 6 bone
+1 box 22 18 2 37 23 5 bone
+1 box 20 28 2 27 35 2 window
+1 box 32 28 2 39 35 2 window
+1 box 22 30 2 25 33 2 glow_soul
+1 box 34 30 2 37 33 2 glow_soul
+1 box 28 24 2 31 27 2 window
+1 box 24 18 2 25 21 2 window
+1 box 28 18 2 29 21 2 window
+1 box 32 18 2 33 21 2 window
+
+# 입 안의 정문
+1 box 23 4 3 36 17 6 bone
+1 box 25 4 2 34 13 5 air
+1 box 25 4 6 34 13 6 glow_soul
+1 box 29 4 6 30 13 6 grave_dark
+1 box 25 12 3 25 14 3 bone
+1 box 28 12 3 28 14 3 bone
+1 box 31 12 3 31 14 3 bone
+1 box 34 12 3 34 14 3 bone
+
+# 묘비와 영혼 불
+1 box 2 2 0 4 6 0 grave
+1 box 55 2 0 57 6 0 grave
+1 box 3 7 0 3 7 0 grave
+1 box 56 7 0 56 7 0 grave
+1 box 3 5 0 3 5 0 bone
+1 box 56 5 0 56 5 0 bone
+1 box 6 2 0 8 5 0 grave
+1 box 51 2 0 53 5 0 grave
+1 box 7 6 0 7 6 0 grave
+1 box 52 6 0 52 6 0 grave
+1 box 7 4 0 7 4 0 bone
+1 box 52 4 0 52 4 0 bone
+1 box 19 2 0 20 5 1 grave_dark
+1 box 39 2 0 40 5 1 grave_dark
+1 box 19 6 0 20 8 1 glow_soul
+1 box 39 6 0 40 8 1 glow_soul
+1 box 19 9 0 19 10 0 glow_soul
+1 box 40 9 0 40 10 0 glow_soul
+1 box 10 4 2 12 14 2 cloth_purple
+1 box 47 4 2 49 14 2 cloth_purple
+1 box 11 3 2 11 3 2 cloth_purple
+1 box 48 3 2 48 3 2 cloth_purple
+1 box 17 4 1 18 13 1 cloth_purple
+1 box 41 4 1 42 13 1 cloth_purple

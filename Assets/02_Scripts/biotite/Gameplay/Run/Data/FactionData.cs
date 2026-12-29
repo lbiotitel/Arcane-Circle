@@ -21,6 +21,8 @@ namespace RunSystem
         [SerializeField] private List<WagonPartData> starters = new List<WagonPartData>();   // 시작할 때 주는 기물, 첫째가 타워
 
         [SerializeField] private GroundModels ground = new GroundModels();   // 이 종족의 성을 지을 땅
+        [SerializeField] private GameObject royalCastle;   // 땅 뒤에 세울 왕성 모형, 없으면 null
+        [SerializeField] private MapThemeData theme;       // 이 종족의 배경 (바닥·전장·안개)
 
         public EFaction Faction => faction;
         public string DisplayName => displayName;
@@ -31,5 +33,7 @@ namespace RunSystem
         public IReadOnlyList<TriggerAbility> Traits => traits;
         public IReadOnlyList<WagonPartData> Starters => starters;
         public GroundModels Ground => ground;
+        public GameObject RoyalCastle => royalCastle;
+        public MapThemeData Theme => theme;
     }
 }

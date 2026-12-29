@@ -19,7 +19,7 @@ namespace RunSystem
         private List<FactionData> factions;   // 종족 전체, 종족마다의 땅과 패시브를 찾는다
         [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
 
-        private RunMapData map;   // 판 규칙 (골드·종족의 땅), Run Editor에서 고친다
+        private RunMapData map;   // 판 규칙 (골드·등급 확률), Run Editor에서 고친다
 
         private TextAsset enemyWagons;   // 저장된 적 배치 (JSON), Enemy Wagon Editor에서 고친다
 
@@ -87,7 +87,7 @@ namespace RunSystem
             if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
             Pvp.PvpServer.BeginRun();   // 이번 플레이에서 만난 상대 목록을 비운다
             FactionData faction = context.FactionOf(context.Faction);
-            wagonController.SetGround(faction.Ground);
+            wagonController.SetFaction(faction);
             context.Wallet = Managers.Player.Currency;
             duelController.Init(wagonController, castle, faction, wagonData, map, context.Wallet, duelEventQueue);
         }
@@ -137,8 +137,9 @@ namespace RunSystem
         /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>
         private void BeginRun()
         {
-            layout.Reset(context.Deck.Begin(context.FactionOf(context.Faction)));
-            scenery.SetTheme(map.ThemeOf(context.Faction));
+            FactionData faction = context.FactionOf(context.Faction);
+            layout.Reset(context.Deck.Begin(faction));
+            scenery.SetTheme(faction.Theme);
         }
 
         /// <summary>판 진행 상태를 등록하고 준비 상태부터 돌린다.</summary>

@@ -18,7 +18,7 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>체력을 채우고 두 성이 보이는 시점으로 바꾼 뒤 적 체력을 띄우고 부대를 줄 세운다.</summary>
+        /// <summary>체력을 채우고 두 성이 보이는 시점으로 바꾼 뒤 적 체력을 띄우고 왕성을 솟게 하며 부대를 줄 세운다.</summary>
         public override void Enter()
         {
             flow = CancellationTokenSource.CreateLinkedTokenSource(context.WagonController.destroyCancellationToken);
@@ -29,6 +29,7 @@ namespace RunStates
             context.EnemyHud.Show(context.Duel.EnemyWagon);
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);
+            context.WagonController.RaiseRoyalCastle();
             context.Duel.PlayEnemyRise();
             context.Duel.MusterAsync(flow.Token).Forget();
         }

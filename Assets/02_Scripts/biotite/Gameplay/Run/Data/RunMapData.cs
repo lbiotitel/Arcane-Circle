@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RunSystem
 {
-    // 판 규칙: 대결 조건, 판마다의 골드·적 예산 비율, 종족마다의 땅
+    // 판 규칙: 대결 조건, 판마다의 골드·적 예산 비율
     [CreateAssetMenu(fileName = "NewRunMap", menuName = "Run/Run Map Data")]
     public class RunMapData : ScriptableObject
     {
@@ -25,8 +25,6 @@ namespace RunSystem
         };
 
         [SerializeField] private WagonSystem.FusionTable fusionTable;   // 맞닿은 재료의 합체 목록
-
-        [SerializeField] private List<RunnerRegion> regions = new List<RunnerRegion>();   // 종족마다의 땅, 상대 종족의 땅에서 싸운다
 
         public float LaneGap => laneGap;
         public float HpScale => hpScale;
@@ -70,15 +68,6 @@ namespace RunSystem
             float chance = 0f;
             foreach (GradeOdds odds in gradeOdds) if (round >= odds.FromRound) chance = odds.Discount;
             return chance;
-        }
-
-        /// <summary>그 종족 땅의 겉모습을 찾는다.</summary>
-        /// <param name="faction">종족</param>
-        /// <returns>겉모습, 없으면 null</returns>
-        public MapThemeData ThemeOf(EFaction faction)
-        {
-            foreach (RunnerRegion region in regions) if (region.Faction == faction) return region.Theme;
-            return null;
         }
     }
 }

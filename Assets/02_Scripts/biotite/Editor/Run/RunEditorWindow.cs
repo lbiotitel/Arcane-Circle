@@ -179,12 +179,6 @@ namespace RunEditor
             serialized.ApplyModifiedProperties();
             EditorGUILayout.LabelField("판별 미리보기", EditorStyles.boldLabel);
             DrawPreviewTable();
-            EditorGUILayout.Space();
-
-            serialized.Update();
-            EditorGUILayout.LabelField("종족마다의 땅 (테마는 맵 테마 탭에서 만든다)", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(serialized.FindProperty("regions"), true);
-            serialized.ApplyModifiedProperties();
 
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();

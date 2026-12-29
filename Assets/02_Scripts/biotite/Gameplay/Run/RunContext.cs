@@ -18,7 +18,7 @@ namespace RunSystem
         public bool Won => Outcome == EDuelOutcome.Win;
         public double PartGold { get; set; }     // 방금 끝난 대결 뒤 기물(짐칸 등)이 주는 골드, 다음 준비 때 받는다
 
-        public RunMapData Map { get; set; }      // 골드·보상 곡선, 종족마다의 땅
+        public RunMapData Map { get; set; }      // 골드·보상 곡선
 
         public RunDeck Deck { get; set; }
         public WagonLayout Layout { get; set; }

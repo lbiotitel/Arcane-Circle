@@ -261,7 +261,7 @@ namespace RunSystem
             enemyWagonController.gameObject.SetActive(true);
             enemyCastle.Init(wagonData);
             enemyCastle.HpScale = map.HpScale;
-            enemyWagonController.SetGround(faction.Ground);
+            enemyWagonController.SetFaction(faction);
             enemyWagonController.Rebuild(layout, playerSide, enemySide, false);
             new CastleStatApplier(enemyCastle.Stats).Apply(layout);
             enemyWagonController.CombatStats.RefreshActions();
@@ -270,10 +270,11 @@ namespace RunSystem
             if (previous != null) previous.EffectBank.Close(previous.Board);   // 지난 적의 효과는 은행에서 지운다
         }
 
-        /// <summary>적 성의 기물을 땅에서 솟아오르게 한다.</summary>
+        /// <summary>적 성의 기물과 왕성을 땅에서 솟아오르게 한다.</summary>
         public void PlayEnemyRise()
         {
             enemyWagonController.Animation.PlayRise();
+            enemyWagonController.RaiseRoyalCastle();
         }
 
         /// <summary>무너진 적 성을 땅으로 가라앉히고 치운다.</summary>

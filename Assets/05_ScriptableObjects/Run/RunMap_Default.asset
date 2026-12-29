@@ -199,18 +199,3 @@ MonoBehaviour:
     mythic: 0.09
     discount: 0.1
   fusionTable: {fileID: 11400000, guid: 8ff4a89874d4c6d49a1531b1f53884db, type: 2}
-  regions:
-  - faction: 1
-    theme: {fileID: 11400000, guid: 3735bcad5301a2646a673337f19195a7, type: 2}
-  - faction: 2
-    theme: {fileID: 11400000, guid: b14059fd697859c498df949ea38b4a4f, type: 2}
-  - faction: 3
-    theme: {fileID: 11400000, guid: afce5602dc3a4d8438647020c7592dc5, type: 2}
-  - faction: 4
-    theme: {fileID: 11400000, guid: 679dd33af1accfd4db63306ce926d35a, type: 2}
-  - faction: 7
-    theme: {fileID: 11400000, guid: f3134ff66c63c184c9e2d9cd8bf43ee5, type: 2}
-  - faction: 5
-    theme: {fileID: 11400000, guid: c908fdb54807c5c4f9bb5399cfaf0e7a, type: 2}
-  - faction: 6
-    theme: {fileID: 11400000, guid: 53604db8a1587444ab9acfcc63c4ebc7, type: 2}

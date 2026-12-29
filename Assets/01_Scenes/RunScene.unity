@@ -14890,7 +14890,7 @@ MonoBehaviour:
   prepSize: 4.42
   duelPitch: 30
   duelYaw: 45
-  duelMargin: 1.5
+  duelMargin: 1.95
 --- !u!1 &1315580111
 GameObject:
   m_ObjectHideFlags: 0

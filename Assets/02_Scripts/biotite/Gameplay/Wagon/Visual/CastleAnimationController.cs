@@ -10,6 +10,9 @@ namespace WagonSystem
         private const float TRIGGER_PUNCH = 0.25f;      // 능력이 발동할 때 기물이 튀는 비율
         private const float TRIGGER_DURATION = 0.3f;    // 튀는 시간 (초)
 
+        private const float ROYAL_RISE_DEPTH = 5f;       // 왕성이 솟기 시작하는 땅속 깊이, 왕성 높이보다 깊다 (m)
+        private const float ROYAL_RISE_DURATION = 1.2f;  // 왕성이 솟는 시간 (초)
+
         private readonly PartBuildEffect buildEffect;
         private readonly CastleScorch castleScorch = new CastleScorch();
 
@@ -80,6 +83,13 @@ namespace WagonSystem
         public void PlayRise()
         {
             foreach (PartBody piece in pieces) buildEffect.PlayPlace(piece.transform, piece.Part.Data.Color);
+        }
+
+        /// <summary>왕성을 땅속에서 제자리로 솟아오르게 한다.</summary>
+        /// <param name="royalCastle">제자리에 세운 왕성</param>
+        public void PlayRoyalRise(Transform royalCastle)
+        {
+            royalCastle.DOLocalMoveY(-ROYAL_RISE_DEPTH, ROYAL_RISE_DURATION).From(true).SetEase(Ease.OutCubic).SetLink(royalCastle.gameObject);
         }
 
         /// <summary>직전에 없던 기물이거나 자리·회전이 바뀌었는지 확인한다.</summary>

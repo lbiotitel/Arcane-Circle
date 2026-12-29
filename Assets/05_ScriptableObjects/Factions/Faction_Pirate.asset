@@ -32,10 +32,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 2
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
-    isLimitPerTarget: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -72,6 +71,8 @@ MonoBehaviour:
     edges: []
     corners: []
     sinkDepth: 0.23333333
+  royalCastle: {fileID: 858768766190889361, guid: c67d4dfcf87a4824fa1944577301fd05, type: 3}
+  theme: {fileID: 11400000, guid: 53604db8a1587444ab9acfcc63c4ebc7, type: 2}
   references:
     version: 2
     RefIds:
