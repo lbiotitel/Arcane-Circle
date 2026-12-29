@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace Sim
 {
@@ -14,8 +14,8 @@ namespace Sim
 
         private readonly PieceValues values;
         private readonly ScoreWeights weights;
-        private readonly HashSet<(WagonPartData, WagonPartData)> fusionPairs = new HashSet<(WagonPartData, WagonPartData)>();   // 맞닿으면 합체가 되는 두 재료
-        private readonly Dictionary<WagonPartData, List<int>> rotations = new Dictionary<WagonPartData, List<int>>();          // 기물마다 살펴볼 회전
+        private readonly HashSet<(PieceData, PieceData)> fusionPairs = new HashSet<(PieceData, PieceData)>();   // 맞닿으면 합체가 되는 두 재료
+        private readonly Dictionary<PieceData, List<int>> rotations = new Dictionary<PieceData, List<int>>();          // 기물마다 살펴볼 회전
 
         /// <summary>가치표·가중치·합체 목록으로 만든다.</summary>
         /// <param name="values">기물 가치표</param>
@@ -27,9 +27,9 @@ namespace Sim
             this.weights = weights;
             foreach (FusionRecipe recipe in recipes)
             {
-                foreach (WagonPartData a in recipe.Materials)
+                foreach (PieceData a in recipe.Materials)
                 {
-                    foreach (WagonPartData b in recipe.Materials)
+                    foreach (PieceData b in recipe.Materials)
                     {
                         if (recipe.Matches(a, b))
                         {
@@ -44,7 +44,7 @@ namespace Sim
         /// <param name="layout">배치</param>
         /// <param name="round">지금 판</param>
         /// <returns>점수</returns>
-        public double Score(WagonLayout layout, int round)
+        public double Score(CastleLayout layout, int round)
         {
             double sum = 0d;
             foreach (PlacedPart part in layout.Placed)
@@ -62,7 +62,7 @@ namespace Sim
         /// <param name="rotation">찾은 회전</param>
         /// <param name="score">그 자리에 놓은 배치 점수</param>
         /// <returns>놓을 자리가 있는지</returns>
-        public bool TryBestSpot(WagonLayout scratch, WagonPartData piece, int round, out Vector2Int position, out int rotation, out double score)
+        public bool TryBestSpot(CastleLayout scratch, PieceData piece, int round, out Vector2Int position, out int rotation, out double score)
         {
             position = Vector2Int.zero;
             rotation = 0;
@@ -104,7 +104,7 @@ namespace Sim
         /// <param name="rotation">찾은 회전</param>
         /// <param name="score">그 자리로 옮긴 배치 점수</param>
         /// <returns>지금 자리보다 나은 곳이 있는지</returns>
-        public bool TryBetterSpot(WagonLayout scratch, PlacedPart part, int round, out Vector2Int position, out int rotation, out double score)
+        public bool TryBetterSpot(CastleLayout scratch, PlacedPart part, int round, out Vector2Int position, out int rotation, out double score)
         {
             Vector2Int home = part.Position;
             int homeTurn = part.Rotation;
@@ -145,7 +145,7 @@ namespace Sim
         /// <param name="layout">배치</param>
         /// <param name="used">기물이 놓인 바닥 칸</param>
         /// <returns>빈 바닥 칸</returns>
-        public static int CountDeck(WagonLayout layout, out int used)
+        public static int CountDeck(CastleLayout layout, out int used)
         {
             used = 0;
             int free = 0;
@@ -174,12 +174,12 @@ namespace Sim
         /// <summary>다른 기물에게서 받는 규칙 수에 가중치를 곱한다.</summary>
         /// <param name="layout">배치</param>
         /// <returns>연결 점수</returns>
-        private double LinkScore(WagonLayout layout)
+        private double LinkScore(CastleLayout layout)
         {
             int links = 0;
             foreach (PlacedPart part in layout.Placed)
             {
-                foreach ((PlacedPart giver, PassiveAbility _, WagonBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
+                foreach ((PlacedPart giver, PassiveAbility _, CastleBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
                     if (giver != part && home == layout.Board) links++;
             }
             return weights.Link * links;
@@ -188,7 +188,7 @@ namespace Sim
         /// <summary>맞닿은 합체 짝 수에 가중치를 곱한다.</summary>
         /// <param name="layout">배치</param>
         /// <returns>합체 점수</returns>
-        private double FusionScore(WagonLayout layout)
+        private double FusionScore(CastleLayout layout)
         {
             int pairs = 0;
             IReadOnlyList<PlacedPart> placed = layout.Placed;
@@ -209,7 +209,7 @@ namespace Sim
         /// <param name="layout">배치</param>
         /// <param name="round">지금 판</param>
         /// <returns>경제 점수</returns>
-        private double EconomyScore(WagonLayout layout, int round)
+        private double EconomyScore(CastleLayout layout, int round)
         {
             double gold = 0d;
             foreach (PlacedPart part in layout.Placed)
@@ -222,7 +222,7 @@ namespace Sim
         /// <summary>비어 있는 바닥 칸을 센다.</summary>
         /// <param name="layout">배치</param>
         /// <returns>빈 바닥 칸</returns>
-        private static int FreeDeckCells(WagonLayout layout)
+        private static int FreeDeckCells(CastleLayout layout)
         {
             return CountDeck(layout, out _);
         }
@@ -230,7 +230,7 @@ namespace Sim
         /// <summary>모양이 서로 다른 회전만 모은다 (규칙이 있는 기물은 앞쪽·같은 줄 범위가 돌아가니 네 방향 모두).</summary>
         /// <param name="piece">기물</param>
         /// <returns>회전 단계 목록</returns>
-        private List<int> RotationsOf(WagonPartData piece)
+        private List<int> RotationsOf(PieceData piece)
         {
             if (rotations.TryGetValue(piece, out List<int> cached))
             {

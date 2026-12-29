@@ -48,7 +48,7 @@ namespace Pvp.Tests
         [Test]
         public void Pick_OnlySelf_Null()
         {
-            List<WagonEntry> entries = new List<WagonEntry> { Entry("me", 2), Entry("me", 2) };
+            List<CastleEntry> entries = new List<CastleEntry> { Entry("me", 2), Entry("me", 2) };
 
             Assert.IsNull(OpponentPicker.Pick(entries, "me", 2, NONE, NONE, new Random(1)));
         }
@@ -57,7 +57,7 @@ namespace Pvp.Tests
         [Test]
         public void Pick_PrefersSameTrophies()
         {
-            List<WagonEntry> entries = new List<WagonEntry> { Entry("a", 3), Entry("b", 2), Entry("c", 4) };
+            List<CastleEntry> entries = new List<CastleEntry> { Entry("a", 3), Entry("b", 2), Entry("c", 4) };
             Random random = new Random(5);
 
             for (int i = 0; i < 30; i++)
@@ -70,7 +70,7 @@ namespace Pvp.Tests
         [Test]
         public void Pick_PrefersUnfacedPlayer()
         {
-            List<WagonEntry> entries = new List<WagonEntry> { Entry("a", 2), Entry("b", 2) };
+            List<CastleEntry> entries = new List<CastleEntry> { Entry("a", 2), Entry("b", 2) };
             HashSet<string> faced = new HashSet<string> { "a" };
             Random random = new Random(5);
 
@@ -84,9 +84,9 @@ namespace Pvp.Tests
         [Test]
         public void Pick_AllFaced_PicksUnseenEntry()
         {
-            WagonEntry seen = Entry("a", 2, 5);
-            WagonEntry unseen = Entry("a", 2, 4);
-            List<WagonEntry> entries = new List<WagonEntry> { seen, unseen };
+            CastleEntry seen = Entry("a", 2, 5);
+            CastleEntry unseen = Entry("a", 2, 4);
+            List<CastleEntry> entries = new List<CastleEntry> { seen, unseen };
             HashSet<string> facedPlayers = new HashSet<string> { "a" };
             HashSet<string> facedEntries = new HashSet<string> { seen.Key };
 
@@ -97,9 +97,9 @@ namespace Pvp.Tests
         [Test]
         public void Pick_AllSeen_NullButPickAnyReturnsNearest()
         {
-            WagonEntry near = Entry("a", 3);
-            WagonEntry far = Entry("b", 4);
-            List<WagonEntry> entries = new List<WagonEntry> { near, far };
+            CastleEntry near = Entry("a", 3);
+            CastleEntry far = Entry("b", 4);
+            List<CastleEntry> entries = new List<CastleEntry> { near, far };
             HashSet<string> facedPlayers = new HashSet<string> { "a", "b" };
             HashSet<string> facedEntries = new HashSet<string> { near.Key, far.Key };
 
@@ -111,11 +111,11 @@ namespace Pvp.Tests
         [Test]
         public void Pick_SameTrophySeenPlayerBeatsFartherNewPlayer()
         {
-            WagonEntry sameTrophy = Entry("a", 2);
-            WagonEntry farther = Entry("b", 3);
+            CastleEntry sameTrophy = Entry("a", 2);
+            CastleEntry farther = Entry("b", 3);
             HashSet<string> facedPlayers = new HashSet<string> { "a" };
 
-            Assert.AreSame(sameTrophy, OpponentPicker.Pick(new List<WagonEntry> { sameTrophy, farther }, "me", 2, facedPlayers, NONE, new Random(1)));
+            Assert.AreSame(sameTrophy, OpponentPicker.Pick(new List<CastleEntry> { sameTrophy, farther }, "me", 2, facedPlayers, NONE, new Random(1)));
         }
 
         /// <summary>테스트용 줄을 만든다.</summary>
@@ -123,9 +123,9 @@ namespace Pvp.Tests
         /// <param name="trophies">트로피 수</param>
         /// <param name="round">판 번호</param>
         /// <returns>배치 줄</returns>
-        private static WagonEntry Entry(string playerId, int trophies, int round = 5)
+        private static CastleEntry Entry(string playerId, int trophies, int round = 5)
         {
-            return new WagonEntry(playerId, "", "0.1.0", round, trophies, 0.5f, "{}");
+            return new CastleEntry(playerId, "", "0.1.0", round, trophies, 0.5f, "{}");
         }
     }
 }

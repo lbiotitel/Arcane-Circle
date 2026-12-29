@@ -8,7 +8,7 @@ using Sim;
 using UISystem;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace PvpStats
 {
@@ -68,7 +68,7 @@ namespace PvpStats
         private Vector2 balanceScroll;
         private bool batchWasRunning;
         private readonly StatsFilter filter = new StatsFilter();
-        private readonly Dictionary<string, WagonPartData> pieces = new Dictionary<string, WagonPartData>();
+        private readonly Dictionary<string, PieceData> pieces = new Dictionary<string, PieceData>();
         private readonly Dictionary<string, string> factionNames = new Dictionary<string, string>();   // EFaction 이름 → 한글 이름
 
         private List<DuelRow> filtered = new List<DuelRow>();
@@ -77,7 +77,7 @@ namespace PvpStats
         private string selectedId = "";   // 상세를 볼 기물, 없으면 ""
         private PieceDetail detail;
         private RunRow selectedRun;      // 배치 탭에서 고른 런
-        private WagonSnapshot selectedLayout;
+        private CastleSnapshot selectedLayout;
         private Dictionary<string, double> selectedDamage = new Dictionary<string, double>();
         private Vector2 detailScroll;
         private Vector2 runScroll;
@@ -726,12 +726,12 @@ namespace PvpStats
                     GUILayout.Label(header[i], EditorStyles.boldLabel, GUILayout.Width(VALUE_WIDTHS[i]));
                 }
             }
-            List<PieceValue> shown = learned.Values.FindAll(value => pieces.TryGetValue(value.Id, out WagonPartData data) && filter.MatchesPiece(value.Id, data.DisplayName, data.Grade, data.Faction));
+            List<PieceValue> shown = learned.Values.FindAll(value => pieces.TryGetValue(value.Id, out PieceData data) && filter.MatchesPiece(value.Id, data.DisplayName, data.Grade, data.Faction));
             shown.Sort((a, b) => Math.Abs(b.Gap).CompareTo(Math.Abs(a.Gap)));
             valuesScroll = EditorGUILayout.BeginScrollView(valuesScroll);
             foreach (PieceValue value in shown)
             {
-                WagonPartData data = pieces[value.Id];
+                PieceData data = pieces[value.Id];
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     GUILayout.Label(data.DisplayName, GUILayout.Width(VALUE_WIDTHS[0]));
@@ -865,7 +865,7 @@ namespace PvpStats
         /// <returns>보여 줄지</returns>
         private bool ShowsPiece(PieceStat stat)
         {
-            if (pieces.TryGetValue(stat.Id, out WagonPartData data))
+            if (pieces.TryGetValue(stat.Id, out PieceData data))
             {
                 return filter.MatchesPiece(stat.Id, data.DisplayName, data.Grade, data.Faction);
             }
@@ -876,7 +876,7 @@ namespace PvpStats
         private void CopyCsv()
         {
             EditorGUIUtility.systemCopyBuffer = StatsCsv.ToCsv(shownStats, NameOf, id => FactionName(FactionOf(id)),
-                id => pieces.TryGetValue(id, out WagonPartData data) ? GradeStyle.GetName(data.Grade) : "");
+                id => pieces.TryGetValue(id, out PieceData data) ? GradeStyle.GetName(data.Grade) : "");
             status = $"기물 표 {shownStats.Count}줄을 복사함 (구글 시트에 붙여 넣기)";
         }
 
@@ -893,7 +893,7 @@ namespace PvpStats
         /// <summary>오른쪽에 고른 기물의 요약, 판별 꺾은선, 같이 쓴 기물, 상대로 만났을 때 승률을 그린다.</summary>
         private void DrawDetail()
         {
-            pieces.TryGetValue(detail.Id, out WagonPartData data);
+            pieces.TryGetValue(detail.Id, out PieceData data);
             PieceStat stat = pieceStats.Find(each => each.Id == detail.Id);
             bool close = false;
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox, GUILayout.Width(DETAIL_WIDTH)))
@@ -1024,7 +1024,7 @@ namespace PvpStats
                 {
                     return;
                 }
-                pieces.TryGetValue(hovered, out WagonPartData data);
+                pieces.TryGetValue(hovered, out PieceData data);
                 selectedDamage.TryGetValue(hovered, out double damage);
                 string text = $"{NameOf(hovered)}\n{(data != null ? GradeStyle.GetName(data.Grade) : "")} · 마지막 판 피해 {damage:0}\n누르면 기물 탭에서 상세";
                 Vector2 mouse = Event.current.mousePosition;
@@ -1043,7 +1043,7 @@ namespace PvpStats
         private void SelectRun(RunRow run)
         {
             selectedRun = run;
-            selectedLayout = run != null ? JsonUtility.FromJson<WagonSnapshot>(run.Layout) : null;
+            selectedLayout = run != null ? JsonUtility.FromJson<CastleSnapshot>(run.Layout) : null;
             selectedDamage = run != null ? DuelStats.LastDamage(Rows, run.PlayerId) : new Dictionary<string, double>();
         }
 
@@ -1104,7 +1104,7 @@ namespace PvpStats
                 {
                     EditorGUI.DrawRect(row, new Color(0.25f, 0.45f, 0.8f, 0.3f));
                 }
-                pieces.TryGetValue(stat.Id, out WagonPartData data);
+                pieces.TryGetValue(stat.Id, out PieceData data);
                 Color old = GUI.color;
                 GUI.color = stat.Picks < filter.MinSamples ? new Color(1f, 1f, 1f, 0.4f) : old;
                 float x = row.x;
@@ -1153,7 +1153,7 @@ namespace PvpStats
             foreach (PieceStat stat in shown)
             {
                 points.Add(new Vector2(stat.PickRate, stat.WinRate));
-                pieces.TryGetValue(stat.Id, out WagonPartData data);
+                pieces.TryGetValue(stat.Id, out PieceData data);
                 colors.Add(data != null ? GradeStyle.GetColor(data.Grade) : Color.white);
                 maxPick = Mathf.Max(maxPick, stat.PickRate);
                 pickSum += stat.PickRate;
@@ -1171,7 +1171,7 @@ namespace PvpStats
             if (hovered >= 0)
             {
                 PieceStat stat = shown[hovered];
-                pieces.TryGetValue(stat.Id, out WagonPartData data);
+                pieces.TryGetValue(stat.Id, out PieceData data);
                 string text = $"{(data != null ? data.DisplayName : stat.Id)}\n선택률 {Percent(stat.PickRate)} · 승률 {Percent(stat.WinRate)}\n승률 차 {SignedPercent(stat.Lift)} ±{Percent(stat.Margin)}\n피해 비중 {Percent(stat.DamageShare)} · 표본 {stat.Picks}";
                 Vector2 mouse = Event.current.mousePosition;
                 GUI.Box(new Rect(mouse.x + 12f, mouse.y + 12f, 210f, 68f), text, EditorStyles.helpBox);
@@ -1333,9 +1333,9 @@ namespace PvpStats
         private void LoadAssets()
         {
             pieces.Clear();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData data = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                PieceData data = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (data != null && !string.IsNullOrEmpty(data.Id))
                 {
                     pieces[data.Id] = data;
@@ -1405,7 +1405,7 @@ namespace PvpStats
 
         /// <summary>기물 에셋을 선택하고 프로젝트 창에서 보여 준다.</summary>
         /// <param name="data">기물, 없으면 아무것도 안 함</param>
-        private static void SelectPiece(WagonPartData data)
+        private static void SelectPiece(PieceData data)
         {
             if (data == null)
             {
@@ -1601,7 +1601,7 @@ namespace PvpStats
         /// <returns>이름, 모르면 id</returns>
         private string NameOf(string id)
         {
-            return pieces.TryGetValue(id, out WagonPartData data) ? data.DisplayName : id;
+            return pieces.TryGetValue(id, out PieceData data) ? data.DisplayName : id;
         }
 
         /// <summary>기물 종족 (정렬용).</summary>
@@ -1609,7 +1609,7 @@ namespace PvpStats
         /// <returns>종족 이름, 모르면 빈 글자</returns>
         private string FactionOf(string id)
         {
-            return pieces.TryGetValue(id, out WagonPartData data) ? data.Faction.ToString() : "";
+            return pieces.TryGetValue(id, out PieceData data) ? data.Faction.ToString() : "";
         }
 
         /// <summary>기물 등급 (정렬용).</summary>
@@ -1617,7 +1617,7 @@ namespace PvpStats
         /// <returns>등급 번호, 모르면 -1</returns>
         private int GradeOf(string id)
         {
-            return pieces.TryGetValue(id, out WagonPartData data) ? (int)data.Grade : -1;
+            return pieces.TryGetValue(id, out PieceData data) ? (int)data.Grade : -1;
         }
 
         /// <summary>승률 차처럼 부호가 있는 0~1 값을 퍼센트 글자로 바꾼다.</summary>

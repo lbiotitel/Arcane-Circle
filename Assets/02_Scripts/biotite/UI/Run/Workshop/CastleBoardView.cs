@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -13,15 +13,13 @@ namespace UISystem
         private const float HELD_LIFT = 0.4f;      // 격자 밖에서 든 기물이 바닥에서 뜨는 높이 (m)
         private const float PLATE_HEIGHT = 0.04f;  // 모형 아래 깔리는 칸 판 두께 (m)
 
-        [SerializeField] private WagonController wagonController;
+        [SerializeField] private CastleController castleController;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Material boardMaterial;   // 반투명 무광 재질, 색은 칸마다 입힌다
 
-        [SerializeField] private Color emptyColor = new Color(1f, 1f, 1f, 0.12f);
         [SerializeField] private Color deckColor = new Color(1f, 1f, 1f, 0.05f);
         private readonly List<Renderer> tiles = new List<Renderer>();
         private Transform tileRoot;
-        private bool showsEmpty;   // 바닥이 없는 칸도 보일지 (판자를 끄는 동안만)
 
         [SerializeField] private Color cursorColor = new Color(1f, 1f, 1f, 0.55f);   // 패드로 고른 칸
         private Renderer cursorTile;   // 처음 고를 때 만든다
@@ -48,14 +46,14 @@ namespace UISystem
         private GameObject ghostModel;
         private Renderer[] ghostModelRenderers;
 
-        private WagonLayout layout;
+        private CastleLayout layout;
         private MaterialPropertyBlock block;
 
         #region 준비와 정리
 
         /// <summary>그릴 조립 모델을 받아 차체 아래에 타일·유령 부모와 격자 타일을 만든다.</summary>
         /// <param name="target">성 조립 모델</param>
-        public void Bind(WagonLayout target)
+        public void Bind(CastleLayout target)
         {
             layout = target;
             block = new MaterialPropertyBlock();
@@ -65,8 +63,7 @@ namespace UISystem
             {
                 for (int x = 0; x < layout.GridSize.x; x++)
                 {
-                    Vector3 position = CastleGrid.CellToLocal(layout, new Vector2(x, y), CastleGrid.GROUND_TOP + TILE_HEIGHT);
-                    tiles.Add(CreateBox(tileRoot, position, new Vector3(CastleGrid.CELL_SIZE * 0.9f, TILE_HEIGHT, CastleGrid.CELL_SIZE * 0.9f)));
+                    tiles.Add(CreateBox(tileRoot, Vector3.zero, new Vector3(CastleGrid.CELL_SIZE * 0.9f, TILE_HEIGHT, CastleGrid.CELL_SIZE * 0.9f)));
                 }
             }
             SetVisible(false);
@@ -89,16 +86,16 @@ namespace UISystem
 
         #region 바닥 칸 그리기
 
-        /// <summary>효과 표시를 지우고 타일을 바닥·빈 칸에 맞춰 다시 칠한 뒤 합체 짝만 금색으로 남긴다 (빈 칸은 판자를 끌 때만 보인다).</summary>
+        /// <summary>효과 표시를 지우고 타일을 땅 자리와 바닥에 맞춰 다시 놓고 칠한 뒤 합체 짝만 금색으로 남긴다.</summary>
         public void Refresh()
         {
-            wagonController.SetRoyalCastleVisible(!showsEmpty);
             for (int i = 0; i < tiles.Count; i++)
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
                 bool deck = layout.Board.IsDeck(cell);
-                tiles[i].gameObject.SetActive(deck || showsEmpty);
-                Paint(tiles[i], deck ? deckColor : emptyColor);
+                tiles[i].transform.localPosition = CastleGrid.CellToLocal(layout, cell, CastleGrid.GROUND_TOP + TILE_HEIGHT);   // 땅이 넓어지면 가운데가 바뀐다
+                tiles[i].gameObject.SetActive(deck);
+                Paint(tiles[i], deckColor);
             }
             foreach (PieceOutline outline in outlines) outline.Hide();
             outlineCount = 0;
@@ -114,14 +111,6 @@ namespace UISystem
             if (parts != null) fusable.AddRange(parts);
         }
 
-        /// <summary>바닥이 없는 빈 칸도 보일지 정한다 (보이는 동안 왕성은 숨는다).</summary>
-        /// <param name="visible">보일지</param>
-        public void SetEmptyVisible(bool visible)
-        {
-            showsEmpty = visible;
-            Refresh();
-        }
-
         /// <summary>격자 타일을 보이거나 숨기고, 숨길 때는 유령과 효과 표시도 지운다.</summary>
         /// <param name="visible">보일지</param>
         public void SetVisible(bool visible)
@@ -129,7 +118,6 @@ namespace UISystem
             if (tileRoot == null) return;
             tileRoot.gameObject.SetActive(visible);
             if (visible) return;
-            showsEmpty = false;
             HideGhost();
             Refresh();
         }
@@ -160,7 +148,7 @@ namespace UISystem
         public bool TryGetCell(Vector2 screenPosition, Vector2Int size, out Vector2Int cell)
         {
             cell = default;
-            if (!CastleGrid.TryGetCellPoint(layout, wagonController.ModelRoot, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
+            if (!CastleGrid.TryGetCellPoint(layout, castleController.ModelRoot, viewCamera.ScreenPointToRay(screenPosition), out Vector2 point)) return false;
             cell = new Vector2Int(Mathf.FloorToInt(point.x - size.x * 0.5f + 0.5f), Mathf.FloorToInt(point.y - size.y * 0.5f + 0.5f));
             return true;
         }
@@ -173,7 +161,7 @@ namespace UISystem
             Ray ray = viewCamera.ScreenPointToRay(screenPosition);
             PlacedPart nearest = null;
             float nearestDistance = float.PositiveInfinity;
-            foreach (PartBody body in wagonController.Bodies)
+            foreach (PartBody body in castleController.Bodies)
             {
                 if (body.Model == null || !ModelPicker.TryHit(body.Model, ray, out float distance) || distance >= nearestDistance) continue;
                 nearest = body.Part;
@@ -208,7 +196,7 @@ namespace UISystem
         /// <returns>화면 좌표</returns>
         public Vector2 ToScreen(Vector2 cell)
         {
-            return viewCamera.WorldToScreenPoint(wagonController.ModelRoot.TransformPoint(CastleGrid.CellToLocal(layout, cell, CastleGrid.GROUND_TOP)));
+            return viewCamera.WorldToScreenPoint(castleController.ModelRoot.TransformPoint(CastleGrid.CellToLocal(layout, cell, CastleGrid.GROUND_TOP)));
         }
 
         #endregion
@@ -238,7 +226,7 @@ namespace UISystem
         /// <param name="swap">번갈아 보일 색</param>
         private void Outline(PlacedPart part, Color main, Color swap)
         {
-            PartBody body = wagonController.FindBody(part);
+            PartBody body = castleController.FindBody(part);
             Transform model = body != null ? body.transform : !layout.Placed.Contains(part) && ghostModel != null ? ghostModel.transform : null;
             if (model == null) return;
             if (outlines.Count <= outlineCount) outlines.Add(new PieceOutline(outlineMaterial, outlines.Count + 1));
@@ -275,7 +263,7 @@ namespace UISystem
         /// <param name="screenPosition">포인터 화면 좌표</param>
         /// <param name="data">든 기물</param>
         /// <param name="rotation">회전 (90도 단위)</param>
-        public void ShowHeld(Vector2 screenPosition, WagonPartData data, int rotation)
+        public void ShowHeld(Vector2 screenPosition, PieceData data, int rotation)
         {
             HideGhost();
             float height = CastleGrid.GROUND_TOP + HELD_LIFT;
@@ -329,7 +317,7 @@ namespace UISystem
         private Transform CreateRoot(string name)
         {
             Transform root = new GameObject(name).transform;
-            root.SetParent(wagonController.ModelRoot, false);
+            root.SetParent(castleController.ModelRoot, false);
             return root;
         }
 

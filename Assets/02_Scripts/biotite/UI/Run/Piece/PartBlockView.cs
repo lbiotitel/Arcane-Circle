@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -29,7 +29,7 @@ namespace UISystem
         [SerializeField] private CanvasGroup group;
         private bool interactable = true;
 
-        public WagonPartData Data { get; private set; }
+        public PieceData Data { get; private set; }
         public int Tag { get; set; }   // 쓰는 쪽이 붙이는 번호 (창고 번호·진열 칸 번호)
         public bool IsInteractable => interactable;
         public RectTransform Rect => (RectTransform)transform;
@@ -47,7 +47,7 @@ namespace UISystem
         /// <summary>기물 블록을 그린다.</summary>
         /// <param name="data">기물</param>
         /// <param name="badge">블록 아래 표시, 없으면 빈 문자열</param>
-        public void Show(WagonPartData data, string badge)
+        public void Show(PieceData data, string badge)
         {
             Data = data;
             badgeText.text = badge;

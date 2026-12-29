@@ -80,7 +80,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631281221
-      type: {class: GrantStatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: GrantStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -93,7 +93,7 @@ MonoBehaviour:
         status: 17
         duration: 3
     - rid: 5861278334631281401
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

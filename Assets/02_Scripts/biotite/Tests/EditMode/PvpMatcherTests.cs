@@ -2,15 +2,15 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
     // 서버 배치 받기와 로컬 배치로 대신하는 규칙
     public class PvpMatcherTests
     {
-        private List<WagonPartData> pieces;
-        private WagonSnapshot localWagon;
+        private List<PieceData> pieces;
+        private CastleSnapshot localCastle;
         private string serverJson;
 
         private string uploadedJson;
@@ -21,16 +21,16 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
-            localWagon = new WagonSnapshot { Name = "local", Faction = EFaction.Orc, Round = 3 };
+            pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData")) pieces.Add(AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid)));
+            localCastle = new CastleSnapshot { Name = "local", Faction = EFaction.Orc, Round = 3 };
             serverJson = null;
             uploadedJson = null;
         }
 
         // 서버가 준 배치를 쓴다
         [Test]
-        public void Find_ServerWagon_UsesIt()
+        public void Find_ServerCastle_UsesIt()
         {
             serverJson = Json(EFaction.Elf, RealId(), RealId());
             Assert.AreEqual(EFaction.Elf, Find().Faction);
@@ -40,7 +40,7 @@ namespace RunSystem.Tests
         [Test]
         public void Find_ServerNull_UsesLocal()
         {
-            Assert.AreSame(localWagon, Find());
+            Assert.AreSame(localCastle, Find());
         }
 
         // 깨진 JSON이면 로컬 배치를 쓴다
@@ -48,7 +48,7 @@ namespace RunSystem.Tests
         public void Find_BrokenJson_UsesLocal()
         {
             serverJson = "{not json";
-            Assert.AreSame(localWagon, Find());
+            Assert.AreSame(localCastle, Find());
         }
 
         // 기물 절반 이상이 없는 id면 로컬 배치를 쓴다
@@ -56,7 +56,7 @@ namespace RunSystem.Tests
         public void Find_HalfPiecesMissing_UsesLocal()
         {
             serverJson = Json(EFaction.Elf, RealId(), "no_such_piece");
-            Assert.AreSame(localWagon, Find());
+            Assert.AreSame(localCastle, Find());
         }
 
         // 없는 기물이 절반보다 적으면 서버 배치를 쓴다
@@ -69,7 +69,7 @@ namespace RunSystem.Tests
 
         // 기물이 없는 빈 배치도 서버 배치로 쓴다
         [Test]
-        public void Find_EmptyServerWagon_UsesServer()
+        public void Find_EmptyServerCastle_UsesServer()
         {
             serverJson = Json(EFaction.Elf);
             Assert.AreEqual(EFaction.Elf, Find().Faction);
@@ -80,18 +80,18 @@ namespace RunSystem.Tests
         public void Find_UploadsMineWithRoundAndTrophies()
         {
             Find();
-            WagonSnapshot uploaded = JsonUtility.FromJson<WagonSnapshot>(uploadedJson);
+            CastleSnapshot uploaded = JsonUtility.FromJson<CastleSnapshot>(uploadedJson);
             Assert.AreEqual(EFaction.Demon, uploaded.Faction);
             Assert.AreEqual(3, uploadedRound);
             Assert.AreEqual(4, uploadedTrophies);
         }
 
         // 가짜 서버로 3판 데몬 배치·트로피 4개로 찾는다
-        private WagonSnapshot Find()
+        private CastleSnapshot Find()
         {
-            PvpMatcher matcher = new PvpMatcher(new EnemyMatcher(new List<WagonSnapshot> { localWagon }), pieces, Upload, (round, trophies, found) => found(serverJson));
-            WagonSnapshot mine = new WagonSnapshot { Faction = EFaction.Demon, Round = 3 };
-            WagonSnapshot result = null;
+            PvpMatcher matcher = new PvpMatcher(new EnemyMatcher(new List<CastleSnapshot> { localCastle }), pieces, Upload, (round, trophies, found) => found(serverJson));
+            CastleSnapshot mine = new CastleSnapshot { Faction = EFaction.Demon, Round = 3 };
+            CastleSnapshot result = null;
             matcher.Find(mine, 4, castle => result = castle);
             return result;
         }

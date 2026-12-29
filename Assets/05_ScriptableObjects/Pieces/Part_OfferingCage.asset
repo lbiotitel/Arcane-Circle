@@ -83,7 +83,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280798
-      type: {class: SacrificeUnitsEffect, ns: WagonSystem, asm: Game}
+      type: {class: SacrificeUnitsEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -95,7 +95,7 @@ MonoBehaviour:
           max: 0
         count: 3
     - rid: 5861278334631280799
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

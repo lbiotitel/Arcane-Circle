@@ -3,7 +3,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -13,7 +13,7 @@ namespace RunSystem.Tests
         private const string PIECE_ID = "star_piece";
 
         private readonly List<Object> created = new List<Object>();
-        private WagonLayout layout;
+        private CastleLayout layout;
 
         // 빈 3×3 차대를 만든다
         [SetUp]
@@ -37,7 +37,7 @@ namespace RunSystem.Tests
         [TestCase(3, -1, 0, 0, 1)]
         public void GetStars_Rotated_TurnsWithPiece(int rotation, int topX, int topY, int leftX, int leftY)
         {
-            WagonPartData piece = Piece(new[] { Vector2Int.zero }, Vector2Int.down, Vector2Int.left);
+            PieceData piece = Piece(new[] { Vector2Int.zero }, Vector2Int.down, Vector2Int.left);
             CollectionAssert.AreEqual(new[] { new Vector2Int(topX, topY), new Vector2Int(leftX, leftY) }, piece.GetStars(rotation, false));
         }
 
@@ -45,7 +45,7 @@ namespace RunSystem.Tests
         [Test]
         public void GetStars_LongPiece_KeepsSideOfSameCell()
         {
-            WagonPartData piece = Piece(new[] { Vector2Int.zero, Vector2Int.up }, new Vector2Int(1, 1));
+            PieceData piece = Piece(new[] { Vector2Int.zero, Vector2Int.up }, new Vector2Int(1, 1));
             CollectionAssert.AreEqual(new[] { new Vector2Int(0, 1) }, piece.GetStars(1, false));
         }
 
@@ -53,7 +53,7 @@ namespace RunSystem.Tests
         [Test]
         public void GetStars_ShapeOffset_MovesWithShape()
         {
-            WagonPartData piece = Piece(new[] { Vector2Int.one }, new Vector2Int(2, 1));
+            PieceData piece = Piece(new[] { Vector2Int.one }, new Vector2Int(2, 1));
             CollectionAssert.AreEqual(new[] { Vector2Int.right }, piece.GetStars(0, false));
         }
 
@@ -64,7 +64,7 @@ namespace RunSystem.Tests
         [TestCase(3)]
         public void GetStars_Mirrored_FlipsLeftAndRight(int rotation)
         {
-            WagonPartData piece = Piece(new[] { Vector2Int.zero, Vector2Int.up, new Vector2Int(1, 1) }, Vector2Int.left, new Vector2Int(1, 0));
+            PieceData piece = Piece(new[] { Vector2Int.zero, Vector2Int.up, new Vector2Int(1, 1) }, Vector2Int.left, new Vector2Int(1, 0));
             int width = piece.GetSize(rotation).x;
             List<Vector2Int> expected = new List<Vector2Int>();
             foreach (Vector2Int star in piece.GetStars(rotation, false)) expected.Add(new Vector2Int(width - 1 - star.x, star.y));
@@ -96,11 +96,11 @@ namespace RunSystem.Tests
         [Test]
         public void Restore_Mirrored_KeepsFlippedStars()
         {
-            WagonPartData piece = Piece(new[] { Vector2Int.zero }, Vector2Int.left);
+            PieceData piece = Piece(new[] { Vector2Int.zero }, Vector2Int.left);
             Place(piece, 2, 3);
-            WagonLayout flipped = Reload(layout, piece, true);
-            WagonLayout loaded = Reload(flipped, piece, false);
-            WagonLayout back = Reload(loaded, piece, true);
+            CastleLayout flipped = Reload(layout, piece, true);
+            CastleLayout loaded = Reload(flipped, piece, false);
+            CastleLayout back = Reload(loaded, piece, true);
             CollectionAssert.AreEqual(new[] { Vector2Int.right }, flipped.Placed[0].Stars);
             CollectionAssert.AreEqual(new[] { Vector2Int.right }, loaded.Placed[0].Stars);
             CollectionAssert.AreEqual(new[] { Vector2Int.left }, back.Placed[0].Stars);
@@ -110,9 +110,9 @@ namespace RunSystem.Tests
         [Test]
         public void Assets_StarPieces_HaveValidStars()
         {
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
                 IReadOnlyList<Vector2Int> stars = piece.GetStars(0, false);
                 if (UsesStar(piece)) CollectionAssert.IsNotEmpty(stars, piece.name);
                 CollectionAssert.AllItemsAreUnique(stars, piece.name);
@@ -127,7 +127,7 @@ namespace RunSystem.Tests
         }
 
         // 패시브나 능력의 범위가 별 칸인지 본다
-        internal static bool UsesStar(WagonPartData piece)
+        internal static bool UsesStar(PieceData piece)
         {
             foreach (PassiveAbility passive in piece.Passives) if (passive.Area == ENeighborArea.Star) return true;
             foreach (TriggerAbility ability in piece.Abilities) if (ability.TriggerArea == ENeighborArea.Star || ability.TargetArea == ENeighborArea.Star) return true;
@@ -135,36 +135,36 @@ namespace RunSystem.Tests
         }
 
         // 배치를 JSON으로 저장했다가 새 차대에 다시 놓는다
-        private static WagonLayout Reload(WagonLayout source, WagonPartData piece, bool isMirrored)
+        private static CastleLayout Reload(CastleLayout source, PieceData piece, bool isMirrored)
         {
-            WagonSnapshot saved = new WagonSnapshot();
+            CastleSnapshot saved = new CastleSnapshot();
             saved.Capture(source);
-            WagonLayout target = NewLayout();
-            WagonSnapshot loaded = JsonUtility.FromJson<WagonSnapshot>(JsonUtility.ToJson(saved));
+            CastleLayout target = NewLayout();
+            CastleSnapshot loaded = JsonUtility.FromJson<CastleSnapshot>(JsonUtility.ToJson(saved));
             Assert.AreEqual(0, loaded.Restore(target, new[] { piece }, isMirrored));
             return target;
         }
 
         // 빈 3×3 차대를 만든다
-        private static WagonLayout NewLayout()
+        private static CastleLayout NewLayout()
         {
-            return new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
+            return new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
         }
 
         // 그 모양과 별을 가진 기물을 만든다
-        private WagonPartData Piece(Vector2Int[] shape, params Vector2Int[] stars)
+        private PieceData Piece(Vector2Int[] shape, params Vector2Int[] stars)
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             created.Add(data);
             SetField(data, "id", PIECE_ID);
-            SetField(data, "kind", EWagonPartKind.Turret);
+            SetField(data, "kind", EPieceKind.Turret);
             SetField(data, "shape", new List<Vector2Int>(shape));
             SetField(data, "stars", new List<Vector2Int>(stars));
             return data;
         }
 
         // 기물을 그 칸에 놓는다
-        private PlacedPart Place(WagonPartData data, int x, int y)
+        private PlacedPart Place(PieceData data, int x, int y)
         {
             Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0));
             return layout.Placed[layout.Placed.Count - 1];

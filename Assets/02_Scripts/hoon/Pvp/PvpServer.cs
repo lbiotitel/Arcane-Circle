@@ -28,8 +28,8 @@ namespace Pvp
         private static readonly FirestoreClient store = new FirestoreClient(PROJECT_ID);
         private static readonly Random random = new Random();
         private static readonly HashSet<string> facedPlayers = new HashSet<string>();   // 이번 플레이에서 만난 플레이어
-        private static readonly HashSet<string> facedEntries = new HashSet<string>();   // 이번 플레이에서 본 배치 (WagonEntry.Key)
-        private static WagonEntry lastOpponent;   // 이번 대결 상대, 서버에서 못 받았으면 null
+        private static readonly HashSet<string> facedEntries = new HashSet<string>();   // 이번 플레이에서 본 배치 (CastleEntry.Key)
+        private static CastleEntry lastOpponent;   // 이번 대결 상대, 서버에서 못 받았으면 null
 
         public static string UserId => auth.UserId;   // 로그인 전이면 null
         public static event Action OnNicknameChanged;   // 닉네임을 저장하거나 초기화로 지웠을 때
@@ -134,8 +134,8 @@ namespace Pvp
                 {
                     return;
                 }
-                WagonEntry entry = new WagonEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json);
-                await store.WriteWagon(entry, FirestoreFormat.QuotaId(auth.UserId, DateTime.UtcNow), auth.IdToken);
+                CastleEntry entry = new CastleEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json);
+                await store.WriteCastle(entry, FirestoreFormat.QuotaId(auth.UserId, DateTime.UtcNow), auth.IdToken);
             });
         }
 
@@ -278,7 +278,7 @@ namespace Pvp
             {
                 return null;
             }
-            WagonEntry fallback = null;   // 다 봤을 때 쓸 가장 가까운 판의 배치
+            CastleEntry fallback = null;   // 다 봤을 때 쓸 가장 가까운 판의 배치
             foreach (int searchRound in OpponentPicker.SearchRounds(round))
             {
                 List<int> range = OpponentPicker.TrophyRange(searchRound, trophies);
@@ -287,12 +287,12 @@ namespace Pvp
                     continue;
                 }
                 // 무작위 지점부터 받고, 꽉 차지 않았으면 처음부터 한 번 더 받아 한 바퀴를 채운다
-                List<WagonEntry> entries = await store.Query(Application.version, searchRound, range, (float)random.NextDouble(), auth.IdToken, token);
+                List<CastleEntry> entries = await store.Query(Application.version, searchRound, range, (float)random.NextDouble(), auth.IdToken, token);
                 if (entries.Count < FirestoreClient.LIMIT)
                 {
                     HashSet<string> keys = new HashSet<string>();
                     entries.ForEach(entry => keys.Add(entry.Key));
-                    foreach (WagonEntry entry in await store.Query(Application.version, searchRound, range, 0f, auth.IdToken, token))
+                    foreach (CastleEntry entry in await store.Query(Application.version, searchRound, range, 0f, auth.IdToken, token))
                     {
                         if (keys.Add(entry.Key))
                         {
@@ -300,7 +300,7 @@ namespace Pvp
                         }
                     }
                 }
-                WagonEntry picked = OpponentPicker.Pick(entries, auth.UserId, trophies, facedPlayers, facedEntries, random);
+                CastleEntry picked = OpponentPicker.Pick(entries, auth.UserId, trophies, facedPlayers, facedEntries, random);
                 if (picked != null)
                 {
                     return Face(picked);
@@ -313,7 +313,7 @@ namespace Pvp
         /// <summary>고른 배치를 이번 상대로 기억하고 만난 목록에 넣는다.</summary>
         /// <param name="entry">고른 배치</param>
         /// <returns>배치 JSON</returns>
-        private static string Face(WagonEntry entry)
+        private static string Face(CastleEntry entry)
         {
             lastOpponent = entry;
             facedPlayers.Add(entry.PlayerId);

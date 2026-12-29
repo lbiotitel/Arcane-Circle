@@ -54,8 +54,8 @@ MonoBehaviour:
     - rid: 5861278118620168843
   abilities: []
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 8849528035499911197, guid: a5e568849e3736e44916318895cada91, type: 3}
@@ -63,7 +63,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278118620168843
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 37

@@ -2,17 +2,17 @@ using Currencies;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
     // 상점 되팔기: 값 계산, 창고·성 판매, 성과 판자 거절
     public class RunShopSellTests
     {
-        private WagonPartData piece;
-        private WagonPartData tower;
-        private WagonPartData plank;
-        private WagonLayout layout;
+        private PieceData piece;
+        private PieceData tower;
+        private PieceData plank;
+        private CastleLayout layout;
         private CurrencyContainer wallet;
         private RunShop shop;
 
@@ -20,10 +20,10 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            piece = CreatePiece(EWagonPartKind.Armor);
+            piece = CreatePiece(EPieceKind.Armor);
             tower = CreateTower();
-            plank = CreatePiece(EWagonPartKind.Plank);
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
+            plank = CreatePiece(EPieceKind.Plank);
+            layout = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
             wallet = new CurrencyContainer();
             shop = new RunShop(null, wallet, layout);
         }
@@ -96,16 +96,16 @@ namespace RunSystem.Tests
         {
             TurretPieceData data = ScriptableObject.CreateInstance<TurretPieceData>();
             SerializedObject serialized = new SerializedObject(data);
-            serialized.FindProperty("kind").intValue = (int)EWagonPartKind.Turret;
+            serialized.FindProperty("kind").intValue = (int)EPieceKind.Turret;
             serialized.FindProperty("isTower").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return data;
         }
 
         // 종류와 가격 35만 정한 기물을 만든다
-        private static WagonPartData CreatePiece(EWagonPartKind kind)
+        private static PieceData CreatePiece(EPieceKind kind)
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             SerializedObject serialized = new SerializedObject(data);
             serialized.FindProperty("kind").intValue = (int)kind;
             serialized.FindProperty("price").intValue = 35;

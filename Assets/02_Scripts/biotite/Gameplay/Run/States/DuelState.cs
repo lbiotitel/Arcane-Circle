@@ -5,7 +5,7 @@ using StateMachineSystem;
 
 namespace RunStates
 {
-    // 성 대결: 적 성이 솟으면 두 부대가 줄을 섰다가 돌격해 자동으로 싸우고, 부대가 전멸한 쪽에 따라 결과를 적고 넘긴다
+    // 성 대결: 적 성이 솟으면 두 부대가 줄을 섰다가 돌격해 자동으로 싸우고, 성벽이 부서진 쪽에 따라 결과를 적고 넘긴다
     public class DuelState : State
     {
         private readonly RunContext context;
@@ -18,30 +18,30 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>체력을 채우고 두 성이 보이는 시점으로 바꾼 뒤 적 체력을 띄우고 적 성을 솟게 하며 부대를 줄 세운다.</summary>
+        /// <summary>대결 배경음을 틀고 체력을 채우고 두 성이 보이는 시점으로 바꾼 뒤 적 성을 솟게 하며 부대를 줄 세운다.</summary>
         public override void Enter()
         {
-            flow = CancellationTokenSource.CreateLinkedTokenSource(context.WagonController.destroyCancellationToken);
-            context.WagonController.Refill();
+            Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_DUEL);
+            flow = CancellationTokenSource.CreateLinkedTokenSource(context.CastleController.destroyCancellationToken);
+            context.CastleController.Refill();
             context.Duel.OnDecided += HandleDecided;
             context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
             context.SpeedUI.Show();
-            context.EnemyHud.Show(context.Duel.EnemyWagon);
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);
             context.Duel.PlayEnemyRise();
             context.Duel.MusterAsync(flow.Token).Forget();
         }
 
-        /// <summary>구독을 풀고 싸움을 끄고 대결 화면을 닫는다.</summary>
+        /// <summary>배경음을 멈추고 구독을 풀고 싸움을 끄고 대결 화면을 닫는다.</summary>
         public override void Exit()
         {
+            Managers.Audio.StopBgm();
             flow.Cancel();
             flow.Dispose();
             context.Duel.OnDecided -= HandleDecided;
             context.Duel.StopFighting();
             context.SpeedUI.Hide();
-            context.EnemyHud.Hide();
             context.ClockUI.Hide();
             context.LogUI.Hide();
         }
@@ -59,7 +59,7 @@ namespace RunStates
                 return;
             }
             context.Duel.StopFighting();
-            context.WagonController.Refill();
+            context.CastleController.Refill();
             CollapseAsync(flow.Token).Forget();
         }
 

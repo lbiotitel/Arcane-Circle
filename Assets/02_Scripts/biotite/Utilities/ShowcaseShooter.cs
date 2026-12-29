@@ -2,7 +2,7 @@ using System.Collections;
 using Skills;
 using UnityEngine;
 
-namespace WagonSystem
+namespace CastleSystem
 {
     // 모델 씬에서 평타 VFX를 전투와 같은 크기로 과녁까지 날리고 명중 VFX를 낸다 (피해 없음)
     public class ShowcaseShooter : MonoBehaviour

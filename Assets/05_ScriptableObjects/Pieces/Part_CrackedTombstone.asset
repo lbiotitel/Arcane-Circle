@@ -83,7 +83,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280920
-      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

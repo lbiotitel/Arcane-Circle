@@ -78,6 +78,13 @@ MonoBehaviour:
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 8bc34d2b97b239d4798b52734ff6a381
+    m_Address: Audio/BGM/Prep
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8d1bfd5e9ee5bee49a37b03a15e20f0e
     m_Address: Audio/SFX/Skill/ArcaneBolt_Cast
     m_ReadOnly: 0
@@ -106,6 +113,13 @@ MonoBehaviour:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 9634ea7cd81a0924a8bb1e7115788f73
+    m_Address: Audio/BGM/Duel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a22396ac00b2e204fbcaab878bb41343
     m_Address: Audio/SFX/Skill/IceSpear_Cast
     m_ReadOnly: 0
@@ -129,6 +143,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: e09ae85b4522e1944b438f35c9831a51
     m_Address: Audio/SFX/Dead
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunScene
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f16e0e08648c7cf4da96a8ef7a4f5ae0
+    m_Address: Audio/SFX/WarHorn
     m_ReadOnly: 0
     m_SerializedLabels:
     - RunScene

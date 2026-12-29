@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -32,7 +32,7 @@ namespace UISystem
         public event Action<PartBlockView> OnBlockBeginDragged;
         public event Action<Vector2> OnBlockDragged;                  // 포인터 화면 좌표
         public event Action<PartBlockView, Vector2> OnBlockEndDragged;
-        public event Action<WagonPartData> OnBlockHovered;            // 마우스를 올린 블록의 기물, 벗어나면 null
+        public event Action<PieceData> OnBlockHovered;            // 마우스를 올린 블록의 기물, 벗어나면 null
 
         #region 블록 보여 주기
 

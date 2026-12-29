@@ -90,7 +90,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.2000000476837158
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -110,7 +110,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 21.600000381469727
+      baseValue: 15
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -126,6 +126,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 6
+  reinforceGap: 12
   unitAnimator: {fileID: 22100000, guid: dc0b46a306280284cbfb6c11e11f52f3, type: 2}
   unitMove: 2
   attackLayer: 0
@@ -135,7 +136,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280824
-      type: {class: GrantStatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: GrantStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -148,7 +149,7 @@ MonoBehaviour:
         status: 17
         duration: 3
     - rid: 5861278334631280825
-      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

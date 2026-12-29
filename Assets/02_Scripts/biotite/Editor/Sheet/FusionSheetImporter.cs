@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace EditorTools.PieceSheet
 {
@@ -20,7 +20,7 @@ namespace EditorTools.PieceSheet
         public static void Import()
         {
             List<string> warnings = new List<string>();
-            Dictionary<string, WagonPartData> pieces = LoadByName(warnings);
+            Dictionary<string, PieceData> pieces = LoadByName(warnings);
             List<List<string>> rows = PieceSheetRow.ReadCsv(File.ReadAllText(CSV_PATH));
             List<string> header = rows[0];
             int resultColumn = header.IndexOf("결과");
@@ -30,13 +30,13 @@ namespace EditorTools.PieceSheet
                 List<string> cells = rows[i];
                 string resultName = Cell(cells, resultColumn);
                 if (resultName.Length == 0) continue;
-                List<WagonPartData> materials = new List<WagonPartData>();
-                bool ok = Find(pieces, resultName, warnings, out WagonPartData result);
+                List<PieceData> materials = new List<PieceData>();
+                bool ok = Find(pieces, resultName, warnings, out PieceData result);
                 foreach (string column in materialColumns)
                 {
                     string name = Cell(cells, header.IndexOf(column));
                     if (name.Length == 0) continue;
-                    ok &= Find(pieces, name, warnings, out WagonPartData material);
+                    ok &= Find(pieces, name, warnings, out PieceData material);
                     materials.Add(material);
                 }
                 if (ok && materials.Count >= 2) recipes.Add(new FusionRecipe(materials, result));
@@ -67,12 +67,12 @@ namespace EditorTools.PieceSheet
         /// <summary>상점에 나오는 기물을 이름마다 모은다 (이름이 겹치면 알린다).</summary>
         /// <param name="warnings">경고를 담을 목록</param>
         /// <returns>이름 → 피스 데이터</returns>
-        private static Dictionary<string, WagonPartData> LoadByName(List<string> warnings)
+        private static Dictionary<string, PieceData> LoadByName(List<string> warnings)
         {
-            Dictionary<string, WagonPartData> pieces = new Dictionary<string, WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData", new[] { PIECE_FOLDER }))
+            Dictionary<string, PieceData> pieces = new Dictionary<string, PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData", new[] { PIECE_FOLDER }))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (piece == null || piece.IsShopExcluded) continue;
                 if (pieces.ContainsKey(piece.DisplayName)) warnings.Add($"이름이 겹침: {piece.DisplayName} ({pieces[piece.DisplayName].Id}, {piece.Id})");
                 else pieces[piece.DisplayName] = piece;
@@ -86,7 +86,7 @@ namespace EditorTools.PieceSheet
         /// <param name="warnings">경고를 담을 목록</param>
         /// <param name="piece">찾은 기물, 없으면 null</param>
         /// <returns>찾았는지</returns>
-        private static bool Find(Dictionary<string, WagonPartData> pieces, string name, List<string> warnings, out WagonPartData piece)
+        private static bool Find(Dictionary<string, PieceData> pieces, string name, List<string> warnings, out PieceData piece)
         {
             if (pieces.TryGetValue(name, out piece)) return true;
             warnings.Add($"기물을 못 찾음: {name}");

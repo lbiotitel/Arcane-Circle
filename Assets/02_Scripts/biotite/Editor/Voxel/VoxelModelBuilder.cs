@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace EditorTools.Voxel
 {
@@ -12,7 +12,7 @@ namespace EditorTools.Voxel
         private const string DATA_ROOT = "Assets/04_Data/Voxel";
         private const string PALETTE_PATH = DATA_ROOT + "/palette.txt";
         private const string MESH_ROOT = "Assets/06_Art/Models/Voxel";
-        private const string PREFAB_ROOT = "Assets/03_Prefabs/Wagon";
+        private const string PREFAB_ROOT = "Assets/03_Prefabs/Castle";
         private const string TEXTURE_PATH = "Assets/06_Art/Textures/Voxel/VoxelPalette.png";
         private const string EMISSION_PATH = "Assets/06_Art/Textures/Voxel/VoxelPaletteEmission.png";
         private const string MATERIAL_PATH = "Assets/06_Art/Materials/Voxel.mat";
@@ -26,7 +26,7 @@ namespace EditorTools.Voxel
         private static readonly Color propTint = new Color(0.86f, 0.86f, 0.88f);   // 성이 돋보이게 배경을 살짝 어둡게 하는 색
 
         private const int LEVEL_COUNT = 5;
-        private const float VOXEL_SIZE = CastleGrid.CELL_SIZE / 12f;   // 격자 한 칸에 복셀 12개
+        private const float VOXEL_SIZE = CastleGrid.MODEL_SIZE / 12f;   // 한 칸짜리 모형에 복셀 12개
 
         #region 모형 굽기
 
@@ -229,9 +229,9 @@ namespace EditorTools.Voxel
         /// <param name="prefabs">레벨 순서 프리팹</param>
         private static void LinkPiece(string pieceId, List<GameObject> prefabs)
         {
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (piece == null || piece.Id != pieceId) continue;
                 SerializedObject serialized = new SerializedObject(piece);
                 SerializedProperty list = serialized.FindProperty("levelModels");

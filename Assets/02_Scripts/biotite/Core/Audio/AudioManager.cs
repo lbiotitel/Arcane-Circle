@@ -1,13 +1,17 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using ResourceSystem;
 using UnityEngine;
 
 namespace AudioSystem
 {
-    // 배경음·인터페이스·효과음의 볼륨을 맡고, 키(Addressables 주소)로 클립을 꺼내 효과음은 여러 소스에서 랜덤 피치로 겹쳐 재생한다 (같은 클립은 간격·동시 수 제한)
+    // 배경음·인터페이스·효과음의 볼륨을 맡고, 키(Addressables 주소)로 클립을 꺼내 배경음은 페이드로 바꾸고 효과음은 여러 소스에서 랜덤 피치로 겹쳐 재생한다 (같은 클립은 간격·동시 수 제한)
     public class AudioManager
     {
         private const string ROOT_NAME = "Audio";
+
+        private const float BGM_FADE_OUT = 0.5f;   // 나오던 배경음이 줄어드는 시간 (초)
+        private const float BGM_FADE_IN = 0.5f;    // 새 배경음이 커지는 시간 (초)
 
         private const int SFX_VOICE_COUNT = 8;        // 동시에 낼 수 있는 효과음 수
         private const float SFX_PITCH_MIN = 0.92f;    // 효과음 랜덤 피치 범위
@@ -17,6 +21,10 @@ namespace AudioSystem
 
         private readonly ResourceTable resource;
         private AudioSource bgmSource;
+        private float bgmVolume = 1f;   // 옵션에서 정한 배경음 볼륨
+        private float bgmFade;          // 페이드 진행 (0 무음 ~ 1 다 들림)
+        private Sequence bgmTransition;   // 진행 중인 배경음 전환
+
         private AudioSource uiSource;   // 버튼 등 인터페이스 소리
 
         private AudioSource[] sfxSources;
@@ -53,7 +61,8 @@ namespace AudioSystem
         /// <param name="volume">볼륨 (0~1)</param>
         public void SetBgmVolume(float volume)
         {
-            bgmSource.volume = volume;
+            bgmVolume = volume;
+            ApplyBgmVolume();
         }
 
         /// <summary>모든 효과음 소스의 볼륨을 바꾼다.</summary>
@@ -70,17 +79,65 @@ namespace AudioSystem
             uiSource.volume = volume;
         }
 
-        /// <summary>배경음을 처음부터 반복 재생한다.</summary>
+        /// <summary>나오던 배경음을 줄인 뒤 새 배경음을 처음부터 키우며 반복 재생한다.</summary>
         /// <param name="key">배경음 클립 주소</param>
         public void PlayBgm(string key)
         {
             if (!TryGetClip(key, out AudioClip clip)) return;
+            BeginBgmFadeOut();
+            bgmTransition.AppendCallback(() => StartBgmClip(clip));
+            bgmTransition.Append(FadeBgm(1f, BGM_FADE_IN));
+        }
+
+        /// <summary>배경음을 줄인 뒤 멈추고 클립을 놓는다.</summary>
+        public void StopBgm()
+        {
+            BeginBgmFadeOut();
+            bgmTransition.AppendCallback(ReleaseBgmClip);
+        }
+
+        /// <summary>진행 중인 전환을 버리고, 나오던 배경음을 줄이는 것부터 새 전환을 시작한다 (게임 배속·멈춤과 상관없이 흐른다).</summary>
+        private void BeginBgmFadeOut()
+        {
+            bgmTransition?.Kill();
+            bgmTransition = DOTween.Sequence().SetUpdate(true);
+            if (bgmSource.isPlaying) bgmTransition.Append(FadeBgm(0f, BGM_FADE_OUT));
+        }
+
+        /// <summary>배경음 페이드를 목표까지 움직이는 트윈을 만든다.</summary>
+        /// <param name="target">목표 페이드 (0~1)</param>
+        /// <param name="duration">걸리는 시간 (초)</param>
+        /// <returns>페이드 트윈</returns>
+        private Tween FadeBgm(float target, float duration)
+        {
+            return DOTween.To(() => bgmFade, SetBgmFade, target, duration).SetEase(Ease.Linear);
+        }
+
+        /// <summary>페이드 진행을 바꾸고 볼륨에 반영한다.</summary>
+        /// <param name="fade">페이드 진행 (0~1)</param>
+        private void SetBgmFade(float fade)
+        {
+            bgmFade = fade;
+            ApplyBgmVolume();
+        }
+
+        /// <summary>옵션 볼륨에 페이드를 곱해 배경음 소스에 넣는다.</summary>
+        private void ApplyBgmVolume()
+        {
+            bgmSource.volume = bgmVolume * bgmFade;
+        }
+
+        /// <summary>배경음 클립을 갈아 끼우고 무음에서 재생을 시작한다.</summary>
+        /// <param name="clip">재생할 클립</param>
+        private void StartBgmClip(AudioClip clip)
+        {
+            SetBgmFade(0f);
             bgmSource.clip = clip;
             bgmSource.Play();
         }
 
-        /// <summary>배경음을 멈추고 클립을 놓는다.</summary>
-        public void StopBgm()
+        /// <summary>배경음 재생을 멈추고 클립을 놓는다.</summary>
+        private void ReleaseBgmClip()
         {
             bgmSource.Stop();
             bgmSource.clip = null;

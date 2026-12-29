@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UISystem;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -22,7 +22,7 @@ namespace RunSystem.Tests
         [Test]
         public void Statuses_BurnTurret_ExplainsSeparately()
         {
-            WagonPartData piece = Find("fire_turret");
+            PieceData piece = Find("fire_turret");
             Assert.AreEqual("명중\n[burn] 부여\n\n직접 [burn] ×8\n즉시 발동", Write(PartTooltipText.Effects(piece)));
             Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece)));
         }
@@ -46,7 +46,7 @@ namespace RunSystem.Tests
         [Test]
         public void Fusions_TwoAndThreeMaterials_ListsOthersAndResult()
         {
-            WagonPartData piece = Find("turret"), other = Find("engine"), third = Find("goblincamp"), result = Find("fire_turret");
+            PieceData piece = Find("turret"), other = Find("engine"), third = Find("goblincamp"), result = Find("fire_turret");
             FusionRecipe[] recipes = { new FusionRecipe(new[] { other, piece }, result), new FusionRecipe(new[] { piece, other, third }, result), new FusionRecipe(new[] { other, third }, result) };
             Assert.AreEqual($"+ {other.DisplayName} → {result.DisplayName}\n+ {other.DisplayName} + {third.DisplayName} → {result.DisplayName}", Plain(PartTooltipText.Fusions(piece, recipes)));
         }
@@ -55,7 +55,7 @@ namespace RunSystem.Tests
         [Test]
         public void Fusions_SameMaterialTwice_KeepsOne()
         {
-            WagonPartData piece = Find("turret"), result = Find("fire_turret");
+            PieceData piece = Find("turret"), result = Find("fire_turret");
             Assert.AreEqual($"+ {piece.DisplayName} → {result.DisplayName}", Plain(PartTooltipText.Fusions(piece, new[] { new FusionRecipe(new[] { piece, piece }, result) })));
         }
 
@@ -63,7 +63,7 @@ namespace RunSystem.Tests
         [Test]
         public void Sources_Result_ListsMaterials()
         {
-            WagonPartData first = Find("turret"), second = Find("engine"), result = Find("fire_turret");
+            PieceData first = Find("turret"), second = Find("engine"), result = Find("fire_turret");
             Assert.AreEqual($"{first.DisplayName} + {second.DisplayName}", PartTooltipText.Sources(result, new[] { new FusionRecipe(new[] { first, second }, result) }));
         }
 
@@ -71,7 +71,7 @@ namespace RunSystem.Tests
         [Test]
         public void FusionsAndSources_NoRecipe_Empty()
         {
-            WagonPartData piece = Find("goblincamp");
+            PieceData piece = Find("goblincamp");
             FusionRecipe[] recipes = { new FusionRecipe(new[] { Find("turret"), Find("engine") }, Find("fire_turret")) };
             Assert.AreEqual(string.Empty, PartTooltipText.Fusions(piece, recipes));
             Assert.AreEqual(string.Empty, PartTooltipText.Sources(piece, recipes));
@@ -85,7 +85,7 @@ namespace RunSystem.Tests
             StringAssert.EndsWith(camp.UnitMove == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
             TurretPieceData turret = ScriptableObject.CreateInstance<TurretPieceData>();
             SerializedObject serialized = new SerializedObject(turret);
-            serialized.FindProperty("kind").enumValueIndex = (int)EWagonPartKind.Turret;
+            serialized.FindProperty("kind").enumValueIndex = (int)EPieceKind.Turret;
             serialized.FindProperty("role").enumValueIndex = (int)ETurretRole.Siege;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             StringAssert.EndsWith("공성 포탑", PartTooltipText.SubLine(turret));
@@ -103,7 +103,7 @@ namespace RunSystem.Tests
         [Test]
         public void Explain_BurnTurret_ListsOnlyShownIcons()
         {
-            WagonPartData piece = Find("fire_turret");
+            PieceData piece = Find("fire_turret");
             List<TooltipBlock> blocks = PartTooltipText.Blocks(piece);
             string text = Plain(blocks[blocks.Count - 1].Body);
             StringAssert.StartsWith("[burn] 화상  시간이 지나며 피해를 입는다 (초당 피해 40%)", text);
@@ -129,7 +129,7 @@ namespace RunSystem.Tests
         [Test]
         public void Effects_EveryPiece_SaysOnlySpeed()
         {
-            foreach (WagonPartData piece in All()) StringAssert.DoesNotContain("공격 속도", Write(PartTooltipText.Effects(piece)), piece.Id);
+            foreach (PieceData piece in All()) StringAssert.DoesNotContain("공격 속도", Write(PartTooltipText.Effects(piece)), piece.Id);
         }
 
         // 막사는 병사 능력치를 따로 떼고, 건물 칸에는 소환과 건물 체력만 쓴다
@@ -146,7 +146,7 @@ namespace RunSystem.Tests
         [Test]
         public void Effects_GrownRune_ShowsCurrentValue()
         {
-            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
+            CastleLayout layout = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
             Assert.IsTrue(layout.TryRestore(Find("swift_runestone"), Vector2Int.zero, 0, 3));
             PlacedPart rune = layout.Placed[0];
             StringAssert.Contains("+1.5% (판마다 누적, 지금 +4.5%)", Write(PartTooltipText.Effects(rune.Data, layout.EffectBank.Of(rune), layout.Board)));
@@ -157,7 +157,7 @@ namespace RunSystem.Tests
         [Test]
         public void Explain_EveryInflictedStatus_IsDescribed()
         {
-            foreach (WagonPartData piece in All())
+            foreach (PieceData piece in All())
             {
                 string keywords = Keywords(piece);
                 foreach (string line in PartTooltipText.Statuses(piece).Split('\n'))
@@ -169,7 +169,7 @@ namespace RunSystem.Tests
         [Test]
         public void Explain_EveryPiece_CoversAllShownIcons()
         {
-            foreach (WagonPartData piece in All())
+            foreach (PieceData piece in All())
             {
                 string keywords = Keywords(piece);
                 foreach (Match icon in Regex.Matches(Write(PartTooltipText.Effects(piece)), @"\[\w+\]")) StringAssert.Contains(icon.Value, keywords, piece.Id);
@@ -197,23 +197,23 @@ namespace RunSystem.Tests
         private static string ReceivedFrom(string giverId)
         {
             Vector2Int center = new Vector2Int(2, 2);
-            WagonPartData giver = Find(giverId);
-            WagonLayout layout = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
+            PieceData giver = Find(giverId);
+            CastleLayout layout = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
             Assert.IsTrue(layout.TryRestore(Find("turret"), center, 0));
             Assert.IsTrue(layout.TryRestore(giver, center - giver.GetStars(0, false)[0], 0));
             return Plain(PartTooltipText.Blocks(layout, layout.Placed[0], null).First(block => block.Kind == ETooltipBlock.Received).Body);
         }
 
         // 기물 툴팁의 설명 구역 글
-        private static string Keywords(WagonPartData piece)
+        private static string Keywords(PieceData piece)
         {
             return Plain(string.Concat(PartTooltipText.Blocks(piece).Where(block => block.Kind == ETooltipBlock.Keyword).Select(block => block.Body)));
         }
 
         // 모든 기물 에셋
-        private static List<WagonPartData> All()
+        private static List<PieceData> All()
         {
-            return AssetDatabase.FindAssets("t:WagonPartData").Select(guid => AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
+            return AssetDatabase.FindAssets("t:PieceData").Select(guid => AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
         }
 
         // 구역을 "제목 줄바꿈 글"로 잇고 사이를 한 줄 띄운다
@@ -235,11 +235,11 @@ namespace RunSystem.Tests
         }
 
         // 기물 번호로 기물 에셋을 찾는다
-        private static WagonPartData Find(string id)
+        private static PieceData Find(string id)
         {
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (piece.Id == id) return piece;
             }
             return null;

@@ -2,7 +2,7 @@ using RunSystem;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {

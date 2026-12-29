@@ -5,7 +5,7 @@ using RunSystem;
 using StateMachineSystem;
 using UISystem;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunStates
 {
@@ -13,6 +13,7 @@ namespace RunStates
     public class PrepState : State
     {
         private readonly RunContext context;
+        public const int LAND_TICKET_GAP = 2;  // 토지 확장권을 주는 판 간격
         private const float MIN_SEARCH = 2f;    // 바로 잡혀도 찾는 중을 보여 줄 최소 시간 (초)
         private const float START_DELAY = 4f;   // 매칭 완료를 보여 준 뒤 대결을 시작할 때까지 (초)
 
@@ -26,15 +27,17 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>다음 판으로 넘겨 골드를 주고 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
+        /// <summary>준비 배경음을 틀고 다음 판으로 넘겨 골드와 짝수 판의 토지 확장권을 주고 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
         public override void Enter()
         {
+            Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_PREP);
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
+            if (context.Record.Round % LAND_TICKET_GAP == 0) context.Layout.AddLandTicket();
             context.Duel.Clear();
-            context.WagonController.Refill();
+            context.CastleController.Refill();
             context.PlayerHUD.SetBattleVisible(false);
-            context.InfoUI.Show(context.FactionOf(context.Faction), context.Castle, context.Layout, context.Wallet, context.Record);
+            context.InfoUI.Show(context.FactionOf(context.Faction), context.Layout, context.Wallet, context.Record);
             context.Camera.SetPrepView();
             context.PrepPanel.Show("매칭");
             context.Shop.Roll(context.Record.Round);
@@ -43,7 +46,7 @@ namespace RunStates
             context.PrepPanel.OnDepartClicked += StartMatch;
         }
 
-        /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 체력 막대를 켠다.</summary>
+        /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 대결 화면 묶음을 켠다.</summary>
         public override void Exit()
         {
             StopMatch();
@@ -58,7 +61,7 @@ namespace RunStates
         private void StartMatch()
         {
             if (matching != null) return;
-            matching = CancellationTokenSource.CreateLinkedTokenSource(context.WagonController.destroyCancellationToken);
+            matching = CancellationTokenSource.CreateLinkedTokenSource(context.CastleController.destroyCancellationToken);
             MatchAsync(matching.Token).Forget();
         }
 
@@ -102,12 +105,12 @@ namespace RunStates
             context.PrepPanel.SetSearching(true);
             OpenMatchUI();
             UniTask shortest = WaitAsync(MIN_SEARCH, token);   // 찾기와 함께 흐른다
-            WagonSnapshot enemy = await FindAsync(token);
+            CastleSnapshot enemy = await FindAsync(token);
             await shortest;
             if (enemy == null)
             {
                 CancelSearch();
-                Debug.LogError("뽑을 적 배치가 없습니다. Enemy Wagon Editor에서 배치를 만들어 주세요.");
+                Debug.LogError("뽑을 적 배치가 없습니다. Enemy Castle Editor에서 배치를 만들어 주세요.");
                 return;
             }
             Present(enemy);
@@ -118,11 +121,11 @@ namespace RunStates
         /// <summary>내 배치를 올리고 이번 판에 맞는 상대를 찾는다.</summary>
         /// <param name="token">찾기를 멈출 토큰</param>
         /// <returns>찾은 배치, 없으면 null</returns>
-        private UniTask<WagonSnapshot> FindAsync(CancellationToken token)
+        private UniTask<CastleSnapshot> FindAsync(CancellationToken token)
         {
-            WagonSnapshot mine = new WagonSnapshot { Name = context.PlayerName, Faction = context.Faction, Round = context.Record.Round };
+            CastleSnapshot mine = new CastleSnapshot { Name = context.PlayerName, Faction = context.Faction, Round = context.Record.Round };
             mine.Capture(context.Layout);
-            UniTaskCompletionSource<WagonSnapshot> found = new UniTaskCompletionSource<WagonSnapshot>();
+            UniTaskCompletionSource<CastleSnapshot> found = new UniTaskCompletionSource<CastleSnapshot>();
             context.Matcher.Find(mine, context.Record.Trophies, enemy => found.TrySetResult(enemy));
             return found.Task.AttachExternalCancellation(token);
         }
@@ -136,16 +139,18 @@ namespace RunStates
             return UniTask.Delay(System.TimeSpan.FromSeconds(seconds), cancellationToken: token);
         }
 
-        /// <summary>상대 성을 화면 밖 맞은편에 세우고, 두 성을 매칭 완료로 보여 준다 (이때부터 취소할 수 없다).</summary>
+        /// <summary>상대 성을 화면 밖 맞은편에 세우고, 준비 배경음을 끄고 뿔나팔을 불며 두 성을 매칭 완료로 보여 준다 (이때부터 취소할 수 없다).</summary>
         /// <param name="enemy">찾은 배치</param>
-        private void Present(WagonSnapshot enemy)
+        private void Present(CastleSnapshot enemy)
         {
-            WagonLayout layout = context.WagonData.CreateLayout(context.Layout.EffectBank);
+            CastleLayout layout = context.CastleData.CreateLayout(context.Layout.EffectBank);
             int lost = enemy.Restore(layout, context.Pieces);
             if (lost > 0) Debug.LogWarning($"적 배치 '{enemy.Name}'에서 기물 {lost}개를 놓지 못했습니다.");
             FactionData enemyFaction = context.FactionOf(enemy.Faction);
             context.Duel.Raise(layout, enemyFaction);
-            matchmakingUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.WagonController, enemy.Name, enemyFaction, context.Duel.EnemyWagonController);
+            Managers.Audio.StopBgm();
+            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_WAR_HORN);
+            matchmakingUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.CastleController, enemy.Name, enemyFaction, context.Duel.EnemyCastleController);
         }
     }
 }

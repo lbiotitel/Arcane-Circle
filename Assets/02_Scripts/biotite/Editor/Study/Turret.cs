@@ -1,6 +1,6 @@
 namespace Study
 {
-    // 하는 일: 몸에 달려서 쏜다 (실제: WagonSystem.Turret)
+    // 하는 일: 몸에 달려서 쏜다 (실제: CastleSystem.Turret)
     public class Turret
     {
         private const double DAMAGE = 40d;

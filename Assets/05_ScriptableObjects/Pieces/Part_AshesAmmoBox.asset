@@ -118,7 +118,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280857
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -132,7 +132,7 @@ MonoBehaviour:
         damageMultiplier: 0.6
         stagger: 0
     - rid: 5861278334631280858
-      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

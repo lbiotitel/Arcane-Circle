@@ -11,9 +11,9 @@ namespace Pvp.Tests
         [Test]
         public void ToDocument_ParseBack_SameValues()
         {
-            WagonEntry entry = new WagonEntry("abc", "닉", "0.1.0", 3, 4, 0.72f, "{\"name\":\"성 \\\"A\\\"\",\"parts\":[]}");
+            CastleEntry entry = new CastleEntry("abc", "닉", "0.1.0", 3, 4, 0.72f, "{\"name\":\"성 \\\"A\\\"\",\"parts\":[]}");
 
-            List<WagonEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + FirestoreFormat.ToDocument(entry) + ",\"readTime\":\"t\"}]");
+            List<CastleEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + FirestoreFormat.ToDocument(entry) + ",\"readTime\":\"t\"}]");
 
             Assert.AreEqual(1, parsed.Count);
             Assert.AreEqual("abc", parsed[0].PlayerId);
@@ -29,7 +29,7 @@ namespace Pvp.Tests
         [Test]
         public void ToDocument_Entry_UsesFirestoreTypes()
         {
-            string json = FirestoreFormat.ToDocument(new WagonEntry("abc", "닉", "0.1.0", 3, 4, 0.5f, "{}"));
+            string json = FirestoreFormat.ToDocument(new CastleEntry("abc", "닉", "0.1.0", 3, 4, 0.5f, "{}"));
 
             StringAssert.Contains("\"round\":{\"integerValue\":\"3\"}", json);
             StringAssert.Contains("\"trophies\":{\"integerValue\":\"4\"}", json);
@@ -66,7 +66,7 @@ namespace Pvp.Tests
             string document = "{\"fields\":{\"playerId\":{\"stringValue\":\"abc\"},\"version\":{\"stringValue\":\"0.1.0\"},"
                 + "\"round\":{\"integerValue\":\"1\"},\"trophies\":{\"integerValue\":\"0\"},\"rand\":{\"doubleValue\":0.5},\"json\":{\"stringValue\":\"{}\"}}}";
 
-            List<WagonEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + document + "}]");
+            List<CastleEntry> parsed = FirestoreFormat.ParseQuery("[{\"document\":" + document + "}]");
 
             Assert.AreEqual(1, parsed.Count);
             Assert.AreEqual("", parsed[0].Nickname);
@@ -138,9 +138,9 @@ namespace Pvp.Tests
 
         // 배치 문서 이름은 플레이어_버전_판_트로피
         [Test]
-        public void WagonId_IncludesTrophies()
+        public void CastleId_IncludesTrophies()
         {
-            Assert.AreEqual("uid_0.1.0_5_3", FirestoreFormat.WagonId(new WagonEntry("uid", "", "0.1.0", 5, 3, 0.5f, "{}")));
+            Assert.AreEqual("uid_0.1.0_5_3", FirestoreFormat.CastleId(new CastleEntry("uid", "", "0.1.0", 5, 3, 0.5f, "{}")));
         }
 
         // 한도 문서 날짜는 한국 시간, 앞자리 0 없이 (UTC 15시는 한국 다음 날 0시)
@@ -165,9 +165,9 @@ namespace Pvp.Tests
 
         // 배치 쓰기는 이름과 배치 필드를 함께 담는다
         [Test]
-        public void ToWagonWrite_HasNameAndFields()
+        public void ToCastleWrite_HasNameAndFields()
         {
-            string write = FirestoreFormat.ToWagonWrite("n/wagons/x", new WagonEntry("uid", "닉#1", "0.1.0", 5, 3, 0.5f, "{}"));
+            string write = FirestoreFormat.ToCastleWrite("n/wagons/x", new CastleEntry("uid", "닉#1", "0.1.0", 5, 3, 0.5f, "{}"));
 
             StringAssert.StartsWith("{\"update\":{\"name\":\"n/wagons/x\",\"fields\":{", write);
             StringAssert.Contains("\"trophies\":{\"integerValue\":\"3\"}", write);

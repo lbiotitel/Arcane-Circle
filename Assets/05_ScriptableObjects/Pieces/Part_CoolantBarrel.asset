@@ -100,7 +100,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280785
-      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
         amount: 3
         ratio: 0
     - rid: 5861278334631281361
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 37

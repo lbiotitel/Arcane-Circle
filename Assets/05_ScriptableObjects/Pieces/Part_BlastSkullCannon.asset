@@ -89,7 +89,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 20
+      baseValue: 7
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278098295095856
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

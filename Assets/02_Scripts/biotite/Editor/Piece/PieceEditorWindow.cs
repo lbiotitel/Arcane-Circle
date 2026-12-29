@@ -8,7 +8,7 @@ using Stats;
 using UISystem;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 using Object = UnityEngine.Object;
 
 namespace PieceEditor
@@ -16,9 +16,9 @@ namespace PieceEditor
     // 기물을 종류별로 모아 보고, 모형·값을 비교하며 고치고, 새로 만들어 러너 씬에 등록하는 창
     public class PieceEditorWindow : EditorWindow
     {
-        private const string DECK_PATH = "Assets/03_Prefabs/Wagon/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
+        private const string DECK_PATH = "Assets/03_Prefabs/Castle/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
-        private const string DUMMY_PATH = "Assets/03_Prefabs/Wagon/Common/TrainingDummy.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
+        private const string DUMMY_PATH = "Assets/03_Prefabs/Castle/Common/TrainingDummy.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
 
         private const int MAX_SHAPE = 4;          // 몸이 차지할 수 있는 칸의 한 변
         private const int STAR_REACH = 2;         // 몸 바깥으로 별을 그릴 수 있는 칸 수
@@ -40,7 +40,7 @@ namespace PieceEditor
         private static readonly string[] unitClipKeys = { "Idle", "Walk", "Attack" };   // 병사 클립 이름 끝
         private static readonly string[] unitClipNames = { "대기", "걷기", "공격" };
 
-        private static readonly EWagonPartKind[] kinds = (EWagonPartKind[])Enum.GetValues(typeof(EWagonPartKind));   // 거르기·정렬에 쓰는 기물 종류 순서
+        private static readonly EPieceKind[] kinds = (EPieceKind[])Enum.GetValues(typeof(EPieceKind));   // 거르기·정렬에 쓰는 기물 종류 순서
         private static readonly EFaction[] races =      // 거르기·정렬에 쓰는 종족 순서 (기물 시트와 같음)
         {
             EFaction.Human, EFaction.Dwarf, EFaction.Elf, EFaction.Orc, EFaction.Pirate, EFaction.Undead, EFaction.Demon, EFaction.Common,
@@ -54,7 +54,7 @@ namespace PieceEditor
             "grade", "description", "prefab", "passives",
         };
 
-        private readonly List<WagonPartData> pieces = new List<WagonPartData>();
+        private readonly List<PieceData> pieces = new List<PieceData>();
         private readonly List<FactionData> factions = new List<FactionData>();
         private readonly Dictionary<string, int> idCounts = new Dictionary<string, int>();   // id마다 쓰는 기물 수
 
@@ -62,7 +62,7 @@ namespace PieceEditor
         private int typeFilter;     // 0 = 모든 종류, 그 뒤는 kinds 번호 + 1
         private string search = string.Empty;
 
-        private WagonPartData selected;
+        private PieceData selected;
         private SerializedObject serialized;
         private readonly AssetNameField nameField = new AssetNameField();
         private PieceModelPreview preview;
@@ -177,7 +177,7 @@ namespace PieceEditor
             }
             EditorGUILayout.EndHorizontal();
 
-            List<WagonPartData> visible = pieces.FindAll(IsVisible);
+            List<PieceData> visible = pieces.FindAll(IsVisible);
             int columns = Mathf.Max(1, Mathf.FloorToInt((width - 24f) / CELL_WIDTH));
             int rows = Mathf.CeilToInt(visible.Count / (float)columns);
             listScroll = EditorGUILayout.BeginScrollView(listScroll, EditorStyles.helpBox);
@@ -210,7 +210,7 @@ namespace PieceEditor
         /// <summary>기물 한 칸(등급·종족 색 띠, 그림, 이름, 종족·등급·가격, 경고)을 그리고 누르면 고른다.</summary>
         /// <param name="cell">그릴 영역</param>
         /// <param name="piece">기물</param>
-        private void DrawCell(Rect cell, WagonPartData piece)
+        private void DrawCell(Rect cell, PieceData piece)
         {
             EditorGUI.DrawRect(cell, piece == selected ? new Color(0.25f, 0.42f, 0.6f) : new Color(0.17f, 0.17f, 0.17f));
             EditorGUI.DrawRect(new Rect(cell.x, cell.y, cell.width, 4f), GradeStyle.GetColor(piece.Grade));
@@ -228,16 +228,16 @@ namespace PieceEditor
         /// <summary>고른 종족의 기물 수와 종류별 개수를 그린다.</summary>
         private void DrawCounts()
         {
-            List<WagonPartData> counted = pieces.FindAll(IsRaceShown);
+            List<PieceData> counted = pieces.FindAll(IsRaceShown);
             string detail = string.Empty;
-            foreach (EWagonPartKind kind in kinds) detail += $"   {EquipmentText.KindName(kind)} {counted.FindAll(piece => piece.Kind == kind).Count}";
+            foreach (EPieceKind kind in kinds) detail += $"   {EquipmentText.KindName(kind)} {counted.FindAll(piece => piece.Kind == kind).Count}";
             EditorGUILayout.LabelField($"{(raceFilter > 0 ? EquipmentText.FactionName(races[raceFilter - 1]) : "전체")} 기물 {counted.Count}개{detail}", EditorStyles.boldLabel);
         }
 
         /// <summary>거르기 조건에 맞는 기물인지 확인한다.</summary>
         /// <param name="piece">볼 기물</param>
         /// <returns>보일지</returns>
-        private bool IsVisible(WagonPartData piece)
+        private bool IsVisible(PieceData piece)
         {
             if (piece == null || !IsRaceShown(piece)) return false;
             if (typeFilter > 0 && piece.Kind != kinds[typeFilter - 1]) return false;
@@ -247,7 +247,7 @@ namespace PieceEditor
         /// <summary>고른 종족의 기물인지 확인한다.</summary>
         /// <param name="piece">볼 기물</param>
         /// <returns>모든 종족을 보거나 종족이 같은지</returns>
-        private bool IsRaceShown(WagonPartData piece)
+        private bool IsRaceShown(PieceData piece)
         {
             return piece != null && (raceFilter == 0 || piece.Faction == races[raceFilter - 1]);
         }
@@ -556,7 +556,7 @@ namespace PieceEditor
         /// <summary>기물 데이터 자체의 문제를 모은다 (등록 여부는 빼고).</summary>
         /// <param name="piece">볼 기물</param>
         /// <returns>문제 글 목록</returns>
-        private List<string> GetIssues(WagonPartData piece)
+        private List<string> GetIssues(PieceData piece)
         {
             List<string> issues = new List<string>();
             if (string.IsNullOrEmpty(piece.Id)) issues.Add("id가 비어 있습니다.");
@@ -572,7 +572,7 @@ namespace PieceEditor
         /// <summary>다른 기물과 같은 공격 데이터를 쓰는지 확인한다.</summary>
         /// <param name="piece">볼 기물</param>
         /// <returns>함께 쓰는지</returns>
-        private bool SharesAttack(WagonPartData piece)
+        private bool SharesAttack(PieceData piece)
         {
             Object attack = GetAttack(piece);
             return attack != null && pieces.Exists(other => other != piece && GetAttack(other) == attack);
@@ -581,7 +581,7 @@ namespace PieceEditor
         /// <summary>포탑·성은 평타, 막사는 병사 평타를 꺼낸다.</summary>
         /// <param name="piece">볼 기물</param>
         /// <returns>공격 데이터, 없으면 null</returns>
-        private static Object GetAttack(WagonPartData piece)
+        private static Object GetAttack(PieceData piece)
         {
             if (piece is TurretPieceData turret) return turret.Attack;
             return piece is BarracksPieceData barracks ? barracks.UnitAttack : null;
@@ -595,15 +595,15 @@ namespace PieceEditor
         private void ShowCreateMenu()
         {
             GenericMenu menu = new GenericMenu();
-            menu.AddItem(new GUIContent("건물"), false, () => CreatePiece<WagonPartData>(EWagonPartKind.Support));
-            menu.AddItem(new GUIContent("포탑"), false, () => CreatePiece<TurretPieceData>(EWagonPartKind.Turret));
-            menu.AddItem(new GUIContent("막사"), false, () => CreatePiece<BarracksPieceData>(EWagonPartKind.Barracks));
+            menu.AddItem(new GUIContent("건물"), false, () => CreatePiece<PieceData>(EPieceKind.Support));
+            menu.AddItem(new GUIContent("포탑"), false, () => CreatePiece<TurretPieceData>(EPieceKind.Turret));
+            menu.AddItem(new GUIContent("막사"), false, () => CreatePiece<BarracksPieceData>(EPieceKind.Barracks));
             menu.ShowAsContext();
         }
 
         /// <summary>공용으로 새 기물 에셋을 만들어 등록하고 고른다.</summary>
         /// <param name="kind">기물 종류</param>
-        private void CreatePiece<T>(EWagonPartKind kind) where T : WagonPartData
+        private void CreatePiece<T>(EPieceKind kind) where T : PieceData
         {
             T piece = CreateInstance<T>();
             SerializedObject created = new SerializedObject(piece);
@@ -638,7 +638,7 @@ namespace PieceEditor
         /// <summary>고른 기물을 id만 비운 새 기물로 복제한다.</summary>
         private void DuplicateSelected()
         {
-            WagonPartData copy = Instantiate(selected);
+            PieceData copy = Instantiate(selected);
             SerializedObject copied = new SerializedObject(copy);
             copied.FindProperty("id").stringValue = string.Empty;
             copied.ApplyModifiedPropertiesWithoutUndo();
@@ -648,7 +648,7 @@ namespace PieceEditor
         /// <summary>기물을 에셋으로 저장하고 고른다.</summary>
         /// <param name="piece">저장할 기물</param>
         /// <param name="assetName">에셋 이름 (겹치면 번호가 붙음)</param>
-        private void AddAsset(WagonPartData piece, string assetName)
+        private void AddAsset(PieceData piece, string assetName)
         {
             AssetDatabase.CreateAsset(piece, AssetDatabase.GenerateUniqueAssetPath($"{PIECE_FOLDER}/{assetName}.asset"));
             PieceDataCopier.OwnAll(piece);   // 복제한 기물이 원본의 공격·연출을 함께 쓰지 않게
@@ -664,7 +664,7 @@ namespace PieceEditor
                 EditorUtility.DisplayDialog("기물 삭제", "플레이를 끝낸 뒤 지워 주세요.", "확인");
                 return;
             }
-            if (factions.Exists(faction => new List<WagonPartData>(faction.Starters).Contains(selected)))
+            if (factions.Exists(faction => new List<PieceData>(faction.Starters).Contains(selected)))
             {
                 EditorUtility.DisplayDialog("기물 삭제", "종족의 시작 기물입니다. 종족 데이터에서 먼저 빼 주세요.", "확인");
                 return;
@@ -702,7 +702,7 @@ namespace PieceEditor
         /// <summary>기물 종류의 보일 순서를 구한다.</summary>
         /// <param name="piece">기물</param>
         /// <returns>kinds 번호</returns>
-        private static int TypeIndex(WagonPartData piece)
+        private static int TypeIndex(PieceData piece)
         {
             return Array.IndexOf(kinds, piece.Kind);
         }
@@ -723,7 +723,7 @@ namespace PieceEditor
         private void CountIds()
         {
             idCounts.Clear();
-            foreach (WagonPartData piece in pieces)
+            foreach (PieceData piece in pieces)
             {
                 if (piece == null || string.IsNullOrEmpty(piece.Id)) continue;
                 idCounts.TryGetValue(piece.Id, out int count);
@@ -733,7 +733,7 @@ namespace PieceEditor
 
         /// <summary>편집할 기물을 바꾼다.</summary>
         /// <param name="piece">고를 기물, 없으면 null</param>
-        private void Select(WagonPartData piece)
+        private void Select(PieceData piece)
         {
             selected = piece;
             serialized = piece != null ? new SerializedObject(piece) : null;

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace EditorTools.Voxel
 {
@@ -49,29 +49,29 @@ namespace EditorTools.Voxel
             string folder = forBlock ? BLOCK_FOLDER : ICON_FOLDER;
             string root = forBlock ? BLOCK_ROOT : ICON_ROOT;
             if (!AssetDatabase.IsValidFolder(root)) AssetDatabase.CreateFolder(PARENT_FOLDER, folder);
-            List<WagonPartData> pieces = FindPieces();
+            List<PieceData> pieces = FindPieces();
             PreviewRenderUtility preview = new PreviewRenderUtility();
             try
             {
                 SetupStage(preview, forBlock ? blockRotation : cameraRotation);
-                foreach (WagonPartData piece in pieces) File.WriteAllBytes($"{root}/{piece.Id}.png", Shoot(preview, piece, forBlock));
+                foreach (PieceData piece in pieces) File.WriteAllBytes($"{root}/{piece.Id}.png", Shoot(preview, piece, forBlock));
             }
             finally
             {
                 preview.Cleanup();
             }
-            foreach (WagonPartData piece in pieces) LinkIcon(piece, forBlock ? "blockIcon" : "icon", ImportSprite($"{root}/{piece.Id}.png"));
+            foreach (PieceData piece in pieces) LinkIcon(piece, forBlock ? "blockIcon" : "icon", ImportSprite($"{root}/{piece.Id}.png"));
             return pieces.Count;
         }
 
         /// <summary>복셀 모형이 있는 기물을 모은다.</summary>
         /// <returns>기물 목록</returns>
-        private static List<WagonPartData> FindPieces()
+        private static List<PieceData> FindPieces()
         {
-            List<WagonPartData> pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            List<PieceData> pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
                 if (piece != null && piece.Model != null) pieces.Add(piece);
             }
             return pieces;
@@ -105,7 +105,7 @@ namespace EditorTools.Voxel
         /// <param name="piece">기물</param>
         /// <param name="forBlock">블록 그림으로 격자에 맞춰 찍을지, 아니면 모형에 꽉 차게</param>
         /// <returns>PNG 바이트</returns>
-        private static byte[] Shoot(PreviewRenderUtility preview, WagonPartData piece, bool forBlock)
+        private static byte[] Shoot(PreviewRenderUtility preview, PieceData piece, bool forBlock)
         {
             Vector2Int size = forBlock ? (piece.GetSize(0) + Vector2Int.up) * BLOCK_CELL_SIZE : Vector2Int.one * ICON_SIZE;
             RenderTexture target = new RenderTexture(size.x * SUPER_SAMPLE, size.y * SUPER_SAMPLE, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -132,9 +132,9 @@ namespace EditorTools.Voxel
         /// <param name="size">가로·세로 칸 수</param>
         private static void FrameCells(Camera camera, Vector2Int size)
         {
-            float cellHeight = CastleGrid.CELL_SIZE * Mathf.Sin(BLOCK_PITCH * Mathf.Deg2Rad);   // 기울어 보이는 한 칸의 세로 길이
+            float cellHeight = CastleGrid.MODEL_SIZE * Mathf.Sin(BLOCK_PITCH * Mathf.Deg2Rad);   // 기울어 보이는 한 칸의 세로 길이
             camera.orthographicSize = (size.y + 1) * cellHeight * 0.5f;
-            camera.aspect = size.x * CastleGrid.CELL_SIZE / ((size.y + 1) * cellHeight);
+            camera.aspect = size.x * CastleGrid.MODEL_SIZE / ((size.y + 1) * cellHeight);
             camera.transform.position = blockRotation * new Vector3(0f, cellHeight * 0.5f, -CAMERA_DISTANCE);
         }
 
@@ -235,7 +235,7 @@ namespace EditorTools.Voxel
         /// <param name="piece">기물</param>
         /// <param name="field">그림을 넣을 필드 이름</param>
         /// <param name="sprite">새 그림</param>
-        private static void LinkIcon(WagonPartData piece, string field, Sprite sprite)
+        private static void LinkIcon(PieceData piece, string field, Sprite sprite)
         {
             SerializedObject serialized = new SerializedObject(piece);
             serialized.FindProperty(field).objectReferenceValue = sprite;

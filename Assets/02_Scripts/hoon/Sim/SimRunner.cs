@@ -7,7 +7,7 @@ using RunSystem;
 using StateMachineSystem;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using WagonSystem;
+using CastleSystem;
 
 namespace Sim
 {
@@ -175,8 +175,8 @@ namespace Sim
             if (context != null)
             {
                 DuelController duel = context.Duel;
-                detail += $" · 싸움 {duel.IsFighting} · 시계 {duel.Clock:0.0} · 둘 다 앉음 {duel.IsSeated} · 우리 자세 끝 {context.WagonController.Animation.IsSettled}"
-                    + $" · 적 자세 끝 {(duel.EnemyWagonController != null ? duel.EnemyWagonController.Animation.IsSettled.ToString() : "없음")}";
+                detail += $" · 싸움 {duel.IsFighting} · 시계 {duel.Clock:0.0} · 둘 다 앉음 {duel.IsSeated} · 우리 자세 끝 {context.CastleController.Animation.IsSettled}"
+                    + $" · 적 자세 끝 {(duel.EnemyCastleController != null ? duel.EnemyCastleController.Animation.IsSettled.ToString() : "없음")}";
             }
             Debug.LogWarning($"[Sim] {phase}에서 {STALL_SECONDS:0}초 넘게 멈춤 · {detail}");
         }
@@ -199,8 +199,8 @@ namespace Sim
         private void Attach(RunContext context)
         {
             matcher.BeginRun("bot-" + Guid.NewGuid().ToString("N").Substring(0, 8));
-            TextAsset wagons = Managers.Resource.Get<TextAsset>(Defines.Resource.Data.ENEMY_WAGONS);
-            EnemyMatcher local = new EnemyMatcher(JsonUtility.FromJson<WagonSnapshotBook>(wagons.text).Wagons);
+            TextAsset castles = Managers.Resource.Get<TextAsset>(Defines.Resource.Data.ENEMY_CASTLES);
+            EnemyMatcher local = new EnemyMatcher(JsonUtility.FromJson<CastleSnapshotBook>(castles.text).Castles);
             context.Matcher = new PvpMatcher(local, context.Pieces, matcher.Upload, matcher.FindOpponent);
             style = settings.StyleOf(runIndex);
             bot = CreateBot(style, context);
@@ -289,8 +289,8 @@ namespace Sim
         private RunRow CaptureRun(RunContext context)
         {
             RunRecord record = context.Record;
-            WagonLayout layout = context.Layout;
-            WagonSnapshot snapshot = new WagonSnapshot { Name = matcher.BotId, Faction = context.Faction, Round = record.Round };
+            CastleLayout layout = context.Layout;
+            CastleSnapshot snapshot = new CastleSnapshot { Name = matcher.BotId, Faction = context.Faction, Round = record.Round };
             snapshot.Capture(layout);
             List<Vector2Int> chassis = new List<Vector2Int>();
             for (int x = 0; x < layout.GridSize.x; x++)

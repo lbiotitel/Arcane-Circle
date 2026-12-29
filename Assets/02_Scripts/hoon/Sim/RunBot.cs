@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using RunSystem;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 using Random = System.Random;
 
 namespace Sim
@@ -35,7 +35,7 @@ namespace Sim
         {
             this.log = log;
             RunShop shop = context.Shop;
-            WagonLayout layout = context.Layout;
+            CastleLayout layout = context.Layout;
             recipes = context.Map.Fusions;
             PlaceAll(shop, layout);
             int buys = 0;
@@ -58,7 +58,7 @@ namespace Sim
         /// <param name="shop">상점</param>
         /// <param name="layout">조립</param>
         /// <returns>샀는지</returns>
-        private bool BuyBest(RunShop shop, WagonLayout layout)
+        private bool BuyBest(RunShop shop, CastleLayout layout)
         {
             List<int> candidates = Affordable(shop, layout);
             if (candidates.Count == 0)
@@ -70,15 +70,15 @@ namespace Sim
             {
                 foreach (int candidate in candidates)
                 {
-                    WagonPartData best = shop.Offers[index];
-                    WagonPartData offer = shop.Offers[candidate];
+                    PieceData best = shop.Offers[index];
+                    PieceData offer = shop.Offers[candidate];
                     if (offer.Grade > best.Grade || (offer.Grade == best.Grade && offer.Price > best.Price))
                     {
                         index = candidate;
                     }
                 }
             }
-            WagonPartData piece = shop.Offers[index];
+            PieceData piece = shop.Offers[index];
             if (!shop.TryBuy(index))
             {
                 return false;
@@ -91,12 +91,12 @@ namespace Sim
         /// <param name="shop">상점</param>
         /// <param name="layout">조립</param>
         /// <returns>진열 칸 번호</returns>
-        private static List<int> Affordable(RunShop shop, WagonLayout layout)
+        private static List<int> Affordable(RunShop shop, CastleLayout layout)
         {
             List<int> result = new List<int>();
             for (int i = 0; i < shop.Offers.Count; i++)
             {
-                WagonPartData offer = shop.Offers[i];
+                PieceData offer = shop.Offers[i];
                 if (offer != null && offer.Price <= shop.Gold && HasSpot(layout, offer))
                 {
                     result.Add(i);
@@ -109,10 +109,10 @@ namespace Sim
         /// <param name="shop">상점</param>
         /// <param name="layout">조립</param>
         /// <returns>다시 뽑을지</returns>
-        private static bool ShouldReroll(RunShop shop, WagonLayout layout)
+        private static bool ShouldReroll(RunShop shop, CastleLayout layout)
         {
             int cheapest = int.MaxValue;
-            foreach (WagonPartData offer in shop.Offers)
+            foreach (PieceData offer in shop.Offers)
             {
                 if (offer != null)
                 {
@@ -125,7 +125,7 @@ namespace Sim
         /// <summary>창고 기물을 모두 놓아 보고, 놓을 자리가 없는 것은 판다.</summary>
         /// <param name="shop">상점</param>
         /// <param name="layout">조립</param>
-        private void PlaceAll(RunShop shop, WagonLayout layout)
+        private void PlaceAll(RunShop shop, CastleLayout layout)
         {
             for (int i = layout.Storage.Count - 1; i >= 0; i--)
             {
@@ -146,9 +146,9 @@ namespace Sim
         /// <param name="layout">조립</param>
         /// <param name="storageIndex">창고 칸 번호</param>
         /// <returns>놓았는지</returns>
-        private bool TryPlace(WagonLayout layout, int storageIndex)
+        private bool TryPlace(CastleLayout layout, int storageIndex)
         {
-            WagonPartData data = layout.Storage[storageIndex].Data;
+            PieceData data = layout.Storage[storageIndex].Data;
             List<(Vector2Int position, int rotation)> spots = Spots(layout, data);
             if (spots.Count == 0)
             {
@@ -167,7 +167,7 @@ namespace Sim
         /// <param name="data">놓을 기물</param>
         /// <param name="spots">놓을 수 있는 자리</param>
         /// <returns>고른 자리</returns>
-        private (Vector2Int position, int rotation) BestSpot(WagonLayout layout, WagonPartData data, List<(Vector2Int position, int rotation)> spots)
+        private (Vector2Int position, int rotation) BestSpot(CastleLayout layout, PieceData data, List<(Vector2Int position, int rotation)> spots)
         {
             List<PlacedPart> partners = layout.Fusion.GetFusable(data, recipes);
             (Vector2Int position, int rotation) best = spots[0];
@@ -200,7 +200,7 @@ namespace Sim
         /// <param name="rotation">회전 단계</param>
         /// <param name="part">놓인 기물</param>
         /// <returns>맞닿는지</returns>
-        private static bool Touches(WagonPartData data, Vector2Int position, int rotation, PlacedPart part)
+        private static bool Touches(PieceData data, Vector2Int position, int rotation, PlacedPart part)
         {
             foreach (Vector2Int offset in data.GetCells(rotation))
             {
@@ -219,7 +219,7 @@ namespace Sim
         /// <param name="layout">조립</param>
         /// <param name="data">기물</param>
         /// <returns>있는지</returns>
-        private static bool HasSpot(WagonLayout layout, WagonPartData data)
+        private static bool HasSpot(CastleLayout layout, PieceData data)
         {
             for (int rotation = 0; rotation < ROTATIONS; rotation++)
             {
@@ -241,7 +241,7 @@ namespace Sim
         /// <param name="layout">조립</param>
         /// <param name="data">기물</param>
         /// <returns>자리 목록</returns>
-        private static List<(Vector2Int position, int rotation)> Spots(WagonLayout layout, WagonPartData data)
+        private static List<(Vector2Int position, int rotation)> Spots(CastleLayout layout, PieceData data)
         {
             List<(Vector2Int position, int rotation)> spots = new List<(Vector2Int position, int rotation)>();
             for (int rotation = 0; rotation < ROTATIONS; rotation++)

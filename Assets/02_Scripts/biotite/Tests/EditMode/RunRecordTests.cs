@@ -5,7 +5,7 @@ using Currencies;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -40,8 +40,8 @@ namespace RunSystem.Tests
         [Test]
         public void Deck_GivesStartersAndHidesTowers()
         {
-            List<WagonPartData> pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<PieceData> pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData")) pieces.Add(AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid)));
             FactionData orc = AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset");
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             CollectionAssert.AreEqual(new[] { "orccastle", "goblincamp", "meat_oven" }, deck.Begin(orc).Select(piece => piece.Id));
@@ -62,8 +62,8 @@ namespace RunSystem.Tests
         [Test]
         public void Draw_FollowsGradeChanceOfRound()
         {
-            List<WagonPartData> pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<PieceData> pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData")) pieces.Add(AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid)));
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
             HashSet<EItemGrade> late = new HashSet<EItemGrade>();
@@ -79,7 +79,7 @@ namespace RunSystem.Tests
         [Test]
         public void GetMirroredRotation_CornerShape_FlipsBack()
         {
-            WagonPartData corner = AssetDatabase.LoadAssetAtPath<WagonPartData>("Assets/05_ScriptableObjects/Pieces/Part_CornerWall.asset");
+            PieceData corner = AssetDatabase.LoadAssetAtPath<PieceData>("Assets/05_ScriptableObjects/Pieces/Part_CornerWall.asset");
             for (int i = 0; i < 4; i++)
             {
                 Assert.AreNotEqual(i, corner.GetMirroredRotation(i));
@@ -94,75 +94,46 @@ namespace RunSystem.Tests
         [TestCase(3, 1)]
         public void GetMirroredRotation_SingleCell_SwapsLeftAndRight(int rotation, int expected)
         {
-            WagonPartData scope = AssetDatabase.LoadAssetAtPath<WagonPartData>("Assets/05_ScriptableObjects/Pieces/Part_Scope.asset");
+            PieceData scope = AssetDatabase.LoadAssetAtPath<PieceData>("Assets/05_ScriptableObjects/Pieces/Part_Scope.asset");
             Assert.AreEqual(expected, scope.GetMirroredRotation(rotation));
         }
 
-        // 판자 없이 두 판이 지나면 다음 판 첫 진열에는 판자가 꼭 있다
+        // 상점에는 판자가 나오지 않는다
         [Test]
-        public void Roll_NoPlankForTwoRounds_OffersPlank()
+        public void Roll_NeverOffersPlank()
         {
-            for (int run = 0; run < 50; run++)
+            RunShop shop = CreateShop(new CurrencyContainer());
+            for (int round = 1; round <= 50; round++)
             {
-                RunShop shop = CreateShop(new CurrencyContainer());
-                int last = 0;
-                for (int round = 1; round <= 14; round++)
-                {
-                    shop.Roll(round);
-                    if (HasPlank(shop)) last = round;
-                    Assert.LessOrEqual(round - last, RunShop.PLANK_GAP);
-                }
+                shop.Roll(round);
+                Assert.IsFalse(shop.Offers.Any(piece => piece != null && piece.IsPlank));
             }
-        }
-
-        // 다시 뽑기에는 판자를 보장하지 않는다
-        [Test]
-        public void TryReroll_DoesNotGuaranteePlank()
-        {
-            CurrencyContainer wallet = new CurrencyContainer();
-            wallet.Add(ECurrencyType.Gold, RunShop.REROLL_COST * 100);
-            RunShop shop = CreateShop(wallet);
-            shop.Roll(RunShop.PLANK_GAP + 1);
-            Assert.IsTrue(HasPlank(shop));
-            int missing = 0;
-            for (int i = 0; i < 100; i++)
-            {
-                Assert.IsTrue(shop.TryReroll());
-                if (!HasPlank(shop)) missing++;
-            }
-            Assert.Greater(missing, 0);
         }
 
         // 모든 기물로 오크 덱을 짠 상점을 만든다
         private static RunShop CreateShop(CurrencyContainer wallet)
         {
-            List<WagonPartData> pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<PieceData> pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData")) pieces.Add(AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid)));
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
-            return new RunShop(deck, wallet, new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank()));
-        }
-
-        // 진열에 판자가 있는지 본다
-        private static bool HasPlank(RunShop shop)
-        {
-            return shop.Offers.Any(piece => piece != null && piece.IsPlank);
+            return new RunShop(deck, wallet, new CastleLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank()));
         }
 
         // 골드가 있으면 기물을 사서 창고에 넣고 칸을 비우며, 모자라면 못 산다
         [Test]
         public void TryBuy_SpendsGoldOnceAndFillsStorage()
         {
-            List<WagonPartData> pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<PieceData> pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData")) pieces.Add(AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid)));
             RunDeck deck = new RunDeck(pieces, ScriptableObject.CreateInstance<RunMapData>());
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
             CurrencyContainer wallet = new CurrencyContainer();
-            WagonLayout layout = new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank());
+            CastleLayout layout = new CastleLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank());
             RunShop shop = new RunShop(deck, wallet, layout);
             shop.Roll(1);
             Assert.AreEqual(RunShop.OFFER_COUNT, shop.Offers.Count);
-            WagonPartData piece = shop.Offers[0];
+            PieceData piece = shop.Offers[0];
             Assert.IsFalse(shop.TryBuy(0));
             wallet.Add(ECurrencyType.Gold, piece.Price);
             Assert.IsTrue(shop.TryBuy(0));

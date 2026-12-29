@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -14,14 +14,14 @@ namespace UISystem
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private Image gradeLine;
 
-        public WagonPartData Data { get; private set; }
+        public PieceData Data { get; private set; }
 
         public event Action<PieceBookCell> OnHoverEntered;
         public event Action OnHoverExited;
 
         /// <summary>기물을 그린다.</summary>
         /// <param name="data">기물</param>
-        public void Show(WagonPartData data)
+        public void Show(PieceData data)
         {
             Data = data;
             icon.sprite = data.Icon;

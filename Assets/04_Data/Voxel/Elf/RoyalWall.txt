@@ -1,0 +1,406 @@
+# 엘프 왕성 성벽 — 흰 돌 담을 감싼 뿌리와 생울타리, 수정 문
+# 가운데 126×126칸(12~137, 9×9칸)은 기물 땅이라 비운다. 앞(z 낮은 쪽)이 정문, Muzzle은 병사가 나오는 자리
+size 150 60 150
+levels 1
+head 75 18 6
+muzzle 75 0 0
+part GateLeft 66 0 3
+part GateRight 84 0 3
+
+# 흰 돌 담과 생울타리
+1 box 1 0 12 11 1 137 moss
+1 box 138 0 12 148 1 137 moss
+1 box 12 0 138 137 1 148 moss
+1 box 12 0 1 65 1 11 moss
+1 box 84 0 1 137 1 11 moss
+1 box 3 2 12 10 5 137 elf_stone
+1 box 139 2 12 146 5 137 elf_stone
+1 box 12 2 139 137 5 146 elf_stone
+1 box 12 2 3 65 5 10 elf_stone
+1 box 84 2 3 137 5 10 elf_stone
+1 box 2 5 12 10 5 137 elf_stone_gold
+1 box 139 5 12 147 5 137 elf_stone_gold
+1 box 12 5 139 137 5 147 elf_stone_gold
+1 box 12 5 2 65 5 10 elf_stone_gold
+1 box 84 5 2 137 5 10 elf_stone_gold
+1 box 3 6 12 9 9 137 leaf_jade
+1 box 140 6 12 146 9 137 leaf_jade
+1 box 12 6 140 137 9 146 leaf_jade
+1 box 12 6 3 65 9 9 leaf_jade
+1 box 84 6 3 137 9 9 leaf_jade
+1 box 4 10 12 8 10 137 leaf_deep
+1 box 141 10 12 145 10 137 leaf_deep
+1 box 12 10 141 137 10 145 leaf_deep
+1 box 12 10 4 65 10 8 leaf_deep
+1 box 84 10 4 137 10 8 leaf_deep
+1 box 12 6 3 56 13 9 leaf_jade
+1 box 93 6 3 137 13 9 leaf_jade
+1 box 12 14 4 56 14 8 leaf_deep
+1 box 93 14 4 137 14 8 leaf_deep
+1 box 3 10 13 7 11 16 leaf_jade
+1 box 142 10 13 146 11 16 leaf_jade
+1 box 13 10 142 16 11 145 leaf_jade
+1 box 4 10 19 8 11 22 leaf_jade
+1 box 141 10 19 145 11 22 leaf_jade
+1 box 19 10 141 22 11 144 leaf_jade
+1 box 5 10 25 7 11 28 leaf_jade
+1 box 142 10 25 144 11 28 leaf_jade
+1 box 25 10 142 28 11 143 leaf_jade
+1 box 3 10 31 8 11 34 leaf_jade
+1 box 141 10 31 146 11 34 leaf_jade
+1 box 31 10 141 34 11 145 leaf_jade
+1 box 4 10 37 7 11 40 leaf_jade
+1 box 142 10 37 145 11 40 leaf_jade
+1 box 37 10 142 40 11 144 leaf_jade
+1 box 5 10 43 8 11 46 leaf_jade
+1 box 141 10 43 144 11 46 leaf_jade
+1 box 43 10 141 46 11 143 leaf_jade
+1 box 3 10 49 7 11 52 leaf_jade
+1 box 142 10 49 146 11 52 leaf_jade
+1 box 49 10 142 52 11 145 leaf_jade
+1 box 4 10 55 8 11 58 leaf_jade
+1 box 141 10 55 145 11 58 leaf_jade
+1 box 55 10 141 58 11 144 leaf_jade
+1 box 5 10 61 7 11 64 leaf_jade
+1 box 142 10 61 144 11 64 leaf_jade
+1 box 61 10 142 64 11 143 leaf_jade
+1 box 3 10 67 8 11 70 leaf_jade
+1 box 141 10 67 146 11 70 leaf_jade
+1 box 67 10 141 70 11 145 leaf_jade
+1 box 4 10 73 7 11 76 leaf_jade
+1 box 142 10 73 145 11 76 leaf_jade
+1 box 73 10 142 76 11 144 leaf_jade
+1 box 5 10 79 8 11 82 leaf_jade
+1 box 141 10 79 144 11 82 leaf_jade
+1 box 79 10 141 82 11 143 leaf_jade
+1 box 3 10 85 7 11 88 leaf_jade
+1 box 142 10 85 146 11 88 leaf_jade
+1 box 85 10 142 88 11 145 leaf_jade
+1 box 4 10 91 8 11 94 leaf_jade
+1 box 141 10 91 145 11 94 leaf_jade
+1 box 91 10 141 94 11 144 leaf_jade
+1 box 5 10 97 7 11 100 leaf_jade
+1 box 142 10 97 144 11 100 leaf_jade
+1 box 97 10 142 100 11 143 leaf_jade
+1 box 3 10 103 8 11 106 leaf_jade
+1 box 141 10 103 146 11 106 leaf_jade
+1 box 103 10 141 106 11 145 leaf_jade
+1 box 4 10 109 7 11 112 leaf_jade
+1 box 142 10 109 145 11 112 leaf_jade
+1 box 109 10 142 112 11 144 leaf_jade
+1 box 5 10 115 8 11 118 leaf_jade
+1 box 141 10 115 144 11 118 leaf_jade
+1 box 115 10 141 118 11 143 leaf_jade
+1 box 3 10 121 7 11 124 leaf_jade
+1 box 142 10 121 146 11 124 leaf_jade
+1 box 121 10 142 124 11 145 leaf_jade
+1 box 4 10 127 8 11 130 leaf_jade
+1 box 141 10 127 145 11 130 leaf_jade
+1 box 127 10 141 130 11 144 leaf_jade
+1 box 5 10 133 7 11 136 leaf_jade
+1 box 142 10 133 144 11 136 leaf_jade
+1 box 133 10 142 136 11 143 leaf_jade
+
+# 담을 휘감은 뿌리
+1 box 2 0 14 2 3 15 bark
+1 box 147 0 14 147 3 15 bark
+1 box 2 4 16 2 6 17 bark
+1 box 147 4 16 147 6 17 bark
+1 box 2 6 18 2 7 22 bark
+1 box 147 6 18 147 7 22 bark
+1 box 2 3 22 2 6 23 bark
+1 box 147 3 22 147 6 23 bark
+1 box 1 0 23 2 3 24 bark
+1 box 147 0 23 148 3 24 bark
+1 box 2 0 29 2 3 30 bark
+1 box 147 0 29 147 3 30 bark
+1 box 2 4 31 2 6 32 bark
+1 box 147 4 31 147 6 32 bark
+1 box 2 6 33 2 7 37 bark
+1 box 147 6 33 147 7 37 bark
+1 box 2 3 37 2 6 38 bark
+1 box 147 3 37 147 6 38 bark
+1 box 1 0 38 2 3 39 bark
+1 box 147 0 38 148 3 39 bark
+1 box 2 0 44 2 3 45 bark
+1 box 147 0 44 147 3 45 bark
+1 box 2 4 46 2 6 47 bark
+1 box 147 4 46 147 6 47 bark
+1 box 2 6 48 2 7 52 bark
+1 box 147 6 48 147 7 52 bark
+1 box 2 3 52 2 6 53 bark
+1 box 147 3 52 147 6 53 bark
+1 box 1 0 53 2 3 54 bark
+1 box 147 0 53 148 3 54 bark
+1 box 2 0 59 2 3 60 bark
+1 box 147 0 59 147 3 60 bark
+1 box 2 4 61 2 6 62 bark
+1 box 147 4 61 147 6 62 bark
+1 box 2 6 63 2 7 67 bark
+1 box 147 6 63 147 7 67 bark
+1 box 2 3 67 2 6 68 bark
+1 box 147 3 67 147 6 68 bark
+1 box 1 0 68 2 3 69 bark
+1 box 147 0 68 148 3 69 bark
+1 box 2 0 74 2 3 75 bark
+1 box 147 0 74 147 3 75 bark
+1 box 2 4 76 2 6 77 bark
+1 box 147 4 76 147 6 77 bark
+1 box 2 6 78 2 7 82 bark
+1 box 147 6 78 147 7 82 bark
+1 box 2 3 82 2 6 83 bark
+1 box 147 3 82 147 6 83 bark
+1 box 1 0 83 2 3 84 bark
+1 box 147 0 83 148 3 84 bark
+1 box 2 0 89 2 3 90 bark
+1 box 147 0 89 147 3 90 bark
+1 box 2 4 91 2 6 92 bark
+1 box 147 4 91 147 6 92 bark
+1 box 2 6 93 2 7 97 bark
+1 box 147 6 93 147 7 97 bark
+1 box 2 3 97 2 6 98 bark
+1 box 147 3 97 147 6 98 bark
+1 box 1 0 98 2 3 99 bark
+1 box 147 0 98 148 3 99 bark
+1 box 2 0 104 2 3 105 bark
+1 box 147 0 104 147 3 105 bark
+1 box 2 4 106 2 6 107 bark
+1 box 147 4 106 147 6 107 bark
+1 box 2 6 108 2 7 112 bark
+1 box 147 6 108 147 7 112 bark
+1 box 2 3 112 2 6 113 bark
+1 box 147 3 112 147 6 113 bark
+1 box 1 0 113 2 3 114 bark
+1 box 147 0 113 148 3 114 bark
+1 box 2 0 119 2 3 120 bark
+1 box 147 0 119 147 3 120 bark
+1 box 2 4 121 2 6 122 bark
+1 box 147 4 121 147 6 122 bark
+1 box 2 6 123 2 7 127 bark
+1 box 147 6 123 147 7 127 bark
+1 box 2 3 127 2 6 128 bark
+1 box 147 3 127 147 6 128 bark
+1 box 1 0 128 2 3 129 bark
+1 box 147 0 128 148 3 129 bark
+1 box 14 0 147 15 3 147 bark
+1 box 16 4 147 17 6 147 bark
+1 box 18 6 147 22 7 147 bark
+1 box 22 3 147 23 6 147 bark
+1 box 23 0 147 24 3 148 bark
+1 box 29 0 147 30 3 147 bark
+1 box 31 4 147 32 6 147 bark
+1 box 33 6 147 37 7 147 bark
+1 box 37 3 147 38 6 147 bark
+1 box 38 0 147 39 3 148 bark
+1 box 44 0 147 45 3 147 bark
+1 box 46 4 147 47 6 147 bark
+1 box 48 6 147 52 7 147 bark
+1 box 52 3 147 53 6 147 bark
+1 box 53 0 147 54 3 148 bark
+1 box 59 0 147 60 3 147 bark
+1 box 61 4 147 62 6 147 bark
+1 box 63 6 147 67 7 147 bark
+1 box 67 3 147 68 6 147 bark
+1 box 68 0 147 69 3 148 bark
+1 box 74 0 147 75 3 147 bark
+1 box 76 4 147 77 6 147 bark
+1 box 78 6 147 82 7 147 bark
+1 box 82 3 147 83 6 147 bark
+1 box 83 0 147 84 3 148 bark
+1 box 89 0 147 90 3 147 bark
+1 box 91 4 147 92 6 147 bark
+1 box 93 6 147 97 7 147 bark
+1 box 97 3 147 98 6 147 bark
+1 box 98 0 147 99 3 148 bark
+1 box 104 0 147 105 3 147 bark
+1 box 106 4 147 107 6 147 bark
+1 box 108 6 147 112 7 147 bark
+1 box 112 3 147 113 6 147 bark
+1 box 113 0 147 114 3 148 bark
+1 box 119 0 147 120 3 147 bark
+1 box 121 4 147 122 6 147 bark
+1 box 123 6 147 127 7 147 bark
+1 box 127 3 147 128 6 147 bark
+1 box 128 0 147 129 3 148 bark
+
+# 울타리에 핀 빛 꽃과 수정
+1 box 2 8 17 2 8 17 glow_jade
+1 box 147 8 17 147 8 17 glow_jade
+1 box 2 8 26 2 8 26 glow_jade
+1 box 147 8 26 147 8 26 glow_jade
+1 box 2 8 35 2 8 35 glow_jade
+1 box 147 8 35 147 8 35 glow_jade
+1 box 2 8 44 2 8 44 glow_jade
+1 box 147 8 44 147 8 44 glow_jade
+1 box 2 8 53 2 8 53 glow_jade
+1 box 147 8 53 147 8 53 glow_jade
+1 box 2 8 62 2 8 62 glow_jade
+1 box 147 8 62 147 8 62 glow_jade
+1 box 2 8 71 2 8 71 glow_jade
+1 box 147 8 71 147 8 71 glow_jade
+1 box 2 8 80 2 8 80 glow_jade
+1 box 147 8 80 147 8 80 glow_jade
+1 box 2 8 89 2 8 89 glow_jade
+1 box 147 8 89 147 8 89 glow_jade
+1 box 2 8 98 2 8 98 glow_jade
+1 box 147 8 98 147 8 98 glow_jade
+1 box 2 8 107 2 8 107 glow_jade
+1 box 147 8 107 147 8 107 glow_jade
+1 box 2 8 116 2 8 116 glow_jade
+1 box 147 8 116 147 8 116 glow_jade
+1 box 2 8 125 2 8 125 glow_jade
+1 box 147 8 125 147 8 125 glow_jade
+1 box 2 8 134 2 8 134 glow_jade
+1 box 147 8 134 147 8 134 glow_jade
+1 box 17 8 147 17 8 147 glow_jade
+1 box 26 8 147 26 8 147 glow_jade
+1 box 35 8 147 35 8 147 glow_jade
+1 box 44 8 147 44 8 147 glow_jade
+1 box 53 8 147 53 8 147 glow_jade
+1 box 62 8 147 62 8 147 glow_jade
+1 box 71 8 147 71 8 147 glow_jade
+1 box 80 8 147 80 8 147 glow_jade
+1 box 89 8 147 89 8 147 glow_jade
+1 box 98 8 147 98 8 147 glow_jade
+1 box 107 8 147 107 8 147 glow_jade
+1 box 116 8 147 116 8 147 glow_jade
+1 box 125 8 147 125 8 147 glow_jade
+1 box 17 2 1 18 7 2 crystal
+1 box 131 2 1 132 7 2 crystal
+1 box 44 2 1 45 7 2 crystal
+1 box 104 2 1 105 7 2 crystal
+1 box 19 2 1 19 5 2 glow_ice
+1 box 130 2 1 130 5 2 glow_ice
+1 box 46 2 1 46 5 2 glow_ice
+1 box 103 2 1 103 5 2 glow_ice
+1 box 24 2 1 25 9 2 crystal
+1 box 124 2 1 125 9 2 crystal
+1 box 51 2 1 52 9 2 crystal
+1 box 97 2 1 98 9 2 crystal
+1 box 23 2 1 23 5 2 glow_ice
+1 box 126 2 1 126 5 2 glow_ice
+1 box 50 2 1 50 5 2 glow_ice
+1 box 99 2 1 99 5 2 glow_ice
+
+# 모서리 나무 탑: 흰 회랑과 겹겹의 잎
+1 cyl 6 6 0 1 6 bark
+1 cyl 144 6 0 1 6 bark
+1 cyl 6 6 2 19 3.4 bark
+1 cyl 144 6 2 19 3.4 bark
+1 cyl 6 6 2 4 4.6 bark
+1 cyl 144 6 2 4 4.6 bark
+1 cyl 6 6 11 11 5.8 elf_stone_gold
+1 cyl 144 6 11 11 5.8 elf_stone_gold
+1 cyl 6 6 12 12 5.8 elf_stone
+1 cyl 144 6 12 12 5.8 elf_stone
+1 cyl 6 6 18 21 5.9 leaf_deep
+1 cyl 144 6 18 21 5.9 leaf_deep
+1 cyl 6 6 22 25 5.9 leaf_jade
+1 cyl 144 6 22 25 5.9 leaf_jade
+1 cyl 6 6 26 28 4.6 leaf_jade
+1 cyl 144 6 26 28 4.6 leaf_jade
+1 cyl 6 6 29 31 3.2 leaf_jade
+1 cyl 144 6 29 31 3.2 leaf_jade
+1 cyl 6 6 32 33 1.8 leaf_deep
+1 cyl 144 6 32 33 1.8 leaf_deep
+1 box 0 21 6 0 21 6 glow_jade
+1 box 149 21 6 149 21 6 glow_jade
+1 box 1 24 2 1 24 2 glow_jade
+1 box 148 24 2 148 24 2 glow_jade
+1 box 1 24 9 1 24 9 glow_jade
+1 box 148 24 9 148 24 9 glow_jade
+1 box 10 20 10 10 20 10 glow_jade
+1 box 139 20 10 139 20 10 glow_jade
+1 box 10 23 2 10 23 2 glow_jade
+1 box 139 23 2 139 23 2 glow_jade
+1 box 2 28 6 2 28 6 glow_jade
+1 box 147 28 6 147 28 6 glow_jade
+1 cyl 6 144 0 1 6 bark
+1 cyl 144 144 0 1 6 bark
+1 cyl 6 144 2 19 3.4 bark
+1 cyl 144 144 2 19 3.4 bark
+1 cyl 6 144 2 4 4.6 bark
+1 cyl 144 144 2 4 4.6 bark
+1 cyl 6 144 11 11 5.8 elf_stone_gold
+1 cyl 144 144 11 11 5.8 elf_stone_gold
+1 cyl 6 144 12 12 5.8 elf_stone
+1 cyl 144 144 12 12 5.8 elf_stone
+1 cyl 6 144 18 21 5.9 leaf_deep
+1 cyl 144 144 18 21 5.9 leaf_deep
+1 cyl 6 144 22 25 5.9 leaf_jade
+1 cyl 144 144 22 25 5.9 leaf_jade
+1 cyl 6 144 26 28 4.6 leaf_jade
+1 cyl 144 144 26 28 4.6 leaf_jade
+1 cyl 6 144 29 31 3.2 leaf_jade
+1 cyl 144 144 29 31 3.2 leaf_jade
+1 cyl 6 144 32 33 1.8 leaf_deep
+1 cyl 144 144 32 33 1.8 leaf_deep
+1 box 0 21 144 0 21 144 glow_jade
+1 box 149 21 144 149 21 144 glow_jade
+1 box 1 24 140 1 24 140 glow_jade
+1 box 148 24 140 148 24 140 glow_jade
+1 box 1 24 147 1 24 147 glow_jade
+1 box 148 24 147 148 24 147 glow_jade
+1 box 10 20 148 10 20 148 glow_jade
+1 box 139 20 148 139 20 148 glow_jade
+1 box 10 23 140 10 23 140 glow_jade
+1 box 139 23 140 139 23 140 glow_jade
+1 box 2 28 144 2 28 144 glow_jade
+1 box 147 28 144 147 28 144 glow_jade
+
+# 문루: 흰 첨탑 둘과 나뭇가지 아치
+1 box 57 0 1 65 19 10 elf_stone
+1 box 84 0 1 92 19 10 elf_stone
+1 box 66 18 1 83 19 10 elf_stone
+1 box 56 0 0 65 2 11 bark
+1 box 84 0 0 93 2 11 bark
+1 box 57 3 0 64 20 11 elf_stone
+1 box 85 3 0 92 20 11 elf_stone
+1 box 57 14 0 64 14 11 elf_stone_gold
+1 box 85 14 0 92 14 11 elf_stone_gold
+1 box 57 21 0 64 21 11 gold
+1 box 85 21 0 92 21 11 gold
+1 box 60 7 0 61 11 0 glow_ice
+1 box 88 7 0 89 11 0 glow_ice
+1 box 60 12 0 61 12 0 crystal
+1 box 88 12 0 89 12 0 crystal
+1 cyl 61 6 22 28 3.6 elf_stone
+1 cyl 89 6 22 28 3.6 elf_stone
+1 cyl 61 6 28 28 4.2 gold
+1 cyl 89 6 28 28 4.2 gold
+1 cone 61 6 29 15 4.6 leaf_deep
+1 cone 89 6 29 15 4.6 leaf_deep
+1 box 60 44 5 61 47 6 glow_ice
+1 box 88 44 5 89 47 6 glow_ice
+1 box 65 0 0 65 19 2 bark_pale
+1 box 84 0 0 84 19 2 bark_pale
+1 box 66 18 0 69 20 3 bark_pale
+1 box 80 18 0 83 20 3 bark_pale
+1 box 68 20 0 72 23 3 bark_pale
+1 box 77 20 0 81 23 3 bark_pale
+1 box 71 23 0 78 26 3 bark_pale
+1 box 66 20 4 83 24 9 leaf_jade
+1 box 69 25 3 80 28 9 leaf_jade
+1 box 72 29 4 77 30 8 leaf_deep
+1 box 68 23 3 68 23 3 glow_jade
+1 box 72 23 3 72 23 3 glow_jade
+1 box 77 23 3 77 23 3 glow_jade
+1 box 81 23 3 81 23 3 glow_jade
+
+# 아치에 매달린 수정
+1 head box 73 20 0 76 25 1 crystal
+1 head box 74 18 0 75 27 1 glow_ice
+
+# 문짝: 가운데서 갈라지고 경첩을 축으로 돈다
+1 head.GateLeft box 66 0 2 74 17 3 bark_pale
+1 head.GateLeft box 66 3 2 74 4 2 gold
+1 head.GateLeft box 66 13 2 74 14 2 gold
+1 head.GateLeft box 66 0 2 74 0 3 gold
+1 head.GateLeft box 66 17 2 74 17 3 gold
+1 head.GateLeft box 73 8 1 73 10 1 glow_jade
+1 head.GateRight box 75 0 2 83 17 3 bark_pale
+1 head.GateRight box 75 3 2 83 4 2 gold
+1 head.GateRight box 75 13 2 83 14 2 gold
+1 head.GateRight box 75 0 2 83 0 3 gold
+1 head.GateRight box 75 17 2 83 17 3 gold
+1 head.GateRight box 76 8 1 76 10 1 glow_jade

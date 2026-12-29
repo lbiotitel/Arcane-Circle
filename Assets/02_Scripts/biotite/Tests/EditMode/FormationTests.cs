@@ -4,7 +4,7 @@ using System.Reflection;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -45,6 +45,16 @@ namespace RunSystem.Tests
             for (int i = 0; i < blocks.Count; i++)
                 for (int j = i + 1; j < blocks.Count; j++)
                     Assert.GreaterOrEqual(GapOf(blocks[i], blocks[j]), SQUAD_GAP - TOLERANCE);
+        }
+
+        // 한 분대의 옆 간격은 앞뒤로 줄어 보이는 만큼 넓다
+        [Test]
+        public void Arrange_OneSquad_WidensSideGap()
+        {
+            const int SQUARE = 4;   // 두 명씩 두 줄로 서는 병사 수
+            Call(SQUARE, MELEE, 1d);
+            Vector3 size = BoundsOf(formation.Arrange(Vector3.zero, Vector3.right)).size;
+            Assert.AreEqual(size.x * RivalField.DEPTH_STRETCH, size.z, TOLERANCE);
         }
 
         // 상대가 왼쪽이어도 튼튼한 근접 분대가 앞줄, 원거리 분대가 뒷줄에 선다

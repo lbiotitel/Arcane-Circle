@@ -66,18 +66,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c3346eed0f66ac4b9963a0379230b92, type: 2}
   - {fileID: 11400000, guid: 5249a8199d3cb8a449ca5b89009f5e08, type: 2}
   ground:
-    tiles:
-    - {fileID: 7854887902193877889, guid: 5a4864d37ee93cb4e88096302353b55c, type: 3}
-    edges: []
-    corners: []
-    sinkDepth: 0.23333333
+    tile: {fileID: 7197742341318661158, guid: 8f42128021f7c5c40aaf6590dfa8f6d0, type: 3}
   royalCastle: {fileID: 6283909097500852463, guid: 91e3d85bb45683440a602cb7d27cfb8f, type: 3}
+  royalWall: {fileID: 192666864713890078, guid: 0df327715b64384419ee76abc5204531, type: 3}
   theme: {fileID: 11400000, guid: 53604db8a1587444ab9acfcc63c4ebc7, type: 2}
   references:
     version: 2
     RefIds:
     - rid: 5861278050403483982
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

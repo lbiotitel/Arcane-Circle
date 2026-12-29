@@ -3,7 +3,7 @@ using Combat;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -114,6 +114,59 @@ namespace RunSystem.Tests
             Unit other = AddUnit(Vector3.right * 2f, false);
             Assert.AreSame(other, field.FindOther(hit, RADIUS));
             Assert.IsNull(field.FindOther(hit, 1f));
+        }
+
+        // 겹친 두 병사는 서로 반대쪽으로 같은 만큼 밀려나고, 떨어져 있으면 밀리지 않는다
+        [Test]
+        public void GetSeparation_Overlapped_PushesApart()
+        {
+            const float NEAR = 0.2f;   // 몸이 겹치는 거리 (m)
+            const float FAR = 3f;      // 몸이 닿지 않는 거리 (m)
+            Unit left = AddUnit(Vector3.zero, false);
+            Unit right = AddUnit(Vector3.right * NEAR, false);
+            Unit alone = AddUnit(Vector3.right * FAR, false);
+            Vector3 push = field.GetSeparation(right);
+            Assert.Greater(push.x, 0f);
+            Assert.AreEqual(-push.x, field.GetSeparation(left).x, 0.001f);
+            Assert.AreEqual(Vector3.zero, field.GetSeparation(alone));
+        }
+
+        // 좌우로는 떨어진 거리라도 앞뒤로는 화면에서 겹쳐 보여 밀려난다
+        [Test]
+        public void GetSeparation_DepthNeighbour_NeedsMoreRoom()
+        {
+            const float DISTANCE = 0.5f;   // 좌우로는 닿지 않고 앞뒤로는 겹쳐 보이는 거리 (m)
+            Unit unit = AddUnit(Vector3.zero, false);
+            Unit side = AddUnit(Vector3.right * DISTANCE, false);
+            Assert.AreEqual(Vector3.zero, field.GetSeparation(unit));
+            Unit behind = AddUnit(Vector3.forward * DISTANCE, false);
+            Assert.Less(field.GetSeparation(unit).z, 0f);
+            Assert.Greater(field.GetSeparation(behind).z, 0f);
+            Assert.AreEqual(Vector3.zero, field.GetSeparation(side));
+        }
+
+        // 때리러 가는 대상에게서는 밀려나지 않는다
+        [Test]
+        public void GetSeparation_OwnTarget_Ignored()
+        {
+            const float NEAR = 0.2f;   // 몸이 겹치는 거리 (m)
+            Unit unit = AddUnit(Vector3.zero, false);
+            Unit target = AddUnit(Vector3.right * NEAR, false);
+            typeof(Unit).GetProperty(nameof(Unit.Target)).SetValue(unit, target);
+            Assert.AreEqual(Vector3.zero, field.GetSeparation(unit));
+            Assert.Greater(field.GetSeparation(target).x, 0f);
+        }
+
+        // 한 점에 겹쳐도 밀려나고, 지상과 공중은 서로 밀지 않는다
+        [Test]
+        public void GetSeparation_SamePoint_PushesOnlySameLayer()
+        {
+            Unit walker = AddUnit(Vector3.zero, false);
+            Unit flyer = AddUnit(Vector3.zero, true);
+            Assert.AreEqual(Vector3.zero, field.GetSeparation(walker));
+            AddUnit(Vector3.zero, false);
+            Assert.Greater(field.GetSeparation(walker).magnitude, 0f);
+            Assert.AreEqual(Vector3.zero, field.GetSeparation(flyer));
         }
 
         // 체력이 찬 병사를 만들어 진영에 넣는다

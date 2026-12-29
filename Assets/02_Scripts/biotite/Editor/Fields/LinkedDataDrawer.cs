@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace PieceEditor
 {
@@ -20,7 +20,7 @@ namespace PieceEditor
         /// <summary>칸을 그리고, 데이터 에셋이 연결돼 있으면 아래에 그 값을 펼쳐 그린다.</summary>
         /// <param name="property">그릴 칸</param>
         /// <param name="piece">칸을 가진 기물</param>
-        public void Draw(SerializedProperty property, WagonPartData piece)
+        public void Draw(SerializedProperty property, PieceData piece)
         {
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(property, true);
@@ -38,7 +38,7 @@ namespace PieceEditor
         /// <summary>연결된 데이터의 값을 접을 수 있는 상자에 그리고 바로 적용한다.</summary>
         /// <param name="property">데이터가 연결된 칸</param>
         /// <param name="piece">칸을 가진 기물</param>
-        private void DrawData(SerializedProperty property, WagonPartData piece)
+        private void DrawData(SerializedProperty property, PieceData piece)
         {
             Object data = property.objectReferenceValue;
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);

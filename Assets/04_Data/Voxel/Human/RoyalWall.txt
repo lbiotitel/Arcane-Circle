@@ -1,0 +1,252 @@
+# 인간 왕성 성벽 — 흰 띠를 두른 돌 성벽과 파란 지붕 탑
+# 가운데 126×126칸(12~137, 9×9칸)은 기물 땅이라 비운다. 앞(z 낮은 쪽)이 정문, Muzzle은 병사가 나오는 자리
+size 150 60 150
+levels 1
+head 75 18 6
+muzzle 75 0 0
+part GateLeft 66 0 3
+part GateRight 84 0 3
+
+# 성벽: 받침, 돌 벽, 밝은 띠, 총안
+1 box 1 0 12 11 1 137 stone_dark
+1 box 138 0 12 148 1 137 stone_dark
+1 box 12 0 138 137 1 148 stone_dark
+1 box 12 0 1 65 1 11 stone_dark
+1 box 84 0 1 137 1 11 stone_dark
+1 box 3 2 12 10 8 137 stone
+1 box 139 2 12 146 8 137 stone
+1 box 12 2 139 137 8 146 stone
+1 box 12 2 3 65 8 10 stone
+1 box 84 2 3 137 8 10 stone
+1 box 2 7 12 10 7 137 elf_stone
+1 box 139 7 12 147 7 137 elf_stone
+1 box 12 7 139 137 7 147 elf_stone
+1 box 12 7 2 65 7 10 elf_stone
+1 box 84 7 2 137 7 10 elf_stone
+1 box 2 9 12 10 9 137 stone
+1 box 139 9 12 147 9 137 stone
+1 box 12 9 139 137 9 147 stone
+1 box 12 9 2 65 9 10 stone
+1 box 84 9 2 137 9 10 stone
+1 box 2 10 14 3 11 16 stone
+1 box 146 10 14 147 11 16 stone
+1 box 2 10 19 3 11 21 stone
+1 box 146 10 19 147 11 21 stone
+1 box 2 10 24 3 11 26 stone
+1 box 146 10 24 147 11 26 stone
+1 box 2 10 29 3 11 31 stone
+1 box 146 10 29 147 11 31 stone
+1 box 2 10 34 3 11 36 stone
+1 box 146 10 34 147 11 36 stone
+1 box 2 10 39 3 11 41 stone
+1 box 146 10 39 147 11 41 stone
+1 box 2 10 44 3 11 46 stone
+1 box 146 10 44 147 11 46 stone
+1 box 2 10 49 3 11 51 stone
+1 box 146 10 49 147 11 51 stone
+1 box 2 10 54 3 11 56 stone
+1 box 146 10 54 147 11 56 stone
+1 box 2 10 59 3 11 61 stone
+1 box 146 10 59 147 11 61 stone
+1 box 2 10 64 3 11 66 stone
+1 box 146 10 64 147 11 66 stone
+1 box 2 10 69 3 11 71 stone
+1 box 146 10 69 147 11 71 stone
+1 box 2 10 74 3 11 76 stone
+1 box 146 10 74 147 11 76 stone
+1 box 2 10 79 3 11 81 stone
+1 box 146 10 79 147 11 81 stone
+1 box 2 10 84 3 11 86 stone
+1 box 146 10 84 147 11 86 stone
+1 box 2 10 89 3 11 91 stone
+1 box 146 10 89 147 11 91 stone
+1 box 2 10 94 3 11 96 stone
+1 box 146 10 94 147 11 96 stone
+1 box 2 10 99 3 11 101 stone
+1 box 146 10 99 147 11 101 stone
+1 box 2 10 104 3 11 106 stone
+1 box 146 10 104 147 11 106 stone
+1 box 2 10 109 3 11 111 stone
+1 box 146 10 109 147 11 111 stone
+1 box 2 10 114 3 11 116 stone
+1 box 146 10 114 147 11 116 stone
+1 box 2 10 119 3 11 121 stone
+1 box 146 10 119 147 11 121 stone
+1 box 2 10 124 3 11 126 stone
+1 box 146 10 124 147 11 126 stone
+1 box 2 10 129 3 11 131 stone
+1 box 146 10 129 147 11 131 stone
+1 box 2 10 134 3 11 136 stone
+1 box 146 10 134 147 11 136 stone
+1 box 14 10 146 16 11 147 stone
+1 box 19 10 146 21 11 147 stone
+1 box 24 10 146 26 11 147 stone
+1 box 29 10 146 31 11 147 stone
+1 box 34 10 146 36 11 147 stone
+1 box 39 10 146 41 11 147 stone
+1 box 44 10 146 46 11 147 stone
+1 box 49 10 146 51 11 147 stone
+1 box 54 10 146 56 11 147 stone
+1 box 59 10 146 61 11 147 stone
+1 box 64 10 146 66 11 147 stone
+1 box 69 10 146 71 11 147 stone
+1 box 74 10 146 76 11 147 stone
+1 box 79 10 146 81 11 147 stone
+1 box 84 10 146 86 11 147 stone
+1 box 89 10 146 91 11 147 stone
+1 box 94 10 146 96 11 147 stone
+1 box 99 10 146 101 11 147 stone
+1 box 104 10 146 106 11 147 stone
+1 box 109 10 146 111 11 147 stone
+1 box 114 10 146 116 11 147 stone
+1 box 119 10 146 121 11 147 stone
+1 box 124 10 146 126 11 147 stone
+1 box 129 10 146 131 11 147 stone
+1 box 12 10 3 56 13 10 stone
+1 box 93 10 3 137 13 10 stone
+1 box 12 13 2 56 13 10 elf_stone
+1 box 93 13 2 137 13 10 elf_stone
+1 box 13 14 2 15 15 3 stone
+1 box 134 14 2 136 15 3 stone
+1 box 18 14 2 20 15 3 stone
+1 box 129 14 2 131 15 3 stone
+1 box 23 14 2 25 15 3 stone
+1 box 124 14 2 126 15 3 stone
+1 box 28 14 2 30 15 3 stone
+1 box 119 14 2 121 15 3 stone
+1 box 33 14 2 35 15 3 stone
+1 box 114 14 2 116 15 3 stone
+1 box 38 14 2 40 15 3 stone
+1 box 109 14 2 111 15 3 stone
+1 box 43 14 2 45 15 3 stone
+1 box 104 14 2 106 15 3 stone
+1 box 48 14 2 50 15 3 stone
+1 box 99 14 2 101 15 3 stone
+1 box 53 14 2 55 15 3 stone
+1 box 94 14 2 96 15 3 stone
+
+# 벽 버팀돌과 파란 깃발
+1 box 1 2 22 2 6 24 stone_dark
+1 box 147 2 22 148 6 24 stone_dark
+1 box 1 2 35 2 6 37 stone_dark
+1 box 147 2 35 148 6 37 stone_dark
+1 box 1 2 48 2 6 50 stone_dark
+1 box 147 2 48 148 6 50 stone_dark
+1 box 1 2 61 2 6 63 stone_dark
+1 box 147 2 61 148 6 63 stone_dark
+1 box 1 2 74 2 6 76 stone_dark
+1 box 147 2 74 148 6 76 stone_dark
+1 box 1 2 87 2 6 89 stone_dark
+1 box 147 2 87 148 6 89 stone_dark
+1 box 1 2 100 2 6 102 stone_dark
+1 box 147 2 100 148 6 102 stone_dark
+1 box 1 2 113 2 6 115 stone_dark
+1 box 147 2 113 148 6 115 stone_dark
+1 box 1 2 126 2 6 128 stone_dark
+1 box 147 2 126 148 6 128 stone_dark
+1 box 22 2 147 24 6 148 stone_dark
+1 box 35 2 147 37 6 148 stone_dark
+1 box 48 2 147 50 6 148 stone_dark
+1 box 61 2 147 63 6 148 stone_dark
+1 box 74 2 147 76 6 148 stone_dark
+1 box 87 2 147 89 6 148 stone_dark
+1 box 100 2 147 102 6 148 stone_dark
+1 box 113 2 147 115 6 148 stone_dark
+1 box 126 2 147 128 6 148 stone_dark
+1 box 18 5 2 22 12 2 cloth_blue
+1 box 127 5 2 131 12 2 cloth_blue
+1 box 45 5 2 49 12 2 cloth_blue
+1 box 100 5 2 104 12 2 cloth_blue
+1 box 20 7 1 20 10 1 gold
+1 box 129 7 1 129 10 1 gold
+1 box 47 7 1 47 10 1 gold
+1 box 102 7 1 102 10 1 gold
+1 box 19 9 1 21 9 1 gold
+1 box 128 9 1 130 9 1 gold
+1 box 46 9 1 48 9 1 gold
+1 box 101 9 1 103 9 1 gold
+
+# 모서리 둥근 탑
+1 cyl 6 6 0 2 6 stone_dark
+1 cyl 144 6 0 2 6 stone_dark
+1 cyl 6 6 3 19 5 stone
+1 cyl 144 6 3 19 5 stone
+1 cyl 6 6 12 12 5.4 elf_stone
+1 cyl 144 6 12 12 5.4 elf_stone
+1 cyl 6 6 20 21 6 elf_stone
+1 cyl 144 6 20 21 6 elf_stone
+1 cone 6 6 22 11 6 roof_blue
+1 cone 144 6 22 11 6 roof_blue
+1 box 5 33 5 6 35 6 gold
+1 box 143 33 5 144 35 6 gold
+1 box 5 15 0 6 18 1 window
+1 box 143 15 0 144 18 1 window
+1 box 0 15 5 1 18 6 window
+1 box 148 15 5 149 18 6 window
+1 cyl 6 144 0 2 6 stone_dark
+1 cyl 144 144 0 2 6 stone_dark
+1 cyl 6 144 3 19 5 stone
+1 cyl 144 144 3 19 5 stone
+1 cyl 6 144 12 12 5.4 elf_stone
+1 cyl 144 144 12 12 5.4 elf_stone
+1 cyl 6 144 20 21 6 elf_stone
+1 cyl 144 144 20 21 6 elf_stone
+1 cone 6 144 22 11 6 roof_blue
+1 cone 144 144 22 11 6 roof_blue
+1 box 5 33 143 6 35 144 gold
+1 box 143 33 143 144 35 144 gold
+1 box 5 15 148 6 18 149 window
+1 box 143 15 148 144 18 149 window
+1 box 0 15 143 1 18 144 window
+1 box 148 15 143 149 18 144 window
+
+# 문루: 쌍둥이 탑과 파란 맞배지붕
+1 box 57 0 1 65 25 10 stone
+1 box 84 0 1 92 25 10 stone
+1 box 66 18 1 83 25 10 stone
+1 box 56 0 0 65 2 11 stone_dark
+1 box 84 0 0 93 2 11 stone_dark
+1 box 57 24 0 65 25 11 elf_stone
+1 box 84 24 0 92 25 11 elf_stone
+1 box 66 24 0 83 25 11 elf_stone
+1 box 57 0 0 64 24 10 stone
+1 box 85 0 0 92 24 10 stone
+1 box 57 12 0 64 12 0 elf_stone
+1 box 85 12 0 92 12 0 elf_stone
+1 box 60 16 0 61 20 0 window
+1 box 88 16 0 89 20 0 window
+1 box 56 26 0 65 31 11 stone
+1 box 84 26 0 93 31 11 stone
+1 box 56 32 0 65 32 11 elf_stone
+1 box 84 32 0 93 32 11 elf_stone
+1 cone 61 6 33 13 6.5 roof_blue
+1 cone 89 6 33 13 6.5 roof_blue
+1 box 60 46 5 61 48 6 gold
+1 box 88 46 5 89 48 6 gold
+1 gable 66 26 1 83 10 x roof_blue
+1 box 65 0 1 65 17 1 gold
+1 box 84 0 1 84 17 1 gold
+1 box 65 18 0 84 18 1 gold
+1 box 58 14 0 63 14 0 gold
+1 box 86 14 0 91 14 0 gold
+
+# 문 위 왕관 문장
+1 head box 71 20 0 78 22 0 gold
+1 head box 71 23 0 72 24 0 gold
+1 head box 74 23 0 75 25 0 gold
+1 head box 77 23 0 78 24 0 gold
+1 head box 74 21 0 75 21 0 cloth_red
+
+# 문짝: 가운데서 갈라지고 경첩을 축으로 돈다
+1 head.GateLeft box 66 0 2 74 17 3 wood
+1 head.GateLeft box 66 3 2 74 4 2 iron
+1 head.GateLeft box 66 13 2 74 14 2 iron
+1 head.GateLeft box 66 0 2 74 0 3 iron
+1 head.GateLeft box 66 17 2 74 17 3 iron
+1 head.GateLeft box 73 8 1 73 10 1 gold
+1 head.GateRight box 75 0 2 83 17 3 wood
+1 head.GateRight box 75 3 2 83 4 2 iron
+1 head.GateRight box 75 13 2 83 14 2 iron
+1 head.GateRight box 75 0 2 83 0 3 iron
+1 head.GateRight box 75 17 2 83 17 3 iron
+1 head.GateRight box 76 8 1 76 10 1 gold

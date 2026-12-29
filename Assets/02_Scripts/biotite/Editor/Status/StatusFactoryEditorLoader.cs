@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using UnityEditor;
-using WagonSystem;
+using CastleSystem;
 
 // 플레이하지 않을 때(기물 에디터·EditMode 테스트)도 상태이상 데이터를 읽도록 팩토리를 채운다
 public class StatusFactoryEditorLoader : AssetPostprocessor

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -30,7 +30,7 @@ namespace UISystem
         /// <param name="anchor">마우스를 올린 칸</param>
         /// <param name="data">기물</param>
         /// <param name="above">칸 위에 띄울지, 아니면 오른쪽 (자리가 없으면 왼쪽)</param>
-        public void Show(RectTransform anchor, WagonPartData data, bool above)
+        public void Show(RectTransform anchor, PieceData data, bool above)
         {
             gameObject.SetActive(true);
             transform.SetAsLastSibling();

@@ -5,7 +5,7 @@ using SceneSystem;
 using UISystem;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 // 타이틀 씬 진입점, 메뉴(게임 시작·도감·옵션·게임 종료)를 잇고 종족과 계약하면 RunScene으로 전환한다
 public class TitleController : MonoBehaviour
@@ -95,7 +95,7 @@ public class TitleController : MonoBehaviour
             await Managers.Resource.LoadAsync(Defines.Resource.Label.PIECE_BOOK);
             if (this == null) return;   // 기다리는 사이 씬이 사라졌으면 끝낸다
             titleFrame.SetActive(false);
-            pieceBook.Show(Managers.Resource.GetAll<WagonPartData>());
+            pieceBook.Show(Managers.Resource.GetAll<PieceData>());
         }
         finally
         {

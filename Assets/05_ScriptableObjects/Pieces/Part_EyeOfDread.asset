@@ -107,18 +107,19 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 20
+      baseValue: 7
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
   role: 0
+  attackLayer: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168707
-      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         condition: 1
         status: 0
@@ -129,7 +130,7 @@ MonoBehaviour:
           value: 0.35
         max: 0
     - rid: 5861278334631281374
-      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

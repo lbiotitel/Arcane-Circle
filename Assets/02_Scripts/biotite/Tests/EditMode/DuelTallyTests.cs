@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
     // DuelTally 기물별 피해 합산 규칙 검증
     public class DuelTallyTests
     {
-        private WagonPartData data;
+        private PieceData data;
         private PlacedPart turret;
         private PlacedPart barracks;
         private DuelTally tally;
@@ -17,7 +17,7 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            data = ScriptableObject.CreateInstance<WagonPartData>();
+            data = ScriptableObject.CreateInstance<PieceData>();
             turret = new PlacedPart(data, Vector2Int.zero, 0);
             barracks = new PlacedPart(data, Vector2Int.one, 0);
             tally = new DuelTally();

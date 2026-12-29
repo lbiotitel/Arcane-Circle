@@ -1,0 +1,490 @@
+# 언데드 왕성 성벽 — 묘석 담장과 갈비뼈, 영혼 불
+# 가운데 126×126칸(12~137, 9×9칸)은 기물 땅이라 비운다. 앞(z 낮은 쪽)이 정문, Muzzle은 병사가 나오는 자리
+size 150 60 150
+levels 1
+head 75 18 6
+muzzle 75 0 0
+part GateLeft 66 0 3
+part GateRight 84 0 3
+
+# 무덤 흙과 묘석 담장
+1 box 0 0 12 11 1 137 dirt
+1 box 138 0 12 149 1 137 dirt
+1 box 12 0 138 137 1 149 dirt
+1 box 12 0 0 65 1 11 dirt
+1 box 84 0 0 137 1 11 dirt
+1 box 4 2 12 9 7 137 grave
+1 box 140 2 12 145 7 137 grave
+1 box 12 2 140 137 7 145 grave
+1 box 12 2 4 65 7 9 grave
+1 box 84 2 4 137 7 9 grave
+1 box 3 2 12 10 2 137 grave_dark
+1 box 139 2 12 146 2 137 grave_dark
+1 box 12 2 139 137 2 146 grave_dark
+1 box 12 2 3 65 2 10 grave_dark
+1 box 84 2 3 137 2 10 grave_dark
+1 box 3 8 12 10 8 137 grave_dark
+1 box 139 8 12 146 8 137 grave_dark
+1 box 12 8 139 137 8 146 grave_dark
+1 box 12 8 3 65 8 10 grave_dark
+1 box 84 8 3 137 8 10 grave_dark
+1 box 12 9 4 56 12 9 grave
+1 box 93 9 4 137 12 9 grave
+1 box 12 13 3 56 13 10 grave_dark
+1 box 93 13 3 137 13 10 grave_dark
+
+# 담장 위 뾰족한 쇠창살
+1 box 6 9 13 6 12 13 iron
+1 box 143 9 13 143 12 13 iron
+1 box 6 9 16 6 11 16 iron
+1 box 143 9 16 143 11 16 iron
+1 box 6 9 19 6 12 19 iron
+1 box 143 9 19 143 12 19 iron
+1 box 6 9 22 6 11 22 iron
+1 box 143 9 22 143 11 22 iron
+1 box 6 9 25 6 12 25 iron
+1 box 143 9 25 143 12 25 iron
+1 box 6 9 28 6 11 28 iron
+1 box 143 9 28 143 11 28 iron
+1 box 6 9 31 6 12 31 iron
+1 box 143 9 31 143 12 31 iron
+1 box 6 9 34 6 11 34 iron
+1 box 143 9 34 143 11 34 iron
+1 box 6 9 37 6 12 37 iron
+1 box 143 9 37 143 12 37 iron
+1 box 6 9 40 6 11 40 iron
+1 box 143 9 40 143 11 40 iron
+1 box 6 9 43 6 12 43 iron
+1 box 143 9 43 143 12 43 iron
+1 box 6 9 46 6 11 46 iron
+1 box 143 9 46 143 11 46 iron
+1 box 6 9 49 6 12 49 iron
+1 box 143 9 49 143 12 49 iron
+1 box 6 9 52 6 11 52 iron
+1 box 143 9 52 143 11 52 iron
+1 box 6 9 55 6 12 55 iron
+1 box 143 9 55 143 12 55 iron
+1 box 6 9 58 6 11 58 iron
+1 box 143 9 58 143 11 58 iron
+1 box 6 9 61 6 12 61 iron
+1 box 143 9 61 143 12 61 iron
+1 box 6 9 64 6 11 64 iron
+1 box 143 9 64 143 11 64 iron
+1 box 6 9 67 6 12 67 iron
+1 box 143 9 67 143 12 67 iron
+1 box 6 9 70 6 11 70 iron
+1 box 143 9 70 143 11 70 iron
+1 box 6 9 73 6 12 73 iron
+1 box 143 9 73 143 12 73 iron
+1 box 6 9 76 6 11 76 iron
+1 box 143 9 76 143 11 76 iron
+1 box 6 9 79 6 12 79 iron
+1 box 143 9 79 143 12 79 iron
+1 box 6 9 82 6 11 82 iron
+1 box 143 9 82 143 11 82 iron
+1 box 6 9 85 6 12 85 iron
+1 box 143 9 85 143 12 85 iron
+1 box 6 9 88 6 11 88 iron
+1 box 143 9 88 143 11 88 iron
+1 box 6 9 91 6 12 91 iron
+1 box 143 9 91 143 12 91 iron
+1 box 6 9 94 6 11 94 iron
+1 box 143 9 94 143 11 94 iron
+1 box 6 9 97 6 12 97 iron
+1 box 143 9 97 143 12 97 iron
+1 box 6 9 100 6 11 100 iron
+1 box 143 9 100 143 11 100 iron
+1 box 6 9 103 6 12 103 iron
+1 box 143 9 103 143 12 103 iron
+1 box 6 9 106 6 11 106 iron
+1 box 143 9 106 143 11 106 iron
+1 box 6 9 109 6 12 109 iron
+1 box 143 9 109 143 12 109 iron
+1 box 6 9 112 6 11 112 iron
+1 box 143 9 112 143 11 112 iron
+1 box 6 9 115 6 12 115 iron
+1 box 143 9 115 143 12 115 iron
+1 box 6 9 118 6 11 118 iron
+1 box 143 9 118 143 11 118 iron
+1 box 6 9 121 6 12 121 iron
+1 box 143 9 121 143 12 121 iron
+1 box 6 9 124 6 11 124 iron
+1 box 143 9 124 143 11 124 iron
+1 box 6 9 127 6 12 127 iron
+1 box 143 9 127 143 12 127 iron
+1 box 6 9 130 6 11 130 iron
+1 box 143 9 130 143 11 130 iron
+1 box 6 9 133 6 12 133 iron
+1 box 143 9 133 143 12 133 iron
+1 box 6 9 136 6 11 136 iron
+1 box 143 9 136 143 11 136 iron
+1 box 13 9 143 13 12 143 iron
+1 box 16 9 143 16 11 143 iron
+1 box 19 9 143 19 12 143 iron
+1 box 22 9 143 22 11 143 iron
+1 box 25 9 143 25 12 143 iron
+1 box 28 9 143 28 11 143 iron
+1 box 31 9 143 31 12 143 iron
+1 box 34 9 143 34 11 143 iron
+1 box 37 9 143 37 12 143 iron
+1 box 40 9 143 40 11 143 iron
+1 box 43 9 143 43 12 143 iron
+1 box 46 9 143 46 11 143 iron
+1 box 49 9 143 49 12 143 iron
+1 box 52 9 143 52 11 143 iron
+1 box 55 9 143 55 12 143 iron
+1 box 58 9 143 58 11 143 iron
+1 box 61 9 143 61 12 143 iron
+1 box 64 9 143 64 11 143 iron
+1 box 67 9 143 67 12 143 iron
+1 box 70 9 143 70 11 143 iron
+1 box 73 9 143 73 12 143 iron
+1 box 76 9 143 76 11 143 iron
+1 box 79 9 143 79 12 143 iron
+1 box 82 9 143 82 11 143 iron
+1 box 85 9 143 85 12 143 iron
+1 box 88 9 143 88 11 143 iron
+1 box 91 9 143 91 12 143 iron
+1 box 94 9 143 94 11 143 iron
+1 box 97 9 143 97 12 143 iron
+1 box 100 9 143 100 11 143 iron
+1 box 103 9 143 103 12 143 iron
+1 box 106 9 143 106 11 143 iron
+1 box 109 9 143 109 12 143 iron
+1 box 112 9 143 112 11 143 iron
+1 box 115 9 143 115 12 143 iron
+1 box 118 9 143 118 11 143 iron
+1 box 121 9 143 121 12 143 iron
+1 box 124 9 143 124 11 143 iron
+1 box 127 9 143 127 12 143 iron
+1 box 130 9 143 130 11 143 iron
+1 box 133 9 143 133 12 143 iron
+1 box 136 9 143 136 11 143 iron
+1 box 6 10 12 6 10 137 iron
+1 box 143 10 12 143 10 137 iron
+1 box 12 10 143 137 10 143 iron
+1 box 13 14 6 13 17 6 iron
+1 box 136 14 6 136 17 6 iron
+1 box 16 14 6 16 16 6 iron
+1 box 133 14 6 133 16 6 iron
+1 box 19 14 6 19 17 6 iron
+1 box 130 14 6 130 17 6 iron
+1 box 22 14 6 22 16 6 iron
+1 box 127 14 6 127 16 6 iron
+1 box 25 14 6 25 17 6 iron
+1 box 124 14 6 124 17 6 iron
+1 box 28 14 6 28 16 6 iron
+1 box 121 14 6 121 16 6 iron
+1 box 31 14 6 31 17 6 iron
+1 box 118 14 6 118 17 6 iron
+1 box 34 14 6 34 16 6 iron
+1 box 115 14 6 115 16 6 iron
+1 box 37 14 6 37 17 6 iron
+1 box 112 14 6 112 17 6 iron
+1 box 40 14 6 40 16 6 iron
+1 box 109 14 6 109 16 6 iron
+1 box 43 14 6 43 17 6 iron
+1 box 106 14 6 106 17 6 iron
+1 box 46 14 6 46 16 6 iron
+1 box 103 14 6 103 16 6 iron
+1 box 49 14 6 49 17 6 iron
+1 box 100 14 6 100 17 6 iron
+1 box 52 14 6 52 16 6 iron
+1 box 97 14 6 97 16 6 iron
+1 box 55 14 6 55 17 6 iron
+1 box 94 14 6 94 17 6 iron
+
+# 담을 움켜쥔 갈비뼈
+1 box 2 2 18 3 7 19 bone
+1 box 146 2 18 147 7 19 bone
+1 box 3 8 18 4 10 19 bone
+1 box 145 8 18 146 10 19 bone
+1 box 5 11 18 8 12 19 bone
+1 box 141 11 18 144 12 19 bone
+1 box 1 1 18 2 4 19 bone
+1 box 147 1 18 148 4 19 bone
+1 box 2 2 30 3 7 31 bone
+1 box 146 2 30 147 7 31 bone
+1 box 3 8 30 4 10 31 bone
+1 box 145 8 30 146 10 31 bone
+1 box 5 11 30 8 12 31 bone
+1 box 141 11 30 144 12 31 bone
+1 box 1 1 30 2 4 31 bone
+1 box 147 1 30 148 4 31 bone
+1 box 2 2 42 3 7 43 bone
+1 box 146 2 42 147 7 43 bone
+1 box 3 8 42 4 10 43 bone
+1 box 145 8 42 146 10 43 bone
+1 box 5 11 42 8 12 43 bone
+1 box 141 11 42 144 12 43 bone
+1 box 1 1 42 2 4 43 bone
+1 box 147 1 42 148 4 43 bone
+1 box 2 2 54 3 7 55 bone
+1 box 146 2 54 147 7 55 bone
+1 box 3 8 54 4 10 55 bone
+1 box 145 8 54 146 10 55 bone
+1 box 5 11 54 8 12 55 bone
+1 box 141 11 54 144 12 55 bone
+1 box 1 1 54 2 4 55 bone
+1 box 147 1 54 148 4 55 bone
+1 box 2 2 66 3 7 67 bone
+1 box 146 2 66 147 7 67 bone
+1 box 3 8 66 4 10 67 bone
+1 box 145 8 66 146 10 67 bone
+1 box 5 11 66 8 12 67 bone
+1 box 141 11 66 144 12 67 bone
+1 box 1 1 66 2 4 67 bone
+1 box 147 1 66 148 4 67 bone
+1 box 2 2 78 3 7 79 bone
+1 box 146 2 78 147 7 79 bone
+1 box 3 8 78 4 10 79 bone
+1 box 145 8 78 146 10 79 bone
+1 box 5 11 78 8 12 79 bone
+1 box 141 11 78 144 12 79 bone
+1 box 1 1 78 2 4 79 bone
+1 box 147 1 78 148 4 79 bone
+1 box 2 2 90 3 7 91 bone
+1 box 146 2 90 147 7 91 bone
+1 box 3 8 90 4 10 91 bone
+1 box 145 8 90 146 10 91 bone
+1 box 5 11 90 8 12 91 bone
+1 box 141 11 90 144 12 91 bone
+1 box 1 1 90 2 4 91 bone
+1 box 147 1 90 148 4 91 bone
+1 box 2 2 102 3 7 103 bone
+1 box 146 2 102 147 7 103 bone
+1 box 3 8 102 4 10 103 bone
+1 box 145 8 102 146 10 103 bone
+1 box 5 11 102 8 12 103 bone
+1 box 141 11 102 144 12 103 bone
+1 box 1 1 102 2 4 103 bone
+1 box 147 1 102 148 4 103 bone
+1 box 2 2 114 3 7 115 bone
+1 box 146 2 114 147 7 115 bone
+1 box 3 8 114 4 10 115 bone
+1 box 145 8 114 146 10 115 bone
+1 box 5 11 114 8 12 115 bone
+1 box 141 11 114 144 12 115 bone
+1 box 1 1 114 2 4 115 bone
+1 box 147 1 114 148 4 115 bone
+1 box 2 2 126 3 7 127 bone
+1 box 146 2 126 147 7 127 bone
+1 box 3 8 126 4 10 127 bone
+1 box 145 8 126 146 10 127 bone
+1 box 5 11 126 8 12 127 bone
+1 box 141 11 126 144 12 127 bone
+1 box 1 1 126 2 4 127 bone
+1 box 147 1 126 148 4 127 bone
+1 box 18 2 146 19 7 147 bone
+1 box 18 8 145 19 10 146 bone
+1 box 18 11 141 19 12 144 bone
+1 box 18 1 147 19 4 148 bone
+1 box 30 2 146 31 7 147 bone
+1 box 30 8 145 31 10 146 bone
+1 box 30 11 141 31 12 144 bone
+1 box 30 1 147 31 4 148 bone
+1 box 42 2 146 43 7 147 bone
+1 box 42 8 145 43 10 146 bone
+1 box 42 11 141 43 12 144 bone
+1 box 42 1 147 43 4 148 bone
+1 box 54 2 146 55 7 147 bone
+1 box 54 8 145 55 10 146 bone
+1 box 54 11 141 55 12 144 bone
+1 box 54 1 147 55 4 148 bone
+1 box 66 2 146 67 7 147 bone
+1 box 66 8 145 67 10 146 bone
+1 box 66 11 141 67 12 144 bone
+1 box 66 1 147 67 4 148 bone
+1 box 78 2 146 79 7 147 bone
+1 box 78 8 145 79 10 146 bone
+1 box 78 11 141 79 12 144 bone
+1 box 78 1 147 79 4 148 bone
+1 box 90 2 146 91 7 147 bone
+1 box 90 8 145 91 10 146 bone
+1 box 90 11 141 91 12 144 bone
+1 box 90 1 147 91 4 148 bone
+1 box 102 2 146 103 7 147 bone
+1 box 102 8 145 103 10 146 bone
+1 box 102 11 141 103 12 144 bone
+1 box 102 1 147 103 4 148 bone
+1 box 114 2 146 115 7 147 bone
+1 box 114 8 145 115 10 146 bone
+1 box 114 11 141 115 12 144 bone
+1 box 114 1 147 115 4 148 bone
+1 box 126 2 146 127 7 147 bone
+1 box 126 8 145 127 10 146 bone
+1 box 126 11 141 127 12 144 bone
+1 box 126 1 147 127 4 148 bone
+
+# 담 밖 묘비와 영혼 불
+1 box 1 2 24 1 6 27 grave_dark
+1 box 148 2 24 148 6 27 grave_dark
+1 box 1 7 25 1 7 26 grave_dark
+1 box 148 7 25 148 7 26 grave_dark
+1 box 0 4 25 0 4 26 glow_soul
+1 box 149 4 25 149 4 26 glow_soul
+1 box 1 2 48 1 6 51 grave_dark
+1 box 148 2 48 148 6 51 grave_dark
+1 box 1 7 49 1 7 50 grave_dark
+1 box 148 7 49 148 7 50 grave_dark
+1 box 0 4 49 0 4 50 glow_soul
+1 box 149 4 49 149 4 50 glow_soul
+1 box 1 2 72 1 6 75 grave_dark
+1 box 148 2 72 148 6 75 grave_dark
+1 box 1 7 73 1 7 74 grave_dark
+1 box 148 7 73 148 7 74 grave_dark
+1 box 0 4 73 0 4 74 glow_soul
+1 box 149 4 73 149 4 74 glow_soul
+1 box 1 2 96 1 6 99 grave_dark
+1 box 148 2 96 148 6 99 grave_dark
+1 box 1 7 97 1 7 98 grave_dark
+1 box 148 7 97 148 7 98 grave_dark
+1 box 0 4 97 0 4 98 glow_soul
+1 box 149 4 97 149 4 98 glow_soul
+1 box 1 2 120 1 6 123 grave_dark
+1 box 148 2 120 148 6 123 grave_dark
+1 box 1 7 121 1 7 122 grave_dark
+1 box 148 7 121 148 7 122 grave_dark
+1 box 0 4 121 0 4 122 glow_soul
+1 box 149 4 121 149 4 122 glow_soul
+1 box 15 2 1 18 8 2 grave_dark
+1 box 131 2 1 134 8 2 grave_dark
+1 box 16 9 1 17 9 2 grave_dark
+1 box 132 9 1 133 9 2 grave_dark
+1 box 16 4 0 17 6 0 glow_soul
+1 box 132 4 0 133 6 0 glow_soul
+1 box 24 2 1 27 8 2 grave_dark
+1 box 122 2 1 125 8 2 grave_dark
+1 box 25 9 1 26 9 2 grave_dark
+1 box 123 9 1 124 9 2 grave_dark
+1 box 25 4 0 26 6 0 glow_soul
+1 box 123 4 0 124 6 0 glow_soul
+1 box 33 2 1 36 8 2 grave_dark
+1 box 113 2 1 116 8 2 grave_dark
+1 box 34 9 1 35 9 2 grave_dark
+1 box 114 9 1 115 9 2 grave_dark
+1 box 34 4 0 35 6 0 glow_soul
+1 box 114 4 0 115 6 0 glow_soul
+1 box 42 2 1 45 8 2 grave_dark
+1 box 104 2 1 107 8 2 grave_dark
+1 box 43 9 1 44 9 2 grave_dark
+1 box 105 9 1 106 9 2 grave_dark
+1 box 43 4 0 44 6 0 glow_soul
+1 box 105 4 0 106 6 0 glow_soul
+1 box 51 2 1 54 8 2 grave_dark
+1 box 95 2 1 98 8 2 grave_dark
+1 box 52 9 1 53 9 2 grave_dark
+1 box 96 9 1 97 9 2 grave_dark
+1 box 52 4 0 53 6 0 glow_soul
+1 box 96 4 0 97 6 0 glow_soul
+
+# 모서리 종탑
+1 box 0 0 0 11 3 11 grave_dark
+1 box 138 0 0 149 3 11 grave_dark
+1 box 1 4 1 10 18 10 grave
+1 box 139 4 1 148 18 10 grave
+1 box 0 12 0 11 13 11 grave_dark
+1 box 138 12 0 149 13 11 grave_dark
+1 box 3 14 1 8 17 10 coal
+1 box 141 14 1 146 17 10 coal
+1 box 1 14 3 10 17 8 coal
+1 box 139 14 3 148 17 8 coal
+1 box 4 14 4 7 17 7 glow_soul
+1 box 142 14 4 145 17 7 glow_soul
+1 box 0 18 0 11 19 11 grave_dark
+1 box 138 18 0 149 19 11 grave_dark
+1 cone 6 6 20 16 5.6 roof_purple
+1 cone 144 6 20 16 5.6 roof_purple
+1 box 5 36 5 6 40 6 bone
+1 box 143 36 5 144 40 6 bone
+1 box 3 38 5 8 38 6 bone
+1 box 141 38 5 146 38 6 bone
+1 box 0 20 0 0 23 0 bone
+1 box 149 20 0 149 23 0 bone
+1 box 0 20 11 0 23 11 bone
+1 box 149 20 11 149 23 11 bone
+1 box 11 20 0 11 23 0 bone
+1 box 138 20 0 138 23 0 bone
+1 box 11 20 11 11 23 11 bone
+1 box 138 20 11 138 23 11 bone
+1 box 0 0 138 11 3 149 grave_dark
+1 box 138 0 138 149 3 149 grave_dark
+1 box 1 4 139 10 18 148 grave
+1 box 139 4 139 148 18 148 grave
+1 box 0 12 138 11 13 149 grave_dark
+1 box 138 12 138 149 13 149 grave_dark
+1 box 3 14 139 8 17 148 coal
+1 box 141 14 139 146 17 148 coal
+1 box 1 14 141 10 17 146 coal
+1 box 139 14 141 148 17 146 coal
+1 box 4 14 142 7 17 145 glow_soul
+1 box 142 14 142 145 17 145 glow_soul
+1 box 0 18 138 11 19 149 grave_dark
+1 box 138 18 138 149 19 149 grave_dark
+1 cone 6 144 20 16 5.6 roof_purple
+1 cone 144 144 20 16 5.6 roof_purple
+1 box 5 36 143 6 40 144 bone
+1 box 143 36 143 144 40 144 bone
+1 box 3 38 143 8 38 144 bone
+1 box 141 38 143 146 38 144 bone
+1 box 0 20 138 0 23 138 bone
+1 box 149 20 138 149 23 138 bone
+1 box 0 20 149 0 23 149 bone
+1 box 149 20 149 149 23 149 bone
+1 box 11 20 138 11 23 138 bone
+1 box 138 20 138 138 23 138 bone
+1 box 11 20 149 11 23 149 bone
+1 box 138 20 149 138 23 149 bone
+
+# 대문: 뾰족탑 둘과 거대한 해골
+1 box 57 0 1 65 22 10 grave
+1 box 84 0 1 92 22 10 grave
+1 box 66 18 1 83 22 10 grave
+1 box 56 0 0 65 3 11 grave_dark
+1 box 84 0 0 93 3 11 grave_dark
+1 box 56 22 0 65 23 11 grave_dark
+1 box 84 22 0 93 23 11 grave_dark
+1 box 60 8 0 61 15 0 glow_purple
+1 box 88 8 0 89 15 0 glow_purple
+1 cone 61 6 24 20 5.4 roof_purple
+1 cone 89 6 24 20 5.4 roof_purple
+1 box 60 44 5 61 47 6 bone
+1 box 88 44 5 89 47 6 bone
+1 box 67 18 0 82 34 9 bone
+1 box 68 35 1 81 36 8 bone
+1 box 70 37 2 79 37 7 bone
+1 box 69 25 0 73 30 1 air
+1 box 76 25 0 80 30 1 air
+1 box 69 25 2 73 30 2 coal
+1 box 76 25 2 80 30 2 coal
+1 box 70 26 2 72 28 2 glow_soul
+1 box 77 26 2 79 28 2 glow_soul
+1 box 74 21 0 75 23 0 coal
+1 box 66 18 0 67 22 9 grave_dark
+1 box 82 18 0 83 22 9 grave_dark
+1 box 65 3 0 65 17 1 bone
+1 box 84 3 0 84 17 1 bone
+1 box 73 33 0 74 36 0 grave_dark
+
+# 윗니
+1 head box 68 16 0 68 18 0 bone
+1 head box 70 16 0 70 18 0 bone
+1 head box 72 16 0 72 18 0 bone
+1 head box 74 16 0 74 18 0 bone
+1 head box 76 16 0 76 18 0 bone
+1 head box 78 16 0 78 18 0 bone
+1 head box 80 16 0 80 18 0 bone
+
+# 문짝: 가운데서 갈라지고 경첩을 축으로 돈다
+1 head.GateLeft box 66 0 2 74 17 3 grave_dark
+1 head.GateLeft box 66 3 2 74 4 2 iron
+1 head.GateLeft box 66 13 2 74 14 2 iron
+1 head.GateLeft box 66 0 2 74 0 3 iron
+1 head.GateLeft box 66 17 2 74 17 3 iron
+1 head.GateLeft box 73 8 1 73 10 1 glow_soul
+1 head.GateRight box 75 0 2 83 17 3 grave_dark
+1 head.GateRight box 75 3 2 83 4 2 iron
+1 head.GateRight box 75 13 2 83 14 2 iron
+1 head.GateRight box 75 0 2 83 0 3 iron
+1 head.GateRight box 75 17 2 83 17 3 iron
+1 head.GateRight box 76 8 1 76 10 1 glow_soul

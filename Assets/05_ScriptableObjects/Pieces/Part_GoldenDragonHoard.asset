@@ -31,6 +31,7 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 1, y: 1}
   - {x: 2, y: 1}
+  stars: []
   hp: 80
   stats: []
   passives: []
@@ -43,10 +44,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 0
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -56,19 +56,26 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 0
+    repeats: 0
     targetArea: 5
     targetKinds: 0100000008000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
     - rid: 5861278050403483977
   roundGold: 2
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 7533179063313958948, guid: ddf225f362338be4fbc2cba09cf7eef5, type: 3}
@@ -76,7 +83,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278050403483977
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 8

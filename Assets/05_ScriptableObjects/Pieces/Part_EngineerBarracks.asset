@@ -151,7 +151,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 44.599998474121094
+      baseValue: 30.899999618530273
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -167,6 +167,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 8
+  reinforceGap: 13
   unitAnimator: {fileID: 22100000, guid: 1e20d13791f13d948a91a3a871faac91, type: 2}
   unitMove: 0
   attackLayer: 0
@@ -176,7 +177,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631281159
-      type: {class: SummonEffect, ns: WagonSystem, asm: Game}
+      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 23
@@ -200,7 +201,7 @@ MonoBehaviour:
         protectTime: 0
         landingDamage: 0
     - rid: 5861278334631281160
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

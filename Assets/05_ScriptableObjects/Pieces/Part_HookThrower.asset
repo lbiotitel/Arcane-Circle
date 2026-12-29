@@ -127,7 +127,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 16
+      baseValue: 6.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -139,7 +139,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631281153
-      type: {class: PushEffect, ns: WagonSystem, asm: Game}
+      type: {class: PushEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -152,7 +152,7 @@ MonoBehaviour:
         distance: -4
         isDash: 0
     - rid: 5861278334631281154
-      type: {class: PullDownEffect, ns: WagonSystem, asm: Game}
+      type: {class: PullDownEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

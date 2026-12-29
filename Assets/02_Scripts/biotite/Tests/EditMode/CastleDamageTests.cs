@@ -6,19 +6,21 @@ using Items;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 using Object = UnityEngine.Object;
 
 namespace RunSystem.Tests
 {
-    // 부대 체력의 합과 회복·보호막·대가 나누기, 병사의 방어 검증
+    // 성벽 체력, 부대에 회복·보호막·대가 나누기, 병사의 방어 검증
     public class CastleDamageTests
     {
         private const double UNIT = 20d;          // 병사 하나의 체력
         private const double FULL = UNIT * 3d;    // 병사 셋의 체력
+        private const double WALL = 100d;         // 기물이 없을 때 성벽의 체력
+        private double ArmyHp => units[0].Hp + units[1].Hp + units[2].Hp;   // 남은 병사 체력의 합
         private readonly List<Object> created = new List<Object>();
         private readonly List<Unit> units = new List<Unit>();
-        private WagonLayout layout;
+        private CastleLayout layout;
         private Castle castle;
         private PartBody body;
         private DuelEventQueue duelEventQueue;
@@ -27,7 +29,7 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
+            layout = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
             castle = NewObject("Castle").AddComponent<Castle>();
             SetStats(castle, 0d);
             duelEventQueue = new DuelEventQueue();
@@ -39,6 +41,7 @@ namespace RunSystem.Tests
             UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), layout.EffectBank, duelEventQueue);
             SetField(army, "alive", new List<Unit>(units));
             castle.SetArmy(army);
+            castle.BaseHp = WALL;
             castle.Refill(FULL);
             castle.Begin();
         }
@@ -52,16 +55,33 @@ namespace RunSystem.Tests
             units.Clear();
         }
 
-        // 우리 체력은 살아 있는 병사들의 합이고, 성은 맞지 않는다
-        [Test]
-        public void Hp_SumsUnits_CastleIsNeverHit()
+        // 병사의 공격으로 성벽을 최대 체력 비율만큼 깎는다
+        private void HitWall(double ratio)
         {
+            castle.TakeDamage(Damage(castle.MaxHp * ratio, units[0]));
+        }
+
+        // 성벽은 병사의 공격에만 깎이고, 병사가 맞아도 그대로다
+        [Test]
+        public void TakeDamage_Wall_OnlyByUnits()
+        {
+            double full = castle.MaxHp;
             units[1].TakeDamage(Damage(5d));
             castle.TakeDamage(Damage(50d));
-            Assert.AreEqual(FULL - 5d, castle.Hp, 0.001d);
-            units[0].TakeDamage(Damage(UNIT * 2d));
-            Assert.AreEqual(FULL - UNIT - 5d, castle.Hp, 0.001d);
-            Assert.AreEqual(FULL, castle.StartHp, 0.001d);
+            Assert.AreEqual(full, castle.Hp, 0.001d);
+            castle.TakeDamage(Damage(50d, units[0]));
+            Assert.AreEqual(full - 50d, castle.Hp, 0.001d);
+        }
+
+        // 성벽은 회복으로 차지 않고, 다 깎이면 부서진다
+        [Test]
+        public void TakeDamage_FullHp_BreaksWall()
+        {
+            HitWall(0.5d);
+            castle.Heal(body, FULL);
+            Assert.AreEqual(castle.MaxHp * 0.5d, castle.Hp, 0.001d);
+            HitWall(0.5d);
+            Assert.IsTrue(castle.IsDead);
         }
 
         // 회복은 다친 병사에게 다친 만큼 나뉘고 최대까지만 찬다
@@ -74,7 +94,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(UNIT - 6d, units[0].Hp, 0.001d);
             Assert.AreEqual(UNIT - 2d, units[1].Hp, 0.001d);
             Assert.AreEqual(8d, castle.Heal(body, 50d), 0.001d);
-            Assert.AreEqual(FULL, castle.Hp, 0.001d);
+            Assert.AreEqual(FULL, ArmyHp, 0.001d);
         }
 
         // 쓰러진 병사는 회복으로 되살아나지 않는다
@@ -84,7 +104,7 @@ namespace RunSystem.Tests
             units[0].TakeDamage(Damage(UNIT));
             castle.Heal(body, 50d);
             Assert.IsTrue(units[0].IsDead);
-            Assert.AreEqual(UNIT * 2d, castle.Hp, 0.001d);
+            Assert.AreEqual(UNIT * 2d, ArmyHp, 0.001d);
         }
 
         // 보호막은 병사들에게 나뉘고 시작 체력의 절반까지만 쌓인다
@@ -140,21 +160,15 @@ namespace RunSystem.Tests
             Assert.AreEqual(UNIT - 1d, units[0].Hp, 0.001d);
         }
 
-        // 체력이 처음으로 10% 줄 때마다 한 번씩 알리고, 회복한 뒤 다시 지나도 알리지 않는다
+        // 성벽이 처음으로 10% 줄 때마다 한 번씩, 부서질 때까지 9번 알린다
         [Test]
-        public void CountSteps_EachTenPercent_RaisesOnce()
+        public void TakeDamage_EachTenPercent_RaisesOnce()
         {
-            CastleHealth health = (CastleHealth)typeof(Castle).GetField("castleHealth", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(castle);
-            units[0].TakeDamage(Damage(FULL * 0.25d));
-            health.CountSteps();
+            HitWall(0.25d);
             Assert.AreEqual(2, CountEvents(ETrigger.HpStep));
-            castle.Heal(body, FULL);
-            health.CountSteps();
-            units[1].TakeDamage(Damage(FULL * 0.2d));
-            health.CountSteps();
+            HitWall(0.04d);
             Assert.AreEqual(0, CountEvents(ETrigger.HpStep));
-            foreach (Unit unit in units) unit.TakeDamage(Damage(FULL));
-            health.CountSteps();
+            HitWall(1d);
             Assert.AreEqual(7, CountEvents(ETrigger.HpStep));
         }
 
@@ -177,18 +191,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(MOST, castle.Evasion, 0.001d);
             SetPassive(Passive(Stat(EStatType.ReflectChance, 0.7d)));
             Assert.AreEqual(MOST, castle.ReflectChance, 0.001d);
-        }
-
-        // 대결 배율은 맞은 피해에만 곱하고 대가로 잃는 체력에는 곱하지 않는다
-        [Test]
-        public void DamageScale_AppliesToHitsOnly()
-        {
-            UseCastle(units[0]);
-            castle.DamageScale = 2d;
-            units[0].TakeDamage(Damage(5d));
-            Assert.AreEqual(UNIT - 10d, units[0].Hp, 0.001d);
-            units[0].Pay(5d);
-            Assert.AreEqual(UNIT - 15d, units[0].Hp, 0.001d);
         }
 
         // 넉백 힘만큼 밀려나고 힘이 0이면 밀리지 않는다
@@ -320,9 +322,9 @@ namespace RunSystem.Tests
         // 철갑 패시브를 가진 공격 기물을 만든다
         private PlacedPart Piercer()
         {
-            WagonPartData data = Piece();
+            PieceData data = Piece();
             SetField(data, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Piercing, 1d)) });
-            WagonLayout other = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
+            CastleLayout other = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
             Assert.IsTrue(other.TryRestore(data, new Vector2Int(2, 2), 0));
             return other.Placed[0];
         }
@@ -334,11 +336,11 @@ namespace RunSystem.Tests
         }
 
         // 한 칸 기물을 만든다
-        private WagonPartData Piece()
+        private PieceData Piece()
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             created.Add(data);
-            SetField(data, "kind", EWagonPartKind.Armor);
+            SetField(data, "kind", EPieceKind.Armor);
             SetField(data, "stars", PieceStarsTests.Cross());
             return data;
         }

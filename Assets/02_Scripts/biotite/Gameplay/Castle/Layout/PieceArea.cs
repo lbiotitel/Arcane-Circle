@@ -1,0 +1,49 @@
+using UnityEngine;
+
+namespace CastleSystem
+{
+    // 놓인 두 기물이 서로의 범위에 드는지 자리와 회전만으로 계산한다
+    public static class PieceArea
+    {
+        /// <summary>두 기물이 상하좌우로 맞닿았는지 확인한다.</summary>
+        /// <param name="a">기물</param>
+        /// <param name="b">다른 기물</param>
+        /// <returns>맞닿았는지</returns>
+        public static bool IsTouching(PlacedPart a, PlacedPart b)
+        {
+            foreach (Vector2Int from in a.Cells)
+                foreach (Vector2Int to in b.Cells)
+                {
+                    Vector2Int gap = a.Position + from - (b.Position + to);
+                    if (Mathf.Abs(gap.x) + Mathf.Abs(gap.y) == 1) return true;
+                }
+            return false;
+        }
+
+        /// <summary>받는 기물이 같은 성에 놓인 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
+        /// <param name="giver">보너스를 주는 기물</param>
+        /// <param name="receiver">받는 기물</param>
+        /// <param name="area">범위</param>
+        /// <returns>범위 안인지</returns>
+        public static bool IsInArea(PlacedPart giver, PlacedPart receiver, ENeighborArea area)
+        {
+            if (area == ENeighborArea.Enemies) return false;   // 상대 판의 기물은 EffectBank가 따로 찾는다
+            if (area == ENeighborArea.All) return true;
+            if (area == ENeighborArea.Self || giver == receiver) return area == ENeighborArea.Self && giver == receiver;
+            foreach (Vector2Int offset in receiver.Cells) if (ReachesCell(giver, receiver.Position + offset, area)) return true;
+            return false;
+        }
+
+        /// <summary>칸이 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
+        /// <param name="giver">보너스를 주는 기물</param>
+        /// <param name="cell">격자 칸</param>
+        /// <param name="area">범위 (별 칸이나 위에 놓인 기물)</param>
+        /// <returns>범위 안인지</returns>
+        private static bool ReachesCell(PlacedPart giver, Vector2Int cell, ENeighborArea area)
+        {
+            if (area == ENeighborArea.OnTop) return giver.Covers(cell);
+            foreach (Vector2Int star in giver.Stars) if (giver.Position + star == cell) return true;
+            return false;
+        }
+    }
+}

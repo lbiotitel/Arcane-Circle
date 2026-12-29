@@ -6,7 +6,7 @@ using Items;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 using Object = UnityEngine.Object;
 
 namespace RunSystem.Tests
@@ -15,13 +15,13 @@ namespace RunSystem.Tests
     public class PassiveAbilityTests
     {
         private readonly List<Object> created = new List<Object>();
-        private WagonLayout layout;
+        private CastleLayout layout;
 
         // 빈 3×3 차대를 만든다
         [SetUp]
         public void SetUp()
         {
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
+            layout = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
         }
 
         // 만든 것을 지운다
@@ -36,7 +36,7 @@ namespace RunSystem.Tests
         [Test]
         public void RefreshPassives_ThornsStat_AppliesWrittenValue()
         {
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "stats", new List<StatModifier> { new StatModifier(EStatType.Thorns, EStatModType.Flat, 4d) });
             PlacedPart part = Place(piece, 2, 2);
             layout.EffectBank.RefreshPassives(layout.Board);
@@ -51,7 +51,7 @@ namespace RunSystem.Tests
         [TestCase(EStatReceiver.Piece, EStatType.Attack, 1, 1)]
         public void StatPassive_Receiver_SplitsBetweenPieceAndUnit(EStatReceiver receiver, EStatType type, int toPiece, int toUnit)
         {
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             StatPassiveEffect effect = new StatPassiveEffect();
             SetField(effect, "stat", new StatModifier(type, EStatModType.PercentAdd, 0.2d));
             SetField(effect, "receiver", receiver);
@@ -81,7 +81,7 @@ namespace RunSystem.Tests
             SetField(effect, "status", wanted);
             SetField(effect, "count", count);
             SetField(effect, "stat", new StatModifier(EStatType.Damage, EStatModType.PercentAdd, 0.3d));
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
             layout.EffectBank.RefreshPassives(layout.Board);
@@ -199,9 +199,9 @@ namespace RunSystem.Tests
         [Test]
         public void Evolve_AdjacentMaterials_FuseIntoResult()
         {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
-            WagonPartData result = Piece();
+            PieceData first = Piece();
+            PieceData second = Piece();
+            PieceData result = Piece();
             Place(first, 2, 2);
             Place(second, 3, 2);
             layout.Evolve(new[] { Recipe(result, first, second) }, null);
@@ -213,10 +213,10 @@ namespace RunSystem.Tests
         [Test]
         public void Evolve_ThreeMaterialsInChain_FuseIntoResult()
         {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
-            WagonPartData third = Piece();
-            WagonPartData result = Piece();
+            PieceData first = Piece();
+            PieceData second = Piece();
+            PieceData third = Piece();
+            PieceData result = Piece();
             Place(first, 2, 2);
             Place(second, 3, 2);
             Place(third, 4, 2);
@@ -229,11 +229,11 @@ namespace RunSystem.Tests
         [Test]
         public void Evolve_ChainRecipe_OneStepPerRound()
         {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
-            WagonPartData middle = Piece();
-            WagonPartData extra = Piece();
-            WagonPartData final = Piece();
+            PieceData first = Piece();
+            PieceData second = Piece();
+            PieceData middle = Piece();
+            PieceData extra = Piece();
+            PieceData final = Piece();
             Place(first, 3, 2);
             Place(second, 2, 2);
             Place(extra, 4, 2);
@@ -249,8 +249,8 @@ namespace RunSystem.Tests
         [Test]
         public void Matches_SamePiece_NeedsTwoSlots()
         {
-            WagonPartData piece = Piece();
-            WagonPartData other = Piece();
+            PieceData piece = Piece();
+            PieceData other = Piece();
             Assert.IsFalse(Recipe(Piece(), piece, other).Matches(piece, piece));
             Assert.IsTrue(Recipe(Piece(), piece, piece, other).Matches(piece, piece));
             Assert.IsTrue(Recipe(Piece(), piece, other).Matches(other, piece));
@@ -260,8 +260,8 @@ namespace RunSystem.Tests
         [Test]
         public void Evolve_Far_DoesNotFuse()
         {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
+            PieceData first = Piece();
+            PieceData second = Piece();
             Place(first, 2, 2);
             Place(second, 4, 2);
             layout.Evolve(new[] { Recipe(Piece(), first, second) }, null);
@@ -272,8 +272,8 @@ namespace RunSystem.Tests
         [Test]
         public void GetFusionGroups_AdjacentMaterials_ReturnsGroupWithoutChanging()
         {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
+            PieceData first = Piece();
+            PieceData second = Piece();
             PlacedPart a = Place(first, 2, 2);
             PlacedPart b = Place(second, 3, 2);
             List<List<PlacedPart>> groups = layout.Fusion.GetGroups(new[] { Recipe(Piece(), first, second) });
@@ -286,8 +286,8 @@ namespace RunSystem.Tests
         [Test]
         public void GetFusionGroups_Far_ReturnsNone()
         {
-            WagonPartData first = Piece();
-            WagonPartData second = Piece();
+            PieceData first = Piece();
+            PieceData second = Piece();
             Place(first, 2, 2);
             Place(second, 4, 2);
             Assert.AreEqual(0, layout.Fusion.GetGroups(new[] { Recipe(Piece(), first, second) }).Count);
@@ -297,10 +297,10 @@ namespace RunSystem.Tests
         [Test]
         public void Evolve_TransformEffect_ChangesAfterRounds()
         {
-            WagonPartData result = Piece();
+            PieceData result = Piece();
             TransformPassiveEffect effect = new TransformPassiveEffect();
             SetField(effect, "result", result);
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(effect) });
             Place(piece, 2, 2);
             for (int round = 1; round <= 3; round++)
@@ -316,11 +316,11 @@ namespace RunSystem.Tests
         [Test]
         public void PowerUp_ScalesPassive_ExceptFixedStat()
         {
-            WagonPartData booster = Piece();
+            PieceData booster = Piece();
             AbilityPowerPassiveEffect power = new AbilityPowerPassiveEffect();
             SetField(power, "ratio", 1f);
             SetField(booster, "passives", new List<PassiveAbility> { Passive(power, ENeighborArea.Star) });
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             StatPassiveEffect cap = Stat(EStatType.DamageCap, 15d);
             SetField(cap, "isPowerIgnored", true);
             SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Thorns, 2d)), Passive(cap) });
@@ -337,10 +337,10 @@ namespace RunSystem.Tests
         {
             PoisonWeaknessPassiveEffect frailty = new PoisonWeaknessPassiveEffect();
             SetField(frailty, "ratio", 0.5f);
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(frailty, ENeighborArea.Enemies) });
             PlacedPart giver = Place(piece, 2, 2);
-            WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
+            CastleLayout rival = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
             Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
             layout.EffectBank.SetRival(layout.Board, rival.Board);
             rival.EffectBank.SetRival(rival.Board, layout.Board);
@@ -359,11 +359,11 @@ namespace RunSystem.Tests
         {
             StatPassiveEffect curse = Stat(EStatType.Attack, -1d);
             SetField(curse, "condition", condition);
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(curse, ENeighborArea.Enemies) });
             Place(piece, 2, 2);
             Place(Piece(), 3, 2);
-            WagonLayout rival = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
+            CastleLayout rival = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
             Assert.IsTrue(rival.TryRestore(Piece(), new Vector2Int(2, 2), 0));
             layout.EffectBank.SetRival(layout.Board, rival.Board);
             layout.EffectBank.SetRival(rival.Board, layout.Board);
@@ -374,7 +374,7 @@ namespace RunSystem.Tests
         [Test]
         public void AppendPieceStats_PassiveAndBoost_EachOnce()
         {
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Attack, 2d)) });
             PlacedPart part = Place(piece, 2, 2);
             layout.EffectBank.Of(part).StatBoosts.AddDuelBoost(new StatModifier(EStatType.Attack, EStatModType.Flat, 3d), 0f);
@@ -389,7 +389,7 @@ namespace RunSystem.Tests
         {
             StatPassiveEffect growing = Stat(EStatType.Attack, 2d);
             SetField(growing, "isGrowing", true);
-            WagonPartData piece = Piece();
+            PieceData piece = Piece();
             SetField(piece, "passives", new List<PassiveAbility> { Passive(growing) });
             PlacedPart part = Place(piece, 2, 2);
             layout.Grow();
@@ -414,7 +414,7 @@ namespace RunSystem.Tests
         }
 
         // 재료로 합체 하나를 만든다
-        private static FusionRecipe Recipe(WagonPartData result, params WagonPartData[] materials)
+        private static FusionRecipe Recipe(PieceData result, params PieceData[] materials)
         {
             return new FusionRecipe(materials, result);
         }
@@ -457,11 +457,11 @@ namespace RunSystem.Tests
         }
 
         // 한 칸 기물을 만든다
-        private WagonPartData Piece()
+        private PieceData Piece()
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             created.Add(data);
-            SetField(data, "kind", EWagonPartKind.Armor);
+            SetField(data, "kind", EPieceKind.Armor);
             SetField(data, "stars", PieceStarsTests.Cross());
             return data;
         }
@@ -475,7 +475,7 @@ namespace RunSystem.Tests
         }
 
         // 기물을 그 칸에 놓는다
-        private PlacedPart Place(WagonPartData data, int x, int y)
+        private PlacedPart Place(PieceData data, int x, int y)
         {
             Assert.IsTrue(layout.TryRestore(data, new Vector2Int(x, y), 0));
             return layout.Placed[layout.Placed.Count - 1];
@@ -521,12 +521,12 @@ namespace RunSystem.Tests
         [Test]
         public void PriciestOnly_TwoNeighbors_AffectsPricierOne()
         {
-            WagonPartData giver = Piece();
+            PieceData giver = Piece();
             PassiveAbility passive = Passive(Stat(EStatType.AbilityRepeat, 1d), ENeighborArea.Star);
             SetField(passive, "isPriciestOnly", true);
             SetField(giver, "passives", new List<PassiveAbility> { passive });
-            WagonPartData cheap = Piece();
-            WagonPartData pricey = Piece();
+            PieceData cheap = Piece();
+            PieceData pricey = Piece();
             SetField(cheap, "price", 2);
             SetField(pricey, "price", 6);
             Place(giver, 3, 3);
@@ -541,15 +541,15 @@ namespace RunSystem.Tests
         [Test]
         public void GrowRune_Grow_AddsExtraGrowthToGrowingRune()
         {
-            WagonPartData tablet = Piece();
+            PieceData tablet = Piece();
             SetField(tablet, "passives", new List<PassiveAbility> { Passive(new GrowRunePassiveEffect()) });
             StatPassiveEffect growing = Stat(EStatType.Thorns, 1d);
             SetField(growing, "isGrowing", true);
-            WagonPartData rune = Piece();
-            SetField(rune, "kind", EWagonPartKind.Rune);
+            PieceData rune = Piece();
+            SetField(rune, "kind", EPieceKind.Rune);
             SetField(rune, "passives", new List<PassiveAbility> { Passive(growing) });
-            WagonPartData plain = Piece();
-            SetField(plain, "kind", EWagonPartKind.Rune);
+            PieceData plain = Piece();
+            SetField(plain, "kind", EPieceKind.Rune);
             Place(tablet, 3, 3);
             PlacedPart grown = Place(rune, 2, 3);
             PlacedPart still = Place(plain, 4, 3);

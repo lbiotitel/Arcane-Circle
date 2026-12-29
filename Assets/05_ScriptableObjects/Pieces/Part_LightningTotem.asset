@@ -111,18 +111,19 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 20
+      baseValue: 7
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
   role: 0
+  attackLayer: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278334631281147
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 6
@@ -133,7 +134,7 @@ MonoBehaviour:
         isGrowing: 0
         condition: 0
     - rid: 5861278334631281148
-      type: {class: DamageUnitsEffect, ns: WagonSystem, asm: Game}
+      type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

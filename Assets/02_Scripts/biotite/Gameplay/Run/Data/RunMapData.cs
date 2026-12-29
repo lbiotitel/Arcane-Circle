@@ -11,6 +11,8 @@ namespace RunSystem
         [SerializeField, Min(5f)] private float laneGap = 13f;   // 대결할 때 두 성 사이 거리 (m)
         [SerializeField, Min(1f)] private float hpScale = 6f;    // 두 성 최대 체력에 같이 거는 배율, 클수록 대결이 길다
 
+        [SerializeField, Min(1f)] private float wallHp = 600f;   // 기물이 없을 때 성벽의 체력, 클수록 대결이 길다
+
         [SerializeField, Min(0f)] private float budgetRate = 0.9f;   // 적 예산 비율, 플레이어가 그 판까지 받는 골드에 곱한다
 
         [SerializeField] private AnimationCurve goldByRound = AnimationCurve.Linear(1f, 30f, 14f, 150f);   // 판 번호 → 준비를 시작할 때 주는 골드
@@ -24,12 +26,13 @@ namespace RunSystem
             new GradeOdds(10, 0.22f, 0.36f, 0.3f, 0.12f),
         };
 
-        [SerializeField] private WagonSystem.FusionTable fusionTable;   // 맞닿은 재료의 합체 목록
+        [SerializeField] private CastleSystem.FusionTable fusionTable;   // 맞닿은 재료의 합체 목록
 
         public float LaneGap => laneGap;
         public float HpScale => hpScale;
+        public float WallHp => wallHp;
         public double LoseGold => loseGold;
-        public IReadOnlyList<WagonSystem.FusionRecipe> Fusions => fusionTable != null ? fusionTable.Recipes : System.Array.Empty<WagonSystem.FusionRecipe>();
+        public IReadOnlyList<CastleSystem.FusionRecipe> Fusions => fusionTable != null ? fusionTable.Recipes : System.Array.Empty<CastleSystem.FusionRecipe>();
 
         /// <summary>적 배치를 자동으로 채울 예산을 플레이어가 그 판까지 받는 골드에서 구한다.</summary>
         /// <param name="round">판 번호 (1부터)</param>

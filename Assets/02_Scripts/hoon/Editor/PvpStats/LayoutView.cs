@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UISystem;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace PvpStats
 {
@@ -23,7 +23,7 @@ namespace PvpStats
         /// <param name="parts">놓인 기물</param>
         /// <param name="pieces">기물 id → 에셋</param>
         /// <returns>마우스 아래 기물 id, 없으면 null</returns>
-        public static string Draw(Rect area, Vector2Int gridSize, IReadOnlyList<Vector2Int> chassis, IReadOnlyList<PartSnapshot> parts, IReadOnlyDictionary<string, WagonPartData> pieces)
+        public static string Draw(Rect area, Vector2Int gridSize, IReadOnlyList<Vector2Int> chassis, IReadOnlyList<PartSnapshot> parts, IReadOnlyDictionary<string, PieceData> pieces)
         {
             if (gridSize.x <= 0 || gridSize.y <= 0)
             {
@@ -48,8 +48,8 @@ namespace PvpStats
             {
                 foreach (PartSnapshot part in parts)
                 {
-                    pieces.TryGetValue(part.PieceId, out WagonPartData data);
-                    bool plank = data != null && data.Kind == EWagonPartKind.Plank;
+                    pieces.TryGetValue(part.PieceId, out PieceData data);
+                    bool plank = data != null && data.Kind == EPieceKind.Plank;
                     if (plank != planks)
                     {
                         continue;
@@ -81,7 +81,7 @@ namespace PvpStats
         /// <param name="plank">판자인지</param>
         /// <param name="mouse">마우스 위치</param>
         /// <returns>마우스가 이 기물 위에 있는지</returns>
-        private static bool DrawPart(Vector2 origin, float cell, PartSnapshot part, WagonPartData data, bool plank, Vector2 mouse)
+        private static bool DrawPart(Vector2 origin, float cell, PartSnapshot part, PieceData data, bool plank, Vector2 mouse)
         {
             IReadOnlyList<Vector2Int> cells = data != null ? data.GetCells(part.Rotation) : new[] { Vector2Int.zero };
             Color color = plank ? PLANK_COLOR : data != null ? GradeStyle.GetColor(data.Grade) : UNKNOWN_COLOR;

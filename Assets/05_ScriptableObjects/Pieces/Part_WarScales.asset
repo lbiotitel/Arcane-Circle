@@ -75,7 +75,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280821
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 6
@@ -86,7 +86,7 @@ MonoBehaviour:
         isGrowing: 0
         condition: 3
     - rid: 5861278334631280822
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 23

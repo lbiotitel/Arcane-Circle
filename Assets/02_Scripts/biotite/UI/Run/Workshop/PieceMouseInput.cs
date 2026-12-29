@@ -1,14 +1,14 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
     // 마우스 끌기·우클릭을 기물 들기·회전·놓기·꺼내기로 바꾼다
     public class PieceMouseInput : IPieceInput
     {
-        private readonly WagonLayout layout;
+        private readonly CastleLayout layout;
         private readonly PieceCarrier pieceCarrier;
 
         private readonly CastleBoardView board;
@@ -31,7 +31,7 @@ namespace UISystem
         /// <param name="hand">창고 블록 줄</param>
         /// <param name="shopUI">상점 창</param>
         /// <param name="dragThreshold">끌기로 보는 포인터 이동 (화면 픽셀)</param>
-        public PieceMouseInput(WagonLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI, float dragThreshold)
+        public PieceMouseInput(CastleLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI, float dragThreshold)
         {
             this.layout = layout;
             this.pieceCarrier = pieceCarrier;

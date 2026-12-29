@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -22,7 +22,7 @@ namespace UISystem
         /// <param name="siege">적 기물·성에 준 피해</param>
         /// <param name="unit">적 병사에게 준 피해</param>
         /// <param name="most">가장 많이 준 기물의 피해 합계</param>
-        public void Show(WagonPartData data, double siege, double unit, double most)
+        public void Show(PieceData data, double siege, double unit, double most)
         {
             icon.sprite = data.Icon;
             nameText.text = data.DisplayName;

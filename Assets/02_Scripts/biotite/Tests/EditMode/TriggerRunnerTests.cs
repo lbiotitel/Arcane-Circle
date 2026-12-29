@@ -5,7 +5,7 @@ using Items;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 using Object = UnityEngine.Object;
 
 namespace RunSystem.Tests
@@ -37,8 +37,8 @@ namespace RunSystem.Tests
         }
 
         private readonly List<Object> created = new List<Object>();
-        private WagonLayout player;
-        private WagonLayout enemy;
+        private CastleLayout player;
+        private CastleLayout enemy;
         private TriggerRunner runner;
         private RecordEffect effect;
 
@@ -46,8 +46,8 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            player = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), new EffectBank());
-            enemy = new WagonLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), player.EffectBank);
+            player = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), new EffectBank());
+            enemy = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), player.EffectBank);
             runner = new TriggerRunner(new DuelEventQueue());
             effect = new RecordEffect();
         }
@@ -65,7 +65,7 @@ namespace RunSystem.Tests
         public void Tick_PlankOwner_ReactsAndTargetsOnlyOnTop()
         {
             PlacedPart plank = Place(player, 2, 2, new TriggerAbility(ETrigger.Struck, ETriggerSide.Ours, ENeighborArea.OnTop, 1, ENeighborArea.OnTop, effect));
-            SetField(plank.Data, "kind", EWagonPartKind.Plank);
+            SetField(plank.Data, "kind", EPieceKind.Plank);
             PlacedPart onTop = Place(player, 2, 2);
             PlacedPart beside = Place(player, 3, 2);
             Begin();
@@ -282,12 +282,38 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, fired.Calls);
         }
 
+        // 줄을 설 때 내는 능력도 다시 발동하지만 줄 선 병사에게 주는 것은 한 번만 낸다
+        [TestCase(false, 2)]
+        [TestCase(true, 1)]
+        public void Replay_LinedUpAbility_SkipsUnitTargeted(bool isUnitTargeted, int expected)
+        {
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Star, new ReplayStartEffect()));
+            TriggerAbility linedUp = new TriggerAbility(ETrigger.LinedUp, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect);
+            SetField(linedUp, "isUnitTargeted", isUnitTargeted);
+            Place(player, 2, 1, linedUp);
+            Begin();
+            Raise(ETrigger.LinedUp, EDuelSide.Player, null, 1);
+            Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
+            Assert.AreEqual(expected, effect.Calls);
+        }
+
+        // 효과를 내면 그 능력과 받은 대상을 알린다
+        [Test]
+        public void Apply_ShownAbility_RaisesApplied()
+        {
+            List<PlacedPart> owners = new List<PlacedPart>();
+            runner.OnApplied += (ability, context) => owners.Add(context.Owner);
+            PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect));
+            Begin();
+            CollectionAssert.AreEqual(new[] { owner }, owners);
+        }
+
         // 횟수 채우기는 우리 편 그 종류 기물의 횟수만 채운다
         [Test]
         public void Charge_FillsCountOfOwnKind()
         {
             AdvanceCountEffect charge = new AdvanceCountEffect();
-            SetField(charge, "kind", EWagonPartKind.Turret);
+            SetField(charge, "kind", EPieceKind.Turret);
             SetField(charge, "amount", 2d);
             RecordEffect foe = new RecordEffect();
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, charge, 1));
@@ -432,7 +458,7 @@ namespace RunSystem.Tests
         {
             BarracksPieceData data = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(data);
-            SetField(data, "kind", EWagonPartKind.Barracks);
+            SetField(data, "kind", EPieceKind.Barracks);
             PlacedPart part = new PlacedPart(data, new Vector2Int(1, 1), 0);
             ((List<PlacedPart>)player.Placed).Add(part);
             player.EffectBank.Open(part);
@@ -440,7 +466,7 @@ namespace RunSystem.Tests
         }
 
         // 조립 모델의 기물마다 몸을 만들어 한쪽을 준비한다
-        private DuelTeam Team(EDuelSide side, WagonLayout layout, params TriggerAbility[] traits)
+        private DuelTeam Team(EDuelSide side, CastleLayout layout, params TriggerAbility[] traits)
         {
             List<PartBody> bodies = new List<PartBody>();
             foreach (PlacedPart part in layout.Placed)
@@ -667,7 +693,7 @@ namespace RunSystem.Tests
         public void Begin_FourSquadEffects_KeepsHighestGrades()
         {
             PlacedPart squad = Place(player, 0, 0);
-            SetField(squad.Data, "kind", EWagonPartKind.Barracks);
+            SetField(squad.Data, "kind", EPieceKind.Barracks);
             EItemGrade[] grades = { EItemGrade.Normal, EItemGrade.Legend, EItemGrade.Rare, EItemGrade.Unique };
             List<RecordEffect> effects = new List<RecordEffect>();
             for (int i = 0; i < grades.Length; i++)
@@ -789,7 +815,7 @@ namespace RunSystem.Tests
             stats.AddStat(new ResourceStat(EStatType.Hp, maxHp));
             stats.AddStat(new ModifierStat(EStatType.HealTaken, 1d));
             typeof(Combat.Entity).GetProperty(nameof(Combat.Entity.Stats)).SetValue(unit, stats);
-            PlacedPart squad = new PlacedPart(ScriptableObject.CreateInstance<WagonPartData>(), Vector2Int.zero, 0);
+            PlacedPart squad = new PlacedPart(ScriptableObject.CreateInstance<PieceData>(), Vector2Int.zero, 0);
             created.Add(squad.Data);
             player.EffectBank.Open(squad);
             typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(unit, squad);
@@ -851,17 +877,17 @@ namespace RunSystem.Tests
         }
 
         // 기물의 가격을 정한다
-        private static void SetPrice(WagonPartData data, int price)
+        private static void SetPrice(PieceData data, int price)
         {
             typeof(ItemData).GetField("price", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, price);
         }
 
         // 능력을 가진 한 칸 기물을 만들어 놓는다
-        private PlacedPart Place(WagonLayout layout, int x, int y, params TriggerAbility[] abilities)
+        private PlacedPart Place(CastleLayout layout, int x, int y, params TriggerAbility[] abilities)
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             created.Add(data);
-            SetField(data, "kind", EWagonPartKind.Turret);
+            SetField(data, "kind", EPieceKind.Turret);
             SetField(data, "abilities", new List<TriggerAbility>(abilities));
             SetField(data, "stars", PieceStarsTests.Cross());
             PlacedPart part = new PlacedPart(data, new Vector2Int(x, y), 0);
@@ -879,7 +905,7 @@ namespace RunSystem.Tests
         // 기물의 비공개 필드를 채운다
         private static void SetField(object target, string name, object value)
         {
-            (target is WagonPartData ? typeof(WagonPartData) : target.GetType()).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
+            (target is PieceData ? typeof(PieceData) : target.GetType()).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
         }
     }
 }

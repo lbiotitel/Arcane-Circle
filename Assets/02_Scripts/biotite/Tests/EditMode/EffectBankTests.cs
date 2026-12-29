@@ -4,7 +4,7 @@ using System.Reflection;
 using NUnit.Framework;
 using Stats;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -13,7 +13,7 @@ namespace RunSystem.Tests
     {
         private readonly List<Object> created = new List<Object>();
         private EffectBank effectBank;
-        private WagonLayout layout;
+        private CastleLayout layout;
 
         // 은행 하나를 쓰는 빈 성을 만든다
         [SetUp]
@@ -33,7 +33,7 @@ namespace RunSystem.Tests
 
         // 두 성의 기물이 은행 하나에 함께 들어간다
         [Test]
-        public void Open_TwoWagons_ShareOneBank()
+        public void Open_TwoCastles_ShareOneBank()
         {
             Place(layout, 2, 2);
             Place(NewLayout(), 2, 2);
@@ -77,7 +77,7 @@ namespace RunSystem.Tests
         [Test]
         public void Close_Board_RemovesOnlyItsAccounts()
         {
-            WagonLayout enemy = NewLayout();
+            CastleLayout enemy = NewLayout();
             PlacedPart mine = Place(layout, 2, 2);
             Place(enemy, 2, 2);
             effectBank.Of(mine).StatBoosts.AddRunBoost(Attack());
@@ -103,24 +103,24 @@ namespace RunSystem.Tests
         }
 
         // 같은 은행을 쓰는 빈 3×3 성을 만든다
-        private WagonLayout NewLayout()
+        private CastleLayout NewLayout()
         {
-            return new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), effectBank);
+            return new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), effectBank);
         }
 
         // 한 칸 기물을 그 칸에 놓는다
-        private PlacedPart Place(WagonLayout target, int x, int y)
+        private PlacedPart Place(CastleLayout target, int x, int y)
         {
             Assert.IsTrue(target.TryRestore(NewPiece(), new Vector2Int(x, y), 0));
             return target.Placed[target.Placed.Count - 1];
         }
 
         // 한 칸 기물을 만든다
-        private WagonPartData NewPiece()
+        private PieceData NewPiece()
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             created.Add(data);
-            typeof(WagonPartData).GetField("kind", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, EWagonPartKind.Armor);
+            typeof(PieceData).GetField("kind", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, EPieceKind.Armor);
             return data;
         }
 

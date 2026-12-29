@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using RunSystem;
-using WagonSystem;
+using CastleSystem;
 
 namespace Sim
 {
@@ -23,7 +23,7 @@ namespace Sim
 
         /// <summary>산 기물을 적는다.</summary>
         /// <param name="piece">산 기물</param>
-        public void Buy(WagonPartData piece)
+        public void Buy(PieceData piece)
         {
             Bought.Add(piece.Id);
             GoldSpent += piece.Price;
@@ -32,7 +32,7 @@ namespace Sim
         /// <summary>판 기물을 적는다.</summary>
         /// <param name="piece">판 기물</param>
         /// <param name="gold">받은 골드</param>
-        public void Sell(WagonPartData piece, double gold)
+        public void Sell(PieceData piece, double gold)
         {
             Sold.Add(piece.Id);
             SoldGold += gold;

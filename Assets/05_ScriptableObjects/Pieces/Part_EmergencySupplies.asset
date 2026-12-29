@@ -82,7 +82,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631281205
-      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 21

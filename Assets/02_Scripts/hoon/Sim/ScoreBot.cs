@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using RunSystem;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace Sim
 {
@@ -42,7 +42,7 @@ namespace Sim
         public void PlayPrep(RunContext context, PrepLog log)
         {
             int round = context.Record.Round;
-            WagonLayout scratch = Scratch(context);
+            CastleLayout scratch = Scratch(context);
             PlaceStored(context, scratch, round, log);
             int rerolls = 0;
             for (int i = 0; i < MAX_ACTIONS; i++)
@@ -68,10 +68,10 @@ namespace Sim
         /// <summary>진짜 배치를 바꾸지 않고 따져 보려고, 놓인 기물을 그대로 놓은 복사본 배치를 만든다.</summary>
         /// <param name="context">지금 판 묶음</param>
         /// <returns>복사본 배치</returns>
-        private static WagonLayout Scratch(RunContext context)
+        private static CastleLayout Scratch(RunContext context)
         {
-            WagonLayout scratch = context.WagonData.CreateLayout(new EffectBank());
-            WagonSnapshot snapshot = new WagonSnapshot();
+            CastleLayout scratch = context.CastleData.CreateLayout(new EffectBank());
+            CastleSnapshot snapshot = new CastleSnapshot();
             snapshot.Capture(context.Layout);
             int lost = snapshot.Restore(scratch, context.Pieces);
             if (lost > 0)
@@ -86,9 +86,9 @@ namespace Sim
         /// <param name="scratch">복사본 배치</param>
         /// <param name="round">지금 판</param>
         /// <param name="log">이번 준비 기록</param>
-        private void PlaceStored(RunContext context, WagonLayout scratch, int round, PrepLog log)
+        private void PlaceStored(RunContext context, CastleLayout scratch, int round, PrepLog log)
         {
-            WagonLayout layout = context.Layout;
+            CastleLayout layout = context.Layout;
             for (int i = layout.Storage.Count - 1; i >= 0; i--)
             {
                 StoredPart stored = layout.Storage[i];
@@ -111,13 +111,13 @@ namespace Sim
         /// <param name="round">지금 판</param>
         /// <param name="current">지금 점수</param>
         /// <returns>가장 좋은 사기, 없으면 Gain 0</returns>
-        private Plan BestBuy(RunContext context, WagonLayout scratch, int round, double current)
+        private Plan BestBuy(RunContext context, CastleLayout scratch, int round, double current)
         {
             Plan best = new Plan { Offer = -1, Ratio = double.MinValue };
-            IReadOnlyList<WagonPartData> offers = context.Shop.Offers;
+            IReadOnlyList<PieceData> offers = context.Shop.Offers;
             for (int i = 0; i < offers.Count; i++)
             {
-                WagonPartData offer = offers[i];
+                PieceData offer = offers[i];
                 if (offer == null || offer.Price > context.Shop.Gold || !eval.TryBestSpot(scratch, offer, round, out Vector2Int position, out int rotation, out double score))
                 {
                     continue;
@@ -138,14 +138,14 @@ namespace Sim
         /// <param name="round">지금 판</param>
         /// <param name="current">지금 점수</param>
         /// <returns>가장 좋은 바꾸기, 없으면 Gain 0</returns>
-        private Plan BestReplace(RunContext context, WagonLayout scratch, int round, double current)
+        private Plan BestReplace(RunContext context, CastleLayout scratch, int round, double current)
         {
             Plan best = new Plan { Offer = -1, Ratio = double.MinValue };
             List<int> blocked = new List<int>();
-            IReadOnlyList<WagonPartData> offers = context.Shop.Offers;
+            IReadOnlyList<PieceData> offers = context.Shop.Offers;
             for (int i = 0; i < offers.Count; i++)
             {
-                if (offers[i] != null && offers[i].Kind != EWagonPartKind.Plank && !eval.TryBestSpot(scratch, offers[i], round, out _, out _, out _))
+                if (offers[i] != null && offers[i].Kind != EPieceKind.Plank && !eval.TryBestSpot(scratch, offers[i], round, out _, out _, out _))
                 {
                     blocked.Add(i);
                 }
@@ -157,14 +157,14 @@ namespace Sim
             foreach (PlacedPart weak in Weakest(scratch, round, current))
             {
                 double gold = RunShop.GetSellPrice(weak.Data, weak.Growth);
-                WagonPartData data = weak.Data;
+                PieceData data = weak.Data;
                 Vector2Int home = weak.Position;
                 int homeTurn = weak.Rotation;
                 int growth = weak.Growth;
                 scratch.TryRemove(weak);
                 foreach (int i in blocked)
                 {
-                    WagonPartData offer = offers[i];
+                    PieceData offer = offers[i];
                     double cost = offer.Price - gold;
                     if (offer.Price > context.Shop.Gold + gold || !eval.TryBestSpot(scratch, offer, round, out Vector2Int position, out int rotation, out double score))
                     {
@@ -191,12 +191,12 @@ namespace Sim
         /// <param name="round">지금 판</param>
         /// <param name="current">지금 점수</param>
         /// <returns>약한 순서로 몇 개</returns>
-        private List<PlacedPart> Weakest(WagonLayout scratch, int round, double current)
+        private List<PlacedPart> Weakest(CastleLayout scratch, int round, double current)
         {
             List<(PlacedPart part, double loss)> losses = new List<(PlacedPart part, double loss)>();
             foreach (PlacedPart part in new List<PlacedPart>(scratch.Placed))
             {
-                if (part.Data.Kind == EWagonPartKind.Plank || part.Data.IsTower || !scratch.Board.CanLift(part))
+                if (part.Data.Kind == EPieceKind.Plank || part.Data.IsTower || !scratch.Board.CanLift(part))
                 {
                     continue;
                 }
@@ -232,10 +232,10 @@ namespace Sim
         /// <param name="plan">고른 행동</param>
         /// <param name="log">이번 준비 기록</param>
         /// <returns>다 했는지</returns>
-        private static bool Apply(RunContext context, WagonLayout scratch, Plan plan, PrepLog log)
+        private static bool Apply(RunContext context, CastleLayout scratch, Plan plan, PrepLog log)
         {
             RunShop shop = context.Shop;
-            WagonLayout layout = context.Layout;
+            CastleLayout layout = context.Layout;
             if (plan.Sell != null)
             {
                 PlacedPart real = FindTwin(layout, plan.Sell);
@@ -247,7 +247,7 @@ namespace Sim
                 log.Sell(plan.Sell.Data, gold);
                 scratch.TryRemove(plan.Sell);
             }
-            WagonPartData piece = shop.Offers[plan.Offer];
+            PieceData piece = shop.Offers[plan.Offer];
             if (!shop.TryBuy(plan.Offer))
             {
                 return false;
@@ -265,11 +265,11 @@ namespace Sim
         /// <param name="context">지금 판 묶음</param>
         /// <param name="scratch">복사본 배치</param>
         /// <param name="round">지금 판</param>
-        private void Improve(RunContext context, WagonLayout scratch, int round)
+        private void Improve(RunContext context, CastleLayout scratch, int round)
         {
             foreach (PlacedPart part in new List<PlacedPart>(scratch.Placed))
             {
-                if (part.Data.Kind == EWagonPartKind.Plank || !scratch.Board.CanLift(part))
+                if (part.Data.Kind == EPieceKind.Plank || !scratch.Board.CanLift(part))
                 {
                     continue;
                 }
@@ -289,7 +289,7 @@ namespace Sim
         /// <param name="layout">진짜 배치</param>
         /// <param name="part">복사본 기물</param>
         /// <returns>진짜 기물, 없으면 null</returns>
-        private static PlacedPart FindTwin(WagonLayout layout, PlacedPart part)
+        private static PlacedPart FindTwin(CastleLayout layout, PlacedPart part)
         {
             foreach (PlacedPart real in layout.Placed)
             {

@@ -18,7 +18,6 @@ namespace Combat
         public bool IsDead => Hp <= 0d;
         public virtual Transform TargetPoint => transform;   // 단일 투사체가 날아가 맞힐 지점
         public virtual Transform CastPoint => null;          // 스킬이 나가는 손, null이면 발밑 + 스킬 데이터의 시작 오프셋
-        public virtual float BodyRadius => 0f;               // 몸 둘레 반지름 (m), 노리는 쪽이 거리에서 뺀다
         protected virtual double DamageTakenRate => 1d;      // 받는 피해 배율 (부식)
         public Vector3 Position => transform.position;
         public bool IsTargetable => !IsDead && gameObject.activeInHierarchy;

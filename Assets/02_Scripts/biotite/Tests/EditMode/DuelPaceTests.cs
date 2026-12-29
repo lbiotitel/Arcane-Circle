@@ -2,36 +2,29 @@ using NUnit.Framework;
 
 namespace RunSystem.Tests
 {
-    // 대결이 길어질수록 세지고 반드시 끝나는 규칙
+    // 대결이 길어져도 반드시 끝나는 규칙
     public class DuelPaceTests
     {
-        // 10초까지는 그대로고 그 뒤 1초마다 5%p씩 커진다
+        // 45초가 지나야 불타기 시작하고 1초마다 1.1배가 된다
         [TestCase(0f, 1d)]
-        [TestCase(10f, 1d)]
-        [TestCase(30f, 2d)]
-        [TestCase(40f, 2.5d)]
-        public void GetDamageScale_ByClock_GrowsAfterTenSeconds(float clock, double expected)
+        [TestCase(45f, 1d)]
+        [TestCase(46f, 1.1d)]
+        [TestCase(47f, 1.21d)]
+        public void GetRage_ByClock_GrowsAfterStart(float clock, double expected)
         {
-            Assert.AreEqual(expected, DuelController.GetDamageScale(clock), 0.0001d);
+            const double TOLERANCE = 0.0001d;
+            Assert.AreEqual(expected, DuelController.GetRage(clock), TOLERANCE);
         }
 
-        // 45초가 지나야 닳기 시작한다
-        [TestCase(0f, 0)]
-        [TestCase(45.5f, 0)]
-        [TestCase(46f, 1)]
-        [TestCase(50f, 5)]
-        public void GetWearCount_ByClock_StartsAfterLimit(float clock, int expected)
+        // 성벽이 더 남은 쪽이 이기고, 같으면 더 많이 쓰러뜨린 쪽이 이긴다
+        [TestCase(0.5d, 0d, 9, 0, EDuelOutcome.Win)]
+        [TestCase(0.2d, 0.6d, 0, 9, EDuelOutcome.Lose)]
+        [TestCase(0d, 0d, 3, 5, EDuelOutcome.Win)]
+        [TestCase(1d, 1d, 5, 3, EDuelOutcome.Lose)]
+        [TestCase(1d, 1d, 4, 4, EDuelOutcome.Draw)]
+        public void Decide_ByWallThenLostUnits_PicksWinner(double playerWall, double enemyWall, int playerLost, int enemyLost, EDuelOutcome expected)
         {
-            Assert.AreEqual(expected, DuelController.GetWearCount(clock));
-        }
-
-        // 1분 안에 최대 체력보다 많이 닳는다
-        [Test]
-        public void GetWearRatio_WithinMinute_ExceedsFullHp()
-        {
-            double total = 0d;
-            for (int i = 1; i <= DuelController.GetWearCount(60f); i++) total += DuelController.GetWearRatio(i);
-            Assert.Greater(total, 1d);
+            Assert.AreEqual(expected, DuelController.Decide(playerWall, enemyWall, playerLost, enemyLost));
         }
     }
 }

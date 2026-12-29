@@ -59,7 +59,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.2000000476837158
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -79,7 +79,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 79
+      baseValue: 54.79999923706055
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -95,6 +95,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 8
+  reinforceGap: 12
   unitAnimator: {fileID: 22100000, guid: 1511c312c74e4034da91ee93164bfd65, type: 2}
   unitMove: 0
   attackLayer: 1

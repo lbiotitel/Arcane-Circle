@@ -44,7 +44,7 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 896868bf0589591458243c9d8032dda0
-    m_Address: Data/Run/WagonData
+    m_Address: Data/Run/CastleData
     m_ReadOnly: 0
     m_SerializedLabels:
     - RunScene
@@ -59,14 +59,14 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 94ab9bbb1f9dee0428880fcec741a24e
-    m_Address: Data/Run/WagonVisual
+    m_Address: Data/Run/CastleVisual
     m_ReadOnly: 0
     m_SerializedLabels:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: 9eae8c170b716b144be50174431b7a33
-    m_Address: Data/Run/EnemyWagons
+    m_Address: Data/Run/EnemyCastles
     m_ReadOnly: 0
     m_SerializedLabels:
     - RunScene

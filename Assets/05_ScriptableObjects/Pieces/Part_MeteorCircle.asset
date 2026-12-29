@@ -93,19 +93,19 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 30
+      baseValue: 8.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 2.6
   role: 0
+  attackLayer: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278334631281136
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -118,6 +118,6 @@ MonoBehaviour:
         place: 4
         damageMultiplier: 6
         radius: 2
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 0.68

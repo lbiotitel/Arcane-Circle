@@ -3,7 +3,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -36,7 +36,7 @@ namespace UISystem
         /// <param name="blocks">구역 글, 아이콘 설명은 맨 뒤 (병사 구역은 옆 상자에 그린다)</param>
         public void Show(EffectAccount account, string sub, IReadOnlyList<TooltipBlock> blocks)
         {
-            WagonPartData data = account.Part.Data;
+            PieceData data = account.Part.Data;
             nameText.text = data.DisplayName;
             nameText.color = corners.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
             subText.text = sub;

@@ -8,7 +8,7 @@ using Stats;
 using TMPro;
 using UnityEngine;
 
-namespace WagonSystem
+namespace CastleSystem
 {
     // 모델 씬: 기물 데이터를 모두 불러와 종족마다 한 줄로 늘어놓고, 막사 옆에는 과녁을 때리는 병사를, 포탑 앞에는 과녁을 둔다
     public class ModelShowcase : MonoBehaviour
@@ -26,7 +26,7 @@ namespace WagonSystem
         private const string MODEL_SPRITE = "Model";   // 병사 프리팹의 그림 자식 이름
         private const string MODEL_HAND = "Hand";      // 병사 프리팹의 공격 VFX가 나오는 자식 이름
 
-        private static readonly EWagonPartKind[] KindOrder = { EWagonPartKind.Turret, EWagonPartKind.Barracks, EWagonPartKind.Armor, EWagonPartKind.Support, EWagonPartKind.Engine, EWagonPartKind.Rune, EWagonPartKind.Cargo, EWagonPartKind.Plank };
+        private static readonly EPieceKind[] KindOrder = { EPieceKind.Turret, EPieceKind.Barracks, EPieceKind.Armor, EPieceKind.Support, EPieceKind.Engine, EPieceKind.Rune, EPieceKind.Cargo, EPieceKind.Plank };
 
         [SerializeField] private TMP_FontAsset labelFont;
         [SerializeField] private GameObject unitPrefab;   // 전투 병사 프리팹, 그림(Model)만 복사한다
@@ -56,7 +56,7 @@ namespace WagonSystem
             await resources.LoadAsync(Defines.Resource.Label.PIECE_BOOK);
             loaded = true;
             if (this == null) return;
-            Layout(resources.GetAll<WagonPartData>());
+            Layout(resources.GetAll<PieceData>());
         }
 
         #endregion
@@ -65,14 +65,14 @@ namespace WagonSystem
 
         /// <summary>상점 기물과 타워를 종족마다 한 줄, 줄 안은 타워 → 종류 → 등급 순으로 놓는다.</summary>
         /// <param name="pieces">불러온 기물</param>
-        private void Layout(List<WagonPartData> pieces)
+        private void Layout(List<PieceData> pieces)
         {
             pieces.RemoveAll(piece => piece.IsShopExcluded && !piece.IsTower);
             pieces.Sort(Compare);
             int row = -1;
             EFaction? faction = null;
             float x = 0f;
-            foreach (WagonPartData piece in pieces)
+            foreach (PieceData piece in pieces)
             {
                 if (piece.Faction != faction)
                 {
@@ -93,7 +93,7 @@ namespace WagonSystem
         /// <param name="a">기물</param>
         /// <param name="b">기물</param>
         /// <returns>순서</returns>
-        private static int Compare(WagonPartData a, WagonPartData b)
+        private static int Compare(PieceData a, PieceData b)
         {
             int order = a.Faction.CompareTo(b.Faction);
             if (order == 0) order = b.IsTower.CompareTo(a.IsTower);
@@ -106,7 +106,7 @@ namespace WagonSystem
         /// <param name="piece">기물</param>
         /// <param name="position">기물 가운데 자리</param>
         /// <param name="width">기물 좌우 폭 (m)</param>
-        private void PlacePiece(WagonPartData piece, Vector3 position, float width)
+        private void PlacePiece(PieceData piece, Vector3 position, float width)
         {
             Transform root = new GameObject(piece.Id).transform;
             root.SetParent(transform, false);
@@ -123,7 +123,7 @@ namespace WagonSystem
         /// <param name="piece">기물</param>
         /// <param name="width">좌우 폭 (m)</param>
         /// <returns>상자</returns>
-        private static Transform Placeholder(Transform root, WagonPartData piece, float width)
+        private static Transform Placeholder(Transform root, PieceData piece, float width)
         {
             Transform box = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
             box.SetParent(root, false);

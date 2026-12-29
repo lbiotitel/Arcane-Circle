@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using SceneSystem;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 // Bootstrap 씬 진입점, Managers 초기화가 끝나면 첫 씬을 additive로 쌓는다
 public class Bootstrapper : MonoBehaviour

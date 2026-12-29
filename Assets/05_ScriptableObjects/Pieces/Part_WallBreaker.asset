@@ -111,7 +111,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 26
+      baseValue: 8
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -123,7 +123,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280942
-      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         condition: 2
         status: 0
@@ -134,7 +134,7 @@ MonoBehaviour:
           value: 1
         max: 0
     - rid: 5861278334631280943
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -151,7 +151,7 @@ MonoBehaviour:
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14
     - rid: 5861278334631280944
-      type: {class: InflictStatusEffect, ns: WagonSystem, asm: Game}
+      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

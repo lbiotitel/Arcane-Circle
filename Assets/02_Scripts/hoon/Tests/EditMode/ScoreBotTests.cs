@@ -4,15 +4,15 @@ using NUnit.Framework;
 using RunSystem;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace Sim.Tests
 {
     // 배치 점수(합체 짝·이웃 연결·골드 기물·빈 칸)와 점수형 봇이 실제 기물 데이터로 사고 놓는지 테스트
     public class ScoreBotTests
     {
-        private List<WagonPartData> pieces;
-        private WagonData wagonData;
+        private List<PieceData> pieces;
+        private CastleData castleData;
         private RunMapData map;
         private BoardEval eval;
         private ScoreWeights weights;
@@ -21,8 +21,8 @@ namespace Sim.Tests
         [OneTimeSetUp]
         public void LoadAssets()
         {
-            pieces = LoadAll<WagonPartData>();
-            wagonData = LoadAll<WagonData>()[0];
+            pieces = LoadAll<PieceData>();
+            castleData = LoadAll<CastleData>()[0];
             map = LoadAll<RunMapData>()[0];
             weights = ScoreWeights.Default;
             eval = new BoardEval(PieceValues.FromPrices(pieces), weights, map.Fusions);
@@ -32,8 +32,8 @@ namespace Sim.Tests
         [Test]
         public void Score_TouchingFusionPair_AddsFusionWeight()
         {
-            (WagonPartData a, WagonPartData b) = FindPlainPair();
-            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
+            (PieceData a, PieceData b) = FindPlainPair();
+            CastleLayout layout = castleData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, a, out PlacedPart placedA));
 
             double touching = ScoreWith(layout, b, placedA, true);
@@ -46,8 +46,8 @@ namespace Sim.Tests
         [Test]
         public void TryBestSpot_PrefersFusionPartner()
         {
-            (WagonPartData a, WagonPartData b) = FindPlainPair();
-            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
+            (PieceData a, PieceData b) = FindPlainPair();
+            CastleLayout layout = castleData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, a, out PlacedPart placedA));
 
             Assert.IsTrue(eval.TryBestSpot(layout, b, 1, out Vector2Int position, out int rotation, out _));
@@ -60,9 +60,9 @@ namespace Sim.Tests
         [Test]
         public void Score_GoldPiece_WorthMoreEarly()
         {
-            WagonPartData gold = pieces.Find(piece => piece.RoundGold > 0f && piece.Passives.Count == 0 && piece.Kind != EWagonPartKind.Plank);
+            PieceData gold = pieces.Find(piece => piece.RoundGold > 0f && piece.Passives.Count == 0 && piece.Kind != EPieceKind.Plank);
             Assume.That(gold, Is.Not.Null, "판마다 골드를 주는 기물이 없음");
-            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
+            CastleLayout layout = castleData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, gold, out _));
 
             double early = eval.Score(layout, 1);
@@ -75,7 +75,7 @@ namespace Sim.Tests
         [Test]
         public void Score_EmptyDeck_SpaceCapped()
         {
-            WagonLayout layout = wagonData.CreateLayout(new EffectBank());
+            CastleLayout layout = castleData.CreateLayout(new EffectBank());
             Assume.That(BoardEval.CountDeck(layout, out _), Is.GreaterThan(weights.SpaceCap));
 
             Assert.AreEqual(weights.Space * weights.SpaceCap, eval.Score(layout, 1), 1e-6d);
@@ -86,7 +86,7 @@ namespace Sim.Tests
         public void PlayPrep_SeveralRounds_SpendsAndPlaces()
         {
             FactionData faction = LoadAll<FactionData>().Find(data => data.Starters.Count > 0);
-            RunContext context = new RunContext { Map = map, WagonData = wagonData, Pieces = pieces, Layout = wagonData.CreateLayout(new EffectBank()), Wallet = new CurrencyContainer() };
+            RunContext context = new RunContext { Map = map, CastleData = castleData, Pieces = pieces, Layout = castleData.CreateLayout(new EffectBank()), Wallet = new CurrencyContainer() };
             context.Deck = new RunDeck(pieces, map);
             context.Layout.Reset(context.Deck.Begin(faction));
             context.Shop = new RunShop(context.Deck, context.Wallet, context.Layout);
@@ -132,13 +132,13 @@ namespace Sim.Tests
 
         /// <summary>규칙·골드가 없는 1칸 재료 둘로 된 합체 짝을 찾는다 (점수 차이가 합체에서만 나게).</summary>
         /// <returns>두 재료</returns>
-        private (WagonPartData a, WagonPartData b) FindPlainPair()
+        private (PieceData a, PieceData b) FindPlainPair()
         {
             foreach (FusionRecipe recipe in map.Fusions)
             {
-                foreach (WagonPartData a in recipe.Materials)
+                foreach (PieceData a in recipe.Materials)
                 {
-                    foreach (WagonPartData b in recipe.Materials)
+                    foreach (PieceData b in recipe.Materials)
                     {
                         if (recipe.Matches(a, b) && IsPlain(a) && IsPlain(b))
                         {
@@ -154,9 +154,9 @@ namespace Sim.Tests
         /// <summary>규칙·골드가 없는 1칸 기물인지 본다.</summary>
         /// <param name="piece">기물</param>
         /// <returns>단순한 기물인지</returns>
-        private static bool IsPlain(WagonPartData piece)
+        private static bool IsPlain(PieceData piece)
         {
-            return piece.Passives.Count == 0 && piece.RoundGold == 0f && piece.GetCells(0).Count == 1 && piece.Kind != EWagonPartKind.Plank && !piece.IsTower;
+            return piece.Passives.Count == 0 && piece.RoundGold == 0f && piece.GetCells(0).Count == 1 && piece.Kind != EPieceKind.Plank && !piece.IsTower;
         }
 
         /// <summary>기물을 놓을 수 있는 첫 칸에 놓는다.</summary>
@@ -164,7 +164,7 @@ namespace Sim.Tests
         /// <param name="piece">기물</param>
         /// <param name="placed">놓인 기물</param>
         /// <returns>놓았는지</returns>
-        private static bool PlaceFirst(WagonLayout layout, WagonPartData piece, out PlacedPart placed)
+        private static bool PlaceFirst(CastleLayout layout, PieceData piece, out PlacedPart placed)
         {
             placed = null;
             for (int x = 0; x < layout.GridSize.x; x++)
@@ -187,7 +187,7 @@ namespace Sim.Tests
         /// <param name="other">기준 기물</param>
         /// <param name="touching">맞닿게 놓을지</param>
         /// <returns>점수</returns>
-        private double ScoreWith(WagonLayout layout, WagonPartData piece, PlacedPart other, bool touching)
+        private double ScoreWith(CastleLayout layout, PieceData piece, PlacedPart other, bool touching)
         {
             for (int x = 0; x < layout.GridSize.x; x++)
             {

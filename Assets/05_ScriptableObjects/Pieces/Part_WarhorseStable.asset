@@ -98,7 +98,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280915
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 19
@@ -109,7 +109,7 @@ MonoBehaviour:
         isGrowing: 0
         condition: 0
     - rid: 5861278334631280916
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -122,6 +122,6 @@ MonoBehaviour:
         place: 3
         damageMultiplier: 1.5
         radius: 0.8
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 0.4

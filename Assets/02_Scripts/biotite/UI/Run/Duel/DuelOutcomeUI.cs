@@ -118,11 +118,11 @@ namespace UISystem
                 .Join(Fall(rightHalf, 1f));
         }
 
-        /// <summary>두 부대가 함께 쓰러져 비긴 결과를 띄운다, 트로피와 생명은 그대로다.</summary>
+        /// <summary>두 성벽이 함께 무너져 비긴 결과를 띄운다, 트로피와 생명은 그대로다.</summary>
         /// <param name="record">지금 성적</param>
         public void ShowDraw(RunRecord record)
         {
-            Open("무승부", DrawColor, "두 부대가 함께 쓰러졌다", "다음", true);
+            Open("무승부", DrawColor, "두 성벽이 함께 무너졌다", "다음", true);
             SetChanges(string.Empty, string.Empty);
             DrawTrophies(record.Trophies);
         }

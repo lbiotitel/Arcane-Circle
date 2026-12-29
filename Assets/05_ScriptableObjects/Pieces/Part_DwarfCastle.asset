@@ -91,7 +91,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 25
+      baseValue: 8
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -106,14 +106,14 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 0
   role: 0
+  attackLayer: 0
   isTower: 1
   references:
     version: 2
     RefIds:
     - rid: 5861278334631280797
-      type: {class: ShieldEffect, ns: WagonSystem, asm: Game}
+      type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 1
@@ -124,4 +124,3 @@ MonoBehaviour:
           unit: 0
           max: 0
         amount: 10
-        isSourceTargeted: 0

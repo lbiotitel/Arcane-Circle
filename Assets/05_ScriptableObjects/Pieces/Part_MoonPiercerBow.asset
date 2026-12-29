@@ -97,18 +97,19 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 32
+      baseValue: 9
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
   role: 1
+  attackLayer: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278334631280860
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -126,7 +127,7 @@ MonoBehaviour:
         isWholeRun: 1
         max: 0
     - rid: 5861278334631280861
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

@@ -18,7 +18,7 @@ namespace Pvp
         /// <summary>배치 문서 이름을 만든다 (판·트로피마다 하나, 같으면 덮어쓴다).</summary>
         /// <param name="entry">배치 한 줄</param>
         /// <returns>플레이어_버전_판_트로피</returns>
-        public static string WagonId(WagonEntry entry)
+        public static string CastleId(CastleEntry entry)
         {
             return $"{entry.PlayerId}_{entry.Version}_{entry.Round}_{entry.Trophies}";
         }
@@ -42,10 +42,10 @@ namespace Pvp
         }
 
         /// <summary>배치 문서를 통째로 쓰는 쓰기 JSON을 만든다.</summary>
-        /// <param name="name">문서 전체 이름 (projects/.../documents/wagons/id)</param>
+        /// <param name="name">문서 전체 이름 (projects/.../documents/castles/id)</param>
         /// <param name="entry">배치 한 줄</param>
         /// <returns>쓰기 JSON</returns>
-        public static string ToWagonWrite(string name, WagonEntry entry)
+        public static string ToCastleWrite(string name, CastleEntry entry)
         {
             return "{\"update\":{\"name\":" + Quote(name) + "," + ToDocument(entry).Substring(1) + "}";
         }
@@ -94,7 +94,7 @@ namespace Pvp
         /// <summary>배치 한 줄을 Firestore 문서 JSON으로 바꾼다.</summary>
         /// <param name="entry">배치 한 줄</param>
         /// <returns>문서 JSON</returns>
-        public static string ToDocument(WagonEntry entry)
+        public static string ToDocument(CastleEntry entry)
         {
             Document document = new Document
             {
@@ -195,9 +195,9 @@ namespace Pvp
         /// <summary>runQuery 응답에서 배치 줄들을 읽는다.</summary>
         /// <param name="response">응답 JSON</param>
         /// <returns>배치 줄 목록, 읽을 수 없으면 빈 목록</returns>
-        public static List<WagonEntry> ParseQuery(string response)
+        public static List<CastleEntry> ParseQuery(string response)
         {
-            List<WagonEntry> entries = new List<WagonEntry>();
+            List<CastleEntry> entries = new List<CastleEntry>();
             if (string.IsNullOrEmpty(response))
             {
                 return entries;
@@ -225,7 +225,7 @@ namespace Pvp
                 {
                     continue;
                 }
-                entries.Add(new WagonEntry(fields.playerId.stringValue, fields.nickname?.stringValue, fields.version.stringValue, round, trophies, (float)fields.rand.doubleValue, fields.json.stringValue));
+                entries.Add(new CastleEntry(fields.playerId.stringValue, fields.nickname?.stringValue, fields.version.stringValue, round, trophies, (float)fields.rand.doubleValue, fields.json.stringValue));
             }
             return entries;
         }

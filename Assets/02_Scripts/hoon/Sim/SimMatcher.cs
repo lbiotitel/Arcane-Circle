@@ -9,8 +9,8 @@ namespace Sim
     // 시뮬레이션 매칭: 봇들이 올린 배치를 메모리에 모으고 서버와 같은 규칙(OpponentPicker)으로 상대를 고른다
     public class SimMatcher
     {
-        private readonly List<WagonEntry> pool = new List<WagonEntry>();
-        private readonly Dictionary<string, int> indexByKey = new Dictionary<string, int>();   // WagonEntry.Key → pool 칸 (같은 판·트로피는 덮어쓴다)
+        private readonly List<CastleEntry> pool = new List<CastleEntry>();
+        private readonly Dictionary<string, int> indexByKey = new Dictionary<string, int>();   // CastleEntry.Key → pool 칸 (같은 판·트로피는 덮어쓴다)
         private readonly HashSet<string> facedPlayers = new HashSet<string>();
         private readonly HashSet<string> facedEntries = new HashSet<string>();
         private readonly Random random;
@@ -42,7 +42,7 @@ namespace Sim
         /// <param name="trophies">트로피 수</param>
         public void Upload(string json, int round, int trophies)
         {
-            WagonEntry entry = new WagonEntry(BotId, "", Application.version, round, trophies, (float)random.NextDouble(), json);
+            CastleEntry entry = new CastleEntry(BotId, "", Application.version, round, trophies, (float)random.NextDouble(), json);
             if (indexByKey.TryGetValue(entry.Key, out int index))
             {
                 pool[index] = entry;
@@ -59,12 +59,12 @@ namespace Sim
         public void FindOpponent(int round, int trophies, Action<string> found)
         {
             LastOpponentId = "";
-            WagonEntry fallback = null;
+            CastleEntry fallback = null;
             foreach (int searchRound in OpponentPicker.SearchRounds(round))
             {
                 List<int> range = OpponentPicker.TrophyRange(searchRound, trophies);
-                List<WagonEntry> entries = pool.FindAll(entry => entry.Round == searchRound && range.Contains(entry.Trophies));
-                WagonEntry picked = OpponentPicker.Pick(entries, BotId, trophies, facedPlayers, facedEntries, random);
+                List<CastleEntry> entries = pool.FindAll(entry => entry.Round == searchRound && range.Contains(entry.Trophies));
+                CastleEntry picked = OpponentPicker.Pick(entries, BotId, trophies, facedPlayers, facedEntries, random);
                 if (picked != null)
                 {
                     found(Face(picked));
@@ -78,7 +78,7 @@ namespace Sim
         /// <summary>고른 배치를 이번 상대로 기억한다.</summary>
         /// <param name="entry">고른 배치</param>
         /// <returns>배치 JSON</returns>
-        private string Face(WagonEntry entry)
+        private string Face(CastleEntry entry)
         {
             LastOpponentId = entry.PlayerId;
             facedPlayers.Add(entry.PlayerId);

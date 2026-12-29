@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using GameInput;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -22,7 +22,7 @@ namespace UISystem
         private static readonly Vector2Int[] steps = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
         private readonly InputManager inputManager;
-        private readonly WagonLayout layout;
+        private readonly CastleLayout layout;
         private readonly PieceCarrier pieceCarrier;
 
         private readonly CastleBoardView board;
@@ -45,7 +45,7 @@ namespace UISystem
         /// <param name="board">3D 조립판</param>
         /// <param name="hand">창고 블록 줄</param>
         /// <param name="shopUI">상점 창</param>
-        public PiecePadInput(InputManager inputManager, WagonLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
+        public PiecePadInput(InputManager inputManager, CastleLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
         {
             this.inputManager = inputManager;
             this.layout = layout;
@@ -121,6 +121,7 @@ namespace UISystem
             else if (inputManager.WasPressed(EPadButton.PreviousZone)) ChangeZone(-1);
             else if (inputManager.WasPressed(EPadButton.NextZone)) ChangeZone(1);
             else if (inputManager.WasPressed(EPadButton.Reroll)) shopUI.Reroll();
+            else if (inputManager.WasPressed(EPadButton.Confirm) && zone == EZone.Board && hovered == null) ExpandLand();
             else if (inputManager.WasPressed(EPadButton.Confirm)) Lift(hovered);
             else if (inputManager.WasPressed(EPadButton.Turn)) TakeOutOrBuy(hovered);
             else if (inputManager.WasPressed(EPadButton.Lock) && zone == EZone.Shop) shopUI.ToggleLock(block);
@@ -143,6 +144,14 @@ namespace UISystem
             if (zone == EZone.Shop) shopUI.SetHeld(block.Tag);
             zone = EZone.Board;
             ClampCarried();
+        }
+
+        /// <summary>고른 칸이 땅 바로 옆이면 확장권을 써서 그쪽으로 땅을 넓힌다.</summary>
+        private void ExpandLand()
+        {
+            RectInt land = layout.Board.Land;
+            Vector2Int side = cell - Vector2Int.Max(land.min, Vector2Int.Min(cell, land.max - Vector2Int.one));
+            if (side.sqrMagnitude == 1) layout.TryExpand(side);
         }
 
         /// <summary>조립판이면 고른 기물을 창고로 꺼내고, 상점이면 바로 사서 창고에 넣는다.</summary>

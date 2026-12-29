@@ -3,7 +3,7 @@ using NUnit.Framework;
 using Pvp;
 using Sim;
 using UnityEditor;
-using WagonSystem;
+using CastleSystem;
 
 namespace PvpStats.Tests
 {
@@ -16,20 +16,20 @@ namespace PvpStats.Tests
         private const int DUELS = 4000;
         private const int SIDE = 6;
 
-        private List<WagonPartData> pool;
-        private Dictionary<string, WagonPartData> byId;
+        private List<PieceData> pool;
+        private Dictionary<string, PieceData> byId;
 
         /// <summary>판자가 아닌 실제 기물 20개(가격이 섞이게)를 고른다.</summary>
         [OneTimeSetUp]
         public void LoadAssets()
         {
-            pool = new List<WagonPartData>();
-            byId = new Dictionary<string, WagonPartData>();
+            pool = new List<PieceData>();
+            byId = new Dictionary<string, PieceData>();
             Dictionary<int, int> perPrice = new Dictionary<int, int>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece == null || piece.Kind == EWagonPartKind.Plank || piece.Price <= 0)
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (piece == null || piece.Kind == EPieceKind.Plank || piece.Price <= 0)
                 {
                     continue;
                 }
@@ -48,8 +48,8 @@ namespace PvpStats.Tests
         private List<DuelRow> MakeDuels()
         {
             System.Random random = new System.Random(7);
-            WagonPartData strong = pool[0];
-            WagonPartData rare = pool[pool.Count - 1];
+            PieceData strong = pool[0];
+            PieceData rare = pool[pool.Count - 1];
             List<DuelRow> rows = new List<DuelRow>();
             for (int i = 0; i < DUELS; i++)
             {
@@ -58,8 +58,8 @@ namespace PvpStats.Tests
                 double z = TRUE_B;
                 for (int j = 0; j < SIDE; j++)
                 {
-                    WagonPartData a = pool[random.Next(pool.Count - 1)];
-                    WagonPartData b = pool[random.Next(pool.Count - 1)];
+                    PieceData a = pool[random.Next(pool.Count - 1)];
+                    PieceData b = pool[random.Next(pool.Count - 1)];
                     mine.Add(a.Id);
                     theirs.Add(b.Id);
                     z += TRUE_K * (a.Price - b.Price) + (a == strong ? STRONG_BONUS : 0d) - (b == strong ? STRONG_BONUS : 0d);
@@ -106,8 +106,8 @@ namespace PvpStats.Tests
                 double z = 0d;
                 for (int j = 0; j < SIDE; j++)
                 {
-                    WagonPartData a = pool[random.Next(pool.Count)];
-                    WagonPartData b = pool[random.Next(pool.Count)];
+                    PieceData a = pool[random.Next(pool.Count)];
+                    PieceData b = pool[random.Next(pool.Count)];
                     mine.Add(a.Id);
                     theirs.Add(b.Id);
                     z += TRUE_K * (a.Price - b.Price);
@@ -128,13 +128,13 @@ namespace PvpStats.Tests
         public void Book_SaveLoadAndApply()
         {
             string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "values_test_" + System.Guid.NewGuid().ToString("N") + ".json");
-            WagonPartData learnedPiece = pool[0];
-            WagonPartData other = pool[1];
-            WagonPartData plank = null;
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData"))
+            PieceData learnedPiece = pool[0];
+            PieceData other = pool[1];
+            PieceData plank = null;
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
-                WagonPartData piece = AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece != null && piece.Kind == EWagonPartKind.Plank)
+                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (piece != null && piece.Kind == EPieceKind.Plank)
                 {
                     plank = piece;
                     break;
@@ -145,7 +145,7 @@ namespace PvpStats.Tests
             book.Save(path);
 
             PieceValueBook loaded = PieceValueBook.Load(path);
-            PieceValues values = PieceValues.FromBook(loaded, new List<WagonPartData> { learnedPiece, other, plank });
+            PieceValues values = PieceValues.FromBook(loaded, new List<PieceData> { learnedPiece, other, plank });
             System.IO.File.Delete(path);
 
             Assert.AreEqual("시험", loaded.Source);

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Study
 {
-    // 자리표: 어떤 기물이 어느 칸에 있는지 적고 쪽지 두 장을 붙인다 (실제: WagonSystem.PlacedPart)
+    // 자리표: 어떤 기물이 어느 칸에 있는지 적고 쪽지 두 장을 붙인다 (실제: CastleSystem.PlacedPart)
     public class PlacedPart
     {
         public string Name { get; }

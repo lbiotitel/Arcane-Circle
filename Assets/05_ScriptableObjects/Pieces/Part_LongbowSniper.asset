@@ -15,7 +15,7 @@ MonoBehaviour:
   id: longbow_sniper
   displayName: "\uC7A5\uAD81 \uC800\uACA9\uD0D1"
   grade: 1
-  description: "\uC0AC\uAC70\uB9AC +8 ; 3\uCD08 \uB3D9\uC548 \uC3D8\uC9C0 \uC54A\uC558\uC73C\uBA74:
+  description: "\uC0AC\uAC70\uB9AC +1 ; 3\uCD08 \uB3D9\uC548 \uC3D8\uC9C0 \uC54A\uC558\uC73C\uBA74:
     \uB2E4\uC74C \uACF5\uACA9 \uD53C\uD574 +120%"
   price: 4
   prefab: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278118620168761
+    - rid: 5861278350836510624
   abilities: []
   roundGold: 0
   goldEvery: 1
@@ -73,18 +74,19 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 28
+      baseValue: 8
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
   role: 0
+  attackLayer: 0
   isTower: 0
   references:
     version: 2
     RefIds:
     - rid: 5861278118620168761
-      type: {class: AttackBonusPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         condition: 9
         status: 0
@@ -94,3 +96,14 @@ MonoBehaviour:
           modType: 1
           value: 1.2
         max: 0
+    - rid: 5861278350836510624
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        stat:
+          type: 29
+          modType: 0
+          value: 1
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

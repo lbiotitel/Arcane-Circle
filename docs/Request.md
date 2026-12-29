@@ -12,6 +12,15 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] Wagon 이름을 Castle로 바꿈, 성벽 전투로 바뀜 (2026-12-29)
+- 내용: 사용자 승인으로 `Wagon*` 이름을 모두 `Castle*`로 바꿨다. hoon 폴더도 이름만 바꿨고 동작은 그대로다 (`WagonSystem`→`CastleSystem`, `WagonPartData`→`PieceData`, `EWagonPartKind`→`EPieceKind`, `WagonEntry`→`CastleEntry`). Firestore 컬렉션 이름 `wagons`는 저장된 데이터 때문에 그대로 뒀다. 받은 뒤 작업 중인 브랜치에 옛 이름이 있으면 바꿔 달라. 또 승패가 병사 전멸에서 **성벽 파괴**로 바뀌어 대결 시간이 달라지니, 지난 시뮬레이션 기록과 가치표는 새로 뽑아야 한다
+- 관련 파일: `hoon/Pvp`, `hoon/Sim`, `hoon/Editor/PvpStats`
+- 처리: (대기)
+
+### [biotite → hoon] 봇이 토지 확장권을 쓰게, 판자 시험 고치기 (2026-12-29)
+- 내용: 판자 14개를 모두 없앴다. 땅은 3×3에서 시작하고 짝수 판마다 토지 확장권을 1장 받아(`CastleLayout.LandTickets`) `CastleLayout.TryExpand(방향)`으로 한 줄씩 9×9까지 넓힌다. (1) 봇이 기물을 놓기 전에 확장권을 쓰게 해 달라. 쓰지 않으면 끝까지 3×3으로 싸운다. `ScoreBot`이 새로 만드는 시험용 배치는 `CastleSnapshot.Restore`가 땅까지 맞춰 준다. (2) `ValueLearnerTests.Book_SaveLoadAndApply`가 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (3) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다
+- 관련 파일: `hoon/Sim/RunBot.cs`, `hoon/Sim/ScoreBot.cs`, `hoon/Sim/PieceValues.cs`, `hoon/Editor/PvpStats/`, `hoon/Tests/EditMode/ValueLearnerTests.cs`
+
 ### [biotite → hoon] 봇이 별 방향을 모두 시험하게 (2026-12-26)
 - 내용: 이웃 범위(맞닿은·주변 8칸·같은 줄·앞쪽)를 기물마다 그린 별 칸으로 바꿨다. `BoardEval.RotationsOf`가 패시브 없는 기물은 모양이 같은 회전을 건너뛴다. 이제 능력만 있는 기물도 별 칸이 회전을 따라 도니, `piece.Passives.Count == 0` 대신 `piece.GetStars(0, false).Count == 0`일 때만 건너뛰게 바꿔 달라
 - 관련 파일: `hoon/Sim/BoardEval.cs`, `biotite/Gameplay/Wagon/Data/WagonPartData.cs`

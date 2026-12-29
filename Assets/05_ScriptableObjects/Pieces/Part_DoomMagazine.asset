@@ -30,6 +30,7 @@ MonoBehaviour:
   - {x: 2, y: 0}
   - {x: 0, y: 1}
   - {x: 2, y: 1}
+  stars: []
   hp: 50
   stats: []
   passives:
@@ -59,10 +60,9 @@ MonoBehaviour:
     isStatusFiltered: 0
     triggerStatus: 0
     every: 1
-    energyCost: 0
+    countBy: 0
     maxTimes: 1
-    isLimitPerPart: 0
-    isLimitPerUnit: 0
+    limitBy: 0
     condition:
       check: 0
       value: 0
@@ -72,20 +72,27 @@ MonoBehaviour:
       chancePerNeighbor: 0
       goldCost: 0
     delay: 12
+    repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
     isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
     isQuiet: 0
     isAmountBased: 0
     effects:
     - rid: 5861278050403483961
     - rid: 5861278050403483962
   roundGold: 0
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 3346007779622753694, guid: d3f72aceb91c634429c70d3f04de38b6, type: 3}
@@ -93,7 +100,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278050403483961
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -106,11 +113,11 @@ MonoBehaviour:
         place: 1
         damageMultiplier: 20
         radius: 3
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.36
     - rid: 5861278050403483962
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 12
@@ -123,11 +130,11 @@ MonoBehaviour:
         place: 1
         damageMultiplier: 3
         radius: 3
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.36
     - rid: 5861278118620168693
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 35

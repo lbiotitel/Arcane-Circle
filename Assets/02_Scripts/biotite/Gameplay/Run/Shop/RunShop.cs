@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Currencies;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem
 {
@@ -12,20 +12,18 @@ namespace RunSystem
         public const int REROLL_COST = 1;    // 다시 뽑기 비용 (골드)
         private const double SELL_RATE = 0.5d;   // 되팔 때 가격 비율
         private const double DISCOUNT_RATE = 0.5d;   // 할인된 기물의 가격 비율 (소수점 올림)
-        public const int PLANK_GAP = 2;      // 판자 없이 지나갈 수 있는 최대 판 수
 
         private readonly RunDeck deck;
         private readonly CurrencyContainer wallet;
-        private readonly WagonLayout layout;
+        private readonly CastleLayout layout;
 
-        private readonly List<WagonPartData> offers = new List<WagonPartData>(new WagonPartData[OFFER_COUNT]);   // 팔린 칸은 null
+        private readonly List<PieceData> offers = new List<PieceData>(new PieceData[OFFER_COUNT]);   // 팔린 칸은 null
         private readonly int[] prices = new int[OFFER_COUNT];        // 칸마다 파는 값 (할인 반영)
         private readonly bool[] isLocked = new bool[OFFER_COUNT];    // 칸마다 새로 뽑아도 남길지
 
         private int round;   // 지금 진열의 판 번호
-        private int lastPlankRound;   // 판자를 마지막으로 진열한 판
 
-        public IReadOnlyList<WagonPartData> Offers => offers;
+        public IReadOnlyList<PieceData> Offers => offers;
         public double Gold => wallet.Get(ECurrencyType.Gold);
 
         public bool CanReroll => Gold >= REROLL_COST && Array.IndexOf(isLocked, false) >= 0;   // 모두 잠갔으면 뽑을 칸이 없다
@@ -36,30 +34,26 @@ namespace RunSystem
         /// <param name="deck">이번 판 덱</param>
         /// <param name="wallet">지갑</param>
         /// <param name="layout">성 조립</param>
-        public RunShop(RunDeck deck, CurrencyContainer wallet, WagonLayout layout)
+        public RunShop(RunDeck deck, CurrencyContainer wallet, CastleLayout layout)
         {
             this.deck = deck;
             this.wallet = wallet;
             this.layout = layout;
         }
 
-        /// <summary>그 판의 등급 확률로 잠그지 않은 칸을 새로 진열한다 (판자가 오래 안 나왔으면 새 판의 첫 진열에 하나 넣는다).</summary>
+        /// <summary>그 판의 등급 확률로 잠그지 않은 칸을 새로 진열한다.</summary>
         /// <param name="targetRound">판 번호</param>
         public void Roll(int targetRound)
         {
-            bool isNewRound = round != targetRound;
             round = targetRound;
             for (int i = 0; i < OFFER_COUNT; i++) if (!isLocked[i]) SetOffer(i, deck.Draw(round));
-            int lastOpen = Array.LastIndexOf(isLocked, false);
-            if (isNewRound && !HasPlank() && round - lastPlankRound > PLANK_GAP && lastOpen >= 0) SetOffer(lastOpen, deck.DrawPlank(round));
-            if (HasPlank()) lastPlankRound = round;
             OnChanged?.Invoke();
         }
 
         /// <summary>칸에 기물을 놓고 할인할지 뽑아 값을 정한다.</summary>
         /// <param name="index">진열 칸 번호</param>
         /// <param name="piece">기물, 없으면 null</param>
-        private void SetOffer(int index, WagonPartData piece)
+        private void SetOffer(int index, PieceData piece)
         {
             offers[index] = piece;
             if (piece == null) prices[index] = 0;
@@ -91,13 +85,6 @@ namespace RunSystem
             OnChanged?.Invoke();
         }
 
-        /// <summary>지금 진열에 판자가 있는지 본다.</summary>
-        /// <returns>판자가 있는지</returns>
-        private bool HasPlank()
-        {
-            return offers.Exists(piece => piece != null && piece.IsPlank);
-        }
-
         /// <summary>골드를 써서 잠그지 않은 칸을 다시 뽑는다 (모두 잠갔으면 뽑지 않는다).</summary>
         /// <returns>다시 뽑았는지</returns>
         public bool TryReroll()
@@ -113,7 +100,7 @@ namespace RunSystem
         public bool TryBuy(int index)
         {
             if (index < 0 || index >= offers.Count || offers[index] == null) return false;
-            WagonPartData piece = offers[index];
+            PieceData piece = offers[index];
             if (!wallet.TrySpend(ECurrencyType.Gold, prices[index])) return false;
             offers[index] = null;
             isLocked[index] = false;
@@ -126,7 +113,7 @@ namespace RunSystem
         /// <param name="piece">기물</param>
         /// <param name="growth">성장 횟수 (놓을 때 1)</param>
         /// <returns>골드 (소수점 버림)</returns>
-        public static double GetSellPrice(WagonPartData piece, int growth = 1)
+        public static double GetSellPrice(PieceData piece, int growth = 1)
         {
             double grown = 0d;
             foreach (PassiveAbility passive in piece.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect is SellPriceGrowthPassiveEffect sell) grown += sell.Gold * (growth - 1);

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -17,8 +17,8 @@ namespace UISystem
     // 기물을 들고, 돌리고, 옮기고, 놓는다 (무엇으로 조작하는지는 모른다)
     public class PieceCarrier
     {
-        private readonly WagonLayout layout;
-        private readonly WagonController wagonController;
+        private readonly CastleLayout layout;
+        private readonly CastleController castleController;
         private readonly IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
 
         private readonly CastleBoardView board;
@@ -31,7 +31,7 @@ namespace UISystem
 
         private EDropTarget target;
 
-        public WagonPartData Data { get; private set; }    // 든 기물, 들지 않았으면 null
+        public PieceData Data { get; private set; }    // 든 기물, 들지 않았으면 null
         public PlacedPart Placed { get; private set; }     // 성에서 든 기물, 창고·상점 기물이면 null
         public bool IsCarrying => Data != null;
 
@@ -43,15 +43,15 @@ namespace UISystem
 
         /// <summary>다룰 모델과 놓을 곳들을 받는다.</summary>
         /// <param name="layout">성 조립 모델</param>
-        /// <param name="wagonController">성 모형</param>
+        /// <param name="castleController">성 모형</param>
         /// <param name="fusions">합체 목록</param>
         /// <param name="board">3D 조립판</param>
         /// <param name="hand">창고 블록 줄</param>
         /// <param name="shopUI">상점 창</param>
-        public PieceCarrier(WagonLayout layout, WagonController wagonController, IReadOnlyList<FusionRecipe> fusions, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
+        public PieceCarrier(CastleLayout layout, CastleController castleController, IReadOnlyList<FusionRecipe> fusions, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
         {
             this.layout = layout;
-            this.wagonController = wagonController;
+            this.castleController = castleController;
             this.fusions = fusions;
             this.board = board;
             this.hand = hand;
@@ -66,7 +66,7 @@ namespace UISystem
         {
             if (!layout.Board.CanLift(part)) return;
             Lift(part.Data, part, -1, false);
-            SetLiftedBody(wagonController.FindBody(part));
+            SetLiftedBody(castleController.FindBody(part));
         }
 
         /// <summary>창고 기물을 든다.</summary>
@@ -79,17 +79,17 @@ namespace UISystem
         /// <summary>상점 진열 기물을 든다 (놓을 때 산다).</summary>
         /// <param name="data">진열 기물</param>
         /// <param name="offerIndex">진열 칸 번호</param>
-        public void LiftOffer(WagonPartData data, int offerIndex)
+        public void LiftOffer(PieceData data, int offerIndex)
         {
             Lift(data, null, offerIndex, true);
         }
 
-        /// <summary>든 기물을 정하고, 합체 짝을 금색으로 보이고, 판자면 빈 칸을 보이고, 우리 기물이면 팔 값을 보인다.</summary>
+        /// <summary>든 기물을 정하고, 합체 짝을 금색으로 보이고, 우리 기물이면 팔 값을 보인다.</summary>
         /// <param name="data">든 기물</param>
         /// <param name="placed">성에서 든 기물, 창고·상점 기물이면 null</param>
         /// <param name="sourceIndex">창고 번호나 진열 칸 번호</param>
         /// <param name="isFromShop">상점 진열 기물인지</param>
-        private void Lift(WagonPartData data, PlacedPart placed, int sourceIndex, bool isFromShop)
+        private void Lift(PieceData data, PlacedPart placed, int sourceIndex, bool isFromShop)
         {
             Data = data;
             Placed = placed;
@@ -101,7 +101,7 @@ namespace UISystem
             IsPlaceable = false;
             OnCarryChanged?.Invoke();
             board.SetFusable(layout.Fusion.GetFusable(data, fusions, placed));
-            board.SetEmptyVisible(data.IsPlank);
+            board.Refresh();
             if (!isOffer) shopUI.ShowSellHint(data, placed != null ? placed.Growth : layout.Storage[index].Growth);
         }
 
@@ -156,12 +156,12 @@ namespace UISystem
         /// <summary>든 기물을 지금 놓을 곳에 따라 팔거나, 창고에 넣거나, 성에서 꺼내거나, 성에 놓는다.</summary>
         public void Drop()
         {
-            WagonPartData data = Data;
+            PieceData data = Data;
             PlacedPart placed = Placed;
             bool isTakingOut = IsTakingOut();
             Release();
             board.SetFusable(null);
-            board.SetEmptyVisible(false);
+            board.Refresh();
             if (target == EDropTarget.Shop) Sell(placed);
             else if (target == EDropTarget.Hand) Store(placed);
             else if (isTakingOut) layout.TryUninstall(placed);
@@ -185,7 +185,7 @@ namespace UISystem
         {
             Release();
             board.SetFusable(null);
-            board.SetEmptyVisible(false);
+            board.Refresh();
             board.HideGhost();
         }
 
@@ -207,7 +207,7 @@ namespace UISystem
         /// <summary>지금 칸에 놓거나 옮긴다 (상점 기물이면 놓을 수 있을 때만 산다).</summary>
         /// <param name="data">들었던 기물</param>
         /// <param name="placed">성에서 든 기물, 창고·상점 기물이면 null</param>
-        private void Place(WagonPartData data, PlacedPart placed)
+        private void Place(PieceData data, PlacedPart placed)
         {
             if (placed != null) layout.TryMove(placed, Cell, Rotation);
             else if (layout.CanPlace(data, Cell, Rotation) && TryTake()) layout.TryInstall(index, Cell, Rotation);

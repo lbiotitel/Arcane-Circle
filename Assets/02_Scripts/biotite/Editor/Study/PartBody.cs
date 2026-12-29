@@ -2,7 +2,7 @@ using System;
 
 namespace Study
 {
-    // 몸: 체력을 들고 맞는다 (실제: WagonSystem.PartBody)
+    // 몸: 체력을 들고 맞는다 (실제: CastleSystem.PartBody)
     public class PartBody
     {
         public PlacedPart Part { get; }   // 이 몸의 자리표

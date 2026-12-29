@@ -89,7 +89,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.2000000476837158
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -109,7 +109,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 49.400001525878906
+      baseValue: 34.29999923706055
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -125,6 +125,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 10
+  reinforceGap: 11
   unitAnimator: {fileID: 22100000, guid: e6774ba5e8087db47a191e78f1d02713, type: 2}
   unitMove: 0
   attackLayer: 1
@@ -134,7 +135,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661711945
-      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

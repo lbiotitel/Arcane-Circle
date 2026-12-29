@@ -1,5 +1,5 @@
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -13,10 +13,10 @@ namespace UISystem
         /// <summary>기물 정보를 그리고 자리 옆에 놓는다.</summary>
         /// <param name="layout">기물이 놓인 성 조립 모델</param>
         /// <param name="part">놓인 기물</param>
-        /// <param name="wagonController">전투 스탯을 읽을 성 모형</param>
-        public void OpenUI(WagonLayout layout, PlacedPart part, WagonController wagonController)
+        /// <param name="castleController">전투 스탯을 읽을 성 모형</param>
+        public void OpenUI(CastleLayout layout, PlacedPart part, CastleController castleController)
         {
-            body.Show(layout.EffectBank.Of(part), PartTooltipText.SubLine(part.Data), PartTooltipText.Blocks(layout, part, wagonController.FindBody(part)?.PartAction?.GetCombatStats()));
+            body.Show(layout.EffectBank.Of(part), PartTooltipText.SubLine(part.Data), PartTooltipText.Blocks(layout, part, castleController.FindBody(part)?.PartAction?.GetCombatStats()));
             Place();
         }
 

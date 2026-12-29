@@ -100,7 +100,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278098295095576
-      type: {class: AdvanceCountEffect, ns: WagonSystem, asm: Game}
+      type: {class: AdvanceCountEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
         kind: 5
         amount: 5
     - rid: 5861278334631281385
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 37

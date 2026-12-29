@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -16,15 +16,15 @@ namespace UISystem
 
         private Camera shot;
         private RenderTexture texture;
-        private WagonController target;
+        private CastleController target;
         private Vector3 offset;   // 처음 잡은 성 위치에서 카메라까지, 이후로는 바꾸지 않는다
 
         /// <summary>성을 비스듬히 내려다보며 찍기 시작한다.</summary>
-        /// <param name="wagonController">찍을 성</param>
+        /// <param name="castleController">찍을 성</param>
         /// <param name="yaw">도는 각도 (도)</param>
-        public void Show(WagonController wagonController, float yaw)
+        public void Show(CastleController castleController, float yaw)
         {
-            target = wagonController;
+            target = castleController;
             if (shot == null) shot = CreateCamera();
             Vector2 size = ((RectTransform)image.transform).rect.size;
             if (texture == null || texture.width != (int)size.x || texture.height != (int)size.y)

@@ -4,7 +4,7 @@ using System.Text;
 using Items;
 using RunSystem;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace EditorTools.PieceSheet
 {
@@ -13,15 +13,16 @@ namespace EditorTools.PieceSheet
     {
         private const char BODY = '■';   // 모양·별 자리 그림에서 몸이 차지하는 칸
         private const char STAR = '★';   // 별 자리 그림의 별 칸
+        private const string DROPPED = "폐지";   // 게임에서 뺀 기물의 상태, 읽지 않고 건너뛴다
 
         private static readonly Dictionary<string, EItemGrade> grades = new Dictionary<string, EItemGrade>
         {
             { "노말", EItemGrade.Normal }, { "레어", EItemGrade.Rare }, { "유니크", EItemGrade.Unique }, { "레전드", EItemGrade.Legend }, { "신화", EItemGrade.Mythic },
         };
-        private static readonly Dictionary<string, EWagonPartKind> kinds = new Dictionary<string, EWagonPartKind>
+        private static readonly Dictionary<string, EPieceKind> kinds = new Dictionary<string, EPieceKind>
         {
-            { "판자", EWagonPartKind.Plank }, { "포탑", EWagonPartKind.Turret }, { "타워", EWagonPartKind.Turret }, { "장갑", EWagonPartKind.Armor }, { "엔진", EWagonPartKind.Engine },
-            { "짐칸", EWagonPartKind.Cargo }, { "지원 장치", EWagonPartKind.Support }, { "룬석", EWagonPartKind.Rune }, { "막사", EWagonPartKind.Barracks },
+            { "판자", EPieceKind.Plank }, { "포탑", EPieceKind.Turret }, { "타워", EPieceKind.Turret }, { "장갑", EPieceKind.Armor }, { "엔진", EPieceKind.Engine },
+            { "짐칸", EPieceKind.Cargo }, { "지원 장치", EPieceKind.Support }, { "룬석", EPieceKind.Rune }, { "막사", EPieceKind.Barracks },
         };
         private static readonly Dictionary<string, EPieceTag> tags = new Dictionary<string, EPieceTag>
         {
@@ -37,10 +38,11 @@ namespace EditorTools.PieceSheet
         public string Name { get; private set; }
         public EItemGrade Grade { get; private set; }
         public bool IsTower { get; private set; }
-        public EWagonPartKind Kind { get; private set; }
+        public EPieceKind Kind { get; private set; }
         public List<EPieceTag> Tags { get; } = new List<EPieceTag>();
         public List<Vector2Int> Shape { get; } = new List<Vector2Int>();   // 왼쪽 위 기준, y는 뒤쪽 (시트 모양의 줄 번호)
         public List<Vector2Int> Stars { get; private set; }                 // 모양과 같은 기준의 별 칸, 시트가 비었거나 잘못됐으면 null
+        public float ReinforceGap { get; private set; }   // 막사의 지원군이 나오는 간격 (초), 비었으면 0
         public int Price { get; private set; }
         public EFaction Faction { get; private set; }
 
@@ -62,7 +64,7 @@ namespace EditorTools.PieceSheet
             {
                 List<string> cells = table[i];
                 string id = Cell(cells, columns, "id");
-                if (string.IsNullOrEmpty(id)) continue;
+                if (string.IsNullOrEmpty(id) || Cell(cells, columns, "상태") == DROPPED) continue;
                 PieceSheetRow row = FromCells(cells, columns, out string error);
                 if (row == null)
                 {
@@ -101,6 +103,7 @@ namespace EditorTools.PieceSheet
             row.Price = (int)ToFloat(Cell(cells, columns, "가격"));
             row.Stats = Cell(cells, columns, "기본 수치");
             row.Effect = Cell(cells, columns, "효과");
+            row.ReinforceGap = ToFloat(Cell(cells, columns, "지원 간격"));
             row.Flying = Cell(cells, columns, "이동") == "공중";
             return row;
         }

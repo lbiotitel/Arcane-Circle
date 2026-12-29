@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 using Stats;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -20,7 +20,7 @@ namespace UISystem
         /// <summary>놓지 않은 기물(상점·창고·도감)의 구역을 만든다.</summary>
         /// <param name="data">기물</param>
         /// <returns>위에서부터 보일 구역</returns>
-        public static List<TooltipBlock> Blocks(WagonPartData data)
+        public static List<TooltipBlock> Blocks(PieceData data)
         {
             List<TooltipBlock> blocks = Effects(data);
             if (!data.IsPlank) blocks.Add(BaseStats(data));
@@ -34,7 +34,7 @@ namespace UISystem
         /// <param name="part">놓인 기물</param>
         /// <param name="combat">전투 스탯, 없으면 null</param>
         /// <returns>위에서부터 보일 구역</returns>
-        public static List<TooltipBlock> Blocks(WagonLayout layout, PlacedPart part, StatContainer combat)
+        public static List<TooltipBlock> Blocks(CastleLayout layout, PlacedPart part, StatContainer combat)
         {
             EffectAccount account = layout.EffectBank.Of(part);
             List<TooltipBlock> blocks = Effects(part.Data, account, layout.Board);
@@ -49,7 +49,7 @@ namespace UISystem
         /// <summary>등급과 종류를 한 줄로 쓴다.</summary>
         /// <param name="data">기물</param>
         /// <returns>예: "레어 · 포탑", 타워는 "오크 · 타워"</returns>
-        public static string SubLine(WagonPartData data)
+        public static string SubLine(PieceData data)
         {
             return data.IsTower ? EquipmentText.TypeName(data) : $"{GradeStyle.GetName(data.Grade)} · {EquipmentText.TypeName(data)}";
         }
@@ -59,14 +59,14 @@ namespace UISystem
         /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
         /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
         /// <returns>조건이 제목인 구역들</returns>
-        public static List<TooltipBlock> Effects(WagonPartData data, EffectAccount account = null, WagonBoard board = null)
+        public static List<TooltipBlock> Effects(PieceData data, EffectAccount account = null, CastleBoard board = null)
         {
             double power = account?.Power ?? 1d;
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             if (data.IsPlank) AddLine(groups, string.Empty, "성 바닥을 넓힌다");
             foreach (StatModifier stat in data.Stats)
             {
-                if (data.Kind == EWagonPartKind.Barracks) AddLine(groups, "소환한 병사", Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
+                if (data.Kind == EPieceKind.Barracks) AddLine(groups, "소환한 병사", Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
                 else AddLine(groups, "성 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
             }
             if (data.RoundGold > 0f) AddLine(groups, "매 판", Highlight($"골드 +{data.RoundGold:0}"));
@@ -82,7 +82,7 @@ namespace UISystem
         /// <param name="blocks">지금까지 만든 구역</param>
         /// <param name="data">기물</param>
         /// <param name="power">수치 배율</param>
-        private static void AddKeywords(List<TooltipBlock> blocks, WagonPartData data, double power = 1d)
+        private static void AddKeywords(List<TooltipBlock> blocks, PieceData data, double power = 1d)
         {
             string shown = string.Empty;
             foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat && block.Kind != ETooltipBlock.Unit) shown += $"{block.Title}\n{block.Body}\n";
@@ -98,12 +98,12 @@ namespace UISystem
         /// <param name="data">기물</param>
         /// <param name="recipes">합체 목록</param>
         /// <returns>예: "+ 군마 마구간 → 철갑 기병대", 없으면 빈 글</returns>
-        public static string Fusions(WagonPartData data, IReadOnlyList<FusionRecipe> recipes)
+        public static string Fusions(PieceData data, IReadOnlyList<FusionRecipe> recipes)
         {
             List<string> lines = new List<string>();
             foreach (FusionRecipe recipe in recipes)
             {
-                List<WagonPartData> others = new List<WagonPartData>(recipe.Materials);
+                List<PieceData> others = new List<PieceData>(recipe.Materials);
                 if (!others.Remove(data)) continue;
                 string color = UnityEngine.ColorUtility.ToHtmlStringRGB(GradeStyle.GetColor(recipe.Result.Grade));
                 lines.Add($"+ {JoinNames(others)} → <color=#{color}>{recipe.Result.DisplayName}</color>");
@@ -115,7 +115,7 @@ namespace UISystem
         /// <param name="data">기물</param>
         /// <param name="recipes">합체 목록</param>
         /// <returns>예: "종자 막사 + 방패 정비공", 없으면 빈 글</returns>
-        public static string Sources(WagonPartData data, IReadOnlyList<FusionRecipe> recipes)
+        public static string Sources(PieceData data, IReadOnlyList<FusionRecipe> recipes)
         {
             List<string> lines = new List<string>();
             foreach (FusionRecipe recipe in recipes) if (recipe.Result == data) lines.Add(JoinNames(recipe.Materials));
@@ -125,10 +125,10 @@ namespace UISystem
         /// <summary>기물 이름을 +로 잇는다.</summary>
         /// <param name="pieces">기물들</param>
         /// <returns>이은 글</returns>
-        private static string JoinNames(IReadOnlyList<WagonPartData> pieces)
+        private static string JoinNames(IReadOnlyList<PieceData> pieces)
         {
             List<string> names = new List<string>();
-            foreach (WagonPartData piece in pieces) names.Add(piece.DisplayName);
+            foreach (PieceData piece in pieces) names.Add(piece.DisplayName);
             return string.Join(" + ", names);
         }
 
@@ -139,19 +139,19 @@ namespace UISystem
         /// <summary>공격·소환과 체력 같은 기본 수치 구역을 만든다.</summary>
         /// <param name="data">기물</param>
         /// <returns>이름과 값 구역</returns>
-        public static TooltipBlock BaseStats(WagonPartData data)
+        public static TooltipBlock BaseStats(PieceData data)
         {
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
             StatRows(names, values, new EffectAccount(new PlacedPart(data, UnityEngine.Vector2Int.zero, 0)), PreviewStats(data));
-            AddRow(names, values, "hp", "전체 체력", $"+{data.Hp:0}");
+            AddRow(names, values, "hp", "성벽 체력", $"+{data.Hp:0}");
             return new TooltipBlock(ETooltipBlock.Stat, "능력치", names.ToString(), values.ToString());
         }
 
         /// <summary>놓기 전 기물의 기본 전투 스탯을 만든다 (포탑은 포탑 스탯, 막사는 병사 스탯 시트의 병사 하나).</summary>
         /// <param name="data">기물</param>
         /// <returns>기본 스탯, 싸우지 않는 기물이면 null</returns>
-        private static StatContainer PreviewStats(WagonPartData data)
+        private static StatContainer PreviewStats(PieceData data)
         {
             StatBlock defaults = Load<DefaultStats>(Defines.Resource.Data.DEFAULT_STATS)?.Stats;
             if (data is TurretPieceData turret) return turret.TurretStats.CreateStats(defaults);
@@ -170,7 +170,7 @@ namespace UISystem
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
             StatRows(names, values, account, combat);
-            AddRow(names, values, "hp", "전체 체력", $"+{account.MaxHp:0.#}");
+            AddRow(names, values, "hp", "성벽 체력", $"+{account.MaxHp:0.#}");
             if (account.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{account.Thorns:0.#}");
             if (account.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{account.Evasion * 100d:0.#}%");
             return new TooltipBlock(ETooltipBlock.Stat, "능력치", names.ToString(), values.ToString());
@@ -249,7 +249,7 @@ namespace UISystem
         /// <param name="data">기물</param>
         /// <param name="power">수치 배율</param>
         /// <returns>예: "화상: 초당 피해 40%", 없으면 빈 글</returns>
-        public static string Statuses(WagonPartData data, double power = 1d)
+        public static string Statuses(PieceData data, double power = 1d)
         {
             List<string> lines = new List<string>();
             foreach (TriggerAbility ability in data.Abilities)
@@ -268,10 +268,10 @@ namespace UISystem
         /// <param name="layout">성 조립 모델</param>
         /// <param name="part">받는 기물</param>
         /// <returns>예: "탄약고: 공격력 +20%", 없으면 빈 글</returns>
-        private static string Received(WagonLayout layout, PlacedPart part)
+        private static string Received(CastleLayout layout, PlacedPart part)
         {
             StringBuilder text = new StringBuilder();
-            foreach ((PlacedPart giver, PassiveAbility passive, WagonBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
+            foreach ((PlacedPart giver, PassiveAbility passive, CastleBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
             foreach (PassiveEffect effect in passive.Effects)
             {
                 if (giver == part || home != layout.Board) continue;   // 자기 효과와 상대가 건 효과는 빼고 이웃이 준 것만
@@ -303,7 +303,7 @@ namespace UISystem
         /// <param name="part">받는 기물</param>
         /// <param name="ability">능력</param>
         /// <returns>걸리는지</returns>
-        private static bool Receives(WagonBoard board, PlacedPart giver, PlacedPart part, TriggerAbility ability)
+        private static bool Receives(CastleBoard board, PlacedPart giver, PlacedPart part, TriggerAbility ability)
         {
             if (AbilityText.TargetsTriggerPart(ability))
                 return ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea != ENeighborArea.Self

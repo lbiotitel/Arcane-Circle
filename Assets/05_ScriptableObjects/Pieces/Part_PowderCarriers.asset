@@ -48,7 +48,44 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278146661712003
-  abilities: []
+  abilities:
+  - trigger: 3
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278350836510672
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -69,7 +106,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.2000000476837158
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -89,7 +126,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 32
+      baseValue: 22.200000762939453
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -105,6 +142,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 10
+  reinforceGap: 10
   unitAnimator: {fileID: 22100000, guid: 4366eab165dc5794f89229bcf5863ceb, type: 2}
   unitMove: 0
   attackLayer: 1
@@ -114,6 +152,23 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278146661712003
-      type: {class: SelfDestructPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: SelfDestructPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         damageRate: 2.5
+    - rid: 5861278350836510672
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 0
+        damageMultiplier: 2.5
+        radius: 1.5
+        knockbackPower: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 0.6

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -11,7 +11,7 @@ namespace UISystem
         private const float ARC_HEIGHT = 0.3f;    // 호 가운데가 더 솟는 높이 (m)
         private const int ARC_POINTS = 9;         // 호를 그리는 점 수
 
-        [SerializeField] private WagonController wagonController;
+        [SerializeField] private CastleController castleController;
         [SerializeField] private LineRenderer linePrefab;   // 호 하나, 색은 프리팹 색을 깜빡인다
         [SerializeField] private ParticleSystem sparks;     // 호 위에서 피어오르는 불티 (월드 공간)
 
@@ -27,14 +27,14 @@ namespace UISystem
         /// <summary>묶음 안에서 맞닿은 재료 짝마다 호를 그린다.</summary>
         /// <param name="layout">성 조립 모델</param>
         /// <param name="groups">합체될 묶음들</param>
-        public void Show(WagonLayout layout, List<List<PlacedPart>> groups)
+        public void Show(CastleLayout layout, List<List<PlacedPart>> groups)
         {
             arcs.Clear();
             foreach (List<PlacedPart> group in groups)
                 for (int i = 0; i < group.Count; i++)
                     for (int j = i + 1; j < group.Count; j++)
                         if (PieceArea.IsTouching(group[i], group[j])) arcs.Add((CenterOf(layout, group[i]), CenterOf(layout, group[j])));
-            while (lines.Count < arcs.Count) lines.Add(Instantiate(linePrefab, wagonController.ModelRoot, false));
+            while (lines.Count < arcs.Count) lines.Add(Instantiate(linePrefab, castleController.ModelRoot, false));
             for (int i = 0; i < lines.Count; i++)
             {
                 bool used = i < arcs.Count;
@@ -68,7 +68,7 @@ namespace UISystem
             for (; sparkBudget >= 1f; sparkBudget -= 1f)
             {
                 int index = Random.Range(0, arcs.Count);
-                emit.position = wagonController.ModelRoot.TransformPoint(Arc(arcs[index], Random.value));
+                emit.position = castleController.ModelRoot.TransformPoint(Arc(arcs[index], Random.value));
                 sparks.Emit(emit, 1);
             }
         }
@@ -77,7 +77,7 @@ namespace UISystem
         /// <param name="layout">성 조립 모델</param>
         /// <param name="part">놓인 기물</param>
         /// <returns>차체 기준 위치</returns>
-        private Vector3 CenterOf(WagonLayout layout, PlacedPart part)
+        private Vector3 CenterOf(CastleLayout layout, PlacedPart part)
         {
             Vector2 center = part.Position + (Vector2)(part.Size - Vector2Int.one) * 0.5f;
             return CastleGrid.CellToLocal(layout, center, CastleGrid.GROUND_TOP + LINK_HEIGHT);

@@ -1,0 +1,9 @@
+# 드워프 땅 한 칸: 평평한 땅에 얼룩만 조금, 칸 사이 틈은 격자가 띄운다
+levels 1
+size 12 1 12
+1 box 0 0 0 11 0 11 granite_dark
+1 box 2 0 2 3 0 2 granite
+1 box 8 0 3 8 0 4 granite
+1 box 5 0 7 6 0 7 granite
+1 box 1 0 9 1 0 9 granite
+1 box 9 0 9 10 0 9 granite

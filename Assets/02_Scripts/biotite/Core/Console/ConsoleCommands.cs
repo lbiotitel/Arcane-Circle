@@ -3,7 +3,7 @@ using System.Globalization;
 using Currencies;
 using RunSystem;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 // 콘솔 명령어 정의, 새 명령어는 Register에 한 줄 추가하고 실행 메서드를 만든다
 public static class ConsoleCommands
@@ -25,8 +25,8 @@ public static class ConsoleCommands
         RunnerController runner = UnityEngine.Object.FindFirstObjectByType<RunnerController>();
         if (runner == null) return "판 진행 중이 아님 (RunScene에서만 쓸 수 있음)";
         RunContext context = runner.Context;
-        HashSet<WagonPartData> given = new HashSet<WagonPartData>();
-        foreach (WagonPartData piece in context.Deck.Pieces)
+        HashSet<PieceData> given = new HashSet<PieceData>();
+        foreach (PieceData piece in context.Deck.Pieces)
             if (piece.Faction == context.Faction && given.Add(piece)) context.Layout.AddToStorage(piece);
         return $"{EquipmentText.FactionName(context.Faction)} 기물 {given.Count}개를 창고에 넣음";
     }

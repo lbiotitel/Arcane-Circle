@@ -4,7 +4,7 @@ using Currencies;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -60,7 +60,7 @@ namespace RunSystem.Tests
         {
             RunShop shop = CreateShop(0.5f);
             shop.Roll(1);
-            WagonPartData piece = shop.Offers[2];
+            PieceData piece = shop.Offers[2];
             int price = shop.PriceOf(2);
             shop.ToggleLock(2);
             for (int i = 0; i < 20; i++) Assert.IsTrue(shop.TryReroll());
@@ -76,7 +76,7 @@ namespace RunSystem.Tests
         {
             RunShop shop = CreateShop(0f);
             shop.Roll(1);
-            WagonPartData piece = shop.Offers[0];
+            PieceData piece = shop.Offers[0];
             shop.ToggleLock(0);
             shop.ToggleLock(0);
             bool changed = false;
@@ -115,22 +115,6 @@ namespace RunSystem.Tests
             Assert.IsNotNull(shop.Offers[0]);
         }
 
-        // 마지막 칸을 잠가도 판자 보장은 다른 칸에 들어간다
-        [Test]
-        public void Roll_LastLocked_StillOffersPlank()
-        {
-            for (int run = 0; run < 20; run++)
-            {
-                RunShop shop = CreateShop(0f);
-                shop.Roll(1);
-                WagonPartData kept = shop.Offers[RunShop.OFFER_COUNT - 1];
-                shop.ToggleLock(RunShop.OFFER_COUNT - 1);
-                shop.Roll(RunShop.PLANK_GAP + 2);
-                Assert.AreSame(kept, shop.Offers[RunShop.OFFER_COUNT - 1]);
-                Assert.IsTrue(shop.Offers.Any(piece => piece != null && piece.IsPlank));
-            }
-        }
-
         // 할인 확률을 정한 오크 상점을 만든다
         private RunShop CreateShop(float discount)
         {
@@ -138,11 +122,11 @@ namespace RunSystem.Tests
             SerializedProperty odds = serialized.FindProperty("gradeOdds");
             for (int i = 0; i < odds.arraySize; i++) odds.GetArrayElementAtIndex(i).FindPropertyRelative("discount").floatValue = discount;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            List<WagonPartData> pieces = new List<WagonPartData>();
-            foreach (string guid in AssetDatabase.FindAssets("t:WagonPartData")) pieces.Add(AssetDatabase.LoadAssetAtPath<WagonPartData>(AssetDatabase.GUIDToAssetPath(guid)));
+            List<PieceData> pieces = new List<PieceData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:PieceData")) pieces.Add(AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid)));
             RunDeck deck = new RunDeck(pieces, map);
             deck.Begin(AssetDatabase.LoadAssetAtPath<FactionData>("Assets/05_ScriptableObjects/Factions/Faction_Orc.asset"));
-            return new RunShop(deck, wallet, new WagonLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank()));
+            return new RunShop(deck, wallet, new CastleLayout(new Vector2Int(3, 3), new RectInt(0, 0, 3, 3), Vector2Int.one, new EffectBank()));
         }
     }
 }

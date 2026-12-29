@@ -31,9 +31,9 @@ namespace Pvp
         /// <param name="quotaId">오늘의 한도 문서 이름</param>
         /// <param name="idToken">출입증</param>
         /// <returns>성공했는지</returns>
-        public async UniTask<bool> WriteWagon(WagonEntry entry, string quotaId, string idToken)
+        public async UniTask<bool> WriteCastle(CastleEntry entry, string quotaId, string idToken)
         {
-            string write = FirestoreFormat.ToWagonWrite(Name(FirestoreFormat.COLLECTION, FirestoreFormat.WagonId(entry)), entry);
+            string write = FirestoreFormat.ToCastleWrite(Name(FirestoreFormat.COLLECTION, FirestoreFormat.CastleId(entry)), entry);
             return await Commit(write, quotaId, idToken);
         }
 
@@ -69,7 +69,7 @@ namespace Pvp
         /// <param name="idToken">출입증</param>
         /// <param name="token">취소 토큰</param>
         /// <returns>찾은 줄, 실패하면 빈 목록</returns>
-        public async UniTask<List<WagonEntry>> Query(string version, int round, IReadOnlyList<int> trophies, float from, string idToken, CancellationToken token)
+        public async UniTask<List<CastleEntry>> Query(string version, int round, IReadOnlyList<int> trophies, float from, string idToken, CancellationToken token)
         {
             string response = await PvpHttp.Send(documentsUrl + ":runQuery", UnityWebRequest.kHttpVerbPOST, FirestoreFormat.ToQuery(version, round, trophies, from, LIMIT), JSON, idToken, token);
             return FirestoreFormat.ParseQuery(response);

@@ -28,8 +28,6 @@ MonoBehaviour:
   takenStat: 0
   modifiers: []
   flags: 16
-  isMovingOnBreak: 0
-  movePick: 0
   hasCombo: 0
   comboWith: 0
   comboDamageRate: 1

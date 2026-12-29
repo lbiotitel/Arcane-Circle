@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using GameInput;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -12,6 +12,7 @@ namespace UISystem
         [SerializeField] private CastleBoardView board;   // 3D 조립판 (칸 변환·타일·유령)
         [SerializeField] private RunShopUI shopUI;       // 기물을 놓으면 팔 상점 창
         [SerializeField] private FusionLinkView fusionLinks;   // 합체될 재료를 잇는 선
+        [SerializeField] private LandExpandUI landExpandUI;    // 토지 확장권으로 땅을 넓히는 버튼
 
         [SerializeField, Min(1f)] private float dragThreshold = 8f;   // 놓인 기물을 끌기로 보는 포인터 이동 (화면 픽셀)
         private PieceCarrier pieceCarrier;
@@ -30,9 +31,9 @@ namespace UISystem
 
         private PlacedPart linkedPart;   // 효과 표시를 띄운 기물 (든 중이면 놓을 자리의 임시 기물), 없으면 null
 
-        private WagonLayout layout;
+        private CastleLayout layout;
         private IReadOnlyList<FusionRecipe> fusions;   // 합체 목록
-        private WagonController wagonController;
+        private CastleController castleController;
 
         #region 준비와 정리
 
@@ -81,16 +82,17 @@ namespace UISystem
         /// <param name="target">성 조립 모델</param>
         /// <param name="castleModel">성 모형 (툴팁의 전투 스탯)</param>
         /// <param name="recipes">합체 목록</param>
-        public void Bind(WagonLayout target, WagonController castleModel, IReadOnlyList<FusionRecipe> recipes)
+        public void Bind(CastleLayout target, CastleController castleModel, IReadOnlyList<FusionRecipe> recipes)
         {
             fusions = recipes;
-            wagonController = castleModel;
+            castleController = castleModel;
             if (layout != null) layout.OnChanged -= Refresh;
             layout = target;
             layout.OnChanged += Refresh;
             board.Bind(layout);
+            landExpandUI.Bind(layout);
             pieceMouseInput?.Unbind();
-            pieceCarrier = new PieceCarrier(layout, wagonController, fusions, board, hand, shopUI);
+            pieceCarrier = new PieceCarrier(layout, castleController, fusions, board, hand, shopUI);
             pieceCarrier.OnCarryChanged += HandleCarryChanged;
             pieceMouseInput = new PieceMouseInput(layout, pieceCarrier, board, hand, shopUI, dragThreshold);
             piecePadInput = new PiecePadInput(Managers.Input, layout, pieceCarrier, board, hand, shopUI);
@@ -125,6 +127,7 @@ namespace UISystem
             linkedPart = null;
             hoverPart = null;   // 떠 있는 툴팁은 다음 프레임에 새 값으로 다시 쓴다
             board.Refresh();
+            landExpandUI.Refresh();
             RefreshStorage();
             ShowFusions();
         }
@@ -224,7 +227,7 @@ namespace UISystem
         /// <summary>툴팁에 쓸 것이 있는 기물인지 확인한다 (효과 없는 판자는 뺀다).</summary>
         /// <param name="data">기물</param>
         /// <returns>쓸 것이 있는지</returns>
-        private static bool HasInfo(WagonPartData data)
+        private static bool HasInfo(PieceData data)
         {
             return !data.IsPlank || data.Passives.Count > 0 || data.Abilities.Count > 0 || data.Stats.Count > 0 || data.RoundGold > 0f;
         }
@@ -235,7 +238,7 @@ namespace UISystem
         {
             if (tooltip == null) tooltip = Managers.UI.Popup.Open<PartTooltipUI>();
             tooltip.Pointer = pieceInput.TooltipPosition;
-            tooltip.OpenUI(layout, part, wagonController);
+            tooltip.OpenUI(layout, part, castleController);
         }
 
         /// <summary>떠 있는 툴팁을 닫는다.</summary>
@@ -252,7 +255,7 @@ namespace UISystem
 
         /// <summary>마우스를 올린 상점·창고 기물과 맞닿으면 합체하는 놓인 기물을 금색으로 알린다.</summary>
         /// <param name="data">마우스를 올린 기물, 벗어났으면 null</param>
-        private void HandlePieceHovered(WagonPartData data)
+        private void HandlePieceHovered(PieceData data)
         {
             if (pieceCarrier.IsCarrying) return;
             linkedPart = null;
@@ -280,7 +283,7 @@ namespace UISystem
         /// <summary>든 기물을 지금 칸에 놓았을 때의 효과를 미리 보인다 (놓을 수 없으면 지운다).</summary>
         private void ShowCarryLinks()
         {
-            WagonPartData data = pieceCarrier.Data;
+            PieceData data = pieceCarrier.Data;
             Vector2Int cell = pieceCarrier.Cell;
             int rotation = pieceCarrier.Rotation;
             if (!pieceCarrier.IsPlaceable) ShowLinks(null);

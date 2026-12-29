@@ -123,7 +123,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631281378
-      type: {class: ChangeHpEffect, ns: WagonSystem, asm: Game}
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -136,7 +136,7 @@ MonoBehaviour:
         amount: 0
         ratio: 0.01
     - rid: 5861278334631281379
-      type: {class: ActNowEffect, ns: WagonSystem, asm: Game}
+      type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

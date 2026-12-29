@@ -3,11 +3,11 @@ using RunSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
-    // 준비 화면 왼쪽 위에 우리 성의 종족 얼굴·이름, 라운드·승리(트로피)·생명(하트), 골드·부대 체력을 보인다 (PrepState가 직접 부른다)
+    // 준비 화면 왼쪽 위에 우리 성의 종족 얼굴·이름, 라운드·승리(트로피)·생명(하트), 골드를 보인다 (PrepState가 직접 부른다)
     public class CastleInfoUI : MonoBehaviour
     {
         [SerializeField] private Image factionFace;
@@ -18,22 +18,18 @@ namespace UISystem
         [SerializeField] private TMP_Text heartText;
 
         [SerializeField] private TMP_Text goldText;
-        [SerializeField] private TMP_Text hpText;
 
-        private Castle castle;
-        private WagonLayout layout;
+        private CastleLayout layout;
         private CurrencyContainer wallet;
 
         /// <summary>판 성적과 우리 성의 지금 값을 그리고 기물이나 골드가 바뀔 때마다 다시 그린다.</summary>
         /// <param name="faction">종족</param>
-        /// <param name="playerCastle">우리 성 전투 개체</param>
         /// <param name="playerLayout">우리 성 조립 모델</param>
         /// <param name="purse">지갑</param>
         /// <param name="record">판 성적</param>
-        public void Show(FactionData faction, Castle playerCastle, WagonLayout playerLayout, CurrencyContainer purse, RunRecord record)
+        public void Show(FactionData faction, CastleLayout playerLayout, CurrencyContainer purse, RunRecord record)
         {
             Hide();
-            castle = playerCastle;
             layout = playerLayout;
             wallet = purse;
             layout.OnChanged += Refresh;
@@ -79,11 +75,10 @@ namespace UISystem
             if (type == ECurrencyType.Gold) Refresh();
         }
 
-        /// <summary>골드와 체력을 다시 쓴다.</summary>
+        /// <summary>골드를 다시 쓴다.</summary>
         private void Refresh()
         {
             goldText.text = $"{wallet.Get(ECurrencyType.Gold):0}";
-            hpText.text = $"{castle.MaxHp:0}";
         }
     }
 }

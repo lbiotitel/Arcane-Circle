@@ -1,6 +1,6 @@
 using NUnit.Framework;
 using Stats;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {

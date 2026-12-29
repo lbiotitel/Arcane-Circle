@@ -5,7 +5,7 @@ using Items;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -24,9 +24,9 @@ namespace UISystem
         [SerializeField] private RectTransform kindRow;
         [SerializeField] private RectTransform gradeRow;
         [SerializeField] private Button filterTemplate;   // 꺼 둔 거르기 버튼 원본 (자식에 글 하나)
-        private readonly List<(TMP_Text label, EWagonPartKind? kind)> kindFilters = new List<(TMP_Text label, EWagonPartKind? kind)>();
+        private readonly List<(TMP_Text label, EPieceKind? kind)> kindFilters = new List<(TMP_Text label, EPieceKind? kind)>();
         private readonly List<(TMP_Text label, EItemGrade? grade)> gradeFilters = new List<(TMP_Text label, EItemGrade? grade)>();
-        private EWagonPartKind? kind;   // 고른 종류, null이면 전체
+        private EPieceKind? kind;   // 고른 종류, null이면 전체
         private EItemGrade? grade;      // 고른 등급, null이면 전체
 
         [SerializeField] private ScrollRect scroll;
@@ -55,12 +55,12 @@ namespace UISystem
 
         /// <summary>기물을 종류·등급·이름 순서로 늘어놓고 창을 연다.</summary>
         /// <param name="pieces">보일 기물 전부</param>
-        public void Show(IEnumerable<WagonPartData> pieces)
+        public void Show(IEnumerable<PieceData> pieces)
         {
             root.SetActive(true);
             HideTooltip();
-            List<WagonPartData> sorted = pieces.OrderBy(piece => piece.Kind).ThenBy(piece => piece.Grade).ThenBy(piece => piece.DisplayName, StringComparer.Ordinal).ToList();
-            foreach (WagonPartData piece in sorted) cells.Add(CreateCell(piece));
+            List<PieceData> sorted = pieces.OrderBy(piece => piece.Kind).ThenBy(piece => piece.Grade).ThenBy(piece => piece.DisplayName, StringComparer.Ordinal).ToList();
+            foreach (PieceData piece in sorted) cells.Add(CreateCell(piece));
             if (kindFilters.Count == 0) BuildFilters(sorted);
             kind = null;
             grade = null;
@@ -85,7 +85,7 @@ namespace UISystem
         /// <summary>기물 칸 하나를 만든다.</summary>
         /// <param name="piece">기물</param>
         /// <returns>만든 칸</returns>
-        private PieceBookCell CreateCell(WagonPartData piece)
+        private PieceBookCell CreateCell(PieceData piece)
         {
             PieceBookCell cell = Instantiate(cellTemplate, cellTemplate.transform.parent);
             cell.gameObject.SetActive(true);
@@ -97,10 +97,10 @@ namespace UISystem
 
         /// <summary>실제로 있는 종류와 등급마다 거르기 버튼을 만든다.</summary>
         /// <param name="pieces">기물 전부</param>
-        private void BuildFilters(List<WagonPartData> pieces)
+        private void BuildFilters(List<PieceData> pieces)
         {
             kindFilters.Add((CreateFilter(kindRow, ALL, () => kind = null), null));
-            foreach (EWagonPartKind value in pieces.Select(piece => piece.Kind).Distinct())
+            foreach (EPieceKind value in pieces.Select(piece => piece.Kind).Distinct())
                 kindFilters.Add((CreateFilter(kindRow, EquipmentText.KindName(value), () => kind = value), value));
             gradeFilters.Add((CreateFilter(gradeRow, ALL, () => grade = null), null));
             foreach (EItemGrade value in pieces.Select(piece => piece.Grade).Distinct().OrderBy(value => value))
@@ -137,7 +137,7 @@ namespace UISystem
                 cell.gameObject.SetActive(on);
                 if (on) count++;
             }
-            foreach ((TMP_Text label, EWagonPartKind? value) in kindFilters) label.color = value == kind ? SelectedColor : NormalColor;
+            foreach ((TMP_Text label, EPieceKind? value) in kindFilters) label.color = value == kind ? SelectedColor : NormalColor;
             foreach ((TMP_Text label, EItemGrade? value) in gradeFilters) label.color = value == grade ? SelectedColor : NormalColor;
             countText.text = $"{count}개";
             HideTooltip();

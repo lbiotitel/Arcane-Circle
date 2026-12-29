@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -18,7 +18,7 @@ namespace UISystem
         /// <summary>병사와 조합을 그리고 하나도 없으면 상자를 끈다.</summary>
         /// <param name="data">기물</param>
         /// <param name="units">병사 구역, 막사가 아니면 빈 목록</param>
-        public void Show(WagonPartData data, IReadOnlyList<TooltipBlock> units)
+        public void Show(PieceData data, IReadOnlyList<TooltipBlock> units)
         {
             IReadOnlyList<FusionRecipe> recipes = Managers.Resource.TryGet(Defines.Resource.Data.FUSION_TABLE, out FusionTable table) ? table.Recipes : System.Array.Empty<FusionRecipe>();
             string fusions = PartTooltipText.Fusions(data, recipes);

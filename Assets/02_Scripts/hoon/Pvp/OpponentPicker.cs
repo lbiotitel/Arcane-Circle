@@ -54,14 +54,14 @@ namespace Pvp
         /// <param name="selfId">내 아이디</param>
         /// <param name="trophies">내 트로피 수</param>
         /// <param name="facedPlayers">이번 플레이에서 만난 플레이어</param>
-        /// <param name="facedEntries">이번 플레이에서 본 배치 (WagonEntry.Key)</param>
+        /// <param name="facedEntries">이번 플레이에서 본 배치 (CastleEntry.Key)</param>
         /// <param name="random">난수</param>
         /// <returns>고른 줄, 안 본 배치가 없으면 null</returns>
-        public static WagonEntry Pick(IReadOnlyList<WagonEntry> entries, string selfId, int trophies, ICollection<string> facedPlayers, ICollection<string> facedEntries, Random random)
+        public static CastleEntry Pick(IReadOnlyList<CastleEntry> entries, string selfId, int trophies, ICollection<string> facedPlayers, ICollection<string> facedEntries, Random random)
         {
             for (int gap = 0; gap <= MAX_TROPHY_GAP; gap++)
             {
-                WagonEntry picked = PickAt(entries, selfId, trophies, gap, entry => !facedPlayers.Contains(entry.PlayerId), random)
+                CastleEntry picked = PickAt(entries, selfId, trophies, gap, entry => !facedPlayers.Contains(entry.PlayerId), random)
                     ?? PickAt(entries, selfId, trophies, gap, entry => !facedEntries.Contains(entry.Key), random);
                 if (picked != null)
                 {
@@ -77,11 +77,11 @@ namespace Pvp
         /// <param name="trophies">내 트로피 수</param>
         /// <param name="random">난수</param>
         /// <returns>고른 줄, 남의 배치가 없으면 null</returns>
-        public static WagonEntry PickAny(IReadOnlyList<WagonEntry> entries, string selfId, int trophies, Random random)
+        public static CastleEntry PickAny(IReadOnlyList<CastleEntry> entries, string selfId, int trophies, Random random)
         {
             for (int gap = 0; gap <= MAX_TROPHY_GAP; gap++)
             {
-                WagonEntry picked = PickAt(entries, selfId, trophies, gap, entry => true, random);
+                CastleEntry picked = PickAt(entries, selfId, trophies, gap, entry => true, random);
                 if (picked != null)
                 {
                     return picked;
@@ -98,10 +98,10 @@ namespace Pvp
         /// <param name="allowed">고를 수 있는지</param>
         /// <param name="random">난수</param>
         /// <returns>고른 줄, 없으면 null</returns>
-        private static WagonEntry PickAt(IReadOnlyList<WagonEntry> entries, string selfId, int trophies, int gap, Predicate<WagonEntry> allowed, Random random)
+        private static CastleEntry PickAt(IReadOnlyList<CastleEntry> entries, string selfId, int trophies, int gap, Predicate<CastleEntry> allowed, Random random)
         {
-            List<WagonEntry> candidates = new List<WagonEntry>();
-            foreach (WagonEntry entry in entries)
+            List<CastleEntry> candidates = new List<CastleEntry>();
+            foreach (CastleEntry entry in entries)
             {
                 if (entry.PlayerId != selfId && Math.Abs(entry.Trophies - trophies) == gap && allowed(entry))
                 {

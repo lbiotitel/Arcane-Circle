@@ -4,7 +4,7 @@ using RunSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -29,7 +29,7 @@ namespace UISystem
         public event Action<PartBlockView> OnOfferBeginDragged;
         public event Action<Vector2> OnOfferDragged;                  // 포인터 화면 좌표
         public event Action<PartBlockView, Vector2> OnOfferEndDragged;
-        public event Action<WagonPartData> OnOfferHovered;            // 마우스를 올린 진열 기물, 벗어났으면 null
+        public event Action<PieceData> OnOfferHovered;            // 마우스를 올린 진열 기물, 벗어났으면 null
 
         private RunShop shop;
 
@@ -83,7 +83,7 @@ namespace UISystem
             rerollText.text = $"다시 뽑기 {RunShop.REROLL_COST}G";
             for (int i = 0; i < blocks.Count; i++)
             {
-                WagonPartData data = i < shop.Offers.Count ? shop.Offers[i] : null;
+                PieceData data = i < shop.Offers.Count ? shop.Offers[i] : null;
                 blocks[i].gameObject.SetActive(data != null);
                 if (data == null) continue;
                 int price = shop.PriceOf(i);
@@ -147,7 +147,7 @@ namespace UISystem
         /// <summary>판매 팻말을 띄우고 끄는 기물을 팔면 받을 골드를 적는다.</summary>
         /// <param name="piece">끄는 기물</param>
         /// <param name="growth">성장 횟수</param>
-        public void ShowSellHint(WagonPartData piece, int growth)
+        public void ShowSellHint(PieceData piece, int growth)
         {
             if (piece.IsTower) return;
             sellText.text = $"판매 <color=#FFD54A>+{RunShop.GetSellPrice(piece, growth):0}G</color>";

@@ -1,7 +1,7 @@
 using Skills;
 using UnityEngine;
 
-namespace WagonSystem
+namespace CastleSystem
 {
     // 모델 씬에서 포탑이 과녁을 향해 자기 투사체 VFX를 쏘는 모습만 보여 준다 (피해 없음)
     public class ShowcaseTurret : MonoBehaviour

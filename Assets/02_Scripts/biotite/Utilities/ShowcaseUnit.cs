@@ -2,7 +2,7 @@ using System.Collections;
 using Skills;
 using UnityEngine;
 
-namespace WagonSystem
+namespace CastleSystem
 {
     // 모델 씬에서 병사가 과녁을 공격하는 모습만 보여 준다, 근접 공중군은 내려와 때리고 다시 떠오른다 (피해 없음)
     public class ShowcaseUnit : MonoBehaviour

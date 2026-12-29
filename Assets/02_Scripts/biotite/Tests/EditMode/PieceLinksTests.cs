@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -10,13 +10,13 @@ namespace RunSystem.Tests
     public class PieceLinksTests
     {
         private readonly List<Object> created = new List<Object>();
-        private WagonLayout layout;
+        private CastleLayout layout;
 
         // 빈 3×3 차대를 만든다
         [SetUp]
         public void SetUp()
         {
-            layout = new WagonLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
+            layout = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
         }
 
         // 만든 기물을 지운다
@@ -31,10 +31,10 @@ namespace RunSystem.Tests
         [Test]
         public void Find_StarTurretTarget_ListsOnlyMatchingNeighbor()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
-            PlacedPart turret = Place(EWagonPartKind.Turret, 4, 3);
-            Place(EWagonPartKind.Armor, 2, 3);
-            Place(EWagonPartKind.Turret, 4, 4);
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EPieceKind.Turret));
+            PlacedPart turret = Place(EPieceKind.Turret, 4, 3);
+            Place(EPieceKind.Armor, 2, 3);
+            Place(EPieceKind.Turret, 4, 4);
             PieceLinks links = new PieceLinks(layout.Board, giver);
             CollectionAssert.AreEqual(new[] { turret }, links.Receivers);
             Assert.AreEqual(4, links.Cells.Count);
@@ -45,8 +45,8 @@ namespace RunSystem.Tests
         [Test]
         public void Find_AllArea_HasNoCells()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.All, EWagonPartKind.Turret));
-            PlacedPart turret = Place(EWagonPartKind.Turret, 4, 4);
+            PlacedPart giver = Place(EPieceKind.Support, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.All, EPieceKind.Turret));
+            PlacedPart turret = Place(EPieceKind.Turret, 4, 4);
             PieceLinks links = new PieceLinks(layout.Board, giver);
             Assert.AreEqual(0, links.Cells.Count);
             CollectionAssert.AreEqual(new[] { turret }, links.Receivers);
@@ -56,8 +56,8 @@ namespace RunSystem.Tests
         [Test]
         public void Find_StarTrigger_ListsTriggeringNeighborAsGiver()
         {
-            PlacedPart owner = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.Fired, ENeighborArea.Star, ENeighborArea.Self, EWagonPartKind.Turret));
-            PlacedPart turret = Place(EWagonPartKind.Turret, 3, 4);
+            PlacedPart owner = Place(EPieceKind.Support, 3, 3, Ability(ETrigger.Fired, ENeighborArea.Star, ENeighborArea.Self, EPieceKind.Turret));
+            PlacedPart turret = Place(EPieceKind.Turret, 3, 4);
             CollectionAssert.AreEqual(new[] { turret }, new PieceLinks(layout.Board, owner).Givers);
         }
 
@@ -65,8 +65,8 @@ namespace RunSystem.Tests
         [Test]
         public void Find_GhostWithIgnored_SkipsOriginalPart()
         {
-            PlacedPart origin = Place(EWagonPartKind.Turret, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
-            PlacedPart other = Place(EWagonPartKind.Turret, 4, 3);
+            PlacedPart origin = Place(EPieceKind.Turret, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EPieceKind.Turret));
+            PlacedPart other = Place(EPieceKind.Turret, 4, 3);
             PlacedPart ghost = new PlacedPart(origin.Data, new Vector2Int(3, 3), 0);
             CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout.Board, ghost, origin).Receivers);
         }
@@ -77,7 +77,7 @@ namespace RunSystem.Tests
         [TestCase(ENeighborArea.All, 0)]
         public void Reach_EachArea_CountsCells(ENeighborArea area, int expected)
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EWagonPartKind.Turret));
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EPieceKind.Turret));
             Assert.AreEqual(expected, PieceLinks.Reach(giver).Count);
         }
 
@@ -85,9 +85,9 @@ namespace RunSystem.Tests
         [Test]
         public void LitStars_StarTurretTarget_LightsOnlyTurretCell()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
-            PlacedPart turret = Place(EWagonPartKind.Turret, 4, 3);
-            Place(EWagonPartKind.Armor, 2, 3);
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EPieceKind.Turret));
+            PlacedPart turret = Place(EPieceKind.Turret, 4, 3);
+            Place(EPieceKind.Armor, 2, 3);
             PieceLinks links = new PieceLinks(layout.Board, giver);
             Assert.AreEqual(4, links.Stars.Count);
             CollectionAssert.AreEqual(new[] { turret.Position }, links.LitStars);
@@ -97,7 +97,7 @@ namespace RunSystem.Tests
         [Test]
         public void Stars_AtDeckEdge_ListsStarsOffDeck()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
+            PlacedPart giver = Place(EPieceKind.Support, 2, 2, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EPieceKind.Turret));
             PieceLinks links = new PieceLinks(layout.Board, giver);
             Assert.AreEqual(giver.Stars.Count, links.Stars.Count);
             Assert.AreEqual(2, links.Cells.Count);
@@ -108,10 +108,10 @@ namespace RunSystem.Tests
         [Test]
         public void LitStars_OnlyAllAreaMatches_StaysEmpty()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3,
-                Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.All, EWagonPartKind.Armor),
-                Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
-            PlacedPart armor = Place(EWagonPartKind.Armor, 4, 3);
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3,
+                Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.All, EPieceKind.Armor),
+                Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EPieceKind.Turret));
+            PlacedPart armor = Place(EPieceKind.Armor, 4, 3);
             PieceLinks links = new PieceLinks(layout.Board, giver);
             CollectionAssert.AreEqual(new[] { armor }, links.Receivers);
             Assert.IsEmpty(links.LitStars);
@@ -121,28 +121,28 @@ namespace RunSystem.Tests
         [Test]
         public void LitStars_PieceOnTwoStars_LightsOne()
         {
-            PlacedPart giver = Place(EWagonPartKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EWagonPartKind.Turret));
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, ENeighborArea.Star, EPieceKind.Turret));
             SetField(giver.Data, "stars", new List<Vector2Int> { Vector2Int.right, new Vector2Int(1, 1) });
-            WagonPartData tall = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData tall = ScriptableObject.CreateInstance<PieceData>();
             created.Add(tall);
-            SetField(tall, "kind", EWagonPartKind.Turret);
+            SetField(tall, "kind", EPieceKind.Turret);
             SetField(tall, "shape", new List<Vector2Int> { Vector2Int.zero, Vector2Int.up });
             Assert.IsTrue(layout.TryRestore(tall, new Vector2Int(4, 3), 0));
             Assert.AreEqual(1, new PieceLinks(layout.Board, giver).LitStars.Count);
         }
 
         // 우리 편 사건에 반응하는 능력을 만든다
-        private static TriggerAbility Ability(ETrigger trigger, ENeighborArea triggerArea, ENeighborArea targetArea, EWagonPartKind kind)
+        private static TriggerAbility Ability(ETrigger trigger, ENeighborArea triggerArea, ENeighborArea targetArea, EPieceKind kind)
         {
             TriggerAbility ability = new TriggerAbility(trigger, ETriggerSide.Ours, triggerArea, 1f, targetArea, null);
-            SetField(ability, "targetKinds", new List<EWagonPartKind> { kind });
+            SetField(ability, "targetKinds", new List<EPieceKind> { kind });
             return ability;
         }
 
         // 한 칸 기물을 만들어 놓는다
-        private PlacedPart Place(EWagonPartKind kind, int x, int y, params TriggerAbility[] abilities)
+        private PlacedPart Place(EPieceKind kind, int x, int y, params TriggerAbility[] abilities)
         {
-            WagonPartData data = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData data = ScriptableObject.CreateInstance<PieceData>();
             created.Add(data);
             SetField(data, "kind", kind);
             SetField(data, "abilities", new List<TriggerAbility>(abilities));

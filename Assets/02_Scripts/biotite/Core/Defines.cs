@@ -31,9 +31,12 @@ public static class Defines
             public const string SFX_BUILD = "Audio/SFX/Build";
             public const string SFX_VICTORY = "Audio/SFX/Victory";
             public const string SFX_START_MATCHING = "Audio/SFX/StartMatching";
+            public const string SFX_WAR_HORN = "Audio/SFX/WarHorn";
             public const string SFX_CLICK = "Audio/SFX/Click";
 
             public const string BGM_TITLE = "Audio/BGM/Title";
+            public const string BGM_PREP = "Audio/BGM/Prep";
+            public const string BGM_DUEL = "Audio/BGM/Duel";
         }
 
         // 파티클 프리팹 주소
@@ -49,9 +52,9 @@ public static class Defines
             public const string DEFAULT_STATS = "Data/DefaultStats";
             public const string RUN_MAP = "Data/Run/RunMap";               // 판 규칙
             public const string FUSION_TABLE = "Data/Run/FusionTable";     // 합체 조합 목록
-            public const string WAGON_DATA = "Data/Run/WagonData";         // 성 초기 스탯·격자 규격
-            public const string WAGON_VISUAL = "Data/Run/WagonVisual";     // 성이 함께 쓰는 연출·병사 프리팹
-            public const string ENEMY_WAGONS = "Data/Run/EnemyWagons";     // 저장된 적 배치 (JSON)
+            public const string CASTLE_DATA = "Data/Run/CastleData";         // 성 초기 스탯·격자 규격
+            public const string CASTLE_VISUAL = "Data/Run/CastleVisual";     // 성이 함께 쓰는 연출·병사 프리팹
+            public const string ENEMY_CASTLES = "Data/Run/EnemyCastles";     // 저장된 적 배치 (JSON)
         }
     }
 }

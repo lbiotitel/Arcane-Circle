@@ -83,7 +83,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280837
-      type: {class: RandomEffect, ns: WagonSystem, asm: Game}
+      type: {class: RandomEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -99,7 +99,7 @@ MonoBehaviour:
         - rid: 5861278334631280840
         isInOrder: 1
     - rid: 5861278334631280838
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -117,7 +117,7 @@ MonoBehaviour:
         isWholeRun: 0
         max: 0
     - rid: 5861278334631280839
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -135,7 +135,7 @@ MonoBehaviour:
         isWholeRun: 0
         max: 0
     - rid: 5861278334631280840
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

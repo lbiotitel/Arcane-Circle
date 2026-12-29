@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RunSystem;
 using TMPro;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem
 {
@@ -18,10 +18,11 @@ namespace RunSystem
 
         [SerializeField] private List<TriggerAbility> traits = new List<TriggerAbility>();   // 기물 없이도 쓰는 종족 특성
 
-        [SerializeField] private List<WagonPartData> starters = new List<WagonPartData>();   // 시작할 때 주는 기물, 첫째가 타워
+        [SerializeField] private List<PieceData> starters = new List<PieceData>();   // 시작할 때 주는 기물, 첫째가 타워
 
         [SerializeField] private GroundModels ground = new GroundModels();   // 이 종족의 성을 지을 땅
-        [SerializeField] private GameObject royalCastle;   // 땅 뒤에 세울 왕성 모형, 없으면 null
+        [SerializeField] private GameObject royalCastle;   // 성벽 뒤에 세울 왕성 모형, 없으면 null
+        [SerializeField] private GameObject royalWall;     // 땅을 두를 성벽 모형
         [SerializeField] private MapThemeData theme;       // 이 종족의 배경 (바닥·전장·안개)
 
         public EFaction Faction => faction;
@@ -31,9 +32,10 @@ namespace RunSystem
         public Sprite Emblem => emblem;
         public IReadOnlyList<Sprite> KingFrames => kingFrames;
         public IReadOnlyList<TriggerAbility> Traits => traits;
-        public IReadOnlyList<WagonPartData> Starters => starters;
+        public IReadOnlyList<PieceData> Starters => starters;
         public GroundModels Ground => ground;
         public GameObject RoyalCastle => royalCastle;
+        public GameObject RoyalWall => royalWall;
         public MapThemeData Theme => theme;
     }
 }

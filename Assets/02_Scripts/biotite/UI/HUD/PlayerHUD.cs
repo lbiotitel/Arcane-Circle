@@ -3,7 +3,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// 플레이어 HUD, 맨 위 체력 막대·왼쪽 위 재화 숫자를 받은 값대로 그린다
+// 플레이어 HUD, 왼쪽 위 재화 숫자를 받은 값대로 그린다
 public class PlayerHUD : MonoBehaviour
 {
     [SerializeField] private TMP_Text goldLabel;
@@ -12,29 +12,13 @@ public class PlayerHUD : MonoBehaviour
 
     [SerializeField] private float countUpDuration = 0.2f;   // 얻은 숫자가 굴러 올라가는 시간
 
-    [SerializeField] private GameObject battleRoot;   // 체력 막대 등 묶음 (전투 중에만)
-    [SerializeField] private HpBarView hpBar;
+    [SerializeField] private GameObject battleRoot;   // 속도 버튼·시계·기록 묶음 (전투 중에만)
 
-    /// <summary>전투 중에만 쓰는 체력 막대 등을 보이거나 숨긴다.</summary>
+    /// <summary>전투 중에만 쓰는 속도 버튼·시계 등을 보이거나 숨긴다.</summary>
     /// <param name="visible">보일지</param>
     public void SetBattleVisible(bool visible)
     {
         battleRoot.SetActive(visible);
-    }
-
-    /// <summary>플레이어 체력 막대를 그린다.</summary>
-    /// <param name="hp">현재 체력</param>
-    /// <param name="maxHp">최대 체력</param>
-    public void SetHp(double hp, double maxHp)
-    {
-        hpBar.SetHp(hp, maxHp);
-    }
-
-    /// <summary>체력 막대 위에 보호막을 그린다.</summary>
-    /// <param name="amount">보호막 양</param>
-    public void SetShield(double amount)
-    {
-        hpBar.SetShield(amount);
     }
 
     /// <summary>재화 보유량을 그린다.</summary>

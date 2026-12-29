@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Sim
 {
-    // 시뮬 런 하나의 결과와 마지막 배치 (배치는 WagonSnapshot JSON을 그대로 둔다)
+    // 시뮬 런 하나의 결과와 마지막 배치 (배치는 CastleSnapshot JSON을 그대로 둔다)
     [Serializable]
     public class RunRow
     {
@@ -45,7 +45,7 @@ namespace Sim
         /// <param name="cleared">트로피를 다 모아 끝났는지</param>
         /// <param name="gridSize">마차 격자 크기</param>
         /// <param name="chassis">차체 칸</param>
-        /// <param name="layout">WagonSnapshot JSON</param>
+        /// <param name="layout">CastleSnapshot JSON</param>
         /// <param name="time">끝난 시각 (UTC)</param>
         public RunRow(string playerId, string version, string style, string faction, int rounds, int trophies, int hearts, bool cleared,
             Vector2Int gridSize, List<Vector2Int> chassis, string layout, string time)

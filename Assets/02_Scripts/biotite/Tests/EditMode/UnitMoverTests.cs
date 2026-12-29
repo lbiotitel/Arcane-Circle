@@ -1,7 +1,7 @@
 using Combat;
 using NUnit.Framework;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -64,6 +64,18 @@ namespace RunSystem.Tests
             Assert.AreEqual(0.6f, body.position.x, 0.02f);
         }
 
+        // 서서 때리는 중에는 대상과의 거리는 두고 옆으로만 비킨다
+        [Test]
+        public void Separate_WhileStanding_OnlySlidesSideways()
+        {
+            const float RANGE = 1f;   // 이미 대상이 닿는 사거리 (m)
+            UnitMover mover = new GroundMover(body, 0f);
+            mover.MoveTo(new FakeTarget(Vector3.right * RANGE), RANGE, STEP);
+            mover.Separate(new Vector3(-1f, 0f, 1f), 1f);
+            Assert.AreEqual(0f, body.position.x, 0.001f);
+            Assert.Greater(body.position.z, 0f);
+        }
+
         // 줄 자리까지 뛰어가 서고 상대 쪽을 본다
         [Test]
         public void March_ToSlot_StopsThereFacingFront()
@@ -105,18 +117,19 @@ namespace RunSystem.Tests
             Assert.AreEqual(body.position.x, body.position.z, 0.001f);
         }
 
-        // 사거리의 80% 거리까지 다가가 멈추고 때릴 수 있다
-        [TestCase(1f, 0.8f)]
-        [TestCase(6f, 4.8f)]
-        public void MoveTo_Target_StopsWithinRange(float range, float expected)
+        // 걷다가 사거리에 들면 더 다가가지 않고 바로 때릴 수 있다
+        [TestCase(1f)]
+        [TestCase(6f)]
+        public void MoveTo_EntersRange_StopsAtOnce(float range)
         {
-            const float SIDE_X = 20f;      // 대상 자리 (m)
-            const float WALK_STEP = 1f;    // 한 번에 걷는 거리 (m)
+            const float SIDE_X = 20f;       // 대상 자리 (m)
+            const float WALK_STEP = 0.03f;  // 한 번에 걷는 거리 (m)
             UnitMover mover = new GroundMover(body, 0f);
             FakeTarget target = new FakeTarget(new Vector3(SIDE_X, 0f, 0f));
-            for (float walked = 0f; walked < SIDE_X; walked += WALK_STEP) mover.MoveTo(target, range, WALK_STEP);
+            while (SIDE_X - body.position.x > range) Assert.IsFalse(mover.MoveTo(target, range, WALK_STEP));
+            float reached = body.position.x;
             Assert.IsTrue(mover.MoveTo(target, range, WALK_STEP));
-            Assert.AreEqual(expected, SIDE_X - body.position.x, 0.02f);
+            Assert.AreEqual(reached, body.position.x);
         }
 
         // 공중군은 땅에 있는 병사를 때리러 내려온다

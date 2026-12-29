@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace WagonSystem
+namespace CastleSystem
 {
     // 모델 씬 카메라: WASD로 바닥 위를 움직이고 마우스 휠로 다가가거나 물러난다
     public class ShowcaseCamera : MonoBehaviour

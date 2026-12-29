@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 
 namespace RunSystem.Tests
 {
@@ -30,9 +30,9 @@ namespace RunSystem.Tests
         [Test]
         public void MoveOf_NonBarracksOwner_IsGround()
         {
-            WagonPartData turret = ScriptableObject.CreateInstance<WagonPartData>();
+            PieceData turret = ScriptableObject.CreateInstance<PieceData>();
             created.Add(turret);
-            SetField(turret, typeof(WagonPartData), "kind", EWagonPartKind.Turret);
+            SetField(turret, typeof(PieceData), "kind", EPieceKind.Turret);
             Assert.AreEqual(EUnitMove.Ground, UnitArmy.MoveOf(new EffectAccount(new PlacedPart(turret, Vector2Int.zero, 0)), Barracks(EUnitMove.Flying)));
         }
 
@@ -41,7 +41,7 @@ namespace RunSystem.Tests
         {
             BarracksPieceData piece = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(piece);
-            SetField(piece, typeof(WagonPartData), "kind", EWagonPartKind.Barracks);
+            SetField(piece, typeof(PieceData), "kind", EPieceKind.Barracks);
             SetField(piece, typeof(BarracksPieceData), "unitMove", move);
             return piece;
         }

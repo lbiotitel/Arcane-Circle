@@ -186,7 +186,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.399999976158142
+      baseValue: 0.550000011920929
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -206,7 +206,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 816.5
+      baseValue: 567
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -222,6 +222,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   unitSquad: 3
+  reinforceGap: 20
   unitAnimator: {fileID: 22100000, guid: 27932c374aca70044b1f1c0a69c532af, type: 2}
   unitMove: 0
   attackLayer: 1
@@ -231,7 +232,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 5861278334631280889
-      type: {class: StatPassiveEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:
         stat:
           type: 6
@@ -242,7 +243,7 @@ MonoBehaviour:
         isGrowing: 0
         condition: 0
     - rid: 5861278334631280890
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -260,7 +261,7 @@ MonoBehaviour:
         isWholeRun: 0
         max: 0
     - rid: 5861278334631280891
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -278,7 +279,7 @@ MonoBehaviour:
         isWholeRun: 0
         max: 0.2
     - rid: 5861278334631280892
-      type: {class: BlastEffect, ns: WagonSystem, asm: Game}
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0

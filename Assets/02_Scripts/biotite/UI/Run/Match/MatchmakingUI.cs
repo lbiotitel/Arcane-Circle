@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using RunSystem;
-using WagonSystem;
+using CastleSystem;
 
 namespace UISystem
 {
@@ -73,7 +73,7 @@ namespace UISystem
         /// <param name="theirName">상대 이름</param>
         /// <param name="theirs">상대 종족</param>
         /// <param name="theirCastle">상대 성</param>
-        public void ShowFound(string mineName, FactionData mine, WagonController myCastle, string theirName, FactionData theirs, WagonController theirCastle)
+        public void ShowFound(string mineName, FactionData mine, CastleController myCastle, string theirName, FactionData theirs, CastleController theirCastle)
         {
             searchingGroup.SetActive(false);
             foundGroup.SetActive(true);

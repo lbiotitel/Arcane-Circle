@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Pvp;
-using WagonSystem;
+using CastleSystem;
 
 namespace PvpStats
 {
@@ -19,7 +19,7 @@ namespace PvpStats
         /// <param name="pieces">id → 기물</param>
         /// <param name="ridge">릿지 힘</param>
         /// <returns>학습 결과</returns>
-        public static LearnResult Learn(IReadOnlyList<DuelRow> rows, IReadOnlyDictionary<string, WagonPartData> pieces, double ridge)
+        public static LearnResult Learn(IReadOnlyList<DuelRow> rows, IReadOnlyDictionary<string, PieceData> pieces, double ridge)
         {
             Dictionary<string, int> index = new Dictionary<string, int>();
             List<string> ids = new List<string>();
@@ -67,7 +67,7 @@ namespace PvpStats
         /// <param name="index">id → 보정 번호</param>
         /// <param name="ids">보정 번호 → id</param>
         /// <returns>그쪽 가격 합</returns>
-        private static double Add(Sample sample, IReadOnlyList<string> list, int sign, IReadOnlyDictionary<string, WagonPartData> pieces, Dictionary<string, int> index, List<string> ids)
+        private static double Add(Sample sample, IReadOnlyList<string> list, int sign, IReadOnlyDictionary<string, PieceData> pieces, Dictionary<string, int> index, List<string> ids)
         {
             double price = 0d;
             if (list == null)
@@ -76,7 +76,7 @@ namespace PvpStats
             }
             foreach (string id in list)
             {
-                if (!pieces.TryGetValue(id, out WagonPartData piece) || piece.Kind == EWagonPartKind.Plank)
+                if (!pieces.TryGetValue(id, out PieceData piece) || piece.Kind == EPieceKind.Plank)
                 {
                     continue;
                 }

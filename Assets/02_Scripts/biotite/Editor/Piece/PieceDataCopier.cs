@@ -5,7 +5,7 @@ using Skills;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEngine;
-using WagonSystem;
+using CastleSystem;
 using Object = UnityEngine.Object;
 
 namespace PieceEditor
@@ -21,7 +21,7 @@ namespace PieceEditor
 
         /// <summary>기물에 연결된 데이터 중 다른 곳에서도 쓰는 것을 모두 복사본으로 바꾸고 저장한다.</summary>
         /// <param name="piece">기물</param>
-        public static void OwnAll(WagonPartData piece)
+        public static void OwnAll(PieceData piece)
         {
             AssetDatabase.SaveAssets();   // 함께 쓰는 곳은 저장된 내용으로 찾는다
             OwnFields(piece, piece);
@@ -31,7 +31,7 @@ namespace PieceEditor
         /// <summary>그 기물만 쓰는 데이터 에셋의 경로를 모두 찾는다.</summary>
         /// <param name="piece">기물</param>
         /// <returns>전용 데이터 경로 목록</returns>
-        public static List<string> FindOwned(WagonPartData piece)
+        public static List<string> FindOwned(PieceData piece)
         {
             AssetDatabase.SaveAssets();   // 함께 쓰는 곳은 저장된 내용으로 찾는다
             List<string> paths = new List<string>();
@@ -54,7 +54,7 @@ namespace PieceEditor
         /// <summary>주인의 칸마다 함께 쓰는 데이터를 복사본으로 바꾸고, 그 데이터 안의 칸도 똑같이 처리한다.</summary>
         /// <param name="owner">칸을 가진 에셋</param>
         /// <param name="piece">복사본 이름을 따올 기물</param>
-        private static void OwnFields(ScriptableObject owner, WagonPartData piece)
+        private static void OwnFields(ScriptableObject owner, PieceData piece)
         {
             SerializedObject serialized = new SerializedObject(owner);
             SerializedProperty property = serialized.GetIterator();
@@ -111,7 +111,7 @@ namespace PieceEditor
         /// <param name="source">원본 데이터</param>
         /// <param name="piece">이름을 따올 기물</param>
         /// <returns>복사본</returns>
-        private static ScriptableObject Copy(ScriptableObject source, WagonPartData piece)
+        private static ScriptableObject Copy(ScriptableObject source, PieceData piece)
         {
             string pieceName = piece.name.StartsWith(PIECE_PREFIX, StringComparison.Ordinal) ? piece.name.Substring(PIECE_PREFIX.Length) : piece.name;
             string path = source is SkillVfxData ? $"{VFX_FOLDER}/{pieceName}_Vfx.asset" : $"{ATTACK_FOLDER}/Basic_{pieceName}.asset";

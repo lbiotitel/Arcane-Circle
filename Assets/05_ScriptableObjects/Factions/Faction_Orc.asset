@@ -67,23 +67,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 13f818c3782eee0488679255f342717b, type: 2}
   - {fileID: 11400000, guid: 27a748a4b2f65e8419bbf0038f007b53, type: 2}
   ground:
-    tiles:
-    - {fileID: 6588675871816778419, guid: df7dcc790ed954e4cbeb31e0e720d91c, type: 3}
-    - {fileID: 1452544688922181567, guid: 1eeb8108945e63542bbfc02262c6a73c, type: 3}
-    - {fileID: 4762891181999266025, guid: 01c7721952270be4f8bf39869b438375, type: 3}
-    edges:
-    - {fileID: 1845063343147898339, guid: fbe40f3f96738ed43850cd028189e671, type: 3}
-    - {fileID: 369574413108557513, guid: 680f561a36474734e865ed8be3d18b25, type: 3}
-    corners:
-    - {fileID: 298679859557384486, guid: c0c3f0e5a6816f948b04f3fd225c1f6c, type: 3}
-    sinkDepth: 0.0583
+    tile: {fileID: 227622445270064572, guid: a6a0c80d9cfe8d74f9b65f3bbd61e23c, type: 3}
   royalCastle: {fileID: 6123753887054163945, guid: d1a3b24c823132847a5283f05bf64342, type: 3}
+  royalWall: {fileID: 8458677544072013758, guid: ed8ec69757d00894baa8a19a1ecb8bb0, type: 3}
   theme: {fileID: 11400000, guid: 3735bcad5301a2646a673337f19195a7, type: 2}
   references:
     version: 2
     RefIds:
     - rid: 5861278331245953159
-      type: {class: StatBoostEffect, ns: WagonSystem, asm: Game}
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
