@@ -781,6 +781,58 @@ namespace RunSystem.Tests
             runner.Tick(0.1f);
         }
 
+        // 물려받는 기물 둘이 맞닿아도 서로를 고르지 않아 한 번씩만 발동한다
+        [Test]
+        public void Inherit_TwoInheritors_FireOnceEach()
+        {
+            StopEndlessCalls();
+            PlaceInheritor(1, 1);
+            PlaceInheritor(2, 1);
+            Begin();
+            Assert.AreEqual(2, effect.Calls);
+        }
+
+        // 더 비싼 기물이 물려받는 기물이면 건너뛰고 다음으로 비싼 기물의 능력을 물려받는다
+        [Test]
+        public void Inherit_PriciestIsInheritor_TakesNextPriciest()
+        {
+            const int CHEAP = 3;   // 물려받는 기물보다 싼 가격
+            StopEndlessCalls();
+            RecordEffect plain = new RecordEffect();
+            PlaceInheritor(1, 1);
+            PlaceInheritor(2, 1);
+            PlacedPart normal = Place(player, 1, 2, new TriggerAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, plain));
+            SetPrice(normal.Data, CHEAP);
+            Begin();
+            Assert.AreEqual(2, plain.Calls);   // 자기 발동과 맞닿은 기물이 물려받은 발동
+        }
+
+        // 끝없이 발동하면 에디터가 굳기 전에 예외로 끊는다
+        private void StopEndlessCalls()
+        {
+            const int MAX_CALLS = 50;   // 정상이면 닿지 않는 발동 횟수
+            effect.OnApply = () =>
+            {
+                if (effect.Calls > MAX_CALLS) throw new InvalidOperationException("물려받기가 끝없이 되풀이됨");
+            };
+        }
+
+        // 대결 시작 시 맞닿은 기물의 능력을 물려받는 기물을 놓는다
+        private void PlaceInheritor(int x, int y)
+        {
+            const int PRICE = 6;   // 일반 기물보다 비싼 가격
+            TriggerAbility ability = new TriggerAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Star, effect);
+            SetField(ability, "effects", new List<TriggerEffect> { effect, new InheritAbilityEffect() });
+            PlacedPart part = Place(player, x, y, ability);
+            SetPrice(part.Data, PRICE);
+        }
+
+        // 기물의 가격을 정한다
+        private static void SetPrice(WagonPartData data, int price)
+        {
+            typeof(ItemData).GetField("price", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, price);
+        }
+
         // 능력을 가진 한 칸 기물을 만들어 놓는다
         private PlacedPart Place(WagonLayout layout, int x, int y, params TriggerAbility[] abilities)
         {

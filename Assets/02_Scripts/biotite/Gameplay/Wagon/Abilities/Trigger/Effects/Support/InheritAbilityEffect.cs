@@ -35,7 +35,7 @@ namespace WagonSystem
             context.WagonController.CombatStats.Refresh();
         }
 
-        /// <summary>받을 기물에서 자기를 빼고 가장 비싼 것을 찾는다.</summary>
+        /// <summary>받을 기물에서 자기와 물려받는 기물을 빼고 가장 비싼 것을 찾는다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>기물의 몸, 없으면 null</returns>
         private static PartBody FindPriciest(TriggerContext context)
@@ -43,10 +43,20 @@ namespace WagonSystem
             PartBody best = null;
             foreach (PartBody body in context.Targets)
             {
-                if (body.Part == context.Owner) continue;
+                if (body.Part == context.Owner || InheritsAbility(body.Part.Data)) continue;   // 물려받기를 물려받으면 끝없이 되풀이된다
                 if (best == null || body.Part.Data.Price > best.Part.Data.Price) best = body;
             }
             return best;
+        }
+
+        /// <summary>다른 기물의 능력을 물려받는 기물인지 확인한다.</summary>
+        /// <param name="data">볼 기물</param>
+        /// <returns>물려받는 기물인지</returns>
+        private static bool InheritsAbility(WagonPartData data)
+        {
+            foreach (TriggerAbility ability in data.Abilities)
+                foreach (TriggerEffect effect in ability.Effects) if (effect is InheritAbilityEffect) return true;
+            return false;
         }
 
         /// <summary>하는 일을 쓴다.</summary>
