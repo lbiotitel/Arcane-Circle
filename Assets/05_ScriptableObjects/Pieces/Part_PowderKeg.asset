@@ -44,7 +44,7 @@ MonoBehaviour:
     triggerStatus: 0
     every: 1
     countBy: 0
-    maxTimes: 5
+    maxTimes: 3
     limitBy: 0
     condition:
       check: 0
@@ -96,7 +96,7 @@ MonoBehaviour:
         place: 0
         damageMultiplier: 6
         radius: 2
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14
     - rid: 5861278334631281201

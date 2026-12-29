@@ -148,7 +148,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 261
+      baseValue: 469.79998779296875
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -166,6 +166,7 @@ MonoBehaviour:
   unitSquad: 1
   unitAnimator: {fileID: 22100000, guid: 381aecc3ea9caca4da14fdb9d470212e, type: 2}
   unitMove: 2
+  attackLayer: 0
   unitScale: 1.8
   unitIcon: {fileID: -4616336952247820055, guid: 3be5c9d5cd9b0b640b88638f4203b582, type: 3}
   references:
@@ -185,7 +186,7 @@ MonoBehaviour:
         mode: 0
         unitPiece: {fileID: 11400000, guid: 8189e5696c925ca42b8e5f389638b2f7, type: 2}
         unitName: "\uAC15\uD558\uBCD1"
-        count: 2
+        count: 1
         size: 0.8
         strength: 0.6
         share: 0
@@ -209,6 +210,6 @@ MonoBehaviour:
         place: 0
         damageMultiplier: 3
         radius: 2
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14

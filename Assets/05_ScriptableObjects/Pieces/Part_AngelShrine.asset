@@ -39,7 +39,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 10
+    every: 15
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -79,7 +79,7 @@ MonoBehaviour:
   unitStats:
     stats:
     - type: 6
-      baseValue: 1.2200000286102295
+      baseValue: 1.8300000429153442
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -89,7 +89,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.2
+      baseValue: 1.2000000476837158
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -109,7 +109,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 14.7
+      baseValue: 39.70000076293945
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -124,9 +124,10 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  unitSquad: 6
+  unitSquad: 4
   unitAnimator: {fileID: 22100000, guid: 6e9047ee97d43fe4fbb795159ffc3565, type: 2}
   unitMove: 2
+  attackLayer: 0
   unitScale: 1
   unitIcon: {fileID: -1044956425816392056, guid: 00cacdf6d16c19d4689abbce256da97e, type: 3}
   references:

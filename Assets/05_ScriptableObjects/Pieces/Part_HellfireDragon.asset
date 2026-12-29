@@ -77,7 +77,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 1
     triggerStatus: 0
-    every: 10
+    every: 6
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -142,8 +142,8 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.7
   role: 2
+  attackLayer: 0
   isTower: 0
   references:
     version: 2
@@ -179,6 +179,6 @@ MonoBehaviour:
         place: 1
         damageMultiplier: 8
         radius: 2.5
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14

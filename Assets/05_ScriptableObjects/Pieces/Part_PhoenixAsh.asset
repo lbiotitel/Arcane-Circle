@@ -44,7 +44,7 @@ MonoBehaviour:
     triggerStatus: 0
     every: 1
     countBy: 0
-    maxTimes: 5
+    maxTimes: 3
     limitBy: 0
     condition:
       check: 0

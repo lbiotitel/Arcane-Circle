@@ -116,7 +116,7 @@ MonoBehaviour:
         mode: 0
         unitPiece: {fileID: 11400000, guid: 2d665916e63243e42acccace8b47dda4, type: 2}
         unitName: "\uC624\uD06C"
-        count: 3
+        count: 2
         size: 1
         strength: 1
         share: 0

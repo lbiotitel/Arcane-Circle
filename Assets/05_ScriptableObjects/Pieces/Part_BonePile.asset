@@ -92,7 +92,7 @@ MonoBehaviour:
         mode: 0
         unitPiece: {fileID: 11400000, guid: 72388f77f206a0b45af250b18ac45ee7, type: 2}
         unitName: "\uD574\uACE8"
-        count: 3
+        count: 1
         size: 1
         strength: 1
         share: 0

@@ -83,7 +83,7 @@ MonoBehaviour:
   unitStats:
     stats:
     - type: 6
-      baseValue: 0.5299999713897705
+      baseValue: 0.8799999952316284
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 9.6
+      baseValue: 28.799999237060547
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -128,7 +128,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  unitSquad: 10
+  unitSquad: 6
   unitAnimator: {fileID: 22100000, guid: cc6b457ea581b6b4ca9a08cbbd003a5a, type: 2}
   unitMove: 0
   attackLayer: 2

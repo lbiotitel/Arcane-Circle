@@ -76,7 +76,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 1
     triggerStatus: 0
-    every: 6
+    every: 3
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -132,6 +132,7 @@ MonoBehaviour:
       parent: 0
     resources: []
   role: 2
+  attackLayer: 0
   isTower: 0
   references:
     version: 2

@@ -93,7 +93,7 @@ MonoBehaviour:
         mode: 3
         unitPiece: {fileID: 0}
         unitName: 
-        count: 5
+        count: 3
         size: 1
         strength: 1
         share: 0

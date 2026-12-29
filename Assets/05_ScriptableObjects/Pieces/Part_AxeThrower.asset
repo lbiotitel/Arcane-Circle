@@ -55,7 +55,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 8
+    every: 5
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -120,8 +120,8 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  energyCost: 1.3
   role: 2
+  attackLayer: 0
   isTower: 0
   references:
     version: 2

@@ -62,7 +62,7 @@ MonoBehaviour:
   unitStats:
     stats:
     - type: 6
-      baseValue: 1.4900000095367432
+      baseValue: 2.240000009536743
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -72,7 +72,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.2
+      baseValue: 1.2000000476837158
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 19.2
+      baseValue: 51.79999923706055
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -107,7 +107,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  unitSquad: 6
+  unitSquad: 4
   unitAnimator: {fileID: 22100000, guid: 474de90b6cc4d7f479f3cba5803066c6, type: 2}
   unitMove: 0
   attackLayer: 1

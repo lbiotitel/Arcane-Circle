@@ -66,7 +66,7 @@ MonoBehaviour:
       from: 2
       radius: 0
       order: 0
-      count: 3
+      count: 2
       share: 0
     isQuiet: 0
     isAmountBased: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
     triggerStatus: 0
     every: 1
     countBy: 0
-    maxTimes: 3
+    maxTimes: 2
     limitBy: 0
     condition:
       check: 0

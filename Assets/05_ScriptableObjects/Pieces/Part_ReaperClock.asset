@@ -39,7 +39,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 3
+    every: 5
     countBy: 0
     maxTimes: 0
     limitBy: 0

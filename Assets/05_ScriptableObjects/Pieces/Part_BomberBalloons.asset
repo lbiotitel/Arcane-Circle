@@ -80,7 +80,7 @@ MonoBehaviour:
   unitStats:
     stats:
     - type: 6
-      baseValue: 0.9300000071525574
+      baseValue: 1.2400000095367432
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -110,7 +110,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 16.5
+      baseValue: 39.599998474121094
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -125,9 +125,10 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     resources: []
-  unitSquad: 8
+  unitSquad: 6
   unitAnimator: {fileID: 22100000, guid: d3726f20c72c26543aa610a3bc162661, type: 2}
   unitMove: 2
+  attackLayer: 0
   unitScale: 1
   unitIcon: {fileID: -4314203511408628871, guid: 97c71cb6875a5df46a8bbd798792a415, type: 3}
   references:
@@ -147,6 +148,6 @@ MonoBehaviour:
         place: 0
         damageMultiplier: 2
         radius: 2.5
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1

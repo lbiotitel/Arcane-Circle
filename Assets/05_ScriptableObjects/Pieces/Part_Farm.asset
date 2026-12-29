@@ -48,7 +48,7 @@ MonoBehaviour:
       status: 0
       nameKey: 
       unit: 0
-      max: 5
+      max: 3
     effects:
     - rid: 5861278334631281006
   abilities:

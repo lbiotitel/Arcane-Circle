@@ -93,6 +93,6 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        strength: 4
+        strength: 2
         size: 0.8
-        max: 5
+        max: 3

@@ -103,7 +103,7 @@ MonoBehaviour:
       from: 2
       radius: 0
       order: 0
-      count: 3
+      count: 2
       share: 0
     isQuiet: 1
     isAmountBased: 0

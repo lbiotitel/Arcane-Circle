@@ -152,7 +152,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 453.6
+      baseValue: 816.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -170,6 +170,7 @@ MonoBehaviour:
   unitSquad: 1
   unitAnimator: {fileID: 22100000, guid: ce0ef2e7a0aad5448be13cc4b9c3df77, type: 2}
   unitMove: 2
+  attackLayer: 0
   unitScale: 2
   unitIcon: {fileID: 585893521, guid: 374f92684abfc3b4aa69c5bdd94395fc, type: 3}
   references:
@@ -220,7 +221,7 @@ MonoBehaviour:
         mode: 0
         unitPiece: {fileID: 11400000, guid: fe2caa00818d1a849837599fdb6bbd33, type: 2}
         unitName: "\uBC15\uC950"
-        count: 3
+        count: 2
         size: 1
         strength: 1
         share: 0

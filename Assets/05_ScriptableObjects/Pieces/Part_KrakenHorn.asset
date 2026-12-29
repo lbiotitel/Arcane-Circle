@@ -65,7 +65,7 @@ MonoBehaviour:
       from: 4
       radius: 3
       order: 0
-      count: 3
+      count: 2
       share: 0
     isQuiet: 1
     isAmountBased: 0
@@ -93,7 +93,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 1.8
+      baseValue: 1.7999999523162842
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 621
+      baseValue: 1117.800048828125
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
