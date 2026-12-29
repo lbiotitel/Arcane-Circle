@@ -14783,7 +14783,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -14884,13 +14884,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::RunSystem.RunCamera
   distance: 45
   followSpeed: 4
-  prepPitch: 90
+  prepPitch: 60
   prepYaw: 0
   prepCenter: {x: 1.76, y: 0, z: -0.49}
   prepSize: 4.42
-  duelPitch: 30
-  duelYaw: 45
-  duelMargin: 1.95
+  duelPitch: 40
+  duelYaw: 0
+  duelMargin: 1.35
+  zoomStep: 1.15
+  maxZoom: 3
+  panSpeed: 1.5
 --- !u!1 &1315580111
 GameObject:
   m_ObjectHideFlags: 0
