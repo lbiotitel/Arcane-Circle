@@ -13,45 +13,5 @@ MonoBehaviour:
   m_Name: Theme_Demon
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: ca659251f9aa530479ef49d7f6919c5d, type: 2}
-  propGroups:
-  - name: "\uBD88\uD0C4 \uB098\uBB34"
-    models:
-    - {fileID: 4300000, guid: bf2d1eb3c91492c429bd5ae6b6039bc4, type: 2}
-    countPerChunk: 18
-    sideRange: {x: 8.5, y: 29}
-    sizeRange: {x: 0.9, y: 1.2}
-  - name: "\uD751\uC694\uC11D \uAE30\uB465"
-    models:
-    - {fileID: 4300000, guid: 7d69c9b24b11db24da84937de22f2591, type: 2}
-    countPerChunk: 14
-    sideRange: {x: 8.5, y: 29}
-    sizeRange: {x: 0.7, y: 1.3}
-  - name: "\uC545\uB9C8 \uC11D\uC0C1"
-    models:
-    - {fileID: 4300000, guid: 2c700ee69062bdc45bc0d7942fa529e9, type: 2}
-    countPerChunk: 2
-    sideRange: {x: 9, y: 18}
-    sizeRange: {x: 1, y: 1.15}
-  - name: "\uD574\uACE8 \uB9D0\uB69D"
-    models:
-    - {fileID: 4300000, guid: a4d65832fd9711b48adfe6b58c550de8, type: 2}
-    countPerChunk: 8
-    sideRange: {x: 7.5, y: 18}
-    sizeRange: {x: 0.9, y: 1.15}
-  - name: "\uAC00\uC2DC\uB364\uBD88"
-    models:
-    - {fileID: 4300000, guid: a60ac79ccc6b94346b74861e8bb65ccc, type: 2}
-    countPerChunk: 16
-    sideRange: {x: 8, y: 24}
-    sizeRange: {x: 0.8, y: 1.2}
-  - name: "\uC6A9\uC554 \uC6C5\uB369\uC774"
-    models:
-    - {fileID: 4300000, guid: 3be6c71fa72417c4a90661fa630808a0, type: 2}
-    countPerChunk: 16
-    sideRange: {x: 8, y: 24}
-    sizeRange: {x: 0.8, y: 1.4}
-  wallModels:
-  - {fileID: 4300000, guid: 3a909ae5b5b53344cb7b7c6d87ff201c, type: 2}
-  - {fileID: 4300000, guid: f4a1b508ce7910a48b4f5a974178b171, type: 2}
-  - {fileID: 4300000, guid: 27bcaf808f180d14ba43267150a9661b, type: 2}
+  arenaPrefab: {fileID: 8765171546970266789, guid: 9989ae01d549dbc4eb4072922ec6c522, type: 3}
   fogColor: {r: 0.26, g: 0.07, b: 0.06, a: 1}

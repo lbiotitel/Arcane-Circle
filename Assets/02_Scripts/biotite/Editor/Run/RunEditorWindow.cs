@@ -6,13 +6,11 @@ using UnityEngine;
 
 namespace RunEditor
 {
-    // 러너 맵 규칙(만남 간격·대결·적 예산·보상·지역)과 맵 테마(바닥·길·소품·안개)를 탭으로 나눠 만들고 고치며 미리 본다
+    // 러너 맵 규칙(만남 간격·대결·적 예산·보상·지역)과 맵 테마(바닥·전장·안개)를 탭으로 나눠 만들고 고치며 미리 본다
     public class RunEditorWindow : EditorWindow
     {
         private const string MAP_FOLDER = "Assets/05_ScriptableObjects/Run";
         private const string THEME_FOLDER = "Assets/05_ScriptableObjects/Run/Themes";
-        private const float THEME_PREVIEW_HEIGHT = 180f;
-        private const float THUMB_SIZE = 32f;
         private static readonly string[] tabNames = { "맵 규칙", "맵 테마" };
         private const float LIST_WIDTH = 200f;
         private const int PREVIEW_ROUNDS = RunRecord.MAX_HEARTS + RunRecord.GOAL_TROPHIES - 1;   // 미리보기 표의 판 수 (가장 긴 도전)
@@ -30,7 +28,6 @@ namespace RunEditor
         private readonly List<MapThemeData> themes = new List<MapThemeData>();
         private MapThemeData selectedTheme;
         private SerializedObject serializedTheme;
-        private int previewSeed;   // 테마 배치 미리보기 난수 씨앗, "다시 뽑기"로 바꾼다
 
         private readonly Dictionary<string, float> fillRates = new Dictionary<string, float>();   // 곡선별 "판마다 ×" 입력값
 
@@ -70,7 +67,7 @@ namespace RunEditor
             }
             else
             {
-                MapThemeData clicked = DrawList(themes, selectedTheme, "테마", t => $"{t.name}  ({t.PropGroups.Count}묶음)", () => CreateAsset(THEME_FOLDER, selectedTheme, "NewMapTheme", SelectTheme), () => DeleteAsset(selectedTheme, () => SelectTheme(null)));
+                MapThemeData clicked = DrawList(themes, selectedTheme, "테마", t => t.name, () => CreateAsset(THEME_FOLDER, selectedTheme, "NewMapTheme", SelectTheme), () => DeleteAsset(selectedTheme, () => SelectTheme(null)));
                 if (clicked != null) SelectTheme(clicked);
                 if (selectedTheme == null) EditorGUILayout.HelpBox("왼쪽에서 테마를 고르거나 새로 만드세요.", MessageType.Info);
                 else DrawThemeDetail();
@@ -117,7 +114,7 @@ namespace RunEditor
             return clicked;
         }
 
-        /// <summary>고른 테마의 이름·바닥·길·소품 묶음·안개와 위에서 본 배치 미리보기를 그린다.</summary>
+        /// <summary>고른 테마의 이름·바닥·전장·안개를 그린다.</summary>
         private void DrawThemeDetail()
         {
             EditorGUILayout.BeginVertical();
@@ -125,21 +122,11 @@ namespace RunEditor
             serializedTheme.Update();
             detailScroll = EditorGUILayout.BeginScrollView(detailScroll);
 
-            EditorGUILayout.LabelField("배치 미리보기", EditorStyles.boldLabel);
-            Rect previewRect = GUILayoutUtility.GetRect(100f, THEME_PREVIEW_HEIGHT, GUILayout.ExpandWidth(true));
-            MapThemePreview.Draw(previewRect, selectedTheme, previewSeed);
-            if (GUILayout.Button("다시 뽑기", GUILayout.Width(80f))) previewSeed++;
-            DrawThemeLegend();
-            EditorGUILayout.Space();
-
             EditorGUILayout.LabelField("바닥", EditorStyles.boldLabel);
             DrawThemeProperties("groundMaterial");
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("소품 묶음", EditorStyles.boldLabel);
-            DrawThemeProperties("propGroups");
-            EditorGUILayout.Space();
-            EditorGUILayout.LabelField("자연벽", EditorStyles.boldLabel);
-            DrawThemeProperties("wallModels");
+            EditorGUILayout.LabelField("전장", EditorStyles.boldLabel);
+            DrawThemeProperties("arenaPrefab");
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("분위기", EditorStyles.boldLabel);
             DrawThemeProperties("fogColor");
@@ -147,27 +134,6 @@ namespace RunEditor
             serializedTheme.ApplyModifiedProperties();
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
-        }
-
-        /// <summary>소품 묶음마다 점 색·이름·개수와 모형 썸네일을 한 줄씩 그린다.</summary>
-        private void DrawThemeLegend()
-        {
-            for (int g = 0; g < selectedTheme.PropGroups.Count; g++)
-            {
-                ThemePropGroup group = selectedTheme.PropGroups[g];
-                EditorGUILayout.BeginHorizontal();
-                Rect swatch = GUILayoutUtility.GetRect(12f, 12f, GUILayout.Width(12f));
-                EditorGUI.DrawRect(new Rect(swatch.x, swatch.y + 3f, 10f, 10f), MapThemePreview.GroupColor(g));
-                EditorGUILayout.LabelField($"{group.Name}  ×{group.CountPerChunk}", GUILayout.Width(120f));
-                foreach (Mesh model in group.Models)
-                {
-                    Rect thumb = GUILayoutUtility.GetRect(THUMB_SIZE, THUMB_SIZE, GUILayout.Width(THUMB_SIZE));
-                    if (model == null) continue;
-                    Texture2D texture = AssetPreview.GetAssetPreview(model);
-                    if (texture != null) GUI.DrawTexture(thumb, texture, ScaleMode.ScaleToFit);
-                }
-                EditorGUILayout.EndHorizontal();
-            }
         }
 
         /// <summary>테마의 이름의 필드들을 차례로 그린다.</summary>

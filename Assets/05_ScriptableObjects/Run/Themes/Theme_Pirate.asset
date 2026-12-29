@@ -13,42 +13,5 @@ MonoBehaviour:
   m_Name: Theme_Pirate
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: 05e321049dfffa643b656fc061b18fa4, type: 2}
-  propGroups:
-  - name: "\uC57C\uC790\uC218"
-    models:
-    - {fileID: 4300000, guid: 2d61790d87084524a8982f541fee2a84, type: 2}
-    - {fileID: 4300000, guid: 507778094670a7040aee73065ad1793a, type: 2}
-    countPerChunk: 28
-    sideRange: {x: 8.5, y: 29}
-    sizeRange: {x: 0.9, y: 1.3}
-  - name: "\uB09C\uD30C\uC120"
-    models:
-    - {fileID: 4300000, guid: f1426fc1bb42b2341a49061be6fbd0bd, type: 2}
-    countPerChunk: 1
-    sideRange: {x: 12, y: 22}
-    sizeRange: {x: 1, y: 1.15}
-  - name: "\uD574\uC548 \uBC14\uC704"
-    models:
-    - {fileID: 4300000, guid: 0d71bd3e68d355043a39dc044b64d084, type: 2}
-    countPerChunk: 12
-    sideRange: {x: 8, y: 29}
-    sizeRange: {x: 0.8, y: 1.3}
-  - name: "\uC120\uC6D0 \uC9D0"
-    models:
-    - {fileID: 4300000, guid: 299b8c16b0ea81e428b7ec5e7fde035c, type: 2}
-    - {fileID: 4300000, guid: 5ebb69e82d91a224c9cb8835f462df4e, type: 2}
-    - {fileID: 4300000, guid: 98d9f53a9f2f2d942ae160ef847998dc, type: 2}
-    countPerChunk: 10
-    sideRange: {x: 8, y: 18}
-    sizeRange: {x: 0.9, y: 1.15}
-  - name: "\uD480"
-    models:
-    - {fileID: 4300000, guid: 19bed0b8b46390546b3a66158cb79d0f, type: 2}
-    countPerChunk: 34
-    sideRange: {x: 7.5, y: 22}
-    sizeRange: {x: 0.8, y: 1.2}
-  wallModels:
-  - {fileID: 4300000, guid: 1152939b403286544ad4891a18c1ea90, type: 2}
-  - {fileID: 4300000, guid: bc4af358531eb7b499e19be78bed9900, type: 2}
-  - {fileID: 4300000, guid: aea355d8bb1ca8a4b8d5930b0bec4748, type: 2}
+  arenaPrefab: {fileID: 6055177836105132753, guid: 6906cf9e38e665e4cb7bf8b53aaeef66, type: 3}
   fogColor: {r: 0.15, g: 0.31, b: 0.4, a: 1}

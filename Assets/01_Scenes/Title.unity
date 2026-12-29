@@ -3916,7 +3916,7 @@ MonoBehaviour:
   confirmButton: {fileID: 574784543}
   backButton: {fileID: 1067453064}
   passiveText: {fileID: 1409053616}
-  fortressView: {fileID: 773736292}
+  factionCastleView: {fileID: 773736292}
   starterPieces:
   - {fileID: 32093498}
   - {fileID: 369625530}
@@ -3980,10 +3980,7 @@ MonoBehaviour:
   - {fileID: 1907586806}
   - {fileID: 1907764101}
   - {fileID: 1867357924}
-  chunkLength: 40
-  propMaterial: {fileID: 2100000, guid: 1d1632230bc892641b6c3657fe0f308d, type: 2}
-  duelClearing: 0
-  tallHeight: 0.4
+  arenaRoot: {fileID: 1340777407}
 --- !u!4 &913284018
 Transform:
   m_ObjectHideFlags: 0
@@ -5855,6 +5852,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332340876}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1340777406
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1340777407}
+  m_Layer: 0
+  m_Name: ArenaRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1340777407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340777406}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.46561453, z: 0, w: 0.88498765}
+  m_LocalPosition: {x: -6.1270914, y: 0, z: 11.563251}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1352054834
 GameObject:
   m_ObjectHideFlags: 0
@@ -6031,7 +6059,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293781734
   m_fontColor: {r: 0.9, g: 0.91, b: 0.93, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6044,7 +6072,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -9674,3 +9702,4 @@ SceneRoots:
   - {fileID: 3967037}
   - {fileID: 913284018}
   - {fileID: 812492141}
+  - {fileID: 1340777407}

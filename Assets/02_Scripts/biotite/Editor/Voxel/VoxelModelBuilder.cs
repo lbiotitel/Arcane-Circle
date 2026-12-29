@@ -76,7 +76,7 @@ namespace EditorTools.Voxel
             VoxelModelFile file = VoxelModelFile.Parse(File.ReadAllText(path), palette);
             string folder = Path.GetDirectoryName(path).Replace('\\', '/').Substring(PROP_DATA_ROOT.Length);
             Vector3 origin = new Vector3(file.Size.x * 0.5f, 0f, file.Size.z * 0.5f);
-            Mesh mesh = VoxelMesher.Build(file.Rasterize(1, false), palette, origin, VOXEL_SIZE, Path.GetFileNameWithoutExtension(path));
+            Mesh mesh = VoxelMesher.BuildMerged(file.Rasterize(1, false), palette, origin, VOXEL_SIZE, Path.GetFileNameWithoutExtension(path));
             SaveMesh(mesh, PROP_MESH_ROOT + folder);
         }
 

@@ -13,43 +13,5 @@ MonoBehaviour:
   m_Name: Theme_Human
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: 2a012addd2f3550438f2422e3d8b31a5, type: 2}
-  propGroups:
-  - name: "\uB098\uBB34"
-    models:
-    - {fileID: 4300000, guid: 03366208f62fb4a42a420bbfb1b3df22, type: 2}
-    - {fileID: 4300000, guid: 03366208f62fb4a42a420bbfb1b3df22, type: 2}
-    - {fileID: 4300000, guid: 591f3578f3fddcc4ab11af7d6c08b804, type: 2}
-    countPerChunk: 28
-    sideRange: {x: 8.5, y: 29}
-    sizeRange: {x: 0.9, y: 1.3}
-  - name: "\uBD80\uC11C\uC9C4 \uD48D\uCC28"
-    models:
-    - {fileID: 4300000, guid: fb2ab5f1bfe9f1b478caba5686e0d832, type: 2}
-    countPerChunk: 1
-    sideRange: {x: 12, y: 24}
-    sizeRange: {x: 1, y: 1.15}
-  - name: "\uB18D\uC7A5"
-    models:
-    - {fileID: 4300000, guid: 70c437234a66ca64cbc4962dc7f8dbc8, type: 2}
-    - {fileID: 4300000, guid: 567430f10c063d942ab70881d456cf3c, type: 2}
-    - {fileID: 4300000, guid: 567430f10c063d942ab70881d456cf3c, type: 2}
-    countPerChunk: 14
-    sideRange: {x: 8, y: 20}
-    sizeRange: {x: 0.9, y: 1.2}
-  - name: "\uBB34\uB108\uC9C4 \uB2F4"
-    models:
-    - {fileID: 4300000, guid: 53413aa205bd49a4bb6454ebc1d1fd4c, type: 2}
-    countPerChunk: 5
-    sideRange: {x: 8, y: 22}
-    sizeRange: {x: 1, y: 1.2}
-  - name: "\uBC00\uBC2D"
-    models:
-    - {fileID: 4300000, guid: 90dc8c04f4253f3449c6414352d34d06, type: 2}
-    countPerChunk: 44
-    sideRange: {x: 7.5, y: 22}
-    sizeRange: {x: 0.7, y: 1.1}
-  wallModels:
-  - {fileID: 4300000, guid: bd6f19bd361024c45a4f52a6d76e48aa, type: 2}
-  - {fileID: 4300000, guid: 870d3075a52c7914fa555270b01c86e4, type: 2}
-  - {fileID: 4300000, guid: ffccd6f0165b50a4cb5d8c0839cc2f85, type: 2}
+  arenaPrefab: {fileID: 4021829925753405256, guid: ca1fb8a9d0393454c83ba0672641fa2f, type: 3}
   fogColor: {r: 0.2, g: 0.32, b: 0.36, a: 1}

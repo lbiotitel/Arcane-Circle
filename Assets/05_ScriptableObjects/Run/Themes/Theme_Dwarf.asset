@@ -13,46 +13,5 @@ MonoBehaviour:
   m_Name: Theme_Dwarf
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
   groundMaterial: {fileID: 2100000, guid: fab63cc9c9bf1bb41adbcd84758df45e, type: 2}
-  propGroups:
-  - name: "\uB208 \uB36E\uC778 \uC18C\uB098\uBB34"
-    models:
-    - {fileID: 4300000, guid: 3f669c1e094090842b75a996e3bd479f, type: 2}
-    - {fileID: 4300000, guid: 5387e685bbbae8641b41596e71fa1e7f, type: 2}
-    countPerChunk: 42
-    sideRange: {x: 8.5, y: 29}
-    sizeRange: {x: 0.9, y: 1.3}
-  - name: "\uB208 \uBC14\uC704\uC0B0"
-    models:
-    - {fileID: 4300000, guid: 55f806eee53b62e49ace5bd91fd5ab28, type: 2}
-    countPerChunk: 10
-    sideRange: {x: 9.5, y: 29}
-    sizeRange: {x: 0.9, y: 1.3}
-  - name: "\uBA48\uCD98 \uD1B1\uB2C8 \uAE30\uACC4"
-    models:
-    - {fileID: 4300000, guid: ad942ec28162966428f41eba48b0d33e, type: 2}
-    countPerChunk: 2
-    sideRange: {x: 9, y: 20}
-    sizeRange: {x: 1, y: 1.2}
-  - name: "\uC5BC\uC74C \uC218\uC815"
-    models:
-    - {fileID: 4300000, guid: 10139278e39884a4baec5b87e89a20aa, type: 2}
-    countPerChunk: 9
-    sideRange: {x: 7.5, y: 22}
-    sizeRange: {x: 0.8, y: 1.2}
-  - name: "\uAD11\uCC28"
-    models:
-    - {fileID: 4300000, guid: 4deb02145b9ad1d4f9bbd4bc5a7fca0b, type: 2}
-    countPerChunk: 3
-    sideRange: {x: 8, y: 16}
-    sizeRange: {x: 1, y: 1.1}
-  - name: "\uB208 \uB36E\uC778 \uB3CC"
-    models:
-    - {fileID: 4300000, guid: 6ff3b786e7084a146a87f5a212904264, type: 2}
-    countPerChunk: 28
-    sideRange: {x: 7.5, y: 22}
-    sizeRange: {x: 0.7, y: 1.2}
-  wallModels:
-  - {fileID: 4300000, guid: 0de4d542a6ef6794fa1e1d1fcafdc5eb, type: 2}
-  - {fileID: 4300000, guid: a65f501704db4e94c8fd861ea709f8ef, type: 2}
-  - {fileID: 4300000, guid: 4610cc7290cc13d4795db4827b5bfe20, type: 2}
+  arenaPrefab: {fileID: 3274029006978576519, guid: 0790b66b937adc94b9693f41b59b0d1a, type: 3}
   fogColor: {r: 0.27, g: 0.36, b: 0.5, a: 1}
