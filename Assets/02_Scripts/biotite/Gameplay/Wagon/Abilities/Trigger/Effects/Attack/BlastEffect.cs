@@ -29,7 +29,7 @@ namespace WagonSystem
         [SerializeField] private EBlastPlace place;   // 폭발이 터질 자리 (사건 자리·적 앞줄·한 줄)
         [SerializeField, Min(0f)] private double damageMultiplier = 1d; // 성 공격력에 곱할 배율
         [SerializeField, Min(0.1f)] private float radius = 1.5f;        // 폭발 반경 (m)
-        [SerializeField, Range(0f, 1f)] private float knockbackChance;  // 맞은 병사를 밀어낼 확률
+        [SerializeField, Min(0f)] private float knockbackPower;         // 맞은 병사를 밀어내는 힘 (m), 0이면 밀지 않는다
 
         [SerializeField] private GameObject vfxPrefab;   // 터질 때 보여 줄 폭발 VFX
         [SerializeField, Min(0.01f)] private float vfxScale = 1f;   // 폭발 VFX 크기 배율
@@ -43,13 +43,13 @@ namespace WagonSystem
                 List<IDamageable> hits = new List<IDamageable>();
                 AddLineUnits(context, hits);
                 foreach (IDamageable hit in hits) PlayVfx(((ITargetable)hit).TargetPoint.position);
-                Strike(context, hits, context.Position, damageMultiplier, knockbackChance);
+                Strike(context, hits, context.Position, damageMultiplier, knockbackPower);
                 return;
             }
             foreach (Vector3 point in FindPoints(context))
             {
                 PlayVfx(point);
-                Explode(context, point, radius, damageMultiplier, knockbackChance);
+                Explode(context, point, radius, damageMultiplier, knockbackPower);
             }
         }
 
@@ -110,12 +110,12 @@ namespace WagonSystem
         /// <param name="point">터질 자리</param>
         /// <param name="radius">반경 (m)</param>
         /// <param name="multiplier">성 공격력에 곱할 배율</param>
-        /// <param name="knockbackChance">병사를 밀어낼 확률</param>
-        public static void Explode(TriggerContext context, Vector3 point, float radius, double multiplier, float knockbackChance)
+        /// <param name="knockbackPower">병사를 밀어내는 힘 (m)</param>
+        public static void Explode(TriggerContext context, Vector3 point, float radius, double multiplier, float knockbackPower)
         {
             List<IDamageable> hits = new List<IDamageable>();
             Projectile.CollectCircle(point, radius, context.WagonController.HostileMask, hits, new List<Vector3>());
-            Strike(context, hits, point, multiplier, knockbackChance);
+            Strike(context, hits, point, multiplier, knockbackPower);
         }
 
         /// <summary>모은 적에게 폭발 피해를 주고 알린다.</summary>
@@ -123,11 +123,11 @@ namespace WagonSystem
         /// <param name="hits">맞을 적</param>
         /// <param name="point">터진 자리</param>
         /// <param name="multiplier">성 공격력에 곱할 배율</param>
-        /// <param name="knockbackChance">병사를 밀어낼 확률</param>
-        private static void Strike(TriggerContext context, List<IDamageable> hits, Vector3 point, double multiplier, float knockbackChance)
+        /// <param name="knockbackPower">병사를 밀어내는 힘 (m)</param>
+        private static void Strike(TriggerContext context, List<IDamageable> hits, Vector3 point, double multiplier, float knockbackPower)
         {
             double power = multiplier * context.Scale * context.OwnerAccount.BlastRate;
-            DamageContext damage = CreateDamage(context, power, knockbackChance);
+            DamageContext damage = CreateDamage(context, power, knockbackPower);
             foreach (IDamageable hit in hits) hit.TakeDamage(damage);
             context.Team.BlastCount++;
             context.EnqueueEvent(ETrigger.Blasted, point, amount: power);
@@ -136,12 +136,12 @@ namespace WagonSystem
         /// <summary>성 공격력을 바탕으로 능력 피해를 만든다.</summary>
         /// <param name="context">발동 정보</param>
         /// <param name="power">성 공격력에 곱할 배율</param>
-        /// <param name="knockbackChance">병사를 밀어낼 확률</param>
+        /// <param name="knockbackPower">병사를 밀어내는 힘 (m)</param>
         /// <returns>피해</returns>
-        public static DamageContext CreateDamage(TriggerContext context, double power, float knockbackChance = 0f)
+        public static DamageContext CreateDamage(TriggerContext context, double power, float knockbackPower = 0f)
         {
             StatContainer stats = context.WagonController.Castle.Stats;
-            return new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackChance, context.Owner);
+            return new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackPower, context.Owner);
         }
 
         /// <summary>터지는 자리와 밀어내는지를 쓴다.</summary>
@@ -158,7 +158,7 @@ namespace WagonSystem
                 EBlastPlace.EnemyLine => "적 한 줄을 꿰뚫고 폭발",
                 _ => "그 자리에 폭발",
             };
-            string push = knockbackChance > 0f ? ", 병사를 밀어냄" : string.Empty;
+            string push = knockbackPower > 0f ? ", 병사를 밀어냄" : string.Empty;
             return $"{where} (피해 {damageMultiplier * scale * 100d:0}%){push}";
         }
 

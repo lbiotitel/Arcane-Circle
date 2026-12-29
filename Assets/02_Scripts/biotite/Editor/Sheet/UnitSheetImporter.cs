@@ -21,7 +21,7 @@ namespace EditorTools.PieceSheet
             ("사거리", EStatType.AttackRange),
             ("치명타 확률", EStatType.CritChance),
             ("치명타 피해", EStatType.CritDamage),
-            ("넉백 확률", EStatType.KnockbackChance),
+            ("넉백 힘", EStatType.KnockbackPower),
             ("넉백 저항", EStatType.KnockbackResist),
             ("체력", EStatType.MaxHp),
             ("이동 속도", EStatType.MoveSpeed),

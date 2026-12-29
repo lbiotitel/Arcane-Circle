@@ -19,7 +19,7 @@ namespace WagonSystem
             { EStatType.HpRegen, "체력 재생" },
             { EStatType.MoveSpeed, "이동 속도" },
             { EStatType.AttackRange, "사거리" },
-            { EStatType.KnockbackChance, "넉백 확률" },
+            { EStatType.KnockbackPower, "넉백 힘" },
             { EStatType.KnockbackResist, "넉백 저항" },
             { EStatType.Thorns, "가시" },
             { EStatType.BlastDamage, "폭발 피해" },
@@ -252,7 +252,7 @@ namespace WagonSystem
         {
             return stat.ModType switch
             {
-                EStatModType.Flat when stat.Type == EStatType.Evasion || stat.Type == EStatType.CritChance || stat.Type == EStatType.KnockbackChance || stat.Type == EStatType.KnockbackResist => $"{stat.Value * 100d:+0.#;-0.#;0}%",
+                EStatModType.Flat when stat.Type == EStatType.Evasion || stat.Type == EStatType.CritChance || stat.Type == EStatType.KnockbackResist => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 EStatModType.Flat => $"{stat.Value:+0.##;-0.##;0}",
                 EStatModType.PercentAdd => $"{stat.Value * 100d:+0.#;-0.#;0}%",
                 _ => $"×{1d + stat.Value:0.##}",

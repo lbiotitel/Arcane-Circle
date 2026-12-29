@@ -110,7 +110,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 30
-      baseValue: 0.10000000149011612
+      baseValue: 0
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -152,7 +152,7 @@ MonoBehaviour:
         place: 3
         damageMultiplier: 1.5
         radius: 0.8
-        knockbackChance: 0
+        knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 0.5
     - rid: 5861278334631281027

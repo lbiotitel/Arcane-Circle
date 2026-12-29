@@ -191,6 +191,24 @@ namespace RunSystem.Tests
             Assert.AreEqual(UNIT - 15d, units[0].Hp, 0.001d);
         }
 
+        // 넉백 힘만큼 밀려나고 힘이 0이면 밀리지 않는다
+        [TestCase(0d)]
+        [TestCase(0.3d)]
+        [TestCase(1.2d)]
+        public void Unit_KnockbackPower_PushesThatFar(double power)
+        {
+            const float STEP = 0.001f;      // 한 번에 흘릴 시간 (초)
+            const int STEPS = 1000;         // 다 밀려날 때까지 흘릴 횟수
+            const float TOLERANCE = 0.02f;  // 거리 오차 (m)
+            Unit unit = NewUnit(30d);
+            GroundMover mover = new GroundMover(unit.transform, 0f);
+            SetField(unit, "mover", mover);
+            SetField(unit, "targeting", new UnitTargeting(unit, new RivalField(new List<Entity>())));
+            unit.TakeDamage(new DamageContext(1d, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, power));
+            for (int i = 0; i < STEPS; i++) mover.TickKnockback(STEP);
+            Assert.AreEqual((float)power, Mathf.Abs(unit.transform.position.x), TOLERANCE);
+        }
+
         // 병사는 가시 피해를 피할 수 있지만 도트 피해는 피하지 못한다
         [Test]
         public void Unit_Evasion_BlocksThornsNotDots()

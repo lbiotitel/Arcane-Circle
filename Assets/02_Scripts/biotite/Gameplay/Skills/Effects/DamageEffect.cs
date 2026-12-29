@@ -24,7 +24,7 @@ namespace Skills
                 1d,
                 context.CritChance >= 0d ? context.CritChance : stats.GetValue(EStatType.CritChance),
                 stats.GetValue(EStatType.CritDamage),
-                stats.GetValue(EStatType.KnockbackChance),
+                stats.GetValue(EStatType.KnockbackPower),
                 context.Self,
                 hitWeight: context.HitWeight));
         }

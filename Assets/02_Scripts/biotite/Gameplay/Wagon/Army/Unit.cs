@@ -40,7 +40,6 @@ namespace WagonSystem
         public Vector3 Facing => mover.Facing;         // 바라볼 방향
         public bool IsLinedUp => !mover.IsHolding || mover.IsInLine;   // 줄 자리에 섰는지 (줄 서지 않는 병사면 항상 참)
 
-        private const float KNOCKBACK_DISTANCE = 1.2f;   // 넉백에 밀려나는 거리 (m)
         private const float GIANT_SIZE = 1.6f;           // 이 크기 배율부터 거대 병사로 다룬다
         public float Size { get; private set; } = 1f;  // 크기 배율
         public bool IsGiant => Size >= GIANT_SIZE;     // 밀리지 않고 여럿에게 맞아도 흔들리지 않는 병사인지
@@ -542,11 +541,11 @@ namespace WagonSystem
 
         #region 맞고 쓰러지는 연출
 
-        /// <summary>넉백이 터졌으면 상대 성 반대쪽으로 밀려난다 (거대 병사는 밀리지 않는다).</summary>
+        /// <summary>넉백 힘만큼 상대 성 반대쪽으로 밀려난다, 힘이 0이면 밀리지 않는다 (거대 병사는 늘 밀리지 않는다).</summary>
         /// <param name="result">받은 피해</param>
         protected override void PlayHitFeedback(DamageResult result)
         {
-            if (result.IsKnockback) Push(KNOCKBACK_DISTANCE * (1f - Mathf.Clamp01((float)Stats.GetValue(EStatType.KnockbackResist))));
+            if (result.KnockbackPower > 0d) Push((float)result.KnockbackPower * (1f - Mathf.Clamp01((float)Stats.GetValue(EStatType.KnockbackResist))));
         }
 
         /// <summary>넉백 방향을 정한다: 상대 성 반대쪽으로 X축으로만 밀린다 (Z는 고정).</summary>

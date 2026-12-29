@@ -32,7 +32,7 @@ namespace Stats
 
         // 포탑
         AttackRange = 29,       // 사거리: 포탑이 적을 노리는 거리 (m)
-        KnockbackChance = 30,   // 넉백 확률: 맞힌 적을 밀어낼 확률 (0~1)
+        KnockbackPower = 30,    // 넉백 힘: 맞힌 적을 밀어내는 거리 (m), 0이면 밀지 않는다
 
         // 31~33번은 삭제된 행동력 스탯, 저장된 번호 유지용으로 비워 둠
 

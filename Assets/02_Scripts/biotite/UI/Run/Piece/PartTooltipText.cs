@@ -217,7 +217,8 @@ namespace UISystem
             AddRow(names, values, "speed", "초당 공격", $"{attackRate:0.##}회");
             AddRow(names, values, "range", "사거리", $"{stats.GetValue(EStatType.AttackRange):0.#}m");
             AddRow(names, values, "crit", "치명타", $"{stats.GetValue(EStatType.CritChance) * 100d:0.#}% ×{stats.GetValue(EStatType.CritDamage):0.##}");
-            AddRow(names, values, "knockback", "넉백 확률", $"{stats.GetValue(EStatType.KnockbackChance) * 100d:0.#}%");
+            double knockback = stats.GetValue(EStatType.KnockbackPower);
+            if (knockback > 0d) AddRow(names, values, "knockback", "넉백", $"{knockback:0.##}m");
         }
 
         /// <summary>막사가 내보낼 병사 수 줄을 더한다 (받은 인원까지 반영한다).</summary>
