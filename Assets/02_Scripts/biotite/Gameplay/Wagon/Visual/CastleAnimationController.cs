@@ -12,6 +12,7 @@ namespace WagonSystem
 
         private const float ROYAL_RISE_DEPTH = 5f;       // 왕성이 솟기 시작하는 땅속 깊이, 왕성 높이보다 깊다 (m)
         private const float ROYAL_RISE_DURATION = 1.2f;  // 왕성이 솟는 시간 (초)
+        private const float ROYAL_PUNCH = 0.06f;         // 기물을 놓을 때 왕성이 튀는 비율
 
         private readonly PartBuildEffect buildEffect;
         private readonly CastleScorch castleScorch = new CastleScorch();
@@ -35,13 +36,15 @@ namespace WagonSystem
         /// <param name="planks">깐 판자와 그 기물</param>
         /// <param name="pieces">판자를 뺀 기물</param>
         /// <param name="isPlayingEffects">설치 연출을 걸지</param>
-        public void Bind(WagonLayout layout, IReadOnlyList<(PlacedPart part, Transform model)> planks, IReadOnlyList<PartBody> pieces, bool isPlayingEffects)
+        /// <returns>설치 연출을 건 것이 있는지</returns>
+        public bool Bind(WagonLayout layout, IReadOnlyList<(PlacedPart part, Transform model)> planks, IReadOnlyList<PartBody> pieces, bool isPlayingEffects)
         {
             this.pieces = pieces;
-            if (isPlayingEffects) PlayBuild(planks);
+            bool isBuilt = isPlayingEffects && PlayBuild(planks);
             built.Clear();
             foreach (PlacedPart part in layout.Placed) built[part] = (part.Position, part.Rotation);
             castleScorch.Track(pieces);
+            return isBuilt;
         }
 
         #endregion
@@ -71,12 +74,20 @@ namespace WagonSystem
 
         /// <summary>새로 놓이거나 옮긴 판자를 떨어뜨리고 기물을 솟아오르게 한다.</summary>
         /// <param name="planks">깐 판자와 그 기물</param>
-        private void PlayBuild(IReadOnlyList<(PlacedPart part, Transform model)> planks)
+        /// <returns>새로 놓이거나 옮긴 것이 있는지</returns>
+        private bool PlayBuild(IReadOnlyList<(PlacedPart part, Transform model)> planks)
         {
             List<Transform> dropped = new List<Transform>();
             foreach ((PlacedPart part, Transform model) in planks) if (IsMoved(part)) dropped.Add(model);
             buildEffect.PlayDrop(dropped);
-            foreach (PartBody piece in pieces) if (IsMoved(piece.Part)) buildEffect.PlayPlace(piece.transform, piece.Part.Data.Color);
+            bool isBuilt = dropped.Count > 0;
+            foreach (PartBody piece in pieces)
+            {
+                if (!IsMoved(piece.Part)) continue;
+                buildEffect.PlayPlace(piece.transform, piece.Part.Data.Color);
+                isBuilt = true;
+            }
+            return isBuilt;
         }
 
         /// <summary>모든 기물을 땅에서 솟아오르게 한다.</summary>
@@ -90,6 +101,14 @@ namespace WagonSystem
         public void PlayRoyalRise(Transform royalCastle)
         {
             royalCastle.DOLocalMoveY(-ROYAL_RISE_DEPTH, ROYAL_RISE_DURATION).From(true).SetEase(Ease.OutCubic).SetLink(royalCastle.gameObject);
+        }
+
+        /// <summary>기물로 강해진 느낌이 나게 왕성을 튀긴다.</summary>
+        /// <param name="royalCastle">세워 둔 왕성</param>
+        public void PlayRoyalPunch(Transform royalCastle)
+        {
+            royalCastle.DOKill(true);
+            royalCastle.DOPunchScale(Vector3.one * ROYAL_PUNCH, TRIGGER_DURATION, 6, 0.6f).SetLink(royalCastle.gameObject);
         }
 
         /// <summary>직전에 없던 기물이거나 자리·회전이 바뀌었는지 확인한다.</summary>

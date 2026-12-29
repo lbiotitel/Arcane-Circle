@@ -92,6 +92,7 @@ namespace UISystem
         /// <summary>효과 표시를 지우고 타일을 바닥·빈 칸에 맞춰 다시 칠한 뒤 합체 짝만 금색으로 남긴다 (빈 칸은 판자를 끌 때만 보인다).</summary>
         public void Refresh()
         {
+            wagonController.SetRoyalCastleVisible(!showsEmpty);
             for (int i = 0; i < tiles.Count; i++)
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
@@ -113,7 +114,7 @@ namespace UISystem
             if (parts != null) fusable.AddRange(parts);
         }
 
-        /// <summary>바닥이 없는 빈 칸도 보일지 정한다.</summary>
+        /// <summary>바닥이 없는 빈 칸도 보일지 정한다 (보이는 동안 왕성은 숨는다).</summary>
         /// <param name="visible">보일지</param>
         public void SetEmptyVisible(bool visible)
         {

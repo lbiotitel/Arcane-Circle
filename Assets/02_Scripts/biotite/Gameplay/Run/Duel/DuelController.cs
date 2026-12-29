@@ -273,8 +273,7 @@ namespace RunSystem
         /// <summary>적 성의 기물과 왕성을 땅에서 솟아오르게 한다.</summary>
         public void PlayEnemyRise()
         {
-            enemyWagonController.Animation.PlayRise();
-            enemyWagonController.RaiseRoyalCastle();
+            enemyWagonController.PlayRise();
         }
 
         /// <summary>무너진 적 성을 땅으로 가라앉히고 치운다.</summary>

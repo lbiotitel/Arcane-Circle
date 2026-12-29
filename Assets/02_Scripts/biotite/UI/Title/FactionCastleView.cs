@@ -1,5 +1,6 @@
 using RunSystem;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using WagonSystem;
 
@@ -80,6 +81,7 @@ namespace UISystem
             shot.fieldOfView = FOV;
             shot.nearClipPlane = 0.1f;
             shot.farClipPlane = 100f;
+            shot.GetUniversalAdditionalCameraData().renderPostProcessing = true;   // 게임 화면과 같은 색감으로 찍는다
             shot.targetTexture = texture;
             shot.aspect = size.x / size.y;
         }

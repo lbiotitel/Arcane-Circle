@@ -72,7 +72,7 @@ MonoBehaviour:
     edges: []
     corners: []
     sinkDepth: 0.23333333
-  royalCastle: {fileID: 7644344710234301112, guid: 343e7694cdcae1e44945c570d95375a7, type: 3}
+  royalCastle: {fileID: 8912034465522955355, guid: 0e035d66e8c0dd4408579c47d592547a, type: 3}
   theme: {fileID: 11400000, guid: f3134ff66c63c184c9e2d9cd8bf43ee5, type: 2}
   references:
     version: 2

@@ -18,7 +18,7 @@ namespace WagonSystem
         private FactionData faction;               // 성을 지을 종족, 땅과 왕성을 정한다
         private GroundBuilder ground;              // 지금 깐 땅, 아직 안 깔았으면 null
         public float Reach => ground.Reach;        // 가운데에서 땅 끝까지 가장 먼 거리 (m)
-        private Transform royalCastle;             // 땅 뒤에 세운 왕성, 준비 중이면 null
+        private Transform royalCastle;             // 땅 옆에 세운 왕성, 왕성이 없는 종족이면 null
 
         public WagonLayout Layout { get; private set; }   // 지금 모형의 조립 모델
         private Transform generated;               // 조립 모델로 만든 모형의 부모
@@ -72,31 +72,38 @@ namespace WagonSystem
 
         #region 성 조립
 
-        /// <summary>성을 지을 종족을 정하고 지난 종족의 왕성을 치운다 (땅은 다음에 다시 만들 때 바뀐다).</summary>
+        /// <summary>성을 지을 종족을 정하고 그 왕성을 세운다 (땅과 왕성 자리는 다음에 다시 만들 때 맞춘다).</summary>
         /// <param name="next">종족</param>
         public void SetFaction(FactionData next)
         {
-            HideRoyalCastle();
             faction = next;
-        }
-
-        /// <summary>땅 뒤쪽 끝에 맞춰 종족의 왕성을 솟아오르게 한다, 왕성이 없는 종족은 세우지 않는다.</summary>
-        public void RaiseRoyalCastle()
-        {
-            HideRoyalCastle();
-            if (faction.RoyalCastle == null) return;
-            royalCastle = Instantiate(faction.RoyalCastle, modelRoot).transform;
-            MeshFilter meshFilter = faction.RoyalCastle.GetComponent<MeshFilter>();
-            float halfDepth = meshFilter.sharedMesh.bounds.extents.z;
-            royalCastle.localPosition = new Vector3(ground.Area.center.x, CastleGrid.GROUND_TOP, ground.Area.yMax + halfDepth);
-            Animation.PlayRoyalRise(royalCastle);
-        }
-
-        /// <summary>왕성을 치운다 (준비 중에는 판자 놓을 칸을 가리지 않게 없앤다).</summary>
-        public void HideRoyalCastle()
-        {
             if (royalCastle != null) Destroy(royalCastle.gameObject);
-            royalCastle = null;
+            royalCastle = faction.RoyalCastle != null ? Instantiate(faction.RoyalCastle, modelRoot).transform : null;
+        }
+
+        /// <summary>왕성을 땅의 바깥쪽 옆에 붙이고 정문이 상대를 보게 돌린다.</summary>
+        private void PlaceRoyalCastle()
+        {
+            MeshFilter meshFilter = royalCastle.GetComponent<MeshFilter>();
+            float halfDepth = meshFilter.sharedMesh.bounds.extents.z;
+            bool isFacingRight = Castle.Forward.x > 0f;
+            float x = isFacingRight ? ground.Area.xMin - halfDepth : ground.Area.xMax + halfDepth;
+            royalCastle.localPosition = new Vector3(x, CastleGrid.GROUND_TOP, ground.Area.center.y);
+            royalCastle.localRotation = Quaternion.LookRotation(-Castle.Forward);   // 모형의 정문이 뒤(-z)를 보고 있다
+        }
+
+        /// <summary>왕성을 보이거나 숨긴다 (판자를 끄는 동안 가려진 빈 칸을 보여 준다).</summary>
+        /// <param name="isVisible">보일지</param>
+        public void SetRoyalCastleVisible(bool isVisible)
+        {
+            if (royalCastle != null) royalCastle.gameObject.SetActive(isVisible);
+        }
+
+        /// <summary>기물과 왕성을 땅에서 솟아오르게 한다.</summary>
+        public void PlayRise()
+        {
+            Animation.PlayRise();
+            if (royalCastle != null) Animation.PlayRoyalRise(royalCastle);
         }
 
         /// <summary>조립 모델대로 땅과 기물을 다시 만들고, 새로 놓이거나 바뀐 기물에 연출을 걸며 몸 둘레·충돌 상자를 맞춘다.</summary>
@@ -114,7 +121,12 @@ namespace WagonSystem
             ground = GroundBuilder.Build(faction.Ground, layout, generated);
             Castle.SetParts(CreateBodies());
             FitBody();
-            Animation.Bind(layout, ground.Planks, Bodies, isPlayingEffects);
+            bool isBuilt = Animation.Bind(layout, ground.Planks, Bodies, isPlayingEffects);
+            if (royalCastle != null)
+            {
+                PlaceRoyalCastle();
+                if (isBuilt) Animation.PlayRoyalPunch(royalCastle);
+            }
             SetFiring(isFiring);
         }
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using WagonSystem;
 
@@ -94,6 +95,7 @@ namespace UISystem
             camera.orthographic = true;
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 200f;
+            camera.GetUniversalAdditionalCameraData().renderPostProcessing = true;   // 게임 화면과 같은 색감으로 찍는다
             return camera;
         }
     }
