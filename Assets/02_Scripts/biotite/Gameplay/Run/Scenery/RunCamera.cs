@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 namespace RunSystem
 {
-    // 성을 내려다보는 직교 카메라, 준비 중에는 우리 성을 바로 위에서, 대결 중에는 정면 조금 위에서 우리 성을 왼쪽·적 성을 오른쪽에 담고 휠로 확대·축소, A/D로 좌우 이동한다
+    // 성을 내려다보는 직교 카메라, 준비 중에는 우리 성을 바로 위에서, 대결 중에는 정면 조금 위에서 우리 성을 왼쪽·적 성을 오른쪽에 담고 휠로 커서가 가리키는 곳을 확대·축소, A/D로 좌우 이동한다
     public class RunCamera : MonoBehaviour
     {
         [SerializeField, Min(1f)] private float distance = 45f;   // 보는 곳에서 물러나는 거리, 직교라 크기는 바뀌지 않는다 (m)
@@ -81,14 +81,32 @@ namespace RunSystem
             Move(1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime));
         }
 
-        /// <summary>휠을 올리면 확대하고 내리면 전체 시점까지 축소한다 (커서가 UI 위면 무시).</summary>
+        /// <summary>휠을 올리면 커서가 가리키는 곳을 확대하고 내리면 전체 시점까지 축소한다 (커서가 UI 위면 무시).</summary>
         private void Zoom()
         {
             Mouse mouse = Mouse.current;
             float wheel = mouse != null ? mouse.scroll.ReadValue().y : 0f;
             if (wheel == 0f || EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-            float factor = wheel > 0f ? 1f / zoomStep : zoomStep;
+            ZoomAt(FindGround(mouse.position.ReadValue()), wheel > 0f ? 1f / zoomStep : zoomStep);
+        }
+
+        /// <summary>그 땅이 화면에서 같은 자리에 머물게 크기와 보는 곳을 함께 바꾼다.</summary>
+        /// <param name="ground">머물 땅 (월드)</param>
+        /// <param name="factor">화면 크기에 곱할 배율</param>
+        private void ZoomAt(Vector3 ground, float factor)
+        {
             targetSize = Mathf.Clamp(targetSize * factor, duelSize / maxZoom, duelSize);
+            targetCenter = ground - (ground - center) * (targetSize / view.orthographicSize);
+            ClampCenter();
+        }
+
+        /// <summary>화면의 한 점이 가리키는 땅을 찾는다.</summary>
+        /// <param name="screenPoint">화면 자리 (픽셀)</param>
+        /// <returns>땅의 자리 (월드), 땅과 만나지 않으면 지금 보는 곳</returns>
+        private Vector3 FindGround(Vector2 screenPoint)
+        {
+            Ray ray = view.ScreenPointToRay(screenPoint);
+            return new Plane(Vector3.up, center).Raycast(ray, out float hitDistance) ? ray.GetPoint(hitDistance) : center;
         }
 
         /// <summary>A·D로 좌우로 옮기되 전체 시점의 끝을 넘지 않는다.</summary>
@@ -98,9 +116,20 @@ namespace RunSystem
             float input = 0f;
             if (keyboard != null && keyboard.aKey.isPressed) input -= 1f;
             if (keyboard != null && keyboard.dKey.isPressed) input += 1f;
-            float limit = (duelSize - targetSize) * view.aspect;   // 확대한 만큼만 옮길 수 있다
-            float x = targetCenter.x + input * panSpeed * targetSize * Time.unscaledDeltaTime;
-            targetCenter.x = Mathf.Clamp(x, duelCenter.x - limit, duelCenter.x + limit);
+            if (input == 0f) return;
+            targetCenter.x += input * panSpeed * targetSize * Time.unscaledDeltaTime;
+            ClampCenter();
+        }
+
+        /// <summary>보는 곳을 전체 시점 안으로 제한한다, 확대한 만큼만 옮길 수 있다.</summary>
+        private void ClampCenter()
+        {
+            float room = duelSize - targetSize;
+            float sideLimit = room * view.aspect;
+            float depthLimit = room / Mathf.Sin(targetPitch * Mathf.Deg2Rad);   // 비스듬히 보아 땅에서는 더 길다
+            targetCenter.x = Mathf.Clamp(targetCenter.x, duelCenter.x - sideLimit, duelCenter.x + sideLimit);
+            targetCenter.y = duelCenter.y;
+            targetCenter.z = Mathf.Clamp(targetCenter.z, duelCenter.z - depthLimit, duelCenter.z + depthLimit);
         }
 
         /// <summary>고른 시점 쪽으로 보는 곳·각도·크기를 옮기고, 보는 곳을 가운데 둔 채 돈다.</summary>
