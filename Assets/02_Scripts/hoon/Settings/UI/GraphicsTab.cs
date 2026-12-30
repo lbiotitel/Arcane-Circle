@@ -194,6 +194,7 @@ namespace SettingsSystem.UI
         /// <summary>그래픽 설정을 모두 기본값으로 되돌린다.</summary>
         private void HandleResetClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             settings.ResetToDefault();
         }
 

@@ -19,14 +19,14 @@ namespace SettingsSystem.UI
         /// <summary>확인 버튼과 Enter를 연결한다.</summary>
         private void Awake()
         {
-            confirmButton.onClick.AddListener(HandleConfirm);
+            confirmButton.onClick.AddListener(HandleConfirmClicked);
             input.onSubmit.AddListener(HandleSubmit);
         }
 
         /// <summary>연결을 푼다.</summary>
         private void OnDestroy()
         {
-            confirmButton.onClick.RemoveListener(HandleConfirm);
+            confirmButton.onClick.RemoveListener(HandleConfirmClicked);
             input.onSubmit.RemoveListener(HandleSubmit);
         }
 
@@ -61,6 +61,13 @@ namespace SettingsSystem.UI
         /// <param name="text">입력한 글</param>
         private void HandleSubmit(string text)
         {
+            HandleConfirm();
+        }
+
+        /// <summary>클릭 소리를 내고 확인한다 (Enter는 소리 없이 HandleConfirm으로 간다).</summary>
+        private void HandleConfirmClicked()
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             HandleConfirm();
         }
 

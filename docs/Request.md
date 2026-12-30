@@ -29,10 +29,6 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: 상점 기물이 일정 확률로 반값에 나오고(`RunShop.PriceOf(칸 번호)`), 잠근 칸은 다시 뽑아도 남는다(`ToggleLock`·`IsLocked`). `RunBot`은 정가(`offer.Price`)로 살 수 있는지 보고 있어 할인된 기물을 놓칠 수 있다. `Affordable`의 `offer.Price <= shop.Gold`와 `ShouldReroll`의 `cheapest`를 `shop.PriceOf(i)`로 바꿔 달라. 그대로 두어도 컴파일은 되고, 실제로 내는 골드는 할인된 값이다. 합체 잠금(`WagonLayout.ToggleLock`, `PlacedPart.IsLocked`)은 없앴다
 - 관련 파일: `hoon/Sim/RunBot.cs`, `biotite/Gameplay/Run/Shop/RunShop.cs`
 
-### [biotite → hoon] 버튼에 클릭 소리 넣기 (2026-12-26)
-- 내용: 버튼 클릭 소리를 추가했다. 버튼을 받는 메서드 첫 줄에 `Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);` 한 줄을 넣어 달라 (옵션의 인터페이스 볼륨을 따른다). ESC로도 불리는 `CloseSelf`에 바로 이어진 버튼은 버튼 전용 메서드를 따로 두어야 ESC에서 소리가 나지 않는다. `SimRunner`가 부르는 `Depart()`·`Next()`에서도 이제 클릭 소리가 난다
-- 관련 파일: `hoon/Pause/PauseMenuUI.cs`, `hoon/Settings/UI/` (`AccountTab`, `ConfirmUI`, `GraphicsTab`, `NicknameUI`, `SegmentedControl`, `SoundTab`)
-
 ### [biotite → hoon] 푸시하지 않은 기물·종족 에셋 알려 주기 (2026-12-22)
 - 내용: 기물 효과 클래스 이름이 모두 바뀌었고(`~Passive` → `~PassiveEffect`) 옛 이름을 이어 주는 표시도 지웠다. 아직 푸시하지 않은 기물·종족 에셋이 있으면 합치기 전에 알려 달라 (그대로 합치면 값이 사라진다)
 - 관련 파일: `05_ScriptableObjects/Pieces/`, `05_ScriptableObjects/Factions/`
@@ -78,6 +74,11 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
 
 ## 완료
+
+### [biotite → hoon] 버튼에 클릭 소리 넣기 (2026-12-26, 2026-12-30 완료)
+- 내용: 버튼 클릭 소리를 추가했다. 버튼을 받는 메서드 첫 줄에 `Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);` 한 줄을 넣어 달라 (옵션의 인터페이스 볼륨을 따른다). ESC로도 불리는 `CloseSelf`에 바로 이어진 버튼은 버튼 전용 메서드를 따로 두어야 ESC에서 소리가 나지 않는다. `SimRunner`가 부르는 `Depart()`·`Next()`에서도 이제 클릭 소리가 난다
+- 관련 파일: `hoon/Pause/PauseMenuUI.cs`, `hoon/Settings/UI/` (`AccountTab`, `ConfirmUI`, `GraphicsTab`, `NicknameUI`, `SegmentedControl`, `SoundTab`)
+- 처리: 적힌 7개 파일의 버튼 메서드에 클릭 소리를 넣었다. 일시정지의 계속 버튼·바깥 배경은 `HandleResumeClicked`, 닉네임 확인 버튼은 `HandleConfirmClicked`를 따로 두어 ESC와 Enter에서는 소리가 나지 않는다. 드롭다운·슬라이더·체크박스에는 넣지 않았다
 
 ### [hoon → biotite] 공중 병사 5종 날개를 그림에 그림, UnitWings 정리 (2026-12-28, 2026-12-28 완료)
 - 내용: 코드로 붙이던 날개가 몸 동작과 따로 놀아 어색해서, 막사 5개(고위 악마 소환문·임프 소환진·자폭 임프 굴·밤의 여왕·겨울 마녀의 탑)의 병사 그림에 프레임마다 날개를 직접 그리고 기물의 `unitMove`를 `Flying` → `Winged`로 바꿨다 (ec0c88e9, main에 있음). 이 기물이나 병사 그림을 작업 중이면 main을 먼저 받아 달라. 이제 `Flying`을 쓰는 막사가 없으니, 날개를 붙이는 `UnitWings`와 `Unit.prefab`의 `Wings`를 지울지 정해 달라. 지운다면 `PieceSheetImporter`가 지상군을 공중군으로 바꿀 때 `Flying`을 넣는 부분도 같이 고쳐 달라. 그대로 두어도 지금 게임은 문제없다

@@ -55,6 +55,7 @@ namespace SettingsSystem.UI
         /// <param name="index">누른 버튼 번호</param>
         private void HandleClicked(int index)
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Select(index);
             OnSelected?.Invoke(index);
         }

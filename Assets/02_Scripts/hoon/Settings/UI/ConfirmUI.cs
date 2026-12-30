@@ -47,6 +47,7 @@ namespace SettingsSystem.UI
         /// <summary>닫고 받은 동작을 실행한다.</summary>
         private void HandleYesClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Action action = onYes;
             CloseSelf();
             action?.Invoke();
@@ -55,6 +56,7 @@ namespace SettingsSystem.UI
         /// <summary>아무것도 하지 않고 닫는다.</summary>
         private void HandleNoClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             CloseSelf();
         }
     }

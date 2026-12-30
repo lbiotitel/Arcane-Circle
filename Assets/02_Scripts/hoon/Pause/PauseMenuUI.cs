@@ -24,21 +24,21 @@ namespace PauseSystem
         /// <summary>버튼 이벤트를 연결한다.</summary>
         private void Awake()
         {
-            resumeButton.onClick.AddListener(CloseSelf);
+            resumeButton.onClick.AddListener(HandleResumeClicked);
             optionButton.onClick.AddListener(HandleOptionClicked);
             titleButton.onClick.AddListener(HandleTitleClicked);
             quitButton.onClick.AddListener(HandleQuitClicked);
-            dimButton.onClick.AddListener(CloseSelf);
+            dimButton.onClick.AddListener(HandleResumeClicked);
         }
 
         /// <summary>버튼 이벤트 연결을 푼다.</summary>
         private void OnDestroy()
         {
-            resumeButton.onClick.RemoveListener(CloseSelf);
+            resumeButton.onClick.RemoveListener(HandleResumeClicked);
             optionButton.onClick.RemoveListener(HandleOptionClicked);
             titleButton.onClick.RemoveListener(HandleTitleClicked);
             quitButton.onClick.RemoveListener(HandleQuitClicked);
-            dimButton.onClick.RemoveListener(CloseSelf);
+            dimButton.onClick.RemoveListener(HandleResumeClicked);
         }
 
         /// <summary>타이틀로를 골랐을 때 할 동작을 정한다.</summary>
@@ -61,15 +61,24 @@ namespace PauseSystem
             Time.timeScale = savedTimeScale;
         }
 
+        /// <summary>클릭 소리를 내고 메뉴를 닫아 게임을 계속한다 (ESC는 소리 없이 CloseSelf로 닫힌다).</summary>
+        private void HandleResumeClicked()
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            CloseSelf();
+        }
+
         /// <summary>옵션 창을 메뉴 위에 연다.</summary>
         private void HandleOptionClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Managers.UI.Popup.Open<OptionUI>();
         }
 
         /// <summary>확인 뒤 메뉴를 닫고(시간 되돌림) 타이틀로 간다.</summary>
         private void HandleTitleClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Managers.UI.Popup.Open<ConfirmUI>().Show(TITLE_QUESTION, HandleTitleConfirmed);
         }
 
@@ -84,6 +93,7 @@ namespace PauseSystem
         /// <summary>확인 뒤 게임을 끈다.</summary>
         private void HandleQuitClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Managers.UI.Popup.Open<ConfirmUI>().Show(QUIT_QUESTION, Application.Quit);
         }
     }

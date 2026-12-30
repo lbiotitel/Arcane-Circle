@@ -78,6 +78,7 @@ namespace SettingsSystem.UI
         /// <summary>소리 설정을 기본값으로 되돌리고 다시 그린다.</summary>
         private void HandleResetClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Settings.ResetToDefault();
             Refresh();
         }

@@ -72,6 +72,7 @@ namespace SettingsSystem.UI
         /// <summary>입력한 닉네임을 서버에 등록하고 기다린다.</summary>
         private void HandleSaveClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             saveButton.interactable = false;
             nicknameMessage.text = "확인 중…";
             PvpServer.ClaimNickname(nicknameInput.text, HandleClaimed);
@@ -92,6 +93,7 @@ namespace SettingsSystem.UI
         /// <summary>플레이어 ID를 클립보드에 복사한다.</summary>
         private void HandleCopyClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             GUIUtility.systemCopyBuffer = PvpServer.UserId;
             copyLabel.text = "복사됨";
         }
@@ -99,6 +101,7 @@ namespace SettingsSystem.UI
         /// <summary>계정 초기화를 확인 팝업으로 묻는다.</summary>
         private void HandleResetClicked()
         {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
             Managers.UI.Popup.Open<ConfirmUI>().Show(RESET_QUESTION, HandleResetConfirmed);
         }
 
