@@ -11,6 +11,7 @@ namespace CastleSystem
     public class CastleLayout
     {
         private readonly List<StoredPart> storage = new List<StoredPart>();
+        private bool isRestoring;   // 되살리는 중이면 기물마다 알리지 않고 끝에 한 번만 알린다
 
         public CastleBoard Board { get; }       // 칸과 놓인 기물
         public EffectBank EffectBank => Board.EffectBank;   // 기물에 걸린 효과를 보관하는 은행
@@ -47,9 +48,29 @@ namespace CastleSystem
             NotifyChanged();
         }
 
+        /// <summary>저장한 성과 창고로 되돌린다.</summary>
+        /// <param name="castle">저장한 땅과 놓인 기물</param>
+        /// <param name="pieces">기물 전체</param>
+        /// <param name="stored">창고 기물</param>
+        /// <param name="landTickets">쓰지 않은 토지 확장권</param>
+        /// <returns>되살리지 못한 놓인 기물 수</returns>
+        public int Restore(CastleSnapshot castle, IReadOnlyList<PieceData> pieces, IEnumerable<StoredPart> stored, int landTickets)
+        {
+            isRestoring = true;
+            Board.Clear();
+            int lost = castle.Restore(this, pieces);
+            storage.Clear();
+            storage.AddRange(stored);
+            LandTickets = landTickets;
+            isRestoring = false;
+            NotifyChanged();
+            return lost;
+        }
+
         /// <summary>패시브를 다시 계산한 뒤 바뀌었다고 알린다.</summary>
         private void NotifyChanged()
         {
+            if (isRestoring) return;
             EffectBank.RefreshPassives(Board);
             OnChanged?.Invoke();
         }

@@ -42,6 +42,16 @@ namespace RunSystem
             return faction.Starters;
         }
 
+        /// <summary>저장한 덱으로 되돌린다.</summary>
+        /// <param name="faction">고른 종족</param>
+        /// <param name="saved">덱에 있던 기물</param>
+        public void Restore(EFaction faction, IReadOnlyList<PieceData> saved)
+        {
+            this.faction = faction;
+            pieces.Clear();
+            pieces.AddRange(saved);
+        }
+
         /// <summary>등급마다 정해진 수만큼 무작위로 고른다, 시작 기물은 꼭 넣고 합체 재료는 짝이 함께 나오도록 묶음으로 먼저 고른다.</summary>
         /// <param name="pool">상점에 나올 수 있는 기물 전체</param>
         /// <param name="starters">시작 기물</param>

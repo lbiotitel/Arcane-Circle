@@ -27,23 +27,31 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>준비 배경음을 틀고 다음 판으로 넘겨 골드와 짝수 판의 토지 확장권을 주고 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
+        /// <summary>준비 배경음을 틀고 다음 판으로 넘겨 골드와 짝수 판의 토지 확장권을 주고(저장한 준비를 이어하면 주지 않는다) 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
         public override void Enter()
         {
             Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_PREP);
-            context.Record.NextRound();
-            context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
-            if (context.Record.Round % LAND_TICKET_GAP == 0) context.Layout.AddLandTicket();
+            bool isResumed = context.Saver.TakeResumed();
+            if (!isResumed) StartRound();
             context.Duel.Clear();
             context.CastleController.Refill();
             context.PlayerHUD.SetBattleVisible(false);
             context.InfoUI.Show(context.FactionOf(context.Faction), context.Layout, context.Wallet, context.Record);
             context.Camera.SetPrepView();
             context.PrepPanel.Show("매칭");
-            context.Shop.Roll(context.Record.Round);
+            if (!isResumed) context.Shop.Roll(context.Record.Round);
             context.ShopUI.Show(context.Shop);
             context.ResultUI.Show(context.Duel.Tally);
             context.PrepPanel.OnDepartClicked += StartMatch;
+            context.Saver.BeginPrep();
+        }
+
+        /// <summary>다음 판으로 넘기고 골드와 짝수 판의 토지 확장권을 준다.</summary>
+        private void StartRound()
+        {
+            context.Record.NextRound();
+            context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
+            if (context.Record.Round % LAND_TICKET_GAP == 0) context.Layout.AddLandTicket();
         }
 
         /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 대결 화면 묶음을 켠다.</summary>
@@ -98,14 +106,14 @@ namespace RunStates
             matchmakingUI = null;
         }
 
-        /// <summary>상대를 찾아 보여 주고 잠시 뒤 대결로 넘긴다.</summary>
+        /// <summary>상대를 찾아(대결 중에 나갔던 판이면 같은 상대를) 보여 주고 잠시 뒤 대결로 넘긴다.</summary>
         /// <param name="token">매칭을 멈출 토큰</param>
         private async UniTaskVoid MatchAsync(CancellationToken token)
         {
             context.PrepPanel.SetSearching(true);
             OpenMatchUI();
             UniTask shortest = WaitAsync(MIN_SEARCH, token);   // 찾기와 함께 흐른다
-            CastleSnapshot enemy = await FindAsync(token);
+            CastleSnapshot enemy = context.Saver.Opponent ?? await FindAsync(token);
             await shortest;
             if (enemy == null)
             {
@@ -113,6 +121,7 @@ namespace RunStates
                 Debug.LogError("뽑을 적 배치가 없습니다. Enemy Castle Editor에서 배치를 만들어 주세요.");
                 return;
             }
+            context.Saver.BeginDuel(enemy);
             Present(enemy);
             await WaitAsync(START_DELAY, token);
             context.Machine.ChangeState<DuelState>();

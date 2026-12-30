@@ -50,6 +50,23 @@ namespace RunSystem
             OnChanged?.Invoke();
         }
 
+        /// <summary>저장한 진열로 되돌린다.</summary>
+        /// <param name="savedRound">진열의 판 번호</param>
+        /// <param name="savedOffers">칸마다 기물, 팔린 칸은 null</param>
+        /// <param name="savedPrices">칸마다 파는 값</param>
+        /// <param name="savedLocks">칸마다 잠갔는지</param>
+        public void Restore(int savedRound, IReadOnlyList<PieceData> savedOffers, IReadOnlyList<int> savedPrices, IReadOnlyList<bool> savedLocks)
+        {
+            round = savedRound;
+            for (int i = 0; i < OFFER_COUNT; i++)
+            {
+                offers[i] = savedOffers[i];
+                prices[i] = savedPrices[i];
+                isLocked[i] = savedLocks[i];
+            }
+            OnChanged?.Invoke();
+        }
+
         /// <summary>칸에 기물을 놓고 할인할지 뽑아 값을 정한다.</summary>
         /// <param name="index">진열 칸 번호</param>
         /// <param name="piece">기물, 없으면 null</param>

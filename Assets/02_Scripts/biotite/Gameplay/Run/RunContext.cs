@@ -27,6 +27,7 @@ namespace RunSystem
 
         public Castle Castle { get; set; }   // 플레이어 성 (체력·스탯)
         public DuelController Duel { get; set; }     // 성 대결 (적 성과 두 진영)
+        public RunSaving.RunSaver Saver { get; set; }   // 판이 바뀔 때마다 저장한다
         public PvpMatcher Matcher { get; set; }   // 서버에서 상대를 찾고, 못 찾으면 저장된 배치에서 찾는다
         public IReadOnlyList<PieceData> Pieces { get; set; }   // 공용·종족 기물 전체
         public CastleData CastleData { get; set; }   // 성 초기 스탯·격자 규격

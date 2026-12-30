@@ -3,6 +3,7 @@ using Combat;
 using Currencies;
 using Cysharp.Threading.Tasks;
 using Pvp;
+using RunSaving;
 using RunStates;
 using SceneSystem;
 using StateMachineSystem;
@@ -48,6 +49,7 @@ namespace RunSystem
         private readonly RunContext context = new RunContext();
         public RunContext Context => context;   // 콘솔 등 바깥에서 판 상태를 읽는다
         private StateMachine machine;
+        private RunSave resumed;   // 이어하는 도전, 새 도전이면 null
 
         private CastleLayout layout;
         private CastleStatApplier statApplier;     // 기물 스탯을 성에 건다
@@ -84,7 +86,9 @@ namespace RunSystem
             context.Factions = factions;
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;
             if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
-            Pvp.PvpServer.BeginRun();   // 이번 플레이에서 만난 상대 목록을 비운다
+            resumed = RunSaveStore.Resuming;
+            RunSaveStore.Resuming = null;
+            if (resumed == null) Pvp.PvpServer.BeginRun();   // 새 도전이면 지난 도전을 정산하고 만난 상대 목록을 비운다
             FactionData faction = context.FactionOf(context.Faction);
             castleController.SetFaction(faction);
             context.Wallet = Managers.Player.Currency;
@@ -126,17 +130,20 @@ namespace RunSystem
             context.SpeedUI = speedUI;
             context.ClockUI = clockUI;
             context.LogUI = logUI;
+            context.Saver = new RunSaver(context);
         }
 
         #endregion
 
         #region 런 시작과 끝
 
-        /// <summary>고른 종족으로 덱·시작 패를 만들어 창고에 넣고, 배경을 그 종족의 땅으로 꾸민다.</summary>
+        /// <summary>지난 도전의 골드를 비우고, 고른 종족의 덱·시작 패를 만들거나 저장한 도전을 되살린 뒤 배경을 그 종족의 땅으로 꾸민다.</summary>
         private void BeginRun()
         {
             FactionData faction = context.FactionOf(context.Faction);
-            layout.Reset(context.Deck.Begin(faction));
+            context.Wallet.TrySpend(ECurrencyType.Gold, context.Wallet.Get(ECurrencyType.Gold));
+            if (resumed != null) context.Saver.Restore(resumed);
+            else layout.Reset(context.Deck.Begin(faction));
             scenery.SetTheme(faction.Theme);
         }
 

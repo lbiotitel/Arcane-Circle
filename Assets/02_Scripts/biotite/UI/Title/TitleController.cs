@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using RunSaving;
 using RunSystem;
 using SceneSystem;
 using UISystem;
@@ -57,11 +58,13 @@ public class TitleController : MonoBehaviour
         pieceBook.OnClosed -= HandleBookClosed;
     }
 
-    /// <summary>시작 버튼을 누르면 클릭 소리를 내고 종족 선택을 연다.</summary>
+    /// <summary>시작 버튼을 누르면 클릭 소리를 내고, 저장한 도전이 있으면 포기할지 물은 뒤 종족 선택을 연다.</summary>
     private void HandleGameStart()
     {
         Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
-        if (!bookLoading && !Managers.Scene.IsTransitioning) OpenSelect();
+        if (bookLoading || Managers.Scene.IsTransitioning) return;
+        if (RunSaveStore.HasSave) Managers.UI.Popup.Open<SettingsSystem.UI.ConfirmUI>().Show(ResumeButton.NEW_RUN_QUESTION + ResumeButton.CostText(RunSaveStore.Current.ForfeitCost), OpenSelect);
+        else OpenSelect();
     }
 
     /// <summary>제목을 숨기고 지난번에 고른 종족부터 종족 선택을 연다.</summary>

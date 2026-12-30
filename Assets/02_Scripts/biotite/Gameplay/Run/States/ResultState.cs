@@ -26,6 +26,7 @@ namespace RunStates
             context.Layout.Grow();
             context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
             context.OutcomeUI.OnNextClicked += HandleNext;
+            context.Saver.EndDuel();
         }
 
         /// <summary>구독을 풀고 결과 창을 닫는다.</summary>

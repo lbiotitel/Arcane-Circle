@@ -13,6 +13,17 @@ namespace RunSystem
         public bool IsCleared => Trophies >= GOAL_TROPHIES;   // 트로피를 다 모아 이긴 채 끝났는지
         public bool IsOver => IsCleared || Hearts <= 0;
 
+        /// <summary>저장한 성적으로 되돌린다.</summary>
+        /// <param name="round">판 번호</param>
+        /// <param name="hearts">남은 하트</param>
+        /// <param name="trophies">모은 트로피</param>
+        public void Restore(int round, int hearts, int trophies)
+        {
+            Round = round;
+            Hearts = hearts;
+            Trophies = trophies;
+        }
+
         /// <summary>다음 판을 시작한다.</summary>
         public void NextRound()
         {

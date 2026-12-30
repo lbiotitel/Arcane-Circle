@@ -15,6 +15,7 @@ namespace Pvp
         private readonly Queue<(Func<PlayerState, UniTask<PvpWrite>> build, UniTaskCompletionSource<bool> done)> jobs = new Queue<(Func<PlayerState, UniTask<PvpWrite>>, UniTaskCompletionSource<bool>)>();
 
         private PlayerState state;       // 마지막으로 아는 서버 상태, 모르면 null
+        public PlayerState State => state;
         private DateTime nextWriteAt;    // 이 시각(UTC)부터 다시 쓸 수 있다
         private bool running;
 

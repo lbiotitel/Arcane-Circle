@@ -1,4 +1,5 @@
 using System;
+using RunSaving;
 using SettingsSystem.UI;
 using UISystem;
 using UnityEngine;
@@ -6,19 +7,19 @@ using UnityEngine.UI;
 
 namespace PauseSystem
 {
-    // 게임 중 일시정지 메뉴: 계속·옵션·타이틀로·게임 종료, 열려 있는 동안 게임 시간을 멈춘다
+    // 게임 중 일시정지 메뉴: 계속·옵션·저장 후 종료·게임 포기, 열려 있는 동안 게임 시간을 멈춘다
     public class PauseMenuUI : UIBase
     {
-        private const string TITLE_QUESTION = "타이틀로 돌아갈까요?\n진행 중인 판이 사라집니다.";
-        private const string QUIT_QUESTION = "게임을 종료할까요?\n진행 중인 판이 사라집니다.";
+        private const string FORFEIT_QUESTION = "이 도전을 포기할까요?";
 
         [SerializeField] private Button resumeButton;
         [SerializeField] private Button optionButton;
-        [SerializeField] private Button titleButton;
-        [SerializeField] private Button quitButton;
+        [SerializeField] private Button saveButton;
+        [SerializeField] private Button forfeitButton;
         [SerializeField] private Button dimButton;   // 메뉴 바깥 어두운 배경, 누르면 계속
 
         private float savedTimeScale;   // 열기 전 시간 배율 (대결 멈춤·빠르게 포함)
+        private RunSaver saver;
         private Action quitToTitle;
 
         /// <summary>버튼 이벤트를 연결한다.</summary>
@@ -26,8 +27,8 @@ namespace PauseSystem
         {
             resumeButton.onClick.AddListener(HandleResumeClicked);
             optionButton.onClick.AddListener(HandleOptionClicked);
-            titleButton.onClick.AddListener(HandleTitleClicked);
-            quitButton.onClick.AddListener(HandleQuitClicked);
+            saveButton.onClick.AddListener(HandleSaveClicked);
+            forfeitButton.onClick.AddListener(HandleForfeitClicked);
             dimButton.onClick.AddListener(HandleResumeClicked);
         }
 
@@ -36,15 +37,18 @@ namespace PauseSystem
         {
             resumeButton.onClick.RemoveListener(HandleResumeClicked);
             optionButton.onClick.RemoveListener(HandleOptionClicked);
-            titleButton.onClick.RemoveListener(HandleTitleClicked);
-            quitButton.onClick.RemoveListener(HandleQuitClicked);
+            saveButton.onClick.RemoveListener(HandleSaveClicked);
+            forfeitButton.onClick.RemoveListener(HandleForfeitClicked);
             dimButton.onClick.RemoveListener(HandleResumeClicked);
         }
 
-        /// <summary>타이틀로를 골랐을 때 할 동작을 정한다.</summary>
-        /// <param name="quitToTitle">판을 버리고 타이틀로 가는 동작</param>
-        public void Show(Action quitToTitle)
+        /// <summary>저장·포기할 도전을 받는다 (이미 끝난 도전은 포기할 수 없다).</summary>
+        /// <param name="saver">도전의 저장</param>
+        /// <param name="quitToTitle">타이틀로 가는 동작</param>
+        public void Show(RunSaver saver, Action quitToTitle)
         {
+            this.saver = saver;
+            forfeitButton.interactable = !saver.IsOver;
             this.quitToTitle = quitToTitle;
         }
 
@@ -75,26 +79,35 @@ namespace PauseSystem
             Managers.UI.Popup.Open<OptionUI>();
         }
 
-        /// <summary>확인 뒤 메뉴를 닫고(시간 되돌림) 타이틀로 간다.</summary>
-        private void HandleTitleClicked()
+        /// <summary>저장하고 메뉴를 닫은 뒤(시간 되돌림) 타이틀로 간다.</summary>
+        private void HandleSaveClicked()
         {
             Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
-            Managers.UI.Popup.Open<ConfirmUI>().Show(TITLE_QUESTION, HandleTitleConfirmed);
+            saver.SaveAndClose();
+            Leave();
         }
 
-        /// <summary>메뉴를 닫고 타이틀로 간다.</summary>
-        private void HandleTitleConfirmed()
+        /// <summary>잃을 RP를 알리고 포기할지 묻는다.</summary>
+        private void HandleForfeitClicked()
+        {
+            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+            Managers.UI.Popup.Open<ConfirmUI>().Show(FORFEIT_QUESTION + ResumeButton.CostText(saver.ForfeitCost), HandleForfeitConfirmed);
+        }
+
+        /// <summary>도전을 포기하고 타이틀로 간다.</summary>
+        private void HandleForfeitConfirmed()
+        {
+            saver.Forfeit();
+            Leave();
+        }
+
+        /// <summary>메뉴를 닫고 타이틀로 간다 (나가는 동안 대결이 끝나 결과가 기록되지 않게 시간은 멈춰 둔다).</summary>
+        private void Leave()
         {
             Action action = quitToTitle;
             CloseSelf();
+            Time.timeScale = 0f;   // RunnerController가 사라질 때 되돌린다
             action?.Invoke();
-        }
-
-        /// <summary>확인 뒤 게임을 끈다.</summary>
-        private void HandleQuitClicked()
-        {
-            Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
-            Managers.UI.Popup.Open<ConfirmUI>().Show(QUIT_QUESTION, Application.Quit);
         }
     }
 }

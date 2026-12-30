@@ -1,16 +1,26 @@
+using System;
+using UnityEngine;
+
 namespace Pvp
 {
     // 서버의 플레이어 문서: 오늘 쓴 횟수와 진행 중인 도전의 승·패 (보안 규칙이 이 값으로 한도와 RP를 검사한다)
+    [Serializable]
     public class PlayerState
     {
         public const int MAX_LOSSES = RunSystem.RunRecord.MAX_HEARTS;
         public const int GOAL_WINS = RunSystem.RunRecord.GOAL_TROPHIES;
 
-        public string Day { get; }     // 마지막으로 쓴 한국 날짜
-        public int Count { get; }      // 그날 쓴 횟수
-        public int Season { get; }     // 진행 중인 도전의 시즌
-        public int Wins { get; }
-        public int Losses { get; }
+        [SerializeField] private string day;    // 마지막으로 쓴 한국 날짜
+        [SerializeField] private int count;     // 그날 쓴 횟수
+        [SerializeField] private int season;    // 진행 중인 도전의 시즌
+        [SerializeField] private int wins;
+        [SerializeField] private int losses;
+
+        public string Day => day;
+        public int Count => count;
+        public int Season => season;
+        public int Wins => wins;
+        public int Losses => losses;
 
         public bool IsRunning => Wins + Losses > 0;   // 정산하지 않은 도전이 있는지
         public bool IsFinished => Wins >= GOAL_WINS || Losses >= MAX_LOSSES;
@@ -23,11 +33,11 @@ namespace Pvp
         /// <param name="losses">패</param>
         public PlayerState(string day, int count, int season, int wins, int losses)
         {
-            Day = day;
-            Count = count;
-            Season = season;
-            Wins = wins;
-            Losses = losses;
+            this.day = day;
+            this.count = count;
+            this.season = season;
+            this.wins = wins;
+            this.losses = losses;
         }
 
         /// <summary>쓰기 횟수만 하나 늘린 다음 상태를 만든다 (날짜가 바뀌었으면 1부터).</summary>
