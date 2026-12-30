@@ -45,7 +45,7 @@ namespace CastleSystem
         private int lostCount;               // 지금까지 쓰러진 병사 수
         public int LostCount => lostCount;
 
-        public double Rage { get; set; } = 1d;   // 대결이 길어져 불타는 병사의 피해 배율, 1이면 불타지 않는다
+        public double Rage { get; set; } = 1d;   // 대결이 길어질수록 커지는 병사의 피해 배율, 처음에는 1이다
         private int lossStep;                // 알린 횟수
 
         // 쓰러진 병사 하나

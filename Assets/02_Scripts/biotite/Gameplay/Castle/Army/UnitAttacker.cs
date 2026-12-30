@@ -88,7 +88,7 @@ namespace CastleSystem
             return GetPower() * (attackDraft.Target is WallSpot ? self.Stats.GetValue(EStatType.WallDamage) : 1d);
         }
 
-        /// <summary>이번 공격과 병사·막사의 스탯, 불타는 정도로 피해 배율을 구한다.</summary>
+        /// <summary>이번 공격과 병사·막사의 스탯, 대결이 길어져 커진 배율로 피해 배율을 구한다.</summary>
         /// <returns>피해 배율</returns>
         private double GetPower()
         {
