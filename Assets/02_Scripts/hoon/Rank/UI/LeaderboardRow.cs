@@ -12,9 +12,9 @@ namespace Rank.UI
         [SerializeField] private Image back;        // 내 줄이면 밝힌다
         [SerializeField] private TierIcon tierIcon;
         [SerializeField] private TMP_Text rankText;
-        [SerializeField] private TMP_Text tierText;      // 좁은 타이틀 패널에는 없다
+        [SerializeField] private TMP_Text tierText;
         [SerializeField] private TMP_Text nicknameText;
-        [SerializeField] private TMP_Text factionText;   // 좁은 타이틀 패널에는 없다
+        [SerializeField] private TMP_Text factionText;
         [SerializeField] private TMP_Text rpText;
         [SerializeField] private Color normalColor;
         [SerializeField] private Color mineColor;
@@ -31,14 +31,8 @@ namespace Rank.UI
             rankText.text = rank > 0 ? rank.ToString() : "-";
             nicknameText.text = entry.Nickname != "" ? entry.Nickname : UNNAMED;
             rpText.text = $"{entry.Rp} RP";
-            if (tierText != null)
-            {
-                tierText.text = RankStyle.Tag(entry.Tier);
-            }
-            if (factionText != null)
-            {
-                factionText.text = factionName;
-            }
+            tierText.text = RankStyle.Tag(entry.Tier);
+            factionText.text = factionName;
             gameObject.SetActive(true);
         }
     }

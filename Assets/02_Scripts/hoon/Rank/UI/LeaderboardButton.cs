@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Rank.UI
 {
-    // 타이틀의 리더보드 패널에 붙어, 누르면 리더보드 창을 연다
+    // 타이틀의 트로피 버튼에 붙어, 누르면 리더보드 창을 연다
     [RequireComponent(typeof(Button))]
     public class LeaderboardButton : MonoBehaviour
     {
