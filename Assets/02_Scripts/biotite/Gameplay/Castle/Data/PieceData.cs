@@ -13,7 +13,6 @@ namespace CastleSystem
     {
         private const int ROTATION_COUNT = 4;
 
-        [SerializeField, TextArea] private string flavor;   // 카드에 보일 재미있는 소개 한 줄
         [SerializeField] private EFaction faction;
         [SerializeField] private Sprite icon;
         [SerializeField] private Sprite blockIcon;   // 바닥이 격자에 맞고 높이가 한 칸 위로 솟는 앞면 그림, 모형이 없으면 빈다
@@ -40,7 +39,6 @@ namespace CastleSystem
 
         [SerializeField] private List<GameObject> levelModels = new List<GameObject>();   // 3D 모형 (첫 칸만 씀, 레벨 시절 이름 유지), 비우면 종류별 임시 도형
 
-        public string Flavor => flavor;
         public EFaction Faction => faction;
         public Sprite Icon => icon;
         public Sprite BlockIcon => blockIcon;

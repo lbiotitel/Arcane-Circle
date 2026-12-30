@@ -18,7 +18,6 @@ MonoBehaviour:
   description: 
   price: 4
   prefab: {fileID: 0}
-  flavor: "\uBC1B\uC740 \uB9CC\uD07C, \uADF8\uB9AC\uACE0 \uB364\uAE4C\uC9C0."
   faction: 3
   icon: {fileID: 21300000, guid: 99bafbd484c432f4281d02a4e79fc7b1, type: 3}
   blockIcon: {fileID: 21300000, guid: 1975799a1b659c1418794d760af2038a, type: 3}

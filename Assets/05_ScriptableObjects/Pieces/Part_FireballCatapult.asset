@@ -19,7 +19,6 @@ MonoBehaviour:
     \uADF8 \uC790\uB9AC\uC5D0 \uD3ED\uBC1C (\uD53C\uD574 100%)"
   price: 4
   prefab: {fileID: 0}
-  flavor: "\uB728\uAC70\uC6B4 \uAC74 \uBE68\uB9AC \uB358\uC9C0\uB294 \uAC8C \uB2F5\uC774\uB2E4."
   faction: 1
   icon: {fileID: 21300000, guid: d01763558b4a6034397575621b996cd4, type: 3}
   blockIcon: {fileID: 21300000, guid: e2109ac7afe8fd04491403b3b95c5b28, type: 3}
@@ -116,6 +115,7 @@ MonoBehaviour:
           max: 0
         place: 0
         damageMultiplier: 1
+        isUnitAttack: 0
         radius: 1.2
         knockbackPower: 0
         vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}

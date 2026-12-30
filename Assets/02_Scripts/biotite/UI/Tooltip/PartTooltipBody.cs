@@ -26,7 +26,7 @@ namespace UISystem
         [SerializeField] private RectTransform tagTemplate;   // 꺼 둔 태그 원본 (자식에 글 하나)
         private readonly List<RectTransform> tags = new List<RectTransform>();
 
-        [SerializeField] private TooltipSidePanel sidePanel;   // 본문 옆에 붙는 병사·조합 상자
+        [SerializeField] private TooltipSidePanel sidePanel;   // 본문 옆에 붙는 병사 상자
 
         public Vector2 SideSize => sidePanel.Size;   // 옆 상자가 옆에 더 차지하는 크기, 꺼져 있으면 0
 
@@ -44,7 +44,7 @@ namespace UISystem
             header.minHeight = ((RectTransform)shapeView.transform).sizeDelta.y + HEADER_PADDING;
             ShowSections(blocks.Where(block => block.Kind < ETooltipBlock.Unit).ToList());
             ShowTags(data.Tags);
-            sidePanel.Show(data, blocks.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
+            sidePanel.Show(blocks.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
         }
 
         /// <summary>옆 상자를 본문의 왼쪽이나 오른쪽에 붙인다.</summary>

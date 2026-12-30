@@ -9,7 +9,7 @@ using CastleSystem;
 
 namespace UISystem
 {
-    // 기물 카드 하나, 등급 색 테두리 안에 종족·이름·칸 모양과 그림·소개·종류·칸 수를 그리고 가격은 카드 아래에 적으며, 클릭·끌기·마우스 올림을 알린다
+    // 기물 카드 하나, 등급 색 테두리 안에 종족·이름·칸 모양과 그림·종류·칸 수를 그리고 가격은 카드 아래에 적으며, 클릭·끌기·마우스 올림을 알린다
     public class PieceCardView : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
     {
         public static readonly Vector2 Size = new Vector2(200f, 270f);   // 카드 크기 (UI 단위)
@@ -18,13 +18,12 @@ namespace UISystem
         private const float PLATE_SHADE = 0.55f;   // 그림이 보이도록 색 판을 어둡게 하는 비율
         private const float FLOOR_ALPHA = 0.35f;   // 앞면 그림 밑에 까는 바닥 판의 투명도
         private const float DISABLED_ALPHA = 0.4f;
-        private static readonly Vector2 ArtArea = new Vector2(184f, 134f);   // 이름과 소개 사이 그림 자리
-        private const float ART_CENTER = 21f;      // 카드 가운데에서 그림 자리 가운데까지 높이
+        private static readonly Vector2 ArtArea = new Vector2(184f, 182f);   // 이름과 종류 사이 그림 자리
+        private const float ART_CENTER = -3f;      // 카드 가운데에서 그림 자리 가운데까지 높이
 
         [SerializeField] private Image background;     // 포인터를 받는 카드 바탕
         [SerializeField] private Image frame;          // 등급 색 테두리
         [SerializeField] private TMP_Text nameText;
-        [SerializeField] private TMP_Text flavorText;  // 소개 글
         [SerializeField] private TMP_Text kindText;
         [SerializeField] private TMP_Text cellText;    // 차지하는 칸 수
         [SerializeField] private TMP_Text priceText;   // 카드 밖 아래에 적는 가격
@@ -66,7 +65,6 @@ namespace UISystem
         {
             Data = data;
             nameText.text = data.DisplayName;
-            flavorText.text = data.Flavor;
             kindText.text = data.IsTower ? EquipmentText.PieceTypeName(data) : EquipmentText.KindName(data.Kind);
             cellText.text = $"{data.GetCells(0).Count}칸";
             priceText.text = price;

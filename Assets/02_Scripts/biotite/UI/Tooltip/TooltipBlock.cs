@@ -8,6 +8,7 @@ namespace UISystem
         Effect,
         Stat,
         Received,
+        Fusion,  // 이 기물로 하는 합체와 만드는 법
         Keyword,
         Unit,    // 막사가 부르는 병사의 능력치, 여기부터는 본문 옆 상자에 그린다
         Skill,   // 그 병사의 스킬과 스킬에 나온 낱말 설명

@@ -33,7 +33,7 @@ namespace UISystem
             box.color = received ? ReceivedBoxColor : BoxColor;
             titleText.gameObject.SetActive(block.Title.Length > 0);
             titleText.text = block.Title;
-            bool isEffect = block.Kind == ETooltipBlock.Effect || block.Kind == ETooltipBlock.Skill;
+            bool isEffect = block.Kind == ETooltipBlock.Effect || block.Kind == ETooltipBlock.Skill || block.Kind == ETooltipBlock.Fusion;
             titleText.color = received ? ReceivedColor : isEffect ? ConditionColor : MutedColor;
             bodyText.text = ROW_HEIGHT + block.Body;
             bodyText.color = received ? ReceivedColor : isEffect ? BodyColor : StatNameColor;

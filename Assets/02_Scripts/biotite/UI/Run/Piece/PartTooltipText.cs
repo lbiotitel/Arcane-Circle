@@ -29,6 +29,7 @@ namespace UISystem
             List<TooltipBlock> blocks = Effects(data);
             if (!data.IsPlank) blocks.Add(BaseStats(data));
             if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) AddUnit(blocks, barracks.UnitData, unit, data, null, null);
+            AddFusions(blocks, data);
             AddKeywords(blocks, data);
             return blocks;
         }
@@ -46,6 +47,7 @@ namespace UISystem
             if (account.UnitData != null && combat != null) AddUnit(blocks, account.UnitData, combat, part.Data, account, layout.Board);
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
+            AddFusions(blocks, part.Data);
             AddKeywords(blocks, part.Data, account.Power);
             return blocks;
         }
@@ -135,7 +137,7 @@ namespace UISystem
         private static void AddKeywords(List<TooltipBlock> blocks, PieceData data, double power = 1d)
         {
             string shown = string.Empty;
-            foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat && block.Kind < ETooltipBlock.Unit) shown += $"{block.Title}\n{block.Body}\n";
+            foreach (TooltipBlock block in blocks) if (block.Kind == ETooltipBlock.Effect || block.Kind == ETooltipBlock.Received) shown += $"{block.Title}\n{block.Body}\n";
             string text = KeywordText.Explain(shown, Statuses(data.Abilities, power));
             if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
         }
@@ -143,6 +145,19 @@ namespace UISystem
         #endregion
 
         #region 합체 정보
+
+        /// <summary>이 기물로 하는 합체와 이 기물을 만드는 법 구역을 더한다.</summary>
+        /// <param name="blocks">지금까지 만든 구역</param>
+        /// <param name="data">기물</param>
+        private static void AddFusions(List<TooltipBlock> blocks, PieceData data)
+        {
+            FusionTable table = Load<FusionTable>(Defines.Resource.Data.FUSION_TABLE);
+            if (table == null) return;
+            string fusions = Fusions(data, table.Recipes);
+            string sources = Sources(data, table.Recipes);
+            if (fusions.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Fusion, "합체", fusions));
+            if (sources.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Fusion, "만드는 법", sources));
+        }
 
         /// <summary>이 기물이 재료인 조합을 남은 재료와 결과로 한 줄씩 쓴다.</summary>
         /// <param name="data">기물</param>

@@ -18,7 +18,6 @@ MonoBehaviour:
   description: 
   price: 8
   prefab: {fileID: 0}
-  flavor: "\uC758\uC790\uB85C \uC4F0\uC9C0 \uB9C8\uC2DC\uC624."
   faction: 6
   icon: {fileID: 21300000, guid: f7f23cbee13ec1748949a39a1935b9db, type: 3}
   blockIcon: {fileID: 21300000, guid: 78f0201a5acd4f942b8c67480ced5b78, type: 3}
@@ -97,6 +96,7 @@ MonoBehaviour:
           max: 0
         place: 0
         damageMultiplier: 6
+        isUnitAttack: 0
         radius: 2
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
