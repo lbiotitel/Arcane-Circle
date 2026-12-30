@@ -35,6 +35,7 @@ namespace CastleSystem
         public IReadOnlyList<StatModifier> StatModifiers => statModifiers;
         public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
+        public bool IsSelfDestruct => abilities.Exists(ability => ability.Trigger == ETrigger.SelfDestructed);   // 때리는 대신 부딪혀 자폭하는지
         public float Range => (float)stats.GetBaseValue(EStatType.AttackRange);   // 공격 거리 (m)
     }
 }

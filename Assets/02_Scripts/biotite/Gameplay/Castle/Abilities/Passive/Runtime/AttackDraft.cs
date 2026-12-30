@@ -28,7 +28,6 @@ namespace CastleSystem
 
         public int Pellets { get; set; }                    // 한 번에 쏠 발 수 (포탑만)
         public bool IsSplit { get; set; }                   // 가까운 다른 기물도 함께 맞히는지 (포탑만)
-        public bool IsLast { get; set; }                    // 때린 뒤 쓰러지는 공격인지 (병사만)
 
         /// <summary>앞 공격의 것을 지우고 새 공격의 정보를 적는다.</summary>
         /// <param name="target">때릴 대상</param>
@@ -56,7 +55,6 @@ namespace CastleSystem
             rates.Clear();
             Pellets = 1;
             IsSplit = false;
-            IsLast = false;
         }
 
         /// <summary>이번 공격에만 스탯을 더한다.</summary>

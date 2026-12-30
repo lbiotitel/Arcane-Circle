@@ -192,7 +192,7 @@ namespace RunSystem.Tests
         [Test]
         public void Abilities_EveryBarracks_KeepsNoUnitSkill()
         {
-            ETrigger[] unitTriggers = { ETrigger.Fired, ETrigger.UnitDied, ETrigger.Hit, ETrigger.Killed, ETrigger.Charged, ETrigger.Clashed, ETrigger.UnitTick, ETrigger.UnitHalved, ETrigger.UnitHurt, ETrigger.WallHit };
+            ETrigger[] unitTriggers = { ETrigger.Fired, ETrigger.UnitDied, ETrigger.Hit, ETrigger.Killed, ETrigger.Charged, ETrigger.Clashed, ETrigger.UnitTick, ETrigger.UnitHalved, ETrigger.UnitHurt, ETrigger.WallHit, ETrigger.SelfDestructed };
             foreach (PieceData piece in All().Where(piece => piece is BarracksPieceData))
                 foreach (TriggerAbility ability in piece.Abilities)
                     Assert.IsFalse(ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self && ability.TargetArea != ENeighborArea.Star && unitTriggers.Contains(ability.Trigger), piece.Id);

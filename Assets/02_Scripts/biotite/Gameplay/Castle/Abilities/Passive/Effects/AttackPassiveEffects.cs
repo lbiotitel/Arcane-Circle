@@ -142,28 +142,4 @@ namespace CastleSystem
             return $"속도가 기본의 {speedRate:0.#}배가 되면 가까운 다른 적 하나도 함께 맞힌다";
         }
     }
-
-    // 병사가 첫 공격에 모든 것을 쏟고 쓰러짐
-    [Serializable]
-    public class SelfDestructPassiveEffect : PassiveEffect
-    {
-        [SerializeField, Min(0f)] private float damageRate = 1f;   // 피해 배율
-
-        /// <summary>쏠 때: 피해를 곱하고 마지막 공격으로 적는다.</summary>
-        /// <param name="draft">이번 공격</param>
-        /// <param name="scale">수치 배율</param>
-        public override void ModifyAttack(AttackDraft draft, double scale)
-        {
-            draft.Multiply(EStatType.Damage, damageRate * scale);
-            draft.IsLast = true;
-        }
-
-        /// <summary>자폭 피해를 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return $"병사가 처음 부딪힌 적에게 자폭한다 (피해 {damageRate * scale * 100d:0.#}%)";
-        }
-    }
 }

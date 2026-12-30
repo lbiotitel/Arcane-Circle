@@ -147,6 +147,8 @@ namespace CastleSystem
                     return ability.IsForReinforced ? "돌격할 때, 지원군은 나올 때" : "돌격할 때";
                 case ETrigger.Reinforced:
                     return "지원군이 나올 때";
+                case ETrigger.SelfDestructed:
+                    return $"{(isSelf ? string.Empty : $"{units} ")}적에게 부딪히면 자폭";
                 case ETrigger.Clashed:
                     return $"{units} 첫 충돌";
                 case ETrigger.AirKilled:

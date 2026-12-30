@@ -23,6 +23,7 @@ namespace RunSystem.Tests
         private Unit self;
         private UnitMover mover;
         private UnitAttacker attacker;
+        private DuelEventQueue duelEventQueue;
         private UnitBrain brain;
 
         // 적이 없는 들판에 지상 병사 하나를 세운다
@@ -166,7 +167,7 @@ namespace RunSystem.Tests
             Assert.IsInstanceOf<ChaseState>(brain.Current);
         }
 
-        // 마지막 공격을 한 병사는 날아가는 공격이 없으면 쓰러진다
+        // 자폭한 병사는 날아가는 공격이 없으면 쓰러진다
         [Test]
         public void Tick_Spent_Perishes()
         {
@@ -189,6 +190,52 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, (double)getMultiplier.Invoke(attacker, null), 0.0001d);
         }
 
+        // 자폭하는 병사는 대상에 닿으면 때리는 대신 자폭을 한 번 알리고 쓰러진다
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Tick_SelfDestructInReach_ExplodesAndPerishes(bool isWall)
+        {
+            MakeSelfDestruct();
+            if (isWall) AddWall(NEAR);
+            else AddRival(NEAR, false);
+            brain.Tick(STEP);
+            Assert.IsTrue(attacker.IsSpent);
+            brain.Tick(STEP);
+            Assert.IsTrue(self.IsDead);
+            Assert.AreEqual(1, CountSelfDestructs());
+        }
+
+        // 가다가 쓰러진 자폭 병사는 자폭을 알리지 않는다
+        [Test]
+        public void Perish_SelfDestructOnTheWay_DoesNotExplode()
+        {
+            MakeSelfDestruct();
+            AddRival(FAR, false);
+            brain.Tick(STEP);
+            self.Perish();
+            brain.Tick(STEP);
+            Assert.IsTrue(self.IsDead);
+            Assert.AreEqual(0, CountSelfDestructs());
+        }
+
+        // 자폭 스킬을 가진 병사로 바꾼다
+        private void MakeSelfDestruct()
+        {
+            UnitData data = New<UnitData>();
+            TriggerAbility ability = new TriggerAbility(ETrigger.SelfDestructed, ETriggerSide.Ours, ENeighborArea.Self, 1f, ENeighborArea.Self, new BlastEffect());
+            typeof(UnitData).GetField("abilities", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, new List<TriggerAbility> { ability });
+            typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(self, data);
+        }
+
+        // 사건 줄에 쌓인 자폭 수를 센다
+        private int CountSelfDestructs()
+        {
+            int count = 0;
+            duelEventQueue.Advance(DuelEventQueue.CHAIN_DELAY, true);
+            while (duelEventQueue.TryDequeue(out DuelEvent duelEvent, out int _)) if (duelEvent.Trigger == ETrigger.SelfDestructed) count++;
+            return count;
+        }
+
         // 움직일 병사와 그 행동 고르기를 새로 만든다
         private void Build(bool isFlying)
         {
@@ -203,7 +250,9 @@ namespace RunSystem.Tests
             RivalField rivalField = new RivalField(rivals);
             UnitTargeting targeting = new UnitTargeting(self, rivalField);
             typeof(Unit).GetField("targeting", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, targeting);
-            attacker = new UnitAttacker(self, new DuelEventQueue(), EDuelSide.Player);
+            duelEventQueue = new DuelEventQueue();
+            duelEventQueue.Open();
+            attacker = new UnitAttacker(self, duelEventQueue, EDuelSide.Player);
             brain = new UnitBrain(self, mover, targeting, attacker, new RivalField(allies), rivalField);
         }
 

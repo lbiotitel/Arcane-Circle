@@ -67,26 +67,9 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278367140282676
+  passives: []
   abilities:
-  - trigger: 3
+  - trigger: 43
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
@@ -127,10 +110,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278367140282676
-      type: {class: SelfDestructPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        damageRate: 2.5
     - rid: 5861278367140282677
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
@@ -143,7 +122,8 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 0
-        damageMultiplier: 2.5
+        damageMultiplier: 5
+        isUnitAttack: 1
         radius: 1.5
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}

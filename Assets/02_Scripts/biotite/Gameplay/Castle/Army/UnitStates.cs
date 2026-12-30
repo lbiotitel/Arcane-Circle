@@ -74,7 +74,7 @@ namespace CastleSystem
         }
     }
 
-    // 마지막 공격을 마침: 공격이 다 닿으면 쓰러진다
+    // 자폭함: 날아가는 공격이 없으면 쓰러진다
     public class SpentState : UnitState
     {
         /// <summary>움직일 병사와 그 이동을 받는다.</summary>
