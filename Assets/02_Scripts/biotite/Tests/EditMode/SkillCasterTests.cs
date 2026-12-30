@@ -35,6 +35,17 @@ namespace Skills.Tests
             created.Clear();
         }
 
+        // 스킬을 쓴 모습을 쓴 쪽으로 한 번 알린다
+        [Test]
+        public void ShowCast_NotifiesAsCastOnce()
+        {
+            List<bool> shown = new List<bool>();
+            SkillData skill = NewSkill(true);
+            caster.OnSkillShown += (_, isHit) => shown.Add(isHit);
+            caster.ShowCast(skill);
+            Assert.AreEqual(new List<bool> { false }, shown);
+        }
+
         // 스킬 VFX는 걷는 병사를 따라간다
         [Test]
         public void ShowCast_SelfMoves_FollowsSelf()

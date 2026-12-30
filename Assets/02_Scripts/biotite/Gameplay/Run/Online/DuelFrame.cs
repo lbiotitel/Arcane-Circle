@@ -50,6 +50,15 @@ namespace OnlineSystem
         public Vector3 Position;   // 두 성 가운데에서 잰 자리 (m)
     }
 
+    // 지난 장면 뒤로 병사가 스킬을 쓰거나 받은 모습 하나
+    public struct SkillState
+    {
+        public float Lead;      // 장면보다 얼마나 먼저 나왔는지 (초)
+        public ushort Unit;     // 모습을 낼 병사 번호
+        public byte Look;       // 장면의 이름 목록에서 스킬이 몇째인지
+        public bool IsHit;      // 받은 쪽인지, 아니면 쓴 쪽
+    }
+
     // 대결의 한 장면: 계산하는 사람이 떠서 보내고, 받은 사람은 그대로 그린다 (왼쪽이 계산하는 사람의 성이다)
     public class DuelFrame
     {
@@ -72,10 +81,11 @@ namespace OnlineSystem
         public float RightHp { get; set; }
         public float RightMaxHp { get; set; }
 
-        public List<string> Looks { get; } = new List<string>();   // 나온 병사 데이터의 이름
+        public List<string> Looks { get; } = new List<string>();   // 나온 병사 데이터와 스킬의 이름
         public List<UnitState> Units { get; } = new List<UnitState>();
         public List<ShotState> Shots { get; } = new List<ShotState>();      // 쏜 순서대로
         public List<BlastState> Blasts { get; } = new List<BlastState>();   // 터진 순서대로
+        public List<SkillState> Skills { get; } = new List<SkillState>();   // 나온 순서대로
 
         /// <summary>풀지 않고 대진 번호만 읽는다.</summary>
         /// <param name="bytes">보낸 장면</param>
@@ -120,6 +130,14 @@ namespace OnlineSystem
                 writer.Write(blast.Size);
                 WritePosition(writer, blast.Position);
             }
+            writer.Write((ushort)Skills.Count);
+            foreach (SkillState skill in Skills)
+            {
+                writer.Write(ToByte(skill.Lead / LEAD_STEP));
+                writer.Write(skill.Unit);
+                writer.Write(skill.Look);
+                writer.Write(skill.IsHit);
+            }
             writer.Flush();
             return stream.ToArray();
         }
@@ -160,6 +178,8 @@ namespace OnlineSystem
                 blast.Position = ReadPosition(reader);
                 frame.Blasts.Add(blast);
             }
+            int skillCount = reader.ReadUInt16();
+            for (int i = 0; i < skillCount; i++) frame.Skills.Add(new SkillState { Lead = reader.ReadByte() * LEAD_STEP, Unit = reader.ReadUInt16(), Look = reader.ReadByte(), IsHit = reader.ReadBoolean() });
             return frame;
         }
 

@@ -1159,6 +1159,36 @@ namespace RunSystem.Tests
             Assert.AreSame(unit.Abilities[0], camp.AllAbilities.Single());
         }
 
+        // 고기 요리사는 요리사가 살아 있을 때만 적 셋이 쓰러지면 다친 병사를 회복한다
+        [TestCase(true)]
+        [TestCase(false)]
+        public void UnitDied_MeatCooks_HealsOnlyWhileCookAlive(bool isCookAlive)
+        {
+            const float HURT = 0.3f;    // 다친 병사의 체력 비율
+            const int KILLS = 3;        // 회복에 필요한 적 처치 수
+            PlacedPart cooks = PlaceAsset("Part_MeatCooks");
+            PlacedPart squad = PlaceBarracks(new Vector2Int(4, 4));
+            Unit hurt = NewHurtUnit(squad, HURT);
+            List<Unit> units = new List<Unit> { hurt };
+            if (isCookAlive) units.Add(NewMainUnit(cooks));
+            BeginWith(units);
+            double before = hurt.Hp;
+            Raise(ETrigger.UnitDied, EDuelSide.Enemy, null, KILLS);
+            Assert.AreEqual(isCookAlive, hurt.Hp > before);
+        }
+
+        // 지원 막사의 능력은 병사 스킬에 있고, 스킬마다 VFX가 있다
+        [TestCase("Part_DrumBarracks")]
+        [TestCase("Part_ChargeTrumpeters")]
+        [TestCase("Part_MeatCooks")]
+        public void UnitSkill_SupportBarracks_HasVfx(string name)
+        {
+            BarracksPieceData barracks = (BarracksPieceData)PlaceAsset(name).Data;
+            Assert.AreEqual(0, barracks.Abilities.Count);
+            SkillData skill = barracks.UnitData.Skills.Single(item => !item.IsAttack);
+            Assert.IsNotNull(skill.Vfx);
+        }
+
         // 병사 스킬이 발동하면 그 스킬을 쓴 병사의 몸에서 쓰는 모습이 나온다
         [Test]
         public void Tick_UnitSkillWithVfx_ShowsOnUser()

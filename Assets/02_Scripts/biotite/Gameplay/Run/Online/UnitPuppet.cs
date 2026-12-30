@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace OnlineSystem
 {
-    // 싸움은 끄고 그림만 켠 병사: 받은 대로 움직이고, 피해 없는 공격만 쏘아 보인다
+    // 싸움은 끄고 그림만 켠 병사: 받은 대로 움직이고, 피해 없는 공격과 스킬의 모습만 낸다
     public class UnitPuppet : ISkillUser, ITargetable
     {
         private readonly Unit unit;
@@ -17,7 +17,7 @@ namespace OnlineSystem
         private float size;
         private EUnitFlags flags;           // 마지막으로 받은 상태, 쓰러질 때 본다
 
-        private SkillCaster caster;         // 처음 쏠 때 만든다
+        private SkillCaster caster;         // 처음 쏘거나 스킬을 보일 때 만든다
         public StatContainer Stats { get; private set; }   // 빔 길이처럼 보이는 데 쓰는 기본 스탯, 처음 쏠 때 만든다
 
         public Transform CastPoint => unit.CastPoint;
@@ -87,24 +87,39 @@ namespace OnlineSystem
 
         #endregion
 
-        #region 피해 없이 쏘기
+        #region 피해 없이 쏘고 스킬 보이기
 
         /// <summary>피해 없는 공격을 쏘아 보인다.</summary>
         /// <param name="target">노릴 대상</param>
         public void ShowShot(ITargetable target)
         {
-            if (data == null || IsDead) return;
-            if (caster == null)
-            {
-                Stats = Unit.PreviewStats(data, Array.Empty<StatModifier>());
-                caster = new SkillCaster(this);
-                caster.SetBasicAttack(data.Attack);
-                caster.BuildIfDirty();
-            }
-            caster.FireExtra(target, 0d);
+            if (TryPrepare()) caster.FireExtra(target, 0d);
         }
 
-        /// <summary>쏜 탄을 움직인다.</summary>
+        /// <summary>스킬을 쓰거나 받은 모습만 낸다.</summary>
+        /// <param name="skill">스킬</param>
+        /// <param name="isHit">받은 쪽인지</param>
+        public void ShowSkill(SkillData skill, bool isHit)
+        {
+            if (!TryPrepare()) return;
+            if (isHit) caster.ShowHit(skill);
+            else caster.ShowCast(skill);
+        }
+
+        /// <summary>시전기가 없으면 만든다.</summary>
+        /// <returns>쓸 수 있는지, 쓰러졌거나 데이터가 없으면 거짓</returns>
+        private bool TryPrepare()
+        {
+            if (data == null || IsDead) return false;
+            if (caster != null) return true;
+            Stats = Unit.PreviewStats(data, Array.Empty<StatModifier>());
+            caster = new SkillCaster(this);
+            caster.SetBasicAttack(data.Attack);
+            caster.BuildIfDirty();
+            return true;
+        }
+
+        /// <summary>쏜 탄과 스킬의 모습을 움직인다.</summary>
         /// <param name="deltaTime">지난 시간 (초)</param>
         public void Tick(float deltaTime)
         {

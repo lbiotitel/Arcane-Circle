@@ -31,6 +31,7 @@ namespace OnlineSystem
 
         private readonly List<(ShotState shot, float time)> shots = new List<(ShotState shot, float time)>();       // 지난 장면 뒤로 쏜 공격과 그 시각
         private readonly List<(BlastState blast, float time)> blasts = new List<(BlastState blast, float time)>();   // 지난 장면 뒤로 터진 폭발과 그 시각
+        private readonly List<(SkillState state, SkillData skill, float time)> skills = new List<(SkillState state, SkillData skill, float time)>();   // 지난 장면 뒤로 스킬을 쓰거나 받은 모습과 그 시각
         private readonly List<Action> stopListenings = new List<Action>();   // 끝날 때 풀 포탑 구독
 
         /// <summary>새 대결을 보내기 시작한다.</summary>
@@ -55,6 +56,7 @@ namespace OnlineSystem
             stopListenings.Clear();
             shots.Clear();
             blasts.Clear();
+            skills.Clear();
         }
 
         /// <summary>간격이 지났고 보는 사람이 있으면 지금 장면을 보낸다.</summary>
@@ -66,6 +68,7 @@ namespace OnlineSystem
             if (lobby.NeedsFrames()) lobby.SendFrame(Capture());
             shots.Clear();
             blasts.Clear();
+            skills.Clear();
         }
 
         #region 발사와 폭발 듣기
@@ -103,6 +106,15 @@ namespace OnlineSystem
             shots.Add((shot, Time.unscaledTime));
         }
 
+        /// <summary>병사가 스킬을 쓰거나 받은 모습을 다음 장면에 넣는다.</summary>
+        /// <param name="unit">병사 번호</param>
+        /// <param name="skill">스킬</param>
+        /// <param name="isHit">받은 쪽인지</param>
+        private void AddSkill(ushort unit, SkillData skill, bool isHit)
+        {
+            skills.Add((new SkillState { Unit = unit, IsHit = isHit }, skill, Time.unscaledTime));
+        }
+
         /// <summary>능력의 폭발을 다음 장면에 넣는다.</summary>
         /// <param name="prefab">폭발 프리팹</param>
         /// <param name="scale">크기 배율</param>
@@ -138,6 +150,13 @@ namespace OnlineSystem
                 ShotState sent = shot;
                 sent.Lead = frame.Time - time;
                 frame.Shots.Add(sent);
+            }
+            foreach ((SkillState state, SkillData skill, float time) in skills)
+            {
+                SkillState sent = state;
+                sent.Lead = frame.Time - time;
+                sent.Look = FindLook(frame.Looks, skill.name);
+                frame.Skills.Add(sent);
             }
             foreach ((BlastState blast, float time) in blasts)
             {
@@ -178,7 +197,7 @@ namespace OnlineSystem
             return trackeds.TryGetValue(unit, out Tracked tracked) ? tracked : Track(unit);
         }
 
-        /// <summary>처음 본 병사에 번호를 붙이고 쏘고 때리고 맞는 것을 듣는다 (병사가 사라지면 구독도 함께 사라진다).</summary>
+        /// <summary>처음 본 병사에 번호를 붙이고 쏘고 때리고 맞고 스킬 쓰는 것을 듣는다 (병사가 사라지면 구독도 함께 사라진다).</summary>
         /// <param name="unit">병사</param>
         /// <returns>지켜볼 병사</returns>
         private Tracked Track(Unit unit)
@@ -187,6 +206,7 @@ namespace OnlineSystem
             unit.OnAttacked += () => tracked.isAttacking = true;
             unit.OnDamaged += (_, _) => tracked.isHit = true;
             unit.Caster.OnLaunched += (target, aim) => AddShot(new ShotState { Shooter = tracked.id }, target, aim);
+            unit.Caster.OnSkillShown += (skill, isHit) => AddSkill(tracked.id, skill, isHit);
             trackeds.Add(unit, tracked);
             return tracked;
         }

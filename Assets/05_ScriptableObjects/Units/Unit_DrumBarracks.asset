@@ -69,6 +69,7 @@ MonoBehaviour:
   passives: []
   skills:
   - {fileID: 11400000, guid: 59ba4bb1eb15eea4c9265075657e1a07, type: 2}
+  - {fileID: 11400000, guid: 13c5d90e7fd5c234aba1cb3cff4f26d7, type: 2}
   references:
     version: 2
     RefIds: []

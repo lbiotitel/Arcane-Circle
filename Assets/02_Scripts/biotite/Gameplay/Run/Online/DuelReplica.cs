@@ -3,6 +3,7 @@ using System.Linq;
 using CastleSystem;
 using Combat;
 using RunSystem;
+using Skills;
 using UnityEngine;
 
 namespace OnlineSystem
@@ -38,8 +39,10 @@ namespace OnlineSystem
         private readonly Dictionary<ushort, UnitPuppet> puppets = new Dictionary<ushort, UnitPuppet>();
         private Dictionary<string, UnitData> looks;   // 이름으로 찾는 병사 데이터
         private Dictionary<string, GameObject> blastPrefabs;   // 이름으로 찾는 폭발 프리팹, 처음 터질 때 모은다
+        private Dictionary<string, SkillData> skills;          // 이름으로 찾는 스킬
         private int shotIndex;    // 다음 장면에서 보일 차례인 발사
         private int blastIndex;   // 다음 장면에서 보일 차례인 폭발
+        private int skillIndex;   // 다음 장면에서 보일 차례인 스킬
 
         private DuelFrame shown;    // 지금 보이는 장면, 아직이면 null
         private float playTime;     // 보이는 시각 (보낸 컴퓨터 기준, 초)
@@ -55,6 +58,7 @@ namespace OnlineSystem
             End();
             this.isFlipped = isFlipped;
             looks ??= Resources.FindObjectsOfTypeAll<UnitData>().GroupBy(data => data.name).ToDictionary(group => group.Key, group => group.First());   // 기물 데이터가 이미 모두 불러 두었다
+            skills ??= Resources.FindObjectsOfTypeAll<SkillData>().GroupBy(data => data.name).ToDictionary(group => group.Key, group => group.First());
             enabled = true;
             duel.BeginMirror();
         }
@@ -67,6 +71,7 @@ namespace OnlineSystem
             frames.Clear();
             shotIndex = 0;
             blastIndex = 0;
+            skillIndex = 0;
             shown = null;
             foreach (UnitPuppet puppet in puppets.Values) puppet.Remove();
             puppets.Clear();
@@ -101,6 +106,7 @@ namespace OnlineSystem
                 Show(frames.Dequeue());
                 shotIndex = 0;
                 blastIndex = 0;
+                skillIndex = 0;
             }
             if (shown == null || frames.Count == 0) return;
             DuelFrame next = frames.Peek();
@@ -153,14 +159,15 @@ namespace OnlineSystem
 
         #endregion
 
-        #region 발사와 폭발
+        #region 발사와 폭발과 스킬
 
-        /// <summary>시각이 된 발사와 폭발을 차례로 보인다.</summary>
+        /// <summary>시각이 된 발사와 폭발과 스킬을 차례로 보인다.</summary>
         /// <param name="frame">다음에 보일 장면</param>
         private void PlayEvents(DuelFrame frame)
         {
             for (; shotIndex < frame.Shots.Count && frame.Time - frame.Shots[shotIndex].Lead <= playTime; shotIndex++) PlayShot(frame.Shots[shotIndex]);
             for (; blastIndex < frame.Blasts.Count && frame.Time - frame.Blasts[blastIndex].Lead <= playTime; blastIndex++) PlayBlast(frame.Blasts[blastIndex]);
+            for (; skillIndex < frame.Skills.Count && frame.Time - frame.Skills[skillIndex].Lead <= playTime; skillIndex++) PlaySkill(frame.Skills[skillIndex], frame.Looks);
         }
 
         /// <summary>쏜 포탑이나 병사가 피해 없는 탄을 쏘게 한다, 쏜 쪽이나 노린 병사가 없으면 넘어간다.</summary>
@@ -188,6 +195,15 @@ namespace OnlineSystem
             point.position = duel.Center + shot.Aim;
             Destroy(point.gameObject, AIM_LIFETIME);
             return new FixedTarget(point);
+        }
+
+        /// <summary>그 병사가 스킬을 쓰거나 받은 모습을 내게 한다.</summary>
+        /// <param name="state">스킬 모습</param>
+        /// <param name="names">장면의 이름 목록</param>
+        private void PlaySkill(SkillState state, List<string> names)
+        {
+            if (!puppets.TryGetValue(state.Unit, out UnitPuppet puppet)) return;
+            if (skills.TryGetValue(names[state.Look], out SkillData skill)) puppet.ShowSkill(skill, state.IsHit);
         }
 
         /// <summary>같은 폭발 VFX를 그 자리에 튼다.</summary>

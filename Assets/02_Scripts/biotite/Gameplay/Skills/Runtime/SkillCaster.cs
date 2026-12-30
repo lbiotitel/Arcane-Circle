@@ -37,6 +37,7 @@ namespace Skills
             }
         }
         public event Action<ITargetable, Vector3> OnLaunched;   // 공격 하나를 쏨 (노린 대상, 조준점), 연발은 한 번만 알린다
+        public event Action<SkillData, bool> OnSkillShown;     // 스킬을 쓰거나 받은 모습을 냄 (스킬, 받은 쪽인지)
         public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
         #region 준비와 정리
@@ -301,6 +302,7 @@ namespace Skills
         public void ShowCast(SkillData skill)
         {
             if (skill.Vfx == null || skill.Vfx.Prefab == null) return;
+            OnSkillShown?.Invoke(skill, false);
             if (Wear(skill.Vfx.Prefab, skill.Vfx.Scale, skill.Vfx.SpawnOffset, skill.Vfx.Lifetime)) PlaySfx(skill.CastSfxKey);
         }
 
@@ -308,7 +310,9 @@ namespace Skills
         /// <param name="skill">받은 스킬</param>
         public void ShowHit(SkillData skill)
         {
-            if (skill.Vfx == null || skill.Vfx.ImpactPrefab == null || Managers.Settings.Graphics.Effects == SettingsSystem.EEffectAmount.Low) return;
+            if (skill.Vfx == null || skill.Vfx.ImpactPrefab == null) return;
+            OnSkillShown?.Invoke(skill, true);   // 보는 사람의 효과 양은 다를 수 있어 거르기 전에 알린다
+            if (Managers.Settings.Graphics.Effects == SettingsSystem.EEffectAmount.Low) return;
             if (Wear(skill.Vfx.ImpactPrefab, skill.Vfx.ImpactScale, skill.Vfx.SpawnOffset, skill.Vfx.ImpactLifetime)) PlaySfx(skill.HitSfxKey);
         }
 
