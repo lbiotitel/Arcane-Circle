@@ -210,9 +210,9 @@ namespace Pvp
                     current.IsRanked = false;   // 빠진 승패가 있으면 이 도전은 RP로 세지 않는다 (다음 도전 때 포기로 정산)
                     RunSaveStore.Refresh(current);
                 }
-                if (record.EndsRun && (!current.IsRanked || await RankServer.Settle(record.Faction)) && RunSaveStore.Current?.Server == current)
+                if (record.EndsRun)
                 {
-                    RunSaveStore.Delete();   // 정산까지 끝난 도전은 남기지 않는다
+                    await FinishRun(current, record.Faction);
                 }
             });
         }
@@ -388,6 +388,21 @@ namespace Pvp
             return entry.Json;
         }
 
+        /// <summary>끝난 도전을 정산하고 저장을 지운다 (서버에 못 붙으면 저장을 남겨 다음 접속 때 정산한다).</summary>
+        /// <param name="finished">끝난 도전</param>
+        /// <param name="faction">도전한 종족</param>
+        /// <returns>작업</returns>
+        private static async UniTask FinishRun(PvpRun finished, string faction)
+        {
+            RankEntry before = RankServer.Mine;
+            bool isSettled = finished.IsRanked && await RankServer.Settle(faction);
+            finished.Settle(before, isSettled ? RankServer.Mine : null);
+            if ((isSettled || !finished.IsRanked) && RunSaveStore.Current?.Server == finished)
+            {
+                RunSaveStore.Delete();
+            }
+        }
+
         /// <summary>도전을 포기해 정산한다 (첫 대결 중이었으면 1패를 먼저 남겨 참가비를 피하지 못하게 한다).</summary>
         /// <param name="save">저장해 둔 도전, 없으면 null</param>
         /// <returns>남은 도전이 없거나 정산했는지</returns>
@@ -505,7 +520,7 @@ namespace Pvp
         /// <returns>RP가 높은 순서의 줄들, 실패면 null</returns>
         internal static async UniTask<List<RankEntry>> QueryTop(int season, int limit)
         {
-            return await auth.SignIn(CancellationToken.None) ? await store.QueryTop(season, limit, auth.IdToken) : null;
+            return !Offline && await auth.SignIn(CancellationToken.None) ? await store.QueryTop(season, limit, auth.IdToken) : null;
         }
 
         /// <summary>RP가 더 높은 플레이어 수를 센다.</summary>

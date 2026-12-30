@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Rank;
 using UnityEngine;
 
 namespace Pvp
@@ -21,6 +22,22 @@ namespace Pvp
         public List<string> FacedPlayers => facedPlayers;
         public List<string> FacedEntries => facedEntries;
         public string OpponentId { get => opponentId; set => opponentId = value; }   // 이번 대결 상대, 서버에서 못 받았으면 빈 문자열
+
+        public bool IsSettled { get; private set; }      // 끝난 뒤 정산을 해 봤는지 (저장하지 않는다)
+        public RankEntry Before { get; private set; }    // 정산 전 내 줄, 몰랐으면 null
+        public RankEntry After { get; private set; }     // 정산한 내 줄, 연결이 안 돼 못 했으면 null
+        public event Action OnSettled;
+
+        /// <summary>도전이 끝난 뒤 정산한 결과를 알린다.</summary>
+        /// <param name="before">정산 전 내 줄</param>
+        /// <param name="after">정산한 내 줄, 못 했으면 null</param>
+        public void Settle(RankEntry before, RankEntry after)
+        {
+            IsSettled = true;
+            Before = before;
+            After = after;
+            OnSettled?.Invoke();
+        }
 
         /// <summary>지난 도전을 정산해 이 도전을 RP로 세기 시작한다.</summary>
         /// <param name="userId">내 아이디</param>

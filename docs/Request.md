@@ -16,6 +16,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 내용: hoon 사용자 승인으로 biotite 파일 10개와 타이틀 씬을 직접 고쳤다. 이 파일을 작업 중이면 먼저 main을 받아 달라. (1) `RunRecord`·`RunDeck`·`RunShop`·`CastleLayout`에 저장한 값으로 되돌리는 `Restore`, `StoredPart`에 생성자를 더했다. (2) `RunnerController`는 새 도전이면 지난 골드를 비우고, 이어하는 도전이면 되살린다. (3) `PrepState`·`ResultState`가 `context.Saver`로 저장한다. (4) 타이틀 메뉴 버튼을 `Menu`(VerticalLayoutGroup) 아래로 묶고 「이어하기」를 더했다. **앞으로 판이 바뀌어도 남아야 하는 값을 새로 만들면 `hoon/Save/RunSave.cs`에도 넣어야 이어할 때 사라지지 않으니 알려 달라.** 또 게임 버전을 0.2.0으로 올려, 같은 버전끼리만 매칭된다
 - 관련 파일: `hoon/Save/`, `biotite/Gameplay/Run/`, `biotite/Gameplay/Castle/Layout/CastleLayout.cs`, `biotite/UI/Title/TitleController.cs`, `01_Scenes/Title.unity`
 
+### [hoon → biotite] 리더보드를 넣으며 biotite 파일을 고침 (2026-12-30)
+- 내용: 타이틀 리더보드, 티어·RP 표시, 정산 창의 RP 변화를 넣으며 아래 파일을 고쳤다. 확인만 하면 된다.
+- 관련 파일: `DuelOutcomeUI.cs`(`rankResult` 필드, `ShowEnd`에서 켜고 `Open`에서 숨김), `Title.unity`(메뉴 옆 `Leaderboard` 패널, 닉네임 아래 `Rank`, 종족 선택 창 `RankFee`), `RunScene.unity`(정산 창 `Band/RankResult`)
+
 ### [biotite → hoon] Wagon 이름을 Castle로 바꿈, 성벽 전투로 바뀜 (2026-12-29)
 - 내용: 사용자 승인으로 `Wagon*` 이름을 모두 `Castle*`로 바꿨다. hoon 폴더도 이름만 바꿨고 동작은 그대로다 (`WagonSystem`→`CastleSystem`, `WagonPartData`→`PieceData`, `EWagonPartKind`→`EPieceKind`, `WagonEntry`→`CastleEntry`). Firestore 컬렉션 이름 `wagons`는 저장된 데이터 때문에 그대로 뒀다. 받은 뒤 작업 중인 브랜치에 옛 이름이 있으면 바꿔 달라. 또 승패가 병사 전멸에서 **성벽 파괴**로 바뀌어 대결 시간이 달라지니, 지난 시뮬레이션 기록과 가치표는 새로 뽑아야 한다
 - 관련 파일: `hoon/Pvp`, `hoon/Sim`, `hoon/Editor/PvpStats`

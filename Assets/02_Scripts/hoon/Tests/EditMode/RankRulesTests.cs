@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 
 namespace Rank.Tests
@@ -92,6 +93,21 @@ namespace Rank.Tests
                     Assert.GreaterOrEqual(rp + RankRules.Delta(rp, trophies, 0), 0, $"RP {rp}, 트로피 {trophies}");
                 }
             }
+        }
+
+        // RP가 같으면 같은 등수이고, 다음 사람은 그만큼 건너뛴다
+        [TestCase(0, 1)]
+        [TestCase(1, 2)]
+        [TestCase(2, 2)]
+        [TestCase(3, 4)]
+        public void RankAt_SameRp_SharesRank(int index, int expected)
+        {
+            List<RankEntry> entries = new List<RankEntry>();
+            foreach (int rp in new[] { 300, 200, 200, 100 })
+            {
+                entries.Add(new RankEntry("", "", rp, 0, ""));
+            }
+            Assert.AreEqual(expected, RankRules.RankAt(entries, index));
         }
     }
 }

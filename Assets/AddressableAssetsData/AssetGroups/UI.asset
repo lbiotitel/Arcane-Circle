@@ -44,6 +44,13 @@ MonoBehaviour:
     - RunScene
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 720b2e5b647ebd84bb788da8296652c0
+    m_Address: UI/LeaderboardUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Title
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8cae4f5a00ad16c43bbddf05b66a4936
     m_Address: UI/NicknameUI
     m_ReadOnly: 0

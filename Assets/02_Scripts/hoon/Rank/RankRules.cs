@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using RunSystem;
 
@@ -47,6 +48,15 @@ namespace Rank
                 reward += CLEAR_BONUS + hearts * RP_PER_HEART;
             }
             return Math.Max(-rp, reward - Fee(TierOf(rp)));
+        }
+
+        /// <summary>순위표에서 몇 등인지 구한다 (RP가 같으면 같은 등수).</summary>
+        /// <param name="entries">RP가 높은 순서의 줄들</param>
+        /// <param name="index">줄 번호 (0부터)</param>
+        /// <returns>등수 (1부터)</returns>
+        public static int RankAt(List<RankEntry> entries, int index)
+        {
+            return entries.FindIndex(entry => entry.Rp == entries[index].Rp) + 1;
         }
     }
 }

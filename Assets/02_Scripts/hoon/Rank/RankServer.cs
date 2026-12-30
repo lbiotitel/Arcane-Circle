@@ -11,12 +11,12 @@ namespace Rank
     {
         public const int SEASON = 1;              // 규칙이 크게 바뀌면 올려서 순위를 새로 시작한다
         private const int EDITOR_SEASON = 0;      // 에디터 Play는 실제 순위와 섞이지 않게 따로 쌓는다
-        private const int TOP_COUNT = 50;
         private const double TOP_CACHE_HOURS = 1d;   // 순위표를 다시 받기까지의 시간
 
         private static List<RankEntry> top;   // 마지막으로 받은 순위표
-        private static DateTime topExpiresAt;
+        private static int topCount;          // 그때 몇 등까지 물었는지
 
+        public static DateTime TopUpdatedAt { get; private set; }   // 순위표를 마지막으로 받은 시각 (UTC)
         public static RankEntry Mine { get; private set; }   // 지금 시즌의 내 줄, 아직 못 받았으면 null
         public static event Action OnMineChanged;
         public static int Season => Application.isEditor ? EDITOR_SEASON : SEASON;
@@ -45,22 +45,24 @@ namespace Rank
             return PvpServer.Writer.Enqueue(state => state.IsRunning ? BuildSettle(state, faction) : UniTask.FromResult<PvpWrite>(null));
         }
 
-        /// <summary>순위표 위쪽을 받는다 (한 시간 안에 받은 것이 있으면 다시 쓴다).</summary>
+        /// <summary>순위표 위쪽을 받는다 (한 시간 안에 그만큼 받은 것이 있으면 다시 쓴다).</summary>
+        /// <param name="count">몇 등까지 받을지</param>
         /// <param name="done">RP가 높은 순서의 줄들을 받을 콜백, 실패면 null</param>
-        public static void FetchTop(Action<List<RankEntry>> done)
+        public static void FetchTop(int count, Action<List<RankEntry>> done)
         {
-            if (top != null && DateTime.UtcNow < topExpiresAt)
+            if (top != null && topCount >= count && DateTime.UtcNow < TopUpdatedAt.AddHours(TOP_CACHE_HOURS))
             {
-                done(top);
+                done(top.GetRange(0, Math.Min(count, top.Count)));
                 return;
             }
             UniTask.Void(async () =>
             {
-                List<RankEntry> entries = await PvpServer.QueryTop(Season, TOP_COUNT);
+                List<RankEntry> entries = await PvpServer.QueryTop(Season, count);
                 if (entries != null)
                 {
                     top = entries;
-                    topExpiresAt = DateTime.UtcNow.AddHours(TOP_CACHE_HOURS);
+                    topCount = count;
+                    TopUpdatedAt = DateTime.UtcNow;
                 }
                 done(entries);
             });

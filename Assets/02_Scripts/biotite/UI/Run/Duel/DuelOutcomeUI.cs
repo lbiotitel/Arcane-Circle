@@ -24,6 +24,7 @@ namespace UISystem
         [SerializeField] private TMP_Text detailText;
         [SerializeField] private TMP_Text gainText;    // 얻은 것 칸의 글 (초록)
         [SerializeField] private TMP_Text lossText;    // 잃은 것 칸의 글 (빨강)
+        [SerializeField] private Rank.UI.RankResultView rankResult;   // 정산 때 이번 도전으로 바뀐 RP
         [SerializeField] private Button nextButton;
         [SerializeField] private TMP_Text nextText;
 
@@ -89,6 +90,7 @@ namespace UISystem
             string title = record.IsCleared ? "우승" : "도전 끝";
             Open(title, record.IsCleared ? WinColor : LoseColor, $"{record.Round}판 동안 트로피 {record.Trophies}개", "타이틀로", true);
             DrawTrophies(record.Trophies);
+            rankResult.Show();
             for (int i = 0; i < record.Trophies; i++)
             {
                 trophies[i].rectTransform.localScale = Vector3.zero;
@@ -146,6 +148,7 @@ namespace UISystem
             titleText.color = color;
             detailText.text = detail;
             SetChanges(string.Empty, string.Empty);
+            rankResult.Hide();
             nextText.text = next;
             foreach (Image accent in accents) accent.color = color;
             trophyGroup.SetActive(showTrophies);
