@@ -7,9 +7,11 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 패시브를 다시 계산해 알린다
+    // 성 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 패시브를 다시 계산하게 하고 알린다
     public class CastleLayout
     {
+        private static readonly Vector2Int[] LandSides = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+
         private readonly List<StoredPart> storage = new List<StoredPart>();
         private bool isRestoring;   // 되살리는 중이면 기물마다 알리지 않고 끝에 한 번만 알린다
 
@@ -20,7 +22,7 @@ namespace CastleSystem
         public Vector2Int DriverCell => Board.DriverCell;
         public IReadOnlyList<PlacedPart> Placed => Board.Placed;
         public IReadOnlyList<StoredPart> Storage => storage;
-        public int LandTickets { get; private set; }   // 아직 쓰지 않은 토지 확장권
+        public int LandTickets => 0;   // 확장권은 없어졌다, hoon의 RunSave가 읽지 않게 되면 지운다
 
         public event Action OnChanged;   // 놓기·옮기기·떼기·창고 추가로 내용이 바뀜
 
@@ -43,7 +45,6 @@ namespace CastleSystem
         {
             Board.Clear();
             storage.Clear();
-            LandTickets = 0;
             foreach (PieceData data in startParts) storage.Add(new StoredPart(data));
             NotifyChanged();
         }
@@ -52,7 +53,7 @@ namespace CastleSystem
         /// <param name="castle">저장한 땅과 놓인 기물</param>
         /// <param name="pieces">기물 전체</param>
         /// <param name="stored">창고 기물</param>
-        /// <param name="landTickets">쓰지 않은 토지 확장권</param>
+        /// <param name="landTickets">쓰지 않는다, hoon의 RunSave가 넘기지 않게 되면 지운다</param>
         /// <returns>되살리지 못한 놓인 기물 수</returns>
         public int Restore(CastleSnapshot castle, IReadOnlyList<PieceData> pieces, IEnumerable<StoredPart> stored, int landTickets)
         {
@@ -61,17 +62,16 @@ namespace CastleSystem
             int lost = castle.Restore(this, pieces);
             storage.Clear();
             storage.AddRange(stored);
-            LandTickets = landTickets;
             isRestoring = false;
             NotifyChanged();
             return lost;
         }
 
-        /// <summary>패시브를 다시 계산한 뒤 바뀌었다고 알린다.</summary>
+        /// <summary>패시브를 다시 계산하게 하고 바뀌었다고 알린다.</summary>
         private void NotifyChanged()
         {
             if (isRestoring) return;
-            EffectBank.RefreshPassives(Board);
+            EffectBank.MarkStale(Board);
             OnChanged?.Invoke();
         }
 
@@ -79,21 +79,24 @@ namespace CastleSystem
 
         #region 땅 넓히기
 
-        /// <summary>토지 확장권을 한 장 준다 (남은 줄보다 많이 주지 않는다).</summary>
-        public void AddLandTicket()
+        /// <summary>땅을 상하좌우로 한 줄씩 넓힌다 (성벽에 닿은 쪽은 그대로 둔다).</summary>
+        public void GrowLand()
         {
-            if (LandTickets >= Board.LinesLeft) return;
-            LandTickets++;
+            foreach (Vector2Int side in LandSides) if (Board.CanExpand(side)) Board.Expand(side);
             NotifyChanged();
         }
 
-        /// <summary>확장권 한 장을 써서 그쪽으로 땅을 한 줄 넓힌다.</summary>
+        /// <summary>아무것도 하지 않는다, hoon의 RunSaveTests가 부르지 않게 되면 지운다.</summary>
+        public void AddLandTicket()
+        {
+        }
+
+        /// <summary>그쪽으로만 땅을 한 줄 넓힌다, hoon의 RunSaveTests가 부르지 않게 되면 지운다.</summary>
         /// <param name="side">넓힐 쪽 (상하좌우 한 칸)</param>
-        /// <returns>넓혔는지 (확장권이 없거나 성벽에 닿으면 false)</returns>
+        /// <returns>넓혔는지 (성벽에 닿으면 false)</returns>
         public bool TryExpand(Vector2Int side)
         {
-            if (LandTickets == 0 || !Board.CanExpand(side)) return false;
-            LandTickets--;
+            if (!Board.CanExpand(side)) return false;
             Board.Expand(side);
             NotifyChanged();
             return true;
@@ -182,8 +185,7 @@ namespace CastleSystem
         public bool TryMove(PlacedPart part, Vector2Int position, int rotation)
         {
             if (!Board.Placed.Contains(part) || !Board.CanPlace(part.Data, position, rotation, part)) return false;
-            part.Position = position;
-            part.Rotation = rotation;
+            Board.Move(part, position, rotation);
             NotifyChanged();
             return true;
         }

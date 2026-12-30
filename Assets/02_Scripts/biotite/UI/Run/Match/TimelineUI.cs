@@ -4,34 +4,40 @@ using RunSystem;
 using StateMachineSystem;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace UISystem
 {
-    // 화면 위 타임라인: 판 상태를 구독해 지금 단계와 앞으로 올 대결·사건을 차례로 보인다 (시제품)
-    public class TimelineUI : MonoBehaviour
+    // 화면 위 타임라인: 판 상태를 구독해 지금 단계와 앞으로 올 대결·사건을 아이콘으로 보인다 (시제품)
+    public class TimelineUI : MonoBehaviour, IPointerMoveHandler, IPointerExitHandler
     {
         // 타임라인 한 칸
         private struct Step
         {
             public int Round;
-            public string Label;
-            public bool IsBeforePrep;   // 준비 전에 따로 여는 단계인지 (칙령·시장)
-            public bool IsEvent;        // 칙령·시장·토지 확장처럼 대결 말고 다른 일이 있는지
+            public string Name;         // 마우스를 올리면 보일 이름
+            public Sprite Icon;
+            public bool IsLand;         // 땅이 넓어지는 판인지
         }
 
-        private static readonly Color CurrentColor = new Color(1f, 0.84f, 0.3f, 1f);
-        private static readonly Color EventColor = new Color(0.2f, 0.55f, 0.6f, 1f);
-        private static readonly Color NormalColor = new Color(0.16f, 0.2f, 0.34f, 1f);
-        private static readonly Color DarkText = new Color(0.1f, 0.1f, 0.16f, 1f);
-
         [SerializeField] private Image[] chips;       // 왼쪽부터, 첫 칸이 지금 단계
-        [SerializeField] private TMP_Text[] labels;   // 칸마다의 글자
-        [SerializeField] private TMP_Text nextText;   // 다음 사건 한 줄
+        [SerializeField] private Image[] icons;       // 칸마다의 단계 아이콘
+        [SerializeField] private Image[] landMarks;   // 칸마다의 작은 토지 확장 표시
+        [SerializeField] private TMP_Text[] labels;   // 칸마다의 판 번호
+        [SerializeField] private TMP_Text nameText;   // 마우스를 올린 칸의 이름
+
+        [SerializeField] private Sprite prepIcon;
+        [SerializeField] private Sprite duelIcon;
+        [SerializeField] private Sprite resultIcon;
+        [SerializeField] private Sprite edictIcon;
+        [SerializeField] private Sprite marketIcon;
 
         private StateMachine machine;
         private RunRecord record;
         private Lobby lobby;
+        private List<Step> steps;   // 지금 보이는 단계들
+        private int hovered = -1;   // 마우스를 올린 칸, 없으면 -1
 
         /// <summary>판 상태를 구독하고 지금 단계부터 그린다.</summary>
         /// <param name="machine">판 상태 머신</param>
@@ -52,20 +58,47 @@ namespace UISystem
             if (machine != null) machine.OnChanged -= Refresh;
         }
 
+        /// <summary>마우스가 올라간 칸의 이름을 보인다.</summary>
+        /// <param name="eventData">마우스 정보</param>
+        public void OnPointerMove(PointerEventData eventData)
+        {
+            GameObject target = eventData.pointerCurrentRaycast.gameObject;
+            ShowName(System.Array.FindIndex(chips, chip => chip.gameObject == target));
+        }
+
+        /// <summary>마우스가 벗어나면 이름을 숨긴다.</summary>
+        /// <param name="eventData">마우스 정보</param>
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            ShowName(-1);
+        }
+
         /// <summary>지금 단계를 첫 칸에 두고 뒤 단계를 이어 그린다.</summary>
         private void Refresh()
         {
             bool isBeforePrep = machine.Current is MarketState || machine.Current is EdictState;
-            List<Step> steps = CollectSteps(isBeforePrep ? record.Round + 1 : record.Round, isBeforePrep);
+            steps = CollectSteps(isBeforePrep ? record.Round + 1 : record.Round, isBeforePrep);
+            if (!isBeforePrep) steps[0] = ToCurrent(steps[0]);
             for (int i = 0; i < chips.Length; i++)
             {
-                bool isCurrent = i == 0;
-                chips[i].color = isCurrent ? CurrentColor : steps[i].IsEvent ? EventColor : NormalColor;
-                labels[i].color = isCurrent ? DarkText : Color.white;
-                labels[i].text = $"{steps[i].Round}판\n{(isCurrent ? NameCurrent(steps[i]) : steps[i].Label)}";
+                icons[i].sprite = steps[i].Icon;
+                landMarks[i].enabled = steps[i].IsLand;
+                labels[i].text = steps[i].Round.ToString();
             }
-            int next = steps.FindIndex(1, step => step.IsEvent);
-            nextText.text = next < 0 ? string.Empty : $"다음 사건: {steps[next].Round}판 {steps[next].Label}";
+            ShowName(hovered);
+        }
+
+        /// <summary>그 칸의 이름을 칸 아래에 보인다.</summary>
+        /// <param name="index">칸 번호, 숨기려면 -1</param>
+        private void ShowName(int index)
+        {
+            hovered = index;
+            nameText.gameObject.SetActive(index >= 0);
+            if (index < 0) return;
+            nameText.text = steps[index].IsLand ? $"{steps[index].Name} · 토지 확장" : steps[index].Name;
+            Vector3 position = nameText.transform.position;
+            position.x = labels[index].transform.position.x;
+            nameText.transform.position = position;
         }
 
         /// <summary>그 판부터 칸 수만큼 칙령·시장과 대결을 차례로 모은다.</summary>
@@ -74,25 +107,29 @@ namespace UISystem
         /// <returns>단계 목록</returns>
         private List<Step> CollectSteps(int round, bool isBeforePrep)
         {
-            List<Step> steps = new List<Step>();
-            for (int i = round; steps.Count < chips.Length; i++)
+            List<Step> collected = new List<Step>();
+            for (int i = round; collected.Count < chips.Length; i++)
             {
-                string special = lobby.IsEdictRound(i) ? "칙령" : lobby.IsMarketRound(i) ? "공동 시장" : null;
-                if (special != null && (i > round || isBeforePrep)) steps.Add(new Step { Round = i, Label = special, IsBeforePrep = true, IsEvent = true });
-                bool isLand = i % PrepState.LAND_TICKET_GAP == 0;
-                steps.Add(new Step { Round = i, Label = isLand ? "토지 확장" : "대결", IsEvent = isLand });
+                if (i > round || isBeforePrep)
+                {
+                    if (lobby.IsEdictRound(i)) collected.Add(new Step { Round = i, Name = "칙령", Icon = edictIcon });
+                    else if (lobby.IsMarketRound(i)) collected.Add(new Step { Round = i, Name = "공동 시장", Icon = marketIcon });
+                }
+                collected.Add(new Step { Round = i, Name = "대결", Icon = duelIcon, IsLand = PrepState.IsLandRound(i) });
             }
-            return steps;
+            return collected;
         }
 
-        /// <summary>지금 상태에 맞는 이름을 준다.</summary>
+        /// <summary>지금 대결 칸을 준비·대결·결과 가운데 진행 중인 것으로 바꾼다.</summary>
         /// <param name="step">지금 단계</param>
-        /// <returns>이름</returns>
-        private string NameCurrent(Step step)
+        /// <returns>바꾼 단계</returns>
+        private Step ToCurrent(Step step)
         {
-            if (step.IsBeforePrep) return step.Label;
-            if (machine.Current is PrepState) return "준비 중";
-            return machine.Current is DuelState ? "대결 중" : "결과";
+            if (machine.Current is DuelState) return step;
+            bool isPrep = machine.Current is PrepState;
+            step.Name = isPrep ? "준비" : "결과";
+            step.Icon = isPrep ? prepIcon : resultIcon;
+            return step;
         }
     }
 }

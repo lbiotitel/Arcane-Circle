@@ -44,7 +44,6 @@ namespace RunSystem
         }
 
         private const int PAIR_TRIES = 10;   // 지난 상대를 피하려고 다시 섞는 최대 횟수
-        private static readonly Vector2Int[] ExpandSides = { Vector2Int.right, Vector2Int.up, Vector2Int.left, Vector2Int.down };   // 봇이 땅을 넓히는 순서
 
         private readonly Random random;
         private readonly List<LobbyMember> members = new List<LobbyMember>();
@@ -138,16 +137,14 @@ namespace RunSystem
             return snapshot;
         }
 
-        /// <summary>봇이 골드와 확장권을 받아 땅을 넓히고 기물을 사서 놓는다.</summary>
+        /// <summary>봇이 골드를 받고 땅을 넓히고 기물을 사서 놓는다.</summary>
         /// <param name="context">봇의 판 묶음</param>
         private void Prepare(RunContext context)
         {
             context.Record.NextRound();
             int round = context.Record.Round;
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(round) + context.PartGold);
-            if (round % PrepState.LAND_TICKET_GAP == 0) context.Layout.AddLandTicket();
-            int first = round / PrepState.LAND_TICKET_GAP;   // 네 쪽을 돌아가며 넓힌다
-            for (int i = 0; i < ExpandSides.Length && context.Layout.LandTickets > 0; i++) context.Layout.TryExpand(ExpandSides[(first + i) % ExpandSides.Length]);
+            if (PrepState.IsLandRound(round)) context.Layout.GrowLand();
             context.Shop.Roll(round);
             bot.PlayPrep(context, new PrepLog(context.Shop.Gold));
         }

@@ -120,7 +120,6 @@ namespace UISystem
             else if (inputManager.WasPressed(EPadButton.PreviousZone)) ChangeZone(-1);
             else if (inputManager.WasPressed(EPadButton.NextZone)) ChangeZone(1);
             else if (inputManager.WasPressed(EPadButton.Reroll)) shopUI.Reroll();
-            else if (inputManager.WasPressed(EPadButton.Confirm) && zone == EZone.Board && hovered == null) ExpandLand();
             else if (inputManager.WasPressed(EPadButton.Confirm)) Lift(hovered);
             else if (inputManager.WasPressed(EPadButton.Turn)) TakeOutOrBuy(hovered);
             else if (inputManager.WasPressed(EPadButton.Lock) && zone == EZone.Shop) shopUI.ToggleLock(card);
@@ -143,14 +142,6 @@ namespace UISystem
             if (zone == EZone.Shop) shopUI.SetHeld(card.Tag);
             zone = EZone.Board;
             ClampCarried();
-        }
-
-        /// <summary>고른 칸이 땅 바로 옆이면 확장권을 써서 그쪽으로 땅을 넓힌다.</summary>
-        private void ExpandLand()
-        {
-            RectInt land = layout.Board.Land;
-            Vector2Int side = cell - Vector2Int.Max(land.min, Vector2Int.Min(cell, land.max - Vector2Int.one));
-            if (side.sqrMagnitude == 1) layout.TryExpand(side);
         }
 
         /// <summary>조립판이면 고른 기물을 창고로 꺼내고, 상점이면 바로 사서 창고에 넣는다.</summary>

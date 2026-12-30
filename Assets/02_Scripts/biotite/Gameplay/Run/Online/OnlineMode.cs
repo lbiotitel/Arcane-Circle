@@ -17,6 +17,8 @@ namespace OnlineSystem
         [SerializeField, Min(1f)] private float waitSeconds = 20f;    // 빠른 시작으로 만든 방이 사람을 기다리는 시간 (초), 지나면 봇으로 채운다
         [SerializeField, Min(5f)] private float prepSeconds = 45f;    // 준비 시간 (초)
 
+        private const float NOTICE_SECONDS = 2f;   // 이보다 오래 끊겼을 때만 다시 잇는 중이라고 알린다
+
         [SerializeField] private int[] marketRounds = { 3, 7, 11 };   // 준비 전에 공동 시장이 열리는 판
         [SerializeField] private int[] edictRounds = { 1, 5, 9 };     // 준비 전에 칙령을 고르는 판
 
@@ -50,6 +52,7 @@ namespace OnlineSystem
             schedule = new Lobby(context, 2, marketRounds, edictRounds, edicts, 0);
             lobby = new OnlineLobby(room, context, memberCount, marketRounds, edictRounds, edicts);
             lobby.OnStarted += HandleStarted;
+            lobby.OnRemoved += HandleRemoved;
             room.OnClosed += HandleClosed;
             lobbyUI.gameObject.SetActive(false);
             timelineUI.gameObject.SetActive(false);
@@ -71,6 +74,7 @@ namespace OnlineSystem
         private void LateUpdate()
         {
             lobby?.Tick(Time.unscaledDeltaTime);
+            lobbyUI.ShowReconnecting(room.LostSeconds > NOTICE_SECONDS);
             if (room.IsOnline || stage.IsPlaying) Time.timeScale = stage.Speed;
             if (soundSettings != null) Application.runInBackground = room.IsOnline || soundSettings.PlayInBackground;   // 방에서 소리 옵션을 꺼도 게임은 멈추지 않게 매번 맞춘다
         }
@@ -82,6 +86,13 @@ namespace OnlineSystem
             lobbyDrawer.Show(machine);
             timelineUI.gameObject.SetActive(true);
             timelineUI.Show(machine, context.Record, schedule);
+        }
+
+        /// <summary>늦게 돌아와 봇이 내 자리를 이어받았으면 방을 떠나 정산으로 간다.</summary>
+        private void HandleRemoved()
+        {
+            room.Disconnect();
+            HandleClosed();
         }
 
         /// <summary>겨루던 중에 방이 끝났으면 정산으로 보낸다 (시작 전이면 대기실이 목록으로 돌려보낸다).</summary>
@@ -96,7 +107,9 @@ namespace OnlineSystem
             PvpServer.Offline = false;
             if (soundSettings != null) Application.runInBackground = soundSettings.PlayInBackground;
             room.OnClosed -= HandleClosed;
-            if (lobby != null) lobby.OnStarted -= HandleStarted;
+            if (lobby == null) return;
+            lobby.OnStarted -= HandleStarted;
+            lobby.OnRemoved -= HandleRemoved;
         }
     }
 }

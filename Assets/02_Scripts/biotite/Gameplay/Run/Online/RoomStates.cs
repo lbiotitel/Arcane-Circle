@@ -28,7 +28,7 @@ namespace OnlineSystem
         private bool isQuick;                      // 빠른 시작을 눌렀는지
         private float refreshLeft;                 // 목록을 다시 받을 때까지 (초)
 
-        private RoomGuest Me => new RoomGuest { name = context.PlayerName, faction = context.Faction };
+        private RoomGuest Me => RoomGuest.Create(context);
 
         /// <summary>방 서비스와 연결, 대기실을 받는다.</summary>
         /// <param name="context">판 묶음</param>
@@ -106,7 +106,7 @@ namespace OnlineSystem
             listUI.SetBusy(true);
             listUI.ShowStatus("들어가는 중");
             waiting.Open(isQuick);
-            lobby.ForgetMissed();
+            lobby.ForgetRoom();
             bool isConnected = await room.ConnectAsync(open, token);
             token.ThrowIfCancellationRequested();
             if (isConnected || isQuick)
@@ -208,7 +208,8 @@ namespace OnlineSystem
             waitUI.OnActionClicked += HandleAction;
             waitUI.OnLeaveClicked += HandleLeave;
             waiting.OnChanged += Refresh;
-            waiting.SayHello(new RoomGuest { name = context.PlayerName, faction = context.Faction });
+            room.OnRelinked += HandleRelinked;
+            waiting.SayHello(RoomGuest.Create(context));
             Refresh();
             flow.Start(RunAsync);
         }
@@ -219,6 +220,7 @@ namespace OnlineSystem
             flow.Stop();
             waiting.Close();
             waiting.OnChanged -= Refresh;
+            room.OnRelinked -= HandleRelinked;
             waitUI.OnActionClicked -= HandleAction;
             waitUI.OnLeaveClicked -= HandleLeave;
             Managers.UI.Popup.Close(waitUI);
@@ -239,8 +241,11 @@ namespace OnlineSystem
                     HandleLeave();
                     return;
                 }
-                if (room.IsHost && waiting.IsAuto)
+                waiting.Tick(Time.unscaledDeltaTime);
+                if (room.LostSeconds > 0f) waitUI.ShowStatus("다시 연결하는 중", string.Empty);
+                if (room.IsHost && waiting.IsAuto && !waiting.IsGathering)
                 {
+                    if (waiting.SecondsLeft != WaitingRoom.NO_COUNTDOWN) left = Mathf.Min(left, waiting.SecondsLeft);   // 방장이 바뀌어도 세던 시간을 잇는다
                     left -= Time.unscaledDeltaTime;
                     waiting.Announce(Mathf.Max(0, Mathf.CeilToInt(left)));
                     if (left <= 0f || waiting.IsFull) Begin();
@@ -272,6 +277,12 @@ namespace OnlineSystem
             if (lobby.IsStarted) return;
             room.Disconnect();
             context.Machine.ChangeState<RoomListState>();
+        }
+
+        /// <summary>내가 새 방장이 됐으면 방 목록에 내 이름이 보이게 한다.</summary>
+        private void HandleRelinked()
+        {
+            if (room.IsHost) room.SaveHost(RoomGuest.Create(context));
         }
 
         /// <summary>자리와 버튼, 안내를 다시 그린다.</summary>

@@ -7,15 +7,21 @@ namespace OnlineSystem
     public class WaitingRoom
     {
         public const int NO_COUNTDOWN = -1;   // 저절로 시작하지 않는 방
+        private const float GATHER_LIMIT = 10f;   // 방장이 바뀐 뒤 남은 사람이 다시 모이기를 기다리는 최대 시간 (초)
 
         private readonly IRoomLink link;
         private readonly int capacity;
         private bool isOpen;   // 대기 중인지, 시작했거나 나갔으면 받지 않는다
+        private RoomGuest me;  // 마지막으로 앉아 있던 내 모습, 다시 앉을 때 쓴다
 
         private readonly List<RoomGuest> guests = new List<RoomGuest>();
         public IReadOnlyList<RoomGuest> Guests => guests;   // 첫째가 방장
         public bool IsFull => guests.Count >= capacity;
-        public bool CanStart => link.IsHost && guests.TrueForAll(guest => guest.isReady || IsHostGuest(guest));
+        public bool CanStart => link.IsHost && !IsGathering && guests.TrueForAll(guest => guest.isReady || IsHostGuest(guest));
+
+        private int expected;       // 방장이 바뀐 뒤 돌아와야 하는 사람 수
+        private float gatherLeft;   // 돌아오기를 기다릴 남은 시간 (초)
+        public bool IsGathering => gatherLeft > 0f && guests.Count < expected;   // 새 방장이 남은 사람을 기다리는 중인지
 
         public bool IsAuto { get; private set; }        // 내가 방장이 되면 시간이 지나 저절로 시작할지 (빠른 시작)
         public int SecondsLeft { get; private set; } = NO_COUNTDOWN;   // 저절로 시작할 때까지 (초)
@@ -32,6 +38,7 @@ namespace OnlineSystem
             link.OnRequested += HandleRequest;
             link.OnBroadcast += HandleBroadcast;
             link.OnLeft += HandleLeft;
+            link.OnRelinked += HandleRelinked;
         }
 
         /// <summary>비우고 사람을 받기 시작한다, 접속하기 전에 부른다.</summary>
@@ -41,6 +48,7 @@ namespace OnlineSystem
             guests.Clear();
             IsAuto = isAuto;
             SecondsLeft = NO_COUNTDOWN;
+            gatherLeft = 0f;
             isOpen = true;
         }
 
@@ -54,6 +62,8 @@ namespace OnlineSystem
         /// <param name="me">내 소개</param>
         public void SayHello(RoomGuest me)
         {
+            this.me = me;
+            me.playerId = link.PlayerId;
             RoomMessage hello = new RoomMessage { kind = ERoomMessage.Hello };
             hello.guests.Add(me);
             link.Send(hello);
@@ -87,7 +97,7 @@ namespace OnlineSystem
         /// <returns>나인지</returns>
         public bool IsMine(RoomGuest guest)
         {
-            return guest.clientId == link.LocalId;
+            return guest.playerId == link.PlayerId;
         }
 
         /// <summary>방장이 소개와 준비를 받는다.</summary>
@@ -108,8 +118,9 @@ namespace OnlineSystem
         /// <param name="guest">소개</param>
         private void Welcome(ulong sender, RoomGuest guest)
         {
+            guests.RemoveAll(other => other.playerId == guest.playerId);
             guest.clientId = sender;
-            guest.isReady = false;
+            guest.isReady &= sender != link.LocalId;
             string baseName = guest.name;
             for (int number = 2; guests.Exists(other => other.name == guest.name); number++) guest.name = $"{baseName} {number}";
             guests.Insert(sender == link.LocalId ? 0 : guests.Count, guest);
@@ -125,6 +136,7 @@ namespace OnlineSystem
                 guests.Clear();
                 guests.AddRange(message.guests);
                 SecondsLeft = message.value;
+                me = guests.Find(IsMine) ?? me;
             }
             OnChanged?.Invoke();
         }
@@ -134,6 +146,29 @@ namespace OnlineSystem
         private void HandleLeft(ulong clientId)
         {
             if (isOpen && guests.RemoveAll(guest => guest.clientId == clientId) > 0) Share();
+        }
+
+        /// <summary>방장이 바뀌면 알던 내 모습 그대로 다시 앉는다, 새 방장은 자리를 비우고 남은 사람을 다시 받는다.</summary>
+        private void HandleRelinked()
+        {
+            if (!isOpen || me == null) return;
+            if (link.IsHost)
+            {
+                expected = guests.Count - 1;
+                gatherLeft = GATHER_LIMIT;
+                IsAuto = SecondsLeft != NO_COUNTDOWN;
+                guests.Clear();
+            }
+            SayHello(me);
+        }
+
+        /// <summary>새 방장이 남은 사람을 기다리는 시간을 잰다.</summary>
+        /// <param name="deltaTime">흐른 시간 (초)</param>
+        public void Tick(float deltaTime)
+        {
+            if (!IsGathering) return;
+            gatherLeft -= deltaTime;
+            if (gatherLeft <= 0f) OnChanged?.Invoke();
         }
 
         /// <summary>지금 대기실 모습을 모두에게 뿌린다.</summary>

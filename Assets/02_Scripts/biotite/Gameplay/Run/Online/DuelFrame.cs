@@ -163,13 +163,22 @@ namespace OnlineSystem
             return stream.ToArray();
         }
 
-        /// <summary>받은 바이트를 장면으로 푼다.</summary>
-        /// <param name="bytes">받은 장면</param>
-        /// <returns>장면</returns>
-        public static DuelFrame Read(byte[] bytes)
+        /// <summary>병사는 풀지 않고 남은 성벽만 읽는다.</summary>
+        /// <param name="bytes">보낸 장면</param>
+        /// <returns>계산하는 사람과 상대의 성벽 체력</returns>
+        public static (float left, float right) WallsOf(byte[] bytes)
         {
             using BinaryReader reader = new BinaryReader(new MemoryStream(bytes));
-            DuelFrame frame = new DuelFrame
+            DuelFrame frame = ReadHead(reader);
+            return (frame.LeftHp, frame.RightHp);
+        }
+
+        /// <summary>장면 앞부분의 시각과 성벽 체력을 푼다.</summary>
+        /// <param name="reader">받은 내용</param>
+        /// <returns>병사가 아직 없는 장면</returns>
+        private static DuelFrame ReadHead(BinaryReader reader)
+        {
+            return new DuelFrame
             {
                 Match = reader.ReadByte(),
                 Time = reader.ReadSingle(),
@@ -180,6 +189,15 @@ namespace OnlineSystem
                 RightHp = reader.ReadSingle(),
                 RightMaxHp = reader.ReadSingle()
             };
+        }
+
+        /// <summary>받은 바이트를 장면으로 푼다.</summary>
+        /// <param name="bytes">받은 장면</param>
+        /// <returns>장면</returns>
+        public static DuelFrame Read(byte[] bytes)
+        {
+            using BinaryReader reader = new BinaryReader(new MemoryStream(bytes));
+            DuelFrame frame = ReadHead(reader);
             int lookCount = reader.ReadByte();
             for (int i = 0; i < lookCount; i++) frame.Looks.Add(reader.ReadString());
             int unitCount = reader.ReadUInt16();

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CastleSystem;
 using Currencies;
+using RunSaving;
 using RunStates;
 using RunSystem;
 using Sim;
@@ -18,7 +19,8 @@ namespace OnlineSystem
     public class OnlineMember : LobbyMember
     {
         public bool IsBot { get; set; }
-        public ulong ClientId { get; }   // 봇이면 쓰지 않는다
+        public string PlayerId { get; }        // 방장이 바뀌어도 그대로인 번호, 처음부터 봇이면 빈 글
+        public ulong ClientId { get; set; }    // 지금 방장에게 이어진 접속 번호, 방장만 믿고 쓴다
         public bool IsPlaying => !IsBot && IsAlive;   // 아직 겨루는 사람인지
 
         /// <summary>판 묶음과 소개를 받는다.</summary>
@@ -27,6 +29,7 @@ namespace OnlineSystem
         public OnlineMember(RunContext context, RoomGuest guest) : base(context)
         {
             IsBot = guest.isBot;
+            PlayerId = guest.playerId;
             ClientId = guest.clientId;
         }
     }
@@ -68,7 +71,11 @@ namespace OnlineSystem
         private const float MIN_BOT_DUEL = 40f;    // 대진 뒤 봇끼리의 대결이 끝날 때까지 (초), 먼저 끝난 사람이 구경할 틈을 준다
         private const float MAX_BOT_DUEL = 55f;
         private const float CLOSE_DELAY = 1.5f;    // 시장을 다 고른 뒤 보여 주는 시간 (초)
-        private static readonly Vector2Int[] ExpandSides = { Vector2Int.right, Vector2Int.up, Vector2Int.left, Vector2Int.down };   // 봇이 땅을 넓히는 순서
+        private const ulong HOST_ID = 0;           // 방장의 접속 번호
+        private const ulong AWAY_ID = ulong.MaxValue;   // 새 방장에게 아직 이어지지 않은 사람
+        private const float RETURN_LIMIT = 15f;    // 새 방장이 남은 사람을 기다리는 최대 시간 (초), 넘기면 봇이 이어받는다
+        private const int RECENT_COUNT = 12;       // 새 방장이 놓쳤을 수 있어 함께 보내는 최근 메시지 수
+        private const int NUMBERS_PER_WALL = 3;    // 남은 성벽을 보낼 때 대진마다 쓰는 숫자 수
 
         private readonly IRoomLink link;
         private readonly RunContext player;
@@ -91,7 +98,6 @@ namespace OnlineSystem
         public bool IsStarted => Player != null;
         public bool IsMissed { get; private set; }           // 나를 빼고 시작했는지
         public bool IsRunOver => Player.Rank > 0;
-        public bool IsNeeded => link.IsHost && members.Exists(member => member != Player && member.IsPlaying);   // 내가 나가면 방이 끝나는지
 
         private readonly CastleSnapshot[] castles;   // 이번 판에 낸 배치
         private readonly CastleSnapshot[] seen;      // 마지막으로 알려진 배치, 짓는 중인 것도 담아 구경할 때 쓴다
@@ -100,11 +106,28 @@ namespace OnlineSystem
         private readonly List<OnlineMatch> matches = new List<OnlineMatch>();
         private int seed;   // 모두가 함께 쓰는 난수 씨앗
 
+        // 누구든 새 방장이 될 수 있어 모두가 지닌다
+        private readonly List<RoomMessage> history = new List<RoomMessage>();   // 받은 메시지를 순번대로
+        private int order;           // 마지막으로 받은 순번
+        private int hostIndex = -1;  // 방장의 자리
+        private List<string> backup = new List<string>();   // 봇의 골드·성·덱 예비본, 자리마다 하나 (사람 자리는 빈 글)
+        private List<int> draw;      // 이번 판 대진: 대진마다 홈·원정·복사본 여부
+        private int marketRound;     // 지금 시장이 열린 판
+        private readonly HashSet<int> ready = new HashSet<int>();   // 이번 단계를 마친 사람
+        private readonly Dictionary<int, (float left, float right)> walls = new Dictionary<int, (float left, float right)>();   // 대진마다 마지막으로 본 계산하는 사람과 상대의 성벽
+        private RoomMessage lastRequest;   // 방장에게 마지막으로 낸 것, 새 방장에게 다시 낸다
+        private RoomMessage lastWatch;     // 마지막으로 알린 구경할 대진
+
+        // 새 방장이 이어받는 동안만 쓴다
+        private bool isReturning;    // 남은 사람이 돌아오기를 기다리는 중인지
+        private float returnLeft;    // 기다릴 남은 시간 (초)
+        private int oldestOrder;     // 돌아온 사람 가운데 가장 뒤처진 순번
+        private readonly Dictionary<string, ulong> returned = new Dictionary<string, ulong>();   // 돌아온 사람의 번호와 새 접속 번호
+        private readonly List<(ulong sender, RoomMessage message)> waitings = new List<(ulong sender, RoomMessage message)>();   // 다 돌아온 뒤 처리할 요청
+
         // 방장만 쓴다
-        private readonly HashSet<int> ready = new HashSet<int>();          // 이번 단계를 마친 사람
         private readonly Random random = new Random();
         private readonly Dictionary<int, int> watching = new Dictionary<int, int>();   // 구경하는 사람과 그 대진 번호
-        private List<int> draw;     // 이번 판 대진: 대진마다 홈·원정·복사본 여부
         private IRunBot bot;
         private float clock;        // 단계나 차례가 바뀐 뒤로 흐른 시간 (초)
         private float botSeconds;   // 이번 판에 봇끼리의 대결이 끝나는 시간 (초)
@@ -114,13 +137,17 @@ namespace OnlineSystem
         public event Action<OnlineMember> OnCastleChanged;   // 그 사람의 알려진 배치가 바뀜
         public event Action<OnlineMatch> OnDecided;          // 대진 하나의 결과가 확정됨
         public event Action<DuelFrame> OnFrame;              // 내가 볼 대결의 장면이 옴
+        public event Action OnRemoved;                       // 너무 늦게 돌아와 봇이 내 자리를 이어받음
 
         #region 방 만들기
 
-        /// <summary>나를 빼고 시작했던 것을 잊는다 (다른 방에 들어갈 때).</summary>
-        public void ForgetMissed()
+        /// <summary>시작하지 않고 떠난 방에서 받은 것을 잊는다 (다른 방에 들어갈 때).</summary>
+        public void ForgetRoom()
         {
             IsMissed = false;
+            isReturning = false;
+            order = 0;
+            history.Clear();
         }
 
         /// <summary>연결과 규칙을 받고 메시지를 듣는다.</summary>
@@ -145,6 +172,7 @@ namespace OnlineSystem
             link.OnRequested += HandleRequest;
             link.OnBroadcast += Apply;
             link.OnLeft += HandleLeft;
+            link.OnRelinked += HandleRelinked;
             link.OnFrameRequested += HandleFrame;
             link.OnFrame += ReceiveFrame;
         }
@@ -153,6 +181,7 @@ namespace OnlineSystem
         /// <param name="guests">대기실에 모인 사람</param>
         public void Begin(IReadOnlyList<RoomGuest> guests)
         {
+            isReturning = false;
             List<FactionData> free = player.Factions.Where(faction => guests.All(guest => guest.faction != faction.Faction)).ToList();
             if (free.Count == 0) free.AddRange(player.Factions);
             Shuffle(free);
@@ -163,7 +192,7 @@ namespace OnlineSystem
                 FactionData faction = free[i % free.Count];
                 start.guests.Add(new RoomGuest { name = $"{faction.DisplayName} 봇", faction = faction.Faction, isBot = true });
             }
-            link.Broadcast(start);
+            Publish(start);
             OpenRound();
         }
 
@@ -172,12 +201,13 @@ namespace OnlineSystem
         private void Fill(RoomMessage start)
         {
             if (IsStarted) return;
-            IsMissed = !start.guests.Exists(guest => !guest.isBot && guest.clientId == link.LocalId);
+            IsMissed = !start.guests.Exists(guest => !guest.isBot && guest.playerId == link.PlayerId);
             if (IsMissed) return;
             seed = start.value;
+            hostIndex = start.guests.FindIndex(guest => !guest.isBot && guest.clientId == HOST_ID);
             foreach (RoomGuest guest in start.guests)
             {
-                bool isMine = !guest.isBot && guest.clientId == link.LocalId;
+                bool isMine = !guest.isBot && guest.playerId == link.PlayerId;
                 OnlineMember member = new OnlineMember(isMine ? player : CreateContext(guest), guest);
                 if (isMine) player.PlayerName = guest.name;
                 members.Add(member);
@@ -187,7 +217,7 @@ namespace OnlineSystem
             OnChanged?.Invoke();
         }
 
-        /// <summary>남의 판 묶음을 만든다, 방장은 봇이 쓸 덱과 상점까지 갖춘다.</summary>
+        /// <summary>남의 판 묶음을 만든다, 누구든 방장이 될 수 있어 봇이 쓸 덱과 상점까지 갖춘다.</summary>
         /// <param name="guest">소개</param>
         /// <returns>판 묶음</returns>
         private RunContext CreateContext(RoomGuest guest)
@@ -200,10 +230,9 @@ namespace OnlineSystem
                 Map = player.Map,
                 Pieces = player.Pieces,
                 CastleData = player.CastleData,
-                Layout = player.CastleData.CreateLayout(new EffectBank())
+                Layout = player.CastleData.CreateLayout(new EffectBank()),
+                Wallet = new CurrencyContainer()
             };
-            if (!link.IsHost) return context;
-            context.Wallet = new CurrencyContainer();
             context.Deck = new RunDeck(player.Pieces, player.Map);
             context.Shop = new RunShop(context.Deck, context.Wallet, context.Layout);
             IReadOnlyList<PieceData> starters = context.Deck.Begin(player.FactionOf(guest.faction));
@@ -231,14 +260,14 @@ namespace OnlineSystem
         /// <param name="edict">칙령</param>
         public void PickEdict(EdictData edict)
         {
-            link.Send(new RoomMessage { kind = ERoomMessage.Edict, text = edict.name });
+            Request(new RoomMessage { kind = ERoomMessage.Edict, text = edict.name });
         }
 
         /// <summary>시장에서 고른 칸을 낸다.</summary>
         /// <param name="index">칸 번호</param>
         public void PickMarket(int index)
         {
-            link.Send(new RoomMessage { kind = ERoomMessage.MarketPick, value = index });
+            Request(new RoomMessage { kind = ERoomMessage.MarketPick, value = index });
         }
 
         /// <summary>시장에 남은 가장 비싼 칸을 찾는다.</summary>
@@ -262,13 +291,13 @@ namespace OnlineSystem
         /// <param name="gold">지금 가진 골드</param>
         public void SubmitCastle(CastleSnapshot castle, int gold)
         {
-            link.Send(new RoomMessage { kind = ERoomMessage.Castle, value = gold, text = JsonUtility.ToJson(castle) });
+            Request(new RoomMessage { kind = ERoomMessage.Castle, value = gold, text = JsonUtility.ToJson(castle) });
         }
 
         /// <summary>낸 배치를 거둔다 (매칭을 취소할 때).</summary>
         public void WithdrawCastle()
         {
-            link.Send(new RoomMessage { kind = ERoomMessage.Withdraw });
+            Request(new RoomMessage { kind = ERoomMessage.Withdraw });
         }
 
         /// <summary>내가 계산한 대결의 결과를 낸다, 계산하는 사람이 아니면 받아들여지지 않는다.</summary>
@@ -278,7 +307,7 @@ namespace OnlineSystem
         {
             RoomMessage result = new RoomMessage { kind = ERoomMessage.Result, value = (int)outcome };
             result.numbers.AddRange(report);
-            link.Send(result);
+            Request(result);
         }
 
         /// <summary>내가 계산하는 대결을 볼 사람이 있을 수 있는지, 방장이 아니면 알 수 없어 늘 보낸다.</summary>
@@ -300,13 +329,22 @@ namespace OnlineSystem
         /// <param name="match">대진, 그만 보면 null</param>
         public void Watch(OnlineMatch match)
         {
-            link.Send(new RoomMessage { kind = ERoomMessage.Watch, value = match != null ? IndexOf(match) : -1 });
+            lastWatch = new RoomMessage { kind = ERoomMessage.Watch, value = match != null ? IndexOf(match) : -1 };
+            link.Send(lastWatch);
         }
 
         /// <summary>결과를 다 봤다고 알린다.</summary>
         public void SetReady()
         {
-            link.Send(new RoomMessage { kind = ERoomMessage.Ready });
+            Request(new RoomMessage { kind = ERoomMessage.Ready });
+        }
+
+        /// <summary>방장에게 내고, 방장이 바뀌면 다시 낼 수 있게 적어 둔다.</summary>
+        /// <param name="message">요청</param>
+        private void Request(RoomMessage message)
+        {
+            lastRequest = message;
+            link.Send(message);
         }
 
         #endregion
@@ -317,6 +355,12 @@ namespace OnlineSystem
         /// <param name="message">메시지</param>
         private void Apply(RoomMessage message)
         {
+            if (message.order > 0)
+            {
+                if (message.order <= order) return;   // 새 방장이 다시 보냈지만 이미 받은 것
+                order = message.order;
+                history.Add(message);
+            }
             if (message.kind == ERoomMessage.Start) Fill(message);
             if (!IsStarted) return;
             switch (message.kind)
@@ -326,6 +370,7 @@ namespace OnlineSystem
                     break;
                 case ERoomMessage.Edict:
                     members[message.member].Edicts.Add(edicts.First(edict => edict.name == message.text));
+                    ready.Add(message.member);
                     OnChanged?.Invoke();
                     break;
                 case ERoomMessage.MarketPick:
@@ -344,12 +389,14 @@ namespace OnlineSystem
                     ApplyDraw(message.numbers);
                     break;
                 case ERoomMessage.Pairs:
+                    backup = message.bundle;
                     ApplyPairs(message.numbers);
                     break;
                 case ERoomMessage.Decided:
                     ApplyDecided(matches[message.member], (EDuelOutcome)message.value, message.numbers);
                     break;
                 case ERoomMessage.Standing:
+                    backup = message.bundle;
                     ApplyStanding(message.numbers);
                     break;
                 case ERoomMessage.Left:
@@ -357,6 +404,10 @@ namespace OnlineSystem
                     left.IsBot = true;
                     left.Context.PlayerName += " (봇)";
                     OnChanged?.Invoke();
+                    if (left == Player) OnRemoved?.Invoke();
+                    break;
+                case ERoomMessage.NewHost:
+                    hostIndex = message.member;
                     break;
             }
         }
@@ -370,25 +421,34 @@ namespace OnlineSystem
             Round = round;
             Decided = null;
             OpponentCastle = null;
+            ready.Clear();
             Array.Clear(castles, 0, castles.Length);
+            if (phase == EOnlinePhase.Market) marketRound = round;
             if (phase == EOnlinePhase.Market) Market = new Market(members.Where(member => member.IsAlive), pieces, player.Map, round, new Random(unchecked(seed + round)));
             OnChanged?.Invoke();
         }
 
-        /// <summary>대진을 적고 내 상대를 찾는다.</summary>
+        /// <summary>대진을 적고 내 상대를 찾는다, 다음 판에 되도록 피할 지난 상대도 적는다.</summary>
         /// <param name="numbers">대진마다 홈·원정·복사본 여부</param>
-        private void ApplyDraw(IReadOnlyList<int> numbers)
+        private void ApplyDraw(List<int> numbers)
         {
+            draw = numbers;
             matches.Clear();
             watching.Clear();
+            walls.Clear();
             for (int i = 0; i < numbers.Count; i += NUMBERS_PER_MATCH) matches.Add(new OnlineMatch(members[numbers[i]], members[numbers[i + 1]], numbers[i + 2] == 1));
+            foreach (OnlineMatch match in matches)
+            {
+                match.Home.LastOpponent = match.Away;
+                if (!match.IsCopy) match.Away.LastOpponent = match.Home;
+            }
             OnlineMatch mine = FindMatch(Player);
             Opponent = mine?.Home == Player ? mine.Away : mine?.Home;
         }
 
         /// <summary>대결을 시작하고 상대 배치를 꺼낸다, 준비 중에 나간 사람이 있을 수 있어 대진을 다시 적는다.</summary>
         /// <param name="numbers">대진마다 홈·원정·복사본 여부</param>
-        private void ApplyPairs(IReadOnlyList<int> numbers)
+        private void ApplyPairs(List<int> numbers)
         {
             ApplyDraw(numbers);
             Phase = EOnlinePhase.Duel;
@@ -417,6 +477,7 @@ namespace OnlineSystem
                 while (members[i].Hearts > numbers[i * 2]) members[i].Context.Record.Lose();
                 members[i].Rank = numbers[i * 2 + 1];
             }
+            ready.Clear();
             Phase = EOnlinePhase.Result;
             OnChanged?.Invoke();
         }
@@ -441,6 +502,7 @@ namespace OnlineSystem
         /// <param name="bytes">장면</param>
         private void ReceiveFrame(byte[] bytes)
         {
+            walls[DuelFrame.MatchOf(bytes)] = DuelFrame.WallsOf(bytes);
             OnFrame?.Invoke(DuelFrame.Read(bytes));
         }
 
@@ -474,22 +536,40 @@ namespace OnlineSystem
 
         #region 방장: 요청과 단계
 
+        /// <summary>순번을 붙여 모두에게 뿌린다, 새 방장이 놓친 사람에게 다시 보낼 수 있다.</summary>
+        /// <param name="message">메시지</param>
+        private void Publish(RoomMessage message)
+        {
+            message.order = order + 1;
+            link.Broadcast(message);
+        }
+
         /// <summary>참가자의 요청을 지금 단계에 맞을 때만 받아들인다.</summary>
         /// <param name="sender">보낸 사람</param>
         /// <param name="message">요청</param>
         private void HandleRequest(ulong sender, RoomMessage message)
         {
+            if (message.kind == ERoomMessage.Rejoin)
+            {
+                Return(sender, message);
+                return;
+            }
+            if (isReturning)
+            {
+                waitings.Add((sender, message));
+                return;
+            }
             int index = members.FindIndex(member => !member.IsBot && member.ClientId == sender);
             if (index < 0 || !members[index].IsAlive) return;
             switch (message.kind)
             {
                 case ERoomMessage.Edict:
-                    if (Phase != EOnlinePhase.Edict || !ready.Add(index)) return;
-                    link.Broadcast(new RoomMessage { kind = ERoomMessage.Edict, member = index, text = message.text });
+                    if (Phase != EOnlinePhase.Edict || ready.Contains(index)) return;
+                    Publish(new RoomMessage { kind = ERoomMessage.Edict, member = index, text = message.text });
                     break;
                 case ERoomMessage.MarketPick:
                     if (Phase != EOnlinePhase.Market || Market.Current != members[index] || Market.TakerOf(message.value) != null) return;
-                    link.Broadcast(new RoomMessage { kind = ERoomMessage.MarketPick, value = message.value });
+                    Publish(new RoomMessage { kind = ERoomMessage.MarketPick, value = message.value });
                     break;
                 case ERoomMessage.Build:
                     if (Phase == EOnlinePhase.Prep) link.Broadcast(new RoomMessage { kind = ERoomMessage.Build, member = index, text = message.text });
@@ -528,6 +608,7 @@ namespace OnlineSystem
             if (Phase != EOnlinePhase.Duel || index >= matches.Count) return;
             OnlineMatch match = matches[index];
             if (match.Runner == null || match.Runner.ClientId != sender || match.Outcome.HasValue) return;
+            walls[index] = DuelFrame.WallsOf(bytes);
             List<ulong> audience = FindAudience(match);
             if (audience.Remove(link.LocalId)) ReceiveFrame(bytes);
             link.RelayFrame(bytes, audience);
@@ -549,18 +630,29 @@ namespace OnlineSystem
             return audience;
         }
 
-        /// <summary>게임 중에 나간 사람을 봇이 이어받는다, 그 사람이 계산하던 대결은 기물 값의 비율로 승자를 뽑는다.</summary>
+        /// <summary>게임 중에 나간 사람을 봇이 이어받는다, 이어받는 중이면 돌아오지 않은 것으로 되돌린다.</summary>
         /// <param name="clientId">나간 사람</param>
         private void HandleLeft(ulong clientId)
         {
+            if (isReturning)
+            {
+                foreach (string playerId in returned.Keys.Where(key => returned[key] == clientId).ToList()) returned.Remove(playerId);
+                return;
+            }
             int index = members.FindIndex(member => !member.IsBot && member.ClientId == clientId);
-            if (index < 0) return;
-            link.Broadcast(new RoomMessage { kind = ERoomMessage.Left, member = index });
+            if (index >= 0) Replace(index);
+        }
+
+        /// <summary>그 자리를 봇이 이어받는다, 그 사람이 계산하던 대결은 그 순간 성벽이 더 남은 쪽이 이긴다.</summary>
+        /// <param name="index">자리 번호</param>
+        private void Replace(int index)
+        {
+            Publish(new RoomMessage { kind = ERoomMessage.Left, member = index });
             if (!members[index].IsAlive) return;
             if (Phase == EOnlinePhase.Edict && !ready.Contains(index)) PickEdictFor(index);
             if (Phase == EOnlinePhase.Prep) castles[index] = null;   // 봇이 이어받아 새로 짓는다
             OnlineMatch stopped = Phase == EOnlinePhase.Duel ? matches.Find(match => match.Runner == members[index]) : null;
-            if (stopped != null) Decide(stopped, Estimate(stopped));
+            if (stopped != null) Decide(stopped, Judge(stopped));
             CheckReady();
         }
 
@@ -568,11 +660,15 @@ namespace OnlineSystem
         /// <param name="phase">단계</param>
         private void OpenPhase(EOnlinePhase phase)
         {
-            ready.Clear();
             clock = 0f;
-            link.Broadcast(new RoomMessage { kind = ERoomMessage.Phase, value = (int)phase, round = Round });
-            if (phase != EOnlinePhase.Edict) return;
-            for (int i = 0; i < members.Count; i++) if (members[i].IsBot && members[i].IsAlive) PickEdictFor(i);
+            Publish(new RoomMessage { kind = ERoomMessage.Phase, value = (int)phase, round = Round });
+            if (phase == EOnlinePhase.Edict) PickBotEdicts();
+        }
+
+        /// <summary>아직 고르지 않은 봇의 칙령을 모두 고른다.</summary>
+        private void PickBotEdicts()
+        {
+            for (int i = 0; i < members.Count; i++) if (members[i].IsBot && members[i].IsAlive && !ready.Contains(i)) PickEdictFor(i);
         }
 
         /// <summary>겨루는 사람이 모두 마쳤으면 다음으로 넘긴다.</summary>
@@ -611,7 +707,14 @@ namespace OnlineSystem
         /// <param name="deltaTime">흐른 시간 (초)</param>
         public void Tick(float deltaTime)
         {
-            if (!link.IsHost || !IsStarted) return;
+            if (!link.IsHost) return;
+            if (isReturning)
+            {
+                returnLeft -= deltaTime;
+                if (returnLeft <= 0f) TakeOver();
+                return;
+            }
+            if (!IsStarted) return;
             clock += deltaTime;
             if (Phase == EOnlinePhase.Market) TickMarket();
             else if (Phase == EOnlinePhase.Prep) TickBuild();
@@ -627,7 +730,7 @@ namespace OnlineSystem
                 return;
             }
             OnlineMember current = (OnlineMember)Market.Current;
-            if (current.IsBot && clock >= BOT_DELAY) link.Broadcast(new RoomMessage { kind = ERoomMessage.MarketPick, value = FindBestOffer() });
+            if (current.IsBot && clock >= BOT_DELAY) Publish(new RoomMessage { kind = ERoomMessage.MarketPick, value = FindBestOffer() });
         }
 
         /// <summary>간격마다 아직 짓지 않은 봇 한 명이 성을 짓는다.</summary>
@@ -652,7 +755,7 @@ namespace OnlineSystem
         private void PickEdictFor(int index)
         {
             List<EdictData> choices = DrawEdicts(members[index]);
-            link.Broadcast(new RoomMessage { kind = ERoomMessage.Edict, member = index, text = choices[random.Next(choices.Count)].name });
+            Publish(new RoomMessage { kind = ERoomMessage.Edict, member = index, text = choices[random.Next(choices.Count)].name });
         }
 
         #endregion
@@ -662,15 +765,8 @@ namespace OnlineSystem
         /// <summary>이번 판의 대진을 뽑아 뿌린다.</summary>
         private void Draw()
         {
-            draw = DrawPairs(Enumerable.Range(0, members.Count).Where(i => members[i].IsAlive).ToList());
-            for (int i = 0; i < draw.Count; i += NUMBERS_PER_MATCH)
-            {
-                OnlineMember home = members[draw[i]];
-                OnlineMember away = members[draw[i + 1]];
-                home.LastOpponent = away;
-                if (draw[i + 2] == 0) away.LastOpponent = home;
-            }
-            link.Broadcast(new RoomMessage { kind = ERoomMessage.Draw, numbers = draw });
+            List<int> alive = Enumerable.Range(0, members.Count).Where(i => members[i].IsAlive).ToList();
+            Publish(new RoomMessage { kind = ERoomMessage.Draw, numbers = DrawPairs(alive) });
         }
 
         /// <summary>아직 짓지 않은 봇이 마저 짓게 하고, 모두의 배치를 뿌려 뽑아 둔 대진으로 대결을 시작한다.</summary>
@@ -683,11 +779,17 @@ namespace OnlineSystem
                 else if (!members[i].IsBot && members[i] != Player) Rebuild(members[i], castles[i]);
                 castles[i].Name = members[i].Name;
                 if (members[i].IsBot) golds[i] = (int)members[i].Context.Wallet.Get(ECurrencyType.Gold);
-                link.Broadcast(new RoomMessage { kind = ERoomMessage.Castle, member = i, value = golds[i], text = JsonUtility.ToJson(castles[i]) });
+                Publish(new RoomMessage { kind = ERoomMessage.Castle, member = i, value = golds[i], text = JsonUtility.ToJson(castles[i]) });
             }
             clock = 0f;
+            RollBotDuel();
+            Publish(new RoomMessage { kind = ERoomMessage.Pairs, numbers = draw, bundle = CreateBackup() });
+        }
+
+        /// <summary>봇끼리의 대결이 끝날 시간을 정한다.</summary>
+        private void RollBotDuel()
+        {
             botSeconds = Mathf.Lerp(MIN_BOT_DUEL, MAX_BOT_DUEL, (float)random.NextDouble());
-            link.Broadcast(new RoomMessage { kind = ERoomMessage.Pairs, numbers = draw });
         }
 
         /// <summary>둘씩 짝짓는다, 되도록 지난 상대를 피하고 한 명이 남으면 다른 사람의 복사본과 붙인다.</summary>
@@ -713,7 +815,7 @@ namespace OnlineSystem
             return numbers;
         }
 
-        /// <summary>봇이 골드와 확장권을 받아 땅을 넓히고 기물을 사서 놓는다.</summary>
+        /// <summary>봇이 골드를 받고 땅을 넓히고 기물을 사서 놓는다.</summary>
         /// <param name="member">봇</param>
         /// <returns>완성한 배치</returns>
         private CastleSnapshot PrepareBot(OnlineMember member)
@@ -721,9 +823,7 @@ namespace OnlineSystem
             RunContext context = member.Context;
             while (context.Record.Round < Round) context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(Round) + context.PartGold);
-            if (Round % PrepState.LAND_TICKET_GAP == 0) context.Layout.AddLandTicket();
-            int first = Round / PrepState.LAND_TICKET_GAP;   // 네 쪽을 돌아가며 넓힌다
-            for (int i = 0; i < ExpandSides.Length && context.Layout.LandTickets > 0; i++) context.Layout.TryExpand(ExpandSides[(first + i) % ExpandSides.Length]);
+            if (PrepState.IsLandRound(Round)) context.Layout.GrowLand();
             context.Shop.Roll(Round);
             bot ??= CreateBot();
             bot.PlayPrep(context, new PrepLog(context.Shop.Gold));
@@ -771,9 +871,28 @@ namespace OnlineSystem
             if (match.Outcome.HasValue) return;
             RoomMessage decided = new RoomMessage { kind = ERoomMessage.Decided, member = matches.IndexOf(match), value = (int)outcome };
             if (report != null) decided.numbers.AddRange(report);
-            if (match.Rival.IsBot && !match.IsCopy) DuelReport.ApplyGold(decided.numbers, match.Rival.Context.Wallet);
-            link.Broadcast(decided);
+            PayRivalBot(match, decided.numbers);
+            Publish(decided);
             if (matches.TrueForAll(other => other.Outcome.HasValue)) Settle();
+        }
+
+        /// <summary>계산하는 사람과 싸운 봇이 대결에서 얻거나 쓴 골드를 준다.</summary>
+        /// <param name="match">대진</param>
+        /// <param name="report">상대가 바뀐 골드와 준 피해</param>
+        private static void PayRivalBot(OnlineMatch match, IReadOnlyList<int> report)
+        {
+            if (match.Rival.IsBot && !match.IsCopy) DuelReport.ApplyGold(report, match.Rival.Context.Wallet);
+        }
+
+        /// <summary>계산하던 사람이 나간 대결은 마지막으로 본 성벽이 더 남은 쪽이 이긴다, 아직 본 장면이 없으면 기물 값으로 뽑는다.</summary>
+        /// <param name="match">대진</param>
+        /// <returns>홈 쪽 결과</returns>
+        private EDuelOutcome Judge(OnlineMatch match)
+        {
+            if (!walls.TryGetValue(IndexOf(match), out (float left, float right) wall)) return Estimate(match);
+            EDuelOutcome runner = EDuelOutcome.Draw;
+            if (wall.left != wall.right) runner = wall.left > wall.right ? EDuelOutcome.Win : EDuelOutcome.Lose;
+            return match.Runner == match.Home ? runner : Flip(runner);
         }
 
         /// <summary>놓인 기물 값의 비율로 승자를 뽑는다.</summary>
@@ -798,7 +917,6 @@ namespace OnlineSystem
         /// <summary>진 사람의 하트를 빼고 순위를 정해 뿌린다.</summary>
         private void Settle()
         {
-            ready.Clear();
             foreach (OnlineMatch match in matches)
             {
                 EDuelOutcome home = match.Outcome.Value;
@@ -815,7 +933,8 @@ namespace OnlineSystem
                 standing.numbers.Add(member.Hearts);
                 standing.numbers.Add(rank);
             }
-            link.Broadcast(standing);
+            standing.bundle = CreateBackup();
+            Publish(standing);
         }
 
         /// <summary>지면 하트를 빼고, 봇이면 골드를 주고 기물을 키우고 합친다 (사람 몫은 자기 결과 상태가 한다).</summary>
@@ -830,6 +949,120 @@ namespace OnlineSystem
             if (outcome == EDuelOutcome.Lose) context.Wallet.Add(ECurrencyType.Gold, context.Map.LoseGold);
             context.Layout.Grow();
             context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
+        }
+
+        #endregion
+
+        #region 방장이 바뀔 때
+
+        /// <summary>봇의 골드·성·덱을 담는다, 새 방장이 여기서 이어간다.</summary>
+        /// <returns>자리마다 하나, 사람이거나 탈락했으면 빈 글</returns>
+        private List<string> CreateBackup()
+        {
+            return members.ConvertAll(member => member.IsBot && member.IsAlive ? JsonUtility.ToJson(new RunSave(member.Context, false, null, null)) : string.Empty);
+        }
+
+        /// <summary>새 방장과 이어지면 나를 다시 알리고 마지막으로 낸 것을 다시 낸다, 내가 새 방장이면 남은 사람을 기다린다.</summary>
+        private void HandleRelinked()
+        {
+            isReturning = link.IsHost;
+            returnLeft = RETURN_LIMIT;
+            oldestOrder = order;
+            returned.Clear();
+            waitings.Clear();
+            RoomMessage rejoin = new RoomMessage { kind = ERoomMessage.Rejoin, value = order, text = link.PlayerId };
+            rejoin.bundle.AddRange(history.Skip(history.Count - RECENT_COUNT).Select(message => JsonUtility.ToJson(message)));
+            foreach (KeyValuePair<int, (float left, float right)> wall in walls) rejoin.numbers.AddRange(new[] { wall.Key, Mathf.RoundToInt(wall.Value.left), Mathf.RoundToInt(wall.Value.right) });
+            link.Send(rejoin);
+            if (lastRequest != null) link.Send(lastRequest);
+            if (lastWatch != null) link.Send(lastWatch);
+        }
+
+        /// <summary>돌아온 사람을 적고 내가 놓친 메시지가 있으면 받아 적용한다, 모두 돌아오면 이어받는다.</summary>
+        /// <param name="sender">새 접속 번호</param>
+        /// <param name="rejoin">돌아온 사람이 보낸 것</param>
+        private void Return(ulong sender, RoomMessage rejoin)
+        {
+            if (!isReturning)
+            {
+                Resend(rejoin.value);   // 이미 이어받은 뒤라 봇이 자리를 대신한 것까지 알린다
+                return;
+            }
+            foreach (string json in rejoin.bundle)
+            {
+                RoomMessage past = JsonUtility.FromJson<RoomMessage>(json);
+                if (past.order == order + 1) Apply(past);
+            }
+            if (rejoin.value == order)
+            {
+                for (int i = 0; i < rejoin.numbers.Count; i += NUMBERS_PER_WALL) walls.TryAdd(rejoin.numbers[i], (rejoin.numbers[i + 1], rejoin.numbers[i + 2]));
+            }
+            oldestOrder = Mathf.Min(oldestOrder, rejoin.value);
+            returned[rejoin.text] = sender;
+            bool isEveryone = members.TrueForAll(member => member.IsBot || members[hostIndex] == member || returned.ContainsKey(member.PlayerId));
+            if (IsStarted && isEveryone) TakeOver();
+        }
+
+        /// <summary>그 순번 뒤의 메시지를 다시 뿌린다, 이미 받은 사람은 무시한다.</summary>
+        /// <param name="last">마지막으로 받은 순번</param>
+        private void Resend(int last)
+        {
+            foreach (RoomMessage message in history.Where(message => message.order > last).ToList()) link.Broadcast(message);
+        }
+
+        /// <summary>새 방장이 하던 단계를 그대로 이어간다: 뒤처진 사람을 맞추고, 봇을 되살리고, 돌아오지 않은 자리는 봇이 맡는다.</summary>
+        private void TakeOver()
+        {
+            isReturning = false;
+            if (!IsStarted) return;   // 대기실은 WaitingRoom이 이어받는다
+            Resend(oldestOrder);
+            foreach (OnlineMember member in members) member.ClientId = returned.TryGetValue(member.PlayerId, out ulong clientId) ? clientId : AWAY_ID;
+            Publish(new RoomMessage { kind = ERoomMessage.NewHost, member = members.IndexOf(Player) });
+            RestoreMembers();
+            clock = 0f;
+            RollBotDuel();
+            for (int i = 0; i < members.Count; i++) if (!members[i].IsBot && members[i].ClientId == AWAY_ID) Replace(i);
+            foreach ((ulong sender, RoomMessage message) in waitings.ToList()) HandleRequest(sender, message);
+            waitings.Clear();
+            ResumePhase();
+        }
+
+        /// <summary>봇은 예비본으로, 사람은 마지막으로 본 성으로 판 묶음을 맞춘다 (사람이 나가면 봇이 여기서 이어받는다).</summary>
+        private void RestoreMembers()
+        {
+            bool isMarketPicked = marketRound == Round && Phase < EOnlinePhase.Duel;   // 예비본을 뜬 뒤에 시장에서 받은 기물이 있는지
+            for (int i = 0; i < members.Count; i++)
+            {
+                OnlineMember member = members[i];
+                if (member == Player || !member.IsAlive) continue;
+                if (i < backup.Count && backup[i] != string.Empty) RestoreBot(member.Context, backup[i]);
+                else if (member.PlayerId != string.Empty && seen[i] != null) Rebuild(member, seen[i]);
+                else continue;
+                if (!isMarketPicked) continue;
+                for (int offer = 0; offer < Market.Offers.Count; offer++) if (Market.TakerOf(offer) == member) member.Context.Layout.AddToStorage(Market.Offers[offer]);
+            }
+            foreach (OnlineMatch match in matches)
+            {
+                if (Phase == EOnlinePhase.Duel && match.Outcome.HasValue) PayRivalBot(match, match.Report);   // 예비본을 뜬 뒤에 끝난 대결
+            }
+        }
+
+        /// <summary>봇의 판 묶음을 예비본으로 되돌린다.</summary>
+        /// <param name="context">봇의 판 묶음</param>
+        /// <param name="saved">예비본</param>
+        private static void RestoreBot(RunContext context, string saved)
+        {
+            context.Wallet.TrySpend(ECurrencyType.Gold, context.Wallet.Get(ECurrencyType.Gold));
+            JsonUtility.FromJson<RunSave>(saved).Restore(context);
+        }
+
+        /// <summary>옛 방장이 하다 만 것부터 이어간다.</summary>
+        private void ResumePhase()
+        {
+            if (Phase == EOnlinePhase.Waiting) OpenRound();
+            else if (Phase == EOnlinePhase.Duel && matches.TrueForAll(match => match.Outcome.HasValue)) Settle();
+            else if (Phase == EOnlinePhase.Edict) PickBotEdicts();
+            CheckReady();
         }
 
         #endregion

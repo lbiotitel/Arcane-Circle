@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 봇이 준비를 여러 프레임에 나눠 하게 (2026-12-30)
+- 내용: 대전쟁에서 방장의 게임이 봇의 준비를 대신 계산하는데, `ScoreBot.PlayPrep`이 한 번에 다 끝나 6판부터 화면이 1초 안팎으로 멈춘다. 땅이 6판에 9×9가 되면서 놓아 볼 자리가 크게 늘었다. biotite 쪽 패시브 계산은 줄여 두어 전보다 2배쯤 빠르지만 멈춤이 없어지지는 않는다. (1) 준비를 한 단계씩(자리 하나나 기물 하나를 평가할 때마다) 멈췄다 이어 갈 수 있게 해 달라. 예: `IEnumerator PlayPrepSteps(RunContext context, PrepLog log)`. 그러면 `OnlineLobby`가 프레임마다 조금씩 진행하겠다. (2) 시뮬레이션이 쓰는 `PlayPrep`은 이 단계를 끝까지 도는 것으로 두면 결과가 그대로다
+- 관련 파일: `hoon/Sim/ScoreBot.cs`, `hoon/Sim/BoardEval.cs`, `biotite/Gameplay/Run/Online/OnlineLobby.cs`
+
 ### [biotite → hoon] 게임 이름을 No King Left로 바꿈 (2026-12-30)
 - 내용: 게임 이름(`productName`)을 `Arcane Circle`에서 `No King Left`로, 앱 식별자를 `com.tinyteam.nokingleft`로 바꿨다. (1) Unity가 저장 위치를 게임 이름으로 정하므로, 받은 뒤에는 **옵션·로그인·닉네임·저장한 도전·RP가 모두 처음부터 시작된다**. 옛 계정은 버리기로 했고 값을 옮기지 않는다. 리더보드에 남는 옛 계정을 지울지 정해 달라. (2) `SimBuilder.cs`의 `PRODUCT_NAME`("Arcane Circle Sim")을 새 이름으로 바꿔 달라. (3) 에디터 메뉴가 `Tools/No King Left/`로 옮겨졌다. PC 폴더, GitHub 저장소, Firebase 프로젝트 ID는 그대로다
 - 관련 파일: `hoon/Editor/PvpStats/SimBuilder.cs`, `hoon/Pvp/`, `ProjectSettings/ProjectSettings.asset`
@@ -29,9 +33,9 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 관련 파일: `hoon/Pvp`, `hoon/Sim`, `hoon/Editor/PvpStats`
 - 처리: (대기)
 
-### [biotite → hoon] 봇이 토지 확장권을 쓰게, 판자 시험 고치기 (2026-12-29)
-- 내용: 판자 14개를 모두 없앴다. 땅은 3×3에서 시작하고 짝수 판마다 토지 확장권을 1장 받아(`CastleLayout.LandTickets`) `CastleLayout.TryExpand(방향)`으로 한 줄씩 9×9까지 넓힌다. (1) 봇이 기물을 놓기 전에 확장권을 쓰게 해 달라. 쓰지 않으면 끝까지 3×3으로 싸운다. `ScoreBot`이 새로 만드는 시험용 배치는 `CastleSnapshot.Restore`가 땅까지 맞춰 준다. (2) `ValueLearnerTests.Book_SaveLoadAndApply`가 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (3) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다
-- 관련 파일: `hoon/Sim/RunBot.cs`, `hoon/Sim/ScoreBot.cs`, `hoon/Sim/PieceValues.cs`, `hoon/Editor/PvpStats/`, `hoon/Tests/EditMode/ValueLearnerTests.cs`
+### [biotite → hoon] 토지 확장권 폐지: 시뮬레이션과 저장 맞추기, 판자 정리 (2026-12-29, 2026-12-30 고침)
+- 내용: 토지 확장권을 없앴다. 이제 땅은 3×3에서 시작해 2·4·6판에 상하좌우가 한 칸씩 저절로 넓어져 6판에 9×9가 된다. 확장권을 쓰게 해 달라던 예전 요청은 취소한다. (1) 시뮬레이션이 판을 시작할 때 `if (PrepState.IsLandRound(round)) context.Layout.GrowLand();`를 불러 달라. 부르지 않으면 봇이 끝까지 3×3으로 싸운다. 판마다 받는 골드도 `RunMap_Default`에서 뒤로 갈수록 더 주게 바꿨다. (2) `RunSave`의 `landTickets`와 `RunSaveTests`의 `LandTickets`·`AddLandTicket`·`TryExpand`를 빼 달라. 땅 크기는 `CastleSnapshot`이 저장하므로 따로 적을 것은 없다. 지금은 컴파일이 깨지지 않게 `CastleLayout`에 껍데기로 남겨 두었고, `Restore`의 `landTickets` 매개변수는 기본값이 없으니 먼저 알려 주면 biotite가 함께 지운다. (3) `ValueLearnerTests.Book_SaveLoadAndApply`가 없어진 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (4) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다
+- 관련 파일: `hoon/Sim/`, `hoon/Save/RunSave.cs`, `hoon/Tests/EditMode/RunSaveTests.cs`, `hoon/Tests/EditMode/ValueLearnerTests.cs`, `hoon/Editor/PvpStats/`, `biotite/Gameplay/Castle/Layout/CastleLayout.cs`
 
 ### [biotite → hoon] 봇이 별 방향을 모두 시험하게 (2026-12-26)
 - 내용: 이웃 범위(맞닿은·주변 8칸·같은 줄·앞쪽)를 기물마다 그린 별 칸으로 바꿨다. `BoardEval.RotationsOf`가 패시브 없는 기물은 모양이 같은 회전을 건너뛴다. 이제 능력만 있는 기물도 별 칸이 회전을 따라 도니, `piece.Passives.Count == 0` 대신 `piece.GetStars(0, false).Count == 0`일 때만 건너뛰게 바꿔 달라

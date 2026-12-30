@@ -552,17 +552,16 @@ namespace OnlineSystem
             this.lobby = lobby;
         }
 
-        /// <summary>최종 순위를 띄운다, 방장이면 나갈 때 방이 끝나는 것을 알린다.</summary>
+        /// <summary>최종 순위를 띄운다.</summary>
         protected override void ShowEnd()
         {
             int rank = lobby.Player.Rank;
             if (rank == 0)
             {
-                context.OutcomeUI.ShowStanding("연결 끊김", "방장이 나가 방이 끝났습니다", "타이틀로", false);
+                context.OutcomeUI.ShowStanding("연결 끊김", "방에 다시 연결하지 못했습니다", "타이틀로", false);
                 return;
             }
-            string detail = lobby.IsNeeded ? "내가 방장이라 나가면 남은 사람의 판도 끝납니다" : $"{context.Record.Round}판까지 겨룸";
-            context.OutcomeUI.ShowStanding($"{rank}위", detail, "타이틀로", rank == 1);
+            context.OutcomeUI.ShowStanding($"{rank}위", $"{context.Record.Round}판까지 겨룸", "타이틀로", rank == 1);
         }
     }
 }

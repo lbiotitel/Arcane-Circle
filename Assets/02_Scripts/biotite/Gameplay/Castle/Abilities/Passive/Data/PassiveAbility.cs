@@ -31,7 +31,7 @@ namespace CastleSystem
         /// <returns>걸리는지</returns>
         public bool Affects(PlacedPart giver, PlacedPart receiver, CastleBoard board)
         {
-            if (!Accepts(receiver, board) || !board.IsInArea(giver, receiver, area)) return false;
+            if (!board.IsInArea(giver, receiver, area) || !Accepts(receiver, board)) return false;   // 대부분 범위에서 걸러지므로 먼저 본다
             return !isPriciestOnly || receiver == FindPriciest(giver, board);
         }
 

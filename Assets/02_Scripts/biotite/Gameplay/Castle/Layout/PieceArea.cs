@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace CastleSystem
@@ -30,7 +31,8 @@ namespace CastleSystem
             if (area == ENeighborArea.Enemies) return false;   // 상대 판의 기물은 EffectBank가 따로 찾는다
             if (area == ENeighborArea.All) return true;
             if (area == ENeighborArea.Self || giver == receiver) return area == ENeighborArea.Self && giver == receiver;
-            foreach (Vector2Int offset in receiver.Cells) if (ReachesCell(giver, receiver.Position + offset, area)) return true;
+            IReadOnlyList<Vector2Int> cells = receiver.Cells;
+            for (int i = 0; i < cells.Count; i++) if (ReachesCell(giver, receiver.Position + cells[i], area)) return true;   // foreach는 부를 때마다 메모리를 써서 for로 돈다
             return false;
         }
 
@@ -42,7 +44,8 @@ namespace CastleSystem
         private static bool ReachesCell(PlacedPart giver, Vector2Int cell, ENeighborArea area)
         {
             if (area == ENeighborArea.OnTop) return giver.Covers(cell);
-            foreach (Vector2Int star in giver.Stars) if (giver.Position + star == cell) return true;
+            IReadOnlyList<Vector2Int> stars = giver.Stars;
+            for (int i = 0; i < stars.Count; i++) if (giver.Position + stars[i] == cell) return true;
             return false;
         }
     }

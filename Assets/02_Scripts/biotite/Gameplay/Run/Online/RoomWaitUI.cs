@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Rank;
+using Rank.UI;
 using RunSystem;
 using TMPro;
 using UISystem;
@@ -102,11 +104,13 @@ namespace OnlineSystem
         private static RoomSlot ToSlot(WaitingRoom room, RoomGuest guest, FactionData faction)
         {
             string ready = guest.isReady ? "준비 완료" : string.Empty;
+            ERankTier? tier = guest.HasRp ? RankRules.TierOf(guest.rp) : null;
             return new RoomSlot
             {
                 Faction = faction,
                 Title = guest.name,
-                Detail = faction.DisplayName,
+                Detail = tier.HasValue ? $"{faction.DisplayName} · {RankStyle.Tag(tier.Value)}" : faction.DisplayName,
+                Tier = tier,
                 State = room.IsHostGuest(guest) ? "방장" : ready,
                 IsMine = room.IsMine(guest)
             };

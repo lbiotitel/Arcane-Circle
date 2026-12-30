@@ -12,9 +12,9 @@ namespace CastleSystem
         private readonly RectInt startLand;                                         // 처음 땅
         public RectInt Land { get; private set; }                                   // 지금 땅, 한 줄씩 넓어진다
         public Vector2 LandCenter => Land.center - Vector2.one * 0.5f;              // 땅 한가운데 칸 (소수), 늘 성벽 가운데에 온다
-        public int LinesLeft => LAND_LIMIT * 2 - Land.width - Land.height;          // 성벽을 채울 때까지 더 넓힐 수 있는 줄 수
 
         private readonly List<PlacedPart> placed = new List<PlacedPart>();
+        private readonly PlacedPart[,] tops;   // 칸마다 놓인 윗층 기물, 없으면 null
 
         public EffectBank EffectBank { get; }   // 놓인 기물의 효과를 보관하는 은행, 상대 성과 함께 쓴다
 
@@ -34,6 +34,7 @@ namespace CastleSystem
         {
             EffectBank = effectBank;
             GridSize = gridSize;
+            tops = new PlacedPart[gridSize.x, gridSize.y];
             DriverCell = driverCell;
             startLand = chassisRect;
             SetLand(chassisRect);
@@ -44,7 +45,20 @@ namespace CastleSystem
         internal void Add(PlacedPart part)
         {
             placed.Add(part);
+            Cover(part);
             EffectBank.Open(part);
+        }
+
+        /// <summary>자리를 확인하지 않고 놓인 기물을 옮긴다.</summary>
+        /// <param name="part">옮길 기물</param>
+        /// <param name="position">왼쪽 위 칸</param>
+        /// <param name="rotation">회전 단계</param>
+        internal void Move(PlacedPart part, Vector2Int position, int rotation)
+        {
+            Uncover(part);
+            part.Position = position;
+            part.Rotation = rotation;
+            Cover(part);
         }
 
         /// <summary>기물을 내리고 효과 통장을 없앤다.</summary>
@@ -52,7 +66,31 @@ namespace CastleSystem
         internal void Remove(PlacedPart part)
         {
             placed.Remove(part);
+            Uncover(part);
             EffectBank.Close(part);
+        }
+
+        /// <summary>윗층 기물이 차지한 칸을 적는다.</summary>
+        /// <param name="part">놓은 기물</param>
+        private void Cover(PlacedPart part)
+        {
+            if (part.Data.IsPlank) return;
+            foreach (Vector2Int offset in part.Cells)
+            {
+                Vector2Int cell = part.Position + offset;
+                if (InGrid(cell)) tops[cell.x, cell.y] = part;
+            }
+        }
+
+        /// <summary>그 기물이 차지했던 칸을 비운다.</summary>
+        /// <param name="part">치울 기물</param>
+        private void Uncover(PlacedPart part)
+        {
+            foreach (Vector2Int offset in part.Cells)
+            {
+                Vector2Int cell = part.Position + offset;
+                if (GetTopAt(cell) == part) tops[cell.x, cell.y] = null;
+            }
         }
 
         /// <summary>기물을 모두 내리고 효과 통장도 없앤 뒤 땅을 처음 크기로 되돌린다.</summary>
@@ -60,6 +98,7 @@ namespace CastleSystem
         {
             foreach (PlacedPart part in placed) EffectBank.Close(part);
             placed.Clear();
+            System.Array.Clear(tops, 0, tops.Length);
             SetLand(startLand);
         }
 
@@ -134,11 +173,7 @@ namespace CastleSystem
         /// <returns>기물, 없으면 null</returns>
         public PlacedPart GetTopAt(Vector2Int cell)
         {
-            foreach (PlacedPart part in placed)
-            {
-                if (!part.Data.IsPlank && part.Covers(cell)) return part;
-            }
-            return null;
+            return InGrid(cell) ? tops[cell.x, cell.y] : null;
         }
 
         /// <summary>칸의 윗층 기물, 없으면 그 칸의 판자를 찾는다.</summary>

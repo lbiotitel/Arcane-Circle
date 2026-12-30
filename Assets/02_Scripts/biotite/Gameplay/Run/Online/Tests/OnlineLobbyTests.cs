@@ -324,6 +324,192 @@ namespace OnlineSystem.Tests
             Assert.IsEmpty(Playing());
         }
 
+        // 어느 단계에서 방장이 나가도 남은 사람이 새 방장과 같은 판을 끝까지 진행하고, 방장 자리는 봇이 잇는다
+        [TestCase(EOnlinePhase.Edict, 3)]
+        [TestCase(EOnlinePhase.Prep, 3)]
+        [TestCase(EOnlinePhase.Duel, 3)]
+        [TestCase(EOnlinePhase.Result, 3)]
+        [TestCase(EOnlinePhase.Market, 3)]
+        [TestCase(EOnlinePhase.Duel, 2)]
+        [TestCase(EOnlinePhase.Prep, 6)]
+        [TestCase(EOnlinePhase.Duel, 6)]
+        public void HostLeaves_AtAnyPhase_OthersKeepPlaying(EOnlinePhase phase, int people)
+        {
+            Open(people);
+            while (lobbies[0].Phase != phase) Step();
+            int round = lobbies[0].Round;
+            string host = lobbies[0].Player.Name;
+            LoseHost(1);
+            Assert.AreEqual(round, lobbies[0].Round);
+            Assert.IsTrue(lobbies[0].Members.Single(member => member.Name.StartsWith(host + " (")).IsBot);
+            Assert.AreEqual(people - 1, lobbies[0].Members.Count(member => !member.IsBot));
+            FinishAll();
+        }
+
+        // 방장이 두 번 바뀌어도 이어진다
+        [Test]
+        public void HostLeavesTwice_OthersKeepPlaying()
+        {
+            Open(4);
+            while (lobbies[0].Phase != EOnlinePhase.Prep) Step();
+            LoseHost(2);
+            while (lobbies[0].Phase != EOnlinePhase.Market) Step();
+            LoseHost(1);
+            Assert.AreEqual(2, lobbies[0].Members.Count(member => !member.IsBot));
+            FinishAll();
+        }
+
+        // 방장이 나가기 전에 낸 배치는 다시 내지 않아도 새 방장이 안다
+        [Test]
+        public void HostLeavesInPrep_SubmittedCastlesAreKept()
+        {
+            Open(3);
+            PassEdict();
+            Submit(lobbies[1]);
+            Submit(lobbies[2]);
+            LoseHost(1);
+            Assert.AreEqual(EOnlinePhase.Duel, lobbies[0].Phase);
+            Assert.AreEqual(Describe(lobbies[0]), Describe(lobbies[1]));
+        }
+
+        // 옛 방장이 마지막에 보낸 것을 새 방장만 놓쳤어도 받은 사람에게서 받아 맞춘다
+        [TestCase(true)]
+        [TestCase(false)]
+        public void HostLeaves_MissedMessagesAreRecovered(bool isNewHostBehind)
+        {
+            Open(3);
+            PassEdict();
+            server.SetDeaf(isNewHostBehind ? 1 : 2, true);
+            foreach (OnlineLobby lobby in Playing()) Submit(lobby);
+            server.SetDeaf(isNewHostBehind ? 1 : 2, false);
+            Assert.AreNotEqual(lobbies[1].Phase, lobbies[2].Phase);
+            LoseHost(1);
+            Assert.AreEqual(EOnlinePhase.Duel, lobbies[0].Phase);
+            Assert.AreEqual(Describe(lobbies[0]), Describe(lobbies[1]));
+            Assert.IsNotNull(lobbies[0].OpponentCastle);
+            Assert.IsNotNull(lobbies[1].OpponentCastle);
+            FinishAll();
+        }
+
+        // 봇의 골드와 성은 방장이 바뀌어도 그대로다
+        [Test]
+        public void HostLeaves_BotsKeepGoldAndCastle()
+        {
+            Open(2);
+            while (lobbies[0].Phase != EOnlinePhase.Result) Step();
+            Dictionary<string, string> before = DescribeBots(lobbies[0]);
+            LoseHost(1);
+            Dictionary<string, string> after = DescribeBots(lobbies[0]);
+            foreach (string name in before.Keys) Assert.AreEqual(before[name], after[name]);
+        }
+
+        // 새 방장에게 돌아오지 않은 사람은 기다린 뒤 봇이 잇고, 늦게 돌아오면 자리가 없다고 안다
+        [Test]
+        public void HostLeaves_AbsentMemberIsReplacedAfterWait()
+        {
+            Open(3);
+            PassEdict();
+            OnlineLobby absent = lobbies[2];
+            bool isRemoved = false;
+            absent.OnRemoved += () => isRemoved = true;
+            server.LoseHost(1, 2);
+            lobbies.RemoveAt(0);
+            lobbies.RemoveAt(1);
+            Assert.AreEqual(2, lobbies[0].Members.Count(member => !member.IsBot && member != lobbies[0].Player));
+            lobbies[0].Tick(DUEL_TICK);
+            Assert.AreEqual(1, lobbies[0].Members.Count(member => !member.IsBot));
+            server.RelinkLast();
+            Assert.IsTrue(isRemoved);
+            FinishAll();
+        }
+
+        // 싸움을 계산하던 방장이 나가면 마지막 장면에서 성벽이 더 남은 쪽이 이긴다
+        [TestCase(10f, 20f, EDuelOutcome.Win)]
+        [TestCase(20f, 10f, EDuelOutcome.Lose)]
+        public void RunnerHostLeaves_HigherWallWins(float runnerWall, float rivalWall, EDuelOutcome expected)
+        {
+            Open(MEMBER_COUNT);
+            FinishPrep();
+            OnlineMatch match = lobbies[0].FindMatch(lobbies[0].Player);
+            while (match.Runner != lobbies[0].Player)
+            {
+                Step();
+                while (lobbies[0].Phase != EOnlinePhase.Duel) Step();
+                match = lobbies[0].FindMatch(lobbies[0].Player);
+            }
+            OnlineLobby rival = LobbyOf(match.Rival);
+            lobbies[0].SendFrame(new DuelFrame { LeftHp = runnerWall, RightHp = rivalWall });
+            LoseHost(1);
+            Assert.AreEqual(expected, rival.Decided);
+        }
+
+        // 대기실 방장이 나가면 남은 사람이 이름과 준비를 지킨 채 다시 모이고, 새 방장이 첫 칸에 앉아 시작한다
+        [Test]
+        public void WaitingRoom_HostLeaves_OthersStay()
+        {
+            Prepare();
+            Gather(3);
+            rooms[2].ToggleReady();
+            string[] names = rooms[0].Guests.Skip(1).Select(guest => guest.name).ToArray();
+            LoseHost(1);
+            Assert.IsTrue(rooms[0].IsMine(rooms[0].Guests[0]));
+            CollectionAssert.AreEquivalent(names, rooms[0].Guests.Select(guest => guest.name));
+            CollectionAssert.AreEqual(rooms[0].Guests.Select(guest => guest.name), rooms[1].Guests.Select(guest => guest.name));
+            Assert.IsTrue(rooms[0].CanStart);
+            lobbies[0].Begin(rooms[0].Guests);
+            Assert.AreEqual(Describe(lobbies[0]), Describe(lobbies[1]));
+            FinishAll();
+        }
+
+        // 새 방장은 남은 사람이 돌아올 때까지 시작하지 않고, 오래 오지 않으면 시작할 수 있다
+        [Test]
+        public void WaitingRoom_NewHostWaitsForOthers()
+        {
+            Prepare();
+            Gather(3);
+            server.LoseHost(1, 2);
+            Assert.IsFalse(rooms[1].CanStart);
+            rooms[1].Tick(DUEL_TICK);
+            Assert.IsTrue(rooms[1].CanStart);
+        }
+
+        // 방장이 나가고 그 순서의 사람이 새 방장이 된다
+        private void LoseHost(int next)
+        {
+            server.LoseHost(next);
+            lobbies.RemoveAt(0);
+            rooms.RemoveAt(0);
+            OnlineLobby lobby = lobbies[next - 1];
+            WaitingRoom room = rooms[next - 1];
+            lobbies.RemoveAt(next - 1);
+            rooms.RemoveAt(next - 1);
+            lobbies.Insert(0, lobby);
+            rooms.Insert(0, room);
+        }
+
+        // 순위가 모두 정해질 때까지 돌리며 모두가 같은지 본다
+        private void FinishAll()
+        {
+            for (int step = 0; step < ROUND_LIMIT * 10 && Playing().Count > 0; step++)
+            {
+                Step();
+                foreach (OnlineLobby lobby in lobbies) Assert.AreEqual(Describe(lobbies[0]), Describe(lobby));
+            }
+            Assert.IsEmpty(Playing());
+        }
+
+        // 살아 있는 봇마다 골드와 창고, 놓인 기물을 적는다
+        private static Dictionary<string, string> DescribeBots(OnlineLobby lobby)
+        {
+            return lobby.Members.Where(member => member.IsBot && member.IsAlive && member.PlayerId == string.Empty).ToDictionary(member => member.Name, member =>
+            {
+                CastleLayout layout = member.Context.Layout;
+                string placed = string.Join(",", layout.Placed.Select(part => $"{part.Data.Id}{part.Position}{part.Rotation}x{part.Growth}").OrderBy(text => text));
+                string stored = string.Join(",", layout.Storage.Select(part => part.Data.Id));
+                return $"{member.Context.Wallet.Get(ECurrencyType.Gold)} {member.Context.PartGold} {layout.Board.Land} {placed} / {stored}";
+            });
+        }
+
         // 아직 겨루는 참가자를 모은다
         private List<OnlineLobby> Playing()
         {
@@ -483,11 +669,13 @@ namespace OnlineSystem.Tests
         private class FakeServer
         {
             private readonly List<FakeLink> links = new List<FakeLink>();
+            private int joined;        // 지금까지 들어온 사람 수
+            private FakeLink late;     // 새 방장에게 아직 이어지지 않은 사람
 
             // 새 참가자의 연결을 만든다
             public IRoomLink Join()
             {
-                FakeLink link = new FakeLink(this, (ulong)links.Count);
+                FakeLink link = new FakeLink(this, (ulong)links.Count, $"player{joined++}");
                 links.Add(link);
                 return link;
             }
@@ -523,6 +711,33 @@ namespace OnlineSystem.Tests
                 links[0].Leave(clientId);
             }
 
+            // 방장이 나가고 그 순서의 사람이 새 방장이 되어, 늦는 한 명을 뺀 모두가 새 번호로 다시 이어진다
+            public void LoseHost(int next, int lateIndex = -1)
+            {
+                FakeLink host = links[next];
+                late = lateIndex >= 0 ? links[lateIndex] : null;
+                links.RemoveAt(0);
+                links.Remove(host);
+                links.Insert(0, host);
+                if (late != null) links.Remove(late);
+                for (int i = 0; i < links.Count; i++) links[i].LocalId = (ulong)i;
+                foreach (FakeLink link in links.ToList()) link.Relink();
+            }
+
+            // 늦던 사람이 뒤늦게 이어진다
+            public void RelinkLast()
+            {
+                late.LocalId = (ulong)links.Count;
+                links.Add(late);
+                late.Relink();
+            }
+
+            // 그 사람에게 가는 방송을 막거나 연다
+            public void SetDeaf(int index, bool isDeaf)
+            {
+                links[index].IsDeaf = isDeaf;
+            }
+
             // 네트워크를 거친 것처럼 새로 만든다
             private static RoomMessage Copy(RoomMessage message)
             {
@@ -533,17 +748,21 @@ namespace OnlineSystem.Tests
         private class FakeLink : IRoomLink
         {
             private readonly FakeServer server;
-            public ulong LocalId { get; }
+            public ulong LocalId { get; set; }
+            public string PlayerId { get; }
+            public bool IsDeaf { get; set; }   // 방장의 방송을 놓치는지
             public bool IsHost => LocalId == 0;
             public event Action<ulong, RoomMessage> OnRequested;
             public event Action<RoomMessage> OnBroadcast;
             public event Action<ulong, byte[]> OnFrameRequested;
             public event Action<byte[]> OnFrame;
             public event Action<ulong> OnLeft;
+            public event Action OnRelinked;
 
-            public FakeLink(FakeServer server, ulong id)
+            public FakeLink(FakeServer server, ulong id, string playerId)
             {
                 this.server = server;
+                PlayerId = playerId;
                 LocalId = id;
             }
 
@@ -561,7 +780,12 @@ namespace OnlineSystem.Tests
 
             public void Request(ulong sender, RoomMessage message) => OnRequested?.Invoke(sender, message);
 
-            public void Receive(RoomMessage message) => OnBroadcast?.Invoke(message);
+            public void Receive(RoomMessage message)
+            {
+                if (!IsDeaf) OnBroadcast?.Invoke(message);
+            }
+
+            public void Relink() => OnRelinked?.Invoke();
 
             public void Leave(ulong clientId) => OnLeft?.Invoke(clientId);
         }

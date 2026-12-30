@@ -17,8 +17,6 @@ namespace PieceEditor
         private const float LINK_SCORE = 2f;        // 이웃으로 돕는 기물 하나마다 점수
         private const float RANDOM_SCORE = 0.8f;    // 배치마다 달라지게 섞는 점수 폭
 
-        private static readonly Vector2Int[] Sides = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };   // 땅을 넓힐 쪽
-
         private readonly CastleData castleData;   // 플레이어와 같은 격자 규격
         private readonly RunMapData map;        // 등급 확률
         private readonly IReadOnlyList<PieceData> allPieces;
@@ -100,12 +98,11 @@ namespace PieceEditor
             return true;
         }
 
-        /// <summary>그 판까지 받는 확장권을 모두 써서 무작위 쪽으로 땅을 넓힌다.</summary>
+        /// <summary>그 판까지 넓어지는 만큼 땅을 넓힌다.</summary>
         /// <param name="round">만나는 판</param>
         private void ExpandLand(int round)
         {
-            for (int i = 0; i < round / PrepState.LAND_TICKET_GAP; i++) layout.AddLandTicket();
-            while (layout.LandTickets > 0) layout.TryExpand(Sides[Random.Range(0, Sides.Length)]);
+            for (int i = 1; i <= round; i++) if (PrepState.IsLandRound(i)) layout.GrowLand();
         }
 
         #endregion

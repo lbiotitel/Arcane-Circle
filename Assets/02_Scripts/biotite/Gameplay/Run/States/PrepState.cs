@@ -13,7 +13,8 @@ namespace RunStates
     public class PrepState : State
     {
         protected readonly RunContext context;
-        public const int LAND_TICKET_GAP = 2;  // 토지 확장권을 주는 판 간격
+        private const int LAND_GAP = 2;         // 땅이 넓어지는 판 간격
+        private const int LAST_LAND_ROUND = 6;  // 땅이 3×3에서 9×9까지 다 넓어지는 판
         private const float MIN_SEARCH = 2f;    // 바로 잡혀도 찾는 중을 보여 줄 최소 시간 (초)
         private const float START_DELAY = 4f;   // 매칭 완료를 보여 준 뒤 대결을 시작할 때까지 (초)
 
@@ -27,7 +28,7 @@ namespace RunStates
             this.context = context;
         }
 
-        /// <summary>준비 배경음을 틀고 다음 판으로 넘겨 골드와 짝수 판의 토지 확장권을 주고(저장한 준비를 이어하면 주지 않는다) 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
+        /// <summary>준비 배경음을 틀고 다음 판으로 넘겨 골드를 주고 땅을 넓히고(저장한 준비를 이어하면 주지 않는다) 성을 고친 뒤, 내려다보는 시점으로 상점·준비 창과 지난 대결의 준 피해를 띄운다.</summary>
         public override void Enter()
         {
             Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_PREP);
@@ -46,12 +47,20 @@ namespace RunStates
             context.Saver.BeginPrep();
         }
 
-        /// <summary>다음 판으로 넘기고 골드와 짝수 판의 토지 확장권을 준다.</summary>
+        /// <summary>다음 판으로 넘기고 골드를 주고, 땅이 넓어지는 판이면 넓힌다.</summary>
         private void StartRound()
         {
             context.Record.NextRound();
             context.Wallet.Add(ECurrencyType.Gold, context.Map.Gold(context.Record.Round) + context.PartGold);
-            if (context.Record.Round % LAND_TICKET_GAP == 0) context.Layout.AddLandTicket();
+            if (IsLandRound(context.Record.Round)) context.Layout.GrowLand();
+        }
+
+        /// <summary>준비를 시작할 때 땅이 상하좌우로 한 줄씩 넓어지는 판인지 본다.</summary>
+        /// <param name="round">판 번호 (1부터)</param>
+        /// <returns>넓어지는지</returns>
+        public static bool IsLandRound(int round)
+        {
+            return round % LAND_GAP == 0 && round <= LAST_LAND_ROUND;
         }
 
         /// <summary>구독을 풀고 준비 창과 정보 판을 닫은 뒤 대결 화면 묶음을 켠다.</summary>

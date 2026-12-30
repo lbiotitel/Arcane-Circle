@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Rank;
 using RunSystem;
 using Unity.Collections;
 using Unity.Netcode;
@@ -32,18 +33,34 @@ namespace OnlineSystem
         Decided,      // 방장 → 모두: 대진 하나의 확정 결과
         Standing,     // 방장 → 모두: 하트와 순위
         Ready,        // 참가자 → 방장: 대기실에서는 준비를 켜고 끔, 게임에서는 결과를 다 봄
-        Left          // 방장 → 모두: 나간 사람을 봇이 이어받음
+        Left,         // 방장 → 모두: 나간 사람을 봇이 이어받음
+        Rejoin,       // 참가자 → 새 방장: 다시 이어진 나와 마지막으로 받은 순번, 최근에 받은 메시지
+        NewHost       // 새 방장 → 모두: 방장 자리가 바뀜
     }
 
     // 방 사람 한 명의 소개
     [Serializable]
     public class RoomGuest
     {
+        private const int NO_RP = -1;   // RP를 받지 못한 사람
+
         public string name;
         public EFaction faction;
+        public int rp = NO_RP;
         public bool isBot;
         public bool isReady;
-        public ulong clientId;
+        public string playerId = string.Empty;   // 다시 이어져도 바뀌지 않는 번호, 봇이면 빈 글
+        public ulong clientId;                   // 지금 방장에게 이어진 접속 번호
+
+        public bool HasRp => rp > NO_RP;
+
+        /// <summary>내 소개를 만든다.</summary>
+        /// <param name="context">내 판 묶음</param>
+        /// <returns>소개</returns>
+        public static RoomGuest Create(RunContext context)
+        {
+            return new RoomGuest { name = context.PlayerName, faction = context.Faction, rp = RankServer.Mine?.Rp ?? NO_RP };
+        }
     }
 
     // 메시지 하나, 종류마다 쓰는 칸만 채운다
@@ -51,19 +68,24 @@ namespace OnlineSystem
     public class RoomMessage
     {
         public ERoomMessage kind;
+        public int order;     // 방장이 뿌린 순번 (1부터), 놓쳐도 되는 메시지는 0
         public int member;    // 방 자리 번호 (대진 결과면 대진 번호)
         public int value;
         public int round;
         public string text;   // 이름이나 배치 JSON
         public List<int> numbers = new List<int>();
         public List<RoomGuest> guests = new List<RoomGuest>();
+        public List<string> bundle = new List<string>();   // JSON 여러 개: 봇의 예비본이나 최근에 받은 메시지
     }
 
     // 방 연결: 참가자는 방장에게 보내고 방장은 모두에게 뿌린다 (시험에서는 가짜 연결을 쓴다)
     public interface IRoomLink
     {
-        /// <summary>방장인지, 연결이 없으면 혼자 방장이다.</summary>
+        /// <summary>방장인지, 연결이 없으면 혼자 방장이고 다시 잇는 중에는 아무도 방장이 아니다.</summary>
         bool IsHost { get; }
+
+        /// <summary>방장이 바뀌어도 그대로인 내 번호.</summary>
+        string PlayerId { get; }
 
         /// <summary>내 접속 번호.</summary>
         ulong LocalId { get; }
@@ -83,7 +105,10 @@ namespace OnlineSystem
         /// <summary>방장이 참가자가 나간 것을 앎.</summary>
         event Action<ulong> OnLeft;
 
-        /// <summary>방장에게 보낸다.</summary>
+        /// <summary>방장이 나간 뒤 새 방장과 다시 이어짐, 새 방장 자신도 받는다.</summary>
+        event Action OnRelinked;
+
+        /// <summary>방장에게 보낸다, 다시 잇는 중이면 버려진다.</summary>
         /// <param name="message">메시지</param>
         void Send(RoomMessage message);
 
@@ -107,6 +132,7 @@ namespace OnlineSystem
         private const string MESSAGE_NAME = "Room";
         private const string FRAME_NAME = "Duel";
         private const float CONNECT_LIMIT = 20f;   // 접속을 기다리는 최대 시간 (초)
+        private const float RELINK_LIMIT = 40f;    // 새 방장과 다시 이어지기를 기다리는 최대 시간 (초)
         private const int LENGTH_BYTES = sizeof(int);
 
         private NetworkManager network;
@@ -117,7 +143,11 @@ namespace OnlineSystem
         public string RemovedId { get; private set; }   // 내가 마지막으로 없앤 방, 서버 목록에 잠시 남을 수 있다
 
         public bool IsOnline { get; private set; }
-        public bool IsHost => !IsOnline || network.IsServer;
+        public bool IsLinked => messaging != null;       // 지금 방장과 이어져 있는지
+        public float LostSeconds { get; private set; }   // 다시 잇는 중이면 끊긴 뒤로 흐른 시간 (초), 아니면 0
+        private CustomMessagingManager messaging;        // 듣고 있는 전달 창구, 네트워크를 다시 켜면 새것으로 바뀐다
+        public bool IsHost => !IsOnline || IsLinked && network.IsServer;
+        public string PlayerId { get; private set; } = string.Empty;
         public ulong LocalId => IsOnline ? network.LocalClientId : NetworkManager.ServerClientId;
 
         public event Action<ulong, RoomMessage> OnRequested;
@@ -125,7 +155,8 @@ namespace OnlineSystem
         public event Action<ulong, byte[]> OnFrameRequested;
         public event Action<byte[]> OnFrame;
         public event Action<ulong> OnLeft;
-        public event Action OnClosed;   // 방장이 나갔거나 연결이 끊김
+        public event Action OnRelinked;
+        public event Action OnClosed;   // 연결이 끊기고 다시 잇지 못함
 
         #region 접속
 
@@ -185,9 +216,25 @@ namespace OnlineSystem
         private void Listen()
         {
             IsOnline = true;
-            network.CustomMessagingManager.RegisterNamedMessageHandler(MESSAGE_NAME, HandleMessage);
-            network.CustomMessagingManager.RegisterNamedMessageHandler(FRAME_NAME, HandleFrame);
+            PlayerId = session.CurrentPlayer.Id;
+            session.SessionHostChanged += HandleHostChanged;
             network.OnClientDisconnectCallback += HandleDisconnected;
+            OpenMessaging();
+        }
+
+        /// <summary>지금 켜진 네트워크의 창구에서 메시지와 장면을 듣는다.</summary>
+        private void OpenMessaging()
+        {
+            messaging = network.CustomMessagingManager;
+            messaging.RegisterNamedMessageHandler(MESSAGE_NAME, HandleMessage);
+            messaging.RegisterNamedMessageHandler(FRAME_NAME, HandleFrame);
+        }
+
+        /// <summary>새 방장의 소개를 방 목록에 보이게 바꾼다.</summary>
+        /// <param name="host">나의 소개</param>
+        public void SaveHost(RoomGuest host)
+        {
+            if (IsOnline && session.IsHost) RoomService.SaveHostAsync(session.AsHost(), host).Forget();
         }
 
         /// <summary>더 들어오지 못하게 방을 잠근다.</summary>
@@ -217,6 +264,9 @@ namespace OnlineSystem
         {
             attempt++;
             IsOnline = false;
+            messaging = null;
+            LostSeconds = 0f;
+            if (session != null) session.SessionHostChanged -= HandleHostChanged;
             if (network != null) network.OnClientDisconnectCallback -= HandleDisconnected;
             CloseAsync(session, network).Forget();
             session = null;
@@ -230,7 +280,7 @@ namespace OnlineSystem
         private async UniTaskVoid CloseAsync(ISession session, NetworkManager network)
         {
             IsClosing = true;
-            if (session != null && session.IsHost) RemovedId = session.Id;
+            if (session != null && IsLast(session)) RemovedId = session.Id;
             try
             {
                 if (session != null) await LeaveAsync(session);
@@ -247,12 +297,20 @@ namespace OnlineSystem
             IsClosing = false;
         }
 
-        /// <summary>방에서 나간다, 방장이면 방을 없앤다 (방장을 넘겨받을 수 없어 남겨 두면 들어갈 수 없는 방이 된다).</summary>
+        /// <summary>내가 나가면 아무도 남지 않는지 본다.</summary>
+        /// <param name="session">나갈 방</param>
+        /// <returns>혼자 남은 방장인지</returns>
+        private static bool IsLast(ISession session)
+        {
+            return session.IsHost && session.PlayerCount <= 1;
+        }
+
+        /// <summary>방에서 나간다, 혼자 남았으면 방을 없애고 아니면 서비스가 남은 사람을 새 방장으로 정한다.</summary>
         /// <param name="session">나갈 방</param>
         /// <returns>작업</returns>
         private static async UniTask LeaveAsync(ISession session)
         {
-            if (session.IsHost) await session.AsHost().DeleteAsync();
+            if (IsLast(session)) await session.AsHost().DeleteAsync();
             else await session.LeaveAsync();
         }
 
@@ -264,6 +322,65 @@ namespace OnlineSystem
 
         #endregion
 
+        #region 방장이 바뀔 때
+
+        /// <summary>참가자가 나갔으면 알리고, 내 연결이 끊겼으면 다시 잇기를 기다린다.</summary>
+        /// <param name="clientId">끊긴 사람</param>
+        private void HandleDisconnected(ulong clientId)
+        {
+            if (!IsLinked) return;
+            if (network.IsServer && clientId != network.LocalClientId) OnLeft?.Invoke(clientId);
+            else LoseHost();
+        }
+
+        /// <summary>끊긴 것을 알기 전에 서비스가 먼저 방장을 바꿨으면 바로 새 방장을 기다린다.</summary>
+        /// <param name="hostId">새 방장</param>
+        private void HandleHostChanged(string hostId)
+        {
+            Debug.Log($"[Online] 방장이 바뀜: {(hostId == PlayerId ? "나" : "다른 사람")}");
+            if (IsLinked) LoseHost();
+        }
+
+        /// <summary>방장을 잃으면 새 방장을 기다리고, 내가 방장이었으면 돌아갈 자리가 없어 방을 끝낸다.</summary>
+        private void LoseHost()
+        {
+            if (network.IsServer) Close();
+            else RelinkAsync(messaging).Forget();
+        }
+
+        /// <summary>서비스가 새 방장의 네트워크를 켜 주기를 기다렸다가 다시 듣고 알린다.</summary>
+        /// <param name="lost">끊긴 전달 창구</param>
+        /// <returns>작업</returns>
+        private async UniTaskVoid RelinkAsync(CustomMessagingManager lost)
+        {
+            int current = attempt;
+            messaging = null;
+            Debug.Log("[Online] 방장과 끊겨 다시 잇는 중");
+            while (LostSeconds < RELINK_LIMIT)
+            {
+                await UniTask.Yield();
+                if (current != attempt) return;
+                LostSeconds += Time.unscaledDeltaTime;
+                CustomMessagingManager opened = network.CustomMessagingManager;
+                if (opened == null || opened == lost || !network.IsConnectedClient) continue;
+                OpenMessaging();
+                Debug.Log($"[Online] {LostSeconds:0.0}초 만에 다시 이어짐: {(IsHost ? "새 방장" : "참가자")}");
+                LostSeconds = 0f;
+                OnRelinked?.Invoke();
+                return;
+            }
+            Close();
+        }
+
+        /// <summary>방을 떠나고 방이 끝난 것을 알린다.</summary>
+        private void Close()
+        {
+            Disconnect();
+            OnClosed?.Invoke();
+        }
+
+        #endregion
+
         #region 메시지
 
         /// <summary>방장에게 보낸다, 내가 방장이면 바로 받는다.</summary>
@@ -271,7 +388,7 @@ namespace OnlineSystem
         public void Send(RoomMessage message)
         {
             if (IsHost) OnRequested?.Invoke(LocalId, message);
-            else Write(message, new[] { NetworkManager.ServerClientId });
+            else if (IsLinked) Write(message, new[] { NetworkManager.ServerClientId });
         }
 
         /// <summary>남에게 먼저 보내고 나도 받는다 (받으며 또 뿌려도 순서가 지켜진다).</summary>
@@ -291,7 +408,7 @@ namespace OnlineSystem
         public void SendFrame(byte[] frame)
         {
             if (IsHost) OnFrameRequested?.Invoke(LocalId, frame);
-            else WriteBytes(FRAME_NAME, frame, new[] { NetworkManager.ServerClientId });
+            else if (IsLinked) WriteBytes(FRAME_NAME, frame, new[] { NetworkManager.ServerClientId });
         }
 
         /// <summary>대결 장면을 보는 사람에게만 전한다.</summary>
@@ -319,7 +436,7 @@ namespace OnlineSystem
             using FastBufferWriter writer = new FastBufferWriter(bytes.Length + LENGTH_BYTES, Allocator.Temp);
             writer.WriteValueSafe(bytes.Length);
             writer.WriteBytesSafe(bytes);
-            network.CustomMessagingManager.SendNamedMessage(name, targets, writer, NetworkDelivery.ReliableFragmentedSequenced);
+            messaging.SendNamedMessage(name, targets, writer, NetworkDelivery.ReliableFragmentedSequenced);
         }
 
         /// <summary>받은 메시지를 푼다, 방장이면 요청으로 참가자면 뿌린 것으로 알린다.</summary>
@@ -351,19 +468,6 @@ namespace OnlineSystem
             byte[] bytes = new byte[length];
             reader.ReadBytesSafe(ref bytes, length);
             return bytes;
-        }
-
-        /// <summary>참가자가 나갔으면 알리고, 내 연결이 끊겼으면 방이 끝난 것을 알린다.</summary>
-        /// <param name="clientId">끊긴 사람</param>
-        private void HandleDisconnected(ulong clientId)
-        {
-            if (network.IsServer && clientId != network.LocalClientId)
-            {
-                OnLeft?.Invoke(clientId);
-                return;
-            }
-            Disconnect();
-            OnClosed?.Invoke();
         }
 
         #endregion

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Rank;
+using Rank.UI;
 using RunSystem;
 using TMPro;
 using UISystem;
@@ -16,6 +18,7 @@ namespace OnlineSystem
         public string Title { get; set; }
         public string Detail { get; set; }         // 이름 아래 한 줄
         public string State { get; set; }          // 도장처럼 찍히는 상태, 비우면 숨긴다
+        public ERankTier? Tier { get; set; }       // 랭크 티어, 모르거나 보이지 않을 칸이면 null
         public Sprite Mark { get; set; }           // 이름 옆에 붙는 아이콘, 없으면 null
         public int PipCount { get; set; }          // 켤 점 수 (인원이나 하트)
         public bool IsMine { get; set; }
@@ -58,6 +61,8 @@ namespace OnlineSystem
 
         [SerializeField] private Image mark;              // 이름 옆 아이콘 (이름의 자식)
 
+        [SerializeField] private TierIcon tierIcon;       // 티어 그림
+
         private FactionData faction;   // 지금 보이는 종족, 바뀔 때만 왕이 다시 들어온다
         private string title;
 
@@ -89,6 +94,7 @@ namespace OnlineSystem
             ShowPips(slot.PipCount);
             ShowStamp(slot.State);
             ShowMark(slot.Mark);
+            ShowTier(slot.Tier);
             if (faction != slot.Faction || title != slot.Title) ShowFaction(slot.Faction);
             title = slot.Title;
         }
@@ -153,6 +159,15 @@ namespace OnlineSystem
             float x = Mathf.Min(nameText.preferredWidth + MARK_GAP, lastX);
             rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
             if (isNew) Pop(rect);
+        }
+
+        /// <summary>티어 그림을 보인다.</summary>
+        /// <param name="tier">티어, 없으면 null</param>
+        private void ShowTier(ERankTier? tier)
+        {
+            if (tierIcon == null) return;
+            tierIcon.gameObject.SetActive(tier.HasValue);
+            if (tier.HasValue) tierIcon.Show(tier.Value);
         }
 
         /// <summary>크게 나타났다가 제 크기로 찍히게 한다.</summary>

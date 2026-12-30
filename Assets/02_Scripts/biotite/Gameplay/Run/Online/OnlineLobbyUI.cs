@@ -17,6 +17,9 @@ namespace OnlineSystem
         [SerializeField] private Sprite nextIcon;      // 다음에 싸울 상대
         [SerializeField] private Sprite watchIcon;     // 보고 있는 사람
 
+        private string status = string.Empty;   // 남은 시간이나 기다리는 것
+        private bool isReconnecting;            // 새 방장과 다시 잇는 중인지
+
         private RoomSlotList slots;
         private List<OnlineMember> shown;   // 칸 순서대로 보이는 사람
         private OnlineLobby lobby;
@@ -47,7 +50,23 @@ namespace OnlineSystem
         /// <param name="text">글, 비우면 지운다</param>
         public void ShowStatus(string text)
         {
-            statusText.text = text;
+            status = text;
+            DrawStatus();
+        }
+
+        /// <summary>다시 잇는 동안 그 자리에 안내를 대신 보인다.</summary>
+        /// <param name="isReconnecting">다시 잇는 중인지</param>
+        public void ShowReconnecting(bool isReconnecting)
+        {
+            if (this.isReconnecting == isReconnecting) return;
+            this.isReconnecting = isReconnecting;
+            DrawStatus();
+        }
+
+        /// <summary>안내 한 줄을 그린다.</summary>
+        private void DrawStatus()
+        {
+            statusText.text = isReconnecting ? "다시 연결하는 중" : status;
         }
 
         /// <summary>구경하는 사람을 목록에 표시하고 안내를 보인다.</summary>

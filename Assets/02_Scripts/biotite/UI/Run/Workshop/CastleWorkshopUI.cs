@@ -12,7 +12,6 @@ namespace UISystem
         [SerializeField] private CastleBoardView board;   // 3D 조립판 (칸 변환·타일·유령)
         [SerializeField] private RunShopUI shopUI;       // 기물을 놓으면 팔 상점 창
         [SerializeField] private FusionLinkView fusionLinks;   // 합체될 재료를 잇는 선
-        [SerializeField] private LandExpandUI landExpandUI;    // 토지 확장권으로 땅을 넓히는 버튼
 
         [SerializeField, Min(1f)] private float dragThreshold = 8f;   // 놓인 기물을 끌기로 보는 포인터 이동 (화면 픽셀)
         private PieceCarrier pieceCarrier;
@@ -89,7 +88,6 @@ namespace UISystem
             layout = target;
             layout.OnChanged += Refresh;
             board.Bind(layout);
-            landExpandUI.Bind(layout);
             pieceMouseInput?.Unbind();
             pieceCarrier = new PieceCarrier(layout, castleController, fusions, board, hand, shopUI);
             pieceCarrier.OnCarryChanged += HandleCarryChanged;
@@ -126,7 +124,6 @@ namespace UISystem
             linkedPart = null;
             hoverTooltip.MarkChanged();
             board.Refresh();
-            landExpandUI.Refresh();
             RefreshStorage();
             ShowFusions();
         }
