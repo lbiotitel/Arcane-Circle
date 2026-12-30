@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using DG.Tweening;
 using GameInput;
 using RunSystem;
@@ -11,7 +10,7 @@ using CastleSystem;
 
 namespace UISystem
 {
-    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·패시브·성·시작 기물을 보여 주며 계약·뒤로를 알린다 (패드는 좌우로 고르고 A로 계약, B로 뒤로)
+    // 종족 선택 창, 왕 얼굴을 늘어놓고 고른 종족의 큰 왕·한 줄 설명·성·시작 기물을 보여 주며 계약·뒤로를 알린다 (패드는 좌우로 고르고 A로 계약, B로 뒤로)
     public class FactionSelectUI : MonoBehaviour
     {
         private const float PANEL_TINT = 0.45f;   // 왕과 성 뒤 면에 섞을 종족색 비율
@@ -47,7 +46,6 @@ namespace UISystem
         [SerializeField] private Button confirmButton;
         [SerializeField] private Button backButton;
 
-        [SerializeField] private TMP_Text passiveText;
         [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("fortressView")] private FactionCastleView factionCastleView;
 
         [SerializeField] private List<PieceBookCell> starterPieces = new List<PieceBookCell>();   // 갖고 시작하는 기물, 첫째가 타워
@@ -200,7 +198,7 @@ namespace UISystem
             Select(faction);
         }
 
-        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·패시브·성·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
+        /// <summary>종족을 골라 큰 왕·이름·한 줄 설명·성·시작 기물을 바꾸고 고른 왕 칸만 밝힌다.</summary>
         /// <param name="faction">고른 종족</param>
         private void Select(FactionData faction)
         {
@@ -216,7 +214,6 @@ namespace UISystem
             nameText.text = faction.DisplayName;
             summaryText.text = faction.Summary;
             for (int i = 0; i < starterPieces.Count; i++) starterPieces[i].Show(faction.Starters[i]);
-            passiveText.text = string.Join("\n", faction.Traits.Select(trait => AbilityText.Line(trait)));
             Color color = FactionStyle.GetColor(faction.Faction);
             factionCastleView.Show(faction, Color.Lerp(DarkBase, color, PANEL_TINT));
             PlaySwitch(color, kingButtons[index].transform.localPosition);

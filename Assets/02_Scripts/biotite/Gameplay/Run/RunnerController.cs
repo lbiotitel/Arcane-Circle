@@ -15,7 +15,7 @@ namespace RunSystem
     public class RunnerController : MonoBehaviour
     {
         private List<PieceData> allPieces;   // 공용·종족 기물 전체
-        private List<FactionData> factions;   // 종족 전체, 종족마다의 땅과 패시브를 찾는다
+        private List<FactionData> factions;   // 종족 전체, 종족마다의 땅을 찾는다
         [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
 
         [SerializeField] private RunMode mode;   // 이 씬의 게임 모드, 판 진행 상태를 만든다

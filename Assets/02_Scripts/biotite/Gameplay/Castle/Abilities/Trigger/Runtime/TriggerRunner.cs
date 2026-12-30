@@ -259,7 +259,7 @@ namespace CastleSystem
 
         #region 발동 정보 만들기
 
-        /// <summary>발동 정보를 만든다 (종족 특성은 남은 기물을 자리로 쓴다).</summary>
+        /// <summary>발동 정보를 만든다 (칙령은 남은 기물을 자리로 쓴다).</summary>
         /// <param name="runningTrigger">능력</param>
         /// <param name="duelEvent">사건</param>
         /// <param name="targets">효과를 받을 기물, 아직 모르면 null</param>
@@ -278,7 +278,7 @@ namespace CastleSystem
             return teams[1 - (int)team.Side];
         }
 
-        /// <summary>능력이 자리로 쓸 기물을 구한다 (기물 능력은 그 기물, 종족 특성은 남은 기물).</summary>
+        /// <summary>능력이 자리로 쓸 기물을 구한다 (기물 능력은 그 기물, 칙령은 남은 기물).</summary>
         /// <param name="runningTrigger">능력</param>
         /// <returns>자리로 쓸 기물, 남은 기물이 없으면 null</returns>
         private static PlacedPart AnchorOf(RunningTrigger runningTrigger)
@@ -286,7 +286,7 @@ namespace CastleSystem
             return runningTrigger.Owner ?? FindAnchor(runningTrigger.Team.Layout);
         }
 
-        /// <summary>종족 특성이 병사를 부를 자리로 쓸 기물을 찾는다.</summary>
+        /// <summary>칙령이 병사를 부를 자리로 쓸 기물을 찾는다.</summary>
         /// <param name="layout">조립 모델</param>
         /// <returns>기물, 없으면 null</returns>
         private static PlacedPart FindAnchor(CastleLayout layout)

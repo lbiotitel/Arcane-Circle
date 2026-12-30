@@ -4,7 +4,7 @@ using CastleSystem;
 
 namespace RunSystem
 {
-    // 종족 선택 화면에 보일 종족 하나: 이름·설명·문장·왕 그림·패시브·종족 기물·땅 (색은 FactionStyle)
+    // 종족 선택 화면에 보일 종족 하나: 이름·설명·문장·왕 그림·종족 기물·땅 (색은 FactionStyle)
     [CreateAssetMenu(fileName = "NewFaction", menuName = "Run/Faction Data")]
     public class FactionData : ScriptableObject
     {
@@ -15,8 +15,6 @@ namespace RunSystem
         [SerializeField] private Sprite emblem;                   // 종족 얼굴 그림
 
         [SerializeField] private List<Sprite> kingFrames = new List<Sprite>();   // 종족 선택 화면에서 움직일 왕 그림, 순서대로
-
-        [SerializeField] private List<TriggerAbility> traits = new List<TriggerAbility>();   // 기물 없이도 쓰는 종족 특성
 
         [SerializeField] private List<PieceData> starters = new List<PieceData>();   // 시작할 때 주는 기물, 첫째가 타워
 
@@ -32,7 +30,6 @@ namespace RunSystem
         public string Description => description;
         public Sprite Emblem => emblem;
         public IReadOnlyList<Sprite> KingFrames => kingFrames;
-        public IReadOnlyList<TriggerAbility> Traits => traits;
         public IReadOnlyList<PieceData> Starters => starters;
         public GroundModels Ground => ground;
         public GameObject RoyalCastle => royalCastle;
