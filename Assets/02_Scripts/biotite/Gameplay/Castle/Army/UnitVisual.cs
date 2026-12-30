@@ -1,6 +1,7 @@
 using Combat;
 using DG.Tweening;
 using Enemies;
+using SettingsSystem;
 using UnityEngine;
 
 namespace CastleSystem
@@ -35,6 +36,9 @@ namespace CastleSystem
         private Tween punch;
         private Tween push;
 
+        private StatusData status;            // 지금 보이는 상태이상, 없으면 null
+        private ParticleSystem statusVfx;     // 지금 나오는 상태이상 파티클, 없으면 null
+
         private const float FALL_HEIGHT = 1.5f;        // 쓰러져 떨어지는 높이 (m)
         private const float FALL_DURATION = 0.5f;      // 떨어지는 시간 (초)
         private const float FALL_SPIN = 540f;          // 떨어지며 도는 각도 (도)
@@ -59,12 +63,13 @@ namespace CastleSystem
             PlayGrow();
         }
 
-        /// <summary>남은 피격 연출을 끝낸다.</summary>
+        /// <summary>남은 피격 연출과 상태이상 파티클을 끝낸다.</summary>
         private void OnDisable()
         {
             flash?.Kill();
             punch?.Kill();
             push?.Kill();
+            StopStatusVfx();
         }
 
         /// <summary>병사의 알림을 그만 받는다.</summary>
@@ -121,20 +126,13 @@ namespace CastleSystem
             spriteRenderer.sprite = picture;
         }
 
-        /// <summary>병사의 걷기·방향·상태이상 색을 그림에 옮기고, 공격 동작이 끝났는지 병사에 적는다.</summary>
+        /// <summary>병사의 걷기·방향·상태이상을 그림에 옮기고, 공격 동작이 끝났는지 병사에 적는다.</summary>
         private void LateUpdate()
         {
             if (!unit.enabled) return;   // 싸우지 않는 병사는 받은 대로만 그린다
             Move(unit.IsWalking, unit.Facing);
             unit.IsAttacking = animator.enabled && animator.GetCurrentAnimatorStateInfo(0).shortNameHash == Defines.AnimatorParam.AttackId;
-            SetTint(StatusStyle.GetColor(unit.Status));
-        }
-
-        /// <summary>그림에 상태이상 색을 입힌다.</summary>
-        /// <param name="color">입힐 색, 흰색이면 원래 색</param>
-        public void SetTint(Color color)
-        {
-            spriteRenderer.color = color;
+            ShowStatus(unit.Status.FindTop());
         }
 
         /// <summary>걷는 동작을 맞추고 그쪽을 바라본다.</summary>
@@ -154,6 +152,29 @@ namespace CastleSystem
             if (cam == null) return;
             float side = Vector3.Dot(direction, cam.transform.right);
             if (Mathf.Abs(side) > FACE_THRESHOLD) spriteRenderer.flipX = side < 0f;
+        }
+
+        #endregion
+
+        #region 상태이상
+
+        /// <summary>상태이상이 바뀌었으면 색을 입히고 파티클을 바꾼다 (효과 양이 줄임이면 색만).</summary>
+        /// <param name="next">보일 상태이상, 없으면 null</param>
+        public void ShowStatus(StatusData next)
+        {
+            if (status == next) return;
+            status = next;
+            spriteRenderer.color = status != null ? status.Color : Color.white;
+            StopStatusVfx();
+            if (status == null || status.VfxPrefab == null || Managers.Settings.Graphics.Effects == EEffectAmount.Low) return;
+            statusVfx = Instantiate(status.VfxPrefab, transform);
+        }
+
+        /// <summary>파티클을 새로 내보내기를 멈춘다 (남은 알갱이가 사라지면 프리팹 설정대로 스스로 없어진다).</summary>
+        private void StopStatusVfx()
+        {
+            if (statusVfx != null) statusVfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            statusVfx = null;
         }
 
         #endregion

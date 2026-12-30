@@ -28,7 +28,7 @@ namespace OnlineSystem
         public float Size;
         public Vector3 Position;   // 두 성 가운데에서 잰 자리 (m)
         public EUnitFlags Flags;
-        public EStatus? Status;    // 색을 입힐 상태이상, 없으면 null
+        public EStatus? Status;    // 색과 파티클로 보일 상태이상, 없으면 null
     }
 
     // 지난 장면 뒤로 쏜 공격 하나, 탄은 받은 쪽이 데이터대로 날린다
