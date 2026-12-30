@@ -17,8 +17,8 @@ disable-model-invocation: true
    - `ConsoleCommands.cs`에만 추가한다. 다른 파일을 고쳐야 하면(새 API 필요 등) 그 내용도 함께 보여주고 승인받는다. `Assets/02_Scripts/hoon/`은 절대 수정하지 않는다.
    - 코딩 규칙: 접근 제한자 명시, 모든 메서드에 1줄 XML 서머리(`<summary>`, `<param>`, `<returns>`), 상수는 UPPER_SNAKE_CASE, 숫자 파싱은 `CultureInfo.InvariantCulture`.
 5. 컴파일한다:
-   - `unity command --project-path "C:\Dev\Arcane Circle" script recompile`
-   - `unity command --project-path "C:\Dev\Arcane Circle" --result-only script recompile_status`를 `completed`/`up_to_date`가 될 때까지 확인하고, `failed`면 에러를 고친다.
+   - `unity command --project-path "C:\Dev\NoKingLeft" script recompile`
+   - `unity command --project-path "C:\Dev\NoKingLeft" --result-only script recompile_status`를 `completed`/`up_to_date`가 될 때까지 확인하고, `failed`면 에러를 고친다.
 6. 플레이 모드에서 확인한다 (`--file`로 넘기는 .cs는 스크래치패드에 만든다):
    - Bootstrap 씬을 열고 `EditorApplication.isPlaying = true`.
    - Editor가 포커스가 없으면 프레임이 멈추므로 `EditorApplication.isPaused = true; EditorApplication.Step();`로 몇 프레임 진행한다.

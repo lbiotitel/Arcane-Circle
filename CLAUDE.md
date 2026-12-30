@@ -5,9 +5,9 @@ Unity 6 (6000.3.18f1) / URP 17.3 / Input System 1.19 프로젝트.
 ## Unity Editor 조작
 
 - 씬·프리팹·에셋은 **실행 중인 Editor를 Unity CLI로 조작**한다. `.unity` / `.prefab` / `.asset` YAML을 직접 편집하지 않는다.
-- 이 머신에는 다른 프로젝트의 Editor(`C:\Dev\Unity CLI`)도 떠 있을 수 있으므로 **모든 명령에 `--project-path "C:\Dev\Arcane Circle"`을 붙인다.**
-- 작업 전 상태 확인: `unity status --project-path "C:\Dev\Arcane Circle"` → `ready`인지 확인.
-- C# 실행: `unity command script eval --project-path "C:\Dev\Arcane Circle" --file <path.cs>`
+- 이 머신에는 다른 프로젝트의 Editor(`C:\Dev\Unity CLI`)도 떠 있을 수 있으므로 **모든 명령에 `--project-path "C:\Dev\NoKingLeft"`을 붙인다.**
+- 작업 전 상태 확인: `unity status --project-path "C:\Dev\NoKingLeft"` → `ready`인지 확인.
+- C# 실행: `unity command script eval --project-path "C:\Dev\NoKingLeft" --file <path.cs>`
   - Windows PowerShell 5.1에서는 따옴표가 든 인라인 코드가 깨지므로 **`--file`로 .cs 파일을 넘긴다.**
 - 폴더·에셋 생성/이동/이름 변경은 `AssetDatabase`(CreateFolder / MoveAsset / RenameAsset)로 해서 `.meta`와 GUID를 유지한다.
 - 컴파일 에러로 Editor가 Safe Mode면 CLI가 연결되지 않는다. `unity status`로 에러를 확인하고 소스를 고친다.
