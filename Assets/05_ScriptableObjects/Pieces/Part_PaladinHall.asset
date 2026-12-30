@@ -29,11 +29,7 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
-  stars:
-  - {x: 0, y: -1}
-  - {x: -1, y: 0}
-  - {x: 2, y: 0}
-  - {x: 1, y: 1}
+  stars: []
   hp: 45
   stats:
   - type: 67
@@ -42,6 +38,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 3
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 

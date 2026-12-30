@@ -35,6 +35,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 0
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -84,8 +85,8 @@ MonoBehaviour:
       type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
-          source: 0
-          kind: 0
+          source: 3
+          kind: 8
           tag: 0
           status: 0
           nameKey: 
@@ -94,7 +95,7 @@ MonoBehaviour:
         mode: 0
         unitPiece: {fileID: 11400000, guid: ee814908eb61de045946fa4baf76299e, type: 2}
         unitName: "\uD5C8\uC218\uC544\uBE44"
-        count: 5
+        count: 3
         size: 1
         strength: 1
         share: 0

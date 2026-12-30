@@ -52,6 +52,7 @@ MonoBehaviour:
     - rid: 5861278118620168747
   abilities:
   - trigger: 4
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 

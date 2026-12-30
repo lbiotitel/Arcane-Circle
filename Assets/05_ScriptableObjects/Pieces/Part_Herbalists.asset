@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_Herbalists
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: herbalists
+  displayName: "\uC57D\uCD08\uAFBC"
+  grade: 0
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uC2F8\uC6B0\uC9C0 \uC54A\uB294\uB2E4
+    ; \uC57D\uCD08\uAFBC\uC774 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 2\uCD08\uB9C8\uB2E4:
+    \uCCB4\uB825\uC774 \uAC00\uC7A5 \uB0AE\uC740 \uC6B0\uB9AC \uBCD1\uC0AC 1\uBA85
+    \uCCB4\uB825 25% \uD68C\uBCF5"
+  price: 2
+  prefab: {fileID: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 4a24e243ffb016b44992aa72519691f1, type: 3}
+  blockIcon: {fileID: 21300000, guid: bb4fa1de6eb0c274685b53d89715dfcd, type: 3}
+  color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives:
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278355340664902
+  abilities:
+  - trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 2
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 0
+      order: 5
+      count: 1
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664901
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 3741694259990343055, guid: b39bfb18e21c2c94bafd1adcc30a06f9, type: 3}
+  unitAttack: {fileID: 11400000, guid: df5aea50221fc7344befb72104c49b3f, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 18.799999237060547
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 6
+  reinforceGap: 13
+  unitAnimator: {fileID: 22100000, guid: 7d67f9205a38ff34d9e25d20be82bab3, type: 2}
+  unitMove: 0
+  attackLayer: 1
+  unitScale: 1
+  unitIcon: {fileID: 1112793410, guid: 1a4161898e71df742afdd33590fdfcfc, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278355340664901
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 0
+        ratio: 0.25
+    - rid: 5861278355340664902
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        stat:
+          type: 62
+          modType: 0
+          value: 1
+        receiver: 0
+        isPowerIgnored: 1
+        isGrowing: 0
+        condition: 0

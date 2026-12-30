@@ -159,6 +159,7 @@ namespace CastleSystem
             {
                 CreateUnit(piece.UnitMove, FindDoor(owner, piece) + PickSpread(), Quaternion.LookRotation(castle.Forward), out Unit unit);
                 Enlist(unit, owner, piece, bonuses, true, piece.UnitScale, 1f);
+                duelEventQueue.Enqueue(new DuelEvent(ETrigger.Reinforced, castle.Side, owner, unit.Position, unit, unit: unit));
             }
         }
 

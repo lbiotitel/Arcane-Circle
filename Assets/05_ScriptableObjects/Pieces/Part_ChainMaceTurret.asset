@@ -33,6 +33,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 31
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -45,7 +46,7 @@ MonoBehaviour:
     limitBy: 0
     condition:
       check: 1
-      value: 0.5
+      value: 0.7
       unitPiece: {fileID: 0}
       unitName: 
       chance: 0
@@ -79,7 +80,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 5.4
+      baseValue: 5.400000095367432
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -89,7 +90,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 6
+      baseValue: 11
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

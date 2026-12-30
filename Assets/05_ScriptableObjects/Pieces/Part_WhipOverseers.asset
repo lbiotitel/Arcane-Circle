@@ -1,0 +1,207 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_WhipOverseers
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: whip_overseers
+  displayName: "\uCC44\uCC0D \uAC10\uB3C5\uAD00"
+  grade: 0
+  description: "\uAC10\uB3C5\uAD00\uC774 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 4\uCD08\uB9C8\uB2E4:
+    \uC6B0\uB9AC \uBCD1\uC0AC \uCCB4\uB825 1%\uB97C \uC783\uACE0 \uC8FC\uBCC0 \uC6B0\uB9AC
+    \uBCD1\uC0AC \uC18D\uB3C4 +25% (4\uCD08)"
+  price: 2
+  prefab: {fileID: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: b6ffcf84aef5c874192f9c503d94c19b, type: 3}
+  blockIcon: {fileID: 21300000, guid: c4403bbfdd7eb0947b9980bfede5fd00, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 0000000004000000
+  shape:
+  - {x: 0, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives: []
+  abilities:
+  - trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 4
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664904
+  - trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 4
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 4
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664905
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 5147585729374942604, guid: 8dc79b081cd97eb4ea251dccbb7deffc, type: 3}
+  unitAttack: {fileID: 11400000, guid: f5fb413106660ee498a063000bca146f, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 21.299999237060547
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 6
+  reinforceGap: 13
+  unitAnimator: {fileID: 22100000, guid: 9644d6ea6206c18448cb7bea3d05ab80, type: 2}
+  unitMove: 0
+  attackLayer: 1
+  unitScale: 1
+  unitIcon: {fileID: 1581705805, guid: 19ff37fedecca8042876936981663a0d, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278355340664904
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 0
+        ratio: -0.01
+    - rid: 5861278355340664905
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 37
+          modType: 1
+          value: 0.25
+        duration: 4
+        isWholeRun: 0
+        max: 0

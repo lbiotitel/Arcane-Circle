@@ -50,6 +50,7 @@ MonoBehaviour:
     - rid: 5861278118620168706
   abilities:
   - trigger: 4
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -106,7 +107,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 7.5
+      baseValue: 12.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

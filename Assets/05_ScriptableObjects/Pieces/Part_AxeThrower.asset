@@ -49,6 +49,7 @@ MonoBehaviour:
     - rid: 5861278334631281393
   abilities:
   - trigger: 29
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 08000000
@@ -95,7 +96,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 5.4
+      baseValue: 5.400000095367432
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -105,7 +106,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 6
+      baseValue: 11
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

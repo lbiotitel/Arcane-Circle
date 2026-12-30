@@ -44,6 +44,8 @@ namespace CastleSystem
         [SerializeField, Min(0f)] private float protectTime;       // 나타난 뒤 피해를 받지 않는 시간 (초)
         [SerializeField, Min(0f)] private double landingDamage;    // 나타난 자리의 적에게 줄 피해 (성 공격력 배율), 0이면 없음
 
+        public override bool IsTargetShown => mode == ESummonMode.Fallen;   // 어느 막사의 쓰러진 병사인지 쓴다
+
         private const float LANDING_RADIUS = 1.2f;   // 나타난 자리의 피해 반경 (m)
 
         /// <summary>병사를 부르거나 되살린다.</summary>

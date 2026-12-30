@@ -96,6 +96,8 @@ namespace CastleSystem
     {
         [SerializeField, Min(1)] private int count = 5;   // 막사마다 바칠 병사 수
 
+        public override bool IsTargetShown => true;
+
         /// <summary>받을 막사마다 병사를 바친다, 큰 병사는 바치지 않는다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)

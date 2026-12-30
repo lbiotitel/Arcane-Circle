@@ -27,10 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
-  stars:
-  - {x: 0, y: -1}
-  - {x: -1, y: 0}
-  - {x: 1, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives:
@@ -68,12 +65,12 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.45
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 6.5
+      baseValue: 11.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

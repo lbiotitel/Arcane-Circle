@@ -37,6 +37,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 1
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 01000000
@@ -88,12 +89,12 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.45
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 8.5
+      baseValue: 13.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

@@ -145,14 +145,18 @@ namespace CastleSystem
             }
         }
 
-        /// <summary>그 막사의 살아 있는 병사마다 한 번씩 발동을 시도한다.</summary>
+        /// <summary>능력이 보는 막사의 살아 있는 병사마다 한 번씩 발동을 시도한다 (막사는 자기 병사, 지원 장치는 별 칸 막사의 병사).</summary>
         /// <param name="runningTrigger">병사마다 시간을 재는 능력</param>
         private void FireUnits(RunningTrigger runningTrigger)
         {
             CastleController castleController = runningTrigger.Team.CastleController;
-            BarracksPieceData piece = runningTrigger.Owner.Data as BarracksPieceData;
             foreach (Unit unit in new List<Unit>(castleController.Army.Alive))
-                if (isActive && UnitArmy.IsFighting(unit) && unit.Part == runningTrigger.Owner && unit.Piece == piece) TryFire(runningTrigger, new DuelEvent(ETrigger.UnitTick, runningTrigger.Team.Side, runningTrigger.Owner, unit.Position, unit: unit), 0);
+            {
+                if (!isActive) return;
+                if (!UnitArmy.IsFighting(unit) || unit.Piece != unit.Part.Data) continue;   // 능력이 부른 다른 병사는 뺀다
+                DuelEvent duelEvent = new DuelEvent(ETrigger.UnitTick, runningTrigger.Team.Side, unit.Part, unit.Position, unit: unit);
+                if (runningTrigger.ReactsTo(duelEvent)) TryFire(runningTrigger, duelEvent, 0);
+            }
         }
 
         /// <summary>사건 하나를 몇 번으로 셀지 구한다 (대결이 오래되면 우리 병사 죽음을 2명으로 세는 기물).</summary>

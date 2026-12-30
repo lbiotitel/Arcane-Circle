@@ -12,6 +12,8 @@ namespace CastleSystem
         [SerializeReference] private List<TriggerEffect> options = new List<TriggerEffect>();   // 이 중 무작위로 하나를 내는 효과 후보
         [SerializeField] private bool isInOrder;   // 무작위 대신 차례로 하나씩 낼지
 
+        public override bool IsTargetShown => options.TrueForAll(option => option != null && option.IsTargetShown);   // 후보가 모두 대상에게 줄 때만
+
         /// <summary>효과 하나를 골라 낸다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)

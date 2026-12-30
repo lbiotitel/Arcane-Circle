@@ -60,17 +60,17 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 5.6
+      baseValue: 5.599999904632568
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 1.4
+      baseValue: 1.399999976158142
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 6.5
+      baseValue: 11.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

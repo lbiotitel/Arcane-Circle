@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShantySingers
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: shanty_singers
+  displayName: "\uBC43\uB178\uB798\uAFBC"
+  grade: 0
+  description: "\uBC43\uB178\uB798\uAFBC\uC774 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548:
+    \uC8FC\uBCC0 \uC6B0\uB9AC \uBCD1\uC0AC \uC18D\uB3C4 +15%"
+  price: 2
+  prefab: {fileID: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 7bd16f6be2db55645a686318edcfa29c, type: 3}
+  blockIcon: {fileID: 21300000, guid: e15d53d471975a442a01384127896d5f, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 0000000004000000
+  shape:
+  - {x: 0, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives: []
+  abilities:
+  - trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 4
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664906
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 5092057893006833792, guid: 19bc97826b3880440b52e089aea20605, type: 3}
+  unitAttack: {fileID: 11400000, guid: 52ae4ebeacbf6944fa81417fea768426, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 21.299999237060547
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 6
+  reinforceGap: 13
+  unitAnimator: {fileID: 22100000, guid: c51591e9058a4fd49b7ed1252eda0e31, type: 2}
+  unitMove: 0
+  attackLayer: 1
+  unitScale: 1
+  unitIcon: {fileID: 2739975312595674382, guid: 68bc6a3662e54603bf21fa42b5c1cae8, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278355340664906
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 37
+          modType: 1
+          value: 0.15
+        duration: 1
+        isWholeRun: 0
+        max: 0

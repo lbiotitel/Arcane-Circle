@@ -1,0 +1,39 @@
+# 방벽 기술자 (드워프 막사, 1칸) — 황동 장치가 푸른 보호막 돔을 뿜는 작업장
+size 12 18 12
+levels 1
+piece barrier_engineers
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+
+# 작업장
+1 box 1 2 5 10 7 11 granite
+1 box 1 2 5 10 2 11 granite_dark
+1 box 1 5 5 3 6 5 window
+1 box 8 5 5 10 6 5 window
+1 box 4 2 5 7 6 5 wood_dark
+1 box 0 8 4 11 8 11 brass
+1 cyl 5.5 7.5 9 9 4.2 granite_dark
+
+# 보호막 발생기
+1 cyl 5.5 7.5 10 10 3.8 brass
+1 cyl 5.5 7.5 11 12 3.4 glow_blue
+1 cyl 5.5 7.5 13 14 2.6 glow_blue
+1 cyl 5.5 7.5 15 15 1.4 glow_blue
+1 box 5 11 3 6 14 4 brass
+1 box 1 11 7 2 14 8 brass
+1 box 9 11 7 10 14 8 brass
+1 box 5 16 7 6 17 8 brass
+
+# 세워 둔 방벽판과 렌치
+1 box 0 2 1 4 6 1 steel
+1 box 0 6 1 4 6 1 brass
+1 box 0 2 1 0 6 1 brass
+1 box 4 2 1 4 6 1 brass
+1 box 2 3 0 2 5 0 glow_blue
+1 box 8 2 1 11 4 3 wood
+1 box 8 4 1 11 4 3 iron
+1 box 9 5 2 9 8 2 iron
+1 box 8 9 2 8 10 2 iron
+1 box 10 9 2 10 10 2 iron
+1 box 9 9 2 9 9 2 iron

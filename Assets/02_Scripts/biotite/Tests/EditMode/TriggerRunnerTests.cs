@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Combat;
 using Items;
 using NUnit.Framework;
 using Stats;
+using UnityEditor;
 using UnityEngine;
 using CastleSystem;
 using Object = UnityEngine.Object;
@@ -100,6 +102,72 @@ namespace RunSystem.Tests
             Raise(ETrigger.UnitDied, EDuelSide.Player, owner, 1);
             Assert.AreEqual(1, fired.Count);
             Assert.AreEqual((EDuelSide.Player, owner, ability), fired[0]);
+        }
+
+        // 지원군도 받는 돌격 능력만 지원군이 나올 때 다시 발동한다
+        [TestCase(true, 1)]
+        [TestCase(false, 0)]
+        public void Tick_Reinforced_FiresOnlyChargeAbilityForReinforced(bool isForReinforced, int expected)
+        {
+            TriggerAbility ability = new TriggerAbility(ETrigger.Charged, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            FieldInfo flag = typeof(TriggerAbility).GetField("isForReinforced", BindingFlags.Instance | BindingFlags.NonPublic);
+            flag.SetValue(ability, isForReinforced);
+            PlacedPart owner = Place(player, 2, 2, ability);
+            Begin();
+            Raise(ETrigger.Reinforced, EDuelSide.Player, owner, 1);
+            Assert.AreEqual(expected, effect.Calls);
+        }
+
+        // 작은 북은 별 칸 막사의 뭉친 병사에게만 공격력을 준다
+        [TestCase(0, 4, 4)]
+        [TestCase(0, 3, 0)]
+        [TestCase(1, 4, 0)]
+        public void Tick_SmallDrum_BoostsCrowdedStarSquad(int distance, int unitCount, int expected)
+        {
+            PieceData drum = AssetDatabase.LoadAssetAtPath<PieceData>("Assets/05_ScriptableObjects/Pieces/Part_SmallDrum.asset");
+            PlacedPart owner = new PlacedPart(drum, new Vector2Int(3, 2), 0);
+            ((List<PlacedPart>)player.Placed).Add(owner);
+            player.EffectBank.Open(owner);
+            Vector2Int position = owner.Position + owner.Stars[0] + Vector2Int.left * distance;
+            PlacedPart squad = PlaceBarracks(position);
+            List<Unit> units = new List<Unit>();
+            for (int i = 0; i < unitCount; i++) units.Add(NewUnit(squad));
+            runner.Begin(Team(EDuelSide.Player, player, NewCastle(units)), Team(EDuelSide.Enemy, enemy));
+            runner.Tick(1.1f);
+            Assert.AreEqual(expected, units.FindAll(HasDuelBoost).Count);
+        }
+
+        // 가장 많이 다친 병사는 남은 체력이 아니라 비율로 고른다
+        [Test]
+        public void Collect_MostHurt_PicksLowestRatio()
+        {
+            PlacedPart squad = PlaceBarracks(new Vector2Int(2, 2));
+            Unit small = NewUnit(squad), big = NewUnit(squad);
+            big.Stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, big.MaxHp * 9d), this);
+            big.Refill();
+            big.SetHpRatio(0.5f);
+            object pick = new UnitPick();
+            SetField(pick, "from", EUnitSource.Ours);
+            SetField(pick, "order", EUnitOrder.MostHurt);
+            SetField(pick, "count", 1);
+            DuelTeam team = Team(EDuelSide.Player, player, NewCastle(new List<Unit> { small, big }));
+            List<Unit> picked = ((UnitPick)pick).Collect(team, null, new DuelEvent(ETrigger.UnitTick, EDuelSide.Player, squad, Vector3.zero), team.Bodies);
+            Assert.Greater(big.Hp, small.Hp);
+            CollectionAssert.AreEqual(new[] { big }, picked);
+        }
+
+        // 다른 막사의 지원군에는 돌격 능력이 발동하지 않는다
+        [Test]
+        public void Tick_ReinforcedByOtherBarracks_DoesNotFire()
+        {
+            TriggerAbility ability = new TriggerAbility(ETrigger.Charged, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
+            FieldInfo flag = typeof(TriggerAbility).GetField("isForReinforced", BindingFlags.Instance | BindingFlags.NonPublic);
+            flag.SetValue(ability, true);
+            Place(player, 2, 2, ability);
+            PlacedPart other = Place(player, 3, 2);
+            Begin();
+            Raise(ETrigger.Reinforced, EDuelSide.Player, other, 1);
+            Assert.AreEqual(0, effect.Calls);
         }
 
         // 필요한 횟수는 적힌 값 그대로이고 1보다 작아지지 않는다
@@ -465,8 +533,62 @@ namespace RunSystem.Tests
             return part;
         }
 
+        // 우리 판에 막사를 놓는다
+        private PlacedPart PlaceBarracks(Vector2Int position)
+        {
+            BarracksPieceData barracks = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(barracks);
+            SetField(barracks, "kind", EPieceKind.Barracks);
+            PlacedPart squad = new PlacedPart(barracks, position, 0);
+            ((List<PlacedPart>)player.Placed).Add(squad);
+            player.EffectBank.Open(squad);
+            return squad;
+        }
+
+        // 그 병사들을 거느린 성을 만든다
+        private CastleController NewCastle(List<Unit> units)
+        {
+            GameObject item = new GameObject("Castle");
+            created.Add(item);
+            Castle castle = item.AddComponent<Castle>();
+            CastleController castleController = item.AddComponent<CastleController>();
+            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), player.EffectBank, runner.DuelEventQueue);
+            SetField(army, "alive", units);
+            typeof(CastleController).GetProperty(nameof(CastleController.Castle)).SetValue(castleController, castle);
+            typeof(CastleController).GetProperty(nameof(CastleController.CombatStats)).SetValue(castleController, new CastleCombatStats(castle));
+            typeof(CastleController).GetProperty(nameof(CastleController.Army)).SetValue(castleController, army);
+            return castleController;
+        }
+
+        // 그 막사가 내보낸 병사를 만든다
+        private Unit NewUnit(PlacedPart squad)
+        {
+            GameObject item = new GameObject("Unit");
+            created.Add(item);
+            Unit unit = item.AddComponent<Unit>();
+            typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(unit, TestStats.Create());
+            unit.Refill();
+            typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(unit, squad);
+            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(unit, squad.Data);
+            return unit;
+        }
+
+        // 이번 대결에 받은 강화가 있는지 본다
+        private static bool HasDuelBoost(Unit unit)
+        {
+            List<StatModifier> boosts = new List<StatModifier>();
+            unit.Boosts.AppendTo(boosts);
+            return boosts.Count > 0;
+        }
+
         // 조립 모델의 기물마다 몸을 만들어 한쪽을 준비한다
         private DuelTeam Team(EDuelSide side, CastleLayout layout, params TriggerAbility[] traits)
+        {
+            return Team(side, layout, null, traits);
+        }
+
+        // 병사를 거느린 성 모형까지 붙여 대결하는 쪽을 만든다
+        private DuelTeam Team(EDuelSide side, CastleLayout layout, CastleController castleController, params TriggerAbility[] traits)
         {
             List<PartBody> bodies = new List<PartBody>();
             foreach (PlacedPart part in layout.Placed)
@@ -480,7 +602,7 @@ namespace RunSystem.Tests
                 typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(body, layout.EffectBank);
                 bodies.Add(body);
             }
-            return new DuelTeam(side, layout, null, bodies, traits);
+            return new DuelTeam(side, layout, castleController, bodies, traits);
         }
 
         // 병사마다 횟수를 따로 세면 병사 하나에 한 번씩만 발동한다

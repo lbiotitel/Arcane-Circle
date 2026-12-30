@@ -18,6 +18,35 @@ namespace RunSystem.Tests
             Assert.AreEqual("★ 포탑·막사\n[attack] +50%\n\n대결 시작\n[hp] 10% 잃음", Write(PartTooltipText.Effects(Find("cursed_coin"))));
         }
 
+        // 별 칸 막사를 보는 능력은 문구에 ★ 막사를 쓴다
+        [TestCase("small_drum")]
+        [TestCase("first_aid_tent")]
+        [TestCase("battle_score")]
+        [TestCase("black_altar")]
+        [TestCase("deathblessing")]
+        public void Line_StarBarracksAbility_ShowsStar(string id)
+        {
+            foreach (TriggerAbility ability in Find(id).Abilities) StringAssert.Contains("★", AbilityText.Line(ability));
+        }
+
+        // 후보 중 적에게 주는 효과가 섞인 무작위 능력은 받는 기물을 쓰지 않는다
+        [Test]
+        public void Line_MixedRandomAbility_HidesTarget()
+        {
+            string line = AbilityText.Line(Find("fortune_wheel").Abilities[0]);
+            StringAssert.DoesNotContain("모든 포탑 3개", line);
+        }
+
+        // 누구를 고르는지 문구가 실제로 고르는 병사와 맞는다
+        [TestCase("barrier_engineers", "맨 앞의 우리 병사 3명")]
+        [TestCase("herbalists", "가장 많이 다친 우리 병사 1명")]
+        [TestCase("rum_runners", "가장 많이 다친 우리 병사 2명")]
+        [TestCase("mermaid_rifle", "가장 뒤의 적 병사")]
+        public void Line_OrderedPick_NamesPickedUnits(string id, string expected)
+        {
+            StringAssert.Contains(expected, AbilityText.Line(Find(id).Abilities[0]));
+        }
+
         // 효과에는 상태이상 이름만 쓰고 설명은 따로 쓴다
         [Test]
         public void Statuses_BurnTurret_ExplainsSeparately()

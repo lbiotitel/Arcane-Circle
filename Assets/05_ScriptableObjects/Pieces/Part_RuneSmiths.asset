@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_RuneSmiths
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: rune_smiths
+  displayName: "\uB8EC \uB300\uC7A5\uC7A5\uC774"
+  grade: 1
+  description: "\uB300\uC7A5\uC7A5\uC774\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548
+    5\uCD08\uB9C8\uB2E4: \uBB34\uC791\uC704 \uC6B0\uB9AC \uBCD1\uC0AC 1\uBA85\uC758
+    \uACF5\uACA9\uB825 +40% (\uB300\uACB0 \uB3D9\uC548, \uBCD1\uC0AC\uB9C8\uB2E4
+    1\uBC88)"
+  price: 4
+  prefab: {fileID: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 46d7723eaf102a04eadc2b8dbc34dbcd, type: 3}
+  blockIcon: {fileID: 21300000, guid: 6232ca59e1c6c0a49bdff074e1a1e94e, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives: []
+  abilities:
+  - trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 5
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 0
+      order: 0
+      count: 1
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664908
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 4131978217547679848, guid: cf2846c3829c3f847861068fe76e848e, type: 3}
+  unitAttack: {fileID: 11400000, guid: e9d000a99eb8f6746a9cbf8530d85f62, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1.2000000476837158
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.800000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 0.44999998807907104
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 37.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.7999999523162842
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  reinforceGap: 14
+  unitAnimator: {fileID: 22100000, guid: 733ec602b935c2948884cc10ccbb10e0, type: 2}
+  unitMove: 0
+  attackLayer: 1
+  unitScale: 1
+  unitIcon: {fileID: 2739975312595674382, guid: fe692200fee8409daec1cc289242ee5b, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278355340664908
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.4
+        duration: 0
+        isWholeRun: 0
+        max: 0.4

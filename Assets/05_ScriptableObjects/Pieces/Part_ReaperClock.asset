@@ -33,6 +33,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 6
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -45,7 +46,7 @@ MonoBehaviour:
     limitBy: 0
     condition:
       check: 7
-      value: 15
+      value: 30
       unitPiece: {fileID: 0}
       unitName: 
       chance: 0

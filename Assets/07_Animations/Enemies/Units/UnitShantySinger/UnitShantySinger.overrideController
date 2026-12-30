@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UnitShantySinger
+  m_Controller: {fileID: 9100000, guid: 6a414ed2a727525458cf47bd33b6d9ec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f2de29f024527384fbaf770d631bfeb9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f035f577f3c0b81419554355554d5ac3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 27903bf9c270b0e4abdc1fd800f2aa3b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9c02ff080f9c4bd4caa5bc2d166682c1, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1752492efffa81d44b941e0f6e27e4f4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b4eaf5187447d5d4fbe950263f2749b4, type: 2}

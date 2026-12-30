@@ -1,0 +1,172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_RumRunners
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: rum_runners
+  displayName: "\uB7FC\uC8FC \uBC30\uB2EC\uAFBC"
+  grade: 1
+  description: "\uBC30\uB2EC\uAFBC\uC774 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 4\uCD08\uB9C8\uB2E4:
+    \uCCB4\uB825\uC774 \uAC00\uC7A5 \uB0AE\uC740 \uC6B0\uB9AC \uBCD1\uC0AC 2\uBA85
+    \uCCB4\uB825 30% \uD68C\uBCF5, \uB300\uC2E0 \uADF8 \uBCD1\uC0AC\uB294 \uCDE8\uD574\uC11C
+    3\uCD08 \uB3D9\uC548 \uACF5\uACA9\uB825\uC774 0\uC774 \uB41C\uB2E4"
+  price: 4
+  prefab: {fileID: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 557b2bf291be1a64999d896cfd76d32f, type: 3}
+  blockIcon: {fileID: 21300000, guid: 0d2f1a0c2071e8b42900cb57969cb9b8, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives: []
+  abilities:
+  - trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 4
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 0
+      order: 5
+      count: 2
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664909
+    - rid: 5861278355340664910
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 6343597295997458996, guid: 93da866744dff424fa0f1b98dec982d0, type: 3}
+  unitAttack: {fileID: 11400000, guid: 6bc5dc184ae05d747b5ec7076f02bbf4, type: 2}
+  unitStats:
+    stats:
+    - type: 6
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 35
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  unitSquad: 4
+  reinforceGap: 14
+  unitAnimator: {fileID: 22100000, guid: cf85c4c72b3a5be49854b1b3193a0178, type: 2}
+  unitMove: 0
+  attackLayer: 1
+  unitScale: 1
+  unitIcon: {fileID: 902119663, guid: 0638c6c59063b22488dbf11be7df5964, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278355340664909
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 0
+        ratio: 0.3
+    - rid: 5861278355340664910
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 2
+          value: -1
+        duration: 3
+        isWholeRun: 0
+        max: 0

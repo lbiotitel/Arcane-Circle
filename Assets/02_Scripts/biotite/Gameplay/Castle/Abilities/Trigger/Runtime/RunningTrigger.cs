@@ -66,7 +66,7 @@ namespace CastleSystem
         /// <returns>반응하는지</returns>
         public bool ReactsTo(DuelEvent duelEvent)
         {
-            if (Ability.Trigger != duelEvent.Trigger || IsSpent(FindCounted(Ability.LimitBy, duelEvent))) return false;
+            if (!Ability.Answers(duelEvent.Trigger) || IsSpent(FindCounted(Ability.LimitBy, duelEvent))) return false;
             if (IsSilent || (duelEvent.Part != null && closedSquads.Contains(duelEvent.Part))) return false;
             bool isOurs = duelEvent.Side == Team.Side;
             if (Ability.TriggerSide != ETriggerSide.Both && isOurs != (Ability.TriggerSide == ETriggerSide.Ours)) return false;

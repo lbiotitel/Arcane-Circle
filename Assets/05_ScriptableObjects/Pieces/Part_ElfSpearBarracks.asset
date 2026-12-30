@@ -53,6 +53,7 @@ MonoBehaviour:
     - rid: 5861278334631280863
   abilities:
   - trigger: 33
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -89,6 +90,44 @@ MonoBehaviour:
     isAmountBased: 0
     effects:
     - rid: 5861278334631280864
+  - trigger: 41
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitPiece: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 4
+      radius: 0
+      order: 3
+      count: 1
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278355340664897
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -166,6 +205,18 @@ MonoBehaviour:
           value: 0.5
         max: 0
     - rid: 5861278334631280864
+      type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        damageMultiplier: 1.5
+    - rid: 5861278355340664897
       type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
       data:
         per:

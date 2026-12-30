@@ -32,6 +32,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 29
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 

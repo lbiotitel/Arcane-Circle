@@ -72,7 +72,7 @@ namespace CastleSystem
         {
             int count = 0;
             foreach (Unit unit in context.CastleController.Army.Alive)
-                if (UnitArmy.IsFighting(unit) && unit != context.Event.Unit && unit.Part == context.Owner && (unit.Position - context.Position).sqrMagnitude <= NEARBY_RADIUS * NEARBY_RADIUS) count++;
+                if (UnitArmy.IsFighting(unit) && unit != context.Event.Unit && unit.Part == context.Source && (unit.Position - context.Position).sqrMagnitude <= NEARBY_RADIUS * NEARBY_RADIUS) count++;
             return count;
         }
 

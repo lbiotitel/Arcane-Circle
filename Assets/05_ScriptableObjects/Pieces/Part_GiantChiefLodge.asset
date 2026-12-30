@@ -36,6 +36,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 3
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -73,6 +74,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278334631280986
   - trigger: 3
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 

@@ -27,11 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
-  stars:
-  - {x: -1, y: 0}
-  - {x: 2, y: 0}
-  - {x: -1, y: 1}
-  - {x: 2, y: 1}
+  stars: []
   hp: 35
   stats: []
   passives:
@@ -54,6 +50,7 @@ MonoBehaviour:
     - rid: 5861278334631281144
   abilities:
   - trigger: 36
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
