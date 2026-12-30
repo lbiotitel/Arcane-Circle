@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Pvp;
 using RunStates;
 using RunSystem;
+using SettingsSystem;
 using StateMachineSystem;
 using UISystem;
 using UnityEngine;
@@ -34,6 +35,7 @@ namespace OnlineSystem
         private StateMachine machine;
         private Lobby schedule;              // 기존 화면과 상태가 일정을 읽는 용도로만 쓴다
         private RunContext context;
+        private SoundSettings soundSettings;   // 백그라운드 소리 옵션, 방에서 나오면 이 값으로 되돌린다
 
         /// <summary>방과 온라인 상태를 만들어 방 목록부터 돌린다.</summary>
         /// <param name="context">판 묶음</param>
@@ -42,6 +44,7 @@ namespace OnlineSystem
         public override StateMachine CreateStates(RunContext context, Action quit)
         {
             this.context = context;
+            soundSettings = Managers.Settings.Sound;
             PvpServer.Offline = true;
             List<EdictData> edicts = Managers.Resource.GetAll<EdictData>();
             schedule = new Lobby(context, 2, marketRounds, edictRounds, edicts, 0);
@@ -64,11 +67,12 @@ namespace OnlineSystem
             return machine;
         }
 
-        /// <summary>방장이면 봇의 할 일을 진행하고, 남과 겨루거나 대결을 구경하는 동안은 멈춤 메뉴를 열어도 시간이 흐르게 한다.</summary>
+        /// <summary>방장이면 봇의 할 일을 진행하고, 남과 겨루거나 대결을 구경하는 동안은 멈춤 메뉴를 열어도, 방에 있는 동안은 창이 뒤로 가도 게임이 흐르게 한다.</summary>
         private void LateUpdate()
         {
             lobby?.Tick(Time.unscaledDeltaTime);
             if (room.IsOnline || stage.IsPlaying) Time.timeScale = stage.Speed;
+            if (soundSettings != null) Application.runInBackground = room.IsOnline || soundSettings.PlayInBackground;   // 방에서 소리 옵션을 꺼도 게임은 멈추지 않게 매번 맞춘다
         }
 
         /// <summary>게임이 시작되면 참가자 목록과 타임라인을 띄운다.</summary>
@@ -86,10 +90,11 @@ namespace OnlineSystem
             if (lobby.IsStarted) machine.ChangeState<RunEndState>();
         }
 
-        /// <summary>구독을 풀고 서버 연결을 되돌린다.</summary>
+        /// <summary>구독을 풀고 서버 연결과 백그라운드 설정을 되돌린다.</summary>
         private void OnDestroy()
         {
             PvpServer.Offline = false;
+            if (soundSettings != null) Application.runInBackground = soundSettings.PlayInBackground;
             room.OnClosed -= HandleClosed;
             if (lobby != null) lobby.OnStarted -= HandleStarted;
         }
