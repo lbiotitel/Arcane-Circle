@@ -4,6 +4,7 @@
     "references": [
         "Game",
         "Hoon.Editor",
+        "UniTask",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

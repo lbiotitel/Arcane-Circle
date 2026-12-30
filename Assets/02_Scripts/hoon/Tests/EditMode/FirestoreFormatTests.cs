@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+using Rank;
 
 namespace Pvp.Tests
 {
@@ -143,24 +144,72 @@ namespace Pvp.Tests
             Assert.AreEqual("uid_0.1.0_5_3", FirestoreFormat.CastleId(new CastleEntry("uid", "", "0.1.0", 5, 3, 0.5f, "{}")));
         }
 
-        // 한도 문서 날짜는 한국 시간, 앞자리 0 없이 (UTC 15시는 한국 다음 날 0시)
+        // 한도 날짜는 한국 시간, 앞자리 0 없이 (UTC 15시는 한국 다음 날 0시)
         [Test]
-        public void QuotaId_UsesKoreanDate()
+        public void DayOf_UsesKoreanDate()
         {
-            Assert.AreEqual("uid_2026-1-5", FirestoreFormat.QuotaId("uid", new DateTime(2026, 1, 4, 15, 0, 0, DateTimeKind.Utc)));
-            Assert.AreEqual("uid_2026-1-4", FirestoreFormat.QuotaId("uid", new DateTime(2026, 1, 4, 14, 59, 0, DateTimeKind.Utc)));
+            Assert.AreEqual("2026-1-5", FirestoreFormat.DayOf(new DateTime(2026, 1, 4, 15, 0, 0, DateTimeKind.Utc)));
+            Assert.AreEqual("2026-1-4", FirestoreFormat.DayOf(new DateTime(2026, 1, 4, 14, 59, 0, DateTimeKind.Utc)));
         }
 
-        // 한도 쓰기는 필드 없이 count +1과 서버 시각만 바꾼다
+        // 플레이어 문서 쓰기는 모든 칸을 정수로 담고 last를 서버 시각으로 찍는다
         [Test]
-        public void ToQuotaWrite_IncrementsCountAndStampsTime()
+        public void ToPlayerWrite_HasFieldsAndStampsTime()
         {
-            string write = FirestoreFormat.ToQuotaWrite("projects/p/databases/(default)/documents/quota/uid_2026-1-4");
+            string write = FirestoreFormat.ToPlayerWrite("n/players/uid", new PlayerState("2026-1-4", 7, 1, 3, 2));
 
-            StringAssert.Contains("\"name\":\"projects/p/databases/(default)/documents/quota/uid_2026-1-4\"", write);
-            StringAssert.Contains("\"updateMask\":{\"fieldPaths\":[]}", write);
-            StringAssert.Contains("{\"fieldPath\":\"count\",\"increment\":{\"integerValue\":\"1\"}}", write);
-            StringAssert.Contains("{\"fieldPath\":\"last\",\"setToServerValue\":\"REQUEST_TIME\"}", write);
+            Assert.AreEqual("{\"update\":{\"name\":\"n/players/uid\",\"fields\":{\"day\":{\"stringValue\":\"2026-1-4\"},\"count\":{\"integerValue\":\"7\"},"
+                + "\"season\":{\"integerValue\":\"1\"},\"wins\":{\"integerValue\":\"3\"},\"losses\":{\"integerValue\":\"2\"}}},"
+                + "\"updateTransforms\":[{\"fieldPath\":\"last\",\"setToServerValue\":\"REQUEST_TIME\"}]}", write);
+        }
+
+        // 받은 플레이어 문서를 읽는다
+        [Test]
+        public void ParsePlayer_Found_ReadsFields()
+        {
+            PlayerState state = FirestoreFormat.ParsePlayer("[{\"found\":{\"name\":\"n\",\"fields\":{\"day\":{\"stringValue\":\"2026-1-4\"},\"count\":{\"integerValue\":\"7\"},"
+                + "\"season\":{\"integerValue\":\"1\"},\"wins\":{\"integerValue\":\"3\"},\"losses\":{\"integerValue\":\"2\"}}},\"readTime\":\"t\"}]");
+
+            Assert.IsTrue(state.IsSame(new PlayerState("2026-1-4", 7, 1, 3, 2)));
+        }
+
+        // 아직 없는 문서(missing)는 빈 상태, 응답이 없거나 깨졌으면 null
+        [Test]
+        public void ParsePlayer_MissingAndBroken()
+        {
+            Assert.IsTrue(FirestoreFormat.ParsePlayer("[{\"missing\":\"n\",\"readTime\":\"t\"}]").IsSame(new PlayerState("", 0, 0, 0, 0)));
+            Assert.IsNull(FirestoreFormat.ParsePlayer(null));
+            Assert.IsNull(FirestoreFormat.ParsePlayer("not json"));
+        }
+
+        // 이름표 주인을 읽고, 이름표가 없으면 빈 문자열, 실패면 null
+        [Test]
+        public void ParseNicknameOwner_FoundMissingBroken()
+        {
+            Assert.AreEqual("uid1", FirestoreFormat.ParseNicknameOwner("[{\"found\":{\"fields\":{\"uid\":{\"stringValue\":\"uid1\"}}}}]"));
+            Assert.AreEqual("", FirestoreFormat.ParseNicknameOwner("[{\"missing\":\"n\"}]"));
+            Assert.IsNull(FirestoreFormat.ParseNicknameOwner(null));
+        }
+
+        // 티어를 알면 문서에 담고 다시 읽으며, 모르면 칸을 만들지 않는다
+        [Test]
+        public void ToDocument_Tier_RoundTripOrOmitted()
+        {
+            string known = FirestoreFormat.ToDocument(new CastleEntry("abc", "닉", "0.1.0", 3, 4, 0.5f, "{}", ERankTier.Gold));
+            string unknown = FirestoreFormat.ToDocument(new CastleEntry("abc", "닉", "0.1.0", 3, 4, 0.5f, "{}"));
+
+            StringAssert.EndsWith(",\"tier\":{\"integerValue\":\"2\"}}}", known);
+            StringAssert.DoesNotContain("tier", unknown);
+            Assert.AreEqual(ERankTier.Gold, FirestoreFormat.ParseQuery("[{\"document\":" + known + "}]")[0].Tier);
+            Assert.IsNull(FirestoreFormat.ParseQuery("[{\"document\":" + unknown + "}]")[0].Tier);
+        }
+
+        // 티어를 주면 같은 티어만 찾고, 안 주면 티어 조건이 없다
+        [Test]
+        public void ToQuery_Tier_AddsFilterOnlyWhenGiven()
+        {
+            StringAssert.Contains("\"fieldPath\":\"tier\"},\"op\":\"EQUAL\",\"value\":{\"integerValue\":\"5\"}", FirestoreFormat.ToQuery("0.1.0", 3, new[] { 1 }, 0f, 5, ERankTier.Master));
+            StringAssert.DoesNotContain("tier", FirestoreFormat.ToQuery("0.1.0", 3, new[] { 1 }, 0f, 5));
         }
 
         // 배치 쓰기는 이름과 배치 필드를 함께 담는다

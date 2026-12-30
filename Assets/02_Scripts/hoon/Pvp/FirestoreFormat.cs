@@ -1,17 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Rank;
 using UnityEngine;
 
 namespace Pvp
 {
-    // 배치·대결 기록·이름표와 Firestore REST JSON 사이를 바꾼다 (쓰기는 오늘의 한도 문서와 한 묶음)
+    // 배치·대결 기록·이름표와 Firestore REST JSON 사이를 바꾼다 (쓰기는 플레이어 문서와 한 묶음)
     public static class FirestoreFormat
     {
         public const string COLLECTION = "wagons";   // 배치를 쌓는 표 이름
         public const string NICKNAME_COLLECTION = "nicknames";   // 이름#번호 이름표 표, 문서 이름이 키#번호
         public const string DUEL_COLLECTION = "duels";    // 대결 기록 표 (통계용, 계속 쌓인다)
-        public const string QUOTA_COLLECTION = "quota";   // 계정별 하루 쓰기 한도 표, 문서 이름이 uid_한국날짜
+        public const string PLAYER_COLLECTION = "players";   // 하루 쓰기 한도와 진행 중인 도전의 승·패, 문서 이름이 uid
         private const double KST_OFFSET_HOURS = 9d;       // 한도 날짜는 한국 시간 기준 (보안 규칙과 같게)
         private const string EPOCH = "1970-01-01T00:00:00Z";   // 대결 기록을 처음부터 받을 때의 시작 시각
 
@@ -23,14 +24,13 @@ namespace Pvp
             return $"{entry.PlayerId}_{entry.Version}_{entry.Round}_{entry.Trophies}";
         }
 
-        /// <summary>오늘의 한도 문서 이름을 만든다.</summary>
-        /// <param name="uid">플레이어 아이디</param>
+        /// <summary>하루 한도를 세는 한국 날짜를 만든다.</summary>
         /// <param name="utcNow">지금 시각 (UTC)</param>
-        /// <returns>uid_년-월-일 (한국 날짜, 앞자리 0 없음)</returns>
-        public static string QuotaId(string uid, DateTime utcNow)
+        /// <returns>년-월-일 (앞자리 0 없음, 보안 규칙과 같은 모양)</returns>
+        public static string DayOf(DateTime utcNow)
         {
             DateTime kst = utcNow.AddHours(KST_OFFSET_HOURS);
-            return $"{uid}_{kst.Year}-{kst.Month}-{kst.Day}";
+            return $"{kst.Year}-{kst.Month}-{kst.Day}";
         }
 
         /// <summary>여러 쓰기를 한 묶음(commit) 요청 JSON으로 만든다.</summary>
@@ -80,15 +80,73 @@ namespace Pvp
                 + "\"updateTransforms\":[{\"fieldPath\":\"time\",\"setToServerValue\":\"REQUEST_TIME\"}]}";
         }
 
-        /// <summary>오늘의 한도 문서의 count를 1 올리고 last를 서버 시각으로 바꾸는 쓰기 JSON을 만든다 (없으면 count 1로 생긴다).</summary>
+        /// <summary>플레이어 문서를 통째로 쓰는 쓰기 JSON을 만든다 (last는 서버 시각).</summary>
         /// <param name="name">문서 전체 이름</param>
+        /// <param name="state">쓸 상태</param>
         /// <returns>쓰기 JSON</returns>
-        public static string ToQuotaWrite(string name)
+        public static string ToPlayerWrite(string name, PlayerState state)
         {
-            return "{\"update\":{\"name\":" + Quote(name) + ",\"fields\":{}},"
-                + "\"updateMask\":{\"fieldPaths\":[]},"
-                + "\"updateTransforms\":[{\"fieldPath\":\"count\",\"increment\":{\"integerValue\":\"1\"}},"
-                + "{\"fieldPath\":\"last\",\"setToServerValue\":\"REQUEST_TIME\"}]}";
+            return "{\"update\":{\"name\":" + Quote(name) + ",\"fields\":{"
+                + "\"day\":" + StringJson(state.Day)
+                + ",\"count\":" + IntegerJson(state.Count)
+                + ",\"season\":" + IntegerJson(state.Season)
+                + ",\"wins\":" + IntegerJson(state.Wins)
+                + ",\"losses\":" + IntegerJson(state.Losses)
+                + "}},\"updateTransforms\":[{\"fieldPath\":\"last\",\"setToServerValue\":\"REQUEST_TIME\"}]}";
+        }
+
+        /// <summary>문서 하나를 이름으로 받는 요청 JSON을 만든다 (없는 문서도 실패가 아니라 missing으로 온다).</summary>
+        /// <param name="name">문서 전체 이름</param>
+        /// <returns>batchGet 요청 JSON</returns>
+        public static string ToGet(string name)
+        {
+            return "{\"documents\":[" + Quote(name) + "]}";
+        }
+
+        /// <summary>문서 받기 응답에서 플레이어 문서를 읽는다.</summary>
+        /// <param name="response">응답 JSON</param>
+        /// <returns>플레이어 문서(아직 없으면 빈 상태), 응답이 없거나 깨졌으면 null</returns>
+        public static PlayerState ParsePlayer(string response)
+        {
+            FoundItem[] items = ParseFound(response);
+            if (items == null)
+            {
+                return null;
+            }
+            FoundFields fields = items.Length > 0 ? items[0].found?.fields : null;
+            int.TryParse(fields?.count?.integerValue, out int count);
+            int.TryParse(fields?.season?.integerValue, out int season);
+            int.TryParse(fields?.wins?.integerValue, out int wins);
+            int.TryParse(fields?.losses?.integerValue, out int losses);
+            return new PlayerState(fields?.day?.stringValue ?? "", count, season, wins, losses);
+        }
+
+        /// <summary>문서 받기 응답에서 이름표의 주인을 읽는다.</summary>
+        /// <param name="response">응답 JSON</param>
+        /// <returns>주인 아이디(이름표가 없으면 빈 문자열), 응답이 없거나 깨졌으면 null</returns>
+        public static string ParseNicknameOwner(string response)
+        {
+            FoundItem[] items = ParseFound(response);
+            return items == null ? null : items.Length > 0 ? items[0].found?.fields?.uid?.stringValue ?? "" : "";
+        }
+
+        /// <summary>문서 받기(batchGet) 응답을 읽는다.</summary>
+        /// <param name="response">응답 JSON</param>
+        /// <returns>받은 문서들, 응답이 없거나 깨졌으면 null</returns>
+        private static FoundItem[] ParseFound(string response)
+        {
+            if (string.IsNullOrEmpty(response))
+            {
+                return null;
+            }
+            try
+            {
+                return JsonUtility.FromJson<FoundResponse>("{\"items\":" + response + "}").items;
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
         }
 
         /// <summary>배치 한 줄을 Firestore 문서 JSON으로 바꾼다.</summary>
@@ -109,17 +167,19 @@ namespace Pvp
                     json = new StringField { stringValue = entry.Json }
                 }
             };
-            return JsonUtility.ToJson(document);
+            string json = JsonUtility.ToJson(document);
+            return entry.Tier == null ? json : json.Substring(0, json.Length - 2) + ",\"tier\":" + IntegerJson((int)entry.Tier.Value) + "}}";   // 모르는 티어는 칸을 만들지 않는다
         }
 
-        /// <summary>버전·판이 같고 트로피가 목록 안이며 rand가 from 이상인 줄을 rand 순으로 찾는 검색 JSON을 만든다.</summary>
+        /// <summary>버전·판(과 티어)이 같고 트로피가 목록 안이며 rand가 from 이상인 줄을 rand 순으로 찾는 검색 JSON을 만든다.</summary>
         /// <param name="version">게임 버전</param>
         /// <param name="round">판 번호</param>
         /// <param name="trophies">찾을 트로피 값들</param>
         /// <param name="from">rand 시작값</param>
         /// <param name="limit">최대 줄 수</param>
+        /// <param name="tier">찾을 티어, 모두면 null</param>
         /// <returns>runQuery 요청 JSON</returns>
-        public static string ToQuery(string version, int round, IReadOnlyList<int> trophies, float from, int limit)
+        public static string ToQuery(string version, int round, IReadOnlyList<int> trophies, float from, int limit, ERankTier? tier = null)
         {
             List<string> values = new List<string>();
             foreach (int trophy in trophies)
@@ -131,6 +191,10 @@ namespace Pvp
                 Filter("round", "EQUAL", JsonUtility.ToJson(Integer(round))),
                 Filter("trophies", "IN", "{\"arrayValue\":{\"values\":[" + string.Join(",", values) + "]}}"),
                 Filter("rand", "GREATER_THAN_OR_EQUAL", JsonUtility.ToJson(new DoubleField { doubleValue = from })));
+            if (tier != null)
+            {
+                filters += "," + Filter("tier", "EQUAL", IntegerJson((int)tier.Value));
+            }
             return "{\"structuredQuery\":{"
                 + "\"from\":[{\"collectionId\":\"" + COLLECTION + "\"}],"
                 + "\"where\":{\"compositeFilter\":{\"op\":\"AND\",\"filters\":[" + filters + "]}},"
@@ -216,7 +280,7 @@ namespace Pvp
 
             foreach (QueryItem item in parsed.items)
             {
-                Fields fields = item.document.fields;
+                ReadFields fields = item.document.fields;
                 if (fields == null)
                 {
                     continue;   // 결과가 없으면 readTime만 와서 fields가 비어 있다
@@ -225,7 +289,8 @@ namespace Pvp
                 {
                     continue;
                 }
-                entries.Add(new CastleEntry(fields.playerId.stringValue, fields.nickname?.stringValue, fields.version.stringValue, round, trophies, (float)fields.rand.doubleValue, fields.json.stringValue));
+                entries.Add(new CastleEntry(fields.playerId.stringValue, fields.nickname?.stringValue, fields.version.stringValue, round, trophies, (float)fields.rand.doubleValue, fields.json.stringValue,
+                    int.TryParse(fields.tier?.integerValue, out int tier) ? (ERankTier?)tier : null));
             }
             return entries;
         }
@@ -353,10 +418,26 @@ namespace Pvp
         /// <summary>글자를 JSON 문자열(따옴표·이스케이프 포함)로 만든다.</summary>
         /// <param name="text">글자</param>
         /// <returns>JSON 문자열</returns>
-        private static string Quote(string text)
+        internal static string Quote(string text)
         {
             string json = JsonUtility.ToJson(new StringField { stringValue = text });   // {"stringValue":"..."}
             return json.Substring(15, json.Length - 16);
+        }
+
+        /// <summary>글자를 Firestore 글자 값 JSON으로 만든다.</summary>
+        /// <param name="text">글자</param>
+        /// <returns>값 JSON</returns>
+        internal static string StringJson(string text)
+        {
+            return JsonUtility.ToJson(new StringField { stringValue = text });
+        }
+
+        /// <summary>정수를 Firestore 정수 값 JSON으로 만든다.</summary>
+        /// <param name="value">정수</param>
+        /// <returns>값 JSON</returns>
+        internal static string IntegerJson(int value)
+        {
+            return JsonUtility.ToJson(Integer(value));
         }
 
         /// <summary>정수를 Firestore 정수 값(문자열)으로 만든다.</summary>
@@ -372,7 +453,7 @@ namespace Pvp
         /// <param name="op">비교 연산</param>
         /// <param name="valueJson">비교할 값 JSON</param>
         /// <returns>fieldFilter JSON</returns>
-        private static string Filter(string field, string op, string valueJson)
+        internal static string Filter(string field, string op, string valueJson)
         {
             return "{\"fieldFilter\":{\"field\":{\"fieldPath\":\"" + field + "\"},\"op\":\"" + op + "\",\"value\":" + valueJson + "}}";
         }
@@ -409,21 +490,62 @@ namespace Pvp
         }
 
         [Serializable]
+        private class ReadFields : Fields
+        {
+            public IntegerField tier;   // 옛 문서에는 없다
+        }
+
+        [Serializable]
         private class Document
         {
             public Fields fields;
         }
 
         [Serializable]
+        private class ReadDocument
+        {
+            public ReadFields fields;
+        }
+
+        [Serializable]
         private class QueryItem
         {
-            public Document document;
+            public ReadDocument document;
         }
 
         [Serializable]
         private class QueryResponse
         {
             public QueryItem[] items;
+        }
+
+        [Serializable]
+        private class FoundFields
+        {
+            public StringField day;
+            public IntegerField count;
+            public IntegerField season;
+            public IntegerField wins;
+            public IntegerField losses;
+            public StringField uid;
+        }
+
+        [Serializable]
+        private class FoundDocument
+        {
+            public FoundFields fields;
+        }
+
+        [Serializable]
+        private class FoundItem
+        {
+            public FoundDocument found;
+        }
+
+        [Serializable]
+        private class FoundResponse
+        {
+            public FoundItem[] items;
         }
 
         [Serializable]

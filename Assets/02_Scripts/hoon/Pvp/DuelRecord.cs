@@ -16,6 +16,8 @@ namespace Pvp
         public List<double> Damage { get; } = new List<double>();   // PieceIds와 같은 순서, 우리 기물이 준 피해
         public List<string> EnemyPieceIds { get; } = new List<string>();
         public bool Won { get; private set; }
+        public bool Lost { get; private set; }   // 비기면 Won·Lost 모두 false
+        public bool EndsRun => Won && Trophies + 1 >= RunRecord.GOAL_TROPHIES || Lost && Hearts <= 1;   // 이 대결로 도전이 끝났는지
         public float Seconds { get; private set; }
 
         /// <summary>결과를 적용하기 전의 판 상태에서 기록을 만든다.</summary>
@@ -31,6 +33,7 @@ namespace Pvp
                 Faction = context.Faction.ToString(),
                 EnemyFaction = context.Duel.EnemyFaction != null ? context.Duel.EnemyFaction.Faction.ToString() : "",
                 Won = context.Won,
+                Lost = context.Outcome == EDuelOutcome.Lose,
                 Seconds = context.Duel.Clock
             };
             Dictionary<PlacedPart, double> damage = new Dictionary<PlacedPart, double>();

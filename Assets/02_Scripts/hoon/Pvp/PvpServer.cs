@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Rank;
 using UnityEngine;
 using Random = System.Random;
 
@@ -21,6 +22,7 @@ namespace Pvp
         private const string TEMP_NICKNAME_PREFIX = "모험가";
         private const string RESET_AT_KEY = "Pvp.ResetAvailableAt";    // 다음 계정 초기화 가능 시각 (UTC ticks)
         private const int RESET_COOLDOWN_HOURS = 24;
+        private const float WRITE_GAP_SECONDS = 3.2f;   // 보안 규칙의 3초 간격보다 조금 길게
         public const int MIN_NICKNAME_LENGTH = 2;
         public const int MAX_NICKNAME_LENGTH = 12;
 
@@ -29,7 +31,12 @@ namespace Pvp
         private static readonly Random random = new Random();
         private static readonly HashSet<string> facedPlayers = new HashSet<string>();   // 이번 플레이에서 만난 플레이어
         private static readonly HashSet<string> facedEntries = new HashSet<string>();   // 이번 플레이에서 본 배치 (CastleEntry.Key)
+        private static RunLink run = new RunLink();   // 지금 도전
         private static CastleEntry lastOpponent;   // 이번 대결 상대, 서버에서 못 받았으면 null
+
+        // 서버 쓰기는 모두 이 줄로 보낸다, 실패하면 1분쯤 다시 해 본다
+        internal static PvpWriter Writer { get; } = new PvpWriter(ReadPlayer, Commit, WRITE_GAP_SECONDS, 1f, 5f, 15f, 30f);
+        internal static string Today => FirestoreFormat.DayOf(DateTime.UtcNow);
 
         public static string UserId => auth.UserId;   // 로그인 전이면 null
         public static event Action OnNicknameChanged;   // 닉네임을 저장하거나 초기화로 지웠을 때
@@ -41,14 +48,20 @@ namespace Pvp
         public static string DisplayName => Nickname != "" ? Nickname : TemporaryNickname;          // 보여 줄 이름, 둘 다 없으면 ""
         public static DateTime ResetAvailableAt => new DateTime(long.Parse(PlayerPrefs.GetString(RESET_AT_KEY, "0")), DateTimeKind.Utc);   // 이 시각(UTC)부터 계정 초기화 가능
 
-        /// <summary>미리 로그인해 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다, Offline이면 안 한다).</summary>
+        /// <summary>미리 로그인하고 내 RP를 받아 매칭 때 기다리지 않게 한다 (기다리지 않음, 로그인돼 있으면 바로 끝난다, Offline이면 안 한다).</summary>
         public static void SignIn()    
         {
             if (Offline)
             {
                 return;
             }
-            auth.SignIn(CancellationToken.None).Forget();
+            UniTask.Void(async () =>
+            {
+                if (await auth.SignIn(CancellationToken.None))
+                {
+                    await RankServer.Load();
+                }
+            });
         }
 
         /// <summary>닉네임으로 쓸 수 있는지 본다 (앞뒤 공백을 빼고 2~12자, #·/ 없음).</summary>
@@ -85,15 +98,22 @@ namespace Pvp
             OnNicknameChanged?.Invoke();
         }
 
-        /// <summary>새 플레이를 시작한다 (이번 플레이에서 만난 상대 목록을 비운다).</summary>
+        /// <summary>새 도전을 시작한다 (만난 상대 목록을 비우고, 서버에 남은 지난 도전을 정산한 뒤부터 승·패를 센다).</summary>
         public static void BeginRun()
         {
             facedPlayers.Clear();
             facedEntries.Clear();
             lastOpponent = null;
+            RunLink started = new RunLink();
+            run = started;
+            if (Offline)
+            {
+                return;
+            }
+            UniTask.Void(async () => started.IsRanked = await RankServer.Settle(null));
         }
 
-        /// <summary>로그인 정보와 이름표·닉네임을 지우고 새 익명 아이디로 다시 로그인한다 (24시간 동안 다시 못 한다).</summary>
+        /// <summary>로그인 정보와 이름표·닉네임·순위를 지우고 새 익명 아이디로 다시 로그인한다 (24시간 동안 다시 못 한다).</summary>
         /// <param name="done">끝나면 부를 콜백 (로그인 실패여도 부른다)</param>
         public static void ResetAccount(Action done)
         {
@@ -102,13 +122,20 @@ namespace Pvp
                 if (await auth.SignIn(CancellationToken.None))
                 {
                     await ReleaseNickname(Nickname);
+                    await store.Delete(RankFormat.COLLECTION, RankFormat.RankId(RankServer.Season, auth.UserId), auth.IdToken);
                 }
                 auth.SignOut();
+                run = new RunLink();   // 하던 도전은 새 계정의 RP로 세지 않는다
+                Writer.Forget();
+                RankServer.Forget();
                 PlayerPrefs.DeleteKey(NICKNAME_KEY);
                 PlayerPrefs.SetString(RESET_AT_KEY, DateTime.UtcNow.AddHours(RESET_COOLDOWN_HOURS).Ticks.ToString());
                 PlayerPrefs.Save();
                 OnNicknameChanged?.Invoke();
-                await auth.SignIn(CancellationToken.None);
+                if (await auth.SignIn(CancellationToken.None))
+                {
+                    await RankServer.Load();
+                }
                 done?.Invoke();
             });
         }
@@ -128,18 +155,15 @@ namespace Pvp
                 Debug.LogWarning($"[Pvp] 배치가 너무 커서 올리지 않음: {json.Length}자");
                 return;
             }
-            UniTask.Void(async () =>
+            Writer.Enqueue(state =>
             {
-                if (!await auth.SignIn(CancellationToken.None))
-                {
-                    return;
-                }
-                CastleEntry entry = new CastleEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json);
-                await store.WriteCastle(entry, FirestoreFormat.QuotaId(auth.UserId, DateTime.UtcNow), auth.IdToken);
-            });
+                CastleEntry entry = new CastleEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json, RankServer.Mine?.Tier);
+                string write = FirestoreFormat.ToCastleWrite(store.Name(FirestoreFormat.COLLECTION, FirestoreFormat.CastleId(entry)), entry);
+                return UniTask.FromResult(new PvpWrite(state.Touch(Today), write));
+            }).Forget();
         }
 
-        /// <summary>대결 기록을 알리고 통계용으로 서버에 남긴다 (상대는 마지막으로 받은 배치, 실패해도 게임은 계속된다).</summary>
+        /// <summary>대결 기록을 알리고 서버에 남기며 도전의 승·패를 세고, 도전이 끝났으면 RP를 정산한다 (실패해도 게임은 계속된다).</summary>
         /// <param name="record">대결 기록</param>
         public static void RecordDuel(DuelRecord record)
         {
@@ -149,13 +173,20 @@ namespace Pvp
                 return;
             }
             string opponentId = lastOpponent?.PlayerId ?? "";
+            string name = store.Name(FirestoreFormat.DUEL_COLLECTION, Guid.NewGuid().ToString("N"));   // 다시 보내도 같은 기록이 두 번 쌓이지 않게 먼저 정한다
+            RunLink current = run;
             UniTask.Void(async () =>
             {
-                if (!await auth.SignIn(CancellationToken.None))
+                bool isSent = await Writer.Enqueue(state =>
                 {
-                    return;
+                    PlayerState next = current.IsRanked ? state.AddResult(Today, RankServer.Season, record.Won, record.Lost) : state.Touch(Today);
+                    return UniTask.FromResult(new PvpWrite(next, FirestoreFormat.ToDuelWrite(name, record, auth.UserId, opponentId, Application.version)));
+                });
+                current.IsRanked &= isSent;   // 빠진 승패가 있으면 이 도전은 RP로 세지 않는다 (다음 도전 때 포기로 정산)
+                if (current.IsRanked && record.EndsRun)
+                {
+                    await RankServer.Settle(record.Faction);
                 }
-                await store.WriteDuel(record, auth.UserId, opponentId, Application.version, FirestoreFormat.QuotaId(auth.UserId, DateTime.UtcNow), auth.IdToken);
             });
         }
 
@@ -239,6 +270,7 @@ namespace Pvp
                 {
                     await ReleaseNickname(old);
                     SaveNickname(NicknameTag.Join(name, tag));
+                    RankServer.Rename().Forget();
                     return ENicknameResult.Ok;
                 }
             }
@@ -266,7 +298,7 @@ namespace Pvp
             OnNicknameChanged?.Invoke();
         }
 
-        /// <summary>가까운 판부터 트로피 ±2 안을 검색해, 안 만난 플레이어 → 안 본 배치 순으로 고르고 없으면 이미 본 배치라도 고른다.</summary>
+        /// <summary>같은 티어·같은 판 → 모든 티어·같은 판 → 앞뒤 판 순으로 트로피 ±2 안을 검색해, 덜 만난 배치를 고르고 없으면 이미 본 배치라도 고른다.</summary>
         /// <param name="round">판 번호</param>
         /// <param name="trophies">내 트로피 수</param>
         /// <param name="token">시간 초과 취소 토큰</param>
@@ -278,36 +310,44 @@ namespace Pvp
             {
                 return null;
             }
-            CastleEntry fallback = null;   // 다 봤을 때 쓸 가장 가까운 판의 배치
+            List<CastleEntry> seen = new List<CastleEntry>();   // 안 만난 배치가 없을 때 고를 후보, 가까운 검색부터
+            CastleEntry picked = RankServer.Mine != null ? await SearchAsync(round, trophies, RankServer.Mine.Tier, seen, token) : null;
             foreach (int searchRound in OpponentPicker.SearchRounds(round))
             {
-                List<int> range = OpponentPicker.TrophyRange(searchRound, trophies);
-                if (range.Count == 0)
-                {
-                    continue;
-                }
-                // 무작위 지점부터 받고, 꽉 차지 않았으면 처음부터 한 번 더 받아 한 바퀴를 채운다
-                List<CastleEntry> entries = await store.Query(Application.version, searchRound, range, (float)random.NextDouble(), auth.IdToken, token);
-                if (entries.Count < FirestoreClient.LIMIT)
-                {
-                    HashSet<string> keys = new HashSet<string>();
-                    entries.ForEach(entry => keys.Add(entry.Key));
-                    foreach (CastleEntry entry in await store.Query(Application.version, searchRound, range, 0f, auth.IdToken, token))
-                    {
-                        if (keys.Add(entry.Key))
-                        {
-                            entries.Add(entry);
-                        }
-                    }
-                }
-                CastleEntry picked = OpponentPicker.Pick(entries, auth.UserId, trophies, facedPlayers, facedEntries, random);
-                if (picked != null)
-                {
-                    return Face(picked);
-                }
-                fallback ??= OpponentPicker.PickAny(entries, auth.UserId, trophies, random);
+                picked ??= await SearchAsync(searchRound, trophies, null, seen, token);
             }
-            return fallback != null ? Face(fallback) : null;
+            picked ??= seen.Count > 0 ? seen[0] : null;
+            return picked != null ? Face(picked) : null;
+        }
+
+        /// <summary>한 판을 무작위 지점부터 검색하고, 고를 배치가 없으면 처음부터 한 번 더 받아 고른다.</summary>
+        /// <param name="round">찾을 판 번호</param>
+        /// <param name="trophies">내 트로피 수</param>
+        /// <param name="tier">찾을 티어, 모두면 null</param>
+        /// <param name="seen">이미 본 배치뿐이면 그중 하나를 넣을 목록</param>
+        /// <param name="token">시간 초과 취소 토큰</param>
+        /// <returns>덜 만난 배치, 없으면 null</returns>
+        private static async UniTask<CastleEntry> SearchAsync(int round, int trophies, ERankTier? tier, List<CastleEntry> seen, CancellationToken token)
+        {
+            List<int> range = OpponentPicker.TrophyRange(round, trophies);
+            if (range.Count == 0)
+            {
+                return null;
+            }
+            List<CastleEntry> entries = await store.Query(Application.version, round, range, (float)random.NextDouble(), tier, auth.IdToken, token);
+            CastleEntry picked = OpponentPicker.Pick(entries, auth.UserId, trophies, facedPlayers, facedEntries, random);
+            if (picked != null)
+            {
+                return picked;
+            }
+            entries.AddRange(await store.Query(Application.version, round, range, 0f, tier, auth.IdToken, token));
+            picked = OpponentPicker.Pick(entries, auth.UserId, trophies, facedPlayers, facedEntries, random);
+            CastleEntry any = picked == null ? OpponentPicker.PickAny(entries, auth.UserId, trophies, random) : null;
+            if (any != null)
+            {
+                seen.Add(any);
+            }
+            return picked;
         }
 
         /// <summary>고른 배치를 이번 상대로 기억하고 만난 목록에 넣는다.</summary>
@@ -319,6 +359,80 @@ namespace Pvp
             facedPlayers.Add(entry.PlayerId);
             facedEntries.Add(entry.Key);
             return entry.Json;
+        }
+
+        /// <summary>내 플레이어 문서를 받는다.</summary>
+        /// <returns>플레이어 문서, 실패면 null</returns>
+        private static async UniTask<PlayerState> ReadPlayer()
+        {
+            return await auth.SignIn(CancellationToken.None) ? await store.ReadPlayer(auth.UserId, auth.IdToken) : null;
+        }
+
+        /// <summary>쓰기 묶음에 플레이어 문서를 더해 보낸다 (보안 규칙이 한도와 승·패를 검사한다).</summary>
+        /// <param name="write">보낼 묶음</param>
+        /// <returns>성공했는지</returns>
+        private static async UniTask<bool> Commit(PvpWrite write)
+        {
+            if (!await auth.SignIn(CancellationToken.None))
+            {
+                return false;
+            }
+            List<string> writes = new List<string>(write.Writes) { FirestoreFormat.ToPlayerWrite(store.Name(FirestoreFormat.PLAYER_COLLECTION, auth.UserId), write.Next) };
+            return await store.Commit(auth.IdToken, writes.ToArray());
+        }
+
+        /// <summary>내 순위표 줄을 받는다.</summary>
+        /// <param name="season">시즌</param>
+        /// <returns>순위표 줄(아직 없으면 RP 0), 실패면 null</returns>
+        internal static async UniTask<RankEntry> ReadRank(int season)
+        {
+            return await auth.SignIn(CancellationToken.None) ? await store.ReadRank(season, auth.UserId, auth.IdToken) : null;
+        }
+
+        /// <summary>내 순위 문서를 쓰는 쓰기 JSON을 만든다.</summary>
+        /// <param name="season">시즌</param>
+        /// <param name="entry">순위표 줄</param>
+        /// <returns>쓰기 JSON</returns>
+        internal static string ToRankWrite(int season, RankEntry entry)
+        {
+            return RankFormat.ToRankWrite(store.Name(RankFormat.COLLECTION, RankFormat.RankId(season, entry.PlayerId)), season, entry);
+        }
+
+        /// <summary>순위표 위쪽을 받는다.</summary>
+        /// <param name="season">시즌</param>
+        /// <param name="limit">최대 줄 수</param>
+        /// <returns>RP가 높은 순서의 줄들, 실패면 null</returns>
+        internal static async UniTask<List<RankEntry>> QueryTop(int season, int limit)
+        {
+            return await auth.SignIn(CancellationToken.None) ? await store.QueryTop(season, limit, auth.IdToken) : null;
+        }
+
+        /// <summary>RP가 더 높은 플레이어 수를 센다.</summary>
+        /// <param name="season">시즌</param>
+        /// <param name="rp">기준 RP</param>
+        /// <returns>플레이어 수, 실패면 -1</returns>
+        internal static async UniTask<int> CountAbove(int season, int rp)
+        {
+            return await auth.SignIn(CancellationToken.None) ? await store.CountAbove(season, rp, auth.IdToken) : -1;
+        }
+
+        /// <summary>서버에서도 내 것인 닉네임을 구한다 (남의 이름표로 순위를 올리면 규칙이 거부한다).</summary>
+        /// <returns>이름#번호, 등록하지 않았거나 내 것이 아니면 빈 문자열, 확인하지 못했으면 null</returns>
+        internal static async UniTask<string> OwnedNickname()
+        {
+            string nickname = Nickname;
+            if (!NicknameTag.TrySplit(nickname, out string name, out int tag))
+            {
+                return "";
+            }
+            string owner = await store.ReadNicknameOwner(NicknameTag.Join(NicknameTag.BaseKey(name), tag), auth.IdToken);
+            return owner == null ? null : owner == auth.UserId ? nickname : "";
+        }
+
+        // 도전 하나와 서버의 연결: 지난 도전을 정산했고 빠진 승패가 없을 때만 RP로 센다
+        private class RunLink
+        {
+            public bool IsRanked { get; set; }
         }
     }
 }

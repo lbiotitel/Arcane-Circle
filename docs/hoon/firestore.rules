@@ -1,0 +1,180 @@
+rules_version = '2';
+// Firebase 콘솔 > Firestore > 규칙에 그대로 붙여 게시한다. RP 식은 hoon/Rank/RankRules.cs와 같아야 한다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 한국 날짜 "2026-12-19" (서버 시각 기준)
+    function kstDate() {
+      let t = request.time + duration.value(9, 'h');
+      return string(t.year()) + '-' + string(t.month()) + '-' + string(t.day());
+    }
+
+    // 같은 묶음에서 내 플레이어 문서도 함께 고쳤는지
+    function playerTouched() {
+      return existsAfter(/databases/$(database)/documents/players/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/players/$(request.auth.uid)).data.last == request.time;
+    }
+
+    // ---- 옛 버전용 하루 한도 (모두 새 버전을 받으면 quota 부분과 quotaTouched를 지운다)
+    function quotaId() {
+      return request.auth.uid + '_' + kstDate();
+    }
+    function quotaTouched() {
+      return existsAfter(/databases/$(database)/documents/quota/$(quotaId()))
+        && getAfter(/databases/$(database)/documents/quota/$(quotaId())).data.last == request.time;
+    }
+    match /quota/{id} {
+      allow read: if false;
+      allow create: if request.auth != null && id == quotaId()
+        && request.resource.data.keys().hasOnly(['count', 'last'])
+        && request.resource.data.count == 1
+        && request.resource.data.last == request.time;
+      allow update: if request.auth != null && id == quotaId()
+        && request.resource.data.keys().hasOnly(['count', 'last'])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.count <= 600
+        && request.resource.data.last == request.time
+        && request.time > resource.data.last + duration.value(3, 's');
+      allow delete: if false;
+    }
+
+    // ---- 플레이어: 하루 한도와 진행 중인 도전의 승·패
+    match /players/{uid} {
+      function isValid(d) {
+        return d.keys().hasOnly(['day', 'count', 'season', 'wins', 'losses', 'last'])
+          && d.day == kstDate()
+          && d.count is int && d.count <= 600
+          && d.season in [0, 1]
+          && d.wins is int && d.losses is int
+          && d.last == request.time;
+      }
+      // 승이나 패는 한 번에 하나만 늘고, 끝난 도전에는 더할 수 없다
+      function isResult(old, d) {
+        return old.wins < 10 && old.losses < 5
+          && ((d.wins == old.wins + 1 && d.losses == old.losses) || (d.wins == old.wins && d.losses == old.losses + 1));
+      }
+      // 승·패를 비우려면 같은 묶음에서 순위 문서를 정산해야 한다
+      function isCleared(old, d) {
+        return d.wins == 0 && d.losses == 0 && d.season == old.season
+          && getAfter(/databases/$(database)/documents/ranks/$(string(old.season) + '_' + uid)).data.time == request.time;
+      }
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && isValid(request.resource.data)
+        && request.resource.data.count == 1
+        && request.resource.data.wins >= 0 && request.resource.data.losses >= 0
+        && request.resource.data.wins + request.resource.data.losses <= 1;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && isValid(request.resource.data)
+        && request.resource.data.count == (resource.data.day == kstDate() ? resource.data.count + 1 : 1)
+        && request.time > resource.data.last + duration.value(3, 's')
+        && (request.resource.data.season == resource.data.season || resource.data.wins + resource.data.losses == 0)
+        && ((request.resource.data.wins == resource.data.wins && request.resource.data.losses == resource.data.losses)
+            || isResult(resource.data, request.resource.data)
+            || isCleared(resource.data, request.resource.data));
+      allow delete: if false;
+    }
+
+    // ---- 순위: 서버가 센 승·패로 계산한 RP만 받는다
+    match /ranks/{id} {
+      function before() {
+        return get(/databases/$(database)/documents/players/$(request.auth.uid)).data;
+      }
+      function after() {
+        return getAfter(/databases/$(database)/documents/players/$(request.auth.uid)).data;
+      }
+      function fee(rp) {
+        return rp >= 2000 ? 36 : (rp >= 1400 ? 30 : (rp >= 900 ? 24 : (rp >= 500 ? 18 : (rp >= 200 ? 10 : 0))));
+      }
+      function nextRp(rp, wins, losses) {
+        let next = rp + wins * 5 + (wins >= 10 ? 10 + (5 - losses) * 2 : 0) - fee(rp);
+        return next < 0 ? 0 : next;
+      }
+      function isValid(d) {
+        return d.keys().hasOnly(['playerId', 'nickname', 'season', 'rp', 'bestTrophies', 'faction', 'time'])
+          && d.playerId == request.auth.uid
+          && id == string(d.season) + '_' + request.auth.uid
+          && d.faction is string && d.faction.size() <= 20
+          && d.time == request.time
+          && (d.nickname == '' || get(/databases/$(database)/documents/nicknames/$(d.nickname.lower())).data.uid == request.auth.uid);
+      }
+      // 10승이나 5패면 보상을 받고, 아니면 포기라 트로피 0개로 친다
+      function isSettled(rp, best, d) {
+        let run = before();
+        let finished = run.wins >= 10 || run.losses >= 5;
+        return run.wins + run.losses > 0 && run.season == d.season
+          && after().wins == 0 && after().losses == 0
+          && d.rp == (finished ? nextRp(rp, run.wins, run.losses) : nextRp(rp, 0, 5))
+          && d.bestTrophies == (finished && run.wins > best ? run.wins : best);
+      }
+      // 닉네임만 바꿀 때는 RP와 진행 중인 도전이 그대로여야 한다
+      function isRenamed(old, d) {
+        return d.rp == old.rp && d.bestTrophies == old.bestTrophies && d.faction == old.faction
+          && after().wins == before().wins && after().losses == before().losses;
+      }
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isValid(request.resource.data) && playerTouched()
+        && isSettled(0, 0, request.resource.data);
+      allow update: if request.auth != null && isValid(request.resource.data) && playerTouched()
+        && (isSettled(resource.data.rp, resource.data.bestTrophies, request.resource.data)
+            || isRenamed(resource.data, request.resource.data));
+      allow delete: if request.auth != null && resource.data.playerId == request.auth.uid;
+    }
+
+    // ---- 배치
+    match /wagons/{id} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['playerId', 'nickname', 'version', 'round', 'trophies', 'rand', 'json', 'tier'])
+        && (!('nickname' in request.resource.data)
+            || (request.resource.data.nickname is string && request.resource.data.nickname.size() <= 17))
+        && (!('tier' in request.resource.data)
+            || (request.resource.data.tier is int && request.resource.data.tier >= 0 && request.resource.data.tier <= 5))
+        && request.resource.data.playerId == request.auth.uid
+        && request.resource.data.round is int
+        && request.resource.data.trophies is int
+        && request.resource.data.trophies >= 0 && request.resource.data.trophies <= 9
+        && id == request.auth.uid + '_' + request.resource.data.version + '_'
+                 + string(request.resource.data.round) + '_' + string(request.resource.data.trophies)
+        && request.resource.data.rand is float
+        && request.resource.data.json is string
+        && request.resource.data.json.size() <= 32768
+        && (playerTouched() || quotaTouched());
+      allow delete: if false;
+    }
+
+    // ---- 대결 기록 (통계용)
+    match /duels/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['playerId', 'opponentId', 'version', 'round', 'trophies', 'hearts',
+             'faction', 'enemyFaction', 'pieces', 'enemyPieces', 'damage', 'won', 'seconds', 'time'])
+        && request.resource.data.playerId == request.auth.uid
+        && request.resource.data.round is int
+        && request.resource.data.trophies is int
+        && request.resource.data.hearts is int
+        && request.resource.data.pieces is list && request.resource.data.pieces.size() <= 100
+        && request.resource.data.enemyPieces is list && request.resource.data.enemyPieces.size() <= 100
+        && request.resource.data.damage is list && request.resource.data.damage.size() <= 100
+        && request.resource.data.won is bool
+        && request.resource.data.time == request.time
+        && (playerTouched() || quotaTouched());
+      allow update, delete: if false;
+    }
+
+    // ---- 닉네임 이름표
+    match /nicknames/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['key', 'tag', 'name', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.tag is int
+        && request.resource.data.tag >= 1 && request.resource.data.tag <= 9999
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 12
+        && request.resource.data.key == request.resource.data.name.lower()
+        && id == request.resource.data.key + '#' + string(request.resource.data.tag);
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}

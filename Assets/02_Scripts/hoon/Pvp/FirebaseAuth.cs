@@ -28,7 +28,7 @@ namespace Pvp
             this.apiKey = apiKey;
         }
 
-        /// <summary>유효한 출입증이 있게 한다 (저장된 아이디로 갱신, 없거나 실패하면 새 익명 아이디).</summary>
+        /// <summary>유효한 출입증이 있게 한다 (저장된 아이디로 갱신, 없거나 서버에서 사라졌으면 새 익명 아이디).</summary>
         /// <param name="token">기다리기를 그만둘 때 쓰는 취소 토큰 (로그인 자체는 계속된다)</param>
         /// <returns>로그인됐는지</returns>
         public async UniTask<bool> SignIn(CancellationToken token)
@@ -48,7 +48,11 @@ namespace Pvp
             {
                 try
                 {
-                    return PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await Refresh() || await SignUp();
+                    if (PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await Refresh())
+                    {
+                        return true;
+                    }
+                    return !PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await SignUp();   // 연결 문제면 저장된 아이디를 지키고 다음에 다시 한다
                 }
                 finally
                 {
@@ -80,15 +84,26 @@ namespace Pvp
             return true;
         }
 
+        /// <summary>갱신 실패 이유가 저장된 아이디를 다시는 쓸 수 없다는 뜻인지 본다 (막힌 계정과 연결 문제는 아니다).</summary>
+        /// <param name="error">서버가 보낸 실패 내용</param>
+        /// <returns>새 아이디를 받아야 하는지</returns>
+        public static bool IsAccountGone(string error)
+        {
+            return error.Contains("USER_NOT_FOUND") || error.Contains("INVALID_REFRESH_TOKEN") || error.Contains("TOKEN_EXPIRED");
+        }
+
         /// <summary>저장된 갱신 토큰으로 출입증을 새로 받는다.</summary>
         /// <returns>성공했는지</returns>
         private async UniTask<bool> Refresh()
         {
             string body = "grant_type=refresh_token&refresh_token=" + UnityWebRequest.EscapeURL(PlayerPrefs.GetString(REFRESH_TOKEN_KEY));
-            string text = await PvpHttp.Send("https://securetoken.googleapis.com/v1/token?key=" + apiKey, UnityWebRequest.kHttpVerbPOST, body, "application/x-www-form-urlencoded", null, CancellationToken.None);
+            (string text, string error) = await PvpHttp.SendWithError("https://securetoken.googleapis.com/v1/token?key=" + apiKey, UnityWebRequest.kHttpVerbPOST, body, "application/x-www-form-urlencoded", null, CancellationToken.None);
             if (text == null)
             {
-                PlayerPrefs.DeleteKey(REFRESH_TOKEN_KEY);
+                if (IsAccountGone(error))
+                {
+                    PlayerPrefs.DeleteKey(REFRESH_TOKEN_KEY);
+                }
                 return false;
             }
             RefreshResponse response = JsonUtility.FromJson<RefreshResponse>(text);
