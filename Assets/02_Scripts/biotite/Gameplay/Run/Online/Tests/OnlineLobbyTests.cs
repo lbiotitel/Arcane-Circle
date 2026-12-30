@@ -232,6 +232,38 @@ namespace OnlineSystem.Tests
             }
         }
 
+        // 판이 열리면 대결 전부터 서로의 상대를 알고, 그 상대와 그대로 싸운다
+        [Test]
+        public void Opponent_KnownFromRoundStart_AndFought()
+        {
+            Open(MEMBER_COUNT);
+            for (int round = 1; round <= MARKET_ROUND; round++)
+            {
+                List<OnlineMember> opponents = lobbies.ConvertAll(lobby => lobby.Opponent);
+                foreach (OnlineLobby lobby in lobbies) Assert.AreEqual(lobby.Player.Name, LobbyOf(lobby.Opponent).Opponent.Name);
+                while (lobbies[0].Phase != EOnlinePhase.Duel) Step();
+                CollectionAssert.AreEqual(opponents, lobbies.ConvertAll(lobby => lobby.Opponent));
+                while (lobbies[0].Round == round) Step();
+            }
+        }
+
+        // 준비 중에 상대가 나가면 이어받은 봇과 싸우고, 남은 사람이 싸움을 계산한다
+        [Test]
+        public void OpponentLeavesInPrep_FightsBotInstead()
+        {
+            Open(MEMBER_COUNT);
+            PassEdict();
+            OnlineMember opponent = lobbies[0].Opponent;
+            int left = lobbies.IndexOf(LobbyOf(opponent));
+            server.Drop((ulong)left);
+            lobbies.RemoveAt(left);
+            lobbies.ForEach(Submit);
+            Assert.AreEqual(EOnlinePhase.Duel, lobbies[0].Phase);
+            Assert.AreSame(opponent, lobbies[0].Opponent);
+            Assert.IsTrue(opponent.IsBot);
+            Assert.AreSame(lobbies[0].Player, lobbies[0].FindMatch(lobbies[0].Player).Runner);
+        }
+
         // 짓는 중에 보낸 배치와 봇이 지은 배치를 대진 전에 모두가 볼 수 있다
         [Test]
         public void ShareCastle_EveryoneSeesBeforePairing()

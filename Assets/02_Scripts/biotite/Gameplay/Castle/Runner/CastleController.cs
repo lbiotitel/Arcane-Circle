@@ -14,7 +14,6 @@ namespace CastleSystem
         public Transform ModelRoot => modelRoot;
         public CastleAnimationController Animation { get; private set; }   // 기물 연출
         private CastleVisualData visual;            // 두 성이 함께 쓰는 연출·병사 프리팹
-        private RageFlames rageFlames;   // 이 성의 병사들이 함께 뿜는 불꽃
 
         private FactionData faction;               // 성을 지을 종족, 땅과 왕성을 정한다
         private GroundBuilder ground;              // 지금 깐 땅, 아직 안 깔았으면 null
@@ -55,7 +54,6 @@ namespace CastleSystem
         {
             DuelEventQueue = duelEventQueue;
             visual = Managers.Resource.Get<CastleVisualData>(Defines.Resource.Data.CASTLE_VISUAL);
-            rageFlames = Instantiate(visual.RageFlames, transform);
             Animation = new CastleAnimationController(visual);
             Castle.JoinDuel(duelEventQueue, side);
             CombatStats = new CastleCombatStats(Castle);
@@ -175,12 +173,10 @@ namespace CastleSystem
 
         #region 싸움
 
-        /// <summary>줄 설 병사를 내보내고 쓰러진 병사를 치우며, 불타는 병사의 불꽃을 낸다.</summary>
+        /// <summary>줄 설 병사를 내보내고 쓰러진 병사를 치운다.</summary>
         private void Update()
         {
-            if (Army == null) return;
-            Army.Tick();
-            rageFlames.Tick(Army);
+            Army?.Tick();
         }
 
         /// <summary>능력의 폭발 VFX를 틀고 잠시 뒤 치운다.</summary>

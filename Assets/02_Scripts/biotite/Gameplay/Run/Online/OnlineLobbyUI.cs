@@ -14,6 +14,9 @@ namespace OnlineSystem
         [SerializeField] private TMP_Text statusText;
         [SerializeField] private TMP_Text watchText;   // 구경하는 사람이나 대결 결과
 
+        [SerializeField] private Sprite nextIcon;      // 다음에 싸울 상대
+        [SerializeField] private Sprite watchIcon;     // 보고 있는 사람
+
         private RoomSlotList slots;
         private List<OnlineMember> shown;   // 칸 순서대로 보이는 사람
         private OnlineLobby lobby;
@@ -69,13 +72,16 @@ namespace OnlineSystem
         /// <returns>칸 내용</returns>
         private RoomSlot ToSlot(OnlineMember member)
         {
-            string watching = member == watched ? "보는 중" : string.Empty;
+            bool isNext = member == lobby.Opponent && lobby.Phase < EOnlinePhase.Duel;
+            Sprite mark = isNext ? nextIcon : null;
+            if (member == watched) mark = watchIcon;
             return new RoomSlot
             {
                 Faction = member.Context.FactionOf(member.Context.Faction),
                 Title = member.Name,
                 Detail = string.Join(" · ", member.Edicts.Select(edict => edict.DisplayName)),
-                State = member.IsAlive ? watching : $"{member.Rank}위",
+                State = member.IsAlive ? string.Empty : $"{member.Rank}위",
+                Mark = mark,
                 PipCount = member.Hearts,
                 IsMine = member == lobby.Player,
                 IsFaded = !member.IsAlive

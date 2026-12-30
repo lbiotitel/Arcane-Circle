@@ -81,8 +81,8 @@ namespace OnlineSystem
         private readonly List<OnlineMember> members = new List<OnlineMember>();
         public IReadOnlyList<OnlineMember> Members => members;
         public OnlineMember Player { get; private set; }     // 나, 시작 전이면 null
-        public OnlineMember Opponent { get; private set; }   // 이번 판 내 상대
-        public CastleSnapshot OpponentCastle { get; private set; }   // 상대 배치, 대진 전이면 null
+        public OnlineMember Opponent { get; private set; }   // 이번 판 내 상대, 판이 열릴 때 정해진다
+        public CastleSnapshot OpponentCastle { get; private set; }   // 상대 배치, 대결 전이면 null
 
         public EOnlinePhase Phase { get; private set; }
         public int Round { get; private set; } = 1;
@@ -104,6 +104,7 @@ namespace OnlineSystem
         private readonly HashSet<int> ready = new HashSet<int>();          // 이번 단계를 마친 사람
         private readonly Random random = new Random();
         private readonly Dictionary<int, int> watching = new Dictionary<int, int>();   // 구경하는 사람과 그 대진 번호
+        private List<int> draw;     // 이번 판 대진: 대진마다 홈·원정·복사본 여부
         private IRunBot bot;
         private float clock;        // 단계나 차례가 바뀐 뒤로 흐른 시간 (초)
         private float botSeconds;   // 이번 판에 봇끼리의 대결이 끝나는 시간 (초)
@@ -163,7 +164,7 @@ namespace OnlineSystem
                 start.guests.Add(new RoomGuest { name = $"{faction.DisplayName} 봇", faction = faction.Faction, isBot = true });
             }
             link.Broadcast(start);
-            OpenPhase(edictRounds.Contains(Round) ? EOnlinePhase.Edict : marketRounds.Contains(Round) ? EOnlinePhase.Market : EOnlinePhase.Prep);
+            OpenRound();
         }
 
         /// <summary>확정된 사람으로 방을 채운다, 내가 빠졌으면 시작하지 않는다.</summary>
@@ -339,6 +340,9 @@ namespace OnlineSystem
                 case ERoomMessage.Build:
                     See(message.member, JsonUtility.FromJson<CastleSnapshot>(message.text));
                     break;
+                case ERoomMessage.Draw:
+                    ApplyDraw(message.numbers);
+                    break;
                 case ERoomMessage.Pairs:
                     ApplyPairs(message.numbers);
                     break;
@@ -368,20 +372,28 @@ namespace OnlineSystem
             OpponentCastle = null;
             Array.Clear(castles, 0, castles.Length);
             if (phase == EOnlinePhase.Market) Market = new Market(members.Where(member => member.IsAlive), pieces, player.Map, round, new Random(unchecked(seed + round)));
+            OnChanged?.Invoke();
         }
 
         /// <summary>대진을 적고 내 상대를 찾는다.</summary>
         /// <param name="numbers">대진마다 홈·원정·복사본 여부</param>
-        private void ApplyPairs(IReadOnlyList<int> numbers)
+        private void ApplyDraw(IReadOnlyList<int> numbers)
         {
             matches.Clear();
             watching.Clear();
             for (int i = 0; i < numbers.Count; i += NUMBERS_PER_MATCH) matches.Add(new OnlineMatch(members[numbers[i]], members[numbers[i + 1]], numbers[i + 2] == 1));
-            Phase = EOnlinePhase.Duel;
             OnlineMatch mine = FindMatch(Player);
-            if (mine == null) return;
-            Opponent = mine.Home == Player ? mine.Away : mine.Home;
-            OpponentCastle = castles[members.IndexOf(Opponent)];
+            Opponent = mine?.Home == Player ? mine.Away : mine?.Home;
+        }
+
+        /// <summary>대결을 시작하고 상대 배치를 꺼낸다, 준비 중에 나간 사람이 있을 수 있어 대진을 다시 적는다.</summary>
+        /// <param name="numbers">대진마다 홈·원정·복사본 여부</param>
+        private void ApplyPairs(IReadOnlyList<int> numbers)
+        {
+            ApplyDraw(numbers);
+            Phase = EOnlinePhase.Duel;
+            if (Opponent != null) OpponentCastle = castles[members.IndexOf(Opponent)];
+            OnChanged?.Invoke();
         }
 
         /// <summary>대진의 결과를 적고 내 대진이면 내 쪽 결과로 바꾼다.</summary>
@@ -575,14 +587,21 @@ namespace OnlineSystem
             }
             if (!isAnyone) return;
             if (Phase == EOnlinePhase.Edict) OpenPhase(EOnlinePhase.Prep);
-            else if (Phase == EOnlinePhase.Prep) Pair();
+            else if (Phase == EOnlinePhase.Prep) StartDuel();
             else if (Phase == EOnlinePhase.Result) OpenNextRound();
         }
 
-        /// <summary>다음 판을 칙령·시장·준비 가운데 맞는 단계로 연다.</summary>
+        /// <summary>다음 판으로 넘긴다.</summary>
         private void OpenNextRound()
         {
             Round++;
+            OpenRound();
+        }
+
+        /// <summary>이번 판의 대진을 먼저 알리고 칙령·시장·준비 가운데 맞는 단계로 연다.</summary>
+        private void OpenRound()
+        {
+            Draw();
             if (edictRounds.Contains(Round)) OpenPhase(EOnlinePhase.Edict);
             else if (marketRounds.Contains(Round)) OpenPhase(EOnlinePhase.Market);
             else OpenPhase(EOnlinePhase.Prep);
@@ -640,8 +659,22 @@ namespace OnlineSystem
 
         #region 방장: 대진
 
-        /// <summary>아직 짓지 않은 봇이 마저 짓게 하고, 모두의 배치와 대진을 뿌린다.</summary>
-        private void Pair()
+        /// <summary>이번 판의 대진을 뽑아 뿌린다.</summary>
+        private void Draw()
+        {
+            draw = DrawPairs(Enumerable.Range(0, members.Count).Where(i => members[i].IsAlive).ToList());
+            for (int i = 0; i < draw.Count; i += NUMBERS_PER_MATCH)
+            {
+                OnlineMember home = members[draw[i]];
+                OnlineMember away = members[draw[i + 1]];
+                home.LastOpponent = away;
+                if (draw[i + 2] == 0) away.LastOpponent = home;
+            }
+            link.Broadcast(new RoomMessage { kind = ERoomMessage.Draw, numbers = draw });
+        }
+
+        /// <summary>아직 짓지 않은 봇이 마저 짓게 하고, 모두의 배치를 뿌려 뽑아 둔 대진으로 대결을 시작한다.</summary>
+        private void StartDuel()
         {
             for (int i = 0; i < members.Count; i++)
             {
@@ -652,18 +685,9 @@ namespace OnlineSystem
                 if (members[i].IsBot) golds[i] = (int)members[i].Context.Wallet.Get(ECurrencyType.Gold);
                 link.Broadcast(new RoomMessage { kind = ERoomMessage.Castle, member = i, value = golds[i], text = JsonUtility.ToJson(castles[i]) });
             }
-            List<int> alive = Enumerable.Range(0, members.Count).Where(i => members[i].IsAlive).ToList();
-            List<int> numbers = DrawPairs(alive);
-            for (int i = 0; i < numbers.Count; i += NUMBERS_PER_MATCH)
-            {
-                OnlineMember home = members[numbers[i]];
-                OnlineMember away = members[numbers[i + 1]];
-                home.LastOpponent = away;
-                if (numbers[i + 2] == 0) away.LastOpponent = home;
-            }
             clock = 0f;
             botSeconds = Mathf.Lerp(MIN_BOT_DUEL, MAX_BOT_DUEL, (float)random.NextDouble());
-            link.Broadcast(new RoomMessage { kind = ERoomMessage.Pairs, numbers = numbers });
+            link.Broadcast(new RoomMessage { kind = ERoomMessage.Pairs, numbers = draw });
         }
 
         /// <summary>둘씩 짝짓는다, 되도록 지난 상대를 피하고 한 명이 남으면 다른 사람의 복사본과 붙인다.</summary>
