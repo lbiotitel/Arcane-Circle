@@ -13,7 +13,7 @@ namespace PvpStats
     {
         public const string EXE_PATH = "Builds/SimBuild/ArcaneSim.exe";   // Library 안에는 빌드할 수 없어 git 제외 폴더인 Builds에 둔다
         private const string DEFINE = "ARCANE_SIM";
-        private const string PRODUCT_NAME = "Arcane Circle Sim";
+        private const string PRODUCT_NAME = "No King Left Sim";
 
         public static bool Exists => File.Exists(EXE_PATH);
         public static string BuiltAt => Exists ? File.GetLastWriteTime(EXE_PATH).ToString("MM-dd HH:mm") : "";   // 마지막 빌드 시각, 없으면 ""
