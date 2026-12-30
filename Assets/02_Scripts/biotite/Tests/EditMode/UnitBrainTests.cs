@@ -177,6 +177,18 @@ namespace RunSystem.Tests
             Assert.IsTrue(self.IsDead);
         }
 
+        // 성벽에 주는 피해는 성벽을 때릴 때만 곱한다
+        [TestCase(true, 2d)]
+        [TestCase(false, 1d)]
+        public void TryAttack_WallDamage_AppliesToWallOnly(bool isWall, double expected)
+        {
+            ITargetable target = isWall ? AddWall(NEAR) : AddRival(NEAR, false);
+            self.Stats.AddModifier(new StatModifier(EStatType.WallDamage, EStatModType.PercentAdd, 1d), this);
+            attacker.TryAttack(target, false);
+            MethodInfo getMultiplier = typeof(UnitAttacker).GetMethod("GetMultiplier", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.AreEqual(expected, (double)getMultiplier.Invoke(attacker, null), 0.0001d);
+        }
+
         // 움직일 병사와 그 행동 고르기를 새로 만든다
         private void Build(bool isFlying)
         {

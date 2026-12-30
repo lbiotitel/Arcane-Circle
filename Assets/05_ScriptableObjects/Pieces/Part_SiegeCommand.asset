@@ -38,7 +38,7 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 4
+  - trigger: 42
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
@@ -46,7 +46,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 60
+    every: 20
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -99,7 +99,7 @@ MonoBehaviour:
     delay: 0
     repeats: 0
     targetArea: 5
-    targetKinds: 01000000
+    targetKinds: 0100000008000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0

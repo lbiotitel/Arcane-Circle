@@ -14,6 +14,9 @@ namespace CastleSystem
 
         [SerializeField] private RageFlames rageFlames;   // 대결이 길어지면 병사들이 뿜는 불꽃
 
+        [SerializeField] private ParticleSystem wallSpark;   // 성벽이 맞은 자리에서 튀는 불꽃
+        [SerializeField] private ParticleSystem wallDust;    // 성벽이 한 단계 무너질 때 이는 먼지
+
         public Material BuildMaterial => buildMaterial;
 
         public Unit UnitPrefab => unitPrefab;
@@ -21,5 +24,8 @@ namespace CastleSystem
         public BlessingOrb BlessingOrb => blessingOrb;
 
         public RageFlames RageFlames => rageFlames;
+
+        public ParticleSystem WallSpark => wallSpark;
+        public ParticleSystem WallDust => wallDust;
     }
 }

@@ -70,6 +70,10 @@ MonoBehaviour:
     tile: {fileID: 7197742341318661158, guid: 8f42128021f7c5c40aaf6590dfa8f6d0, type: 3}
   royalCastle: {fileID: 6283909097500852463, guid: 91e3d85bb45683440a602cb7d27cfb8f, type: 3}
   royalWall: {fileID: 192666864713890078, guid: 0df327715b64384419ee76abc5204531, type: 3}
+  royalWallDamages:
+  - {fileID: 3700816533603415894, guid: 0008c8283cc746a41b6147433fd47a52, type: 3}
+  - {fileID: 4559143568436059611, guid: 0a56434e98dec9f49a84ed80a7c289da, type: 3}
+  - {fileID: 509006433614788455, guid: 18170767a9913684994207bd8fe7814e, type: 3}
   theme: {fileID: 11400000, guid: 53604db8a1587444ab9acfcc63c4ebc7, type: 2}
   references:
     version: 2

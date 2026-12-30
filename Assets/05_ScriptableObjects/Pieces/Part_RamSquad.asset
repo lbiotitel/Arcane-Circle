@@ -31,24 +31,7 @@ MonoBehaviour:
   stars: []
   hp: 35
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631280998
+  passives: []
   abilities:
   - trigger: 34
     isForReinforced: 0
@@ -100,17 +83,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631280998
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        condition: 4
-        status: 0
-        count: 1
-        stat:
-          type: 7
-          modType: 1
-          value: 0.6
-        max: 0
     - rid: 5861278334631280999
       type: {class: PushEffect, ns: CastleSystem, asm: Game}
       data:

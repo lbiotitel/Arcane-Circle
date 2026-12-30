@@ -39,5 +39,6 @@ namespace CastleSystem
         SquadLost,       // 막사가 내보낸 병사가 모두 쓰러짐
         DuelEnded,       // 대결이 끝남 (남은 병사를 치우기 전)
         Reinforced,      // 막사의 지원군 병사가 나옴
+        WallHit,         // 막사의 병사가 상대 성벽을 때림
     }
 }

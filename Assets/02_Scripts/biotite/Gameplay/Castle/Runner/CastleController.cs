@@ -82,7 +82,7 @@ namespace CastleSystem
             if (royalCastle != null) Destroy(royalCastle.gameObject);
             royalCastle = faction.RoyalCastle != null ? Instantiate(faction.RoyalCastle, modelRoot).transform : null;
             if (royalWall != null) Destroy(royalWall.Model.gameObject);
-            royalWall = new RoyalWall(faction.RoyalWall, modelRoot, Castle);
+            royalWall = new RoyalWall(faction, modelRoot, Castle, visual);
             Castle.SetWall(royalWall.Spots);
         }
 
@@ -246,7 +246,10 @@ namespace CastleSystem
         /// <summary>성벽 체력이 바뀌면 기물이 그을린 정도를 맞춘다.</summary>
         private void HandleHpChanged()
         {
-            if (Layout != null && Castle.MaxHp > 0d) Animation.SetScorch((float)(Castle.Hp / Castle.MaxHp));
+            if (Layout == null || Castle.MaxHp <= 0d) return;
+            float hpRatio = (float)(Castle.Hp / Castle.MaxHp);
+            Animation.SetScorch(hpRatio);
+            royalWall.ShowDamage(hpRatio);
         }
 
         /// <summary>막사의 병사가 맞았음을 알린다.</summary>

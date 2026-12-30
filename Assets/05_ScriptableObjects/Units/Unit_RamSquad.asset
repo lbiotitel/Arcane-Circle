@@ -70,3 +70,6 @@ MonoBehaviour:
   - type: 19
     modType: 1
     value: -0.2
+  - type: 69
+    modType: 1
+    value: 1

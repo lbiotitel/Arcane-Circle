@@ -35,8 +35,8 @@ MonoBehaviour:
   hp: 60
   stats: []
   passives:
-  - area: 4
-    kinds: 
+  - area: 5
+    kinds: 08000000
     tags: 
     grades: 
     nameKey: 
@@ -51,7 +51,7 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278334631280942
+    - rid: 5861278367140282492
   abilities:
   - trigger: 1
     isForReinforced: 0
@@ -123,17 +123,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631280942
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        condition: 2
-        status: 0
-        count: 1
-        stat:
-          type: 7
-          modType: 1
-          value: 1
-        max: 0
     - rid: 5861278334631280943
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
@@ -168,3 +157,14 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
+    - rid: 5861278367140282492
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        stat:
+          type: 69
+          modType: 1
+          value: 0.5
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

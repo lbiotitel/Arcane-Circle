@@ -302,13 +302,14 @@ namespace RunSystem
             PlayHitSound(result);
         }
 
-        /// <summary>성벽을 때린 병사의 흡혈을 처리하고, 적 성벽이면 준 피해를 모은다.</summary>
+        /// <summary>성벽을 때린 병사의 흡혈을 처리하고 때린 것을 알리며, 적 성벽이면 준 피해를 모은다.</summary>
         /// <param name="wall">맞은 성</param>
         /// <param name="result">받은 피해</param>
         private void HandleWallDamaged(Entity wall, DamageResult result)
         {
             if (result.Attacker is Unit dealer) dealer.Leech(result.Amount);
             if (wall == enemyCastle) Record(result);
+            RaiseWallHit(wall == enemyCastle ? EDuelSide.Player : EDuelSide.Enemy, result);
             PlayHitSound(result);
         }
 
@@ -367,6 +368,16 @@ namespace RunSystem
             DealThorns(hurtSide, target, dealer);
         }
 
+
+        /// <summary>막사의 병사가 상대 성벽을 직접 때린 것을 알린다 (능력으로 부른 병사와 매혹된 병사는 세지 않는다).</summary>
+        /// <param name="side">때린 편</param>
+        /// <param name="result">피해 결과</param>
+        private void RaiseWallHit(EDuelSide side, DamageResult result)
+        {
+            if (result.HitWeight <= 0 || result.Attacker is not Unit dealer) return;
+            if (!Owns(side == EDuelSide.Player ? playerCastleController : enemyCastleController, dealer.Part)) return;
+            if (dealer.Data == dealer.EffectAccount.UnitData) duelEventQueue.Enqueue(new DuelEvent(ETrigger.WallHit, side, dealer.Part, dealer.Position, unit: dealer));
+        }
 
         /// <summary>그 성에 놓인 기물인지 확인한다 (매혹된 병사가 같은 편과 싸운 것을 가려낸다).</summary>
         /// <param name="castleController">성 모형</param>

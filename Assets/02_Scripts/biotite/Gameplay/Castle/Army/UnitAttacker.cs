@@ -69,13 +69,14 @@ namespace CastleSystem
             if (strikes.Count < MAX_STRIKES) strikes.Enqueue(multiplier);
         }
 
-        /// <summary>이번 공격과 병사·막사의 스탯, 불타는 정도로 피해 배율을 구한다.</summary>
+        /// <summary>이번 공격과 병사·막사의 스탯, 불타는 정도로 피해 배율을 구하고 성벽이면 성벽 피해를 곱한다.</summary>
         /// <returns>피해 배율</returns>
         private double GetMultiplier()
         {
             double owner = self.OwnerBody != null ? self.OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d;
             double rage = self.Army != null ? self.Army.Rage : 1d;
-            return attackDraft.Get(EStatType.Damage, 1d) * self.Stats.GetValue(EStatType.DamageDealt) * owner * rage;
+            double wall = attackDraft.Target is WallSpot ? self.Stats.GetValue(EStatType.WallDamage) : 1d;
+            return attackDraft.Get(EStatType.Damage, 1d) * self.Stats.GetValue(EStatType.DamageDealt) * owner * rage * wall;
         }
     }
 }

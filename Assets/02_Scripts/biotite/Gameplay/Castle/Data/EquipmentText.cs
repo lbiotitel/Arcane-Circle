@@ -26,6 +26,7 @@ namespace CastleSystem
             { EStatType.Evasion, "회피" },
             { EStatType.ActionSpeed, "속도" },
             { EStatType.DamageDealt, "주는 피해" },
+            { EStatType.WallDamage, "성벽에 주는 피해" },
             { EStatType.DamageTaken, "받는 피해" },
             { EStatType.RangedTaken, "받는 원거리 피해" },
             { EStatType.HealTaken, "받는 회복" },

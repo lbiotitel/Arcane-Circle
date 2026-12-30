@@ -93,6 +93,8 @@ namespace CastleSystem
                     return $"{who}공격{times}";
                 case ETrigger.Hit:
                     return $"{who}{(ability.IsStatusFiltered ? $"{status} 걸린 적 " : string.Empty)}명중{times}";
+                case ETrigger.WallHit:
+                    return $"{who}적 성벽 명중{times}";
                 case ETrigger.StatusApplied:
                     return $"{(isSelf ? "직접 " : isAll && !isFiltered ? string.Empty : who)}{status}{(times.Length > 0 ? times : " 부여")}";
                 case ETrigger.Struck:
