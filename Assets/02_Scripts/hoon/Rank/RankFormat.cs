@@ -39,10 +39,13 @@ namespace Rank
         /// <summary>한 시즌에서 RP가 0보다 큰 줄을 높은 순으로 찾는 검색 JSON을 만든다.</summary>
         /// <param name="season">시즌</param>
         /// <param name="limit">최대 줄 수</param>
+        /// <param name="after">이 줄 다음부터 찾는다, 처음부터면 null</param>
+        /// <param name="afterName">after의 문서 전체 이름 (RP가 같은 줄끼리는 문서 이름 순서다)</param>
         /// <returns>runQuery 요청 JSON</returns>
-        public static string ToTopQuery(int season, int limit)
+        public static string ToTopQuery(int season, int limit, RankEntry after, string afterName)
         {
-            return "{\"structuredQuery\":{" + Above(season, 0) + ",\"limit\":" + limit + "}}";
+            string start = after == null ? "" : ",\"startAt\":{\"values\":[" + FirestoreFormat.IntegerJson(after.Rp) + ",{\"referenceValue\":" + FirestoreFormat.Quote(afterName) + "}],\"before\":false}";
+            return "{\"structuredQuery\":{" + Above(season, 0) + start + ",\"limit\":" + limit + "}}";
         }
 
         /// <summary>한 시즌에서 RP가 더 높은 줄 수를 세는 JSON을 만든다.</summary>
@@ -104,7 +107,7 @@ namespace Rank
                 + "\"where\":{\"compositeFilter\":{\"op\":\"AND\",\"filters\":["
                 + FirestoreFormat.Filter("season", "EQUAL", FirestoreFormat.IntegerJson(season)) + ","
                 + FirestoreFormat.Filter("rp", "GREATER_THAN", FirestoreFormat.IntegerJson(rp)) + "]}},"
-                + "\"orderBy\":[{\"field\":{\"fieldPath\":\"rp\"},\"direction\":\"DESCENDING\"}]";
+                + "\"orderBy\":[{\"field\":{\"fieldPath\":\"rp\"},\"direction\":\"DESCENDING\"},{\"field\":{\"fieldPath\":\"__name__\"},\"direction\":\"DESCENDING\"}]";
         }
 
         /// <summary>배열 응답을 객체로 감싸 읽는다.</summary>

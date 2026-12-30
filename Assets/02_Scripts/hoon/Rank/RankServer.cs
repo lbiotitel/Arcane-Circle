@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Cysharp.Threading.Tasks;
 using Pvp;
 using UnityEngine;
@@ -11,12 +12,11 @@ namespace Rank
     {
         public const int SEASON = 1;              // 규칙이 크게 바뀌면 올려서 순위를 새로 시작한다
         private const int EDITOR_SEASON = 0;      // 에디터 Play는 실제 순위와 섞이지 않게 따로 쌓는다
-        private const double TOP_CACHE_HOURS = 1d;   // 순위표를 다시 받기까지의 시간
 
-        private static List<RankEntry> top;   // 마지막으로 받은 순위표
-        private static int topCount;          // 그때 몇 등까지 물었는지
+        private static RankCache top;   // 받아 둔 순위표, 아직 파일에서 안 읽었으면 null
 
-        public static DateTime TopUpdatedAt { get; private set; }   // 순위표를 마지막으로 받은 시각 (UTC)
+        private static string TopPath => Path.Combine(Application.persistentDataPath, Application.isEditor ? "ranks_editor.json" : "ranks.json");
+        public static DateTime TopUpdatedAt => top.UpdatedAt;   // 순위표를 마지막으로 받은 시각 (UTC), FetchTop 뒤에 읽는다
         public static RankEntry Mine { get; private set; }   // 지금 시즌의 내 줄, 아직 못 받았으면 null
         public static event Action OnMineChanged;
         public static int Season => Application.isEditor ? EDITOR_SEASON : SEASON;
@@ -45,27 +45,39 @@ namespace Rank
             return PvpServer.Writer.Enqueue(state => state.IsRunning ? BuildSettle(state, faction) : UniTask.FromResult<PvpWrite>(null));
         }
 
-        /// <summary>순위표 위쪽을 받는다 (한 시간 안에 그만큼 받은 것이 있으면 다시 쓴다).</summary>
-        /// <param name="count">몇 등까지 받을지</param>
+        /// <summary>순위표 위쪽을 받는다 (한 시간 안에 받은 줄은 다시 쓰고 모자란 줄만 이어 받는다).</summary>
+        /// <param name="count">몇 줄까지 받을지</param>
         /// <param name="done">RP가 높은 순서의 줄들을 받을 콜백, 실패면 null</param>
         public static void FetchTop(int count, Action<List<RankEntry>> done)
         {
-            if (top != null && topCount >= count && DateTime.UtcNow < TopUpdatedAt.AddHours(TOP_CACHE_HOURS))
-            {
-                done(top.GetRange(0, Math.Min(count, top.Count)));
-                return;
-            }
             UniTask.Void(async () =>
             {
-                List<RankEntry> entries = await PvpServer.QueryTop(Season, count);
-                if (entries != null)
+                top ??= RankCache.Load(TopPath);
+                RankCache known = top;
+                bool isFresh = known.IsFresh(Season, DateTime.UtcNow);
+                int missing = isFresh ? count - known.Entries.Count : count;
+                if (!isFresh || missing > 0 && !known.IsEnd)
                 {
-                    top = entries;
-                    topCount = count;
-                    TopUpdatedAt = DateTime.UtcNow;
+                    List<RankEntry> more = await PvpServer.QueryTop(Season, missing, isFresh && known.Entries.Count > 0 ? known.Entries[known.Entries.Count - 1] : null);
+                    if (more == null)
+                    {
+                        done(null);
+                        return;
+                    }
+                    bool isEnd = more.Count < missing;
+                    known = isFresh ? known.Joined(more, isEnd) : RankCache.Create(Season, DateTime.UtcNow, more, isEnd);
+                    top = known;
+                    top.Save(TopPath);
                 }
-                done(entries);
+                done(known.Entries.GetRange(0, Math.Min(count, known.Entries.Count)));
             });
+        }
+
+        /// <summary>순위에 오른(RP가 0보다 큰) 사람 수를 받는다.</summary>
+        /// <param name="done">사람 수를 받을 콜백, 실패면 -1</param>
+        public static void FetchPlayerCount(Action<int> done)
+        {
+            UniTask.Void(async () => done(await PvpServer.CountAbove(Season, 0)));
         }
 
         /// <summary>내 순위를 받는다 (나보다 RP가 높은 사람 수 + 1).</summary>

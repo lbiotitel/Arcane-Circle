@@ -34,13 +34,23 @@ namespace Rank.Tests
         [Test]
         public void ToTopQuery_SeasonFilterAndRpOrder()
         {
-            string query = RankFormat.ToTopQuery(1, 50);
+            string query = RankFormat.ToTopQuery(1, 50, null, null);
 
             StringAssert.Contains("\"collectionId\":\"ranks\"", query);
             StringAssert.Contains("\"fieldPath\":\"season\"},\"op\":\"EQUAL\",\"value\":{\"integerValue\":\"1\"}", query);
             StringAssert.Contains("\"fieldPath\":\"rp\"},\"op\":\"GREATER_THAN\",\"value\":{\"integerValue\":\"0\"}", query);
-            StringAssert.Contains("\"orderBy\":[{\"field\":{\"fieldPath\":\"rp\"},\"direction\":\"DESCENDING\"}]", query);
+            StringAssert.Contains("\"orderBy\":[{\"field\":{\"fieldPath\":\"rp\"},\"direction\":\"DESCENDING\"},{\"field\":{\"fieldPath\":\"__name__\"},\"direction\":\"DESCENDING\"}]", query);
             StringAssert.Contains("\"limit\":50", query);
+        }
+
+        // 이어 받을 때는 마지막 줄의 RP와 문서 이름 바로 다음부터 찾고, 처음에는 시작점이 없다
+        [Test]
+        public void ToTopQuery_After_StartsPastThatRow()
+        {
+            string query = RankFormat.ToTopQuery(1, 100, new RankEntry("u1", "", 512, 0, ""), "projects/p/ranks/1_u1");
+
+            StringAssert.Contains("\"startAt\":{\"values\":[{\"integerValue\":\"512\"},{\"referenceValue\":\"projects/p/ranks/1_u1\"}],\"before\":false}", query);
+            StringAssert.DoesNotContain("startAt", RankFormat.ToTopQuery(1, 100, null, null));
         }
 
         // 순위 세기는 내 RP보다 큰 줄만 센다

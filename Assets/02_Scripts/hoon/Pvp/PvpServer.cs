@@ -517,10 +517,11 @@ namespace Pvp
         /// <summary>순위표 위쪽을 받는다.</summary>
         /// <param name="season">시즌</param>
         /// <param name="limit">최대 줄 수</param>
+        /// <param name="after">이 줄 다음부터 받는다, 처음부터면 null</param>
         /// <returns>RP가 높은 순서의 줄들, 실패면 null</returns>
-        internal static async UniTask<List<RankEntry>> QueryTop(int season, int limit)
+        internal static async UniTask<List<RankEntry>> QueryTop(int season, int limit, RankEntry after)
         {
-            return !Offline && await auth.SignIn(CancellationToken.None) ? await store.QueryTop(season, limit, auth.IdToken) : null;
+            return !Offline && await auth.SignIn(CancellationToken.None) ? await store.QueryTop(season, limit, after, auth.IdToken) : null;
         }
 
         /// <summary>RP가 더 높은 플레이어 수를 센다.</summary>

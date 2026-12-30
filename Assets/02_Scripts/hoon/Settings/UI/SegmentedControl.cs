@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -47,6 +48,20 @@ namespace SettingsSystem.UI
                 if (label != null)
                 {
                     label.color = selected ? selectedTextColor : normalTextColor;
+                }
+            }
+        }
+
+        /// <summary>버튼 글자를 바꾸고 남는 버튼은 숨긴다.</summary>
+        /// <param name="labels">앞 버튼부터 쓸 글자들, 버튼 수 이하</param>
+        public void SetLabels(IReadOnlyList<string> labels)
+        {
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                buttons[i].gameObject.SetActive(i < labels.Count);
+                if (i < labels.Count)
+                {
+                    buttons[i].GetComponentInChildren<TMP_Text>(true).text = labels[i];
                 }
             }
         }

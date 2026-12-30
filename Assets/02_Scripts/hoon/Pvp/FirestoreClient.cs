@@ -77,11 +77,13 @@ namespace Pvp
         /// <summary>한 시즌의 순위표 위쪽을 받는다.</summary>
         /// <param name="season">시즌</param>
         /// <param name="limit">최대 줄 수</param>
+        /// <param name="after">이 줄 다음부터 받는다, 처음부터면 null</param>
         /// <param name="idToken">출입증</param>
         /// <returns>RP가 높은 순서의 줄들, 실패면 null</returns>
-        public async UniTask<List<RankEntry>> QueryTop(int season, int limit, string idToken)
+        public async UniTask<List<RankEntry>> QueryTop(int season, int limit, RankEntry after, string idToken)
         {
-            return RankFormat.ParseRanks(await PvpHttp.Send(documentsUrl + ":runQuery", UnityWebRequest.kHttpVerbPOST, RankFormat.ToTopQuery(season, limit), JSON, idToken, CancellationToken.None));
+            string afterName = after == null ? null : Name(RankFormat.COLLECTION, RankFormat.RankId(season, after.PlayerId));
+            return RankFormat.ParseRanks(await PvpHttp.Send(documentsUrl + ":runQuery", UnityWebRequest.kHttpVerbPOST, RankFormat.ToTopQuery(season, limit, after, afterName), JSON, idToken, CancellationToken.None));
         }
 
         /// <summary>한 시즌에서 RP가 더 높은 플레이어 수를 센다.</summary>
