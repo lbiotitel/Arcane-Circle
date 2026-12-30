@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_MoonDancers
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: moon_dancers
+  displayName: "\uB2EC\uC758 \uBB34\uD76C"
+  grade: 2
+  description: "\uBB34\uD76C\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548: \uC8FC\uBCC0
+    \uC6B0\uB9AC \uBCD1\uC0AC \uD68C\uD53C +15% ; \uBB34\uD76C\uAC00 \uC0B4\uC544
+    \uC788\uB294 \uB3D9\uC548 \uC6B0\uB9AC \uBCD1\uC0AC\uAC00 \uD68C\uD53C\uD560
+    \uB54C\uB9C8\uB2E4: \uADF8 \uBCD1\uC0AC \uC18D\uB3C4 +10% (3\uCD08, \uCD5C\uB300
+    +50%)"
+  price: 6
+  prefab: {fileID: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: bc10247bfd9d7d44bbb6b00b1859308b, type: 3}
+  blockIcon: {fileID: 21300000, guid: 05945713aad8af24587b9887e4c96c89, type: 3}
+  color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
+  kind: 8
+  tags: 0000000004000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  stars: []
+  hp: 40
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 7824001247042455972, guid: 46baff22bb9794b478281f6aa9d8f363, type: 3}
+  unitData: {fileID: 11400000, guid: 86392bc4d2804d94db223faecac63aa5, type: 2}
+  unitSquad: 4
+  reinforceGap: 14
+  references:
+    version: 2
+    RefIds: []

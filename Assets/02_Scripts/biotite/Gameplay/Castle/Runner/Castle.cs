@@ -165,6 +165,14 @@ namespace CastleSystem
             return sum * HpScale;
         }
 
+        /// <summary>남이 계산한 성벽 체력을 보인다.</summary>
+        /// <param name="hp">남은 체력</param>
+        /// <param name="maxHp">최대 체력</param>
+        public void ShowWall(double hp, double maxHp)
+        {
+            castleWall.Show(hp, maxHp);
+        }
+
         /// <summary>돌격한 부대의 체력을 기준으로 삼는다.</summary>
         public void Begin()
         {

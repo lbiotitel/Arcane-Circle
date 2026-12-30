@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Skill_Unit_FortuneTellers
+  m_EditorClassIdentifier: Game::Skills.SkillData
+  id: skill_Skill_Unit_FortuneTellers
+  displayName: "\uC810\uC7C1\uC774 \uC2A4\uD0AC"
+  description: 
+  grade: 0
+  icon: {fileID: 0}
+  ability:
+    trigger: 36
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 6
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 13
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 3
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278369732104391
+  skillDamage: 1
+  vfx: {fileID: 11400000, guid: 254be352e6a34ac4fbf2b1a78db01a67, type: 2}
+  castSfxKey: 
+  hitSfxKey: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5861278369732104391
+      type: {class: DiceEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        perPip:
+          rid: -2
+        lowest:
+          rid: -2
+        highest:
+          rid: -2
+        faces:
+        - rid: 5861278369732104392
+        - rid: 5861278369732104393
+        - rid: 5861278369732104394
+        - rid: 5861278369732104395
+        - rid: 5861278369732104396
+        - rid: 5861278369732104397
+        isPerReceiver: 0
+        count: 1
+        sumAtLeast: 0
+        sumEffect:
+          rid: -2
+        tripleEffect:
+          rid: -2
+        tripleRepeat: 1
+    - rid: 5861278369732104392
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 0
+        ratio: -0.05
+    - rid: 5861278369732104393
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 37
+          modType: 1
+          value: 0.3
+        duration: 6
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278369732104394
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 37
+          modType: 1
+          value: 0.3
+        duration: 6
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278369732104395
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.25
+        duration: 6
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278369732104396
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 6
+          modType: 1
+          value: 0.25
+        duration: 6
+        isWholeRun: 0
+        max: 0
+    - rid: 5861278369732104397
+      type: {class: GrantStatusEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        status: 17
+        duration: 2

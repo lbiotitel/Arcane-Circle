@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1
   move: 2
   attackLayer: 0
-  attack: {fileID: 11400000, guid: cd4cdb952c63b5b49a180ccb6ac28a85, type: 2}
   stats:
     stats:
     - type: 6
@@ -68,117 +67,10 @@ MonoBehaviour:
     resources: []
   statModifiers: []
   passives: []
-  abilities:
-  - trigger: 33
-    isForReinforced: 1
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 2
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282631
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 3
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 1
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282632
+  skills:
+  - {fileID: 11400000, guid: cd4cdb952c63b5b49a180ccb6ac28a85, type: 2}
+  - {fileID: 11400000, guid: aaef348ba90ad75449833617d804c78a, type: 2}
+  - {fileID: 11400000, guid: 24ea5f268a1502241bcf273600eedf8e, type: 2}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278367140282631
-      type: {class: LeapEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        place: 0
-        isThrown: 1
-        landingDamage: 0
-        landingRadius: 1
-        downTime: 0
-    - rid: 5861278367140282632
-      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 6
-          modType: 1
-          value: -0.3
-        duration: 3
-        isWholeRun: 0
-        max: 0
+    RefIds: []

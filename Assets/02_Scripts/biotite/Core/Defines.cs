@@ -17,7 +17,7 @@ public static class Defines
         public static class Label
         {
             public const string TITLE = "Title";
-            public const string RUN_SCENE = "RunScene";
+            public const string RUN_COMMON = "RunCommon";   // 영지전·대전쟁이 함께 쓰는 것, 한쪽만 쓰는 것은 그 씬 이름 라벨에 둔다
             public const string PIECE_BOOK = "PieceBook";   // 타이틀에서 도감을 연 동안만 올리는 기물
             public const string STATUS = "Status";          // 첫 씬 전에 올리고 내리지 않는 상태이상 데이터
         }

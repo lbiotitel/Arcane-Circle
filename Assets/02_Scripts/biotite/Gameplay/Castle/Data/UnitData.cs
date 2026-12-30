@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 병사 하나의 데이터: 모습, 스탯, 기본 공격, 스킬 (막사는 이 병사를 몇 명 내보낼지만 정한다)
+    // 병사 하나의 데이터: 모습, 스탯, 평타와 스킬 (막사는 이 병사를 몇 명 내보낼지만 정한다)
     [CreateAssetMenu(fileName = "NewUnit", menuName = "Castle/Unit")]
     public class UnitData : ScriptableObject
     {
@@ -15,13 +15,12 @@ namespace CastleSystem
 
         [SerializeField] private EUnitMove move;             // 걸어가는지 날아가는지
         [SerializeField] private EAttackLayer attackLayer;   // 때릴 수 있는 층
-        [SerializeField] private BasicAttackSkillData attack;   // 기본 공격, 비우면 때리지 않는다
 
         [SerializeField] private StatBlock stats = new StatBlock();   // 병사 스탯 시트의 값, 빠진 스탯은 공용 기본값
         [SerializeField] private List<StatModifier> statModifiers = new List<StatModifier>();   // 늘 걸려 있는 보정 (예: 최대 체력 +60%)
 
         [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 켜져 있는 스킬 (예: 첫 공격 피해 +100%)
-        [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 조건이 맞으면 쓰는 스킬 (예: 쓰러지면 폭발)
+        [SerializeField] private List<SkillData> skills = new List<SkillData>();   // 평타와 조건이 맞으면 쓰는 스킬 (예: 쓰러지면 폭발), 평타가 없으면 때리지 않는다
 
         public RuntimeAnimatorController Animator => animator;
         public Sprite Icon => icon;
@@ -29,13 +28,22 @@ namespace CastleSystem
 
         public EUnitMove Move => move;
         public EAttackLayer AttackLayer => attackLayer;
-        public BasicAttackSkillData Attack => attack;
 
         public StatBlock Stats => stats;
         public IReadOnlyList<StatModifier> StatModifiers => statModifiers;
         public IReadOnlyList<PassiveAbility> Passives => passives;
-        public IReadOnlyList<TriggerAbility> Abilities => abilities;
-        public bool IsSelfDestruct => abilities.Exists(ability => ability.Trigger == ETrigger.SelfDestructed);   // 때리는 대신 부딪혀 자폭하는지
+        public IReadOnlyList<SkillData> Skills => skills;
+        public SkillData Attack => skills.Find(skill => skill.IsAttack);   // 평타, 없으면 null
+        public IReadOnlyList<TriggerAbility> Abilities => skills.FindAll(skill => !skill.IsAttack).ConvertAll(skill => skill.Ability);   // 평타를 뺀 스킬이 하는 일
+        public bool IsSelfDestruct => skills.Exists(skill => skill.Ability.Trigger == ETrigger.SelfDestructed);   // 때리는 대신 부딪혀 자폭하는지
         public float Range => (float)stats.GetBaseValue(EStatType.AttackRange);   // 공격 거리 (m)
+
+        /// <summary>그 능력을 담은 스킬을 찾는다.</summary>
+        /// <param name="ability">능력</param>
+        /// <returns>스킬, 이 병사의 것이 아니면 null</returns>
+        public SkillData FindSkill(TriggerAbility ability)
+        {
+            return skills.Find(skill => skill.Ability == ability);
+        }
     }
 }

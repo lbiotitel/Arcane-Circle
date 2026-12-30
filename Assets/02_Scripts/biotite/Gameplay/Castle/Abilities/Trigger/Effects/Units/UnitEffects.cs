@@ -119,6 +119,45 @@ namespace CastleSystem
         }
     }
 
+    // 가장 많이 다친 우리 병사 하나를 바침, 자기 막사의 병사와 큰 병사는 바치지 않는다
+    [Serializable]
+    public class SacrificeHurtEffect : TriggerEffect
+    {
+        /// <summary>바칠 병사가 있으면 쓰러뜨린다.</summary>
+        /// <param name="context">발동 정보</param>
+        public override void Apply(TriggerContext context)
+        {
+            Unit victim = FindVictim(context);
+            if (victim != null) victim.Perish();
+        }
+
+        /// <summary>바칠 수 있는 병사 중 남은 체력 비율이 가장 낮은 병사를 찾는다.</summary>
+        /// <param name="context">발동 정보</param>
+        /// <returns>바칠 병사, 없으면 null</returns>
+        private static Unit FindVictim(TriggerContext context)
+        {
+            Unit victim = null;
+            double lowest = double.PositiveInfinity;
+            foreach (Unit unit in context.CastleController.Army.Alive)
+            {
+                if (!UnitArmy.IsFighting(unit) || unit.IsGiant || unit.Part == context.Owner) continue;
+                double ratio = unit.Hp / unit.MaxHp;
+                if (ratio >= lowest) continue;
+                lowest = ratio;
+                victim = unit;
+            }
+            return victim;
+        }
+
+        /// <summary>하는 일을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <returns>문구</returns>
+        public override string Describe(double scale)
+        {
+            return "가장 많이 다친 우리 병사 1명을 바침";
+        }
+    }
+
     // 모인 병사를 거대 병사 하나로 합침
     [Serializable]
     public class MergeUnitsEffect : TriggerEffect

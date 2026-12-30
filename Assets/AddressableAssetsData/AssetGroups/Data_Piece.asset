@@ -20,7 +20,7 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - PieceBook
-    - RunScene
+    - RunCommon
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

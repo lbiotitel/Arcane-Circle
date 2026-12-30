@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_HellEmpress
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: hell_empress
+  displayName: "\uC9C0\uC625 \uC5EC\uC81C"
+  grade: 4
+  description: "\uC5EC\uC81C\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 \uC2DC\uC791
+    \uBCD1\uC0AC\uC758 10%\uAC00 \uC4F0\uB7EC\uC9C8 \uB54C\uB9C8\uB2E4: \uBAA8\uB4E0
+    \uC6B0\uB9AC \uB9C9\uC0AC \uBCD1\uC0AC\uC758 \uACF5\uACA9\uB825 +6% (\uB300\uACB0
+    \uB3D9\uC548, \uCD5C\uB300 +60%) ; \uC5EC\uC81C\uAC00 \uC4F0\uB7EC\uC9C8 \uB54C:
+    \uBAA8\uB4E0 \uC6B0\uB9AC \uBCD1\uC0AC\uAC00 \uBB34\uC801 (3\uCD08, \uB300\uACB0\uB9C8\uB2E4
+    1\uBC88)"
+  price: 10
+  prefab: {fileID: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 1e6762b017aea324291a87fb68996a5c, type: 3}
+  blockIcon: {fileID: 21300000, guid: 416ceaf928fd410468fa5906747ef413, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  stars: []
+  hp: 80
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 8661162664345184103, guid: 36a200ec433079242964426645380801, type: 3}
+  unitData: {fileID: 11400000, guid: 92516ab6a86e6df41b9c5016040605a3, type: 2}
+  unitSquad: 1
+  reinforceGap: 24
+  references:
+    version: 2
+    RefIds: []

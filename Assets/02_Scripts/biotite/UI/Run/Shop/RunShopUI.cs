@@ -272,7 +272,7 @@ namespace UISystem
         private void HandleHoverEntered(PieceCardView card)
         {
             if (dragged != null) return;
-            tooltip.ShowInCorner(card.Rect, card.Data);
+            tooltip.Show(card.Rect, card.Data);
             OnOfferHovered?.Invoke(card.Data);
         }
 

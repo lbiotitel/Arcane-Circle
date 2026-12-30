@@ -47,11 +47,11 @@ namespace UISystem
             sidePanel.Show(blocks.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
         }
 
-        /// <summary>옆 상자를 본문의 왼쪽이나 오른쪽에 붙인다.</summary>
-        /// <param name="left">왼쪽에 붙일지</param>
-        public void SetSide(bool left)
+        /// <summary>옆 상자를 정한 자리대로 본문 옆이나 건너편에 붙인다.</summary>
+        /// <param name="spot">툴팁 자리</param>
+        public void SetSide(TooltipSpot spot)
         {
-            sidePanel.SetSide(left);
+            sidePanel.SetSide(spot.IsSideLeft, spot.SideShift);
         }
 
         /// <summary>구역 상자를 모자라면 더 만들어 채우고 남는 것은 끈다 (태그 줄은 아이콘 설명 앞에 둔다).</summary>

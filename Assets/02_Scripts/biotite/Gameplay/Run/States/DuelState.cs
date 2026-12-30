@@ -8,7 +8,7 @@ namespace RunStates
     // 성 대결: 적 성이 솟으면 두 부대가 줄을 섰다가 돌격해 자동으로 싸우고, 성벽이 부서진 쪽에 따라 결과를 적고 넘긴다
     public class DuelState : State
     {
-        private readonly RunContext context;
+        protected readonly RunContext context;
         private CancellationTokenSource flow;   // 시작·마무리 진행, 상태를 나가면 멈춘다
 
         /// <summary>판 묶음을 받는다.</summary>
@@ -26,7 +26,7 @@ namespace RunStates
             context.CastleController.Refill();
             context.Duel.OnDecided += HandleDecided;
             context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
-            context.SpeedUI.Show();
+            ShowSpeed();
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);
             context.Duel.PlayEnemyRise();
@@ -51,8 +51,7 @@ namespace RunStates
         private void HandleDecided(EDuelOutcome outcome)
         {
             context.Duel.OnDecided -= HandleDecided;
-            context.Outcome = outcome;
-            context.PartGold = context.Layout.GetRoundGold(context.Won);
+            Record(outcome);
             if (!context.Won)
             {
                 Finish();
@@ -63,6 +62,20 @@ namespace RunStates
             CollapseAsync(flow.Token).Forget();
         }
 
+
+        /// <summary>대결 배속 버튼을 보인다.</summary>
+        protected virtual void ShowSpeed()
+        {
+            context.SpeedUI.Show();
+        }
+
+        /// <summary>결과와 다음 준비 때 받을 골드를 적는다.</summary>
+        /// <param name="outcome">대결 결과</param>
+        protected virtual void Record(EDuelOutcome outcome)
+        {
+            context.Outcome = outcome;
+            context.PartGold = context.Layout.GetRoundGold(context.Won);
+        }
 
         /// <summary>적 성이 다 가라앉으면 결과로 넘긴다.</summary>
         /// <param name="token">진행을 멈출 토큰</param>

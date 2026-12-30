@@ -24,8 +24,6 @@ namespace CastleSystem
     [Serializable]
     public class BlastEffect : TriggerEffect
     {
-        private const float VFX_LIFETIME = 2f;   // 폭발 VFX를 치울 때까지 시간 (초)
-
         [SerializeField] private EBlastPlace place;   // 폭발이 터질 자리 (사건 자리·적 앞줄·한 줄)
         [SerializeField, Min(0f)] private double damageMultiplier = 1d; // 공격력에 곱할 배율
         [SerializeField] private bool isUnitAttack;                     // 성 대신 자폭한 병사의 공격력과 피해 배율로 계산할지
@@ -43,13 +41,13 @@ namespace CastleSystem
             {
                 List<IDamageable> hits = new List<IDamageable>();
                 AddLineUnits(context, hits);
-                foreach (IDamageable hit in hits) PlayVfx(((ITargetable)hit).TargetPoint.position);
+                foreach (IDamageable hit in hits) PlayVfx(context, ((ITargetable)hit).TargetPoint.position);
                 Strike(context, hits, context.Position, damageMultiplier, knockbackPower);
                 return;
             }
             foreach (Vector3 point in FindPoints(context))
             {
-                PlayVfx(point);
+                PlayVfx(context, point);
                 if (isUnitAttack) ExplodeUnit(context, point);
                 else Explode(context, point, radius, damageMultiplier, knockbackPower);
             }
@@ -190,16 +188,12 @@ namespace CastleSystem
             return $"{where} (피해 {damageMultiplier * scale * 100d:0}%){push}";
         }
 
-        /// <summary>폭발 VFX를 틀고 잠시 뒤 치운다.</summary>
+        /// <summary>폭발 VFX가 있으면 우리 성에서 튼다.</summary>
+        /// <param name="context">발동 정보</param>
         /// <param name="point">터질 자리</param>
-        private void PlayVfx(Vector3 point)
+        private void PlayVfx(TriggerContext context, Vector3 point)
         {
-            if (vfxPrefab == null) return;
-            GameObject vfx = Object.Instantiate(vfxPrefab, point, Quaternion.identity);
-            vfx.transform.localScale *= vfxScale;
-            ParticleSystem particle = vfx.GetComponentInChildren<ParticleSystem>();
-            if (particle != null) particle.Play(true);
-            Object.Destroy(vfx, VFX_LIFETIME);
+            if (vfxPrefab != null) context.CastleController.PlayBlast(vfxPrefab, vfxScale, point);
         }
     }
 }

@@ -127,6 +127,17 @@ namespace UISystem
             DrawTrophies(record.Trophies);
         }
 
+        /// <summary>트로피와 하트 없이 제목과 한 줄만 띄운다 (실시간 모드의 결과와 순위).</summary>
+        /// <param name="title">제목</param>
+        /// <param name="detail">제목 아래 한 줄</param>
+        /// <param name="next">버튼 글자</param>
+        /// <param name="isGood">좋은 결과 색으로 물들일지</param>
+        public void ShowStanding(string title, string detail, string next, bool isGood)
+        {
+            Open(title, isGood ? WinColor : LoseColor, detail, next, true);
+            trophyGroup.SetActive(false);
+        }
+
         /// <summary>창을 닫는다.</summary>
         public void Hide()
         {

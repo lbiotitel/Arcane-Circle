@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SoulGuide
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: soul_guide
+  displayName: "\uC601\uD63C \uC778\uB3C4\uC790"
+  grade: 3
+  description: "\uC778\uB3C4\uC790\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 \uC6B0\uB9AC
+    \uBCD1\uC0AC\uAC00 \uC4F0\uB7EC\uC9C8 \uB54C\uB9C8\uB2E4: 2m \uC548\uC758 \uC6B0\uB9AC
+    \uBCD1\uC0AC 1\uBA85\uC758 \uACF5\uACA9\uB825\xB7\uCCB4\uB825 +30% (\uCD5C\uB300
+    1.9\uBC30)"
+  price: 8
+  prefab: {fileID: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: ca90d58102ee6574fbb66f456c7fac0c, type: 3}
+  blockIcon: {fileID: 21300000, guid: 20e1f58e719dabd4eb526d873d8fc69c, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  stars: []
+  hp: 60
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 2289347757037073053, guid: 327e2b80ddff5884c973606c1194974b, type: 3}
+  unitData: {fileID: 11400000, guid: 830d5d1e84b335e4ca3bd8f2bfa8a76b, type: 2}
+  unitSquad: 1
+  reinforceGap: 22
+  references:
+    version: 2
+    RefIds: []

@@ -74,9 +74,9 @@ namespace EditorTools.PieceSheet
         /// <param name="all">모든 막사</param>
         private static void SeparateAttack(SerializedObject serialized, UnitData unit, List<BarracksPieceData> all)
         {
-            SerializedProperty attack = serialized.FindProperty("attack");
-            BasicAttackSkillData current = (BasicAttackSkillData)attack.objectReferenceValue;
+            SkillData current = unit.Attack;
             if (current == null) return;
+            SerializedProperty attack = serialized.FindProperty("skills").GetArrayElementAtIndex(unit.Skills.ToList().IndexOf(current));
             bool shared = all.Any(other => other.UnitData != null && other.UnitData != unit && other.UnitData.Attack == current) || !AssetDatabase.GetAssetPath(current).Contains("Unit_");
             if (shared) attack.objectReferenceValue = SkillAssetCopier.Copy(current, unit.name);
         }

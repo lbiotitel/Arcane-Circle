@@ -156,7 +156,7 @@ namespace UISystem
         /// <returns>기물, 없으면 null</returns>
         public PlacedPart FindHovered()
         {
-            return Mouse.current != null && !IsOverUi() ? board.FindPart(Mouse.current.position.ReadValue()) : null;
+            return board.FindHovered();
         }
 
         /// <summary>포인터 아래가 상점·창고·조립판 중 어디인지 찾아, 잡은 자리를 지키며 든 기물을 옮긴다.</summary>

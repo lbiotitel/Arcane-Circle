@@ -7,14 +7,17 @@ using UnityEngine;
 using UnityEngine.UI;
 using CastleSystem;
 
-// 타이틀 씬 진입점, 메뉴(게임 시작·도감·옵션·게임 종료)를 잇고 종족과 계약하면 RunScene으로 전환한다
+// 타이틀 씬 진입점, 메뉴(게임 시작·실시간 모드·도감·옵션·게임 종료)를 잇고 종족과 계약하면 RunScene으로 전환한다
 public class TitleController : MonoBehaviour
 {
     [SerializeField] private GameObject titleFrame;   // 제목·메뉴 묶음
     [SerializeField] private Button gameStartButton;
+    [SerializeField] private Button realtimeButton;   // 실시간 모드(시제품)
     [SerializeField] private Button bookButton;
     [SerializeField] private Button optionButton;
     [SerializeField] private Button quitButton;
+
+    private EScene runScene = EScene.RunScene;   // 종족과 계약하면 갈 씬, 누른 모드 버튼이 정한다
 
     [SerializeField] private FactionSelectUI factionSelect;
     [SerializeField] private PieceBookUI pieceBook;
@@ -25,6 +28,7 @@ public class TitleController : MonoBehaviour
     private void Awake()
     {
         gameStartButton.onClick.AddListener(HandleGameStart);
+        realtimeButton.onClick.AddListener(HandleRealtime);
         bookButton.onClick.AddListener(HandleBook);
         optionButton.onClick.AddListener(HandleOption);
         quitButton.onClick.AddListener(Application.Quit);
@@ -49,6 +53,7 @@ public class TitleController : MonoBehaviour
     private void OnDestroy()
     {
         gameStartButton.onClick.RemoveListener(HandleGameStart);
+        realtimeButton.onClick.RemoveListener(HandleRealtime);
         bookButton.onClick.RemoveListener(HandleBook);
         optionButton.onClick.RemoveListener(HandleOption);
         quitButton.onClick.RemoveListener(Application.Quit);
@@ -57,16 +62,25 @@ public class TitleController : MonoBehaviour
         pieceBook.OnClosed -= HandleBookClosed;
     }
 
-    /// <summary>시작 버튼을 누르면 클릭 소리를 내고 종족 선택을 연다.</summary>
+    /// <summary>시작 버튼을 누르면 도전 모드의 종족 선택을 연다.</summary>
     private void HandleGameStart()
     {
-        Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
-        if (!bookLoading && !Managers.Scene.IsTransitioning) OpenSelect();
+        OpenSelect(EScene.RunScene);
     }
 
-    /// <summary>제목을 숨기고 지난번에 고른 종족부터 종족 선택을 연다.</summary>
-    private void OpenSelect()
+    /// <summary>실시간 모드 버튼을 누르면 실시간 모드의 종족 선택을 연다.</summary>
+    private void HandleRealtime()
     {
+        OpenSelect(EScene.RealtimeScene);
+    }
+
+    /// <summary>클릭 소리를 내고 갈 씬을 정한 뒤, 제목을 숨기고 지난번에 고른 종족부터 종족 선택을 연다.</summary>
+    /// <param name="scene">종족과 계약하면 갈 씬</param>
+    private void OpenSelect(EScene scene)
+    {
+        Managers.Audio.PlayUi(Defines.Resource.Audio.SFX_CLICK);
+        if (bookLoading || Managers.Scene.IsTransitioning) return;
+        runScene = scene;
         titleFrame.SetActive(false);
         factionSelect.Show(Managers.Player.SelectedFaction);
     }
@@ -118,7 +132,7 @@ public class TitleController : MonoBehaviour
         Managers.UI.Popup.Open<OptionUI>();
     }
 
-    /// <summary>고른 종족을 기억하고 배경음과 이 씬의 에셋을 쓰던 창을 치운 뒤 RunScene으로 전환한다.</summary>
+    /// <summary>고른 종족을 기억하고 배경음과 이 씬의 에셋을 쓰던 창을 치운 뒤 판 씬으로 전환한다.</summary>
     /// <param name="faction">계약한 종족</param>
     public void StartRun(EFaction faction)
     {
@@ -128,8 +142,9 @@ public class TitleController : MonoBehaviour
         Managers.UI.Clear();
         Managers.Scene.NewTransition()
             .WithOverlay()
-            .LoadResources(Defines.Resource.Label.RUN_SCENE)
-            .LoadScene(EScene.RunScene)
+            .LoadResources(Defines.Resource.Label.RUN_COMMON)
+            .LoadResources(runScene.ToString())
+            .LoadScene(runScene)
             .UnloadScene(EScene.Title)
             .ReleaseResources(Defines.Resource.Label.TITLE)
             .RunAsync()

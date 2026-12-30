@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1
   move: 0
   attackLayer: 2
-  attack: {fileID: 11400000, guid: 320b65d9a48e43e4da86bb120d9b1257, type: 2}
   stats:
     stats:
     - type: 6
@@ -71,58 +70,9 @@ MonoBehaviour:
     modType: 0
     value: 0.15
   passives: []
-  abilities:
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 1
-    limitBy: 1
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 1
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282634
+  skills:
+  - {fileID: 11400000, guid: 320b65d9a48e43e4da86bb120d9b1257, type: 2}
+  - {fileID: 11400000, guid: 99ae0ebc71171be458dbbfb7272e34c1, type: 2}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278367140282634
-      type: {class: PushEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        distance: -3
-        isDash: 0
+    RefIds: []

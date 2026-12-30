@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Skill_Unit_LordOfDeath
+  m_EditorClassIdentifier: Game::Skills.SkillData
+  id: skill_Skill_Unit_LordOfDeath
+  displayName: "\uC8FD\uC74C\uC758 \uAD70\uC8FC \uC2A4\uD0AC"
+  description: 
+  grade: 0
+  icon: {fileID: 0}
+  ability:
+    trigger: 29
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 12
+      value: 0
+      unitData: {fileID: 11400000, guid: 66b99296838d1e64aa84faf69d7801ac, type: 2}
+      unitName: "\uC8FD\uC74C\uC758 \uAE30\uC0AC"
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278369732104443
+  skillDamage: 1
+  vfx: {fileID: 0}
+  castSfxKey: 
+  hitSfxKey: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278369732104443
+      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        mode: 1
+        unitData: {fileID: 11400000, guid: 457b6225d39e6234eae8896119135f14, type: 2}
+        unitName: "\uD574\uACE8"
+        count: 1
+        size: 1
+        strength: 1
+        share: 0
+        place: 0
+        hpRatio: 1
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

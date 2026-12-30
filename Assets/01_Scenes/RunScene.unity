@@ -20521,6 +20521,7 @@ GameObject:
   - component: {fileID: 1904159372}
   - component: {fileID: 1904159369}
   - component: {fileID: 1904159373}
+  - component: {fileID: 1904159374}
   m_Layer: 0
   m_Name: Runner
   m_TagString: Untagged
@@ -20541,6 +20542,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Prototype.Runner.RunnerController
   testFaction: 1
+  mode: {fileID: 1904159374}
+  ownScene: 7
   duelController: {fileID: 1904159373}
   scenery: {fileID: 605736441}
   castleController: {fileID: 771854526}
@@ -20585,6 +20588,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::RunSystem.RunnerDuel
   enemyCastleController: {fileID: 1782410462}
   enemyCastle: {fileID: 1782410461}
+--- !u!114 &1904159374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904159368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93bbe2c3f8d2c874fa2187904feb4caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::RunSystem.ChallengeMode
 --- !u!1 &1918848766
 GameObject:
   m_ObjectHideFlags: 0

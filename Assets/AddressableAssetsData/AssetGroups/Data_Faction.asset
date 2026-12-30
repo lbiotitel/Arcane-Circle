@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Elf
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Pirate
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -35,7 +35,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Undead
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -43,7 +43,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Human
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Dwarf
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Demon
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Address: Data/Faction/Orc
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 

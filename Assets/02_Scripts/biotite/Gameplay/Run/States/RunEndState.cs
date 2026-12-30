@@ -8,7 +8,7 @@ namespace RunStates
     // 정산: 판 안의 골드를 비우고 모은 트로피와 판 수를 띄운 뒤, "타이틀로"를 누르면 끝낸다
     public class RunEndState : State
     {
-        private readonly RunContext context;
+        protected readonly RunContext context;
         private readonly Action finish;
 
         /// <summary>판 묶음과 판을 끝낼 콜백을 받는다.</summary>
@@ -25,7 +25,7 @@ namespace RunStates
         {
             double gold = context.Wallet.Get(ECurrencyType.Gold);
             if (gold > 0d) context.Wallet.TrySpend(ECurrencyType.Gold, gold);
-            context.OutcomeUI.ShowEnd(context.Record);
+            ShowEnd();
             context.OutcomeUI.OnNextClicked += HandleConfirmed;
         }
 
@@ -34,6 +34,12 @@ namespace RunStates
         {
             context.OutcomeUI.OnNextClicked -= HandleConfirmed;
             context.OutcomeUI.Hide();
+        }
+
+        /// <summary>모은 트로피와 판 수를 띄운다.</summary>
+        protected virtual void ShowEnd()
+        {
+            context.OutcomeUI.ShowEnd(context.Record);
         }
 
         /// <summary>정산을 닫으면 판을 끝낸다.</summary>

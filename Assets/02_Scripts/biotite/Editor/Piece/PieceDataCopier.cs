@@ -17,6 +17,8 @@ namespace PieceEditor
         private const string ATTACK_FOLDER = DATA_FOLDER + "/Skills/BasicAttacks";
         private const string VFX_FOLDER = DATA_FOLDER + "/Skills/Vfx";
         private const string UNIT_FOLDER = DATA_FOLDER + "/Units";
+        private const string SKILL_FOLDER = DATA_FOLDER + "/Skills/UnitSkills";
+        private const string SKILLS_FIELD = "skills";   // 데이터가 여럿 담긴 병사의 스킬 목록 칸
         private const string PIECE_PREFIX = "Part_";
         private static readonly string[] userFolders = { DATA_FOLDER, "Assets/03_Prefabs", "Assets/01_Scenes" };   // 데이터를 쓰는 에셋을 찾을 폴더
 
@@ -72,7 +74,7 @@ namespace PieceEditor
         {
             SerializedObject serialized = new SerializedObject(owner);
             SerializedProperty property = serialized.GetIterator();
-            for (bool enter = true; property.NextVisible(enter); enter = false)
+            for (bool enter = true; property.NextVisible(enter); enter = property.name == SKILLS_FIELD)
             {
                 if (!IsData(property)) continue;
                 ScriptableObject data = (ScriptableObject)property.objectReferenceValue;
@@ -94,7 +96,7 @@ namespace PieceEditor
         {
             using SerializedObject serialized = new SerializedObject(owner);
             SerializedProperty property = serialized.GetIterator();
-            for (bool enter = true; property.NextVisible(enter); enter = false)
+            for (bool enter = true; property.NextVisible(enter); enter = property.name == SKILLS_FIELD)
             {
                 if (!IsData(property)) continue;
                 ScriptableObject data = (ScriptableObject)property.objectReferenceValue;
@@ -147,6 +149,7 @@ namespace PieceEditor
             {
                 SkillVfxData => $"{VFX_FOLDER}/{pieceName}_Vfx.asset",
                 UnitData => $"{UNIT_FOLDER}/Unit_{pieceName}.asset",
+                SkillData { IsAttack: false } => $"{SKILL_FOLDER}/Skill_Unit_{pieceName}.asset",
                 _ => $"{ATTACK_FOLDER}/Basic_{pieceName}.asset",
             };
             path = AssetDatabase.GenerateUniqueAssetPath(path);
@@ -155,7 +158,7 @@ namespace PieceEditor
             {
                 SerializedObject serialized = new SerializedObject(copy);
                 serialized.FindProperty("id").stringValue = "skill_" + Path.GetFileNameWithoutExtension(path);
-                serialized.FindProperty("displayName").stringValue = piece.DisplayName + " 공격";
+                serialized.FindProperty("displayName").stringValue = piece.DisplayName + (((SkillData)copy).IsAttack ? " 공격" : " 스킬");
                 serialized.ApplyModifiedPropertiesWithoutUndo();
             }
             AssetDatabase.CreateAsset(copy, path);

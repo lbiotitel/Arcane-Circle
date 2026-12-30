@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1.3
   move: 0
   attackLayer: 1
-  attack: {fileID: 11400000, guid: e20d3e271c16fd9489d3a58262da09ba, type: 2}
   stats:
     stats:
     - type: 6
@@ -68,119 +67,10 @@ MonoBehaviour:
     resources: []
   statModifiers: []
   passives: []
-  abilities:
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 14
-      value: 0.25
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 1
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282599
-  - trigger: 29
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 4
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282600
+  skills:
+  - {fileID: 11400000, guid: e20d3e271c16fd9489d3a58262da09ba, type: 2}
+  - {fileID: 11400000, guid: fb108d45ae185ca4ea6d25cb9d0b0194, type: 2}
+  - {fileID: 11400000, guid: c83feb10d8e6cd147a36b934fd90e0d2, type: 2}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278367140282599
-      type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        damageMultiplier: 50
-    - rid: 5861278367140282600
-      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 0
-        unitData: {fileID: 11400000}
-        unitName: "\uBD84\uC2E0"
-        count: 1
-        size: 1
-        strength: 1
-        share: 0
-        place: 0
-        hpRatio: 1
-        seconds: 0
-        isFlying: 0
-        protectTime: 0
-        landingDamage: 0
+    RefIds: []

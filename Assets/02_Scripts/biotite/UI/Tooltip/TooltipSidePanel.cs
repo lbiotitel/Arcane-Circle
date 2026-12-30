@@ -26,12 +26,13 @@ namespace UISystem
 
         /// <summary>툴팁의 왼쪽이나 오른쪽에 위를 맞춰 붙인다.</summary>
         /// <param name="left">왼쪽에 붙일지</param>
-        public void SetSide(bool left)
+        /// <param name="shift">툴팁에서 더 뗄 거리 (별 범위 건너편에 둘 때)</param>
+        public void SetSide(bool left, float shift)
         {
             RectTransform rect = (RectTransform)transform;
             rect.anchorMin = rect.anchorMax = new Vector2(left ? 0f : 1f, 1f);
             rect.pivot = new Vector2(left ? 1f : 0f, 1f);
-            rect.anchoredPosition = new Vector2(left ? -GAP : GAP, 0f);
+            rect.anchoredPosition = new Vector2(left ? -GAP - shift : GAP + shift, 0f);
         }
     }
 }

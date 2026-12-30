@@ -500,24 +500,29 @@ namespace PieceEditor
         /// <returns>폭발 효과가 있는지</returns>
         private bool FindBlast(out GameObject prefab, out float scale, out float radius)
         {
-            if (FindBlast(serialized, out prefab, out scale, out radius)) return true;
+            if (FindBlast(serialized, "abilities", out prefab, out scale, out radius)) return true;
             if (!(selected is BarracksPieceData { UnitData: UnitData unit })) return false;
-            using SerializedObject unitSerialized = new SerializedObject(unit);
-            return FindBlast(unitSerialized, out prefab, out scale, out radius);
+            foreach (SkillData skill in unit.Skills)
+            {
+                using SerializedObject skillSerialized = new SerializedObject(skill);
+                if (FindBlast(skillSerialized, "ability", out prefab, out scale, out radius)) return true;
+            }
+            return false;
         }
 
-        /// <summary>기물이나 병사 데이터의 능력 중 첫 폭발 효과를 찾는다.</summary>
+        /// <summary>기물이나 스킬 데이터의 능력 중 첫 폭발 효과를 찾는다.</summary>
         /// <param name="source">능력을 가진 데이터</param>
+        /// <param name="field">능력을 담은 칸 이름</param>
         /// <param name="prefab">폭발 VFX 프리팹</param>
         /// <param name="scale">VFX 크기 배율</param>
         /// <param name="radius">폭발 반경 (m)</param>
         /// <returns>폭발 효과가 있는지</returns>
-        private static bool FindBlast(SerializedObject source, out GameObject prefab, out float scale, out float radius)
+        private static bool FindBlast(SerializedObject source, string field, out GameObject prefab, out float scale, out float radius)
         {
             prefab = null;
             scale = 1f;
             radius = 0f;
-            SerializedProperty property = source.FindProperty("abilities");
+            SerializedProperty property = source.FindProperty(field);
             SerializedProperty end = property.GetEndProperty();
             for (bool enter = true; property.Next(enter) && !SerializedProperty.EqualContents(property, end); enter = true)
             {

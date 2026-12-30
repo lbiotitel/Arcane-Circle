@@ -14,9 +14,9 @@ namespace EditorTools.PieceSheet
         /// <param name="source">복사할 평타</param>
         /// <param name="key">새 에셋 이름에 붙일 이름 (예: Unit_MilitiaTent)</param>
         /// <returns>새 평타 에셋</returns>
-        public static BasicAttackSkillData Copy(BasicAttackSkillData source, string key)
+        public static SkillData Copy(SkillData source, string key)
         {
-            BasicAttackSkillData skill = Object.Instantiate(source);
+            SkillData skill = Object.Instantiate(source);
             SerializedObject serialized = new SerializedObject(skill);
             serialized.FindProperty("id").stringValue = key;
             if (source.Vfx != null)

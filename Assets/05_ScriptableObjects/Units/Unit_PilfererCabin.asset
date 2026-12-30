@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1
   move: 0
   attackLayer: 1
-  attack: {fileID: 11400000, guid: 9b7711d17953866499b0c372c2a749a8, type: 2}
   stats:
     stats:
     - type: 6
@@ -68,95 +67,9 @@ MonoBehaviour:
     resources: []
   statModifiers: []
   passives: []
-  abilities:
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 30
-    countBy: 0
-    maxTimes: 1
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282669
-    - rid: 5861278367140282670
-    - rid: 5861278367140282671
+  skills:
+  - {fileID: 11400000, guid: 9b7711d17953866499b0c372c2a749a8, type: 2}
+  - {fileID: 11400000, guid: d5be40cb63ee8894799bf736a82abfdf, type: 2}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278367140282669
-      type: {class: GoldEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        amount: 1
-        limit: 5
-    - rid: 5861278367140282670
-      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        stat:
-          type: 19
-          modType: 1
-          value: 1
-        duration: 0
-        isWholeRun: 0
-        max: 0
-    - rid: 5861278367140282671
-      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        status: 22
-        place: 7
-        burnMultiplier: 0
-        duration: 4
-        pick: 0
-        stacks: 1
+    RefIds: []

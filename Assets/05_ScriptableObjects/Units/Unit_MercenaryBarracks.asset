@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1
   move: 0
   attackLayer: 1
-  attack: {fileID: 11400000, guid: b731dde0694f60247905bc10a1fddaa1, type: 2}
   stats:
     stats:
     - type: 6
@@ -70,3 +69,9 @@ MonoBehaviour:
   - type: 6
     modType: 1
     value: 0.6
+  passives: []
+  skills:
+  - {fileID: 11400000, guid: b731dde0694f60247905bc10a1fddaa1, type: 2}
+  references:
+    version: 2
+    RefIds: []

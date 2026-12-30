@@ -17,16 +17,48 @@ MonoBehaviour:
   description: "\uC791\uC740 \uD0C4\uD658\uC744 \uC26C\uC9C0 \uC54A\uACE0 \uC3DC\uB2E4."
   grade: 0
   icon: {fileID: 21300000, guid: 87104ddf9d42953409d5f50d602277fe, type: 3}
-  element: 4
+  ability:
+    trigger: 44
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects: []
+  skillDamage: 1
   vfx: {fileID: 11400000, guid: 087f641cb43b969478d4e82c8be1d7cc, type: 2}
   castSfxKey: Audio/SFX/Skill/ArcaneBolt_Cast
   hitSfxKey: Audio/SFX/Skill/ArcaneBolt_Hit
-  skillEffects:
-  - rid: 5861278098295095707
-  skillDamage: 1
   references:
     version: 2
-    RefIds:
-    - rid: 5861278098295095707
-      type: {class: DamageEffect, ns: Skills, asm: Game}
-      data: 
+    RefIds: []

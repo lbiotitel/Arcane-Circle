@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a591cad425277bc419b79f5c19f4e2c4, type: 3}
+  m_Name: Skill_Unit_GamblerCabin
+  m_EditorClassIdentifier: Game::Skills.SkillData
+  id: skill_Skill_Unit_GamblerCabin
+  displayName: "\uB3C4\uBC15\uC0AC \uC120\uC2E4 \uC2A4\uD0AC"
+  description: 
+  grade: 0
+  icon: {fileID: 0}
+  ability:
+    trigger: 33
+    isForReinforced: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278369732104399
+  skillDamage: 1
+  vfx: {fileID: 0}
+  castSfxKey: 
+  hitSfxKey: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5861278369732104399
+      type: {class: DiceEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        perPip:
+          rid: -2
+        lowest:
+          rid: -2
+        highest:
+          rid: -2
+        faces:
+        - rid: 5861278369732104400
+        - rid: 5861278369732104401
+        - rid: 5861278369732104402
+        - rid: 5861278369732104403
+        - rid: 5861278369732104404
+        - rid: 5861278369732104405
+        isPerReceiver: 1
+        count: 1
+        sumAtLeast: 0
+        sumEffect:
+          rid: -2
+        tripleEffect:
+          rid: -2
+        tripleRepeat: 1
+    - rid: 5861278369732104400
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: -0.5
+        size: -0.2
+        max: 0
+    - rid: 5861278369732104401
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 0
+        size: 0
+        max: 0
+    - rid: 5861278369732104402
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 0.4
+        size: 0.1
+        max: 0
+    - rid: 5861278369732104403
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 0.8
+        size: 0.2
+        max: 0
+    - rid: 5861278369732104404
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 1.3
+        size: 0.3
+        max: 0
+    - rid: 5861278369732104405
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 2
+        size: 0.5
+        max: 0

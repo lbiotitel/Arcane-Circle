@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1
   move: 2
   attackLayer: 0
-  attack: {fileID: 11400000, guid: 4167b954132b88d43810c1019841d0c1, type: 2}
   stats:
     stats:
     - type: 6
@@ -85,45 +84,9 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278367140282667
-  abilities:
-  - trigger: 33
-    isForReinforced: 1
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 2
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282668
+  skills:
+  - {fileID: 11400000, guid: 4167b954132b88d43810c1019841d0c1, type: 2}
+  - {fileID: 11400000, guid: 536c4449ead565e47bc85c62ea05b349, type: 2}
   references:
     version: 2
     RefIds:
@@ -138,19 +101,3 @@ MonoBehaviour:
           modType: 1
           value: 2
         max: 0
-    - rid: 5861278367140282668
-      type: {class: LeapEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        place: 0
-        isThrown: 1
-        landingDamage: 2
-        landingRadius: 1.2
-        downTime: 0

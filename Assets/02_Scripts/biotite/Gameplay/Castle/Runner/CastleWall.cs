@@ -25,6 +25,15 @@ namespace CastleSystem
             steps = 0;
         }
 
+        /// <summary>남이 계산한 체력을 그대로 보인다, 줄어든 것을 알리지 않는다.</summary>
+        /// <param name="hp">남은 체력</param>
+        /// <param name="maxHp">최대 체력</param>
+        public void Show(double hp, double maxHp)
+        {
+            Hp = hp;
+            MaxHp = maxHp;
+        }
+
         /// <summary>잃은 만큼은 그대로 두고 최대 체력을 바꾼다, 부서진 성벽은 되살아나지 않는다.</summary>
         /// <param name="maxHp">새 최대 체력</param>
         public void Resize(double maxHp)

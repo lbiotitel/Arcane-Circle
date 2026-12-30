@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_FortuneTellers
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: fortune_tellers
+  displayName: "\uC810\uC7C1\uC774"
+  grade: 2
+  description: "\uC810\uC7C1\uC774\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 6\uCD08\uB9C8\uB2E4
+    \uC8FC\uC0AC\uC704\uB97C \uAD74\uB9B0\uB2E4: 1\uC774\uBA74 \uC6B0\uB9AC \uBCD1\uC0AC
+    \uCCB4\uB825 5% \uC783\uC74C, 2~3\uC774\uBA74 \uBAA8\uB4E0 \uC6B0\uB9AC \uBCD1\uC0AC
+    \uC18D\uB3C4 +30% (6\uCD08), 4~5\uBA74 \uBAA8\uB4E0 \uC6B0\uB9AC \uBCD1\uC0AC
+    \uACF5\uACA9\uB825 +25% (6\uCD08), 6\uC774\uBA74 \uBAA8\uB4E0 \uC6B0\uB9AC \uBCD1\uC0AC
+    \uBB34\uC801 (2\uCD08)"
+  price: 6
+  prefab: {fileID: 0}
+  faction: 6
+  icon: {fileID: 21300000, guid: 2d2ec2e207cafc440a6e413a90b89415, type: 3}
+  blockIcon: {fileID: 21300000, guid: c9675e4f18050344a8a0a94b9f620663, type: 3}
+  color: {r: 0.63, g: 0.63, b: 0.51, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  stars: []
+  hp: 40
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 2277546262776605191, guid: be7d1d1fc74cf50449d19c5f5499b6c5, type: 3}
+  unitData: {fileID: 11400000, guid: 4e4569c266adaf343a5d1db13f6332ec, type: 2}
+  unitSquad: 4
+  reinforceGap: 14
+  references:
+    version: 2
+    RefIds: []

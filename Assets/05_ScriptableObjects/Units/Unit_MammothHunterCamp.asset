@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1.3
   move: 0
   attackLayer: 0
-  attack: {fileID: 11400000, guid: 29c209617217b034a9c0ff765949fdd0, type: 2}
   stats:
     stats:
     - type: 6
@@ -85,45 +84,9 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278367140282659
-  abilities:
-  - trigger: 29
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 2
-    countBy: 0
-    maxTimes: 3
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282660
+  skills:
+  - {fileID: 11400000, guid: 29c209617217b034a9c0ff765949fdd0, type: 2}
+  - {fileID: 11400000, guid: 67d58e1632c45224e9104cd9adf699bd, type: 2}
   references:
     version: 2
     RefIds:
@@ -138,27 +101,3 @@ MonoBehaviour:
           modType: 1
           value: 0.8
         max: 0
-    - rid: 5861278367140282660
-      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 0
-        unitData: {fileID: 11400000}
-        unitName: "\uB9E4\uBA38\uB4DC \uC0AC\uB0E5\uAFBC"
-        count: 1
-        size: 1
-        strength: 1
-        share: 0
-        place: 0
-        hpRatio: 1
-        seconds: 0
-        isFlying: 0
-        protectTime: 0
-        landingDamage: 0

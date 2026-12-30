@@ -12,7 +12,7 @@ namespace RunStates
     // 준비: 상점과 조립 창을 띄워 기물을 사서 성을 짓게 하고, 매칭을 누르면 상대를 찾아 맞은편에 세운 뒤 대결로 넘긴다
     public class PrepState : State
     {
-        private readonly RunContext context;
+        protected readonly RunContext context;
         public const int LAND_TICKET_GAP = 2;  // 토지 확장권을 주는 판 간격
         private const float MIN_SEARCH = 2f;    // 바로 잡혀도 찾는 중을 보여 줄 최소 시간 (초)
         private const float START_DELAY = 4f;   // 매칭 완료를 보여 준 뒤 대결을 시작할 때까지 (초)
@@ -58,7 +58,7 @@ namespace RunStates
         }
 
         /// <summary>매칭을 시작한다 (이미 하는 중이면 무시한다).</summary>
-        private void StartMatch()
+        protected void StartMatch()
         {
             if (matching != null) return;
             matching = CancellationTokenSource.CreateLinkedTokenSource(context.CastleController.destroyCancellationToken);
@@ -121,7 +121,7 @@ namespace RunStates
         /// <summary>내 배치를 올리고 이번 판에 맞는 상대를 찾는다.</summary>
         /// <param name="token">찾기를 멈출 토큰</param>
         /// <returns>찾은 배치, 없으면 null</returns>
-        private UniTask<CastleSnapshot> FindAsync(CancellationToken token)
+        protected virtual UniTask<CastleSnapshot> FindAsync(CancellationToken token)
         {
             CastleSnapshot mine = new CastleSnapshot { Name = context.PlayerName, Faction = context.Faction, Round = context.Record.Round };
             mine.Capture(context.Layout);

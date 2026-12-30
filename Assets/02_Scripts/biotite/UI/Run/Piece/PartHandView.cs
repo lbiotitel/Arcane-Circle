@@ -225,8 +225,21 @@ namespace UISystem
         {
             if (dragged != null) return;
             SetHovered(card);
-            tooltip.ShowInCorner(card.Rect, card.Data);
+            ShowTooltip(card);
             OnCardHovered?.Invoke(card.Data);
+        }
+
+        /// <summary>패를 가리지 않게 다 올라온 카드 위쪽에 툴팁을 띄운다.</summary>
+        /// <param name="card">마우스를 올린 카드</param>
+        private void ShowTooltip(PieceCardView card)
+        {
+            Vector2 size = PieceCardView.Size * HOVER_SCALE;
+            float x = FindPlace(cards.IndexOf(card), shownCount, maxWidth, spacing, out float _).x;
+            Vector2 min = transform.TransformPoint(new Vector2(x - size.x * 0.5f, 0f));
+            Vector2 max = transform.TransformPoint(new Vector2(x + size.x * 0.5f, size.y));
+            Rect pointed = new Rect(min, max - min);
+            Rect hand = new Rect(0f, min.y, Screen.width, pointed.height);   // 옆 카드로 옮겨 가기 쉽게 패가 있는 줄을 모두 비운다
+            tooltip.Show(pointed, hand, card.Data);
         }
 
         /// <summary>올린 카드에서 나가면 툴팁을 닫는다.</summary>

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 병사의 모습과 연출, 같은 오브젝트의 병사를 보고 그린다: 나올 때 커지고, 걷고 때리고, 맞으면 번쩍이고 넉백에는 튀고, 쓰러지면 떨어진다
+    // 병사의 모습과 연출, 같은 오브젝트의 병사를 보고 그리고, 병사가 꺼져 있으면 받은 대로 그린다: 나올 때 커지고, 걷고 때리고, 맞으면 번쩍이고 넉백에는 튀고, 쓰러지면 떨어진다
     public class UnitVisual : MonoBehaviour
     {
         [SerializeField] private Animator animator;   // 스프라이트 모형 (Idle·Walk·Attack)
@@ -52,7 +52,7 @@ namespace CastleSystem
             unit.OnAttacked += PlayAttack;
             unit.OnDamaged += HandleDamaged;
             unit.OnGrown += Grow;
-            unit.OnFell += Fall;
+            unit.OnFell += HandleFell;
             unit.OnSideChanged += HandleSideChanged;
             baseScale = transform.localScale;
             transform.localScale = baseScale * EMERGE_SCALE;
@@ -74,24 +74,39 @@ namespace CastleSystem
             unit.OnAttacked -= PlayAttack;
             unit.OnDamaged -= HandleDamaged;
             unit.OnGrown -= Grow;
-            unit.OnFell -= Fall;
+            unit.OnFell -= HandleFell;
             unit.OnSideChanged -= HandleSideChanged;
         }
 
         /// <summary>병사 그림과 크기를 자기 병사 데이터에 맞추고 적이면 외곽선을 두른다 (병사를 준비한 뒤 부른다).</summary>
         public void RefreshLook()
         {
-            if (unit.Data.Animator != null) animator.runtimeAnimatorController = unit.Data.Animator;
-            else if (unit.Data.Icon != null) ShowStill(unit.Data.Icon);
-            if (unit.Size != 1f) Grow(unit.Size);
+            SetLook(unit.Data, unit.Size);
             HandleSideChanged(unit);
+        }
+
+        /// <summary>병사 데이터의 그림과 크기로 맞춘다.</summary>
+        /// <param name="data">병사 데이터</param>
+        /// <param name="size">크기 배율</param>
+        public void SetLook(UnitData data, float size)
+        {
+            if (data.Animator != null) animator.runtimeAnimatorController = data.Animator;
+            else if (data.Icon != null) ShowStill(data.Icon);
+            if (size != 1f) Grow(size);
         }
 
         /// <summary>지금 적 편이면 외곽선을 켜고 아니면 끈다.</summary>
         /// <param name="changed">편을 볼 병사</param>
         private void HandleSideChanged(Unit changed)
         {
-            SetShaderValue(OutlineId, changed.IsEnemy ? 1f : 0f);
+            SetOutline(changed.IsEnemy);
+        }
+
+        /// <summary>적을 알리는 외곽선을 켜거나 끈다.</summary>
+        /// <param name="isEnemy">적 편인지</param>
+        public void SetOutline(bool isEnemy)
+        {
+            SetShaderValue(OutlineId, isEnemy ? 1f : 0f);
         }
 
         #endregion
@@ -109,10 +124,19 @@ namespace CastleSystem
         /// <summary>병사의 걷기·방향·상태이상 색을 그림에 옮기고, 공격 동작이 끝났는지 병사에 적는다.</summary>
         private void LateUpdate()
         {
-            if (animator.enabled) animator.SetBool(Defines.AnimatorParam.IsWalkingId, unit.IsWalking);
+            if (!unit.enabled) return;   // 싸우지 않는 병사는 받은 대로만 그린다
+            Move(unit.IsWalking, unit.Facing);
             unit.IsAttacking = animator.enabled && animator.GetCurrentAnimatorStateInfo(0).shortNameHash == Defines.AnimatorParam.AttackId;
-            Face(unit.Facing);
             spriteRenderer.color = StatusStyle.GetColor(unit.Status);
+        }
+
+        /// <summary>걷는 동작을 맞추고 그쪽을 바라본다.</summary>
+        /// <param name="isWalking">걷는 중인지</param>
+        /// <param name="direction">바라볼 방향</param>
+        public void Move(bool isWalking, Vector3 direction)
+        {
+            if (animator.enabled) animator.SetBool(Defines.AnimatorParam.IsWalkingId, isWalking);
+            Face(direction);
         }
 
         /// <summary>바라볼 곳이 화면 왼쪽이면 그림을 뒤집는다 (그림은 오른쪽을 본다).</summary>
@@ -131,7 +155,7 @@ namespace CastleSystem
 
         /// <summary>원래 크기에 배율을 곱하고 그 크기까지 커지게 한다.</summary>
         /// <param name="factor">곱할 배율</param>
-        private void Grow(float factor)
+        public void Grow(float factor)
         {
             baseScale *= factor;
             PlayGrow();
@@ -154,7 +178,7 @@ namespace CastleSystem
         }
 
         /// <summary>공격 동작을 튼다.</summary>
-        private void PlayAttack()
+        public void PlayAttack()
         {
             if (animator.enabled) animator.SetTrigger(Defines.AnimatorParam.AttackId);
         }
@@ -168,18 +192,20 @@ namespace CastleSystem
         /// <param name="result">받은 피해</param>
         private void HandleDamaged(Entity entity, DamageResult result)
         {
-            if (unit.IsGiant)
+            PlayHit(unit.IsGiant);
+            if (unit.IsGiant) return;
+            if (result.KnockbackPower > 0d) PlayKnock(unit.GetKnockbackDirection());
+        }
+
+        /// <summary>제자리에서 하얗게 번쩍이고 불꽃이 튄다, 거대 병사는 살짝 번쩍이기만 한다.</summary>
+        /// <param name="isGiant">거대 병사인지</param>
+        public void PlayHit(bool isGiant)
+        {
+            if (isGiant)
             {
                 PlayFlash(GIANT_FLASH);
                 return;
             }
-            PlayHit();
-            if (result.KnockbackPower > 0d) PlayKnock(unit.GetKnockbackDirection());
-        }
-
-        /// <summary>제자리에서 하얗게 번쩍이고 불꽃이 튄다.</summary>
-        private void PlayHit()
-        {
             hitSpark.Play();
             PlayFlash(1f);
         }
@@ -205,12 +231,19 @@ namespace CastleSystem
             flash = DOVirtual.Float(amount, 0f, duration, SetFlash).SetLink(gameObject);   // 쓰러진 뒤 시작돼도 사라질 때 함께 멈춘다
         }
 
+        /// <summary>병사가 쓰러지면 그 병사에 맞게 쓰러뜨린다.</summary>
+        private void HandleFell()
+        {
+            Fall(unit.IsWalker, unit.IsGiant);
+        }
+
         /// <summary>공중군은 빙글 돌며 떨어지고 지상군은 옆으로 넘어진 뒤 작아져 사라진다.</summary>
-        private void Fall()
+        /// <param name="isWalker">땅을 걷는 병사인지</param>
+        /// <param name="isGiant">천천히 쓰러지는 거대 병사인지</param>
+        public void Fall(bool isWalker, bool isGiant)
         {
             enabled = false;   // 병사를 그만 따라 그리고 남은 피격 연출을 끝낸다
-            bool isWalker = unit.IsWalker;
-            float duration = unit.IsGiant ? FALL_DURATION * GIANT_FALL_SLOW : FALL_DURATION;
+            float duration = isGiant ? FALL_DURATION * GIANT_FALL_SLOW : FALL_DURATION;
             SetFlash(0f);
             animator.enabled = false;
             Transform model = animator.transform;

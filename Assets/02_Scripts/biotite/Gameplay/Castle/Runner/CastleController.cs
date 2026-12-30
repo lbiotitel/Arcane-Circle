@@ -37,6 +37,9 @@ namespace CastleSystem
         public DuelEventQueue DuelEventQueue { get; private set; }             // 이 성의 기물과 병사가 사건을 넣을 줄
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 성의 병사가 맞음
 
+        private const float BLAST_LIFETIME = 2f;                  // 폭발 VFX를 치울 때까지 시간 (초)
+        public event Action<GameObject, float, Vector3> OnBlasted;   // 능력의 폭발이 터짐 (프리팹, 크기, 자리)
+
         #region 준비와 정리
 
         /// <summary>같은 오브젝트의 전투 개체를 찾아 둔다 (기물 몸은 그 줄에 있다).</summary>
@@ -180,10 +183,30 @@ namespace CastleSystem
             rageFlames.Tick(Army);
         }
 
+        /// <summary>능력의 폭발 VFX를 틀고 잠시 뒤 치운다.</summary>
+        /// <param name="prefab">폭발 프리팹</param>
+        /// <param name="scale">크기 배율</param>
+        /// <param name="point">터질 자리</param>
+        public void PlayBlast(GameObject prefab, float scale, Vector3 point)
+        {
+            GameObject vfx = Instantiate(prefab, point, Quaternion.identity);
+            vfx.transform.localScale *= scale;
+            ParticleSystem particle = vfx.GetComponentInChildren<ParticleSystem>();
+            if (particle != null) particle.Play(true);
+            Destroy(vfx, BLAST_LIFETIME);
+            OnBlasted?.Invoke(prefab, scale, point);
+        }
+
+        /// <summary>성문을 연다.</summary>
+        public void OpenGate()
+        {
+            royalWall.OpenGate();
+        }
+
         /// <summary>성문을 열고 모든 막사의 부대를 성 앞에 줄 세운다.</summary>
         public void Muster()
         {
-            royalWall.OpenGate();
+            OpenGate();
             foreach (PartBody body in Bodies) if (body.PartAction is Barracks barracks) barracks.Muster();
             Army.Muster();
         }

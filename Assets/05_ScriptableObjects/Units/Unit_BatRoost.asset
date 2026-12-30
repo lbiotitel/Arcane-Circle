@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 0.8
   move: 2
   attackLayer: 0
-  attack: {fileID: 11400000, guid: b36aa58c4c0397641997779277d450b2, type: 2}
   stats:
     stats:
     - type: 6
@@ -85,7 +84,8 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278367140282584
-  abilities: []
+  skills:
+  - {fileID: 11400000, guid: b36aa58c4c0397641997779277d450b2, type: 2}
   references:
     version: 2
     RefIds:

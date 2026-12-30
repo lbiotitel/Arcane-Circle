@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using EditorTools;
 using Skills;
 using UnityEditor;
@@ -18,9 +16,6 @@ namespace SkillEditor
         private const float LOOP_PAUSE = 0.5f;   // 반복 재생 사이 쉬는 시간 (초)
 
         private readonly List<SkillData> skills = new List<SkillData>();
-        private Type[] skillTypes;      // 만들 수 있는 SkillData 하위 클래스
-        private string[] skillTypeNames;
-        private int createTypeIndex;
         private SkillData selected;
         private Editor selectedEditor;
         private Editor vfxEditor;
@@ -42,12 +37,10 @@ namespace SkillEditor
             GetWindow<SkillEditorWindow>("Skill Editor");
         }
 
-        /// <summary>미리보기와 스킬 종류 목록을 준비하고 에셋 목록을 읽는다.</summary>
+        /// <summary>미리보기를 준비하고 에셋 목록을 읽는다.</summary>
         private void OnEnable()
         {
             preview = new SkillPreview();
-            skillTypes = TypeCache.GetTypesDerivedFrom<SkillData>().Where(type => !type.IsAbstract).OrderBy(type => type.Name).ToArray();
-            skillTypeNames = skillTypes.Select(type => type.Name).ToArray();
             playStartTime = EditorApplication.timeSinceStartup;
             EditorApplication.update += OnEditorUpdate;
             RefreshSkills();
@@ -108,14 +101,7 @@ namespace SkillEditor
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(LIST_WIDTH));
             EditorGUILayout.BeginHorizontal();
-            createTypeIndex = EditorGUILayout.Popup(createTypeIndex, skillTypeNames);
-            using (new EditorGUI.DisabledScope(skillTypes.Length == 0))
-            {
-                if (GUILayout.Button("새로 만들기", GUILayout.Width(80f)))
-                {
-                    CreateSkill(skillTypes[createTypeIndex]);
-                }
-            }
+            if (GUILayout.Button("새로 만들기")) CreateSkill();
             using (new EditorGUI.DisabledScope(selected == null))
             {
                 if (GUILayout.Button("삭제", GUILayout.Width(50f)))
@@ -133,7 +119,7 @@ namespace SkillEditor
                     continue;
                 }
                 bool isSelected = skill == selected;
-                if (GUILayout.Toggle(isSelected, $"{skill.name} ({skill.GetType().Name})", EditorStyles.toolbarButton) && !isSelected)
+                if (GUILayout.Toggle(isSelected, $"{skill.name} ({(skill.IsAttack ? "평타" : "스킬")})", EditorStyles.toolbarButton) && !isSelected)
                 {
                     Select(skill);
                 }
@@ -152,16 +138,13 @@ namespace SkillEditor
                 EditorGUILayout.EndVertical();
                 return;
             }
-            EditorGUILayout.LabelField(selected.GetType().Name, EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(selected.IsAttack ? "평타" : "스킬", EditorStyles.boldLabel);
             skillNameField.Draw(selected);
             inspectorScroll = EditorGUILayout.BeginScrollView(inspectorScroll);
             Editor.CreateCachedEditor(selected, null, ref selectedEditor);
             selectedEditor.OnInspectorGUI();
-            if (selected is ActiveSkillData active)
-            {
-                EditorGUILayout.Space();
-                DrawVfxInspector(active);
-            }
+            EditorGUILayout.Space();
+            DrawVfxInspector(selected);
             EditorGUILayout.EndScrollView();
             if (GUILayout.Button("Project에서 보기"))
             {
@@ -172,7 +155,7 @@ namespace SkillEditor
 
         /// <summary>VFX 데이터를 그 자리에서 편집하게 그리고, 없으면 새로 만드는 버튼을 그린다.</summary>
         /// <param name="active">VFX를 가진 스킬</param>
-        private void DrawVfxInspector(ActiveSkillData active)
+        private void DrawVfxInspector(SkillData active)
         {
             EditorGUILayout.LabelField("VFX", EditorStyles.boldLabel);
             if (active.Vfx == null)
@@ -222,10 +205,10 @@ namespace SkillEditor
         }
 
         /// <summary>선택한 스킬의 VFX 데이터를 돌려준다.</summary>
-        /// <returns>VFX 데이터, 패시브거나 비어 있으면 null</returns>
+        /// <returns>VFX 데이터, 비어 있으면 null</returns>
         private SkillVfxData GetSelectedVfx()
         {
-            return selected is ActiveSkillData active ? active.Vfx : null;
+            return selected != null ? selected.Vfx : null;
         }
 
         #endregion
@@ -247,22 +230,21 @@ namespace SkillEditor
             skills.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
         }
 
-        /// <summary>type 종류의 새 SkillData 에셋을 스킬 폴더에 만들고 선택한다.</summary>
-        /// <param name="type">만들 SkillData 하위 클래스</param>
-        private void CreateSkill(Type type)
+        /// <summary>새 SkillData 에셋을 스킬 폴더에 만들고 선택한다.</summary>
+        private void CreateSkill()
         {
             EnsureFolder(SKILL_FOLDER);
-            string path = AssetDatabase.GenerateUniqueAssetPath($"{SKILL_FOLDER}/New{type.Name}.asset");
-            ScriptableObject asset = CreateInstance(type);
+            string path = AssetDatabase.GenerateUniqueAssetPath($"{SKILL_FOLDER}/NewSkillData.asset");
+            SkillData asset = CreateInstance<SkillData>();
             AssetDatabase.CreateAsset(asset, path);
             AssetDatabase.SaveAssets();
             RefreshSkills();
-            Select((SkillData)asset);
+            Select(asset);
         }
 
         /// <summary>스킬 이름으로 VFX 에셋을 만들어 스킬의 vfx 필드에 넣는다.</summary>
         /// <param name="active">VFX를 넣을 스킬</param>
-        private void CreateVfx(ActiveSkillData active)
+        private void CreateVfx(SkillData active)
         {
             EnsureFolder(VFX_FOLDER);
             string path = AssetDatabase.GenerateUniqueAssetPath($"{VFX_FOLDER}/{active.name}_Vfx.asset");

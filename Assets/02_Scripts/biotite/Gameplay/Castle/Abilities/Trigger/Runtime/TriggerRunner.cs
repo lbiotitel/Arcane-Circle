@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Skills;
 using Stats;
 using UnityEngine;
 
@@ -198,14 +199,35 @@ namespace CastleSystem
             if (center == null) return;
             TriggerContext context = CreateContext(runningTrigger, duelEvent, runningTrigger.FindTargets(center, duelEvent.Part));
             if (runningTrigger.IsShown) ShowFired(runningTrigger, duelEvent);
+            ShowCast(runningTrigger.Skill, context);
             int previousDepth = DuelEventQueue.ApplyingDepth;
             DuelEventQueue.ApplyingDepth = depth;
             int times = runningTrigger.Owner == null ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);
             for (int i = 0; i < times; i++) foreach (TriggerEffect effect in runningTrigger.Ability.Effects) if (isActive) effect.Run(context);
+            ShowHit(runningTrigger.Skill, context);
             if (isActive && runningTrigger.IsShown) OnApplied?.Invoke(runningTrigger.Ability, context);
             FireReplays();
             if (isActive && CountsAsActivation(runningTrigger)) DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Activated, runningTrigger.Team.Side, runningTrigger.Owner, duelEvent.Position));
             DuelEventQueue.ApplyingDepth = previousDepth;
+        }
+
+        /// <summary>병사 스킬이면 쓴 병사가 그 모습을 내게 한다 (시간마다 쓰는 스킬은 그 병사, 나머지는 막사의 첫 병사).</summary>
+        /// <param name="skill">쓴 스킬, 기물 능력이면 null</param>
+        /// <param name="context">발동 정보</param>
+        private static void ShowCast(SkillData skill, TriggerContext context)
+        {
+            if (skill == null || context.CastleController == null) return;
+            Unit user = context.Event.Trigger == ETrigger.UnitTick ? context.Event.Unit : context.CastleController.Army.FindLead(context.Owner);
+            if (user != null) user.Caster?.ShowCast(skill);   // 테스트의 병사에는 시전기가 없다
+        }
+
+        /// <summary>병사 스킬이면 효과를 받고 살아 있는 병사마다 그 모습을 내게 한다.</summary>
+        /// <param name="skill">쓴 스킬, 기물 능력이면 null</param>
+        /// <param name="context">발동 정보</param>
+        private static void ShowHit(SkillData skill, TriggerContext context)
+        {
+            if (skill == null) return;
+            foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit && UnitArmy.IsFighting(unit)) unit.Caster?.ShowHit(skill);
         }
 
         /// <summary>효과가 다시 돌리라고 한 대결 시작 능력을 한 단계 깊은 연쇄로 발동한다.</summary>

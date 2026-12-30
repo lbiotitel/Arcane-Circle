@@ -17,7 +17,6 @@ MonoBehaviour:
   scale: 1
   move: 0
   attackLayer: 1
-  attack: {fileID: 11400000, guid: 09c6036edba4e184d9bbe7308b4d276e, type: 2}
   stats:
     stats:
     - type: 6
@@ -85,45 +84,9 @@ MonoBehaviour:
       max: 0
     effects:
     - rid: 5861278367140282650
-  abilities:
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 4
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278367140282651
+  skills:
+  - {fileID: 11400000, guid: 09c6036edba4e184d9bbe7308b4d276e, type: 2}
+  - {fileID: 11400000, guid: f0b0dfdfde2146f439f4d658dbd7b6da, type: 2}
   references:
     version: 2
     RefIds:
@@ -138,20 +101,3 @@ MonoBehaviour:
         isPowerIgnored: 0
         isGrowing: 0
         condition: 0
-    - rid: 5861278367140282651
-      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        status: 3
-        place: 0
-        burnMultiplier: 0
-        duration: 0
-        pick: 0
-        stacks: 1

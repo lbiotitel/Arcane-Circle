@@ -223,7 +223,9 @@ namespace RunSystem.Tests
         {
             UnitData data = New<UnitData>();
             TriggerAbility ability = new TriggerAbility(ETrigger.SelfDestructed, ETriggerSide.Ours, ENeighborArea.Self, 1f, ENeighborArea.Self, new BlastEffect());
-            typeof(UnitData).GetField("abilities", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, new List<TriggerAbility> { ability });
+            SkillData skill = New<SkillData>();
+            typeof(SkillData).GetField("ability", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(skill, ability);
+            typeof(UnitData).GetField("skills", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, new List<SkillData> { skill });
             typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(self, data);
         }
 
