@@ -16,7 +16,7 @@ namespace EditorTools.PieceSheet
         private static readonly string[] materialColumns = { "재료 1", "재료 2", "재료 3" };
 
         /// <summary>합체 조합 CSV를 읽어 합체 목록을 시트 내용으로 바꾼다.</summary>
-        [MenuItem("Tools/Arcane Circle/Import Fusion Sheet")]
+        [MenuItem("Tools/No King Left/Import Fusion Sheet")]
         public static void Import()
         {
             List<string> warnings = new List<string>();

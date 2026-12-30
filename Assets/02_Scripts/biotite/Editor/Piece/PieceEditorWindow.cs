@@ -79,7 +79,7 @@ namespace PieceEditor
         #region 창 열고 닫기
 
         /// <summary>기물 에디터 창을 연다.</summary>
-        [MenuItem("Tools/Arcane Circle/Piece Editor")]
+        [MenuItem("Tools/No King Left/Piece Editor")]
         private static void Open()
         {
             GetWindow<PieceEditorWindow>("Piece Editor").minSize = new Vector2(900f, 480f);

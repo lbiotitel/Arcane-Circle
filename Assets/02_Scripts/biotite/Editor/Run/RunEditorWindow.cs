@@ -34,7 +34,7 @@ namespace RunEditor
         #region 창 열기
 
         /// <summary>Run Editor 창을 연다.</summary>
-        [MenuItem("Tools/Arcane Circle/Run Editor")]
+        [MenuItem("Tools/No King Left/Run Editor")]
         private static void Open()
         {
             GetWindow<RunEditorWindow>("Run Editor");

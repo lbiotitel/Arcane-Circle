@@ -31,7 +31,7 @@ namespace SkillEditor
         #region 창 열고 닫기
 
         /// <summary>스킬 에디터 창을 연다.</summary>
-        [MenuItem("Tools/Arcane Circle/Skill Editor")]
+        [MenuItem("Tools/No King Left/Skill Editor")]
         private static void Open()
         {
             GetWindow<SkillEditorWindow>("Skill Editor");
