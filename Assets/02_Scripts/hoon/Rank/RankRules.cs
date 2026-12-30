@@ -11,8 +11,8 @@ namespace Rank
         private const int CLEAR_BONUS = 10;
         private const int RP_PER_HEART = 2;   // 우승했을 때 남은 하트마다
 
-        private static readonly int[] StartRps = { 0, 200, 500, 900, 1400, 2000 };   // ERankTier 순서, 이 RP부터 그 티어
-        private static readonly int[] Fees = { 0, 10, 18, 24, 30, 36 };              // ERankTier 순서
+        private static readonly int[] StartRps = { 0, 200, 500, 900, 1400, 2000, 2700 };   // ERankTier 순서, 이 RP부터 그 티어
+        private static readonly int[] Fees = { 0, 10, 18, 24, 30, 36, 42 };                // ERankTier 순서
 
         /// <summary>RP에 맞는 티어를 구한다.</summary>
         /// <param name="rp">RP (0 이상)</param>

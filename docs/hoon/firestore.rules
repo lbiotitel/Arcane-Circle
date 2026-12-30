@@ -84,7 +84,7 @@ service cloud.firestore {
         return getAfter(/databases/$(database)/documents/players/$(request.auth.uid)).data;
       }
       function fee(rp) {
-        return rp >= 2000 ? 36 : (rp >= 1400 ? 30 : (rp >= 900 ? 24 : (rp >= 500 ? 18 : (rp >= 200 ? 10 : 0))));
+        return rp >= 2700 ? 42 : (rp >= 2000 ? 36 : (rp >= 1400 ? 30 : (rp >= 900 ? 24 : (rp >= 500 ? 18 : (rp >= 200 ? 10 : 0)))));
       }
       function nextRp(rp, wins, losses) {
         let next = rp + wins * 5 + (wins >= 10 ? 10 + (5 - losses) * 2 : 0) - fee(rp);
@@ -129,7 +129,7 @@ service cloud.firestore {
         && (!('nickname' in request.resource.data)
             || (request.resource.data.nickname is string && request.resource.data.nickname.size() <= 17))
         && (!('tier' in request.resource.data)
-            || (request.resource.data.tier is int && request.resource.data.tier >= 0 && request.resource.data.tier <= 5))
+            || (request.resource.data.tier is int && request.resource.data.tier >= 0 && request.resource.data.tier <= 6))
         && request.resource.data.playerId == request.auth.uid
         && request.resource.data.round is int
         && request.resource.data.trophies is int

@@ -8,6 +8,7 @@ namespace Rank
         Gold,
         Platinum,
         Diamond,
-        Master
+        Master,
+        GrandMaster
     }
 }

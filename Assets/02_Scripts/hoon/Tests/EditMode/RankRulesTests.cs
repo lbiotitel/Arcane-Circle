@@ -18,7 +18,9 @@ namespace Rank.Tests
         [TestCase(1400, ERankTier.Diamond)]
         [TestCase(1999, ERankTier.Diamond)]
         [TestCase(2000, ERankTier.Master)]
-        [TestCase(99999, ERankTier.Master)]
+        [TestCase(2699, ERankTier.Master)]
+        [TestCase(2700, ERankTier.GrandMaster)]
+        [TestCase(99999, ERankTier.GrandMaster)]
         public void TierOf_Rp_ReturnsTierByStartRp(int rp, ERankTier expected)
         {
             Assert.AreEqual(expected, RankRules.TierOf(rp));
@@ -31,6 +33,7 @@ namespace Rank.Tests
         [TestCase(ERankTier.Platinum, 24)]
         [TestCase(ERankTier.Diamond, 30)]
         [TestCase(ERankTier.Master, 36)]
+        [TestCase(ERankTier.GrandMaster, 42)]
         public void Fee_Tier_ReturnsTierFee(ERankTier tier, int expected)
         {
             Assert.AreEqual(expected, RankRules.Fee(tier));
@@ -43,6 +46,7 @@ namespace Rank.Tests
         [TestCase(900, 5, 1)]
         [TestCase(1400, 6, 0)]
         [TestCase(2000, 9, 9)]
+        [TestCase(2700, 9, 3)]
         public void Delta_NotCleared_TrophiesMinusFee(int rp, int trophies, int expected)
         {
             Assert.AreEqual(expected, RankRules.Delta(rp, trophies, 0));
@@ -52,6 +56,7 @@ namespace Rank.Tests
         [TestCase(0, 5, 70)]
         [TestCase(0, 1, 62)]
         [TestCase(2000, 5, 34)]
+        [TestCase(2700, 5, 28)]
         public void Delta_Cleared_AddsClearAndHeartBonus(int rp, int hearts, int expected)
         {
             Assert.AreEqual(expected, RankRules.Delta(rp, 10, hearts));
@@ -86,7 +91,7 @@ namespace Rank.Tests
         [Test]
         public void Delta_AnyResult_NeverBelowZero()
         {
-            for (int rp = 0; rp <= 2100; rp++)
+            for (int rp = 0; rp <= 2800; rp++)
             {
                 for (int trophies = 0; trophies <= 10; trophies++)
                 {
