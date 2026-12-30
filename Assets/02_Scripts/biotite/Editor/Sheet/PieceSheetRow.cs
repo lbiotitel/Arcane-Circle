@@ -48,6 +48,7 @@ namespace EditorTools.PieceSheet
 
         public string Stats { get; private set; }    // 기본 수치 글
         public string Effect { get; private set; }   // 효과 글
+        public string Flavor { get; private set; }   // 카드에 보일 소개 글
         public bool Flying { get; private set; }     // 이동 열이 공중인지
 
         /// <summary>CSV 전체를 읽어 id가 있는 줄만 돌려준다.</summary>
@@ -103,6 +104,7 @@ namespace EditorTools.PieceSheet
             row.Price = (int)ToFloat(Cell(cells, columns, "가격"));
             row.Stats = Cell(cells, columns, "기본 수치");
             row.Effect = Cell(cells, columns, "효과");
+            row.Flavor = Cell(cells, columns, "소개");
             row.ReinforceGap = ToFloat(Cell(cells, columns, "지원 간격"));
             row.Flying = Cell(cells, columns, "이동") == "공중";
             return row;

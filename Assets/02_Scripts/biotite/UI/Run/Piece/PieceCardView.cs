@@ -9,23 +9,38 @@ using CastleSystem;
 
 namespace UISystem
 {
-    // 기물 블록 하나, 칸 모양 바닥 판에 앞면 그림(없으면 기물 그림)과 등급 색 줄·표시(가격이나 개수)를 그리고 클릭·끌기·마우스 올림을 알린다
-    public class PartBlockView : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
+    // 기물 카드 하나, 등급 색 테두리 안에 종족·이름·칸 모양과 그림·소개·종류·칸 수를 그리고 가격은 카드 아래에 적으며, 클릭·끌기·마우스 올림을 알린다
+    public class PieceCardView : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
     {
-        private const float CELL = 64f;      // 한 칸 크기 (UI 단위), 모든 블록이 같다
+        public static readonly Vector2 Size = new Vector2(200f, 270f);   // 카드 크기 (UI 단위)
+
+        private const float CELL = 56f;      // 한 칸 크기 (UI 단위), 모든 카드가 같아 큰 기물이 커 보인다
         private const float PLATE_SHADE = 0.55f;   // 그림이 보이도록 색 판을 어둡게 하는 비율
         private const float FLOOR_ALPHA = 0.35f;   // 앞면 그림 밑에 까는 바닥 판의 투명도
         private const float DISABLED_ALPHA = 0.4f;
-        private const float BADGE_SPACE = 44f;      // 블록 아래 등급 줄과 표시가 차지하는 높이 (UI 단위)
+        private static readonly Vector2 ArtArea = new Vector2(184f, 134f);   // 이름과 소개 사이 그림 자리
+        private const float ART_CENTER = 21f;      // 카드 가운데에서 그림 자리 가운데까지 높이
 
+        [SerializeField] private Image background;     // 포인터를 받는 카드 바탕
+        [SerializeField] private Image frame;          // 등급 색 테두리
+        [SerializeField] private TMP_Text nameText;
+        [SerializeField] private TMP_Text flavorText;  // 소개 글
+        [SerializeField] private TMP_Text kindText;
+        [SerializeField] private TMP_Text cellText;    // 차지하는 칸 수
+        [SerializeField] private TMP_Text priceText;   // 카드 밖 아래에 적는 가격
+
+        [SerializeField] private Image factionIcon;
+        [SerializeField] private Image kindIcon;
+        [SerializeField] private Sprite[] factionIcons;   // EFaction 값 순서
+        [SerializeField] private Sprite[] kindIcons;      // EPieceKind 값 순서, 안 쓰는 값은 비운다
+
+        [SerializeField] private RectTransform art;        // 칸 판과 그림을 담아 함께 줄이는 곳
         [SerializeField] private RectTransform cellRoot;   // 칸을 만들 곳
-        private readonly List<Image> cells = new List<Image>();   // 차지한 칸마다 포인터를 받는 바닥 판
-
         [SerializeField] private Image icon;
-        [SerializeField] private Image gradeLine;      // 블록 바로 아래 등급 색 줄
-        [SerializeField] private TMP_Text badgeText;   // 등급 줄 아래 가격·개수
+        private readonly List<Image> cells = new List<Image>();   // 차지한 칸마다 까는 바닥 판
+
         [SerializeField] private RectTransform lockIcon;     // 상점에서 잠근 기물에만 켜는 자물쇠
-        [SerializeField] private GameObject focusFrame;      // 패드로 고른 블록에만 켜는 테두리
+        [SerializeField] private GameObject focusFrame;      // 패드로 고른 카드에만 켜는 테두리
         [SerializeField] private CanvasGroup group;
         private bool interactable = true;
 
@@ -34,63 +49,67 @@ namespace UISystem
         public bool IsInteractable => interactable;
         public RectTransform Rect => (RectTransform)transform;
 
-        public event Action<PartBlockView> OnClicked;
-        public event Action<PartBlockView> OnRightClicked;         // 못 누르는 블록에서도 알린다
-        public event Action<PartBlockView> OnBeginDragged;
+        public event Action<PieceCardView> OnClicked;
+        public event Action<PieceCardView> OnRightClicked;         // 못 누르는 카드에서도 알린다
+        public event Action<PieceCardView> OnBeginDragged;
         public event Action<Vector2> OnDragged;                    // 포인터 화면 좌표
-        public event Action<PartBlockView, Vector2> OnEndDragged;
-        public event Action<PartBlockView> OnHoverEntered;
-        public event Action<PartBlockView> OnHoverExited;
+        public event Action<PieceCardView, Vector2> OnEndDragged;
+        public event Action<PieceCardView> OnHoverEntered;
+        public event Action<PieceCardView> OnHoverExited;
 
         #region 모양 그리기
 
-        /// <summary>기물 블록을 그린다.</summary>
+        /// <summary>기물 카드를 그린다.</summary>
         /// <param name="data">기물</param>
-        /// <param name="badge">블록 아래 표시, 없으면 빈 문자열</param>
-        public void Show(PieceData data, string badge)
+        /// <param name="price">카드 아래 가격 글, 없으면 빈 글</param>
+        public void Show(PieceData data, string price)
         {
             Data = data;
-            badgeText.text = badge;
-            gradeLine.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
-            SetRotation(0);
+            nameText.text = data.DisplayName;
+            flavorText.text = data.Flavor;
+            kindText.text = data.IsTower ? EquipmentText.PieceTypeName(data) : EquipmentText.KindName(data.Kind);
+            cellText.text = $"{data.GetCells(0).Count}칸";
+            priceText.text = price;
+            factionIcon.sprite = factionIcons[(int)data.Faction];
+            kindIcon.sprite = kindIcons[(int)data.Kind];
+            kindIcon.enabled = kindIcon.sprite != null;
+            nameText.color = frame.color = data.IsTower ? FactionStyle.GetColor(data.Faction) : GradeStyle.GetColor(data.Grade);   // 타워는 등급이 없다
+            DrawArt();
         }
 
-        /// <summary>회전한 모양으로 칸과 그림을 다시 놓는다 (앞면 그림은 돌리지 않은 모양에만 쓰고, 돌리면 기물 그림을 쓴다).</summary>
-        /// <param name="rotation">시계 방향 90° 단계</param>
-        public void SetRotation(int rotation)
+        /// <summary>차지한 칸과 그 위에 솟은 앞면 그림을 그리고, 그림 자리를 넘으면 줄인다 (앞면 그림이 없으면 기물 그림).</summary>
+        private void DrawArt()
         {
-            IReadOnlyList<Vector2Int> shape = Data.GetCells(rotation);
-            Vector2Int size = Data.GetSize(rotation);
-            bool front = rotation == 0 && Data.BlockIcon != null;
-            Rect.sizeDelta = (Vector2)size * CELL;
-            icon.sprite = front ? Data.BlockIcon : Data.Icon;
+            IReadOnlyList<Vector2Int> shape = Data.GetCells(0);
+            Vector2Int size = Data.GetSize(0);
+            bool isFront = Data.BlockIcon != null;
+            Vector2 drawn = new Vector2(size.x, isFront ? size.y + 1 : size.y) * CELL;   // 앞면 그림은 한 칸 위로 솟는다
+            float scale = Mathf.Min(1f, ArtArea.x / drawn.x, ArtArea.y / drawn.y);
+            art.sizeDelta = (Vector2)size * CELL;
+            art.localScale = Vector3.one * scale;
+            art.anchoredPosition = Vector2.up * (ART_CENTER - (drawn.y - art.sizeDelta.y) * scale * 0.5f);   // 솟은 높이까지 합쳐 가운데
+            icon.sprite = isFront ? Data.BlockIcon : Data.Icon;
             icon.enabled = icon.sprite != null;
-            icon.rectTransform.sizeDelta = front ? new Vector2(size.x, size.y + 1) * CELL : Vector2.one * (Mathf.Min(size.x, size.y) * CELL);
-            icon.rectTransform.anchoredPosition = front ? Vector2.up * (CELL * 0.5f) : Vector2.zero;   // 솟은 높이만큼 한 칸 위로
+            icon.rectTransform.sizeDelta = isFront ? drawn : Vector2.one * (Mathf.Min(size.x, size.y) * CELL);
+            icon.rectTransform.anchoredPosition = isFront ? Vector2.up * (CELL * 0.5f) : Vector2.zero;
             Color plate = Color.Lerp(Color.black, Data.Color, PLATE_SHADE);
-            plate.a = front ? FLOOR_ALPHA : 1f;
+            plate.a = isFront ? FLOOR_ALPHA : 1f;
             while (cells.Count < shape.Count) cells.Add(CreateCell());
             for (int i = 0; i < cells.Count; i++)
             {
-                bool used = i < shape.Count;
-                cells[i].gameObject.SetActive(used);
-                if (!used) continue;
+                bool isUsed = i < shape.Count;
+                cells[i].gameObject.SetActive(isUsed);
+                if (!isUsed) continue;
                 cells[i].rectTransform.anchoredPosition = new Vector2(shape[i].x * CELL, -shape[i].y * CELL);
                 cells[i].color = plate;
             }
         }
 
-        /// <summary>자리 아래쪽 가운데에 놓고, 솟은 그림과 표시까지 안 들어가면 줄인다 (표시 글자와 자물쇠 크기는 그대로 둔다).</summary>
-        /// <param name="area">자리 크기 (UI 단위)</param>
-        public void FitTo(Vector2 area)
+        /// <summary>포인터를 받는 자리를 아래로 넓히거나 되돌린다 (패에서 카드가 펴질 때 포인터가 빠지지 않게).</summary>
+        /// <param name="extra">아래로 넓힐 길이 (UI 단위)</param>
+        public void ExtendDown(float extra)
         {
-            Vector2 size = (Vector2)Data.GetSize(0) * CELL;
-            float scale = Mathf.Min(1f, area.x / size.x, (area.y - BADGE_SPACE) / (size.y + CELL));
-            Rect.anchorMin = Rect.anchorMax = new Vector2(0.5f, 0f);
-            Rect.anchoredPosition = Vector2.up * (BADGE_SPACE + size.y * scale * 0.5f);
-            Rect.localScale = Vector3.one * scale;
-            badgeText.rectTransform.localScale = Vector3.one / scale;
-            lockIcon.localScale = badgeText.rectTransform.localScale;
+            background.raycastPadding = new Vector4(0f, -extra, 0f, 0f);
         }
 
         /// <summary>자물쇠를 켜거나 끈다.</summary>
@@ -112,6 +131,7 @@ namespace UISystem
         private Image CreateCell()
         {
             Image cell = new GameObject("Cell", typeof(RectTransform)).AddComponent<Image>();
+            cell.raycastTarget = false;
             cell.rectTransform.SetParent(cellRoot, false);
             cell.rectTransform.anchorMin = cell.rectTransform.anchorMax = cell.rectTransform.pivot = new Vector2(0f, 1f);
             cell.rectTransform.sizeDelta = Vector2.one * CELL;

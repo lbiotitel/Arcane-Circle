@@ -18,6 +18,7 @@ MonoBehaviour:
   description: "\uB9E4 \uD310: \uACE8\uB4DC +1"
   price: 4
   prefab: {fileID: 0}
+  flavor: "\uBB50\uAC00 \uB4E4\uC5C8\uB294\uC9C0\uB294 \uBAA8\uB450 \uAE4C\uBA39\uC5C8\uB2E4."
   faction: 0
   icon: {fileID: 21300000, guid: 8bac9ffdc09c3ab408042cb47b4d9008, type: 3}
   blockIcon: {fileID: 21300000, guid: 30ab4b7a0072a574d9ea75ebdf0237dc, type: 3}
@@ -27,13 +28,14 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives: []
   abilities: []
   roundGold: 1
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1047772569676529096, guid: fac8acbc71ba0b3489df8c10f048eb63, type: 3}

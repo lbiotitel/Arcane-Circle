@@ -6,10 +6,10 @@ using CastleSystem;
 
 namespace UISystem
 {
-    // 패드로 상점·조립판·창고를 오가며 칸과 블록을 골라 기물 들기·회전·놓기·꺼내기·사기·상점 잠금을 한다
+    // 패드로 상점·조립판·창고를 오가며 칸과 카드를 골라 기물 들기·회전·놓기·꺼내기·사기·상점 잠금을 한다
     public class PiecePadInput : IPieceInput
     {
-        private const float SIDE_WEIGHT = 2f;   // 다음 블록을 고를 때 옆으로 벗어난 거리를 더 멀게 치는 비율
+        private const float SIDE_WEIGHT = 2f;   // 다음 카드를 고를 때 옆으로 벗어난 거리를 더 멀게 치는 비율
 
         // 고르는 곳, LB/RB로 이 순서대로 오간다
         private enum EZone
@@ -31,7 +31,7 @@ namespace UISystem
 
         private EZone zone = EZone.Board;
         private Vector2Int cell;        // 조립판에서 고른 칸, 든 동안은 놓일 왼쪽 위 칸
-        private PartBlockView block;    // 상점·창고에서 고른 블록, 없으면 null
+        private PieceCardView card;    // 상점·창고에서 고른 카드, 없으면 null
 
         private bool isLifted;          // 패드로 든 기물이 있는지
         private EZone sourceZone;       // 기물을 든 곳
@@ -42,7 +42,7 @@ namespace UISystem
         /// <param name="layout">성 조립 모델</param>
         /// <param name="pieceCarrier">기물을 들고 놓는 것</param>
         /// <param name="board">3D 조립판</param>
-        /// <param name="hand">창고 블록 줄</param>
+        /// <param name="hand">창고 카드 줄</param>
         /// <param name="shopUI">상점 창</param>
         public PiecePadInput(InputManager inputManager, CastleLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
         {
@@ -62,7 +62,7 @@ namespace UISystem
         public void Begin()
         {
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);   // 마우스로 누른 버튼이 A에 또 눌리지 않게
-            KeepBlock();
+            KeepCard();
             ShowFocus();
         }
 
@@ -74,22 +74,22 @@ namespace UISystem
             shopUI.Focus(null);
         }
 
-        /// <summary>고른 칸이나 블록만 밝힌다 (든 동안은 유령이 대신 보인다).</summary>
+        /// <summary>고른 칸이나 카드만 밝힌다 (든 동안은 유령이 대신 보인다).</summary>
         private void ShowFocus()
         {
             End();
             if (pieceCarrier.IsCarrying) return;
             if (zone == EZone.Board) board.ShowCursor(cell);
-            else if (zone == EZone.Hand) hand.Focus(block);
-            else shopUI.Focus(block);
+            else if (zone == EZone.Hand) hand.Focus(card);
+            else shopUI.Focus(card);
         }
 
-        /// <summary>고른 블록이 사라졌으면 같은 곳의 첫 블록을, 그것도 없으면 조립판을 고른다.</summary>
-        private void KeepBlock()
+        /// <summary>고른 카드가 사라졌으면 같은 곳의 첫 카드를, 그것도 없으면 조립판을 고른다.</summary>
+        private void KeepCard()
         {
-            if (zone == EZone.Board || pieceCarrier.IsCarrying || IsShown(block)) return;
-            block = FirstBlock(zone);
-            if (block == null) zone = EZone.Board;
+            if (zone == EZone.Board || pieceCarrier.IsCarrying || IsShown(card)) return;
+            card = FirstCard(zone);
+            if (card == null) zone = EZone.Board;
         }
 
         #endregion
@@ -105,9 +105,9 @@ namespace UISystem
         /// <inheritdoc/>
         public void TickHover(PlacedPart hovered)
         {
-            bool isMissing = zone != EZone.Board && !IsShown(block);
+            bool isMissing = zone != EZone.Board && !IsShown(card);
             if (!isMissing && !HandleHoverInput(hovered)) return;
-            KeepBlock();
+            KeepCard();
             ShowFocus();
         }
 
@@ -123,7 +123,7 @@ namespace UISystem
             else if (inputManager.WasPressed(EPadButton.Confirm) && zone == EZone.Board && hovered == null) ExpandLand();
             else if (inputManager.WasPressed(EPadButton.Confirm)) Lift(hovered);
             else if (inputManager.WasPressed(EPadButton.Turn)) TakeOutOrBuy(hovered);
-            else if (inputManager.WasPressed(EPadButton.Lock) && zone == EZone.Shop) shopUI.ToggleLock(block);
+            else if (inputManager.WasPressed(EPadButton.Lock) && zone == EZone.Shop) shopUI.ToggleLock(card);
             else return false;
             return true;
         }
@@ -134,13 +134,13 @@ namespace UISystem
         {
             sourceZone = zone;
             if (zone == EZone.Board && hovered != null) pieceCarrier.LiftPlaced(hovered);
-            else if (zone == EZone.Hand) pieceCarrier.LiftStored(block.Tag);
-            else if (zone == EZone.Shop && block.IsInteractable) pieceCarrier.LiftOffer(block.Data, block.Tag);
+            else if (zone == EZone.Hand) pieceCarrier.LiftStored(card.Tag);
+            else if (zone == EZone.Shop && card.IsInteractable) pieceCarrier.LiftOffer(card.Data, card.Tag);
             if (!pieceCarrier.IsCarrying) return;
             isLifted = true;
             if (zone == EZone.Board) cell = hovered.Position;
-            if (zone == EZone.Hand) hand.SetHeld(block);
-            if (zone == EZone.Shop) shopUI.SetHeld(block.Tag);
+            if (zone == EZone.Hand) hand.SetHeld(card);
+            if (zone == EZone.Shop) shopUI.SetHeld(card.Tag);
             zone = EZone.Board;
             ClampCarried();
         }
@@ -158,7 +158,7 @@ namespace UISystem
         private void TakeOutOrBuy(PlacedPart hovered)
         {
             if (zone == EZone.Board && hovered != null) layout.TryUninstall(hovered);
-            else if (zone == EZone.Shop && block.IsInteractable) shopUI.TryBuy(block.Tag);
+            else if (zone == EZone.Shop && card.IsInteractable) shopUI.TryBuy(card.Tag);
         }
 
         #endregion
@@ -194,7 +194,7 @@ namespace UISystem
             Begin();
         }
 
-        /// <summary>패드로 든 기물을 내려놓았으면 숨긴 블록을 되돌리고 든 곳으로 돌아간다.</summary>
+        /// <summary>패드로 든 기물을 내려놓았으면 숨긴 카드를 되돌리고 든 곳으로 돌아간다.</summary>
         private void HandleCarryChanged()
         {
             if (pieceCarrier.IsCarrying || !isLifted) return;
@@ -215,27 +215,27 @@ namespace UISystem
 
         #region 옮겨 다니기
 
-        /// <summary>다음 곳으로 넘어간다 (들지 않았으면 고를 블록이 없는 곳은 건너뛴다).</summary>
+        /// <summary>다음 곳으로 넘어간다 (들지 않았으면 고를 카드가 없는 곳은 건너뛴다).</summary>
         /// <param name="step">순서에서 옮길 방향 (1이나 -1)</param>
         private void ChangeZone(int step)
         {
             const int COUNT = 3;
             do zone = (EZone)(((int)zone + step + COUNT) % COUNT);
-            while (!pieceCarrier.IsCarrying && zone != EZone.Board && FirstBlock(zone) == null);
-            block = zone == EZone.Board ? null : FirstBlock(zone);
+            while (!pieceCarrier.IsCarrying && zone != EZone.Board && FirstCard(zone) == null);
+            card = zone == EZone.Board ? null : FirstCard(zone);
         }
 
-        /// <summary>조립판이면 옆 칸이나 옆 기물로, 상점·창고면 그쪽의 가까운 블록으로 옮긴다.</summary>
+        /// <summary>조립판이면 옆 칸이나 옆 기물로, 상점·창고면 그쪽의 가까운 카드로 옮긴다.</summary>
         /// <param name="direction">화면에서의 방향 (위가 +y)</param>
         /// <param name="hovered">고른 칸의 기물, 없으면 null</param>
         private void MoveFocus(Vector2Int direction, PlacedPart hovered)
         {
             if (zone != EZone.Board)
             {
-                List<PartBlockView> shown = new List<PartBlockView>();
-                foreach (PartBlockView candidate in BlocksOf(zone)) if (IsShown(candidate)) shown.Add(candidate);
-                int next = FindNext(shown.ConvertAll(candidate => (Vector2)candidate.Rect.position), shown.IndexOf(block), direction);
-                if (next >= 0) block = shown[next];
+                List<PieceCardView> shown = new List<PieceCardView>();
+                foreach (PieceCardView candidate in CardsOf(zone)) if (IsShown(candidate)) shown.Add(candidate);
+                int next = FindNext(shown.ConvertAll(candidate => (Vector2)candidate.Rect.position), shown.IndexOf(card), direction);
+                if (next >= 0) card = shown[next];
                 return;
             }
             Vector2Int step = ToGridStep(direction);
@@ -295,29 +295,29 @@ namespace UISystem
 
         #endregion
 
-        #region 블록 찾기
+        #region 카드 찾기
 
-        /// <summary>그곳의 블록 목록을 준다.</summary>
+        /// <summary>그곳의 카드 목록을 준다.</summary>
         /// <param name="target">상점이나 창고</param>
-        /// <returns>블록 목록 (꺼진 블록 포함)</returns>
-        private IReadOnlyList<PartBlockView> BlocksOf(EZone target)
+        /// <returns>카드 목록 (꺼진 카드 포함)</returns>
+        private IReadOnlyList<PieceCardView> CardsOf(EZone target)
         {
-            return target == EZone.Shop ? shopUI.Blocks : hand.Blocks;
+            return target == EZone.Shop ? shopUI.Cards : hand.Cards;
         }
 
-        /// <summary>그곳에 보이는 첫 블록을 찾는다.</summary>
+        /// <summary>그곳에 보이는 첫 카드를 찾는다.</summary>
         /// <param name="target">상점이나 창고</param>
-        /// <returns>블록, 없으면 null</returns>
-        private PartBlockView FirstBlock(EZone target)
+        /// <returns>카드, 없으면 null</returns>
+        private PieceCardView FirstCard(EZone target)
         {
-            foreach (PartBlockView candidate in BlocksOf(target)) if (IsShown(candidate)) return candidate;
+            foreach (PieceCardView candidate in CardsOf(target)) if (IsShown(candidate)) return candidate;
             return null;
         }
 
-        /// <summary>블록이 화면에 보이는지 본다.</summary>
-        /// <param name="target">블록</param>
+        /// <summary>카드가 화면에 보이는지 본다.</summary>
+        /// <param name="target">카드</param>
         /// <returns>보이는지</returns>
-        private static bool IsShown(PartBlockView target)
+        private static bool IsShown(PieceCardView target)
         {
             return target != null && target.gameObject.activeInHierarchy;
         }

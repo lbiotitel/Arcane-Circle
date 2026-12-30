@@ -46,7 +46,7 @@ namespace UISystem
         /// <param name="castleController">성 모형</param>
         /// <param name="fusions">합체 목록</param>
         /// <param name="board">3D 조립판</param>
-        /// <param name="hand">창고 블록 줄</param>
+        /// <param name="hand">창고 카드 패</param>
         /// <param name="shopUI">상점 창</param>
         public PieceCarrier(CastleLayout layout, CastleController castleController, IReadOnlyList<FusionRecipe> fusions, CastleBoardView board, PartHandView hand, RunShopUI shopUI)
         {

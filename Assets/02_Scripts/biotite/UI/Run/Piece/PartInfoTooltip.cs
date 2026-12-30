@@ -4,7 +4,7 @@ using CastleSystem;
 
 namespace UISystem
 {
-    // 놓지 않은 기물에 마우스를 올리면 뜨는 설명 상자, 상점·창고는 화면 왼쪽 아래에, 도감·종족 선택은 칸 옆에 놓는다
+    // 놓지 않은 기물에 마우스를 올리면 뜨는 설명 상자, 상점·창고는 화면 아래 구석에, 도감·종족 선택은 칸 옆에 놓는다
     public class PartInfoTooltip : MonoBehaviour
     {
         private const float GAP = 14f;      // 블록과 상자 사이 (UI 단위)
@@ -17,13 +17,20 @@ namespace UISystem
         private float fullHeight;       // 조합 상자까지 잰 높이
         public bool CanScroll => scroll != null && scroll.CanScroll;   // 화면보다 길어 휠로 내리는 중인지
 
-        /// <summary>기물 이름·수치·효과를 화면 왼쪽 아래에 띄운다 (상점·창고).</summary>
+        /// <summary>기물 이름·수치·효과를 화면 왼쪽 아래에 띄운다, 카드를 가리면 오른쪽 아래 (상점·창고).</summary>
+        /// <param name="card">가리지 않을 카드</param>
         /// <param name="data">기물</param>
-        public void ShowInCorner(PieceData data)
+        public void ShowInCorner(RectTransform card, PieceData data)
         {
             RectTransform rect = Draw(data);
-            body.SetSide(false);
-            Vector2 corner = TooltipCorner.Find(((RectTransform)rect.parent).rect, rect.rect.height, body.SideSize.y);
+            RectTransform parent = (RectTransform)rect.parent;
+            Vector3[] corners = new Vector3[4];
+            card.GetWorldCorners(corners);
+            Bounds cardArea = new Bounds(corners[0], Vector3.zero);   // 기운 카드도 모서리를 모두 감싼다
+            foreach (Vector3 point in corners) cardArea.Encapsulate(point);
+            Rect avoided = TooltipCorner.ToLocal(parent, new Rect(cardArea.min, cardArea.size));
+            Vector2 corner = TooltipCorner.Find(parent.rect, rect.rect.size, body.SideSize, avoided, out bool isRight);
+            body.SetSide(isRight);
             Open(corner + rect.rect.size * 0.5f);
         }
 

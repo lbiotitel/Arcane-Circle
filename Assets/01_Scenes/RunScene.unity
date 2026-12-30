@@ -18067,9 +18067,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d27e5c69e76d8ff4dbce8c6b173887a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.PartHandView
-  blockPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
-  spacing: 26
-  maxWidth: 740
+  cardPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
+  spacing: 10
+  maxWidth: 1000
   followSpeed: 16
   tooltip: {fileID: 1076097015}
   dropZone: {fileID: 765419131}
@@ -19033,7 +19033,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::UISystem.RunShopUI
   rerollButton: {fileID: 246113335}
   rerollText: {fileID: 1836695382}
-  blockPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
+  cardPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
   slots:
   - {fileID: 254916419}
   - {fileID: 1570037349}

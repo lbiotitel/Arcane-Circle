@@ -18,16 +18,16 @@ namespace UISystem
         private readonly float dragThreshold;   // 놓인 기물을 끌기로 보는 포인터 이동 (화면 픽셀)
         private PlacedPart pressedPart;         // 좌클릭을 누른 놓인 기물, 끌기 전이면 끌기 후보
         private Vector2 pressPosition;
-        private Vector2 grabOffset;             // 누른 자리에서 기물 가운데까지 (화면 픽셀), 블록을 끌면 0
+        private Vector2 grabOffset;             // 누른 자리에서 기물 가운데까지 (화면 픽셀), 카드를 끌면 0
 
         private Vector2 pointer;   // 끄는 포인터 화면 좌표
 
 
-        /// <summary>조작할 대상을 받고 창고·상점 블록의 끌기를 구독한다.</summary>
+        /// <summary>조작할 대상을 받고 창고·상점 카드의 끌기를 구독한다.</summary>
         /// <param name="layout">성 조립 모델</param>
         /// <param name="pieceCarrier">기물을 들고 놓는 것</param>
         /// <param name="board">3D 조립판</param>
-        /// <param name="hand">창고 블록 줄</param>
+        /// <param name="hand">창고 카드 줄</param>
         /// <param name="shopUI">상점 창</param>
         /// <param name="dragThreshold">끌기로 보는 포인터 이동 (화면 픽셀)</param>
         public PieceMouseInput(CastleLayout layout, PieceCarrier pieceCarrier, CastleBoardView board, PartHandView hand, RunShopUI shopUI, float dragThreshold)
@@ -38,23 +38,23 @@ namespace UISystem
             this.hand = hand;
             this.shopUI = shopUI;
             this.dragThreshold = dragThreshold;
-            hand.OnBlockBeginDragged += HandleBlockBeginDrag;
-            hand.OnBlockDragged += HandleBlockDrag;
-            hand.OnBlockEndDragged += HandleBlockEndDrag;
+            hand.OnCardBeginDragged += HandleCardBeginDrag;
+            hand.OnCardDragged += HandleCardDrag;
+            hand.OnCardEndDragged += HandleCardEndDrag;
             shopUI.OnOfferBeginDragged += HandleOfferBeginDrag;
-            shopUI.OnOfferDragged += HandleBlockDrag;
-            shopUI.OnOfferEndDragged += HandleBlockEndDrag;
+            shopUI.OnOfferDragged += HandleCardDrag;
+            shopUI.OnOfferEndDragged += HandleCardEndDrag;
         }
 
-        /// <summary>창고·상점 블록 구독을 푼다.</summary>
+        /// <summary>창고·상점 카드 구독을 푼다.</summary>
         public void Unbind()
         {
-            hand.OnBlockBeginDragged -= HandleBlockBeginDrag;
-            hand.OnBlockDragged -= HandleBlockDrag;
-            hand.OnBlockEndDragged -= HandleBlockEndDrag;
+            hand.OnCardBeginDragged -= HandleCardBeginDrag;
+            hand.OnCardDragged -= HandleCardDrag;
+            hand.OnCardEndDragged -= HandleCardEndDrag;
             shopUI.OnOfferBeginDragged -= HandleOfferBeginDrag;
-            shopUI.OnOfferDragged -= HandleBlockDrag;
-            shopUI.OnOfferEndDragged -= HandleBlockEndDrag;
+            shopUI.OnOfferDragged -= HandleCardDrag;
+            shopUI.OnOfferEndDragged -= HandleCardEndDrag;
         }
 
         #region 매 프레임
@@ -65,7 +65,7 @@ namespace UISystem
             Mouse mouse = Mouse.current;
             if (mouse == null) return;
             if (mouse.rightButton.wasPressedThisFrame) pieceCarrier.Rotate();
-            bool isFromBoard = pieceCarrier.Placed != null;   // 창고·상점 블록은 끌기 이벤트가 포인터와 놓기를 알린다
+            bool isFromBoard = pieceCarrier.Placed != null;   // 창고·상점 카드는 끌기 이벤트가 포인터와 놓기를 알린다
             if (isFromBoard) pointer = mouse.position.ReadValue();
             MoveToPointer();
             if (isFromBoard && mouse.leftButton.wasReleasedThisFrame) pieceCarrier.Drop();
@@ -112,35 +112,35 @@ namespace UISystem
 
         #endregion
 
-        #region 창고·상점 블록 끌기
+        #region 창고·상점 카드 끌기
 
-        /// <summary>끌기 시작한 창고 블록의 기물을 든다.</summary>
-        /// <param name="block">끌기 시작한 블록</param>
-        private void HandleBlockBeginDrag(PartBlockView block)
+        /// <summary>끌기 시작한 창고 카드의 기물을 든다.</summary>
+        /// <param name="card">끌기 시작한 카드</param>
+        private void HandleCardBeginDrag(PieceCardView card)
         {
             grabOffset = Vector2.zero;
-            pieceCarrier.LiftStored(block.Tag);
+            pieceCarrier.LiftStored(card.Tag);
         }
 
         /// <summary>끌기 시작한 상점 진열 기물을 든다.</summary>
-        /// <param name="block">끌기 시작한 블록</param>
-        private void HandleOfferBeginDrag(PartBlockView block)
+        /// <param name="card">끌기 시작한 카드</param>
+        private void HandleOfferBeginDrag(PieceCardView card)
         {
             grabOffset = Vector2.zero;
-            pieceCarrier.LiftOffer(block.Data, block.Tag);
+            pieceCarrier.LiftOffer(card.Data, card.Tag);
         }
 
-        /// <summary>블록을 끄는 포인터를 기억한다.</summary>
+        /// <summary>카드를 끄는 포인터를 기억한다.</summary>
         /// <param name="screenPosition">포인터 화면 좌표</param>
-        private void HandleBlockDrag(Vector2 screenPosition)
+        private void HandleCardDrag(Vector2 screenPosition)
         {
             pointer = screenPosition;
         }
 
-        /// <summary>끌던 블록의 기물을 놓은 자리에 놓는다.</summary>
-        /// <param name="block">끌던 블록</param>
+        /// <summary>끌던 카드의 기물을 놓은 자리에 놓는다.</summary>
+        /// <param name="card">끌던 카드</param>
         /// <param name="screenPosition">놓은 화면 좌표</param>
-        private void HandleBlockEndDrag(PartBlockView block, Vector2 screenPosition)
+        private void HandleCardEndDrag(PieceCardView card, Vector2 screenPosition)
         {
             if (!pieceCarrier.IsCarrying || pieceCarrier.Placed != null) return;
             pointer = screenPosition;

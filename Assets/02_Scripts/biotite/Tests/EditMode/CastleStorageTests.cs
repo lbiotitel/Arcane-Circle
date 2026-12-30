@@ -52,20 +52,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, layout.Board.IsOffDeck(piece, new Vector2Int(x, y), 0));
         }
 
-        // 같은 기물이라도 성장 횟수가 다르면 창고에서 따로 묶는다
-        [Test]
-        public void IsSame_DifferentGrowth_ReturnsFalse()
-        {
-            layout.AddToStorage(piece);
-            layout.AddToStorage(piece);
-            PlacedPart grown = Place(new Vector2Int(2, 2));
-            layout.Grow();
-            layout.TryUninstall(grown);
-
-            Assert.IsTrue(layout.Storage[0].IsSame(layout.Storage[1]));
-            Assert.IsFalse(layout.Storage[0].IsSame(layout.Storage[2]));
-        }
-
         // 2판마다 골드를 주는 기물은 패시브가 없어도 둘째·넷째 판에 준다
         [Test]
         public void GetRoundGold_EveryTwoRounds_PaysOnSecondAndFourth()

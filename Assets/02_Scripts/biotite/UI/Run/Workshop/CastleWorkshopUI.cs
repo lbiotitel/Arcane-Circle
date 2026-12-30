@@ -40,7 +40,7 @@ namespace UISystem
         /// <summary>창고·상점 블록에 마우스를 올린 것을 구독한다.</summary>
         private void Awake()
         {
-            hand.OnBlockHovered += HandlePieceHovered;
+            hand.OnCardHovered += HandlePieceHovered;
             shopUI.OnOfferHovered += HandlePieceHovered;
         }
 
@@ -49,7 +49,7 @@ namespace UISystem
         {
             if (layout != null) layout.OnChanged -= Refresh;
             pieceMouseInput?.Unbind();
-            hand.OnBlockHovered -= HandlePieceHovered;
+            hand.OnCardHovered -= HandlePieceHovered;
             shopUI.OnOfferHovered -= HandlePieceHovered;
         }
 
@@ -139,22 +139,16 @@ namespace UISystem
             fusionLinks.Show(layout, layout.Fusion.GetGroups(fusions));
         }
 
-        /// <summary>창고 기물을 같은 기물끼리 묶어 패의 블록 하나(첫 창고 번호·개수)으로 그린다.</summary>
+        /// <summary>창고 기물을 한 장씩 패의 카드로 그린다.</summary>
         private void RefreshStorage()
         {
-            List<StoredPart> seen = new List<StoredPart>();
             for (int i = 0; i < layout.Storage.Count; i++)
             {
-                StoredPart stored = layout.Storage[i];
-                if (seen.Exists(stored.IsSame)) continue;
-                int count = 0;
-                foreach (StoredPart other in layout.Storage) if (stored.IsSame(other)) count++;
-                PartBlockView block = hand.Get(seen.Count);
-                block.Show(stored.Data, count > 1 ? $"×{count}" : string.Empty);
-                block.Tag = i;
-                seen.Add(stored);
+                PieceCardView card = hand.Get(i);
+                card.Show(layout.Storage[i].Data, string.Empty);
+                card.Tag = i;
             }
-            hand.HideFrom(seen.Count);
+            hand.HideFrom(layout.Storage.Count);
         }
 
         #endregion
@@ -236,7 +230,7 @@ namespace UISystem
         private void ShowTooltip(PlacedPart part)
         {
             if (tooltip == null) tooltip = Managers.UI.Popup.Open<PartTooltipUI>();
-            tooltip.OpenUI(layout, part, castleController);
+            tooltip.OpenUI(layout, part, castleController, board.GetScreenRect(part));
         }
 
         /// <summary>떠 있는 툴팁을 닫는다.</summary>
