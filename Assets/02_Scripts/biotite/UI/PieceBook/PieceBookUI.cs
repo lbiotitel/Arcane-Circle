@@ -152,7 +152,7 @@ namespace UISystem
         /// <param name="cell">마우스를 올린 칸</param>
         private void ShowTooltip(PieceBookCell cell)
         {
-            tooltip.Show((RectTransform)cell.transform, cell.Data, false);
+            tooltip.Show((RectTransform)cell.transform, cell.Data);
             scroll.enabled = !tooltip.CanScroll;   // 긴 설명이 떠 있는 동안 휠은 설명만 움직인다
         }
 

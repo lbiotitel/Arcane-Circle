@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Stats;
 using UnityEngine;
 
 namespace CastleSystem
@@ -15,7 +13,6 @@ namespace CastleSystem
         public UnitData UnitData => unitData;
         public int SquadSize => unitSquad;
         public float ReinforceGap => reinforceGap;
-        public override IReadOnlyList<StatModifier> Stats => unitData != null ? unitData.StatModifiers : base.Stats;   // 막사의 스탯은 병사가 늘 갖는 보정이다
 
         /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
         /// <param name="body">기물의 몸</param>

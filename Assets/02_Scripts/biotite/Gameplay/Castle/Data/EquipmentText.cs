@@ -222,6 +222,7 @@ namespace CastleSystem
                     break;
                 case EPieceKind.Barracks:
                     if (data is BarracksPieceData barracks) text.Append($"\n대결 시작 시 병사 {barracks.SquadSize}명, {barracks.ReinforceGap:0.#}초마다 지원");
+                    if (data is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) text.Append($"\n병사 {Line(stat)}");
                     break;
             }
             if (!data.IsPlank) text.Append($"\n성벽 체력 +{data.Hp:0}");

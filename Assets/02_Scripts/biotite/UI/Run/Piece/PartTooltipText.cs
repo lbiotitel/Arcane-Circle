@@ -64,11 +64,8 @@ namespace UISystem
             double power = account?.Power ?? 1d;
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             if (data.IsPlank) AddLine(groups, string.Empty, "성 바닥을 넓힌다");
-            foreach (StatModifier stat in data.Stats)
-            {
-                if (data.Kind == EPieceKind.Barracks) AddLine(groups, "소환한 병사", Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
-                else AddLine(groups, "성 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
-            }
+            if (data is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) AddLine(groups, "소환한 병사", Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
+            foreach (StatModifier stat in data.Stats) AddLine(groups, "성 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
             if (data.RoundGold > 0f) AddLine(groups, "매 판", Highlight($"골드 +{data.RoundGold:0}"));
             foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), Compare(scale => board != null ? passive.DescribeNow(effect, scale, board, account.Part) : passive.Describe(effect, scale), power));
             foreach (TriggerAbility ability in data.Abilities) AddLine(groups, AbilityText.Condition(ability, account), Compare(scale => AbilityText.ShortEffect(ability, data, scale), power));

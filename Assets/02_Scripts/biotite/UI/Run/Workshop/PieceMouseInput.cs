@@ -22,7 +22,6 @@ namespace UISystem
 
         private Vector2 pointer;   // 끄는 포인터 화면 좌표
 
-        public Vector2 TooltipPosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
 
         /// <summary>조작할 대상을 받고 창고·상점 블록의 끌기를 구독한다.</summary>
         /// <param name="layout">성 조립 모델</param>

@@ -521,6 +521,17 @@ namespace RunSystem.Tests
             Assert.IsEmpty(unitStats);
         }
 
+        // 병사가 타고난 회피는 막사 통장에 남지 않아 다른 병사에게 가지 않는다
+        [Test]
+        public void Evasion_OnUnitData_StaysOffPiece()
+        {
+            PlacedPart camp = PlaceBarracks();
+            UnitData unitData = ((BarracksPieceData)camp.Data).UnitData;
+            SetField(unitData, "statModifiers", new List<StatModifier> { new StatModifier(EStatType.Evasion, EStatModType.Flat, 0.3d) });
+            player.EffectBank.RefreshPassives(player.Board);
+            Assert.AreEqual(0d, player.EffectBank.Of(camp).Evasion, 0.001d);
+        }
+
         // 능력이 없는 막사를 만들어 놓는다
         private PlacedPart PlaceBarracks()
         {

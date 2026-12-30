@@ -266,12 +266,12 @@ namespace UISystem
             OnOfferEndDragged?.Invoke(block, screenPosition);
         }
 
-        /// <summary>블록 옆에 툴팁을 띄운다.</summary>
+        /// <summary>툴팁을 띄운다.</summary>
         /// <param name="block">마우스를 올린 블록</param>
         private void HandleHoverEntered(PartBlockView block)
         {
             if (dragged != null) return;
-            tooltip.Show(block, false);
+            tooltip.ShowInCorner(block.Data);
             OnOfferHovered?.Invoke(block.Data);
         }
 

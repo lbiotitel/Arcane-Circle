@@ -182,13 +182,13 @@ namespace UISystem
             OnBlockEndDragged?.Invoke(block, screenPosition);
         }
 
-        /// <summary>끄는 중이 아니면 블록 위에 툴팁을 띄운다.</summary>
+        /// <summary>끄는 중이 아니면 툴팁을 띄운다.</summary>
         /// <param name="block">마우스를 올린 블록</param>
         private void HandleHoverEntered(PartBlockView block)
         {
             if (dragged != null) return;
             hovered = block;
-            tooltip.Show(block, true);
+            tooltip.ShowInCorner(block.Data);
             OnBlockHovered?.Invoke(block.Data);
         }
 

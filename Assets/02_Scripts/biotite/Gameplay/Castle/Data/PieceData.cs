@@ -27,7 +27,7 @@ namespace CastleSystem
 
         [SerializeField, Min(0f)] private float hp = 20f;   // 기물 체력, 성 체력은 놓인 기물의 합이다 (판자는 쓰지 않음)
 
-        [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 성에 거는 스탯 (포탑은 포탑 자신에, 막사는 UnitData의 보정을 쓴다)
+        [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 성에 거는 스탯 (포탑은 포탑 자신에, 막사는 UnitData에 적는다)
         [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 걸려 있는 패시브
         [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
@@ -47,7 +47,7 @@ namespace CastleSystem
         public bool IsPlank => kind == EPieceKind.Plank;   // 바닥을 넓히는 판자인지
         public IReadOnlyList<EPieceTag> Tags => tags;
         public float Hp => hp;
-        public virtual IReadOnlyList<StatModifier> Stats => stats;
+        public IReadOnlyList<StatModifier> Stats => stats;
         public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
         public float RoundGold => roundGold;

@@ -36,7 +36,6 @@ namespace UISystem
         private bool isLifted;          // 패드로 든 기물이 있는지
         private EZone sourceZone;       // 기물을 든 곳
 
-        public Vector2 TooltipPosition => board.ToScreen(cell + Vector2.right * 0.5f);
 
         /// <summary>입력과 조작할 대상을 받고 조립판 가운데를 고른다.</summary>
         /// <param name="inputManager">게임 입력</param>

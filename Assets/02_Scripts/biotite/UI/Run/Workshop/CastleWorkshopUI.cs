@@ -214,7 +214,6 @@ namespace UISystem
                 HideTooltip();
                 return;
             }
-            if (tooltip != null) tooltip.Pointer = pieceInput.TooltipPosition;
             if (part != hoverPart)
             {
                 hoverPart = part;
@@ -237,7 +236,6 @@ namespace UISystem
         private void ShowTooltip(PlacedPart part)
         {
             if (tooltip == null) tooltip = Managers.UI.Popup.Open<PartTooltipUI>();
-            tooltip.Pointer = pieceInput.TooltipPosition;
             tooltip.OpenUI(layout, part, castleController);
         }
 

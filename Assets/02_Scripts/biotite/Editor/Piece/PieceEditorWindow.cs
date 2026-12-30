@@ -302,6 +302,7 @@ namespace PieceEditor
                 DrawRow("초당 피해 (치명타 제외)", $"{block.GetBaseValue(EStatType.Attack) * block.GetBaseValue(EStatType.AttackSpeed):0.##}");
             }
             if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
+            if (selected is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) EditorGUILayout.LabelField($"병사 {EquipmentText.Line(stat)}", EditorStyles.wordWrappedLabel);
             foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
             foreach (TriggerAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
             foreach (PassiveAbility passive in selected.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect != null) EditorGUILayout.LabelField($"{passive.Header()}: {passive.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
