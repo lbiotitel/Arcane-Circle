@@ -106,18 +106,20 @@ namespace RunSystem.Tests
             Assert.AreEqual(string.Empty, PartTooltipText.Sources(piece, recipes));
         }
 
-        // 막사는 병사가 지상인지 공중인지, 포탑은 역할이 있으면 그 이름을 앞에 쓴다
-        [Test]
-        public void SubLine_Roles_ShownBeforeKind()
+        // 막사는 병사가 지상인지 공중인지, 포탑은 때릴 수 있는 층을 앞에 쓴다
+        [TestCase(EAttackLayer.Both, "혼합 포탑")]
+        [TestCase(EAttackLayer.Ground, "대지 포탑")]
+        [TestCase(EAttackLayer.Air, "대공 포탑")]
+        public void SubLine_Layers_ShownBeforeKind(EAttackLayer layer, string expected)
         {
             BarracksPieceData camp = (BarracksPieceData)Find("goblincamp");
             StringAssert.EndsWith(camp.UnitData.Move == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
             TurretPieceData turret = ScriptableObject.CreateInstance<TurretPieceData>();
             SerializedObject serialized = new SerializedObject(turret);
             serialized.FindProperty("kind").enumValueIndex = (int)EPieceKind.Turret;
-            serialized.FindProperty("role").enumValueIndex = (int)ETurretRole.Siege;
+            serialized.FindProperty("attackLayer").enumValueIndex = (int)layer;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            StringAssert.EndsWith("공성 포탑", PartTooltipText.SubLine(turret));
+            StringAssert.EndsWith(expected, PartTooltipText.SubLine(turret));
             Object.DestroyImmediate(turret);
         }
 

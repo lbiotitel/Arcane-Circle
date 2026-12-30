@@ -137,24 +137,25 @@ namespace CastleSystem
             };
         }
 
-        /// <summary>포탑은 노리는 상대, 막사는 병사가 지상인지 공중인지 쓴다.</summary>
+        /// <summary>포탑은 때릴 수 있는 층, 막사는 병사가 지상인지 공중인지 쓴다.</summary>
         /// <param name="data">기물</param>
-        /// <returns>예: "공성 ", 나눌 것이 없으면 빈 글</returns>
+        /// <returns>예: "대지 ", 나눌 것이 없으면 빈 글</returns>
         private static string RoleName(PieceData data)
         {
             return data switch
             {
-                TurretPieceData { Role: ETurretRole.Siege } => "공성 ",
-                TurretPieceData { Role: ETurretRole.AntiUnit } => "대인 ",
+                TurretPieceData { AttackLayer: EAttackLayer.Ground } => "대지 ",
+                TurretPieceData { AttackLayer: EAttackLayer.Air } => "대공 ",
+                TurretPieceData => "혼합 ",
                 BarracksPieceData { UnitData: { Move: not EUnitMove.Ground } } => "공중 ",
                 BarracksPieceData => "지상 ",
                 _ => string.Empty,
             };
         }
 
-        /// <summary>기물 종류 이름을 쓴다 (타워는 종족 이름을, 포탑·막사는 역할을 앞에 쓴다).</summary>
+        /// <summary>기물 종류 이름을 쓴다 (타워는 종족 이름을, 포탑은 때릴 수 있는 층을, 막사는 병사의 이동을 앞에 쓴다).</summary>
         /// <param name="data">기물</param>
-        /// <returns>예: "공성 포탑", "지상 막사", "오크 · 타워"</returns>
+        /// <returns>예: "대지 포탑", "지상 막사", "오크 · 타워"</returns>
         public static string TypeName(PieceData data)
         {
             return data.IsTower ? $"{FactionName(data.Faction)} · 타워" : RoleName(data) + KindName(data.Kind);
