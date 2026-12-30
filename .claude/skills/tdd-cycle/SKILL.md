@@ -66,19 +66,19 @@ argument-hint: <대상 클래스/기능> : <테스트 케이스 목록> [mode=ed
 - 바뀐 파일 목록, 그리고 사용자가 정해야 할 동작이 있으면 짧게.
 
 ## Unity CLI 명령
-모든 명령에 `--project-path "C:\Dev\Arcane Circle"`을 붙이고 Bash로 실행한다.
+모든 명령에 `--project-path "C:\Dev\NoKingLeft"`을 붙이고 Bash로 실행한다.
 
 ```bash
 # 재컴파일 + 완료 대기 (errors 배열에 컴파일 에러가 나온다)
-unity command script recompile --project-path "C:\Dev\Arcane Circle" >/dev/null
-for i in $(seq 1 30); do s=$(unity command script recompile_status --project-path "C:\Dev\Arcane Circle" 2>&1); echo "$s" | grep -qiE "completed|up_to_date" && break; sleep 3; done; echo "$s"
-unity status --until-ready --project-path "C:\Dev\Arcane Circle"
+unity command script recompile --project-path "C:\Dev\NoKingLeft" >/dev/null
+for i in $(seq 1 30); do s=$(unity command script recompile_status --project-path "C:\Dev\NoKingLeft" 2>&1); echo "$s" | grep -qiE "completed|up_to_date" && break; sleep 3; done; echo "$s"
+unity status --until-ready --project-path "C:\Dev\NoKingLeft"
 
 # EditMode 테스트 실행
-unity command test run --project-path "C:\Dev\Arcane Circle" --mode editor --filter Biotite.Tests.EditMode --filter-type Assembly
+unity command test run --project-path "C:\Dev\NoKingLeft" --mode editor --filter Biotite.Tests.EditMode --filter-type Assembly
 
 # PlayMode 테스트 실행 (비동기 시작 후 결과 조회)
-unity command test run --project-path "C:\Dev\Arcane Circle" --mode playmode --filter Biotite.Tests.PlayMode --filter-type Assembly --async-tests true
-unity command test status --project-path "C:\Dev\Arcane Circle" --detail full
+unity command test run --project-path "C:\Dev\NoKingLeft" --mode playmode --filter Biotite.Tests.PlayMode --filter-type Assembly --async-tests true
+unity command test status --project-path "C:\Dev\NoKingLeft" --detail full
 ```
 - C# 실행이 필요하면 `unity command script eval --file <scratchpad의 .cs>`를 쓴다 (PowerShell 인라인 따옴표 깨짐 방지).
