@@ -15,8 +15,7 @@ namespace Pvp
 
         private readonly string apiKey;
         private DateTime expiresAt;
-        private UniTask<bool> pending;   // 진행 중인 로그인, 여러 곳에서 동시에 불러도 한 번만 한다
-        private bool signingIn;
+        private UniTaskCompletionSource<bool> pending;   // 진행 중인 로그인(없으면 null), 여러 곳에서 동시에 불러도 한 번만 하고 함께 기다린다
 
         public string UserId { get; private set; }
         public string IdToken { get; private set; }
@@ -37,27 +36,30 @@ namespace Pvp
             {
                 return true;
             }
-            if (!signingIn)
+            UniTaskCompletionSource<bool> current = pending;
+            if (current == null)
             {
-                signingIn = true;
-                pending = Run().Preserve();
+                current = pending = new UniTaskCompletionSource<bool>();
+                Run(current).Forget();
             }
-            return await pending.AttachExternalCancellation(token);
+            return await current.Task.AttachExternalCancellation(token);
+        }
 
-            async UniTask<bool> Run()
+        /// <summary>로그인하고 기다리던 곳에 모두 알린다.</summary>
+        /// <param name="source">결과를 알릴 곳</param>
+        /// <returns>작업</returns>
+        private async UniTaskVoid Run(UniTaskCompletionSource<bool> source)
+        {
+            bool isSignedIn = false;
+            try
             {
-                try
-                {
-                    if (PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await Refresh())
-                    {
-                        return true;
-                    }
-                    return !PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await SignUp();   // 연결 문제면 저장된 아이디를 지키고 다음에 다시 한다
-                }
-                finally
-                {
-                    signingIn = false;
-                }
+                isSignedIn = PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await Refresh()
+                    || !PlayerPrefs.HasKey(REFRESH_TOKEN_KEY) && await SignUp();   // 연결 문제면 저장된 아이디를 지키고 다음에 다시 한다
+            }
+            finally
+            {
+                pending = null;
+                source.TrySetResult(isSignedIn);
             }
         }
 
