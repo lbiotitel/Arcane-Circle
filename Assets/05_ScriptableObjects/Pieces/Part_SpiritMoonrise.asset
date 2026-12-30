@@ -35,20 +35,21 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 6
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 15
+    every: 30
     countBy: 0
     maxTimes: 1
     limitBy: 0
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -92,7 +93,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 3
-        unitPiece: {fileID: 0}
+        unitData: {fileID: 0}
         unitName: 
         count: 0
         size: 1

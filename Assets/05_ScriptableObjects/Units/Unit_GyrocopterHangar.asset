@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf220bce9d1bd64c964bde4a032c79c, type: 3}
+  m_Name: Unit_GyrocopterHangar
+  m_EditorClassIdentifier: Game::CastleSystem.UnitData
+  animator: {fileID: 22100000, guid: 54c3fb311c8580646b22dd4d24af0341, type: 2}
+  icon: {fileID: -5528672210093814171, guid: f2c138ca1aaa0cb4eadeb3a316556ef0, type: 3}
+  scale: 1.2
+  move: 2
+  attackLayer: 2
+  stats:
+    stats:
+    - type: 6
+      baseValue: 1.6200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 24.200000762939453
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.4000000953674316
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  statModifiers: []
+  passives: []
+  skills:
+  - {fileID: 11400000, guid: 988e9347b3d695a4aa4ad1d48ac4893a, type: 2}
+  references:
+    version: 2
+    RefIds: []

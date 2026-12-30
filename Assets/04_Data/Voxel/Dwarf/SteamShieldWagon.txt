@@ -1,0 +1,166 @@
+# 증기 방패차 (드워프 막사, 2×2칸) — 룬이 빛나는 거대한 방패를 앞세운 증기 수레와 운전하는 드워프
+size 24 32 24
+levels 1
+piece steam_shield_wagon
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+
+# 바퀴
+1 box 3 2 7 4 2 11 copper
+1 box 3 3 6 4 3 12 copper
+1 box 3 4 6 4 4 12 copper
+1 box 3 5 6 4 5 12 copper
+1 box 3 6 6 4 6 12 copper
+1 box 3 7 6 4 7 12 copper
+1 box 3 8 7 4 8 11 copper
+1 box 3 3 8 4 3 10 wood_dark
+1 box 3 4 7 4 4 11 wood_dark
+1 box 3 5 7 4 5 11 wood_dark
+1 box 3 6 7 4 6 11 wood_dark
+1 box 3 7 8 4 7 10 wood_dark
+1 box 3 4 9 4 4 9 brass
+1 box 3 5 8 4 5 10 brass
+1 box 3 6 9 4 6 9 brass
+1 box 19 2 7 20 2 11 copper
+1 box 19 3 6 20 3 12 copper
+1 box 19 4 6 20 4 12 copper
+1 box 19 5 6 20 5 12 copper
+1 box 19 6 6 20 6 12 copper
+1 box 19 7 6 20 7 12 copper
+1 box 19 8 7 20 8 11 copper
+1 box 19 3 8 20 3 10 wood_dark
+1 box 19 4 7 20 4 11 wood_dark
+1 box 19 5 7 20 5 11 wood_dark
+1 box 19 6 7 20 6 11 wood_dark
+1 box 19 7 8 20 7 10 wood_dark
+1 box 19 4 9 20 4 9 brass
+1 box 19 5 8 20 5 10 brass
+1 box 19 6 9 20 6 9 brass
+1 box 3 2 16 4 2 20 copper
+1 box 3 3 15 4 3 21 copper
+1 box 3 4 15 4 4 21 copper
+1 box 3 5 15 4 5 21 copper
+1 box 3 6 15 4 6 21 copper
+1 box 3 7 15 4 7 21 copper
+1 box 3 8 16 4 8 20 copper
+1 box 3 3 17 4 3 19 wood_dark
+1 box 3 4 16 4 4 20 wood_dark
+1 box 3 5 16 4 5 20 wood_dark
+1 box 3 6 16 4 6 20 wood_dark
+1 box 3 7 17 4 7 19 wood_dark
+1 box 3 4 18 4 4 18 brass
+1 box 3 5 17 4 5 19 brass
+1 box 3 6 18 4 6 18 brass
+1 box 19 2 16 20 2 20 copper
+1 box 19 3 15 20 3 21 copper
+1 box 19 4 15 20 4 21 copper
+1 box 19 5 15 20 5 21 copper
+1 box 19 6 15 20 6 21 copper
+1 box 19 7 15 20 7 21 copper
+1 box 19 8 16 20 8 20 copper
+1 box 19 3 17 20 3 19 wood_dark
+1 box 19 4 16 20 4 20 wood_dark
+1 box 19 5 16 20 5 20 wood_dark
+1 box 19 6 16 20 6 20 wood_dark
+1 box 19 7 17 20 7 19 wood_dark
+1 box 19 4 18 20 4 18 brass
+1 box 19 5 17 20 5 19 brass
+1 box 19 6 18 20 6 18 brass
+
+# 차체
+1 box 5 4 6 18 10 22 iron
+1 box 5 7 6 18 7 22 brass
+1 box 5 11 6 18 11 22 copper
+1 box 5 9 8 5 9 8 glow_amber
+1 box 18 9 8 18 9 8 glow_amber
+1 box 5 9 12 5 9 12 glow_amber
+1 box 18 9 12 18 9 12 glow_amber
+1 box 5 9 16 5 9 16 glow_amber
+1 box 18 9 16 18 9 16 glow_amber
+1 box 5 9 20 5 9 20 glow_amber
+1 box 18 9 20 18 9 20 glow_amber
+
+# 보일러와 굴뚝
+1 cyl 12 11 12 18 4.4 copper
+1 cyl 12 11 14 14 4.7 brass
+1 cyl 12 11 18 18 4.7 brass
+1 cyl 12 11 19 20 3 copper
+1 box 6 12 14 7 25 15 granite_dark
+1 box 5 24 13 8 25 16 brass
+1 box 6 26 14 7 28 15 smoke
+1 box 5 29 14 7 30 16 smoke
+1 box 16 12 14 17 25 15 granite_dark
+1 box 15 24 13 18 25 16 brass
+1 box 16 26 14 17 28 15 smoke
+1 box 15 29 14 17 30 16 smoke
+
+# 거대한 방패
+1 box 2 2 3 21 17 4 steel
+1 box 4 18 3 19 19 4 steel
+1 box 7 20 3 16 21 4 steel
+1 box 1 2 3 1 17 4 brass
+1 box 22 2 3 22 17 4 brass
+1 box 1 2 2 22 2 4 brass
+1 box 2 18 3 3 18 4 brass
+1 box 20 18 3 21 18 4 brass
+1 box 4 20 3 6 20 4 brass
+1 box 17 20 3 19 20 4 brass
+1 box 7 22 3 16 22 4 brass
+1 box 0 3 4 0 16 7 steel
+1 box 23 3 4 23 16 7 steel
+1 box 11 5 2 12 5 2 brass
+1 box 9 6 2 14 6 2 brass
+1 box 8 7 2 15 7 2 brass
+1 box 7 8 2 16 8 2 brass
+1 box 7 9 2 16 9 2 brass
+1 box 6 10 2 17 10 2 brass
+1 box 6 11 2 17 11 2 brass
+1 box 7 12 2 16 12 2 brass
+1 box 7 13 2 16 13 2 brass
+1 box 8 14 2 15 14 2 brass
+1 box 9 15 2 14 15 2 brass
+1 box 11 16 2 12 16 2 brass
+1 box 9 7 2 14 7 2 granite_dark
+1 box 8 8 2 15 8 2 granite_dark
+1 box 8 9 2 15 9 2 granite_dark
+1 box 8 10 2 15 10 2 granite_dark
+1 box 8 11 2 15 11 2 granite_dark
+1 box 8 12 2 15 12 2 granite_dark
+1 box 8 13 2 15 13 2 granite_dark
+1 box 9 14 2 14 14 2 granite_dark
+1 box 11 7 1 12 14 2 glow_amber
+1 box 9 12 1 14 13 2 glow_amber
+1 box 9 8 1 10 9 2 glow_amber
+1 box 13 8 1 14 9 2 glow_amber
+1 box 3 4 2 3 4 2 brass
+1 box 3 10 2 3 10 2 brass
+1 box 3 16 2 3 16 2 brass
+1 box 20 4 2 20 4 2 brass
+1 box 20 10 2 20 10 2 brass
+1 box 20 16 2 20 16 2 brass
+
+# 운전하는 드워프
+1 box 8 12 16 15 18 22 wood_dark
+1 box 8 18 16 15 18 22 brass
+1 box 9 19 17 13 20 19 cloth_orange
+1 box 9 19 17 13 19 19 leather
+1 box 10 21 17 12 25 19 cloth_orange
+1 box 10 22 17 12 22 19 leather
+1 box 9 23 18 9 25 18 cloth_orange
+1 box 9 23 17 9 23 17 deck
+1 box 13 25 18 13 27 18 cloth_orange
+1 box 13 28 18 13 28 18 deck
+1 box 10 26 17 12 28 19 deck
+1 box 10 29 17 12 29 19 iron
+1 box 10 25 19 12 28 19 iron
+1 box 10 28 17 12 28 17 iron
+1 box 10 27 17 10 27 17 window
+1 box 12 27 17 12 27 17 window
+1 box 10 24 16 12 26 16 copper
+1 box 10 29 17 12 30 19 iron
+1 box 9 29 18 9 31 18 horn
+1 box 13 29 18 13 31 18 horn

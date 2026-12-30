@@ -34,6 +34,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 4
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -47,7 +48,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -85,12 +86,12 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.45
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 7.5
+      baseValue: 12.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -114,6 +115,7 @@ MonoBehaviour:
           max: 0
         place: 0
         damageMultiplier: 1
+        isUnitAttack: 0
         radius: 1.2
         knockbackPower: 0
         vfxPrefab: {fileID: 6371325856501673266, guid: b5fa01d7559911d4faa7edd93e99098a, type: 3}

@@ -39,6 +39,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 6
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -52,7 +53,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -76,6 +77,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278334631280989
   - trigger: 3
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -89,7 +91,7 @@ MonoBehaviour:
     condition:
       check: 11
       value: 0
-      unitPiece: {fileID: 11400000, guid: 1c88999884a99774591f2212628a1ac3, type: 2}
+      unitData: {fileID: 11400000, guid: 6c0d5a8b01139d046a7679f7aed0911c, type: 2}
       unitName: "\uC232 \uC815\uB839"
       chance: 0
       chancePerNeighbor: 0
@@ -113,6 +115,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278334631280990
   - trigger: 3
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -126,7 +129,7 @@ MonoBehaviour:
     condition:
       check: 11
       value: 0
-      unitPiece: {fileID: 11400000, guid: c07e8d4250403c54282018a569179b81, type: 2}
+      unitData: {fileID: 11400000, guid: 8e1271fbf13dde24182b441eb1193ce1, type: 2}
       unitName: "\uC232 \uC815\uB839"
       chance: 0
       chancePerNeighbor: 0

@@ -18067,9 +18067,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d27e5c69e76d8ff4dbce8c6b173887a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::UISystem.PartHandView
-  blockPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
-  spacing: 26
-  maxWidth: 740
+  cardPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
+  spacing: 10
+  maxWidth: 1000
   followSpeed: 16
   tooltip: {fileID: 1076097015}
   dropZone: {fileID: 765419131}
@@ -19185,7 +19185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::UISystem.RunShopUI
   rerollButton: {fileID: 246113335}
   rerollText: {fileID: 1836695382}
-  blockPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
+  cardPrefab: {fileID: 2728061647742321383, guid: b4838c7d64eb2e443805ffe285ef8fd9, type: 3}
   slots:
   - {fileID: 254916419}
   - {fileID: 1570037349}
@@ -20674,6 +20674,7 @@ GameObject:
   - component: {fileID: 1904159372}
   - component: {fileID: 1904159369}
   - component: {fileID: 1904159373}
+  - component: {fileID: 1904159374}
   m_Layer: 0
   m_Name: Runner
   m_TagString: Untagged
@@ -20694,6 +20695,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Prototype.Runner.RunnerController
   testFaction: 1
+  mode: {fileID: 1904159374}
+  ownScene: 7
   duelController: {fileID: 1904159373}
   scenery: {fileID: 605736441}
   castleController: {fileID: 771854526}
@@ -20738,6 +20741,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::RunSystem.RunnerDuel
   enemyCastleController: {fileID: 1782410462}
   enemyCastle: {fileID: 1782410461}
+--- !u!114 &1904159374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904159368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93bbe2c3f8d2c874fa2187904feb4caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::RunSystem.ChallengeMode
 --- !u!1 &1918848766
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf220bce9d1bd64c964bde4a032c79c, type: 3}
+  m_Name: Unit_BatRoost
+  m_EditorClassIdentifier: Game::CastleSystem.UnitData
+  animator: {fileID: 22100000, guid: d2ea9775b9a72b840b4198d1be1bc4b0, type: 2}
+  icon: {fileID: 724743843, guid: 8f327a45c0adee541ba6f8918889b5a5, type: 3}
+  scale: 0.8
+  move: 2
+  attackLayer: 0
+  stats:
+    stats:
+    - type: 6
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 1.100000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 0.4000000059604645
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 13.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.5999999046325684
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  statModifiers: []
+  passives:
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278367140282584
+  skills:
+  - {fileID: 11400000, guid: b36aa58c4c0397641997779277d450b2, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278367140282584
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        stat:
+          type: 48
+          modType: 0
+          value: 0.30000001192092896
+        receiver: 1
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

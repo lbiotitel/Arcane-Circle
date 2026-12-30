@@ -26,14 +26,14 @@ namespace UISystem
         [SerializeField] private RectTransform tagTemplate;   // 꺼 둔 태그 원본 (자식에 글 하나)
         private readonly List<RectTransform> tags = new List<RectTransform>();
 
-        [SerializeField] private TooltipSidePanel sidePanel;   // 본문 옆에 붙는 병사·조합 상자
+        [SerializeField] private TooltipSidePanel sidePanel;   // 본문 옆에 붙는 병사 상자
 
         public Vector2 SideSize => sidePanel.Size;   // 옆 상자가 옆에 더 차지하는 크기, 꺼져 있으면 0
 
         /// <summary>기물의 머리글·구역·태그를 그린다.</summary>
         /// <param name="account">기물의 효과 통장, 아직 안 놓은 기물이면 빈 통장</param>
         /// <param name="sub">이름 아래 한 줄</param>
-        /// <param name="blocks">구역 글, 아이콘 설명은 맨 뒤 (병사 구역은 옆 상자에 그린다)</param>
+        /// <param name="blocks">구역 글, 아이콘 설명은 맨 뒤 (병사 능력치와 스킬은 옆 상자에 그린다)</param>
         public void Show(EffectAccount account, string sub, IReadOnlyList<TooltipBlock> blocks)
         {
             PieceData data = account.Part.Data;
@@ -42,16 +42,16 @@ namespace UISystem
             subText.text = sub;
             shapeView.Show(account);
             header.minHeight = ((RectTransform)shapeView.transform).sizeDelta.y + HEADER_PADDING;
-            ShowSections(blocks.Where(block => block.Kind != ETooltipBlock.Unit).ToList());
+            ShowSections(blocks.Where(block => block.Kind < ETooltipBlock.Unit).ToList());
             ShowTags(data.Tags);
-            sidePanel.Show(data, blocks.Where(block => block.Kind == ETooltipBlock.Unit).ToList());
+            sidePanel.Show(blocks.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
         }
 
-        /// <summary>옆 상자를 본문의 왼쪽이나 오른쪽에 붙인다.</summary>
-        /// <param name="left">왼쪽에 붙일지</param>
-        public void SetSide(bool left)
+        /// <summary>옆 상자를 정한 자리대로 본문 옆이나 건너편에 붙인다.</summary>
+        /// <param name="spot">툴팁 자리</param>
+        public void SetSide(TooltipSpot spot)
         {
-            sidePanel.SetSide(left);
+            sidePanel.SetSide(spot.IsSideLeft, spot.SideShift);
         }
 
         /// <summary>구역 상자를 모자라면 더 만들어 채우고 남는 것은 끈다 (태그 줄은 아이콘 설명 앞에 둔다).</summary>

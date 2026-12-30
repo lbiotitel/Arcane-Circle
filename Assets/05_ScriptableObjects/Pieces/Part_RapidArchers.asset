@@ -29,13 +29,11 @@ MonoBehaviour:
   - {x: 0, y: 1}
   stars: []
   hp: 30
-  stats:
-  - type: 8
-    modType: 0
-    value: 0.1
+  stats: []
   passives: []
   abilities:
   - trigger: 1
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 01000000
@@ -49,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -78,62 +76,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 607810279511784663, guid: cc5e9eaa86981b640a345e4116090f1c, type: 3}
-  unitAttack: {fileID: 11400000, guid: d0ab09e6aa0884b45ae6af483dc6cfc7, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.8799999952316284
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 3.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 26.200000762939453
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: dd2b7f53dd57bf142871909255c6eb19, type: 2}
   unitSquad: 8
   reinforceGap: 12
-  unitAnimator: {fileID: 22100000, guid: d7ef959cc26313e43930f2bc30dcbc5c, type: 2}
-  unitMove: 0
-  attackLayer: 0
-  unitScale: 1
-  unitIcon: {fileID: -7230053322799509926, guid: 816a6ea9383708448b21f7979452b5a8, type: 3}
   references:
     version: 2
     RefIds:

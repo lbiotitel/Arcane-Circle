@@ -29,10 +29,10 @@ namespace UISystem
             departButton.onClick.RemoveListener(Depart);
         }
 
-        /// <summary>패드로 매칭을 길게 누르면 버튼을 누른 것으로 친다 (찾는 중이거나 팝업이 열려 있으면 무시).</summary>
+        /// <summary>패드로 매칭을 길게 누르면 버튼을 누른 것으로 친다 (버튼이 꺼져 있거나 찾는 중이거나 팝업이 열려 있으면 무시).</summary>
         private void Update()
         {
-            if (departButton.interactable && !Managers.UI.IsOpen && Managers.Input.WasPressed(EPadButton.Depart)) Depart();
+            if (departButton.IsActive() && departButton.interactable && !Managers.UI.IsOpen && Managers.Input.WasPressed(EPadButton.Depart)) Depart();
         }
 
         /// <summary>버튼 글자를 바꿔 창을 띄운다.</summary>

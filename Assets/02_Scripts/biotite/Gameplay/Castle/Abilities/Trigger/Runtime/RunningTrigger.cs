@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Skills;
 using Stats;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -12,6 +13,7 @@ namespace CastleSystem
         private const float CHAIN_COOLDOWN = 0.5f;   // 다른 능력이 일으킨 사건으로 다시 발동할 때까지 시간 (초)
 
         public TriggerAbility Ability { get; }
+        public SkillData Skill { get; }   // 능력을 담은 병사 스킬 (모습과 소리), 기물 능력이면 null
         public DuelTeam Team { get; }      // 능력을 가진 쪽
         public PlacedPart Owner { get; }   // 능력을 가진 기물, 종족 특성면 null
         public double Scale { get; }       // 수치 배율
@@ -47,6 +49,7 @@ namespace CastleSystem
             Team = team;
             Owner = owner;
             Ability = ability;
+            Skill = owner?.Data is BarracksPieceData { UnitData: UnitData unitData } ? unitData.FindSkill(ability) : null;
             Scale = scale;
             isBlastLimited = ability.Trigger == ETrigger.UnitDied && HasBlast(ability);
             every = ability.EveryFor(owner != null ? team.Layout.EffectBank.Of(owner) : null);
@@ -66,7 +69,7 @@ namespace CastleSystem
         /// <returns>반응하는지</returns>
         public bool ReactsTo(DuelEvent duelEvent)
         {
-            if (Ability.Trigger != duelEvent.Trigger || IsSpent(FindCounted(Ability.LimitBy, duelEvent))) return false;
+            if (!Ability.Answers(duelEvent.Trigger) || IsSpent(FindCounted(Ability.LimitBy, duelEvent))) return false;
             if (IsSilent || (duelEvent.Part != null && closedSquads.Contains(duelEvent.Part))) return false;
             bool isOurs = duelEvent.Side == Team.Side;
             if (Ability.TriggerSide != ETriggerSide.Both && isOurs != (Ability.TriggerSide == ETriggerSide.Ours)) return false;

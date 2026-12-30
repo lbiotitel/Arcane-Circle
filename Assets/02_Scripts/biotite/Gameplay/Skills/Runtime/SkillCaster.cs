@@ -1,21 +1,23 @@
 using System;
 using System.Collections.Generic;
 using Combat;
+using Stats;
 using UnityEngine;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
 namespace Skills
 {
-    // 받은 평타 데이터로 평타를 만들어 돌리고 투사체·도착 VFX를 풀링해 움직인다, 데이터가 바뀌었을 때만 다시 만든다
+    // 병사나 포탑의 스킬을 몸으로 보여 준다: 평타를 공격 속도마다 쏘아 맞히고, 스킬을 쓰거나 받은 모습을 내며 VFX를 풀링한다
     public class SkillCaster : IDisposable
     {
         private readonly ISkillUser self;
-        private BasicAttackSkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
+        private SkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
         private BasicAttackSkill basicAttack;
         private readonly List<Projectile> projectiles = new List<Projectile>();
         private int impactCount;   // 효과 양 '보통'에서 번갈아 건너뛰려고 센 도착 VFX 수
         private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
+        private readonly List<(GameObject prefab, GameObject instance, Vector3 offset, float remaining)> bodyVfx = new List<(GameObject prefab, GameObject instance, Vector3 offset, float remaining)>();   // 몸을 따라다니는 스킬 VFX와 반납까지 남은 시간
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
         private readonly List<IDamageable> hitBuffer = new List<IDamageable>();   // 한 번 판정에서 맞은 적
         private readonly List<Vector3> impactBuffer = new List<Vector3>();        // 한 번 판정에서 도착 VFX를 낼 위치
@@ -34,6 +36,8 @@ namespace Skills
                 return null;
             }
         }
+        public event Action<ITargetable, Vector3> OnLaunched;   // 공격 하나를 쏨 (노린 대상, 조준점), 연발은 한 번만 알린다
+        public event Action<SkillData, bool> OnSkillShown;     // 스킬을 쓰거나 받은 모습을 냄 (스킬, 받은 쪽인지)
         public event Action OnBasicAttacked;   // 평타를 휘둘렀음 (맞았는지와 상관없음)
 
         #region 준비와 정리
@@ -47,7 +51,7 @@ namespace Skills
 
         /// <summary>평타 데이터를 받고, 다음 BuildIfDirty에서 다시 만들게 표시한다.</summary>
         /// <param name="data">평타 데이터 (null이면 평타 없음)</param>
-        public void SetBasicAttack(BasicAttackSkillData data)
+        public void SetBasicAttack(SkillData data)
         {
             basicAttackSource = data;
             dirty = true;
@@ -76,6 +80,8 @@ namespace Skills
                 if (impact.instance != null) pools[impact.prefab].Release(impact.instance);
             }
             impacts.Clear();
+            foreach ((GameObject prefab, GameObject instance, Vector3 offset, float remaining) worn in bodyVfx) if (worn.instance != null) pools[worn.prefab].Release(worn.instance);
+            bodyVfx.Clear();
         }
 
         /// <summary>풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
@@ -99,6 +105,8 @@ namespace Skills
                 }
             }
             impacts.Clear();
+            foreach ((GameObject prefab, GameObject instance, Vector3 offset, float remaining) worn in bodyVfx) if (worn.instance != null) Object.Destroy(worn.instance);
+            bodyVfx.Clear();
             foreach (ObjectPool<GameObject> pool in pools.Values)
             {
                 pool.Dispose();
@@ -182,12 +190,14 @@ namespace Skills
                 impacts.RemoveAt(i);
                 pools[impact.prefab].Release(impact.instance);
             }
+            TickBodyVfx(deltaTime);
         }
 
         /// <summary>첫 발을 쏘고, 연발이면 남은 발을 간격마다 쏘도록 맡긴다 (피해와 명중은 첫 발에만 있다).</summary>
         /// <param name="context">시전 정보</param>
         public void Launch(SkillContext context)
         {
+            OnLaunched?.Invoke(context.AimTarget, context.AimPoint);
             LaunchShot(context);
             int shots = context.Data.Vfx.ShotsPerCast;
             if (shots > 1) bursts.Add((context, shots - 1, context.Data.Vfx.ShotInterval));
@@ -247,7 +257,7 @@ namespace Skills
             foreach (Projectile projectile in projectiles) if (projectile.IsBeaming) projectile.Arrive();
         }
 
-        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 효과를 실행한다.</summary>
+        /// <summary>버퍼에 모인 판정대로 도착 VFX와 효과음을 내고, 맞은 적마다 한 번 몫의 배율로 피해를 준다.</summary>
         /// <param name="context">시전 정보</param>
         /// <param name="projectile">때린 투사체, 바로 판정했으면 null</param>
         private void ApplyStrike(SkillContext context, Projectile projectile)
@@ -259,9 +269,88 @@ namespace Skills
             foreach (IDamageable target in hitBuffer)
             {
                 if (!self.CanHit(target)) continue;
-                SkillContext hit = context.WithHit(target, perHit, projectile != null ? projectile.TakeHitWeight(target) : 1);
-                foreach (SkillEffect effect in context.Data.Effects)
-                    if (effect != null) effect.Apply(hit);
+                DealDamage(context.WithHit(target, perHit, projectile != null ? projectile.TakeHitWeight(target) : 1));
+            }
+        }
+
+        /// <summary>맞은 적이 남아 있으면 시전자 스탯과 스킬 배율로 피해를 준다.</summary>
+        /// <param name="context">시전자·맞은 적·스킬 정보</param>
+        private static void DealDamage(SkillContext context)
+        {
+            IDamageable damageable = context.Target;
+            if (damageable == null || (damageable as Object) == null) return;
+            StatContainer stats = context.Self.Stats;
+            damageable.TakeDamage(new DamageContext(
+                stats.GetValue(EStatType.Attack),
+                context.SkillDamage,
+                context.Data.Grade,
+                stats.GetValue(EStatType.Damage),
+                1d,
+                context.CritChance >= 0d ? context.CritChance : stats.GetValue(EStatType.CritChance),
+                stats.GetValue(EStatType.CritDamage),
+                stats.GetValue(EStatType.KnockbackPower),
+                context.Self,
+                hitWeight: context.HitWeight));
+        }
+
+        #endregion
+
+        #region 스킬을 쓰고 받는 모습
+
+        /// <summary>스킬을 쓰는 모습과 소리를 자기 몸에 낸다 (이미 나오는 중이면 이어지기만 한다).</summary>
+        /// <param name="skill">쓴 스킬</param>
+        public void ShowCast(SkillData skill)
+        {
+            if (skill.Vfx == null || skill.Vfx.Prefab == null) return;
+            OnSkillShown?.Invoke(skill, false);
+            if (Wear(skill.Vfx.Prefab, skill.Vfx.Scale, skill.Vfx.SpawnOffset, skill.Vfx.Lifetime)) PlaySfx(skill.CastSfxKey);
+        }
+
+        /// <summary>스킬을 받은 모습을 자기 몸에 낸다 (효과 양이 줄임이면 내지 않는다).</summary>
+        /// <param name="skill">받은 스킬</param>
+        public void ShowHit(SkillData skill)
+        {
+            if (skill.Vfx == null || skill.Vfx.ImpactPrefab == null) return;
+            OnSkillShown?.Invoke(skill, true);   // 보는 사람의 효과 양은 다를 수 있어 거르기 전에 알린다
+            if (Managers.Settings.Graphics.Effects == SettingsSystem.EEffectAmount.Low) return;
+            if (Wear(skill.Vfx.ImpactPrefab, skill.Vfx.ImpactScale, skill.Vfx.SpawnOffset, skill.Vfx.ImpactLifetime)) PlaySfx(skill.HitSfxKey);
+        }
+
+        /// <summary>몸을 따라다닐 VFX를 내고, 같은 것이 되풀이되는 중이면 남은 시간만 다시 채운다.</summary>
+        /// <param name="prefab">VFX 프리팹</param>
+        /// <param name="scale">크기 배율</param>
+        /// <param name="offset">발밑에서 떨어진 자리</param>
+        /// <param name="lifetime">나와 있을 시간 (초)</param>
+        /// <returns>새로 냈는지</returns>
+        private bool Wear(GameObject prefab, float scale, Vector3 offset, float lifetime)
+        {
+            int index = bodyVfx.FindIndex(worn => worn.prefab == prefab);
+            if (index >= 0)
+            {
+                ParticleSystem particle = bodyVfx[index].instance.GetComponentInChildren<ParticleSystem>();
+                if (particle != null && particle.main.loop) bodyVfx[index] = (prefab, bodyVfx[index].instance, offset, lifetime);
+                return false;   // 한 번 터지는 VFX는 늘리지 않고 끝난 뒤 새로 낸다
+            }
+            GameObject instance = GetPool(prefab, scale).Get();
+            instance.transform.position = self.Position + offset;
+            Play(instance);
+            bodyVfx.Add((prefab, instance, offset, lifetime));
+            return true;
+        }
+
+        /// <summary>스킬 VFX를 몸에 붙여 옮기고 시간이 끝난 것을 풀에 돌려준다.</summary>
+        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
+        private void TickBodyVfx(float deltaTime)
+        {
+            for (int i = bodyVfx.Count - 1; i >= 0; i--)
+            {
+                (GameObject prefab, GameObject instance, Vector3 offset, float remaining) worn = bodyVfx[i];
+                worn.remaining -= deltaTime;
+                bodyVfx[i] = worn;
+                worn.instance.transform.position = self.Position + worn.offset;
+                if (worn.remaining > 0f) continue;
+                bodyVfx.RemoveAt(i);
+                pools[worn.prefab].Release(worn.instance);
             }
         }
 
@@ -285,13 +374,18 @@ namespace Skills
             }
             GameObject instance = GetPool(vfx.ImpactPrefab, vfx.ImpactScale).Get();
             instance.transform.position = position;
-            ParticleSystem particle = instance.GetComponentInChildren<ParticleSystem>();
-            if (particle != null)
-            {
-                particle.Clear(true);
-                particle.Play(true);
-            }
+            Play(instance);
             impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
+        }
+
+        /// <summary>풀에서 꺼낸 VFX의 파티클을 처음부터 재생한다.</summary>
+        /// <param name="instance">VFX</param>
+        private static void Play(GameObject instance)
+        {
+            ParticleSystem particle = instance.GetComponentInChildren<ParticleSystem>();
+            if (particle == null) return;
+            particle.Clear(true);
+            particle.Play(true);
         }
 
         /// <summary>주소가 있으면 효과음을 낸다.</summary>

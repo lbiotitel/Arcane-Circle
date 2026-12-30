@@ -240,7 +240,7 @@ namespace UISystem
         /// <param name="piece">마우스를 올린 기물</param>
         private void ShowTooltip(PieceBookCell piece)
         {
-            tooltip.Show((RectTransform)piece.transform, piece.Data, false);
+            tooltip.Show((RectTransform)piece.transform, piece.Data);
         }
 
         #endregion

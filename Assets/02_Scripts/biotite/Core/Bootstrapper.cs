@@ -21,7 +21,9 @@ public class Bootstrapper : MonoBehaviour
     {
         Managers.Scene.SetOverlay(fadeOverlay);
         await StatusFactory.LoadAsync();
-        await Managers.Scene.NewTransition()
+        SceneTransitionBuilder transition = Managers.Scene.NewTransition();
+        if (firstScene != EScene.Title) transition.LoadResources(Defines.Resource.Label.RUN_COMMON);   // 판 씬부터 시험할 때
+        await transition
             .LoadResources(firstScene.ToString())   // 라벨 이름은 씬 이름과 같다
             .LoadScene(firstScene)
             .RunAsync();

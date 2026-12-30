@@ -1,0 +1,40 @@
+# 뱃노래꾼 (해적 막사, 1칸) — 돛 지붕 무대와 커다란 손풍금, 통 북과 등불
+size 12 18 12
+levels 1
+piece shanty_singers
+
+# 받침
+1 box 0 0 0 11 1 11 dock_brass
+
+# 갑판 무대와 돛 지붕
+1 box 0 2 3 11 3 11 deck
+1 box 0 4 10 11 10 11 hull
+1 box 0 4 4 0 11 4 wood_dark
+1 box 11 4 4 11 11 4 wood_dark
+1 box 0 11 3 11 11 11 sail
+1 box 0 12 5 11 12 11 sail
+1 box 0 13 8 11 13 11 cloth_teal
+1 box 1 11 3 2 11 3 cloth_teal
+1 box 5 11 3 6 11 3 cloth_teal
+1 box 9 11 3 10 11 3 cloth_teal
+1 box 5 14 9 5 17 9 wood_dark
+1 box 6 15 9 9 17 9 cloth_black
+1 box 7 16 9 8 16 9 cloth_white
+
+# 손풍금
+1 box 2 4 6 3 8 8 cloth_red
+1 box 4 5 6 4 8 8 sail
+1 box 5 4 6 5 8 8 cloth_black
+1 box 6 5 6 6 8 8 sail
+1 box 7 4 6 7 8 8 cloth_black
+1 box 8 4 6 9 8 8 cloth_red
+1 box 2 5 5 2 7 5 gold
+1 box 9 5 5 9 7 5 cloth_white
+
+# 통 북과 등불
+1 cyl 2 1.5 2 4 1.6 hull
+1 cyl 2 1.5 5 5 1.6 cloth_white
+1 box 1 6 0 4 6 0 bone
+1 box 9 2 0 11 2 2 hull
+1 box 10 3 1 10 4 1 glow_gold
+1 box 10 5 1 10 5 1 gold

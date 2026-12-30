@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf220bce9d1bd64c964bde4a032c79c, type: 3}
+  m_Name: Unit_RoundTableKnights
+  m_EditorClassIdentifier: Game::CastleSystem.UnitData
+  animator: {fileID: 22100000, guid: 27932c374aca70044b1f1c0a69c532af, type: 2}
+  icon: {fileID: 2035293822, guid: c517ae656746fb842a422182dddaf63f, type: 3}
+  scale: 1.4
+  move: 0
+  attackLayer: 1
+  stats:
+    stats:
+    - type: 6
+      baseValue: 2.200000047683716
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.8999999761581421
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 0.550000011920929
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 567
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2.799999952316284
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  statModifiers: []
+  passives: []
+  skills:
+  - {fileID: 11400000, guid: 413fba9fd81aac14d9ae0554645aaada, type: 2}
+  - {fileID: 11400000, guid: ccee683609f30aa4298673584e1e95a2, type: 2}
+  - {fileID: 11400000, guid: cf983c4e2392a8c4288480eb8d590eae, type: 2}
+  - {fileID: 11400000, guid: 6ca7cbe6427e30147aee65cddfdf3810, type: 2}
+  references:
+    version: 2
+    RefIds: []

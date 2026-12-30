@@ -1233,6 +1233,7 @@ MonoBehaviour:
   optionButton: {fileID: 4011132481801004978}
   saveButton: {fileID: 6124569795615623287}
   forfeitButton: {fileID: 8072003031418577249}
+  forfeitText: {fileID: 6215107146003825279}
   dimButton: {fileID: 7579730344095467760}
 --- !u!1 &8659380474878099155
 GameObject:

@@ -11,7 +11,7 @@ namespace CastleSystem
         public class Squad
         {
             public PlacedPart Part;             // 부른 막사
-            public BarracksPieceData Piece;     // 병사의 모습·공격을 가진 막사 기물
+            public UnitData UnitData;           // 병사 데이터
             public StatContainer Bonuses;       // 막사가 병사에게 주는 보너스
             public int Count;                   // 병사 수
         }
@@ -115,7 +115,7 @@ namespace CastleSystem
         /// <returns>병사 사이 거리 (m)</returns>
         private static float GapOf(Squad squad)
         {
-            return UNIT_GAP * Mathf.Max(1f, squad.Piece.UnitScale);
+            return UNIT_GAP * Mathf.Max(1f, squad.UnitData.Scale);
         }
 
         /// <summary>한 줄에서 가장 깊은 분대의 깊이를 구한다.</summary>
@@ -134,8 +134,8 @@ namespace CastleSystem
         /// <returns>a가 앞이면 음수</returns>
         private static int CompareFront(Squad a, Squad b)
         {
-            int range = a.Piece.UnitRange.CompareTo(b.Piece.UnitRange);
-            return range != 0 ? range : b.Piece.UnitStats.GetBaseValue(EStatType.MaxHp).CompareTo(a.Piece.UnitStats.GetBaseValue(EStatType.MaxHp));
+            int range = a.UnitData.Range.CompareTo(b.UnitData.Range);
+            return range != 0 ? range : b.UnitData.Stats.GetBaseValue(EStatType.MaxHp).CompareTo(a.UnitData.Stats.GetBaseValue(EStatType.MaxHp));
         }
     }
 }

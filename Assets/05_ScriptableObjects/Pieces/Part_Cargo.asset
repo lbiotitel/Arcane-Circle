@@ -27,13 +27,14 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
+  stars: []
   hp: 20
   stats: []
   passives: []
   abilities: []
   roundGold: 1
-  isGoldIntactOnly: 0
   goldEvery: 1
+  isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 1047772569676529096, guid: fac8acbc71ba0b3489df8c10f048eb63, type: 3}

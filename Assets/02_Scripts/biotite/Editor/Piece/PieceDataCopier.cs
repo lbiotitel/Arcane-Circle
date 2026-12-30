@@ -16,6 +16,9 @@ namespace PieceEditor
         private const string DATA_FOLDER = "Assets/05_ScriptableObjects";
         private const string ATTACK_FOLDER = DATA_FOLDER + "/Skills/BasicAttacks";
         private const string VFX_FOLDER = DATA_FOLDER + "/Skills/Vfx";
+        private const string UNIT_FOLDER = DATA_FOLDER + "/Units";
+        private const string SKILL_FOLDER = DATA_FOLDER + "/Skills/UnitSkills";
+        private const string SKILLS_FIELD = "skills";   // 데이터가 여럿 담긴 병사의 스킬 목록 칸
         private const string PIECE_PREFIX = "Part_";
         private static readonly string[] userFolders = { DATA_FOLDER, "Assets/03_Prefabs", "Assets/01_Scenes" };   // 데이터를 쓰는 에셋을 찾을 폴더
 
@@ -39,6 +42,19 @@ namespace PieceEditor
             return paths;
         }
 
+        /// <summary>병사가 없는 막사에 새 병사 데이터를 만들어 연결한다.</summary>
+        /// <param name="piece">에셋으로 저장한 막사</param>
+        /// <returns>막사가 내보낼 병사</returns>
+        public static UnitData CreateUnit(BarracksPieceData piece)
+        {
+            UnitData unit = ScriptableObject.CreateInstance<UnitData>();
+            AssetDatabase.CreateAsset(unit, AssetDatabase.GenerateUniqueAssetPath($"{UNIT_FOLDER}/Unit_{NameOf(piece)}.asset"));
+            SerializedObject serialized = new SerializedObject(piece);
+            serialized.FindProperty("unitData").objectReferenceValue = unit;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return unit;
+        }
+
         /// <summary>고칠 값이 있는 데이터 에셋이 연결된 칸인지 확인한다.</summary>
         /// <param name="property">볼 칸</param>
         /// <returns>데이터 에셋 칸인지</returns>
@@ -58,11 +74,12 @@ namespace PieceEditor
         {
             SerializedObject serialized = new SerializedObject(owner);
             SerializedProperty property = serialized.GetIterator();
-            for (bool enter = true; property.NextVisible(enter); enter = false)
+            for (bool enter = true; property.NextVisible(enter); enter = property.name == SKILLS_FIELD)
             {
                 if (!IsData(property)) continue;
                 ScriptableObject data = (ScriptableObject)property.objectReferenceValue;
-                if (IsUsedElsewhere(data, owner))
+                bool isShared = data is UnitData unit ? IsSentByOther(unit, owner) : IsUsedElsewhere(data, owner);
+                if (isShared)
                 {
                     data = Copy(data, piece);
                     property.objectReferenceValue = data;
@@ -79,7 +96,7 @@ namespace PieceEditor
         {
             using SerializedObject serialized = new SerializedObject(owner);
             SerializedProperty property = serialized.GetIterator();
-            for (bool enter = true; property.NextVisible(enter); enter = false)
+            for (bool enter = true; property.NextVisible(enter); enter = property.name == SKILLS_FIELD)
             {
                 if (!IsData(property)) continue;
                 ScriptableObject data = (ScriptableObject)property.objectReferenceValue;
@@ -87,6 +104,20 @@ namespace PieceEditor
                 paths.Add(AssetDatabase.GetAssetPath(data));
                 CollectOwned(data, paths);
             }
+        }
+
+        /// <summary>다른 막사도 내보내는 병사인지 확인한다 (소환 능력은 같은 병사를 가리켜야 하므로 세지 않는다).</summary>
+        /// <param name="unit">병사 데이터</param>
+        /// <param name="owner">빼고 볼 막사</param>
+        /// <returns>다른 막사가 내보내는지</returns>
+        private static bool IsSentByOther(UnitData unit, ScriptableObject owner)
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:BarracksPieceData"))
+            {
+                BarracksPieceData barracks = AssetDatabase.LoadAssetAtPath<BarracksPieceData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (barracks != owner && barracks.UnitData == unit) return true;
+            }
+            return false;
         }
 
         /// <summary>주인 말고 이 데이터를 쓰는 에셋이 있거나, 코드가 주소로 불러오는 데이터인지 확인한다.</summary>
@@ -113,19 +144,33 @@ namespace PieceEditor
         /// <returns>복사본</returns>
         private static ScriptableObject Copy(ScriptableObject source, PieceData piece)
         {
-            string pieceName = piece.name.StartsWith(PIECE_PREFIX, StringComparison.Ordinal) ? piece.name.Substring(PIECE_PREFIX.Length) : piece.name;
-            string path = source is SkillVfxData ? $"{VFX_FOLDER}/{pieceName}_Vfx.asset" : $"{ATTACK_FOLDER}/Basic_{pieceName}.asset";
+            string pieceName = NameOf(piece);
+            string path = source switch
+            {
+                SkillVfxData => $"{VFX_FOLDER}/{pieceName}_Vfx.asset",
+                UnitData => $"{UNIT_FOLDER}/Unit_{pieceName}.asset",
+                SkillData { IsAttack: false } => $"{SKILL_FOLDER}/Skill_Unit_{pieceName}.asset",
+                _ => $"{ATTACK_FOLDER}/Basic_{pieceName}.asset",
+            };
             path = AssetDatabase.GenerateUniqueAssetPath(path);
             ScriptableObject copy = Object.Instantiate(source);
             if (copy is SkillData)
             {
                 SerializedObject serialized = new SerializedObject(copy);
                 serialized.FindProperty("id").stringValue = "skill_" + Path.GetFileNameWithoutExtension(path);
-                serialized.FindProperty("displayName").stringValue = piece.DisplayName + " 공격";
+                serialized.FindProperty("displayName").stringValue = piece.DisplayName + (((SkillData)copy).IsAttack ? " 공격" : " 스킬");
                 serialized.ApplyModifiedPropertiesWithoutUndo();
             }
             AssetDatabase.CreateAsset(copy, path);
             return copy;
+        }
+
+        /// <summary>앞에 붙는 Part_를 뺀 기물 에셋 이름을 구한다.</summary>
+        /// <param name="piece">기물</param>
+        /// <returns>예: MilitiaTent</returns>
+        private static string NameOf(PieceData piece)
+        {
+            return piece.name.StartsWith(PIECE_PREFIX, StringComparison.Ordinal) ? piece.name.Substring(PIECE_PREFIX.Length) : piece.name;
         }
     }
 }

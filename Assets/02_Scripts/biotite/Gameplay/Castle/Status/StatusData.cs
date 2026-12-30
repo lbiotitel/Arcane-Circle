@@ -13,7 +13,7 @@ namespace CastleSystem
         [SerializeField] private string displayName;
         [SerializeField] private bool isBuff;                  // 이로운 것인지, 켜면 걸린 상태이상 가짓수로 세지 않는다
         [SerializeField] private Sprite icon;                  // 걸린 기물 머리 위에 띄울 그림
-        [SerializeField] private ParticleSystem vfxPrefab;     // 걸려 있는 동안 기물에서 나올 파티클, 비우면 없음
+        [SerializeField] private ParticleSystem vfxPrefab;     // 걸려 있는 동안 기물과 병사에서 나올 파티클, 비우면 없음
         [SerializeField] private Color color = Color.white;   // 걸린 병사에게 입힐 색
         [SerializeField] private int colorPriority;           // 여러 개 걸렸을 때 그림을 놓고 색을 고를 순서, 클수록 먼저
 

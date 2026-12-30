@@ -32,130 +32,16 @@ MonoBehaviour:
   hp: 35
   stats: []
   passives: []
-  abilities:
-  - trigger: 29
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitPiece: {fileID: 0}
-      unitName: 
-      chance: 0.2
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278334631280862
+  abilities: []
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4666730028399598308, guid: dba304edc7709b54f95f77e2fb84c6b5, type: 3}
-  unitAttack: {fileID: 11400000, guid: 795a86275e2074a48afe4c1128bc7fd2, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.7599999904632568
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.800000011920929
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 74.30000305175781
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 1.600000023841858
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 8b9f3174763046a4f974dc9573f59a0a, type: 2}
   unitSquad: 8
   reinforceGap: 12
-  unitAnimator: {fileID: 22100000, guid: 2e3924a4d417c49429b3300a1a42e976, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: -1432007991, guid: 785448d7752fb1e4bac0b5bb8f2dc8f1, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278334631280862
-      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        mode: 1
-        unitPiece: {fileID: 11400000}
-        unitName: "\uC880\uBE44"
-        count: 1
-        size: 1
-        strength: 1
-        share: 0
-        place: 0
-        hpRatio: 1
-        seconds: 0
-        isFlying: 0
-        protectTime: 0
-        landingDamage: 0
+    RefIds: []

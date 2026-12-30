@@ -45,11 +45,12 @@ namespace RunSystem
             Move(1f);
         }
 
-        /// <summary>우리 성을 바로 위에서 크게 보는 준비 시점으로 바꾼다.</summary>
-        public void SetPrepView()
+        /// <summary>성을 바로 위에서 크게 보는 준비 시점으로 바꾼다.</summary>
+        /// <param name="offset">우리 성에서 볼 성까지의 거리, 비우면 우리 성을 본다</param>
+        public void SetPrepView(Vector3 offset = default)
         {
             isDuel = false;
-            targetCenter = prepCenter;
+            targetCenter = prepCenter + offset;
             targetPitch = prepPitch;
             targetYaw = prepYaw;
             targetSize = prepSize;

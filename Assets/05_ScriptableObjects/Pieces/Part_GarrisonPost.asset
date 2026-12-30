@@ -31,28 +31,8 @@ MonoBehaviour:
   - {x: 1, y: 0}
   stars: []
   hp: 35
-  stats:
-  - type: 39
-    modType: 2
-    value: -0.3
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631281215
+  stats: []
+  passives: []
   abilities: []
   roundGold: 0
   goldEvery: 1
@@ -60,66 +40,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 6106640925980256333, guid: efccd24a1e0d8384f890acc68ffffc5a, type: 3}
-  unitAttack: {fileID: 11400000, guid: 865656f27dd0ac2419792164c457763a, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.949999988079071
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.800000011920929
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 136.6999969482422
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 1.600000023841858
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: c4cd4f2adb38053479781564c9c8710c, type: 2}
   unitSquad: 6
   reinforceGap: 13
-  unitAnimator: {fileID: 22100000, guid: edcccd9d19e9ce344b60ee89d33bab9f, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: 1328989495, guid: 277b3019fa2e1dd43bf0443ccb47de61, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278334631281215
-      type: {class: AimPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        aim: 8
+    RefIds: []

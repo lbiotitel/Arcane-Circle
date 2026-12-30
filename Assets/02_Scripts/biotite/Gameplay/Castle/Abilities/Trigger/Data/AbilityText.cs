@@ -93,6 +93,8 @@ namespace CastleSystem
                     return $"{who}공격{times}";
                 case ETrigger.Hit:
                     return $"{who}{(ability.IsStatusFiltered ? $"{status} 걸린 적 " : string.Empty)}명중{times}";
+                case ETrigger.WallHit:
+                    return $"{who}적 성벽 명중{times}";
                 case ETrigger.StatusApplied:
                     return $"{(isSelf ? "직접 " : isAll && !isFiltered ? string.Empty : who)}{status}{(times.Length > 0 ? times : " 부여")}";
                 case ETrigger.Struck:
@@ -130,7 +132,7 @@ namespace CastleSystem
                 case ETrigger.Drained:
                     return ability.IsAmountBased ? $"{who}효과로 체력 {every:0} 손실" : $"{who}효과로 체력 손실{times}";
                 case ETrigger.UnitTick:
-                    return $"이곳 병사마다 {every:0.#}초마다";
+                    return $"{(isSelf ? "이곳 " : $"{part.TrimEnd()}의 ")}병사마다 {every:0.#}초마다";
                 case ETrigger.UnitHalved:
                     return $"{units} 체력 절반 이하";
                 case ETrigger.UnitHurt:
@@ -142,7 +144,11 @@ namespace CastleSystem
                 case ETrigger.DuelEnded:
                     return "대결 끝";
                 case ETrigger.Charged:
-                    return "돌격할 때";
+                    return ability.IsForReinforced ? "돌격할 때, 지원군은 나올 때" : "돌격할 때";
+                case ETrigger.Reinforced:
+                    return "지원군이 나올 때";
+                case ETrigger.SelfDestructed:
+                    return $"{(isSelf ? string.Empty : $"{units} ")}적에게 부딪히면 자폭";
                 case ETrigger.Clashed:
                     return $"{units} 첫 충돌";
                 case ETrigger.AirKilled:

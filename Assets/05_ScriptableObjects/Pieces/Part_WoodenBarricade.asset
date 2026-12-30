@@ -27,14 +27,13 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
-  stars:
-  - {x: 0, y: 1}
-  - {x: 1, y: 1}
+  stars: []
   hp: 55
   stats: []
   passives: []
   abilities:
   - trigger: 0
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -48,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -92,7 +91,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000, guid: 30adda9c8f69a0d4995ec707f34bda70, type: 2}
+        unitData: {fileID: 11400000, guid: d2677a0d2ec6f4e47b154630ee03ef54, type: 2}
         unitName: "\uB098\uBB34 \uBC29\uCC45"
         count: 3
         size: 1

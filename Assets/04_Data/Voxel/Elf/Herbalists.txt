@@ -1,0 +1,37 @@
+# 약초꾼 (엘프 막사, 1칸) — 약초 다발이 매달린 나무 오두막과 화분, 옥빛 약병
+size 12 18 12
+levels 1
+piece herbalists
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 나무 오두막
+1 box 1 2 4 10 8 11 bark_pale
+1 box 1 2 4 1 8 4 bark
+1 box 10 2 4 10 8 4 bark
+1 box 5 2 4 7 6 4 window
+1 box 3 5 4 3 6 4 glow_jade
+1 cyl 5.5 7 9 10 5.6 leaf_deep
+1 cyl 5.5 7 11 12 4.8 leaf_jade
+1 cyl 5.5 7 13 14 3.4 leaf_deep
+1 cyl 5.5 7 15 15 1.8 leaf_jade
+1 box 5 16 7 6 17 7 cloth_white
+
+# 처마에 매단 약초 다발
+1 box 0 8 2 11 8 2 bark
+1 box 0 2 2 0 8 2 bark
+1 box 11 2 2 11 8 2 bark
+1 box 2 6 2 2 7 2 leaf_jade
+1 box 4 5 2 4 7 2 cloth_purple
+1 box 7 6 2 7 7 2 leaf
+1 box 9 5 2 9 7 2 cloth_red
+
+# 화분과 약병
+1 box 1 2 0 3 3 1 copper
+1 box 1 4 0 3 4 1 leaf_jade
+1 box 2 5 0 2 5 1 cloth_white
+1 box 8 2 0 11 3 1 bark
+1 box 8 4 0 8 5 0 glow_jade
+1 box 10 4 0 10 6 0 crystal
+1 box 8 4 1 11 4 1 leaf_deep

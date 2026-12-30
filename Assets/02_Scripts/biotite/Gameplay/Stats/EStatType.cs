@@ -79,5 +79,6 @@ namespace Stats
         // 병사
         Guard = 67,             // 켜지면 옆 병사가 쓰러질 피해를 한 번 대신 받음
         RangedTaken = 68,       // 받는 원거리 피해 배율
+        WallDamage = 69,        // 성벽에 주는 피해 배율
     }
 }

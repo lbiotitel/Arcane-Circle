@@ -27,11 +27,7 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
-  stars:
-  - {x: -1, y: 0}
-  - {x: 2, y: 0}
-  - {x: 0, y: 1}
-  - {x: 1, y: 1}
+  stars: []
   hp: 60
   stats: []
   passives:
@@ -54,6 +50,7 @@ MonoBehaviour:
     - rid: 5861278334631281075
   abilities:
   - trigger: 22
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -67,7 +64,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0

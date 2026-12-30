@@ -32,25 +32,7 @@ MonoBehaviour:
   stars: []
   hp: 35
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278146661712026
-    - rid: 5861278118620168860
+  passives: []
   abilities: []
   roundGold: 0
   goldEvery: 1
@@ -58,84 +40,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 5072150833319519846, guid: d0c718480f55b754787f25d18fd8478a, type: 3}
-  unitAttack: {fileID: 11400000, guid: e64239cca6b702c4ab2192eb668fb9af, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 2.240000009536743
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1.2999999523162842
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.25
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 36
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2.5999999046325684
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: a820f9cdc5f78264e88e97a047608881, type: 2}
   unitSquad: 4
   reinforceGap: 14
-  unitAnimator: {fileID: 22100000, guid: 474de90b6cc4d7f479f3cba5803066c6, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: 585893521, guid: 5f7b2db29b0f3f84893f8dc9ab42cba6, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278118620168860
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        condition: 6
-        status: 0
-        count: 1
-        stat:
-          type: 7
-          modType: 1
-          value: 0.4
-        max: 0
-    - rid: 5861278146661712026
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 48
-          modType: 0
-          value: 0.4000000059604645
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
+    RefIds: []

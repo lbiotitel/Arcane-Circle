@@ -89,12 +89,12 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.45
+      baseValue: 0.44999998807907104
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 8
+      baseValue: 13
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

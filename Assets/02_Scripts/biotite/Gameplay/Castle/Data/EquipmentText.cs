@@ -26,6 +26,7 @@ namespace CastleSystem
             { EStatType.Evasion, "회피" },
             { EStatType.ActionSpeed, "속도" },
             { EStatType.DamageDealt, "주는 피해" },
+            { EStatType.WallDamage, "성벽에 주는 피해" },
             { EStatType.DamageTaken, "받는 피해" },
             { EStatType.RangedTaken, "받는 원거리 피해" },
             { EStatType.HealTaken, "받는 회복" },
@@ -136,24 +137,25 @@ namespace CastleSystem
             };
         }
 
-        /// <summary>포탑은 노리는 상대, 막사는 병사가 지상인지 공중인지 쓴다.</summary>
+        /// <summary>포탑은 때릴 수 있는 층, 막사는 병사가 지상인지 공중인지 쓴다.</summary>
         /// <param name="data">기물</param>
-        /// <returns>예: "공성 ", 나눌 것이 없으면 빈 글</returns>
+        /// <returns>예: "대지 ", 나눌 것이 없으면 빈 글</returns>
         private static string RoleName(PieceData data)
         {
             return data switch
             {
-                TurretPieceData { Role: ETurretRole.Siege } => "공성 ",
-                TurretPieceData { Role: ETurretRole.AntiUnit } => "대인 ",
-                BarracksPieceData { UnitMove: EUnitMove.Ground } => "지상 ",
-                BarracksPieceData => "공중 ",
+                TurretPieceData { AttackLayer: EAttackLayer.Ground } => "대지 ",
+                TurretPieceData { AttackLayer: EAttackLayer.Air } => "대공 ",
+                TurretPieceData => "혼합 ",
+                BarracksPieceData { UnitData: { Move: not EUnitMove.Ground } } => "공중 ",
+                BarracksPieceData => "지상 ",
                 _ => string.Empty,
             };
         }
 
-        /// <summary>기물 종류 이름을 쓴다 (타워는 종족 이름을, 포탑·막사는 역할을 앞에 쓴다).</summary>
+        /// <summary>기물 종류 이름을 쓴다 (타워는 종족 이름을, 포탑은 때릴 수 있는 층을, 막사는 병사의 이동을 앞에 쓴다).</summary>
         /// <param name="data">기물</param>
-        /// <returns>예: "공성 포탑", "지상 막사", "오크 · 타워"</returns>
+        /// <returns>예: "대지 포탑", "지상 막사", "오크 · 타워"</returns>
         public static string TypeName(PieceData data)
         {
             return data.IsTower ? $"{FactionName(data.Faction)} · 타워" : RoleName(data) + KindName(data.Kind);
@@ -222,13 +224,14 @@ namespace CastleSystem
                     break;
                 case EPieceKind.Barracks:
                     if (data is BarracksPieceData barracks) text.Append($"\n대결 시작 시 병사 {barracks.SquadSize}명, {barracks.ReinforceGap:0.#}초마다 지원");
+                    if (data is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) text.Append($"\n병사 {Line(stat)}");
                     break;
             }
             if (!data.IsPlank) text.Append($"\n성벽 체력 +{data.Hp:0}");
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
-            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
-            foreach (TriggerAbility ability in data.Abilities) text.Append($"\n{AbilityText.Line(ability, data)}");
+            foreach (PassiveAbility passive in data.AllPassives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
+            foreach (TriggerAbility ability in data.AllAbilities) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }
 

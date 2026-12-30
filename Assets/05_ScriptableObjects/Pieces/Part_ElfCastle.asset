@@ -49,6 +49,7 @@ MonoBehaviour:
     - rid: 5861278118620168700
   abilities:
   - trigger: 9
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 01000000
@@ -62,7 +63,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -105,7 +106,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 8
+      baseValue: 13
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

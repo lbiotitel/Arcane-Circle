@@ -24,7 +24,7 @@ namespace UISystem
         [SerializeField] private TMP_Text detailText;
         [SerializeField] private TMP_Text gainText;    // 얻은 것 칸의 글 (초록)
         [SerializeField] private TMP_Text lossText;    // 잃은 것 칸의 글 (빨강)
-        [SerializeField] private Rank.UI.RankResultView rankResult;   // 정산 때 이번 도전으로 바뀐 RP
+        [SerializeField] private Rank.UI.RankResultView rankResult;   // 정산 때 이번 도전으로 바뀐 RP, RP가 없는 모드의 씬에는 없다
         [SerializeField] private Button nextButton;
         [SerializeField] private TMP_Text nextText;
 
@@ -129,6 +129,17 @@ namespace UISystem
             DrawTrophies(record.Trophies);
         }
 
+        /// <summary>트로피와 하트 없이 제목과 한 줄만 띄운다 (실시간 모드의 결과와 순위).</summary>
+        /// <param name="title">제목</param>
+        /// <param name="detail">제목 아래 한 줄</param>
+        /// <param name="next">버튼 글자</param>
+        /// <param name="isGood">좋은 결과 색으로 물들일지</param>
+        public void ShowStanding(string title, string detail, string next, bool isGood)
+        {
+            Open(title, isGood ? WinColor : LoseColor, detail, next, true);
+            trophyGroup.SetActive(false);
+        }
+
         /// <summary>창을 닫는다.</summary>
         public void Hide()
         {
@@ -148,7 +159,7 @@ namespace UISystem
             titleText.color = color;
             detailText.text = detail;
             SetChanges(string.Empty, string.Empty);
-            rankResult.Hide();
+            if (rankResult != null) rankResult.Hide();
             nextText.text = next;
             foreach (Image accent in accents) accent.color = color;
             trophyGroup.SetActive(showTrophies);

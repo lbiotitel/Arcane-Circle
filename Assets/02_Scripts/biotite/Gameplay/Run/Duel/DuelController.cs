@@ -31,10 +31,12 @@ namespace RunSystem
         private const float COLLAPSE_DURATION = 1.6f;   // 무너진 성이 가라앉는 시간 (초)
 
         private CastleController playerCastleController;
+        public CastleController PlayerCastleController => playerCastleController;
         private bool sharing;   // 이어진 상대 병사에 피해를 나눠 주는 중인지
         private Castle playerCastle;
         public Castle PlayerCastle => playerCastle;
-        private FactionData playerFaction;   // 종족 특성
+        public IReadOnlyList<TriggerAbility> PlayerTraits { get; set; }   // 우리 편에 대결 내내 걸리는 능력, 처음 값은 종족 특성
+        public IReadOnlyList<TriggerAbility> EnemyTraits { get; set; }    // 적 편, 적을 세울 때 종족 특성으로 되돌아간다
         private FactionData enemyFaction;
         private CastleData castleData;   // 두 성이 같이 쓰는 초기 스탯
         private RunMapData map;        // 두 성 간격·체력 배율
@@ -50,24 +52,30 @@ namespace RunSystem
         private readonly DuelTally tally = new DuelTally();
         public DuelTally Tally => tally;   // 이번(준비 중이면 지난) 대결에서 우리 기물이 준 피해
 
+        private readonly DuelTally enemyTally = new DuelTally();
+        public DuelTally EnemyTally => enemyTally;   // 이번 대결에서 적 기물이 준 피해, 온라인에서 상대에게 돌려준다
+
         private DuelEventQueue duelEventQueue;         // 두 성과 명중이 사건을 넣는 줄
         private TriggerRunner triggerRunner;   // 두 성의 기물 능력과 종족 특성을 발동한다
         private DuelTeam playerTeam;
         private DuelTeam enemyTeam;
         private CurrencyContainer wallet;   // 능력이 골드를 얻거나 쓸 플레이어 지갑
+        public CurrencyContainer EnemyWallet { get; set; }   // 적이 쓸 지갑, 온라인 상대가 아니면 null
 
         private const float RAGE_START = 45f;      // 이 시간부터 양쪽 병사의 피해가 불어난다 (초)
         private const double RAGE_GROWTH = 1.1d;   // 1초마다 피해에 곱할 배율
-        public bool IsRaging => isFighting && Clock >= RAGE_START;   // 병사들이 불타며 강해지는 시간인지
+        public bool IsRaging => IsFighting && Clock >= RAGE_START;   // 병사들이 불타며 강해지는 시간인지
 
         private const float TIME_LIMIT = 120f;     // 이 시간까지 안 끝나면 남은 성벽으로 승패를 가린다 (초)
 
         private bool isMustering;   // 줄 서는 중인지
         private bool isFighting;    // 돌격해 싸우는 중인지
-        public bool IsFighting => isFighting;
+        private bool isMirrorFighting;    // 남이 계산한 대결이 돌격했는지 (그동안 이 컴포넌트는 꺼져 있다)
+        private float mirrorClock;        // 그 대결이 돌격하고 지난 시간 (초)
+        public bool IsFighting => isFighting || isMirrorFighting;
         public bool IsLinedUp => playerCastleController.Army.IsLinedUp && enemyCastleController.Army.IsLinedUp;   // 두 성의 병사가 모두 줄을 섰는지
         public bool IsSeated => IsLinedUp;   // hoon의 SimRunner가 읽어 남겨 둔 이름
-        public float Clock => triggerRunner.Clock;   // 돌격하고 지난 시간 (초)
+        public float Clock => enabled ? triggerRunner.Clock : mirrorClock;   // 돌격하고 지난 시간 (초)
 
         public event Action<EDuelOutcome> OnDecided;   // 성벽이 부서져 승패가 정해짐
         public event Action<PlacedPart, TriggerAbility> OnPartActed;   // 우리 기물의 능력이 발동함 (기물, 능력)
@@ -89,7 +97,7 @@ namespace RunSystem
             wallet = purse;
             playerCastleController = castleController;
             playerCastle = castle;
-            playerFaction = faction;
+            PlayerTraits = faction.Traits;
             castleData = data;
             this.map = map;
             playerSide.Add(playerCastle);
@@ -181,8 +189,9 @@ namespace RunSystem
         public async UniTask MusterAsync(CancellationToken token)
         {
             tally.Clear();
-            playerTeam = new DuelTeam(EDuelSide.Player, playerCastleController.Layout, playerCastleController, new List<PartBody>(playerCastleController.Bodies), playerFaction.Traits, wallet);
-            enemyTeam = new DuelTeam(EDuelSide.Enemy, enemyCastleController.Layout, enemyCastleController, new List<PartBody>(enemyCastleController.Bodies), enemyFaction.Traits);
+            enemyTally.Clear();
+            playerTeam = new DuelTeam(EDuelSide.Player, playerCastleController.Layout, playerCastleController, new List<PartBody>(playerCastleController.Bodies), PlayerTraits, wallet);
+            enemyTeam = new DuelTeam(EDuelSide.Enemy, enemyCastleController.Layout, enemyCastleController, new List<PartBody>(enemyCastleController.Bodies), EnemyTraits, EnemyWallet);
             startBlessings.Clear();
             isMustering = true;
             triggerRunner.Begin(playerTeam, enemyTeam);
@@ -217,11 +226,32 @@ namespace RunSystem
             if (isFighting) triggerRunner.Finish();
             isMustering = false;
             isFighting = false;
+            isMirrorFighting = false;
+            enabled = true;
             playerCastleController.SetFiring(false);
             enemyCastleController.SetFiring(false);
             playerCastle.SetRegenerating(false);
             enemyCastle.SetRegenerating(false);
             triggerRunner.End();
+        }
+
+        /// <summary>계산을 끄고 남이 계산한 대결을 보이기 시작한다.</summary>
+        public void BeginMirror()
+        {
+            tally.Clear();
+            enabled = false;
+            mirrorClock = 0f;
+            playerCastleController.OpenGate();
+            enemyCastleController.OpenGate();
+        }
+
+        /// <summary>남이 계산한 대결의 진행을 맞춘다.</summary>
+        /// <param name="isCharged">돌격했는지</param>
+        /// <param name="clock">돌격하고 지난 시간 (초)</param>
+        public void Mirror(bool isCharged, float clock)
+        {
+            isMirrorFighting = isCharged;
+            mirrorClock = clock;
         }
 
         /// <summary>그 시간에 병사의 피해에 곱할 배율을 구한다, 갈수록 빨리 커진다.</summary>
@@ -245,6 +275,7 @@ namespace RunSystem
             CastleLayout previous = EnemyLayout;
             EnemyLayout = layout;
             enemyFaction = faction;
+            EnemyTraits = faction.Traits;
             enemyCastleController.transform.SetPositionAndRotation(playerCastleController.transform.position + Vector3.right * map.LaneGap, Quaternion.identity);
             enemyCastleController.gameObject.SetActive(true);
             enemyCastle.Init(castleData);
@@ -285,7 +316,7 @@ namespace RunSystem
         private void HandleEnemyUnitDamaged(Entity unit, DamageResult result)
         {
             Unit victim = (Unit)unit;
-            Record(result);
+            Record(result, tally, playerCastleController);
             RaiseUnitHurt(EDuelSide.Enemy, victim, result);
             RaiseHit(EDuelSide.Player, victim, result);
             PlayHitSound(result);
@@ -297,18 +328,21 @@ namespace RunSystem
         private void HandlePlayerUnitDamaged(Entity unit, DamageResult result)
         {
             Unit victim = (Unit)unit;
+            Record(result, enemyTally, enemyCastleController);
             RaiseUnitHurt(EDuelSide.Player, victim, result);
             RaiseHit(EDuelSide.Enemy, victim, result);
             PlayHitSound(result);
         }
 
-        /// <summary>성벽을 때린 병사의 흡혈을 처리하고, 적 성벽이면 준 피해를 모은다.</summary>
+        /// <summary>성벽을 때린 병사의 흡혈을 처리하고 때린 것을 알리며, 적 성벽이면 준 피해를 모은다.</summary>
         /// <param name="wall">맞은 성</param>
         /// <param name="result">받은 피해</param>
         private void HandleWallDamaged(Entity wall, DamageResult result)
         {
             if (result.Attacker is Unit dealer) dealer.Leech(result.Amount);
-            if (wall == enemyCastle) Record(result);
+            if (wall == enemyCastle) Record(result, tally, playerCastleController);
+            else Record(result, enemyTally, enemyCastleController);
+            RaiseWallHit(wall == enemyCastle ? EDuelSide.Player : EDuelSide.Enemy, result);
             PlayHitSound(result);
         }
 
@@ -321,11 +355,13 @@ namespace RunSystem
             if (result.Amount > 0d) duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitHurt, side, unit.Part, unit.Position, unit, result.Amount));
         }
 
-        /// <summary>우리 기물이 준 피해면 그 기물 몫으로 더한다.</summary>
-        /// <param name="result">적이 받은 피해</param>
-        private void Record(DamageResult result)
+        /// <summary>그 성의 기물이 준 피해면 그 기물 몫으로 더한다.</summary>
+        /// <param name="result">상대가 받은 피해</param>
+        /// <param name="tally">더할 곳</param>
+        /// <param name="owner">때린 쪽 성</param>
+        private static void Record(DamageResult result, DuelTally tally, CastleController owner)
         {
-            if (result.Attacker is IPartAttacker attacker && Owns(playerCastleController, attacker.Part)) tally.Add(attacker.Part, result.Amount, attacker is Unit);
+            if (result.Attacker is IPartAttacker attacker && Owns(owner, attacker.Part)) tally.Add(attacker.Part, result.Amount, attacker is Unit);
         }
 
         /// <summary>직접 맞았으면 맞는 소리를 낸다.</summary>
@@ -359,7 +395,7 @@ namespace RunSystem
             if (target.IsDead && target.IsAirborne) duelEventQueue.Enqueue(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target, unit: dealer));
             if (!counted) return;
             duelEventQueue.Enqueue(new DuelEvent(ETrigger.Struck, hurtSide, null, target.Position, dealer, unit: target));
-            if (dealer == null || dealer.Piece == dealer.EffectAccount.UnitPiece)
+            if (dealer == null || dealer.Data == dealer.EffectAccount.UnitData)
             {
                 duelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, dealt, unit: dealer));
                 if (result.IsCritical) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target, unit: dealer));
@@ -367,6 +403,16 @@ namespace RunSystem
             DealThorns(hurtSide, target, dealer);
         }
 
+
+        /// <summary>막사의 병사가 상대 성벽을 직접 때린 것을 알린다 (능력으로 부른 병사와 매혹된 병사는 세지 않는다).</summary>
+        /// <param name="side">때린 편</param>
+        /// <param name="result">피해 결과</param>
+        private void RaiseWallHit(EDuelSide side, DamageResult result)
+        {
+            if (result.HitWeight <= 0 || result.Attacker is not Unit dealer) return;
+            if (!Owns(side == EDuelSide.Player ? playerCastleController : enemyCastleController, dealer.Part)) return;
+            if (dealer.Data == dealer.EffectAccount.UnitData) duelEventQueue.Enqueue(new DuelEvent(ETrigger.WallHit, side, dealer.Part, dealer.Position, unit: dealer));
+        }
 
         /// <summary>그 성에 놓인 기물인지 확인한다 (매혹된 병사가 같은 편과 싸운 것을 가려낸다).</summary>
         /// <param name="castleController">성 모형</param>

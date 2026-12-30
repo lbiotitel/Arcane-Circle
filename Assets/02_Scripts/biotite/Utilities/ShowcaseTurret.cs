@@ -8,7 +8,7 @@ namespace CastleSystem
     {
         private const float MIN_INTERVAL = 0.3f;   // 가장 짧은 발사 간격 (초)
 
-        private BasicAttackSkillData attack;
+        private SkillData attack;
         private Transform head;
         private ShowcaseShooter shooter;
         private Transform target;
@@ -22,7 +22,7 @@ namespace CastleSystem
         /// <param name="turretShooter">투사체를 날릴 발사기</param>
         /// <param name="targetTransform">과녁</param>
         /// <param name="attackSpeed">초당 공격 횟수</param>
-        public void Init(BasicAttackSkillData attackData, Transform headTransform, ShowcaseShooter turretShooter, Transform targetTransform, float attackSpeed)
+        public void Init(SkillData attackData, Transform headTransform, ShowcaseShooter turretShooter, Transform targetTransform, float attackSpeed)
         {
             attack = attackData;
             head = headTransform;

@@ -15,15 +15,18 @@ namespace RunSaving
         private bool isDirty;       // 이번 프레임 끝에 저장할지
         private bool isClosed;      // 저장하고 나갔거나 포기해서 더 저장하지 않는지
 
+        public bool IsSaved { get; }   // 저장하는 모드인지, 아니면 아무것도 쓰지 않는다
         public CastleSnapshot Opponent { get; private set; }   // 이번 판에 찾은 상대, 찾기 전이면 null
         public bool IsOver => context.Record.IsOver;
         public int ForfeitCost => RunSaveStore.Current != null ? RunSaveStore.Current.ForfeitCost : 0;
 
         /// <summary>판 묶음을 받고 성과 상점이 바뀌는 것을 구독한다 (둘 다 판과 함께 사라져 풀지 않는다).</summary>
         /// <param name="context">판 묶음</param>
-        public RunSaver(RunContext context)
+        /// <param name="isSaved">저장하는 모드인지</param>
+        public RunSaver(RunContext context, bool isSaved)
         {
             this.context = context;
+            IsSaved = isSaved;
             context.Layout.OnChanged += HandleChanged;
             context.Shop.OnChanged += HandleChanged;
         }
@@ -110,10 +113,10 @@ namespace RunSaving
             }
         }
 
-        /// <summary>지금 판을 저장한다 (밸런스 시뮬레이션이면 하지 않는다).</summary>
+        /// <summary>지금 판을 저장한다 (저장하지 않는 모드나 밸런스 시뮬레이션이면 하지 않는다).</summary>
         private void Save()
         {
-            if (!isClosed && !PvpServer.Offline)
+            if (IsSaved && !isClosed && !PvpServer.Offline)
             {
                 RunSaveStore.Save(new RunSave(context, isRoundOver, Opponent, PvpServer.Run));
             }

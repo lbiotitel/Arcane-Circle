@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: -403231324, guid: 1f0b719ab661aeb419d430415a54d2d3, type: 3}
   traits:
   - trigger: 0
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -39,7 +40,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -63,6 +64,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278050403483909
   - trigger: 0
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -76,7 +78,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -107,6 +109,10 @@ MonoBehaviour:
     tile: {fileID: 370385691114731210, guid: d41480861ddd2ee4a8cc837d23af2a96, type: 3}
   royalCastle: {fileID: 2908284421595782987, guid: 3908c8dfe53aeed4481beb3ee553d009, type: 3}
   royalWall: {fileID: 5265712407504012539, guid: 220d7a30eeaa72f42a286c1a3bc16f19, type: 3}
+  royalWallDamages:
+  - {fileID: 4837219907506258466, guid: b212e3a07b5437a448d285ccdc129b57, type: 3}
+  - {fileID: 4440524430340601963, guid: 1e8bed274e0e1be49b3843ad91b77811, type: 3}
+  - {fileID: 2380725467746266630, guid: d6d78669fabe74a40a30deaba5e4def2, type: 3}
   theme: {fileID: 11400000, guid: afce5602dc3a4d8438647020c7592dc5, type: 2}
   references:
     version: 2

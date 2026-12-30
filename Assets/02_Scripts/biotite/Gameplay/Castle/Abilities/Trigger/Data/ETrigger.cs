@@ -38,5 +38,9 @@ namespace CastleSystem
         UnitHurt,        // 병사가 피해를 받음 (양은 받은 피해)
         SquadLost,       // 막사가 내보낸 병사가 모두 쓰러짐
         DuelEnded,       // 대결이 끝남 (남은 병사를 치우기 전)
+        Reinforced,      // 막사의 지원군 병사가 나옴
+        WallHit,         // 막사의 병사가 상대 성벽을 때림
+        SelfDestructed,  // 병사가 적이나 성벽에 부딪혀 자폭함 (양은 그 병사의 피해 배율)
+        AttackReady,     // 공격 속도만큼 기다림이 끝남 (평타, 사건으로 알리지 않고 SkillCaster가 센다)
     }
 }

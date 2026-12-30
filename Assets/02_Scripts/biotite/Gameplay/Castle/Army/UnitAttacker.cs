@@ -16,7 +16,7 @@ namespace CastleSystem
         private readonly Queue<double> strikes = new Queue<double>();   // 능력으로 더 때릴 공격의 피해 배율
         private int attacks;                       // 공격한 횟수
         private bool isClashed;                    // 상대 병사와 처음 부딪혔는지
-        public bool IsSpent { get; private set; }  // 마지막 공격을 했는지, 공격이 닿으면 쓰러진다
+        public bool IsSpent { get; private set; }  // 자폭했는지, 자폭하면 쓰러진다
 
         /// <summary>때릴 병사와 사건을 넣을 줄을 받아 만든다.</summary>
         /// <param name="self">때릴 병사</param>
@@ -38,7 +38,7 @@ namespace CastleSystem
             if (!self.IsTurned) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Clashed, side, self.Part, rival.Position, rival, unit: self));
         }
 
-        /// <summary>평타가 준비됐으면 대상을 때리고, 마지막 공격이면 표시한다.</summary>
+        /// <summary>자폭하는 병사면 바로 자폭하고, 아니면 평타가 준비됐을 때 대상을 때린다.</summary>
         /// <param name="target">때릴 대상</param>
         /// <param name="hasSurvived">쓰러질 피해를 버틴 적이 있는지</param>
         /// <returns>때렸는지</returns>
@@ -47,6 +47,12 @@ namespace CastleSystem
             attackDraft.Reset(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
             attackDraft.HasSurvived = hasSurvived;
             self.EffectAccount.ModifyAttack(attackDraft);
+            bool isOwn = !self.IsTurned && (self.EffectAccount.UnitData == null || self.Data == self.EffectAccount.UnitData);   // 막사는 자기 병사가 한 공격만 센다
+            if (isOwn && self.Data != null && self.Data.IsSelfDestruct)
+            {
+                SelfDestruct(target);
+                return true;
+            }
             double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
             if (strikes.Count > 0)
             {
@@ -55,11 +61,17 @@ namespace CastleSystem
             }
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
-            BarracksPieceData squadPiece = self.EffectAccount.UnitPiece;
-            bool isCounted = squadPiece == null || self.Piece == squadPiece;   // 막사는 자기 병사가 한 공격만 센다
-            if (!self.IsTurned && isCounted) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
-            IsSpent = attackDraft.IsLast;
+            if (isOwn) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
             return true;
+        }
+
+        /// <summary>공격과 자폭을 알리고 쓰러질 차례로 적는다 (폭발은 자폭에 반응하는 스킬이 낸다).</summary>
+        /// <param name="target">부딪힌 대상</param>
+        private void SelfDestruct(ITargetable target)
+        {
+            IsSpent = true;
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
+            duelEventQueue.Enqueue(new DuelEvent(ETrigger.SelfDestructed, side, self.Part, self.Position, amount: GetPower(), unit: self));
         }
 
         /// <summary>간격을 기다리지 않고 때릴 공격을 하나 더 쌓는다.</summary>
@@ -69,9 +81,16 @@ namespace CastleSystem
             if (strikes.Count < MAX_STRIKES) strikes.Enqueue(multiplier);
         }
 
-        /// <summary>이번 공격과 병사·막사의 스탯, 불타는 정도로 피해 배율을 구한다.</summary>
+        /// <summary>대상이 성벽이면 성벽 피해까지 곱한 피해 배율을 구한다.</summary>
         /// <returns>피해 배율</returns>
         private double GetMultiplier()
+        {
+            return GetPower() * (attackDraft.Target is WallSpot ? self.Stats.GetValue(EStatType.WallDamage) : 1d);
+        }
+
+        /// <summary>이번 공격과 병사·막사의 스탯, 불타는 정도로 피해 배율을 구한다.</summary>
+        /// <returns>피해 배율</returns>
+        private double GetPower()
         {
             double owner = self.OwnerBody != null ? self.OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d;
             double rage = self.Army != null ? self.Army.Rage : 1d;

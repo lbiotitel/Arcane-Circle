@@ -1,0 +1,93 @@
+# 계약 사제 (데몬 막사, ㄱ자 3칸) — 뿔 기둥에 걸린 거대한 피의 계약서와 제물 제단, 두건 쓴 사제
+size 24 30 24
+levels 1
+piece pact_priests
+
+# 받침
+1 box 0 0 12 11 1 23 basalt_lava
+1 box 12 0 12 23 1 23 basalt_lava
+1 box 0 0 0 11 1 11 basalt_lava
+
+# 제단 벽과 뿔 기둥
+1 box 1 2 19 22 6 22 obsidian
+1 box 1 7 19 22 7 22 basalt
+1 box 1 8 19 3 20 21 basalt
+1 box 1 21 19 3 21 21 obsidian
+1 box 20 8 19 22 20 21 basalt
+1 box 20 21 19 22 21 21 obsidian
+1 box 1 22 19 2 25 20 horn
+1 box 2 26 19 3 28 20 horn
+1 box 21 22 19 22 25 20 horn
+1 box 20 26 19 21 28 20 horn
+
+# 피의 계약서
+1 box 4 22 18 19 23 20 horn
+1 box 5 8 19 18 21 19 cloth_white
+1 box 4 6 18 19 7 19 horn
+1 box 7 20 18 16 20 18 cloth_crimson
+1 box 7 18 18 14 18 18 cloth_crimson
+1 box 7 16 18 16 16 18 cloth_crimson
+1 box 11 8 18 12 8 18 cloth_crimson
+1 box 10 9 18 13 9 18 cloth_crimson
+1 box 9 10 18 14 10 18 cloth_crimson
+1 box 9 11 18 14 11 18 cloth_crimson
+1 box 9 12 18 14 12 18 cloth_crimson
+1 box 10 13 18 13 13 18 cloth_crimson
+1 box 11 14 18 12 14 18 cloth_crimson
+1 box 10 10 18 13 10 18 glow_red
+1 box 10 11 18 13 11 18 glow_red
+1 box 10 12 18 13 12 18 glow_red
+1 box 16 9 18 17 13 18 lava
+
+# 제물 제단
+1 box 2 2 2 9 4 8 basalt
+1 box 1 5 1 10 5 9 obsidian
+1 box 3 6 3 8 6 7 horn
+1 box 4 6 4 7 6 6 lava
+1 box 5 7 5 6 9 5 fire
+1 box 5 2 1 6 4 1 glow_red
+1 box 1 6 1 1 7 1 bone
+1 box 1 8 1 1 8 1 fire
+1 box 10 6 1 10 7 1 bone
+1 box 10 8 1 10 8 1 fire
+1 box 1 6 9 1 7 9 bone
+1 box 1 8 9 1 8 9 fire
+1 box 10 6 9 10 7 9 bone
+1 box 10 8 9 10 8 9 fire
+
+# 두건 쓴 사제
+1 box 15 2 13 19 3 15 cloth_crimson
+1 box 15 2 13 19 2 15 gold
+1 box 16 4 13 18 8 15 cloth_crimson
+1 box 16 5 13 18 5 15 gold
+1 box 15 8 14 15 10 14 cloth_crimson
+1 box 15 11 14 15 11 14 window
+1 box 19 6 14 19 8 14 cloth_crimson
+1 box 19 6 13 19 6 13 window
+1 box 16 9 13 18 11 15 window
+1 box 16 12 13 18 12 15 roof_crimson
+1 box 16 8 15 18 11 15 roof_crimson
+1 box 16 11 13 18 11 13 roof_crimson
+1 box 16 10 13 16 10 13 glow_red
+1 box 18 10 13 18 10 13 glow_red
+1 box 16 12 13 18 13 15 roof_crimson
+1 box 17 14 14 17 14 15 roof_crimson
+1 box 15 9 13 15 12 15 roof_crimson
+1 box 19 9 13 19 12 15 roof_crimson
+1 box 14 11 13 14 16 14 cloth_white
+1 box 14 13 12 14 14 12 glow_red
+1 box 4 2 12 8 3 14 obsidian
+1 box 4 2 12 8 2 14 cloth_crimson
+1 box 5 4 12 7 8 14 obsidian
+1 box 5 5 12 7 5 14 cloth_crimson
+1 box 4 6 13 4 8 13 obsidian
+1 box 4 6 12 4 6 12 window
+1 box 8 6 13 8 8 13 obsidian
+1 box 8 6 12 8 6 12 window
+1 box 5 9 12 7 11 14 window
+1 box 5 12 12 7 12 14 obsidian
+1 box 5 8 14 7 11 14 obsidian
+1 box 5 11 12 7 11 12 obsidian
+1 box 5 10 12 5 10 12 glow_red
+1 box 7 10 12 7 10 12 glow_red
+1 box 5 12 12 7 13 14 obsidian

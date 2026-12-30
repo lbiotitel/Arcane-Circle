@@ -31,9 +31,9 @@ MonoBehaviour:
   - {x: 0, y: -1}
   - {x: -1, y: 0}
   - {x: 1, y: 0}
-  - {x: 0, y: 2}
   - {x: -1, y: 1}
   - {x: 1, y: 1}
+  - {x: 0, y: 2}
   hp: 30
   stats: []
   passives:
@@ -56,6 +56,7 @@ MonoBehaviour:
     - rid: 5861278334631281391
   abilities:
   - trigger: 6
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -69,7 +70,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0

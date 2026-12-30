@@ -157,7 +157,7 @@ namespace CastleSystem
             extraWait -= deltaTime;
             if (!CanShoot())
             {
-                Caster.StopBeams();
+                if (isFiring) Caster.StopBeams();   // 싸우지 않을 때는 받은 대로 보여 주는 빔일 수 있다
                 return;
             }
             ITargetable target = FindTarget();
@@ -263,6 +263,15 @@ namespace CastleSystem
             if (isCritical && sureCrits > 0) sureCrits--;
             sinceCritical = isCritical ? 0 : sinceCritical + 1;
             rushRate = attackDraft.Get(EStatType.ActionSpeed, 1d);
+        }
+
+        /// <summary>남이 계산한 발사를 피해 없이 보여 준다.</summary>
+        /// <param name="target">쏠 대상</param>
+        public void ShowShot(ITargetable target)
+        {
+            Face(target.Position);
+            Caster.FireExtra(target, 0d);
+            PlayMotion();
         }
 
         /// <summary>쏜 병사 가까이 있는 다른 병사에게도 같은 피해로 한 발 쏜다.</summary>

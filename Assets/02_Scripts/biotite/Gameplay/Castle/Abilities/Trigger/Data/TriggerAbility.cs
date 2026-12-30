@@ -21,6 +21,8 @@ namespace CastleSystem
         private const float MIN_EVERY = 2f;   // 횟수를 줄이는 효과로 줄어들 수 있는 최소 횟수
 
         [SerializeField] private ETrigger trigger;   // 반응할 대결 사건 (발사·명중·돌격·시간 등)
+        [ShowIf(nameof(trigger), ETrigger.Charged)]
+        [SerializeField] private bool isForReinforced;   // 돌격이 끝난 뒤 나온 지원군도 나올 때 받을지
         [SerializeField] private ETriggerSide triggerSide;   // 누구의 사건에 반응할지 (우리·적·둘 다)
         [SerializeField] private ENeighborArea triggerArea = ENeighborArea.Self;   // 우리 편 사건 중 반응할 범위
         [SerializeField] private List<EPieceKind> triggerKinds = new List<EPieceKind>();   // 사건을 일으킬 기물 종류, 비우면 전부
@@ -53,6 +55,7 @@ namespace CastleSystem
         [SerializeReference] private List<TriggerEffect> effects = new List<TriggerEffect>();   // 발동하면 차례로 내는 효과들
 
         public ETrigger Trigger => trigger;
+        public bool IsForReinforced => isForReinforced;
         public ETriggerSide TriggerSide => triggerSide;
         public ENeighborArea TriggerArea => triggerArea;
         public IReadOnlyList<EPieceKind> TriggerKinds => triggerKinds;
@@ -104,6 +107,14 @@ namespace CastleSystem
         public bool IsStart => trigger == ETrigger.DuelStart || trigger == ETrigger.LinedUp;   // 대결을 시작할 때 한 번 내는 능력인지
         public bool IsReplayable => IsStart && !(trigger == ETrigger.LinedUp && isUnitTargeted);   // 다시 발동할 수 있는지, 줄 선 병사를 키우는 능력은 두 번 내지 않는다
         public bool IsTimed => trigger == ETrigger.Timer || trigger == ETrigger.UnitTick;   // 시간으로 세는지
+
+        /// <summary>이 종류의 사건에 반응하는지 확인한다 (지원군도 받는 능력은 지원군이 나올 때도 반응한다).</summary>
+        /// <param name="happened">일어난 사건</param>
+        /// <returns>반응하는지</returns>
+        public bool Answers(ETrigger happened)
+        {
+            return trigger == happened || (isForReinforced && happened == ETrigger.Reinforced);
+        }
 
         /// <summary>그 기물이 쓸 때 발동에 필요한 사건 수나 양을 구한다 (횟수를 줄이는 효과를 받으면 최소 2까지 줄어든다).</summary>
         /// <param name="account">능력을 가진 기물의 효과 통장, 없으면 null</param>

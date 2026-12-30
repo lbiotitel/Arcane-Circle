@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_Gravekeepers
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: gravekeepers
+  displayName: "\uBB34\uB364\uC9C0\uAE30"
+  grade: 0
+  description: "\uBB34\uB364\uC9C0\uAE30\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548
+    8\uCD08\uB9C8\uB2E4: \uC4F0\uB7EC\uC9C4 \uC6B0\uB9AC \uBCD1\uC0AC 1\uBA85\uC744
+    \uCCB4\uB825 40%\uB85C \uB418\uC0B4\uB9B0\uB2E4"
+  price: 2
+  prefab: {fileID: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: e12769c0e2d28f64087a7d1e3205e239, type: 3}
+  blockIcon: {fileID: 21300000, guid: 1d99443d447b95f4d9dc3d314810f091, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 7042267794326758534, guid: 88e26e49d548c2442824f34934548922, type: 3}
+  unitData: {fileID: 11400000, guid: 5caea5fbe45d59c47bfae6d29243d225, type: 2}
+  unitSquad: 6
+  reinforceGap: 13
+  references:
+    version: 2
+    RefIds: []

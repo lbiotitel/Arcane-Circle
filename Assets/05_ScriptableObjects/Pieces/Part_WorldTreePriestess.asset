@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_WorldTreePriestess
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: world_tree_priestess
+  displayName: "\uC138\uACC4\uC218\uC758 \uC5EC\uC0AC\uC81C"
+  grade: 4
+  description: "\uC5EC\uC0AC\uC81C\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 \uC6B0\uB9AC
+    \uBCD1\uC0AC\uC758 \uCE58\uBA85\uD0C0\uB9C8\uB2E4: \uAC00\uC7A5 \uB9CE\uC774
+    \uB2E4\uCE5C \uC6B0\uB9AC \uBCD1\uC0AC 1\uBA85\uC774 \uCCB4\uB825 8% \uD68C\uBCF5
+    ; \uC5EC\uC0AC\uC81C\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 \uC6B0\uB9AC
+    \uBCD1\uC0AC\uC758 \uCE58\uBA85\uD0C0 20\uBC88\uB9C8\uB2E4: \uBAA8\uB4E0 \uC6B0\uB9AC
+    \uB9C9\uC0AC \uBCD1\uC0AC\uC758 \uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960 +5% (\uB300\uACB0
+    \uB3D9\uC548, \uCD5C\uB300 +30%)"
+  price: 10
+  prefab: {fileID: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 7901e63b6ac267f49a5c80ab83b8cfe6, type: 3}
+  blockIcon: {fileID: 21300000, guid: a5633832b1e7ca64ba82e5d4a56dd7de, type: 3}
+  color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  stars: []
+  hp: 80
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 4216466482252877564, guid: fe9e52153629ec841b21ce8ddd6b0cce, type: 3}
+  unitData: {fileID: 11400000, guid: b7bcf5175bf19ac41a1c577b18b0dccb, type: 2}
+  unitSquad: 1
+  reinforceGap: 24
+  references:
+    version: 2
+    RefIds: []

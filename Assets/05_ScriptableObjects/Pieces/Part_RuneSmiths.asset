@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_RuneSmiths
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: rune_smiths
+  displayName: "\uB8EC \uB300\uC7A5\uC7A5\uC774"
+  grade: 1
+  description: "\uB300\uC7A5\uC7A5\uC774\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548
+    5\uCD08\uB9C8\uB2E4: \uBB34\uC791\uC704 \uC6B0\uB9AC \uBCD1\uC0AC 1\uBA85\uC758
+    \uACF5\uACA9\uB825 +40% (\uB300\uACB0 \uB3D9\uC548, \uBCD1\uC0AC\uB9C8\uB2E4
+    1\uBC88)"
+  price: 4
+  prefab: {fileID: 0}
+  faction: 4
+  icon: {fileID: 21300000, guid: 46d7723eaf102a04eadc2b8dbc34dbcd, type: 3}
+  blockIcon: {fileID: 21300000, guid: 6232ca59e1c6c0a49bdff074e1a1e94e, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stars: []
+  hp: 30
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 4131978217547679848, guid: cf2846c3829c3f847861068fe76e848e, type: 3}
+  unitData: {fileID: 11400000, guid: 4276a5c551b2e58438e407be83e4a308, type: 2}
+  unitSquad: 4
+  reinforceGap: 14
+  references:
+    version: 2
+    RefIds: []

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Skills;
 using Stats;
 using UnityEngine;
 
@@ -145,14 +146,18 @@ namespace CastleSystem
             }
         }
 
-        /// <summary>그 막사의 살아 있는 병사마다 한 번씩 발동을 시도한다.</summary>
+        /// <summary>능력이 보는 막사의 살아 있는 병사마다 한 번씩 발동을 시도한다 (막사는 자기 병사, 지원 장치는 별 칸 막사의 병사).</summary>
         /// <param name="runningTrigger">병사마다 시간을 재는 능력</param>
         private void FireUnits(RunningTrigger runningTrigger)
         {
             CastleController castleController = runningTrigger.Team.CastleController;
-            BarracksPieceData piece = runningTrigger.Owner.Data as BarracksPieceData;
             foreach (Unit unit in new List<Unit>(castleController.Army.Alive))
-                if (isActive && UnitArmy.IsFighting(unit) && unit.Part == runningTrigger.Owner && unit.Piece == piece) TryFire(runningTrigger, new DuelEvent(ETrigger.UnitTick, runningTrigger.Team.Side, runningTrigger.Owner, unit.Position, unit: unit), 0);
+            {
+                if (!isActive) return;
+                if (!UnitArmy.IsFighting(unit) || !(unit.Part.Data is BarracksPieceData barracks) || unit.Data != barracks.UnitData) continue;   // 능력이 부른 다른 병사는 뺀다
+                DuelEvent duelEvent = new DuelEvent(ETrigger.UnitTick, runningTrigger.Team.Side, unit.Part, unit.Position, unit: unit);
+                if (runningTrigger.ReactsTo(duelEvent)) TryFire(runningTrigger, duelEvent, 0);
+            }
         }
 
         /// <summary>사건 하나를 몇 번으로 셀지 구한다 (대결이 오래되면 우리 병사 죽음을 2명으로 세는 기물).</summary>
@@ -194,14 +199,35 @@ namespace CastleSystem
             if (center == null) return;
             TriggerContext context = CreateContext(runningTrigger, duelEvent, runningTrigger.FindTargets(center, duelEvent.Part));
             if (runningTrigger.IsShown) ShowFired(runningTrigger, duelEvent);
+            ShowCast(runningTrigger.Skill, context);
             int previousDepth = DuelEventQueue.ApplyingDepth;
             DuelEventQueue.ApplyingDepth = depth;
             int times = runningTrigger.Owner == null ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);
             for (int i = 0; i < times; i++) foreach (TriggerEffect effect in runningTrigger.Ability.Effects) if (isActive) effect.Run(context);
+            ShowHit(runningTrigger.Skill, context);
             if (isActive && runningTrigger.IsShown) OnApplied?.Invoke(runningTrigger.Ability, context);
             FireReplays();
             if (isActive && CountsAsActivation(runningTrigger)) DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Activated, runningTrigger.Team.Side, runningTrigger.Owner, duelEvent.Position));
             DuelEventQueue.ApplyingDepth = previousDepth;
+        }
+
+        /// <summary>병사 스킬이면 쓴 병사가 그 모습을 내게 한다 (시간마다 쓰는 스킬은 그 병사, 나머지는 막사의 첫 병사).</summary>
+        /// <param name="skill">쓴 스킬, 기물 능력이면 null</param>
+        /// <param name="context">발동 정보</param>
+        private static void ShowCast(SkillData skill, TriggerContext context)
+        {
+            if (skill == null || context.CastleController == null) return;
+            Unit user = context.Event.Trigger == ETrigger.UnitTick ? context.Event.Unit : context.CastleController.Army.FindLead(context.Owner);
+            if (user != null) user.Caster?.ShowCast(skill);   // 테스트의 병사에는 시전기가 없다
+        }
+
+        /// <summary>병사 스킬이면 효과를 받고 살아 있는 병사마다 그 모습을 내게 한다.</summary>
+        /// <param name="skill">쓴 스킬, 기물 능력이면 null</param>
+        /// <param name="context">발동 정보</param>
+        private static void ShowHit(SkillData skill, TriggerContext context)
+        {
+            if (skill == null) return;
+            foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit && UnitArmy.IsFighting(unit)) unit.Caster?.ShowHit(skill);
         }
 
         /// <summary>효과가 다시 돌리라고 한 대결 시작 능력을 한 단계 깊은 연쇄로 발동한다.</summary>

@@ -29,147 +29,17 @@ MonoBehaviour:
   stars: []
   hp: 30
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631280898
-  abilities:
-  - trigger: 4
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 11
-      value: 0
-      unitPiece: {fileID: 11400000}
-      unitName: "\uD22C\uCC3D\uBCD1"
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 1
-    unitPick:
-      from: 4
-      radius: 1.2
-      order: 0
-      count: 1
-      share: 0
-    isQuiet: 1
-    isAmountBased: 0
-    effects:
-    - rid: 5861278334631280899
+  passives: []
+  abilities: []
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
   isShopExcluded: 0
   levelModels:
   - {fileID: 4035979486039722439, guid: e11fdd3e968bd6a4c9303fc57ff6cd83, type: 3}
-  unitAttack: {fileID: 11400000, guid: 71e87e55310535c40b48c8900a74a8c7, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.6000000238418579
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 3.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 17.399999618530273
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: a9d8b486654eedb4d9f81672ab51fbe4, type: 2}
   unitSquad: 10
   reinforceGap: 11
-  unitAnimator: {fileID: 22100000, guid: 43c91c4a0b24c904cadbdb9a3abffa28, type: 2}
-  unitMove: 0
-  attackLayer: 0
-  unitScale: 1
-  unitIcon: {fileID: -467571541, guid: 944a56136aaa1e24995b4971622297a4, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278334631280898
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 29
-          modType: 0
-          value: 2
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
-    - rid: 5861278334631280899
-      type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        damageMultiplier: 0.4
+    RefIds: []

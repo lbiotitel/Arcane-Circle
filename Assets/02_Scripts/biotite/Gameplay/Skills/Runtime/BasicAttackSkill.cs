@@ -10,7 +10,7 @@ namespace Skills
         private const float BASE_INTERVAL = 1f;    // 공격 속도 1(초당 1회)일 때 간격 (초)
         private const float MIN_INTERVAL = 0.1f;   // 공격 속도가 아무리 높아도 이보다 짧아지지 않는 간격 (초)
 
-        private readonly BasicAttackSkillData data;
+        private readonly SkillData data;
         private float wait;       // 다음 평타까지 남은 시간 (초)
         private float interval;   // 마지막 평타에 쓴 간격 (초)
         private double multiplier = 1d;    // 다음 평타의 피해 배율
@@ -24,7 +24,7 @@ namespace Skills
         /// <summary>평타 데이터로 만들고 바로 칠 수 있게 둔다.</summary>
         /// <param name="data">평타 데이터</param>
         /// <param name="caster">투사체를 만들어 줄 시전기</param>
-        public BasicAttackSkill(BasicAttackSkillData data, SkillCaster caster) : base(data, caster)
+        public BasicAttackSkill(SkillData data, SkillCaster caster) : base(data, caster)
         {
             this.data = data;
         }

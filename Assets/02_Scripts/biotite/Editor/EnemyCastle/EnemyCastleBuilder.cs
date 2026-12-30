@@ -132,7 +132,7 @@ namespace PieceEditor
                 case EFaction.Human:
                     return data.HasTag(EPieceTag.Defense);
                 default:
-                    foreach (TriggerAbility ability in data.Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect is InflictStatusEffect) return true;
+                    foreach (TriggerAbility ability in data.AllAbilities) foreach (TriggerEffect effect in ability.Effects) if (effect is InflictStatusEffect) return true;
                     return false;
             }
         }
@@ -178,7 +178,7 @@ namespace PieceEditor
         /// <returns>앞에 둘지</returns>
         private static bool IsFront(PieceData data)
         {
-            foreach (TriggerAbility ability in data.Abilities) if (ability.Trigger == ETrigger.Struck && ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self) return true;
+            foreach (TriggerAbility ability in data.AllAbilities) if (ability.Trigger == ETrigger.Struck && ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self) return true;
             return data.Kind == EPieceKind.Armor;
         }
 
@@ -188,8 +188,8 @@ namespace PieceEditor
         /// <returns>돕는지</returns>
         private bool Helps(PlacedPart giver, PlacedPart receiver)
         {
-            foreach (PassiveAbility passive in giver.Data.Passives) if (IsNear(passive.Area) && passive.Affects(giver, receiver, layout.Board)) return true;
-            foreach (TriggerAbility ability in giver.Data.Abilities)
+            foreach (PassiveAbility passive in giver.Data.AllPassives) if (IsNear(passive.Area) && passive.Affects(giver, receiver, layout.Board)) return true;
+            foreach (TriggerAbility ability in giver.Data.AllAbilities)
             {
                 if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && layout.Board.IsInArea(giver, receiver, ability.TargetArea)) return true;
                 if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && layout.Board.IsInArea(giver, receiver, ability.TriggerArea)) return true;

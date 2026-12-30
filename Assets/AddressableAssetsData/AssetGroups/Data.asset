@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Address: Data/DefaultStats
     m_ReadOnly: 0
     m_SerializedLabels:
-    - RunScene
+    - RunCommon
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   m_ReadOnly: 0

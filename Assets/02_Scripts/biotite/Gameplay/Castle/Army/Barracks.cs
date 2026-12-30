@@ -94,7 +94,7 @@ namespace CastleSystem
         public void Muster()
         {
             BarracksPieceData piece = body.EffectAccount.UnitPiece;
-            army.AddSquad(part, piece, UnitBonusStats, CountSquad(piece, body.EffectAccount));
+            army.AddSquad(part, piece.UnitData, UnitBonusStats, CountSquad(piece, body.EffectAccount));
             PlaySpawn();
             duelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, castle.Side, part, building.position));
         }
@@ -142,7 +142,7 @@ namespace CastleSystem
             int count = Mathf.FloorToInt(reinforcements);
             if (count == 0) return;
             reinforcements -= count;
-            army.Reinforce(part, piece, UnitBonusStats, count);
+            army.Reinforce(part, piece.UnitData, UnitBonusStats, count);
             PlaySpawn();
         }
 

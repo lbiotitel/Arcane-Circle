@@ -64,6 +64,7 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: acf6147f3281c6d4385874829dc65228, type: 2}
   - {fileID: 11400000, guid: 96bd4b966153bff4ebebd6fdf9731d8f, type: 2}
   - {fileID: 11400000, guid: bc14580d31a0b6f45af80ca87531b894, type: 2}
   - {fileID: 11400000, guid: 5945550b9cd8f27418d806a3c6b3efdc, type: 2}
@@ -118,6 +119,8 @@ MonoBehaviour:
     - RunScene
     - PieceBook
     - Status
+    - RunCommon
+    - RealtimeScene
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 05adfa233222b164babf9095dfdb8d91, type: 2}

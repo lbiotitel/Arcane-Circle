@@ -22,6 +22,7 @@ namespace CastleSystem
         Strongest,  // 체력이 높은 순
         NearFort,   // 우리 성에 가까운 순
         Farthest,   // 우리 성에서 먼 순
+        MostHurt,   // 남은 체력 비율이 낮은 순
     }
 
     // 능력이 효과를 줄 병사를 고르는 방법
@@ -45,7 +46,8 @@ namespace CastleSystem
         public List<Unit> Collect(DuelTeam team, DuelTeam rival, DuelEvent duelEvent, IReadOnlyList<PartBody> targets)
         {
             List<Unit> units = new List<Unit>();
-            if (from == EUnitSource.Event && !ReferenceEquals(duelEvent.Unit, null)) AddAlive(units, duelEvent.Unit);
+            bool isReinforced = from == EUnitSource.Barracks && duelEvent.Trigger == ETrigger.Reinforced;   // 지원군이 나온 사건이면 막사 전체가 아니라 그 지원군만
+            if ((from == EUnitSource.Event || isReinforced) && !ReferenceEquals(duelEvent.Unit, null)) AddAlive(units, duelEvent.Unit);
             else if (from == EUnitSource.Target) AddAlive(units, duelEvent.Target as Unit);
             else if (team.CastleController == null) return units;
             else if (from == EUnitSource.Ours) foreach (Unit unit in team.CastleController.Army.Alive) AddAlive(units, unit);
@@ -114,6 +116,7 @@ namespace CastleSystem
                 EUnitOrder.Strongest => -unit.Hp,
                 EUnitOrder.NearFort => (unit.Position - fort).sqrMagnitude,
                 EUnitOrder.Farthest => -(unit.Position - fort).sqrMagnitude,
+                EUnitOrder.MostHurt => unit.Hp / unit.MaxHp,
                 _ => UnityEngine.Random.value,
             };
         }
@@ -129,7 +132,8 @@ namespace CastleSystem
                 EUnitOrder.Weakest => "체력이 가장 낮은 ",
                 EUnitOrder.Strongest => "체력이 가장 높은 ",
                 EUnitOrder.NearFort => "우리 성에 가장 가까운 ",
-                EUnitOrder.Farthest => "가장 뒤의 ",
+                EUnitOrder.Farthest => from == EUnitSource.Enemy ? "가장 뒤의 " : "맨 앞의 ",   // 우리 성에서 먼 쪽이 적에게는 뒤, 우리에게는 앞이다
+                EUnitOrder.MostHurt => "가장 많이 다친 ",
                 _ => string.Empty,
             };
             string who = from switch

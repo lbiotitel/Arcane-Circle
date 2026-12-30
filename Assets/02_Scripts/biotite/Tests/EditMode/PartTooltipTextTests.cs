@@ -18,13 +18,42 @@ namespace RunSystem.Tests
             Assert.AreEqual("★ 포탑·막사\n[attack] +50%\n\n대결 시작\n[hp] 10% 잃음", Write(PartTooltipText.Effects(Find("cursed_coin"))));
         }
 
+        // 별 칸 막사를 보는 능력은 문구에 ★ 막사를 쓴다
+        [TestCase("small_drum")]
+        [TestCase("first_aid_tent")]
+        [TestCase("battle_score")]
+        [TestCase("black_altar")]
+        [TestCase("deathblessing")]
+        public void Line_StarBarracksAbility_ShowsStar(string id)
+        {
+            foreach (TriggerAbility ability in Find(id).Abilities) StringAssert.Contains("★", AbilityText.Line(ability));
+        }
+
+        // 후보 중 적에게 주는 효과가 섞인 무작위 능력은 받는 기물을 쓰지 않는다
+        [Test]
+        public void Line_MixedRandomAbility_HidesTarget()
+        {
+            string line = AbilityText.Line(Find("fortune_wheel").Abilities[0]);
+            StringAssert.DoesNotContain("모든 포탑 3개", line);
+        }
+
+        // 누구를 고르는지 문구가 실제로 고르는 병사와 맞는다
+        [TestCase("barrier_engineers", "맨 앞의 우리 병사 3명")]
+        [TestCase("herbalists", "가장 많이 다친 우리 병사 1명")]
+        [TestCase("rum_runners", "가장 많이 다친 우리 병사 2명")]
+        [TestCase("mermaid_rifle", "가장 뒤의 적 병사")]
+        public void Line_OrderedPick_NamesPickedUnits(string id, string expected)
+        {
+            StringAssert.Contains(expected, AbilityText.Line(Find(id).AllAbilities.First()));
+        }
+
         // 효과에는 상태이상 이름만 쓰고 설명은 따로 쓴다
         [Test]
         public void Statuses_BurnTurret_ExplainsSeparately()
         {
             PieceData piece = Find("fire_turret");
             Assert.AreEqual("명중\n[burn] 부여\n\n직접 [burn] ×8\n즉시 발동", Write(PartTooltipText.Effects(piece)));
-            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece)));
+            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece.Abilities)));
         }
 
         // 기본 수치는 적힌 값 그대로 쓴다
@@ -77,18 +106,20 @@ namespace RunSystem.Tests
             Assert.AreEqual(string.Empty, PartTooltipText.Sources(piece, recipes));
         }
 
-        // 막사는 병사가 지상인지 공중인지, 포탑은 역할이 있으면 그 이름을 앞에 쓴다
-        [Test]
-        public void SubLine_Roles_ShownBeforeKind()
+        // 막사는 병사가 지상인지 공중인지, 포탑은 때릴 수 있는 층을 앞에 쓴다
+        [TestCase(EAttackLayer.Both, "혼합 포탑")]
+        [TestCase(EAttackLayer.Ground, "대지 포탑")]
+        [TestCase(EAttackLayer.Air, "대공 포탑")]
+        public void SubLine_Layers_ShownBeforeKind(EAttackLayer layer, string expected)
         {
             BarracksPieceData camp = (BarracksPieceData)Find("goblincamp");
-            StringAssert.EndsWith(camp.UnitMove == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
+            StringAssert.EndsWith(camp.UnitData.Move == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
             TurretPieceData turret = ScriptableObject.CreateInstance<TurretPieceData>();
             SerializedObject serialized = new SerializedObject(turret);
             serialized.FindProperty("kind").enumValueIndex = (int)EPieceKind.Turret;
-            serialized.FindProperty("role").enumValueIndex = (int)ETurretRole.Siege;
+            serialized.FindProperty("attackLayer").enumValueIndex = (int)layer;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            StringAssert.EndsWith("공성 포탑", PartTooltipText.SubLine(turret));
+            StringAssert.EndsWith(expected, PartTooltipText.SubLine(turret));
             Object.DestroyImmediate(turret);
         }
 
@@ -129,7 +160,7 @@ namespace RunSystem.Tests
         [Test]
         public void Effects_EveryPiece_SaysOnlySpeed()
         {
-            foreach (PieceData piece in All()) StringAssert.DoesNotContain("공격 속도", Write(PartTooltipText.Effects(piece)), piece.Id);
+            foreach (PieceData piece in All()) StringAssert.DoesNotContain("공격 속도", Write(PartTooltipText.Effects(piece)) + SkillsOf(piece), piece.Id);
         }
 
         // 막사는 병사 능력치를 따로 떼고, 건물 칸에는 소환과 건물 체력만 쓴다
@@ -140,6 +171,31 @@ namespace RunSystem.Tests
             StringAssert.Contains("[hp] 체력", Rows(blocks.Single(block => block.Kind == ETooltipBlock.Unit)));
             StringAssert.DoesNotContain("공격력", Rows(blocks.Single(block => block.Kind == ETooltipBlock.Stat)));
             Assert.IsFalse(PartTooltipText.Blocks(Find("turret")).Exists(block => block.Kind == ETooltipBlock.Unit));
+        }
+
+        // 병사가 하는 일은 병사 스킬에, 막사가 하는 일은 막사 효과에 쓴다
+        [Test]
+        public void Blocks_SpearBarracks_SplitsSkillFromPiece()
+        {
+            const string SKILL = "첫 공격";
+            const string PIECE_EFFECT = "부대 +1명";
+            List<TooltipBlock> blocks = PartTooltipText.Blocks(Find("spear_barracks"));
+            string skill = Plain(blocks.First(block => block.Kind == ETooltipBlock.Skill).Body);
+            string effects = Write(blocks.Where(block => block.Kind == ETooltipBlock.Effect).ToList());
+            StringAssert.Contains(SKILL, skill);
+            StringAssert.DoesNotContain(PIECE_EFFECT, skill);
+            StringAssert.Contains(PIECE_EFFECT, effects);
+            StringAssert.DoesNotContain(SKILL, effects);
+        }
+
+        // 막사 데이터에는 자기 병사가 일으키는 사건의 능력이 남아 있지 않다 (별 칸 기물에 거는 것은 뺀다)
+        [Test]
+        public void Abilities_EveryBarracks_KeepsNoUnitSkill()
+        {
+            ETrigger[] unitTriggers = { ETrigger.Fired, ETrigger.UnitDied, ETrigger.Hit, ETrigger.Killed, ETrigger.Charged, ETrigger.Clashed, ETrigger.UnitTick, ETrigger.UnitHalved, ETrigger.UnitHurt, ETrigger.WallHit, ETrigger.SelfDestructed };
+            foreach (PieceData piece in All().Where(piece => piece is BarracksPieceData))
+                foreach (TriggerAbility ability in piece.Abilities)
+                    Assert.IsFalse(ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self && ability.TargetArea != ENeighborArea.Star && unitTriggers.Contains(ability.Trigger), piece.Id);
         }
 
         // 놓은 기물은 판마다 쌓인 지금 값을 함께 쓴다
@@ -160,7 +216,7 @@ namespace RunSystem.Tests
             foreach (PieceData piece in All())
             {
                 string keywords = Keywords(piece);
-                foreach (string line in PartTooltipText.Statuses(piece).Split('\n'))
+                foreach (string line in PartTooltipText.Statuses(piece.AllAbilities.ToList()).Split('\n'))
                     if (line.Length > 0) StringAssert.Contains(line.Substring(0, line.IndexOf(": ")) + "  ", keywords, piece.Id);
             }
         }
@@ -172,7 +228,7 @@ namespace RunSystem.Tests
             foreach (PieceData piece in All())
             {
                 string keywords = Keywords(piece);
-                foreach (Match icon in Regex.Matches(Write(PartTooltipText.Effects(piece)), @"\[\w+\]")) StringAssert.Contains(icon.Value, keywords, piece.Id);
+                foreach (Match icon in Regex.Matches(Write(PartTooltipText.Effects(piece)) + SkillsOf(piece), @"\[\w+\]")) StringAssert.Contains(icon.Value, keywords, piece.Id);
             }
         }
 
@@ -207,7 +263,19 @@ namespace RunSystem.Tests
         // 기물 툴팁의 설명 구역 글
         private static string Keywords(PieceData piece)
         {
-            return Plain(string.Concat(PartTooltipText.Blocks(piece).Where(block => block.Kind == ETooltipBlock.Keyword).Select(block => block.Body)));
+            return Plain(string.Concat(PartTooltipText.Blocks(piece).Where(IsKeyword).Select(block => block.Body)));
+        }
+
+        // 기물이나 병사 스킬의 설명 구역인지
+        private static bool IsKeyword(TooltipBlock block)
+        {
+            return block.Kind == ETooltipBlock.Keyword || (block.Kind == ETooltipBlock.Skill && block.Title.Length == 0);
+        }
+
+        // 막사의 병사 스킬 글, 막사가 아니면 빈 글
+        private static string SkillsOf(PieceData piece)
+        {
+            return piece is BarracksPieceData { UnitData: UnitData unitData } ? Plain(PartTooltipText.Skills(unitData, piece)) : string.Empty;
         }
 
         // 모든 기물 에셋

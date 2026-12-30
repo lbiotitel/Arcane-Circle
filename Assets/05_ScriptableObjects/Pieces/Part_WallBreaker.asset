@@ -35,8 +35,8 @@ MonoBehaviour:
   hp: 60
   stats: []
   passives:
-  - area: 4
-    kinds: 
+  - area: 5
+    kinds: 08000000
     tags: 
     grades: 
     nameKey: 
@@ -51,9 +51,10 @@ MonoBehaviour:
       unit: 0
       max: 0
     effects:
-    - rid: 5861278334631280942
+    - rid: 5861278367140282492
   abilities:
   - trigger: 1
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -67,7 +68,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -106,12 +107,12 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 25
-      baseValue: 0.35
+      baseValue: 0.3499999940395355
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 8
+      baseValue: 13
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -122,17 +123,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631280942
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        condition: 2
-        status: 0
-        count: 1
-        stat:
-          type: 7
-          modType: 1
-          value: 1
-        max: 0
     - rid: 5861278334631280943
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
@@ -146,6 +136,7 @@ MonoBehaviour:
           max: 0
         place: 1
         damageMultiplier: 9
+        isUnitAttack: 0
         radius: 2.5
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
@@ -167,3 +158,14 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
+    - rid: 5861278367140282492
+      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        stat:
+          type: 69
+          modType: 1
+          value: 0.5
+        receiver: 0
+        isPowerIgnored: 0
+        isGrowing: 0
+        condition: 0

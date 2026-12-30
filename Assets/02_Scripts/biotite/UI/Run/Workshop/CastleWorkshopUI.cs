@@ -25,9 +25,7 @@ namespace UISystem
         private UIContainer uiContainer;
 
         [SerializeField, Min(0f)] private float hoverDelay = 0.1f;   // 툴팁이 뜰 때까지 커서가 머무는 시간 (초)
-        private PlacedPart hoverPart;    // 툴팁을 보일 커서 아래 기물, 없으면 null
-        private float hoverTime;         // 커서가 올라온 시각
-        private PartTooltipUI tooltip;   // 떠 있는 툴팁, 없으면 null
+        private PartHoverTooltip hoverTooltip;
 
         private PlacedPart linkedPart;   // 효과 표시를 띄운 기물 (든 중이면 놓을 자리의 임시 기물), 없으면 null
 
@@ -37,10 +35,11 @@ namespace UISystem
 
         #region 준비와 정리
 
-        /// <summary>창고·상점 블록에 마우스를 올린 것을 구독한다.</summary>
+        /// <summary>툴팁을 준비하고 창고·상점 블록에 마우스를 올린 것을 구독한다.</summary>
         private void Awake()
         {
-            hand.OnBlockHovered += HandlePieceHovered;
+            hoverTooltip = new PartHoverTooltip(board, hoverDelay);
+            hand.OnCardHovered += HandlePieceHovered;
             shopUI.OnOfferHovered += HandlePieceHovered;
         }
 
@@ -49,7 +48,7 @@ namespace UISystem
         {
             if (layout != null) layout.OnChanged -= Refresh;
             pieceMouseInput?.Unbind();
-            hand.OnBlockHovered -= HandlePieceHovered;
+            hand.OnCardHovered -= HandlePieceHovered;
             shopUI.OnOfferHovered -= HandlePieceHovered;
         }
 
@@ -73,7 +72,7 @@ namespace UISystem
             pieceInput?.End();
             pieceCarrier?.Release();
             linkedPart = null;
-            HideTooltip();
+            hoverTooltip.Hide();
             board.SetVisible(false);
             fusionLinks.Hide();
         }
@@ -117,7 +116,7 @@ namespace UISystem
             }
             PlacedPart hovered = pieceInput.FindHovered();
             ShowLinks(hovered);
-            UpdateTooltip(hovered);
+            hoverTooltip.Tick(layout, castleController, hovered);
             pieceInput.TickHover(hovered);
         }
 
@@ -125,7 +124,7 @@ namespace UISystem
         private void Refresh()
         {
             linkedPart = null;
-            hoverPart = null;   // 떠 있는 툴팁은 다음 프레임에 새 값으로 다시 쓴다
+            hoverTooltip.MarkChanged();
             board.Refresh();
             landExpandUI.Refresh();
             RefreshStorage();
@@ -139,22 +138,16 @@ namespace UISystem
             fusionLinks.Show(layout, layout.Fusion.GetGroups(fusions));
         }
 
-        /// <summary>창고 기물을 같은 기물끼리 묶어 패의 블록 하나(첫 창고 번호·개수)으로 그린다.</summary>
+        /// <summary>창고 기물을 한 장씩 패의 카드로 그린다.</summary>
         private void RefreshStorage()
         {
-            List<StoredPart> seen = new List<StoredPart>();
             for (int i = 0; i < layout.Storage.Count; i++)
             {
-                StoredPart stored = layout.Storage[i];
-                if (seen.Exists(stored.IsSame)) continue;
-                int count = 0;
-                foreach (StoredPart other in layout.Storage) if (stored.IsSame(other)) count++;
-                PartBlockView block = hand.Get(seen.Count);
-                block.Show(stored.Data, count > 1 ? $"×{count}" : string.Empty);
-                block.Tag = i;
-                seen.Add(stored);
+                PieceCardView card = hand.Get(i);
+                card.Show(layout.Storage[i].Data, string.Empty);
+                card.Tag = i;
             }
-            hand.HideFrom(seen.Count);
+            hand.HideFrom(layout.Storage.Count);
         }
 
         #endregion
@@ -176,7 +169,7 @@ namespace UISystem
         {
             pieceInput?.End();
             if (pieceCarrier.IsCarrying) pieceCarrier.Cancel();
-            HideTooltip();
+            hoverTooltip.Hide();
         }
 
         /// <summary>팝업이 떠 있으면 패드 조작을 막는다 (마우스는 팝업이 스스로 가린다).</summary>
@@ -203,54 +196,6 @@ namespace UISystem
 
         #endregion
 
-        #region 툴팁
-
-        /// <summary>커서가 머문 기물의 툴팁을 띄우고, 이미 떠 있으면 바로 바꾸며, 벗어나면 닫는다.</summary>
-        /// <param name="part">커서 아래 기물, 없으면 null</param>
-        private void UpdateTooltip(PlacedPart part)
-        {
-            if (part == null || !HasInfo(part.Data))
-            {
-                HideTooltip();
-                return;
-            }
-            if (tooltip != null) tooltip.Pointer = pieceInput.TooltipPosition;
-            if (part != hoverPart)
-            {
-                hoverPart = part;
-                if (tooltip != null) ShowTooltip(part);
-                else hoverTime = Time.unscaledTime;
-            }
-            else if (tooltip == null && Time.unscaledTime - hoverTime >= hoverDelay) ShowTooltip(part);
-        }
-
-        /// <summary>툴팁에 쓸 것이 있는 기물인지 확인한다 (효과 없는 판자는 뺀다).</summary>
-        /// <param name="data">기물</param>
-        /// <returns>쓸 것이 있는지</returns>
-        private static bool HasInfo(PieceData data)
-        {
-            return !data.IsPlank || data.Passives.Count > 0 || data.Abilities.Count > 0 || data.Stats.Count > 0 || data.RoundGold > 0f;
-        }
-
-        /// <summary>놓인 기물의 스탯 툴팁을 띄운다.</summary>
-        /// <param name="part">커서 아래 기물</param>
-        private void ShowTooltip(PlacedPart part)
-        {
-            if (tooltip == null) tooltip = Managers.UI.Popup.Open<PartTooltipUI>();
-            tooltip.Pointer = pieceInput.TooltipPosition;
-            tooltip.OpenUI(layout, part, castleController);
-        }
-
-        /// <summary>떠 있는 툴팁을 닫는다.</summary>
-        private void HideTooltip()
-        {
-            if (tooltip != null && tooltip.IsOpen) Managers.UI.Popup.Close(tooltip);
-            tooltip = null;
-            hoverPart = null;
-        }
-
-        #endregion
-
         #region 효과·합체 표시
 
         /// <summary>마우스를 올린 상점·창고 기물과 맞닿으면 합체하는 놓인 기물을 금색으로 알린다.</summary>
@@ -266,7 +211,7 @@ namespace UISystem
         /// <summary>기물을 들거나 놓으면 툴팁을 닫고 효과 표시를 새로 그리게 한다.</summary>
         private void HandleCarryChanged()
         {
-            HideTooltip();
+            hoverTooltip.Hide();
             linkedPart = null;
         }
 

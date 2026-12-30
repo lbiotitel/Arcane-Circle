@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using EditorTools.Voxel;
 using Stats;
 using UnityEditor;
 using UnityEngine;
 using CastleSystem;
+using PieceEditor;
 
 namespace EditorTools.PieceSheet
 {
@@ -130,13 +132,13 @@ namespace EditorTools.PieceSheet
             SetList(serialized.FindProperty("shape"), row.Shape.Count, (element, i) => element.vector2IntValue = row.Shape[i]);
             if (row.Stars != null) SetList(serialized.FindProperty("stars"), row.Stars.Count, (element, i) => element.vector2IntValue = row.Stars[i]);
             if (stats.Hp.HasValue) serialized.FindProperty("hp").floatValue = stats.Hp.Value;
-            if (piece.Abilities.Count == 0 && piece.Passives.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
+            if (!piece.AllAbilities.Any() && !piece.AllPassives.Any()) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else if (row.Kind != EPieceKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
             PieceData sample = FindSample(samples, row.Faction, piece.GetType(), null);
             if (isNew && sample != null) serialized.FindProperty("color").colorValue = sample.Color;
             if (piece is TurretPieceData) ApplyTurret(serialized, row, stats, samples, warnings);
-            else if (piece is BarracksPieceData) ApplyBarracks(serialized, row, stats, samples, warnings);
+            else if (piece is BarracksPieceData) ApplyBarracks(serialized, row, stats, samples);
             else if (row.Kind == EPieceKind.Turret || row.Kind == EPieceKind.Barracks) warnings.Add($"{row.Id}: 에셋 클래스({piece.GetType().Name})가 종류({row.Kind})와 달라 공격·소환 수치를 못 씀");
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -161,27 +163,44 @@ namespace EditorTools.PieceSheet
             if (sample != null) attack.objectReferenceValue = SkillAssetCopier.Copy(sample.Attack, serialized.targetObject.name.Replace("Part_", string.Empty));
         }
 
-        /// <summary>막사의 병사 수·지원 간격·크기·이동을 쓰고, 병사 평타가 비었으면 같은 종족 막사의 것을 복사하고 모습은 빌린다.</summary>
+        /// <summary>막사의 병사 수·지원 간격을 쓰고, 병사 데이터가 없으면 만들어 병사 값을 쓴다.</summary>
         /// <param name="serialized">막사 데이터</param>
         /// <param name="row">시트 줄</param>
         /// <param name="stats">읽은 수치</param>
         /// <param name="samples">빌려 올 기존 기물</param>
-        /// <param name="warnings">못 맞춘 것을 적을 목록</param>
-        private static void ApplyBarracks(SerializedObject serialized, PieceSheetRow row, PieceStats stats, List<PieceData> samples, List<string> warnings)
+        private static void ApplyBarracks(SerializedObject serialized, PieceSheetRow row, PieceStats stats, List<PieceData> samples)
         {
             if (stats.UnitSquad.HasValue) serialized.FindProperty("unitSquad").intValue = stats.UnitSquad.Value;
             serialized.FindProperty("reinforceGap").floatValue = row.ReinforceGap;
-            serialized.FindProperty("unitScale").floatValue = stats.UnitScale ?? 1f;
-            SerializedProperty move = serialized.FindProperty("unitMove");
+            UnitData unit = serialized.FindProperty("unitData").objectReferenceValue as UnitData;
+            if (unit == null)
+            {
+                unit = PieceDataCopier.CreateUnit((BarracksPieceData)serialized.targetObject);
+                serialized.FindProperty("unitData").objectReferenceValue = unit;
+            }
+            SerializedObject serializedUnit = new SerializedObject(unit);
+            ApplyUnit(serializedUnit, row, stats, samples);
+            serializedUnit.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>병사의 크기·이동을 쓰고, 스킬이 하나도 없으면 같은 종족 병사의 평타를 복사하고 모습은 빌린다.</summary>
+        /// <param name="serialized">병사 데이터</param>
+        /// <param name="row">시트 줄</param>
+        /// <param name="stats">읽은 수치</param>
+        /// <param name="samples">빌려 올 기존 기물</param>
+        private static void ApplyUnit(SerializedObject serialized, PieceSheetRow row, PieceStats stats, List<PieceData> samples)
+        {
+            serialized.FindProperty("scale").floatValue = stats.UnitScale ?? 1f;
+            SerializedProperty move = serialized.FindProperty("move");
             if (!row.Flying) move.intValue = (int)EUnitMove.Ground;
             else if (move.intValue == (int)EUnitMove.Ground) move.intValue = (int)EUnitMove.Flying;
-            SerializedProperty attack = serialized.FindProperty("unitAttack");
-            SerializedProperty animator = serialized.FindProperty("unitAnimator");
-            if (attack.objectReferenceValue != null && animator.objectReferenceValue != null) return;
-            BarracksPieceData sample = (BarracksPieceData)FindSample(samples, row.Faction, typeof(BarracksPieceData), piece => ((BarracksPieceData)piece).UnitAttack != null && ((BarracksPieceData)piece).UnitAnimator != null);
+            SerializedProperty skills = serialized.FindProperty("skills");
+            SerializedProperty animator = serialized.FindProperty("animator");
+            if (skills.arraySize > 0 && animator.objectReferenceValue != null) return;
+            BarracksPieceData sample = (BarracksPieceData)FindSample(samples, row.Faction, typeof(BarracksPieceData), piece => piece is BarracksPieceData { UnitData: UnitData other } && other.Attack != null && other.Animator != null);
             if (sample == null) return;
-            if (attack.objectReferenceValue == null) attack.objectReferenceValue = SkillAssetCopier.Copy(sample.UnitAttack, "Unit_" + serialized.targetObject.name.Replace("Part_", string.Empty));   // 빌리지 않고 복사한다
-            if (animator.objectReferenceValue == null) animator.objectReferenceValue = sample.UnitAnimator;
+            if (skills.arraySize == 0) SetList(skills, 1, (element, i) => element.objectReferenceValue = SkillAssetCopier.Copy(sample.UnitData.Attack, serialized.targetObject.name));   // 빌리지 않고 복사한다
+            if (animator.objectReferenceValue == null) animator.objectReferenceValue = sample.UnitData.Animator;
         }
 
         /// <summary>빌려 올 기물을 같은 종족에서 먼저, 없으면 아무 종족에서 찾는다.</summary>

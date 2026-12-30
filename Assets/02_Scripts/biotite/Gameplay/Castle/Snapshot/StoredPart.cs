@@ -37,14 +37,5 @@ namespace CastleSystem
             Growth = part.Growth;
             Boosts = new List<StatModifier>(boosts);
         }
-
-        /// <summary>한 묶음으로 보여 줘도 되는 똑같은 기물인지 확인한다 (성장하거나 강화된 기물은 따로 둔다).</summary>
-        /// <param name="other">비교할 기물</param>
-        /// <returns>같은지</returns>
-        public bool IsSame(StoredPart other)
-        {
-            if (other == this) return true;
-            return Data == other.Data && Growth == other.Growth && Boosts.Count == 0 && other.Boosts.Count == 0;
-        }
     }
 }

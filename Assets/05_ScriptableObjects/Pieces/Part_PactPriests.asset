@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_PactPriests
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: pact_priests
+  displayName: "\uACC4\uC57D \uC0AC\uC81C"
+  grade: 2
+  description: "\uC0AC\uC81C\uAC00 \uC0B4\uC544 \uC788\uB294 \uB3D9\uC548 8\uCD08\uB9C8\uB2E4:
+    \uAC00\uC7A5 \uB9CE\uC774 \uB2E4\uCE5C \uC6B0\uB9AC \uBCD1\uC0AC 1\uBA85\uC744
+    \uBC14\uCE58\uACE0 \uBAA8\uB4E0 \uC6B0\uB9AC \uBCD1\uC0AC \uACF5\uACA9\uB825
+    +10% (\uB300\uACB0 \uB3D9\uC548, \uCD5C\uB300 +50%)"
+  price: 6
+  prefab: {fileID: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 1880e08c6972d704db21b6633453d52f, type: 3}
+  blockIcon: {fileID: 21300000, guid: 8ffbea3ba4d93f845adfb870478017d1, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 0000000005000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  stars: []
+  hp: 40
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 167186832500335893, guid: 3c99c5dc78f152c4b8ae0fe94180870e, type: 3}
+  unitData: {fileID: 11400000, guid: c884ab5548b2db7489cfe752c05c7564, type: 2}
+  unitSquad: 4
+  reinforceGap: 14
+  references:
+    version: 2
+    RefIds: []

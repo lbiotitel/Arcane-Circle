@@ -36,6 +36,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 0
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -49,7 +50,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -78,62 +79,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 6667437012072671618, guid: 94f698965d177a046af01c91bf43ba72, type: 3}
-  unitAttack: {fileID: 11400000, guid: 4bf8cb79e2434dc4983ee17648805dae, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.1100000143051147
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.05000000074505806
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 37.20000076293945
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: d57635e7a32f11749817172c6cf3ca6c, type: 2}
   unitSquad: 8
   reinforceGap: 12
-  unitAnimator: {fileID: 22100000, guid: 5759ce87ee6fe2740b389210c859eaf5, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: -295903927, guid: da8f0af0f5e634c4ba42ff90781da162, type: 3}
   references:
     version: 2
     RefIds:

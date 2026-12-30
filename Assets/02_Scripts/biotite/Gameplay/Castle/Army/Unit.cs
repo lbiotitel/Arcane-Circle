@@ -17,7 +17,7 @@ namespace CastleSystem
         public PlacedPart Part { get; private set; }           // 내보낸 기물
         private EffectBank effectBank;                         // 내보낸 기물의 효과를 꺼낼 은행
         public EffectAccount EffectAccount => effectBank.Of(Part);   // 내보낸 기물의 효과 통장
-        public BarracksPieceData Piece { get; private set; }   // 병사의 모습·공격을 가진 막사 기물
+        public UnitData Data { get; private set; }             // 이 병사의 모습·스탯·공격
         public PartBody OwnerBody { get; set; }              // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
         public UnitArmy Army { get; set; }                     // 이 병사를 내보낸 부대, 시험에서는 비어 있을 수 있다
         public bool IsMain { get; private set; }               // 막사가 부대로 내보낸 병사인지
@@ -48,7 +48,7 @@ namespace CastleSystem
 
         private UnitBrain brain;         // 지금 할 행동을 고른다
         private UnitTargeting targeting;
-        public EAttackLayer AttackLayer => Piece != null ? Piece.AttackLayer : EAttackLayer.Both;   // 때릴 수 있는 층
+        public EAttackLayer AttackLayer => Data != null ? Data.AttackLayer : EAttackLayer.Both;   // 때릴 수 있는 층
         public const float MELEE_RANGE = 3f;                   // 사거리가 이만큼까지면 근접 병사다 (m)
         public float Range => (float)Stats.GetValue(EStatType.AttackRange);   // 공격이 닿는 거리 (m)
         public bool IsRanged => Range > MELEE_RANGE;           // 멀리서 때리는 병사인지
@@ -90,11 +90,11 @@ namespace CastleSystem
 
         #region 준비와 정리
 
-        /// <summary>내보낸 성의 편이 되고, 막사 기물의 평타·공격 거리로 스탯과 시전기를 만든다.</summary>
+        /// <summary>내보낸 성의 편이 되고, 병사 데이터의 평타·공격 거리로 스탯과 시전기를 만든다.</summary>
         /// <param name="owner">내보낸 성</param>
         /// <param name="ownerSide">싸우는 진영</param>
         /// <param name="part">내보낸 기물</param>
-        /// <param name="piece">병사 정보를 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 주는 보너스, 없으면 null</param>
         /// <param name="rivals">노릴 상대 진영</param>
         /// <param name="allies">우리 진영</param>
@@ -103,7 +103,7 @@ namespace CastleSystem
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, BarracksPieceData piece, StatContainer bonuses, RivalField rivals, RivalField allies, bool isMain, float size, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
+        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, RivalField allies, bool isMain, float size, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
         {
             castle = owner;
             gameObject.layer = owner.gameObject.layer;
@@ -111,7 +111,7 @@ namespace CastleSystem
             side = ownerSide;
             Part = part;
             this.effectBank = effectBank;
-            Piece = piece;
+            Data = data;
             BonusStats = bonuses;
             targeting = new UnitTargeting(this, rivals);
             attacker = new UnitAttacker(this, duelEventQueue, ownerSide);
@@ -120,11 +120,11 @@ namespace CastleSystem
             Size = size;
             Strength = strength;
             baseStrength = strength;
-            InitStats(piece.UnitStats);
+            InitStats(data.Stats);
             statusStats = new StatusStatApplier(Status, Stats);
             Boosts.OnChanged += HandleBoostsChanged;
             Status.OnChanged += HandleStatusChanged;
-            Caster.SetBasicAttack(piece.UnitAttack);
+            Caster.SetBasicAttack(data.Attack);
             Caster.BuildIfDirty();
         }
 
@@ -173,12 +173,12 @@ namespace CastleSystem
         }
 
         /// <summary>나가기 전 병사의 스탯을 미리 계산한다 (툴팁용).</summary>
-        /// <param name="piece">병사 스탯을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">걸 스탯</param>
         /// <returns>병사가 나가면 가질 스탯</returns>
-        public static StatContainer PreviewStats(BarracksPieceData piece, IReadOnlyList<StatModifier> bonuses)
+        public static StatContainer PreviewStats(UnitData data, IReadOnlyList<StatModifier> bonuses)
         {
-            StatContainer preview = DefaultStats.CreateContainer(piece.UnitStats);
+            StatContainer preview = DefaultStats.CreateContainer(data.Stats);
             AddBonuses(preview, bonuses, preview);
             return preview;
         }

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using CastleSystem;
 
 namespace UISystem
@@ -67,6 +69,13 @@ namespace UISystem
                 }
             }
             SetVisible(false);
+        }
+
+        /// <summary>타일 없이 기물을 가리키기만 할 조립 모델을 받는다.</summary>
+        /// <param name="target">구경하는 성의 조립 모델</param>
+        public void Watch(CastleLayout target)
+        {
+            layout = target;
         }
 
         /// <summary>켜진 아웃라인을 그리고 별을 흔들리는 성의 칸에 맞춘다.</summary>
@@ -153,6 +162,14 @@ namespace UISystem
             return true;
         }
 
+        /// <summary>마우스 아래 기물을 찾는다.</summary>
+        /// <returns>기물, 없거나 마우스가 UI 위면 null</returns>
+        public PlacedPart FindHovered()
+        {
+            bool isOverUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            return Mouse.current != null && !isOverUi ? FindPart(Mouse.current.position.ReadValue()) : null;
+        }
+
         /// <summary>화면 좌표에 보이는 맨 앞 기물을 찾고, 모형에 닿지 않으면 그 바닥 칸의 기물(판자 등)을 찾는다.</summary>
         /// <param name="screenPosition">화면 좌표</param>
         /// <returns>기물, 없으면 null</returns>
@@ -169,6 +186,59 @@ namespace UISystem
             }
             if (nearest != null) return nearest;
             return TryGetCell(screenPosition, Vector2Int.one, out Vector2Int cell) ? layout.Board.GetPartAt(cell) : null;
+        }
+
+        /// <summary>놓인 기물의 칸과 모형이 화면에서 차지하는 자리를 구한다.</summary>
+        /// <param name="part">놓인 기물</param>
+        /// <returns>화면 좌표 사각형</returns>
+        public Rect GetScreenRect(PlacedPart part)
+        {
+            Bounds area = new Bounds(ToScreen(part.Position), Vector3.zero);
+            EncapsulateCells(ref area, part.Position, part.Size);
+            PartBody body = castleController.FindBody(part);
+            if (body != null && body.Model != null)
+            {
+                foreach (Renderer model in body.Model.GetComponentsInChildren<Renderer>()) EncapsulateOnScreen(ref area, model.bounds);
+            }
+            return new Rect(area.min, area.size);
+        }
+
+        /// <summary>놓인 기물과 그 별 칸이 화면에서 차지하는 자리를 구한다.</summary>
+        /// <param name="part">놓인 기물</param>
+        /// <returns>화면 좌표 사각형</returns>
+        public Rect GetStarRect(PlacedPart part)
+        {
+            Rect piece = GetScreenRect(part);
+            Bounds area = new Bounds(piece.center, piece.size);
+            foreach (Vector2Int star in part.Stars) EncapsulateCells(ref area, part.Position + star, Vector2Int.one);
+            return new Rect(area.min, area.size);
+        }
+
+        /// <summary>칸 묶음의 네 모서리를 화면 자리에 더한다.</summary>
+        /// <param name="area">넓힐 화면 자리</param>
+        /// <param name="cell">왼쪽 위 칸</param>
+        /// <param name="size">감싸는 크기 (칸)</param>
+        private void EncapsulateCells(ref Bounds area, Vector2Int cell, Vector2Int size)
+        {
+            Vector2 first = cell - Vector2.one * 0.5f;   // 칸 좌표는 칸 가운데라 반 칸 바깥이 모서리다
+            area.Encapsulate(ToScreen(first));
+            area.Encapsulate(ToScreen(first + size));
+            area.Encapsulate(ToScreen(first + new Vector2(size.x, 0f)));
+            area.Encapsulate(ToScreen(first + new Vector2(0f, size.y)));
+        }
+
+        /// <summary>월드 상자의 여덟 모서리를 화면 자리에 더한다.</summary>
+        /// <param name="area">넓힐 화면 자리</param>
+        /// <param name="box">월드 상자</param>
+        private void EncapsulateOnScreen(ref Bounds area, Bounds box)
+        {
+            for (int x = -1; x <= 1; x += 2)
+            for (int y = -1; y <= 1; y += 2)
+            for (int z = -1; z <= 1; z += 2)
+            {
+                Vector2 corner = viewCamera.WorldToScreenPoint(box.center + Vector3.Scale(box.extents, new Vector3(x, y, z)));
+                area.Encapsulate(corner);
+            }
         }
 
         #endregion

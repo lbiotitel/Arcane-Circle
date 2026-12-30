@@ -28,15 +28,16 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   stars:
-  - {x: 0, y: 1}
   - {x: 0, y: -1}
   - {x: -1, y: 0}
   - {x: 1, y: 0}
+  - {x: 0, y: 1}
   hp: 20
   stats: []
   passives: []
   abilities:
   - trigger: 31
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -50,7 +51,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -74,6 +75,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278334631281358
   - trigger: 31
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -87,7 +89,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0

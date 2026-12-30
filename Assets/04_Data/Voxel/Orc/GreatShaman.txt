@@ -1,0 +1,108 @@
+# 대주술사 (오크 막사, 2×2칸) — 해골 지붕 천막과 토템 사이에 선 뿔 관의 대주술사, 초록 혼불 지팡이
+size 24 34 24
+levels 1
+piece great_shaman
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone_iron
+1 box 12 0 0 23 1 11 orc_stone_iron
+1 box 0 0 12 11 1 23 orc_stone_iron
+1 box 12 0 12 23 1 23 orc_stone_iron
+
+# 가죽 천막
+1 cone 12 16.5 2 22 8.5 hide
+1 cyl 12 16.5 5 5 7.6 cloth_red
+1 cyl 12 16.5 12 12 5 cloth_green
+1 box 10 21 15 10 27 15 wood_crude
+1 box 13 21 17 13 27 17 wood_crude
+
+# 토템
+1 box 0 2 14 3 20 17 wood_crude
+1 box 0 7 13 3 7 17 cloth_red
+1 box 0 14 13 3 14 17 cloth_green
+1 box 0 4 13 0 5 13 glow_green
+1 box 3 4 13 3 5 13 glow_green
+1 box 0 10 13 0 11 13 glow_green
+1 box 3 10 13 3 11 13 glow_green
+1 box 0 17 13 0 18 13 glow_green
+1 box 3 17 13 3 18 13 glow_green
+1 box 1 3 13 2 3 13 bone
+1 box 1 9 13 2 9 13 bone
+1 box 1 16 13 2 16 13 bone
+1 box 0 21 14 3 23 17 bone
+1 box 0 22 13 0 22 14 window
+1 box 3 22 14 3 22 14 window
+1 box 20 2 14 23 20 17 wood_crude
+1 box 20 7 13 23 7 17 cloth_red
+1 box 20 14 13 23 14 17 cloth_green
+1 box 20 4 13 20 5 13 glow_green
+1 box 23 4 13 23 5 13 glow_green
+1 box 20 10 13 20 11 13 glow_green
+1 box 23 10 13 23 11 13 glow_green
+1 box 20 17 13 20 18 13 glow_green
+1 box 23 17 13 23 18 13 glow_green
+1 box 21 3 13 22 3 13 bone
+1 box 21 9 13 22 9 13 bone
+1 box 21 16 13 22 16 13 bone
+1 box 20 21 14 23 23 17 bone
+1 box 20 22 13 20 22 14 window
+1 box 23 22 14 23 22 14 window
+1 box 0 24 15 0 26 16 horn
+1 box 23 24 15 23 26 16 horn
+
+# 주술 단
+1 cyl 12 8 2 2 7.4 orc_stone
+1 cyl 12 8 2 2 6 glow_green
+1 cyl 12 8 2 2 5.3 orc_stone
+
+# 대주술사
+1 box 7 3 6 16 6 11 hide
+1 box 7 3 6 16 3 11 cloth_red
+1 box 9 7 6 14 16 11 hide
+1 box 9 9 6 14 10 11 cloth_red
+1 box 7 11 8 8 16 9 hide
+1 box 7 11 6 8 12 7 leaf
+1 box 15 15 8 16 20 9 hide
+1 box 15 21 8 16 22 9 leaf
+1 box 9 17 6 14 22 11 leaf
+1 box 9 23 6 14 24 11 bone
+1 box 9 15 10 14 22 11 bone
+1 box 9 21 6 14 22 6 bone
+1 box 9 19 6 9 19 6 glow_green
+1 box 14 19 6 14 19 6 glow_green
+1 box 10 19 6 10 19 6 glow_green
+1 box 13 19 6 13 19 6 glow_green
+1 box 8 14 6 15 16 11 wood_crude
+1 box 9 13 5 14 13 5 bone
+1 box 9 12 5 9 12 5 bone
+1 box 11 12 5 12 12 5 bone
+1 box 14 12 5 14 12 5 bone
+1 box 10 17 5 10 18 5 bone
+1 box 13 17 5 13 18 5 bone
+1 box 8 22 5 15 24 11 bone
+1 box 9 22 5 10 23 5 window
+1 box 13 22 5 14 23 5 window
+1 box 6 23 8 7 25 9 horn
+1 box 5 25 8 6 29 9 horn
+1 box 16 23 8 17 25 9 horn
+1 box 17 25 8 18 29 9 horn
+1 box 11 25 7 12 28 8 cloth_red
+1 box 9 25 8 10 26 8 cloth_green
+1 box 13 25 8 14 26 8 cloth_green
+
+# 혼불 지팡이
+1 box 18 3 7 19 24 8 wood_crude
+1 box 17 24 6 20 25 9 bone
+1 cyl 19 8 26 26 2.0 glow_green
+1 cyl 19 8 27 27 2.45 glow_green
+1 cyl 19 8 28 28 2.45 glow_green
+1 cyl 19 8 29 29 2.0 glow_green
+1 box 17 20 7 17 22 7 cloth_red
+
+# 화로
+1 box 1 2 2 3 3 4 orc_stone
+1 box 1 4 2 3 4 4 bone
+1 box 2 5 3 2 7 3 glow_green
+1 box 20 2 2 22 3 4 orc_stone
+1 box 20 4 2 22 4 4 bone
+1 box 21 5 3 21 7 3 glow_green

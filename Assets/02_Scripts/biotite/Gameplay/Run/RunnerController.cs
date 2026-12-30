@@ -4,7 +4,6 @@ using Currencies;
 using Cysharp.Threading.Tasks;
 using Pvp;
 using RunSaving;
-using RunStates;
 using SceneSystem;
 using StateMachineSystem;
 using UISystem;
@@ -20,9 +19,10 @@ namespace RunSystem
         private List<FactionData> factions;   // 종족 전체, 종족마다의 땅과 패시브를 찾는다
         [SerializeField] private EFaction testFaction = EFaction.Orc;   // 메인에서 고른 종족이 없을 때 쓰는 시험용 종족
 
-        private RunMapData map;   // 판 규칙 (골드·등급 확률), Run Editor에서 고친다
+        [SerializeField] private RunMode mode;   // 이 씬의 게임 모드, 판 진행 상태를 만든다
+        [SerializeField] private EScene ownScene = EScene.RunScene;   // 이 씬, 타이틀로 돌아갈 때 내린다
 
-        private TextAsset enemyCastles;   // 저장된 적 배치 (JSON), Enemy Castle Editor에서 고친다
+        private RunMapData map;   // 판 규칙 (골드·등급 확률), Run Editor에서 고친다
 
         [SerializeField] private DuelController duelController;            // 적 성과 대결
         [SerializeField] private RunnerScenery scenery;      // 지역 테마로 배경을 꾸민다
@@ -48,7 +48,6 @@ namespace RunSystem
 
         private readonly RunContext context = new RunContext();
         public RunContext Context => context;   // 콘솔 등 바깥에서 판 상태를 읽는다
-        private StateMachine machine;
         private RunSave resumed;   // 이어하는 도전, 새 도전이면 null
 
         private CastleLayout layout;
@@ -67,14 +66,13 @@ namespace RunSystem
             StartStates();    // 준비 상태로 바로 들어간다
         }
 
-        /// <summary>RunScene 라벨로 올라온 기물·종족·판 규칙·성 규격·적 배치를 꺼낸다.</summary>
+        /// <summary>공용 라벨로 올라온 기물·종족·판 규칙·성 규격을 꺼낸다.</summary>
         private void LoadData()
         {
             allPieces = Managers.Resource.GetAll<PieceData>();
             factions = Managers.Resource.GetAll<FactionData>();
             map = Managers.Resource.Get<RunMapData>(Defines.Resource.Data.RUN_MAP);
             castleData = Managers.Resource.Get<CastleData>(Defines.Resource.Data.CASTLE_DATA);
-            enemyCastles = Managers.Resource.Get<TextAsset>(Defines.Resource.Data.ENEMY_CASTLES);
         }
 
         /// <summary>고른 종족의 성로 우리 성을 준비하고 대결에 넘긴다.</summary>
@@ -86,9 +84,12 @@ namespace RunSystem
             context.Factions = factions;
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;
             if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
-            resumed = RunSaveStore.Resuming;
-            RunSaveStore.Resuming = null;
-            if (resumed == null) Pvp.PvpServer.BeginRun();   // 새 도전이면 지난 도전을 정산하고 만난 상대 목록을 비운다
+            if (mode.IsSaved)
+            {
+                resumed = RunSaveStore.Resuming;
+                RunSaveStore.Resuming = null;
+                if (resumed == null) Pvp.PvpServer.BeginRun();   // 새 도전이면 지난 도전을 정산하고 만난 상대 목록을 비운다
+            }
             FactionData faction = context.FactionOf(context.Faction);
             castleController.SetFaction(faction);
             context.Wallet = Managers.Player.Currency;
@@ -110,8 +111,6 @@ namespace RunSystem
         {
             context.Map = map;
             context.Deck = new RunDeck(allPieces, map);
-            EnemyMatcher localMatcher = new EnemyMatcher(JsonUtility.FromJson<CastleSnapshotBook>(enemyCastles.text).Castles);
-            context.Matcher = new PvpMatcher(localMatcher, allPieces, PvpServer.Upload, PvpServer.FindOpponent);
             context.Pieces = allPieces;
             context.CastleData = castleData;
             context.Layout = layout;
@@ -130,7 +129,7 @@ namespace RunSystem
             context.SpeedUI = speedUI;
             context.ClockUI = clockUI;
             context.LogUI = logUI;
-            context.Saver = new RunSaver(context);
+            context.Saver = new RunSaver(context, mode.IsSaved);
         }
 
         #endregion
@@ -147,14 +146,10 @@ namespace RunSystem
             scenery.SetTheme(faction.Theme);
         }
 
-        /// <summary>판 진행 상태를 등록하고 준비 상태부터 돌린다.</summary>
+        /// <summary>모드가 만든 판 진행 상태를 준비 상태부터 돌린다.</summary>
         private void StartStates()
         {
-            machine = new StateMachine(new PrepState(context));
-            machine.AddState(new DuelState(context));
-            machine.AddState(new ResultState(context));
-            machine.AddState(new RunEndState(context, QuitToTitle));
-            context.Machine = machine;
+            context.Machine = mode.CreateStates(context, QuitToTitle);
         }
 
         /// <summary>판을 끝내거나 버리고, 배경음과 이 씬의 에셋을 쓰던 창을 치운 뒤 타이틀로 돌아간다.</summary>
@@ -167,8 +162,9 @@ namespace RunSystem
                 .WithOverlay()
                 .LoadResources(Defines.Resource.Label.TITLE)
                 .LoadScene(EScene.Title)
-                .UnloadScene(EScene.RunScene)
-                .ReleaseResources(Defines.Resource.Label.RUN_SCENE)
+                .UnloadScene(ownScene)
+                .ReleaseResources(ownScene.ToString())
+                .ReleaseResources(Defines.Resource.Label.RUN_COMMON)
                 .RunAsync()
                 .Forget();
         }

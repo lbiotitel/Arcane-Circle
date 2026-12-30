@@ -1,0 +1,36 @@
+# 고기 요리사 (오크 막사, 1칸) — 모닥불 위의 통구이와 고기 걸이, 가죽 지붕 부엌
+size 12 18 12
+levels 1
+piece meat_cooks
+
+# 받침
+1 box 0 0 0 11 1 11 orc_stone
+
+# 가죽 지붕 부엌
+1 box 1 2 7 10 8 11 wood_crude
+1 box 4 2 7 7 6 7 window
+1 gable 0 9 6 11 11 z hide
+1 gable 0 9 6 11 6 z leather
+1 box 5 14 6 6 15 11 bone
+1 box 8 11 9 9 16 10 orc_stone
+1 box 8 17 9 9 17 10 smoke
+
+# 모닥불 통구이
+1 box 2 2 1 8 2 4 orc_stone
+1 box 3 2 2 7 3 3 fire
+1 box 4 4 2 6 4 3 glow_gold
+1 box 1 2 2 1 7 3 wood_crude
+1 box 9 2 2 9 7 3 wood_crude
+1 box 0 7 2 10 7 2 wood_dark
+1 box 3 6 1 7 8 3 rust
+1 box 3 8 2 7 9 2 leather
+1 box 2 7 1 2 8 3 leather
+1 box 8 7 2 8 7 2 bone
+
+# 뼈다귀 고기와 식칼
+1 box 11 2 4 11 9 4 wood_dark
+1 box 10 9 4 11 9 5 wood_dark
+1 box 10 5 5 11 8 5 cloth_red
+1 box 10 4 5 10 4 5 bone
+1 box 0 4 6 0 7 7 steel
+1 box 0 8 6 0 10 6 wood_dark

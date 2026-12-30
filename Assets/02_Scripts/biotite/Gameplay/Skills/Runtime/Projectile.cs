@@ -172,7 +172,7 @@ namespace Skills
 
         #region 도착할 곳 정하기
 
-        /// <summary>대상이 있으면 단일·광역은 대상 몸 가운데, 빔은 대상 방향 사거리 끝(판정 높이)을, 대상이 없으면 조준점 기준으로 반환한다.</summary>
+        /// <summary>대상이 있으면 단일·광역은 대상 몸 가운데, 빔은 대상 방향 사거리 끝(판정 높이)을, 대상이 없으면 조준점(빔은 조준점 쪽 사거리 끝)을 반환한다.</summary>
         /// <param name="vfx">범위 데이터</param>
         /// <param name="self">시전자 위치</param>
         /// <param name="aim">조준한 바닥 지점</param>
@@ -186,6 +186,7 @@ namespace Skills
                 aim = aimTarget.Position;   // 빔은 발밑 기준 판정 높이로
             }
             if (!vfx.IsLine) return aim;
+            if (IsHoming(vfx)) return aim + Vector3.up * HIT_HEIGHT;   // 연발 도중 대상이 죽었으면 노렸던 자리에서 끝난다
             Vector3 direction = aim - self;
             direction.y = 0f;
             if (direction.sqrMagnitude < 0.0001f) direction = Vector3.forward;

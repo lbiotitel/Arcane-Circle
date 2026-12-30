@@ -88,13 +88,13 @@ namespace CastleSystem
 
         /// <summary>막사의 부대를 줄지어 나올 부대에 넣는다.</summary>
         /// <param name="owner">부른 막사</param>
-        /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 병사에게 주는 보너스</param>
         /// <param name="count">병사 수</param>
-        public void AddSquad(PlacedPart owner, BarracksPieceData piece, StatContainer bonuses, int count)
+        public void AddSquad(PlacedPart owner, UnitData data, StatContainer bonuses, int count)
         {
             squadSizes[owner] = count;
-            formation.Add(new Formation.Squad { Part = owner, Piece = piece, Bonuses = bonuses, Count = count });
+            formation.Add(new Formation.Squad { Part = owner, UnitData = data, Bonuses = bonuses, Count = count });
         }
 
         /// <summary>받아 둔 부대의 줄 자리와 나올 차례를 정하고 내보내기 시작한다.</summary>
@@ -121,20 +121,20 @@ namespace CastleSystem
         /// <param name="slot">설 자리</param>
         private void Release(Formation.Slot slot)
         {
-            BarracksPieceData piece = slot.Squad.Piece;
-            UnitMover mover = CreateUnit(piece.UnitMove, FindDoor(slot.Squad.Part, piece), Quaternion.LookRotation(castle.Forward), out Unit unit);
-            if (!isCharging) mover.LineUp(slot.Position, castle.Forward, 1f / Mathf.Sqrt(Mathf.Max(1f, piece.UnitScale)));
-            Enlist(unit, slot.Squad.Part, piece, slot.Squad.Bonuses, true, piece.UnitScale, 1f);
+            UnitData data = slot.Squad.UnitData;
+            UnitMover mover = CreateUnit(data.Move, FindDoor(slot.Squad.Part, data), Quaternion.LookRotation(castle.Forward), out Unit unit);
+            if (!isCharging) mover.LineUp(slot.Position, castle.Forward, 1f / Mathf.Sqrt(Mathf.Max(1f, data.Scale)));
+            Enlist(unit, slot.Squad.Part, data, slot.Squad.Bonuses, true, data.Scale, 1f);
             unit.Order = slot.Order;
         }
 
         /// <summary>병사가 나올 자리를 정한다: 지상군은 성문, 공중군은 막사 위다.</summary>
         /// <param name="part">막사</param>
-        /// <param name="piece">막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <returns>자리</returns>
-        private Vector3 FindDoor(PlacedPart part, BarracksPieceData piece)
+        private Vector3 FindDoor(PlacedPart part, UnitData data)
         {
-            return piece.UnitMove == EUnitMove.Ground ? castle.FrontEdge : castle.Lineup.Find(part).Position;
+            return data.Move == EUnitMove.Ground ? castle.FrontEdge : castle.Lineup.Find(part).Position;
         }
 
         /// <summary>줄 선 병사를 모두 돌격시키고, 뒤를 치는 막사의 병사는 적 뒷줄로 보낸다.</summary>
@@ -150,21 +150,22 @@ namespace CastleSystem
 
         /// <summary>막사의 지원군을 자리가 남는 만큼 내보낸다 (줄 서지 않고 바로 싸운다).</summary>
         /// <param name="owner">부른 막사</param>
-        /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 병사에게 주는 보너스</param>
         /// <param name="count">병사 수</param>
-        public void Reinforce(PlacedPart owner, BarracksPieceData piece, StatContainer bonuses, int count)
+        public void Reinforce(PlacedPart owner, UnitData data, StatContainer bonuses, int count)
         {
             for (int i = 0; i < count && alive.Count < MAX_UNITS; i++)
             {
-                CreateUnit(piece.UnitMove, FindDoor(owner, piece) + PickSpread(), Quaternion.LookRotation(castle.Forward), out Unit unit);
-                Enlist(unit, owner, piece, bonuses, true, piece.UnitScale, 1f);
+                CreateUnit(data.Move, FindDoor(owner, data) + PickSpread(), Quaternion.LookRotation(castle.Forward), out Unit unit);
+                Enlist(unit, owner, data, bonuses, true, data.Scale, 1f);
+                duelEventQueue.Enqueue(new DuelEvent(ETrigger.Reinforced, castle.Side, owner, unit.Position, unit, unit: unit));
             }
         }
 
         /// <summary>자리가 남으면 능력이 부른 병사 하나를 내보낸다 (줄 서는 중이면 성 앞에서 돌격을 기다린다).</summary>
         /// <param name="owner">부른 기물</param>
-        /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 병사에게 주는 보너스, 없으면 null</param>
         /// <param name="position">나올 자리</param>
         /// <param name="rotation">나올 방향</param>
@@ -172,14 +173,14 @@ namespace CastleSystem
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="isFlying">막사와 상관없이 공중군으로 부를지</param>
         /// <returns>만든 병사, 자리가 없으면 null</returns>
-        public Unit Summon(PlacedPart owner, BarracksPieceData piece, StatContainer bonuses, Vector3 position, Quaternion rotation, float size = 1f, float strength = 1f, bool isFlying = false)
+        public Unit Summon(PlacedPart owner, UnitData data, StatContainer bonuses, Vector3 position, Quaternion rotation, float size = 1f, float strength = 1f, bool isFlying = false)
         {
             if (alive.Count >= MAX_UNITS) return null;
-            EUnitMove move = isFlying ? EUnitMove.Flying : MoveOf(effectBank.Of(owner), piece);
+            EUnitMove move = isFlying ? EUnitMove.Flying : MoveOf(effectBank.Of(owner), data);
             if (move == EUnitMove.Ground) position = castle.KeepOutside(position);   // 성벽 안의 기물이 부르면 성문 쪽에서 나온다
             UnitMover mover = CreateUnit(move, position + PickSpread(), rotation, out Unit unit);
             if (!isCharging) mover.LineUp(castle.FrontEdge + castle.Forward * SUMMON_FRONT + PickSpread(), castle.Forward);
-            Enlist(unit, owner, piece, bonuses, false, piece.UnitScale * size, strength);
+            Enlist(unit, owner, data, bonuses, false, data.Scale * size, strength);
             return unit;
         }
 
@@ -202,14 +203,14 @@ namespace CastleSystem
         /// <summary>만든 병사에게 기물 정보와 스탯을 주고 진영에 넣는다.</summary>
         /// <param name="unit">새 병사</param>
         /// <param name="owner">내보낸 기물</param>
-        /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 병사에게 주는 보너스, 없으면 null</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="size">크기 배율</param>
         /// <param name="strength">공격력·체력 배율</param>
-        private void Enlist(Unit unit, PlacedPart owner, BarracksPieceData piece, StatContainer bonuses, bool isMain, float size, float strength)
+        private void Enlist(Unit unit, PlacedPart owner, UnitData data, StatContainer bonuses, bool isMain, float size, float strength)
         {
-            unit.Init(castle, castle.Side, owner, piece, bonuses, hostileField, allyField, isMain, size, strength, effectBank, duelEventQueue);
+            unit.Init(castle, castle.Side, owner, data, bonuses, hostileField, allyField, isMain, size, strength, effectBank, duelEventQueue);
             unit.OwnerBody = castle.Lineup.Find(owner);
             unit.FindGuard = FindGuard;
             unit.Army = this;
@@ -370,9 +371,9 @@ namespace CastleSystem
                 alive.Remove(unit);
                 Remove(unit);
             }
-            BarracksPieceData piece = effectBank.Of(part).UnitPiece;
-            CreateUnit(piece.UnitMove, point, rotation, out Unit merged);
-            Enlist(merged, part, piece, bonuses, true, piece.UnitScale * MERGED_SIZE, strength);
+            UnitData data = effectBank.Of(part).UnitData;
+            CreateUnit(data.Move, point, rotation, out Unit merged);
+            Enlist(merged, part, data, bonuses, true, data.Scale * MERGED_SIZE, strength);
         }
 
         /// <summary>상대 진영 가장 뒤 병사의 뒤, 병사가 없으면 상대 성 앞을 찾는다.</summary>
@@ -430,13 +431,13 @@ namespace CastleSystem
 
         /// <summary>병사가 걸어갈지 날아갈지 정한다: 막사가 부르면 그 막사의 이동, 다른 기물이 부르면 지상군이다.</summary>
         /// <param name="owner">부른 기물의 효과 통장</param>
-        /// <param name="piece">병사의 모습을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <returns>병사의 이동</returns>
-        public static EUnitMove MoveOf(EffectAccount owner, BarracksPieceData piece)
+        public static EUnitMove MoveOf(EffectAccount owner, UnitData data)
         {
-            if (owner == null) return piece.UnitMove;
+            if (owner == null) return data.Move;
             if (owner.Part.Data.Kind != EPieceKind.Barracks) return EUnitMove.Ground;
-            return owner.UnitPiece != null ? owner.UnitPiece.UnitMove : piece.UnitMove;
+            return owner.UnitData != null ? owner.UnitData.Move : data.Move;
         }
 
         #endregion
@@ -463,16 +464,16 @@ namespace CastleSystem
         /// <returns>병사 하나의 스탯</returns>
         public StatContainer PreviewStats(PlacedPart barracks, StatContainer bonuses)
         {
-            BarracksPieceData piece = effectBank.Of(barracks).UnitPiece;
-            CollectStats(piece, bonuses);
-            return Unit.PreviewStats(piece, stats);
+            UnitData data = effectBank.Of(barracks).UnitData;
+            CollectStats(data, bonuses);
+            return Unit.PreviewStats(data, stats);
         }
 
         /// <summary>막사 스탯에 병사마다 다른 배율(강화 병사·정예)을 더해 모은다.</summary>
         /// <param name="unit">병사</param>
         private void CollectStats(Unit unit)
         {
-            CollectStats(unit.Piece, unit.BonusStats);
+            CollectStats(unit.Data, unit.BonusStats);
             unit.Boosts.AppendTo(stats);
             stats.Add(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, castle.HpScale - 1d));
             if (unit.Strength == 1d) return;
@@ -481,12 +482,12 @@ namespace CastleSystem
         }
 
         /// <summary>병사에 걸 막사 자기 스탯·성 성장분·막사가 준 보너스를 모은다.</summary>
-        /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 병사에게 주는 보너스, 없으면 null</param>
-        private void CollectStats(BarracksPieceData piece, StatContainer bonuses)
+        private void CollectStats(UnitData data, StatContainer bonuses)
         {
             stats.Clear();
-            foreach (StatModifier stat in piece.Stats) stats.Add(stat);
+            foreach (StatModifier stat in data.StatModifiers) stats.Add(stat);
             castle.AppendGrowth(stats);   // 성이 키운 피해·치명타는 포탑처럼 병사도 받는다
             bonuses?.CollectModifiers(stats);
         }
