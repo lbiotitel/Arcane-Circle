@@ -14,7 +14,7 @@ namespace CastleSystem
         public int Count => abilities.Count;
         public RunningTrigger this[int index] => abilities[index];
 
-        /// <summary>한쪽의 종족 특성과 놓인 기물의 능력, 막사의 병사 스킬을 모은다.</summary>
+        /// <summary>한쪽의 칙령과 놓인 기물의 능력, 막사의 병사 스킬을 모은다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
         public void AddTeam(DuelTeam team)
         {
@@ -82,7 +82,7 @@ namespace CastleSystem
 
         /// <summary>효과가 있는 능력을 목록에 넣는다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
-        /// <param name="owner">능력을 가진 기물, 종족 특성면 null</param>
+        /// <param name="owner">능력을 가진 기물, 칙령이면 null</param>
         /// <param name="ability">능력</param>
         /// <param name="scale">수치 배율</param>
         private void Add(DuelTeam team, PlacedPart owner, TriggerAbility ability, double scale)

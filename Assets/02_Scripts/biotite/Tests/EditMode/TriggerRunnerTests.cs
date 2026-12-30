@@ -293,7 +293,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(0, stats.Count);
         }
 
-        // 종족 특성은 기물 없이도 우리 편 어디서 난 사건이든 센다
+        // 칙령은 기물 없이도 우리 편 어디서 난 사건이든 센다
         [Test]
         public void Trait_CountsEventsFromAnyOwnPart()
         {

@@ -5,7 +5,7 @@ using Stats;
 
 namespace CastleSystem
 {
-    // 대결하는 한쪽: 진영, 조립 모델, 성, 기물의 몸, 종족 특성, 지갑
+    // 대결하는 한쪽: 진영, 조립 모델, 성, 기물의 몸, 칙령, 지갑
     public class DuelTeam
     {
         public EDuelSide Side { get; }
@@ -21,7 +21,7 @@ namespace CastleSystem
         /// <param name="layout">성 조립 모델</param>
         /// <param name="castleController">성 모형</param>
         /// <param name="bodies">기물의 몸</param>
-        /// <param name="traits">종족 특성, 없으면 null</param>
+        /// <param name="traits">칙령, 없으면 null</param>
         /// <param name="wallet">지갑, 없으면 null</param>
         public DuelTeam(EDuelSide side, CastleLayout layout, CastleController castleController, IReadOnlyList<PartBody> bodies, IReadOnlyList<TriggerAbility> traits = null, CurrencyContainer wallet = null)
         {

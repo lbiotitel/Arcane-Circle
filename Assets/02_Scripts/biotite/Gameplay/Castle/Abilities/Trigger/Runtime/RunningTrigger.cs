@@ -15,7 +15,7 @@ namespace CastleSystem
         public TriggerAbility Ability { get; }
         public SkillData Skill { get; }   // 능력을 담은 병사 스킬 (모습과 소리), 기물 능력이면 null
         public DuelTeam Team { get; }      // 능력을 가진 쪽
-        public PlacedPart Owner { get; }   // 능력을 가진 기물, 종족 특성면 null
+        public PlacedPart Owner { get; }   // 능력을 가진 기물, 칙령이면 null
         public double Scale { get; }       // 수치 배율
 
         private readonly float every;   // 발동에 필요한 사건 수나 양, 시간
@@ -41,7 +41,7 @@ namespace CastleSystem
 
         /// <summary>능력을 처음부터 세도록 준비한다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
-        /// <param name="owner">능력을 가진 기물, 종족 특성면 null</param>
+        /// <param name="owner">능력을 가진 기물, 칙령이면 null</param>
         /// <param name="ability">능력</param>
         /// <param name="scale">수치 배율</param>
         public RunningTrigger(DuelTeam team, PlacedPart owner, TriggerAbility ability, double scale)
@@ -164,7 +164,7 @@ namespace CastleSystem
         {
             if (!Ability.IsTimed) return false;
             PartBody body = Team.FindBody(Owner);
-            float speed = body != null ? (float)body.Speed : 1f;   // 종족 특성은 몸이 없어 속도를 받지 않는다
+            float speed = body != null ? (float)body.Speed : 1f;   // 칙령은 몸이 없어 속도를 받지 않는다
             if (IsSilent || IsSpent(null)) return false;
             count += deltaTime * speed;
             if (count < every) return false;

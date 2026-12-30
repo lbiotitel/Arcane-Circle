@@ -15,7 +15,7 @@ namespace RunStates
             this.lobby = lobby;
         }
 
-        /// <summary>종족 패시브 대신 두 사람이 고른 칙령을 걸고 대결을 시작한다.</summary>
+        /// <summary>두 사람이 고른 칙령을 걸고 대결을 시작한다.</summary>
         public override void Enter()
         {
             context.Duel.PlayerTraits = lobby.Player.Traits;

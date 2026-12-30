@@ -35,8 +35,8 @@ namespace RunSystem
         private bool sharing;   // 이어진 상대 병사에 피해를 나눠 주는 중인지
         private Castle playerCastle;
         public Castle PlayerCastle => playerCastle;
-        public IReadOnlyList<TriggerAbility> PlayerTraits { get; set; }   // 우리 편에 대결 내내 걸리는 능력, 처음 값은 종족 특성
-        public IReadOnlyList<TriggerAbility> EnemyTraits { get; set; }    // 적 편, 적을 세울 때 종족 특성으로 되돌아간다
+        public IReadOnlyList<TriggerAbility> PlayerTraits { get; set; }   // 우리 편에 대결 내내 걸리는 칙령의 능력, 없으면 null
+        public IReadOnlyList<TriggerAbility> EnemyTraits { get; set; }    // 적 편에 걸리는 능력, 없으면 null
         private FactionData enemyFaction;
         private CastleData castleData;   // 두 성이 같이 쓰는 초기 스탯
         private RunMapData map;        // 두 성 간격·체력 배율
@@ -56,7 +56,7 @@ namespace RunSystem
         public DuelTally EnemyTally => enemyTally;   // 이번 대결에서 적 기물이 준 피해, 온라인에서 상대에게 돌려준다
 
         private DuelEventQueue duelEventQueue;         // 두 성과 명중이 사건을 넣는 줄
-        private TriggerRunner triggerRunner;   // 두 성의 기물 능력과 종족 특성을 발동한다
+        private TriggerRunner triggerRunner;   // 두 성의 기물 능력과 칙령을 발동한다
         private DuelTeam playerTeam;
         private DuelTeam enemyTeam;
         private CurrencyContainer wallet;   // 능력이 골드를 얻거나 쓸 플레이어 지갑
@@ -97,7 +97,6 @@ namespace RunSystem
             wallet = purse;
             playerCastleController = castleController;
             playerCastle = castle;
-            PlayerTraits = faction.Traits;
             castleData = data;
             this.map = map;
             playerSide.Add(playerCastle);
@@ -268,14 +267,13 @@ namespace RunSystem
 
         /// <summary>조립 모델대로 적 성을 플레이어 성 맞은편에 세운다 (이미 서 있으면 바꾼다).</summary>
         /// <param name="layout">적 성 조립 모델</param>
-        /// <param name="faction">적 종족 (땅·특성)</param>
+        /// <param name="faction">적 종족 (땅)</param>
         public void Raise(CastleLayout layout, FactionData faction)
         {
             enemySide.Clear();
             CastleLayout previous = EnemyLayout;
             EnemyLayout = layout;
             enemyFaction = faction;
-            EnemyTraits = faction.Traits;
             enemyCastleController.transform.SetPositionAndRotation(playerCastleController.transform.position + Vector3.right * map.LaneGap, Quaternion.identity);
             enemyCastleController.gameObject.SetActive(true);
             enemyCastle.Init(castleData);

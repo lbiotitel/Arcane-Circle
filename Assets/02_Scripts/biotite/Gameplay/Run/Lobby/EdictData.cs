@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace RunSystem
 {
-    // 칙령 하나: 판 도중에 골라 판이 끝날 때까지 대결마다 걸리는 능력 (대전쟁에서 종족 패시브를 대신한다)
+    // 칙령 하나: 판 도중에 골라 판이 끝날 때까지 대결마다 걸리는 능력
     [CreateAssetMenu(fileName = "NewEdict", menuName = "Run/Edict Data")]
     public class EdictData : ScriptableObject
     {

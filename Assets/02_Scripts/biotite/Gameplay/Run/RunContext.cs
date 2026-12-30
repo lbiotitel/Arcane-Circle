@@ -12,7 +12,7 @@ namespace RunSystem
         public StateMachine Machine { get; set; }
         public EFaction Faction { get; set; }   // 고른 종족
         public string PlayerName { get; set; } = "플레이어";   // 로그인이 생기면 계정 이름
-        public IReadOnlyList<FactionData> Factions { get; set; }   // 종족 전체, 종족의 땅과 패시브를 찾는다
+        public IReadOnlyList<FactionData> Factions { get; set; }   // 종족 전체, 종족의 땅을 찾는다
         public RunRecord Record { get; } = new RunRecord();   // 판 수·하트·트로피
         public EDuelOutcome Outcome { get; set; }   // 방금 끝난 대결의 결과
         public bool Won => Outcome == EDuelOutcome.Win;
