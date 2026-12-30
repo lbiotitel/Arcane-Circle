@@ -57,6 +57,7 @@ namespace OnlineSystem
             unit.transform.position = position;
             visual.Move(flags.HasFlag(EUnitFlags.Walking), flags.HasFlag(EUnitFlags.FacingLeft) ? Vector3.left : Vector3.right);
             visual.SetOutline(flags.HasFlag(EUnitFlags.RightSide));
+            visual.SetTint(StatusStyle.GetColor(state.Status));
             if (state.Size != size) visual.Grow(state.Size / size);
             size = state.Size;
             if (flags.HasFlag(EUnitFlags.Attacking)) visual.PlayAttack();

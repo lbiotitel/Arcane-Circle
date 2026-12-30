@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using CastleSystem;
 using UnityEngine;
 
 namespace OnlineSystem
@@ -27,6 +28,7 @@ namespace OnlineSystem
         public float Size;
         public Vector3 Position;   // 두 성 가운데에서 잰 자리 (m)
         public EUnitFlags Flags;
+        public EStatus? Status;    // 색을 입힐 상태이상, 없으면 null
     }
 
     // 지난 장면 뒤로 쏜 공격 하나, 탄은 받은 쪽이 데이터대로 날린다
@@ -66,6 +68,8 @@ namespace OnlineSystem
         private const float HEIGHT_STEP = 0.05f;      // 보내는 높이의 눈금 (m)
         private const float SIZE_STEP = 0.05f;        // 보내는 크기의 눈금 (배율)
         private const float LEAD_STEP = 0.005f;       // 보내는 앞선 시간의 눈금 (초)
+
+        private const byte NO_STATUS = byte.MaxValue; // 상태이상이 없다는 표시
 
         private const byte TURRET_BIT = 1;            // 발사 한 건의 첫 바이트에 담는 표시
         private const byte RIGHT_SIDE_BIT = 2;
@@ -119,6 +123,7 @@ namespace OnlineSystem
                 writer.Write(ToByte(unit.Size / SIZE_STEP));
                 WritePosition(writer, unit.Position);
                 writer.Write((byte)unit.Flags);
+                writer.Write(unit.Status.HasValue ? (byte)unit.Status.Value : NO_STATUS);
             }
             writer.Write((ushort)Shots.Count);
             foreach (ShotState shot in Shots) WriteShot(writer, shot);
@@ -167,6 +172,8 @@ namespace OnlineSystem
                 UnitState unit = new UnitState { Id = reader.ReadUInt16(), Look = reader.ReadByte(), Size = reader.ReadByte() * SIZE_STEP };
                 unit.Position = ReadPosition(reader);
                 unit.Flags = (EUnitFlags)reader.ReadByte();
+                byte status = reader.ReadByte();
+                if (status != NO_STATUS) unit.Status = (EStatus)status;
                 frame.Units.Add(unit);
             }
             int shotCount = reader.ReadUInt16();

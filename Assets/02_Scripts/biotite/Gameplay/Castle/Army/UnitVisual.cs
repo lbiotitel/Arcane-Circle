@@ -127,7 +127,14 @@ namespace CastleSystem
             if (!unit.enabled) return;   // 싸우지 않는 병사는 받은 대로만 그린다
             Move(unit.IsWalking, unit.Facing);
             unit.IsAttacking = animator.enabled && animator.GetCurrentAnimatorStateInfo(0).shortNameHash == Defines.AnimatorParam.AttackId;
-            spriteRenderer.color = StatusStyle.GetColor(unit.Status);
+            SetTint(StatusStyle.GetColor(unit.Status));
+        }
+
+        /// <summary>그림에 상태이상 색을 입힌다.</summary>
+        /// <param name="color">입힐 색, 흰색이면 원래 색</param>
+        public void SetTint(Color color)
+        {
+            spriteRenderer.color = color;
         }
 
         /// <summary>걷는 동작을 맞추고 그쪽을 바라본다.</summary>

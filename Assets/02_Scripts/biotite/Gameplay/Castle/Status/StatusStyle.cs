@@ -21,5 +21,13 @@ namespace CastleSystem
             StatusData top = holder.FindTop();
             return top != null ? top.Color : Color.white;
         }
+
+        /// <summary>상태이상의 색을 데이터에서 읽는다.</summary>
+        /// <param name="status">상태이상 종류, 없으면 null</param>
+        /// <returns>색, 없으면 흰색</returns>
+        public static Color GetColor(EStatus? status)
+        {
+            return status.HasValue ? StatusFactory.Get(status.Value).Color : Color.white;
+        }
     }
 }

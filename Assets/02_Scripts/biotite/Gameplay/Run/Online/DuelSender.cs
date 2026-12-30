@@ -176,13 +176,15 @@ namespace OnlineSystem
             {
                 if (unit == null || unit.IsDead) continue;
                 Tracked tracked = Find(unit);
+                StatusData status = unit.Status.FindTop();
                 frame.Units.Add(new UnitState
                 {
                     Id = tracked.id,
                     Look = FindLook(frame.Looks, unit.Data.name),
                     Size = unit.Size,
                     Position = unit.Position - duel.Center,
-                    Flags = CollectFlags(unit, tracked)
+                    Flags = CollectFlags(unit, tracked),
+                    Status = status != null ? status.Type : (EStatus?)null
                 });
                 tracked.isAttacking = false;
                 tracked.isHit = false;

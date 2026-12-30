@@ -146,7 +146,8 @@ namespace OnlineSystem.Tests
             frame.Looks.Add("Unit_Test");
             Vector3 position = new Vector3(-12.5f, 1.5f, 4.25f);
             EUnitFlags flags = EUnitFlags.Walking | EUnitFlags.RightSide;
-            frame.Units.Add(new UnitState { Id = 700, Look = 0, Size = 1.5f, Position = position, Flags = flags });
+            frame.Units.Add(new UnitState { Id = 700, Look = 0, Size = 1.5f, Position = position, Flags = flags, Status = EStatus.Burn });
+            frame.Units.Add(new UnitState { Id = 701 });
             DuelFrame read = DuelFrame.Read(frame.Write());
             Assert.AreEqual(2, DuelFrame.MatchOf(frame.Write()));
             Assert.AreEqual("Unit_Test", read.Looks[0]);
@@ -154,6 +155,8 @@ namespace OnlineSystem.Tests
             Assert.AreEqual(1.5f, read.Units[0].Size, 0.001f);
             Assert.Less(Vector3.Distance(position, read.Units[0].Position), 0.01f);
             Assert.AreEqual(flags, read.Units[0].Flags);
+            Assert.AreEqual(EStatus.Burn, read.Units[0].Status);
+            Assert.IsNull(read.Units[1].Status);
             read.Flip();
             Assert.AreEqual(30f, read.LeftHp);
             Assert.AreEqual(12.5f, read.Units[0].Position.x, 0.01f);
