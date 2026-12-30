@@ -16,12 +16,18 @@ namespace Pvp
         [SerializeField] private List<string> facedPlayers = new List<string>();   // 이번 도전에서 만난 플레이어
         [SerializeField] private List<string> facedEntries = new List<string>();   // 이번 도전에서 본 배치 (CastleEntry.Key)
         [SerializeField] private string opponentId = "";
+        [SerializeField] private string castleJson = "";   // 대결 결과와 함께 보낼 이번 판 내 배치, 없으면 빈 문자열
+        [SerializeField] private int castleRound;
+        [SerializeField] private int castleTrophies;
 
         public string UserId => userId;
         public bool IsRanked { get => isRanked; set => isRanked = value; }   // 지난 도전을 정산했고 빠진 승패가 없을 때만 RP로 센다
         public List<string> FacedPlayers => facedPlayers;
         public List<string> FacedEntries => facedEntries;
         public string OpponentId { get => opponentId; set => opponentId = value; }   // 이번 대결 상대, 서버에서 못 받았으면 빈 문자열
+        public string CastleJson => castleJson;
+        public int CastleRound => castleRound;
+        public int CastleTrophies => castleTrophies;
 
         public bool IsSettled { get; private set; }      // 끝난 뒤 정산을 해 봤는지 (저장하지 않는다)
         public RankEntry Before { get; private set; }    // 정산 전 내 줄, 몰랐으면 null
@@ -37,6 +43,17 @@ namespace Pvp
             Before = before;
             After = after;
             OnSettled?.Invoke();
+        }
+
+        /// <summary>대결 결과와 함께 보낼 내 배치를 맡아 둔다 (저장되므로 대결 중에 나갔다 와도 남는다).</summary>
+        /// <param name="json">배치 JSON, 비우려면 빈 문자열</param>
+        /// <param name="round">판 번호</param>
+        /// <param name="trophies">트로피 수</param>
+        public void HoldCastle(string json, int round, int trophies)
+        {
+            castleJson = json;
+            castleRound = round;
+            castleTrophies = trophies;
         }
 
         /// <summary>지난 도전을 정산해 이 도전을 RP로 세기 시작한다.</summary>

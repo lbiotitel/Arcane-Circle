@@ -56,6 +56,16 @@ namespace Pvp.Tests
             Assert.IsFalse(old.EndWrite(server));
         }
 
+        // 맡아 둔 배치는 저장했다 읽어도 남아 대결 중에 나갔다 와도 올릴 수 있다
+        [Test]
+        public void HoldCastle_SurvivesReload()
+        {
+            run.HoldCastle("{\"Name\":\"오리\"}", 4, 2);
+
+            PvpRun loaded = Reload(run);
+            Assert.AreEqual("{\"Name\":\"오리\"} 4 2", $"{loaded.CastleJson} {loaded.CastleRound} {loaded.CastleTrophies}");
+        }
+
         // 다른 계정이거나 서버에 붙은 적 없는 도전은 맞지 않는다
         [Test]
         public void Matches_OtherAccountOrNeverStarted_False()

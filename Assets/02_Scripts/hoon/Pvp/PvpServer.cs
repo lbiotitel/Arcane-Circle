@@ -163,7 +163,7 @@ namespace Pvp
             });
         }
 
-        /// <summary>내 배치를 올린다 (같은 판·트로피에 올린 것은 덮어쓴다, 하루 한도를 넘거나 실패해도 게임은 계속된다).</summary>
+        /// <summary>내 배치를 맡아 두었다가 대결이 끝나면 결과와 한 묶음으로 올린다 (서버 쓰기를 줄인다, 같은 판·트로피에 올린 것은 덮어쓴다).</summary>
         /// <param name="json">배치 JSON</param>
         /// <param name="round">판 번호</param>
         /// <param name="trophies">트로피 수</param>
@@ -175,18 +175,25 @@ namespace Pvp
             }
             if (json.Length > MAX_JSON_LENGTH)
             {
+                Run.HoldCastle("", 0, 0);
                 Debug.LogWarning($"[Pvp] 배치가 너무 커서 올리지 않음: {json.Length}자");
                 return;
             }
-            Writer.Enqueue(state =>
-            {
-                CastleEntry entry = new CastleEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json, RankServer.Mine?.Tier);
-                string write = FirestoreFormat.ToCastleWrite(store.Name(FirestoreFormat.COLLECTION, FirestoreFormat.CastleId(entry)), entry);
-                return UniTask.FromResult(new PvpWrite(state.Touch(Today), write));
-            }).Forget();
+            Run.HoldCastle(json, round, trophies);
         }
 
-        /// <summary>대결 기록을 알리고 서버에 남기며 도전의 승·패를 세고, 도전이 끝났으면 RP를 정산한다 (실패해도 게임은 계속된다).</summary>
+        /// <summary>내 배치를 올리는 쓰기 JSON을 만든다.</summary>
+        /// <param name="json">배치 JSON</param>
+        /// <param name="round">판 번호</param>
+        /// <param name="trophies">트로피 수</param>
+        /// <returns>쓰기 JSON</returns>
+        private static string ToCastleWrite(string json, int round, int trophies)
+        {
+            CastleEntry entry = new CastleEntry(auth.UserId, Nickname, Application.version, round, trophies, (float)random.NextDouble(), json, RankServer.Mine?.Tier);
+            return FirestoreFormat.ToCastleWrite(store.Name(FirestoreFormat.COLLECTION, FirestoreFormat.CastleId(entry)), entry);
+        }
+
+        /// <summary>대결 기록을 알리고 맡아 둔 배치와 함께 서버에 남기며 도전의 승·패를 세고, 도전이 끝났으면 RP를 정산한다 (실패해도 게임은 계속된다).</summary>
         /// <param name="record">대결 기록</param>
         public static void RecordDuel(DuelRecord record)
         {
@@ -198,12 +205,19 @@ namespace Pvp
             string name = store.Name(FirestoreFormat.DUEL_COLLECTION, Guid.NewGuid().ToString("N"));   // 다시 보내도 같은 기록이 두 번 쌓이지 않게 먼저 정한다
             PvpRun current = Run;
             string opponentId = current.OpponentId;
+            (string castleJson, int castleRound, int castleTrophies) = (current.CastleJson, current.CastleRound, current.CastleTrophies);
+            current.HoldCastle("", 0, 0);
             UniTask.Void(async () =>
             {
                 bool isSent = await Writer.Enqueue(state =>
                 {
                     PlayerState next = current.IsRanked ? state.AddResult(Today, RankServer.Season, record.Won, record.Lost) : state.Touch(Today);
-                    return UniTask.FromResult(new PvpWrite(next, FirestoreFormat.ToDuelWrite(name, record, auth.UserId, opponentId, Application.version)));
+                    List<string> writes = new List<string> { FirestoreFormat.ToDuelWrite(name, record, auth.UserId, opponentId, Application.version) };
+                    if (!string.IsNullOrEmpty(castleJson))
+                    {
+                        writes.Add(ToCastleWrite(castleJson, castleRound, castleTrophies));
+                    }
+                    return UniTask.FromResult(new PvpWrite(next, writes.ToArray()));
                 });
                 if (current.IsRanked && !isSent)
                 {
