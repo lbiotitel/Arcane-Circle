@@ -32,23 +32,6 @@ MonoBehaviour:
   hp: 30
   stats: []
   passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631280828
   - area: 5
     kinds: 08000000
     tags: 
@@ -79,10 +62,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631280828
-      type: {class: AimPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        aim: 4
     - rid: 5861278367140282491
       type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:

@@ -230,8 +230,8 @@ namespace CastleSystem
             if (!data.IsPlank) text.Append($"\n성벽 체력 +{data.Hp:0}");
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
-            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
-            foreach (TriggerAbility ability in data.Abilities) text.Append($"\n{AbilityText.Line(ability, data)}");
+            foreach (PassiveAbility passive in data.AllPassives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
+            foreach (TriggerAbility ability in data.AllAbilities) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }
 

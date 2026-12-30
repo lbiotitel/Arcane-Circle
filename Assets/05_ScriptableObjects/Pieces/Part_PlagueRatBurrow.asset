@@ -35,83 +35,7 @@ MonoBehaviour:
   hp: 25
   stats: []
   passives: []
-  abilities:
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 4
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278071001448768
-  - trigger: 3
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278071001448769
+  abilities: []
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -123,38 +47,4 @@ MonoBehaviour:
   reinforceGap: 8
   references:
     version: 2
-    RefIds:
-    - rid: 5861278071001448768
-      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        status: 6
-        place: 0
-        burnMultiplier: 0.1
-        duration: 0
-        pick: 0
-        stacks: 1
-    - rid: 5861278071001448769
-      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        status: 6
-        place: 1
-        burnMultiplier: 0.1
-        duration: 0
-        pick: 0
-        stacks: 1
+    RefIds: []

@@ -30,25 +30,7 @@ MonoBehaviour:
   stars: []
   hp: 25
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631281120
-    - rid: 5861278334631281121
+  passives: []
   abilities: []
   roundGold: 0
   goldEvery: 1
@@ -61,19 +43,4 @@ MonoBehaviour:
   reinforceGap: 10
   references:
     version: 2
-    RefIds:
-    - rid: 5861278334631281120
-      type: {class: AimPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        aim: 16
-    - rid: 5861278334631281121
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        condition: 7
-        status: 0
-        count: 1
-        stat:
-          type: 7
-          modType: 1
-          value: 0.5
-        max: 0
+    RefIds: []

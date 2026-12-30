@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using Stats;
@@ -13,6 +14,9 @@ namespace UISystem
         private const string NO_ICON = "<space=1.5em>";   // 아이콘 없는 능력치 이름을 다른 줄과 맞추는 빈칸
         private const string NUMBER_COLOR = "#FFD54A";    // 수치 강조색
         private const string CHANGED_COLOR = "#5CE08A";   // 배율로 달라진 수치 색
+        private const string SKILL_CONDITION_COLOR = "#F2C240";   // 스킬 조건 색
+        private const string ALWAYS = "항상";            // 조건 없이 켜져 있는 패시브의 머리글
+        private const string HERE = "이곳 ";             // 병사 툴팁에서는 빼는 막사 쪽 표현
         private static readonly Regex numbers = new Regex(@"[+\-×]?\d+(?:\.\d+)?(?:%|배)?(?!칸)");   // "8칸" 같은 범위 이름은 뺀다
 
         #region 툴팁 칸 만들기
@@ -24,7 +28,7 @@ namespace UISystem
         {
             List<TooltipBlock> blocks = Effects(data);
             if (!data.IsPlank) blocks.Add(BaseStats(data));
-            if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) blocks.Add(UnitStats(barracks.UnitData, unit));
+            if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) AddUnit(blocks, barracks.UnitData, unit, data, null, null);
             AddKeywords(blocks, data);
             return blocks;
         }
@@ -39,7 +43,7 @@ namespace UISystem
             EffectAccount account = layout.EffectBank.Of(part);
             List<TooltipBlock> blocks = Effects(part.Data, account, layout.Board);
             if (!part.Data.IsPlank) blocks.Add(CombatStats(account, combat));
-            if (account.UnitData != null && combat != null) blocks.Add(UnitStats(account.UnitData, combat));
+            if (account.UnitData != null && combat != null) AddUnit(blocks, account.UnitData, combat, part.Data, account, layout.Board);
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
             AddKeywords(blocks, part.Data, account.Power);
@@ -54,7 +58,7 @@ namespace UISystem
             return data.IsTower ? EquipmentText.TypeName(data) : $"{GradeStyle.GetName(data.Grade)} · {EquipmentText.TypeName(data)}";
         }
 
-        /// <summary>주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다 (놓인 기물이면 배율·개수·누적을 계산한 지금 값).</summary>
+        /// <summary>기물이 주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다 (놓인 기물이면 배율·개수·누적을 계산한 지금 값).</summary>
         /// <param name="data">기물</param>
         /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
         /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
@@ -64,26 +68,75 @@ namespace UISystem
             double power = account?.Power ?? 1d;
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             if (data.IsPlank) AddLine(groups, string.Empty, "성 바닥을 넓힌다");
-            if (data is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) AddLine(groups, "소환한 병사", Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
             foreach (StatModifier stat in data.Stats) AddLine(groups, "성 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
             if (data.RoundGold > 0f) AddLine(groups, "매 판", Highlight($"골드 +{data.RoundGold:0}"));
-            foreach (PassiveAbility passive in data.Passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), Compare(scale => board != null ? passive.DescribeNow(effect, scale, board, account.Part) : passive.Describe(effect, scale), power));
-            foreach (TriggerAbility ability in data.Abilities) AddLine(groups, AbilityText.Condition(ability, account), Compare(scale => AbilityText.ShortEffect(ability, data, scale), power));
-            if (!data.IsPlank && groups.Count == 0 && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
+            AddAbilities(groups, data.Passives, data.Abilities, data, account, board);
+            if (!data.IsPlank && groups.Count == 0 && !data.AllPassives.Any() && !data.AllAbilities.Any() && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
             foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(string.Join("\n", lines))));
             return blocks;
         }
 
-        /// <summary>효과에 나온 아이콘·상태이상·낱말의 설명 구역을 더한다.</summary>
+        /// <summary>병사의 능력치와 스킬, 스킬에 나온 낱말의 설명 구역을 더한다.</summary>
+        /// <param name="blocks">지금까지 만든 구역</param>
+        /// <param name="unitData">병사</param>
+        /// <param name="stats">병사 스탯</param>
+        /// <param name="data">병사를 내보내는 기물</param>
+        /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
+        /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
+        private static void AddUnit(List<TooltipBlock> blocks, UnitData unitData, StatContainer stats, PieceData data, EffectAccount account, CastleBoard board)
+        {
+            blocks.Add(UnitStats(unitData, stats));
+            string skills = Skills(unitData, data, account, board);
+            if (skills.Length == 0) return;
+            blocks.Add(new TooltipBlock(ETooltipBlock.Skill, "스킬", skills));
+            string keywords = KeywordText.Explain(skills, Statuses(unitData.Abilities, account?.Power ?? 1d));
+            if (keywords.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Skill, string.Empty, keywords));
+        }
+
+        /// <summary>병사가 가진 스킬을 조건과 하는 일로 쓴다 (늘 켜진 스킬은 조건을 빼고 쓴다).</summary>
+        /// <param name="unitData">병사</param>
+        /// <param name="data">병사를 내보내는 기물</param>
+        /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
+        /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
+        /// <returns>예: "첫 공격 피해 +100%", 스킬이 없으면 빈 글</returns>
+        public static string Skills(UnitData unitData, PieceData data, EffectAccount account = null, CastleBoard board = null)
+        {
+            List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
+            foreach (StatModifier stat in unitData.StatModifiers) AddLine(groups, ALWAYS, Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
+            AddAbilities(groups, unitData.Passives, unitData.Abilities, data, account, board);
+            List<string> texts = new List<string>();
+            foreach ((string header, List<string> lines) in groups)
+            {
+                if (header != ALWAYS) texts.Add($"<color={SKILL_CONDITION_COLOR}>{header.Replace(HERE, string.Empty)}</color>");
+                texts.AddRange(lines);
+            }
+            return KeywordText.WithIcons(string.Join("\n", texts));
+        }
+
+        /// <summary>패시브와 능력을 조건마다 묶어 더한다.</summary>
+        /// <param name="groups">조건 묶음 목록</param>
+        /// <param name="passives">패시브</param>
+        /// <param name="abilities">능력</param>
+        /// <param name="data">패시브와 능력을 쓰는 기물</param>
+        /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
+        /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
+        private static void AddAbilities(List<(string header, List<string> lines)> groups, IReadOnlyList<PassiveAbility> passives, IReadOnlyList<TriggerAbility> abilities, PieceData data, EffectAccount account, CastleBoard board)
+        {
+            double power = account?.Power ?? 1d;
+            foreach (PassiveAbility passive in passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), Compare(scale => board != null ? passive.DescribeNow(effect, scale, board, account.Part) : passive.Describe(effect, scale), power));
+            foreach (TriggerAbility ability in abilities) AddLine(groups, AbilityText.Condition(ability, account), Compare(scale => AbilityText.ShortEffect(ability, data, scale), power));
+        }
+
+        /// <summary>효과에 나온 아이콘·상태이상·낱말의 설명 구역을 더한다 (병사 쪽은 따로 설명한다).</summary>
         /// <param name="blocks">지금까지 만든 구역</param>
         /// <param name="data">기물</param>
         /// <param name="power">수치 배율</param>
         private static void AddKeywords(List<TooltipBlock> blocks, PieceData data, double power = 1d)
         {
             string shown = string.Empty;
-            foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat && block.Kind != ETooltipBlock.Unit) shown += $"{block.Title}\n{block.Body}\n";
-            string text = KeywordText.Explain(shown, Statuses(data, power));
+            foreach (TooltipBlock block in blocks) if (block.Kind != ETooltipBlock.Stat && block.Kind < ETooltipBlock.Unit) shown += $"{block.Title}\n{block.Body}\n";
+            string text = KeywordText.Explain(shown, Statuses(data.Abilities, power));
             if (text.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Keyword, string.Empty, text));
         }
 
@@ -243,13 +296,13 @@ namespace UISystem
         #region 상태이상과 받은 효과
 
         /// <summary>능력이 거는 상태이상마다 설명 한 줄을 쓴다.</summary>
-        /// <param name="data">기물</param>
+        /// <param name="abilities">기물이나 병사의 능력</param>
         /// <param name="power">수치 배율</param>
         /// <returns>예: "화상: 초당 피해 40%", 없으면 빈 글</returns>
-        public static string Statuses(PieceData data, double power = 1d)
+        public static string Statuses(IReadOnlyList<TriggerAbility> abilities, double power = 1d)
         {
             List<string> lines = new List<string>();
-            foreach (TriggerAbility ability in data.Abilities)
+            foreach (TriggerAbility ability in abilities)
             {
                 foreach (TriggerEffect effect in ability.Effects)
                 {
@@ -284,7 +337,7 @@ namespace UISystem
             foreach (PlacedPart giver in layout.Placed)
             {
                 if (giver == part) continue;
-                foreach (TriggerAbility ability in giver.Data.Abilities)
+                foreach (TriggerAbility ability in giver.Data.AllAbilities)
                 {
                     if (!Receives(layout.Board, giver, part, ability)) continue;
                     string line = AbilityText.ReceivedLine(ability, layout.EffectBank.Of(giver));

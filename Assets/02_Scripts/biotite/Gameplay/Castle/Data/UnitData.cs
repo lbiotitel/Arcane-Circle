@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 병사 하나의 데이터: 모습, 스탯, 기본 공격 (막사는 이 병사를 몇 명 내보낼지만 정한다)
+    // 병사 하나의 데이터: 모습, 스탯, 기본 공격, 스킬 (막사는 이 병사를 몇 명 내보낼지만 정한다)
     [CreateAssetMenu(fileName = "NewUnit", menuName = "Castle/Unit")]
     public class UnitData : ScriptableObject
     {
@@ -20,6 +20,9 @@ namespace CastleSystem
         [SerializeField] private StatBlock stats = new StatBlock();   // 병사 스탯 시트의 값, 빠진 스탯은 공용 기본값
         [SerializeField] private List<StatModifier> statModifiers = new List<StatModifier>();   // 늘 걸려 있는 보정 (예: 최대 체력 +60%)
 
+        [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 켜져 있는 스킬 (예: 첫 공격 피해 +100%)
+        [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 조건이 맞으면 쓰는 스킬 (예: 쓰러지면 폭발)
+
         public RuntimeAnimatorController Animator => animator;
         public Sprite Icon => icon;
         public float Scale => scale;
@@ -30,6 +33,8 @@ namespace CastleSystem
 
         public StatBlock Stats => stats;
         public IReadOnlyList<StatModifier> StatModifiers => statModifiers;
+        public IReadOnlyList<PassiveAbility> Passives => passives;
+        public IReadOnlyList<TriggerAbility> Abilities => abilities;
         public float Range => (float)stats.GetBaseValue(EStatType.AttackRange);   // 공격 거리 (m)
     }
 }

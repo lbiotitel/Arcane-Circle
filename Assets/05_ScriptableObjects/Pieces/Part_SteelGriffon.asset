@@ -32,24 +32,7 @@ MonoBehaviour:
   stars: []
   hp: 50
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278118620168838
+  passives: []
   abilities:
   - trigger: 1
     isForReinforced: 0
@@ -125,14 +108,3 @@ MonoBehaviour:
         isFlying: 0
         protectTime: 0
         landingDamage: 0
-    - rid: 5861278118620168838
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 39
-          modType: 2
-          value: -0.3
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0

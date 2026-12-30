@@ -304,8 +304,8 @@ namespace PieceEditor
             if (selected is BarracksPieceData barracks) DrawRow("한 번에 나오는 병사 수", $"{barracks.SquadSize}");
             if (selected is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) EditorGUILayout.LabelField($"병사 {EquipmentText.Line(stat)}", EditorStyles.wordWrappedLabel);
             foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
-            foreach (TriggerAbility ability in selected.Abilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PassiveAbility passive in selected.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect != null) EditorGUILayout.LabelField($"{passive.Header()}: {passive.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
+            foreach (TriggerAbility ability in selected.AllAbilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
+            foreach (PassiveAbility passive in selected.AllPassives) foreach (PassiveEffect effect in passive.Effects) if (effect != null) EditorGUILayout.LabelField($"{passive.Header()}: {passive.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
         }
 
         /// <summary>표 한 줄을 그린다.</summary>
@@ -500,11 +500,24 @@ namespace PieceEditor
         /// <returns>폭발 효과가 있는지</returns>
         private bool FindBlast(out GameObject prefab, out float scale, out float radius)
         {
+            if (FindBlast(serialized, out prefab, out scale, out radius)) return true;
+            if (!(selected is BarracksPieceData { UnitData: UnitData unit })) return false;
+            using SerializedObject unitSerialized = new SerializedObject(unit);
+            return FindBlast(unitSerialized, out prefab, out scale, out radius);
+        }
+
+        /// <summary>기물이나 병사 데이터의 능력 중 첫 폭발 효과를 찾는다.</summary>
+        /// <param name="source">능력을 가진 데이터</param>
+        /// <param name="prefab">폭발 VFX 프리팹</param>
+        /// <param name="scale">VFX 크기 배율</param>
+        /// <param name="radius">폭발 반경 (m)</param>
+        /// <returns>폭발 효과가 있는지</returns>
+        private static bool FindBlast(SerializedObject source, out GameObject prefab, out float scale, out float radius)
+        {
             prefab = null;
             scale = 1f;
             radius = 0f;
-            SerializedProperty property = serialized.FindProperty("abilities");
-            if (property == null) return false;
+            SerializedProperty property = source.FindProperty("abilities");
             SerializedProperty end = property.GetEndProperty();
             for (bool enter = true; property.Next(enter) && !SerializedProperty.EqualContents(property, end); enter = true)
             {

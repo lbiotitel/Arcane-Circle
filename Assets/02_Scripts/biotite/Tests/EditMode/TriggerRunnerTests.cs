@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Combat;
 using Items;
@@ -869,6 +870,22 @@ namespace RunSystem.Tests
             Assert.AreEqual(POWER, player.EffectBank.Of(twin).Get(EStatType.HealPower), 0.0001d);
             runner.End();
             Assert.AreEqual(0d, player.EffectBank.Of(twin).Get(EStatType.HealPower), 0.0001d);
+        }
+
+        // 막사가 대결에서 쓰는 능력에는 병사 스킬도 들어간다
+        [Test]
+        public void AllAbilities_UnitSkill_Included()
+        {
+            UnitData unit = ScriptableObject.CreateInstance<UnitData>();
+            created.Add(unit);
+            SetField(unit, "abilities", new List<TriggerAbility> { new TriggerAbility(ETrigger.DuelStart, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect) });
+            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
+            created.Add(camp);
+            Assert.AreEqual(0, camp.AllAbilities.Count());
+            using SerializedObject serialized = new SerializedObject(camp);
+            serialized.FindProperty("unitData").objectReferenceValue = unit;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Assert.AreSame(unit.Abilities[0], camp.AllAbilities.Single());
         }
 
         // 되풀이하는 능력은 바로 한 번, 그 뒤 1초마다 정한 횟수만큼 더 나온다

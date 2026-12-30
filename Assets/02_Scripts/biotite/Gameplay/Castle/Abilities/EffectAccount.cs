@@ -22,7 +22,7 @@ namespace CastleSystem
         public BarracksPieceData UnitPiece => MimicPiece != null ? MimicPiece : Part.Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물, 막사가 아니면 null
         public UnitData UnitData => UnitPiece != null ? UnitPiece.UnitData : null;   // 내보낼 병사, 막사가 아니면 null
 
-        public IReadOnlyList<PassiveAbility> Passives => MimicPiece != null ? MimicPiece.Passives : Part.Data.Passives;   // 지금 쓰는 패시브, 막사를 따라 하면 그 막사의 것
+        public IEnumerable<PassiveAbility> Passives => MimicPiece != null ? MimicPiece.AllPassives : Part.Data.AllPassives;   // 지금 쓰는 패시브와 병사 스킬, 막사를 따라 하면 그 막사의 것
 
         private double hpRate = 1d;   // 패시브·강화로 곱해진 최대 체력 배율
         private double hpBonus;       // 패시브·강화로 더해진 최대 체력

@@ -52,6 +52,8 @@ namespace CastleSystem
         public IReadOnlyList<StatModifier> Stats => stats;
         public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
+        public virtual IEnumerable<PassiveAbility> AllPassives => passives;     // 대결에서 쓰는 패시브, 막사는 병사 스킬까지
+        public virtual IEnumerable<TriggerAbility> AllAbilities => abilities;   // 대결에서 쓰는 능력, 막사는 병사 스킬까지
         public float RoundGold => roundGold;
         public bool IsGoldOnWin => isGoldOnWin;
         public int GoldEvery => Mathf.Max(1, goldEvery);
@@ -73,8 +75,8 @@ namespace CastleSystem
         public bool CountsRounds()
         {
             if (GoldEvery > 1) return true;   // 몇 판마다 골드를 주는지 세어야 한다
-            foreach (PassiveAbility passive in Passives) if (passive.IsRoundCounted) return true;
-            foreach (TriggerAbility ability in Abilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
+            foreach (PassiveAbility passive in AllPassives) if (passive.IsRoundCounted) return true;
+            foreach (TriggerAbility ability in AllAbilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
             return false;
         }
 

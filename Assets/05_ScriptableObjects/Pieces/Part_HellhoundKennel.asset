@@ -31,63 +31,8 @@ MonoBehaviour:
   stars: []
   hp: 30
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278118620168740
-  abilities:
-  - trigger: 4
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 4
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 3
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278098295095453
+  passives: []
+  abilities: []
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -99,32 +44,4 @@ MonoBehaviour:
   reinforceGap: 9
   references:
     version: 2
-    RefIds:
-    - rid: 5861278098295095453
-      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        status: 0
-        place: 0
-        burnMultiplier: 0.4
-        duration: 0
-        pick: 0
-        stacks: 1
-    - rid: 5861278118620168740
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 19
-          modType: 1
-          value: 0.3
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
+    RefIds: []

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using EditorTools.Voxel;
 using Stats;
@@ -132,7 +133,7 @@ namespace EditorTools.PieceSheet
             if (row.Stars != null) SetList(serialized.FindProperty("stars"), row.Stars.Count, (element, i) => element.vector2IntValue = row.Stars[i]);
             if (stats.Hp.HasValue) serialized.FindProperty("hp").floatValue = stats.Hp.Value;
             if (row.Flavor.Length > 0) serialized.FindProperty("flavor").stringValue = row.Flavor;
-            if (piece.Abilities.Count == 0 && piece.Passives.Count == 0) serialized.FindProperty("description").stringValue = row.Effect;
+            if (!piece.AllAbilities.Any() && !piece.AllPassives.Any()) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else if (row.Kind != EPieceKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
             PieceData sample = FindSample(samples, row.Faction, piece.GetType(), null);

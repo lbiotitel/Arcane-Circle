@@ -41,23 +41,6 @@ MonoBehaviour:
     isDuplicatesOnly: 0
     isPriciestOnly: 0
     per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631281052
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
       source: 3
       kind: 8
       tag: 0
@@ -80,17 +63,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281052
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        condition: 7
-        status: 0
-        count: 1
-        stat:
-          type: 7
-          modType: 1
-          value: 1
-        max: 0
     - rid: 5861278334631281053
       type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
       data:

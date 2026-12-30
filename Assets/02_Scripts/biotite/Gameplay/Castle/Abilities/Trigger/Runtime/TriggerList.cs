@@ -14,13 +14,13 @@ namespace CastleSystem
         public int Count => abilities.Count;
         public RunningTrigger this[int index] => abilities[index];
 
-        /// <summary>한쪽의 종족 특성과 놓인 기물의 능력을 모은다.</summary>
+        /// <summary>한쪽의 종족 특성과 놓인 기물의 능력, 막사의 병사 스킬을 모은다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
         public void AddTeam(DuelTeam team)
         {
             if (team.Traits != null) foreach (TriggerAbility trait in team.Traits) Add(team, null, trait, 1d);
             foreach (PlacedPart part in team.Layout.Placed)
-                foreach (TriggerAbility ability in part.Data.Abilities) Add(team, part, ability, team.Layout.EffectBank.Of(part).Power);
+                foreach (TriggerAbility ability in part.Data.AllAbilities) Add(team, part, ability, team.Layout.EffectBank.Of(part).Power);
         }
 
         /// <summary>막사마다 등급이 높은 기물 셋까지만 행동 효과를 붙인다 (등급이 같으면 먼저 놓은 것부터).</summary>
@@ -51,7 +51,7 @@ namespace CastleSystem
         public void Inherit(DuelTeam team, PlacedPart owner, PlacedPart from, double multiplier)
         {
             double scale = team.Layout.EffectBank.Of(from).Power * multiplier;
-            foreach (TriggerAbility ability in from.Data.Abilities) Add(team, owner, ability, scale);
+            foreach (TriggerAbility ability in from.Data.AllAbilities) Add(team, owner, ability, scale);
         }
 
         /// <summary>그 편의 그 종류 기물이 가진 "N번마다" 능력의 횟수를 채운다.</summary>

@@ -70,3 +70,36 @@ MonoBehaviour:
   - type: 19
     modType: 1
     value: 0.2
+  passives:
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278367140282598
+  abilities: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278367140282598
+      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        condition: 7
+        status: 0
+        count: 1
+        stat:
+          type: 7
+          modType: 1
+          value: 0.5
+        max: 0

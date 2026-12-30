@@ -70,3 +70,87 @@ MonoBehaviour:
   - type: 36
     modType: 0
     value: 0.2
+  passives:
+  - area: 4
+    kinds: 
+    tags: 
+    grades: 
+    nameKey: 
+    isDuplicatesOnly: 0
+    isPriciestOnly: 0
+    per:
+      source: 0
+      kind: 0
+      tag: 0
+      status: 0
+      nameKey: 
+      unit: 0
+      max: 0
+    effects:
+    - rid: 5861278367140282661
+  abilities:
+  - trigger: 1
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278367140282662
+  references:
+    version: 2
+    RefIds:
+    - rid: 5861278367140282661
+      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
+      data:
+        condition: 7
+        status: 0
+        count: 1
+        stat:
+          type: 8
+          modType: 0
+          value: 1
+        max: 0
+    - rid: 5861278367140282662
+      type: {class: PushEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        distance: 2.5
+        isDash: 1

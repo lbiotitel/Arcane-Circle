@@ -67,3 +67,164 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
+  passives: []
+  abilities:
+  - trigger: 33
+    isForReinforced: 1
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 5861278367140282610
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5861278367140282610
+      type: {class: DiceEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        perPip:
+          rid: -2
+        lowest:
+          rid: -2
+        highest:
+          rid: -2
+        faces:
+        - rid: 5861278367140282611
+        - rid: 5861278367140282612
+        - rid: 5861278367140282613
+        - rid: 5861278367140282614
+        - rid: 5861278367140282615
+        - rid: 5861278367140282616
+        isPerReceiver: 1
+        count: 1
+        sumAtLeast: 0
+        sumEffect:
+          rid: -2
+        tripleEffect:
+          rid: -2
+        tripleRepeat: 1
+    - rid: 5861278367140282611
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: -0.5
+        size: -0.2
+        max: 0
+    - rid: 5861278367140282612
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 0
+        size: 0
+        max: 0
+    - rid: 5861278367140282613
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 0.4
+        size: 0.1
+        max: 0
+    - rid: 5861278367140282614
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 0.8
+        size: 0.2
+        max: 0
+    - rid: 5861278367140282615
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 1.3
+        size: 0.3
+        max: 0
+    - rid: 5861278367140282616
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          tag: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 2
+        size: 0.5
+        max: 0

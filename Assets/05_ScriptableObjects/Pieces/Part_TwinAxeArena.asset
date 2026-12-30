@@ -35,24 +35,7 @@ MonoBehaviour:
   stars: []
   hp: 50
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278146661712024
+  passives: []
   abilities: []
   roundGold: 0
   goldEvery: 1
@@ -65,8 +48,4 @@ MonoBehaviour:
   reinforceGap: 12
   references:
     version: 2
-    RefIds:
-    - rid: 5861278146661712024
-      type: {class: SurviveOncePassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        bonus: 1
+    RefIds: []

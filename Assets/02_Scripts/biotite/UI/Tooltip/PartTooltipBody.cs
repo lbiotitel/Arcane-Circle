@@ -33,7 +33,7 @@ namespace UISystem
         /// <summary>기물의 머리글·구역·태그를 그린다.</summary>
         /// <param name="account">기물의 효과 통장, 아직 안 놓은 기물이면 빈 통장</param>
         /// <param name="sub">이름 아래 한 줄</param>
-        /// <param name="blocks">구역 글, 아이콘 설명은 맨 뒤 (병사 구역은 옆 상자에 그린다)</param>
+        /// <param name="blocks">구역 글, 아이콘 설명은 맨 뒤 (병사 능력치와 스킬은 옆 상자에 그린다)</param>
         public void Show(EffectAccount account, string sub, IReadOnlyList<TooltipBlock> blocks)
         {
             PieceData data = account.Part.Data;
@@ -42,9 +42,9 @@ namespace UISystem
             subText.text = sub;
             shapeView.Show(account);
             header.minHeight = ((RectTransform)shapeView.transform).sizeDelta.y + HEADER_PADDING;
-            ShowSections(blocks.Where(block => block.Kind != ETooltipBlock.Unit).ToList());
+            ShowSections(blocks.Where(block => block.Kind < ETooltipBlock.Unit).ToList());
             ShowTags(data.Tags);
-            sidePanel.Show(data, blocks.Where(block => block.Kind == ETooltipBlock.Unit).ToList());
+            sidePanel.Show(data, blocks.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
         }
 
         /// <summary>옆 상자를 본문의 왼쪽이나 오른쪽에 붙인다.</summary>

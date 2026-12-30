@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CastleSystem
@@ -13,6 +15,9 @@ namespace CastleSystem
         public UnitData UnitData => unitData;
         public int SquadSize => unitSquad;
         public float ReinforceGap => reinforceGap;
+
+        public override IEnumerable<PassiveAbility> AllPassives => unitData != null ? Passives.Concat(unitData.Passives) : Passives;
+        public override IEnumerable<TriggerAbility> AllAbilities => unitData != null ? Abilities.Concat(unitData.Abilities) : Abilities;
 
         /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
         /// <param name="body">기물의 몸</param>

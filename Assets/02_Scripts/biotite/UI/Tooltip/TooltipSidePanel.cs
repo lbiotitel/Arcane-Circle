@@ -9,7 +9,8 @@ namespace UISystem
     {
         private const float GAP = 8f;   // 툴팁과 상자 사이 (UI 단위)
 
-        [SerializeField] private TooltipSection unitSection;     // 막사가 부르는 병사
+        [SerializeField] private TooltipSection[] unitSections;   // 막사가 부르는 병사의 능력치·스킬·스킬 설명
+
         [SerializeField] private TooltipSection fusionSection;   // 이 기물이 재료인 조합
         [SerializeField] private TooltipSection sourceSection;   // 이 기물이 결과인 조합
 
@@ -17,15 +18,18 @@ namespace UISystem
 
         /// <summary>병사와 조합을 그리고 하나도 없으면 상자를 끈다.</summary>
         /// <param name="data">기물</param>
-        /// <param name="units">병사 구역, 막사가 아니면 빈 목록</param>
+        /// <param name="units">병사 능력치·스킬 구역, 막사가 아니면 빈 목록</param>
         public void Show(PieceData data, IReadOnlyList<TooltipBlock> units)
         {
             IReadOnlyList<FusionRecipe> recipes = Managers.Resource.TryGet(Defines.Resource.Data.FUSION_TABLE, out FusionTable table) ? table.Recipes : System.Array.Empty<FusionRecipe>();
             string fusions = PartTooltipText.Fusions(data, recipes);
             string sources = PartTooltipText.Sources(data, recipes);
             gameObject.SetActive(units.Count > 0 || fusions.Length > 0 || sources.Length > 0);
-            if (units.Count > 0) unitSection.Show(units[0]);
-            else unitSection.gameObject.SetActive(false);
+            for (int i = 0; i < unitSections.Length; i++)
+            {
+                if (i < units.Count) unitSections[i].Show(units[i]);
+                else unitSections[i].gameObject.SetActive(false);
+            }
             ShowSection(fusionSection, "합체", fusions);
             ShowSection(sourceSection, "만드는 법", sources);
         }
