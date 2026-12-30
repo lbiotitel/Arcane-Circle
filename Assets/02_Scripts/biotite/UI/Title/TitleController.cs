@@ -21,6 +21,7 @@ public class TitleController : MonoBehaviour
     private EScene runScene = EScene.RunScene;   // 종족과 계약하면 갈 씬, 누른 모드 버튼이 정한다
 
     [SerializeField] private FactionSelectUI factionSelect;
+    [SerializeField] private GameObject feeLabel;   // 종족 선택의 참가비 글, RP가 있는 도전 모드에서만 보인다
     [SerializeField] private PieceBookUI pieceBook;
     [SerializeField] private TitleBackdrop backdrop;
     private bool bookLoading;   // 도감 기물을 올리는 중인지
@@ -90,6 +91,7 @@ public class TitleController : MonoBehaviour
         if (bookLoading || Managers.Scene.IsTransitioning) return;
         runScene = scene;
         titleFrame.SetActive(false);
+        feeLabel.SetActive(scene == EScene.RunScene);
         factionSelect.Show(Managers.Player.SelectedFaction);
     }
 
