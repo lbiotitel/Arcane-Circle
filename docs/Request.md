@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 게임 이름을 No King Left로 바꿈 (2026-12-30)
+- 내용: 게임 이름(`productName`)을 `Arcane Circle`에서 `No King Left`로, 앱 식별자를 `com.tinyteam.nokingleft`로 바꿨다. (1) Unity가 저장 위치를 게임 이름으로 정하므로, 받은 뒤에는 **옵션·로그인·닉네임·저장한 도전·RP가 모두 처음부터 시작된다**. 옛 계정은 버리기로 했고 값을 옮기지 않는다. 리더보드에 남는 옛 계정을 지울지 정해 달라. (2) `SimBuilder.cs`의 `PRODUCT_NAME`("Arcane Circle Sim")을 새 이름으로 바꿔 달라. (3) 에디터 메뉴가 `Tools/No King Left/`로 옮겨졌다. PC 폴더, GitHub 저장소, Firebase 프로젝트 ID는 그대로다
+- 관련 파일: `hoon/Editor/PvpStats/SimBuilder.cs`, `hoon/Pvp/`, `ProjectSettings/ProjectSettings.asset`
+
 ### [hoon → biotite] 저장·이어하기를 넣으며 biotite 파일을 고침 (2026-12-30)
 - 내용: hoon 사용자 승인으로 biotite 파일 10개와 타이틀 씬을 직접 고쳤다. 이 파일을 작업 중이면 먼저 main을 받아 달라. (1) `RunRecord`·`RunDeck`·`RunShop`·`CastleLayout`에 저장한 값으로 되돌리는 `Restore`, `StoredPart`에 생성자를 더했다. (2) `RunnerController`는 새 도전이면 지난 골드를 비우고, 이어하는 도전이면 되살린다. (3) `PrepState`·`ResultState`가 `context.Saver`로 저장한다. (4) 타이틀 메뉴 버튼을 `Menu`(VerticalLayoutGroup) 아래로 묶고 「이어하기」를 더했다. **앞으로 판이 바뀌어도 남아야 하는 값을 새로 만들면 `hoon/Save/RunSave.cs`에도 넣어야 이어할 때 사라지지 않으니 알려 달라.** 또 게임 버전을 0.2.0으로 올려, 같은 버전끼리만 매칭된다
 - 관련 파일: `hoon/Save/`, `biotite/Gameplay/Run/`, `biotite/Gameplay/Castle/Layout/CastleLayout.cs`, `biotite/UI/Title/TitleController.cs`, `01_Scenes/Title.unity`

@@ -25,7 +25,7 @@ namespace EditorTools.PieceSheet
         #region 시트 읽어 오기
 
         /// <summary>시트 CSV를 읽어 피스 데이터에 반영하고 기물 그림을 다시 굽는다.</summary>
-        [MenuItem("Tools/Arcane Circle/Import Piece Sheet")]
+        [MenuItem("Tools/No King Left/Import Piece Sheet")]
         public static void Import()
         {
             List<string> warnings = new List<string>();

@@ -28,7 +28,7 @@ namespace EditorTools.PieceSheet
         };
 
         /// <summary>시트 CSV를 읽어 막사 병사 스탯에 반영한다.</summary>
-        [MenuItem("Tools/Arcane Circle/Import Unit Sheet")]
+        [MenuItem("Tools/No King Left/Import Unit Sheet")]
         public static void Import()
         {
             List<List<string>> table = PieceSheetRow.ReadCsv(File.ReadAllText(CSV_PATH));

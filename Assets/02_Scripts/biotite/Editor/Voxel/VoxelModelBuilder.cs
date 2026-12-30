@@ -31,7 +31,7 @@ namespace EditorTools.Voxel
         #region 모형 굽기
 
         /// <summary>모든 복셀 모형을 다시 굽는다.</summary>
-        [MenuItem("Tools/Arcane Circle/Voxel/Bake All Models")]
+        [MenuItem("Tools/No King Left/Voxel/Bake All Models")]
         public static void BakeAll()
         {
             VoxelPalette palette = VoxelPalette.Parse(File.ReadAllText(PALETTE_PATH));
@@ -51,7 +51,7 @@ namespace EditorTools.Voxel
         }
 
         /// <summary>배경 소품만 다시 굽는다, 기물 모형과 팔레트는 건드리지 않는다.</summary>
-        [MenuItem("Tools/Arcane Circle/Voxel/Bake Props")]
+        [MenuItem("Tools/No King Left/Voxel/Bake Props")]
         public static void BakeProps()
         {
             VoxelPalette palette = VoxelPalette.Parse(File.ReadAllText(PROP_PALETTE_PATH));

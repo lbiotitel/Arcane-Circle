@@ -48,7 +48,7 @@ namespace PieceEditor
         #region 창 열기와 저장
 
         /// <summary>적 배치 에디터 창을 연다.</summary>
-        [MenuItem("Tools/Arcane Circle/Enemy Castle Editor")]
+        [MenuItem("Tools/No King Left/Enemy Castle Editor")]
         private static void Open()
         {
             GetWindow<EnemyCastleWindow>("Enemy Castle Editor").minSize = new Vector2(980f, 620f);
