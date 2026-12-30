@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 기물에 걸린 상태이상의 파티클을 걸리면 켜고 풀리면 끈다
+    // 기물에 걸린 상태이상의 파티클을 걸리면 켜고 풀리면 끈다 (남의 대결을 볼 때는 받은 대로 켜고 끈다)
     public class PartStatusVfx : MonoBehaviour
     {
         private PartBody body;
@@ -35,7 +35,7 @@ namespace CastleSystem
 
         /// <summary>파티클을 기물 바닥 크기에 맞춰 켜고, 칸이 많으면 그만큼 많이 낸다.</summary>
         /// <param name="data">걸린 상태이상</param>
-        private void Play(StatusData data)
+        public void Play(StatusData data)
         {
             if (data.VfxPrefab == null) return;
             ParticleSystem vfx = Instantiate(data.VfxPrefab, transform);
@@ -47,7 +47,7 @@ namespace CastleSystem
 
         /// <summary>새로 내보내기를 멈춘다 (남은 알갱이가 사라지면 프리팹 설정대로 스스로 없어진다).</summary>
         /// <param name="data">풀린 상태이상</param>
-        private void Stop(StatusData data)
+        public void Stop(StatusData data)
         {
             if (playing.Remove(data, out ParticleSystem vfx)) vfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }

@@ -165,7 +165,7 @@ namespace OnlineSystem.Tests
             Assert.AreEqual(flags, read.Units[0].Flags);
         }
 
-        // 발사와 폭발과 스킬은 보냈다 받아도 같고, 뒤집으면 포탑의 편과 자리가 반대가 된다
+        // 발사와 폭발과 스킬과 기물 상태이상은 보냈다 받아도 같고, 뒤집으면 기물의 편과 자리가 반대가 된다
         [Test]
         public void DuelFrame_Events_KeepAndFlip()
         {
@@ -173,9 +173,11 @@ namespace OnlineSystem.Tests
             frame.Shots.Add(new ShotState { Lead = 0.05f, IsTurret = true, Shooter = 515, HasTarget = true, Target = 700 });
             frame.Shots.Add(new ShotState { Lead = 0.02f, Shooter = 12, Aim = new Vector3(8f, 1f, -2f) });
             frame.Blasts.Add(new BlastState { Lead = 0.01f, Look = "Blast_Test", Size = 1.14f, Position = new Vector3(-3f, 0f, 1f) });
+            frame.PieceStatuses.Add(new PieceStatusState { Cell = 515, Status = EStatus.Poison });
             frame.Looks.Add("Skill_Test");
             frame.Skills.Add(new SkillState { Lead = 0.03f, Unit = 701, Look = 0, IsHit = true });
             DuelFrame read = DuelFrame.Read(frame.Write());
+            Assert.AreEqual(frame.PieceStatuses, read.PieceStatuses);
             Assert.AreEqual(701, read.Skills[0].Unit);
             Assert.IsTrue(read.Skills[0].IsHit);
             Assert.AreEqual(0.03f, read.Skills[0].Lead, 0.003f);
@@ -189,6 +191,7 @@ namespace OnlineSystem.Tests
             Assert.AreEqual(1.14f, read.Blasts[0].Size);
             read.Flip();
             Assert.IsTrue(read.Shots[0].IsRightSide);
+            Assert.IsTrue(read.PieceStatuses[0].IsRightSide);
             Assert.AreEqual(-8f, read.Shots[1].Aim.x, 0.01f);
             Assert.AreEqual(3f, read.Blasts[0].Position.x, 0.01f);
         }
