@@ -49,7 +49,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -87,7 +87,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -116,62 +116,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 546035958184781263, guid: 9323b8bce2d6d28439ccfa636876caf0, type: 3}
-  unitAttack: {fileID: 11400000, guid: bc3debafb94c67c478f78b629656f6ea, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 4.599999904632568
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.6000000238418579
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.550000011920929
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.05000000074505806
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 1.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 621
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 1.399999976158142
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 9a32b41305628004f9e94ab45e5f2fdd, type: 2}
   unitSquad: 1
   reinforceGap: 20
-  unitAnimator: {fileID: 22100000, guid: e01e404ea9a1e2d47b87dc515e946ed4, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1.6
-  unitIcon: {fileID: 1884138288255051339, guid: a435d7750ef96484b9e1276574f0521f, type: 3}
   references:
     version: 2
     RefIds:
@@ -204,7 +151,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000}
+        unitData: {fileID: 11400000, guid: 9a32b41305628004f9e94ab45e5f2fdd, type: 2}
         unitName: "\uC545\uB9C8\uACAC"
         count: 1
         size: 1

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf220bce9d1bd64c964bde4a032c79c, type: 3}
+  m_Name: Unit_SkeletonArcher
+  m_EditorClassIdentifier: Game::CastleSystem.UnitData
+  animator: {fileID: 22100000, guid: 3cf4c54cb6053ee43b8deb8a9bc95ddc, type: 2}
+  icon: {fileID: 1423302371, guid: 0727d9753e30edd4c9b03b62d53119fa, type: 3}
+  scale: 1
+  move: 0
+  attackLayer: 0
+  attack: {fileID: 11400000, guid: 738e29deaf64d0546ae8586b2cf8b7fb, type: 2}
+  stats:
+    stats:
+    - type: 6
+      baseValue: 0.4
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.9
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.10000000149011612
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 11.600000381469727
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  statModifiers: []

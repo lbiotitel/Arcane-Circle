@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf220bce9d1bd64c964bde4a032c79c, type: 3}
+  m_Name: Unit_OgreCave
+  m_EditorClassIdentifier: Game::CastleSystem.UnitData
+  animator: {fileID: 22100000, guid: cbc173406d35e074086817ad5bac3d6c, type: 2}
+  icon: {fileID: 19308735, guid: 8eed523952d1aab4bb54334a20673c9b, type: 3}
+  scale: 1.7
+  move: 0
+  attackLayer: 1
+  attack: {fileID: 11400000, guid: 0ec01fd014c5cca498b7c3e7643b615c, type: 2}
+  stats:
+    stats:
+    - type: 6
+      baseValue: 1.350000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 0.6000000238418579
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 1.2000000476837158
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 114.4000015258789
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.399999976158142
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  statModifiers: []

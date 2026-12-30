@@ -47,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -76,62 +76,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 5368957755753584803, guid: 4a82302abee7de9458be74d11afc7494, type: 3}
-  unitAttack: {fileID: 11400000, guid: 4ca0c9ae8e34f5e4fbfdfe0e81dc1463, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.75
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.05000000074505806
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 25.299999237060547
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: e873f1641cab1f3408149482ae0cea87, type: 2}
   unitSquad: 10
   reinforceGap: 11
-  unitAnimator: {fileID: 22100000, guid: 78b8296b74110d04580d090901a1f2c5, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: -593900623045358010, guid: 303da95b5b08cff4ba6abc8eefeada27, type: 3}
   references:
     version: 2
     RefIds:
@@ -147,7 +94,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000}
+        unitData: {fileID: 11400000, guid: e873f1641cab1f3408149482ae0cea87, type: 2}
         unitName: "\uD558\uAE09 \uC545\uB9C8"
         count: 3
         size: 1

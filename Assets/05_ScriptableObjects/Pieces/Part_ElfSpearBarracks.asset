@@ -29,10 +29,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   stars: []
   hp: 30
-  stats:
-  - type: 19
-    modType: 1
-    value: 0.2
+  stats: []
   passives:
   - area: 4
     kinds: 
@@ -67,7 +64,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -105,7 +102,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -134,62 +131,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 409342102845039647, guid: 2e26eaa274d4ad54d8694d7c13ea4d30, type: 3}
-  unitAttack: {fileID: 11400000, guid: e639a2a81841b6441865f3a54461c1f0, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.0800000429153442
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.05000000074505806
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 36.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 7a3b71018fd47cf4a88abe04e0651a61, type: 2}
   unitSquad: 10
   reinforceGap: 9
-  unitAnimator: {fileID: 22100000, guid: adc2b23b7d18e4c4ba59c27a180ca0ef, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: -5946245660376690313, guid: 6fe48d4c227de9d4ab6bbbde78f9c4ba, type: 3}
   references:
     version: 2
     RefIds:

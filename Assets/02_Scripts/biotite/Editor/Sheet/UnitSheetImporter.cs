@@ -9,7 +9,7 @@ using CastleSystem;
 
 namespace EditorTools.PieceSheet
 {
-    // 병사 스탯 시트 CSV로 막사마다 병사 스탯을 쓰고, 평타를 다른 기물과 나눠 쓰면 새 에셋으로 떼어 낸다
+    // 병사 스탯 시트 CSV로 막사가 내보내는 병사 데이터에 스탯을 쓰고, 평타를 다른 기물과 나눠 쓰면 새 에셋으로 떼어 낸다
     public static class UnitSheetImporter
     {
         private const string CSV_PATH = "Assets/04_Data/UnitSheet.csv";
@@ -45,34 +45,40 @@ namespace EditorTools.PieceSheet
                     warnings.Add($"{row[0]}: 막사를 못 찾음");
                     continue;
                 }
-                SerializedObject serialized = new SerializedObject(piece);
-                SerializedProperty list = serialized.FindProperty("unitStats.stats");
+                UnitData unit = piece.UnitData;
+                if (unit == null)
+                {
+                    warnings.Add($"{row[0]}: 병사 데이터가 없음");
+                    continue;
+                }
+                SerializedObject serialized = new SerializedObject(unit);
+                SerializedProperty list = serialized.FindProperty("stats.stats");
                 foreach ((string column, EStatType type) in columns)
                 {
                     int index = header.IndexOf(column);
                     if (index >= 0 && float.TryParse(row[index], out float value)) PieceSheetImporter.SetStat(list, type, value);
                     else warnings.Add($"{row[0]}: '{column}' 값을 못 읽음");
                 }
-                SeparateAttack(serialized, piece, barracks);
+                SeparateAttack(serialized, unit, barracks);
                 serialized.ApplyModifiedPropertiesWithoutUndo();
-                EditorUtility.SetDirty(piece);
+                EditorUtility.SetDirty(unit);
                 updated++;
             }
             AssetDatabase.SaveAssets();
             Debug.Log($"[UnitSheet] 막사 {updated}개 반영{(warnings.Count > 0 ? "\n" + string.Join("\n", warnings) : string.Empty)}");
         }
 
-        /// <summary>평타가 비었거나 다른 막사와 같은 에셋이면 새 에셋으로 복사해 따로 갖게 한다.</summary>
-        /// <param name="serialized">막사 데이터</param>
-        /// <param name="piece">막사</param>
+        /// <summary>평타가 다른 병사와 같은 에셋이면 새 에셋으로 복사해 따로 갖게 한다.</summary>
+        /// <param name="serialized">병사 데이터</param>
+        /// <param name="unit">병사</param>
         /// <param name="all">모든 막사</param>
-        private static void SeparateAttack(SerializedObject serialized, BarracksPieceData piece, List<BarracksPieceData> all)
+        private static void SeparateAttack(SerializedObject serialized, UnitData unit, List<BarracksPieceData> all)
         {
-            SerializedProperty attack = serialized.FindProperty("unitAttack");
+            SerializedProperty attack = serialized.FindProperty("attack");
             BasicAttackSkillData current = (BasicAttackSkillData)attack.objectReferenceValue;
             if (current == null) return;
-            bool shared = all.Any(other => other != piece && other.UnitAttack == current) || !AssetDatabase.GetAssetPath(current).Contains("Unit_");
-            if (shared) attack.objectReferenceValue = SkillAssetCopier.Copy(current, "Unit_" + piece.name.Replace("Part_", string.Empty));
+            bool shared = all.Any(other => other.UnitData != null && other.UnitData != unit && other.UnitData.Attack == current) || !AssetDatabase.GetAssetPath(current).Contains("Unit_");
+            if (shared) attack.objectReferenceValue = SkillAssetCopier.Copy(current, unit.name);
         }
     }
 }

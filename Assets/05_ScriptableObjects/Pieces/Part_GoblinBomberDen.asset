@@ -48,7 +48,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -86,7 +86,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -115,62 +115,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 2214283006976971311, guid: 5728b30963b4d5240921d02bc77fad9c, type: 3}
-  unitAttack: {fileID: 11400000, guid: 081b3077d62fe79478f1096d24ef713d, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.9500000476837158
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.4000000059604645
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 21.600000381469727
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2.200000047683716
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: bd8f8982cacf43847aef77ff3503c8cc, type: 2}
   unitSquad: 10
   reinforceGap: 10
-  unitAnimator: {fileID: 22100000, guid: aa3809c17117b764fb203d975392fcb8, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 0.8
-  unitIcon: {fileID: -2094543583, guid: a29fd49e86e0bbf46ae16c7caad784e4, type: 3}
   references:
     version: 2
     RefIds:

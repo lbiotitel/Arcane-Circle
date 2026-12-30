@@ -52,6 +52,7 @@ MonoBehaviour:
     - rid: 5861278334631280915
   abilities:
   - trigger: 34
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 0
     triggerKinds: 08000000
@@ -65,7 +66,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0

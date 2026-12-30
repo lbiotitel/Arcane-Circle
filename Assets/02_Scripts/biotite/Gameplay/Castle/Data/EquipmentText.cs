@@ -145,8 +145,8 @@ namespace CastleSystem
             {
                 TurretPieceData { Role: ETurretRole.Siege } => "공성 ",
                 TurretPieceData { Role: ETurretRole.AntiUnit } => "대인 ",
-                BarracksPieceData { UnitMove: EUnitMove.Ground } => "지상 ",
-                BarracksPieceData => "공중 ",
+                BarracksPieceData { UnitData: { Move: not EUnitMove.Ground } } => "공중 ",
+                BarracksPieceData => "지상 ",
                 _ => string.Empty,
             };
         }

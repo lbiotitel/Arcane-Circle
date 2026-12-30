@@ -39,6 +39,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 6
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
     triggerKinds: 
@@ -52,7 +53,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -76,6 +77,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278334631280812
   - trigger: 12
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 
@@ -89,7 +91,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0

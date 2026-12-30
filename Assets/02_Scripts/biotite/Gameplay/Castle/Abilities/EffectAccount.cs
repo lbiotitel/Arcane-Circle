@@ -20,6 +20,7 @@ namespace CastleSystem
         public EAim Aim { get; internal set; }                  // 이 기물과 그 병사가 노릴 대상
         public BarracksPieceData MimicPiece { get; set; }       // 이번 대결에 병사를 따라 할 막사 기물, 없으면 null
         public BarracksPieceData UnitPiece => MimicPiece != null ? MimicPiece : Part.Data as BarracksPieceData;   // 내보낼 병사를 가진 막사 기물, 막사가 아니면 null
+        public UnitData UnitData => UnitPiece != null ? UnitPiece.UnitData : null;   // 내보낼 병사, 막사가 아니면 null
 
         public IReadOnlyList<PassiveAbility> Passives => MimicPiece != null ? MimicPiece.Passives : Part.Data.Passives;   // 지금 쓰는 패시브, 막사를 따라 하면 그 막사의 것
 

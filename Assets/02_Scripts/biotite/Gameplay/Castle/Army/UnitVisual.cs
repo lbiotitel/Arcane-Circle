@@ -78,11 +78,11 @@ namespace CastleSystem
             unit.OnSideChanged -= HandleSideChanged;
         }
 
-        /// <summary>병사 그림과 크기를 자기 막사 기물에 맞추고 적이면 외곽선을 두른다 (병사를 준비한 뒤 부른다).</summary>
+        /// <summary>병사 그림과 크기를 자기 병사 데이터에 맞추고 적이면 외곽선을 두른다 (병사를 준비한 뒤 부른다).</summary>
         public void RefreshLook()
         {
-            if (unit.Piece.UnitAnimator != null) animator.runtimeAnimatorController = unit.Piece.UnitAnimator;
-            else if (unit.Piece.UnitIcon != null) ShowStill(unit.Piece.UnitIcon);
+            if (unit.Data.Animator != null) animator.runtimeAnimatorController = unit.Data.Animator;
+            else if (unit.Data.Icon != null) ShowStill(unit.Data.Icon);
             if (unit.Size != 1f) Grow(unit.Size);
             HandleSideChanged(unit);
         }

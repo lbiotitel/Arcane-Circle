@@ -47,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -76,62 +76,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 576998780213542923, guid: 7d720172cf367664989a88361edd1078, type: 3}
-  unitAttack: {fileID: 11400000, guid: 796935ef783e3d3428b2494a3232791b, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.699999988079071
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 3.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 25.600000381469727
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 8e1271fbf13dde24182b441eb1193ce1, type: 2}
   unitSquad: 10
   reinforceGap: 9
-  unitAnimator: {fileID: 22100000, guid: eab6b79f473d89343a9c8d809f9cc497, type: 2}
-  unitMove: 0
-  attackLayer: 0
-  unitScale: 0.8
-  unitIcon: {fileID: 1990922085, guid: d8b21287b40635f43b7b9d863e835c8b, type: 3}
   references:
     version: 2
     RefIds:
@@ -147,7 +94,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 1
-        unitPiece: {fileID: 0}
+        unitData: {fileID: 0}
         unitName: 
         count: 1
         size: 0.5

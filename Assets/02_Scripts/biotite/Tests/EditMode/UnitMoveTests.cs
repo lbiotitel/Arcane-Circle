@@ -23,7 +23,7 @@ namespace RunSystem.Tests
         public void MoveOf_BarracksOwner_FollowsItsMove()
         {
             BarracksPieceData flying = Barracks(EUnitMove.Flying);
-            Assert.AreEqual(EUnitMove.Flying, UnitArmy.MoveOf(new EffectAccount(new PlacedPart(flying, Vector2Int.zero, 0)), flying));
+            Assert.AreEqual(EUnitMove.Flying, UnitArmy.MoveOf(new EffectAccount(new PlacedPart(flying, Vector2Int.zero, 0)), flying.UnitData));
         }
 
         // 막사가 아닌 기물이 부르면 날개 달린 병사도 지상군이다
@@ -33,7 +33,7 @@ namespace RunSystem.Tests
             PieceData turret = ScriptableObject.CreateInstance<PieceData>();
             created.Add(turret);
             SetField(turret, typeof(PieceData), "kind", EPieceKind.Turret);
-            Assert.AreEqual(EUnitMove.Ground, UnitArmy.MoveOf(new EffectAccount(new PlacedPart(turret, Vector2Int.zero, 0)), Barracks(EUnitMove.Flying)));
+            Assert.AreEqual(EUnitMove.Ground, UnitArmy.MoveOf(new EffectAccount(new PlacedPart(turret, Vector2Int.zero, 0)), Barracks(EUnitMove.Flying).UnitData));
         }
 
         // 그 이동을 가진 막사 기물을 만든다
@@ -42,7 +42,10 @@ namespace RunSystem.Tests
             BarracksPieceData piece = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(piece);
             SetField(piece, typeof(PieceData), "kind", EPieceKind.Barracks);
-            SetField(piece, typeof(BarracksPieceData), "unitMove", move);
+            UnitData unit = ScriptableObject.CreateInstance<UnitData>();
+            created.Add(unit);
+            SetField(unit, typeof(UnitData), "move", move);
+            SetField(piece, typeof(BarracksPieceData), "unitData", unit);
             return piece;
         }
 

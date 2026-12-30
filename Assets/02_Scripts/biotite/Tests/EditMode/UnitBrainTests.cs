@@ -198,9 +198,9 @@ namespace RunSystem.Tests
         // 병사가 때릴 수 있는 층을 정한다
         private void SetAttackLayer(EAttackLayer layer)
         {
-            BarracksPieceData piece = New<BarracksPieceData>();
-            typeof(BarracksPieceData).GetField("attackLayer", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(piece, layer);
-            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(self, piece);
+            UnitData data = New<UnitData>();
+            typeof(UnitData).GetField("attackLayer", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, layer);
+            typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(self, data);
         }
 
         // 그 거리에 적 병사를 세운다, 공중이면 다 떠오른 채로 둔다

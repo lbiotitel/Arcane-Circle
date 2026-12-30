@@ -47,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 7
       value: 30
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0

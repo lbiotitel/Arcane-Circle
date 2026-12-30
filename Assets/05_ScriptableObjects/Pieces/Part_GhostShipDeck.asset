@@ -39,6 +39,7 @@ MonoBehaviour:
   passives: []
   abilities:
   - trigger: 3
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 0
     triggerKinds: 08000000
@@ -52,7 +53,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -96,7 +97,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 1
-        unitPiece: {fileID: 0}
+        unitData: {fileID: 0}
         unitName: "\uC720\uB839"
         count: 1
         size: 1

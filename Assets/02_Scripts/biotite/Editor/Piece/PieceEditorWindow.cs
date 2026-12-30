@@ -332,6 +332,7 @@ namespace PieceEditor
             SerializedProperty property = serialized.GetIterator();
             for (bool enter = true; property.NextVisible(enter); enter = false)
             {
+                if (property.name == "stats" && selected is BarracksPieceData) continue;   // 막사의 스탯은 병사 데이터에서 고친다
                 if (!handledFields.Contains(property.name)) linkedData.Draw(property, selected);
             }
         }
@@ -446,9 +447,9 @@ namespace PieceEditor
         /// <summary>막사를 골랐으면 소환 병사의 움직이는 그림과 정보를 그린다.</summary>
         private void DrawUnitPreview()
         {
-            if (!(selected is BarracksPieceData barracks)) return;
+            if (!(selected is BarracksPieceData { UnitData: UnitData unit } barracks)) return;
             EditorGUILayout.LabelField("소환 병사", EditorStyles.boldLabel);
-            RuntimeAnimatorController controller = barracks.UnitAnimator;
+            RuntimeAnimatorController controller = unit.Animator;
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.BeginVertical(GUILayout.Width(UNIT_PREVIEW_SIZE * 2f));
             Rect rect = GUILayoutUtility.GetRect(UNIT_PREVIEW_SIZE * 2f, UNIT_PREVIEW_SIZE, GUILayout.ExpandWidth(false));
@@ -466,10 +467,10 @@ namespace PieceEditor
             else GUI.Label(rect, "병사 그림 없음", EditorStyles.centeredGreyMiniLabel);
             unitClip = GUILayout.Toolbar(unitClip, unitClipNames);
             EditorGUILayout.EndVertical();
-            string move = barracks.UnitMove == EUnitMove.Ground ? "걷는 병사" : "나는 병사";
+            string move = unit.Move == EUnitMove.Ground ? "걷는 병사" : "나는 병사";
             string info = $"{(controller != null ? controller.name : "-")}\n{move} · {barracks.SquadSize}명\n"
-                + $"사거리 {barracks.UnitRange:0.#}m\n"
-                + $"크기 ×{barracks.UnitScale:0.##} · 체력 {barracks.UnitStats.GetBaseValue(Stats.EStatType.MaxHp):0.#}";
+                + $"사거리 {unit.Range:0.#}m\n"
+                + $"크기 ×{unit.Scale:0.##} · 체력 {unit.Stats.GetBaseValue(Stats.EStatType.MaxHp):0.#}";
             EditorGUILayout.LabelField(info, EditorStyles.wordWrappedLabel);
             EditorGUILayout.EndHorizontal();
         }
@@ -565,7 +566,7 @@ namespace PieceEditor
             bool needsModel = !piece.IsPlank;
             if (needsModel && piece.Model == null) issues.Add("모형이 없어 임시 도형으로 보입니다.");
             if (piece is TurretPieceData turret && turret.Attack == null) issues.Add("쏠 공격(attack)이 없습니다.");
-            if (piece is BarracksPieceData barracks && barracks.UnitAttack == null) issues.Add("병사 공격(unitAttack)이 없습니다.");
+            if (piece is BarracksPieceData { UnitData: null }) issues.Add("내보낼 병사(unitData)가 없습니다.");
             return issues;
         }
 
@@ -584,7 +585,7 @@ namespace PieceEditor
         private static Object GetAttack(PieceData piece)
         {
             if (piece is TurretPieceData turret) return turret.Attack;
-            return piece is BarracksPieceData barracks ? barracks.UnitAttack : null;
+            return piece is BarracksPieceData { UnitData: UnitData unit } ? unit.Attack : null;
         }
 
         #endregion
@@ -651,6 +652,7 @@ namespace PieceEditor
         private void AddAsset(PieceData piece, string assetName)
         {
             AssetDatabase.CreateAsset(piece, AssetDatabase.GenerateUniqueAssetPath($"{PIECE_FOLDER}/{assetName}.asset"));
+            if (piece is BarracksPieceData { UnitData: null } barracks) PieceDataCopier.CreateUnit(barracks);
             PieceDataCopier.OwnAll(piece);   // 복제한 기물이 원본의 공격·연출을 함께 쓰지 않게
             Refresh();
             Select(piece);

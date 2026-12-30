@@ -85,7 +85,7 @@ namespace CastleSystem
                 float width = size.x * CastleGrid.CELL_SIZE;
                 float slot = Mathf.Max(SLOT_MIN, width + (piece is BarracksPieceData ? UNIT_GAP * 2f : 0f));
                 PlacePiece(piece, new Vector3(x + slot * 0.5f, 0f, row * ROW_GAP), width);
-                x += slot + SLOT_GAP + (piece is BarracksPieceData barracks ? GetUnitDistance(barracks) : 0f);   // 병사 옆 과녁 자리까지 비운다
+                x += slot + SLOT_GAP + (piece is BarracksPieceData barracks ? GetUnitDistance(barracks.UnitData) : 0f);   // 병사 옆 과녁 자리까지 비운다
             }
         }
 
@@ -114,7 +114,7 @@ namespace CastleSystem
             Transform model = piece.Model != null ? Instantiate(piece.Model, root).transform : Placeholder(root, piece, width);
             string name = piece.Model != null ? piece.DisplayName : $"{piece.DisplayName}\n<size=70%>(모형 없음)</size>";
             Label(root, new Vector3(0f, 0f, -piece.GetSize(0).y * CastleGrid.CELL_SIZE * 0.5f - 0.6f), name, LABEL_SIZE);
-            if (piece is BarracksPieceData barracks) PlaceUnit(root, barracks, width);
+            if (piece is BarracksPieceData barracks) PlaceUnit(root, barracks.UnitData, width);
             if (piece is TurretPieceData turret) PlaceTurret(root, turret, model);
         }
 
@@ -157,46 +157,46 @@ namespace CastleSystem
 
         /// <summary>막사 옆에 나오는 병사 하나를 전투 병사 그림으로 세우고 오른쪽 과녁을 공격하게 한다, 공중군은 하늘에 띄운다.</summary>
         /// <param name="root">막사 루트</param>
-        /// <param name="barracks">막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="width">막사 좌우 폭 (m)</param>
-        private void PlaceUnit(Transform root, BarracksPieceData barracks, float width)
+        private void PlaceUnit(Transform root, UnitData data, float width)
         {
             if (unitPrefab == null) return;
-            bool airborne = barracks.UnitMove != EUnitMove.Ground;
+            bool airborne = data.Move != EUnitMove.Ground;
             Transform unit = new GameObject("Unit").transform;
             unit.SetParent(root, false);
             unit.localPosition = new Vector3(width * 0.5f + UNIT_GAP, airborne ? AIR_HEIGHT : 0f, 0f);
-            unit.localScale = unitPrefab.transform.localScale * barracks.UnitScale;
+            unit.localScale = unitPrefab.transform.localScale * data.Scale;
             Transform model = Instantiate(unitPrefab.transform.Find(MODEL_SPRITE), unit, false);
             Animator animator = model.GetComponent<Animator>();
-            animator.runtimeAnimatorController = barracks.UnitAnimator;
-            model.GetComponent<SpriteRenderer>().sprite = barracks.UnitIcon;
-            SkillVfxData vfx = barracks.UnitAttack != null ? barracks.UnitAttack.Vfx : null;
+            animator.runtimeAnimatorController = data.Animator;
+            model.GetComponent<SpriteRenderer>().sprite = data.Icon;
+            SkillVfxData vfx = data.Attack != null ? data.Attack.Vfx : null;
             if (vfx == null || vfx.Prefab == null) return;
             Transform hand = new GameObject(MODEL_HAND).transform;
             hand.SetParent(unit, false);
             hand.localPosition = Quaternion.Euler(0f, 90f, 0f) * unitPrefab.transform.Find(MODEL_HAND).localPosition;   // 전투 병사는 앞(Z)을, 여기서는 오른쪽을 본다
-            Transform target = CreateTarget(root, new Vector3(unit.localPosition.x + GetUnitDistance(barracks), 0.25f, 0f), new Vector3(0.2f, 0.25f, 0.2f));
+            Transform target = CreateTarget(root, new Vector3(unit.localPosition.x + GetUnitDistance(data), 0.25f, 0f), new Vector3(0.2f, 0.25f, 0.2f));
             ShowcaseShooter shooter = unit.gameObject.AddComponent<ShowcaseShooter>();
             shooter.Init(hand, target);
-            float speed = (float)barracks.UnitStats.GetBaseValue(EStatType.AttackSpeed);
-            unit.gameObject.AddComponent<ShowcaseUnit>().Init(vfx, shooter, animator, speed, airborne && !IsRanged(barracks));
+            float speed = (float)data.Stats.GetBaseValue(EStatType.AttackSpeed);
+            unit.gameObject.AddComponent<ShowcaseUnit>().Init(vfx, shooter, animator, speed, airborne && !IsRanged(data));
         }
 
         /// <summary>병사가 과녁에서 떨어져 설 거리를 구한다.</summary>
-        /// <param name="barracks">막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <returns>거리 (m)</returns>
-        private static float GetUnitDistance(BarracksPieceData barracks)
+        private static float GetUnitDistance(UnitData data)
         {
-            return IsRanged(barracks) ? TARGET_DISTANCE : MELEE_DISTANCE;
+            return IsRanged(data) ? TARGET_DISTANCE : MELEE_DISTANCE;
         }
 
         /// <summary>병사의 공격 VFX가 날아가는지 확인한다.</summary>
-        /// <param name="barracks">막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <returns>원거리 공격인지</returns>
-        private static bool IsRanged(BarracksPieceData barracks)
+        private static bool IsRanged(UnitData data)
         {
-            return barracks.UnitAttack != null && barracks.UnitAttack.Vfx != null && barracks.UnitAttack.Vfx.MotionType != ESkillMotionType.Impact;
+            return data.Attack != null && data.Attack.Vfx != null && data.Attack.Vfx.MotionType != ESkillMotionType.Impact;
         }
 
         /// <summary>과녁 원기둥을 세운다.</summary>

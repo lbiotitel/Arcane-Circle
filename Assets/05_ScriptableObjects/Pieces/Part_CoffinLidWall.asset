@@ -48,7 +48,7 @@ MonoBehaviour:
     condition:
       check: 1
       value: 0.5
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000, guid: 4c5dd6b9581bec6449bd9a210a931a8c, type: 2}
+        unitData: {fileID: 11400000, guid: a820f9cdc5f78264e88e97a047608881, type: 2}
         unitName: "\uBC40\uD30C\uC774\uC5B4"
         count: 2
         size: 1

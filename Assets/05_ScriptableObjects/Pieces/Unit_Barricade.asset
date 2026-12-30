@@ -36,61 +36,9 @@ MonoBehaviour:
   isGoldOnWin: 0
   isShopExcluded: 1
   levelModels: []
-  unitAttack: {fileID: 11400000, guid: b3624c11cffe7b0419f5331c36e5b54e, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 112.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 1
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: d2677a0d2ec6f4e47b154630ee03ef54, type: 2}
   unitSquad: 1
-  unitAnimator: {fileID: 0}
-  unitMove: 0
-  attackLayer: 0
-  unitScale: 1.2
-  unitIcon: {fileID: 21300000, guid: 4afa8e8996f19dd45a818d2dea6bf54b, type: 3}
+  reinforceGap: 0
   references:
     version: 2
     RefIds: []

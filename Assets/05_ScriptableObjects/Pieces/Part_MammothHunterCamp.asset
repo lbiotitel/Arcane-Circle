@@ -69,7 +69,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -98,62 +98,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 2703087999437539072, guid: 40c5a024bba836740a2987e1d208c356, type: 3}
-  unitAttack: {fileID: 11400000, guid: 29c209617217b034a9c0ff765949fdd0, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.850000023841858
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 3.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 81.5999984741211
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: f0b00189265d16a45864c3d00346920c, type: 2}
   unitSquad: 6
   reinforceGap: 14
-  unitAnimator: {fileID: 22100000, guid: f100228736f76e24da87a8319975e500, type: 2}
-  unitMove: 0
-  attackLayer: 0
-  unitScale: 1.3
-  unitIcon: {fileID: -105243441, guid: cda488103aa4ab745b164945f4cb26b7, type: 3}
   references:
     version: 2
     RefIds:
@@ -180,7 +127,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000}
+        unitData: {fileID: 11400000, guid: f0b00189265d16a45864c3d00346920c, type: 2}
         unitName: "\uB9E4\uBA38\uB4DC \uC0AC\uB0E5\uAFBC"
         count: 1
         size: 1

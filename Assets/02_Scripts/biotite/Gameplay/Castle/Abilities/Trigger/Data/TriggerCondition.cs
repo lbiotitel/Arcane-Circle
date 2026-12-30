@@ -16,8 +16,8 @@ namespace CastleSystem
         RollIs,          // 굴린 주사위 눈이 값과 같음
         HitsFlyer,       // 맞은 것이 떠 있는 공중군
         UnitsAlive,      // 자기가 부대로 내보낸 병사가 값 이상 살아 있음
-        UnitIs,          // 사건의 병사가 그 막사의 병사
-        SummonedUnit,    // 사건의 병사가 능력으로 부른 그 막사의 병사 (부대로 나온 병사 제외)
+        UnitIs,          // 사건의 병사가 정한 병사
+        SummonedUnit,    // 사건의 병사가 능력으로 부른 정한 병사 (부대로 나온 병사 제외)
         LeadUnit,        // 사건의 병사가 그 막사의 살아 있는 첫 병사 (깃발병·북잡이)
         TargetHpBelow,   // 맞은 병사의 체력 비율이 값보다 낮음
         SquadBelow,      // 사건을 일으킨 막사의 부대가 시작 인원의 값(비율)보다 적게 남음
@@ -33,7 +33,7 @@ namespace CastleSystem
         [ShowIf(nameof(check), EAbilityCheck.CastleHpBelow, EAbilityCheck.TimeOver, EAbilityCheck.RollIs, EAbilityCheck.UnitsAlive, EAbilityCheck.TargetHpBelow, EAbilityCheck.SquadBelow, EAbilityCheck.UnitOrder)]
         [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 주사위는 눈, 병사는 명)
         [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
-        [SerializeField] private BarracksPieceData unitPiece;   // 찾는 병사를 가진 막사 기물, 부른 병사를 찾을 때 비우면 누구든
+        [SerializeField] private UnitData unitData;             // 찾는 병사, 부른 병사를 찾을 때 비우면 누구든
         [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
         [SerializeField] private string unitName;               // 문구에 쓸 병사 이름
         [SerializeField, Range(0f, 1f)] private float chance;              // 발동할 확률, 0이면 항상
@@ -57,9 +57,9 @@ namespace CastleSystem
                 case EAbilityCheck.UnitsAlive:
                     return context.CastleController.Army.CountMain(context.Owner) >= value;
                 case EAbilityCheck.UnitIs:
-                    return context.Event.Unit?.Piece == unitPiece;
+                    return context.Event.Unit?.Data == unitData;
                 case EAbilityCheck.SummonedUnit:
-                    return context.Event.Unit is Unit summoned && (unitPiece == null || summoned.Piece == unitPiece) && !summoned.IsMain;
+                    return context.Event.Unit is Unit summoned && (unitData == null || summoned.Data == unitData) && !summoned.IsMain;
                 case EAbilityCheck.LeadUnit:
                     return context.CastleController.Army.FindLead(context.Owner) == context.Event.Unit;
                 case EAbilityCheck.TargetHpBelow:
@@ -98,7 +98,7 @@ namespace CastleSystem
                 EAbilityCheck.HitsFlyer => "적 공중군이면 ",
                 EAbilityCheck.UnitsAlive => value > 1f ? $"이곳 병사 {value:0}명이 모이면 " : "이곳 병사가 살아 있으면 ",
                 EAbilityCheck.UnitIs => $"{unitName}일 때 ",
-                EAbilityCheck.SummonedUnit => $"{(unitPiece == null ? "능력으로 부른 병사" : unitName)}일 때 ",
+                EAbilityCheck.SummonedUnit => $"{(unitData == null ? "능력으로 부른 병사" : unitName)}일 때 ",
                 EAbilityCheck.TimeOver => $"{value:0}초 후 ",
                 EAbilityCheck.LeadUnit => "맨 앞 병사가 ",
                 EAbilityCheck.TargetHpBelow => $"적 체력이 {value * 100f:0}% 아래면 ",

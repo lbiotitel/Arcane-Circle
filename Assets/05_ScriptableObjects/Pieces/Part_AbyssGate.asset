@@ -53,7 +53,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -82,62 +82,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 2986266367945554289, guid: 2fe9b6d87e9a05940976cdabb02eeb26, type: 3}
-  unitAttack: {fileID: 11400000, guid: 956b47a360139d144ab6ad2f37fed76c, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 4.139999866485596
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1.100000023841858
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.6499999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 414
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2.5999999046325684
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: aabff43ac1ecc954b8fcfd8dc50218e5, type: 2}
   unitSquad: 1
   reinforceGap: 20
-  unitAnimator: {fileID: 22100000, guid: 6940ef64af460c74f9fc4e4a00a21544, type: 2}
-  unitMove: 2
-  attackLayer: 0
-  unitScale: 2
-  unitIcon: {fileID: 231256849, guid: ce7ee8e5044b5a54083eea6529ea22af, type: 3}
   references:
     version: 2
     RefIds:
@@ -153,7 +100,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000}
+        unitData: {fileID: 11400000, guid: aabff43ac1ecc954b8fcfd8dc50218e5, type: 2}
         unitName: "\uAC15\uD55C \uC545\uB9C8"
         count: 1
         size: 1

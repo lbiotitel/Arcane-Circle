@@ -111,7 +111,7 @@ namespace RunSystem.Tests
         public void SubLine_Roles_ShownBeforeKind()
         {
             BarracksPieceData camp = (BarracksPieceData)Find("goblincamp");
-            StringAssert.EndsWith(camp.UnitMove == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
+            StringAssert.EndsWith(camp.UnitData.Move == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
             TurretPieceData turret = ScriptableObject.CreateInstance<TurretPieceData>();
             SerializedObject serialized = new SerializedObject(turret);
             serialized.FindProperty("kind").enumValueIndex = (int)EPieceKind.Turret;

@@ -527,6 +527,7 @@ namespace RunSystem.Tests
             BarracksPieceData data = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(data);
             SetField(data, "kind", EPieceKind.Barracks);
+            GiveUnit(data);
             PlacedPart part = new PlacedPart(data, new Vector2Int(1, 1), 0);
             ((List<PlacedPart>)player.Placed).Add(part);
             player.EffectBank.Open(part);
@@ -539,10 +540,19 @@ namespace RunSystem.Tests
             BarracksPieceData barracks = ScriptableObject.CreateInstance<BarracksPieceData>();
             created.Add(barracks);
             SetField(barracks, "kind", EPieceKind.Barracks);
+            GiveUnit(barracks);
             PlacedPart squad = new PlacedPart(barracks, position, 0);
             ((List<PlacedPart>)player.Placed).Add(squad);
             player.EffectBank.Open(squad);
             return squad;
+        }
+
+        // 막사에 자기만의 병사 데이터를 준다
+        private void GiveUnit(BarracksPieceData barracks)
+        {
+            UnitData unitData = ScriptableObject.CreateInstance<UnitData>();
+            created.Add(unitData);
+            typeof(BarracksPieceData).GetField("unitData", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(barracks, unitData);
         }
 
         // 그 병사들을 거느린 성을 만든다
@@ -569,7 +579,7 @@ namespace RunSystem.Tests
             typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(unit, TestStats.Create());
             unit.Refill();
             typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(unit, squad);
-            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(unit, squad.Data);
+            typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(unit, ((BarracksPieceData)squad.Data).UnitData);
             return unit;
         }
 
@@ -719,18 +729,18 @@ namespace RunSystem.Tests
         [TestCase(EAbilityCheck.UnitIs, false, false, 0)]
         [TestCase(EAbilityCheck.SummonedUnit, true, false, 1)]
         [TestCase(EAbilityCheck.SummonedUnit, true, true, 0)]
-        public void Tick_UnitCondition_ChecksPieceAndMain(EAbilityCheck check, bool isSamePiece, bool isMain, int expected)
+        public void Tick_UnitCondition_ChecksUnitAndMain(EAbilityCheck check, bool isSameUnit, bool isMain, int expected)
         {
-            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
-            created.Add(camp);
+            UnitData soldier = ScriptableObject.CreateInstance<UnitData>();
+            created.Add(soldier);
             object condition = new TriggerCondition();
             SetField(condition, "check", check);
-            SetField(condition, "unitPiece", camp);
+            SetField(condition, "unitData", soldier);
             TriggerAbility ability = new TriggerAbility(ETrigger.UnitSpawned, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect);
             SetField(ability, "condition", condition);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit unit = CreateUnit(10d);
-            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(unit, isSamePiece ? camp : null);
+            typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(unit, isSameUnit ? soldier : null);
             typeof(Unit).GetProperty(nameof(Unit.IsMain)).SetValue(unit, isMain);
             Begin();
             RaiseBy(ETrigger.UnitSpawned, owner, unit);
@@ -742,17 +752,17 @@ namespace RunSystem.Tests
         public void Tick_PierceOnUnitHit_FiresOnce()
         {
             const int TICKS = 30;   // 연쇄가 있으면 다 이어질 횟수
-            BarracksPieceData camp = ScriptableObject.CreateInstance<BarracksPieceData>();
-            created.Add(camp);
+            UnitData soldier = ScriptableObject.CreateInstance<UnitData>();
+            created.Add(soldier);
             object condition = new TriggerCondition();
             SetField(condition, "check", EAbilityCheck.UnitIs);
-            SetField(condition, "unitPiece", camp);
+            SetField(condition, "unitData", soldier);
             TriggerAbility ability = new TriggerAbility(ETrigger.Hit, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             SetField(ability, "isQuiet", true);
             SetField(ability, "condition", condition);
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit unit = CreateUnit(10d);
-            typeof(Unit).GetProperty(nameof(Unit.Piece)).SetValue(unit, camp);
+            typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(unit, soldier);
             effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             RaiseBy(ETrigger.Hit, owner, unit);

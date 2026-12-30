@@ -153,7 +153,7 @@ namespace CastleSystem
             foreach (Unit unit in new List<Unit>(castleController.Army.Alive))
             {
                 if (!isActive) return;
-                if (!UnitArmy.IsFighting(unit) || unit.Piece != unit.Part.Data) continue;   // 능력이 부른 다른 병사는 뺀다
+                if (!UnitArmy.IsFighting(unit) || !(unit.Part.Data is BarracksPieceData barracks) || unit.Data != barracks.UnitData) continue;   // 능력이 부른 다른 병사는 뺀다
                 DuelEvent duelEvent = new DuelEvent(ETrigger.UnitTick, runningTrigger.Team.Side, unit.Part, unit.Position, unit: unit);
                 if (runningTrigger.ReactsTo(duelEvent)) TryFire(runningTrigger, duelEvent, 0);
             }

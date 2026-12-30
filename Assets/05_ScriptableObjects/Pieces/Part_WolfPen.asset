@@ -29,10 +29,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   stars: []
   hp: 30
-  stats:
-  - type: 6
-    modType: 1
-    value: 0.4
+  stats: []
   passives: []
   abilities:
   - trigger: 29
@@ -50,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -79,62 +76,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 6122360059835220500, guid: be8d83d91cd91b14891dcf7172f03ddb, type: 3}
-  unitAttack: {fileID: 11400000, guid: 44bd70cb6d4ff9b4e8255a93acf10efd, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.649999976158142
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 53.099998474121094
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2.799999952316284
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 00d6fe1db841527448b7e5986a2de65b, type: 2}
   unitSquad: 6
   reinforceGap: 12
-  unitAnimator: {fileID: 22100000, guid: a5f129636311ef945b178eb21aad82d3, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1.2
-  unitIcon: {fileID: 9543099, guid: 4f7ac8d50b407a748bfa53a216a795d3, type: 3}
   references:
     version: 2
     RefIds:

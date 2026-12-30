@@ -55,8 +55,8 @@ namespace CastleSystem
             }
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
-            BarracksPieceData squadPiece = self.EffectAccount.UnitPiece;
-            bool isCounted = squadPiece == null || self.Piece == squadPiece;   // 막사는 자기 병사가 한 공격만 센다
+            UnitData squadUnit = self.EffectAccount.UnitData;
+            bool isCounted = squadUnit == null || self.Data == squadUnit;   // 막사는 자기 병사가 한 공격만 센다
             if (!self.IsTurned && isCounted) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
             IsSpent = attackDraft.IsLast;
             return true;

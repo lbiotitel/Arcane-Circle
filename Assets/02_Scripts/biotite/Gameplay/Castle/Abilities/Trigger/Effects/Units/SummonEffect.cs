@@ -30,7 +30,7 @@ namespace CastleSystem
     {
         [SerializeField] private ESummonMode mode;              // 어디서 어떻게 부를지
         [ShowIf(nameof(mode), ESummonMode.Owner, ESummonMode.Revive)]
-        [SerializeField] private BarracksPieceData unitPiece;   // 부를 병사의 모습·공격을 가진 막사 기물, 되살릴 때 비우면 쓰러진 그 병사
+        [SerializeField] private UnitData unitData;           // 부를 병사, 되살릴 때 비우면 쓰러진 그 병사
         [SerializeField] private string unitName;             // 기물 문구에 쓸 병사 이름
         [SerializeField, Min(1)] private int count = 1;   // 부를 병사 수
         [SerializeField, Min(0.1f)] private float size = 1f;       // 병사 크기 배율
@@ -57,16 +57,16 @@ namespace CastleSystem
                 ReviveFallen(context);
                 return;
             }
-            BarracksPieceData piece = PickPiece(context);
-            if (piece == null) return;
+            UnitData data = PickUnit(context);
+            if (data == null) return;
             PlacedPart owner = context.Owner;
-            if (mode == ESummonMode.Revive && unitPiece == null && context.Target is Unit fallen && context.CastleController.Layout.Placed.Contains(fallen.Part))
+            if (mode == ESummonMode.Revive && unitData == null && context.Target is Unit fallen && context.CastleController.Layout.Placed.Contains(fallen.Part))
             {
                 if (!context.CastleController.Army.TryTakeFallen(fallen)) return;   // 이미 되살아났던 병사는 다시 일어나지 않는다
                 owner = fallen.Part;
             }
             Vector3 point = mode != ESummonMode.Owner ? context.Position : context.OwnerBody.Position;
-            for (int i = 0; i < GetCount(context.Scale); i++) Create(context, owner, piece, point);
+            for (int i = 0; i < GetCount(context.Scale); i++) Create(context, owner, data, point);
         }
 
         /// <summary>쓰러진 병사를 정한 수만큼 되살린다.</summary>
@@ -76,15 +76,15 @@ namespace CastleSystem
             List<PlacedPart> owners = new List<PlacedPart>();
             foreach (PartBody body in context.Targets) if (body.PartAction is Barracks) owners.Add(body.Part);
             foreach (UnitArmy.Fallen fallen in context.CastleController.Army.TakeFallen(owners, share > 0f ? 0 : GetCount(context.Scale), share))
-                Create(context, fallen.Part, unitPiece != null ? unitPiece : fallen.Unit.Piece, fallen.Position);
+                Create(context, fallen.Part, unitData != null ? unitData : fallen.Unit.Data, fallen.Position);
         }
 
         /// <summary>병사 하나를 나타나게 한다.</summary>
         /// <param name="context">발동 정보</param>
         /// <param name="owner">병사를 가질 기물</param>
-        /// <param name="piece">병사의 모습·공격을 가진 막사 기물</param>
+        /// <param name="data">부를 병사</param>
         /// <param name="point">부르는 방법대로의 자리</param>
-        private void Create(TriggerContext context, PlacedPart owner, BarracksPieceData piece, Vector3 point)
+        private void Create(TriggerContext context, PlacedPart owner, UnitData data, Vector3 point)
         {
             UnitArmy army = context.CastleController.Army;
             point = place switch
@@ -96,7 +96,7 @@ namespace CastleSystem
                 _ => point,
             };
             PartBody body = context.Team.FindBody(owner);
-            Unit unit = army.Summon(owner, piece, body.PartAction?.UnitBonusStats, point, body.transform.rotation, size, strength, isFlying);
+            Unit unit = army.Summon(owner, data, body.PartAction?.UnitBonusStats, point, body.transform.rotation, size, strength, isFlying);
             if (landingDamage > 0d) BlastEffect.Explode(context, point, LANDING_RADIUS, landingDamage, 0f);
             if (unit == null) return;
             if (hpRatio < 1f) unit.SetHpRatio(hpRatio);
@@ -107,19 +107,19 @@ namespace CastleSystem
             context.EnqueueEvent(ETrigger.UnitRevived, unit.Position, unit, unit: unit);
         }
 
-        /// <summary>부를 병사를 가진 막사 기물을 고른다.</summary>
+        /// <summary>부를 병사를 고른다.</summary>
         /// <param name="context">발동 정보</param>
-        /// <returns>막사 기물, 되살릴 병사가 없으면 null</returns>
-        private BarracksPieceData PickPiece(TriggerContext context)
+        /// <returns>병사 데이터, 되살릴 병사가 없으면 null</returns>
+        private UnitData PickUnit(TriggerContext context)
         {
             switch (mode)
             {
                 case ESummonMode.Revive:
-                    return !(context.Target is Unit fallen) ? null : unitPiece != null ? unitPiece : fallen.Piece;
+                    return !(context.Target is Unit fallen) ? null : unitData != null ? unitData : fallen.Data;
                 case ESummonMode.Again:
-                    return context.Event.Unit?.Piece;
+                    return context.Event.Unit?.Data;
                 default:
-                    return unitPiece;
+                    return unitData;
             }
         }
 
@@ -129,7 +129,7 @@ namespace CastleSystem
         public override string Describe(double scale)
         {
             int total = GetCount(scale);
-            if (mode == ESummonMode.Revive) return unitPiece == null ? "우리 편으로 되살아난다" : $"쓰러진 자리에 우리 편 {unitName} 소환";
+            if (mode == ESummonMode.Revive) return unitData == null ? "우리 편으로 되살아난다" : $"쓰러진 자리에 우리 편 {unitName} 소환";
             if (mode == ESummonMode.Fallen) return $"쓰러진 병사 {(share > 0f ? $"{share * 100f:0}%" : $"{total}명")}{(hpRatio < 1f ? $" 체력 {hpRatio * 100f:0}%로" : string.Empty)} 되살림";
             if (mode == ESummonMode.Again) return $"같은 병사 {total}명 더 소환";
             return total > 1 ? $"{unitName} {total}명 소환" : $"{unitName} 소환";

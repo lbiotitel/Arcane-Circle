@@ -30,10 +30,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   stars: []
   hp: 35
-  stats:
-  - type: 19
-    modType: 1
-    value: -0.2
+  stats: []
   passives:
   - area: 4
     kinds: 
@@ -68,7 +65,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -97,62 +94,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 5276484382146425933, guid: 7045f100fc238d6468091d3205223878, type: 3}
-  unitAttack: {fileID: 11400000, guid: c7d5fa6bd12479f4d8fdea2ad937bca1, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.8399999737739563
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.800000011920929
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 1.2000000476837158
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 91
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 1.600000023841858
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 0c2bd86a50228b3478b62831c3f96f21, type: 2}
   unitSquad: 6
   reinforceGap: 15
-  unitAnimator: {fileID: 22100000, guid: f2dc866311847e94eb9e1be4ec68cbb0, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1.2
-  unitIcon: {fileID: 785019339, guid: 4b4d5536717f81142a66e1a6884342f4, type: 3}
   references:
     version: 2
     RefIds:

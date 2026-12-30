@@ -359,7 +359,7 @@ namespace RunSystem
             if (target.IsDead && target.IsAirborne) duelEventQueue.Enqueue(new DuelEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target, unit: dealer));
             if (!counted) return;
             duelEventQueue.Enqueue(new DuelEvent(ETrigger.Struck, hurtSide, null, target.Position, dealer, unit: target));
-            if (dealer == null || dealer.Piece == dealer.EffectAccount.UnitPiece)
+            if (dealer == null || dealer.Data == dealer.EffectAccount.UnitData)
             {
                 duelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, side, attacker.Part, target.Position, target, dealt, unit: dealer));
                 if (result.IsCritical) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Critical, side, attacker.Part, target.Position, target, unit: dealer));

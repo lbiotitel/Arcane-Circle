@@ -74,7 +74,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -142,62 +142,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 3664105214206049938, guid: e34c41f63c9ffef40845f8b978e7169c, type: 3}
-  unitAttack: {fileID: 11400000, guid: f292dbce335855f4d9ec482e1e7e4c9a, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 6
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.6000000238418579
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.05000000074505806
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 1.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 506.29998779296875
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 1.399999976158142
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 28ae6b0d6e84d81409b7c2000baf58a8, type: 2}
   unitSquad: 1
   reinforceGap: 0
-  unitAnimator: {fileID: 22100000, guid: 44e61ee074927ab4f9c943afc30f8ec0, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 3.2
-  unitIcon: {fileID: 2098128887, guid: 2acdb253aa7a9bd4c852d531ea1de7fa, type: 3}
   references:
     version: 2
     RefIds:

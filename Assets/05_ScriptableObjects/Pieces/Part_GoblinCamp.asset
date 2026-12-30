@@ -46,7 +46,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -75,62 +75,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 4024673239279432114, guid: aae4f4f62f1d18749b10c46cc1c2c182, type: 3}
-  unitAttack: {fileID: 11400000, guid: f2a6053533e88154c8033528db77dc17, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.7400000095367432
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1.2999999523162842
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.4000000059604645
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.25
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 23.299999237060547
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2.5999999046325684
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 3ac6f0c857537314598637ed72aa0c3e, type: 2}
   unitSquad: 12
   reinforceGap: 10
-  unitAnimator: {fileID: 22100000, guid: be771db8dbd4d35409d4eccce73c62db, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 0.8
-  unitIcon: {fileID: 679690125, guid: be141b76adf3fff47a94add4fcddb369, type: 3}
   references:
     version: 2
     RefIds:

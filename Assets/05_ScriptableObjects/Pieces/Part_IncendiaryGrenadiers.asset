@@ -47,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -85,7 +85,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -114,62 +114,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 7463754708536677647, guid: 9b9e1f24149a56249a04bedd5b8c4ddc, type: 3}
-  unitAttack: {fileID: 11400000, guid: a82bb46e632ae4e4383c6aef5645e4a7, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.2000000476837158
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 3.5
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 26.899999618530273
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 005639656ec937140bf8dffc109982ac, type: 2}
   unitSquad: 6
   reinforceGap: 12
-  unitAnimator: {fileID: 22100000, guid: 296f3f0b477c560418ca2bc1feb08e45, type: 2}
-  unitMove: 0
-  attackLayer: 0
-  unitScale: 1
-  unitIcon: {fileID: 4185782134341135950, guid: 62b27ba1a35e9044e8407cc71cba36c3, type: 3}
   references:
     version: 2
     RefIds:

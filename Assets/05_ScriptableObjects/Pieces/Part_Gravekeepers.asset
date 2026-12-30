@@ -48,7 +48,7 @@ MonoBehaviour:
     condition:
       check: 13
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -77,62 +77,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 7042267794326758534, guid: 88e26e49d548c2442824f34934548922, type: 3}
-  unitAttack: {fileID: 11400000, guid: dc75bd73c1b07834db4f0590390c0126, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 0.6000000238418579
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 0.8999999761581421
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.05000000074505806
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 25
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 1.7999999523162842
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 5caea5fbe45d59c47bfae6d29243d225, type: 2}
   unitSquad: 6
   reinforceGap: 13
-  unitAnimator: {fileID: 22100000, guid: f55898529f2f58849b422c4631fe4048, type: 2}
-  unitMove: 0
-  attackLayer: 1
-  unitScale: 1
-  unitIcon: {fileID: -952945794, guid: 159487bb012e4144494af35e06944a9d, type: 3}
   references:
     version: 2
     RefIds:
@@ -148,7 +95,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 3
-        unitPiece: {fileID: 0}
+        unitData: {fileID: 0}
         unitName: 
         count: 1
         size: 1

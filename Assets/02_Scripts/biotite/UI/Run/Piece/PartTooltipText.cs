@@ -24,7 +24,7 @@ namespace UISystem
         {
             List<TooltipBlock> blocks = Effects(data);
             if (!data.IsPlank) blocks.Add(BaseStats(data));
-            if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) blocks.Add(UnitStats(barracks, unit));
+            if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) blocks.Add(UnitStats(barracks.UnitData, unit));
             AddKeywords(blocks, data);
             return blocks;
         }
@@ -39,7 +39,7 @@ namespace UISystem
             EffectAccount account = layout.EffectBank.Of(part);
             List<TooltipBlock> blocks = Effects(part.Data, account, layout.Board);
             if (!part.Data.IsPlank) blocks.Add(CombatStats(account, combat));
-            if (account.UnitPiece != null && combat != null) blocks.Add(UnitStats(account.UnitPiece, combat));
+            if (account.UnitData != null && combat != null) blocks.Add(UnitStats(account.UnitData, combat));
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received));
             AddKeywords(blocks, part.Data, account.Power);
@@ -155,9 +155,9 @@ namespace UISystem
         {
             StatBlock defaults = Load<DefaultStats>(Defines.Resource.Data.DEFAULT_STATS)?.Stats;
             if (data is TurretPieceData turret) return turret.TurretStats.CreateStats(defaults);
-            if (!(data is BarracksPieceData barracks)) return null;
-            StatContainer unit = barracks.UnitStats.CreateStats(defaults);
-            foreach (StatModifier stat in barracks.Stats) unit.AddModifier(stat, data);
+            if (!(data is BarracksPieceData { UnitData: UnitData unitData })) return null;
+            StatContainer unit = unitData.Stats.CreateStats(defaults);
+            foreach (StatModifier stat in unitData.StatModifiers) unit.AddModifier(stat, data);
             return unit;
         }
 
@@ -177,18 +177,18 @@ namespace UISystem
         }
 
         /// <summary>막사가 부르는 병사 하나의 능력치 구역을 만든다.</summary>
-        /// <param name="barracks">병사를 가진 막사 기물</param>
+        /// <param name="data">병사 데이터</param>
         /// <param name="stats">병사 스탯</param>
         /// <returns>병사 그림이 붙은 이름과 값 구역</returns>
-        private static TooltipBlock UnitStats(BarracksPieceData barracks, StatContainer stats)
+        private static TooltipBlock UnitStats(UnitData data, StatContainer stats)
         {
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
             AddRow(names, values, "hp", "체력", $"{stats.GetValue(EStatType.MaxHp):0.#}");
-            FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed), barracks.AttackLayer);
+            FightRows(names, values, stats, stats.GetValue(EStatType.AttackSpeed), data.AttackLayer);
             double resist = stats.GetValue(EStatType.KnockbackResist);
             if (resist > 0d) AddRow(names, values, "knockback", "넉백 저항", $"{resist * 100d:0.#}%");
-            return new TooltipBlock(ETooltipBlock.Unit, "병사", names.ToString(), values.ToString(), barracks.UnitIcon);
+            return new TooltipBlock(ETooltipBlock.Unit, "병사", names.ToString(), values.ToString(), data.Icon);
         }
 
         /// <summary>상점과 설치 툴팁이 함께 쓰는 기물의 소환·공격 줄을 더한다.</summary>

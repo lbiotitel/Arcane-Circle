@@ -15,7 +15,7 @@ namespace RunSystem.Tests
         private const float SQUAD_GAP = 1f;     // 분대 사이에 남아야 하는 거리 (m)
         private const float TOLERANCE = 0.001f;
         private const BindingFlags HIDDEN = BindingFlags.NonPublic | BindingFlags.Instance;
-        private readonly List<BarracksPieceData> pieces = new List<BarracksPieceData>();
+        private readonly List<UnitData> units = new List<UnitData>();
         private Formation formation;
 
         // 빈 정렬을 만든다
@@ -29,8 +29,8 @@ namespace RunSystem.Tests
         [TearDown]
         public void TearDown()
         {
-            foreach (BarracksPieceData piece in pieces) Object.DestroyImmediate(piece);
-            pieces.Clear();
+            foreach (UnitData unit in units) Object.DestroyImmediate(unit);
+            units.Clear();
         }
 
         // 크기가 다른 분대도 서로 분대 간격만큼 떨어지고, 병사는 모두 자리를 받는다
@@ -79,15 +79,15 @@ namespace RunSystem.Tests
         // 부대를 만들어 정렬에 넣는다
         private Formation.Squad Call(int count, float range, double hp)
         {
-            BarracksPieceData piece = ScriptableObject.CreateInstance<BarracksPieceData>();
-            pieces.Add(piece);
+            UnitData unit = ScriptableObject.CreateInstance<UnitData>();
+            units.Add(unit);
             List<StatBlock.StatEntry> stats = new List<StatBlock.StatEntry>
             {
                 new StatBlock.StatEntry { type = EStatType.AttackRange, baseValue = range },
                 new StatBlock.StatEntry { type = EStatType.MaxHp, baseValue = hp },
             };
-            typeof(StatBlock).GetField("stats", HIDDEN).SetValue(piece.UnitStats, stats);
-            Formation.Squad squad = new Formation.Squad { Piece = piece, Count = count };
+            typeof(StatBlock).GetField("stats", HIDDEN).SetValue(unit.Stats, stats);
+            Formation.Squad squad = new Formation.Squad { UnitData = unit, Count = count };
             formation.Add(squad);
             return squad;
         }

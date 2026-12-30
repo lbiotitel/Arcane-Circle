@@ -47,7 +47,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
@@ -76,62 +76,9 @@ MonoBehaviour:
   isShopExcluded: 0
   levelModels:
   - {fileID: 3806204816876842408, guid: d987e6affb6ff3a47bb09d2a08da606d, type: 3}
-  unitAttack: {fileID: 11400000, guid: cd00cd0f651efa04fb360001205ca090, type: 2}
-  unitStats:
-    stats:
-    - type: 6
-      baseValue: 1.8300000429153442
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 25
-      baseValue: 1.100000023841858
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 29
-      baseValue: 0.44999998807907104
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 8
-      baseValue: 0.10000000149011612
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 9
-      baseValue: 2
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 30
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 23
-      baseValue: 27.600000381469727
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 19
-      baseValue: 2.5999999046325684
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    - type: 44
-      baseValue: 0
-      min: 0
-      max: 3.4028234663852886e+38
-      parent: 0
-    resources: []
+  unitData: {fileID: 11400000, guid: 4767979abdb08bb4ca36ae63474260d1, type: 2}
   unitSquad: 4
   reinforceGap: 13
-  unitAnimator: {fileID: 22100000, guid: 6e9047ee97d43fe4fbb795159ffc3565, type: 2}
-  unitMove: 2
-  attackLayer: 0
-  unitScale: 1
-  unitIcon: {fileID: -1044956425816392056, guid: 00cacdf6d16c19d4689abbce256da97e, type: 3}
   references:
     version: 2
     RefIds:
@@ -147,7 +94,7 @@ MonoBehaviour:
           unit: 0
           max: 0
         mode: 0
-        unitPiece: {fileID: 11400000}
+        unitData: {fileID: 11400000, guid: 4767979abdb08bb4ca36ae63474260d1, type: 2}
         unitName: "\uCC9C\uC0AC"
         count: 1
         size: 1

@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: 1372526962, guid: 05d64dfba6eeb4a4398f00441acc650e, type: 3}
   traits:
   - trigger: 1
+    isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
     triggerKinds: 01000000
@@ -39,7 +40,7 @@ MonoBehaviour:
     condition:
       check: 0
       value: 0
-      unitPiece: {fileID: 0}
+      unitData: {fileID: 0}
       unitName: 
       chance: 0
       chancePerNeighbor: 0
