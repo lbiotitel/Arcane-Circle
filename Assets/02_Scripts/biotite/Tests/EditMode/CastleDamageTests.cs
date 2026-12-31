@@ -61,6 +61,15 @@ namespace RunSystem.Tests
             castle.TakeDamage(Damage(castle.MaxHp * ratio, units[0]));
         }
 
+        // 대결이 길어져 성이 빨라지면 기물의 속도도 그만큼 빨라진다
+        [Test]
+        public void Haste_Castle_SpeedsUpPiece()
+        {
+            double before = body.Speed;
+            castle.Haste = 2d;
+            Assert.AreEqual(before * 2d, body.Speed, 0.001d);
+        }
+
         // 성벽은 병사의 공격에만 깎이고, 병사가 맞아도 그대로다
         [Test]
         public void TakeDamage_Wall_OnlyByUnits()

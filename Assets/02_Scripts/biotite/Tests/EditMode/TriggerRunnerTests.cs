@@ -766,9 +766,7 @@ namespace RunSystem.Tests
             StatModifier slowed = new StatModifier(EStatType.ActionSpeed, EStatModType.PercentMult, slow);
             foreach (Object item in created)
             {
-                GameObject bodyObject = item as GameObject;
-                if (bodyObject == null) continue;
-                PartBody body = bodyObject.GetComponent<PartBody>();
+                if (item is not GameObject bodyObject || !bodyObject.TryGetComponent(out PartBody body)) continue;   // 성은 건너뛴다
                 body.Stats.AddModifier(slowed, this);
             }
             for (float time = 0f; time < DURATION; time += TICK) runner.Tick(TICK);
@@ -881,6 +879,7 @@ namespace RunSystem.Tests
         private DuelTeam Team(EDuelSide side, CastleLayout layout, CastleController castleController, params TriggerAbility[] traits)
         {
             List<PartBody> bodies = new List<PartBody>();
+            Castle castle = castleController != null ? castleController.Castle : NewCastle(new List<Unit>()).Castle;
             foreach (PlacedPart part in layout.Placed)
             {
                 if (part.Data.IsPlank) continue;
@@ -890,6 +889,7 @@ namespace RunSystem.Tests
                 typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, part);
                 typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
                 typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(body, layout.EffectBank);
+                SetField(body, "castle", castle);
                 bodies.Add(body);
             }
             return new DuelTeam(side, layout, castleController, bodies, traits);

@@ -20,6 +20,7 @@ namespace RunStates
 
         private CancellationTokenSource matching;   // 매칭 진행, 찾는 중이 아니면 null
         private MatchmakingUI matchmakingUI;        // 떠 있는 매칭 팝업, 없으면 null
+        protected virtual bool IsCancellable => true;   // 찾는 중에 취소하고 준비로 돌아올 수 있는지
 
         /// <summary>판 묶음을 받는다.</summary>
         /// <param name="context">판 묶음</param>
@@ -103,7 +104,7 @@ namespace RunStates
         {
             matchmakingUI = Managers.UI.Popup.Open<MatchmakingUI>();
             matchmakingUI.OnCancelClicked += CancelSearch;
-            matchmakingUI.ShowSearching();
+            matchmakingUI.ShowSearching(IsCancellable);
         }
 
         /// <summary>떠 있는 매칭 팝업을 닫는다.</summary>

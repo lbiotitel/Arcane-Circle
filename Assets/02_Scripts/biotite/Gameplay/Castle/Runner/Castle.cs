@@ -14,6 +14,7 @@ namespace CastleSystem
 
         public PartLineup Lineup { get; } = new PartLineup();   // 판자를 뺀 기물의 몸
         public double HpScale { get; set; } = 1d;            // 성벽과 병사의 최대 체력에 곱할 판 배율
+        public double Haste { get; set; } = 1d;              // 대결이 길어질수록 커지는 기물의 속도 배율, 처음에는 1이다
 
         private readonly CastleWall castleWall = new CastleWall();
         private IReadOnlyList<WallSpot> wallSpots = Array.Empty<WallSpot>();   // 적 병사가 노릴 성벽 앞면의 지점

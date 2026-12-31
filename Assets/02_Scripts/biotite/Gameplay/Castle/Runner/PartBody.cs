@@ -21,7 +21,7 @@ namespace CastleSystem
         public EffectBank EffectBank { get; private set; }              // 두 성의 효과를 보관하는 은행
         public EffectAccount EffectAccount => EffectBank.Of(Part);      // 이 기물의 효과 통장
         public StatBoosts Boosts => EffectAccount.StatBoosts;
-        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed);   // 하는 일의 지금 속도 배율 (받은 속도 × 둔화·기절)
+        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed) * castle.Haste;   // 하는 일의 지금 속도 배율 (받은 속도 × 둔화·기절 × 길어진 대결의 가속)
 
         private Castle castle;                          // 회복과 보호막을 부대에 나눠 줄 성
         public double MaxHp => castle.ArmyHp;           // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준

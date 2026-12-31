@@ -62,6 +62,10 @@ namespace RunSystem
         private CurrencyContainer wallet;   // 능력이 골드를 얻거나 쓸 플레이어 지갑
         public CurrencyContainer EnemyWallet { get; set; }   // 적이 쓸 지갑, 온라인 상대가 아니면 null
 
+        private const float HASTE_START = 30f;     // 이 시간부터 양쪽 기물과 병사가 빨라진다 (초)
+        private const double HASTE_GROWTH = 0.05d; // 1초마다 더할 속도 배율
+        private const double MAX_HASTE = 2d;       // 가장 빠를 때의 속도 배율
+
         private const float RAGE_START = 45f;      // 이 시간부터 양쪽 병사의 피해가 불어난다 (초)
         private const double RAGE_GROWTH = 1.1d;   // 1초마다 피해에 곱할 배율
         public bool IsRaging => IsFighting && Clock >= RAGE_START;   // 병사들이 불타며 강해지는 시간인지
@@ -141,14 +145,24 @@ namespace RunSystem
 
         #region 대결 진행
 
-        /// <summary>줄 서는 동안은 사건만 처리하고, 싸우는 중이면 능력을 돌리며 오래 끌면 병사를 강하게 하고 승패를 본다.</summary>
+        /// <summary>줄 서는 동안은 사건만 처리하고, 싸우는 중이면 능력을 돌리며 오래 끌면 빠르고 강하게 하고 승패를 본다.</summary>
         private void Update()
         {
             if (isMustering) triggerRunner.TickWaiting(Time.deltaTime);
             if (!isFighting) return;
             triggerRunner.Tick(Time.deltaTime);
+            TickHaste(triggerRunner.Clock);
             TickRage(triggerRunner.Clock);
             Judge();
+        }
+
+        /// <summary>정해진 시간부터 양쪽 막사·포탑·능력·병사를 함께 빠르게 한다.</summary>
+        /// <param name="clock">돌격하고 지난 시간 (초)</param>
+        private void TickHaste(float clock)
+        {
+            double haste = GetHaste(clock);
+            playerCastle.Haste = haste;
+            enemyCastle.Haste = haste;
         }
 
         /// <summary>정해진 시간부터 양쪽 병사의 피해를 함께 불린다.</summary>
@@ -231,6 +245,8 @@ namespace RunSystem
             enemyCastleController.SetFiring(false);
             playerCastle.SetRegenerating(false);
             enemyCastle.SetRegenerating(false);
+            playerCastle.Haste = 1d;
+            enemyCastle.Haste = 1d;
             triggerRunner.End();
         }
 
@@ -251,6 +267,14 @@ namespace RunSystem
         {
             isMirrorFighting = isCharged;
             mirrorClock = clock;
+        }
+
+        /// <summary>그 시간에 기물의 속도에 곱할 배율을 구한다, 정해진 배율까지만 커진다.</summary>
+        /// <param name="clock">돌격하고 지난 시간 (초)</param>
+        /// <returns>속도 배율 (1 이상)</returns>
+        public static double GetHaste(float clock)
+        {
+            return Math.Min(MAX_HASTE, 1d + HASTE_GROWTH * Math.Max(0d, clock - HASTE_START));
         }
 
         /// <summary>그 시간에 병사의 피해에 곱할 배율을 구한다, 갈수록 빨리 커진다.</summary>

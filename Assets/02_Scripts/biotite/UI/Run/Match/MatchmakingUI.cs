@@ -57,9 +57,11 @@ namespace UISystem
             if (searchingGroup.activeSelf) swordIcon.Rotate(0f, SPIN_SPEED * Time.unscaledDeltaTime, 0f);
         }
 
-        /// <summary>화면을 덮고 맞댄 칼과 취소 버튼을 보여 주며 매칭 소리를 낸다.</summary>
-        public void ShowSearching()
+        /// <summary>화면을 덮고 맞댄 칼을 보여 주며 매칭 소리를 낸다.</summary>
+        /// <param name="isCancellable">취소 버튼을 보이고 취소를 받을지</param>
+        public void ShowSearching(bool isCancellable)
         {
+            cancelButton.gameObject.SetActive(isCancellable);
             searchingGroup.SetActive(true);
             foundGroup.SetActive(false);
             swordIcon.localRotation = Quaternion.identity;
@@ -125,10 +127,10 @@ namespace UISystem
             OnBack();
         }
 
-        /// <summary>찾는 중일 때만 취소를 알린다 (상대를 찾은 뒤에는 무시하고, 닫는 것은 연 쪽이 한다).</summary>
+        /// <summary>취소 버튼이 보일 때만 취소를 알린다 (상대를 찾은 뒤와 취소할 수 없는 매칭에서는 무시하고, 닫는 것은 연 쪽이 한다).</summary>
         protected internal override void OnBack()
         {
-            if (searchingGroup.activeSelf) OnCancelClicked?.Invoke();
+            if (cancelButton.isActiveAndEnabled) OnCancelClicked?.Invoke();
         }
     }
 }

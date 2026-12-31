@@ -13,6 +13,7 @@ namespace RunStates
         private readonly Lobby lobby;
         private readonly LobbyUI lobbyUI;
         private readonly float prepSeconds;   // 준비 시간 (초)
+        protected override bool IsCancellable => false;   // 시간이 다 되면 어차피 다시 매칭한다
 
         private CancellationTokenSource countdown;   // 남은 시간 세기, 상태를 나가면 멈춘다
 
@@ -45,7 +46,7 @@ namespace RunStates
             base.Exit();
         }
 
-        /// <summary>남은 시간을 보여 주다가 다 되면 매칭한다 (그 뒤에 취소해도 다시 매칭한다).</summary>
+        /// <summary>남은 시간을 보여 주다가 다 되면 매칭한다.</summary>
         /// <param name="token">세기를 멈출 토큰</param>
         private async UniTaskVoid CountAsync(CancellationToken token)
         {

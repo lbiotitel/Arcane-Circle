@@ -219,6 +219,7 @@ namespace OnlineSystem
         private readonly OnlineFlow flow;
         private readonly Spectator spectator;
         private readonly float prepSeconds;
+        protected override bool IsCancellable => false;   // 낸 배치를 다른 사람이 기다린다
 
         /// <summary>판 묶음과 방, 준비 시간을 받는다.</summary>
         /// <param name="context">판 묶음</param>
@@ -256,7 +257,7 @@ namespace OnlineSystem
             base.Exit();
         }
 
-        /// <summary>시간이 다 되거나 대진이 정해지면 매칭한다 (그 뒤에 취소해도 다시 매칭한다).</summary>
+        /// <summary>시간이 다 되거나 대진이 정해지면 매칭한다.</summary>
         /// <param name="token">멈출 토큰</param>
         /// <returns>작업</returns>
         private async UniTask RunAsync(CancellationToken token)
@@ -298,7 +299,7 @@ namespace OnlineSystem
             return mine;
         }
 
-        /// <summary>배치를 내고 상대를 기다린다, 취소하면 배치를 거둔다.</summary>
+        /// <summary>배치를 내고 상대를 기다린다, 그 전에 준비를 나가면 배치를 거둔다.</summary>
         /// <param name="token">찾기를 멈출 토큰</param>
         /// <returns>상대 배치</returns>
         protected override async UniTask<CastleSnapshot> FindAsync(CancellationToken token)
