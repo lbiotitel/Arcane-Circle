@@ -64,18 +64,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(0.6f, body.position.x, 0.02f);
         }
 
-        // 서서 때리는 중에는 대상과의 거리는 두고 옆으로만 비킨다
-        [Test]
-        public void Separate_WhileStanding_OnlySlidesSideways()
-        {
-            const float RANGE = 1f;   // 이미 대상이 닿는 사거리 (m)
-            UnitMover mover = new GroundMover(body, 0f);
-            mover.MoveTo(new FakeTarget(Vector3.right * RANGE), RANGE, STEP);
-            mover.Separate(new Vector3(-1f, 0f, 1f), 1f);
-            Assert.AreEqual(0f, body.position.x, 0.001f);
-            Assert.Greater(body.position.z, 0f);
-        }
-
         // 줄 자리까지 뛰어가 서고 상대 쪽을 본다
         [Test]
         public void March_ToSlot_StopsThereFacingFront()
@@ -107,14 +95,17 @@ namespace RunSystem.Tests
             Assert.IsTrue(mover.IsAirborne);
         }
 
-        // 앞뒤로 비켜 선 대상에게도 곧장 다가간다
+        // 앞뒤로 비켜 선 대상에게도 좌우로만 다가가고, 좌우 거리로 사거리를 잰다
         [Test]
-        public void MoveTo_DiagonalTarget_WalksStraight()
+        public void MoveTo_DiagonalTarget_MovesOnlySideways()
         {
             UnitMover mover = new GroundMover(body, 0f);
-            mover.MoveTo(new FakeTarget(new Vector3(6f, 0f, 6f)), 1f, 1f);
-            Assert.AreEqual(1f, body.position.magnitude, 0.001f);
-            Assert.AreEqual(body.position.x, body.position.z, 0.001f);
+            FakeTarget target = new FakeTarget(new Vector3(2f, 0f, 6f));
+            Assert.IsFalse(mover.IsInReach(target, 1f));
+            mover.MoveTo(target, 1f, 1f);
+            Assert.AreEqual(1f, body.position.x, 0.001f);
+            Assert.AreEqual(0f, body.position.z);
+            Assert.IsTrue(mover.IsInReach(target, 1f));
         }
 
         // 걷다가 사거리에 들면 더 다가가지 않고 바로 때릴 수 있다

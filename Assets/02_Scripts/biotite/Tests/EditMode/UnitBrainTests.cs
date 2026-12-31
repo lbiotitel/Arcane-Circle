@@ -17,7 +17,6 @@ namespace RunSystem.Tests
         private const float NEAR = 0.8f;         // 사거리 안 거리 (m)
         private const float FAR = 3f;            // 사거리 밖 거리 (m)
         private readonly List<Object> created = new List<Object>();
-        private List<Entity> allies;
         private List<Entity> rivals;
         private EffectBank effectBank;
         private Unit self;
@@ -30,7 +29,6 @@ namespace RunSystem.Tests
         [SetUp]
         public void SetUp()
         {
-            allies = new List<Entity>();
             rivals = new List<Entity>();
             effectBank = new EffectBank();
             Build(false);
@@ -247,15 +245,13 @@ namespace RunSystem.Tests
             typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(self, part);
             typeof(Unit).GetField("effectBank", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, effectBank);
             typeof(Entity).GetProperty(nameof(Entity.Caster)).SetValue(self, new SkillCaster(self));
-            allies.Clear();
-            allies.Add(self);
             RivalField rivalField = new RivalField(rivals);
             UnitTargeting targeting = new UnitTargeting(self, rivalField);
             typeof(Unit).GetField("targeting", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, targeting);
             duelEventQueue = new DuelEventQueue();
             duelEventQueue.Open();
             attacker = new UnitAttacker(self, duelEventQueue, EDuelSide.Player);
-            brain = new UnitBrain(self, mover, targeting, attacker, new RivalField(allies), rivalField);
+            brain = new UnitBrain(self, mover, targeting, attacker);
         }
 
         // 병사가 때릴 수 있는 층을 정한다

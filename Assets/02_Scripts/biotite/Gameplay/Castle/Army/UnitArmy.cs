@@ -13,6 +13,7 @@ namespace CastleSystem
     {
         private const int MAX_UNITS = 300;            // 한 편이 동시에 가질 수 있는 병사 수, 차면 지원군과 소환이 멈춘다
         private const float SPAWN_SPREAD = 0.3f;      // 나오는 자리를 흩는 반경 (m)
+        private const float MIDDLE_GAP = 1.5f;        // 줄을 설 때 전장 가운데에서 비워 둘 거리 (m)
         private const float SUMMON_FRONT = 0.4f;      // 줄 서는 동안 나온 병사가 성 앞에 서는 거리 (m)
         private const float FRONT_DEPTH = 1.5f;       // 가장 앞선 병사에서 이만큼까지를 앞줄로 본다 (m)
         private const float LEAP_BEHIND = 0.8f;       // 적 뒷줄로 갈 때 가장 뒤 병사를 지나치는 거리 (m)
@@ -100,9 +101,17 @@ namespace CastleSystem
         /// <summary>받아 둔 부대의 줄 자리와 나올 차례를 정하고 내보내기 시작한다.</summary>
         public void Muster()
         {
-            leaving.AddRange(formation.Arrange(castle.FrontEdge, castle.Forward));
+            leaving.AddRange(formation.Arrange(castle.FrontEdge, castle.Forward, FindRoom()));
             leaveTime = 0f;
             startCount = leaving.Count;
+        }
+
+        /// <summary>부대가 줄을 설 수 있는 길이를 구한다: 상대 성까지 거리의 절반에서 가운데를 비운다.</summary>
+        /// <returns>길이 (m), 상대 성이 없으면 끝없음</returns>
+        private float FindRoom()
+        {
+            Castle hostile = Castle.Find(hostiles);
+            return hostile != null ? Mathf.Abs(hostile.FrontEdge.x - castle.FrontEdge.x) * 0.5f - MIDDLE_GAP : float.PositiveInfinity;
         }
 
         /// <summary>나올 차례가 된 병사를 내보낸다.</summary>
@@ -157,7 +166,7 @@ namespace CastleSystem
         {
             for (int i = 0; i < count && alive.Count < MAX_UNITS; i++)
             {
-                CreateUnit(data.Move, FindDoor(owner, data) + PickSpread(), Quaternion.LookRotation(castle.Forward), out Unit unit);
+                CreateUnit(data.Move, PickLane(FindDoor(owner, data)), Quaternion.LookRotation(castle.Forward), out Unit unit);
                 Enlist(unit, owner, data, bonuses, true, data.Scale, 1f);
                 duelEventQueue.Enqueue(new DuelEvent(ETrigger.Reinforced, castle.Side, owner, unit.Position, unit, unit: unit));
             }
@@ -178,7 +187,7 @@ namespace CastleSystem
             if (alive.Count >= MAX_UNITS) return null;
             EUnitMove move = isFlying ? EUnitMove.Flying : MoveOf(effectBank.Of(owner), data);
             if (move == EUnitMove.Ground) position = castle.KeepOutside(position);   // 성벽 안의 기물이 부르면 성문 쪽에서 나온다
-            UnitMover mover = CreateUnit(move, position + PickSpread(), rotation, out Unit unit);
+            UnitMover mover = CreateUnit(move, BattleLane.Clamp(position + PickSpread(), castle.Position.z), rotation, out Unit unit);
             if (!isCharging) mover.LineUp(castle.FrontEdge + castle.Forward * SUMMON_FRONT + PickSpread(), castle.Forward);
             Enlist(unit, owner, data, bonuses, false, data.Scale * size, strength);
             return unit;
@@ -210,7 +219,7 @@ namespace CastleSystem
         /// <param name="strength">공격력·체력 배율</param>
         private void Enlist(Unit unit, PlacedPart owner, UnitData data, StatContainer bonuses, bool isMain, float size, float strength)
         {
-            unit.Init(castle, castle.Side, owner, data, bonuses, hostileField, allyField, isMain, size, strength, effectBank, duelEventQueue);
+            unit.Init(castle, castle.Side, owner, data, bonuses, hostileField, isMain, size, strength, effectBank, duelEventQueue);
             unit.OwnerBody = castle.Lineup.Find(owner);
             unit.FindGuard = FindGuard;
             unit.Army = this;
@@ -218,6 +227,16 @@ namespace CastleSystem
             visual.RefreshLook();
             ApplyStartStats(unit);
             Join(unit);
+        }
+
+        /// <summary>지원군이 한 줄로 겹치지 않게 길 폭 안에서 무작위 자리를 고른다.</summary>
+        /// <param name="door">나오는 자리</param>
+        /// <returns>길 안의 자리</returns>
+        private Vector3 PickLane(Vector3 door)
+        {
+            Vector3 position = door + PickSpread();
+            position.z = castle.Position.z + Random.Range(-BattleLane.HALF_WIDTH, BattleLane.HALF_WIDTH);
+            return position;
         }
 
         /// <summary>병사끼리 겹치지 않게 흩을 거리를 정한다.</summary>

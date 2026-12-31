@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 한 진영 병사들의 위치를 프레임마다 한 번만 모아 두고, 가장 가까운 상대와 겹친 이웃에게서 밀려날 양을 찾아 준다
+    // 한 진영 병사들의 위치를 프레임마다 한 번만 모아 두고, 가장 가까운 상대를 찾아 준다
     public class RivalField
     {
         // 이번 프레임에 모은 병사 하나
@@ -14,14 +14,9 @@ namespace CastleSystem
             public float X;
             public float Z;
             public bool IsAirborne;
-            public float BodyRadius;   // 몸이 차지하는 반지름 (m)
         }
 
         private const float MARKED = 1e6f;   // 표식이나 도발이 걸린 병사를 늘 먼저 고르게 빼는 점수
-
-        private const float BODY_RADIUS = 0.2f;     // 크기 배율 1인 병사의 몸 반지름, 그림보다 좁아 살짝 겹친다 (m)
-        public const float DEPTH_STRETCH = 1.56f;    // 40도 카메라에서 앞뒤(z) 간격이 좌우와 같아 보이게 늘리는 배율 (1 / sin 40°)
-        private const float SCATTER_ANGLE = 137.5f;  // 한 점에 겹친 병사들을 서로 다른 쪽으로 흩는 각도
 
         private readonly List<Entity> entities;
         public IReadOnlyList<Entity> Entities => entities;   // 모으는 진영의 전투원 전부
@@ -117,31 +112,6 @@ namespace CastleSystem
             return nearest;
         }
 
-        /// <summary>같은 층에서 화면에 겹쳐 보이는 이웃들에게서 밀려날 방향과 거리를 더한다, 때리러 가는 대상과의 거리는 사거리가 정하니 뺀다.</summary>
-        /// <param name="unit">밀려날 병사</param>
-        /// <returns>밀려날 양 (높이 없음), 겹친 이웃이 없으면 0</returns>
-        public Vector3 GetSeparation(Unit unit)
-        {
-            Refresh();
-            Vector3 position = unit.Position;
-            bool isAirborne = unit.IsAirborne;
-            float bodyRadius = BODY_RADIUS * unit.Size;
-            Vector3 separation = Vector3.zero;
-            foreach (Rival rival in rivals)
-            {
-                if (rival.IsAirborne != isAirborne || ReferenceEquals(rival.Unit, unit) || ReferenceEquals(rival.Unit, unit.Target)) continue;
-                Vector3 away = new Vector3(position.x - rival.X, 0f, (position.z - rival.Z) / DEPTH_STRETCH);
-                float spacing = bodyRadius + rival.BodyRadius;
-                float sqr = away.sqrMagnitude;
-                if (sqr >= spacing * spacing) continue;
-                float distance = Mathf.Sqrt(sqr);
-                Vector3 direction = distance > Mathf.Epsilon ? away / distance : Quaternion.Euler(0f, unit.GetHashCode() % 360 * SCATTER_ANGLE, 0f) * Vector3.forward;
-                separation += direction * (spacing - distance);
-            }
-            separation.z *= DEPTH_STRETCH;
-            return separation;
-        }
-
         /// <summary>모아 둔 위치만 비교해 가장 가까운 병사의 번호를 찾는다.</summary>
         /// <param name="from">찾는 병사의 위치</param>
         /// <param name="radius">찾을 거리 (m)</param>
@@ -179,7 +149,7 @@ namespace CastleSystem
             {
                 if (!(entity is Unit unit) || unit == null || !unit.IsTargetable) continue;
                 Vector3 position = unit.Position;
-                rivals.Add(new Rival { Unit = unit, X = position.x, Z = position.z, IsAirborne = unit.IsAirborne, BodyRadius = BODY_RADIUS * unit.Size });
+                rivals.Add(new Rival { Unit = unit, X = position.x, Z = position.z, IsAirborne = unit.IsAirborne });
             }
         }
     }

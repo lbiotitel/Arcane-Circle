@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b52491d952ef0a4c90c51351cd8e9fe, type: 3}
   m_Name: Theme_Pirate
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
-  groundMaterial: {fileID: 2100000, guid: 05e321049dfffa643b656fc061b18fa4, type: 2}
   arenaPrefab: {fileID: 6055177836105132753, guid: 6906cf9e38e665e4cb7bf8b53aaeef66, type: 3}
   fogColor: {r: 0.15, g: 0.31, b: 0.4, a: 1}

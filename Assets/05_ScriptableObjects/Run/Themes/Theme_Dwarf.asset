@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b52491d952ef0a4c90c51351cd8e9fe, type: 3}
   m_Name: Theme_Dwarf
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
-  groundMaterial: {fileID: 2100000, guid: fab63cc9c9bf1bb41adbcd84758df45e, type: 2}
   arenaPrefab: {fileID: 3274029006978576519, guid: 0790b66b937adc94b9693f41b59b0d1a, type: 3}
   fogColor: {r: 0.27, g: 0.36, b: 0.5, a: 1}

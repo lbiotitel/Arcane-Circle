@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b52491d952ef0a4c90c51351cd8e9fe, type: 3}
   m_Name: Theme_Orc
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
-  groundMaterial: {fileID: 2100000, guid: 5be173aa7a8a8de4db491621120d974b, type: 2}
   arenaPrefab: {fileID: 4011312348053882559, guid: d842a0caa852f8647963c429a99d013b, type: 3}
   fogColor: {r: 0.27, g: 0.17, b: 0.11, a: 1}

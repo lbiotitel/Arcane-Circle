@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b52491d952ef0a4c90c51351cd8e9fe, type: 3}
   m_Name: Theme_Demon
   m_EditorClassIdentifier: Game::RunSystem.MapThemeData
-  groundMaterial: {fileID: 2100000, guid: ca659251f9aa530479ef49d7f6919c5d, type: 2}
   arenaPrefab: {fileID: 8765171546970266789, guid: 9989ae01d549dbc4eb4072922ec6c522, type: 3}
   fogColor: {r: 0.26, g: 0.07, b: 0.06, a: 1}

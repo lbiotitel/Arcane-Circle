@@ -1,0 +1,54 @@
+# 언데드 다리 상판: 뒤에는 난간, 앞에는 병사를 가리지 않는 낮은 턱
+size 56 21 64
+levels 1
+
+1 box 0 0 2 55 3 61 grave_dark
+1 box 0 4 0 55 7 63 grave_brick
+1 box 0 7 4 55 7 59 grave
+1 box 7 7 30 11 7 32 grave_dark
+1 box 37 7 49 41 7 51 grave_dark
+1 box 46 7 35 52 7 37 moss
+1 box 43 7 55 48 7 57 grave_dark
+1 box 43 7 37 49 7 39 stone_dark
+1 box 31 7 10 34 7 12 grave_dark
+1 box 41 7 22 47 7 24 grave_dark
+1 box 21 7 48 24 7 50 grave_dark
+1 box 0 7 45 4 7 47 stone_dark
+1 box 40 7 45 44 7 47 moss
+1 box 9 7 25 14 7 27 moss
+1 box 12 7 39 16 7 41 stone_dark
+1 box 7 7 30 11 7 32 stone_dark
+1 box 16 7 36 22 7 38 stone_dark
+1 box 15 7 12 20 7 14 grave_dark
+1 box 42 7 29 45 7 31 stone_dark
+1 box 45 7 28 49 7 30 grave_dark
+1 box 16 7 21 19 7 23 stone_dark
+1 box 25 7 11 29 7 13 moss
+1 box 20 7 36 23 7 38 grave_dark
+1 box 23 7 15 29 7 17 grave_dark
+1 box 8 7 15 14 7 17 grave_dark
+1 box 32 7 40 35 7 42 grave_dark
+1 box 29 7 46 32 7 48 stone_dark
+1 box 24 7 46 27 7 48 stone_dark
+1 box 40 7 41 43 7 43 stone_dark
+1 box 0 8 60 3 9 63 grave_brick
+1 box 4 8 60 7 9 63 grave_brick
+1 box 8 8 60 11 9 63 grave_brick
+1 box 12 8 60 15 13 63 grave_brick
+1 box 16 8 60 19 11 63 grave_brick
+1 box 20 8 60 23 13 63 grave_brick
+1 box 24 8 60 27 13 63 grave_brick
+1 box 28 8 60 31 9 63 grave_brick
+1 box 32 8 60 35 13 63 grave_brick
+1 box 36 8 60 39 11 63 grave_brick
+1 box 40 8 60 43 9 63 grave_brick
+1 box 44 8 60 47 13 63 grave_brick
+1 box 48 8 60 51 13 63 grave_brick
+1 box 52 8 60 55 11 63 grave_brick
+1 box 0 8 0 55 8 2 grave_brick
+1 box 0 8 58 5 17 63 grave_brick
+1 box 0 8 0 5 10 3 grave_brick
+1 box 0 18 58 5 19 63 grave_dark
+1 box 26 8 58 31 17 63 grave_brick
+1 box 26 8 0 31 10 3 grave_brick
+1 box 26 18 58 31 19 63 grave_dark

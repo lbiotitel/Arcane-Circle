@@ -14,28 +14,25 @@ namespace CastleSystem
         private readonly StateMachine machine;
         public UnitState Current => (UnitState)machine.Current;   // 지금 하는 행동
 
-        /// <summary>병사와 이동·대상·공격, 겹치지 않게 떨어질 두 진영을 받아 상태를 만든다.</summary>
+        /// <summary>병사와 이동·대상·공격을 받아 상태를 만든다.</summary>
         /// <param name="self">움직일 병사</param>
         /// <param name="mover">병사의 이동</param>
         /// <param name="targeting">병사의 대상 고르기</param>
         /// <param name="attacker">병사의 공격</param>
-        /// <param name="allies">우리 진영</param>
-        /// <param name="rivals">상대 진영</param>
-        public UnitBrain(Unit self, UnitMover mover, UnitTargeting targeting, UnitAttacker attacker, RivalField allies, RivalField rivals)
+        public UnitBrain(Unit self, UnitMover mover, UnitTargeting targeting, UnitAttacker attacker)
         {
             this.self = self;
             this.mover = mover;
             this.targeting = targeting;
             this.attacker = attacker;
-            UnitSpacing spacing = new UnitSpacing(self, mover, allies, rivals);
             machine = new StateMachine(new HeldState(self, mover));
             machine.AddState(new ThrownState(self, mover));
             machine.AddState(new SpentState(self, mover));
             machine.AddState(new LineUpState(self, mover));
-            machine.AddState(new WanderState(self, mover, spacing));
-            machine.AddState(new IdleState(self, mover, spacing));
-            machine.AddState(new ChaseState(self, mover, spacing));
-            machine.AddState(new AttackState(self, mover, spacing, attacker));
+            machine.AddState(new WanderState(self, mover));
+            machine.AddState(new IdleState(self, mover));
+            machine.AddState(new ChaseState(self, mover));
+            machine.AddState(new AttackState(self, mover, attacker));
         }
 
         /// <summary>높이를 맞추고, 할 행동을 골라 이번 프레임만큼 한다.</summary>

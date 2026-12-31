@@ -97,13 +97,12 @@ namespace CastleSystem
         /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 주는 보너스, 없으면 null</param>
         /// <param name="rivals">노릴 상대 진영</param>
-        /// <param name="allies">우리 진영</param>
         /// <param name="isMain">막사가 부대로 내보낸 병사인지</param>
         /// <param name="size">크기 배율</param>
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="effectBank">효과 은행</param>
         /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, RivalField allies, bool isMain, float size, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
+        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
         {
             castle = owner;
             gameObject.layer = owner.gameObject.layer;
@@ -115,7 +114,7 @@ namespace CastleSystem
             BonusStats = bonuses;
             targeting = new UnitTargeting(this, rivals);
             attacker = new UnitAttacker(this, duelEventQueue, ownerSide);
-            brain = new UnitBrain(this, mover, targeting, attacker, allies, rivals);
+            brain = new UnitBrain(this, mover, targeting, attacker);
             IsMain = isMain;
             Size = size;
             Strength = strength;

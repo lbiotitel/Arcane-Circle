@@ -22,7 +22,7 @@ namespace RunSystem
         [SerializeField] private GameObject royalCastle;   // 성벽 뒤에 세울 왕성 모형, 없으면 null
         [SerializeField] private GameObject royalWall;     // 땅을 두를 성벽 모형
         [SerializeField] private List<GameObject> royalWallDamages = new List<GameObject>();   // 체력이 줄 때 바꿔 보일 무너진 성벽, 덜 무너진 순서
-        [SerializeField] private MapThemeData theme;       // 이 종족의 배경 (바닥·전장·안개)
+        [SerializeField] private MapThemeData theme;       // 이 종족의 배경 (전장·안개)
 
         public EFaction Faction => faction;
         public string DisplayName => displayName;

@@ -39,7 +39,7 @@ namespace RunSystem.Tests
         {
             int[] counts = { 50, 25, 40, 45, 50, 40, 1 };
             foreach (int count in counts) Call(count, MELEE, 1d);
-            List<Formation.Slot> slots = formation.Arrange(Vector3.zero, Vector3.right);
+            List<Formation.Slot> slots = formation.Arrange(Vector3.zero, Vector3.right, float.PositiveInfinity);
             Assert.AreEqual(counts.Sum(), slots.Count);
             List<Bounds> blocks = slots.GroupBy(slot => slot.Squad).Select(BoundsOf).ToList();
             for (int i = 0; i < blocks.Count; i++)
@@ -47,14 +47,17 @@ namespace RunSystem.Tests
                     Assert.GreaterOrEqual(GapOf(blocks[i], blocks[j]), SQUAD_GAP - TOLERANCE);
         }
 
-        // 한 분대의 옆 간격은 앞뒤로 줄어 보이는 만큼 넓다
+        // 병사가 많아도 길 폭과 쓸 수 있는 거리를 벗어나지 않는다
         [Test]
-        public void Arrange_OneSquad_WidensSideGap()
+        public void Arrange_Crowd_StaysInsideLane()
         {
-            const int SQUARE = 4;   // 두 명씩 두 줄로 서는 병사 수
-            Call(SQUARE, MELEE, 1d);
-            Vector3 size = BoundsOf(formation.Arrange(Vector3.zero, Vector3.right)).size;
-            Assert.AreEqual(size.x * RivalField.DEPTH_STRETCH, size.z, TOLERANCE);
+            const float ROOM = 8f;   // 부대가 쓸 수 있는 거리 (m)
+            for (int i = 0; i < 6; i++) Call(50, MELEE, 1d);
+            foreach (Formation.Slot slot in formation.Arrange(Vector3.zero, Vector3.right, ROOM))
+            {
+                Assert.LessOrEqual(Mathf.Abs(slot.Position.z), BattleLane.HALF_WIDTH + TOLERANCE);
+                Assert.That(slot.Position.x, Is.InRange(0f, ROOM + TOLERANCE));
+            }
         }
 
         // 상대가 왼쪽이어도 튼튼한 근접 분대가 앞줄, 원거리 분대가 뒷줄에 선다
@@ -68,7 +71,7 @@ namespace RunSystem.Tests
             Formation.Squad archer = Call(9, RANGED, TOUGH_HP);
             Formation.Squad weak = Call(9, MELEE, WEAK_HP);
             Formation.Squad tough = Call(9, MELEE, TOUGH_HP);
-            List<Formation.Slot> slots = formation.Arrange(Vector3.zero, forward);
+            List<Formation.Slot> slots = formation.Arrange(Vector3.zero, forward, float.PositiveInfinity);
             float back = slots.Where(slot => slot.Squad == archer).Max(slot => Vector3.Dot(slot.Position, forward));
             float front = slots.Where(slot => slot.Squad != archer).Min(slot => Vector3.Dot(slot.Position, forward));
             Assert.Less(back, front);

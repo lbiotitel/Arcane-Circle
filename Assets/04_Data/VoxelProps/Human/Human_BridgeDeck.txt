@@ -1,0 +1,42 @@
+# 인간 돌다리 상판: 뒤에는 난간, 앞에는 병사를 가리지 않는 낮은 턱
+size 56 21 64
+levels 1
+
+1 box 0 0 2 55 3 61 stone_dark
+1 box 0 4 0 55 7 63 stone_brick
+1 box 0 7 4 55 7 59 bone_low
+1 box 15 7 42 19 7 44 sand
+1 box 38 7 35 41 7 37 stone
+1 box 0 7 35 5 7 37 stone
+1 box 14 7 17 20 7 19 stone
+1 box 35 7 35 41 7 37 stone
+1 box 9 7 19 13 7 21 stone
+1 box 24 7 52 27 7 54 stone
+1 box 49 7 9 53 7 11 stone
+1 box 2 7 24 5 7 26 sand
+1 box 30 7 43 36 7 45 stone
+1 box 27 7 30 33 7 32 bone
+1 box 23 7 11 26 7 13 bone
+1 box 31 7 18 36 7 20 stone
+1 box 27 7 54 32 7 56 sand
+1 box 32 7 29 37 7 31 stone
+1 box 37 7 31 41 7 33 sand
+1 box 43 7 6 48 7 8 stone
+1 box 42 7 49 46 7 51 stone
+1 box 20 7 39 23 7 41 stone
+1 box 41 7 18 46 7 20 sand
+1 box 7 7 9 13 7 11 stone
+1 box 30 7 10 35 7 12 bone
+1 box 26 7 14 29 7 16 sand
+1 box 27 7 54 33 7 56 bone
+1 box 2 7 43 5 7 45 sand
+1 box 45 7 42 50 7 44 stone
+1 box 0 8 60 55 13 63 stone_brick
+1 box 0 14 59 55 15 63 bone_low
+1 box 0 8 0 55 9 2 bone_low
+1 box 0 8 58 5 18 63 stone_brick
+1 box 0 19 57 6 20 63 bone_low
+1 box 0 8 0 5 11 3 stone_brick
+1 box 26 8 58 31 18 63 stone_brick
+1 box 25 19 57 32 20 63 bone_low
+1 box 26 8 0 31 11 3 stone_brick

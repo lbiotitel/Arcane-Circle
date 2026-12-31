@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 병사의 이동: 줄 자리로 뛰어가 서고, 돌격하면 대상에게 곧장 다가가며 넉백에 밀린다 (높이는 지상·공중이 정한다)
+    // 병사의 이동: 줄 자리로 뛰어가 서고, 돌격하면 대상에게 좌우로만 다가가며 넉백에 밀린다 (높이는 지상·공중이 정한다)
     public abstract class UnitMover
     {
         private const float CLIMB_SPEED = 4f;        // 오르내리는 속도 (m/초)
@@ -12,8 +12,6 @@ namespace CastleSystem
 
         private const float RIVAL_STOP = 0.8f;       // 한 걸음에 가장 가까이 다가갈 수 있는 거리 (사거리 비율)
         private const float STOP_MARGIN = 0.01f;     // 다 다가간 것으로 보는 오차 (m)
-        private const float SEPARATE_RATE = 8f;          // 겹친 만큼을 1초에 몇 번 밀어낼지
-        private const float MAX_SEPARATE_SHARE = 0.25f;  // 한 프레임에 밀어낼 수 있는 비율, 배속에서도 튕기지 않게 막는다
 
         private const float MIN_FACING = 0.001f;     // 이보다 가까우면 몸을 돌리지 않는다 (m²)
 
@@ -107,43 +105,31 @@ namespace CastleSystem
             IsHolding = false;
         }
 
-        /// <summary>대상이 공격이 닿는 거리에 있는지 본다 (높이 차이는 세지 않는다).</summary>
+        /// <summary>대상이 공격이 닿는 거리에 있는지 좌우 거리만 본다.</summary>
         /// <param name="target">때릴 대상</param>
         /// <param name="range">병사의 사거리 (m)</param>
         /// <returns>닿는 거리인지</returns>
         public bool IsInReach(ITargetable target, float range)
         {
-            Vector3 offset = target.Position - body.position;
-            offset.y = 0f;
-            return offset.magnitude <= range;
+            return Mathf.Abs(target.Position.x - body.position.x) <= range;
         }
 
-        /// <summary>때릴 자리까지 곧장 다가가며 대상을 바라본다 (사거리에 들면 바로 멈추고, 벗어날 때만 다시 다가간다).</summary>
+        /// <summary>때릴 자리까지 좌우로만 다가가며 대상 쪽을 바라본다 (사거리에 들면 바로 멈추고, 벗어날 때만 다시 다가간다).</summary>
         /// <param name="target">때릴 대상</param>
         /// <param name="range">병사의 사거리 (m)</param>
         /// <param name="step">이번 프레임에 움직일 거리 (m)</param>
         /// <returns>다 다가가 때릴 수 있는지</returns>
         public bool MoveTo(ITargetable target, float range, float step)
         {
-            Vector3 offset = target.Position - body.position;
-            offset.y = 0f;
-            float distance = offset.magnitude;
+            Vector3 offset = Vector3.right * (target.Position.x - body.position.x);
+            float distance = Mathf.Abs(offset.x);
             AimHeight(target, range, distance);
-            Facing = offset;
+            if (offset.sqrMagnitude > MIN_FACING) Facing = offset;
             float stop = range * RIVAL_STOP;
             IsMoving = distance > range;
             if (IsMoving) body.position += offset.normalized * Mathf.Min(step, distance - stop);
             if (Facing.sqrMagnitude > MIN_FACING) body.rotation = Quaternion.LookRotation(Facing);
             return !IsMoving;
-        }
-
-        /// <summary>겹친 이웃에게서 조금씩 밀려난다, 서서 때리는 중이면 대상과의 거리는 두고 옆으로만 비킨다.</summary>
-        /// <param name="separation">겹치지 않으려면 밀려날 양 (m)</param>
-        /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
-        public void Separate(Vector3 separation, float deltaTime)
-        {
-            if (!IsMoving) separation = Vector3.ProjectOnPlane(separation, Facing.normalized);
-            body.position += separation * Mathf.Min(SEPARATE_RATE * deltaTime, MAX_SEPARATE_SHARE);
         }
 
         /// <summary>대상이 없어 제자리에 멈춘다.</summary>

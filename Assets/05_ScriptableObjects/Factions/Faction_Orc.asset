@@ -30,6 +30,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 27a748a4b2f65e8419bbf0038f007b53, type: 2}
   ground:
     tile: {fileID: 227622445270064572, guid: a6a0c80d9cfe8d74f9b65f3bbd61e23c, type: 3}
+    yard: {fileID: 2120456606141322099, guid: 629272c47fb655646a094f899edbd706, type: 3}
   royalCastle: {fileID: 6123753887054163945, guid: d1a3b24c823132847a5283f05bf64342, type: 3}
   royalWall: {fileID: 8458677544072013758, guid: ed8ec69757d00894baa8a19a1ecb8bb0, type: 3}
   royalWallDamages:

@@ -114,7 +114,7 @@ namespace RunEditor
             return clicked;
         }
 
-        /// <summary>고른 테마의 이름·바닥·전장·안개를 그린다.</summary>
+        /// <summary>고른 테마의 이름·전장·안개를 그린다.</summary>
         private void DrawThemeDetail()
         {
             EditorGUILayout.BeginVertical();
@@ -122,9 +122,6 @@ namespace RunEditor
             serializedTheme.Update();
             detailScroll = EditorGUILayout.BeginScrollView(detailScroll);
 
-            EditorGUILayout.LabelField("바닥", EditorStyles.boldLabel);
-            DrawThemeProperties("groundMaterial");
-            EditorGUILayout.Space();
             EditorGUILayout.LabelField("전장", EditorStyles.boldLabel);
             DrawThemeProperties("arenaPrefab");
             EditorGUILayout.Space();
