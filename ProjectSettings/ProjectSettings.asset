@@ -875,14 +875,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Arcane Circle
+  metroPackageName: No King Left
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: Arcane Circle
+  metroApplicationDescription: No King Left
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0
@@ -956,7 +956,7 @@ PlayerSettings:
   cloudProjectId: 051ea99b-69fd-4545-92cc-2d299a864f13
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Arcane Circle
+  projectName: No King Left
   organizationId: biotite9
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
