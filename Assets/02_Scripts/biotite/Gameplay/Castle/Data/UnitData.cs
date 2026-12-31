@@ -12,6 +12,7 @@ namespace CastleSystem
         [SerializeField] private RuntimeAnimatorController animator;   // 모습 (Idle·Walk·Attack), 비우면 아이콘 그림
         [SerializeField] private Sprite icon;                          // 툴팁에 띄울 그림 (Idle 첫 프레임)
         [SerializeField, Min(0.1f)] private float scale = 1f;          // 크기 배율
+        [SerializeField] private Vector3 fireOffset = new Vector3(0f, 0.5f, 0.6f);   // 공격이 나가는 자리 (크기 1일 때 발밑에서 y 위, z 앞), 병사 크기를 따라 커진다
 
         [SerializeField] private EUnitType type;             // 어떤 병사인지 (근접·지원·거대 등)
         [SerializeField] private EUnitMove move;             // 걸어가는지 날아가는지
@@ -26,6 +27,7 @@ namespace CastleSystem
         public RuntimeAnimatorController Animator => animator;
         public Sprite Icon => icon;
         public float Scale => scale;
+        public Vector3 FireOffset => fireOffset;
 
         public EUnitType Type => type;
         public EUnitMove Move => move;

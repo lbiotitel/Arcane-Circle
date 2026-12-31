@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_RumRunners_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7933245771821763946, guid: 5feb4cfef4740ac45bc9b24f19434008, type: 3}
-  scale: 0.375
+  scale: 0.41250002
   spawnOrigin: 0
   motionType: 1
   duration: 0.3

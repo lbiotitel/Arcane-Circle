@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_ArcaneArchers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7294588270708227984, guid: 942594f8745696649a92532536ad5dcb, type: 3}
-  scale: 0.7
+  prefab: {fileID: 7400925908221153666, guid: 34de3358e634e2a4bb27d1e0ffec5351, type: 3}
+  scale: 1.12
   spawnOrigin: 0
   motionType: 0
-  duration: 0.25
-  lifetime: 1.45
+  duration: 0.2
+  lifetime: 1.4000001
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
   spawnSpread: 0.1
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6890425677728525888, guid: 35a40844e58ca1c478c876455978ce9c, type: 3}
-  impactScale: 0.287
+  impactPrefab: {fileID: 3813157433721833866, guid: 72e8dad679629214e8a0b10ff81ff832, type: 3}
+  impactScale: 0.23076922
   impactLifetime: 2

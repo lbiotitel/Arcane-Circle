@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Skill_Unit_WorldTreePriestess_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 3630403662612806652, guid: 859a37cc27b25ce4bbd016096c528159, type: 3}
-  scale: 0.4
+  scale: 0.6
   spawnOrigin: 0
   motionType: 0
   duration: 0.5
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1.5
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 826353348223054555, guid: 7751bd7f04941b344a3ccff37134a4b2, type: 3}
-  impactScale: 0.25
+  impactScale: 0.375
   impactLifetime: 1

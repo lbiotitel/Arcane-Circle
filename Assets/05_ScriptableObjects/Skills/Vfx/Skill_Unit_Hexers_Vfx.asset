@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Skill_Unit_Hexers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 6029745161529549647, guid: 2b2464296ab37cf46930c3fc4be6a75e, type: 3}
-  scale: 0.4
+  scale: 0.42
   spawnOrigin: 0
   motionType: 0
   duration: 0.5
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1.5
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 1932111870559364056, guid: 1880e536e40a9d44d93c7f5bb436a042, type: 3}
-  impactScale: 0.7
+  impactScale: 0.73499995
   impactLifetime: 1.5

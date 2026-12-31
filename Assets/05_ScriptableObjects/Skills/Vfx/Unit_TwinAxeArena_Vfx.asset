@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_TwinAxeArena_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 6209972863228401158, guid: 346845f5ec84256469525d334ac20d56, type: 3}
-  scale: 0.115
+  scale: 0.14375
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 8905666514069622321, guid: a84cbbb54404c3d499340f02e684aab0, type: 3}
-  impactScale: 0.131
+  impactScale: 0.20118342
   impactLifetime: 2

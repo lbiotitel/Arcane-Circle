@@ -15,6 +15,7 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: 195d221db85a9464b950c8c16353e2ca, type: 2}
   icon: {fileID: 7616753105450017209, guid: 89f105e56ba57024d91d575ebc82f1da, type: 3}
   scale: 1.1
+  fireOffset: {x: 0, y: 0.4, z: 0.7}
   type: 3
   move: 0
   attackLayer: 1

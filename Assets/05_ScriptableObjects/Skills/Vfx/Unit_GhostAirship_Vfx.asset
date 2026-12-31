@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_GhostAirship_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7379715367115845529, guid: b9635610f895cfc4d8d2cffe2b6c89ee, type: 3}
-  scale: 0.6
+  prefab: {fileID: 7514803667682831432, guid: 84ffeb7a8666f664c825a5a7c2ca9fa8, type: 3}
+  scale: 0.43750003
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 7380436595467382618, guid: 4b6c1f9340994704e86bc5834b2d32d8, type: 3}
-  impactScale: 0.287
+  impactPrefab: {fileID: 2629488882398217668, guid: 3dfa8946a131b1c4e808505b53a7bcc3, type: 3}
+  impactScale: 0.10690908
   impactLifetime: 2

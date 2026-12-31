@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_IronCavalry_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2239944559309015613, guid: d5e39e8af140427488f51bcd7ab04c51, type: 3}
-  scale: 0.156
+  scale: 0.19500001
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 8290359115699195188, guid: e7b0059f09cb15241973d434a922f01a, type: 3}
-  impactScale: 0.246
+  impactScale: 0.26984128
   impactLifetime: 2

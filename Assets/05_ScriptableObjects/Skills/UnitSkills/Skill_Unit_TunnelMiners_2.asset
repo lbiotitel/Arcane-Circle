@@ -45,7 +45,7 @@ MonoBehaviour:
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 0
+    isUnitTargeted: 1
     unitPick:
       from: 0
       radius: 0
@@ -57,7 +57,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278369732104492
   skillDamage: 1
-  vfx: {fileID: 0}
+  vfx: {fileID: 11400000, guid: a1598c14ec9bba746b2651f9251489e7, type: 2}
   castSfxKey: 
   hitSfxKey: 
   references:

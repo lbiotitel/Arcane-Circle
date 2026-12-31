@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: Unit_SuccubusDen_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 6329751427074760775, guid: 6bfe3fa6d87bfec459b42ed78da2400f, type: 3}
-  scale: 0.9
+  scale: 0.99
   spawnOrigin: 0
-  motionType: 0
+  motionType: 1
   duration: 0.5
   lifetime: 1.45
   spawnOffset: {x: 0, y: 0, z: 0}
-  curveHeight: 0
+  curveHeight: 0.9
   spawnSpread: 0
   hitCount: 1
   shotCount: 1
   shotInterval: 0.08
   range: 30
-  radius: 1
+  radius: 0.25
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 5110990504663527110, guid: 4afb9c2327257754093772a4f31210fa, type: 3}
   impactScale: 0.187

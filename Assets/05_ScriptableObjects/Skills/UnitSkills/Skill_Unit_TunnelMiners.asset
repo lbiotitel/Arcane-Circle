@@ -57,7 +57,7 @@ MonoBehaviour:
     effects:
     - rid: 5861278369732104491
   skillDamage: 1
-  vfx: {fileID: 0}
+  vfx: {fileID: 11400000, guid: dfea9503e5906d044ab4595f8473b5c9, type: 2}
   castSfxKey: 
   hitSfxKey: 
   references:

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Skill_Unit_FortuneTellers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7452251589034526786, guid: 862683083c17b0f44a9ed7f31a45dcf7, type: 3}
-  scale: 0.4
+  scale: 0.46
   spawnOrigin: 0
   motionType: 0
   duration: 0.5
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1.5
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 7323256097094491106, guid: 39d33491596470841a48d839e2e7365e, type: 3}
-  impactScale: 0.6
+  impactScale: 0.69
   impactLifetime: 1.5

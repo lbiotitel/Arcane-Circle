@@ -55,7 +55,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278389282537749
+    - rid: 5861278389282537797
   skillDamage: 1
   vfx: {fileID: 0}
   castSfxKey: 
@@ -63,8 +63,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278389282537749
-      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
+    - rid: 5861278389282537797
+      type: {class: ShootEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -74,11 +74,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        place: 5
-        isUnitAttack: 0
-        damage: 40
-        attackRate: 1
-        radius: 1.5
-        knockbackPower: 0
-        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
-        vfxScale: 0.6
+        shot: {fileID: 11400000, guid: ec16116b9880cea4f9f4ff28bef6a78d, type: 2}
+        isRearAimed: 1

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Skill_Unit_HellEmpress_2_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 0}
-  scale: 1
+  scale: 1.5
   spawnOrigin: 0
   motionType: 0
   duration: 0.5
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1.5
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 139120100165113709, guid: da9f2ea248f71a843ab289017119ab29, type: 3}
-  impactScale: 0.4
+  impactScale: 0.6
   impactLifetime: 3

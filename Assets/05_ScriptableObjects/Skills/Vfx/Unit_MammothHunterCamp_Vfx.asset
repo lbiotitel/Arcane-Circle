@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_MammothHunterCamp_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5069966196266193160, guid: 2b5baad0f497ab54b9ab208db4b6e58e, type: 3}
-  scale: 1.47
+  scale: 2
   spawnOrigin: 0
   motionType: 1
   duration: 0.6
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 0.8
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6209972863228401158, guid: 346845f5ec84256469525d334ac20d56, type: 3}
-  impactScale: 0.146
+  impactPrefab: {fileID: 5741126187209887343, guid: 8d8c1676b1e5dca46b3c777afd3f7e39, type: 3}
+  impactScale: 0.1401869
   impactLifetime: 2

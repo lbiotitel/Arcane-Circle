@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Skill_Unit_DrumBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 1547050415099992440, guid: 5d1e839d1a4e2d14a8d810d178b9722e, type: 3}
-  scale: 0.4
+  scale: 0.42
   spawnOrigin: 0
   motionType: 0
   duration: 0.5
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 1.5
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 0}
-  impactScale: 1
+  impactScale: 1.05
   impactLifetime: 2

@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_GreatShaman_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 3260385576940821322, guid: 0ddf0370d40badf4da58f005efa3627b, type: 3}
-  scale: 0.593
-  spawnOrigin: 0
+  prefab: {fileID: 7988400165450268169, guid: 695ff5769341f3947beb1d9b1c2504e9, type: 3}
+  scale: 0.62893933
+  spawnOrigin: 1
   motionType: 0
   duration: 0.4
   lifetime: 1.9
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 2.5, z: -0.6}
   curveHeight: 0
   spawnSpread: 0.15
   hitCount: 1
   shotCount: 1
   shotInterval: 0.08
   range: 30
-  radius: 0.8
+  radius: 0.25
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 962637631272231507, guid: 0c506ffd7c995cb4daee9084c8499b43, type: 3}
-  impactScale: 0.057
+  impactPrefab: {fileID: 45326011306906974, guid: 9507580f4e8eeb3438e6d2fb6ec884ae, type: 3}
+  impactScale: 0.25862068
   impactLifetime: 2

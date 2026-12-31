@@ -90,13 +90,14 @@ namespace CastleSystem
             HandleSideChanged(unit);
         }
 
-        /// <summary>병사 데이터의 그림과 크기로 맞춘다.</summary>
+        /// <summary>병사 데이터의 그림과 크기, 공격이 나가는 자리로 맞춘다.</summary>
         /// <param name="data">병사 데이터</param>
         /// <param name="size">크기 배율</param>
         public void SetLook(UnitData data, float size)
         {
             if (data.Animator != null) animator.runtimeAnimatorController = data.Animator;
             else if (data.Icon != null) ShowStill(data.Icon);
+            unit.CastPoint.localPosition = data.FireOffset;
             if (size != 1f) Grow(size);
         }
 

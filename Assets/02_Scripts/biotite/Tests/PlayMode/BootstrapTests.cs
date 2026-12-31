@@ -9,10 +9,20 @@ using Object = UnityEngine.Object;
 public class BootstrapTests
 {
     private const float TIMEOUT_SECONDS = 5f;
+    private const string EMPTY_SCENE = "BootstrapTestsEmpty";
 
-    [TearDown]
-    public void TearDown()
+    // 빈 씬으로 바꾸고 연 씬을 나중 것부터 내린다 (Title이 남으면 Managers를 찾다 다음 테스트를 깨뜨린다)
+    [UnityTearDown]
+    public IEnumerator TearDown()
     {
+        Scene emptyScene = SceneManager.CreateScene(EMPTY_SCENE);
+        SceneManager.SetActiveScene(emptyScene);
+        for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (scene != emptyScene) yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
         foreach (Managers managers in Object.FindObjectsByType<Managers>(FindObjectsSortMode.None))
         {
             Object.DestroyImmediate(managers.gameObject);

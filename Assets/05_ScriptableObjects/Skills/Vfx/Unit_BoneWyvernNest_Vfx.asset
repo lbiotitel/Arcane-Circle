@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_BoneWyvernNest_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7467142971682559431, guid: 7e76b6f51d5cbde4fa06560749b2092a, type: 3}
-  scale: 0.422
+  scale: 0.5275
   spawnOrigin: 0
   motionType: 2
   duration: 0.2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_JetpackTroopers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7703829709045445098, guid: ffeae941ff25cc549931c3e017612660, type: 3}
-  scale: 0.254
+  scale: 0.27940002
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 5230979889734717594, guid: 4aefb0945b95d34458dbdedbfced52b9, type: 3}
-  impactScale: 0.137
+  impactScale: 0.17073171
   impactLifetime: 2

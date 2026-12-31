@@ -80,5 +80,5 @@ MonoBehaviour:
         attackRate: 1
         radius: 1.5
         knockbackPower: 0
-        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
-        vfxScale: 0.6
+        vfxPrefab: {fileID: 6885766525796233788, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
+        vfxScale: 0.25

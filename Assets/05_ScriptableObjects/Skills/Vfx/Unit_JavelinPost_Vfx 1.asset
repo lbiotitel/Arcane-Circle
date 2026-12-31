@@ -15,17 +15,17 @@ MonoBehaviour:
   prefab: {fileID: 7420127023590948032, guid: 9024f89832ad87a478a29454ab3f6116, type: 3}
   scale: 1.354
   spawnOrigin: 0
-  motionType: 0
-  duration: 0.18
-  lifetime: 1.25
+  motionType: 1
+  duration: 0.22
+  lifetime: 1.29
   spawnOffset: {x: 0, y: 0, z: 0}
-  curveHeight: 0
+  curveHeight: 0.5
   spawnSpread: 0
   hitCount: 1
   shotCount: 1
   shotInterval: 0.08
   range: 30
-  radius: 1
+  radius: 0.25
   lineHalfWidth: 0.3
   impactPrefab: {fileID: 5627402125419773176, guid: 5567adfb3bd0fd14180e380e0bba7ead, type: 3}
   impactScale: 0.121

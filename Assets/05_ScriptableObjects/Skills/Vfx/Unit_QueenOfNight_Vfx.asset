@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_QueenOfNight_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 437769674007439996, guid: ba4d88fda243a524584d84df894b63d4, type: 3}
-  scale: 0.407
-  spawnOrigin: 0
+  prefab: {fileID: 4342055861898439711, guid: 61ce45f97d8eafb42b161cb0bdb222a4, type: 3}
+  scale: 0.42395836
+  spawnOrigin: 1
   motionType: 0
-  duration: 0.6
-  lifetime: 1.4
-  spawnOffset: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  lifetime: 1.3
+  spawnOffset: {x: 0, y: 3, z: -0.6}
   curveHeight: 0
   spawnSpread: 0.3
   hitCount: 1
   shotCount: 2
   shotInterval: 0.2
   range: 30
-  radius: 1
+  radius: 0.25
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6581929814701111924, guid: aadbe9e2ca9766d4da85b7f8d9e0bd9b, type: 3}
-  impactScale: 0.519
+  impactPrefab: {fileID: 2069613602615477878, guid: 0ea309c838b52ba4fb1d1bc7d0ae2309, type: 3}
+  impactScale: 0.19333036
   impactLifetime: 2

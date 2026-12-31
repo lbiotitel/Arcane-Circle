@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_ShadeHunterBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5993885345046687136, guid: 56f0db67ed722914c9dd2ab0ca549dc9, type: 3}
-  scale: 0.115
+  scale: 0.12650001
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 6159446689826667016, guid: e28de347ee14cd947b0b4d5f55f42117, type: 3}
-  impactScale: 0.132
+  impactScale: 0.16568047
   impactLifetime: 2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_GoblinBomberDen_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 81518004230754956, guid: 3311fdaff73044a439144a9bfce9f4e1, type: 3}
-  scale: 0.096
+  scale: 0.10560001
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 4312026359363621793, guid: e43eb1775b060dc49a736907b4353711, type: 3}
-  impactScale: 0.05
+  impactScale: 0.10852714
   impactLifetime: 2

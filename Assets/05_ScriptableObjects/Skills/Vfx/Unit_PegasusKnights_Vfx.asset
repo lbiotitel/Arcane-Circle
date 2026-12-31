@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_PegasusKnights_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5139001163658138898, guid: 52050f4836b96da4a995e0fce03e0dfe, type: 3}
-  scale: 0.115
+  scale: 0.14375
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 7974204378257634511, guid: 1fc5a2fb9ef89974f9679bfb33a84ccc, type: 3}
-  impactScale: 0.17
+  impactScale: 0.2165605
   impactLifetime: 2

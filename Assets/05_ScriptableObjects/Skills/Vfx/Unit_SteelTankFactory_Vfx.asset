@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_SteelTankFactory_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5473648628031054602, guid: c2ee2dec3858c3849916828fb9af68a2, type: 3}
-  scale: 0.423
+  prefab: {fileID: 975233065086066640, guid: c0079aeee0b9183468a4f40e67c1f95b, type: 3}
+  scale: 1.12
   spawnOrigin: 0
-  motionType: 2
-  duration: 0.25
-  lifetime: 1
-  spawnOffset: {x: 0, y: 1, z: 0.8}
+  motionType: 0
+  duration: 0.22
+  lifetime: 0.97
+  spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
   spawnSpread: 0
   hitCount: 1
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 3272001268993385073, guid: faf462e19bb572d489c00cda9b8066d6, type: 3}
-  impactScale: 0.101
+  impactPrefab: {fileID: 6582867357485244218, guid: 61b8e75f4f8e8a945a4a63ebea50c462, type: 3}
+  impactScale: 0.13747227
   impactLifetime: 2

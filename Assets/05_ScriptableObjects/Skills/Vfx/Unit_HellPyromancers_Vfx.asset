@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_HellPyromancers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5858066977584720510, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
-  scale: 0.508
+  prefab: {fileID: 4079424525502581209, guid: 485235351b2fcec4eb9092f84e4671d8, type: 3}
+  scale: 0.4810606
   spawnOrigin: 0
   motionType: 0
-  duration: 0.4
-  lifetime: 1.45
+  duration: 0.35
+  lifetime: 1.4000001
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
   spawnSpread: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6885766525796233788, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
-  impactScale: 0.096
+  impactPrefab: {fileID: 3817019537890429252, guid: a69bcb8141184754abfbc0ef5a5bec64, type: 3}
+  impactScale: 0.1954023
   impactLifetime: 2

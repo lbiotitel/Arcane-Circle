@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_SupplyBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7420127023590948032, guid: 9024f89832ad87a478a29454ab3f6116, type: 3}
-  scale: 1.354
+  scale: 1.4894
   spawnOrigin: 0
   motionType: 1
   duration: 0.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 7838044710684390130, guid: 8e31972f52181b347bd34751e214887e, type: 3}
-  impactScale: 0.157
+  impactScale: 0.18300654
   impactLifetime: 2

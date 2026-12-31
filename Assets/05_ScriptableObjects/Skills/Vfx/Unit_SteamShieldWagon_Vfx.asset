@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_SteamShieldWagon_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 8881370928770513351, guid: 21fa390135a2073478e4219018129a6b, type: 3}
-  scale: 0.32
+  scale: 0.44799998
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 6286301211705783859, guid: 169fbfdd50145fd4d9a5bcfb3b035bed, type: 3}
-  impactScale: 0.278
+  impactPrefab: {fileID: 5377929886163509407, guid: 381783eda7657bc46816c29a324f3139, type: 3}
+  impactScale: 0.29220778
   impactLifetime: 2

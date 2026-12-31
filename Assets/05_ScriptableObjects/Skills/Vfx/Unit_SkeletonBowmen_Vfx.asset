@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_SkeletonBowmen_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7556759809137686651, guid: 6bd8228afdec6be42b1db8fe12836037, type: 3}
-  scale: 1.102
+  prefab: {fileID: 2593062369330208301, guid: 7e904a23be6fb46479f811b7b73e0b45, type: 3}
+  scale: 0.9
   spawnOrigin: 0
-  motionType: 0
-  duration: 0.25
-  lifetime: 1.45
+  motionType: 1
+  duration: 0.28
+  lifetime: 1.48
   spawnOffset: {x: 0, y: 0, z: 0}
-  curveHeight: 0
+  curveHeight: 0.5
   spawnSpread: 0.1
   hitCount: 1
   shotCount: 2
   shotInterval: 0.1
   range: 30
-  radius: 1
+  radius: 0.25
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 1407408098065577345, guid: e98b262c8f2edef4d94cf4234f9ff426, type: 3}
-  impactScale: 0.35
+  impactPrefab: {fileID: 770485135891298848, guid: f2a8abb18db8c8e4e9d9f236c500b1ad, type: 3}
+  impactScale: 0.2
   impactLifetime: 2

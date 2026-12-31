@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_WarBannerTroop_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 5069966196266193160, guid: 2b5baad0f497ab54b9ab208db4b6e58e, type: 3}
-  scale: 1.186
+  scale: 1.4825
   spawnOrigin: 0
   motionType: 1
   duration: 0.25
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 4941503680550144057, guid: 242c66fc52d4083469634c5281c2cce4, type: 3}
-  impactScale: 0.071
+  impactScale: 0.13333334
   impactLifetime: 2

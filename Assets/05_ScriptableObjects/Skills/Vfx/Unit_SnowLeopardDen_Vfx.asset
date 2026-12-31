@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_SnowLeopardDen_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 7164147463025880654, guid: 22f3128ee17a22e47b2fe33c035e5461, type: 3}
-  scale: 0.211
+  scale: 0.2321
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 4011251727955164085, guid: 011166512bd46c64ca8c123c04893048, type: 3}
-  impactScale: 0.123
+  impactScale: 0.15135135
   impactLifetime: 2

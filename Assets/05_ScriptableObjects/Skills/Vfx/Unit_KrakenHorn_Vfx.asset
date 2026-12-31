@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_KrakenHorn_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 6944111042791057540, guid: c2a9b5f7898c69a4c86be37276e553ba, type: 3}
-  scale: 0.184
+  scale: 0.2576
   spawnOrigin: 0
   motionType: 2
   duration: 0.25
