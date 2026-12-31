@@ -33,7 +33,11 @@ namespace CastleSystem
         public LayerMask HostileMask => Castle.TargetMask;            // 맞힐 상대 레이어
         private bool isFiring;                                        // 싸우는 중인지
 
-        public DuelEventQueue DuelEventQueue { get; private set; }             // 이 성의 기물과 병사가 사건을 넣을 줄
+        private const float COUNTER_RANGE = 5f;   // 반격할 때 밀어낼 적이 있는 곳, 성문 앞에서 떨어진 거리 (m)
+        private const float COUNTER_PUSH = 4f;    // 반격할 때 밀어내는 거리 (m)
+        private bool isCounterReady;              // 성벽이 절반이 되어 이번 프레임에 반격할지
+
+        public TriggerEventQueue TriggerEventQueue { get; private set; }             // 이 성의 기물과 병사가 사건을 넣을 줄
         public event Action<Entity, DamageResult> OnUnitDamaged;   // 이 성의 병사가 맞음
 
         private const float BLAST_LIFETIME = 2f;                  // 폭발 VFX를 치울 때까지 시간 (초)
@@ -48,18 +52,19 @@ namespace CastleSystem
         }
 
         /// <summary>연출을 준비하고 성의 체력이 바뀌는 것을 구독한다.</summary>
-        /// <param name="duelEventQueue">대결의 사건 줄</param>
+        /// <param name="triggerEventQueue">대결의 사건 줄</param>
         /// <param name="side">대결에서 맡은 진영</param>
-        public void Init(DuelEventQueue duelEventQueue, EDuelSide side)
+        public void Init(TriggerEventQueue triggerEventQueue, EDuelSide side)
         {
-            DuelEventQueue = duelEventQueue;
+            TriggerEventQueue = triggerEventQueue;
             visual = Managers.Resource.Get<CastleVisualData>(Defines.Resource.Data.CASTLE_VISUAL);
             Animation = new CastleAnimationController(visual);
-            Castle.JoinDuel(duelEventQueue, side);
+            Castle.JoinDuel(triggerEventQueue, side);
             CombatStats = new CastleCombatStats(Castle);
             partFactory = new PartFactory(this);
             Castle.OnRefilled += HandleRefilled;
             Castle.OnHpChanged += HandleHpChanged;
+            Castle.OnHalved += HandleHalved;
         }
 
         /// <summary>전투 개체 구독을 푼다.</summary>
@@ -69,6 +74,7 @@ namespace CastleSystem
             if (Castle == null) return;
             Castle.OnRefilled -= HandleRefilled;
             Castle.OnHpChanged -= HandleHpChanged;
+            Castle.OnHalved -= HandleHalved;
         }
 
         #endregion
@@ -149,7 +155,7 @@ namespace CastleSystem
         private void CreateArmy(List<Entity> hostiles, List<Entity> allies)
         {
             Army?.Clear();
-            Army = new UnitArmy(visual.UnitPrefab, Castle, hostiles, allies, Layout.EffectBank, DuelEventQueue);
+            Army = new UnitArmy(visual.UnitPrefab, Castle, hostiles, allies, Layout.EffectBank, TriggerEventQueue);
             Army.OnUnitDamaged += HandleUnitDamaged;
             Castle.SetArmy(Army);
         }
@@ -173,10 +179,21 @@ namespace CastleSystem
 
         #region 싸움
 
-        /// <summary>줄 설 병사를 내보내고 쓰러진 병사를 치운다.</summary>
+        /// <summary>줄 설 병사를 내보내고 쓰러진 병사를 치우며, 성벽이 절반이 되었으면 반격한다.</summary>
         private void Update()
         {
             Army?.Tick();
+            if (!isCounterReady) return;
+            isCounterReady = false;
+            if (isFiring) CounterAttack();
+        }
+
+        /// <summary>성문 앞의 적 병사를 밀어내고 모든 막사가 지원군을 바로 내보낸다.</summary>
+        private void CounterAttack()
+        {
+            foreach (Entity hostile in Hostiles)
+                if (hostile is Unit unit && UnitArmy.IsFighting(unit) && Mathf.Abs(unit.Position.x - Castle.FrontEdge.x) <= COUNTER_RANGE) unit.Push(COUNTER_PUSH);
+            foreach (PartBody body in Bodies) if (body.PartAction is Barracks barracks) barracks.SendReinforcements();
         }
 
         /// <summary>능력의 폭발 VFX를 틀고 잠시 뒤 치운다.</summary>
@@ -269,6 +286,12 @@ namespace CastleSystem
             float hpRatio = (float)(Castle.Hp / Castle.MaxHp);
             Animation.SetScorch(hpRatio);
             royalWall.ShowDamage(hpRatio);
+        }
+
+        /// <summary>성벽이 처음 절반이 되면 다음 갱신 때 반격하게 한다 (피해를 나누는 도중에 병사를 늘리지 않는다).</summary>
+        private void HandleHalved()
+        {
+            isCounterReady = true;
         }
 
         /// <summary>막사의 병사가 맞았음을 알린다.</summary>

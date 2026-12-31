@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ArcaneArchers
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: arcane_archers
+  displayName: "\uBE44\uC804 \uAD81\uC218\uB2E8"
+  grade: 3
+  description: "\uC774\uACF3\uC758 \uBCD1\uC0AC\uAC00 \uCE58\uBA85\uD0C0 15\uBC88\uC744
+    \uB0BC \uB54C\uB9C8\uB2E4: \uD55C \uC904\uC744 \uAFF0\uB6AB\uB294 \uBE44\uC804
+    \uD654\uC0B4 (\uD53C\uD574 80)"
+  price: 8
+  prefab: {fileID: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: d1519990c947c55458a105db0e908378, type: 3}
+  blockIcon: {fileID: 21300000, guid: 5d69e5b1de076a748bb778ab3fe6a0b1, type: 3}
+  color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  stars: []
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 4761431748923272961, guid: 6159c6eab61fc3f4bb30490465a1387e, type: 3}
+  unitData: {fileID: 11400000, guid: c969aebf179c20847a9d0c1e814705be, type: 2}
+  unitSquad: 8
+  reinforceGap: 14
+  references:
+    version: 2
+    RefIds: []

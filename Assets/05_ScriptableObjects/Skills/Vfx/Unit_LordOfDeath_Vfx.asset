@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_LordOfDeath_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7514803667682831432, guid: 84ffeb7a8666f664c825a5a7c2ca9fa8, type: 3}
+  prefab: {fileID: 2143087902550967678, guid: c67592cc9de947d45bf4d96252d3b1b3, type: 3}
   scale: 0.345
   spawnOrigin: 0
   motionType: 0
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 30
   radius: 1
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 7402715140474612981, guid: 82274052f8682994a89395c57c139bfa, type: 3}
+  impactPrefab: {fileID: 7772646766676827413, guid: 80dbbb582ae60b140b77931dd2cd0e2e, type: 3}
   impactScale: 0.124
   impactLifetime: 2

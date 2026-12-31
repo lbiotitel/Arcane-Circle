@@ -25,8 +25,11 @@ namespace CastleSystem
     public class BlastEffect : TriggerEffect
     {
         [SerializeField] private EBlastPlace place;   // 폭발이 터질 자리 (사건 자리·적 앞줄·한 줄)
-        [SerializeField, Min(0f)] private double damageMultiplier = 1d; // 공격력에 곱할 배율
-        [SerializeField] private bool isUnitAttack;                     // 성 대신 자폭한 병사의 공격력과 피해 배율로 계산할지
+        [SerializeField] private bool isUnitAttack;                     // 고정 피해 대신 자폭한 병사의 공격력으로 계산할지
+        [ShowIf(nameof(isUnitAttack), false)]
+        [SerializeField, Min(0f)] private double damage = 20d;          // 줄 피해, 앞서 터진 폭발을 따르면 그 피해에 곱할 비율
+        [ShowIf(nameof(isUnitAttack), true)]
+        [SerializeField, Min(0f)] private double attackRate = 1d;       // 자폭한 병사의 공격력에 곱할 배율
         [SerializeField, Min(0.1f)] private float radius = 1.5f;        // 폭발 반경 (m)
         [SerializeField, Min(0f)] private float knockbackPower;         // 맞은 병사를 밀어내는 힘 (m), 0이면 밀지 않는다
 
@@ -42,14 +45,14 @@ namespace CastleSystem
                 List<IDamageable> hits = new List<IDamageable>();
                 AddLineUnits(context, hits);
                 foreach (IDamageable hit in hits) PlayVfx(context, ((ITargetable)hit).TargetPoint.position);
-                Strike(context, hits, context.Position, damageMultiplier, knockbackPower);
+                Strike(context, hits, context.Position, damage, knockbackPower);
                 return;
             }
             foreach (Vector3 point in FindPoints(context))
             {
                 PlayVfx(context, point);
                 if (isUnitAttack) ExplodeUnit(context, point);
-                else Explode(context, point, radius, damageMultiplier, knockbackPower);
+                else Explode(context, point, radius, damage, knockbackPower);
             }
         }
 
@@ -109,13 +112,13 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         /// <param name="point">터질 자리</param>
         /// <param name="radius">반경 (m)</param>
-        /// <param name="multiplier">성 공격력에 곱할 배율</param>
+        /// <param name="damage">줄 피해</param>
         /// <param name="knockbackPower">병사를 밀어내는 힘 (m)</param>
-        public static void Explode(TriggerContext context, Vector3 point, float radius, double multiplier, float knockbackPower)
+        public static void Explode(TriggerContext context, Vector3 point, float radius, double damage, float knockbackPower)
         {
             List<IDamageable> hits = new List<IDamageable>();
             Projectile.CollectCircle(point, radius, context.CastleController.HostileMask, hits, new List<Vector3>());
-            Strike(context, hits, point, multiplier, knockbackPower);
+            Strike(context, hits, point, damage, knockbackPower);
         }
 
         /// <summary>자폭한 병사의 공격력으로 둘레의 적에게 피해를 주고, 성벽에는 그 병사의 성벽 피해를 곱한다.</summary>
@@ -126,48 +129,47 @@ namespace CastleSystem
             StatContainer stats = context.Event.Unit.Stats;
             List<IDamageable> hits = new List<IDamageable>();
             Projectile.CollectCircle(point, radius, context.CastleController.HostileMask, hits, new List<Vector3>());
-            double power = damageMultiplier * context.Scale * context.OwnerAccount.BlastRate;
+            double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * attackRate * context.Event.Amount * context.Scale * context.OwnerAccount.BlastRate;
             foreach (IDamageable hit in hits)
             {
                 double wall = hit is Castle ? stats.GetValue(EStatType.WallDamage) : 1d;
-                hit.TakeDamage(new DamageContext(stats.GetValue(EStatType.Attack), power * context.Event.Amount * wall, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackPower, context.Owner));
+                hit.TakeDamage(CreateDamage(context, damage * wall, knockbackPower));
             }
-            NotifyBlasted(context, point, power);
+            NotifyBlasted(context, point, damage);
         }
 
         /// <summary>폭발을 세고 알린다.</summary>
         /// <param name="context">발동 정보</param>
         /// <param name="point">터진 자리</param>
-        /// <param name="power">폭발의 피해 배율</param>
-        private static void NotifyBlasted(TriggerContext context, Vector3 point, double power)
+        /// <param name="damage">폭발의 피해</param>
+        private static void NotifyBlasted(TriggerContext context, Vector3 point, double damage)
         {
             context.Team.BlastCount++;
-            context.EnqueueEvent(ETrigger.Blasted, point, amount: power);
+            context.EnqueueEvent(ETrigger.Blasted, point, amount: damage);
         }
 
         /// <summary>모은 적에게 폭발 피해를 주고 알린다.</summary>
         /// <param name="context">발동 정보</param>
         /// <param name="hits">맞을 적</param>
         /// <param name="point">터진 자리</param>
-        /// <param name="multiplier">성 공격력에 곱할 배율</param>
+        /// <param name="damage">줄 피해</param>
         /// <param name="knockbackPower">병사를 밀어내는 힘 (m)</param>
-        private static void Strike(TriggerContext context, List<IDamageable> hits, Vector3 point, double multiplier, float knockbackPower)
+        private static void Strike(TriggerContext context, List<IDamageable> hits, Vector3 point, double damage, float knockbackPower)
         {
-            double power = multiplier * context.Scale * context.OwnerAccount.BlastRate;
-            DamageContext damage = CreateDamage(context, power, knockbackPower);
-            foreach (IDamageable hit in hits) hit.TakeDamage(damage);
-            NotifyBlasted(context, point, power);
+            double amount = damage * context.Scale * context.OwnerAccount.BlastRate;
+            DamageContext blow = CreateDamage(context, amount, knockbackPower);
+            foreach (IDamageable hit in hits) hit.TakeDamage(blow);
+            NotifyBlasted(context, point, amount);
         }
 
-        /// <summary>성 공격력을 바탕으로 능력 피해를 만든다.</summary>
+        /// <summary>정해진 양의 능력 피해를 만든다.</summary>
         /// <param name="context">발동 정보</param>
-        /// <param name="power">성 공격력에 곱할 배율</param>
+        /// <param name="amount">줄 피해</param>
         /// <param name="knockbackPower">병사를 밀어내는 힘 (m)</param>
-        /// <returns>피해</returns>
-        public static DamageContext CreateDamage(TriggerContext context, double power, float knockbackPower = 0f)
+        /// <returns>피해 정보</returns>
+        public static DamageContext CreateDamage(TriggerContext context, double amount, float knockbackPower = 0f)
         {
-            StatContainer stats = context.CastleController.Castle.Stats;
-            return new DamageContext(stats.GetValue(EStatType.Attack), power, default(EItemGrade), stats.GetValue(EStatType.Damage), 1d, 0d, 1d, knockbackPower, context.Owner);
+            return new DamageContext(amount, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, knockbackPower, context.Owner);
         }
 
         /// <summary>터지는 자리와 밀어내는지를 쓴다.</summary>
@@ -185,7 +187,8 @@ namespace CastleSystem
                 _ => isUnitAttack ? "주변에 폭발" : "그 자리에 폭발",
             };
             string push = knockbackPower > 0f ? ", 병사를 밀어냄" : string.Empty;
-            return $"{where} (피해 {damageMultiplier * scale * 100d:0}%){push}";
+            string amount = isUnitAttack ? $"{attackRate * scale * 100d:0}%" : IsBlastCopied ? $"{damage * scale * 100d:0}%" : $"{damage * scale:0}";
+            return $"{where} (피해 {amount}){push}";
         }
 
         /// <summary>폭발 VFX가 있으면 우리 성에서 튼다.</summary>

@@ -30,7 +30,7 @@ namespace RunSystem
         public RunSaving.RunSaver Saver { get; set; }   // 판이 바뀔 때마다 저장한다
         public PvpMatcher Matcher { get; set; }   // 서버에서 상대를 찾고, 못 찾으면 저장된 배치에서 찾는다
         public IReadOnlyList<PieceData> Pieces { get; set; }   // 공용·종족 기물 전체
-        public CastleData CastleData { get; set; }   // 성 초기 스탯·격자 규격
+        public CastleData CastleData { get; set; }   // 조립 격자 규격
         public RunnerScenery Scenery { get; set; }
         public CastleController CastleController { get; set; }
         public RunCamera Camera { get; set; }    // 준비·대결 시점으로 바꾼다

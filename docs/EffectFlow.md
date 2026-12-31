@@ -17,7 +17,7 @@
       스탯 효과 (PassiveAbility)                사건 효과 (TriggerAbility)
       "늘 그렇다"                               "무슨 일이 일어나면"
 
-      기물을 놓거나, 부서지거나,                 사건 줄(DuelEventQueue)에서
+      기물을 놓거나, 부서지거나,                 사건 줄(TriggerEventQueue)에서
       강화가 바뀔 때마다                         사건을 꺼낼 때마다
                 |                                         |
                 v                                         v
@@ -113,7 +113,7 @@ WagonPartData (기물 에셋)
        ◆── TriggerEffect       무엇을: StatBoostEffect, ShieldEffect, SummonEffect …
 
 
-DuelEventQueue (사건 줄)
+TriggerEventQueue (사건 줄)
       Enqueue(사건)  누구나 넣는다
       TryDequeue()   TriggerRunner만 꺼낸다
 ```
@@ -308,7 +308,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
    막사가 병사를 내보낸다
         |
         v
-   UnitArmy.Join ─ Enqueue(UnitSpawned) ─>  [ 사건 줄 DuelEventQueue ]
+   UnitArmy.Join ─ Enqueue(UnitSpawned) ─>  [ 사건 줄 TriggerEventQueue ]
                                                       |
                                                       |  0.05초 뒤
                                                       v
@@ -348,7 +348,7 @@ StatBoostEffect   stat = ActionSpeed ×1.5,  duration = 4
 `UnitArmy.cs:123`
 
 ```csharp
-duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
+triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part, unit.Position, unit, unit: unit));
 ```
 
 부대는 전투 식량이 있는지 모른다. "이 막사에서 이 병사가 나왔다"고 줄에 넣고 끝이다.
@@ -359,10 +359,10 @@ duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, wagon.Side, unit.Part
 `TriggerRunner.cs:80`
 
 ```csharp
-RunningTrigger runningTrigger = triggerList[i];
-if (!runningTrigger.ReactsTo(duelEvent) || !runningTrigger.Ability.Condition.IsMet(CreateContext(runningTrigger, duelEvent, null))) continue;
-double amount = runningTrigger.Ability.IsAmountBased ? duelEvent.Amount : GetTimes(duelEvent);
-if (runningTrigger.TryCount(amount, depth > 0, Clock)) TryFire(runningTrigger, duelEvent, depth);
+TriggerInstance triggerInstance = triggerList[i];
+if (!triggerInstance.ReactsTo(triggerEvent) || !triggerInstance.Ability.Condition.IsMet(CreateContext(triggerInstance, triggerEvent, null))) continue;
+double amount = triggerInstance.Ability.IsAmountBased ? triggerEvent.Amount : GetTimes(triggerEvent);
+if (triggerInstance.TryCount(amount, depth > 0, Clock)) TryFire(triggerInstance, triggerEvent, depth);
 ```
 
 ```
@@ -432,9 +432,9 @@ else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDu
 
 | 장치 | 뜻 | 곳 |
 |---|---|---|
-| `MAX_DEPTH` | 연쇄가 8단계를 넘으면 사건을 버린다 | `DuelEventQueue.cs:8` |
-| `CHAIN_DELAY` | 사건은 0.05초 뒤에 처리한다 | `DuelEventQueue.cs:9` |
-| `CHAIN_COOLDOWN` | 연쇄로는 같은 능력이 0.5초에 한 번만 | `RunningTrigger.cs:12` |
+| `MAX_DEPTH` | 연쇄가 8단계를 넘으면 사건을 버린다 | `TriggerEventQueue.cs:8` |
+| `CHAIN_DELAY` | 사건은 0.05초 뒤에 처리한다 | `TriggerEventQueue.cs:9` |
+| `CHAIN_COOLDOWN` | 연쇄로는 같은 능력이 0.5초에 한 번만 | `TriggerInstance.cs:12` |
 | `maxTimes` | 대결마다 쓸 수 있는 횟수 (능력마다 적음) | `TriggerAbility.cs:23` |
 
 
@@ -514,7 +514,7 @@ wagon.RefreshPartHp();
 ### 순서 그림
 
 ```
-WagonController     DuelEventQueue     TriggerRunner     StatBoostEffect     EffectBank(통장)     Turret
+WagonController     TriggerEventQueue     TriggerRunner     StatBoostEffect     EffectBank(통장)     Turret
       |                   |                  |                  |                  |                |
   수호석 부서짐             |                  |                  |                  |                |
       |── Refresh ─────────────────────────────────────────────────────────────>|                |
@@ -547,7 +547,7 @@ WagonController     DuelEventQueue     TriggerRunner     StatBoostEffect     Eff
 - **스탯**은 제단이 부서지자마자 사라졌다 (1.4 → 1.0). 다시 계산할 때 부서진 기물을 건너뛰기 때문이다.
 - **사건**으로 쌓인 강화는 제단이 없어도 남았다 (2.3 그대로). 통장의 다른 칸에 있기 때문이다.
 
-마지막 줄에서 공격력이 또 오른 것은, 제단이 **자기가 부서진 사건**에도 한 번 반응해서다. 부서진 기물은 다른 사건에는 반응하지 않는다. `RunningTrigger.cs:50`
+마지막 줄에서 공격력이 또 오른 것은, 제단이 **자기가 부서진 사건**에도 한 번 반응해서다. 부서진 기물은 다른 사건에는 반응하지 않는다. `TriggerInstance.cs:50`
 
 
 ## 7. 스탯의 특별한 모습: 순간 고치기
@@ -712,7 +712,7 @@ public class LuckyGuardPassiveEffect : PassiveEffect
 2. `Abilities/EffectBank.cs`의 `RefreshPassives`부터 `PassivesOn`까지: 통장을 채우는 곳
 3. `Turret/Turret.cs`의 `CollectBonuses`: 스탯과 사건이 합쳐지는 곳
 4. `Runner/Wagon.cs`의 `HandlePartHit`부터 `Guard`까지: 맞을 때 꺼내 쓰는 곳
-5. `Abilities/Trigger/Runtime/DuelEventQueue.cs`: 사건 줄
+5. `Abilities/Trigger/Runtime/TriggerEventQueue.cs`: 사건 줄
 6. `Abilities/Trigger/Runtime/TriggerRunner.cs`의 `Handle` → `TryFire` → `Apply`: 사건을 처리하는 순서
 7. `Abilities/Trigger/Effects/Support/StatBoostEffect.cs`: 사건이 강화를 넣는 곳
 8. `Abilities/Passive/Effects/HitPassiveEffects.cs`의 `SurviveOncePassiveEffect`: 순간 고치기 예 하나

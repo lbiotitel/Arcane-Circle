@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf220bce9d1bd64c964bde4a032c79c, type: 3}
+  m_Name: Unit_MobileMortar
+  m_EditorClassIdentifier: Game::CastleSystem.UnitData
+  animator: {fileID: 22100000, guid: d0ed5276c4f982b4cbe0e23d7a8a2525, type: 2}
+  icon: {fileID: -3381119822940918779, guid: 810bc20c632a0b843aa7cfd384145023, type: 3}
+  scale: 1
+  type: 1
+  move: 0
+  attackLayer: 1
+  stats:
+    stats:
+    - type: 6
+      baseValue: 48
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 25
+      baseValue: 0.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 29
+      baseValue: 3.5
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 8
+      baseValue: 0.05000000074505806
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 9
+      baseValue: 2
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 30
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 44
+      baseValue: 0
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 23
+      baseValue: 340
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    - type: 19
+      baseValue: 1.600000023841858
+      min: 0
+      max: 3.4028234663852886e+38
+      parent: 0
+    resources: []
+  statModifiers: []
+  passives: []
+  skills:
+  - {fileID: 11400000, guid: 42f62ad0799ecb549ba0756c8be1ba2f, type: 2}
+  - {fileID: 11400000, guid: 81f4c855d0fcb1943a6c6bfda945e835, type: 2}
+  references:
+    version: 2
+    RefIds: []

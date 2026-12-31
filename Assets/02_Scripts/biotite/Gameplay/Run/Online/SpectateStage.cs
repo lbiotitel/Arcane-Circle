@@ -41,10 +41,10 @@ namespace OnlineSystem
         {
             this.context = context;
             hoverTooltip = new PartHoverTooltip(board, hoverDelay);
-            DuelEventQueue queue = new DuelEventQueue();
-            homeController.Castle.Init(context.CastleData);
+            TriggerEventQueue queue = new TriggerEventQueue();
+            homeController.Castle.Init();
             homeController.Init(queue, EDuelSide.Player);
-            duel.Init(homeController, homeController.Castle, context.FactionOf(context.Faction), context.CastleData, context.Map, new CurrencyContainer(), queue);
+            duel.Init(homeController, homeController.Castle, context.FactionOf(context.Faction), context.Map, new CurrencyContainer(), queue);
             duel.OnDecided += Finish;
             homeController.gameObject.SetActive(false);
         }
@@ -121,7 +121,7 @@ namespace OnlineSystem
             RaiseHome(CreateLayout(left, bank), context.FactionOf(left.Faction));
             duel.Raise(CreateLayout(right, bank), context.FactionOf(right.Faction));
             context.ClockUI.Show(duel);
-            context.Camera.SetDuelView(duel.Center, duel.Width);
+            context.Camera.SetDuelView(duel);
             homeController.PlayRise();
             duel.PlayEnemyRise();
         }
@@ -157,11 +157,9 @@ namespace OnlineSystem
         {
             Castle castle = homeController.Castle;
             homeController.gameObject.SetActive(true);
-            castle.Init(context.CastleData);
+            castle.Init();
             homeController.SetFaction(faction);
             homeController.Rebuild(layout, duel.EnemySide, duel.PlayerSide, false);
-            CastleStatApplier applier = new CastleStatApplier(castle.Stats);
-            applier.Apply(layout);
             homeController.CombatStats.RefreshActions();
             homeController.Refill();
         }

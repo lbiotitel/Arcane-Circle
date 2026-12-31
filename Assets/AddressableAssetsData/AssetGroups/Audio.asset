@@ -71,6 +71,13 @@ MonoBehaviour:
     - Title
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 87c8028f1e590c24b9ebf76985dcfb9f
+    m_Address: Audio/SFX/Stamp
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - RunCommon
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 87e4ea2cabb441f429b9fb3dd5450d53
     m_Address: Audio/BGM/Title
     m_ReadOnly: 0

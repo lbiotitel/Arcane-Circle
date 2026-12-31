@@ -28,7 +28,6 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   stars: []
-  hp: 30
   stats: []
   passives: []
   abilities:
@@ -131,7 +130,7 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        damageMultiplier: 1.5
+        damage: 30
     - rid: 5861278355340664897
       type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
       data:
@@ -143,4 +142,4 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        damageMultiplier: 1.5
+        damage: 30

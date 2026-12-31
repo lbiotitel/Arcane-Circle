@@ -27,8 +27,6 @@ namespace CastleSystem
     {
         [SerializeField] private EStatus status;   // 걸 상태이상 종류
         [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄·모든 적 등)
-        [ShowIf(nameof(status), EStatus.Burn, EStatus.Poison)]
-        [SerializeField, Min(0f)] private double burnMultiplier = 0.5d;   // 화상·독 1겹의 초당 피해, 성 공격력에 곱할 배율
         [SerializeField, Min(0f)] private float duration;                 // 지속 시간 (초), 0이면 상태이상 데이터를 따른다
         [ShowIf(nameof(place), EStatusPlace.EnemyPicked)]
         [SerializeField] private EPick pick;                              // 고른 적 기물 하나에 걸 때의 기준
@@ -43,13 +41,11 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            StatContainer stats = context.CastleController.Castle.Stats;
-            double damage = stats.GetValue(EStatType.Attack) * stats.GetValue(EStatType.Damage) * burnMultiplier * context.Scale;
             EStatType stackStat = StatusFactory.Get(status).StackStat;
             int maxStacks = stackStat == EStatType.None ? 0 : (int)context.Team.MaxStat(stackStat);
             foreach (IStatusTarget taker in CollectTargets(context))
             {
-                if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, damage, context.Owner, duration, stacks, maxStacks)) continue;
+                if (taker as Object == null || !taker.IsTargetable || !taker.Status.TryAdd(status, context.Scale, context.Owner, duration, stacks, maxStacks)) continue;
                 context.EnqueueEvent(ETrigger.StatusApplied, taker.Position, taker, status: status);
             }
         }
@@ -116,13 +112,13 @@ namespace CastleSystem
 
         /// <summary>상태이상이 하는 일을 수치와 함께 쓴다.</summary>
         /// <param name="scale">수치 배율</param>
-        /// <returns>예: "초당 피해 40%"</returns>
+        /// <returns>예: "1초마다 최대 체력의 3%"</returns>
         public string Detail(double scale)
         {
             StatusData data = StatusFactory.Get(status);
             float seconds = duration > 0f ? duration : data.Duration;
             if (!data.IsDamageOverTime) return data.Describe(seconds);
-            string text = $"{(data.MaxStacks == 0 ? "겹마다 " : string.Empty)}초당 피해 {burnMultiplier * scale * 100d:0}%";
+            string text = data.DescribeDot(scale);
             return seconds >= 999f ? $"{text}, 대결 끝까지" : text;
         }
     }

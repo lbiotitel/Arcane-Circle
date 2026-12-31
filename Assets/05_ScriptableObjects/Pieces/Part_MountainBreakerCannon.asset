@@ -32,7 +32,6 @@ MonoBehaviour:
   - {x: 0, y: 2}
   - {x: 0, y: 3}
   stars: []
-  hp: 60
   stats: []
   passives:
   - area: 4
@@ -101,7 +100,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 30
+      baseValue: 300
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -111,7 +110,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 13.5
+      baseValue: 12
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -145,8 +144,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 3
-        damageMultiplier: 7
         isUnitAttack: 0
+        damage: 140
+        attackRate: 1
         radius: 1.2
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}

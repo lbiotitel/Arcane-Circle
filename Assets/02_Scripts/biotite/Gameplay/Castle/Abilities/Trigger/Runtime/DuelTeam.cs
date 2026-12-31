@@ -39,17 +39,16 @@ namespace CastleSystem
             if (CastleController != null) CastleController.CombatStats.Refresh();
         }
 
-        /// <summary>이번 대결에만 쓰는 강화와 적에게 받던 패시브를 지운다.</summary>
+        /// <summary>이번 대결에만 쓰는 강화·효과와 적에게 받던 패시브를 지운다.</summary>
         public void EndDuel()
         {
             foreach (PlacedPart part in Layout.Placed)
             {
                 EffectAccount account = Layout.EffectBank.Of(part);
-                account.StatBoosts.ClearDuelBoosts();
+                account.ClearDuel();
                 account.MimicPiece = null;
                 part.PartDuelState.Clear();
             }
-            if (CastleController != null) CastleController.CombatStats.Boosts.ClearDuelBoosts();
             Layout.EffectBank.SetRival(Layout.Board, null);
         }
 
@@ -57,7 +56,6 @@ namespace CastleSystem
         /// <param name="deltaTime">지난 시간 (초)</param>
         public void TickBoosts(float deltaTime)
         {
-            if (CastleController != null) CastleController.CombatStats.Boosts.Tick(deltaTime);
             foreach (PlacedPart part in Layout.Placed) Layout.EffectBank.Of(part).StatBoosts.Tick(deltaTime);
         }
 

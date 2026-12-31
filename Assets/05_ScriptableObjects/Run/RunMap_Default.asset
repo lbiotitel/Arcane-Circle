@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72cf0b25ffa816a44a8f86b46aac1b58, type: 3}
   m_Name: RunMap_Default
   m_EditorClassIdentifier: Game::RunSystem.RunMapData
-  laneGap: 25
+  laneGap: 31.53
   hpScale: 1
-  wallHp: 600
+  wallHp: 6000
   budgetRate: 0.9
   goldByRound:
     serializedVersion: 2

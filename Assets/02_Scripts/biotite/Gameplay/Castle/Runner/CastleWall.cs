@@ -7,6 +7,7 @@ namespace CastleSystem
     {
         private const double STEP = 0.1d;        // 이만큼 줄 때마다 한 번 알린다 (최대 체력 비율)
         private const int MAX_STEPS = 9;         // 한 대결에서 알리는 최대 횟수 (0이 되면 대결이 끝난다)
+        private const int HALF_STEP = 5;         // 절반이 되는 횟수
         private const double ROUNDING = 1e-6d;   // 정확히 10%씩 줄 때 소수 오차로 빠지지 않게 더하는 값
 
         public double MaxHp { get; private set; }
@@ -15,6 +16,7 @@ namespace CastleSystem
 
         private int steps;                 // 이번 대결에서 지나간 10% 수
         public event Action OnStepped;     // 체력이 처음으로 10% 더 줄어듦
+        public event Action OnHalved;      // 체력이 처음으로 절반이 됨
 
         /// <summary>대결 전으로 되돌려 가득 채운다.</summary>
         /// <param name="maxHp">최대 체력</param>
@@ -53,6 +55,7 @@ namespace CastleSystem
             {
                 steps++;
                 OnStepped?.Invoke();
+                if (steps == HALF_STEP) OnHalved?.Invoke();
             }
         }
     }

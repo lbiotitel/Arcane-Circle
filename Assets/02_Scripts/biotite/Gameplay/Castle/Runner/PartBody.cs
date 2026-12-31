@@ -25,7 +25,6 @@ namespace CastleSystem
 
         private Castle castle;                          // 회복과 보호막을 부대에 나눠 줄 성
         public double MaxHp => castle.ArmyHp;           // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준
-        public double Shield => castle.Shield;          // 부대의 보호막 합
 
         private Transform aimPoint;                    // 상대가 노릴 지점
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)

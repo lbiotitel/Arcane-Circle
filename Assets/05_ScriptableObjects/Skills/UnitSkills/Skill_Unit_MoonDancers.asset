@@ -31,7 +31,7 @@ MonoBehaviour:
     maxTimes: 0
     limitBy: 0
     condition:
-      check: 13
+      check: 0
       value: 0
       unitData: {fileID: 0}
       unitName: 
@@ -55,7 +55,7 @@ MonoBehaviour:
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278369732104445
+    - rid: 5861278389282537632
   skillDamage: 1
   vfx: {fileID: 11400000, guid: 64cf18c54a50fff4c9cc2cbd8f4f2b06, type: 2}
   castSfxKey: 
@@ -63,8 +63,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278369732104445
-      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+    - rid: 5861278389282537632
+      type: {class: GrantStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
@@ -74,10 +74,6 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        stat:
-          type: 36
-          modType: 0
-          value: 0.15
-        duration: 1
-        isWholeRun: 0
-        max: 0
+        status: 27
+        duration: 1.5
+        amount: 0.15

@@ -13,7 +13,7 @@ namespace RunSystem.Tests
         private const BindingFlags PRIVATE = BindingFlags.NonPublic | BindingFlags.Instance;
         private readonly List<Object> created = new List<Object>();
         private CastleLayout layout;
-        private DuelEventQueue duelEventQueue;
+        private TriggerEventQueue triggerEventQueue;
         private DuelController duelController;
         private UnitData squadData;
         private Unit unit;
@@ -23,12 +23,12 @@ namespace RunSystem.Tests
         public void SetUp()
         {
             layout = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), new EffectBank());
-            duelEventQueue = new DuelEventQueue();
-            duelEventQueue.Open();
+            triggerEventQueue = new TriggerEventQueue();
+            triggerEventQueue.Open();
             CastleController castleController = NewComponent<CastleController>();
             typeof(CastleController).GetProperty(nameof(CastleController.Layout)).SetValue(castleController, layout);
             duelController = NewComponent<DuelController>();
-            SetField(duelController, "duelEventQueue", duelEventQueue);
+            SetField(duelController, "triggerEventQueue", triggerEventQueue);
             SetField(duelController, "playerCastleController", castleController);
             squadData = New<UnitData>();
             BarracksPieceData barracks = New<BarracksPieceData>();
@@ -88,8 +88,8 @@ namespace RunSystem.Tests
         private int CountWallHits()
         {
             int count = 0;
-            duelEventQueue.Advance(DuelEventQueue.CHAIN_DELAY, true);
-            while (duelEventQueue.TryDequeue(out DuelEvent duelEvent, out int _)) if (duelEvent.Trigger == ETrigger.WallHit) count++;
+            triggerEventQueue.Advance(TriggerEventQueue.CHAIN_DELAY, true);
+            while (triggerEventQueue.TryDequeue(out TriggerEvent triggerEvent, out int _)) if (triggerEvent.Trigger == ETrigger.WallHit) count++;
             return count;
         }
 

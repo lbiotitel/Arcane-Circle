@@ -28,7 +28,7 @@ namespace RunSystem
         [SerializeField] private RunnerScenery scenery;      // 지역 테마로 배경을 꾸민다
         [SerializeField] private CastleController castleController;          // 성 모형·포탑·막사
         [SerializeField] private Castle castle;          // 플레이어 성 전투 개체
-        private CastleData castleData;        // 성 초기 스탯·격자 규격
+        private CastleData castleData;        // 조립 격자 규격
         [SerializeField] private RunCamera viewCamera;   // 준비 때는 성과 상인을, 대결 때는 두 성을 담는 카메라
 
         [SerializeField] private PlayerHUD playerHUD;
@@ -51,7 +51,6 @@ namespace RunSystem
         private RunSave resumed;   // 이어하는 도전, 새 도전이면 null
 
         private CastleLayout layout;
-        private CastleStatApplier statApplier;     // 기물 스탯을 성에 건다
 
         #region 런 준비
 
@@ -78,9 +77,9 @@ namespace RunSystem
         /// <summary>고른 종족의 성로 우리 성을 준비하고 대결에 넘긴다.</summary>
         private void PrepareCastles()
         {
-            castle.Init(castleData);
-            DuelEventQueue duelEventQueue = new DuelEventQueue();   // 두 성과 대결이 함께 쓰는 사건 줄
-            castleController.Init(duelEventQueue, EDuelSide.Player);
+            castle.Init();
+            TriggerEventQueue triggerEventQueue = new TriggerEventQueue();   // 두 성과 대결이 함께 쓰는 사건 줄
+            castleController.Init(triggerEventQueue, EDuelSide.Player);
             context.Factions = factions;
             context.Faction = Managers.Player.SelectedFaction ?? testFaction;
             if (!string.IsNullOrEmpty(Pvp.PvpServer.DisplayName)) context.PlayerName = Pvp.PvpServer.DisplayName;   // 닉네임(없으면 임시 이름), 둘 다 없으면 "플레이어"
@@ -93,14 +92,13 @@ namespace RunSystem
             FactionData faction = context.FactionOf(context.Faction);
             castleController.SetFaction(faction);
             context.Wallet = Managers.Player.Currency;
-            duelController.Init(castleController, castle, faction, castleData, map, context.Wallet, duelEventQueue);
+            duelController.Init(castleController, castle, faction, map, context.Wallet, triggerEventQueue);
         }
 
         /// <summary>HUD를 잇고 빈 조립판을 만들어 조립 화면에 잇는다 (조립이 바뀌면 성이 먼저, 화면이 나중에 바뀐다).</summary>
         private void ConnectViews()
         {
             hudPresenter = new CastleHUDPresenter(context.Wallet, playerHUD);
-            statApplier = new CastleStatApplier(castle.Stats);
             layout = castleData.CreateLayout(new EffectBank());
             layout.OnChanged += HandleLayoutChanged;
             workshop.Bind(layout, castleController, map.Fusions);
@@ -188,10 +186,9 @@ namespace RunSystem
             RefreshStats();
         }
 
-        /// <summary>기물 스탯을 성에 다시 걸고 포탑을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
+        /// <summary>포탑과 병사의 스탯을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
         private void RefreshStats()
         {
-            statApplier.Apply(layout);
             castleController.CombatStats.RefreshActions();
             castleController.Refill();
         }

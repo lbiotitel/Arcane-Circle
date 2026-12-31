@@ -28,7 +28,7 @@ namespace CastleSystem
         public RivalField HostileField => hostileField;      // 포탑도 같은 곳에서 노릴 병사를 찾는다
         private readonly RivalField allyField;               // 매혹된 우리 병사가 노릴 우리 진영
         private readonly EffectBank effectBank;               // 내보낸 기물의 효과를 꺼낼 은행
-        private readonly DuelEventQueue duelEventQueue;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
+        private readonly TriggerEventQueue triggerEventQueue;                  // 병사가 나오고 쓰러진 것을 알릴 사건 줄
 
         private readonly Formation formation = new Formation();   // 줄지어 나올 부대의 자리
         private readonly List<Formation.Slot> leaving = new List<Formation.Slot>();   // 아직 막사 안에 있는 병사의 자리
@@ -42,6 +42,7 @@ namespace CastleSystem
         private const int LOSS_STEPS = 10;   // 병사가 줄어든 것을 알리는 횟수, 시작 병사의 10%마다 한 번
         private int startCount;              // 막사가 내보낸 병사 수
         private readonly Dictionary<PlacedPart, int> squadSizes = new Dictionary<PlacedPart, int>();   // 막사마다 내보낸 병사 수
+        private readonly Dictionary<PlacedPart, Unit> mergedUnits = new Dictionary<PlacedPart, Unit>();   // 막사마다 부대를 하나로 합친 병사
         private readonly HashSet<PlacedPart> lostSquads = new HashSet<PlacedPart>();   // 전멸을 알린 막사, 지원군이 다시 쓰러져도 한 번만 알린다
         private int lostCount;               // 지금까지 쓰러진 병사 수
         public int LostCount => lostCount;
@@ -70,8 +71,8 @@ namespace CastleSystem
         /// <param name="hostiles">상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원</param>
         /// <param name="effectBank">효과 은행</param>
-        /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public UnitArmy(Unit prefab, Castle castle, List<Entity> hostiles, List<Entity> allies, EffectBank effectBank, DuelEventQueue duelEventQueue)
+        /// <param name="triggerEventQueue">대결의 사건 줄</param>
+        public UnitArmy(Unit prefab, Castle castle, List<Entity> hostiles, List<Entity> allies, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
         {
             this.prefab = prefab;
             this.castle = castle;
@@ -80,7 +81,7 @@ namespace CastleSystem
             hostileField = new RivalField(hostiles);
             allyField = new RivalField(allies);
             this.effectBank = effectBank;
-            this.duelEventQueue = duelEventQueue;
+            this.triggerEventQueue = triggerEventQueue;
         }
 
         #endregion
@@ -168,7 +169,7 @@ namespace CastleSystem
             {
                 CreateUnit(data.Move, PickLane(FindDoor(owner, data)), Quaternion.LookRotation(castle.Forward), out Unit unit);
                 Enlist(unit, owner, data, bonuses, true, data.Scale, 1f);
-                duelEventQueue.Enqueue(new DuelEvent(ETrigger.Reinforced, castle.Side, owner, unit.Position, unit, unit: unit));
+                triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Reinforced, castle.Side, owner, unit.Position, unit, unit: unit));
             }
         }
 
@@ -219,7 +220,7 @@ namespace CastleSystem
         /// <param name="strength">공격력·체력 배율</param>
         private void Enlist(Unit unit, PlacedPart owner, UnitData data, StatContainer bonuses, bool isMain, float size, float strength)
         {
-            unit.Init(castle, castle.Side, owner, data, bonuses, hostileField, isMain, size, strength, effectBank, duelEventQueue);
+            unit.Init(castle, castle.Side, owner, data, bonuses, hostileField, isMain, size, strength, effectBank, triggerEventQueue);
             unit.OwnerBody = castle.Lineup.Find(owner);
             unit.FindGuard = FindGuard;
             unit.Army = this;
@@ -268,7 +269,7 @@ namespace CastleSystem
             unit.OnEvaded += HandleEvaded;
             alive.Add(unit);
             allies.Add(unit);
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, castle.Side, unit.Part, unit.Position, unit, unit: unit));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitSpawned, castle.Side, unit.Part, unit.Position, unit, unit: unit));
         }
 
         #endregion
@@ -307,14 +308,14 @@ namespace CastleSystem
         /// <param name="unit">쓰러진 병사</param>
         private void CountLoss(Unit unit)
         {
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitDied, castle.Side, unit.Part, unit.Position, unit));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitDied, castle.Side, unit.Part, unit.Position, unit));
             if (!unit.IsRevived && !unit.IsGiant) fallens.Add(new Fallen { Unit = unit, Part = unit.Part, Position = unit.Position });
-            if (unit.IsMain && CountMain(unit.Part) == 0 && !leaving.Exists(slot => slot.Squad.Part == unit.Part) && lostSquads.Add(unit.Part)) duelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadLost, castle.Side, unit.Part, unit.Position));
+            if (unit.IsMain && CountMain(unit.Part) == 0 && !leaving.Exists(slot => slot.Squad.Part == unit.Part) && lostSquads.Add(unit.Part)) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadLost, castle.Side, unit.Part, unit.Position));
             lostCount++;
             while (lossStep < CountLossSteps(startCount, lostCount))
             {
                 lossStep++;
-                duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitsLost, castle.Side, null, unit.Position));
+                triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitsLost, castle.Side, null, unit.Position));
             }
         }
 
@@ -365,6 +366,14 @@ namespace CastleSystem
             return alive.Find(unit => IsMainOf(unit, part));
         }
 
+        /// <summary>그 막사가 부대로 내보내 살아 있는 병사를 모은다.</summary>
+        /// <param name="part">막사 기물</param>
+        /// <returns>병사</returns>
+        public List<Unit> FindMain(PlacedPart part)
+        {
+            return alive.FindAll(unit => IsMainOf(unit, part));
+        }
+
         /// <summary>그 막사가 부대로 내보내 살아 있는 병사를 센다.</summary>
         /// <param name="part">막사 기물</param>
         /// <returns>병사 수</returns>
@@ -373,6 +382,16 @@ namespace CastleSystem
             int count = 0;
             foreach (Unit unit in alive) if (IsMainOf(unit, part)) count++;
             return count;
+        }
+
+        /// <summary>그 막사가 지원군으로 채울 수 있는 자리를 센다, 하나로 합친 병사가 살아 있으면 없다.</summary>
+        /// <param name="part">막사 기물</param>
+        /// <param name="squad">부대 인원</param>
+        /// <returns>빈자리 수</returns>
+        public int CountVacancy(PlacedPart part, int squad)
+        {
+            bool isMerged = mergedUnits.TryGetValue(part, out Unit merged) && merged != null && !merged.IsDead;
+            return isMerged ? 0 : Mathf.Max(0, squad - CountMain(part));
         }
 
         /// <summary>그 막사가 부대로 내보낸 병사를 모두 거대 병사 하나로 합친다.</summary>
@@ -393,6 +412,7 @@ namespace CastleSystem
             UnitData data = effectBank.Of(part).UnitData;
             CreateUnit(data.Move, point, rotation, out Unit merged);
             Enlist(merged, part, data, bonuses, true, data.Scale * MERGED_SIZE, strength);
+            mergedUnits[part] = merged;
         }
 
         /// <summary>상대 진영 가장 뒤 병사의 뒤, 병사가 없으면 상대 성 앞을 찾는다.</summary>
@@ -500,14 +520,13 @@ namespace CastleSystem
             stats.Add(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, unit.Strength - 1d));
         }
 
-        /// <summary>병사에 걸 막사 자기 스탯·성 성장분·막사가 준 보너스를 모은다.</summary>
+        /// <summary>병사에 걸 병사 자기 스탯·막사가 준 보너스를 모은다.</summary>
         /// <param name="data">병사 데이터</param>
         /// <param name="bonuses">막사가 병사에게 주는 보너스, 없으면 null</param>
         private void CollectStats(UnitData data, StatContainer bonuses)
         {
             stats.Clear();
             foreach (StatModifier stat in data.StatModifiers) stats.Add(stat);
-            castle.AppendGrowth(stats);   // 성이 키운 피해·치명타는 포탑처럼 병사도 받는다
             bonuses?.CollectModifiers(stats);
         }
 
@@ -527,14 +546,14 @@ namespace CastleSystem
         /// <param name="unit">그 병사</param>
         private void HandleHalved(Unit unit)
         {
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitHalved, castle.Side, unit.Part, unit.Position, unit, unit: unit));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitHalved, castle.Side, unit.Part, unit.Position, unit, unit: unit));
         }
 
         /// <summary>병사가 공격을 피한 것을 알린다.</summary>
         /// <param name="unit">피한 병사</param>
         private void HandleEvaded(Unit unit)
         {
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Evaded, castle.Side, null, unit.Position, unit: unit));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Evaded, castle.Side, null, unit.Position, unit: unit));
         }
 
         /// <summary>매혹되거나 풀린 병사를 새 진영으로 옮기고 그 편으로 싸우게 한다.</summary>
@@ -569,6 +588,7 @@ namespace CastleSystem
         public void Clear()
         {
             squadSizes.Clear();
+            mergedUnits.Clear();
             lostSquads.Clear();
             foreach (Unit unit in alive) Remove(unit);
             alive.Clear();

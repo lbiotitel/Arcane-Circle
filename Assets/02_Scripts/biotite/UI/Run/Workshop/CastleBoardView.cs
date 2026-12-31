@@ -98,7 +98,7 @@ namespace UISystem
         /// <summary>효과 표시를 지우고 타일을 땅 자리와 바닥에 맞춰 다시 놓고 칠한 뒤 합체 짝만 금색으로 남긴다.</summary>
         public void Refresh()
         {
-            for (int i = 0; i < tiles.Count; i++)
+            for (int i = 0; tileRoot != null && i < tiles.Count; i++)   // 타일은 성 아래에 있어, 씬이 바뀌며 성이 먼저 사라지면 없다
             {
                 Vector2Int cell = new Vector2Int(i % layout.GridSize.x, i / layout.GridSize.x);
                 bool deck = layout.Board.IsDeck(cell);

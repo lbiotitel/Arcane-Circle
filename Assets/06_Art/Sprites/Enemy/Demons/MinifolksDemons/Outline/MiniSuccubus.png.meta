@@ -334,7 +334,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -356,7 +356,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 32
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -378,7 +378,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -400,7 +400,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -422,7 +422,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -444,7 +444,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -457,72 +457,6 @@ TextureImporter:
       bones: []
       spriteID: 72fe653c9b5841a4f83285ff372ca0aa
       internalID: -1176420702
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MiniSuccubus_Attack_6
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 96
-        width: 32
-        height: 32
-      alignment: 9
-      pivot: {x: 0.5, y: 0.03125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b1c8596b3d18f04d95de836e5089d73
-      internalID: 1547527436
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MiniSuccubus_Attack_7
-      rect:
-        serializedVersion: 2
-        x: 224
-        y: 96
-        width: 32
-        height: 32
-      alignment: 9
-      pivot: {x: 0.5, y: 0.03125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 17d0c92e70b693044bab1d4f56157656
-      internalID: 331710443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MiniSuccubus_Attack_8
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 96
-        width: 32
-        height: 32
-      alignment: 9
-      pivot: {x: 0.5, y: 0.03125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: afe183b94a1863e40aa8b32bfbc600e0
-      internalID: -509490663
       vertices: []
       indices: 
       edges: []
@@ -547,9 +481,6 @@ TextureImporter:
       MiniSuccubus_Attack_3: 1731027414
       MiniSuccubus_Attack_4: -200373219
       MiniSuccubus_Attack_5: -1176420702
-      MiniSuccubus_Attack_6: 1547527436
-      MiniSuccubus_Attack_7: 331710443
-      MiniSuccubus_Attack_8: -509490663
       MiniSuccubus_Idle_0: -740531375
       MiniSuccubus_Idle_1: 1087824645
       MiniSuccubus_Idle_2: 293140905

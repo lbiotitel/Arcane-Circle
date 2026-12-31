@@ -29,7 +29,6 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 2, y: 0}
   stars: []
-  hp: 60
   stats: []
   passives: []
   abilities:
@@ -91,4 +90,4 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 4
+        amount: 40

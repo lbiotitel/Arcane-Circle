@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_SkeletonBowmen
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: skeleton_bowmen
+  displayName: "\uD574\uACE8 \uAD81\uC218\uB300"
+  grade: 0
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uC4F0\uB7EC\uC9C8 \uB54C 25% \uD655\uB960\uB85C
+    \uADF8 \uC790\uB9AC\uC5D0\uC11C \uB2E4\uC2DC \uC77C\uC5B4\uB09C\uB2E4 (\uBCD1\uC0AC\uB9C8\uB2E4
+    1\uBC88)"
+  price: 2
+  prefab: {fileID: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: f53afd0b5a54e2f4d9c3d3bee3924fc1, type: 3}
+  blockIcon: {fileID: 21300000, guid: 29874d7c40962e943b43e3180a4142fe, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  stars: []
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 2218399525510914673, guid: aef36a502508a1d4eb2471a67a25b40c, type: 3}
+  unitData: {fileID: 11400000, guid: cd9c6369f4943174e96493343c94d80d, type: 2}
+  unitSquad: 10
+  reinforceGap: 9
+  references:
+    version: 2
+    RefIds: []

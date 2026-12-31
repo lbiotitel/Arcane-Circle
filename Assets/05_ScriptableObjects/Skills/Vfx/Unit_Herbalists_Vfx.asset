@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_Herbalists_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5152866904412061508, guid: 675e03311f97cc348876327b8b616fdd, type: 3}
-  scale: 0.169
+  prefab: {fileID: 7944873210756044932, guid: e2785d9b6a0e2804ab083445e49b8059, type: 3}
+  scale: 0.455
   spawnOrigin: 0
-  motionType: 2
+  motionType: 1
   duration: 0.25
-  lifetime: 1
+  lifetime: 1.35
   spawnOffset: {x: 0, y: 1, z: 0.8}
   curveHeight: 0
   spawnSpread: 0
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 1973751526497920137, guid: 82c43f49a775e2b47bcd74e790696427, type: 3}
-  impactScale: 0.178
+  impactPrefab: {fileID: 3464787479618271999, guid: 320cf3603c679b949a47a46056c60365, type: 3}
+  impactScale: 0.22
   impactLifetime: 2

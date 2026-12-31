@@ -16,7 +16,6 @@ namespace CastleSystem
             { EStatType.CritChance, "크리티컬 확률" },
             { EStatType.CritDamage, "크리티컬 데미지" },
             { EStatType.MaxHp, "최대 체력" },
-            { EStatType.HpRegen, "체력 재생" },
             { EStatType.MoveSpeed, "이동 속도" },
             { EStatType.AttackRange, "사거리" },
             { EStatType.KnockbackPower, "넉백 힘" },
@@ -227,7 +226,6 @@ namespace CastleSystem
                     if (data is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) text.Append($"\n병사 {Line(stat)}");
                     break;
             }
-            if (!data.IsPlank) text.Append($"\n성벽 체력 +{data.Hp:0}");
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
             foreach (PassiveAbility passive in data.AllPassives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");

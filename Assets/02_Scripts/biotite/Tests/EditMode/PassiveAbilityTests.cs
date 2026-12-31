@@ -112,6 +112,22 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
         }
 
+        // 거대 병사 보너스는 체력이 아니라 병사 타입을 본다
+        [TestCase(EUnitType.Giant, 10d, 1.5d)]
+        [TestCase(EUnitType.Tank, 5000d, 1d)]
+        public void AttackBonus_Giant_ChecksUnitTypeNotHp(EUnitType type, double maxHp, double expected)
+        {
+            UnitData data = ScriptableObject.CreateInstance<UnitData>();
+            created.Add(data);
+            SetField(data, "type", type);
+            Unit unit = NewUnit(maxHp);
+            typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(unit, data);
+            AttackDraft draft = new AttackDraft();
+            draft.Reset(unit, Vector3.zero, null, 10d, 10d, 1);
+            Bonus(EAttackCondition.Giant, 1, 0f, EStatModType.PercentAdd, 0.5d).ModifyAttack(draft, 1d);
+            Assert.AreEqual(expected, draft.Get(EStatType.Damage, 1d), 0.0001d);
+        }
+
         // N번째마다 패시브가 둘이면 각자 세고, 배율은 더한 뒤에 곱한다
         [TestCase(3, 5.4d)]
         [TestCase(2, 1.5d)]
@@ -443,15 +459,12 @@ namespace RunSystem.Tests
             return body;
         }
 
-        // 전체 체력 20을 가득 채운 성을 만든다
+        // 기물이 없는 성을 만든다
         private Castle NewCastle()
         {
             GameObject item = new GameObject("Castle");
             created.Add(item);
             Castle castle = item.AddComponent<Castle>();
-            StatContainer stats = TestStats.Create();
-            stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, 20d - stats.GetValue(EStatType.MaxHp)), this);
-            typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(castle, stats);
             castle.Refill(0d);
             return castle;
         }

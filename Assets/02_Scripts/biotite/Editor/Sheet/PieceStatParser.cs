@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace EditorTools.PieceSheet
 {
-    // 시트 '기본 수치' 글(예: "공격력 3, 초당 0.8회, 사거리 14m, 체력 20")을 수치로 읽는다
+    // 시트 '기본 수치' 글(예: "공격력 3, 초당 0.8회, 사거리 12.5m")을 수치로 읽는다
     public static class PieceStatParser
     {
         private const string NUMBER = @"(\d+(?:\.\d+)?)";
@@ -14,8 +14,6 @@ namespace EditorTools.PieceSheet
 
         private static readonly Regex squad = new Regex(@"대결 시작 시\s*[^\d,(]*?(\d+)\s*명");
         private static readonly Regex unitScale = new Regex(@"\(크기\s*" + NUMBER + @"\s*배");
-
-        private static readonly Regex hp = new Regex(@"체력\s*\+?" + NUMBER + @"(?![\d.])(?!\s*배)");
 
         /// <summary>기본 수치 글을 읽는다.</summary>
         /// <param name="text">시트의 기본 수치 글</param>
@@ -30,8 +28,6 @@ namespace EditorTools.PieceSheet
             Match squadMatch = squad.Match(text);
             if (squadMatch.Success) stats.UnitSquad = int.Parse(squadMatch.Groups[1].Value, CultureInfo.InvariantCulture);
             stats.UnitScale = First(unitScale, text);
-            MatchCollection hpMatches = hp.Matches(text);
-            if (hpMatches.Count > 0) stats.Hp = ToFloat(hpMatches[hpMatches.Count - 1].Groups[1].Value);
             return stats;
         }
 

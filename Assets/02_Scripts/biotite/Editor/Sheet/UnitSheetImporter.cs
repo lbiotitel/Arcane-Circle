@@ -27,7 +27,22 @@ namespace EditorTools.PieceSheet
             ("이동 속도", EStatType.MoveSpeed),
         };
 
-        /// <summary>시트 CSV를 읽어 막사 병사 스탯에 반영한다.</summary>
+        private const string TYPE_COLUMN = "역할";
+
+        private static readonly Dictionary<string, EUnitType> types = new Dictionary<string, EUnitType>   // 시트에 쓰는 이름
+        {
+            { "근접", EUnitType.Melee },
+            { "원거리", EUnitType.Ranged },
+            { "마법", EUnitType.Mage },
+            { "탱커", EUnitType.Tank },
+            { "기병", EUnitType.Cavalry },
+            { "암살", EUnitType.Assassin },
+            { "폭탄", EUnitType.Bomber },
+            { "지원", EUnitType.Support },
+            { "거대", EUnitType.Giant },
+        };
+
+        /// <summary>시트 CSV를 읽어 막사 병사의 타입과 스탯에 반영한다.</summary>
         [MenuItem("Tools/No King Left/Import Unit Sheet")]
         public static void Import()
         {
@@ -59,6 +74,9 @@ namespace EditorTools.PieceSheet
                     if (index >= 0 && float.TryParse(row[index], out float value)) PieceSheetImporter.SetStat(list, type, value);
                     else warnings.Add($"{row[0]}: '{column}' 값을 못 읽음");
                 }
+                int typeIndex = header.IndexOf(TYPE_COLUMN);
+                if (typeIndex >= 0 && types.TryGetValue(row[typeIndex].Trim(), out EUnitType unitType)) serialized.FindProperty("type").intValue = (int)unitType;
+                else warnings.Add($"{row[0]}: '{TYPE_COLUMN}' 값을 못 읽음");
                 SeparateAttack(serialized, unit, barracks);
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(unit);

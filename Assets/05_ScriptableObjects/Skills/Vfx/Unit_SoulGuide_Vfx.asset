@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_SoulGuide_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
   prefab: {fileID: 2175184444199251552, guid: 776ae46498f2cc745aeb6d5777d134cd, type: 3}
-  scale: 0.115
+  scale: 0.1725
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -28,5 +28,5 @@ MonoBehaviour:
   radius: 0.25
   lineHalfWidth: 0.5
   impactPrefab: {fileID: 6952469350873711704, guid: 50c84421987b7814389bf0b3a574353c, type: 3}
-  impactScale: 0.188
+  impactScale: 0.282
   impactLifetime: 2

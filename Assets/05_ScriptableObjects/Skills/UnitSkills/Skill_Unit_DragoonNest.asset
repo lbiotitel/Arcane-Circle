@@ -76,8 +76,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 3
-        damageMultiplier: 1.5
         isUnitAttack: 0
+        damage: 30
+        attackRate: 1
         radius: 0.8
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
@@ -95,7 +96,6 @@ MonoBehaviour:
           max: 0
         status: 0
         place: 7
-        burnMultiplier: 0.4
         duration: 0
         pick: 0
         stacks: 1

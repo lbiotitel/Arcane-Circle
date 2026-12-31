@@ -8,7 +8,7 @@ namespace CastleSystem
     public class UnitAttacker
     {
         private readonly Unit self;
-        private readonly DuelEventQueue duelEventQueue;   // 공격한 것을 알릴 사건 줄
+        private readonly TriggerEventQueue triggerEventQueue;   // 공격한 것을 알릴 사건 줄
         private readonly EDuelSide side;      // 싸우는 진영
 
         private readonly AttackDraft attackDraft = new AttackDraft();   // 이번 공격, 때릴 때마다 다시 적는다
@@ -20,12 +20,12 @@ namespace CastleSystem
 
         /// <summary>때릴 병사와 사건을 넣을 줄을 받아 만든다.</summary>
         /// <param name="self">때릴 병사</param>
-        /// <param name="duelEventQueue">대결의 사건 줄</param>
+        /// <param name="triggerEventQueue">대결의 사건 줄</param>
         /// <param name="side">싸우는 진영</param>
-        public UnitAttacker(Unit self, DuelEventQueue duelEventQueue, EDuelSide side)
+        public UnitAttacker(Unit self, TriggerEventQueue triggerEventQueue, EDuelSide side)
         {
             this.self = self;
-            this.duelEventQueue = duelEventQueue;
+            this.triggerEventQueue = triggerEventQueue;
             this.side = side;
         }
 
@@ -35,7 +35,7 @@ namespace CastleSystem
         {
             if (isClashed) return;
             isClashed = true;
-            if (!self.IsTurned) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Clashed, side, self.Part, rival.Position, rival, unit: self));
+            if (!self.IsTurned) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Clashed, side, self.Part, rival.Position, rival, unit: self));
         }
 
         /// <summary>자폭하는 병사면 바로 자폭하고, 아니면 평타가 준비됐을 때 대상을 때린다.</summary>
@@ -61,7 +61,7 @@ namespace CastleSystem
             }
             if (!self.Caster.TryBasicAttack(target.Position, target, GetMultiplier(), critChance)) return false;
             attacks++;
-            if (isOwn) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
+            if (isOwn) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
             return true;
         }
 
@@ -70,8 +70,8 @@ namespace CastleSystem
         private void SelfDestruct(ITargetable target)
         {
             IsSpent = true;
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.SelfDestructed, side, self.Part, self.Position, amount: GetPower(), unit: self));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SelfDestructed, side, self.Part, self.Position, amount: GetPower(), unit: self));
         }
 
         /// <summary>간격을 기다리지 않고 때릴 공격을 하나 더 쌓는다.</summary>

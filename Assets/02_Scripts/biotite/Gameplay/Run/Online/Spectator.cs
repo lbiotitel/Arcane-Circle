@@ -87,7 +87,7 @@ namespace OnlineSystem
                 context.Camera.SetPrepView();
                 context.PrepPanel.Show("매칭");
             }
-            else context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
+            else context.Camera.SetDuelView(context.Duel);
         }
 
         /// <summary>뒤로를 누르면 내 화면으로 돌아간다.</summary>

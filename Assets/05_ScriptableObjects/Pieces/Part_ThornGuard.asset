@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ThornGuard
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: thorn_guard
+  displayName: "\uAC00\uC2DC \uAE30\uC0AC\uB2E8"
+  grade: 1
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uBC1B\uC740 \uD53C\uD574\uC758
+    30%\uB97C \uB54C\uB9B0 \uC801\uC5D0\uAC8C \uB3CC\uB824\uC900\uB2E4"
+  price: 4
+  prefab: {fileID: 0}
+  faction: 2
+  icon: {fileID: 21300000, guid: 57530f7c35de2c64987245bf34ae924e, type: 3}
+  blockIcon: {fileID: 21300000, guid: 7bc8deac02388844b87102dddd8f3417, type: 3}
+  color: {r: 0.5, g: 0.9, b: 0.6, a: 1}
+  kind: 8
+  tags: 0000000003000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stars: []
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 3202627471830777869, guid: 1618f26c0c081234086b443d76b3dfa8, type: 3}
+  unitData: {fileID: 11400000, guid: 0cec9c8fe51ed8f41b2fa081f4ec5b10, type: 2}
+  unitSquad: 6
+  reinforceGap: 12
+  references:
+    version: 2
+    RefIds: []

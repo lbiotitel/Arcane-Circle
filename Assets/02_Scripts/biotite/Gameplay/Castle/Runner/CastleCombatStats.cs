@@ -1,25 +1,21 @@
 using System.Collections.Generic;
-using Stats;
 
 namespace CastleSystem
 {
-    // 성 하나의 전투 스탯: 이번 대결의 강화를 성에 걸고, 전체 체력과 포탑·병사의 스탯을 다시 계산시킨다 (성이나 기물의 강화가 바뀌면 스스로 다시 계산한다)
+    // 성 하나의 전투 스탯: 기물의 강화가 바뀌면 성의 방어 값과 포탑·병사의 스탯을 다시 계산시킨다
     public class CastleCombatStats
     {
         private readonly Castle castle;
         private CastleLayout layout;
         private UnitArmy army;
 
-        public StatBoosts Boosts { get; } = new StatBoosts();   // 이번 대결에만 성에 걸린 강화
-        private readonly List<StatModifier> boostBuffer = new List<StatModifier>();
         private readonly List<StatBoosts> watched = new List<StatBoosts>();   // 바뀌면 다시 계산할 기물 강화
 
-        /// <summary>스탯을 걸 성을 받고 성 강화가 바뀌는 것을 듣는다.</summary>
+        /// <summary>다시 계산할 성을 받는다.</summary>
         /// <param name="castle">성 전투 개체 (기물 몸은 그 줄에서 찾는다)</param>
         public CastleCombatStats(Castle castle)
         {
             this.castle = castle;
-            Boosts.OnChanged += Refresh;
         }
 
         /// <summary>새로 만든 조립과 부대를 따르고, 놓인 기물의 강화가 바뀌는 것을 듣는다.</summary>
@@ -39,14 +35,12 @@ namespace CastleSystem
             }
         }
 
-        /// <summary>강화나 패시브가 바뀐 뒤 전체 체력과 성·포탑·병사의 스탯을 다시 건다.</summary>
+        /// <summary>강화나 패시브가 바뀐 뒤 성의 방어 값과 포탑·병사의 스탯을 다시 계산한다.</summary>
         public void Refresh()
         {
             if (layout == null) return;
             layout.EffectBank.RefreshPassives(layout.Board);
-            boostBuffer.Clear();
-            Boosts.AppendTo(boostBuffer);
-            castle.RefreshStats(boostBuffer);
+            castle.Refresh();
             RefreshActions();
         }
 

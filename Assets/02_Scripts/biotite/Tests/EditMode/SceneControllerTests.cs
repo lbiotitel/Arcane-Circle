@@ -39,7 +39,7 @@ namespace SceneSystem.Tests
             Object.DestroyImmediate(texture);
         }
 
-        // 오버레이 표시 → 씬 언로드 → 리소스 해제 → 리소스 로드 → 씬 로드 → 활성 씬 → 오버레이 숨김 순서로 실행된다
+        // 오버레이 표시 → 씬 언로드 → 리소스 해제 → 안 쓰는 에셋 비우기 → 리소스 로드 → 씬 로드 → 활성 씬 → 오버레이 숨김 순서로 실행된다
         [UnityTest]
         public IEnumerator RunAsync_RunsStepsInOrder() => UniTask.ToCoroutine(async () =>
         {
@@ -60,6 +60,7 @@ namespace SceneSystem.Tests
                 "overlay.show",
                 "scene.unload:Title",
                 "resource.release:Title",
+                "asset.unloadUnused",
                 "resource.load:Cottage",
                 "scene.load:RunScene",
                 "scene.active:RunScene",
@@ -260,6 +261,12 @@ namespace SceneSystem.Tests
             {
                 activeScene = scene;
                 log.Add("scene.active:" + scene);
+            }
+
+            public UniTask UnloadUnusedAsync()
+            {
+                log.Add("asset.unloadUnused");
+                return UniTask.CompletedTask;
             }
         }
 

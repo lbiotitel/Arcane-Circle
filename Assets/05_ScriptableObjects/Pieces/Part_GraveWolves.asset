@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_GraveWolves
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: grave_wolves
+  displayName: "\uBB18\uC9C0 \uB291\uB300 \uAD74"
+  grade: 0
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: \uCCB4\uB825\uC774 \uC808\uBC18
+    \uC544\uB798\uC778 \uC801\uC744 \uB9DE\uD790 \uB54C\uB9C8\uB2E4 \uD53C\uD574
+    6 \uCD94\uAC00"
+  price: 2
+  prefab: {fileID: 0}
+  faction: 7
+  icon: {fileID: 21300000, guid: 9712e759c669a9a439051f92e5c2dc50, type: 3}
+  blockIcon: {fileID: 21300000, guid: 4f592719d69e28f428b73ef1e3adbfad, type: 3}
+  color: {r: 0.75, g: 0.72, b: 0.65, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  stars: []
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 8986301797906094180, guid: 949152660b16ddb4aa310181e783923f, type: 3}
+  unitData: {fileID: 11400000, guid: 8d95e254b827e3343a0d0b3a0d465660, type: 2}
+  unitSquad: 10
+  reinforceGap: 9
+  references:
+    version: 2
+    RefIds: []

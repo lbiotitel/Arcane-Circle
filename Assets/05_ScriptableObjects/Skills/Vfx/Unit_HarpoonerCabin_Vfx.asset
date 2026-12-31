@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_HarpoonerCabin_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2661269240583873728, guid: cb32a8dd7924e93408dee617a7f634ed, type: 3}
-  scale: 0.6
+  prefab: {fileID: 7420127023590948032, guid: 9024f89832ad87a478a29454ab3f6116, type: 3}
+  scale: 1.354
   spawnOrigin: 0
   motionType: 0
   duration: 0.25
   lifetime: 1.35
   spawnOffset: {x: 0, y: 0, z: 0}
   curveHeight: 0
-  spawnSpread: 0.25
+  spawnSpread: 0
   hitCount: 1
-  shotCount: 3
+  shotCount: 1
   shotInterval: 0.06
   range: 30
   radius: 1

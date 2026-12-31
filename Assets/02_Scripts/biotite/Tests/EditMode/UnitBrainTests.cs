@@ -22,7 +22,7 @@ namespace RunSystem.Tests
         private Unit self;
         private UnitMover mover;
         private UnitAttacker attacker;
-        private DuelEventQueue duelEventQueue;
+        private TriggerEventQueue triggerEventQueue;
         private UnitBrain brain;
 
         // 적이 없는 들판에 지상 병사 하나를 세운다
@@ -227,12 +227,25 @@ namespace RunSystem.Tests
             typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(self, data);
         }
 
+        // 평타가 없는 병사는 스킬을 쓸 때만 공격 동작을 알리고, 받을 때는 알리지 않는다
+        [TestCase(false, 1)]
+        [TestCase(true, 0)]
+        public void HandleSkillShown_CastOnly_NotifiesAttacked(bool isHit, int expected)
+        {
+            Build(false);
+            int attacks = 0;
+            self.OnAttacked += () => attacks++;
+            MethodInfo handler = typeof(Unit).GetMethod("HandleSkillShown", BindingFlags.NonPublic | BindingFlags.Instance);
+            handler.Invoke(self, new object[] { New<SkillData>(), isHit });
+            Assert.AreEqual(expected, attacks);
+        }
+
         // 사건 줄에 쌓인 자폭 수를 센다
         private int CountSelfDestructs()
         {
             int count = 0;
-            duelEventQueue.Advance(DuelEventQueue.CHAIN_DELAY, true);
-            while (duelEventQueue.TryDequeue(out DuelEvent duelEvent, out int _)) if (duelEvent.Trigger == ETrigger.SelfDestructed) count++;
+            triggerEventQueue.Advance(TriggerEventQueue.CHAIN_DELAY, true);
+            while (triggerEventQueue.TryDequeue(out TriggerEvent triggerEvent, out int _)) if (triggerEvent.Trigger == ETrigger.SelfDestructed) count++;
             return count;
         }
 
@@ -248,9 +261,9 @@ namespace RunSystem.Tests
             RivalField rivalField = new RivalField(rivals);
             UnitTargeting targeting = new UnitTargeting(self, rivalField);
             typeof(Unit).GetField("targeting", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, targeting);
-            duelEventQueue = new DuelEventQueue();
-            duelEventQueue.Open();
-            attacker = new UnitAttacker(self, duelEventQueue, EDuelSide.Player);
+            triggerEventQueue = new TriggerEventQueue();
+            triggerEventQueue.Open();
+            attacker = new UnitAttacker(self, triggerEventQueue, EDuelSide.Player);
             brain = new UnitBrain(self, mover, targeting, attacker);
         }
 

@@ -34,7 +34,6 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: -1, y: 1}
   - {x: 1, y: 1}
-  hp: 20
   stats: []
   passives: []
   abilities:
@@ -172,7 +171,7 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 1
+        amount: 10
         ratio: 0
     - rid: 5861278334631280990
       type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}

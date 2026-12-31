@@ -32,7 +32,6 @@ MonoBehaviour:
   - {x: 0, y: 2}
   - {x: 0, y: 3}
   stars: []
-  hp: 50
   stats:
   - type: 8
     modType: 0
@@ -88,7 +87,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 22.5
+      baseValue: 225
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -98,7 +97,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 14
+      baseValue: 12.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -127,6 +126,8 @@ MonoBehaviour:
         duration: 0
         isWholeRun: 1
         max: 0
+        receiver: 0
+        isGrowing: 0
     - rid: 5861278334631280861
       type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:

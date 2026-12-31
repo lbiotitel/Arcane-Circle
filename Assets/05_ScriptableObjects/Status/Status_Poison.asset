@@ -25,6 +25,8 @@ MonoBehaviour:
   cooldown: 0
   isDamageOverTime: 1
   damageKind: 2
+  dotDamage: 2
+  isHpRatio: 0
   takenStat: 41
   modifiers: []
   flags: 0

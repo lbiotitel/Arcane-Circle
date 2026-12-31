@@ -53,14 +53,62 @@ namespace RunSystem.Tests
         {
             PieceData piece = Find("fire_turret");
             Assert.AreEqual("명중\n[burn] 부여\n\n직접 [burn] ×8\n즉시 발동", Write(PartTooltipText.Effects(piece)));
-            Assert.AreEqual("화상: 초당 피해 40%", Plain(PartTooltipText.Statuses(piece.Abilities)));
+            Assert.AreEqual("화상: 1초마다 최대 체력의 3%", Plain(PartTooltipText.Statuses(piece.Abilities)));
         }
 
-        // 기본 수치는 적힌 값 그대로 쓴다
-        [Test]
-        public void BaseStats_Engine_UsesWrittenHp()
+        // 폭발은 고정 피해로 쓰고, 앞서 터진 폭발을 따르거나 병사가 자폭하면 비율로 쓴다
+        [TestCase("firework_launcher", "(피해 50)")]
+        [TestCase("fuse_line", "(피해 50%)")]
+        [TestCase("suicide_imp_den", "(피해 360%)")]
+        public void Line_Blast_ShowsFixedDamageOrRatio(string id, string expected)
         {
-            Assert.AreEqual("+20", PartTooltipText.BaseStats(Find("engine")).Values);
+            StringAssert.Contains(expected, string.Join("\n", Find(id).AllAbilities.Select(ability => AbilityText.Line(ability))));
+        }
+
+        // 적을 수치가 없는 기물은 능력치 칸을 띄우지 않는다
+        [Test]
+        public void Blocks_Engine_HasNoStatBlock()
+        {
+            Assert.IsFalse(PartTooltipText.Blocks(Find("engine")).Exists(block => block.Kind == ETooltipBlock.Stat));
+        }
+
+        // 막사는 지원군이 몇 초마다 나오는지 적는다
+        [Test]
+        public void BaseStats_Barracks_ShowsReinforcement()
+        {
+            StringAssert.IsMatch(@"지원군 .*초마다 빈자리의 절반", Rows(PartTooltipText.BaseStats(Find("goblincamp"))));
+        }
+
+        // 지원군은 빈자리의 절반으로, 혼자 나오는 병사는 다시 나올 때까지의 시간으로 쓴다
+        [TestCase(12f, 6, "12초마다 빈자리의 절반")]
+        [TestCase(7.5f, 12, "7.5초마다 빈자리의 절반")]
+        [TestCase(20f, 1, "쓰러지면 20~40초 뒤 다시")]
+        public void Reinforcement_BySquad_WritesRule(float gap, int squad, string expected)
+        {
+            Assert.AreEqual(expected, PartTooltipText.Reinforcement(gap, squad));
+        }
+
+        // 평소에는 핵심 능력치만 보이고 나머지는 자세히 볼 때 나온다
+        [TestCase("turret", ETooltipBlock.Stat, "공격력", "초당 공격")]
+        [TestCase("goblincamp", ETooltipBlock.Stat, "병사")]
+        [TestCase("goblincamp", ETooltipBlock.Unit, "체력", "공격력", "초당 공격")]
+        public void Shorten_Stats_KeepsCoreRows(string id, ETooltipBlock kind, params string[] expected)
+        {
+            TooltipBlock block = PartTooltipText.Blocks(Find(id)).Single(found => found.Kind == kind);
+            Assert.IsTrue(block.HasDetail);
+            TooltipBlock brief = block.Shorten();
+            string[] names = Plain(brief.Body).Split('\n').Select(name => Regex.Replace(name, @"\[\w+\]", string.Empty).Trim()).ToArray();
+            CollectionAssert.AreEqual(expected, names);
+            Assert.AreEqual(expected.Length, brief.Values.Split('\n').Length);
+        }
+
+        // 낱말 설명·받는 효과·합체는 자세히 볼 때만, 효과와 스킬은 늘 보인다
+        [Test]
+        public void Blocks_EveryPiece_HidesOnlyDetails()
+        {
+            ETooltipBlock[] details = { ETooltipBlock.Keyword, ETooltipBlock.Received, ETooltipBlock.Fusion };
+            foreach (PieceData piece in All())
+                foreach (TooltipBlock block in PartTooltipText.Blocks(piece)) Assert.AreEqual(!details.Contains(block.Kind) && !IsKeyword(block), block.IsShownBriefly, $"{piece.Id} {block.Title}");
         }
 
         // 이름과 값은 줄 수가 같다
@@ -137,7 +185,7 @@ namespace RunSystem.Tests
             PieceData piece = Find("fire_turret");
             List<TooltipBlock> blocks = PartTooltipText.Blocks(piece);
             string text = Plain(blocks[blocks.Count - 1].Body);
-            StringAssert.StartsWith("[burn] 화상  시간이 지나며 피해를 입는다 (초당 피해 40%)", text);
+            StringAssert.StartsWith("[burn] 화상  시간이 지나며 피해를 입는다 (1초마다 최대 체력의 3%)", text);
             StringAssert.DoesNotContain("[attack]", text);
         }
 
@@ -199,13 +247,14 @@ namespace RunSystem.Tests
         }
 
         // 놓은 기물은 판마다 쌓인 지금 값을 함께 쓴다
-        [Test]
-        public void Effects_GrownRune_ShowsCurrentValue()
+        [TestCase("swift_runestone", "+1.5% (판마다 누적, 지금 +4.5%)")]
+        [TestCase("sprout_runestone", "+3% (판마다 누적, 지금 +9%)")]
+        public void Effects_GrownRune_ShowsCurrentValue(string id, string expected)
         {
             CastleLayout layout = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
-            Assert.IsTrue(layout.TryRestore(Find("swift_runestone"), Vector2Int.zero, 0, 3));
+            Assert.IsTrue(layout.TryRestore(Find(id), Vector2Int.zero, 0, 3));
             PlacedPart rune = layout.Placed[0];
-            StringAssert.Contains("+1.5% (판마다 누적, 지금 +4.5%)", Write(PartTooltipText.Effects(rune.Data, layout.EffectBank.Of(rune), layout.Board)));
+            StringAssert.Contains(expected, Write(PartTooltipText.Effects(rune.Data, layout.EffectBank.Of(rune), layout.Board)));
             StringAssert.DoesNotContain("지금", Write(PartTooltipText.Effects(rune.Data)));
         }
 

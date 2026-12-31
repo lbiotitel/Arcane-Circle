@@ -334,7 +334,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 160
+        y: 96
         width: 32
         height: 32
       alignment: 9
@@ -356,7 +356,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 32
-        y: 160
+        y: 96
         width: 32
         height: 32
       alignment: 9
@@ -378,7 +378,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 160
+        y: 96
         width: 32
         height: 32
       alignment: 9
@@ -400,7 +400,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 160
+        y: 96
         width: 32
         height: 32
       alignment: 9
@@ -422,7 +422,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 160
+        y: 96
         width: 32
         height: 32
       alignment: 9
@@ -435,6 +435,72 @@ TextureImporter:
       bones: []
       spriteID: 227740de0cabd5d4cb4955e6d0eefff6
       internalID: -1308340165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniDemonFireKeeper_Attack_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 96
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa653b6ff4785c740a13b5331dab079e
+      internalID: -1819531715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniDemonFireKeeper_Attack_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2af2daea7608b114f9629ec5803cc996
+      internalID: 1482191462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniDemonFireKeeper_Attack_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 96
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ebe88abbc1716d429305d50473b51c7
+      internalID: 634160324
       vertices: []
       indices: 
       edges: []
@@ -458,6 +524,9 @@ TextureImporter:
       MiniDemonFireKeeper_Attack_2: -1795200941
       MiniDemonFireKeeper_Attack_3: 2054145308
       MiniDemonFireKeeper_Attack_4: -1308340165
+      MiniDemonFireKeeper_Attack_5: -1819531715
+      MiniDemonFireKeeper_Attack_6: 1482191462
+      MiniDemonFireKeeper_Attack_7: 634160324
       MiniDemonFireKeeper_Idle_0: 1581705805
       MiniDemonFireKeeper_Idle_1: -838119555
       MiniDemonFireKeeper_Idle_2: -88798684

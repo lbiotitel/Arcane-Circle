@@ -34,7 +34,7 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 처리: (대기)
 
 ### [biotite → hoon] 토지 확장권 폐지: 시뮬레이션과 저장 맞추기, 판자 정리 (2026-12-29, 2026-12-30 고침)
-- 내용: 토지 확장권을 없앴다. 이제 땅은 3×3에서 시작해 2·4·6판에 상하좌우가 한 칸씩 저절로 넓어져 6판에 9×9가 된다. 확장권을 쓰게 해 달라던 예전 요청은 취소한다. (1) 시뮬레이션이 판을 시작할 때 `if (PrepState.IsLandRound(round)) context.Layout.GrowLand();`를 불러 달라. 부르지 않으면 봇이 끝까지 3×3으로 싸운다. 판마다 받는 골드도 `RunMap_Default`에서 뒤로 갈수록 더 주게 바꿨다. (2) `RunSave`의 `landTickets`와 `RunSaveTests`의 `LandTickets`·`AddLandTicket`·`TryExpand`를 빼 달라. 땅 크기는 `CastleSnapshot`이 저장하므로 따로 적을 것은 없다. 지금은 컴파일이 깨지지 않게 `CastleLayout`에 껍데기로 남겨 두었고, `Restore`의 `landTickets` 매개변수는 기본값이 없으니 먼저 알려 주면 biotite가 함께 지운다. (3) `ValueLearnerTests.Book_SaveLoadAndApply`가 없어진 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (4) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다
+- 내용: 토지 확장권을 없앴다. 이제 땅은 3×3에서 시작해 3·6·9판에 상하좌우가 한 칸씩 저절로 넓어져 9판에 9×9가 된다. 확장권을 쓰게 해 달라던 예전 요청은 취소한다. (1) 시뮬레이션이 판을 시작할 때 `if (PrepState.IsLandRound(round)) context.Layout.GrowLand();`를 불러 달라. 부르지 않으면 봇이 끝까지 3×3으로 싸운다. 판마다 받는 골드도 `RunMap_Default`에서 뒤로 갈수록 더 주게 바꿨다. (2) `RunSave`의 `landTickets`와 `RunSaveTests`의 `LandTickets`·`AddLandTicket`·`TryExpand`를 빼 달라. 땅 크기는 `CastleSnapshot`이 저장하므로 따로 적을 것은 없다. 지금은 컴파일이 깨지지 않게 `CastleLayout`에 껍데기로 남겨 두었고, `Restore`의 `landTickets` 매개변수는 기본값이 없으니 먼저 알려 주면 biotite가 함께 지운다. (3) `ValueLearnerTests.Book_SaveLoadAndApply`가 없어진 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (4) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다
 - 관련 파일: `hoon/Sim/`, `hoon/Save/RunSave.cs`, `hoon/Tests/EditMode/RunSaveTests.cs`, `hoon/Tests/EditMode/ValueLearnerTests.cs`, `hoon/Editor/PvpStats/`, `biotite/Gameplay/Castle/Layout/CastleLayout.cs`
 
 ### [biotite → hoon] 봇이 별 방향을 모두 시험하게 (2026-12-26)
@@ -88,6 +88,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 ### [biotite → hoon] 적 id 정리와 어드레서블 그룹 분리 (2026-12-12)
 - 내용: 적 데이터 id를 옛 파괴 대상 이름(`breakable_*`)에서 몬스터 이름으로 바꿨다: `goblin`, `goblin_thief`, `orc`, `wolf_rider`, `orc_axe_thrower`, `orc_warrior`, `orc_veteran`, `orc_berserker`, `warg_rider`, `orc_warchief`(보스). 유물 `Relic_ArchmageCrown`의 `bossId`도 `breakable_stage10` → `orc_warchief`로 함께 고쳤다. `docs/hoon/Relic.md`에 옛 id가 남아 있으면 바꿔 달라. 또 어드레서블을 `UI`·`Audio`·`Prefab`·`Data`·`Data_Enemy`·`Data_Loot`·`Data_Item`·`Data_Skill` 그룹으로 나눴다 (주소·라벨은 그대로, 전리품만 주소가 `Data/Loot/<이름>`). 새 에셋을 등록할 때 맞는 그룹에 넣어 달라
 - 관련 파일: `05_ScriptableObjects/Relics/Relic_ArchmageCrown.asset`, `docs/hoon/Relic.md`, `AddressableAssetsData/AssetGroups/`
+
+### [biotite → hoon] 판자가 없어져 실패하던 테스트를 고침 (2026-12-31)
+- 내용: 성벽 전투로 바꾸며 판자 기물을 모두 지워, `ValueLearnerTests.Book_SaveLoadAndApply`가 판자를 찾지 못하고 실패했다. biotite가 이 테스트에서 판자를 찾고 확인하는 부분만 뺐다. 확인만 하면 된다. `PieceValues`·`ValueLearner`·`ScoreBot`·`LayoutView`에 남은 판자 검사는 건드리지 않았고, 동작에는 문제가 없다.
+- 관련 파일: `hoon/Tests/EditMode/ValueLearnerTests.cs`
 
 ## 완료
 

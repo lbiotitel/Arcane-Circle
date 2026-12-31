@@ -483,6 +483,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MiniElfPegasusRider_Fly_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81cd9adfc7f4c214d9bfd4db503d54de
+      internalID: -1533493680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniElfPegasusRider_Fly_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b3cc03793170054da6bfb021170892b
+      internalID: -1803667026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniElfPegasusRider_Fly_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d563c3976111c0e49bd238877ecb089e
+      internalID: 1337357685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniElfPegasusRider_Fly_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9efe666e8d35a04438b1c58662ed5a82
+      internalID: -449437436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -504,6 +592,10 @@ TextureImporter:
       MiniElfPegasusRider_Attack_4: -1112511359
       MiniElfPegasusRider_Attack_5: 1996504926
       MiniElfPegasusRider_Attack_6: -448554944
+      MiniElfPegasusRider_Fly_0: -1533493680
+      MiniElfPegasusRider_Fly_1: -1803667026
+      MiniElfPegasusRider_Fly_2: 1337357685
+      MiniElfPegasusRider_Fly_3: -449437436
       MiniElfPegasusRider_Idle_0: 836576351
       MiniElfPegasusRider_Idle_1: -576235896
       MiniElfPegasusRider_Idle_2: -1447907204

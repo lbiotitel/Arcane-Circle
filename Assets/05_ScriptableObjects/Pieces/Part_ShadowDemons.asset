@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ShadowDemons
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: shadow_demons
+  displayName: "\uADF8\uB9BC\uC790 \uC545\uB9C8 \uD2C8\uC0C8"
+  grade: 1
+  description: "\uB3CC\uACA9\uD560 \uB54C, \uC9C0\uC6D0\uAD70\uC740 \uB098\uC62C
+    \uB54C: \uC801 \uB4B7\uC904\uC5D0 \uB098\uD0C0\uB09C\uB2E4 ; \uC18C\uD658\uD55C
+    \uBCD1\uC0AC: \uCCAB \uACF5\uACA9\uC740 \uBC18\uB4DC\uC2DC \uCE58\uBA85\uD0C0"
+  price: 4
+  prefab: {fileID: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 2cbedc31a238cac4090814c8de78c02e, type: 3}
+  blockIcon: {fileID: 21300000, guid: a0962198074de0c4b9a5f98a338426f6, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stars: []
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 6900402360943302023, guid: 05d774f1eab58ae40b281cd6ff773c98, type: 3}
+  unitData: {fileID: 11400000, guid: a197f02065c2c014296fd453dbecfe30, type: 2}
+  unitSquad: 6
+  reinforceGap: 13
+  references:
+    version: 2
+    RefIds: []

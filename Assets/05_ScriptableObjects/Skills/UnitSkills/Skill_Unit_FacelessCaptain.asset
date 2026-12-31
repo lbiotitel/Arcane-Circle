@@ -74,4 +74,4 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        damageMultiplier: 50
+        damage: 1000

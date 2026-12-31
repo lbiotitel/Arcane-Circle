@@ -123,35 +123,24 @@ namespace PvpStats.Tests
             }
         }
 
-        // 가치표는 저장 뒤 다시 읽히고, 적용하면 표의 기물은 배운 값, 없는 기물은 가격, 판자는 0
+        // 가치표는 저장 뒤 다시 읽히고, 적용하면 표의 기물은 배운 값, 없는 기물은 가격
         [Test]
         public void Book_SaveLoadAndApply()
         {
             string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "values_test_" + System.Guid.NewGuid().ToString("N") + ".json");
             PieceData learnedPiece = pool[0];
             PieceData other = pool[1];
-            PieceData plank = null;
-            foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
-            {
-                PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece != null && piece.Kind == EPieceKind.Plank)
-                {
-                    plank = piece;
-                    break;
-                }
-            }
             PieceValueBook book = new PieceValueBook("시험", "2026-12-23 21:00");
             book.Entries.Add(new PieceValueEntry(learnedPiece.Id, 9.5d));
             book.Save(path);
 
             PieceValueBook loaded = PieceValueBook.Load(path);
-            PieceValues values = PieceValues.FromBook(loaded, new List<PieceData> { learnedPiece, other, plank });
+            PieceValues values = PieceValues.FromBook(loaded, new List<PieceData> { learnedPiece, other });
             System.IO.File.Delete(path);
 
             Assert.AreEqual("시험", loaded.Source);
             Assert.AreEqual(9.5d, values.Of(learnedPiece), 1e-9d);
             Assert.AreEqual(other.Price, values.Of(other), 1e-9d);
-            Assert.AreEqual(0d, values.Of(plank), 1e-9d);
             Assert.IsNull(PieceValueBook.Load(path));
         }
 

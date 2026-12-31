@@ -31,7 +31,6 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 2, y: 1}
   stars: []
-  hp: 150
   stats: []
   passives: []
   abilities:
@@ -131,7 +130,7 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 40
+        amount: 400
     - rid: 5861278334631280774
       type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
       data:
@@ -143,4 +142,4 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 40
+        amount: 400

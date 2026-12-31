@@ -16,5 +16,8 @@ namespace SceneSystem
         /// <summary>씬을 활성 씬으로 지정한다.</summary>
         /// <param name="scene">활성화할 씬</param>
         public void SetActive(EScene scene);
+
+        /// <summary>아무도 쓰지 않는 에셋을 메모리에서 비운다.</summary>
+        public UniTask UnloadUnusedAsync();
     }
 }

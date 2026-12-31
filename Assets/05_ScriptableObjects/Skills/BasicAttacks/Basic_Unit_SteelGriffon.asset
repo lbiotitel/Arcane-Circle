@@ -57,8 +57,8 @@ MonoBehaviour:
     effects: []
   skillDamage: 1
   vfx: {fileID: 11400000, guid: 70ad76c650065cc429b3d81bc7e4560c, type: 2}
-  castSfxKey: Audio/SFX/Skill/Fireball_Cast
-  hitSfxKey: Audio/SFX/Skill/Fireball_Hit
+  castSfxKey: Audio/SFX/Skill/WindBlade_Cast
+  hitSfxKey: 
   references:
     version: 2
     RefIds: []

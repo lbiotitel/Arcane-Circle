@@ -132,8 +132,9 @@ namespace OnlineSystem
             List<EdictData> choices = lobby.DrawEdicts(lobby.Player);
             edictUI.Show(choices);
             await OnlineFlow.CountAsync(PICK_SECONDS, () => picked >= 0, edictUI.ShowTime, token);
-            lobby.PickEdict(choices[Mathf.Max(0, picked)]);
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
+            int index = Mathf.Max(0, picked);
+            lobby.PickEdict(choices[index]);
+            await edictUI.SealAsync(index, token);
             edictUI.Hide();
             lobbyUI.ShowStatus("다른 사람이 칙령을 고르는 중");
             await flow.LeaveAsync(EOnlinePhase.Edict, token);
@@ -360,7 +361,7 @@ namespace OnlineSystem
             Managers.Audio.PlayBgm(Defines.Resource.Audio.BGM_DUEL);
             context.CastleController.Refill();
             context.Duel.OnDecided += HandleSeen;
-            context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
+            context.Camera.SetDuelView(context.Duel);
             context.SpeedUI.Hide();
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);

@@ -29,11 +29,10 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 2, y: 0}
   stars: []
-  hp: 120
   stats:
   - type: 34
     modType: 0
-    value: 2
+    value: 20
   passives: []
   abilities:
   - trigger: 20
@@ -44,7 +43,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 50
+    every: 500
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -97,7 +96,9 @@ MonoBehaviour:
         stat:
           type: 34
           modType: 0
-          value: 1
+          value: 10
         duration: 0
         isWholeRun: 0
-        max: 5
+        max: 50
+        receiver: 0
+        isGrowing: 0

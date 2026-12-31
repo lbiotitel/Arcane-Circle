@@ -855,3 +855,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 971fd5b4054e86b46956c0b14da3c77f, type: 2}
     - {fileID: 11400000, guid: 1a6a53ca615f8264daaf1cf0ec5c3140, type: 2}
     result: {fileID: 11400000, guid: 55e8e6d3459eb5d4a9e6dee34b25e73f, type: 2}
+  - materials:
+    - {fileID: 11400000, guid: 0df898c8f24f31e418da69d2f0051422, type: 2}
+    - {fileID: 11400000, guid: ff7bc3b380d1d524ab762eecffb5f2ec, type: 2}
+    result: {fileID: 11400000, guid: 17f0e4afc215de94dab5f9056da8104b, type: 2}

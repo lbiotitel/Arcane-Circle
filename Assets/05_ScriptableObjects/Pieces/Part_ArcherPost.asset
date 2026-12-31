@@ -28,7 +28,6 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   stars: []
-  hp: 30
   stats: []
   passives: []
   abilities:
@@ -94,8 +93,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 5
-        damageMultiplier: 1.5
         isUnitAttack: 0
+        damage: 30
+        attackRate: 1
         radius: 3
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}

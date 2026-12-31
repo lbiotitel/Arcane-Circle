@@ -21,11 +21,12 @@ namespace CastleSystem
         /// <param name="ability">기물 능력</param>
         /// <param name="owner">능력을 가진 기물, 모르면 null</param>
         /// <param name="power">수치 배율</param>
+        /// <param name="placed">능력을 가진 놓인 기물, 주면 쌓인 지금 값도 쓴다</param>
         /// <returns>예: "★ 포탑 공격력 +5%"</returns>
-        public static string ShortEffect(TriggerAbility ability, PieceData owner = null, double power = 1d)
+        public static string ShortEffect(TriggerAbility ability, PieceData owner = null, double power = 1d, PlacedPart placed = null)
         {
             List<string> lines = new List<string>();
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null) lines.Add(EffectText(ability, effect, owner, power));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null) lines.Add(WithValue(EffectText(ability, effect, owner, power), effect, power, placed));
             if (lines.Count == 0) return "효과 없음";
             string wait = ability.Delay > 0f ? $"{ability.Delay:0.#}초 뒤 " : string.Empty;
             if (ability.Repeats > 0) wait += $"{ability.Repeats}초 동안 1초마다 ";
@@ -39,7 +40,7 @@ namespace CastleSystem
         public static string ReceivedLine(TriggerAbility ability, EffectAccount giver)
         {
             List<string> lines = new List<string>();
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null && (effect.IsTargetShown || effect.IsSourceTargeted)) lines.Add(effect.Line(giver.Power).Replace(SOURCE_OBJECT, string.Empty));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsTargetShown) lines.Add(WithValue(effect.Line(giver.Power).Replace(SOURCE_OBJECT, string.Empty), effect, giver.Power, giver.Part));
             if (lines.Count == 0) return string.Empty;
             return $"{Condition(ability, giver)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
         }
@@ -182,6 +183,19 @@ namespace CastleSystem
 
         #region 누구에게 무엇을 하는지
 
+        /// <summary>판마다 쌓이는 효과면 문구 뒤에 지금 값을 붙인다.</summary>
+        /// <param name="text">효과 문구</param>
+        /// <param name="effect">효과</param>
+        /// <param name="power">수치 배율</param>
+        /// <param name="placed">능력을 가진 놓인 기물, 놓기 전이면 null</param>
+        /// <returns>예: "공격력 +2% (판마다 누적, 지금 +6%)"</returns>
+        private static string WithValue(string text, TriggerEffect effect, double power, PlacedPart placed)
+        {
+            string now = placed != null ? effect.DescribeValue(power, placed) : string.Empty;
+            if (now.Length == 0) return text;
+            return text.EndsWith(")") ? $"{text.Substring(0, text.Length - 1)}, 지금 {now})" : $"{text} (지금 {now})";
+        }
+
         /// <summary>효과 하나를 누가 받는지까지 붙여 쓴다.</summary>
         /// <param name="ability">능력</param>
         /// <param name="effect">효과</param>
@@ -206,14 +220,12 @@ namespace CastleSystem
             return $"{EquipmentText.AreaName(ability.TargetArea)} {PartFilter.Describe(ability.TargetKinds, ability.TargetTags)}{(ability.IsSingleTarget ? " 하나" : string.Empty)} ";
         }
 
-        /// <summary>능력이 범위가 아니라 발동시킨 기물에 걸리는지 확인한다 (그 기물 대상이거나 되살림).</summary>
+        /// <summary>능력이 범위가 아니라 발동시킨 기물에 걸리는지 확인한다 (그 기물이나 병사가 받음).</summary>
         /// <param name="ability">기물 능력</param>
         /// <returns>발동시킨 기물에 걸리는지</returns>
         public static bool TargetsTriggerPart(TriggerAbility ability)
         {
-            if (ability.IsSourceTargeted || ability.IsUnitTargeted) return true;
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsSourceTargeted) return true;
-            return false;
+            return ability.IsSourceTargeted || ability.IsUnitTargeted;
         }
 
         #endregion

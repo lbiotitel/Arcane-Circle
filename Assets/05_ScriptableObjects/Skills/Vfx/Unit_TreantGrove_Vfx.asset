@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_TreantGrove_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2351951723773263288, guid: e4fa849a4785e2a4e859f43d9a2c4052, type: 3}
-  scale: 0.27
+  prefab: {fileID: 1716267852863993140, guid: 4feec3a98e914f24fab81d4d4c7811af, type: 3}
+  scale: 0.23
   spawnOrigin: 0
   motionType: 2
   duration: 0.25

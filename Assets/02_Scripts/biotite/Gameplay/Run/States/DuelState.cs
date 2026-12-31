@@ -25,7 +25,7 @@ namespace RunStates
             flow = CancellationTokenSource.CreateLinkedTokenSource(context.CastleController.destroyCancellationToken);
             context.CastleController.Refill();
             context.Duel.OnDecided += HandleDecided;
-            context.Camera.SetDuelView(context.Duel.Center, context.Duel.Width);
+            context.Camera.SetDuelView(context.Duel);
             ShowSpeed();
             context.ClockUI.Show(context.Duel);
             context.LogUI.Show(context.Duel);

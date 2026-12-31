@@ -1,0 +1,60 @@
+# 묘지 늑대 굴 (언데드 막사, 1칸) — 비석이 선 흙무덤 굴 앞의 뼈 드러난 늑대와 굴 위에서 우는 늑대
+size 12 24 12
+levels 1
+piece grave_wolves
+
+# 받침
+1 box 0 0 0 11 1 11 dirt
+
+# 무덤 굴
+1 box 1 2 5 10 6 11 grave_dark
+1 box 2 7 6 9 8 11 dirt
+1 box 6 2 4 10 6 6 window
+1 box 5 2 4 5 7 5 bone
+1 box 11 2 4 11 7 5 bone
+1 box 5 8 4 11 8 5 bone
+1 box 8 4 5 8 4 5 glow_soul
+1 box 10 4 5 10 4 5 glow_soul
+1 box 9 9 8 11 14 9 grave
+1 box 10 10 7 10 13 7 grave_dark
+1 box 9 12 7 11 12 7 grave_dark
+
+# 늑대
+1 box 1 2 3 1 3 3 bone
+1 box 1 2 7 1 3 7 bone
+1 box 4 2 3 4 3 3 bone
+1 box 4 2 7 4 3 7 bone
+1 box 1 4 3 4 6 8 grave
+1 box 1 7 4 4 7 7 grave_dark
+1 box 1 5 4 1 6 4 bone
+1 box 4 5 4 4 6 4 bone
+1 box 1 5 6 1 6 6 bone
+1 box 4 5 6 4 6 6 bone
+1 box 1 6 1 4 9 3 grave
+1 box 2 6 0 3 7 0 bone
+1 box 1 8 1 1 8 1 glow_soul
+1 box 4 8 1 4 8 1 glow_soul
+1 box 1 10 2 1 11 2 grave_dark
+1 box 4 10 2 4 11 2 grave_dark
+1 box 2 7 9 3 8 10 grave_dark
+1 box 1 2 6 4 2 8 dirt
+1 box 3 9 5 3 10 5 bone
+1 box 3 9 9 3 10 9 bone
+1 box 6 9 5 6 10 5 bone
+1 box 6 9 9 6 10 9 bone
+1 box 3 11 5 6 13 10 grave
+1 box 3 14 6 6 14 9 grave_dark
+1 box 3 12 6 3 13 6 bone
+1 box 6 12 6 6 13 6 bone
+1 box 3 12 8 3 13 8 bone
+1 box 6 12 8 6 13 8 bone
+1 box 3 13 3 6 16 5 grave
+1 box 4 13 2 5 14 2 bone
+1 box 3 15 3 3 15 3 glow_soul
+1 box 6 15 3 6 15 3 glow_soul
+1 box 3 17 4 3 18 4 grave_dark
+1 box 6 17 4 6 18 4 grave_dark
+1 box 4 14 11 5 15 11 grave_dark
+1 box 8 2 1 10 2 1 bone
+1 box 8 3 1 8 3 1 bone
+1 box 10 3 1 10 3 1 bone

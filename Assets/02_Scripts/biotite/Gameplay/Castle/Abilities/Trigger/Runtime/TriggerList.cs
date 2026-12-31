@@ -8,11 +8,11 @@ namespace CastleSystem
     {
         private const int SQUAD_EFFECTS = 3;   // 한 분대에 행동 효과를 붙일 수 있는 다른 기물 수
 
-        private readonly List<RunningTrigger> abilities = new List<RunningTrigger>();
-        private readonly Queue<RunningTrigger> replays = new Queue<RunningTrigger>();   // 다시 발동해 달라고 부탁받은 능력
+        private readonly List<TriggerInstance> abilities = new List<TriggerInstance>();
+        private readonly Queue<TriggerInstance> replays = new Queue<TriggerInstance>();   // 다시 발동해 달라고 부탁받은 능력
 
         public int Count => abilities.Count;
-        public RunningTrigger this[int index] => abilities[index];
+        public TriggerInstance this[int index] => abilities[index];
 
         /// <summary>한쪽의 칙령과 놓인 기물의 능력, 막사의 병사 스킬을 모은다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
@@ -30,9 +30,9 @@ namespace CastleSystem
             foreach (PlacedPart squad in team.Layout.Placed)
             {
                 if (squad.Data.Kind != EPieceKind.Barracks) continue;
-                List<RunningTrigger> attached = abilities.FindAll(active => active.Team == team && active.AttachesTo(squad));
+                List<TriggerInstance> attached = abilities.FindAll(active => active.Team == team && active.AttachesTo(squad));
                 HashSet<PlacedPart> kept = attached.Select(active => active.Owner).Distinct().OrderByDescending(owner => owner.Data.Grade).Take(SQUAD_EFFECTS).ToHashSet();
-                foreach (RunningTrigger active in attached) if (!kept.Contains(active.Owner)) active.CloseTo(squad);
+                foreach (TriggerInstance active in attached) if (!kept.Contains(active.Owner)) active.CloseTo(squad);
             }
         }
 
@@ -60,7 +60,7 @@ namespace CastleSystem
         /// <param name="amount">채울 횟수</param>
         public void AdvanceCount(DuelTeam team, EPieceKind kind, double amount)
         {
-            foreach (RunningTrigger active in abilities)
+            foreach (TriggerInstance active in abilities)
                 if (active.Team == team && active.Owner != null && active.Owner.Data.Kind == kind && active.Ability.Trigger != ETrigger.Timer && !active.Ability.IsAmountBased) active.AddCount(amount);
         }
 
@@ -69,15 +69,15 @@ namespace CastleSystem
         public void ReplayStart(IReadOnlyList<PartBody> bodies)
         {
             foreach (PartBody body in bodies)
-                foreach (RunningTrigger active in abilities) if (active.Owner == body.Part && active.Ability.IsReplayable) replays.Enqueue(active);
+                foreach (TriggerInstance active in abilities) if (active.Owner == body.Part && active.Ability.IsReplayable) replays.Enqueue(active);
         }
 
         /// <summary>다시 발동할 능력을 하나 꺼낸다.</summary>
-        /// <param name="runningTrigger">꺼낸 능력</param>
+        /// <param name="triggerInstance">꺼낸 능력</param>
         /// <returns>꺼냈는지</returns>
-        public bool TryTakeReplay(out RunningTrigger runningTrigger)
+        public bool TryTakeReplay(out TriggerInstance triggerInstance)
         {
-            return replays.TryDequeue(out runningTrigger);
+            return replays.TryDequeue(out triggerInstance);
         }
 
         /// <summary>효과가 있는 능력을 목록에 넣는다.</summary>
@@ -87,7 +87,7 @@ namespace CastleSystem
         /// <param name="scale">수치 배율</param>
         private void Add(DuelTeam team, PlacedPart owner, TriggerAbility ability, double scale)
         {
-            if (ability.Effects.Count > 0) abilities.Add(new RunningTrigger(team, owner, ability, scale));
+            if (ability.Effects.Count > 0) abilities.Add(new TriggerInstance(team, owner, ability, scale));
         }
     }
 }

@@ -12,7 +12,7 @@ namespace CastleSystem
         Rounds = 7,           // 놓은 뒤 지난 판 수
         HeldGold,            // 가진 골드
         LostHp,              // 우리 성이 잃은 체력
-        EventPower,          // 사건이 폭발이면 그 피해 배율
+        EventPower,          // 사건이 폭발이면 그 피해
         EventPrice,          // 사건을 일으킨 기물의 가격
         BlastCount,          // 이번 대결에서 우리 폭발이 터진 수
         EnemyStatusCount,    // 그 상태이상에 걸린 적 병사 수

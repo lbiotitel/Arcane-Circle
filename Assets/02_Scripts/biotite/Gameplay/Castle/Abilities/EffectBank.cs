@@ -146,7 +146,7 @@ namespace CastleSystem
             EffectAccount account = Find(part);
             buffer.Clear();
             account.AppendOwnStats(buffer);
-            buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);   // 기본 체력은 EffectAccount.MaxHp가 따로 더한다
+            buffer.RemoveAll(stat => stat.Type == EStatType.MaxHp);   // 성벽 체력은 다른 기물이 준 것만 더한다
             account.AppendPieceStats(buffer);
             account.SetStats(buffer);
         }

@@ -97,6 +97,7 @@ namespace UISystem
         private static Mesh ShellOf(Mesh source)
         {
             if (shells.TryGetValue(source, out Mesh made) && made != null) return made;
+            RemoveOrphans();
             Vector3[] points = source.vertices;
             Vector3[] normals = source.normals;
             Dictionary<Vector3, Vector3> sums = new Dictionary<Vector3, Vector3>();
@@ -116,6 +117,17 @@ namespace UISystem
             made.triangles = source.triangles;
             shells[source] = made;
             return made;
+        }
+
+        /// <summary>씬을 나가며 원래 모형이 사라진 껍데기를 지운다.</summary>
+        private static void RemoveOrphans()
+        {
+            foreach (Mesh source in new List<Mesh>(shells.Keys))
+            {
+                if (source != null) continue;
+                Object.Destroy(shells[source]);
+                shells.Remove(source);
+            }
         }
     }
 }

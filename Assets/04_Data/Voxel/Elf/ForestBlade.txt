@@ -1,0 +1,40 @@
+# 숲 검객 수련장 (엘프 막사, 1칸) — 큰 나무 그루 앞에서 칼을 뽑은 초록 두건 검객
+size 12 24 12
+levels 1
+piece forest_blade
+
+# 받침
+1 box 0 0 0 11 1 11 elf_stone_gold
+
+# 나무
+1 box 7 2 7 10 13 10 bark
+1 box 6 2 6 11 3 11 bark
+1 cyl 7.5 8 12 15 4.4 leaf_deep
+1 cyl 7 7.5 16 18 3.8 leaf_jade
+1 cyl 6.5 8 19 20 2.4 leaf_jade
+1 box 7 6 6 10 10 6 steel
+1 box 8 5 6 9 5 6 steel
+1 box 8 7 5 9 9 5 glow_jade
+
+# 검객과 과녁
+1 box 2 2 2 2 3 3 wood_dark
+1 box 4 2 2 4 3 3 wood_dark
+1 box 2 4 2 4 6 3 cloth_white
+1 box 1 5 2 1 6 3 cloth_white
+1 box 5 5 2 5 6 3 cloth_white
+1 box 2 4 2 4 4 3 gold
+1 box 1 4 2 1 4 2 bone
+1 box 5 4 2 5 4 2 bone
+1 box 2 7 2 4 9 3 bone
+1 box 2 8 2 2 8 2 window
+1 box 4 8 2 4 8 2 window
+1 box 2 9 2 4 10 3 leaf_jade
+1 box 2 7 4 4 9 4 leaf_jade
+1 box 0 8 3 0 8 3 bone
+1 box 6 8 3 6 8 3 bone
+1 box 6 4 1 6 4 3 gold
+1 box 6 5 1 6 11 1 steel
+1 box 9 2 2 10 6 3 hay
+1 box 8 5 2 11 5 2 hay
+1 box 9 7 2 10 8 3 hay
+1 box 9 2 1 10 2 1 leaf

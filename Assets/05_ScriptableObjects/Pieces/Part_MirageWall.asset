@@ -29,7 +29,6 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   stars: []
-  hp: 70
   stats: []
   passives:
   - area: 4
@@ -119,5 +118,5 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 1
+        amount: 10
         ratio: 0

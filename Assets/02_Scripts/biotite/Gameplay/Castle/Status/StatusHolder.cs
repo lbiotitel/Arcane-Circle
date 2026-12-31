@@ -16,7 +16,7 @@ namespace CastleSystem
         private readonly List<StatusInstance> dueDots = new List<StatusInstance>();   // 이번에 피해를 줄 인스턴스, Tick마다 다시 채운다
         private float dotWait;
 
-        public event Action OnChanged;               // 걸리거나 풀리거나 겹·시간이 바뀜 (걸림·풀림보다 먼저 알린다)
+        public event Action OnChanged;               // 걸리거나 풀리거나 겹·세기가 바뀜 (걸림·풀림보다 먼저 알리고, 시간만 채우면 알리지 않는다)
         public event Action<StatusData> OnAdded;     // 없던 상태이상이 걸림 (겹이나 시간만 늘면 알리지 않는다)
         public event Action<StatusData> OnRemoved;   // 걸린 상태이상이 풀림 (시간이 다 되거나 없앰)
 
@@ -24,13 +24,15 @@ namespace CastleSystem
 
         /// <summary>상태이상을 건다 (다시 걸리는 대기 시간이 남았으면 실패).</summary>
         /// <param name="status">상태이상 종류</param>
-        /// <param name="damagePerSecond">도트 1겹의 초당 피해</param>
+        /// <param name="dotScale">도트 피해에 곱할 배율, 도트가 아니면 쓰지 않는다</param>
         /// <param name="attacker">건 기물</param>
         /// <param name="duration">지속 시간 (초), 0 이하면 데이터를 따른다</param>
         /// <param name="stacks">한 번에 거는 겹 수 (1 이상)</param>
         /// <param name="maxStacks">거는 쪽이 늘린 최대 겹, 데이터보다 작으면 데이터를 따른다</param>
+        /// <param name="strength">스탯 변화에 곱할 세기</param>
+        /// <param name="giver">준 스킬, 같은 스킬이면 센 쪽만 남고 다른 스킬이면 세기를 더한다</param>
         /// <returns>걸렸는지</returns>
-        public bool TryAdd(EStatus status, double damagePerSecond, object attacker, float duration = -1f, int stacks = 1, int maxStacks = 0)
+        public bool TryAdd(EStatus status, double dotScale, object attacker, float duration = -1f, int stacks = 1, int maxStacks = 0, double strength = 1d, object giver = null)
         {
             if (cooldowns.TryGetValue(status, out float wait) && wait > 0f) return false;
             StatusInstance instance = Find(status);
@@ -40,9 +42,9 @@ namespace CastleSystem
                 instances.Add(instance);
             }
             bool isAdded = !instance.IsActive;
-            instance.Add(stacks, damagePerSecond, attacker, duration, maxStacks);
+            bool isChanged = instance.Add(stacks, dotScale, attacker, duration, maxStacks, strength, giver);
             if (instance.Data.Cooldown > 0f) cooldowns[status] = instance.Data.Cooldown;
-            OnChanged?.Invoke();
+            if (isChanged) OnChanged?.Invoke();
             if (isAdded) OnAdded?.Invoke(instance.Data);
             return true;
         }
@@ -58,11 +60,12 @@ namespace CastleSystem
             foreach (StatusInstance instance in instances)
             {
                 bool isActive = instance.IsActive;
+                double strength = instance.Strength;
                 instance.Tick(deltaTime);
                 pending += instance.Pending;
                 isDotting |= instance.Data.IsDamageOverTime && instance.IsActive;
+                if (isActive && instance.Strength != strength) OnChanged?.Invoke();
                 if (!isActive || instance.IsActive) continue;
-                OnChanged?.Invoke();
                 OnRemoved?.Invoke(instance.Data);
             }
             if (cooldowns.Count > 0) foreach (EStatus key in new List<EStatus>(cooldowns.Keys)) cooldowns[key] -= deltaTime;
@@ -71,17 +74,6 @@ namespace CastleSystem
             foreach (StatusInstance instance in instances) if (instance.Pending > 0d) dueDots.Add(instance);
             dotWait = DOT_INTERVAL;
             return dueDots;
-        }
-
-        /// <summary>걸려 있으면 그 상태이상만 없앤다.</summary>
-        /// <param name="status">상태이상 종류</param>
-        public void Remove(EStatus status)
-        {
-            StatusInstance instance = Find(status);
-            if (instance == null || !instance.IsActive) return;
-            instance.Clear();
-            OnChanged?.Invoke();
-            OnRemoved?.Invoke(instance.Data);
         }
 
         /// <summary>걸린 것을 모두 없앤다.</summary>

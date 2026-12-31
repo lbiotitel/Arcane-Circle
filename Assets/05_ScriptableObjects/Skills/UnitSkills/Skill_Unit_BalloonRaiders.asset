@@ -75,8 +75,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 0
-        damageMultiplier: 3
         isUnitAttack: 0
+        damage: 60
+        attackRate: 1
         radius: 1.5
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}

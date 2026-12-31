@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_RumRunners_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2367334733768428185, guid: 8fdf5dd206ef33f4491d919abea7b88c, type: 3}
-  scale: 0.5
+  prefab: {fileID: 7933245771821763946, guid: 5feb4cfef4740ac45bc9b24f19434008, type: 3}
+  scale: 0.375
   spawnOrigin: 0
-  motionType: 0
+  motionType: 1
   duration: 0.3
   lifetime: 1.6
   spawnOffset: {x: 0, y: 0, z: 0}
-  curveHeight: 0
+  curveHeight: 0.8
   spawnSpread: 0
   hitCount: 1
   shotCount: 1
   shotInterval: 0.08
   range: 30
-  radius: 0.8
+  radius: 0.05
   lineHalfWidth: 0.3
-  impactPrefab: {fileID: 6885766525796233788, guid: 0a7b18eb8cf9ebc4d832aa6642305a2e, type: 3}
-  impactScale: 0.126
+  impactPrefab: {fileID: 4742032925585900283, guid: 8ae1da311b1e3b945aedeb89e8b0c1b3, type: 3}
+  impactScale: 0.13
   impactLifetime: 2

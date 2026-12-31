@@ -1,0 +1,72 @@
+# 목 없는 기사단 (언데드 막사, ㄱ자 3칸) — 영혼 불이 타는 부서진 성문에서 목 없는 기사가 말을 타고 나온다
+size 24 34 24
+levels 1
+piece headless_knights
+
+# 받침
+1 box 0 0 0 11 1 11 grave_bone
+1 box 0 0 12 11 1 23 grave_bone
+1 box 12 0 12 23 1 23 grave_bone
+
+# 부서진 성문
+1 box 1 2 16 7 20 22 grave
+1 box 16 2 16 22 15 22 grave
+1 box 1 2 15 7 4 22 grave_dark
+1 box 16 2 15 22 4 22 grave_dark
+1 box 0 21 15 8 22 23 grave_dark
+1 box 8 14 17 15 17 21 grave
+1 box 8 2 19 15 13 20 window
+1 box 14 16 17 15 17 21 air
+1 box 16 16 18 19 18 22 grave
+1 box 0 23 15 1 24 16 grave
+1 box 4 23 15 5 24 16 grave
+1 box 0 23 22 1 24 23 grave
+1 box 4 23 22 5 24 23 grave
+1 box 8 10 17 8 14 17 iron
+1 box 11 10 17 11 14 17 iron
+1 box 14 10 17 14 14 17 iron
+1 cone 4.5 19.5 24 7 3 roof_purple
+1 box 3 8 15 5 13 15 cloth_purple
+1 box 4 10 14 4 12 14 glow_soul
+1 box 18 8 15 20 13 15 cloth_purple
+1 box 19 10 14 19 12 14 glow_soul
+
+# 말과 목 없는 기사
+1 box 3 2 4 4 5 5 obsidian
+1 box 3 2 4 4 2 5 bone
+1 box 3 2 11 4 5 12 obsidian
+1 box 3 2 11 4 2 12 bone
+1 box 7 2 4 8 5 5 obsidian
+1 box 7 2 4 8 2 5 bone
+1 box 7 2 11 8 5 12 obsidian
+1 box 7 2 11 8 2 12 bone
+1 box 3 6 4 8 10 12 obsidian
+1 box 3 6 6 3 10 10 cloth_purple
+1 box 8 6 6 8 10 10 cloth_purple
+1 box 4 9 2 7 14 4 obsidian
+1 box 4 11 0 7 13 2 obsidian
+1 box 4 13 1 4 13 1 glow_soul
+1 box 7 13 1 7 13 1 glow_soul
+1 box 4 15 3 4 16 3 horn
+1 box 7 15 3 7 16 3 horn
+1 box 5 15 3 6 15 6 glow_soul
+1 box 5 8 13 6 11 14 glow_soul
+1 box 3 11 7 8 16 9 grave_dark
+1 box 4 12 6 7 15 6 iron
+1 box 2 14 7 2 16 9 iron
+1 box 9 14 7 9 16 9 iron
+1 box 4 17 7 7 17 9 bone
+1 box 3 11 10 8 17 10 cloth_purple
+1 box 5 18 8 6 22 8 glow_soul
+1 box 4 19 7 7 20 9 glow_soul
+1 box 9 11 6 9 13 7 iron
+1 box 9 11 5 9 12 5 gold
+1 box 9 13 5 9 25 5 bone
+1 box 1 11 5 3 13 7 bone
+1 box 1 12 5 1 12 5 glow_soul
+1 box 3 12 5 3 12 5 glow_soul
+
+# 기사의 무덤
+1 box 16 2 12 20 3 14 dirt
+1 box 17 4 14 19 8 14 grave_dark
+1 box 18 5 13 18 7 13 bone

@@ -26,6 +26,10 @@ namespace CastleSystem
         [ShowIf(nameof(isDamageOverTime), true)]
         [SerializeField] private EDamageKind damageKind;                // 도트 피해의 종류 (연출·통계용)
         [ShowIf(nameof(isDamageOverTime), true)]
+        [SerializeField, Min(0f)] private double dotDamage;             // 1겹이 1초마다 주는 피해, 체력 비례면 최대 체력에 곱할 비율
+        [ShowIf(nameof(isDamageOverTime), true)]
+        [SerializeField] private bool isHpRatio;                        // 도트 피해가 걸린 병사의 최대 체력에 비례하는지
+        [ShowIf(nameof(isDamageOverTime), true)]
         [SerializeField] private EStatType takenStat;                   // 받는 도트 피해에 곱할 스탯, None이면 곱하지 않음
         [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
         [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
@@ -53,15 +57,25 @@ namespace CastleSystem
         public EStatus ComboWith => comboWith;
         public float ComboDamageRate => comboDamageRate;
 
-        /// <summary>받는 쪽 스탯으로 도트 피해에 곱할 배율을 구한다.</summary>
+        /// <summary>받는 쪽 스탯으로 1겹이 1초마다 주는 도트 피해를 구한다.</summary>
         /// <param name="stats">피해를 받는 쪽 스탯</param>
-        /// <returns>배율, 곱할 스탯이 없으면 1</returns>
-        public double TakenRate(StatContainer stats)
+        /// <returns>피해</returns>
+        public double GetDotDamage(StatContainer stats)
         {
-            return takenStat == EStatType.None ? 1d : stats.GetValue(takenStat);
+            double damage = isHpRatio ? stats.GetValue(EStatType.MaxHp) * dotDamage : dotDamage;
+            return takenStat == EStatType.None ? damage : damage * stats.GetValue(takenStat);
         }
 
-        /// <summary>정의를 문구로 쓴다 (화상·독 피해는 거는 쪽이 따로 쓴다).</summary>
+        /// <summary>도트 피해를 문구로 쓴다.</summary>
+        /// <param name="scale">건 기물의 수치 배율</param>
+        /// <returns>예: "1초마다 최대 체력의 3%", "1초마다 쌓인 수 × 2 피해"</returns>
+        public string DescribeDot(double scale)
+        {
+            if (isHpRatio) return $"1초마다 최대 체력의 {dotDamage * scale * 100d:0.#}%";
+            return $"1초마다 {(maxStacks == 1 ? string.Empty : "쌓인 수 × ")}{dotDamage * scale:0.#} 피해";
+        }
+
+        /// <summary>정의를 문구로 쓴다 (도트 피해는 DescribeDot이 쓴다).</summary>
         /// <param name="seconds">지속 시간 (초)</param>
         /// <returns>예: "능력을 못 씀, 3초"</returns>
         public string Describe(float seconds)

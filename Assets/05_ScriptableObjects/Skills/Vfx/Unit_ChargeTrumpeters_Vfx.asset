@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_ChargeTrumpeters_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5152866904412061508, guid: 675e03311f97cc348876327b8b616fdd, type: 3}
-  scale: 0.169
+  prefab: {fileID: 2230343879933920764, guid: 3430278c6f14c764e97530f0020c9b50, type: 3}
+  scale: 0.58
   spawnOrigin: 0
-  motionType: 2
+  motionType: 1
   duration: 0.25
-  lifetime: 1
+  lifetime: 1.35
   spawnOffset: {x: 0, y: 1, z: 0.8}
   curveHeight: 0
   spawnSpread: 0

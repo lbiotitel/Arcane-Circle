@@ -29,7 +29,6 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 0, y: 1}
   stars: []
-  hp: 25
   stats: []
   passives:
   - area: 4
@@ -98,7 +97,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 15
+      baseValue: 150
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -108,7 +107,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 13
+      baseValue: 11.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -132,7 +131,6 @@ MonoBehaviour:
           max: 0
         status: 2
         place: 0
-        burnMultiplier: 0
         duration: 0
         pick: 0
         stacks: 1

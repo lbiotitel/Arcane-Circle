@@ -13,8 +13,8 @@ namespace RunStates
     public class PrepState : State
     {
         protected readonly RunContext context;
-        private const int LAND_GAP = 2;         // 땅이 넓어지는 판 간격
-        private const int LAST_LAND_ROUND = 6;  // 땅이 3×3에서 9×9까지 다 넓어지는 판
+        private const int LAND_GAP = 3;         // 땅이 넓어지는 판 간격
+        private const int LAST_LAND_ROUND = 9;  // 땅이 3×3에서 9×9까지 다 넓어지는 판
         private const float MIN_SEARCH = 2f;    // 바로 잡혀도 찾는 중을 보여 줄 최소 시간 (초)
         private const float START_DELAY = 4f;   // 매칭 완료를 보여 준 뒤 대결을 시작할 때까지 (초)
 

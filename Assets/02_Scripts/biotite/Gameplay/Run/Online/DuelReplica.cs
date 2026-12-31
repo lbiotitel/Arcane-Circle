@@ -124,7 +124,7 @@ namespace OnlineSystem
         private void Show(DuelFrame frame)
         {
             shown = frame;
-            duel.Mirror(frame.IsFighting, frame.Clock);
+            duel.Mirror(frame.IsFighting, frame.Clock, FindFront(frame));
             duel.PlayerCastle.ShowWall(frame.LeftHp, frame.LeftMaxHp);
             duel.EnemyCastle.ShowWall(frame.RightHp, frame.RightMaxHp);
             ShowPieceStatuses(frame.PieceStatuses);
@@ -144,6 +144,16 @@ namespace OnlineSystem
                 puppets.Remove(id);
             }
             if (isAnyHit) Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_HIT);
+        }
+
+        /// <summary>장면 속 병사로 두 편이 맞붙은 자리를 찾는다.</summary>
+        /// <param name="frame">장면</param>
+        /// <returns>맞붙은 자리 (월드 x)</returns>
+        private float FindFront(DuelFrame frame)
+        {
+            float middle = duel.Center.x;
+            ILookup<bool, float> sides = frame.Units.ToLookup(unit => unit.Flags.HasFlag(EUnitFlags.RightSide), unit => middle + unit.Position.x);
+            return DuelController.GetFront(DuelController.GetFrontLine(sides[false], false), DuelController.GetFrontLine(sides[true], true), middle);
         }
 
         /// <summary>새로 걸린 기물 상태이상의 파티클을 켜고 풀린 것을 끈다.</summary>

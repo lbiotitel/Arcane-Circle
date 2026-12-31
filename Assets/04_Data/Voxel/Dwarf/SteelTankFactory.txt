@@ -1,0 +1,127 @@
+# 강철 전차 공창 (드워프 막사, 6칸) — 굴뚝 달린 조립 공장 문으로 룬 포를 단 강철 전차가 나온다
+size 36 34 24
+levels 1
+piece steel_tank_factory
+
+# 받침
+1 box 0 0 0 11 1 11 granite_brass
+1 box 0 0 12 11 1 23 granite_brass
+1 box 12 0 0 23 1 11 granite_brass
+1 box 12 0 12 23 1 23 granite_brass
+1 box 24 0 0 35 1 11 granite_brass
+1 box 24 0 12 35 1 23 granite_brass
+
+# 공장
+1 box 1 2 14 34 16 22 granite
+1 box 1 2 14 34 3 22 granite_dark
+1 box 1 17 13 34 18 22 brass
+1 gable 1 19 13 34 22 x copper
+1 box 1 23 17 34 24 18 brass
+1 box 1 2 13 2 18 14 granite_dark
+1 box 33 2 13 34 18 14 granite_dark
+
+# 차고 문
+1 box 8 2 13 27 14 15 window
+1 box 7 2 12 8 15 13 brass
+1 box 27 2 12 28 15 13 brass
+1 box 7 15 12 28 16 13 brass
+1 box 9 13 13 10 14 13 glow_amber
+1 box 13 13 13 14 14 13 glow_amber
+1 box 17 13 13 18 14 13 glow_amber
+1 box 21 13 13 22 14 13 glow_amber
+1 box 25 13 13 26 14 13 glow_amber
+1 box 3 8 13 5 11 13 glow_amber
+1 box 30 8 13 32 11 13 glow_amber
+1 box 16 18 12 19 21 13 steel
+1 box 17 19 11 18 20 12 glow_amber
+
+# 굴뚝과 연기
+1 cyl 4.5 19 19 28 2.4 granite_dark
+1 cyl 4.5 19 28 29 3 brass
+1 cyl 4.5 19 30 31 2 smoke
+1 cyl 5 19.5 32 33 1.5 smoke
+1 cyl 30.5 19 19 28 2.4 granite_dark
+1 cyl 30.5 19 28 29 3 brass
+1 cyl 30.5 19 30 31 2 smoke
+1 cyl 31 19.5 32 33 1.5 smoke
+
+# 전차 궤도
+1 box 8 2 2 11 2 14 coal
+1 box 8 3 1 11 6 15 coal
+1 box 8 7 2 11 7 14 coal
+1 box 8 7 1 11 7 1 iron
+1 box 8 7 3 11 7 3 iron
+1 box 8 7 5 11 7 5 iron
+1 box 8 7 7 11 7 7 iron
+1 box 8 7 9 11 7 9 iron
+1 box 8 7 11 11 7 11 iron
+1 box 8 7 13 11 7 13 iron
+1 box 8 3 1 11 3 1 iron
+1 box 8 5 1 11 5 1 iron
+1 box 24 2 2 27 2 14 coal
+1 box 24 3 1 27 6 15 coal
+1 box 24 7 2 27 7 14 coal
+1 box 24 7 1 27 7 1 iron
+1 box 24 7 3 27 7 3 iron
+1 box 24 7 5 27 7 5 iron
+1 box 24 7 7 27 7 7 iron
+1 box 24 7 9 27 7 9 iron
+1 box 24 7 11 27 7 11 iron
+1 box 24 7 13 27 7 13 iron
+1 box 24 3 1 27 3 1 iron
+1 box 24 5 1 27 5 1 iron
+1 box 8 3 3 8 6 5 brass
+1 box 8 4 4 8 5 4 copper
+1 box 8 3 7 8 6 9 brass
+1 box 8 4 8 8 5 8 copper
+1 box 8 3 11 8 6 13 brass
+1 box 8 4 12 8 5 12 copper
+1 box 27 3 3 27 6 5 brass
+1 box 27 4 4 27 5 4 copper
+1 box 27 3 7 27 6 9 brass
+1 box 27 4 8 27 5 8 copper
+1 box 27 3 11 27 6 13 brass
+1 box 27 4 12 27 5 12 copper
+
+# 전차 차체
+1 box 12 3 2 23 9 15 copper
+1 box 9 8 2 26 9 15 copper
+1 box 9 8 2 26 8 2 brass
+1 box 11 4 1 24 7 2 steel
+1 box 12 8 1 23 8 2 steel
+1 box 10 9 2 10 9 2 glow_gold
+1 box 14 9 2 14 9 2 glow_gold
+1 box 18 9 2 18 9 2 glow_gold
+1 box 22 9 2 22 9 2 glow_gold
+1 box 26 9 2 26 9 2 glow_gold
+1 box 8 2 0 27 4 0 steel
+1 box 8 5 0 27 5 0 brass
+1 box 9 3 0 9 4 0 brass
+1 box 14 3 0 14 4 0 brass
+1 box 21 3 0 21 4 0 brass
+1 box 26 3 0 26 4 0 brass
+
+# 전차 포탑과 룬 포
+1 cyl 18 9 10 14 5.5 steel
+1 cyl 18 9 10 10 5.9 brass
+1 cyl 18 9 15 15 4.4 steel
+1 cyl 18 9 16 16 2.6 brass
+1 box 16 11 0 19 14 4 iron
+1 box 16 14 0 19 14 4 steel
+1 box 15 10 0 20 15 1 brass
+1 box 17 12 0 18 13 0 coal
+1 box 16 12 0 16 13 0 glow_amber
+1 box 19 12 0 19 13 0 glow_amber
+1 box 12 12 7 12 13 10 glow_blue
+1 box 23 12 7 23 13 10 glow_blue
+
+# 전차장
+1 box 16 16 8 19 18 10 cloth_orange
+1 box 16 19 8 19 21 10 deck
+1 box 16 18 7 19 19 7 copper
+1 box 16 20 8 16 20 8 window
+1 box 19 20 8 19 20 8 window
+1 box 16 22 8 19 23 10 iron
+1 box 16 22 7 19 22 7 brass
+1 box 15 22 9 15 25 9 horn
+1 box 20 22 9 20 25 9 horn

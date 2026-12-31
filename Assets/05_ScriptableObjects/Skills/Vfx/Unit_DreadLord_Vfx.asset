@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_DreadLord_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 1582572231948136927, guid: ceea643e99fbb1c46b8756032d7bca97, type: 3}
-  scale: 0.32
+  prefab: {fileID: 4786523945562758436, guid: 8da56bef9dfd8c545bdc5878829d160c, type: 3}
+  scale: 0.338
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 4840211767313866835, guid: 9ac5c3555aaa6f944becc8399d581672, type: 3}
-  impactScale: 0.401
+  impactPrefab: {fileID: 3817019537890429252, guid: a69bcb8141184754abfbc0ef5a5bec64, type: 3}
+  impactScale: 0.23
   impactLifetime: 2

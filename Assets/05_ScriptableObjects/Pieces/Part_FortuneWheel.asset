@@ -30,7 +30,6 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   stars: []
-  hp: 25
   stats: []
   passives: []
   abilities:
@@ -108,7 +107,7 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 18
+        amount: 180
     - rid: 5861278334631281170
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
@@ -127,6 +126,8 @@ MonoBehaviour:
         duration: 3
         isWholeRun: 0
         max: 0
+        receiver: 0
+        isGrowing: 0
     - rid: 5861278334631281388
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
@@ -139,8 +140,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 1
-        damageMultiplier: 5
         isUnitAttack: 0
+        damage: 100
+        attackRate: 1
         radius: 2.5
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}

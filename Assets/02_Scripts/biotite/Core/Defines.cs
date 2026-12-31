@@ -33,17 +33,11 @@ public static class Defines
             public const string SFX_START_MATCHING = "Audio/SFX/StartMatching";
             public const string SFX_WAR_HORN = "Audio/SFX/WarHorn";
             public const string SFX_CLICK = "Audio/SFX/Click";
+            public const string SFX_STAMP = "Audio/SFX/Stamp";
 
             public const string BGM_TITLE = "Audio/BGM/Title";
             public const string BGM_PREP = "Audio/BGM/Prep";
             public const string BGM_DUEL = "Audio/BGM/Duel";
-        }
-
-        // 파티클 프리팹 주소
-        public static class Vfx
-        {
-            public const string TITLE_METEOR = "Vfx/Title/Meteor";
-            public const string TITLE_METEOR_EXPLOSION = "Vfx/Title/MeteorExplosion";
         }
 
         // 데이터 에셋 주소

@@ -42,9 +42,8 @@ namespace CastleSystem
         public Vector3 Facing => mover.Facing;         // 바라볼 방향
         public bool IsLinedUp => !mover.IsHolding || mover.IsInLine;   // 줄 자리에 섰는지 (줄 서지 않는 병사면 항상 참)
 
-        private const float GIANT_SIZE = 1.6f;           // 이 크기 배율부터 거대 병사로 다룬다
         public float Size { get; private set; } = 1f;  // 크기 배율
-        public bool IsGiant => Size >= GIANT_SIZE;     // 밀리지 않고 여럿에게 맞아도 흔들리지 않는 병사인지
+        public bool IsGiant => Data != null && Data.Type == EUnitType.Giant;   // 밀리지 않고 여럿에게 맞아도 흔들리지 않는 병사인지
 
         private UnitBrain brain;         // 지금 할 행동을 고른다
         private UnitTargeting targeting;
@@ -54,7 +53,7 @@ namespace CastleSystem
         public bool IsRanged => Range > MELEE_RANGE;           // 멀리서 때리는 병사인지
         public ITargetable Target { get; set; }   // 지금 때리러 가는 대상 (UnitBrain이 적는다)
         private UnitAttacker attacker;
-        public event Action OnAttacked;   // 평타를 때림
+        public event Action OnAttacked;   // 평타를 때림, 평타가 없는 병사는 스킬을 씀
         public bool IsAttacking { get; set; }   // 공격 동작이 아직 안 끝났는지, 끝날 때까지 걷지 않는다 (UnitVisual이 적는다)
 
         private EDuelSide side;                      // 내보낸 성의 진영
@@ -101,8 +100,8 @@ namespace CastleSystem
         /// <param name="size">크기 배율</param>
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="effectBank">효과 은행</param>
-        /// <param name="duelEventQueue">대결의 사건 줄</param>
-        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, DuelEventQueue duelEventQueue)
+        /// <param name="triggerEventQueue">대결의 사건 줄</param>
+        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
         {
             castle = owner;
             gameObject.layer = owner.gameObject.layer;
@@ -113,7 +112,7 @@ namespace CastleSystem
             Data = data;
             BonusStats = bonuses;
             targeting = new UnitTargeting(this, rivals);
-            attacker = new UnitAttacker(this, duelEventQueue, ownerSide);
+            attacker = new UnitAttacker(this, triggerEventQueue, ownerSide);
             brain = new UnitBrain(this, mover, targeting, attacker);
             IsMain = isMain;
             Size = size;
@@ -125,6 +124,7 @@ namespace CastleSystem
             Status.OnChanged += HandleStatusChanged;
             Caster.SetBasicAttack(data.Attack);
             Caster.BuildIfDirty();
+            if (data.Attack == null) Caster.OnSkillShown += HandleSkillShown;
         }
 
         /// <summary>체력을 가득 채운다.</summary>
@@ -154,6 +154,7 @@ namespace CastleSystem
             Boosts.OnChanged -= HandleBoostsChanged;
             Status.OnChanged -= HandleStatusChanged;
             statusStats?.Dispose();
+            if (Caster != null) Caster.OnSkillShown -= HandleSkillShown;
             base.OnDestroy();
         }
 
@@ -266,6 +267,14 @@ namespace CastleSystem
         public void NotifyAttacked()
         {
             OnAttacked?.Invoke();
+        }
+
+        /// <summary>평타가 없는 병사가 스킬을 쓰면 공격 동작을 보이게 알린다 (예: 성녀의 치유).</summary>
+        /// <param name="skill">보인 스킬</param>
+        /// <param name="isHit">받은 쪽인지</param>
+        private void HandleSkillShown(SkillData skill, bool isHit)
+        {
+            if (!isHit) NotifyAttacked();
         }
 
         /// <summary>줄 서기를 끝내고 싸우러 간다.</summary>
@@ -477,7 +486,7 @@ namespace CastleSystem
         {
             foreach (StatusInstance dot in Status.Tick(Time.deltaTime))
             {
-                double amount = dot.TakePending() * dot.Data.TakenRate(Stats);
+                double amount = dot.TakePending() * dot.Data.GetDotDamage(Stats);
                 if (amount > 0d) Receive(DamageContext.Fixed(amount, dot.Source, dot.Data.DamageKind), LoseHp);   // 도트는 피하거나 버틸 수 없다
             }
         }

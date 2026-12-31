@@ -10,6 +10,8 @@ namespace UISystem
         [SerializeField] private PartTooltipBody body;
 
         private TooltipScroll scroll;   // 화면보다 긴 설명을 휠로 내린다
+        private Rect pointed;           // 가리키는 것의 화면 자리
+        private Rect kept;              // 비울 화면 자리
         private Vector2 origin;         // 내리기 전 자리
         private float fullHeight;       // 병사 상자까지 잰 높이
         public bool CanScroll => scroll != null && scroll.CanScroll;   // 화면보다 길어 휠로 내리는 중인지
@@ -29,7 +31,17 @@ namespace UISystem
         /// <param name="data">기물</param>
         public void Show(Rect pointed, Rect kept, PieceData data)
         {
-            RectTransform rect = Draw(data);
+            this.pointed = pointed;
+            this.kept = kept;
+            Draw(data);
+            Place();
+        }
+
+        /// <summary>글에 높이를 맞추고 가리키는 것 옆에 놓는다.</summary>
+        private void Place()
+        {
+            RectTransform rect = (RectTransform)transform;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
             RectTransform parent = (RectTransform)rect.parent;
             Vector2 size = rect.rect.size;
             TooltipSpot spot = TooltipPlacer.Find(parent.rect, size, body.SideSize, TooltipPlacer.ToLocal(parent, pointed), TooltipPlacer.ToLocal(parent, kept));
@@ -37,17 +49,13 @@ namespace UISystem
             Open(spot.Corner + size * 0.5f);
         }
 
-        /// <summary>상자를 맨 앞에 켜고 기물 글을 채워 높이를 맞춘다.</summary>
+        /// <summary>상자를 맨 앞에 켜고 기물 글을 채운다.</summary>
         /// <param name="data">기물</param>
-        /// <returns>크기가 정해진 상자</returns>
-        private RectTransform Draw(PieceData data)
+        private void Draw(PieceData data)
         {
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
             body.Show(new EffectAccount(new PlacedPart(data, Vector2Int.zero, 0)), PartTooltipText.SubLine(data), PartTooltipText.Blocks(data));
-            RectTransform rect = (RectTransform)transform;
-            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
-            return rect;
         }
 
         /// <summary>상자를 정한 자리에 놓고 맨 위부터 보인다.</summary>
@@ -76,9 +84,16 @@ namespace UISystem
             scroll.DrawBar(new Vector2(origin.x + rect.rect.width * 0.5f, area.yMax - TooltipPlacer.MARGIN));
         }
 
-        /// <summary>꺼질 때 스크롤 바도 끈다.</summary>
+        /// <summary>자세히 보기를 켜고 끌 때 자리를 다시 잡는다.</summary>
+        private void OnEnable()
+        {
+            body.OnRedrawn += Place;
+        }
+
+        /// <summary>꺼질 때 구독을 풀고 스크롤 바도 끈다.</summary>
         private void OnDisable()
         {
+            body.OnRedrawn -= Place;
             scroll?.Hide();
         }
 

@@ -34,6 +34,25 @@ namespace UISystem
             Place();
         }
 
+        /// <summary>자세히 보기를 켜고 끄는 것을 구독한다.</summary>
+        private void OnEnable()
+        {
+            body.OnRedrawn += HandleRedrawn;
+        }
+
+        /// <summary>구독을 푼다.</summary>
+        private void OnDisable()
+        {
+            body.OnRedrawn -= HandleRedrawn;
+        }
+
+        /// <summary>바뀐 글에 높이를 맞추고 맨 위부터 보인다.</summary>
+        private void HandleRedrawn()
+        {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+            scroll?.Reset();
+        }
+
         /// <summary>열려 있는 동안 자리를 지키고 휠을 받는다.</summary>
         private void LateUpdate()
         {

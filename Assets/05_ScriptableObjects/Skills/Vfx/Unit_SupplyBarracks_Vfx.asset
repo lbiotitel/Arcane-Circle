@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_SupplyBarracks_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 81518004230754956, guid: 3311fdaff73044a439144a9bfce9f4e1, type: 3}
-  scale: 0.12
+  prefab: {fileID: 7420127023590948032, guid: 9024f89832ad87a478a29454ab3f6116, type: 3}
+  scale: 1.354
   spawnOrigin: 0
-  motionType: 2
+  motionType: 1
   duration: 0.2
-  lifetime: 1
+  lifetime: 1.35
   spawnOffset: {x: 0, y: 0.8, z: 0.9}
   curveHeight: 0
   spawnSpread: 0

@@ -76,7 +76,6 @@ MonoBehaviour:
           max: 0
         status: 18
         place: 6
-        burnMultiplier: 0.5
         duration: 3
         pick: 0
         stacks: 1

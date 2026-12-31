@@ -1,0 +1,126 @@
+# 국왕 친위대 (인간 막사, 4칸) — 파란 지붕 왕실 천막 앞 왕좌의 국왕과 곁을 지키는 기사들
+size 24 38 24
+levels 1
+piece kings_guard
+
+# 받침
+1 box 0 0 0 11 1 11 stone_gold
+1 box 0 0 12 11 1 23 stone_gold
+1 box 12 0 0 23 1 11 stone_gold
+1 box 12 0 12 23 1 23 stone_gold
+
+# 왕실 천막
+1 box 2 2 15 21 14 22 cloth_white
+1 box 2 2 14 3 14 22 cloth_blue
+1 box 6 2 14 7 14 22 cloth_blue
+1 box 10 2 14 11 14 22 cloth_blue
+1 box 14 2 14 15 14 22 cloth_blue
+1 box 18 2 14 19 14 22 cloth_blue
+1 box 7 2 14 16 13 17 window
+1 box 6 2 13 6 14 14 gold
+1 box 17 2 13 17 14 14 gold
+1 box 1 15 13 22 16 23 gold
+1 gable 1 17 14 22 22 x roof_blue
+1 box 3 17 15 20 17 21 roof_blue
+1 cone 12 18 20 9 5 roof_blue
+1 box 11 28 17 12 34 18 gold
+1 box 13 30 17 18 34 17 cloth_blue
+1 box 15 31 16 16 33 16 gold
+
+# 왕좌와 국왕
+1 box 6 2 6 17 2 14 stone
+1 box 9 2 0 14 2 8 cloth_red
+1 box 8 3 8 15 3 13 stone_gold
+1 box 9 4 12 14 14 13 gold
+1 box 10 5 11 13 12 12 cloth_red
+1 box 9 14 12 9 16 13 gold
+1 box 14 14 12 14 16 13 gold
+1 box 9 4 9 14 6 11 cloth_blue
+1 box 9 7 9 14 9 11 cloth_blue
+1 box 9 9 9 14 9 11 cloth_white
+1 box 11 7 8 12 8 9 gold
+1 box 10 10 9 13 13 11 deck
+1 box 10 10 8 13 11 8 wood
+1 box 10 12 9 10 12 9 window
+1 box 13 12 9 13 12 9 window
+1 box 10 14 9 13 14 11 gold
+1 box 10 15 9 10 15 9 gold
+1 box 13 15 9 13 15 9 gold
+1 box 11 15 9 11 15 9 glow_blue
+1 box 15 4 8 15 13 8 gold
+1 box 15 14 8 15 15 8 glow_blue
+1 box 8 7 9 8 8 10 cloth_blue
+
+# 기사 넷
+1 box 2 2 8 2 3 9 iron
+1 box 4 2 8 4 3 9 iron
+1 box 2 4 8 4 6 9 steel
+1 box 1 5 8 1 6 9 steel
+1 box 5 5 8 5 6 9 steel
+1 box 2 4 8 4 4 9 gold
+1 box 1 4 8 1 4 8 deck
+1 box 5 4 8 5 4 8 deck
+1 box 2 7 8 4 9 9 deck
+1 box 2 8 8 2 8 8 window
+1 box 4 8 8 4 8 8 window
+1 box 2 9 8 4 10 9 steel
+1 box 2 7 10 4 9 10 steel
+1 box 3 11 9 3 12 10 cloth_blue
+1 box 5 3 7 5 12 7 steel
+1 box 5 4 7 5 4 7 gold
+1 box 1 3 7 2 6 7 cloth_blue
+1 box 1 5 7 1 5 7 gold
+1 box 19 2 8 19 3 9 iron
+1 box 21 2 8 21 3 9 iron
+1 box 19 4 8 21 6 9 steel
+1 box 18 5 8 18 6 9 steel
+1 box 22 5 8 22 6 9 steel
+1 box 19 4 8 21 4 9 gold
+1 box 18 4 8 18 4 8 deck
+1 box 22 4 8 22 4 8 deck
+1 box 19 7 8 21 9 9 deck
+1 box 19 8 8 19 8 8 window
+1 box 21 8 8 21 8 8 window
+1 box 19 9 8 21 10 9 steel
+1 box 19 7 10 21 9 10 steel
+1 box 20 11 9 20 12 10 cloth_blue
+1 box 18 3 7 18 12 7 steel
+1 box 18 4 7 18 4 7 gold
+1 box 21 3 7 22 6 7 cloth_blue
+1 box 21 5 7 21 5 7 gold
+1 box 4 2 2 4 3 3 iron
+1 box 6 2 2 6 3 3 iron
+1 box 4 4 2 6 6 3 steel
+1 box 3 5 2 3 6 3 steel
+1 box 7 5 2 7 6 3 steel
+1 box 4 4 2 6 4 3 gold
+1 box 3 4 2 3 4 2 deck
+1 box 7 4 2 7 4 2 deck
+1 box 4 7 2 6 9 3 deck
+1 box 4 8 2 4 8 2 window
+1 box 6 8 2 6 8 2 window
+1 box 4 9 2 6 10 3 steel
+1 box 4 7 4 6 9 4 steel
+1 box 5 11 3 5 12 4 cloth_blue
+1 box 7 3 1 7 12 1 steel
+1 box 7 4 1 7 4 1 gold
+1 box 3 3 1 4 6 1 cloth_blue
+1 box 3 5 1 3 5 1 gold
+1 box 17 2 2 17 3 3 iron
+1 box 19 2 2 19 3 3 iron
+1 box 17 4 2 19 6 3 steel
+1 box 16 5 2 16 6 3 steel
+1 box 20 5 2 20 6 3 steel
+1 box 17 4 2 19 4 3 gold
+1 box 16 4 2 16 4 2 deck
+1 box 20 4 2 20 4 2 deck
+1 box 17 7 2 19 9 3 deck
+1 box 17 8 2 17 8 2 window
+1 box 19 8 2 19 8 2 window
+1 box 17 9 2 19 10 3 steel
+1 box 17 7 4 19 9 4 steel
+1 box 18 11 3 18 12 4 cloth_blue
+1 box 16 3 1 16 12 1 steel
+1 box 16 4 1 16 4 1 gold
+1 box 19 3 1 20 6 1 cloth_blue
+1 box 19 5 1 19 5 1 gold

@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_WhipOverseers_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 7164147463025880654, guid: 22f3128ee17a22e47b2fe33c035e5461, type: 3}
-  scale: 0.211
+  prefab: {fileID: 5858066977584720510, guid: 8e7b348eb3426c74dbff94b002b9e207, type: 3}
+  scale: 0.508
   spawnOrigin: 0
-  motionType: 2
+  motionType: 1
   duration: 0.2
-  lifetime: 1
+  lifetime: 1.35
   spawnOffset: {x: 0, y: 1, z: 0.9}
   curveHeight: 0
   spawnSpread: 0

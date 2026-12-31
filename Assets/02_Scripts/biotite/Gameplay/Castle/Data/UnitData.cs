@@ -13,6 +13,7 @@ namespace CastleSystem
         [SerializeField] private Sprite icon;                          // 툴팁에 띄울 그림 (Idle 첫 프레임)
         [SerializeField, Min(0.1f)] private float scale = 1f;          // 크기 배율
 
+        [SerializeField] private EUnitType type;             // 어떤 병사인지 (근접·지원·거대 등)
         [SerializeField] private EUnitMove move;             // 걸어가는지 날아가는지
         [SerializeField] private EAttackLayer attackLayer;   // 때릴 수 있는 층
 
@@ -26,6 +27,7 @@ namespace CastleSystem
         public Sprite Icon => icon;
         public float Scale => scale;
 
+        public EUnitType Type => type;
         public EUnitMove Move => move;
         public EAttackLayer AttackLayer => attackLayer;
 

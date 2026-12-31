@@ -50,6 +50,13 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 1bd771e6a4ac3e24f85073df0aa1e8ee
+    m_Address: Data/Status/EvasionBuff
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1dcc0f2c144fff2489ab9ac285635e20
     m_Address: Data/Status/Taunt
     m_ReadOnly: 0
@@ -92,6 +99,13 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 624ea898747cc954e8093a9055cd3c31
+    m_Address: Data/Status/RangedGuard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 668712714bf9dda4cbb1b6290c833434
     m_Address: Data/Status/MarkBounty
     m_ReadOnly: 0
@@ -113,6 +127,13 @@ MonoBehaviour:
     - Status
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 79fa0558dc8d9784c8dd4ce379183736
+    m_Address: Data/Status/SpeedBuff
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7b0fd6977768f624b8edff1aa70d1fed
     m_Address: Data/Status/Weaken
     m_ReadOnly: 0
@@ -129,6 +150,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 96f6bc6adf40ce14d9f1a458953cb231
     m_Address: Data/Status/Blind
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Status
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9ee45e95a410b8b468a9dcf2960bf198
+    m_Address: Data/Status/AttackBuff
     m_ReadOnly: 0
     m_SerializedLabels:
     - Status

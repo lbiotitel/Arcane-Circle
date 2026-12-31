@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_AbyssGate_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 2109998142212410232, guid: 065d7ba11547f494d8683323d4483e14, type: 3}
-  scale: 0.587
+  prefab: {fileID: 4786523945562758436, guid: 8da56bef9dfd8c545bdc5878829d160c, type: 3}
+  scale: 0.338
   spawnOrigin: 0
   motionType: 2
   duration: 0.2
@@ -27,6 +27,6 @@ MonoBehaviour:
   range: 20
   radius: 0.25
   lineHalfWidth: 0.5
-  impactPrefab: {fileID: 2782069568082390294, guid: b512323560c91754790e68c0f94fd5d4, type: 3}
-  impactScale: 0.338
+  impactPrefab: {fileID: 1410645606595578238, guid: d3ba390439e887c4aa3c852d483fc495, type: 3}
+  impactScale: 0.26
   impactLifetime: 2

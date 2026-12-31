@@ -23,7 +23,7 @@ namespace RunSystem.Tests
         private CastleLayout layout;
         private Castle castle;
         private PartBody body;
-        private DuelEventQueue duelEventQueue;
+        private TriggerEventQueue triggerEventQueue;
 
         // 기물 하나와 병사 셋을 가진 성을 만들어 돌격시킨다
         [SetUp]
@@ -31,14 +31,13 @@ namespace RunSystem.Tests
         {
             layout = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
             castle = NewObject("Castle").AddComponent<Castle>();
-            SetStats(castle, 0d);
-            duelEventQueue = new DuelEventQueue();
-            duelEventQueue.Open();
-            castle.JoinDuel(duelEventQueue, EDuelSide.Player);
+            triggerEventQueue = new TriggerEventQueue();
+            triggerEventQueue.Open();
+            castle.JoinDuel(triggerEventQueue, EDuelSide.Player);
             body = NewBody();
             castle.SetParts(new List<PartBody> { body });
             for (int i = 0; i < 3; i++) units.Add(NewUnit(UNIT));
-            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), layout.EffectBank, duelEventQueue);
+            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), layout.EffectBank, triggerEventQueue);
             SetField(army, "alive", new List<Unit>(units));
             castle.SetArmy(army);
             castle.BaseHp = WALL;
@@ -59,6 +58,54 @@ namespace RunSystem.Tests
         private void HitWall(double ratio)
         {
             castle.TakeDamage(Damage(castle.MaxHp * ratio, units[0]));
+        }
+
+        // 성벽이 처음 절반이 될 때 한 번만 알리고, 다시 채우면 또 알린다
+        [Test]
+        public void OnHalved_WallHalf_RaisedOncePerDuel()
+        {
+            int count = 0;
+            castle.OnHalved += () => count++;
+            HitWall(0.4d);
+            Assert.AreEqual(0, count);
+            HitWall(0.2d);
+            HitWall(0.2d);
+            Assert.AreEqual(1, count);
+            castle.Refill(FULL);
+            HitWall(0.6d);
+            Assert.AreEqual(2, count);
+        }
+
+        // 관전 화면에서 남의 체력을 보일 때는 절반이 되어도 알리지 않는다
+        [Test]
+        public void OnHalved_ShownHp_NotRaised()
+        {
+            int count = 0;
+            castle.OnHalved += () => count++;
+            castle.ShowWall(WALL * 0.3d, WALL);
+            Assert.AreEqual(0, count);
+        }
+
+        // 지원군은 빈자리의 절반이고, 한 명이 안 되는 몫은 다음으로 넘긴다
+        [TestCase(12, 6, 6)]
+        [TestCase(4, 2, 2)]
+        [TestCase(3, 1, 2)]
+        [TestCase(1, 0, 1)]
+        [TestCase(0, 0, 0)]
+        public void CountReinforcement_ByVacancy_SendsHalf(int vacancy, int first, int second)
+        {
+            float carried = 0f;
+            Assert.AreEqual(first, Barracks.CountReinforcement(vacancy, ref carried));
+            Assert.AreEqual(second, Barracks.CountReinforcement(vacancy, ref carried));
+        }
+
+        // 자리가 다 차면 넘겨 둔 몫도 버린다
+        [Test]
+        public void CountReinforcement_Full_ClearsCarried()
+        {
+            float carried = 0.5f;
+            Barracks.CountReinforcement(0, ref carried);
+            Assert.AreEqual(0f, carried);
         }
 
         // 대결이 길어져 성이 빨라지면 기물의 속도도 그만큼 빨라진다
@@ -193,7 +240,7 @@ namespace RunSystem.Tests
 
         // 기물들의 회피와 반사는 최대까지만 더해진다
         [Test]
-        public void RefreshStats_ManyDefences_StopAtMax()
+        public void Refresh_ManyDefences_StopAtMax()
         {
             const double MOST = 0.4d;
             SetPassive(Passive(Stat(EStatType.Evasion, 0.7d)));
@@ -277,8 +324,8 @@ namespace RunSystem.Tests
         private int CountEvents(ETrigger trigger)
         {
             int count = 0;
-            duelEventQueue.Advance(DuelEventQueue.CHAIN_DELAY, true);
-            while (duelEventQueue.TryDequeue(out DuelEvent duelEvent, out int _)) if (duelEvent.Trigger == trigger) count++;
+            triggerEventQueue.Advance(TriggerEventQueue.CHAIN_DELAY, true);
+            while (triggerEventQueue.TryDequeue(out TriggerEvent triggerEvent, out int _)) if (triggerEvent.Trigger == trigger) count++;
             return count;
         }
 
@@ -293,7 +340,7 @@ namespace RunSystem.Tests
         {
             SetField(body.Part.Data, "passives", new List<PassiveAbility> { passive });
             layout.EffectBank.RefreshPassives(layout.Board);
-            castle.RefreshStats(new List<StatModifier>());
+            castle.Refresh();
         }
 
         // 조립 모델에 기물을 놓고 몸을 만든다

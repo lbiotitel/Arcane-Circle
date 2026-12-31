@@ -18,10 +18,10 @@ namespace CastleSystem
     {
         [SerializeField] private CountMultiplier per;   // 효과 배율에 곱할 개수
         public string CountText => per.Describe();                        // 무엇마다인지 쓴 문구
-        public bool IsRoundCounted => per.Source == EAmountSource.Rounds;   // 놓은 뒤 지난 판을 세는지
+        public virtual bool IsRoundCounted => per.Source == EAmountSource.Rounds;   // 놓은 뒤 지난 판을 세는지
+        protected bool IsBlastCopied => per.Source == EAmountSource.EventPower;       // 앞서 터진 폭발의 피해를 따르는지
 
         public virtual bool IsTargetShown => false;       // 문구 앞에 누가 받는지 쓰는지 (대상 기물이나 병사에게 주는 효과)
-        public virtual bool IsSourceTargeted => false;     // 대상과 상관없이 사건을 일으킨 기물에게 주는지
         public virtual bool IsOpponentTargeted => false;   // 사건에서 맞거나 때린 상대에게 주는지
         public virtual EBlessing Blessing => EBlessing.Power;   // 대결을 시작할 때 보일 모습
 
@@ -57,6 +57,15 @@ namespace CastleSystem
         public virtual string Short(double scale)
         {
             return Describe(scale);
+        }
+
+        /// <summary>놓인 기물이 지금 주는 값만 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <param name="owner">능력을 가진 놓인 기물</param>
+        /// <returns>예: "+9%", 문구의 값과 늘 같으면 빈 글</returns>
+        public virtual string DescribeValue(double scale, PlacedPart owner)
+        {
+            return string.Empty;
         }
 
         /// <summary>효과를 적용한다.</summary>

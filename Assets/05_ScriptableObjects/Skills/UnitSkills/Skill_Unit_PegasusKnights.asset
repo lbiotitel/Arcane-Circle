@@ -76,6 +76,6 @@ MonoBehaviour:
           max: 0
         place: 0
         isThrown: 1
-        landingDamage: 2
+        landingDamage: 40
         landingRadius: 1.2
         downTime: 0

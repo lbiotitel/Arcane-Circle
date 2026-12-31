@@ -32,7 +32,6 @@ MonoBehaviour:
   - {x: 2, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
-  hp: 30
   stats: []
   passives: []
   abilities:
@@ -44,7 +43,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 60
+    every: 600
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -101,3 +100,5 @@ MonoBehaviour:
         duration: 0
         isWholeRun: 0
         max: 0
+        receiver: 0
+        isGrowing: 0

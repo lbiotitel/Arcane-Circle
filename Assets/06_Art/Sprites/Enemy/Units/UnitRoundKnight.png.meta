@@ -145,11 +145,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 192
+        y: 194
         width: 32
-        height: 32
+        height: 30
       alignment: 9
-      pivot: {x: 0.5, y: 0.1875}
+      pivot: {x: 0.5, y: 0.13333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -167,11 +167,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 192
+        y: 194
         width: 32
-        height: 32
+        height: 30
       alignment: 9
-      pivot: {x: 0.5, y: 0.1875}
+      pivot: {x: 0.5, y: 0.13333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,9 +323,9 @@ TextureImporter:
         x: 64
         y: 160
         width: 32
-        height: 32
+        height: 34
       alignment: 9
-      pivot: {x: 0.5, y: 0.1875}
+      pivot: {x: 0.5, y: 0.1764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -345,9 +345,9 @@ TextureImporter:
         x: 96
         y: 160
         width: 32
-        height: 32
+        height: 34
       alignment: 9
-      pivot: {x: 0.5, y: 0.1875}
+      pivot: {x: 0.5, y: 0.1764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -409,7 +409,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 128
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -431,7 +431,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 32
-        y: 128
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -453,7 +453,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 128
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -475,7 +475,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 128
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -497,7 +497,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 128
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -519,7 +519,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 128
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -532,6 +532,28 @@ TextureImporter:
       bones: []
       spriteID: 7a20ec9d67855fd4ea2618a223edfcad
       internalID: 1791989993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UnitRoundKnight_Attack_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bf5bdfe45c4ac64fa3a5c46ed60d147
+      internalID: 657850679
       vertices: []
       indices: 
       edges: []
@@ -556,6 +578,7 @@ TextureImporter:
       UnitRoundKnight_Attack_3: 2060726698
       UnitRoundKnight_Attack_4: 602676120
       UnitRoundKnight_Attack_5: 1791989993
+      UnitRoundKnight_Attack_6: 657850679
       UnitRoundKnight_Idle_0: 2035293822
       UnitRoundKnight_Idle_1: 1314849500
       UnitRoundKnight_Idle_2: -469785292

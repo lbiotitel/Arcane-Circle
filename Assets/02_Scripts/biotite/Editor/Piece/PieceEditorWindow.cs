@@ -324,7 +324,7 @@ namespace PieceEditor
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("기본 정보", EditorStyles.boldLabel);
-            foreach (string field in new[] { "id", "displayName", "faction", "grade", "price", "kind", "tags", "icon", "color", "hp" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
+            foreach (string field in new[] { "id", "displayName", "faction", "grade", "price", "kind", "tags", "icon", "color" }) EditorGUILayout.PropertyField(serialized.FindProperty(field));
             EditorGUILayout.Space();
             DrawShape();
             EditorGUILayout.Space();

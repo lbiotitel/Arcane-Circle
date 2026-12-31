@@ -36,7 +36,7 @@ namespace SceneSystem
             return new SceneTransitionBuilder(this);
         }
 
-        /// <summary>오버레이 표시 → 씬 언로드 → 리소스 해제 → 리소스 로드 → 씬 로드 → 활성 씬(유지를 고르지 않았으면) → 오버레이 숨김 순으로 실행한다.</summary>
+        /// <summary>오버레이 표시 → 씬 언로드 → 리소스 해제 → 안 쓰는 에셋 비우기(내린 씬이 있으면) → 리소스 로드 → 씬 로드 → 활성 씬(유지를 고르지 않았으면) → 오버레이 숨김 순으로 실행한다.</summary>
         /// <param name="transition">실행할 트랜지션</param>
         internal async UniTask TransitionAsync(SceneTransition transition)
         {
@@ -70,6 +70,7 @@ namespace SceneSystem
                 {
                     resources.Unload(label);
                 }
+                if (transition.ScenesToUnload.Count > 0) await sceneLoader.UnloadUnusedAsync();
                 foreach (string label in transition.ResourcesToLoad)
                 {
                     await resources.LoadAsync(label);

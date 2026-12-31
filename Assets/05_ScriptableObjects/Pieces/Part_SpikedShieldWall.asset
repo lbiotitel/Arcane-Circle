@@ -29,11 +29,10 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
   stars: []
-  hp: 55
   stats:
   - type: 34
     modType: 0
-    value: 1
+    value: 10
   passives:
   - area: 4
     kinds: 
@@ -68,7 +67,7 @@ MonoBehaviour:
         stat:
           type: 60
           modType: 0
-          value: 1
+          value: 10
         receiver: 0
         isPowerIgnored: 0
         isGrowing: 0

@@ -52,7 +52,7 @@ namespace RunSystem.Tests
         {
             player = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), new EffectBank());
             enemy = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(2, 2), player.EffectBank);
-            runner = new TriggerRunner(new DuelEventQueue());
+            runner = new TriggerRunner(new TriggerEventQueue());
             effect = new RecordEffect();
         }
 
@@ -153,7 +153,7 @@ namespace RunSystem.Tests
             SetField(pick, "order", EUnitOrder.MostHurt);
             SetField(pick, "count", 1);
             DuelTeam team = Team(EDuelSide.Player, player, NewCastle(new List<Unit> { small, big }));
-            List<Unit> picked = ((UnitPick)pick).Collect(team, null, new DuelEvent(ETrigger.UnitTick, EDuelSide.Player, squad, Vector3.zero), team.Bodies);
+            List<Unit> picked = ((UnitPick)pick).Collect(team, null, new TriggerEvent(ETrigger.UnitTick, EDuelSide.Player, squad, Vector3.zero), team.Bodies);
             Assert.Greater(big.Hp, small.Hp);
             CollectionAssert.AreEqual(new[] { big }, picked);
         }
@@ -240,7 +240,7 @@ namespace RunSystem.Tests
         public void Tick_SelfChain_StopsByCooldown()
         {
             PlacedPart owner = Place(player, 1, 1, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
-            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
@@ -314,7 +314,7 @@ namespace RunSystem.Tests
             TriggerAbility ability = new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect);
             SetField(ability, "isQuiet", true);
             PlacedPart owner = Place(player, 1, 1, ability);
-            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             for (int i = 0; i < 30; i++) runner.Tick(0.1f);
@@ -432,12 +432,12 @@ namespace RunSystem.Tests
         [Test]
         public void SacrificeHurt_SkipsOwnSquadAndGiant_KillsMostHurt()
         {
-            const float GIANT_SIZE = 10f;   // 큰 병사로 치는 크기
             PlacedPart priests = PlaceSacrificer();
             PlacedPart squad = PlaceBarracks(new Vector2Int(3, 3));
+            PlacedPart giants = PlaceBarracks(new Vector2Int(0, 3));
+            SetField(((BarracksPieceData)giants.Data).UnitData, "type", EUnitType.Giant);
             Unit priest = NewHurtUnit(priests, 0.1f);
-            Unit giant = NewHurtUnit(squad, 0.2f);
-            typeof(Unit).GetProperty(nameof(Unit.Size)).SetValue(giant, GIANT_SIZE);
+            Unit giant = NewHurtUnit(giants, 0.2f);
             Unit light = NewHurtUnit(squad, 0.8f);
             Unit heavy = NewHurtUnit(squad, 0.3f);
             BeginWith(new List<Unit> { priest, giant, light, heavy });
@@ -502,7 +502,7 @@ namespace RunSystem.Tests
             Assert.IsTrue(HasDuelBoost(healthy));
         }
 
-        // 달의 무희는 여럿이어도 막사마다 한 번만 회피를 주고, 회피한 병사만 빨라진다
+        // 달의 무희는 여럿이어도 회피가 겹치지 않고, 회피한 병사만 빨라진다
         [Test]
         public void Tick_MoonDancers_GivesEvasionOnceAndSpeedsEvader()
         {
@@ -510,12 +510,15 @@ namespace RunSystem.Tests
             PlacedPart dancers = PlaceAsset("Part_MoonDancers");
             Unit first = NewMainUnit(dancers);
             Unit second = NewMainUnit(dancers);
+            const double EVASION = 0.15d;  // 받을 회피
+            _ = new StatusStatApplier(second.Status, second.Stats);
+            double before = second.Stats.GetValue(EStatType.Evasion);
             BeginWith(new List<Unit> { first, second });
             runner.Tick(INTERVAL);
-            CollectionAssert.AreEqual(new[] { EStatType.Evasion }, BoostTypes(second));
+            Assert.AreEqual(before + EVASION, second.Stats.GetValue(EStatType.Evasion), 0.001d);
             RaiseBy(ETrigger.Evaded, null, second);
-            CollectionAssert.AreEqual(new[] { EStatType.Evasion, EStatType.ActionSpeed }, BoostTypes(second));
-            CollectionAssert.AreEqual(new[] { EStatType.Evasion }, BoostTypes(first));
+            CollectionAssert.AreEqual(new[] { EStatType.ActionSpeed }, BoostTypes(second));
+            Assert.AreEqual(0, BoostTypes(first).Count);
         }
 
         // 점쟁이는 여럿이어도 6초마다 막사에서 주사위를 한 번만 굴린다
@@ -588,9 +591,9 @@ namespace RunSystem.Tests
             far.transform.position += Vector3.right * FAR;
             BeginWith(new List<Unit> { NewMainUnit(garage), near, far });
             runner.Tick(INTERVAL);
-            CollectionAssert.Contains(BoostTypes(near), EStatType.RangedTaken);
+            Assert.IsTrue(near.Status.Has(EStatus.RangedGuard));
             Assert.AreEqual(SHIELD, near.Shield / near.MaxHp, 0.001d);
-            Assert.AreEqual(0, BoostTypes(far).Count);
+            Assert.IsFalse(far.Status.Has(EStatus.RangedGuard));
             Assert.AreEqual(0d, far.Shield);
         }
 
@@ -656,6 +659,83 @@ namespace RunSystem.Tests
             Assert.IsFalse(left.Status.Has(EStatus.Invincible));
             RaiseBy(ETrigger.UnitDied, throne, null);
             Assert.IsTrue(left.Status.Has(EStatus.Invincible));
+        }
+
+        // 새싹 룬석은 대결을 시작할 때 지난 판만큼 쌓인 체력을 별 칸 막사의 병사에게만 주고, 대결이 끝나면 사라진다
+        [TestCase(1, 0.03d)]
+        [TestCase(3, 0.09d)]
+        public void DuelStart_SproutRunestone_GrowsOnlyUnitHp(int growth, double expected)
+        {
+            PlacedPart rune = PlaceAsset("Part_SproutRunestone");
+            typeof(PlacedPart).GetProperty(nameof(PlacedPart.Growth)).SetValue(rune, growth);
+            PlacedPart camp = PlaceBarracks(rune.Position + rune.Stars[0]);
+            Assert.AreEqual(0d, SumReceived(camp, true), 0.0001d);
+            Begin();
+            Assert.AreEqual(expected, SumReceived(camp, true), 0.0001d);
+            Assert.AreEqual(0d, SumReceived(camp, false), 0.0001d);
+            runner.End();
+            Assert.AreEqual(0d, SumReceived(camp, true), 0.0001d);
+        }
+
+        // 막사의 병사(또는 막사 몸)가 받은 최대 체력 비율을 더한다
+        private double SumReceived(PlacedPart part, bool isForUnit)
+        {
+            List<StatModifier> received = new List<StatModifier>();
+            if (isForUnit) player.EffectBank.Of(part).AppendUnitStats(received);
+            else player.EffectBank.Of(part).AppendPieceStats(received);
+            return received.Where(stat => stat.Type == EStatType.MaxHp).Sum(stat => stat.Value);
+        }
+
+        // 마나 초롱은 대결을 시작할 때 별 칸 포탑에만 공격력을 준다
+        [Test]
+        public void DuelStart_ManaLantern_BoostsOnlyStarTurret()
+        {
+            PlacedPart lantern = PlaceAsset("Part_ManaLantern");
+            Vector2Int star = lantern.Position + lantern.Stars[0];
+            PlacedPart near = Place(player, star.x, star.y);
+            PlacedPart far = Place(player, 4, 4);
+            Begin();
+            Assert.AreEqual(0.08d, SumBoosts(near, EStatType.Attack), 0.0001d);
+            Assert.AreEqual(0d, SumBoosts(far, EStatType.Attack), 0.0001d);
+        }
+
+        // 불의 혀를 받은 포탑은 이번 대결 동안 화상 걸린 적에게만 더 아프고, 배치를 다시 계산해도 남는다
+        [TestCase(EStatus.Burn, 1.15d)]
+        [TestCase(EStatus.Slow, 1d)]
+        public void DuelStart_TongueOfFire_HurtsBurningMore(EStatus status, double expected)
+        {
+            PlacedPart tongue = PlaceAsset("Part_TongueOfFire");
+            Vector2Int star = tongue.Position + tongue.Stars[0];
+            PlacedPart turret = Place(player, star.x, star.y);
+            Begin();
+            player.EffectBank.RefreshPassives(player.Board);
+            Unit target = NewUnit(PlaceBarracks(new Vector2Int(4, 4)));
+            target.Status.TryAdd(status, 1d, null);
+            Assert.AreEqual(expected, DamageRate(turret, target), 0.0001d);
+            runner.End();
+            Assert.AreEqual(1d, DamageRate(turret, target), 0.0001d);
+        }
+
+        // 그 기물이 그 병사를 때릴 때 효과들이 정한 피해 배율을 구한다
+        private double DamageRate(PlacedPart part, Unit target)
+        {
+            AttackDraft draft = new AttackDraft();
+            draft.Reset(target, Vector3.zero, null, 10d, 10d, 1);
+            player.EffectBank.Of(part).ModifyAttack(draft);
+            return draft.Get(EStatType.Damage, 1d);
+        }
+
+        // 대결 시작 능력은 "능력 발동"으로 세지 않고 다른 능력은 센다
+        [TestCase(ETrigger.DuelStart, 0)]
+        [TestCase(ETrigger.Charged, 1)]
+        public void Tick_StartAbility_IsNotCountedAsActivation(ETrigger trigger, int expected)
+        {
+            Place(player, 1, 1, new TriggerAbility(trigger, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, new RecordEffect()));
+            Place(player, 3, 3, new TriggerAbility(ETrigger.Activated, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.Self, effect));
+            Begin();
+            if (trigger != ETrigger.DuelStart) runner.Announce(trigger);
+            for (int i = 0; i < 5; i++) runner.Tick(0.1f);
+            Assert.AreEqual(expected, effect.Calls);
         }
 
         // 막사에 이번 대결 동안 쌓인 그 스탯의 합을 구한다
@@ -839,7 +919,7 @@ namespace RunSystem.Tests
             created.Add(item);
             Castle castle = item.AddComponent<Castle>();
             CastleController castleController = item.AddComponent<CastleController>();
-            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), player.EffectBank, runner.DuelEventQueue);
+            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), player.EffectBank, runner.TriggerEventQueue);
             SetField(army, "alive", units);
             typeof(CastleController).GetProperty(nameof(CastleController.Castle)).SetValue(castleController, castle);
             typeof(CastleController).GetProperty(nameof(CastleController.CombatStats)).SetValue(castleController, new CastleCombatStats(castle));
@@ -954,7 +1034,7 @@ namespace RunSystem.Tests
             SetField(guard, "isQuiet", true);
             PlacedPart owner = Place(player, 2, 2, guard, new TriggerAbility(ETrigger.Fired, ETriggerSide.Ours, ENeighborArea.Self, 1, ENeighborArea.Self, effect));
             Unit[] units = { CreateUnit(10d), CreateUnit(10d) };
-            effect.OnApply = () => { foreach (Unit unit in units) runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
+            effect.OnApply = () => { foreach (Unit unit in units) runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitSpawned, EDuelSide.Player, owner, Vector3.zero, unit: unit)); };
             Begin();
             Raise(ETrigger.Fired, EDuelSide.Player, owner, 1);
             runner.Tick(0.1f);
@@ -995,8 +1075,8 @@ namespace RunSystem.Tests
             RecordEffect second = new RecordEffect();
             PlacedPart first = Place(player, 1, 1, new TriggerAbility(ETrigger.SquadOut, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, effect));
             PlacedPart other = Place(player, 2, 1, new TriggerAbility(ETrigger.SquadOut, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, second));
-            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, EDuelSide.Player, first, Vector3.zero));
-            second.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, EDuelSide.Player, other, Vector3.zero));
+            effect.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadOut, EDuelSide.Player, first, Vector3.zero));
+            second.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadOut, EDuelSide.Player, other, Vector3.zero));
             Begin();
             Raise(ETrigger.SquadOut, EDuelSide.Player, other, 2);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
@@ -1043,7 +1123,7 @@ namespace RunSystem.Tests
             PlacedPart owner = Place(player, 2, 2, ability);
             Unit unit = CreateUnit(10d);
             typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(unit, soldier);
-            effect.OnApply = () => runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero));
+            effect.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero));
             Begin();
             RaiseBy(ETrigger.Hit, owner, unit);
             for (int i = 0; i < TICKS; i++) runner.Tick(0.1f);
@@ -1078,7 +1158,7 @@ namespace RunSystem.Tests
             Unit first = CreateUnit(10d);
             Unit second = CreateUnit(10d);
             Begin();
-            foreach (Unit target in new[] { first, first, second }) runner.DuelEventQueue.Enqueue(new DuelEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero, target));
+            foreach (Unit target in new[] { first, first, second }) runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Hit, EDuelSide.Player, owner, Vector3.zero, target));
             runner.Tick(0.1f);
             Assert.AreEqual(2, effect.Calls);
         }
@@ -1208,6 +1288,117 @@ namespace RunSystem.Tests
             Assert.AreEqual(singer.Position + vfx.SpawnOffset, shown.transform.position);
         }
 
+        // 대표가 쓰는 스킬도 병사마다 쓰는 스킬도 막사의 살아 있는 병사 모두에게 쓰는 모습이 나온다
+        [TestCase("Part_PilgrimTent", 1.1f)]
+        [TestCase("Part_ShantySingers", 1.1f)]
+        public void Tick_SquadSkill_ShowsOnEveryMember(string name, float interval)
+        {
+            PlacedPart squad = PlaceAsset(name);
+            List<Unit> units = new List<Unit> { NewMainUnit(squad), NewMainUnit(squad), NewMainUnit(squad) };
+            List<Unit> shown = new List<Unit>();
+            SkillVfxData vfx = ((BarracksPieceData)squad.Data).UnitData.Skills.Single(skill => !skill.IsAttack).Vfx;
+            foreach (Unit unit in units)
+            {
+                SkillCaster caster = new SkillCaster(unit);
+                typeof(Entity).GetProperty(nameof(Entity.Caster)).SetValue(unit, caster);
+                caster.OnSkillShown += (_, isHit) =>
+                {
+                    if (!isHit) shown.Add(unit);
+                };
+            }
+            BeginWith(units);
+            runner.Tick(interval);
+            foreach (GameObject item in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None)) if (item.name == $"{vfx.Prefab.name}(Clone)") created.Add(item);
+            CollectionAssert.AreEquivalent(units, shown);
+        }
+
+        // 뱃노래꾼은 여럿이거나 막사가 둘이어도 속도를 한 번만 올리고, 기물 배율만큼 세진다
+        [TestCase(1, 1d, 1.15d)]
+        [TestCase(2, 1d, 1.15d)]
+        [TestCase(1, 2d, 1.3d)]
+        public void Tick_ShantySingers_SpeedDoesNotStack(int squads, double power, double expected)
+        {
+            const float INTERVAL = 1.1f;   // 한 번 발동할 시간 (초)
+            const int SQUAD = 3;           // 막사마다 병사 수
+            Unit receiver = NewHurtUnit(PlaceBarracks(new Vector2Int(4, 4)), 1f);
+            _ = new StatusStatApplier(receiver.Status, receiver.Stats);
+            List<Unit> units = new List<Unit> { receiver };
+            for (int i = 0; i < squads; i++)
+            {
+                PlacedPart singers = PlaceAsset("Part_ShantySingers");
+                for (int j = 0; j < SQUAD; j++) units.Add(NewMainUnit(singers));
+            }
+            AbilityPowerPassiveEffect boost = new AbilityPowerPassiveEffect();
+            SetField(boost, "ratio", (float)power - 1f);
+            PassiveAbility passive = new PassiveAbility();
+            SetField(passive, "area", ENeighborArea.All);
+            SetField(passive, "effects", new List<PassiveEffect> { boost });
+            SetField(Place(player, 0, 4).Data, "passives", new List<PassiveAbility> { passive });
+            BeginWith(units);
+            runner.Tick(INTERVAL);
+            Assert.AreEqual(expected, receiver.Stats.GetValue(EStatType.ActionSpeed), 0.001d);
+        }
+
+        // 뱃노래꾼과 채찍 감독관의 속도 버프는 같은 상태여도 더해진다
+        [Test]
+        public void Tick_SingersAndOverseers_SpeedAdds()
+        {
+            const float INTERVAL = 4.1f;   // 둘 다 한 번은 발동할 시간 (초)
+            Unit receiver = NewHurtUnit(PlaceBarracks(new Vector2Int(4, 4)), 1f);
+            _ = new StatusStatApplier(receiver.Status, receiver.Stats);
+            BeginWith(new List<Unit> { receiver, NewMainUnit(PlaceAsset("Part_ShantySingers")), NewMainUnit(PlaceAsset("Part_WhipOverseers")) });
+            runner.Tick(INTERVAL);
+            Assert.AreEqual(1.4d, receiver.Stats.GetValue(EStatType.ActionSpeed), 0.001d);
+        }
+
+        // 세기를 정한 버프의 문구는 배율을 곱한 값으로 쓴다
+        [Test]
+        public void Describe_GrantWithAmount_WritesScaledValue()
+        {
+            GrantStatusEffect grant = new GrantStatusEffect();
+            SetField(grant, "status", EStatus.SpeedBuff);
+            SetField(grant, "duration", 1.5f);
+            SetField(grant, "amount", 0.15d);
+            Assert.AreEqual("속도 +30% (1.5초)", grant.Describe(2d));
+        }
+
+        // 빈자리는 부대 인원에서 그 막사의 산 병사를 뺀 수고, 넘쳐도 0이다
+        [TestCase(5, 3)]
+        [TestCase(2, 0)]
+        [TestCase(1, 0)]
+        public void CountVacancy_AliveUnits_CountsMissing(int squad, int expected)
+        {
+            PlacedPart barracks = PlaceBarracks();
+            PlacedPart other = PlaceBarracks(new Vector2Int(4, 4));
+            UnitArmy army = NewCastle(new List<Unit> { NewMainUnit(barracks), NewMainUnit(barracks), NewMainUnit(other) }).Army;
+            Assert.AreEqual(expected, army.CountVacancy(barracks, squad));
+        }
+
+        // 하나로 합친 병사가 살아 있으면 빈자리가 없다
+        [Test]
+        public void CountVacancy_MergedAlive_IsZero()
+        {
+            PlacedPart barracks = PlaceBarracks();
+            Unit giant = NewMainUnit(barracks);
+            UnitArmy army = NewCastle(new List<Unit> { giant }).Army;
+            SetField(army, "mergedUnits", new Dictionary<PlacedPart, Unit> { [barracks] = giant });
+            Assert.AreEqual(0, army.CountVacancy(barracks, 12));
+        }
+
+        // 병사를 키우는 효과의 문구는 바뀌는 것만 쓴다
+        [TestCase(0f, 0.4f, "크기 증가")]
+        [TestCase(0f, 0f, "변화 없음")]
+        [TestCase(-0.5f, -0.2f, "공격력·체력 -50%, 크기 감소")]
+        [TestCase(0.3f, 0f, "공격력·체력 +30%")]
+        [TestCase(1f, 0.2f, "공격력·체력 +100%, 크기 증가")]
+        public void Describe_GrowUnit_WritesOnlyChanges(float strength, float size, string expected)
+        {
+            GrowUnitEffect grow = new GrowUnitEffect();
+            SetField(grow, "strength", strength);
+            SetField(grow, "size", size);
+            Assert.AreEqual(expected, grow.Describe(1d));
+        }
+
         // 되풀이하는 능력은 바로 한 번, 그 뒤 1초마다 정한 횟수만큼 더 나온다
         [Test]
         public void Tick_Repeats_AppliesEverySecond()
@@ -1279,7 +1470,7 @@ namespace RunSystem.Tests
         // 그 병사가 일으킨 사건을 넣고 처리한다
         private void RaiseBy(ETrigger trigger, PlacedPart part, Unit unit)
         {
-            runner.DuelEventQueue.Enqueue(new DuelEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
+            runner.TriggerEventQueue.Enqueue(new TriggerEvent(trigger, EDuelSide.Player, part, Vector3.zero, unit: unit));
             runner.Tick(0.1f);
         }
 
@@ -1306,7 +1497,7 @@ namespace RunSystem.Tests
         // 같은 사건을 여러 번 일으키고 처리한다
         private void Raise(ETrigger trigger, EDuelSide side, PlacedPart part, int count)
         {
-            for (int i = 0; i < count; i++) runner.DuelEventQueue.Enqueue(new DuelEvent(trigger, side, part, Vector3.zero));
+            for (int i = 0; i < count; i++) runner.TriggerEventQueue.Enqueue(new TriggerEvent(trigger, side, part, Vector3.zero));
             runner.Tick(0.1f);
         }
 

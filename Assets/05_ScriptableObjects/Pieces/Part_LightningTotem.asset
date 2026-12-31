@@ -33,7 +33,6 @@ MonoBehaviour:
   - {x: -1, y: 0}
   - {x: 1, y: 0}
   - {x: 2, y: 0}
-  hp: 25
   stats: []
   passives:
   - area: 4
@@ -102,7 +101,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 9
+      baseValue: 90
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -112,7 +111,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 12
+      baseValue: 10.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -145,4 +144,4 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        damageMultiplier: 1
+        damage: 20

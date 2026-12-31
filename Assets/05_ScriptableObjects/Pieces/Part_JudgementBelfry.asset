@@ -30,7 +30,6 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 0, y: 2}
   stars: []
-  hp: 45
   stats: []
   passives: []
   abilities:
@@ -42,7 +41,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 100
+    every: 1000
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -82,7 +81,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 12
+      baseValue: 120
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -92,7 +91,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 13
+      baseValue: 11.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -115,8 +114,9 @@ MonoBehaviour:
           unit: 0
           max: 0
         place: 1
-        damageMultiplier: 8
         isUnitAttack: 0
+        damage: 160
+        attackRate: 1
         radius: 2.5
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}

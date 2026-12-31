@@ -13,6 +13,7 @@ namespace CastleSystem
         public PlacedPart Part { get; }                              // 통장 주인
         public StatBoosts StatBoosts { get; } = new StatBoosts();   // 사건 능력으로 쌓인 강화
         private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> effects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 지금 걸린 효과와 준 기물, 수치 배율
+        private readonly List<(PassiveEffect effect, PlacedPart giver, double scale)> duelEffects = new List<(PassiveEffect effect, PlacedPart giver, double scale)>();   // 능력이 이번 대결에만 건 효과, 배치가 바뀌어도 남는다
         private readonly List<(StatPassiveEffect effect, PlacedPart giver, StatModifier stat)> receivedStats = new List<(StatPassiveEffect effect, PlacedPart giver, StatModifier stat)>();   // 패시브로 받은 스탯과 준 기물
         private readonly StatContainer stats = new StatContainer();   // 패시브·강화에서 기물에만 남는 값 (부대 인원·피해 한도 등)
 
@@ -26,7 +27,7 @@ namespace CastleSystem
 
         private double hpRate = 1d;   // 패시브·강화로 곱해진 최대 체력 배율
         private double hpBonus;       // 패시브·강화로 더해진 최대 체력
-        public double MaxHp => (Part.Data.Hp + hpBonus) * hpRate;   // 기본 체력에 효과를 더한 최대 체력
+        public double MaxHp => hpBonus * hpRate;   // 효과로 받아 성벽에 더하는 최대 체력
         public double Thorns { get; private set; }             // 맞을 때 공격자에게 주는 피해
         public double BlastRate { get; private set; } = 1d;    // 폭발 피해 배율
         public double Evasion { get; private set; }            // 직접 공격을 피할 확률
@@ -48,6 +49,22 @@ namespace CastleSystem
         public void AddEffect(PassiveEffect effect, PlacedPart giver, double scale)
         {
             effects.Add((effect, giver, scale));
+        }
+
+        /// <summary>능력이 이번 대결 동안 효과를 건다.</summary>
+        /// <param name="effect">걸 효과</param>
+        /// <param name="giver">능력을 가진 기물</param>
+        /// <param name="scale">수치 배율</param>
+        public void AddDuelEffect(PassiveEffect effect, PlacedPart giver, double scale)
+        {
+            duelEffects.Add((effect, giver, scale));
+        }
+
+        /// <summary>이번 대결에만 쓰는 강화와 효과를 모두 지운다.</summary>
+        internal void ClearDuel()
+        {
+            StatBoosts.ClearDuelBoosts();
+            duelEffects.Clear();
         }
 
         /// <summary>패시브로 받은 스탯을 적는다.</summary>
@@ -84,7 +101,7 @@ namespace CastleSystem
         public void AppendPieceStats(List<StatModifier> result)
         {
             foreach ((StatPassiveEffect effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForPiece) result.Add(stat);
-            StatBoosts.AppendTo(result);
+            StatBoosts.AppendPieceTo(result);
         }
 
         /// <summary>막사가 병사에게 줄 스탯을 모은다: 패시브로 받은 것과 쌓인 강화에서 건물 몸에만 쓰는 것은 뺀다.</summary>
@@ -92,9 +109,7 @@ namespace CastleSystem
         public void AppendUnitStats(List<StatModifier> result)
         {
             foreach ((StatPassiveEffect effect, PlacedPart _, StatModifier stat) in receivedStats) if (effect.IsForUnit) result.Add(stat);
-            List<StatModifier> boosts = new List<StatModifier>();
-            StatBoosts.AppendTo(boosts);
-            foreach (StatModifier boost in boosts) if (StatRoute.BoostReachesUnit(boost.Type)) result.Add(boost);
+            StatBoosts.AppendUnitTo(result);
         }
 
         /// <summary>그 기물의 그 효과가 준 스탯을 찾는다 (툴팁용).</summary>
@@ -160,6 +175,7 @@ namespace CastleSystem
         public void ModifyAttack(AttackDraft draft)
         {
             foreach ((PassiveEffect effect, PlacedPart _, double scale) in effects) effect.ModifyAttack(draft, scale);
+            foreach ((PassiveEffect effect, PlacedPart _, double scale) in duelEffects) effect.ModifyAttack(draft, scale);
         }
 
         /// <summary>걸린 효과들이 이번 피해를 차례로 고치게 한다.</summary>
@@ -167,6 +183,7 @@ namespace CastleSystem
         public void ModifyHit(HitDraft draft)
         {
             foreach ((PassiveEffect effect, PlacedPart giver, double scale) in effects) effect.ModifyHit(draft, giver, scale);
+            foreach ((PassiveEffect effect, PlacedPart giver, double scale) in duelEffects) effect.ModifyHit(draft, giver, scale);
         }
 
         /// <summary>걸린 효과들이 이번 회복을 차례로 고치게 한다.</summary>
@@ -174,6 +191,7 @@ namespace CastleSystem
         public void ModifyHeal(HealDraft draft)
         {
             foreach ((PassiveEffect effect, PlacedPart _, double _) in effects) effect.ModifyHeal(draft);
+            foreach ((PassiveEffect effect, PlacedPart _, double _) in duelEffects) effect.ModifyHeal(draft);
         }
 
         #endregion

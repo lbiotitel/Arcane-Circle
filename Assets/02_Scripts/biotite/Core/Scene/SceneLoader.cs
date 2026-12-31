@@ -43,5 +43,11 @@ namespace SceneSystem
             }
             SceneManager.SetActiveScene(target);
         }
+
+        /// <summary>아무도 쓰지 않는 에셋을 메모리에서 비운다 (씬을 내려도 에셋은 저절로 내려가지 않는다).</summary>
+        public async UniTask UnloadUnusedAsync()
+        {
+            await Resources.UnloadUnusedAssets().ToUniTask();
+        }
     }
 }

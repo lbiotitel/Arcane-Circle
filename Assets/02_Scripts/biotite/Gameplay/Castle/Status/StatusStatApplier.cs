@@ -27,7 +27,7 @@ namespace CastleSystem
             holder.OnChanged -= Apply;
         }
 
-        /// <summary>걸어 둔 것을 모두 빼고 지금 걸린 상태이상을 겹만큼 다시 건다.</summary>
+        /// <summary>걸어 둔 것을 모두 빼고 지금 걸린 상태이상을 겹과 세기만큼 다시 건다.</summary>
         private void Apply()
         {
             target.RemoveModifier(source);
@@ -35,7 +35,7 @@ namespace CastleSystem
             {
                 if (!instance.IsActive) continue;
                 StatusData data = instance.Data;
-                foreach (StatModifier stat in data.Modifiers) target.AddModifier(new StatModifier(stat.Type, stat.ModType, stat.Value * instance.Stacks), source);
+                foreach (StatModifier stat in data.Modifiers) target.AddModifier(new StatModifier(stat.Type, stat.ModType, stat.Value * instance.Stacks * instance.Strength), source);
                 if (data.HasCombo && holder.Has(data.ComboWith)) target.AddModifier(new StatModifier(EStatType.DamageTaken, EStatModType.PercentMult, data.ComboDamageRate - 1d), source);
             }
         }

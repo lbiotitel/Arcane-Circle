@@ -25,7 +25,7 @@ namespace CastleSystem
         public IStatusTarget Striker => body;    // 포탑은 가시·반사를 받지 않는다
         private readonly TurretPieceData piece;
         private readonly Castle castle;            // 우리 성
-        private readonly DuelEventQueue duelEventQueue;  // 쏜 것을 알릴 사건 줄
+        private readonly TriggerEventQueue triggerEventQueue;  // 쏜 것을 알릴 사건 줄
         private readonly CastleController castleController;   // 우리 병사가 노리는 적을 볼 성
         private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
 
@@ -69,7 +69,7 @@ namespace CastleSystem
             this.piece = piece;
             castle = owner.Castle;
             castleController = owner;
-            duelEventQueue = owner.DuelEventQueue;
+            triggerEventQueue = owner.TriggerEventQueue;
             hostiles = owner.Hostiles;
             head = body.Model.Find(MODEL_HEAD);
             muzzle = head.Find(MODEL_MUZZLE);
@@ -118,20 +118,19 @@ namespace CastleSystem
 
         #region 스탯
 
-        /// <summary>기물 스탯·강화·이웃 보너스와 성의 피해·치명타 성장분을 다시 건다.</summary>
+        /// <summary>기물 스탯·강화·이웃 보너스를 다시 건다.</summary>
         public void RefreshStats()
         {
             CollectBonuses();
-            castle.AppendGrowth(bonuses);
             Stats.RemoveModifier(statSource);
             foreach (StatModifier stat in bonuses) Stats.AddModifier(stat, statSource);
         }
 
-        /// <summary>기물 스탯(타워는 성으로 가서 뺀다)·강화·받은 이웃 보너스 가운데 포탑에 쓰이는 것을 모은다.</summary>
+        /// <summary>기물 스탯·강화·받은 이웃 보너스 가운데 포탑에 쓰이는 것을 모은다.</summary>
         private void CollectBonuses()
         {
             bonuses.Clear();
-            if (!Part.Data.IsTower) body.EffectAccount.AppendOwnStats(bonuses);
+            body.EffectAccount.AppendOwnStats(bonuses);
             body.EffectAccount.AppendPieceStats(bonuses);
             bonuses.RemoveAll(stat => StatRoute.StaysOnPiece(stat.Type));
         }
@@ -184,7 +183,7 @@ namespace CastleSystem
             if (!Caster.IsBasicAttackReady) return;
             PrepareShot(target);
             Shoot(1d, false);
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, castle.Side, Part, target.Position));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, castle.Side, Part, target.Position));
         }
 
         /// <summary>노릴 적이 있으면 이어 쏜다.</summary>
@@ -199,7 +198,7 @@ namespace CastleSystem
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);
-                duelEventQueue.Enqueue(new DuelEvent(ETrigger.Fired, castle.Side, Part, target.Position));
+                triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, castle.Side, Part, target.Position));
             }
         }
 

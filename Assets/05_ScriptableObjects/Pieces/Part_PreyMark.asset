@@ -29,7 +29,6 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   stars: []
-  hp: 20
   stats: []
   passives:
   - area: 5
@@ -159,7 +158,6 @@ MonoBehaviour:
           max: 0
         status: 10
         place: 7
-        burnMultiplier: 0
         duration: 999
         pick: 0
         stacks: 1
@@ -176,7 +174,6 @@ MonoBehaviour:
           max: 0
         status: 10
         place: 7
-        burnMultiplier: 0
         duration: 999
         pick: 0
         stacks: 1

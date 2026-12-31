@@ -32,7 +32,6 @@ MonoBehaviour:
   - {x: -1, y: 0}
   - {x: 1, y: 0}
   - {x: 0, y: 1}
-  hp: 20
   stats: []
   passives: []
   abilities:
@@ -94,4 +93,4 @@ MonoBehaviour:
           nameKey: 
           unit: 0
           max: 0
-        amount: 3
+        amount: 30

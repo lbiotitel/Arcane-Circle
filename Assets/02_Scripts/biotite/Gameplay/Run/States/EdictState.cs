@@ -18,7 +18,7 @@ namespace RunStates
         private readonly EdictUI edictUI;
 
         private IReadOnlyList<EdictData> choices;
-        private bool isPicked;
+        private int picked;   // 고른 후보 번호, 아직이면 -1
         private CancellationTokenSource flow;   // 시간 세기, 상태를 나가면 멈춘다
 
         /// <summary>판 묶음과 방, 칙령 화면을 받는다.</summary>
@@ -40,7 +40,7 @@ namespace RunStates
             context.Camera.SetPrepView();
             context.PrepPanel.Hide();
             context.PlayerHUD.SetBattleVisible(false);
-            isPicked = false;
+            picked = -1;
             choices = lobby.OpenEdicts();
             edictUI.OnPicked += HandlePicked;
             edictUI.Show(choices);
@@ -57,16 +57,17 @@ namespace RunStates
             edictUI.Hide();
         }
 
-        /// <summary>고를 때까지 기다리고 준비로 넘긴다, 시간이 다 되면 첫째를 고른다.</summary>
+        /// <summary>고를 때까지 기다려 인장을 찍고 준비로 넘긴다, 시간이 다 되면 첫째를 고른다.</summary>
         /// <param name="token">기다림을 멈출 토큰</param>
         private async UniTaskVoid WaitAsync(CancellationToken token)
         {
-            for (float left = PICK_SECONDS; left > 0f && !isPicked; left -= Time.deltaTime)
+            for (float left = PICK_SECONDS; left > 0f && picked < 0; left -= Time.deltaTime)
             {
                 edictUI.ShowTime(left);
                 await UniTask.Yield(token);
             }
-            if (!isPicked) HandlePicked(0);
+            if (picked < 0) HandlePicked(0);
+            await edictUI.SealAsync(picked, token);
             context.Machine.ChangeState<PrepState>();
         }
 
@@ -74,10 +75,9 @@ namespace RunStates
         /// <param name="index">후보 번호</param>
         private void HandlePicked(int index)
         {
-            if (isPicked) return;
-            isPicked = true;
+            if (picked >= 0) return;
+            picked = index;
             lobby.TakeEdict(lobby.Player, choices[index]);
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_RESOURCE_GET);
         }
     }
 }

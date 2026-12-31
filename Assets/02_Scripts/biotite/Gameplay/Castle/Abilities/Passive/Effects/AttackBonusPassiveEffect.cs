@@ -11,7 +11,7 @@ namespace CastleSystem
         HasStatus,     // 그 상태이상에 걸림
         StatusKinds,   // 상태이상이 몇 가지 이상 걸림
         Shielded,      // 보호막이 있음
-        Giant,         // 최대 체력이 많은 큰 병사
+        Giant,         // 거대 병사
         Unhurt,        // 아직 다치지 않음
         Healthier,     // 때리는 쪽보다 체력이 많은 병사
         FullHp,        // 때리는 쪽의 체력이 가득함
@@ -29,8 +29,6 @@ namespace CastleSystem
     [Serializable]
     public class AttackBonusPassiveEffect : PassiveEffect
     {
-        private const double GIANT_HP = 180d;   // 큰 병사로 보는 최대 체력
-
         [SerializeField] private EAttackCondition condition;   // 어떤 공격일 때
         [ShowIf(nameof(condition), EAttackCondition.HasStatus)]
         [SerializeField] private EStatus status;   // 걸려 있어야 할 상태이상
@@ -72,7 +70,7 @@ namespace CastleSystem
                 EAttackCondition.StatusKinds => target is IStatusTarget holder && holder.Status.Count() >= count,
                 EAttackCondition.Shielded => target is Unit guarded && guarded.Shield > 0d,
                 EAttackCondition.AllyTarget => draft.IsAllyTarget,
-                EAttackCondition.Giant => target is Unit giant && giant.MaxHp >= GIANT_HP,
+                EAttackCondition.Giant => target is Unit { IsGiant: true },
                 EAttackCondition.Unhurt => target is Unit fresh && fresh.Hp >= fresh.MaxHp,
                 EAttackCondition.Airborne => target is Unit { IsAirborne: true },
                 EAttackCondition.Healthier => target is Entity foe && foe.Hp > draft.Hp,
@@ -104,7 +102,7 @@ namespace CastleSystem
                 EAttackCondition.Shielded => "보호막이 있는 적에게",
                 EAttackCondition.FortLoss => "적 부대의 체력이 낮을수록 (바닥일 때)",
                 EAttackCondition.AllyTarget => "우리 병사가 때리는 적에게",
-                EAttackCondition.Giant => $"최대 체력이 {GIANT_HP:0} 이상인 적에게",
+                EAttackCondition.Giant => "거대 병사에게",
                 EAttackCondition.Unhurt => "아직 다치지 않은 적에게",
                 EAttackCondition.Airborne => "떠 있는 적에게",
                 EAttackCondition.Healthier => "자기보다 체력이 많은 병사에게",

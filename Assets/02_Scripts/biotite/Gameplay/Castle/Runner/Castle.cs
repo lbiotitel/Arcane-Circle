@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 진영 하나의 성: 성벽으로 적 병사의 공격을 받고, 놓인 기물의 스탯과 방어 효과를 부대에 주며, 회복·보호막·대가를 부대의 체력으로 옮긴다 (성벽은 CastleWall, 부대 체력은 ArmyHealth, 기물 찾기는 PartLineup이 맡는다)
+    // 진영 하나의 성: 성벽으로 적 병사의 공격을 받고, 놓인 기물의 방어 효과를 부대에 주며, 회복·보호막·대가를 부대의 체력으로 옮긴다 (성벽은 CastleWall, 부대 체력은 ArmyHealth, 기물 찾기는 PartLineup이 맡는다)
     public class Castle : Entity
     {
         private const double MAX_EVASION = 0.4d;   // 기물들이 병사에게 주는 회피의 최대
@@ -24,12 +24,13 @@ namespace CastleSystem
         private double shownHp;             // 마지막으로 알린 체력
         public event Action OnRefilled;     // 대결 전으로 되돌림
         public event Action OnHpChanged;    // 성벽 체력이 바뀜
+        public event Action OnHalved;       // 성벽 체력이 이번 대결에서 처음으로 절반이 됨
 
         private readonly ArmyHealth armyHealth = new ArmyHealth();
         public double ArmyHp => armyHealth.StartHp;          // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준
         public double Shield => armyHealth.Shield;           // 우리 병사의 보호막 합
 
-        private DuelEventQueue duelEventQueue;   // 회복하고 잃은 것을 알릴 사건 줄
+        private TriggerEventQueue triggerEventQueue;   // 회복하고 잃은 것을 알릴 사건 줄
         public EDuelSide Side { get; private set; }   // 대결에서 맡은 진영
         public Vector3 Forward => Vector3.right * Lineup.FrontSide;   // 상대가 있는 방향
 
@@ -48,33 +49,24 @@ namespace CastleSystem
 
         private readonly HealDraft healDraft = new HealDraft();     // 이번 회복, 회복할 때마다 다시 적는다
 
-        private bool isRegenerating;
+        #region 준비
 
-        private static readonly EStatType[] GrowthTypes = { EStatType.Damage, EStatType.CritChance, EStatType.CritDamage };   // 포탑·병사에 전파하는 스탯
-        private readonly Dictionary<EStatType, double> startValues = new Dictionary<EStatType, double>();   // 대결을 시작할 때 값
-        private readonly object boostSource = new object();   // 이번 대결의 강화가 건 스탯의 출처
-
-        #region 준비와 스탯
-
-        /// <summary>성 스탯으로 초기화한다.</summary>
-        /// <param name="data">성 데이터</param>
-        public void Init(CastleData data)
+        /// <summary>기물이 없는 성으로 되돌린다.</summary>
+        public void Init()
         {
-            InitStats(data.Stats);
-            startValues.Clear();
-            foreach (EStatType type in GrowthTypes) startValues[type] = Stats.GetValue(type);
             SetParts(new List<PartBody>());
             Refill(0d);
         }
 
         /// <summary>대결에서 맡을 진영과 사건을 넣을 줄을 정하고, 성벽이 10% 줄 때마다 알리게 잇는다 (한 번만 부른다).</summary>
-        /// <param name="duelEventQueue">사건 줄</param>
+        /// <param name="triggerEventQueue">사건 줄</param>
         /// <param name="side">맡은 진영</param>
-        public void JoinDuel(DuelEventQueue duelEventQueue, EDuelSide side)
+        public void JoinDuel(TriggerEventQueue triggerEventQueue, EDuelSide side)
         {
-            this.duelEventQueue = duelEventQueue;
+            this.triggerEventQueue = triggerEventQueue;
             Side = side;
-            castleWall.OnStepped += () => duelEventQueue.Enqueue(new DuelEvent(ETrigger.HpStep, side, null, Position));
+            castleWall.OnStepped += () => triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.HpStep, side, null, Position));
+            castleWall.OnHalved += () => OnHalved?.Invoke();
         }
 
         /// <summary>적 병사가 노릴 성벽의 지점을 바꾼다.</summary>
@@ -109,12 +101,9 @@ namespace CastleSystem
             NotifyHp();
         }
 
-        /// <summary>이번 대결의 강화를 성에 다시 걸고 방어 값과 성벽의 최대 체력을 다시 센다.</summary>
-        /// <param name="boosts">성에 걸 강화</param>
-        public void RefreshStats(IReadOnlyList<StatModifier> boosts)
+        /// <summary>기물들의 방어 값과 성벽의 최대 체력을 다시 센다.</summary>
+        public void Refresh()
         {
-            Stats.RemoveModifier(boostSource);
-            foreach (StatModifier boost in boosts) Stats.AddModifier(boost, boostSource);
             RefreshDefence();
             castleWall.Resize(SumWallHp());
         }
@@ -150,13 +139,6 @@ namespace CastleSystem
             ShieldThorns = shieldThorns;
         }
 
-        /// <summary>싸우는 동안 회복할지 정한다.</summary>
-        /// <param name="isOn">회복할지</param>
-        public void SetRegenerating(bool isOn)
-        {
-            isRegenerating = isOn;
-        }
-
         /// <summary>성벽의 기본 체력에 기물들이 더하는 체력을 모은다.</summary>
         /// <returns>성벽의 최대 체력</returns>
         private double SumWallHp()
@@ -180,25 +162,13 @@ namespace CastleSystem
             armyHealth.Begin();
         }
 
-        /// <summary>시작 때보다 늘어난 피해·치명타 스탯을 모은다.</summary>
-        /// <param name="result">모은 스탯을 담을 목록</param>
-        public void AppendGrowth(List<StatModifier> result)
-        {
-            foreach (EStatType type in GrowthTypes)
-            {
-                double growth = Stats.GetValue(type) - startValues[type];
-                if (growth != 0d) result.Add(new StatModifier(type, EStatModType.Flat, growth));
-            }
-        }
-
         #endregion
 
         #region 회복과 보호막
 
-        /// <summary>싸우는 동안 병사들의 체력을 채운다.</summary>
+        /// <summary>바뀐 성벽 체력을 알린다.</summary>
         private void Update()
         {
-            if (isRegenerating) armyHealth.Fill(Stats.GetValue(EStatType.HpRegen) * Time.deltaTime);
             NotifyHp();
         }
 
@@ -219,7 +189,7 @@ namespace CastleSystem
             healDraft.Reset(body);
             body.EffectAccount.ModifyHeal(healDraft);
             double healed = armyHealth.Fill(amount);
-            if (healed > 0d) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Restored, Side, body.Part, body.Position, null, healed));
+            if (healed > 0d) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Restored, Side, body.Part, body.Position, null, healed));
             AddShield(body, Math.Min(amount - healed, healDraft.ShieldLimit - Shield));
             return healed;
         }
@@ -230,7 +200,7 @@ namespace CastleSystem
         public void AddShield(PartBody body, double amount)
         {
             double added = armyHealth.AddShield(amount);
-            if (added > 0d) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Shielded, Side, body.Part, body.Position, null, added));
+            if (added > 0d) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Shielded, Side, body.Part, body.Position, null, added));
         }
 
         /// <summary>우리 병사들의 보호막을 뺀다.</summary>
@@ -247,7 +217,7 @@ namespace CastleSystem
         public void Pay(PartBody body, double amount)
         {
             double lost = armyHealth.Pay(amount);
-            if (lost > 0d) duelEventQueue.Enqueue(new DuelEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
+            if (lost > 0d) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Drained, Side, body.Part, body.Position, null, lost));
         }
 
         #endregion

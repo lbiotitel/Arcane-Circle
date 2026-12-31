@@ -42,7 +42,7 @@ namespace CastleSystem
         [SerializeField, Min(0f)] private float seconds;           // 싸우다 저절로 쓰러질 때까지 (초), 0이면 끝까지
         [SerializeField] private bool isFlying;                    // 날개를 달고 공중군이 되는지
         [SerializeField, Min(0f)] private float protectTime;       // 나타난 뒤 피해를 받지 않는 시간 (초)
-        [SerializeField, Min(0f)] private double landingDamage;    // 나타난 자리의 적에게 줄 피해 (성 공격력 배율), 0이면 없음
+        [SerializeField, Min(0f)] private double landingDamage;    // 나타난 자리의 적에게 줄 피해, 0이면 없음
 
         public override bool IsTargetShown => mode == ESummonMode.Fallen;   // 어느 막사의 쓰러진 병사인지 쓴다
 

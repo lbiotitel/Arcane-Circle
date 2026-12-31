@@ -28,5 +28,9 @@ namespace CastleSystem
         Flee,         // 도망: 병사가 자기 성 쪽으로 달아남
         Lure,         // 홀림: 병사가 상대 성 쪽으로 걸어감
         Taunt,        // 도발: 가까운 적이 먼저 노림
+        AttackBuff,    // 공격력 증가: 크기는 거는 스킬이 정한다
+        SpeedBuff,     // 속도 증가
+        EvasionBuff,   // 회피 증가
+        RangedGuard,   // 원거리 방어: 받는 원거리 피해 감소
     }
 }

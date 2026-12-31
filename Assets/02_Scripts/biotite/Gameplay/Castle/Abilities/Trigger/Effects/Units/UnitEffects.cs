@@ -30,8 +30,12 @@ namespace CastleSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
+            List<string> changes = new List<string>();
+            if (strength != 0f) changes.Add($"공격력·체력 {strength * scale * 100d:+0;-0}%");
+            if (size != 0f) changes.Add(size > 0f ? "크기 증가" : "크기 감소");
+            if (changes.Count == 0) return "변화 없음";
             string limit = max > 0f ? $" (최대 {max:0.#}배)" : string.Empty;
-            return $"공격력·체력 {strength * scale * 100d:+0;-0}%{(size > 0f ? ", 크기 증가" : string.Empty)}{limit}";
+            return string.Join(", ", changes) + limit;
         }
     }
 
@@ -39,7 +43,7 @@ namespace CastleSystem
     [Serializable]
     public class DamageUnitsEffect : TriggerEffect
     {
-        [SerializeField, Min(0f)] private double damageMultiplier = 1d;   // 성 공격력에 곱할 배율
+        [SerializeField, Min(0f)] private double damage = 20d;   // 병사마다 줄 피해
 
         public override bool IsTargetShown => true;
 
@@ -47,8 +51,8 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            DamageContext damage = BlastEffect.CreateDamage(context, damageMultiplier * context.Scale);
-            foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit) unit.TakeDamage(damage);
+            DamageContext blow = BlastEffect.CreateDamage(context, damage * context.Scale);
+            foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit) unit.TakeDamage(blow);
         }
 
         /// <summary>하는 일을 쓴다.</summary>
@@ -56,7 +60,7 @@ namespace CastleSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            return $"피해 {damageMultiplier * scale * 100d:0}%";
+            return $"피해 {damage * scale:0}";
         }
     }
 
@@ -197,7 +201,7 @@ namespace CastleSystem
         [SerializeField] private ELeapPlace place;   // 옮겨 갈 자리
         [SerializeField] private bool isThrown;      // 순간이동 대신 날아가는지
 
-        [SerializeField, Min(0f)] private double landingDamage;   // 내려앉을 때 둘레의 적에게 줄 피해 (성 공격력 배율), 0이면 없음
+        [SerializeField, Min(0f)] private double landingDamage;   // 내려앉을 때 둘레의 적에게 줄 피해, 0이면 없음
         [SerializeField, Min(0f)] private float landingRadius = 1f;   // 그 반경 (m)
         [SerializeField, Min(0f)] private float downTime;             // 내려앉을 때 둘레의 적을 넘어뜨릴 시간 (초), 0이면 없음
 
@@ -258,7 +262,7 @@ namespace CastleSystem
                 ELeapPlace.OurFront => "우리 성 앞으로",
                 _ => "적 뒷줄로",
             };
-            string damage = landingDamage > 0d ? $" (떨어진 자리에 피해 {landingDamage * scale * 100d:0}%)" : string.Empty;
+            string damage = landingDamage > 0d ? $" (떨어진 자리에 피해 {landingDamage * scale:0})" : string.Empty;
             return $"{where} {(isThrown ? "날아감" : "순간이동")}{damage}{(downTime > 0f ? ", 적을 넘어뜨림" : string.Empty)}";
         }
     }

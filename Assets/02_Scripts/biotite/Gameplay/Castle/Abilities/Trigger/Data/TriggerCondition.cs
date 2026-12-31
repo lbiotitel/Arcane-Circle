@@ -41,6 +41,8 @@ namespace CastleSystem
         [SerializeField, Range(0f, 1f)] private float chancePerNeighbor;   // 별 칸에 놓인 기물마다 더할 확률
         [SerializeField, Min(0f)] private float goldCost;                  // 발동할 때 낼 골드
 
+        public bool IsLeadOnly => check == EAbilityCheck.LeadUnit;   // 막사를 대표해 첫 병사만 쓰는지
+
         /// <summary>성·자기·사건의 상태가 맞는지 확인한다.</summary>
         /// <param name="context">발동 정보</param>
         /// <returns>맞는지</returns>

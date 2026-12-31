@@ -321,7 +321,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -343,7 +343,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 32
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -365,7 +365,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -387,7 +387,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -409,7 +409,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 96
+        y: 64
         width: 32
         height: 32
       alignment: 9
@@ -422,6 +422,28 @@ TextureImporter:
       bones: []
       spriteID: 526f11cfffb3d584faa31c5ca68e4040
       internalID: -1365025409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UnitSquire_Attack_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f614a6663f255242b3378c39ff6a257
+      internalID: -289394006
       vertices: []
       indices: 
       edges: []
@@ -445,6 +467,7 @@ TextureImporter:
       UnitSquire_Attack_2: -2001697502
       UnitSquire_Attack_3: 1286903727
       UnitSquire_Attack_4: -1365025409
+      UnitSquire_Attack_5: -289394006
       UnitSquire_Idle_0: -1082259351
       UnitSquire_Idle_1: 484634601
       UnitSquire_Idle_2: 1720674965

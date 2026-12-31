@@ -10,6 +10,9 @@ namespace RunSystem.Tests
         private StatusHolder holder;
         private StatContainer stats;   // 상태이상이 바꾸는 스탯
 
+        private const double SONG = 0.15d;                 // 뱃노래가 올리는 속도
+        private readonly object singers = new object();    // 버프를 준 스킬
+
         // 빈 상태를 준비한다
         [SetUp]
         public void SetUp()
@@ -44,21 +47,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, holder.Count());
         }
 
-        // 하나만 없애면 그것만 풀리고 한 번만 알린다
-        [Test]
-        public void Remove_OneStatus_KeepsOthersAndNotifiesOnce()
-        {
-            int removed = 0;
-            holder.OnRemoved += _ => removed++;
-            holder.TryAdd(EStatus.Shield, 0d, this);
-            holder.TryAdd(EStatus.Slow, 0d, this);
-            holder.Remove(EStatus.Shield);
-            holder.Remove(EStatus.Shield);
-            Assert.IsFalse(holder.Has(EStatus.Shield));
-            Assert.IsTrue(holder.Has(EStatus.Slow));
-            Assert.AreEqual(1, removed);
-        }
-
         // 시간이 다 되면 스탯이 저절로 돌아온다
         [Test]
         public void Applier_Expired_RestoresStat()
@@ -69,13 +57,24 @@ namespace RunSystem.Tests
             Assert.AreEqual(1d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
         }
 
-        // 화상 한 번은 3초 동안 초당 피해만큼 준다
+        // 화상 한 번은 3초 동안 건 배율만큼 쌓인다
         [Test]
         public void Tick_OneBurn_DealsThreeSecondsOfDamage()
         {
             holder.TryAdd(EStatus.Burn, 2d, this);
             Assert.AreEqual(6d, TickAll(5f), 0.001d);
             Assert.IsFalse(holder.Has(EStatus.Burn));
+        }
+
+        // 화상은 최대 체력에 비례하고 독은 체력과 상관없이 정해진 만큼 준다
+        [TestCase(EStatus.Burn, 1000d, 30d)]
+        [TestCase(EStatus.Burn, 5000d, 150d)]
+        [TestCase(EStatus.Poison, 1000d, 2d)]
+        [TestCase(EStatus.Poison, 5000d, 2d)]
+        public void GetDotDamage_MaxHp_ScalesOnlyBurn(EStatus status, double maxHp, double expected)
+        {
+            stats.AddModifier(new StatModifier(EStatType.MaxHp, EStatModType.Flat, maxHp - stats.GetValue(EStatType.MaxHp)), this);
+            Assert.AreEqual(expected, StatusFactory.Get(status).GetDotDamage(stats), 0.001d);
         }
 
         // 화상은 평소 한 겹이고, 거는 쪽이 최대 겹을 늘리면 그만큼 쌓인다
@@ -181,7 +180,7 @@ namespace RunSystem.Tests
             holder.TryAdd(EStatus.Poison, 1d, this);
             holder.TryAdd(EStatus.Acid, 0d, this);
             StatusInstance poison = holder.Tick(1f)[0];
-            Assert.AreEqual(1.3d, poison.TakePending() * poison.Data.TakenRate(stats), 0.001d);
+            Assert.AreEqual(2.6d, poison.TakePending() * poison.Data.GetDotDamage(stats), 0.001d);
         }
 
         // 한 번에 건 겹은 데이터의 최대 겹까지만 쌓인다
@@ -235,6 +234,94 @@ namespace RunSystem.Tests
             holder.Clear();
             holder.Clear();
             Assert.AreEqual(2, removed);
+        }
+
+        // 버프가 다시 걸리면 겹치지 않고 시간만 새로 채운다
+        [Test]
+        public void TryAdd_BuffAgain_RefreshesTimeWithoutStacking()
+        {
+            const float DURATION = 1.5f;   // 버프 지속 시간 (초)
+            const float WAIT = 1f;         // 다시 걸 때까지의 시간 (초)
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, DURATION, strength: SONG, giver: singers);
+            TickAll(WAIT);
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, DURATION, strength: SONG, giver: singers);
+            TickAll(WAIT);
+            Assert.IsTrue(holder.Has(EStatus.SpeedBuff));
+            Assert.AreEqual(1.15d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+            TickAll(WAIT);
+            Assert.AreEqual(1d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+        }
+
+        // 같은 스킬의 버프가 다른 세기로 겹치면 순서와 상관없이 센 쪽만 남는다
+        [TestCase(0.15d, 0.3d)]
+        [TestCase(0.3d, 0.15d)]
+        public void TryAdd_DifferentStrength_KeepsStronger(double first, double second)
+        {
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, strength: first, giver: singers);
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, strength: second, giver: singers);
+            Assert.AreEqual(1.3d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+        }
+
+        // 약한 버프는 센 버프의 시간을 늘리지 못하고, 풀린 뒤 다시 걸면 약한 값이다
+        [Test]
+        public void TryAdd_WeakerSameGiver_DoesNotExtendStronger()
+        {
+            const float STRONG = 2f;   // 센 버프의 지속 시간 (초)
+            const float WEAK = 5f;     // 약한 버프의 지속 시간 (초)
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, STRONG, strength: SONG * 2d, giver: singers);
+            TickAll(1f);
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, WEAK, strength: SONG, giver: singers);
+            TickAll(1.5f);
+            Assert.IsFalse(holder.Has(EStatus.SpeedBuff));
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, WEAK, strength: SONG, giver: singers);
+            Assert.AreEqual(1.15d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+        }
+
+        // 다른 스킬의 버프는 더해지고, 먼저 끝난 쪽의 몫만 빠진다
+        [Test]
+        public void TryAdd_DifferentGivers_AddsAndExpiresSeparately()
+        {
+            const float SHORT = 1f;       // 채찍 버프의 지속 시간 (초)
+            const float LONG = 3f;        // 노래 버프의 지속 시간 (초)
+            const double WHIP = 0.25d;    // 채찍이 올리는 속도
+            int added = 0;
+            int removed = 0;
+            holder.OnAdded += _ => added++;
+            holder.OnRemoved += _ => removed++;
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, LONG, strength: SONG, giver: singers);
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, SHORT, strength: WHIP, giver: new object());
+            Assert.AreEqual(1.4d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+            TickAll(SHORT + 0.5f);
+            Assert.AreEqual(1.15d, stats.GetValue(EStatType.ActionSpeed), 0.001d);
+            Assert.AreEqual(1, added);
+            Assert.AreEqual(0, removed);
+        }
+
+        // 시간만 다시 채워지면 알리지 않고, 세기가 바뀌면 알린다
+        [Test]
+        public void OnChanged_RefreshOnly_NotRaised()
+        {
+            int changed = 0;
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, strength: SONG, giver: singers);
+            holder.OnChanged += () => changed++;
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, strength: SONG, giver: singers);
+            Assert.AreEqual(0, changed);
+            holder.TryAdd(EStatus.SpeedBuff, 0d, this, strength: SONG * 2d, giver: singers);
+            Assert.AreEqual(1, changed);
+        }
+
+        // 버프는 이로운 것으로 치고, 다른 상태이상이 있으면 그쪽을 먼저 보인다
+        [TestCase(EStatus.AttackBuff)]
+        [TestCase(EStatus.SpeedBuff)]
+        [TestCase(EStatus.EvasionBuff)]
+        [TestCase(EStatus.RangedGuard)]
+        public void FindTop_BuffWithDebuff_ShowsDebuff(EStatus buff)
+        {
+            holder.TryAdd(buff, 0d, this);
+            Assert.AreEqual(0, holder.Count());
+            Assert.AreEqual(buff, holder.FindTop().Type);
+            holder.TryAdd(EStatus.Weaken, 0d, this);
+            Assert.AreEqual(EStatus.Weaken, holder.FindTop().Type);
         }
 
         // 시간을 잘게 흘려보내고 받은 화상 피해를 더한다

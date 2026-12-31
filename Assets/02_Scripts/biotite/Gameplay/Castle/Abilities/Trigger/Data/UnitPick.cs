@@ -40,20 +40,20 @@ namespace CastleSystem
         /// <summary>조건에 맞는 병사를 고른다.</summary>
         /// <param name="team">능력을 가진 쪽</param>
         /// <param name="rival">상대 쪽</param>
-        /// <param name="duelEvent">사건</param>
+        /// <param name="triggerEvent">사건</param>
         /// <param name="targets">받을 기물</param>
         /// <returns>고른 병사</returns>
-        public List<Unit> Collect(DuelTeam team, DuelTeam rival, DuelEvent duelEvent, IReadOnlyList<PartBody> targets)
+        public List<Unit> Collect(DuelTeam team, DuelTeam rival, TriggerEvent triggerEvent, IReadOnlyList<PartBody> targets)
         {
             List<Unit> units = new List<Unit>();
-            bool isReinforced = from == EUnitSource.Barracks && duelEvent.Trigger == ETrigger.Reinforced;   // 지원군이 나온 사건이면 막사 전체가 아니라 그 지원군만
-            if ((from == EUnitSource.Event || isReinforced) && !ReferenceEquals(duelEvent.Unit, null)) AddAlive(units, duelEvent.Unit);
-            else if (from == EUnitSource.Target) AddAlive(units, duelEvent.Target as Unit);
+            bool isReinforced = from == EUnitSource.Barracks && triggerEvent.Trigger == ETrigger.Reinforced;   // 지원군이 나온 사건이면 막사 전체가 아니라 그 지원군만
+            if ((from == EUnitSource.Event || isReinforced) && !ReferenceEquals(triggerEvent.Unit, null)) AddAlive(units, triggerEvent.Unit);
+            else if (from == EUnitSource.Target) AddAlive(units, triggerEvent.Target as Unit);
             else if (team.CastleController == null) return units;
             else if (from == EUnitSource.Ours) foreach (Unit unit in team.CastleController.Army.Alive) AddAlive(units, unit);
             else if (from == EUnitSource.Enemy) foreach (Unit unit in rival.CastleController.Army.Alive) AddAlive(units, unit);
             else AddSquads(units, team, targets);
-            if (radius > 0f) RemoveFar(units, duelEvent.Position);
+            if (radius > 0f) RemoveFar(units, triggerEvent.Position);
             int limit = share > 0f ? Mathf.CeilToInt(units.Count * share) : count;
             if (limit == 0 || units.Count <= limit) return units;
             Sort(units, team.CastleController.Castle.Position);

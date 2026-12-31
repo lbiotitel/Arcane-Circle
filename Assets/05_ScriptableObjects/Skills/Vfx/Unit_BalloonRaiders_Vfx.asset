@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_BalloonRaiders_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 5892535414623248769, guid: 20e808143516c2c43a0a2b491a36622d, type: 3}
-  scale: 0.169
+  prefab: {fileID: 2671091679851223221, guid: c350351ed1933d441b11d471e7cbfdab, type: 3}
+  scale: 1
   spawnOrigin: 0
-  motionType: 2
+  motionType: 1
   duration: 0.2
-  lifetime: 1
+  lifetime: 1.35
   spawnOffset: {x: 0, y: 0.8, z: 0.9}
   curveHeight: 0
   spawnSpread: 0

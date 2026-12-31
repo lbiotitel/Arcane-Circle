@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63eaddc2008f3df4cb435daf30e4cd4c, type: 3}
   m_Name: Unit_MountainEater_Vfx
   m_EditorClassIdentifier: Game::Skills.SkillVfxData
-  prefab: {fileID: 3747629635059636122, guid: 3fa31f1603e4eb747ad339a9a1177061, type: 3}
-  scale: 0.282
+  prefab: {fileID: 5892535414623248769, guid: 20e808143516c2c43a0a2b491a36622d, type: 3}
+  scale: 0.25
   spawnOrigin: 0
   motionType: 2
   duration: 0.25

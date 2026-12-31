@@ -1,0 +1,84 @@
+# 사슬 악마 감옥 (데몬 막사, 2칸) — 뿔 기둥 사이에 쇠사슬을 드리우고 갈고리를 휘두르는 악마
+size 24 28 12
+levels 1
+piece chain_demons
+
+# 받침
+1 box 0 0 0 11 1 11 basalt
+1 box 12 0 0 23 1 11 basalt
+
+# 사슬 감옥
+1 box 1 2 6 4 18 10 obsidian
+1 box 19 2 6 22 18 10 obsidian
+1 box 1 19 5 22 21 11 basalt_lava
+1 box 5 2 9 18 18 10 basalt
+1 cone 3 8.5 22 6 2.4 horn
+1 cone 21 8.5 22 6 2.4 horn
+1 box 6 3 8 6 18 8 iron
+1 box 9 3 8 9 18 8 iron
+1 box 12 3 8 12 18 8 iron
+1 box 15 3 8 15 18 8 iron
+1 box 17 3 8 17 18 8 iron
+1 box 8 4 9 9 5 9 glow_red
+1 box 13 6 9 14 7 9 glow_red
+1 box 4 9 4 4 9 4 iron
+1 box 3 10 4 5 10 4 steel
+1 box 4 11 4 4 11 4 steel
+1 box 3 12 4 5 12 4 iron
+1 box 4 13 4 4 13 4 steel
+1 box 3 14 4 5 14 4 steel
+1 box 4 15 4 4 15 4 iron
+1 box 3 16 4 5 16 4 steel
+1 box 4 17 4 4 17 4 steel
+1 box 3 18 4 5 18 4 iron
+1 box 11 14 4 11 14 4 iron
+1 box 10 15 4 12 15 4 steel
+1 box 11 16 4 11 16 4 steel
+1 box 10 17 4 12 17 4 iron
+1 box 11 18 4 11 18 4 steel
+1 box 10 19 4 12 19 4 steel
+1 box 11 20 4 11 20 4 iron
+1 box 19 8 4 19 8 4 iron
+1 box 18 9 4 20 9 4 steel
+1 box 19 10 4 19 10 4 steel
+1 box 18 11 4 20 11 4 iron
+1 box 19 12 4 19 12 4 steel
+1 box 18 13 4 20 13 4 steel
+1 box 19 14 4 19 14 4 iron
+1 box 18 15 4 20 15 4 steel
+1 box 19 16 4 19 16 4 steel
+1 box 18 17 4 20 17 4 iron
+1 box 19 18 4 19 18 4 steel
+1 box 3 7 4 5 8 4 steel
+1 box 5 9 4 5 9 4 steel
+1 box 18 7 4 20 8 4 steel
+1 box 20 9 4 20 9 4 steel
+
+# 사슬 악마
+1 box 9 2 2 10 4 4 grave_dark
+1 box 13 2 2 14 4 4 grave_dark
+1 box 9 5 2 14 9 4 grave
+1 box 7 7 2 8 9 4 grave
+1 box 15 7 2 16 9 4 grave
+1 box 7 5 2 8 6 3 horn
+1 box 15 5 2 16 6 3 horn
+1 box 10 10 2 13 13 4 grave_dark
+1 box 10 12 2 10 12 2 fire
+1 box 13 12 2 13 12 2 fire
+1 box 11 10 1 12 10 1 bone
+1 box 9 13 3 9 16 3 horn
+1 box 14 13 3 14 16 3 horn
+1 box 9 9 1 9 9 1 iron
+1 box 10 8 1 10 8 1 steel
+1 box 11 7 1 11 7 1 iron
+1 box 12 6 1 12 6 1 steel
+1 box 13 5 1 13 5 1 iron
+1 box 14 4 1 14 4 1 steel
+1 box 16 6 1 16 6 1 iron
+1 box 17 7 1 17 7 1 steel
+1 box 18 8 1 18 8 1 iron
+1 box 19 9 1 19 9 1 steel
+1 box 20 10 1 20 10 1 iron
+1 box 20 11 1 22 11 1 steel
+1 box 22 9 1 22 11 1 steel
+1 box 21 8 1 21 8 1 steel

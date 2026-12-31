@@ -1,13 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using CastleSystem;
 
 namespace UISystem
 {
-    // 두 기물 툴팁이 함께 쓰는 본문, 머리글(이름·종류·칸 모양) 아래에 구역 상자와 태그를 늘어놓는다
+    // 두 기물 툴팁이 함께 쓰는 본문, 머리글(이름·종류·칸 모양) 아래에 구역 상자와 태그를 늘어놓고 Alt를 누르면 자세히 보인다
     public class PartTooltipBody : MonoBehaviour
     {
         private const float HEADER_PADDING = 32f;   // 칸 모양 위아래 여백의 합
@@ -28,6 +30,12 @@ namespace UISystem
 
         [SerializeField] private TooltipSidePanel sidePanel;   // 본문 옆에 붙는 병사 상자
 
+        [SerializeField] private GameObject detailHint;   // Alt로 자세히 볼 수 있다는 안내
+        private IReadOnlyList<TooltipBlock> blocks = Array.Empty<TooltipBlock>();
+        private bool isDetailed;   // 자세히 보는 중인지
+
+        public event Action OnRedrawn;   // Alt를 누르거나 떼어 크기가 바뀜
+
         public Vector2 SideSize => sidePanel.Size;   // 옆 상자가 옆에 더 차지하는 크기, 꺼져 있으면 0
 
         /// <summary>기물의 머리글·구역·태그를 그린다.</summary>
@@ -42,9 +50,36 @@ namespace UISystem
             subText.text = sub;
             shapeView.Show(account);
             header.minHeight = ((RectTransform)shapeView.transform).sizeDelta.y + HEADER_PADDING;
-            ShowSections(blocks.Where(block => block.Kind < ETooltipBlock.Unit).ToList());
             ShowTags(data.Tags);
-            sidePanel.Show(blocks.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
+            this.blocks = blocks;
+            isDetailed = WantsDetail();
+            Draw();
+        }
+
+        /// <summary>Alt를 누르거나 떼면 구역을 다시 그린다.</summary>
+        private void Update()
+        {
+            if (isDetailed == WantsDetail()) return;
+            isDetailed = !isDetailed;
+            Draw();
+            OnRedrawn?.Invoke();
+        }
+
+        /// <summary>자세히 보여야 하는지 본다 (패드에는 Alt가 없어 늘 자세히 보인다).</summary>
+        /// <returns>자세히 보일지</returns>
+        private static bool WantsDetail()
+        {
+            return Managers.Input.IsPad || (Keyboard.current != null && Keyboard.current.altKey.isPressed);
+        }
+
+        /// <summary>지금 보일 구역을 본문과 옆 상자에 나눠 그리고, 숨긴 것이 있으면 안내를 띄운다.</summary>
+        private void Draw()
+        {
+            List<TooltipBlock> shown = isDetailed ? blocks.ToList() : blocks.Where(block => block.IsShownBriefly).Select(block => block.Shorten()).ToList();
+            ShowSections(shown.Where(block => block.Kind < ETooltipBlock.Unit).ToList());
+            sidePanel.Show(shown.Where(block => block.Kind >= ETooltipBlock.Unit).ToList());
+            detailHint.SetActive(!isDetailed && blocks.Any(block => block.HasDetail));
+            detailHint.transform.SetAsLastSibling();
         }
 
         /// <summary>옆 상자를 정한 자리대로 본문 옆이나 건너편에 붙인다.</summary>

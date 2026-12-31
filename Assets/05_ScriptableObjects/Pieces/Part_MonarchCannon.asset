@@ -36,7 +36,6 @@ MonoBehaviour:
   - {x: 3, y: 0}
   - {x: -1, y: 1}
   - {x: 3, y: 1}
-  hp: 70
   stats: []
   passives:
   - area: 0
@@ -84,7 +83,7 @@ MonoBehaviour:
   turretStats:
     stats:
     - type: 6
-      baseValue: 12
+      baseValue: 120
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -94,7 +93,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 29
-      baseValue: 13
+      baseValue: 11.5
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -121,7 +120,7 @@ MonoBehaviour:
         stat:
           type: 6
           modType: 0
-          value: 1
+          value: 10
         receiver: 0
         isPowerIgnored: 0
         isGrowing: 0

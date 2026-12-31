@@ -32,7 +32,6 @@ MonoBehaviour:
   stars:
   - {x: 1, y: -2}
   - {x: 1, y: -1}
-  hp: 20
   stats: []
   passives: []
   abilities:
@@ -135,7 +134,6 @@ MonoBehaviour:
           max: 0
         status: 12
         place: 7
-        burnMultiplier: 0
         duration: 999
         pick: 0
         stacks: 1

@@ -15,12 +15,13 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: a5f129636311ef945b178eb21aad82d3, type: 2}
   icon: {fileID: 9543099, guid: 4f7ac8d50b407a748bfa53a216a795d3, type: 3}
   scale: 1.2
+  type: 4
   move: 0
   attackLayer: 1
   stats:
     stats:
     - type: 6
-      baseValue: 1.649999976158142
+      baseValue: 33
       min: 0
       max: 3.4028234663852886e+38
       parent: 0
@@ -50,7 +51,7 @@ MonoBehaviour:
       max: 3.4028234663852886e+38
       parent: 0
     - type: 23
-      baseValue: 53.099998474121094
+      baseValue: 531
       min: 0
       max: 3.4028234663852886e+38
       parent: 0

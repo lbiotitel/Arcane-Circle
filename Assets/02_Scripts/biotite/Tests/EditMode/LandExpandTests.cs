@@ -10,7 +10,7 @@ namespace Tests
     {
         private const int GRID_WIDTH = 9;
         private const int GRID_HEIGHT = 11;
-        private const int FULL_ROUND = 6;   // 땅이 다 넓어지는 판
+        private const int FULL_ROUND = 9;   // 땅이 다 넓어지는 판
         private static readonly RectInt START_LAND = new RectInt(3, 4, 3, 3);
         private static readonly RectInt FULL_LAND = new RectInt(0, 1, 9, 9);
 
@@ -34,13 +34,13 @@ namespace Tests
             Assert.AreEqual(center, layout.Board.LandCenter);
         }
 
-        // 짝수 판마다 넓어져 6판에 9×9가 되고, 그 뒤로는 넓어지지 않는다
+        // 3판마다 넓어져 9판에 9×9가 되고, 그 뒤로는 넓어지지 않는다
         [Test]
-        public void GrowLand_EvenRounds_FillsWallAtSixth()
+        public void GrowLand_EveryThirdRound_FillsWallAtNinth()
         {
             for (int round = 1; round <= FULL_ROUND; round++) if (PrepState.IsLandRound(round)) layout.GrowLand();
             Assert.AreEqual(FULL_LAND, layout.Board.Land);
-            Assert.IsFalse(PrepState.IsLandRound(FULL_ROUND + 2));
+            Assert.IsFalse(PrepState.IsLandRound(FULL_ROUND + 3));
             layout.GrowLand();
             Assert.AreEqual(FULL_LAND, layout.Board.Land);
         }

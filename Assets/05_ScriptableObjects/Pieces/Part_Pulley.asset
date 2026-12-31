@@ -31,7 +31,6 @@ MonoBehaviour:
   - {x: 0, y: -1}
   - {x: -1, y: 0}
   - {x: 1, y: 1}
-  hp: 25
   stats: []
   passives: []
   abilities:
@@ -95,6 +94,6 @@ MonoBehaviour:
           max: 0
         place: 0
         isThrown: 1
-        landingDamage: 2
+        landingDamage: 40
         landingRadius: 1.2
         downTime: 0

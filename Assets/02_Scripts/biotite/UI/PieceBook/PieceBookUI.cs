@@ -153,7 +153,12 @@ namespace UISystem
         private void ShowTooltip(PieceBookCell cell)
         {
             tooltip.Show((RectTransform)cell.transform, cell.Data);
-            scroll.enabled = !tooltip.CanScroll;   // 긴 설명이 떠 있는 동안 휠은 설명만 움직인다
+        }
+
+        /// <summary>긴 설명이 떠 있는 동안 휠은 설명만 움직이게 한다 (Alt로 길이가 바뀌어 매번 본다).</summary>
+        private void LateUpdate()
+        {
+            if (tooltip.gameObject.activeSelf) scroll.enabled = !tooltip.CanScroll;
         }
 
         /// <summary>설명을 닫고 목록 스크롤을 다시 켠다.</summary>

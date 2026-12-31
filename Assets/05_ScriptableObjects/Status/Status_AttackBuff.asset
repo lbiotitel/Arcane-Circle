@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c580dfdf93187a0488c63bf0f3f9bc37, type: 3}
+  m_Name: Status_AttackBuff
+  m_EditorClassIdentifier: Game::CastleSystem.StatusData
+  type: 25
+  displayName: "\uACF5\uACA9\uB825 \uC99D\uAC00"
+  isBuff: 1
+  icon: {fileID: 0}
+  vfxPrefab: {fileID: 5029319819818485869, guid: c6eee350d2d30bf45b0244418014add6, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  colorPriority: -1
+  duration: 1.5
+  maxStacks: 1
+  stackStat: 0
+  cooldown: 0
+  isDamageOverTime: 0
+  damageKind: 0
+  takenStat: 0
+  modifiers:
+  - type: 6
+    modType: 1
+    value: 1
+  flags: 0
+  hasCombo: 0
+  comboWith: 0
+  comboDamageRate: 1

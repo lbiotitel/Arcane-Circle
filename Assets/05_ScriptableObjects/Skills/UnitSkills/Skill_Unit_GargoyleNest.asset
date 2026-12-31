@@ -77,6 +77,7 @@ MonoBehaviour:
           max: 0
         status: 17
         duration: 3
+        amount: 0
     - rid: 5861278369732104407
       type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
       data:
@@ -90,7 +91,6 @@ MonoBehaviour:
           max: 0
         status: 3
         place: 7
-        burnMultiplier: 0
         duration: 3
         pick: 0
         stacks: 1

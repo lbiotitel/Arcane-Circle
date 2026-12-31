@@ -16,13 +16,13 @@ namespace CastleSystem
         private readonly Transform building;   // 막사 기물 루트
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
         private readonly Castle castle;          // 이 막사가 놓인 성
-        private readonly DuelEventQueue duelEventQueue;    // 부대를 부른 것을 알릴 사건 줄
+        private readonly TriggerEventQueue triggerEventQueue;    // 부대를 부른 것을 알릴 사건 줄
 
         public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
         private readonly object bonusSource = new object();
         private readonly List<StatModifier> bonusBuffer = new List<StatModifier>();
 
-        private const float REINFORCE_SHARE = 0.3f;   // 지원군 한 번의 인원 (부대 인원 비율)
+        private const float REINFORCE_SHARE = 0.5f;   // 지원군 한 번이 채우는 빈자리의 비율
         private bool isActive;           // 싸우는 중인지
         private float waited;            // 지난 지원군 뒤로 지난 시간 (초)
         private float reinforcements;    // 아직 내보내지 않은 지원군 수, 한 명이 안 되면 다음으로 넘긴다
@@ -39,7 +39,7 @@ namespace CastleSystem
             building = body.transform;
             army = owner.Army;
             castle = owner.Castle;
-            duelEventQueue = owner.DuelEventQueue;
+            triggerEventQueue = owner.TriggerEventQueue;
         }
 
         /// <summary>싸우는 동안만 지원군을 보내고, 바뀔 때마다 간격을 처음부터 잰다.</summary>
@@ -96,7 +96,7 @@ namespace CastleSystem
             BarracksPieceData piece = body.EffectAccount.UnitPiece;
             army.AddSquad(part, piece.UnitData, UnitBonusStats, CountSquad(piece, body.EffectAccount));
             PlaySpawn();
-            duelEventQueue.Enqueue(new DuelEvent(ETrigger.SquadOut, castle.Side, part, building.position));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadOut, castle.Side, part, building.position));
         }
 
         /// <summary>이 막사의 병사 모두가 기다리지 않고 더 때리게 한다.</summary>
@@ -122,6 +122,27 @@ namespace CastleSystem
             return Mathf.Max(1, Mathf.RoundToInt((float)(count * (1d + account.Get(EStatType.SquadRate)))));
         }
 
+        /// <summary>지원군이 나오는 간격을 구한다 (받은 속도까지 반영한다).</summary>
+        /// <param name="piece">막사 기물</param>
+        /// <param name="account">막사의 효과 통장</param>
+        /// <returns>간격 (초), 0이면 지원 없음</returns>
+        public static float GetReinforceGap(BarracksPieceData piece, EffectAccount account)
+        {
+            return piece.ReinforceGap / (float)account.Speed;
+        }
+
+        /// <summary>빈자리의 절반을 세고, 한 명이 안 되는 몫은 다음으로 넘긴다 (빈자리가 없으면 넘긴 몫도 버린다).</summary>
+        /// <param name="vacancy">빈자리 수</param>
+        /// <param name="carried">넘겨 둔 몫</param>
+        /// <returns>내보낼 인원</returns>
+        public static int CountReinforcement(int vacancy, ref float carried)
+        {
+            carried = vacancy == 0 ? 0f : carried + vacancy * REINFORCE_SHARE;
+            int count = Mathf.FloorToInt(carried);
+            carried -= count;
+            return count;
+        }
+
         /// <summary>싸우는 동안 막사 속도로 간격을 재고, 다 차면 지원군을 보낸다.</summary>
         /// <param name="deltaTime">지난 프레임 이후 시간 (초)</param>
         public void Tick(float deltaTime)
@@ -131,17 +152,30 @@ namespace CastleSystem
             waited += deltaTime * (float)body.Speed;
             if (waited < piece.ReinforceGap) return;
             waited -= piece.ReinforceGap;
-            Reinforce(piece);
+            Reinforce(piece, CountReinforcement(CountVacancy(piece), ref reinforcements));
         }
 
-        /// <summary>부대 인원의 정해진 비율만큼 성문으로 내보낸다.</summary>
-        /// <param name="piece">막사 기물</param>
-        private void Reinforce(BarracksPieceData piece)
+        /// <summary>간격을 기다리지 않고 빈자리를 바로 모두 채운다.</summary>
+        public void SendReinforcements()
         {
-            reinforcements += CountSquad(piece, body.EffectAccount) * REINFORCE_SHARE;
-            int count = Mathf.FloorToInt(reinforcements);
+            BarracksPieceData piece = body.EffectAccount.UnitPiece;
+            if (isActive && piece.ReinforceGap > 0f) Reinforce(piece, CountVacancy(piece));
+        }
+
+        /// <summary>지원군으로 채울 수 있는 자리를 센다.</summary>
+        /// <param name="piece">막사 기물</param>
+        /// <returns>빈자리 수</returns>
+        private int CountVacancy(BarracksPieceData piece)
+        {
+            return army.CountVacancy(part, CountSquad(piece, body.EffectAccount));
+        }
+
+        /// <summary>지원군을 성문으로 내보낸다.</summary>
+        /// <param name="piece">막사 기물</param>
+        /// <param name="count">인원</param>
+        private void Reinforce(BarracksPieceData piece, int count)
+        {
             if (count == 0) return;
-            reinforcements -= count;
             army.Reinforce(part, piece.UnitData, UnitBonusStats, count);
             PlaySpawn();
         }

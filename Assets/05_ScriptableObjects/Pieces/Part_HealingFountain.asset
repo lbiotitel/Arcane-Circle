@@ -30,7 +30,6 @@ MonoBehaviour:
   - {x: 0, y: 1}
   - {x: 1, y: 1}
   stars: []
-  hp: 40
   stats: []
   passives:
   - area: 5

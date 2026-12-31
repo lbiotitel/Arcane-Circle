@@ -27,7 +27,6 @@ MonoBehaviour:
   shape:
   - {x: 0, y: 0}
   stars: []
-  hp: 20
   stats: []
   passives: []
   abilities:
@@ -92,7 +91,6 @@ MonoBehaviour:
           max: 0
         status: 2
         place: 1
-        burnMultiplier: 0
         duration: 0
         pick: 0
         stacks: 1
@@ -114,3 +112,5 @@ MonoBehaviour:
         duration: 0
         isWholeRun: 0
         max: 0
+        receiver: 0
+        isGrowing: 0

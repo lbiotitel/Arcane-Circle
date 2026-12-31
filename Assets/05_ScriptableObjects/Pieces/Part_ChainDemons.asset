@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85032f779c4aa724b979e44f25819bb1, type: 3}
+  m_Name: Part_ChainDemons
+  m_EditorClassIdentifier: Game::CastleSystem.BarracksPieceData
+  id: chain_demons
+  displayName: "\uC0AC\uC2AC \uC545\uB9C8 \uAC10\uC625"
+  grade: 1
+  description: "\uC18C\uD658\uD55C \uBCD1\uC0AC: 4\uBC88\uC9F8 \uBA85\uC911\uB9C8\uB2E4
+    \uB9DE\uC740 \uC801\uC744 1.5m \uB04C\uC5B4\uC628\uB2E4"
+  price: 4
+  prefab: {fileID: 0}
+  faction: 3
+  icon: {fileID: 21300000, guid: 95b83fb216c2fa9419d371acf3c663c5, type: 3}
+  blockIcon: {fileID: 21300000, guid: dad5b88e9f49a0e408d3b522a67d887c, type: 3}
+  color: {r: 0.58, g: 0.58, b: 0.5, a: 1}
+  kind: 8
+  tags: 00000000
+  shape:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  stars: []
+  stats: []
+  passives: []
+  abilities: []
+  roundGold: 0
+  goldEvery: 1
+  isGoldOnWin: 0
+  isShopExcluded: 0
+  levelModels:
+  - {fileID: 1658676354391147791, guid: 72913324a4e1dc343a6b351b2e4eaa4c, type: 3}
+  unitData: {fileID: 11400000, guid: c5ee064effbc9c44885a175251478ed9, type: 2}
+  unitSquad: 6
+  reinforceGap: 13
+  references:
+    version: 2
+    RefIds: []
