@@ -28,7 +28,7 @@ namespace CastleSystem
         /// <returns>문구</returns>
         public override string Describe(double scale)
         {
-            List<string> lines = options.ConvertAll(option => option != null ? option.Line(scale) : string.Empty);
+            List<string> lines = options.ConvertAll(option => option != null ? $"{(!IsTargetShown && option.IsArmyShared ? AbilityText.ARMY : string.Empty)}{option.Line(scale)}" : string.Empty);
             return $"{options.Count}개 {(isInOrder ? "차례로" : "중 하나")}: {string.Join(" / ", lines)}";
         }
     }

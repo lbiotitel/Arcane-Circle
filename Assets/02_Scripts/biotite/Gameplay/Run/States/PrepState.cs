@@ -166,7 +166,7 @@ namespace RunStates
             int lost = enemy.Restore(layout, context.Pieces);
             if (lost > 0) Debug.LogWarning($"적 배치 '{enemy.Name}'에서 기물 {lost}개를 놓지 못했습니다.");
             FactionData enemyFaction = context.FactionOf(enemy.Faction);
-            context.Duel.Raise(layout, enemyFaction);
+            context.Duel.Raise(layout, enemyFaction, context.Record.Round);
             Managers.Audio.StopBgm();
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_WAR_HORN);
             matchmakingUI.ShowFound(context.PlayerName, context.FactionOf(context.Faction), context.CastleController, enemy.Name, enemyFaction, context.Duel.EnemyCastleController);

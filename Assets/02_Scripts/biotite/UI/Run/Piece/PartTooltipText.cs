@@ -28,7 +28,7 @@ namespace UISystem
         public static List<TooltipBlock> Blocks(PieceData data)
         {
             List<TooltipBlock> blocks = Effects(data);
-            if (!data.IsPlank) AddStats(blocks, BaseStats(data));
+            AddStats(blocks, BaseStats(data));
             if (data is BarracksPieceData barracks && PreviewStats(data) is StatContainer unit) AddUnit(blocks, barracks.UnitData, unit, data, null, null);
             AddFusions(blocks, data);
             AddKeywords(blocks, data);
@@ -44,7 +44,7 @@ namespace UISystem
         {
             EffectAccount account = layout.EffectBank.Of(part);
             List<TooltipBlock> blocks = Effects(part.Data, account, layout.Board);
-            if (!part.Data.IsPlank) AddStats(blocks, CombatStats(account, combat));
+            AddStats(blocks, CombatStats(account, combat));
             if (account.UnitData != null && combat != null) AddUnit(blocks, account.UnitData, combat, part.Data, account, layout.Board);
             string received = Received(layout, part);
             if (received.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Received, "받는 효과", received, briefRows: 0));
@@ -70,11 +70,10 @@ namespace UISystem
         {
             double power = account?.Power ?? 1d;
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
-            if (data.IsPlank) AddLine(groups, string.Empty, "성 바닥을 넓힌다");
             foreach (StatModifier stat in data.Stats) AddLine(groups, "성 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
-            if (data.RoundGold > 0f) AddLine(groups, "매 판", Highlight($"골드 +{data.RoundGold:0}"));
+            if (data.RoundGold > 0f) AddLine(groups, EquipmentText.GoldWhen(data), Highlight($"골드 +{data.RoundGold:0}"));
             AddAbilities(groups, data.Passives, data.Abilities, data, account, board);
-            if (!data.IsPlank && groups.Count == 0 && !data.AllPassives.Any() && !data.AllAbilities.Any() && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
+            if (groups.Count == 0 && !data.AllPassives.Any() && !data.AllAbilities.Any() && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
             foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(string.Join("\n", lines))));
             return blocks;
@@ -242,9 +241,7 @@ namespace UISystem
         {
             StringBuilder names = new StringBuilder();
             StringBuilder values = new StringBuilder();
-            bool hasWallHp = account.MaxHp > 0d;
-            if (hasWallHp) AddRow(names, values, "hp", "성벽 체력", $"+{account.MaxHp:0.#}");
-            int briefRows = StatRows(names, values, account, combat) + (hasWallHp ? 1 : 0);
+            int briefRows = StatRows(names, values, account, combat);
             if (account.Thorns > 0d) AddRow(names, values, "thorns", "가시", $"{account.Thorns:0.#}");
             if (account.Evasion > 0d) AddRow(names, values, string.Empty, "회피", $"{account.Evasion * 100d:0.#}%");
             return new TooltipBlock(ETooltipBlock.Stat, "능력치", names.ToString(), values.ToString(), briefRows: briefRows);
@@ -371,7 +368,6 @@ namespace UISystem
                 }
                 text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
             }
-            if (part.Data.IsPlank) return text.ToString();
             foreach (PlacedPart giver in layout.Placed)
             {
                 if (giver == part) continue;

@@ -2,11 +2,10 @@
 
 namespace CastleSystem
 {
-    // 성 기물 종류, 판자는 바닥층이고 나머지는 바닥 위에 놓는다
+    // 성 기물 종류 (번호는 에셋에 저장되어 바꾸지 않는다)
     public enum EPieceKind
     {
-        Plank,    // 판자 (바닥을 넓힘)
-        Turret,   // 포탑 (스스로 쏨)
+        Turret = 1,   // 포탑 (스스로 쏨)
         Armor,    // 장갑판
         Engine,   // 엔진
         Cargo,    // 짐칸

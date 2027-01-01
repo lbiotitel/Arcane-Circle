@@ -10,8 +10,7 @@ namespace CastleSystem
     {
         HasStatus,     // 그 상태이상에 걸림
         StatusKinds,   // 상태이상이 몇 가지 이상 걸림
-        Shielded,      // 보호막이 있음
-        Giant,         // 거대 병사
+        Giant = 3,     // 거대 병사
         Unhurt,        // 아직 다치지 않음
         Healthier,     // 때리는 쪽보다 체력이 많은 병사
         FullHp,        // 때리는 쪽의 체력이 가득함
@@ -68,7 +67,6 @@ namespace CastleSystem
             {
                 EAttackCondition.HasStatus => target is IStatusTarget holder && holder.Status.Has(status),
                 EAttackCondition.StatusKinds => target is IStatusTarget holder && holder.Status.Count() >= count,
-                EAttackCondition.Shielded => target is Unit guarded && guarded.Shield > 0d,
                 EAttackCondition.AllyTarget => draft.IsAllyTarget,
                 EAttackCondition.Giant => target is Unit { IsGiant: true },
                 EAttackCondition.Unhurt => target is Unit fresh && fresh.Hp >= fresh.MaxHp,
@@ -99,7 +97,6 @@ namespace CastleSystem
             {
                 EAttackCondition.HasStatus => $"{StatusStyle.GetName(status)}에 걸린 적에게",
                 EAttackCondition.StatusKinds => count > 1 ? $"상태이상이 {count}가지 이상 걸린 적에게" : "상태이상에 걸린 적에게",
-                EAttackCondition.Shielded => "보호막이 있는 적에게",
                 EAttackCondition.FortLoss => "적 부대의 체력이 낮을수록 (바닥일 때)",
                 EAttackCondition.AllyTarget => "우리 병사가 때리는 적에게",
                 EAttackCondition.Giant => "거대 병사에게",

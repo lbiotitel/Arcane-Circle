@@ -14,8 +14,6 @@ namespace CastleSystem
         [SerializeField] private EAmountSource source;   // 무엇을 세어 수치에 곱할지, One이면 곱하지 않음
         [ShowIf(nameof(source), EAmountSource.KindCount, EAmountSource.StarKindCount, EAmountSource.DistinctKindCount)]
         [SerializeField] private EPieceKind kind;   // 셀 기물 종류
-        [ShowIf(nameof(source), EAmountSource.TagCount, EAmountSource.StarTagCount)]
-        [SerializeField] private EPieceTag tag;   // 셀 기물 태그
         [ShowIf(nameof(source), EAmountSource.EnemyStatusCount)]
         [SerializeField] private EStatus status;   // 셀 적 병사에 걸린 상태이상
         [ShowIf(nameof(source), EAmountSource.StarNameCount)]
@@ -28,9 +26,9 @@ namespace CastleSystem
         public EAmountSource Source => source;
         public bool IsCounted => source != EAmountSource.One;                                  // 무언가를 세는지
         public bool IsSwitch => max == 1f || source == EAmountSource.StarAlone;   // 개수가 아니라 켜지고 꺼지기만 하는지
-        private bool IsStarCounted => source is EAmountSource.StarKindCount or EAmountSource.StarTagCount or EAmountSource.StarAttack   // 별 칸에 놓인 기물을 세는지
+        private bool IsStarCounted => source is EAmountSource.StarKindCount or EAmountSource.StarAttack   // 별 칸에 놓인 기물을 세는지
             or EAmountSource.StarNameCount or EAmountSource.StarPrice or EAmountSource.StarPieces;
-        private bool IsDuelOnly => source is EAmountSource.HeldGold or EAmountSource.LostHp or EAmountSource.EventPower or EAmountSource.EventPrice   // 발동할 때만 셀 수 있는지
+        private bool IsDuelOnly => source is EAmountSource.HeldGold or EAmountSource.EventPower   // 발동할 때만 셀 수 있는지
             or EAmountSource.BlastCount or EAmountSource.EnemyStatusCount or EAmountSource.NearbyUnits or EAmountSource.UnitsAlive or EAmountSource.SquadUnits;
 
         /// <summary>능력이 발동할 때 개수를 센다 (대결 중에만 있는 값도 센다).</summary>
@@ -42,12 +40,8 @@ namespace CastleSystem
             {
                 case EAmountSource.HeldGold:
                     return context.Team.Wallet != null ? Convert(context.Team.Wallet.Get(ECurrencyType.Gold)) : 0d;
-                case EAmountSource.LostHp:
-                    return Convert(Math.Max(0d, context.CastleController.Castle.MaxHp - context.CastleController.Castle.Hp));
                 case EAmountSource.EventPower:
                     return Convert(context.Event.Amount);
-                case EAmountSource.EventPrice:
-                    return context.Source != null ? Convert(context.Source.Data.Price) : 0d;
                 case EAmountSource.BlastCount:
                     return Convert(context.Team.BlastCount);
                 case EAmountSource.EnemyStatusCount:
@@ -136,22 +130,16 @@ namespace CastleSystem
             {
                 case EAmountSource.KindCount:
                     return part.Data.Kind == kind ? 1d : 0d;
-                case EAmountSource.TagCount:
-                    return part.Data.HasTag(tag) ? 1d : 0d;
                 case EAmountSource.StarKindCount:
                     return part.Data.Kind == kind && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
-                case EAmountSource.StarTagCount:
-                    return part.Data.HasTag(tag) && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
                 case EAmountSource.PartCount:
-                    return part.Data.IsPlank ? 0d : 1d;
+                    return 1d;
                 case EAmountSource.StarNameCount:
                     return part != owner && !string.IsNullOrEmpty(nameKey) && part.Data.DisplayName.Contains(nameKey) && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
                 case EAmountSource.StarPrice:
                     return part != owner && board.IsInArea(owner, part, ENeighborArea.Star) ? part.Data.Price : 0d;
                 case EAmountSource.StarPieces:
-                    return part != owner && !part.Data.IsPlank && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
-                case EAmountSource.OnTopPieces:
-                    return !part.Data.IsPlank && board.IsInArea(owner, part, ENeighborArea.OnTop) ? 1d : 0d;
+                    return part != owner && board.IsInArea(owner, part, ENeighborArea.Star) ? 1d : 0d;
                 case EAmountSource.StarAttack:
                     return part.Data.Kind == EPieceKind.Turret && part.Data is TurretPieceData turret && board.IsInArea(owner, part, ENeighborArea.Star) ? turret.TurretStats.GetBaseValue(Stats.EStatType.Attack) : 0d;
                 default:
@@ -160,22 +148,18 @@ namespace CastleSystem
         }
 
         /// <summary>무엇마다인지 쓴다.</summary>
-        /// <returns>예: "성의 #방어 하나마다 ", 고정이면 빈 글</returns>
+        /// <returns>예: "★ 포탑당 ", 고정이면 빈 글</returns>
         public string Describe()
         {
             string text = source switch
             {
                 EAmountSource.One => string.Empty,
                 EAmountSource.KindCount => $"{EquipmentText.KindName(kind)}당",
-                EAmountSource.TagCount => $"#{EquipmentText.TagName(tag)}당",
                 EAmountSource.StarKindCount => $"★ {EquipmentText.KindName(kind)}당",
-                EAmountSource.StarTagCount => $"★ #{EquipmentText.TagName(tag)} 있으면",
                 EAmountSource.StarAttack => "★ 포탑 공격력 1당",
                 EAmountSource.Rounds => "지난 판당",
                 EAmountSource.HeldGold => $"가진 골드 {Math.Max(1f, unit):0}당",
-                EAmountSource.LostHp => "잃은 체력만큼",
                 EAmountSource.EventPower => "그 위력만큼",
-                EAmountSource.EventPrice => "그 기물 가격만큼",
                 EAmountSource.BlastCount => "터진 폭발당",
                 EAmountSource.DistinctKindCount => $"이름이 다른 {EquipmentText.KindName(kind)}당",
                 EAmountSource.PartCount => "성의 기물당",
@@ -185,7 +169,6 @@ namespace CastleSystem
                 EAmountSource.SquadUnits => $"이곳 병사 {Math.Max(1f, unit):0}명당",
                 EAmountSource.StarPrice => "★ 기물 가격당",
                 EAmountSource.StarPieces => "★ 기물당",
-                EAmountSource.OnTopPieces => "위에 놓인 기물당",
                 EAmountSource.StarAlone => "★ 기물이 하나뿐이면",
                 _ => $"{StatusStyle.GetName(status)} 걸린 적 병사당",
             };

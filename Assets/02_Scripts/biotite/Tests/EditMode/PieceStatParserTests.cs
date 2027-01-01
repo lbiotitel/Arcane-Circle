@@ -33,7 +33,7 @@ namespace RunSystem.Tests
             Assert.AreEqual(2f, stats.UnitScale);
         }
 
-        // 판자처럼 수치가 없는 글은 모두 null
+        // 수치가 없는 글은 모두 null
         [Test]
         public void Parse_NoNumbers_AllNull()
         {

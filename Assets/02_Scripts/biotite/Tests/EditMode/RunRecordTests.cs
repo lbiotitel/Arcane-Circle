@@ -98,18 +98,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, scope.GetMirroredRotation(rotation));
         }
 
-        // 상점에는 판자가 나오지 않는다
-        [Test]
-        public void Roll_NeverOffersPlank()
-        {
-            RunShop shop = CreateShop(new CurrencyContainer());
-            for (int round = 1; round <= 50; round++)
-            {
-                shop.Roll(round);
-                Assert.IsFalse(shop.Offers.Any(piece => piece != null && piece.IsPlank));
-            }
-        }
-
         // 모든 기물로 오크 덱을 짠 상점을 만든다
         private static RunShop CreateShop(CurrencyContainer wallet)
         {

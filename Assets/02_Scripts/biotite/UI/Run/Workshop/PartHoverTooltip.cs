@@ -28,7 +28,7 @@ namespace UISystem
         /// <param name="part">커서 아래 기물, 없으면 null</param>
         public void Tick(CastleLayout layout, CastleController castleController, PlacedPart part)
         {
-            if (part == null || !HasInfo(part.Data))
+            if (part == null)
             {
                 Hide();
                 return;
@@ -57,14 +57,6 @@ namespace UISystem
             if (tooltip != null && tooltip.IsOpen) Managers.UI.Popup.Close(tooltip);
             tooltip = null;
             hoverPart = null;
-        }
-
-        /// <summary>툴팁에 쓸 것이 있는 기물인지 확인한다 (효과 없는 판자는 뺀다).</summary>
-        /// <param name="data">기물</param>
-        /// <returns>쓸 것이 있는지</returns>
-        private static bool HasInfo(PieceData data)
-        {
-            return !data.IsPlank || data.Passives.Count > 0 || data.Abilities.Count > 0 || data.Stats.Count > 0 || data.RoundGold > 0f;
         }
     }
 }

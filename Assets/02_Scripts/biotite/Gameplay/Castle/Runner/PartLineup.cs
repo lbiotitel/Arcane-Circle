@@ -7,8 +7,7 @@ namespace CastleSystem
     public class PartLineup
     {
         private readonly List<PartBody> parts = new List<PartBody>();
-        public IReadOnlyList<PartBody> All => parts;   // 판자를 뺀 기물의 몸
-        public float FrontSide { get; set; } = -1f;    // 상대가 있는 쪽 (왼쪽 -1, 오른쪽 1)
+        public IReadOnlyList<PartBody> All => parts;   // 기물의 몸
 
         /// <summary>조립이 바뀌면 기물을 바꾼다.</summary>
         /// <param name="bodies">놓인 기물들</param>

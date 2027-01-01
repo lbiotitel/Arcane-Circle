@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성 바닥판: 기본 차대와 판자가 바닥층, 나머지는 바닥 위에 겹치지 않게 놓인다. 어디에 놓을 수 있는지와 무엇이 놓였는지만 안다 (y는 뒤쪽)
+    // 성 바닥판: 기물은 땅 위에 겹치지 않게 놓인다. 어디에 놓을 수 있는지와 무엇이 놓였는지만 안다 (y는 뒤쪽)
     public class CastleBoard
     {
         public const int LAND_LIMIT = 9;   // 성벽 안에 들어가는 땅의 가로·세로 최대 칸 수
@@ -14,7 +14,7 @@ namespace CastleSystem
         public Vector2 LandCenter => Land.center - Vector2.one * 0.5f;              // 땅 한가운데 칸 (소수), 늘 성벽 가운데에 온다
 
         private readonly List<PlacedPart> placed = new List<PlacedPart>();
-        private readonly PlacedPart[,] tops;   // 칸마다 놓인 윗층 기물, 없으면 null
+        private readonly PlacedPart[,] tops;   // 칸마다 놓인 기물, 없으면 null
 
         public EffectBank EffectBank { get; }   // 놓인 기물의 효과를 보관하는 은행, 상대 성과 함께 쓴다
 
@@ -70,11 +70,10 @@ namespace CastleSystem
             EffectBank.Close(part);
         }
 
-        /// <summary>윗층 기물이 차지한 칸을 적는다.</summary>
+        /// <summary>기물이 차지한 칸을 적는다.</summary>
         /// <param name="part">놓은 기물</param>
         private void Cover(PlacedPart part)
         {
-            if (part.Data.IsPlank) return;
             foreach (Vector2Int offset in part.Cells)
             {
                 Vector2Int cell = part.Position + offset;
@@ -146,45 +145,20 @@ namespace CastleSystem
 
         #region 칸 보기
 
-        /// <summary>칸이 기본 차대인지 확인한다.</summary>
+        /// <summary>칸이 땅인지 확인한다.</summary>
         /// <param name="cell">격자 칸</param>
-        /// <returns>차대인지</returns>
-        public bool IsChassis(Vector2Int cell)
+        /// <returns>땅인지</returns>
+        public bool IsDeck(Vector2Int cell)
         {
             return chassis.Contains(cell);
         }
 
-        /// <summary>칸이 바닥(기본 차대나 판자)인지 확인한다.</summary>
-        /// <param name="cell">격자 칸</param>
-        /// <param name="ignore">없는 셈 칠 판자, 없으면 null</param>
-        /// <returns>바닥인지</returns>
-        public bool IsDeck(Vector2Int cell, PlacedPart ignore = null)
-        {
-            if (chassis.Contains(cell)) return true;
-            foreach (PlacedPart part in placed)
-            {
-                if (part != ignore && part.Data.IsPlank && part.Covers(cell)) return true;
-            }
-            return false;
-        }
-
-        /// <summary>칸을 차지한 윗층 기물(판자가 아닌 기물)을 찾는다.</summary>
+        /// <summary>칸을 차지한 기물을 찾는다.</summary>
         /// <param name="cell">격자 칸</param>
         /// <returns>기물, 없으면 null</returns>
         public PlacedPart GetTopAt(Vector2Int cell)
         {
             return InGrid(cell) ? tops[cell.x, cell.y] : null;
-        }
-
-        /// <summary>칸의 윗층 기물, 없으면 그 칸의 판자를 찾는다.</summary>
-        /// <param name="cell">격자 칸</param>
-        /// <returns>기물, 없으면 null</returns>
-        public PlacedPart GetPartAt(Vector2Int cell)
-        {
-            PlacedPart top = GetTopAt(cell);
-            if (top != null) return top;
-            foreach (PlacedPart part in placed) if (part.Covers(cell)) return part;
-            return null;
         }
 
         /// <summary>칸이 격자 안인지 확인한다.</summary>
@@ -199,15 +173,14 @@ namespace CastleSystem
 
         #region 놓을 수 있는지
 
-        /// <summary>그 자리에 놓으면 모든 칸이 바닥 밖인지 확인한다 (놓인 기물을 꺼내려는 것으로 본다).</summary>
+        /// <summary>그 자리에 놓으면 모든 칸이 땅 밖인지 확인한다 (놓인 기물을 꺼내려는 것으로 본다).</summary>
         /// <param name="data">기물</param>
         /// <param name="position">왼쪽 위 칸</param>
         /// <param name="rotation">회전 단계</param>
-        /// <param name="ignore">없는 셈 칠 판자, 없으면 null</param>
-        /// <returns>모두 바닥 밖인지</returns>
-        public bool IsOffDeck(PieceData data, Vector2Int position, int rotation, PlacedPart ignore = null)
+        /// <returns>모두 땅 밖인지</returns>
+        public bool IsOffDeck(PieceData data, Vector2Int position, int rotation)
         {
-            foreach (Vector2Int offset in data.GetCells(rotation)) if (IsDeck(position + offset, ignore)) return false;
+            foreach (Vector2Int offset in data.GetCells(rotation)) if (IsDeck(position + offset)) return false;
             return true;
         }
 
@@ -219,71 +192,14 @@ namespace CastleSystem
         /// <returns>놓을 수 있는지</returns>
         public bool CanPlace(PieceData data, Vector2Int position, int rotation, PlacedPart ignore = null)
         {
-            if (ignore != null && !CanLift(ignore)) return false;
-            bool isTouchingDeck = false;
             foreach (Vector2Int offset in data.GetCells(rotation))
             {
                 Vector2Int cell = position + offset;
-                if (!InGrid(cell)) return false;
-                if (data.IsPlank)
-                {
-                    if (IsDeck(cell, ignore)) return false;
-                    if (TouchesDeck(cell, ignore)) isTouchingDeck = true;
-                    continue;
-                }
-                if (!IsDeck(cell)) return false;
+                if (!InGrid(cell) || !IsDeck(cell)) return false;
                 PlacedPart occupant = GetTopAt(cell);
                 if (occupant != null && occupant != ignore) return false;
             }
-            return !data.IsPlank || isTouchingDeck;
-        }
-
-        /// <summary>기물을 들어 올릴 수 있는지 확인한다. 판자는 위에 기물이 없고, 빼도 바닥이 차대와 이어져 있어야 한다.</summary>
-        /// <param name="part">들 기물</param>
-        /// <returns>들 수 있는지</returns>
-        public bool CanLift(PlacedPart part)
-        {
-            if (!part.Data.IsPlank) return true;
-            foreach (Vector2Int offset in part.Cells)
-            {
-                if (GetTopAt(part.Position + offset) != null) return false;
-            }
-            return StaysConnected(part);
-        }
-
-        /// <summary>칸의 상하좌우에 바닥이 있는지 확인한다.</summary>
-        /// <param name="cell">격자 칸</param>
-        /// <param name="ignore">없는 셈 칠 판자</param>
-        /// <returns>맞닿는지</returns>
-        private bool TouchesDeck(Vector2Int cell, PlacedPart ignore)
-        {
-            return IsDeck(cell + Vector2Int.up, ignore) || IsDeck(cell + Vector2Int.down, ignore) || IsDeck(cell + Vector2Int.left, ignore) || IsDeck(cell + Vector2Int.right, ignore);
-        }
-
-        /// <summary>판자를 빼도 남은 판자가 모두 차대와 이어져 있는지 넓이 우선으로 확인한다.</summary>
-        /// <param name="removed">뺄 판자</param>
-        /// <returns>이어져 있는지</returns>
-        private bool StaysConnected(PlacedPart removed)
-        {
-            HashSet<Vector2Int> deck = new HashSet<Vector2Int>(chassis);
-            foreach (PlacedPart part in placed)
-            {
-                if (part == removed || !part.Data.IsPlank) continue;
-                foreach (Vector2Int offset in part.Cells) deck.Add(part.Position + offset);
-            }
-            HashSet<Vector2Int> reached = new HashSet<Vector2Int>(chassis);
-            Queue<Vector2Int> queue = new Queue<Vector2Int>(chassis);
-            Vector2Int[] steps = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
-            while (queue.Count > 0)
-            {
-                Vector2Int cell = queue.Dequeue();
-                foreach (Vector2Int step in steps)
-                {
-                    Vector2Int next = cell + step;
-                    if (deck.Contains(next) && reached.Add(next)) queue.Enqueue(next);
-                }
-            }
-            return reached.Count == deck.Count;
+            return true;
         }
 
         #endregion
@@ -300,22 +216,20 @@ namespace CastleSystem
             return PieceArea.IsInArea(giver, receiver, area);
         }
 
-        /// <summary>판자를 뺀 기물을 센다.</summary>
+        /// <summary>놓인 기물을 센다.</summary>
         /// <returns>기물 수</returns>
         public int CountPieces()
         {
-            int count = 0;
-            foreach (PlacedPart part in placed) if (!part.Data.IsPlank) count++;
-            return count;
+            return placed.Count;
         }
 
-        /// <summary>그 기물의 별 칸에 놓인 기물을 센다 (판자 제외).</summary>
+        /// <summary>그 기물의 별 칸에 놓인 기물을 센다.</summary>
         /// <param name="owner">별을 가진 기물</param>
         /// <returns>기물 수</returns>
         public int CountStarred(PlacedPart owner)
         {
             int count = 0;
-            foreach (PlacedPart part in placed) if (!part.Data.IsPlank && IsInArea(owner, part, ENeighborArea.Star)) count++;
+            foreach (PlacedPart part in placed) if (IsInArea(owner, part, ENeighborArea.Star)) count++;
             return count;
         }
 

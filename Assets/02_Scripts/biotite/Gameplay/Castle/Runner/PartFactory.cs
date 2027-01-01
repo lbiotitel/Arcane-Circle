@@ -17,7 +17,7 @@ namespace CastleSystem
         }
 
         /// <summary>기물 모형과 몸을 만든다.</summary>
-        /// <param name="part">놓인 기물 (판자 제외)</param>
+        /// <param name="part">놓인 기물</param>
         /// <param name="parent">부모</param>
         /// <param name="position">차지 칸 가운데의 로컬 위치 (바닥 높이)</param>
         /// <returns>만든 기물의 몸</returns>
@@ -28,7 +28,7 @@ namespace CastleSystem
             root.localPosition = position;
             PartBody body = root.gameObject.AddComponent<PartBody>();
             root.gameObject.layer = owner.gameObject.layer;
-            body.Init(part, SpawnModel(part, root), owner.Layout.EffectBank, owner.Castle);
+            body.Init(part, SpawnModel(part, root), owner.Layout.EffectBank, owner.Army.Health);
             body.SetAction(part.Data.CreateAction(body, owner));
             PartStatusIcons.Create(body);
             PartStatusVfx.Create(body);

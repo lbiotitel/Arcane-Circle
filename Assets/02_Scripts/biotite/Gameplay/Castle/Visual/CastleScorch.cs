@@ -14,7 +14,7 @@ namespace CastleSystem
         private float shown = 1f;   // 지금 칠한 밝기
 
         /// <summary>새로 만든 기물의 렌더러와 원래 색을 모은다.</summary>
-        /// <param name="pieces">판자를 뺀 기물</param>
+        /// <param name="pieces">기물</param>
         public void Track(IReadOnlyList<PartBody> pieces)
         {
             renderers.Clear();

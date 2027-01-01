@@ -297,7 +297,7 @@ namespace Sim
             {
                 for (int y = 0; y < layout.GridSize.y; y++)
                 {
-                    if (layout.Board.IsChassis(new Vector2Int(x, y)))
+                    if (layout.Board.IsDeck(new Vector2Int(x, y)))
                     {
                         chassis.Add(new Vector2Int(x, y));
                     }

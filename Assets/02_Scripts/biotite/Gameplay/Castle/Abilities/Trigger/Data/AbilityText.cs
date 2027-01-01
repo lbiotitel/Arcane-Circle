@@ -6,6 +6,8 @@ namespace CastleSystem
     public static class AbilityText
     {
         private const string SOURCE_OBJECT = "그 기물을 ";   // 받는 쪽에서는 빼는 대상 글
+        public const string ARMY = "우리 병사들 ";        // 부대가 나눠 받는 효과의 대상 글
+
         #region 능력 한 줄
 
         /// <summary>능력 한 줄을 쓴다.</summary>
@@ -40,7 +42,7 @@ namespace CastleSystem
         public static string ReceivedLine(TriggerAbility ability, EffectAccount giver)
         {
             List<string> lines = new List<string>();
-            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsTargetShown) lines.Add(WithValue(effect.Line(giver.Power).Replace(SOURCE_OBJECT, string.Empty), effect, giver.Power, giver.Part));
+            foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.IsTargetShown) lines.Add(WithValue($"{(IsForArmy(ability, effect) ? ARMY : string.Empty)}{effect.Line(giver.Power).Replace(SOURCE_OBJECT, string.Empty)}", effect, giver.Power, giver.Part));
             if (lines.Count == 0) return string.Empty;
             return $"{Condition(ability, giver)}: {ability.Condition.Describe()}{string.Join(", ", lines)}{Limit(ability)}";
         }
@@ -81,6 +83,7 @@ namespace CastleSystem
             };
             string part = $"{(isAll && !isFiltered ? "우리 " : source)}{PartFilter.Describe(ability.TriggerKinds, ability.TriggerTags)} ";
             string who = isSelf ? string.Empty : part;
+            string army = isAll && !isFiltered ? ARMY : who;   // 체력과 보호막은 병사들이 갖는다
             string units = $"{(isSelf ? "이곳 " : source)}{(ability.IsStatusFiltered ? $"{StatusStyle.GetName(ability.TriggerStatus)} 걸린 " : string.Empty)}병사";
             string status = ability.IsStatusFiltered ? StatusStyle.GetName(ability.TriggerStatus) : "상태이상";
             switch (ability.Trigger)
@@ -112,16 +115,12 @@ namespace CastleSystem
                     return $"{who}능력 발동{times}";
                 case ETrigger.Healed:
                     return $"체력 회복{times}";
-                case ETrigger.SquadOut:
-                    return $"{(isSelf ? string.Empty : isFiltered ? part : source)}부대 출전{times}";
                 case ETrigger.UnitSpawned:
                     return $"{units} 등장{times}";
                 case ETrigger.UnitRevived:
                     return $"{units} 되살아남{times}";
-                case ETrigger.ChampionWon:
-                    return "투사 승리";
                 case ETrigger.Shielded:
-                    return $"{who}보호막 {every:0} 획득";
+                    return $"{army}보호막 {every:0} 획득";
                 case ETrigger.Evaded:
                     return $"{who}회피{times}";
                 case ETrigger.HpStep:
@@ -129,9 +128,9 @@ namespace CastleSystem
                 case ETrigger.Leeched:
                     return ability.IsAmountBased ? $"흡혈 {every:0} 회복" : $"흡혈{times}";
                 case ETrigger.Restored:
-                    return ability.IsAmountBased ? $"{who}체력 {every:0} 회복" : $"{who}체력 회복{times}";
+                    return ability.IsAmountBased ? $"{army}체력 {every:0} 회복" : $"{army}체력 회복{times}";
                 case ETrigger.Drained:
-                    return ability.IsAmountBased ? $"{who}효과로 체력 {every:0} 손실" : $"{who}효과로 체력 손실{times}";
+                    return ability.IsAmountBased ? $"{army}효과로 체력 {every:0} 손실" : $"{army}효과로 체력 손실{times}";
                 case ETrigger.UnitTick:
                     return $"{(isSelf ? "이곳 " : $"{part.TrimEnd()}의 ")}병사마다 {every:0.#}초마다";
                 case ETrigger.UnitHalved:
@@ -204,9 +203,18 @@ namespace CastleSystem
         /// <returns>예: "★ 포탑 공격력 +5%"</returns>
         private static string EffectText(TriggerAbility ability, TriggerEffect effect, PieceData owner, double power)
         {
-            string target = effect.IsTargetShown ? TargetText(ability) : string.Empty;
+            string target = IsForArmy(ability, effect) ? ARMY : effect.IsTargetShown ? TargetText(ability) : string.Empty;
             string attacker = effect.IsOpponentTargeted && (ability.Trigger == ETrigger.Struck || ability.Trigger == ETrigger.ThornsDealt) ? "공격자에게 " : string.Empty;
             return $"{target}{effect.CountText}{attacker}{effect.Short(power)}";
+        }
+
+        /// <summary>병사를 고르지 않아 우리 병사들이 나눠 받는 효과인지 확인한다.</summary>
+        /// <param name="ability">능력</param>
+        /// <param name="effect">효과</param>
+        /// <returns>우리 병사들이 나눠 받는지</returns>
+        private static bool IsForArmy(TriggerAbility ability, TriggerEffect effect)
+        {
+            return effect.IsArmyShared && !ability.IsUnitTargeted;
         }
 
         /// <summary>효과를 받는 기물을 쓴다.</summary>

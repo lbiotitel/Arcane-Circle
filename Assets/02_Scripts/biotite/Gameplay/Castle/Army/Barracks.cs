@@ -15,8 +15,6 @@ namespace CastleSystem
         private readonly PlacedPart part;
         private readonly Transform building;   // 막사 기물 루트
         private readonly UnitArmy army;      // 병사를 만들고 치우는 부대
-        private readonly Castle castle;          // 이 막사가 놓인 성
-        private readonly TriggerEventQueue triggerEventQueue;    // 부대를 부른 것을 알릴 사건 줄
 
         public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
         private readonly object bonusSource = new object();
@@ -38,8 +36,6 @@ namespace CastleSystem
             part = body.Part;
             building = body.transform;
             army = owner.Army;
-            castle = owner.Castle;
-            triggerEventQueue = owner.TriggerEventQueue;
         }
 
         /// <summary>싸우는 동안만 지원군을 보내고, 바뀔 때마다 간격을 처음부터 잰다.</summary>
@@ -96,14 +92,12 @@ namespace CastleSystem
             BarracksPieceData piece = body.EffectAccount.UnitPiece;
             army.AddSquad(part, piece.UnitData, UnitBonusStats, CountSquad(piece, body.EffectAccount));
             PlaySpawn();
-            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadOut, castle.Side, part, building.position));
         }
 
         /// <summary>이 막사의 병사 모두가 기다리지 않고 더 때리게 한다.</summary>
         /// <param name="count">더 때릴 횟수</param>
         /// <param name="multiplier">그 공격의 피해 배율</param>
-        /// <param name="wait">늦출 시간, 병사는 저마다 닿을 때 때려 쓰지 않는다</param>
-        public void Activate(int count, double multiplier, float wait)
+        public void Activate(int count, double multiplier)
         {
             foreach (Unit unit in army.Alive)
             {

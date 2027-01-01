@@ -322,11 +322,11 @@ namespace PieceEditor
                 for (int x = 0; x < grid.x; x++)
                 {
                     Vector2Int cell = new Vector2Int(x, y);
-                    Color color = layout.Board.IsChassis(cell) ? new Color(0.42f, 0.32f, 0.22f) : layout.Board.IsDeck(cell) ? new Color(0.55f, 0.43f, 0.28f) : new Color(0.17f, 0.17f, 0.19f);
+                    Color color = layout.Board.IsDeck(cell) ? new Color(0.42f, 0.32f, 0.22f) : new Color(0.17f, 0.17f, 0.19f);
                     EditorGUI.DrawRect(CellRect(board, cell), color);
                 }
             }
-            foreach (PlacedPart part in layout.Placed) if (!part.Data.IsPlank) DrawPart(board, part);
+            foreach (PlacedPart part in layout.Placed) DrawPart(board, part);
             Event current = Event.current;
             if (!board.Contains(current.mousePosition)) return;
             Vector2Int pointed = Vector2Int.FloorToInt((current.mousePosition - board.position) / CELL);
@@ -379,7 +379,7 @@ namespace PieceEditor
         /// <param name="button">마우스 버튼 번호</param>
         private void HandleClick(Vector2Int cell, int button)
         {
-            PlacedPart target = layout.Board.GetPartAt(cell);
+            PlacedPart target = layout.Board.GetTopAt(cell);
             if (button == 1)
             {
                 if (target != null && layout.TryUninstall(target))

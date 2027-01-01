@@ -145,7 +145,7 @@ namespace Sim
             IReadOnlyList<PieceData> offers = context.Shop.Offers;
             for (int i = 0; i < offers.Count; i++)
             {
-                if (offers[i] != null && offers[i].Kind != EPieceKind.Plank && !eval.TryBestSpot(scratch, offers[i], round, out _, out _, out _))
+                if (offers[i] != null && !eval.TryBestSpot(scratch, offers[i], round, out _, out _, out _))
                 {
                     blocked.Add(i);
                 }
@@ -186,7 +186,7 @@ namespace Sim
             return best;
         }
 
-        /// <summary>뺐을 때 점수가 가장 적게 떨어지는 기물을 고른다 (판자·타워·들 수 없는 기물 제외).</summary>
+        /// <summary>뺐을 때 점수가 가장 적게 떨어지는 기물을 고른다 (타워 제외).</summary>
         /// <param name="scratch">복사본 배치</param>
         /// <param name="round">지금 판</param>
         /// <param name="current">지금 점수</param>
@@ -196,7 +196,7 @@ namespace Sim
             List<(PlacedPart part, double loss)> losses = new List<(PlacedPart part, double loss)>();
             foreach (PlacedPart part in new List<PlacedPart>(scratch.Placed))
             {
-                if (part.Data.Kind == EPieceKind.Plank || part.Data.IsTower || !scratch.Board.CanLift(part))
+                if (part.Data.IsTower)
                 {
                     continue;
                 }
@@ -269,10 +269,6 @@ namespace Sim
         {
             foreach (PlacedPart part in new List<PlacedPart>(scratch.Placed))
             {
-                if (part.Data.Kind == EPieceKind.Plank || !scratch.Board.CanLift(part))
-                {
-                    continue;
-                }
                 PlacedPart real = FindTwin(context.Layout, part);
                 if (real == null || !eval.TryBetterSpot(scratch, part, round, out Vector2Int position, out int rotation, out _))
                 {

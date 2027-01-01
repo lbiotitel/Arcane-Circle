@@ -11,7 +11,7 @@ namespace CastleSystem
         public EDuelSide Side { get; }
         public CastleLayout Layout { get; }
         public CastleController CastleController { get; }                 // 성 모형, 테스트처럼 모형 없이 돌리면 null
-        public IReadOnlyList<PartBody> Bodies { get; }   // 판자를 뺀 기물의 몸
+        public IReadOnlyList<PartBody> Bodies { get; }   // 기물의 몸
         public IReadOnlyList<TriggerAbility> Traits { get; }
         public CurrencyContainer Wallet { get; }          // 적은 지갑이 없어 null
         public int BlastCount { get; set; }               // 이번 대결에서 터진 폭발 수
@@ -65,7 +65,7 @@ namespace CastleSystem
         public double SumStat(EStatType type)
         {
             double sum = 0d;
-            foreach (PlacedPart part in Layout.Placed) if (!part.Data.IsPlank) sum += Layout.EffectBank.Of(part).Get(type);
+            foreach (PlacedPart part in Layout.Placed) sum += Layout.EffectBank.Of(part).Get(type);
             return sum;
         }
 
@@ -75,7 +75,7 @@ namespace CastleSystem
         public double MaxStat(EStatType type)
         {
             double best = 0d;
-            foreach (PlacedPart part in Layout.Placed) if (!part.Data.IsPlank) best = Math.Max(best, Layout.EffectBank.Of(part).Get(type));
+            foreach (PlacedPart part in Layout.Placed) best = Math.Max(best, Layout.EffectBank.Of(part).Get(type));
             return best;
         }
 

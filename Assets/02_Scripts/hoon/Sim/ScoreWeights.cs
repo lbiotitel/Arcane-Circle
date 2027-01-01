@@ -11,7 +11,7 @@ namespace Sim
         [SerializeField] private float fusion = 1.5f;      // 맞닿은 합체 짝 하나
         [SerializeField] private float economy = 0.8f;     // 남은 판에 받을 골드 1
         [SerializeField] private float space = 1f;         // 빈 바닥 칸 하나 (spaceCap칸까지만)
-        [SerializeField] private int spaceCap = 6;         // 이만큼 넘게 빈 칸은 값이 없다 (꽉 찰 때만 판자를 산다)
+        [SerializeField] private int spaceCap = 6;         // 이만큼 넘게 빈 칸은 값이 없다
         [SerializeField] private float rerollBelow = 0.6f; // 가장 좋은 행동이 골드 1당 이만큼도 안 오르면 다시 뽑는다
 
         public float Link => link;

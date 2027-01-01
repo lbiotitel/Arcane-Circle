@@ -82,8 +82,8 @@ namespace CastleSystem
         /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
         public void AppendUnitTo(List<StatModifier> result)
         {
-            foreach (StatModifier boost in runBoosts) if (StatRoute.BoostReachesUnit(boost.Type)) result.Add(boost);
-            foreach (DuelBoost boost in duelBoosts) if (boost.Receiver != EStatReceiver.Piece || StatRoute.BoostReachesUnit(boost.Stat.Type)) result.Add(boost.Stat);
+            foreach (StatModifier boost in runBoosts) if (!StatRoute.StaysOnPiece(boost.Type)) result.Add(boost);
+            foreach (DuelBoost boost in duelBoosts) if (boost.Receiver != EStatReceiver.Piece || !StatRoute.StaysOnPiece(boost.Stat.Type)) result.Add(boost.Stat);
         }
 
         /// <summary>같은 효과가 지금까지 쌓은 값을 구한다.</summary>

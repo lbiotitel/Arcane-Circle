@@ -36,14 +36,6 @@ namespace CastleSystem
             MaxHp = maxHp;
         }
 
-        /// <summary>잃은 만큼은 그대로 두고 최대 체력을 바꾼다, 부서진 성벽은 되살아나지 않는다.</summary>
-        /// <param name="maxHp">새 최대 체력</param>
-        public void Resize(double maxHp)
-        {
-            if (!IsBroken) Hp = Math.Max(1d, Hp + maxHp - MaxHp);
-            MaxHp = maxHp;
-        }
-
         /// <summary>체력을 잃고, 처음으로 10%씩 더 줄어든 만큼 알린다.</summary>
         /// <param name="amount">잃을 양</param>
         public void Lose(double amount)

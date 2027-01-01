@@ -189,12 +189,10 @@ namespace CastleSystem
         /// <summary>노릴 적이 있으면 이어 쏜다.</summary>
         /// <param name="count">쏠 횟수</param>
         /// <param name="multiplier">피해 배율</param>
-        /// <param name="wait">첫 발을 늦출 시간 (초)</param>
-        public void Activate(int count, double multiplier, float wait)
+        public void Activate(int count, double multiplier)
         {
             ITargetable target = IsBlocked() ? null : FindTarget();
             if (target == null) return;
-            extraWait = Mathf.Max(extraWait, wait);
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);

@@ -49,7 +49,7 @@ namespace OnlineSystem
         {
             for (int i = 1; i + ENTRY_SIZE <= numbers.Count; i += ENTRY_SIZE)
             {
-                PlacedPart part = layout.Board.GetPartAt(new Vector2Int(numbers[i], numbers[i + 1]));
+                PlacedPart part = layout.Board.GetTopAt(new Vector2Int(numbers[i], numbers[i + 1]));
                 if (part == null) continue;
                 tally.Add(part, numbers[i + 2], false);
                 tally.Add(part, numbers[i + 3], true);

@@ -99,7 +99,7 @@ namespace UISystem
         /// <inheritdoc/>
         public PlacedPart FindHovered()
         {
-            return zone == EZone.Board ? layout.Board.GetPartAt(cell) : null;
+            return zone == EZone.Board ? layout.Board.GetTopAt(cell) : null;
         }
 
         /// <inheritdoc/>
@@ -231,8 +231,8 @@ namespace UISystem
             }
             Vector2Int step = ToGridStep(direction);
             Vector2Int target = cell + step;
-            bool isPiece = hovered != null && !hovered.Data.IsPlank;   // 큰 기물은 한 번에 지나간다
-            while (isPiece && IsInGrid(target) && layout.Board.GetPartAt(target) == hovered) target += step;
+            bool isPiece = hovered != null;   // 큰 기물은 한 번에 지나간다
+            while (isPiece && IsInGrid(target) && layout.Board.GetTopAt(target) == hovered) target += step;
             if (IsInGrid(target)) cell = target;
         }
 

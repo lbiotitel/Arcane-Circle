@@ -32,18 +32,16 @@ namespace CastleSystem
             if (area == ENeighborArea.All) return true;
             if (area == ENeighborArea.Self || giver == receiver) return area == ENeighborArea.Self && giver == receiver;
             IReadOnlyList<Vector2Int> cells = receiver.Cells;
-            for (int i = 0; i < cells.Count; i++) if (ReachesCell(giver, receiver.Position + cells[i], area)) return true;   // foreach는 부를 때마다 메모리를 써서 for로 돈다
+            for (int i = 0; i < cells.Count; i++) if (ReachesCell(giver, receiver.Position + cells[i])) return true;   // foreach는 부를 때마다 메모리를 써서 for로 돈다
             return false;
         }
 
-        /// <summary>칸이 준 기물의 보너스 범위 안에 있는지 확인한다.</summary>
+        /// <summary>칸이 준 기물의 별 칸인지 확인한다.</summary>
         /// <param name="giver">보너스를 주는 기물</param>
         /// <param name="cell">격자 칸</param>
-        /// <param name="area">범위 (별 칸이나 위에 놓인 기물)</param>
-        /// <returns>범위 안인지</returns>
-        private static bool ReachesCell(PlacedPart giver, Vector2Int cell, ENeighborArea area)
+        /// <returns>별 칸인지</returns>
+        private static bool ReachesCell(PlacedPart giver, Vector2Int cell)
         {
-            if (area == ENeighborArea.OnTop) return giver.Covers(cell);
             IReadOnlyList<Vector2Int> stars = giver.Stars;
             for (int i = 0; i < stars.Count; i++) if (giver.Position + stars[i] == cell) return true;
             return false;

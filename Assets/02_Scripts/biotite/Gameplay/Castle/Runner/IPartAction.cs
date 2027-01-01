@@ -19,8 +19,7 @@ namespace CastleSystem
         /// <summary>기다리지 않고 바로 행동한다.</summary>
         /// <param name="count">횟수</param>
         /// <param name="multiplier">피해 배율 (피해를 주는 행동만)</param>
-        /// <param name="wait">첫 행동을 늦출 시간 (초)</param>
-        public void Activate(int count, double multiplier, float wait);
+        public void Activate(int count, double multiplier);
 
         /// <summary>강화나 이웃 보너스가 바뀐 뒤 행동에 쓰는 스탯을 다시 건다.</summary>
         public void RefreshStats();

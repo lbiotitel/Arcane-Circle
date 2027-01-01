@@ -3,11 +3,13 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 사건에서 준 피해만큼 성의 체력을 회복한다 (흡혈)
+    // 사건에서 준 피해만큼 우리 병사들의 체력을 회복한다 (흡혈)
     [Serializable]
     public class LifestealEffect : TriggerEffect
     {
         [SerializeField, Min(0f)] private float ratio = 1f;   // 준 피해에 곱할 회복 비율
+
+        public override bool IsArmyShared => true;
 
         /// <summary>준 피해만큼 회복하고 흡혈·회복 사건을 알린다.</summary>
         /// <param name="context">발동 정보</param>
@@ -17,7 +19,7 @@ namespace CastleSystem
             if (amount <= 0d) return;
             PartBody body = context.OwnerBody;
             if (body == null) return;
-            double healed = context.CastleController.Castle.Heal(body, amount);
+            double healed = context.CastleController.Army.Health.Heal(body, amount);
             if (healed <= 0d) return;
             context.EnqueueEvent(ETrigger.Leeched, context.Position, amount: healed);
             context.EnqueueEvent(ETrigger.Healed, context.Position);

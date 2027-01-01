@@ -68,7 +68,6 @@ namespace CastleSystem
         {
             return kind switch
             {
-                EPieceKind.Plank => "판자",
                 EPieceKind.Turret => "포탑",
                 EPieceKind.Armor => "장갑",
                 EPieceKind.Engine => "엔진",
@@ -114,7 +113,6 @@ namespace CastleSystem
             return area switch
             {
                 ENeighborArea.All => "모든",
-                ENeighborArea.OnTop => "위에 놓인",
                 ENeighborArea.Enemies => "모든 적",
                 _ => "★",
             };
@@ -192,13 +190,12 @@ namespace CastleSystem
             return text.ToString();
         }
 
-        /// <summary>매 판 얻는 골드 한 줄을 쓴다.</summary>
+        /// <summary>기물이 골드를 주는 때를 쓴다.</summary>
         /// <param name="data">기물</param>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>한 줄 문구</returns>
-        public static string GoldLine(PieceData data, double scale)
+        /// <returns>예: "매 판", "2판마다", "매 판 (이긴 대결만)"</returns>
+        public static string GoldWhen(PieceData data)
         {
-            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")} 골드 +{data.RoundGold * scale:0}{(data.IsGoldOnWin ? " (이긴 대결만)" : string.Empty)}";
+            return $"{(data.GoldEvery > 1 ? $"{data.GoldEvery}판마다" : "매 판")}{(data.IsGoldOnWin ? " (이긴 대결만)" : string.Empty)}";
         }
 
         /// <summary>포탑 기물의 공격력·초당 공격·사거리를 한 줄로 만든다.</summary>
@@ -227,7 +224,7 @@ namespace CastleSystem
                     break;
             }
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
-            if (data.RoundGold > 0f) text.Append($"\n{GoldLine(data, 1d)}");
+            if (data.RoundGold > 0f) text.Append($"\n{GoldWhen(data)} 골드 +{data.RoundGold:0}");
             foreach (PassiveAbility passive in data.AllPassives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
             foreach (TriggerAbility ability in data.AllAbilities) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();

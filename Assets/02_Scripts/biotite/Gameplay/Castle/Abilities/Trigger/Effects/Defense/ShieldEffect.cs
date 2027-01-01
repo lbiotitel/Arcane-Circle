@@ -10,6 +10,7 @@ namespace CastleSystem
         [SerializeField, Min(0f)] private double amount = 10d;   // 줄 보호막 양, 병사에게 줄 때는 최대 체력 비율 (개수를 곱하면 하나마다의 양)
 
         public override bool IsTargetShown => true;
+        public override bool IsArmyShared => true;
         public override EBlessing Blessing => EBlessing.Shield;
 
         /// <summary>보호막을 준다.</summary>

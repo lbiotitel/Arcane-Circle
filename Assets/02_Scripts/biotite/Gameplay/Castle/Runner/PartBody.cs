@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성에 놓인 기물 하나의 몸: 상태이상을 들고, 기물의 효과로 회복하거나 잃는 체력을 성에 넘긴다 (기물은 맞지 않는다)
+    // 성에 놓인 기물 하나의 몸: 상태이상을 들고, 기물의 효과로 회복하거나 잃는 체력을 부대에 넘긴다 (기물은 맞지 않는다)
     public class PartBody : MonoBehaviour, IStatusTarget
     {
         private const float AIM_HEIGHT = 0.45f;    // 바닥에서 노릴 지점까지 높이 (m)
@@ -21,10 +21,12 @@ namespace CastleSystem
         public EffectBank EffectBank { get; private set; }              // 두 성의 효과를 보관하는 은행
         public EffectAccount EffectAccount => EffectBank.Of(Part);      // 이 기물의 효과 통장
         public StatBoosts Boosts => EffectAccount.StatBoosts;
-        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed) * castle.Haste;   // 하는 일의 지금 속도 배율 (받은 속도 × 둔화·기절 × 길어진 대결의 가속)
+        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed) * DuelHaste;   // 하는 일의 지금 속도 배율 (받은 속도 × 둔화·기절 × 길어진 대결의 가속)
 
-        private Castle castle;                          // 회복과 보호막을 부대에 나눠 줄 성
-        public double MaxHp => castle.ArmyHp;           // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준
+        public double DuelHaste { get; set; } = 1d;     // 대결이 길어질수록 커지는 속도 배율, 처음에는 1이다
+
+        private ArmyHealth armyHealth;                  // 회복·보호막·대가를 나눌 부대의 체력
+        public double MaxHp => armyHealth.StartHp;      // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준
 
         private Transform aimPoint;                    // 상대가 노릴 지점
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
@@ -41,13 +43,13 @@ namespace CastleSystem
         /// <param name="part">놓인 기물</param>
         /// <param name="model">기물 모형</param>
         /// <param name="effectBank">효과 은행</param>
-        /// <param name="castle">이 기물이 놓인 성</param>
-        public void Init(PlacedPart part, Transform model, EffectBank effectBank, Castle castle)
+        /// <param name="armyHealth">이 성 부대의 체력</param>
+        public void Init(PlacedPart part, Transform model, EffectBank effectBank, ArmyHealth armyHealth)
         {
             Part = part;
             Model = model;
             EffectBank = effectBank;
-            this.castle = castle;
+            this.armyHealth = armyHealth;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
             statusStats = new StatusStatApplier(Status, Stats);
             Vector2 size = (Vector2)part.Size * CastleGrid.CELL_SIZE;
@@ -106,10 +108,9 @@ namespace CastleSystem
         /// <summary>행동이 있는 기물이면 바로 행동하게 한다.</summary>
         /// <param name="count">횟수</param>
         /// <param name="multiplier">포탑 피해 배율</param>
-        /// <param name="wait">늦출 시간 (초)</param>
-        public void Activate(int count, double multiplier, float wait = 0f)
+        public void Activate(int count, double multiplier)
         {
-            PartAction?.Activate(count, multiplier, wait);
+            PartAction?.Activate(count, multiplier);
         }
 
         #endregion
@@ -120,21 +121,21 @@ namespace CastleSystem
         /// <param name="amount">잃을 양</param>
         public void Lose(double amount)
         {
-            castle.Pay(this, amount);
+            armyHealth.Pay(this, amount);
         }
 
         /// <summary>부대의 체력을 회복한다.</summary>
         /// <param name="amount">회복할 양</param>
         public void Heal(double amount)
         {
-            castle.Heal(this, amount);
+            armyHealth.Heal(this, amount);
         }
 
         /// <summary>부대가 보호막을 얻는다.</summary>
         /// <param name="amount">얻을 양</param>
         public void AddShield(double amount)
         {
-            castle.AddShield(this, amount);
+            armyHealth.AddShield(this, amount);
         }
 
         #endregion

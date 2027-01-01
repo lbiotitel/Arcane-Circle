@@ -251,7 +251,7 @@ namespace CastleSystem
         private void ShowFired(TriggerInstance triggerInstance, TriggerEvent triggerEvent)
         {
             CastleController castleController = triggerInstance.Team.CastleController;
-            PartBody body = castleController != null ? castleController.FindBody(triggerInstance.Owner) : null;   // 판자는 몸이 없다
+            PartBody body = castleController != null ? castleController.FindBody(triggerInstance.Owner) : null;   // 칙령은 몸이 없다
             if (body != null && triggerEvent.Trigger != ETrigger.Hit) CastleAnimationController.PlayTrigger(body);
             OnFired?.Invoke(triggerInstance.Team.Side, triggerInstance.Owner, triggerInstance.Ability);
         }
@@ -292,8 +292,7 @@ namespace CastleSystem
         /// <returns>기물, 없으면 null</returns>
         private static PlacedPart FindAnchor(CastleLayout layout)
         {
-            foreach (PlacedPart part in layout.Placed) if (!part.Data.IsPlank) return part;
-            return null;
+            return layout.Placed.Count > 0 ? layout.Placed[0] : null;
         }
 
         #endregion

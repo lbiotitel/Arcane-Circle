@@ -42,7 +42,7 @@ namespace OnlineSystem
             this.context = context;
             hoverTooltip = new PartHoverTooltip(board, hoverDelay);
             TriggerEventQueue queue = new TriggerEventQueue();
-            homeController.Castle.Init();
+            homeController.ClearParts();
             homeController.Init(queue, EDuelSide.Player);
             duel.Init(homeController, homeController.Castle, context.FactionOf(context.Faction), context.Map, new CurrencyContainer(), queue);
             duel.OnDecided += Finish;
@@ -70,7 +70,7 @@ namespace OnlineSystem
         public void ShowCastle(CastleSnapshot castle, bool isNew)
         {
             shown = CreateLayout(castle, new EffectBank());
-            duel.Raise(shown, context.FactionOf(castle.Faction));
+            duel.Raise(shown, context.FactionOf(castle.Faction), castle.Round);
             board.Watch(shown);
             if (!isNew) return;
             duel.PlayEnemyRise();
@@ -118,8 +118,8 @@ namespace OnlineSystem
             StopDuel();
             SetMineVisible(false);
             EffectBank bank = new EffectBank();
-            RaiseHome(CreateLayout(left, bank), context.FactionOf(left.Faction));
-            duel.Raise(CreateLayout(right, bank), context.FactionOf(right.Faction));
+            RaiseHome(CreateLayout(left, bank), context.FactionOf(left.Faction), left.Round);
+            duel.Raise(CreateLayout(right, bank), context.FactionOf(right.Faction), left.Round);
             context.ClockUI.Show(duel);
             context.Camera.SetDuelView(duel);
             homeController.PlayRise();
@@ -153,11 +153,12 @@ namespace OnlineSystem
         /// <summary>왼쪽 성을 배치대로 세우고 스탯을 처음부터 다시 건다.</summary>
         /// <param name="layout">조립 모델</param>
         /// <param name="faction">종족</param>
-        private void RaiseHome(CastleLayout layout, FactionData faction)
+        /// <param name="round">판 번호</param>
+        private void RaiseHome(CastleLayout layout, FactionData faction, int round)
         {
-            Castle castle = homeController.Castle;
             homeController.gameObject.SetActive(true);
-            castle.Init();
+            homeController.Castle.WallHp = context.Map.WallHp(round);
+            homeController.ClearParts();
             homeController.SetFaction(faction);
             homeController.Rebuild(layout, duel.EnemySide, duel.PlayerSide, false);
             homeController.CombatStats.RefreshActions();

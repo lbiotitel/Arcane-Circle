@@ -12,6 +12,7 @@ namespace CastleSystem
         [SerializeField, Range(-1f, 1f)] private float ratio;   // 최대 체력 비율로 채울 양, 음수면 대가로 잃는다
 
         public override bool IsTargetShown => true;
+        public override bool IsArmyShared => true;
         public override EBlessing Blessing => amount < 0f || ratio < 0f ? EBlessing.Cost : EBlessing.Power;
 
         /// <summary>대상의 체력을 바꾸고, 성을 채웠거나 양으로 채웠으면 회복했다고 알린다 (병사만 비율로 채운 것은 세지 않는다).</summary>

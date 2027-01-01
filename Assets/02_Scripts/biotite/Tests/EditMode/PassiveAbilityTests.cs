@@ -44,7 +44,7 @@ namespace RunSystem.Tests
         }
 
         // 받는 쪽에 따라 막사 건물과 병사에게 나뉘어 간다
-        [TestCase(EStatReceiver.Piece, EStatType.MaxHp, 1, 0)]
+        [TestCase(EStatReceiver.Piece, EStatType.MaxHp, 1, 1)]
         [TestCase(EStatReceiver.Unit, EStatType.MaxHp, 0, 1)]
         [TestCase(EStatReceiver.Both, EStatType.MaxHp, 1, 1)]
         [TestCase(EStatReceiver.Piece, EStatType.Evasion, 1, 0)]
@@ -71,7 +71,6 @@ namespace RunSystem.Tests
         [TestCase(EAttackCondition.HasStatus, EStatus.Burn, 1, EStatus.Slow, 0d)]
         [TestCase(EAttackCondition.StatusKinds, EStatus.Burn, 1, EStatus.Slow, 0.3d)]
         [TestCase(EAttackCondition.StatusKinds, EStatus.Burn, 2, EStatus.Slow, 0d)]
-        [TestCase(EAttackCondition.Shielded, EStatus.Burn, 1, EStatus.Slow, 0d)]
         [TestCase(EAttackCondition.Unhurt, EStatus.Burn, 1, EStatus.Slow, 0d)]
         [TestCase(EAttackCondition.Healthier, EStatus.Burn, 1, EStatus.Slow, 0d)]
         public void AttackBonus_ModifyShot_OnlyWhenTargetMatches(EAttackCondition kind, EStatus wanted, int count, EStatus given, double expected)
@@ -455,18 +454,7 @@ namespace RunSystem.Tests
             PartBody body = item.AddComponent<PartBody>();
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, new PlacedPart(Piece(), Vector2Int.zero, 0));
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
-            SetField(body, "castle", NewCastle());
             return body;
-        }
-
-        // 기물이 없는 성을 만든다
-        private Castle NewCastle()
-        {
-            GameObject item = new GameObject("Castle");
-            created.Add(item);
-            Castle castle = item.AddComponent<Castle>();
-            castle.Refill(0d);
-            return castle;
         }
 
         // 한 칸 기물을 만든다

@@ -13,8 +13,7 @@ namespace CastleSystem
         Target,         // 맞은 대상 (맞았을 때면 공격자)
         EnemyFront,     // 적 앞줄 병사
         EnemyTurrets,   // 모든 적 포탑
-        EnemyAll,       // 모든 적 기물
-        Source,         // 사건을 일으킨 기물 (적 기물이 발동했을 때 그 기물)
+        Source = 4,     // 사건을 일으킨 기물 (적 기물이 발동했을 때 그 기물)
         EnemyPicked,    // 기준으로 고른 적 기물 하나
         EnemyUnit,      // 맞은 적 병사, 없으면 무작위 적 병사 하나
         Receivers,      // 능력이 고른 병사나 기물
@@ -60,10 +59,9 @@ namespace CastleSystem
             else if (place == EStatusPlace.Receivers) targets.AddRange(context.Receivers);
             else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Army.FindFrontUnits());
             else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
-            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Castle.Lineup.Pick(pick));
+            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Lineup.Pick(pick));
             else if (place == EStatusPlace.EnemyUnit) targets.Add(PickUnit(context));
             else if (place == EStatusPlace.EnemyStrongest) targets.Add(context.CastleController.Army.HostileField.FindAimed(EAim.Strongest, context.Position, float.PositiveInfinity));
-            else if (place == EStatusPlace.EnemyAll) foreach (PartBody body in context.Rival.Bodies) targets.Add(body);
             else foreach (PartBody body in context.Rival.Bodies) if (body.PartAction is Turret) targets.Add(body);
             return targets;
         }
@@ -96,7 +94,6 @@ namespace CastleSystem
             {
                 EStatusPlace.EnemyFront => "적 앞줄에 ",
                 EStatusPlace.EnemyTurrets => "모든 적 포탑에 ",
-                EStatusPlace.EnemyAll => "모든 적 기물에 ",
                 EStatusPlace.Source => "그 적 기물에 ",
                 EStatusPlace.EnemyUnit => "적 병사 1명에 ",
                 EStatusPlace.EnemyStrongest => "체력이 가장 많은 적 병사에 ",

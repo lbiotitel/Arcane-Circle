@@ -17,7 +17,6 @@ namespace CastleSystem
         EnemyLine = 3,   // 앞의 적까지 한 줄에 선 적 병사
         EnemySquads,  // 적 분대마다 한가운데
         EnemyRear,    // 적 뒷줄
-        OurFront,     // 우리 성 앞
     }
 
     // 한 자리에 폭발을 일으켜 둘레의 적 병사에게 피해를 준다
@@ -63,7 +62,6 @@ namespace CastleSystem
         {
             List<Vector3> points = new List<Vector3>();
             if (place == EBlastPlace.Here) points.Add(context.Position);
-            else if (place == EBlastPlace.OurFront) points.Add(context.CastleController.Castle.FrontEdge);
             else if (place == EBlastPlace.EnemyRear) points.Add(context.CastleController.Army.FindRear());
             else if (place == EBlastPlace.EnemySquads) AddSquadCenters(context, points);
             if (points.Count > 0) return points;
@@ -182,7 +180,6 @@ namespace CastleSystem
                 EBlastPlace.EnemyFront => "적 앞줄에 폭발",
                 EBlastPlace.EnemySquads => "적 분대마다 폭발",
                 EBlastPlace.EnemyRear => "적 뒷줄에 폭발",
-                EBlastPlace.OurFront => "우리 성 앞에 폭발",
                 EBlastPlace.EnemyLine => "적 한 줄을 꿰뚫고 폭발",
                 _ => isUnitAttack ? "주변에 폭발" : "그 자리에 폭발",
             };

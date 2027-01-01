@@ -203,7 +203,7 @@ namespace OnlineSystem.Tests
             Open(1);
             FinishPrep();
             RunContext context = lobbies[0].Members.First(member => member.IsBot).Context;
-            PlacedPart part = context.Layout.Placed.First(placed => !placed.Data.IsPlank);
+            PlacedPart part = context.Layout.Placed[0];
             DuelTally sent = new DuelTally();
             sent.Add(part, 40d, false);
             sent.Add(part, 50d, true);

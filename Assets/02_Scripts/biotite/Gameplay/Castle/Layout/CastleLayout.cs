@@ -192,10 +192,10 @@ namespace CastleSystem
 
         /// <summary>놓인 기물을 떼어 성장·강화를 지킨 채 창고로 돌려보낸다.</summary>
         /// <param name="part">뗄 기물</param>
-        /// <returns>뗐는지 (위에 기물이 있거나 바닥이 끊기는 판자면 false)</returns>
+        /// <returns>뗐는지 (놓이지 않은 기물이면 false)</returns>
         public bool TryUninstall(PlacedPart part)
         {
-            if (!Board.Placed.Contains(part) || !Board.CanLift(part)) return false;
+            if (!Board.Placed.Contains(part)) return false;
             storage.Add(new StoredPart(part, EffectBank.Of(part).StatBoosts.RunBoosts));   // 내리면 통장이 없어지니 먼저 옮긴다
             Board.Remove(part);
             NotifyChanged();
@@ -204,10 +204,10 @@ namespace CastleSystem
 
         /// <summary>놓인 기물을 창고로 보내지 않고 없앤다.</summary>
         /// <param name="part">없앨 기물</param>
-        /// <returns>없앴는지 (들 수 없는 판자면 false)</returns>
+        /// <returns>없앴는지 (놓이지 않은 기물이면 false)</returns>
         public bool TryRemove(PlacedPart part)
         {
-            if (!Board.Placed.Contains(part) || !Board.CanLift(part)) return false;
+            if (!Board.Placed.Contains(part)) return false;
             Board.Remove(part);
             NotifyChanged();
             return true;

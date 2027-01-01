@@ -170,7 +170,7 @@ namespace UISystem
             return Mouse.current != null && !isOverUi ? FindPart(Mouse.current.position.ReadValue()) : null;
         }
 
-        /// <summary>화면 좌표에 보이는 맨 앞 기물을 찾고, 모형에 닿지 않으면 그 바닥 칸의 기물(판자 등)을 찾는다.</summary>
+        /// <summary>화면 좌표에 보이는 맨 앞 기물을 찾고, 모형에 닿지 않으면 그 바닥 칸의 기물을 찾는다.</summary>
         /// <param name="screenPosition">화면 좌표</param>
         /// <returns>기물, 없으면 null</returns>
         public PlacedPart FindPart(Vector2 screenPosition)
@@ -185,7 +185,7 @@ namespace UISystem
                 nearestDistance = distance;
             }
             if (nearest != null) return nearest;
-            return TryGetCell(screenPosition, Vector2Int.one, out Vector2Int cell) ? layout.Board.GetPartAt(cell) : null;
+            return TryGetCell(screenPosition, Vector2Int.one, out Vector2Int cell) ? layout.Board.GetTopAt(cell) : null;
         }
 
         /// <summary>놓인 기물의 칸과 모형이 화면에서 차지하는 자리를 구한다.</summary>
@@ -284,10 +284,7 @@ namespace UISystem
             Outline(source, sourceColor, sourceColor);
             foreach (PlacedPart part in links.Receivers) Outline(part, receiverColor, Contains(links.Givers, part) ? giverColor : receiverColor);
             foreach (PlacedPart part in links.Givers)
-            {
-                if (part.Data.IsPlank) foreach (Vector2Int offset in part.Cells) PaintTile(part.Position + offset, giverColor);   // 판자는 모형이 없어 바닥을 칠한다
-                else if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
-            }
+                if (!Contains(links.Receivers, part)) Outline(part, giverColor, giverColor);
         }
 
         /// <summary>기물의 3D 모형에 아웃라인을 켠다 (모형이 없으면 넘어간다).</summary>

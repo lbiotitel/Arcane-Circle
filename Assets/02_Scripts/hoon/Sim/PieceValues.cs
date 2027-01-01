@@ -3,7 +3,7 @@ using CastleSystem;
 
 namespace Sim
 {
-    // 기물 하나의 가치표: 처음엔 가격(등급마다 2·4·6·8·10)을 그대로 쓰고, 판자는 빈 칸 점수로만 센다
+    // 기물 하나의 가치표: 처음엔 가격(등급마다 2·4·6·8·10)을 그대로 쓴다
     public class PieceValues
     {
         private readonly Dictionary<PieceData, double> values = new Dictionary<PieceData, double>();
@@ -16,12 +16,12 @@ namespace Sim
             PieceValues table = new PieceValues();
             foreach (PieceData piece in pieces)
             {
-                table.values[piece] = piece.Kind == EPieceKind.Plank ? 0d : piece.Price;
+                table.values[piece] = piece.Price;
             }
             return table;
         }
 
-        /// <summary>배운 가치표로 가치표를 만든다 (표에 없는 기물은 가격, 판자는 0).</summary>
+        /// <summary>배운 가치표로 가치표를 만든다 (표에 없는 기물은 가격).</summary>
         /// <param name="book">배운 가치표</param>
         /// <param name="pieces">기물 전체</param>
         /// <returns>가치표</returns>
@@ -35,7 +35,7 @@ namespace Sim
             PieceValues table = new PieceValues();
             foreach (PieceData piece in pieces)
             {
-                table.values[piece] = piece.Kind == EPieceKind.Plank ? 0d : learned.TryGetValue(piece.Id, out double value) ? value : piece.Price;
+                table.values[piece] = learned.TryGetValue(piece.Id, out double value) ? value : piece.Price;
             }
             return table;
         }

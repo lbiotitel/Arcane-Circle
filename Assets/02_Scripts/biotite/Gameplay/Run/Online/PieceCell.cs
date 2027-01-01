@@ -23,7 +23,7 @@ namespace OnlineSystem
         /// <returns>기물의 몸, 없으면 null</returns>
         public static PartBody Find(CastleController castleController, ushort number)
         {
-            PlacedPart part = castleController.Layout.Board.GetPartAt(new Vector2Int(number % ROW, number / ROW));
+            PlacedPart part = castleController.Layout.Board.GetTopAt(new Vector2Int(number % ROW, number / ROW));
             return part != null ? castleController.FindBody(part) : null;
         }
     }

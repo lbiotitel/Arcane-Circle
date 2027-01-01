@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::RunSystem.RunMapData
   laneGap: 31.53
   hpScale: 1
-  wallHp: 6000
+  wallHp: 4000
+  wallHpGrowth: 500
   budgetRate: 0.9
   goldByRound:
     serializedVersion: 2

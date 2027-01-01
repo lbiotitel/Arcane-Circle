@@ -12,7 +12,7 @@ namespace CastleSystem
         private readonly List<PlacedPart> receivers = new List<PlacedPart>();
         private readonly List<PlacedPart> givers = new List<PlacedPart>();
 
-        public IReadOnlyList<Vector2Int> Cells => cells;             // 별 칸과 위를 보는 기물의 자기 칸 중 바닥이 있는 칸
+        public IReadOnlyList<Vector2Int> Cells => cells;             // 별 칸 중 땅이 있는 칸
         public IReadOnlyList<Vector2Int> Stars => stars;             // 기물의 별 칸 전부 (땅이 없는 칸도 넣는다)
         public IReadOnlyList<Vector2Int> LitStars => litStars;       // 알맞은 기물이 놓여 켜진 별 칸 (기물 하나에 하나)
         public IReadOnlyList<PlacedPart> Receivers => receivers;     // 효과를 받는 기물
@@ -24,10 +24,10 @@ namespace CastleSystem
         /// <param name="ignore">없는 셈 칠 기물 (옮기는 중인 원래 자리), 없으면 null</param>
         public PieceLinks(CastleBoard board, PlacedPart part, PlacedPart ignore = null)
         {
-            foreach (Vector2Int offset in Reach(part))
+            foreach (Vector2Int offset in part.Stars)
             {
                 Vector2Int cell = part.Position + offset;
-                if (board.IsDeck(cell, ignore)) cells.Add(cell);
+                if (board.IsDeck(cell)) cells.Add(cell);
             }
             foreach (Vector2Int star in part.Stars) stars.Add(part.Position + star);
             foreach (PlacedPart other in board.Placed)
@@ -40,26 +40,6 @@ namespace CastleSystem
             }
         }
 
-        /// <summary>조립판과 상관없이 효과가 닿는 칸을 기물의 왼쪽 위 칸 기준으로 찾는다.</summary>
-        /// <param name="part">볼 기물</param>
-        /// <returns>별 칸, 위에 놓인 기물을 보면 자기 칸까지</returns>
-        public static List<Vector2Int> Reach(PlacedPart part)
-        {
-            List<Vector2Int> reach = new List<Vector2Int>(part.Stars);
-            if (SeesTop(part.Data)) reach.AddRange(part.Cells);
-            return reach;
-        }
-
-        /// <summary>자기 위에 놓인 기물을 보는 기물인지 확인한다.</summary>
-        /// <param name="data">기물</param>
-        /// <returns>위를 보는지</returns>
-        private static bool SeesTop(PieceData data)
-        {
-            foreach (PassiveAbility passive in data.AllPassives) if (passive.Area == ENeighborArea.OnTop) return true;
-            foreach (TriggerAbility ability in data.AllAbilities) if (ability.TargetArea == ENeighborArea.OnTop || ability.TriggerArea == ENeighborArea.OnTop) return true;
-            return false;
-        }
-
         /// <summary>앞 기물의 별 칸에 놓인 뒤 기물이 별을 켜는지 확인한다 (별을 보는 패시브·능력이 하나라도 받아 주면 켜진다).</summary>
         /// <param name="owner">별을 가진 기물</param>
         /// <param name="other">별 칸에 놓인 기물</param>
@@ -67,7 +47,7 @@ namespace CastleSystem
         /// <returns>켜는지</returns>
         private static bool Lights(PlacedPart owner, PlacedPart other, CastleBoard board)
         {
-            if (other.Data.IsPlank || !board.IsInArea(owner, other, ENeighborArea.Star)) return false;
+            if (!board.IsInArea(owner, other, ENeighborArea.Star)) return false;
             foreach (PassiveAbility passive in owner.Data.AllPassives)
                 if (passive.CountsNeighbor(board, owner, other) || (passive.Area == ENeighborArea.Star && passive.Affects(owner, other, board))) return true;
             foreach (TriggerAbility ability in owner.Data.AllAbilities)
@@ -86,7 +66,6 @@ namespace CastleSystem
         /// <returns>걸리는지</returns>
         private static bool Gives(PlacedPart giver, PlacedPart receiver, CastleBoard board)
         {
-            if (receiver.Data.IsPlank) return false;
             foreach (PassiveAbility passive in giver.Data.AllPassives) if (passive.Affects(giver, receiver, board)) return true;
             foreach (TriggerAbility ability in giver.Data.AllAbilities)
             {
@@ -103,7 +82,6 @@ namespace CastleSystem
         /// <returns>돕는지</returns>
         private static bool Feeds(PlacedPart helper, PlacedPart owner, CastleBoard board)
         {
-            if (helper.Data.IsPlank) return false;
             foreach (PassiveAbility passive in owner.Data.AllPassives) if (passive.CountsNeighbor(board, owner, helper)) return true;
             foreach (TriggerAbility ability in owner.Data.AllAbilities)
             {

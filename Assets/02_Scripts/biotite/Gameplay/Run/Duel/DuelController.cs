@@ -106,8 +106,8 @@ namespace RunSystem
             playerCastle = castle;
             this.map = map;
             playerSide.Add(playerCastle);
-            playerCastle.HpScale = map.HpScale;
-            playerCastle.BaseHp = map.WallHp;
+            playerCastleController.UnitHpScale = map.HpScale;
+            enemyCastleController.UnitHpScale = map.HpScale;
             playerCastle.OnDamaged += HandleWallDamaged;
             enemyCastle.OnDamaged += HandleWallDamaged;
             enemyCastleController.OnUnitDamaged += HandleEnemyUnitDamaged;
@@ -115,8 +115,8 @@ namespace RunSystem
             triggerRunner.OnFired += HandleAbilityFired;
             startBlessings = new StartBlessings(Managers.Resource.Get<CastleVisualData>(Defines.Resource.Data.CASTLE_VISUAL).BlessingOrb);
             triggerRunner.OnApplied += HandleAbilityApplied;
-            playerCastle.Lineup.FrontSide = 1f;
-            enemyCastle.Lineup.FrontSide = -1f;
+            playerCastle.FrontSide = 1f;
+            enemyCastle.FrontSide = -1f;
             enemyCastleController.Init(triggerEventQueue, EDuelSide.Enemy);
             Clear();
         }
@@ -162,9 +162,15 @@ namespace RunSystem
         /// <param name="clock">돌격하고 지난 시간 (초)</param>
         private void TickHaste(float clock)
         {
-            double haste = GetHaste(clock);
-            playerCastle.Haste = haste;
-            enemyCastle.Haste = haste;
+            SpreadHaste(GetHaste(clock));
+        }
+
+        /// <summary>양쪽 성의 모든 기물에 길어진 대결의 속도 배율을 준다.</summary>
+        /// <param name="haste">속도 배율</param>
+        private void SpreadHaste(double haste)
+        {
+            foreach (PartBody body in playerCastleController.Bodies) body.DuelHaste = haste;
+            foreach (PartBody body in enemyCastleController.Bodies) body.DuelHaste = haste;
         }
 
         /// <summary>정해진 시간부터 양쪽 병사의 피해를 함께 불린다.</summary>
@@ -243,8 +249,7 @@ namespace RunSystem
             enabled = true;
             playerCastleController.SetFiring(false);
             enemyCastleController.SetFiring(false);
-            playerCastle.Haste = 1d;
-            enemyCastle.Haste = 1d;
+            SpreadHaste(1d);
             triggerRunner.End();
         }
 
@@ -324,7 +329,8 @@ namespace RunSystem
         /// <summary>조립 모델대로 적 성을 플레이어 성 맞은편에 세운다 (이미 서 있으면 바꾼다).</summary>
         /// <param name="layout">적 성 조립 모델</param>
         /// <param name="faction">적 종족 (땅)</param>
-        public void Raise(CastleLayout layout, FactionData faction)
+        /// <param name="round">판 번호, 두 성벽의 체력을 정한다</param>
+        public void Raise(CastleLayout layout, FactionData faction, int round)
         {
             enemySide.Clear();
             CastleLayout previous = EnemyLayout;
@@ -332,9 +338,9 @@ namespace RunSystem
             enemyFaction = faction;
             enemyCastleController.transform.SetPositionAndRotation(playerCastleController.transform.position + Vector3.right * map.LaneGap, Quaternion.identity);
             enemyCastleController.gameObject.SetActive(true);
-            enemyCastle.Init();
-            enemyCastle.HpScale = map.HpScale;
-            enemyCastle.BaseHp = map.WallHp;
+            playerCastle.WallHp = map.WallHp(round);
+            enemyCastle.WallHp = map.WallHp(round);
+            enemyCastleController.ClearParts();
             enemyCastleController.SetFaction(faction);
             enemyCastleController.Rebuild(layout, playerSide, enemySide, false);
             enemyCastleController.CombatStats.RefreshActions();
@@ -505,11 +511,11 @@ namespace RunSystem
         private void DealThorns(EDuelSide side, Unit target, Unit striker)
         {
             if (striker == null || !striker.IsTargetable) return;
-            Castle castle = (side == EDuelSide.Player ? playerCastleController : enemyCastleController).Castle;
-            double thorns = castle.Thorns + (target.Shield > 0d ? castle.ShieldThorns : 0d);
+            ArmyDefence defence = (side == EDuelSide.Player ? playerCastleController : enemyCastleController).Army.Defence;
+            double thorns = defence.Thorns + (target.Shield > 0d ? defence.ShieldThorns : 0d);
             if (thorns <= 0d) return;
-            striker.TakeDamage(DamageContext.Fixed(thorns, castle.ThornsPart));
-            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.ThornsDealt, side, castle.ThornsPart, target.Position, striker, thorns));
+            striker.TakeDamage(DamageContext.Fixed(thorns, defence.ThornsPart));
+            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.ThornsDealt, side, defence.ThornsPart, target.Position, striker, thorns));
         }
 
         #endregion

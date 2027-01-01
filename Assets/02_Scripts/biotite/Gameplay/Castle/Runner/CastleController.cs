@@ -16,19 +16,20 @@ namespace CastleSystem
         private CastleVisualData visual;            // 두 성이 함께 쓰는 연출·병사 프리팹
 
         private FactionData faction;               // 성을 지을 종족, 땅과 왕성을 정한다
-        private GroundBuilder ground;              // 지금 깐 땅, 아직 안 깔았으면 null
         private Transform royalCastle;             // 성벽 뒤에 세운 왕성, 왕성이 없는 종족이면 null
         private RoyalWall royalWall;               // 땅을 두른 성벽
 
         public CastleLayout Layout { get; private set; }   // 지금 모형의 조립 모델
         private Transform generated;               // 조립 모델로 만든 모형의 부모
         private PartFactory partFactory;
-        public IReadOnlyList<PartBody> Bodies => Castle.Lineup.All;   // 판자를 뺀 기물의 몸 (전투 개체의 줄이 갖고 있다)
+        public PartLineup Lineup { get; } = new PartLineup();          // 성에 놓인 기물의 몸 모음
+        public IReadOnlyList<PartBody> Bodies => Lineup.All;
 
-        public Castle Castle { get; private set; }                    // 체력·방어를 맡는 같은 오브젝트의 전투 개체
+        public Castle Castle { get; private set; }                    // 성벽의 체력과 자리를 맡는 같은 오브젝트의 전투 개체
         public CastleCombatStats CombatStats { get; private set; }   // 강화와 포탑·병사 스탯 계산
 
         public UnitArmy Army { get; private set; }                    // 이 성의 병사 전부
+        public double UnitHpScale { get; set; } = 1d;                 // 병사의 최대 체력에 곱할 판 배율
         public IReadOnlyList<Entity> Hostiles { get; private set; }   // 포탑이 노릴 상대 진영 전투원
         public LayerMask HostileMask => Castle.TargetMask;            // 맞힐 상대 레이어
         private bool isFiring;                                        // 싸우는 중인지
@@ -45,7 +46,7 @@ namespace CastleSystem
 
         #region 준비와 정리
 
-        /// <summary>같은 오브젝트의 전투 개체를 찾아 둔다 (기물 몸은 그 줄에 있다).</summary>
+        /// <summary>같은 오브젝트의 전투 개체를 찾아 둔다.</summary>
         private void Awake()
         {
             Castle = GetComponent<Castle>();
@@ -60,7 +61,7 @@ namespace CastleSystem
             visual = Managers.Resource.Get<CastleVisualData>(Defines.Resource.Data.CASTLE_VISUAL);
             Animation = new CastleAnimationController(visual);
             Castle.JoinDuel(triggerEventQueue, side);
-            CombatStats = new CastleCombatStats(Castle);
+            CombatStats = new CastleCombatStats(Lineup);
             partFactory = new PartFactory(this);
             Castle.OnRefilled += HandleRefilled;
             Castle.OnHpChanged += HandleHpChanged;
@@ -129,16 +130,23 @@ namespace CastleSystem
             ResetGenerated();
             CreateArmy(hostiles, allies);
             CombatStats.Bind(layout, Army);
-            ground = GroundBuilder.Build(faction.Ground, layout, generated);
-            Castle.SetParts(CreateBodies());
+            GroundBuilder.Build(faction.Ground, layout, generated);
+            Lineup.Set(CreateBodies());
             PlaceRoyalWall();
-            bool isBuilt = Animation.Bind(layout, ground.Planks, Bodies, isPlayingEffects);
+            bool isBuilt = Animation.Bind(layout, Bodies, isPlayingEffects);
             if (royalCastle != null)
             {
                 PlaceRoyalCastle();
                 if (isBuilt) Animation.PlayRoyalPunch(royalCastle);
             }
             SetFiring(isFiring);
+        }
+
+        /// <summary>기물을 모두 비우고 성벽을 가득 채운다.</summary>
+        public void ClearParts()
+        {
+            Lineup.Set(Array.Empty<PartBody>());
+            Castle.Refill();
         }
 
         /// <summary>지난 모형을 지우고 새 모형을 둘 빈 부모를 만든다.</summary>
@@ -155,19 +163,17 @@ namespace CastleSystem
         private void CreateArmy(List<Entity> hostiles, List<Entity> allies)
         {
             Army?.Clear();
-            Army = new UnitArmy(visual.UnitPrefab, Castle, hostiles, allies, Layout.EffectBank, TriggerEventQueue);
+            Army = new UnitArmy(visual.UnitPrefab, Castle, Lineup, hostiles, allies, Layout.EffectBank, TriggerEventQueue) { HpScale = UnitHpScale };
             Army.OnUnitDamaged += HandleUnitDamaged;
-            Castle.SetArmy(Army);
         }
 
-        /// <summary>판자를 뺀 기물마다 칸 가운데에 몸을 세운다.</summary>
+        /// <summary>기물마다 칸 가운데에 몸을 세운다.</summary>
         /// <returns>새로 세운 기물의 몸</returns>
         private List<PartBody> CreateBodies()
         {
             List<PartBody> bodies = new List<PartBody>();
             foreach (PlacedPart part in Layout.Placed)
             {
-                if (part.Data.IsPlank) continue;
                 Vector2 center = part.Position + new Vector2(part.Size.x - 1, part.Size.y - 1) * 0.5f;
                 PartBody body = partFactory.Create(part, generated, CastleGrid.CellToLocal(Layout, center, CastleGrid.GROUND_TOP));
                 bodies.Add(body);
@@ -229,7 +235,6 @@ namespace CastleSystem
         {
             SetFiring(true);
             Army.Charge();
-            Castle.Begin();
         }
 
         /// <summary>모든 기물이 싸울지 정하고, 멈추면 성문을 닫고 병사와 날아가던 투사체를 치운다.</summary>
@@ -244,11 +249,12 @@ namespace CastleSystem
             foreach (PartBody body in Bodies) body.PartAction?.Cancel();
         }
 
-        /// <summary>패시브를 다시 걸고 성벽을 가득 채운다.</summary>
+        /// <summary>패시브를 다시 걸고 부대와 성벽을 대결 전으로 되돌린다.</summary>
         public void Refill()
         {
             if (Layout != null) Layout.EffectBank.RefreshPassives(Layout.Board);
-            Castle.Refill(ExpectHp());
+            Army?.Refill(ExpectHp());
+            Castle.Refill();
         }
 
         /// <summary>대결을 시작하면 부대가 가질 체력을 셈한다, 막사가 없으면 0이다.</summary>
@@ -258,15 +264,15 @@ namespace CastleSystem
             double sum = 0d;
             foreach (PartBody body in Bodies)
                 if (body.PartAction is Barracks barracks) sum += barracks.GetCombatStats().GetValue(EStatType.MaxHp) * Barracks.CountSquad(body.EffectAccount.UnitPiece, body.EffectAccount);
-            return sum * Castle.HpScale;
+            return sum * UnitHpScale;
         }
 
         /// <summary>기물의 몸을 찾는다.</summary>
-        /// <param name="part">놓인 기물 (판자 제외)</param>
+        /// <param name="part">놓인 기물</param>
         /// <returns>기물 몸, 없으면 null</returns>
         public PartBody FindBody(PlacedPart part)
         {
-            return Castle.Lineup.Find(part);
+            return Lineup.Find(part);
         }
 
         #endregion

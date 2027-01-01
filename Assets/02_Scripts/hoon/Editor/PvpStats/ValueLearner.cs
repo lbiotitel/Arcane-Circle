@@ -59,7 +59,7 @@ namespace PvpStats
             return result;
         }
 
-        /// <summary>한쪽 기물을 표본에 더하고 가격 합을 낸다 (판자와 모르는 id는 뺀다).</summary>
+        /// <summary>한쪽 기물을 표본에 더하고 가격 합을 낸다 (모르는 id는 뺀다).</summary>
         /// <param name="sample">표본</param>
         /// <param name="list">기물 id 목록</param>
         /// <param name="sign">우리 쪽 +1, 상대 쪽 -1</param>
@@ -76,7 +76,7 @@ namespace PvpStats
             }
             foreach (string id in list)
             {
-                if (!pieces.TryGetValue(id, out PieceData piece) || piece.Kind == EPieceKind.Plank)
+                if (!pieces.TryGetValue(id, out PieceData piece))
                 {
                     continue;
                 }

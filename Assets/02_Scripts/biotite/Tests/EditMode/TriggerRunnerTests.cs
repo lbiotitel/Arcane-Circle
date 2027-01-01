@@ -64,22 +64,6 @@ namespace RunSystem.Tests
             created.Clear();
         }
 
-        // 판자의 능력은 위에 놓인 기물의 사건만 세고 위에 놓인 기물만 대상으로 한다
-        [Test]
-        public void Tick_PlankOwner_ReactsAndTargetsOnlyOnTop()
-        {
-            PlacedPart plank = Place(player, 2, 2, new TriggerAbility(ETrigger.Struck, ETriggerSide.Ours, ENeighborArea.OnTop, 1, ENeighborArea.OnTop, effect));
-            SetField(plank.Data, "kind", EPieceKind.Plank);
-            PlacedPart onTop = Place(player, 2, 2);
-            PlacedPart beside = Place(player, 3, 2);
-            Begin();
-            Raise(ETrigger.Struck, EDuelSide.Player, beside, 1);
-            Assert.AreEqual(0, effect.Calls);
-            Raise(ETrigger.Struck, EDuelSide.Player, onTop, 1);
-            Assert.AreEqual(1, effect.Calls);
-            CollectionAssert.AreEqual(new[] { onTop }, effect.Targets);
-        }
-
         // 세 번째 사건마다 한 번 발동한다
         [Test]
         public void Tick_EveryThird_FiresOncePerThreeEvents()
@@ -919,10 +903,10 @@ namespace RunSystem.Tests
             created.Add(item);
             Castle castle = item.AddComponent<Castle>();
             CastleController castleController = item.AddComponent<CastleController>();
-            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), player.EffectBank, runner.TriggerEventQueue);
+            UnitArmy army = new UnitArmy(null, castle, castleController.Lineup, new List<Entity>(), new List<Entity>(), player.EffectBank, runner.TriggerEventQueue);
             SetField(army, "alive", units);
             typeof(CastleController).GetProperty(nameof(CastleController.Castle)).SetValue(castleController, castle);
-            typeof(CastleController).GetProperty(nameof(CastleController.CombatStats)).SetValue(castleController, new CastleCombatStats(castle));
+            typeof(CastleController).GetProperty(nameof(CastleController.CombatStats)).SetValue(castleController, new CastleCombatStats(castleController.Lineup));
             typeof(CastleController).GetProperty(nameof(CastleController.Army)).SetValue(castleController, army);
             return castleController;
         }
@@ -959,17 +943,16 @@ namespace RunSystem.Tests
         private DuelTeam Team(EDuelSide side, CastleLayout layout, CastleController castleController, params TriggerAbility[] traits)
         {
             List<PartBody> bodies = new List<PartBody>();
-            Castle castle = castleController != null ? castleController.Castle : NewCastle(new List<Unit>()).Castle;
+            ArmyHealth armyHealth = (castleController != null ? castleController : NewCastle(new List<Unit>())).Army.Health;
             foreach (PlacedPart part in layout.Placed)
             {
-                if (part.Data.IsPlank) continue;
                 GameObject item = new GameObject("Body");
                 created.Add(item);
                 PartBody body = item.AddComponent<PartBody>();
                 typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(body, part);
                 typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(body, TestStats.Create());
                 typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(body, layout.EffectBank);
-                SetField(body, "castle", castle);
+                SetField(body, "armyHealth", armyHealth);
                 bodies.Add(body);
             }
             return new DuelTeam(side, layout, castleController, bodies, traits);
@@ -1068,17 +1051,17 @@ namespace RunSystem.Tests
             Assert.AreEqual(1, far.Calls);
         }
 
-        // 서로의 출전을 두 번마다 따라 하는 막사 둘은 끝없이 이어지지 않는다
+        // 서로의 지원군을 두 번마다 따라 하는 막사 둘은 끝없이 이어지지 않는다
         [Test]
         public void Tick_TwoSquadFollowers_StopAfterOneFollow()
         {
             RecordEffect second = new RecordEffect();
-            PlacedPart first = Place(player, 1, 1, new TriggerAbility(ETrigger.SquadOut, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, effect));
-            PlacedPart other = Place(player, 2, 1, new TriggerAbility(ETrigger.SquadOut, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, second));
-            effect.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadOut, EDuelSide.Player, first, Vector3.zero));
-            second.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadOut, EDuelSide.Player, other, Vector3.zero));
+            PlacedPart first = Place(player, 1, 1, new TriggerAbility(ETrigger.Reinforced, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, effect));
+            PlacedPart other = Place(player, 2, 1, new TriggerAbility(ETrigger.Reinforced, ETriggerSide.Ours, ENeighborArea.Star, 2, ENeighborArea.Self, second));
+            effect.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Reinforced, EDuelSide.Player, first, Vector3.zero));
+            second.OnApply = () => runner.TriggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Reinforced, EDuelSide.Player, other, Vector3.zero));
             Begin();
-            Raise(ETrigger.SquadOut, EDuelSide.Player, other, 2);
+            Raise(ETrigger.Reinforced, EDuelSide.Player, other, 2);
             for (int i = 0; i < 50; i++) runner.Tick(0.1f);
             Assert.AreEqual(1, effect.Calls);
             Assert.AreEqual(0, second.Calls);

@@ -12,6 +12,14 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 성벽 체력이 판마다 커지고 기물은 성벽을 키우지 않음 (2027-01-01)
+- 내용: hoon 파일은 고치지 않았다. (1) 성벽 최대 체력을 모든 판 6000에서 1판 4000, 판마다 +500으로 바꿨다 (`RunMapData.WallHp(판 번호)`). 대결 시간이 달라지니 지난 시뮬레이션 기록·가치표와 비교하지 말고 새로 뽑아야 한다. (2) 기물의 최대 체력 효과는 이제 막사의 병사에게만 간다. 성벽 체력을 올리던 기물 5개(보호의 룬석, 대장장이의 집게, 전쟁 제단, 전쟁의 천칭, 세계수)는 다른 효과로 바꿀 예정이니 가치표는 그 뒤에 뽑는 것이 좋다
+- 관련 파일: `biotite/Gameplay/Run/Data/RunMapData.cs`, `biotite/Gameplay/Run/Duel/DuelController.cs`, `hoon/Sim/`
+
+### [biotite → hoon] 판자를 코드에서 모두 없애며 hoon 파일을 고침 (2027-01-01)
+- 내용: 판자 기물이 없어져 biotite 사용자 승인으로 판자 코드를 hoon 폴더까지 모두 지웠다. 이 파일을 작업 중이면 먼저 받아 달라. (1) `EPieceKind.Plank`, `PieceData.IsPlank`, `ENeighborArea.OnTop`이 없어졌다. 에셋에 저장된 나머지 번호는 그대로다. (2) `CastleBoard.CanLift`를 지웠다. 놓인 기물은 언제나 들 수 있다. (3) `CastleBoard.IsChassis`는 `IsDeck`과 같아져 지웠고, `GetPartAt`은 `GetTopAt`으로 합쳤다. (4) `ScoreBot`·`PieceValues`·`ValueLearner`·`LayoutView`는 판자 검사만 뺐고 점수 계산은 그대로다
+- 관련 파일: `hoon/Sim/ScoreBot.cs`, `hoon/Sim/PieceValues.cs`, `hoon/Sim/SimRunner.cs`, `hoon/Sim/RunRow.cs`, `hoon/Sim/ScoreWeights.cs`, `hoon/Editor/PvpStats/LayoutView.cs`, `hoon/Editor/PvpStats/ValueLearner.cs`, `hoon/Tests/EditMode/ScoreBotTests.cs`, `hoon/Tests/EditMode/ValueLearnerTests.cs`
+
 ### [biotite → hoon] 봇이 준비를 여러 프레임에 나눠 하게 (2026-12-30)
 - 내용: 대전쟁에서 방장의 게임이 봇의 준비를 대신 계산하는데, `ScoreBot.PlayPrep`이 한 번에 다 끝나 6판부터 화면이 1초 안팎으로 멈춘다. 땅이 6판에 9×9가 되면서 놓아 볼 자리가 크게 늘었다. biotite 쪽 패시브 계산은 줄여 두어 전보다 2배쯤 빠르지만 멈춤이 없어지지는 않는다. (1) 준비를 한 단계씩(자리 하나나 기물 하나를 평가할 때마다) 멈췄다 이어 갈 수 있게 해 달라. 예: `IEnumerator PlayPrepSteps(RunContext context, PrepLog log)`. 그러면 `OnlineLobby`가 프레임마다 조금씩 진행하겠다. (2) 시뮬레이션이 쓰는 `PlayPrep`은 이 단계를 끝까지 도는 것으로 두면 결과가 그대로다
 - 관련 파일: `hoon/Sim/ScoreBot.cs`, `hoon/Sim/BoardEval.cs`, `biotite/Gameplay/Run/Online/OnlineLobby.cs`
@@ -34,7 +42,7 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 - 처리: (대기)
 
 ### [biotite → hoon] 토지 확장권 폐지: 시뮬레이션과 저장 맞추기, 판자 정리 (2026-12-29, 2026-12-30 고침)
-- 내용: 토지 확장권을 없앴다. 이제 땅은 3×3에서 시작해 3·6·9판에 상하좌우가 한 칸씩 저절로 넓어져 9판에 9×9가 된다. 확장권을 쓰게 해 달라던 예전 요청은 취소한다. (1) 시뮬레이션이 판을 시작할 때 `if (PrepState.IsLandRound(round)) context.Layout.GrowLand();`를 불러 달라. 부르지 않으면 봇이 끝까지 3×3으로 싸운다. 판마다 받는 골드도 `RunMap_Default`에서 뒤로 갈수록 더 주게 바꿨다. (2) `RunSave`의 `landTickets`와 `RunSaveTests`의 `LandTickets`·`AddLandTicket`·`TryExpand`를 빼 달라. 땅 크기는 `CastleSnapshot`이 저장하므로 따로 적을 것은 없다. 지금은 컴파일이 깨지지 않게 `CastleLayout`에 껍데기로 남겨 두었고, `Restore`의 `landTickets` 매개변수는 기본값이 없으니 먼저 알려 주면 biotite가 함께 지운다. (3) `ValueLearnerTests.Book_SaveLoadAndApply`가 없어진 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (4) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다
+- 내용: 토지 확장권을 없앴다. 이제 땅은 3×3에서 시작해 3·6·9판에 상하좌우가 한 칸씩 저절로 넓어져 9판에 9×9가 된다. 확장권을 쓰게 해 달라던 예전 요청은 취소한다. (1) 시뮬레이션이 판을 시작할 때 `if (PrepState.IsLandRound(round)) context.Layout.GrowLand();`를 불러 달라. 부르지 않으면 봇이 끝까지 3×3으로 싸운다. 판마다 받는 골드도 `RunMap_Default`에서 뒤로 갈수록 더 주게 바꿨다. (2) `RunSave`의 `landTickets`와 `RunSaveTests`의 `LandTickets`·`AddLandTicket`·`TryExpand`를 빼 달라. 땅 크기는 `CastleSnapshot`이 저장하므로 따로 적을 것은 없다. 지금은 컴파일이 깨지지 않게 `CastleLayout`에 껍데기로 남겨 두었고, `Restore`의 `landTickets` 매개변수는 기본값이 없으니 먼저 알려 주면 biotite가 함께 지운다. (3) `ValueLearnerTests.Book_SaveLoadAndApply`가 없어진 판자 에셋을 찾지 못해 실패한다. 판자 부분을 빼 달라. (4) `EPieceKind.Plank`를 쓰는 곳(`LayoutView`, `ValueLearner`, `PieceValues`, `ScoreBot`)을 정리하면 biotite가 enum에서 지운다. → (3)·(4)는 2027-01-01에 biotite가 처리했으니 (1)·(2)만 하면 된다
 - 관련 파일: `hoon/Sim/`, `hoon/Save/RunSave.cs`, `hoon/Tests/EditMode/RunSaveTests.cs`, `hoon/Tests/EditMode/ValueLearnerTests.cs`, `hoon/Editor/PvpStats/`, `biotite/Gameplay/Castle/Layout/CastleLayout.cs`
 
 ### [biotite → hoon] 봇이 별 방향을 모두 시험하게 (2026-12-26)

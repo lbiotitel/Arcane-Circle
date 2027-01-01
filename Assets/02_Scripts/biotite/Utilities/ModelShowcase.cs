@@ -26,7 +26,7 @@ namespace CastleSystem
         private const string MODEL_SPRITE = "Model";   // 병사 프리팹의 그림 자식 이름
         private const string MODEL_HAND = "Hand";      // 병사 프리팹의 공격 VFX가 나오는 자식 이름
 
-        private static readonly EPieceKind[] KindOrder = { EPieceKind.Turret, EPieceKind.Barracks, EPieceKind.Armor, EPieceKind.Support, EPieceKind.Engine, EPieceKind.Rune, EPieceKind.Cargo, EPieceKind.Plank };
+        private static readonly EPieceKind[] KindOrder = { EPieceKind.Turret, EPieceKind.Barracks, EPieceKind.Armor, EPieceKind.Support, EPieceKind.Engine, EPieceKind.Rune, EPieceKind.Cargo };
 
         [SerializeField] private TMP_FontAsset labelFont;
         [SerializeField] private GameObject unitPrefab;   // 전투 병사 프리팹, 그림(Model)만 복사한다

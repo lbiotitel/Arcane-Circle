@@ -21,7 +21,7 @@ namespace EditorTools.PieceSheet
         };
         private static readonly Dictionary<string, EPieceKind> kinds = new Dictionary<string, EPieceKind>
         {
-            { "판자", EPieceKind.Plank }, { "포탑", EPieceKind.Turret }, { "타워", EPieceKind.Turret }, { "장갑", EPieceKind.Armor }, { "엔진", EPieceKind.Engine },
+            { "포탑", EPieceKind.Turret }, { "타워", EPieceKind.Turret }, { "장갑", EPieceKind.Armor }, { "엔진", EPieceKind.Engine },
             { "짐칸", EPieceKind.Cargo }, { "지원 장치", EPieceKind.Support }, { "룬석", EPieceKind.Rune }, { "막사", EPieceKind.Barracks },
         };
         private static readonly Dictionary<string, EPieceTag> tags = new Dictionary<string, EPieceTag>

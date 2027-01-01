@@ -30,6 +30,16 @@ namespace RunSystem.Tests
             Object.DestroyImmediate(map);
         }
 
+        // 성벽의 최대 체력은 판마다 같은 만큼 늘어난다
+        [TestCase(1, 4000d)]
+        [TestCase(2, 4500d)]
+        [TestCase(14, 10500d)]
+        public void WallHp_LaterRound_Grows(int round, double expected)
+        {
+            RunMapData rule = AssetDatabase.LoadAssetAtPath<RunMapData>("Assets/05_ScriptableObjects/Run/RunMap_Default.asset");
+            Assert.AreEqual(expected, rule.WallHp(round), 0.001d);
+        }
+
         // 할인 확률이 1이면 모두 반값(올림), 0이면 모두 정가다
         [TestCase(0f, 1f)]
         [TestCase(1f, 0.5f)]

@@ -66,7 +66,7 @@ namespace CastleSystem
         public event Action<float> OnGrown;          // 몸이 커지거나 작아짐 (곱할 크기)
         public event Action<Unit> OnBoosted;         // 변신하거나 강화가 붙거나 끝나 스탯을 다시 걸어야 함
 
-        private Castle castle;                                 // 방어 효과를 나눠 주는 우리 성
+        private ArmyDefence defence;                           // 기물들이 부대에 주는 방어
         public event Action<Unit> OnEvaded;                    // 공격을 피함
         public double Shield => Stats.GetValue(EStatType.Shield);   // 남은 보호막
         private bool isPierced;                                // 지금 맞는 것이 보호막을 무시하는지
@@ -91,6 +91,7 @@ namespace CastleSystem
 
         /// <summary>내보낸 성의 편이 되고, 병사 데이터의 평타·공격 거리로 스탯과 시전기를 만든다.</summary>
         /// <param name="owner">내보낸 성</param>
+        /// <param name="defence">기물들이 부대에 주는 방어</param>
         /// <param name="ownerSide">싸우는 진영</param>
         /// <param name="part">내보낸 기물</param>
         /// <param name="data">병사 데이터</param>
@@ -101,9 +102,9 @@ namespace CastleSystem
         /// <param name="strength">공격력·체력 배율</param>
         /// <param name="effectBank">효과 은행</param>
         /// <param name="triggerEventQueue">대결의 사건 줄</param>
-        public void Init(Castle owner, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
+        public void Init(Castle owner, ArmyDefence defence, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
         {
-            castle = owner;
+            this.defence = defence;
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
             side = ownerSide;
@@ -387,13 +388,13 @@ namespace CastleSystem
             isPierced = false;
         }
 
-        /// <summary>성의 반사 확률이 되면 적 병사의 공격을 막고 그 피해를 돌려준다 (돌려준 피해는 다시 반사하지 않는다).</summary>
+        /// <summary>기물들의 반사 확률이 되면 적 병사의 공격을 막고 그 피해를 돌려준다 (돌려준 피해는 다시 반사하지 않는다).</summary>
         /// <param name="context">공격 정보</param>
         /// <returns>돌려줬는지</returns>
         private bool TryReflect(DamageContext context)
         {
-            if (castle == null || !CanTakeDamage || context.IsStatus || !(context.Attacker is Unit striker) || striker == null) return false;
-            if (Random.value >= castle.ReflectChance) return false;
+            if (defence == null || !CanTakeDamage || context.IsStatus || !(context.Attacker is Unit striker) || striker == null) return false;
+            if (Random.value >= defence.ReflectChance) return false;
             striker.TakeDamage(new DamageContext(context.Attack, context.SkillMultiplier, context.Grade, context.DamageRate, context.Multiplier, context.CritChance, context.CritDamage, 0d, Part, true));
             return true;
         }
@@ -411,7 +412,7 @@ namespace CastleSystem
         protected override void ApplyDamage(double amount)
         {
             if (amount <= 0d || Status.HasFlag(EStatusFlag.Invincible)) return;
-            if (Random.value < Stats.GetValue(EStatType.Evasion) + (castle != null ? castle.Evasion : 0d))
+            if (Random.value < Stats.GetValue(EStatType.Evasion) + (defence != null ? defence.Evasion : 0d))
             {
                 OnEvaded?.Invoke(this);
                 return;
@@ -422,7 +423,7 @@ namespace CastleSystem
             EffectAccount.ModifyHit(hitDraft);
             if (hitDraft.IsBlocked) return;
             amount *= hitDraft.Rate;
-            if (castle != null && castle.DamageCap > 0d) amount = Math.Min(amount, castle.DamageCap);
+            if (defence != null && defence.DamageCap > 0d) amount = Math.Min(amount, defence.DamageCap);
             double shield = isPierced ? 0d : Shield;
             if (!IsStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)
             {

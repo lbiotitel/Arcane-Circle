@@ -189,7 +189,6 @@ namespace CastleSystem
     {
         EnemyRear,    // 적 뒷줄
         EnemyFront,   // 적 성 앞
-        OurFront,     // 우리 성 앞
     }
 
     // 병사를 다른 자리로 순간이동시키거나 던짐
@@ -233,7 +232,6 @@ namespace CastleSystem
             Vector3 point = place switch
             {
                 ELeapPlace.EnemyFront => context.Hostile.Castle.FrontEdge,
-                ELeapPlace.OurFront => context.CastleController.Castle.FrontEdge,
                 _ => context.CastleController.Army.FindRear(),
             };
             Vector2 spread = UnityEngine.Random.insideUnitCircle * SPREAD;
@@ -259,7 +257,6 @@ namespace CastleSystem
             string where = place switch
             {
                 ELeapPlace.EnemyFront => "적 성 앞으로",
-                ELeapPlace.OurFront => "우리 성 앞으로",
                 _ => "적 뒷줄로",
             };
             string damage = landingDamage > 0d ? $" (떨어진 자리에 피해 {landingDamage * scale:0})" : string.Empty;

@@ -21,7 +21,9 @@ namespace CastleSystem
         private const float MERGED_SIZE = 2.4f;       // 합쳐진 병사의 크기 배율
 
         private readonly Unit prefab;
-        private readonly Castle castle;                        // 병사에게 피해·치명타 성장분을 주는 성
+        private readonly Castle castle;                        // 병사가 나오는 성, 자리와 진영을 읽는다
+        private readonly PartLineup lineup;                    // 성에 놓인 기물의 몸
+        public double HpScale { get; set; } = 1d;              // 병사의 최대 체력에 곱할 판 배율
         private readonly List<Entity> hostiles;              // 상대 진영 전투원, 매혹된 병사가 잠깐 들어간다
         private readonly List<Entity> allies;                // 우리 진영 전투원, 살아 있는 병사를 넣고 뺀다
         private readonly RivalField hostileField;            // 우리 병사가 노릴 상대 진영
@@ -38,6 +40,9 @@ namespace CastleSystem
 
         private readonly List<Unit> alive = new List<Unit>();
         public IReadOnlyList<Unit> Alive => alive;   // 나가 있는 병사 (이번 프레임에 쓰러진 것도 들 수 있다)
+
+        public ArmyHealth Health { get; }                           // 부대의 체력과 보호막
+        public ArmyDefence Defence { get; } = new ArmyDefence();    // 기물들이 병사에게 주는 방어
 
         private const int LOSS_STEPS = 10;   // 병사가 줄어든 것을 알리는 횟수, 시작 병사의 10%마다 한 번
         private int startCount;              // 막사가 내보낸 병사 수
@@ -67,21 +72,32 @@ namespace CastleSystem
 
         /// <summary>병사를 만들 프리팹과 두 진영을 받아 만든다.</summary>
         /// <param name="prefab">병사 프리팹</param>
-        /// <param name="castle">공격력을 줄 성</param>
+        /// <param name="castle">병사가 나오는 성</param>
+        /// <param name="lineup">성에 놓인 기물의 몸</param>
         /// <param name="hostiles">상대 진영 전투원</param>
         /// <param name="allies">우리 진영 전투원</param>
         /// <param name="effectBank">효과 은행</param>
         /// <param name="triggerEventQueue">대결의 사건 줄</param>
-        public UnitArmy(Unit prefab, Castle castle, List<Entity> hostiles, List<Entity> allies, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
+        public UnitArmy(Unit prefab, Castle castle, PartLineup lineup, List<Entity> hostiles, List<Entity> allies, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
         {
             this.prefab = prefab;
             this.castle = castle;
+            this.lineup = lineup;
             this.hostiles = hostiles;
             this.allies = allies;
             hostileField = new RivalField(hostiles);
             allyField = new RivalField(allies);
             this.effectBank = effectBank;
             this.triggerEventQueue = triggerEventQueue;
+            Health = new ArmyHealth(this, castle.Side, triggerEventQueue);
+        }
+
+        /// <summary>대결 전으로 되돌린다: 기물의 방어 값을 다시 모으고 부대가 가질 체력을 적는다.</summary>
+        /// <param name="expectedHp">부대의 예상 체력 합</param>
+        public void Refill(double expectedHp)
+        {
+            Defence.Refresh(lineup.All);
+            Health.Refill(expectedHp);
         }
 
         #endregion
@@ -144,7 +160,7 @@ namespace CastleSystem
         /// <returns>자리</returns>
         private Vector3 FindDoor(PlacedPart part, UnitData data)
         {
-            return data.Move == EUnitMove.Ground ? castle.FrontEdge : castle.Lineup.Find(part).Position;
+            return data.Move == EUnitMove.Ground ? castle.FrontEdge : lineup.Find(part).Position;
         }
 
         /// <summary>줄 선 병사를 모두 돌격시키고, 뒤를 치는 막사의 병사는 적 뒷줄로 보낸다.</summary>
@@ -152,6 +168,7 @@ namespace CastleSystem
         {
             isCharging = true;
             foreach (Unit unit in alive) unit.Charge();
+            Health.Begin();
         }
 
         #endregion
@@ -220,8 +237,8 @@ namespace CastleSystem
         /// <param name="strength">공격력·체력 배율</param>
         private void Enlist(Unit unit, PlacedPart owner, UnitData data, StatContainer bonuses, bool isMain, float size, float strength)
         {
-            unit.Init(castle, castle.Side, owner, data, bonuses, hostileField, isMain, size, strength, effectBank, triggerEventQueue);
-            unit.OwnerBody = castle.Lineup.Find(owner);
+            unit.Init(castle, Defence, castle.Side, owner, data, bonuses, hostileField, isMain, size, strength, effectBank, triggerEventQueue);
+            unit.OwnerBody = lineup.Find(owner);
             unit.FindGuard = FindGuard;
             unit.Army = this;
             UnitVisual visual = unit.GetComponent<UnitVisual>();
@@ -514,7 +531,7 @@ namespace CastleSystem
         {
             CollectStats(unit.Data, unit.BonusStats);
             unit.Boosts.AppendTo(stats);
-            stats.Add(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, castle.HpScale - 1d));
+            stats.Add(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, HpScale - 1d));
             if (unit.Strength == 1d) return;
             stats.Add(new StatModifier(EStatType.Attack, EStatModType.PercentMult, unit.Strength - 1d));
             stats.Add(new StatModifier(EStatType.MaxHp, EStatModType.PercentMult, unit.Strength - 1d));

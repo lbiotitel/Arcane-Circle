@@ -37,8 +37,6 @@ namespace CastleSystem
         [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
         [SerializeField] private string unitName;               // 문구에 쓸 병사 이름
         [SerializeField, Range(0f, 1f)] private float chance;              // 발동할 확률, 0이면 항상
-        [ShowIf(nameof(chance), 0f, Not = true)]
-        [SerializeField, Range(0f, 1f)] private float chancePerNeighbor;   // 별 칸에 놓인 기물마다 더할 확률
         [SerializeField, Min(0f)] private float goldCost;                  // 발동할 때 낼 골드
 
         public bool IsLeadOnly => check == EAbilityCheck.LeadUnit;   // 막사를 대표해 첫 병사만 쓰는지
@@ -87,7 +85,7 @@ namespace CastleSystem
         public bool TryPay(TriggerContext context)
         {
             double luck = context.Owner != null ? context.OwnerAccount.Get(EStatType.ChanceBonus) : 0d;
-            if (chance > 0f && Random.value >= chance + chancePerNeighbor * context.Team.Layout.Board.CountStarred(context.Owner) + luck) return false;
+            if (chance > 0f && Random.value >= chance + luck) return false;
             return goldCost <= 0f || (context.Team.Wallet != null && context.Team.Wallet.TrySpend(ECurrencyType.Gold, goldCost));
         }
 
@@ -111,7 +109,6 @@ namespace CastleSystem
                 _ => string.Empty,
             };
             if (chance > 0f) text += $"{chance * 100f:0}% 확률로 ";
-            if (chancePerNeighbor > 0f) text += $"(★ 기물마다 +{chancePerNeighbor * 100f:0}%) ";
             if (goldCost > 0f) text += $"골드 {goldCost:0} 내고 ";
             return text;
         }

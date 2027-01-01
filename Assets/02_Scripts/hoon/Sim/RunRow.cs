@@ -17,7 +17,7 @@ namespace Sim
         [SerializeField] private int hearts;
         [SerializeField] private bool cleared;
         [SerializeField] private Vector2Int gridSize;
-        [SerializeField] private List<Vector2Int> chassis;   // 차체 칸 (판자 없이도 놓을 수 있는 바닥)
+        [SerializeField] private List<Vector2Int> chassis;   // 땅 칸 (기물을 놓을 수 있는 바닥)
         [SerializeField] private string layout;
         [SerializeField] private string time;
 

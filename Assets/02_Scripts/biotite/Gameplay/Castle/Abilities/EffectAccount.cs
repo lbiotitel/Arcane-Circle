@@ -25,9 +25,6 @@ namespace CastleSystem
 
         public IEnumerable<PassiveAbility> Passives => MimicPiece != null ? MimicPiece.AllPassives : Part.Data.AllPassives;   // 지금 쓰는 패시브와 병사 스킬, 막사를 따라 하면 그 막사의 것
 
-        private double hpRate = 1d;   // 패시브·강화로 곱해진 최대 체력 배율
-        private double hpBonus;       // 패시브·강화로 더해진 최대 체력
-        public double MaxHp => hpBonus * hpRate;   // 효과로 받아 성벽에 더하는 최대 체력
         public double Thorns { get; private set; }             // 맞을 때 공격자에게 주는 피해
         public double BlastRate { get; private set; } = 1d;    // 폭발 피해 배율
         public double Evasion { get; private set; }            // 직접 공격을 피할 확률
@@ -132,13 +129,11 @@ namespace CastleSystem
             return stats.GetValue(type);
         }
 
-        /// <summary>패시브·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 최대 체력·가시·폭발 피해·회피·속도를 정한다.</summary>
+        /// <summary>패시브·강화에서 모은 것 중 기물에만 남는 값을 다시 채우고, 가시·폭발 피해·회피·속도를 정한다.</summary>
         /// <param name="modifiers">모은 스탯</param>
         internal void SetStats(IReadOnlyList<StatModifier> modifiers)
         {
             stats.RemoveModifier(this);
-            double bonus = 0d;
-            double rate = 1d;
             double thorns = 0d;
             double thornsRate = 1d;
             double blast = 1d;
@@ -150,16 +145,12 @@ namespace CastleSystem
                 if (!stats.Contains(stat.Type)) stats.AddStat(new ModifierStat(stat.Type, 0d));
                 stats.AddModifier(stat, this);
                 bool isFlat = stat.ModType == EStatModType.Flat;
-                if (stat.Type == EStatType.MaxHp && isFlat) bonus += stat.Value;
-                else if (stat.Type == EStatType.MaxHp) rate += stat.Value;
-                else if (stat.Type == EStatType.Thorns && isFlat) thorns += stat.Value;
+                if (stat.Type == EStatType.Thorns && isFlat) thorns += stat.Value;
                 else if (stat.Type == EStatType.Thorns) thornsRate += stat.Value;
                 else if (stat.Type == EStatType.BlastDamage) blast += stat.Value;
                 else if (stat.Type == EStatType.Evasion) evasion += stat.Value;
                 else if (stat.Type == EStatType.ActionSpeed) speed += stat.Value;
             }
-            hpBonus = bonus;
-            hpRate = Math.Max(0.1d, rate);
             Thorns = thorns * thornsRate;
             BlastRate = Math.Max(0d, blast);
             Evasion = Math.Clamp(evasion, 0d, MAX_EVASION);

@@ -17,7 +17,7 @@ namespace CastleSystem
         [SerializeField] private Sprite icon;
         [SerializeField] private Sprite blockIcon;   // 바닥이 격자에 맞고 높이가 한 칸 위로 솟는 앞면 그림, 모형이 없으면 빈다
         [SerializeField] private Color color = Color.gray;   // 조립 창 칸 색·임시 모형 색
-        [SerializeField] private EPieceKind kind;
+        [SerializeField] private EPieceKind kind = EPieceKind.Support;
         [SerializeField] private List<EPieceTag> tags = new List<EPieceTag>();   // 역할 태그
         [SerializeField] private List<Vector2Int> shape = new List<Vector2Int> { Vector2Int.zero };   // 차지하는 칸 (왼쪽 위 기준, y는 뒤쪽)
         [SerializeField] private List<Vector2Int> stars = new List<Vector2Int>();   // 별 칸 (모양과 같은 기준, 모양 밖이면 음수도 된다)
@@ -42,7 +42,6 @@ namespace CastleSystem
         public Sprite BlockIcon => blockIcon;
         public Color Color => color;
         public EPieceKind Kind => kind;
-        public bool IsPlank => kind == EPieceKind.Plank;   // 바닥을 넓히는 판자인지
         public IReadOnlyList<EPieceTag> Tags => tags;
         public IReadOnlyList<StatModifier> Stats => stats;
         public IReadOnlyList<PassiveAbility> Passives => passives;

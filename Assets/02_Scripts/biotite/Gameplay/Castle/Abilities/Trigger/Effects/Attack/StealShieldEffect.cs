@@ -9,11 +9,11 @@ namespace CastleSystem
     {
         [SerializeField, Min(0f)] private double amount = 10d;   // 빼앗을 보호막의 최대 양
 
-        /// <summary>적의 보호막을 빼앗아 우리 성에 준다.</summary>
+        /// <summary>적의 보호막을 빼앗아 우리 병사들에게 준다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            double taken = context.Hostile.Castle.TakeShield(amount * context.Scale);
+            double taken = context.Hostile.Army.Health.TakeShield(amount * context.Scale);
             PartBody owner = context.OwnerBody;
             if (owner != null) owner.AddShield(taken);
         }

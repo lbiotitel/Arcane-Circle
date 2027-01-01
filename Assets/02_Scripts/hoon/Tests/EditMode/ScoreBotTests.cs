@@ -60,7 +60,7 @@ namespace Sim.Tests
         [Test]
         public void Score_GoldPiece_WorthMoreEarly()
         {
-            PieceData gold = pieces.Find(piece => piece.RoundGold > 0f && piece.Passives.Count == 0 && piece.Kind != EPieceKind.Plank);
+            PieceData gold = pieces.Find(piece => piece.RoundGold > 0f && piece.Passives.Count == 0);
             Assume.That(gold, Is.Not.Null, "판마다 골드를 주는 기물이 없음");
             CastleLayout layout = castleData.CreateLayout(new EffectBank());
             Assert.IsTrue(PlaceFirst(layout, gold, out _));
@@ -156,7 +156,7 @@ namespace Sim.Tests
         /// <returns>단순한 기물인지</returns>
         private static bool IsPlain(PieceData piece)
         {
-            return piece.Passives.Count == 0 && piece.RoundGold == 0f && piece.GetCells(0).Count == 1 && piece.Kind != EPieceKind.Plank && !piece.IsTower;
+            return piece.Passives.Count == 0 && piece.RoundGold == 0f && piece.GetCells(0).Count == 1 && !piece.IsTower;
         }
 
         /// <summary>기물을 놓을 수 있는 첫 칸에 놓는다.</summary>

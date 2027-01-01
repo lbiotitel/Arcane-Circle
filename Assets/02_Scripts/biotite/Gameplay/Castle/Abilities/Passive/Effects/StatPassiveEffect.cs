@@ -92,7 +92,7 @@ namespace CastleSystem
             HashSet<PieceData> seen = new HashSet<PieceData>();
             foreach (PlacedPart part in board.Placed)
             {
-                if (part.Data.IsPlank || (part != giver && !board.IsInArea(giver, part, area))) continue;
+                if (part != giver && !board.IsInArea(giver, part, area)) continue;
                 if (!seen.Add(part.Data)) return false;
             }
             return true;

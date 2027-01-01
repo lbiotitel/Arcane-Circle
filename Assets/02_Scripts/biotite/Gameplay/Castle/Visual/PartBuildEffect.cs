@@ -1,14 +1,12 @@
-using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성 기물 설치 연출: 기물이 바닥에서 솟아오르고, 판자가 떨어져 자리 잡는다
+    // 성 기물 설치 연출: 기물이 바닥에서 솟아오르며 조각을 튀긴다
     public class PartBuildEffect
     {
-        private const float DURATION = 0.35f;     // 솟아오르기·떨어지기 시간 (초)
-        private const float DROP_HEIGHT = 0.6f;   // 판자가 떨어지기 시작하는 높이 (m)
+        private const float DURATION = 0.35f;     // 솟아오르기 시간 (초)
         private const float SQUASH = 1.15f;       // 솟을 때 가로로 퍼지는 비율
 
         private const int CHIP_COUNT = 6;
@@ -37,21 +35,6 @@ namespace CastleSystem
             BurstChips(root, color);
             Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_BUILD);
         }
-
-        /// <summary>바닥 타일들을 위에서 떨어뜨려 튀며 자리 잡게 한다.</summary>
-        /// <param name="tiles">새로 깔린 바닥 타일</param>
-        public void PlayDrop(IReadOnlyList<Transform> tiles)
-        {
-            if (tiles.Count == 0) return;
-            foreach (Transform tile in tiles)
-            {
-                Vector3 end = tile.localPosition;
-                tile.localPosition = end + Vector3.up * DROP_HEIGHT;
-                tile.DOLocalMove(end, DURATION).SetEase(Ease.OutBounce).SetUpdate(true).SetLink(tile.gameObject);
-            }
-            Managers.Audio.PlaySfx(Defines.Resource.Audio.SFX_BUILD);
-        }
-
 
         /// <summary>기물 바닥에서 작은 조각들을 사방으로 튀겼다가 작아지며 사라지게 한다.</summary>
         /// <param name="root">기물 루트</param>

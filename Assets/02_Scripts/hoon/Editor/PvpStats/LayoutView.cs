@@ -6,17 +6,16 @@ using CastleSystem;
 
 namespace PvpStats
 {
-    // 런 마지막 배치를 마차 격자 위에 그린다: 차체 칸, 판자, 기물 칸을 등급 색으로 칠하고 아이콘을 얹는다
+    // 런 마지막 배치를 마차 격자 위에 그린다: 차체 칸과 기물 칸을 등급 색으로 칠하고 아이콘을 얹는다
     public static class LayoutView
     {
         private static readonly Color EMPTY_COLOR = new Color(0.16f, 0.16f, 0.16f);
         private static readonly Color CHASSIS_COLOR = new Color(0.32f, 0.3f, 0.27f);
-        private static readonly Color PLANK_COLOR = new Color(0.5f, 0.38f, 0.24f);
         private static readonly Color UNKNOWN_COLOR = new Color(0.6f, 0.2f, 0.6f);   // 에셋을 못 찾은 기물
         private const float PART_ALPHA = 0.6f;
         private const float ICON_SCALE = 0.85f;
 
-        /// <summary>배치를 그리고 마우스 아래 기물 id를 준다 (판자 먼저, 그 위에 다른 기물).</summary>
+        /// <summary>배치를 그리고 마우스 아래 기물 id를 준다.</summary>
         /// <param name="area">그릴 곳</param>
         /// <param name="gridSize">마차 격자 크기</param>
         /// <param name="chassis">차체 칸</param>
@@ -44,20 +43,12 @@ namespace PvpStats
             }
             string hovered = null;
             Vector2 mouse = Event.current.mousePosition;
-            foreach (bool planks in new[] { true, false })
+            foreach (PartSnapshot part in parts)
             {
-                foreach (PartSnapshot part in parts)
+                pieces.TryGetValue(part.PieceId, out PieceData data);
+                if (DrawPart(origin, cell, part, data, mouse))
                 {
-                    pieces.TryGetValue(part.PieceId, out PieceData data);
-                    bool plank = data != null && data.Kind == EPieceKind.Plank;
-                    if (plank != planks)
-                    {
-                        continue;
-                    }
-                    if (DrawPart(origin, cell, part, data, plank, mouse))
-                    {
-                        hovered = part.PieceId;
-                    }
+                    hovered = part.PieceId;
                 }
             }
             return hovered;
@@ -78,14 +69,13 @@ namespace PvpStats
         /// <param name="cell">칸 크기 (픽셀)</param>
         /// <param name="part">놓인 기물</param>
         /// <param name="data">기물 에셋, 못 찾았으면 null</param>
-        /// <param name="plank">판자인지</param>
         /// <param name="mouse">마우스 위치</param>
         /// <returns>마우스가 이 기물 위에 있는지</returns>
-        private static bool DrawPart(Vector2 origin, float cell, PartSnapshot part, PieceData data, bool plank, Vector2 mouse)
+        private static bool DrawPart(Vector2 origin, float cell, PartSnapshot part, PieceData data, Vector2 mouse)
         {
             IReadOnlyList<Vector2Int> cells = data != null ? data.GetCells(part.Rotation) : new[] { Vector2Int.zero };
-            Color color = plank ? PLANK_COLOR : data != null ? GradeStyle.GetColor(data.Grade) : UNKNOWN_COLOR;
-            color.a = plank ? 1f : PART_ALPHA;
+            Color color = data != null ? GradeStyle.GetColor(data.Grade) : UNKNOWN_COLOR;
+            color.a = PART_ALPHA;
             Rect bounds = CellRect(origin, cell, part.Position + cells[0]);
             bool hovered = false;
             foreach (Vector2Int offset in cells)
@@ -95,7 +85,7 @@ namespace PvpStats
                 bounds = Rect.MinMaxRect(Mathf.Min(bounds.xMin, rect.xMin), Mathf.Min(bounds.yMin, rect.yMin), Mathf.Max(bounds.xMax, rect.xMax), Mathf.Max(bounds.yMax, rect.yMax));
                 hovered |= rect.Contains(mouse);
             }
-            if (!plank && data != null && data.Icon != null)
+            if (data != null && data.Icon != null)
             {
                 float size = Mathf.Min(cell, bounds.width, bounds.height) * ICON_SCALE;
                 DrawSprite(new Rect(bounds.center.x - size / 2f, bounds.center.y - size / 2f, size, size), data.Icon);

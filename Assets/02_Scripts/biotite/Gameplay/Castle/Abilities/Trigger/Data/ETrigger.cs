@@ -16,14 +16,12 @@ namespace CastleSystem
         ThornsDealt = 12,   // 가시로 피해를 줌
         Activated,       // 기물이 능력을 발동함
         Healed,          // 회복 효과가 발동함
-        SquadOut,        // 막사가 부대를 내보냄 (대결마다 한 번, 지원군은 세지 않는다)
-        UnitSpawned,     // 병사가 나옴
-        ChampionWon,     // 우리 투사가 결투에서 이김
-        Shielded = 20,        // 성이 보호막을 얻음 (횟수 대신 양)
+        UnitSpawned = 16,   // 병사가 나옴
+        Shielded = 20,        // 부대가 보호막을 얻음 (횟수 대신 양)
         Evaded = 22,     // 기물이 공격을 피함
         Leeched = 24,    // 흡혈로 체력을 회복함 (양은 회복한 양)
-        Restored,        // 성이 체력을 회복함 (양은 회복한 양)
-        Drained,         // 성이 대가로 체력을 잃음 (양은 잃은 양)
+        Restored,        // 부대가 체력을 회복함 (양은 회복한 양)
+        Drained,         // 부대가 대가로 체력을 잃음 (양은 잃은 양)
         AirKilled,       // 떠 있는 적 공중군을 쓰러뜨림
         DiceRolled,      // 우리 주사위가 굴러감 (양은 나온 눈)
         Killed,          // 자기 공격으로 적 병사나 기물을 쓰러뜨림

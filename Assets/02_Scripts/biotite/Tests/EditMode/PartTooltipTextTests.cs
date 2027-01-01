@@ -15,7 +15,7 @@ namespace RunSystem.Tests
         [Test]
         public void Effects_SameBonusForTwoKinds_MergesHeader()
         {
-            Assert.AreEqual("★ 포탑·막사\n[attack] +50%\n\n대결 시작\n[hp] 10% 잃음", Write(PartTooltipText.Effects(Find("cursed_coin"))));
+            Assert.AreEqual("★ 포탑·막사\n[attack] +50%\n\n대결 시작\n우리 병사들 [hp] 10% 잃음", Write(PartTooltipText.Effects(Find("cursed_coin"))));
         }
 
         // 별 칸 막사를 보는 능력은 문구에 ★ 막사를 쓴다
@@ -35,6 +35,13 @@ namespace RunSystem.Tests
         {
             string line = AbilityText.Line(Find("fortune_wheel").Abilities[0]);
             StringAssert.DoesNotContain("모든 포탑 3개", line);
+        }
+
+        // 부대가 나눠 받는 보호막은 우리 병사들이 받는다고 쓴다
+        [Test]
+        public void Line_SharedShield_NamesArmy()
+        {
+            StringAssert.Contains("우리 병사들 보호막 180", AbilityText.Line(Find("fortune_wheel").Abilities[0]));
         }
 
         // 누구를 고르는지 문구가 실제로 고르는 병사와 맞는다
@@ -164,7 +171,7 @@ namespace RunSystem.Tests
             StringAssert.EndsWith(camp.UnitData.Move == EUnitMove.Ground ? "지상 막사" : "공중 막사", PartTooltipText.SubLine(camp));
             TurretPieceData turret = ScriptableObject.CreateInstance<TurretPieceData>();
             SerializedObject serialized = new SerializedObject(turret);
-            serialized.FindProperty("kind").enumValueIndex = (int)EPieceKind.Turret;
+            serialized.FindProperty("kind").intValue = (int)EPieceKind.Turret;
             serialized.FindProperty("attackLayer").enumValueIndex = (int)layer;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             StringAssert.EndsWith(expected, PartTooltipText.SubLine(turret));
@@ -256,6 +263,16 @@ namespace RunSystem.Tests
             PlacedPart rune = layout.Placed[0];
             StringAssert.Contains(expected, Write(PartTooltipText.Effects(rune.Data, layout.EffectBank.Of(rune), layout.Board)));
             StringAssert.DoesNotContain("지금", Write(PartTooltipText.Effects(rune.Data)));
+        }
+
+        // 골드는 몇 판마다인지와 이긴 대결만인지를 소제목에 쓴다
+        [TestCase("Cargo", "매 판\n골드 +1")]
+        [TestCase("CoinChest", "2판마다\n골드 +1")]
+        [TestCase("MobileVault", "매 판 (이긴 대결만)\n골드 +2")]
+        public void Effects_GoldPiece_ShowsWhenPaid(string asset, string expected)
+        {
+            PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>($"Assets/05_ScriptableObjects/Pieces/Part_{asset}.asset");
+            StringAssert.Contains(expected, Write(PartTooltipText.Effects(piece)));
         }
 
         // 아이콘이 없는 상태이상은 데이터의 설명을 쓴다

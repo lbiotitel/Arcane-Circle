@@ -20,13 +20,13 @@
 
 ## 2. 설명과 다르게 동작하는 것
 
-### [ ] 1. 골드 툴팁이 "매 판"으로만 나온다 (높음 · 작음)
+### [x] 1. 골드 툴팁이 "매 판"으로만 나온다 (높음 · 작음)
 
 - 위치: `UI/Run/Piece/PartTooltipText.cs:75`
 - 문제: 2판마다 주는 기물과 이긴 대결에서만 주는 기물도 "매 판"으로 나온다.
   - 2판마다: `CoinChest`, `ContrabandCrate`, `SupplyCart`
   - 이긴 대결만: `MobileVault`, `TreasureVault`
-- 고치기: 몇 판마다인지와 이긴 대결인지까지 쓰는 `EquipmentText.GoldLine`을 쓴다.
+- 고침 (2027-01-01): 주는 때를 쓰는 `EquipmentText.GoldWhen`을 만들어 툴팁 소제목에 쓴다.
 
 
 ## 3. 구조
@@ -90,7 +90,7 @@
 - 찾은 방법: 씬·프리팹·ScriptableObject의 GUID 참조와 코드의 경로 문자열을 봤다.
 - 정할 것: 새 기물에 다시 쓸 모형인지.
 - 주의: 복셀 원본(`Assets/04_Data/Voxel`)이 남으면 다시 구울 때 또 생긴다. 원본·메시·프리팹을 함께 지운다.
-- `Chassis/Deck`과 `Common/TrainingDummy`는 Piece Editor가 경로로 읽으니 지우지 않는다.
+- `Common/TrainingDummy`는 Piece Editor가 경로로 읽으니 지우지 않는다. `Chassis/Deck`은 판자를 없앨 때 지웠다 (2027-01-01).
 
 
 ## 5. 리팩토링이 끝난 뒤

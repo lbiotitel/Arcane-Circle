@@ -9,9 +9,10 @@ namespace RunSystem
     public class RunMapData : ScriptableObject
     {
         [SerializeField, Min(5f)] private float laneGap = 13f;   // 대결할 때 두 성 사이 거리 (m)
-        [SerializeField, Min(1f)] private float hpScale = 6f;    // 두 성 최대 체력에 같이 거는 배율, 클수록 대결이 길다
+        [SerializeField, Min(1f)] private float hpScale = 6f;    // 성벽과 병사의 최대 체력에 같이 거는 배율, 클수록 대결이 길다
 
-        [SerializeField, Min(1f)] private float wallHp = 600f;   // 기물이 없을 때 성벽의 체력, 클수록 대결이 길다
+        [SerializeField, Min(1f)] private float wallHp = 4000f;       // 1판 성벽의 체력, 클수록 대결이 길다
+        [SerializeField, Min(0f)] private float wallHpGrowth = 500f;   // 판이 하나 지날 때마다 늘어나는 성벽의 체력
 
         [SerializeField, Min(0f)] private float budgetRate = 0.9f;   // 적 예산 비율, 플레이어가 그 판까지 받는 골드에 곱한다
 
@@ -30,7 +31,6 @@ namespace RunSystem
 
         public float LaneGap => laneGap;
         public float HpScale => hpScale;
-        public float WallHp => wallHp;
         public double LoseGold => loseGold;
         public IReadOnlyList<CastleSystem.FusionRecipe> Fusions => fusionTable != null ? fusionTable.Recipes : System.Array.Empty<CastleSystem.FusionRecipe>();
 
@@ -42,6 +42,14 @@ namespace RunSystem
             double total = 0d;
             for (int i = 1; i <= round; i++) total += Gold(i);
             return total * budgetRate;
+        }
+
+        /// <summary>그 판 성벽의 최대 체력을 구한다, 두 성이 똑같이 쓴다.</summary>
+        /// <param name="round">판 번호 (1부터)</param>
+        /// <returns>성벽의 최대 체력</returns>
+        public double WallHp(int round)
+        {
+            return (wallHp + wallHpGrowth * (round - 1)) * hpScale;
         }
 
         /// <summary>준비를 시작할 때 주는 골드를 곡선에서 읽는다.</summary>

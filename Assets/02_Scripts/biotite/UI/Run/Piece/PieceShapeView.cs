@@ -22,17 +22,16 @@ namespace UISystem
         private readonly List<Image> cores = new List<Image>();   // 바탕 안쪽의 기물 색
         private readonly List<Image> stars = new List<Image>();   // 바탕 위의 별
 
-        /// <summary>차지하는 칸은 기물 색, 효과가 닿는 칸은 초록, 나머지는 어둡게 그리고 별 칸에 별을 얹는다 (범위가 있으면 기물 칸에 흰 테두리, 그 칸에도 닿으면 초록 테두리).</summary>
+        /// <summary>차지하는 칸은 기물 색, 효과가 닿는 칸은 초록, 나머지는 어둡게 그리고 별 칸에 별을 얹는다 (별이 있으면 기물 칸에 흰 테두리).</summary>
         /// <param name="account">기물의 효과 통장, 아직 안 놓은 기물이면 빈 통장</param>
         public void Show(EffectAccount account)
         {
             PlacedPart part = account.Part;
             HashSet<Vector2Int> shape = new HashSet<Vector2Int>(part.Cells);
-            HashSet<Vector2Int> reach = new HashSet<Vector2Int>(PieceLinks.Reach(part));
             HashSet<Vector2Int> starred = new HashSet<Vector2Int>(part.Stars);
             Vector2Int min = Vector2Int.zero;
             Vector2Int max = part.Data.GetSize(part.Rotation) - Vector2Int.one;
-            foreach (Vector2Int cell in reach)
+            foreach (Vector2Int cell in starred)
             {
                 min = Vector2Int.Min(min, cell);
                 max = Vector2Int.Max(max, cell);
@@ -48,13 +47,13 @@ namespace UISystem
                 if (!used) continue;
                 Vector2Int cell = min + new Vector2Int(i % size.x, i / size.x);
                 bool filled = shape.Contains(cell);
-                bool reached = reach.Contains(cell);
+                bool isStarred = starred.Contains(cell);
                 cells[i].rectTransform.anchoredPosition = new Vector2(i % size.x, -(i / size.x)) * step;
                 cells[i].rectTransform.sizeDelta = Vector2.one * (step - GAP);
-                cells[i].color = reached ? reachColor : !filled ? emptyColor : reach.Count > 0 ? Color.white : part.Data.Color;
-                cores[i].gameObject.SetActive(filled && reach.Count > 0);
+                cells[i].color = isStarred ? reachColor : !filled ? emptyColor : starred.Count > 0 ? Color.white : part.Data.Color;
+                cores[i].gameObject.SetActive(filled && starred.Count > 0);
                 cores[i].color = part.Data.Color;
-                stars[i].gameObject.SetActive(starred.Contains(cell));
+                stars[i].gameObject.SetActive(isStarred);
             }
         }
 

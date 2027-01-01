@@ -139,7 +139,7 @@ namespace RunSystem
 
         /// <summary>성에 놓인 기물을 판다.</summary>
         /// <param name="part">팔 기물</param>
-        /// <returns>팔았는지 (타워나 들 수 없는 판자면 false)</returns>
+        /// <returns>팔았는지 (타워면 false)</returns>
         public bool TrySell(PlacedPart part)
         {
             if (part.Data.IsTower || !layout.TryRemove(part)) return false;

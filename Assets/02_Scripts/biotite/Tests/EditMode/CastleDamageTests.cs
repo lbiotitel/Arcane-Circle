@@ -22,6 +22,8 @@ namespace RunSystem.Tests
         private readonly List<Unit> units = new List<Unit>();
         private CastleLayout layout;
         private Castle castle;
+        private readonly PartLineup lineup = new PartLineup();
+        private UnitArmy army;
         private PartBody body;
         private TriggerEventQueue triggerEventQueue;
 
@@ -34,15 +36,15 @@ namespace RunSystem.Tests
             triggerEventQueue = new TriggerEventQueue();
             triggerEventQueue.Open();
             castle.JoinDuel(triggerEventQueue, EDuelSide.Player);
-            body = NewBody();
-            castle.SetParts(new List<PartBody> { body });
             for (int i = 0; i < 3; i++) units.Add(NewUnit(UNIT));
-            UnitArmy army = new UnitArmy(null, castle, new List<Entity>(), new List<Entity>(), layout.EffectBank, triggerEventQueue);
+            army = new UnitArmy(null, castle, lineup, new List<Entity>(), new List<Entity>(), layout.EffectBank, triggerEventQueue);
             SetField(army, "alive", new List<Unit>(units));
-            castle.SetArmy(army);
-            castle.BaseHp = WALL;
-            castle.Refill(FULL);
-            castle.Begin();
+            body = NewBody();
+            lineup.Set(new List<PartBody> { body });
+            castle.WallHp = WALL;
+            castle.Refill();
+            army.Refill(FULL);
+            army.Health.Begin();
         }
 
         // 만든 것을 지운다
@@ -71,7 +73,7 @@ namespace RunSystem.Tests
             HitWall(0.2d);
             HitWall(0.2d);
             Assert.AreEqual(1, count);
-            castle.Refill(FULL);
+            castle.Refill();
             HitWall(0.6d);
             Assert.AreEqual(2, count);
         }
@@ -108,12 +110,12 @@ namespace RunSystem.Tests
             Assert.AreEqual(0f, carried);
         }
 
-        // 대결이 길어져 성이 빨라지면 기물의 속도도 그만큼 빨라진다
+        // 대결이 길어져 받은 가속만큼 기물의 속도도 빨라진다
         [Test]
-        public void Haste_Castle_SpeedsUpPiece()
+        public void DuelHaste_Doubled_DoublesSpeed()
         {
             double before = body.Speed;
-            castle.Haste = 2d;
+            body.DuelHaste = 2d;
             Assert.AreEqual(before * 2d, body.Speed, 0.001d);
         }
 
@@ -134,7 +136,7 @@ namespace RunSystem.Tests
         public void TakeDamage_FullHp_BreaksWall()
         {
             HitWall(0.5d);
-            castle.Heal(body, FULL);
+            army.Health.Heal(body, FULL);
             Assert.AreEqual(castle.MaxHp * 0.5d, castle.Hp, 0.001d);
             HitWall(0.5d);
             Assert.IsTrue(castle.IsDead);
@@ -146,10 +148,10 @@ namespace RunSystem.Tests
         {
             units[0].TakeDamage(Damage(12d));
             units[1].TakeDamage(Damage(4d));
-            Assert.AreEqual(8d, castle.Heal(body, 8d), 0.001d);
+            Assert.AreEqual(8d, army.Health.Heal(body, 8d), 0.001d);
             Assert.AreEqual(UNIT - 6d, units[0].Hp, 0.001d);
             Assert.AreEqual(UNIT - 2d, units[1].Hp, 0.001d);
-            Assert.AreEqual(8d, castle.Heal(body, 50d), 0.001d);
+            Assert.AreEqual(8d, army.Health.Heal(body, 50d), 0.001d);
             Assert.AreEqual(FULL, ArmyHp, 0.001d);
         }
 
@@ -158,7 +160,7 @@ namespace RunSystem.Tests
         public void Heal_DeadUnit_StaysDead()
         {
             units[0].TakeDamage(Damage(UNIT));
-            castle.Heal(body, 50d);
+            army.Health.Heal(body, 50d);
             Assert.IsTrue(units[0].IsDead);
             Assert.AreEqual(UNIT * 2d, ArmyHp, 0.001d);
         }
@@ -167,10 +169,10 @@ namespace RunSystem.Tests
         [Test]
         public void AddShield_OverLimit_SplitsUpToHalf()
         {
-            castle.AddShield(body, 9d);
+            army.Health.AddShield(body, 9d);
             Assert.AreEqual(3d, units[2].Shield, 0.001d);
-            castle.AddShield(body, FULL);
-            Assert.AreEqual(FULL * 0.5d, castle.Shield, 0.001d);
+            army.Health.AddShield(body, FULL);
+            Assert.AreEqual(FULL * 0.5d, army.Health.Shield, 0.001d);
         }
 
         // 병사의 보호막이 체력보다 먼저 깎이고 철갑은 보호막을 무시한다
@@ -188,18 +190,18 @@ namespace RunSystem.Tests
         [Test]
         public void TakeShield_MoreThanHeld_TakesAll()
         {
-            castle.AddShield(body, 9d);
-            Assert.AreEqual(9d, castle.TakeShield(50d), 0.001d);
-            Assert.AreEqual(0d, castle.Shield, 0.001d);
+            army.Health.AddShield(body, 9d);
+            Assert.AreEqual(9d, army.Health.TakeShield(50d), 0.001d);
+            Assert.AreEqual(0d, army.Health.Shield, 0.001d);
         }
 
         // 대가는 남은 체력만큼 나눠 내고 그것으로 쓰러지지는 않는다
         [Test]
         public void Pay_TooMuch_NeverKills()
         {
-            castle.Pay(body, 6d);
+            army.Health.Pay(body, 6d);
             Assert.AreEqual(UNIT - 2d, units[0].Hp, 0.001d);
-            castle.Pay(body, FULL * 10d);
+            army.Health.Pay(body, FULL * 10d);
             foreach (Unit unit in units) Assert.IsFalse(unit.IsDead);
         }
 
@@ -207,13 +209,44 @@ namespace RunSystem.Tests
         [Test]
         public void Begin_PendingShieldAndPay_AppliesOnCharge()
         {
-            castle.Refill(FULL);
-            castle.AddShield(body, 6d);
-            castle.Pay(body, 3d);
+            army.Refill(FULL);
+            army.Health.AddShield(body, 6d);
+            army.Health.Pay(body, 3d);
             Assert.AreEqual(0d, units[0].Shield, 0.001d);
-            castle.Begin();
+            army.Health.Begin();
             Assert.AreEqual(2d, units[0].Shield, 0.001d);
             Assert.AreEqual(UNIT - 1d, units[0].Hp, 0.001d);
+        }
+
+        // 기물이 준 회복·보호막·대가는 그 기물의 사건으로 한 번씩 알린다
+        [Test]
+        public void Health_GivenByPiece_RaisesEventOnce()
+        {
+            body.Lose(6d);
+            body.Heal(6d);
+            body.AddShield(6d);
+            Dictionary<ETrigger, int> counts = new Dictionary<ETrigger, int>();
+            triggerEventQueue.Advance(TriggerEventQueue.CHAIN_DELAY, true);
+            while (triggerEventQueue.TryDequeue(out TriggerEvent raised, out int _))
+            {
+                Assert.AreEqual(body.Part, raised.Part);
+                counts[raised.Trigger] = counts.TryGetValue(raised.Trigger, out int count) ? count + 1 : 1;
+            }
+            Assert.AreEqual(1, counts[ETrigger.Drained]);
+            Assert.AreEqual(1, counts[ETrigger.Restored]);
+            Assert.AreEqual(1, counts[ETrigger.Shielded]);
+        }
+
+        // 부대를 새로 만들어도 다시 채우면 체력 기준과 기물의 방어가 돌아온다
+        [Test]
+        public void Refill_NewArmy_RestoresHpAndDefence()
+        {
+            SetPassive(Passive(Stat(EStatType.Evasion, 0.2d)));
+            UnitArmy rebuilt = new UnitArmy(null, castle, lineup, new List<Entity>(), new List<Entity>(), layout.EffectBank, triggerEventQueue);
+            Assert.AreEqual(0d, rebuilt.Health.StartHp);
+            rebuilt.Refill(FULL);
+            Assert.AreEqual(FULL, rebuilt.Health.StartHp, 0.001d);
+            Assert.AreEqual(0.2d, rebuilt.Defence.Evasion, 0.001d);
         }
 
         // 성벽이 처음으로 10% 줄 때마다 한 번씩, 부서질 때까지 9번 알린다
@@ -232,7 +265,7 @@ namespace RunSystem.Tests
         [Test]
         public void TakeDamage_DamageCap_LimitsAmount()
         {
-            UseCastle(units[0]);
+            UseDefence(units[0]);
             SetPassive(Passive(Stat(EStatType.DamageCap, 6d)));
             units[0].TakeDamage(Damage(15d));
             Assert.AreEqual(UNIT - 6d, units[0].Hp, 0.001d);
@@ -244,9 +277,9 @@ namespace RunSystem.Tests
         {
             const double MOST = 0.4d;
             SetPassive(Passive(Stat(EStatType.Evasion, 0.7d)));
-            Assert.AreEqual(MOST, castle.Evasion, 0.001d);
+            Assert.AreEqual(MOST, army.Defence.Evasion, 0.001d);
             SetPassive(Passive(Stat(EStatType.ReflectChance, 0.7d)));
-            Assert.AreEqual(MOST, castle.ReflectChance, 0.001d);
+            Assert.AreEqual(MOST, army.Defence.ReflectChance, 0.001d);
         }
 
         // 넉백 힘만큼 밀려나고 힘이 0이면 밀리지 않는다
@@ -329,10 +362,10 @@ namespace RunSystem.Tests
             return count;
         }
 
-        // 병사가 성의 방어 효과를 받게 한다
-        private void UseCastle(Unit unit)
+        // 병사가 기물들의 방어 효과를 받게 한다
+        private void UseDefence(Unit unit)
         {
-            SetField(unit, "castle", castle);
+            SetField(unit, "defence", army.Defence);
         }
 
         // 기물에 패시브를 주고 다시 계산한다
@@ -340,7 +373,7 @@ namespace RunSystem.Tests
         {
             SetField(body.Part.Data, "passives", new List<PassiveAbility> { passive });
             layout.EffectBank.RefreshPassives(layout.Board);
-            castle.Refresh();
+            army.Defence.Refresh(lineup.All);
         }
 
         // 조립 모델에 기물을 놓고 몸을 만든다
@@ -351,7 +384,7 @@ namespace RunSystem.Tests
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(made, layout.Placed[0]);
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(made, TestStats.Create());
             typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(made, layout.EffectBank);
-            SetField(made, "castle", castle);
+            SetField(made, "armyHealth", army.Health);
             return made;
         }
 

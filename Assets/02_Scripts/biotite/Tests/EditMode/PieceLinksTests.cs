@@ -71,16 +71,6 @@ namespace RunSystem.Tests
             CollectionAssert.AreEqual(new[] { other }, new PieceLinks(layout.Board, ghost, origin).Receivers);
         }
 
-        // 툴팁의 범위는 별 칸 넷이고, 위를 보는 기물은 자기 칸이며, 성 전체는 없다
-        [TestCase(ENeighborArea.Star, 4)]
-        [TestCase(ENeighborArea.OnTop, 1)]
-        [TestCase(ENeighborArea.All, 0)]
-        public void Reach_EachArea_CountsCells(ENeighborArea area, int expected)
-        {
-            PlacedPart giver = Place(EPieceKind.Support, 3, 3, Ability(ETrigger.DuelStart, ENeighborArea.Self, area, EPieceKind.Turret));
-            Assert.AreEqual(expected, PieceLinks.Reach(giver).Count);
-        }
-
         // 알맞은 기물이 놓인 별만 켜지고 다른 종류가 놓인 별은 꺼져 있다
         [Test]
         public void LitStars_StarTurretTarget_LightsOnlyTurretCell()

@@ -17,7 +17,7 @@ namespace CastleSystem
         private readonly PartBuildEffect buildEffect;
         private readonly CastleScorch castleScorch = new CastleScorch();
 
-        private IReadOnlyList<PartBody> pieces = new List<PartBody>();   // 판자를 뺀 기물
+        private IReadOnlyList<PartBody> pieces = new List<PartBody>();   // 지금 세운 기물의 몸
         private readonly Dictionary<PlacedPart, (Vector2Int position, int rotation)> built = new Dictionary<PlacedPart, (Vector2Int position, int rotation)>();   // 직전에 만든 기물 상태, 바뀐 기물을 찾는다
 
         public bool IsSettled => true;   // hoon의 SimRunner가 읽어 남겨 둔 값, 성은 앉거나 걷지 않아 항상 준비돼 있다
@@ -33,14 +33,13 @@ namespace CastleSystem
 
         /// <summary>새로 만든 모형을 받아 새로 놓이거나 바뀐 기물에 설치 연출을 걸고 번쩍일 렌더러를 모은다.</summary>
         /// <param name="layout">성 조립 모델</param>
-        /// <param name="planks">깐 판자와 그 기물</param>
-        /// <param name="pieces">판자를 뺀 기물</param>
+        /// <param name="pieces">기물</param>
         /// <param name="isPlayingEffects">설치 연출을 걸지</param>
         /// <returns>설치 연출을 건 것이 있는지</returns>
-        public bool Bind(CastleLayout layout, IReadOnlyList<(PlacedPart part, Transform model)> planks, IReadOnlyList<PartBody> pieces, bool isPlayingEffects)
+        public bool Bind(CastleLayout layout, IReadOnlyList<PartBody> pieces, bool isPlayingEffects)
         {
             this.pieces = pieces;
-            bool isBuilt = isPlayingEffects && PlayBuild(planks);
+            bool isBuilt = isPlayingEffects && PlayBuild();
             built.Clear();
             foreach (PlacedPart part in layout.Placed) built[part] = (part.Position, part.Rotation);
             castleScorch.Track(pieces);
@@ -72,15 +71,11 @@ namespace CastleSystem
 
         #region 새로 놓는 연출
 
-        /// <summary>새로 놓이거나 옮긴 판자를 떨어뜨리고 기물을 솟아오르게 한다.</summary>
-        /// <param name="planks">깐 판자와 그 기물</param>
+        /// <summary>새로 놓이거나 옮긴 기물을 솟아오르게 한다.</summary>
         /// <returns>새로 놓이거나 옮긴 것이 있는지</returns>
-        private bool PlayBuild(IReadOnlyList<(PlacedPart part, Transform model)> planks)
+        private bool PlayBuild()
         {
-            List<Transform> dropped = new List<Transform>();
-            foreach ((PlacedPart part, Transform model) in planks) if (IsMoved(part)) dropped.Add(model);
-            buildEffect.PlayDrop(dropped);
-            bool isBuilt = dropped.Count > 0;
+            bool isBuilt = false;
             foreach (PartBody piece in pieces)
             {
                 if (!IsMoved(piece.Part)) continue;

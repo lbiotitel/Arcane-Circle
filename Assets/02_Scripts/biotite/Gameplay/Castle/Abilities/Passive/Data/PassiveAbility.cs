@@ -54,7 +54,7 @@ namespace CastleSystem
         public bool Accepts(PlacedPart receiver, CastleBoard board)
         {
             PieceData data = receiver.Data;
-            if (data.IsPlank || (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags))) return false;
+            if (area != ENeighborArea.Self && !PartFilter.Matches(data, kinds, tags)) return false;
             if (grades.Count > 0 && !grades.Contains(data.Grade)) return false;
             if (!string.IsNullOrEmpty(nameKey) && !data.DisplayName.Contains(nameKey)) return false;
             return !isDuplicatesOnly || (board.Placed.Contains(receiver) && board.Placed.Count(other => other.Data == data) >= 2);

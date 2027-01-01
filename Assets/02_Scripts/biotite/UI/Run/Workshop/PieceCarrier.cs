@@ -64,7 +64,6 @@ namespace UISystem
         /// <param name="part">놓인 기물</param>
         public void LiftPlaced(PlacedPart part)
         {
-            if (!layout.Board.CanLift(part)) return;
             Lift(part.Data, part, -1, false);
             SetLiftedBody(castleController.FindBody(part));
         }
@@ -146,7 +145,7 @@ namespace UISystem
         {
             if (Placed == null) return false;
             if (target != EDropTarget.Board) return true;
-            return !layout.CanPlace(Data, Cell, Rotation, Placed) && layout.Board.IsOffDeck(Data, Cell, Rotation, Placed);
+            return !layout.CanPlace(Data, Cell, Rotation, Placed) && layout.Board.IsOffDeck(Data, Cell, Rotation);
         }
 
         #endregion

@@ -22,6 +22,7 @@ namespace CastleSystem
         protected bool IsBlastCopied => per.Source == EAmountSource.EventPower;       // 앞서 터진 폭발의 피해를 따르는지
 
         public virtual bool IsTargetShown => false;       // 문구 앞에 누가 받는지 쓰는지 (대상 기물이나 병사에게 주는 효과)
+        public virtual bool IsArmyShared => false;        // 병사를 고르지 않으면 우리 병사들이 나눠 받는지
         public virtual bool IsOpponentTargeted => false;   // 사건에서 맞거나 때린 상대에게 주는지
         public virtual EBlessing Blessing => EBlessing.Power;   // 대결을 시작할 때 보일 모습
 

@@ -16,7 +16,6 @@ namespace PieceEditor
     // 기물을 종류별로 모아 보고, 모형·값을 비교하며 고치고, 새로 만들어 러너 씬에 등록하는 창
     public class PieceEditorWindow : EditorWindow
     {
-        private const string DECK_PATH = "Assets/03_Prefabs/Castle/Chassis/Deck.prefab";   // 모형을 비운 판자의 미리보기
         private const string PIECE_FOLDER = "Assets/05_ScriptableObjects/Pieces";
         private const string DUMMY_PATH = "Assets/03_Prefabs/Castle/Common/TrainingDummy.prefab";   // 탄·폭발 미리보기에서 맞는 허수아비
 
@@ -292,7 +291,6 @@ namespace PieceEditor
         /// <summary>공격력·병사 수·스탯·능력·패시브 값을 표로 그린다.</summary>
         private void DrawValueTable()
         {
-            if (selected.IsPlank) return;
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("값", EditorStyles.boldLabel);
             if (selected is TurretPieceData turret)
@@ -411,12 +409,9 @@ namespace PieceEditor
             EditorGUILayout.BeginVertical(GUILayout.Width(PREVIEW_SIZE));
             Rect rect = GUILayoutUtility.GetRect(PREVIEW_SIZE, PREVIEW_SIZE, GUILayout.ExpandWidth(false));
             GameObject model = selected.Model;
-            bool usesDeck = model == null && selected.IsPlank;   // 이런 판자는 종족 성의 바닥으로 깔린다
-            if (usesDeck) model = AssetDatabase.LoadAssetAtPath<GameObject>(DECK_PATH);
             if (model != null)
             {
                 preview.Draw(rect, model);
-                if (usesDeck) GUI.Label(rect, "종족 성의 바닥 모형을 씁니다", EditorStyles.centeredGreyMiniLabel);
             }
             else
             {
@@ -582,8 +577,7 @@ namespace PieceEditor
             if (string.IsNullOrEmpty(piece.Id)) issues.Add("id가 비어 있습니다.");
             else if (idCounts.TryGetValue(piece.Id, out int count) && count > 1) issues.Add($"id '{piece.Id}'를 {count}개가 함께 씁니다.");
             if (piece.Icon == null) issues.Add("그림이 없습니다.");
-            bool needsModel = !piece.IsPlank;
-            if (needsModel && piece.Model == null) issues.Add("모형이 없어 임시 도형으로 보입니다.");
+            if (piece.Model == null) issues.Add("모형이 없어 임시 도형으로 보입니다.");
             if (piece is TurretPieceData turret && turret.Attack == null) issues.Add("쏠 공격(attack)이 없습니다.");
             if (piece is BarracksPieceData { UnitData: null }) issues.Add("내보낼 병사(unitData)가 없습니다.");
             return issues;

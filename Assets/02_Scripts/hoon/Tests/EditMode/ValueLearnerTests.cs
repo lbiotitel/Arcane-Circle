@@ -19,7 +19,7 @@ namespace PvpStats.Tests
         private List<PieceData> pool;
         private Dictionary<string, PieceData> byId;
 
-        /// <summary>판자가 아닌 실제 기물 20개(가격이 섞이게)를 고른다.</summary>
+        /// <summary>실제 기물 20개(가격이 섞이게)를 고른다.</summary>
         [OneTimeSetUp]
         public void LoadAssets()
         {
@@ -29,7 +29,7 @@ namespace PvpStats.Tests
             foreach (string guid in AssetDatabase.FindAssets("t:PieceData"))
             {
                 PieceData piece = AssetDatabase.LoadAssetAtPath<PieceData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (piece == null || piece.Kind == EPieceKind.Plank || piece.Price <= 0)
+                if (piece == null || piece.Price <= 0)
                 {
                     continue;
                 }

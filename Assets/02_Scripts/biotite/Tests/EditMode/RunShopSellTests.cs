@@ -6,23 +6,21 @@ using CastleSystem;
 
 namespace RunSystem.Tests
 {
-    // 상점 되팔기: 값 계산, 창고·성 판매, 성과 판자 거절
+    // 상점 되팔기: 값 계산, 창고·성 판매, 타워 거절
     public class RunShopSellTests
     {
         private PieceData piece;
         private PieceData tower;
-        private PieceData plank;
         private CastleLayout layout;
         private CurrencyContainer wallet;
         private RunShop shop;
 
-        // 35골드 기물·타워·판자와 3×3 차대를 만든다
+        // 35골드 기물·타워와 3×3 차대를 만든다
         [SetUp]
         public void SetUp()
         {
             piece = CreatePiece(EPieceKind.Armor);
             tower = CreateTower();
-            plank = CreatePiece(EPieceKind.Plank);
             layout = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), new EffectBank());
             wallet = new CurrencyContainer();
             shop = new RunShop(null, wallet, layout);
@@ -34,7 +32,6 @@ namespace RunSystem.Tests
         {
             Object.DestroyImmediate(piece);
             Object.DestroyImmediate(tower);
-            Object.DestroyImmediate(plank);
         }
 
         // 파는 값은 가격의 절반이고 소수점을 버린다
@@ -77,18 +74,6 @@ namespace RunSystem.Tests
             Assert.IsFalse(shop.TrySell(layout.Placed[0]));
             Assert.IsFalse(shop.TrySellStored(0));
             Assert.AreEqual(0d, wallet.Get(ECurrencyType.Gold));
-        }
-
-        // 위에 기물이 있는 판자는 팔 수 없다
-        [Test]
-        public void TrySell_PlankUnderPiece_ReturnsFalse()
-        {
-            Assert.IsTrue(layout.TryRestore(plank, new Vector2Int(5, 3), 0));
-            PlacedPart placedPlank = layout.Placed[0];
-            Assert.IsTrue(layout.TryRestore(piece, new Vector2Int(5, 3), 0));
-
-            Assert.IsFalse(shop.TrySell(placedPlank));
-            Assert.AreEqual(2, layout.Placed.Count);
         }
 
         // 종족 타워 하나를 만든다

@@ -77,7 +77,7 @@ namespace RunSystem
         /// <summary>고른 종족의 성로 우리 성을 준비하고 대결에 넘긴다.</summary>
         private void PrepareCastles()
         {
-            castle.Init();
+            castleController.ClearParts();
             TriggerEventQueue triggerEventQueue = new TriggerEventQueue();   // 두 성과 대결이 함께 쓰는 사건 줄
             castleController.Init(triggerEventQueue, EDuelSide.Player);
             context.Factions = factions;

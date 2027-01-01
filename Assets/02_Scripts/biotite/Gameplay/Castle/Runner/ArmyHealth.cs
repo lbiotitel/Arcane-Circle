@@ -4,14 +4,17 @@ using Stats;
 
 namespace CastleSystem
 {
-    // 부대의 체력과 보호막: 살아 있는 병사들의 합을 세고, 회복·보호막·대가를 병사들에게 나눈다
+    // 부대의 체력과 보호막: 살아 있는 병사들의 합을 세고, 기물이 준 회복·보호막·대가를 병사들에게 나누고 알린다
     public class ArmyHealth
     {
         private const double SHIELD_LIMIT = 0.5d;   // 보호막이 쌓일 수 있는 최대 (시작 체력 비율)
         private const double MAX_PAY = 0.9d;        // 한 번에 대가로 낼 수 있는 최대 (병사마다 남은 체력 비율), 대가로는 쓰러지지 않는다
 
         private readonly List<Unit> units = new List<Unit>();   // 지금 싸우는 우리 병사
-        private UnitArmy army;                                  // 체력을 셀 부대, 아직 없으면 null
+        private readonly UnitArmy army;                         // 체력을 셀 부대
+        private readonly EDuelSide side;                        // 부대의 진영
+        private readonly TriggerEventQueue triggerEventQueue;   // 회복하고 잃은 것을 알릴 사건 줄
+        private readonly HealDraft healDraft = new HealDraft();   // 이번 회복, 회복할 때마다 다시 적는다
         private bool isCharged;                                 // 돌격했는지, 그 전에는 시작 체력을 보인다
         private double pendingShield;                           // 돌격 전에 받은 보호막
         private double pendingPay;                              // 돌격 전에 낸 대가
@@ -22,11 +25,15 @@ namespace CastleSystem
 
         #region 준비
 
-        /// <summary>체력을 셀 부대를 바꾼다.</summary>
+        /// <summary>체력을 셀 부대와 사건을 알릴 줄을 받는다.</summary>
         /// <param name="army">부대</param>
-        public void SetArmy(UnitArmy army)
+        /// <param name="side">부대의 진영</param>
+        /// <param name="triggerEventQueue">대결의 사건 줄</param>
+        public ArmyHealth(UnitArmy army, EDuelSide side, TriggerEventQueue triggerEventQueue)
         {
             this.army = army;
+            this.side = side;
+            this.triggerEventQueue = triggerEventQueue;
         }
 
         /// <summary>대결 전으로 되돌리고 부대가 갖게 될 체력을 적는다.</summary>
@@ -44,18 +51,49 @@ namespace CastleSystem
         {
             isCharged = true;
             StartHp = Sum(unit => unit.MaxHp);
-            if (pendingPay > 0d) Pay(pendingPay);
-            if (pendingShield > 0d) AddShield(pendingShield);
+            if (pendingPay > 0d) TakeHp(pendingPay);
+            if (pendingShield > 0d) SpreadShield(pendingShield);
         }
 
         #endregion
 
         #region 깎고 채우기
 
+        /// <summary>기물의 효과로 병사들의 체력을 회복하고, 넘친 만큼은 보호막으로 바꾼다.</summary>
+        /// <param name="body">회복시킨 기물</param>
+        /// <param name="amount">회복할 양</param>
+        /// <returns>실제로 회복한 양</returns>
+        public double Heal(PartBody body, double amount)
+        {
+            healDraft.Reset(body);
+            body.EffectAccount.ModifyHeal(healDraft);
+            double healed = Fill(amount);
+            Announce(ETrigger.Restored, body, healed);
+            AddShield(body, Math.Min(amount - healed, healDraft.ShieldLimit - Shield));
+            return healed;
+        }
+
+        /// <summary>기물 효과의 대가로 병사들의 체력을 나눠 깎는다.</summary>
+        /// <param name="body">대가를 치르는 기물</param>
+        /// <param name="amount">잃을 체력</param>
+        public void Pay(PartBody body, double amount)
+        {
+            Announce(ETrigger.Drained, body, TakeHp(amount));
+        }
+
+        /// <summary>실제로 바뀐 양이 있으면 그 기물의 사건으로 알린다.</summary>
+        /// <param name="trigger">사건 종류</param>
+        /// <param name="body">효과를 낸 기물</param>
+        /// <param name="amount">바뀐 양</param>
+        private void Announce(ETrigger trigger, PartBody body, double amount)
+        {
+            if (amount > 0d) triggerEventQueue.Enqueue(new TriggerEvent(trigger, side, body.Part, body.Position, null, amount));
+        }
+
         /// <summary>다친 병사들의 체력을 다친 만큼 나눠 채운다.</summary>
         /// <param name="amount">채울 양</param>
         /// <returns>실제로 찬 양</returns>
-        public double Fill(double amount)
+        private double Fill(double amount)
         {
             double missing = isCharged ? Sum(unit => unit.MaxHp - unit.Hp) : 0d;
             if (missing <= 0d || amount <= 0d) return 0d;
@@ -68,7 +106,7 @@ namespace CastleSystem
         /// <summary>대가로 병사들의 체력을 남은 만큼 나눠 깎는다, 돌격 전이면 미뤄 둔다.</summary>
         /// <param name="amount">잃을 양</param>
         /// <returns>실제로 잃은 양, 미뤘으면 그 양</returns>
-        public double Pay(double amount)
+        private double TakeHp(double amount)
         {
             if (!isCharged)
             {
@@ -86,10 +124,18 @@ namespace CastleSystem
 
         #region 보호막
 
+        /// <summary>기물의 효과로 병사들에게 보호막을 나눠 준다.</summary>
+        /// <param name="body">보호막을 준 기물</param>
+        /// <param name="amount">보호막 양</param>
+        public void AddShield(PartBody body, double amount)
+        {
+            Announce(ETrigger.Shielded, body, SpreadShield(amount));
+        }
+
         /// <summary>한도 안에서 보호막을 병사들에게 최대 체력만큼 나눠 준다, 돌격 전이면 미뤄 둔다.</summary>
         /// <param name="amount">줄 양</param>
         /// <returns>실제로 준 양</returns>
-        public double AddShield(double amount)
+        private double SpreadShield(double amount)
         {
             double added = Math.Min(amount, StartHp * SHIELD_LIMIT - (isCharged ? Shield : pendingShield));
             if (added <= 0d) return 0d;
@@ -125,7 +171,6 @@ namespace CastleSystem
         private List<Unit> Collect()
         {
             units.Clear();
-            if (army == null) return units;
             foreach (Unit unit in army.Alive) if (unit != null && !unit.IsDead) units.Add(unit);
             return units;
         }
@@ -136,7 +181,6 @@ namespace CastleSystem
         private double Sum(Func<Unit, double> read)
         {
             double sum = 0d;
-            if (army == null) return sum;
             foreach (Unit unit in army.Alive) if (unit != null && !unit.IsDead) sum += read(unit);
             return sum;
         }

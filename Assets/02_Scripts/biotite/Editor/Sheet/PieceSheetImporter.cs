@@ -133,7 +133,7 @@ namespace EditorTools.PieceSheet
             if (row.Stars != null) SetList(serialized.FindProperty("stars"), row.Stars.Count, (element, i) => element.vector2IntValue = row.Stars[i]);
             if (!piece.AllAbilities.Any() && !piece.AllPassives.Any()) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
-            else if (row.Kind != EPieceKind.Plank) warnings.Add($"{row.Id}: 모델 없음");
+            else warnings.Add($"{row.Id}: 모델 없음");
             PieceData sample = FindSample(samples, row.Faction, piece.GetType(), null);
             if (isNew && sample != null) serialized.FindProperty("color").colorValue = sample.Color;
             if (piece is TurretPieceData) ApplyTurret(serialized, row, stats, samples, warnings);
