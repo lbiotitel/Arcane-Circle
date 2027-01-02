@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Stats;
 using UnityEngine;
 
 namespace CastleSystem
@@ -16,8 +17,16 @@ namespace CastleSystem
         public int SquadSize => unitSquad;
         public float ReinforceGap => reinforceGap;
 
-        public override IEnumerable<PassiveAbility> AllPassives => unitData != null ? Passives.Concat(unitData.Passives) : Passives;
         public override IEnumerable<TriggerAbility> AllAbilities => unitData != null ? Abilities.Concat(unitData.Abilities) : Abilities;
+
+        /// <summary>받은 스탯을 막사의 병사가 쓰는지 정한다 (건물에만 쓰는 것은 뺀다).</summary>
+        /// <param name="type">받은 스탯</param>
+        /// <param name="receiver">막사가 받았을 때 쓰는 쪽</param>
+        /// <returns>행동에 쓰는지</returns>
+        public override bool UsesInAction(EStatType type, EStatReceiver receiver)
+        {
+            return !StatRoute.StaysOnPiece(type) || receiver != EStatReceiver.Piece;
+        }
 
         /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
         /// <param name="body">기물의 몸</param>

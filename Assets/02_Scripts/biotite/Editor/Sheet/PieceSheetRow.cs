@@ -8,7 +8,7 @@ using CastleSystem;
 
 namespace EditorTools.PieceSheet
 {
-    // 기물 시트 '기물 개편안' 탭 한 줄 (CSV로 내보낸 것을 머리글 이름으로 읽는다)
+    // 기물 시트 '기물' 탭 한 줄 (CSV로 내보낸 것을 머리글 이름으로 읽는다)
     public class PieceSheetRow
     {
         private const char BODY = '■';   // 모양·별 자리 그림에서 몸이 차지하는 칸

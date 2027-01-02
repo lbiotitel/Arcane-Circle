@@ -32,7 +32,7 @@ namespace OnlineSystem
         private readonly List<(ShotState shot, float time)> shots = new List<(ShotState shot, float time)>();       // 지난 장면 뒤로 쏜 공격과 그 시각
         private readonly List<(BlastState blast, float time)> blasts = new List<(BlastState blast, float time)>();   // 지난 장면 뒤로 터진 폭발과 그 시각
         private readonly List<(SkillState state, SkillData skill, float time)> skills = new List<(SkillState state, SkillData skill, float time)>();   // 지난 장면 뒤로 스킬을 쓰거나 받은 모습과 그 시각
-        private readonly List<StatusData> actives = new List<StatusData>();   // 기물 하나에 걸린 상태이상, 기물마다 다시 채운다
+
         private readonly List<Action> stopListenings = new List<Action>();   // 끝날 때 풀 포탑 구독
 
         /// <summary>새 대결을 보내기 시작한다.</summary>
@@ -146,8 +146,6 @@ namespace OnlineSystem
             foreach (Unit gone in trackeds.Keys.Where(unit => unit == null || unit.IsDead).ToList()) trackeds.Remove(gone);
             AddUnits(frame, duel.PlayerCastleController.Army);
             AddUnits(frame, duel.EnemyCastleController.Army);
-            AddPieceStatuses(frame, duel.PlayerCastleController, false);
-            AddPieceStatuses(frame, duel.EnemyCastleController, true);
             foreach ((ShotState shot, float time) in shots)
             {
                 ShotState sent = shot;
@@ -191,23 +189,6 @@ namespace OnlineSystem
                 });
                 tracked.isAttacking = false;
                 tracked.isHit = false;
-            }
-        }
-
-        /// <summary>한 성의 기물에 걸린 상태이상 중 파티클이 있는 것을 장면에 넣는다.</summary>
-        /// <param name="frame">장면</param>
-        /// <param name="castleController">성</param>
-        /// <param name="isRightSide">오른쪽 성인지</param>
-        private void AddPieceStatuses(DuelFrame frame, CastleController castleController, bool isRightSide)
-        {
-            foreach (PartBody body in castleController.Bodies)
-            {
-                body.Status.CollectActive(actives);
-                foreach (StatusData data in actives)
-                {
-                    if (data.VfxPrefab == null) continue;
-                    frame.PieceStatuses.Add(new PieceStatusState { Cell = PieceCell.ToNumber(body.Part), IsRightSide = isRightSide, Status = data.Type });
-                }
             }
         }
 

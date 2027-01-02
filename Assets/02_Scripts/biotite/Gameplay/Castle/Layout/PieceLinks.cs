@@ -40,7 +40,7 @@ namespace CastleSystem
             }
         }
 
-        /// <summary>앞 기물의 별 칸에 놓인 뒤 기물이 별을 켜는지 확인한다 (별을 보는 패시브·능력이 하나라도 받아 주면 켜진다).</summary>
+        /// <summary>앞 기물의 별 칸에 놓인 뒤 기물이 별을 켜는지 확인한다 (별을 보는 능력이 하나라도 받아 주면 켜진다).</summary>
         /// <param name="owner">별을 가진 기물</param>
         /// <param name="other">별 칸에 놓인 기물</param>
         /// <param name="board">바닥판</param>
@@ -48,30 +48,23 @@ namespace CastleSystem
         private static bool Lights(PlacedPart owner, PlacedPart other, CastleBoard board)
         {
             if (!board.IsInArea(owner, other, ENeighborArea.Star)) return false;
-            foreach (PassiveAbility passive in owner.Data.AllPassives)
-                if (passive.CountsNeighbor(board, owner, other) || (passive.Area == ENeighborArea.Star && passive.Affects(owner, other, board))) return true;
             foreach (TriggerAbility ability in owner.Data.AllAbilities)
             {
                 foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(board, owner, other)) return true;
-                if (ability.TargetArea == ENeighborArea.Star && PartFilter.Matches(other.Data, ability.TargetKinds, ability.TargetTags)) return true;
-                if (ability.TriggerArea == ENeighborArea.Star && ability.TriggerSide != ETriggerSide.Enemy && PartFilter.Matches(other.Data, ability.TriggerKinds, ability.TriggerTags)) return true;
+                if (ability.TargetArea == ENeighborArea.Star && ability.CanTarget(board, owner, other)) return true;
+                if (ability.TriggerArea == ENeighborArea.Star && ability.TriggerSide != ETriggerSide.Enemy && ability.CanTrigger(board, owner, other)) return true;
             }
             return false;
         }
 
-        /// <summary>앞 기물의 패시브나 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
+        /// <summary>앞 기물의 능력 효과가 뒤 기물에 걸리는지 확인한다.</summary>
         /// <param name="giver">주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <param name="board">바닥판</param>
         /// <returns>걸리는지</returns>
         private static bool Gives(PlacedPart giver, PlacedPart receiver, CastleBoard board)
         {
-            foreach (PassiveAbility passive in giver.Data.AllPassives) if (passive.Affects(giver, receiver, board)) return true;
-            foreach (TriggerAbility ability in giver.Data.AllAbilities)
-            {
-                if (PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && board.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                if (ability.IsUnitTargeted && ability.TriggerSide == ETriggerSide.Ours && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(giver, receiver, ability.TriggerArea)) return true;   // 그 기물의 병사가 받는다
-            }
+            foreach (TriggerAbility ability in giver.Data.AllAbilities) if (ability.Reaches(board, giver, receiver)) return true;
             return false;
         }
 
@@ -82,12 +75,12 @@ namespace CastleSystem
         /// <returns>돕는지</returns>
         private static bool Feeds(PlacedPart helper, PlacedPart owner, CastleBoard board)
         {
-            foreach (PassiveAbility passive in owner.Data.AllPassives) if (passive.CountsNeighbor(board, owner, helper)) return true;
             foreach (TriggerAbility ability in owner.Data.AllAbilities)
             {
                 foreach (TriggerEffect effect in ability.Effects) if (effect != null && effect.CountsNeighbor(board, owner, helper)) return true;
-                if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All || ability.IsUnitTargeted) continue;
-                if (PartFilter.Matches(helper.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(owner, helper, ability.TriggerArea)) return true;
+                if (ability.TriggerSide == ETriggerSide.Enemy || ability.TriggerArea == ENeighborArea.All) continue;
+                if (ability.IsUnitTargeted && ability.Reaches(board, owner, helper)) continue;   // 그 기물의 병사가 받으면 받는 기물로만 본다
+                if (ability.CanTrigger(board, owner, helper)) return true;
             }
             return false;
         }

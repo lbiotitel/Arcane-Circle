@@ -61,6 +61,42 @@ namespace RunSystem.Tests
             CollectionAssert.AreEqual(new[] { turret }, new PieceLinks(layout.Board, owner).Givers);
         }
 
+        // 받을 막사의 병사에게 주는 능력은 별 칸 막사만 받고, 발동시킨 기물은 받지 않는다
+        [Test]
+        public void Find_BarracksUnitsTarget_ListsOnlyTargetBarracks()
+        {
+            TriggerAbility ability = UnitAbility(EUnitSource.Barracks, ENeighborArea.All, ENeighborArea.Star);
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, ability);
+            PlacedPart barracks = Place(EPieceKind.Barracks, 4, 3);
+            PlacedPart far = Place(EPieceKind.Barracks, 4, 4);
+            CollectionAssert.AreEqual(new[] { barracks }, new PieceLinks(layout.Board, giver).Receivers);
+            CollectionAssert.IsEmpty(new PieceLinks(layout.Board, far).Givers);
+        }
+
+        // 사건을 일으킨 병사가 받는 능력은 그 병사를 내보낸 막사가 받는 기물이다
+        [Test]
+        public void Find_EventUnitTarget_ListsTriggeringBarracks()
+        {
+            TriggerAbility ability = UnitAbility(EUnitSource.Event, ENeighborArea.Star, ENeighborArea.Self);
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, ability);
+            PlacedPart barracks = Place(EPieceKind.Barracks, 4, 3);
+            PieceLinks links = new PieceLinks(layout.Board, giver);
+            CollectionAssert.AreEqual(new[] { barracks }, links.Receivers);
+            CollectionAssert.IsEmpty(links.Givers);
+        }
+
+        // 부대 전체가 받는 능력은 받는 기물이 없고, 별 칸에서 발동시키는 기물은 돕는 기물이다
+        [Test]
+        public void Find_WholeArmyTarget_ListsTriggeringNeighborAsGiver()
+        {
+            TriggerAbility ability = UnitAbility(EUnitSource.Ours, ENeighborArea.Star, ENeighborArea.Self);
+            PlacedPart giver = Place(EPieceKind.Support, 3, 3, ability);
+            PlacedPart barracks = Place(EPieceKind.Barracks, 4, 3);
+            PieceLinks links = new PieceLinks(layout.Board, giver);
+            CollectionAssert.IsEmpty(links.Receivers);
+            CollectionAssert.AreEqual(new[] { barracks }, links.Givers);
+        }
+
         // 아직 안 놓은 기물은 놓을 자리 기준으로 보고 옮기는 원래 자리는 무시한다
         [Test]
         public void Find_GhostWithIgnored_SkipsOriginalPart()
@@ -126,6 +162,17 @@ namespace RunSystem.Tests
         {
             TriggerAbility ability = new TriggerAbility(trigger, ETriggerSide.Ours, triggerArea, 1f, targetArea, null);
             SetField(ability, "targetKinds", new List<EPieceKind> { kind });
+            return ability;
+        }
+
+        // 막사의 병사가 받는 능력을 만든다
+        private static TriggerAbility UnitAbility(EUnitSource from, ENeighborArea triggerArea, ENeighborArea targetArea)
+        {
+            TriggerAbility ability = Ability(ETrigger.Fired, triggerArea, targetArea, EPieceKind.Barracks);
+            object unitPick = new UnitPick();
+            SetField(unitPick, "from", from);
+            SetField(ability, "isUnitTargeted", true);
+            SetField(ability, "unitPick", unitPick);
             return ability;
         }
 

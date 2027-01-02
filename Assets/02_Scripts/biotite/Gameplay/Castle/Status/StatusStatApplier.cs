@@ -12,7 +12,7 @@ namespace CastleSystem
 
         /// <summary>상태이상 모음의 변화를 구독하고 이미 걸려 있던 것을 건다.</summary>
         /// <param name="holder">상태이상 모음</param>
-        /// <param name="target">기물이나 병사의 스탯</param>
+        /// <param name="target">병사의 스탯</param>
         public StatusStatApplier(StatusHolder holder, StatContainer target)
         {
             this.holder = holder;
@@ -36,7 +36,6 @@ namespace CastleSystem
                 if (!instance.IsActive) continue;
                 StatusData data = instance.Data;
                 foreach (StatModifier stat in data.Modifiers) target.AddModifier(new StatModifier(stat.Type, stat.ModType, stat.Value * instance.Stacks * instance.Strength), source);
-                if (data.HasCombo && holder.Has(data.ComboWith)) target.AddModifier(new StatModifier(EStatType.DamageTaken, EStatModType.PercentMult, data.ComboDamageRate - 1d), source);
             }
         }
     }

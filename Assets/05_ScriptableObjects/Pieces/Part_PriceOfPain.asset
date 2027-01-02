@@ -33,15 +33,15 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 26
+  - trigger: 6
     isForReinforced: 0
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
+    every: 3
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -51,7 +51,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -70,7 +69,8 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281146
+    - rid: 2707736526678130911
+    - rid: 2707736526678130912
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -80,15 +80,33 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281146
-      type: {class: RetaliateEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130911
+      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        multiplier: 2
+        amount: 0
+        ratio: -0.01
+    - rid: 2707736526678130912
+      type: {class: BlastEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        place: 1
+        isUnitAttack: 0
+        damage: 50
+        attackRate: 1
+        radius: 2.5
+        knockbackPower: 0
+        vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
+        vfxScale: 1.14

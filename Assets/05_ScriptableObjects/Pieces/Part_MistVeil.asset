@@ -50,11 +50,10 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
-    targetArea: 5
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
@@ -69,7 +68,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448745
+    - rid: 2707736526678130705
   - trigger: 6
     isForReinforced: 0
     triggerSide: 0
@@ -88,11 +87,10 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
-    targetArea: 5
+    targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
@@ -107,7 +105,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278071001448746
+    - rid: 2707736526678130706
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -117,13 +115,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278071001448745
+    - rid: 2707736526678130705
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -135,13 +132,15 @@ MonoBehaviour:
         duration: 6
         isWholeRun: 0
         max: 0
-    - rid: 5861278071001448746
+        receiver: 0
+        isGrowing: 0
+        isPowerIgnored: 0
+    - rid: 2707736526678130706
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -153,3 +152,6 @@ MonoBehaviour:
         duration: 2
         isWholeRun: 0
         max: 0
+        receiver: 0
+        isGrowing: 0
+        isPowerIgnored: 0

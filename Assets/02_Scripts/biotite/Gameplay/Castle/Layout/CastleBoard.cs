@@ -216,13 +216,6 @@ namespace CastleSystem
             return PieceArea.IsInArea(giver, receiver, area);
         }
 
-        /// <summary>놓인 기물을 센다.</summary>
-        /// <returns>기물 수</returns>
-        public int CountPieces()
-        {
-            return placed.Count;
-        }
-
         /// <summary>그 기물의 별 칸에 놓인 기물을 센다.</summary>
         /// <param name="owner">별을 가진 기물</param>
         /// <returns>기물 수</returns>

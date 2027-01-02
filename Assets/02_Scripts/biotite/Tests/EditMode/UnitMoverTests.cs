@@ -81,18 +81,14 @@ namespace RunSystem.Tests
             Assert.IsFalse(mover.IsHolding);
         }
 
-        // 공중군은 떠오른 뒤 싸우고, 끌어내려진 동안만 지상군이다
+        // 공중군은 다 떠오른 뒤에야 싸운다
         [Test]
-        public void PullDown_Air_GroundedUntilTimeEnds()
+        public void Emerge_Air_ReadyAfterRising()
         {
             UnitMover mover = new AirMover(body, 0f);
             Assert.IsFalse(mover.Emerge());
             for (int i = 0; i < 20; i++) mover.TickHeight(0.1f);
             Assert.IsTrue(mover.Emerge());
-            mover.PullDown(1f);
-            Assert.IsFalse(mover.IsAirborne);
-            for (int i = 0; i < 11; i++) mover.TickHeight(0.1f);
-            Assert.IsTrue(mover.IsAirborne);
         }
 
         // 앞뒤로 비켜 선 대상에게도 좌우로만 다가가고, 좌우 거리로 사거리를 잰다

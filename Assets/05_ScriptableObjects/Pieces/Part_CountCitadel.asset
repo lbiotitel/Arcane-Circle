@@ -33,24 +33,7 @@ MonoBehaviour:
   - {x: 1, y: 1}
   stars: []
   stats: []
-  passives:
-  - area: 5
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631281178
+  passives: []
   abilities:
   - trigger: 4
     isForReinforced: 0
@@ -70,7 +53,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -89,7 +71,44 @@ MonoBehaviour:
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281179
+    - rid: 2707736526678130943
+  - trigger: 20
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 20
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 2707736526678130944
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -99,19 +118,25 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281178
-      type: {class: OverhealShieldPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        maxRatio: 0.3
-    - rid: 5861278334631281179
+    - rid: 2707736526678130943
       type: {class: LifestealEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
         ratio: 0.06
+    - rid: 2707736526678130944
+      type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 100

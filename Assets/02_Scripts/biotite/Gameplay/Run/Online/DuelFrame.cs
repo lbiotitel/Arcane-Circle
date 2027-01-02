@@ -61,14 +61,6 @@ namespace OnlineSystem
         public bool IsHit;      // 받은 쪽인지, 아니면 쓴 쪽
     }
 
-    // 파티클로 보일 기물의 상태이상 하나
-    public struct PieceStatusState
-    {
-        public ushort Cell;        // 기물이 놓인 칸 번호
-        public bool IsRightSide;   // 오른쪽 성의 기물인지
-        public EStatus Status;
-    }
-
     // 대결의 한 장면: 계산하는 사람이 떠서 보내고, 받은 사람은 그대로 그린다 (왼쪽이 계산하는 사람의 성이다)
     public class DuelFrame
     {
@@ -95,7 +87,6 @@ namespace OnlineSystem
 
         public List<string> Looks { get; } = new List<string>();   // 나온 병사 데이터와 스킬의 이름
         public List<UnitState> Units { get; } = new List<UnitState>();
-        public List<PieceStatusState> PieceStatuses { get; } = new List<PieceStatusState>();   // 지금 걸려 있는 것 모두
         public List<ShotState> Shots { get; } = new List<ShotState>();      // 쏜 순서대로
         public List<BlastState> Blasts { get; } = new List<BlastState>();   // 터진 순서대로
         public List<SkillState> Skills { get; } = new List<SkillState>();   // 나온 순서대로
@@ -133,13 +124,6 @@ namespace OnlineSystem
                 WritePosition(writer, unit.Position);
                 writer.Write((byte)unit.Flags);
                 writer.Write(unit.Status.HasValue ? (byte)unit.Status.Value : NO_STATUS);
-            }
-            writer.Write((ushort)PieceStatuses.Count);
-            foreach (PieceStatusState piece in PieceStatuses)
-            {
-                writer.Write(piece.Cell);
-                writer.Write(piece.IsRightSide);
-                writer.Write((byte)piece.Status);
             }
             writer.Write((ushort)Shots.Count);
             foreach (ShotState shot in Shots) WriteShot(writer, shot);
@@ -210,8 +194,6 @@ namespace OnlineSystem
                 if (status != NO_STATUS) unit.Status = (EStatus)status;
                 frame.Units.Add(unit);
             }
-            int pieceCount = reader.ReadUInt16();
-            for (int i = 0; i < pieceCount; i++) frame.PieceStatuses.Add(new PieceStatusState { Cell = reader.ReadUInt16(), IsRightSide = reader.ReadBoolean(), Status = (EStatus)reader.ReadByte() });
             int shotCount = reader.ReadUInt16();
             for (int i = 0; i < shotCount; i++) frame.Shots.Add(ReadShot(reader));
             int blastCount = reader.ReadUInt16();
@@ -290,12 +272,6 @@ namespace OnlineSystem
                 unit.Position.x = -unit.Position.x;
                 unit.Flags ^= EUnitFlags.FacingLeft | EUnitFlags.RightSide;
                 Units[i] = unit;
-            }
-            for (int i = 0; i < PieceStatuses.Count; i++)
-            {
-                PieceStatusState piece = PieceStatuses[i];
-                piece.IsRightSide = !piece.IsRightSide;
-                PieceStatuses[i] = piece;
             }
             for (int i = 0; i < Shots.Count; i++)
             {

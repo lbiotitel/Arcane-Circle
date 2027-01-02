@@ -7,28 +7,23 @@ using Random = UnityEngine.Random;
 
 namespace CastleSystem
 {
-    // 상태이상을 걸 대상
+    // 상태이상을 걸 병사 (번호는 에셋에 저장되어 바꾸지 않는다)
     public enum EStatusPlace
     {
         Target,         // 맞은 대상 (맞았을 때면 공격자)
         EnemyFront,     // 적 앞줄 병사
-        EnemyTurrets,   // 모든 적 포탑
-        Source = 4,     // 사건을 일으킨 기물 (적 기물이 발동했을 때 그 기물)
-        EnemyPicked,    // 기준으로 고른 적 기물 하나
-        EnemyUnit,      // 맞은 적 병사, 없으면 무작위 적 병사 하나
-        Receivers,      // 능력이 고른 병사나 기물
+        EnemyUnit = 6,  // 맞은 적 병사, 없으면 무작위 적 병사 하나
+        Receivers,      // 능력이 고른 병사
         EnemyStrongest,   // 체력이 가장 많은 적 병사 하나
     }
 
-    // 맞은 대상이나 적 기물에게 상태이상을 건다
+    // 병사에게 상태이상을 건다
     [Serializable]
     public class InflictStatusEffect : TriggerEffect
     {
         [SerializeField] private EStatus status;   // 걸 상태이상 종류
-        [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄·모든 적 등)
+        [SerializeField] private EStatusPlace place;   // 누구에게 걸지 (맞은 대상·적 앞줄 등)
         [SerializeField, Min(0f)] private float duration;                 // 지속 시간 (초), 0이면 상태이상 데이터를 따른다
-        [ShowIf(nameof(place), EStatusPlace.EnemyPicked)]
-        [SerializeField] private EPick pick;                              // 고른 적 기물 하나에 걸 때의 기준
         [SerializeField, Min(1)] private int stacks = 1;                  // 한 번에 거는 겹 수
 
         public string Name => StatusStyle.GetName(status);
@@ -56,13 +51,10 @@ namespace CastleSystem
         {
             List<IStatusTarget> targets = new List<IStatusTarget>();
             if (place == EStatusPlace.Target) targets.Add(context.Target);
-            else if (place == EStatusPlace.Receivers) targets.AddRange(context.Receivers);
+            else if (place == EStatusPlace.Receivers) foreach (IEffectTarget receiver in context.Receivers) targets.Add(receiver as IStatusTarget);
             else if (place == EStatusPlace.EnemyFront) targets.AddRange(context.Hostile.Army.FindFrontUnits());
-            else if (place == EStatusPlace.Source) targets.Add(context.Rival.FindBody(context.Source));
-            else if (place == EStatusPlace.EnemyPicked) targets.Add(context.Hostile.Lineup.Pick(pick));
             else if (place == EStatusPlace.EnemyUnit) targets.Add(PickUnit(context));
             else if (place == EStatusPlace.EnemyStrongest) targets.Add(context.CastleController.Army.HostileField.FindAimed(EAim.Strongest, context.Position, float.PositiveInfinity));
-            else foreach (PartBody body in context.Rival.Bodies) if (body.PartAction is Turret) targets.Add(body);
             return targets;
         }
 
@@ -93,15 +85,8 @@ namespace CastleSystem
             string where = place switch
             {
                 EStatusPlace.EnemyFront => "적 앞줄에 ",
-                EStatusPlace.EnemyTurrets => "모든 적 포탑에 ",
-                EStatusPlace.Source => "그 적 기물에 ",
                 EStatusPlace.EnemyUnit => "적 병사 1명에 ",
                 EStatusPlace.EnemyStrongest => "체력이 가장 많은 적 병사에 ",
-                EStatusPlace.EnemyPicked => pick switch
-                {
-                    EPick.Priciest => "가장 비싼 적 기물에 ",
-                    _ => "무작위 적 기물에 ",
-                },
                 _ => string.Empty,
             };
             return stacks > 1 ? $"{where}{Name} {stacks} 부여" : $"{where}{Name} 부여";

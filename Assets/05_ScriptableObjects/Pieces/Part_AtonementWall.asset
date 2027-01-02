@@ -31,34 +31,17 @@ MonoBehaviour:
   - {x: 1, y: 1}
   stars: []
   stats: []
-  passives:
-  - area: 5
-    kinds: 08000000
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278334631280806
+  passives: []
   abilities:
-  - trigger: 38
+  - trigger: 0
     isForReinforced: 0
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 4500
+    every: 1
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -68,7 +51,43 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 5
+    targetKinds: 08000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 2707736526678130718
+  - trigger: 7
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 5
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 100
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -87,8 +106,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631280807
-    - rid: 5861278334631280808
+    - rid: 2707736526678130719
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -98,37 +116,32 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631280806
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 39
-          modType: 2
-          value: -0.1
-        receiver: 1
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0
-    - rid: 5861278334631280807
-      type: {class: ChangeHpEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130718
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        amount: -500
-        ratio: 0
-    - rid: 5861278334631280808
+        stat:
+          type: 39
+          modType: 2
+          value: -0.1
+        duration: 0
+        isWholeRun: 0
+        max: 0
+        receiver: 1
+        isGrowing: 0
+        isPowerIgnored: 0
+    - rid: 2707736526678130719
       type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0

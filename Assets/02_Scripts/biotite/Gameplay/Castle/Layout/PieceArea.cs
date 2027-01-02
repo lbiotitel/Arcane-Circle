@@ -28,7 +28,6 @@ namespace CastleSystem
         /// <returns>범위 안인지</returns>
         public static bool IsInArea(PlacedPart giver, PlacedPart receiver, ENeighborArea area)
         {
-            if (area == ENeighborArea.Enemies) return false;   // 상대 판의 기물은 EffectBank가 따로 찾는다
             if (area == ENeighborArea.All) return true;
             if (area == ENeighborArea.Self || giver == receiver) return area == ENeighborArea.Self && giver == receiver;
             IReadOnlyList<Vector2Int> cells = receiver.Cells;

@@ -15,6 +15,7 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: 7bd0e13ddfbfed54dbc7c4601989603e, type: 2}
   icon: {fileID: 836576351, guid: b4db3656105f8cb429635c285490f7b0, type: 3}
   scale: 1.2
+  fireOffset: {x: 0, y: 0.5, z: 0.6}
   type: 0
   move: 2
   attackLayer: 0
@@ -70,38 +71,68 @@ MonoBehaviour:
   - type: 36
     modType: 0
     value: 0.2
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  traits:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
     effects:
-    - rid: 5861278367140282661
+    - rid: 2707736526678130691
+  isSelfDestruct: 0
   skills:
   - {fileID: 11400000, guid: aaa1c0922b90e2a45b78a2a3af279103, type: 2}
   - {fileID: 11400000, guid: db25ade8038686c42a6f7cbed7479773, type: 2}
   references:
     version: 2
     RefIds:
-    - rid: 5861278367140282661
-      type: {class: AttackBonusPassiveEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130691
+      type: {class: GrantModifierEffect, ns: CastleSystem, asm: Game}
       data:
-        condition: 7
-        status: 0
-        count: 1
-        stat:
-          type: 8
-          modType: 0
-          value: 1
-        max: 0
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        modifier:
+          condition: 7
+          status: 0
+          count: 1
+          stat:
+            type: 8
+            modType: 0
+            value: 1
+          max: 0

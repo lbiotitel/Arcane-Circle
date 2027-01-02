@@ -34,15 +34,15 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 6
+  - trigger: 7
     isForReinforced: 0
     triggerSide: 0
-    triggerArea: 4
+    triggerArea: 5
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 6
+    every: 30
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -52,7 +52,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -71,7 +70,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631280868
+    - rid: 2707736526678130753
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -81,13 +80,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631280868
+    - rid: 2707736526678130753
       type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 21
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0

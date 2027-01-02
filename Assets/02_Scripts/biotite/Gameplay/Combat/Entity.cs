@@ -30,12 +30,13 @@ namespace Combat
 
         /// <summary>받은 스탯 묶음과 자기 종류의 기본값으로 스탯을 새로 만들고, 시전기가 없으면 만든다.</summary>
         /// <param name="block">이 개체의 스탯 초기값</param>
-        protected void InitStats(StatBlock block)
+        /// <param name="vfxPool">시전기가 쓸 VFX 보관함</param>
+        protected void InitStats(StatBlock block, VfxPool vfxPool)
         {
             DisposeStats();
             DefaultStats defaults = Managers.Resource.Get<DefaultStats>(DefaultStatsKey);
             Stats = block.CreateStats(defaults != null ? defaults.Stats : null);
-            Caster ??= new SkillCaster(this);
+            Caster ??= new SkillCaster(this, vfxPool);
         }
 
         protected bool CanTakeDamage => !IsDead && gameObject.activeInHierarchy;   // 풀에 돌아간 개체는 늦게 온 투사체에 맞지 않는다
@@ -81,6 +82,23 @@ namespace Combat
         public virtual bool CanHit(IDamageable hit)
         {
             return true;
+        }
+
+        /// <summary>위에서 볼 때 그 자리의 반경 안에 몸이 닿는지 확인한다.</summary>
+        /// <param name="point">중심 자리</param>
+        /// <param name="radius">반경 (m)</param>
+        /// <returns>닿는지</returns>
+        public abstract bool IsWithin(Vector3 point, float radius);
+
+        /// <summary>높이를 빼고 두 자리의 거리를 잰다.</summary>
+        /// <param name="from">한 자리</param>
+        /// <param name="to">다른 자리</param>
+        /// <returns>거리 (m)</returns>
+        protected static float GetFlatDistance(Vector3 from, Vector3 to)
+        {
+            Vector3 offset = to - from;
+            offset.y = 0f;
+            return offset.magnitude;
         }
 
         /// <summary>맞았을 때의 연출, 자식이 필요하면 바꾼다.</summary>

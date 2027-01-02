@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using Combat;
 using Currencies;
 using DG.Tweening;
+using Skills;
 using Stats;
 using UnityEngine;
 using CastleSystem;
@@ -40,6 +41,7 @@ namespace RunSystem
         public IReadOnlyList<TriggerAbility> EnemyTraits { get; set; }    // 적 편에 걸리는 능력, 없으면 null
         private FactionData enemyFaction;
         private RunMapData map;        // 두 성 간격·체력 배율
+        private readonly VfxPool vfxPool = new VfxPool();   // 두 성의 병사와 포탑이 함께 쓸 이펙트 보관함
 
         private readonly List<Entity> playerSide = new List<Entity>();
         private readonly List<Entity> enemySide = new List<Entity>();
@@ -108,6 +110,8 @@ namespace RunSystem
             playerSide.Add(playerCastle);
             playerCastleController.UnitHpScale = map.HpScale;
             enemyCastleController.UnitHpScale = map.HpScale;
+            playerCastle.VfxPool = vfxPool;
+            enemyCastle.VfxPool = vfxPool;
             playerCastle.OnDamaged += HandleWallDamaged;
             enemyCastle.OnDamaged += HandleWallDamaged;
             enemyCastleController.OnUnitDamaged += HandleEnemyUnitDamaged;
@@ -121,9 +125,10 @@ namespace RunSystem
             Clear();
         }
 
-        /// <summary>구독을 푼다.</summary>
+        /// <summary>구독을 풀고 이펙트 보관함을 비운다.</summary>
         private void OnDestroy()
         {
+            vfxPool.Dispose();
             if (playerCastleController != null)
             {
                 playerCastleController.OnUnitDamaged -= HandlePlayerUnitDamaged;
@@ -221,7 +226,6 @@ namespace RunSystem
             enemyCastleController.Muster();
             for (float waited = 0f; !IsLinedUp && waited < LINE_UP_LIMIT; waited += Time.deltaTime) await UniTask.Yield(token);
             if (!isMustering) return;   // 줄 서는 동안 한쪽이 무너졌다
-            triggerRunner.Announce(ETrigger.LinedUp);
             await UniTask.Delay(TimeSpan.FromSeconds(BLESS_DELAY), cancellationToken: token);
             if (!isMustering) return;
             startBlessings.Play();
@@ -343,7 +347,6 @@ namespace RunSystem
             enemyCastleController.ClearParts();
             enemyCastleController.SetFaction(faction);
             enemyCastleController.Rebuild(layout, playerSide, enemySide, false);
-            enemyCastleController.CombatStats.RefreshActions();
             enemyCastleController.Refill();
             enemySide.Add(enemyCastle);
             if (previous != null) previous.EffectBank.Close(previous.Board);   // 지난 적의 효과는 은행에서 지운다
@@ -376,7 +379,6 @@ namespace RunSystem
         {
             Unit victim = (Unit)unit;
             Record(result, tally, playerCastleController);
-            RaiseUnitHurt(EDuelSide.Enemy, victim, result);
             RaiseHit(EDuelSide.Player, victim, result);
             PlayHitSound(result);
             if (result.Amount > 0d) damageText.Show(victim.TargetPoint.position, result, false, true);
@@ -389,13 +391,12 @@ namespace RunSystem
         {
             Unit victim = (Unit)unit;
             Record(result, enemyTally, enemyCastleController);
-            RaiseUnitHurt(EDuelSide.Player, victim, result);
             RaiseHit(EDuelSide.Enemy, victim, result);
             PlayHitSound(result);
             if (result.Amount > 0d) damageText.Show(victim.TargetPoint.position, result, true, true);
         }
 
-        /// <summary>성벽을 때린 병사의 흡혈을 처리하고 때린 것을 알리며, 적 성벽이면 준 피해를 모은다.</summary>
+        /// <summary>성벽을 때린 병사의 흡혈을 처리하고 준 피해를 모은다.</summary>
         /// <param name="wall">맞은 성</param>
         /// <param name="result">받은 피해</param>
         private void HandleWallDamaged(Entity wall, DamageResult result)
@@ -403,19 +404,9 @@ namespace RunSystem
             if (result.Attacker is Unit dealer) dealer.Leech(result.Amount);
             if (wall == enemyCastle) Record(result, tally, playerCastleController);
             else Record(result, enemyTally, enemyCastleController);
-            RaiseWallHit(wall == enemyCastle ? EDuelSide.Player : EDuelSide.Enemy, result);
             PlayHitSound(result);
             Vector3 spot = result.Attacker is Unit striker && striker != null ? striker.TargetPoint.position : wall.TargetPoint.position;   // 성벽은 넓어서 때린 병사 자리에 띄운다
             if (result.Amount > 0d) damageText.Show(spot, result, wall == playerCastle);
-        }
-
-        /// <summary>병사가 받은 피해를 알린다.</summary>
-        /// <param name="side">맞은 진영</param>
-        /// <param name="unit">맞은 병사</param>
-        /// <param name="result">피해</param>
-        private void RaiseUnitHurt(EDuelSide side, Unit unit, DamageResult result)
-        {
-            if (result.Amount > 0d) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitHurt, side, unit.Part, unit.Position, unit, result.Amount));
         }
 
         /// <summary>그 성의 기물이 준 피해면 그 기물 몫으로 더한다.</summary>
@@ -455,7 +446,6 @@ namespace RunSystem
             if (result.IsStatus || attacker == null || !Owns(side == EDuelSide.Player ? playerCastleController : enemyCastleController, attacker.Part)) return;
             if (dealer != null) dealer.Leech(result.Amount);
             if (target.IsDead) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Killed, side, attacker.Part, target.Position, target, unit: dealer));
-            if (target.IsDead && target.IsAirborne) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.AirKilled, side, attacker.Part, target.Position, target, unit: dealer));
             if (!counted) return;
             triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Struck, hurtSide, null, target.Position, dealer, unit: target));
             if (dealer == null || dealer.Data == dealer.EffectAccount.UnitData)
@@ -466,16 +456,6 @@ namespace RunSystem
             DealThorns(hurtSide, target, dealer);
         }
 
-
-        /// <summary>막사의 병사가 상대 성벽을 직접 때린 것을 알린다 (능력으로 부른 병사와 매혹된 병사는 세지 않는다).</summary>
-        /// <param name="side">때린 편</param>
-        /// <param name="result">피해 결과</param>
-        private void RaiseWallHit(EDuelSide side, DamageResult result)
-        {
-            if (result.HitWeight <= 0 || result.Attacker is not Unit dealer) return;
-            if (!Owns(side == EDuelSide.Player ? playerCastleController : enemyCastleController, dealer.Part)) return;
-            if (dealer.Data == dealer.EffectAccount.UnitData) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.WallHit, side, dealer.Part, dealer.Position, unit: dealer));
-        }
 
         /// <summary>그 성에 놓인 기물인지 확인한다 (매혹된 병사가 같은 편과 싸운 것을 가려낸다).</summary>
         /// <param name="castleController">성 모형</param>

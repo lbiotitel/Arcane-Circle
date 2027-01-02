@@ -33,25 +33,45 @@ MonoBehaviour:
   - {x: 1, y: 1}
   stars: []
   stats: []
-  passives:
-  - area: 5
-    kinds: 08000000
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278367140282492
+  passives: []
   abilities:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 5
+    targetKinds: 08000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 2707736526678130795
   - trigger: 1
     isForReinforced: 0
     triggerSide: 0
@@ -70,7 +90,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -122,13 +141,32 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 2707736526678130795
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 69
+          modType: 1
+          value: 0.5
+        duration: 0
+        isWholeRun: 0
+        max: 0
+        receiver: 0
+        isGrowing: 0
+        isPowerIgnored: 0
     - rid: 5861278334631280943
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -147,7 +185,6 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -157,14 +194,3 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
-    - rid: 5861278367140282492
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 69
-          modType: 1
-          value: 0.5
-        receiver: 0
-        isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0

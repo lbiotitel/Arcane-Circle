@@ -13,9 +13,7 @@ namespace CastleSystem
         CastleHpBelow,    // 우리 성벽 체력 비율이 값보다 낮음
         MainUnit = 6,        // 막사가 부대로 내보낸 병사 (능력으로 부른 병사 제외)
         TimeOver,        // 대결이 값(초)보다 오래됨
-        RollIs,          // 굴린 주사위 눈이 값과 같음
-        HitsFlyer,       // 맞은 것이 떠 있는 공중군
-        UnitsAlive,      // 자기가 부대로 내보낸 병사가 값 이상 살아 있음
+        UnitsAlive = 10,          // 자기가 부대로 내보낸 병사가 값 이상 살아 있음
         UnitIs,          // 사건의 병사가 정한 병사
         SummonedUnit,    // 사건의 병사가 능력으로 부른 정한 병사 (부대로 나온 병사 제외)
         LeadUnit,        // 사건의 병사가 그 막사의 살아 있는 첫 병사 (깃발병·북잡이)
@@ -23,6 +21,7 @@ namespace CastleSystem
         SquadBelow,      // 사건을 일으킨 막사의 부대가 시작 인원의 값(비율)보다 적게 남음
         TargetDead,      // 맞은 병사가 쓰러짐
         UnitOrder,       // 사건의 병사가 부대의 값 번째 병사 (0부터, 서로 다른 영웅)
+        RevivedUnit,     // 사건의 병사가 되살아난 병사
     }
 
     // 능력이 발동할 추가 조건: 상태 확인, 확률, 골드 지불
@@ -30,8 +29,8 @@ namespace CastleSystem
     public struct TriggerCondition
     {
         [SerializeField] private EAbilityCheck check;   // 발동하기 전에 확인할 상태 (체력·시간 등), None이면 안 봄
-        [ShowIf(nameof(check), EAbilityCheck.CastleHpBelow, EAbilityCheck.TimeOver, EAbilityCheck.RollIs, EAbilityCheck.UnitsAlive, EAbilityCheck.TargetHpBelow, EAbilityCheck.SquadBelow, EAbilityCheck.UnitOrder)]
-        [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 주사위는 눈, 병사는 명)
+        [ShowIf(nameof(check), EAbilityCheck.CastleHpBelow, EAbilityCheck.TimeOver, EAbilityCheck.UnitsAlive, EAbilityCheck.TargetHpBelow, EAbilityCheck.SquadBelow, EAbilityCheck.UnitOrder)]
+        [SerializeField] private float value;   // check와 비교할 값 (체력은 비율 0~1, 시간은 초, 병사는 명)
         [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
         [SerializeField] private UnitData unitData;             // 찾는 병사, 부른 병사를 찾을 때 비우면 누구든
         [ShowIf(nameof(check), EAbilityCheck.UnitIs, EAbilityCheck.SummonedUnit)]
@@ -50,16 +49,16 @@ namespace CastleSystem
             {
                 case EAbilityCheck.CastleHpBelow:
                     return context.CastleController.Castle.Hp < context.CastleController.Castle.MaxHp * value;
-                case EAbilityCheck.HitsFlyer:
-                    return context.Target is Unit flyer && flyer != null && !flyer.IsDead && flyer.IsAirborne;
                 case EAbilityCheck.MainUnit:
                     return context.Target is Unit unit && unit.IsMain;
                 case EAbilityCheck.UnitsAlive:
                     return context.CastleController.Army.CountMain(context.Owner) >= value;
                 case EAbilityCheck.UnitIs:
-                    return context.Event.Unit?.Data == unitData;
+                    return context.Event.Subject?.Data == unitData;
                 case EAbilityCheck.SummonedUnit:
                     return context.Event.Unit is Unit summoned && (unitData == null || summoned.Data == unitData) && !summoned.IsMain;
+                case EAbilityCheck.RevivedUnit:
+                    return context.Event.Unit is Unit { IsRevived: true };
                 case EAbilityCheck.LeadUnit:
                     return context.CastleController.Army.FindLead(context.Owner) == context.Event.Unit;
                 case EAbilityCheck.TargetHpBelow:
@@ -72,8 +71,6 @@ namespace CastleSystem
                     return context.Event.Unit is Unit member && member.IsMain && member.Order == (int)value;
                 case EAbilityCheck.TimeOver:
                     return context.Clock >= value;
-                case EAbilityCheck.RollIs:
-                    return Math.Abs(context.Event.Amount - value) < 0.01d;
                 default:
                     return true;
             }
@@ -95,17 +92,16 @@ namespace CastleSystem
         {
             string text = check switch
             {
-                EAbilityCheck.HitsFlyer => "적 공중군이면 ",
                 EAbilityCheck.UnitsAlive => value > 1f ? $"이곳 병사 {value:0}명이 모이면 " : "이곳 병사가 살아 있으면 ",
                 EAbilityCheck.UnitIs => $"{unitName}일 때 ",
                 EAbilityCheck.SummonedUnit => $"{(unitData == null ? "능력으로 부른 병사" : unitName)}일 때 ",
+                EAbilityCheck.RevivedUnit => "되살아난 병사일 때 ",
                 EAbilityCheck.TimeOver => $"{value:0}초 후 ",
                 EAbilityCheck.LeadUnit => "맨 앞 병사가 ",
                 EAbilityCheck.TargetHpBelow => $"적 체력이 {value * 100f:0}% 아래면 ",
                 EAbilityCheck.SquadBelow => $"부대가 {value * 100f:0}% 이하로 남으면 ",
                 EAbilityCheck.UnitOrder => $"{value + 1f:0}번째 병사가 ",
                 EAbilityCheck.TargetDead => "그 병사가 쓰러지면 ",
-                EAbilityCheck.RollIs => $"{value:0}이 나오면 ",
                 _ => string.Empty,
             };
             if (chance > 0f) text += $"{chance * 100f:0}% 확률로 ";

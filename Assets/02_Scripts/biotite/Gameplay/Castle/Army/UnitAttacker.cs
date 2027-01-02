@@ -4,7 +4,7 @@ using Stats;
 
 namespace CastleSystem
 {
-    // 병사의 공격: 패시브와 스탯으로 한 번의 공격을 만들어 때리고, 막사의 사건으로 알린다
+    // 병사의 공격: 공격 보너스와 스탯으로 한 번의 공격을 만들어 때리고, 막사의 사건으로 알린다
     public class UnitAttacker
     {
         private readonly Unit self;
@@ -38,14 +38,12 @@ namespace CastleSystem
             if (!self.IsTurned) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Clashed, side, self.Part, rival.Position, rival, unit: self));
         }
 
-        /// <summary>자폭하는 병사면 바로 자폭하고, 아니면 평타가 준비됐을 때 대상을 때린다.</summary>
+        /// <summary>자폭하는 병사면 바로 자폭하고, 아니면 평타가 준비됐을 때 대상을 때린다 (실명이면 휘둘러도 빗나간다).</summary>
         /// <param name="target">때릴 대상</param>
-        /// <param name="hasSurvived">쓰러질 피해를 버틴 적이 있는지</param>
         /// <returns>때렸는지</returns>
-        public bool TryAttack(ITargetable target, bool hasSurvived)
+        public bool TryAttack(ITargetable target)
         {
-            attackDraft.Reset(target, self.Position, self.Stats, self.Hp, self.MaxHp, attacks + 1);
-            attackDraft.HasSurvived = hasSurvived;
+            attackDraft.Reset(target, self.Hp, self.MaxHp, attacks + 1);
             self.EffectAccount.ModifyAttack(attackDraft);
             bool isOwn = !self.IsTurned && (self.EffectAccount.UnitData == null || self.Data == self.EffectAccount.UnitData);   // 막사는 자기 병사가 한 공격만 센다
             if (isOwn && self.Data != null && self.Data.IsSelfDestruct)
@@ -53,6 +51,7 @@ namespace CastleSystem
                 SelfDestruct(target);
                 return true;
             }
+            if (self.Status.HasFlag(EStatusFlag.Misses)) return TryMiss();
             double critChance = attackDraft.Get(EStatType.CritChance, self.Stats.GetValue(EStatType.CritChance));
             if (strikes.Count > 0)
             {
@@ -65,13 +64,22 @@ namespace CastleSystem
             return true;
         }
 
-        /// <summary>공격과 자폭을 알리고 쓰러질 차례로 적는다 (폭발은 자폭에 반응하는 스킬이 낸다).</summary>
+        /// <summary>추가 공격이나 준비된 평타를 피해 없이 써 버린다.</summary>
+        /// <returns>휘둘렀는지</returns>
+        private bool TryMiss()
+        {
+            if (strikes.TryDequeue(out _)) return true;
+            if (!self.Caster.IsBasicAttackReady) return false;
+            self.Caster.SkipBasicAttack();
+            return true;
+        }
+
+        /// <summary>공격을 알리고 쓰러질 차례로 적는다 (폭발은 쓰러질 때 내는 스킬이 맡는다).</summary>
         /// <param name="target">부딪힌 대상</param>
         private void SelfDestruct(ITargetable target)
         {
             IsSpent = true;
             triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, side, self.Part, target.Position, unit: self));
-            triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SelfDestructed, side, self.Part, self.Position, amount: GetPower(), unit: self));
         }
 
         /// <summary>간격을 기다리지 않고 때릴 공격을 하나 더 쌓는다.</summary>
@@ -81,20 +89,11 @@ namespace CastleSystem
             if (strikes.Count < MAX_STRIKES) strikes.Enqueue(multiplier);
         }
 
-        /// <summary>대상이 성벽이면 성벽 피해까지 곱한 피해 배율을 구한다.</summary>
+        /// <summary>이번 공격의 피해 배율을 구한다, 대상이 성벽이면 성벽 피해까지 곱한다.</summary>
         /// <returns>피해 배율</returns>
         private double GetMultiplier()
         {
-            return GetPower() * (attackDraft.Target is WallSpot ? self.Stats.GetValue(EStatType.WallDamage) : 1d);
-        }
-
-        /// <summary>이번 공격과 병사·막사의 스탯, 대결이 길어져 커진 배율로 피해 배율을 구한다.</summary>
-        /// <returns>피해 배율</returns>
-        private double GetPower()
-        {
-            double owner = self.OwnerBody != null ? self.OwnerBody.Stats.GetValue(EStatType.DamageDealt) : 1d;
-            double rage = self.Army != null ? self.Army.Rage : 1d;
-            return attackDraft.Get(EStatType.Damage, 1d) * self.Stats.GetValue(EStatType.DamageDealt) * owner * rage;
+            return attackDraft.Get(EStatType.Damage, 1d) * self.DamageRate * (attackDraft.Target is WallSpot ? self.Stats.GetValue(EStatType.WallDamage) : 1d);
         }
     }
 }

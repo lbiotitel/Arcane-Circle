@@ -3,22 +3,21 @@ using System.Collections.Generic;
 using Combat;
 using Stats;
 using UnityEngine;
-using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
 namespace Skills
 {
-    // 병사나 포탑의 스킬을 몸으로 보여 준다: 평타를 공격 속도마다 쏘아 맞히고, 스킬을 쓰거나 받은 모습을 내며 VFX를 풀링한다
+    // 병사나 포탑의 스킬을 몸으로 보여 준다: 평타를 공격 속도마다 쏘아 맞히고, 스킬을 쓰거나 받은 모습을 내며, VFX는 함께 쓰는 보관함에서 꺼내고 돌려준다
     public class SkillCaster : IDisposable
     {
         private readonly ISkillUser self;
+        private readonly VfxPool vfxPool;
         private SkillData basicAttackSource;   // 평타를 만들 데이터, 없으면 평타를 치지 않는다
         private BasicAttackSkill basicAttack;
         private readonly List<Projectile> projectiles = new List<Projectile>();
         private int impactCount;   // 효과 양 '보통'에서 번갈아 건너뛰려고 센 도착 VFX 수
-        private readonly List<(GameObject prefab, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
-        private readonly List<(GameObject prefab, GameObject instance, Vector3 offset, float remaining)> bodyVfx = new List<(GameObject prefab, GameObject instance, Vector3 offset, float remaining)>();   // 몸을 따라다니는 스킬 VFX와 반납까지 남은 시간
-        private readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
+        private readonly List<(GameObject prefab, float scale, GameObject instance, float remaining)> impacts = new List<(GameObject prefab, float scale, GameObject instance, float remaining)>();   // 도착 VFX와 반납까지 남은 시간
+        private readonly List<(GameObject prefab, float scale, GameObject instance, Vector3 offset, float remaining)> bodyVfx = new List<(GameObject prefab, float scale, GameObject instance, Vector3 offset, float remaining)>();   // 몸을 따라다니는 스킬 VFX와 반납까지 남은 시간
         private readonly List<IDamageable> hitBuffer = new List<IDamageable>();   // 한 번 판정에서 맞은 적
         private readonly List<Vector3> impactBuffer = new List<Vector3>();        // 한 번 판정에서 도착 VFX를 낼 위치
         private readonly List<(SkillContext context, int left, float wait)> bursts = new List<(SkillContext context, int left, float wait)>();   // 연발로 남은 발 수와 다음 발까지 시간
@@ -42,11 +41,13 @@ namespace Skills
 
         #region 준비와 정리
 
-        /// <summary>시전자를 받아 만든다.</summary>
+        /// <summary>시전자와 VFX 보관함을 받아 만든다.</summary>
         /// <param name="self">시전자</param>
-        public SkillCaster(ISkillUser self)
+        /// <param name="vfxPool">대결이 함께 쓰는 VFX 보관함</param>
+        public SkillCaster(ISkillUser self, VfxPool vfxPool)
         {
             this.self = self;
+            this.vfxPool = vfxPool;
         }
 
         /// <summary>평타 데이터를 받고, 다음 BuildIfDirty에서 다시 만들게 표시한다.</summary>
@@ -65,53 +66,23 @@ namespace Skills
             basicAttack = basicAttackSource != null ? new BasicAttackSkill(basicAttackSource, this) : null;
         }
 
-        /// <summary>남은 연발을 버리고 날아가던 투사체와 도착 VFX를 모두 풀에 돌려준다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
+        /// <summary>남은 연발을 버리고 날아가던 투사체와 도착 VFX, 몸에 붙은 VFX를 모두 보관함에 돌려준다.</summary>
         public void Stop()
         {
             bursts.Clear();
             followUps.Clear();
-            foreach (Projectile projectile in projectiles)
-            {
-                if (projectile.Instance != null) pools[projectile.Prefab].Release(projectile.Instance);
-            }
+            foreach (Projectile projectile in projectiles) Release(projectile);
             projectiles.Clear();
-            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
-            {
-                if (impact.instance != null) pools[impact.prefab].Release(impact.instance);
-            }
+            foreach ((GameObject prefab, float scale, GameObject instance, float remaining) impact in impacts) vfxPool.Release(impact.prefab, impact.scale, impact.instance);
             impacts.Clear();
-            foreach ((GameObject prefab, GameObject instance, Vector3 offset, float remaining) worn in bodyVfx) if (worn.instance != null) pools[worn.prefab].Release(worn.instance);
+            foreach ((GameObject prefab, float scale, GameObject instance, Vector3 offset, float remaining) worn in bodyVfx) vfxPool.Release(worn.prefab, worn.scale, worn.instance);
             bodyVfx.Clear();
         }
 
-        /// <summary>풀의 VFX를 모두 없앤다. 씬 종료로 먼저 파괴된 VFX는 건너뛴다.</summary>
+        /// <summary>쓰던 VFX를 모두 보관함에 돌려주고 평타를 그만둔다.</summary>
         public void Dispose()
         {
-            bursts.Clear();
-            followUps.Clear();
-            foreach (Projectile projectile in projectiles)
-            {
-                if (projectile.Instance != null)
-                {
-                    Object.Destroy(projectile.Instance);
-                }
-            }
-            projectiles.Clear();
-            foreach ((GameObject prefab, GameObject instance, float remaining) impact in impacts)
-            {
-                if (impact.instance != null)
-                {
-                    Object.Destroy(impact.instance);
-                }
-            }
-            impacts.Clear();
-            foreach ((GameObject prefab, GameObject instance, Vector3 offset, float remaining) worn in bodyVfx) if (worn.instance != null) Object.Destroy(worn.instance);
-            bodyVfx.Clear();
-            foreach (ObjectPool<GameObject> pool in pools.Values)
-            {
-                pool.Dispose();
-            }
-            pools.Clear();
+            Stop();
             basicAttack = null;
         }
 
@@ -175,12 +146,12 @@ namespace Skills
                 {
                     projectiles.RemoveAt(i);
                     followUps.Remove(projectile);
-                    pools[projectile.Prefab].Release(projectile.Instance);
+                    Release(projectile);
                 }
             }
             for (int i = impacts.Count - 1; i >= 0; i--)
             {
-                (GameObject prefab, GameObject instance, float remaining) impact = impacts[i];
+                (GameObject prefab, float scale, GameObject instance, float remaining) impact = impacts[i];
                 impact.remaining -= deltaTime;
                 if (impact.remaining > 0f)
                 {
@@ -188,7 +159,7 @@ namespace Skills
                     continue;
                 }
                 impacts.RemoveAt(i);
-                pools[impact.prefab].Release(impact.instance);
+                vfxPool.Release(impact.prefab, impact.scale, impact.instance);
             }
             TickBodyVfx(deltaTime);
         }
@@ -233,7 +204,7 @@ namespace Skills
             GameObject prefab = context.Data.Vfx.Prefab;
             if (prefab != null)
             {
-                Projectile projectile = new Projectile(context, GetPool(prefab, context.Data.Vfx.Scale).Get(), prefab, self.TargetMask, GetBeamLimit());
+                Projectile projectile = new Projectile(context, vfxPool.Get(prefab, context.Data.Vfx.Scale), prefab, self.TargetMask, GetBeamLimit());
                 projectiles.Add(projectile);
                 return projectile;
             }
@@ -328,13 +299,13 @@ namespace Skills
             if (index >= 0)
             {
                 ParticleSystem particle = bodyVfx[index].instance.GetComponentInChildren<ParticleSystem>();
-                if (particle != null && particle.main.loop) bodyVfx[index] = (prefab, bodyVfx[index].instance, offset, lifetime);
+                if (particle != null && particle.main.loop) bodyVfx[index] = (prefab, bodyVfx[index].scale, bodyVfx[index].instance, offset, lifetime);
                 return false;   // 한 번 터지는 VFX는 늘리지 않고 끝난 뒤 새로 낸다
             }
-            GameObject instance = GetPool(prefab, scale).Get();
+            GameObject instance = vfxPool.Get(prefab, scale);
             instance.transform.position = self.Position + offset;
             Play(instance);
-            bodyVfx.Add((prefab, instance, offset, lifetime));
+            bodyVfx.Add((prefab, scale, instance, offset, lifetime));
             return true;
         }
 
@@ -344,13 +315,13 @@ namespace Skills
         {
             for (int i = bodyVfx.Count - 1; i >= 0; i--)
             {
-                (GameObject prefab, GameObject instance, Vector3 offset, float remaining) worn = bodyVfx[i];
+                (GameObject prefab, float scale, GameObject instance, Vector3 offset, float remaining) worn = bodyVfx[i];
                 worn.remaining -= deltaTime;
                 bodyVfx[i] = worn;
                 worn.instance.transform.position = self.Position + worn.offset;
                 if (worn.remaining > 0f) continue;
                 bodyVfx.RemoveAt(i);
-                pools[worn.prefab].Release(worn.instance);
+                vfxPool.Release(worn.prefab, worn.scale, worn.instance);
             }
         }
 
@@ -372,10 +343,10 @@ namespace Skills
             {
                 return;   // 효과 양: 줄임은 내지 않고, 보통은 두 번에 한 번만 낸다
             }
-            GameObject instance = GetPool(vfx.ImpactPrefab, vfx.ImpactScale).Get();
+            GameObject instance = vfxPool.Get(vfx.ImpactPrefab, vfx.ImpactScale);
             instance.transform.position = position;
             Play(instance);
-            impacts.Add((vfx.ImpactPrefab, instance, vfx.ImpactLifetime));
+            impacts.Add((vfx.ImpactPrefab, vfx.ImpactScale, instance, vfx.ImpactLifetime));
         }
 
         /// <summary>풀에서 꺼낸 VFX의 파티클을 처음부터 재생한다.</summary>
@@ -415,28 +386,11 @@ namespace Skills
             return instance;
         }
 
-        /// <summary>프리팹의 풀을 가져오고 없으면 만든다.</summary>
-        /// <param name="prefab">VFX 프리팹</param>
-        /// <param name="scale">새로 만들 때 줄 크기 배율</param>
-        /// <returns>프리팹 전용 풀</returns>
-        private ObjectPool<GameObject> GetPool(GameObject prefab, float scale)
+        /// <summary>투사체의 VFX를 보관함에 돌려준다.</summary>
+        /// <param name="projectile">다 날아간 투사체</param>
+        private void Release(Projectile projectile)
         {
-            if (!pools.TryGetValue(prefab, out ObjectPool<GameObject> pool))
-            {
-                pool = new ObjectPool<GameObject>(
-                    () => CreateVfx(prefab, scale),
-                    instance => instance.SetActive(true),
-                    instance => instance.SetActive(false),
-                    instance =>
-                    {
-                        if (instance != null)
-                        {
-                            Object.Destroy(instance);
-                        }
-                    });
-                pools.Add(prefab, pool);
-            }
-            return pool;
+            vfxPool.Release(projectile.Prefab, projectile.Context.Data.Vfx.Scale, projectile.Instance);
         }
 
         #endregion

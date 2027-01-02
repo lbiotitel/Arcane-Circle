@@ -43,7 +43,7 @@ namespace RunSystem.Tests
             lineup.Set(new List<PartBody> { body });
             castle.WallHp = WALL;
             castle.Refill();
-            army.Refill(FULL);
+            army.Health.Refill(FULL);
             army.Health.Begin();
         }
 
@@ -136,7 +136,7 @@ namespace RunSystem.Tests
         public void TakeDamage_FullHp_BreaksWall()
         {
             HitWall(0.5d);
-            army.Health.Heal(body, FULL);
+            army.Health.Heal(FULL);
             Assert.AreEqual(castle.MaxHp * 0.5d, castle.Hp, 0.001d);
             HitWall(0.5d);
             Assert.IsTrue(castle.IsDead);
@@ -148,10 +148,10 @@ namespace RunSystem.Tests
         {
             units[0].TakeDamage(Damage(12d));
             units[1].TakeDamage(Damage(4d));
-            Assert.AreEqual(8d, army.Health.Heal(body, 8d), 0.001d);
+            Assert.AreEqual(8d, army.Health.Heal(8d), 0.001d);
             Assert.AreEqual(UNIT - 6d, units[0].Hp, 0.001d);
             Assert.AreEqual(UNIT - 2d, units[1].Hp, 0.001d);
-            Assert.AreEqual(8d, army.Health.Heal(body, 50d), 0.001d);
+            Assert.AreEqual(8d, army.Health.Heal(50d), 0.001d);
             Assert.AreEqual(FULL, ArmyHp, 0.001d);
         }
 
@@ -160,7 +160,7 @@ namespace RunSystem.Tests
         public void Heal_DeadUnit_StaysDead()
         {
             units[0].TakeDamage(Damage(UNIT));
-            army.Health.Heal(body, 50d);
+            army.Health.Heal(50d);
             Assert.IsTrue(units[0].IsDead);
             Assert.AreEqual(UNIT * 2d, ArmyHp, 0.001d);
         }
@@ -169,9 +169,9 @@ namespace RunSystem.Tests
         [Test]
         public void AddShield_OverLimit_SplitsUpToHalf()
         {
-            army.Health.AddShield(body, 9d);
+            army.Health.AddShield(9d);
             Assert.AreEqual(3d, units[2].Shield, 0.001d);
-            army.Health.AddShield(body, FULL);
+            army.Health.AddShield(FULL);
             Assert.AreEqual(FULL * 0.5d, army.Health.Shield, 0.001d);
         }
 
@@ -186,22 +186,13 @@ namespace RunSystem.Tests
             Assert.AreEqual(shield, units[0].Shield, 0.001d);
         }
 
-        // 보호막을 빼앗기면 가진 만큼만 잃는다
-        [Test]
-        public void TakeShield_MoreThanHeld_TakesAll()
-        {
-            army.Health.AddShield(body, 9d);
-            Assert.AreEqual(9d, army.Health.TakeShield(50d), 0.001d);
-            Assert.AreEqual(0d, army.Health.Shield, 0.001d);
-        }
-
         // 대가는 남은 체력만큼 나눠 내고 그것으로 쓰러지지는 않는다
         [Test]
         public void Pay_TooMuch_NeverKills()
         {
-            army.Health.Pay(body, 6d);
+            army.Health.Pay(6d);
             Assert.AreEqual(UNIT - 2d, units[0].Hp, 0.001d);
-            army.Health.Pay(body, FULL * 10d);
+            army.Health.Pay(FULL * 10d);
             foreach (Unit unit in units) Assert.IsFalse(unit.IsDead);
         }
 
@@ -209,43 +200,36 @@ namespace RunSystem.Tests
         [Test]
         public void Begin_PendingShieldAndPay_AppliesOnCharge()
         {
-            army.Refill(FULL);
-            army.Health.AddShield(body, 6d);
-            army.Health.Pay(body, 3d);
+            army.Health.Refill(FULL);
+            army.Health.AddShield(6d);
+            army.Health.Pay(3d);
             Assert.AreEqual(0d, units[0].Shield, 0.001d);
             army.Health.Begin();
             Assert.AreEqual(2d, units[0].Shield, 0.001d);
             Assert.AreEqual(UNIT - 1d, units[0].Hp, 0.001d);
         }
 
-        // 기물이 준 회복·보호막·대가는 그 기물의 사건으로 한 번씩 알린다
+        // 시작 강화로 커진 예상 체력은 돌격 전에만 받아 적는다
         [Test]
-        public void Health_GivenByPiece_RaisesEventOnce()
+        public void Expect_BeforeCharge_UpdatesStartHp()
         {
-            body.Lose(6d);
-            body.Heal(6d);
-            body.AddShield(6d);
-            Dictionary<ETrigger, int> counts = new Dictionary<ETrigger, int>();
-            triggerEventQueue.Advance(TriggerEventQueue.CHAIN_DELAY, true);
-            while (triggerEventQueue.TryDequeue(out TriggerEvent raised, out int _))
-            {
-                Assert.AreEqual(body.Part, raised.Part);
-                counts[raised.Trigger] = counts.TryGetValue(raised.Trigger, out int count) ? count + 1 : 1;
-            }
-            Assert.AreEqual(1, counts[ETrigger.Drained]);
-            Assert.AreEqual(1, counts[ETrigger.Restored]);
-            Assert.AreEqual(1, counts[ETrigger.Shielded]);
+            army.Health.Refill(FULL);
+            army.Health.Expect(FULL * 2d);
+            Assert.AreEqual(FULL * 2d, army.Health.StartHp, 0.001d);
+            army.Health.Begin();
+            double charged = army.Health.StartHp;
+            army.Health.Expect(FULL * 5d);
+            Assert.AreEqual(charged, army.Health.StartHp, 0.001d);
         }
 
-        // 부대를 새로 만들어도 다시 채우면 체력 기준과 기물의 방어가 돌아온다
+        // 부대를 새로 만들어도 다시 채우면 기물의 방어가 돌아온다
         [Test]
-        public void Refill_NewArmy_RestoresHpAndDefence()
+        public void Refill_NewArmy_RestoresDefence()
         {
-            SetPassive(Passive(Stat(EStatType.Evasion, 0.2d)));
+            Boost(EStatType.Evasion, 0.2d);
             UnitArmy rebuilt = new UnitArmy(null, castle, lineup, new List<Entity>(), new List<Entity>(), layout.EffectBank, triggerEventQueue);
-            Assert.AreEqual(0d, rebuilt.Health.StartHp);
-            rebuilt.Refill(FULL);
-            Assert.AreEqual(FULL, rebuilt.Health.StartHp, 0.001d);
+            Assert.AreEqual(0d, rebuilt.Defence.Evasion);
+            rebuilt.Refill();
             Assert.AreEqual(0.2d, rebuilt.Defence.Evasion, 0.001d);
         }
 
@@ -266,7 +250,7 @@ namespace RunSystem.Tests
         public void TakeDamage_DamageCap_LimitsAmount()
         {
             UseDefence(units[0]);
-            SetPassive(Passive(Stat(EStatType.DamageCap, 6d)));
+            Boost(EStatType.DamageCap, 6d);
             units[0].TakeDamage(Damage(15d));
             Assert.AreEqual(UNIT - 6d, units[0].Hp, 0.001d);
         }
@@ -276,9 +260,9 @@ namespace RunSystem.Tests
         public void Refresh_ManyDefences_StopAtMax()
         {
             const double MOST = 0.4d;
-            SetPassive(Passive(Stat(EStatType.Evasion, 0.7d)));
+            Boost(EStatType.Evasion, 0.7d);
             Assert.AreEqual(MOST, army.Defence.Evasion, 0.001d);
-            SetPassive(Passive(Stat(EStatType.ReflectChance, 0.7d)));
+            Boost(EStatType.ReflectChance, 0.7d);
             Assert.AreEqual(MOST, army.Defence.ReflectChance, 0.001d);
         }
 
@@ -309,18 +293,6 @@ namespace RunSystem.Tests
             unit.TakeDamage(new DamageContext(5d, 1d, default(EItemGrade), 1d, 1d, 0d, 1d, 0d, null, true));
             Assert.AreEqual(30d, unit.Hp, 0.001d);
             unit.Perish();
-            Assert.IsTrue(unit.IsDead);
-        }
-
-        // 병사는 쓰러질 피해를 한 번만 체력 1로 버틴다
-        [Test]
-        public void Unit_LastStand_SurvivesOnce()
-        {
-            Unit unit = NewUnit(30d);
-            unit.EffectAccount.AddEffect(new SurviveOncePassiveEffect(), unit.Part, 1d);
-            unit.TakeDamage(Damage(50d));
-            Assert.AreEqual(1d, unit.Hp, 0.001d);
-            unit.TakeDamage(Damage(50d));
             Assert.IsTrue(unit.IsDead);
         }
 
@@ -368,12 +340,20 @@ namespace RunSystem.Tests
             SetField(unit, "defence", army.Defence);
         }
 
-        // 기물에 패시브를 주고 다시 계산한다
-        private void SetPassive(PassiveAbility passive)
+        // 기물에 강화를 주고 몸이 부대에 알리게 한다
+        private void Boost(EStatType type, double value)
         {
-            SetField(body.Part.Data, "passives", new List<PassiveAbility> { passive });
-            layout.EffectBank.RefreshPassives(layout.Board);
-            army.Defence.Refresh(lineup.All);
+            body.Boosts.AddDuelBoost(new StatModifier(type, EStatModType.Flat, value), 0f);
+            typeof(PartBody).GetMethod("HandleEffectsChanged", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(body, null);
+        }
+
+        // 철갑 강화를 받은 공격 기물을 만든다
+        private PlacedPart Piercer()
+        {
+            PlacedPart part = new PlacedPart(Piece(), Vector2Int.zero, 0);
+            layout.EffectBank.Open(part);
+            layout.EffectBank.Of(part).StatBoosts.AddDuelBoost(new StatModifier(EStatType.Piercing, EStatModType.Flat, 1d), 0f);
+            return part;
         }
 
         // 조립 모델에 기물을 놓고 몸을 만든다
@@ -384,7 +364,7 @@ namespace RunSystem.Tests
             typeof(PartBody).GetProperty(nameof(PartBody.Part)).SetValue(made, layout.Placed[0]);
             typeof(PartBody).GetProperty(nameof(PartBody.Stats)).SetValue(made, TestStats.Create());
             typeof(PartBody).GetProperty(nameof(PartBody.EffectBank)).SetValue(made, layout.EffectBank);
-            SetField(made, "armyHealth", army.Health);
+            SetField(made, "army", army);
             return made;
         }
 
@@ -408,16 +388,6 @@ namespace RunSystem.Tests
             typeof(Entity).GetProperty(nameof(Entity.Stats)).SetValue(entity, stats);
         }
 
-        // 철갑 패시브를 가진 공격 기물을 만든다
-        private PlacedPart Piercer()
-        {
-            PieceData data = Piece();
-            SetField(data, "passives", new List<PassiveAbility> { Passive(Stat(EStatType.Piercing, 1d)) });
-            CastleLayout other = new CastleLayout(new Vector2Int(7, 7), new RectInt(2, 2, 3, 3), new Vector2Int(3, 3), layout.EffectBank);
-            Assert.IsTrue(other.TryRestore(data, new Vector2Int(2, 2), 0));
-            return other.Placed[0];
-        }
-
         // 배율과 크리티컬이 없는 피해를 만든다
         private static DamageContext Damage(double amount, object attacker = null)
         {
@@ -432,23 +402,6 @@ namespace RunSystem.Tests
             SetField(data, "kind", EPieceKind.Armor);
             SetField(data, "stars", PieceStarsTests.Cross());
             return data;
-        }
-
-        // 더하는 스탯 효과를 만든다
-        private static StatPassiveEffect Stat(EStatType type, double value)
-        {
-            StatPassiveEffect effect = new StatPassiveEffect();
-            SetField(effect, "stat", new StatModifier(type, EStatModType.Flat, value));
-            return effect;
-        }
-
-        // 효과 하나를 그 범위에 거는 패시브를 만든다
-        private static PassiveAbility Passive(PassiveEffect effect, ENeighborArea area = ENeighborArea.Self)
-        {
-            PassiveAbility passive = new PassiveAbility();
-            SetField(passive, "area", area);
-            SetField(passive, "effects", new List<PassiveEffect> { effect });
-            return passive;
         }
 
         // 지울 목록에 넣은 오브젝트를 만든다

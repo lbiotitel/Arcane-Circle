@@ -15,6 +15,7 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: 955a01689c8770c4cb350bfbeab4208f, type: 2}
   icon: {fileID: 150459551, guid: 7be8411aeb2262e47a1a8effe8321071, type: 3}
   scale: 1
+  fireOffset: {x: 0, y: 0.5, z: 0.6}
   type: 3
   move: 0
   attackLayer: 1
@@ -67,30 +68,59 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  traits:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
     effects:
-    - rid: 5861278367140282694
+    - rid: 2707736526678130757
+  isSelfDestruct: 0
   skills:
   - {fileID: 11400000, guid: e85e6a0411018794d90f1f9c04a63edb, type: 2}
   references:
     version: 2
     RefIds:
-    - rid: 5861278367140282694
-      type: {class: AimPassiveEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130757
+      type: {class: AimEffect, ns: CastleSystem, asm: Game}
       data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
         aim: 4

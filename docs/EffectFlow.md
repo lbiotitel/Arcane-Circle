@@ -294,7 +294,7 @@ if (cap > 0d) amount = Math.Min(amount, cap);
 
 어느 쪽인지는 `StatRoute`(`StatRoute.cs:7`)가 정한다. `PieceStats` 목록에 있으면 통장에만 남는다.
 
-"쏘지 않음"(`HoldsFire`), "철갑"(`Piercing`)처럼 켜고 끄는 것도 숫자다. 0보다 크면 켜진 것으로 본다.
+"철갑"(`Piercing`)처럼 켜고 끄는 것도 숫자다. 0보다 크면 켜진 것으로 본다.
 
 
 ## 5. 예시 둘: 사건 효과
@@ -380,10 +380,10 @@ TryFire     발동!
 ```csharp
 StatModifier scaled = new StatModifier(stat.Type, stat.ModType, stat.Value * context.Scale);
 if (isWholeRun) foreach (PartBody body in context.Targets) body.Boosts.AddRunBoost(scaled);
-else foreach (IStatusTarget receiver in context.Receivers) receiver.Boosts.AddDuelBoost(scaled, duration, this, max);
+else foreach (IEffectTarget receiver in context.Receivers) receiver.Boosts.AddDuelBoost(scaled, duration, this, max);
 ```
 
-`IStatusTarget`은 기물도 되고 병사도 된다. 같은 효과 하나로 둘 다 강화한다.
+`IEffectTarget`은 기물도 되고 병사도 된다. 같은 효과 하나로 둘 다 강화한다. 상태이상은 `IStatusTarget`인 병사만 걸린다.
 
 - 받는 쪽이 **기물**이면 `Boosts`는 은행에 있는 그 기물의 통장 안이다
 - 받는 쪽이 **병사**면 `Boosts`는 병사가 직접 든다. 은행은 놓인 기물의 것만 보관하고, 병사는 쓰러지면 강화도 함께 사라지기 때문이다
@@ -612,7 +612,7 @@ self.EffectAccount.ModifyAttack(attackDraft);
 `Turret.cs:162`
 
 ```
-CanShoot       쏠 수 있나?  (부서짐, 기절, HoldsFire)
+isFiring       싸우는 중인가?  (기물은 상태이상에 걸리지 않는다)
    v
 FindTarget     누구를 노리나?  (통장의 Aim도 본다)
    v
@@ -693,7 +693,7 @@ public class LuckyGuardPassiveEffect : PassiveEffect
 |---|---|---|
 | UnitShield, UnitLeech, UnitRegen, Frenzy | 병사 스탯 `ShieldRate`, `Leech`, `RegenRate`, `Frenzy` | 스탯 |
 | SquadSize, DamageCap, ChanceUp, QuickCount, DeathDouble, DiceAdvantage, DiceReroll | 기물 스탯 `SquadSize`, `DamageCap`, `ChanceBonus`, `CountCut`, `DeathDouble`, `DiceAdvantage`, `DiceReroll` | 스탯 |
-| Reflect, ShieldThorns, ArmorPierce, Silenced | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing`, `HoldsFire` | 스탯 |
+| Reflect, ShieldThorns, ArmorPierce | 기물 스탯 `ReflectChance`, `ShieldThorns`, `Piercing` | 스탯 |
 | HuntWeakest, BackRow, Hunter, Ambush, Siege, UnitGuard | `AimPassiveEffect` (+ 이동 속도, `SpawnsBehind`) | 스탯(성질) |
 | PowerUp, ShareStatus, SellGrow | `AbilityPowerPassiveEffect`, `BorrowStatusPassiveEffect`, `SellPriceGrowthPassiveEffect` (`PlacedPassiveEffects.cs`) | 스탯(성질) |
 | SpawnGuard, Sprint, Veteran, Gather | 능력 "병사가 나오면 …" | 사건 |

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using DG.Tweening;
 using Stats;
 using UnityEngine;
@@ -18,7 +17,8 @@ namespace CastleSystem
 
         public StatContainer UnitBonusStats { get; } = new StatContainer();   // 이 막사의 병사에게 줄 보너스, 값은 쓰지 않고 모디파이어만 담는다
         private readonly object bonusSource = new object();
-        private readonly List<StatModifier> bonusBuffer = new List<StatModifier>();
+
+        public double ExpectedHp { get; private set; }   // 대결을 시작하면 부대가 가질 체력 (판 배율은 빼고)
 
         private const float REINFORCE_SHARE = 0.5f;   // 지원군 한 번이 채우는 빈자리의 비율
         private bool isActive;           // 싸우는 중인지
@@ -61,24 +61,22 @@ namespace CastleSystem
 
         #region 스탯
 
-        /// <summary>막사에 쌓인 강화와 다른 기물의 패시브에서 병사에게 줄 보너스를 다시 모은다.</summary>
+        /// <summary>통장이 나눠 둔 병사 몫을 다시 담고, 싸우기 전이면 부대가 가질 체력을 셈한다.</summary>
         public void RefreshStats()
         {
-            bonusBuffer.Clear();
-            body.EffectAccount.AppendUnitStats(bonusBuffer);
             UnitBonusStats.RemoveModifier(bonusSource);
-            foreach (StatModifier bonus in bonusBuffer)
+            foreach (StatModifier bonus in body.EffectAccount.ActionStats)
             {
                 if (!UnitBonusStats.Contains(bonus.Type)) UnitBonusStats.AddStat(new ModifierStat(bonus.Type, 0d));
                 UnitBonusStats.AddModifier(bonus, bonusSource);
             }
+            if (!isActive) ExpectedHp = GetCombatStats().GetValue(EStatType.MaxHp) * CountSquad(body.EffectAccount.UnitPiece, body.EffectAccount);
         }
 
         /// <summary>내보낼 병사의 스탯을 구한다.</summary>
         /// <returns>병사 하나의 스탯</returns>
         public StatContainer GetCombatStats()
         {
-            RefreshStats();
             return army.PreviewStats(part, UnitBonusStats);
         }
 

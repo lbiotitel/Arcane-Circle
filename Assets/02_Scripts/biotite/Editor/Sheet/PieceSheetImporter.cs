@@ -131,7 +131,7 @@ namespace EditorTools.PieceSheet
             SetList(serialized.FindProperty("tags"), row.Tags.Count, (element, i) => element.intValue = (int)row.Tags[i]);
             SetList(serialized.FindProperty("shape"), row.Shape.Count, (element, i) => element.vector2IntValue = row.Shape[i]);
             if (row.Stars != null) SetList(serialized.FindProperty("stars"), row.Stars.Count, (element, i) => element.vector2IntValue = row.Stars[i]);
-            if (!piece.AllAbilities.Any() && !piece.AllPassives.Any()) serialized.FindProperty("description").stringValue = row.Effect;
+            if (!piece.AllAbilities.Any()) serialized.FindProperty("description").stringValue = row.Effect;
             if (models.TryGetValue(row.Id, out GameObject model)) SetList(serialized.FindProperty("levelModels"), 1, (element, i) => element.objectReferenceValue = model);
             else warnings.Add($"{row.Id}: 모델 없음");
             PieceData sample = FindSample(samples, row.Faction, piece.GetType(), null);

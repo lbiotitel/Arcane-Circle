@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Skills;
 using Stats;
 using UnityEngine;
@@ -21,7 +22,8 @@ namespace CastleSystem
         [SerializeField] private StatBlock stats = new StatBlock();   // 병사 스탯 시트의 값, 빠진 스탯은 공용 기본값
         [SerializeField] private List<StatModifier> statModifiers = new List<StatModifier>();   // 늘 걸려 있는 보정 (예: 최대 체력 +60%)
 
-        [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 켜져 있는 스킬 (예: 첫 공격 피해 +100%)
+        [SerializeField] private List<TriggerAbility> traits = new List<TriggerAbility>();   // 대결을 시작할 때 갖는 특성 (예: 첫 공격 피해 +100%), 모습과 소리가 없다
+        [SerializeField] private bool isSelfDestruct;          // 때리는 대신 부딪혀 쓰러지는지 (폭발은 쓰러질 때 내는 스킬이 맡는다)
         [SerializeField] private List<SkillData> skills = new List<SkillData>();   // 평타와 조건이 맞으면 쓰는 스킬 (예: 쓰러지면 폭발), 평타가 없으면 때리지 않는다
 
         public RuntimeAnimatorController Animator => animator;
@@ -35,11 +37,10 @@ namespace CastleSystem
 
         public StatBlock Stats => stats;
         public IReadOnlyList<StatModifier> StatModifiers => statModifiers;
-        public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<SkillData> Skills => skills;
         public SkillData Attack => skills.Find(skill => skill.IsAttack);   // 평타, 없으면 null
-        public IReadOnlyList<TriggerAbility> Abilities => skills.FindAll(skill => !skill.IsAttack).ConvertAll(skill => skill.Ability);   // 평타를 뺀 스킬이 하는 일
-        public bool IsSelfDestruct => skills.Exists(skill => skill.Ability.Trigger == ETrigger.SelfDestructed);   // 때리는 대신 부딪혀 자폭하는지
+        public IReadOnlyList<TriggerAbility> Abilities => traits.Concat(skills.Where(skill => !skill.IsAttack).Select(skill => skill.Ability)).ToList();   // 특성과 평타를 뺀 스킬이 하는 일
+        public bool IsSelfDestruct => isSelfDestruct;   // 때리는 대신 부딪혀 쓰러지는지
         public float Range => (float)stats.GetBaseValue(EStatType.AttackRange);   // 공격 거리 (m)
 
         /// <summary>그 능력을 담은 스킬을 찾는다.</summary>

@@ -15,6 +15,7 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: 0aed102583964b64cae90e40d5c7375c, type: 2}
   icon: {fileID: -300992876, guid: c0be601eae899be40a3dd5d29973b536, type: 3}
   scale: 1
+  fireOffset: {x: 0, y: 0.5, z: 0.6}
   type: 0
   move: 0
   attackLayer: 1
@@ -67,30 +68,11 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278367140282712
+  traits: []
+  isSelfDestruct: 0
   skills:
   - {fileID: 11400000, guid: fe866a011fa10fb4f9aaf621709e1b3d, type: 2}
+  - {fileID: 11400000, guid: e25f8f9266dd650439ee4d90516e1dc8, type: 2}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278367140282712
-      type: {class: SurviveOncePassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        bonus: 1
+    RefIds: []

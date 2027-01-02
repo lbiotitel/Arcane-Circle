@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Combat;
 using Stats;
@@ -5,8 +6,8 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성에 놓인 기물 하나의 몸: 상태이상을 들고, 기물의 효과로 회복하거나 잃는 체력을 부대에 넘긴다 (기물은 맞지 않는다)
-    public class PartBody : MonoBehaviour, IStatusTarget
+    // 성에 놓인 기물 하나의 몸: 기물의 효과로 회복하거나 잃는 체력을 부대에 넘긴다 (기물은 맞지 않고 상태이상도 걸리지 않는다)
+    public class PartBody : MonoBehaviour, IEffectTarget
     {
         private const float AIM_HEIGHT = 0.45f;    // 바닥에서 노릴 지점까지 높이 (m)
 
@@ -16,17 +17,16 @@ namespace CastleSystem
         private readonly List<Renderer> liftedRenderers = new List<Renderer>();   // 집어 들어 숨긴 렌더러
 
         public StatContainer Stats { get; private set; }   // 기물 하나의 스탯, 포탑도 이것을 함께 쓴다
-        private StatusStatApplier statusStats;
-        public StatusHolder Status => Part.PartDuelState.Status;
         public EffectBank EffectBank { get; private set; }              // 두 성의 효과를 보관하는 은행
         public EffectAccount EffectAccount => EffectBank.Of(Part);      // 이 기물의 효과 통장
         public StatBoosts Boosts => EffectAccount.StatBoosts;
-        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed) * DuelHaste;   // 하는 일의 지금 속도 배율 (받은 속도 × 둔화·기절 × 길어진 대결의 가속)
+        private EffectAccount watched;                                  // 바뀌는 것을 듣는 통장
+        public double Speed => EffectAccount.Speed * Stats.GetValue(EStatType.ActionSpeed) * DuelHaste;   // 하는 일의 지금 속도 배율 (받은 속도 × 몸의 속도 × 길어진 대결의 가속)
 
         public double DuelHaste { get; set; } = 1d;     // 대결이 길어질수록 커지는 속도 배율, 처음에는 1이다
 
-        private ArmyHealth armyHealth;                  // 회복·보호막·대가를 나눌 부대의 체력
-        public double MaxHp => armyHealth.StartHp;      // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준
+        private UnitArmy army;                          // 회복·보호막·대가를 나누고, 강화가 바뀐 것을 알릴 부대
+        public double MaxHp => army.Health.StartHp;     // 대결을 시작할 때 부대의 체력 합, %로 회복하거나 잃는 양의 기준
 
         private Transform aimPoint;                    // 상대가 노릴 지점
         public float HalfWidth { get; private set; }   // 좌우 절반 폭 (m)
@@ -43,15 +43,16 @@ namespace CastleSystem
         /// <param name="part">놓인 기물</param>
         /// <param name="model">기물 모형</param>
         /// <param name="effectBank">효과 은행</param>
-        /// <param name="armyHealth">이 성 부대의 체력</param>
-        public void Init(PlacedPart part, Transform model, EffectBank effectBank, ArmyHealth armyHealth)
+        /// <param name="army">이 성의 부대</param>
+        public void Init(PlacedPart part, Transform model, EffectBank effectBank, UnitArmy army)
         {
             Part = part;
             Model = model;
             EffectBank = effectBank;
-            this.armyHealth = armyHealth;
+            this.army = army;
             Stats = DefaultStats.CreateContainer(part.Data.BodyStats);
-            statusStats = new StatusStatApplier(Status, Stats);
+            watched = EffectAccount;
+            watched.OnChanged += HandleEffectsChanged;
             Vector2 size = (Vector2)part.Size * CastleGrid.CELL_SIZE;
             HalfWidth = size.x * 0.5f;
             HalfDepth = size.y * 0.5f;
@@ -60,18 +61,26 @@ namespace CastleSystem
             aimPoint.localPosition = Vector3.up * AIM_HEIGHT;
         }
 
-        /// <summary>포탑의 공격이나 막사의 소환을 붙인다.</summary>
+        /// <summary>포탑의 공격이나 막사의 소환을 붙이고 지금 스탯을 건다.</summary>
         /// <param name="partAction">행동, 없으면 null</param>
         public void SetAction(IPartAction partAction)
         {
             PartAction = partAction;
+            PartAction?.RefreshStats();
         }
 
-        /// <summary>행동을 정리하고, 조립 모델에 남는 상태이상 모음의 구독을 풀고 스탯을 정리한다.</summary>
+        /// <summary>통장이 바뀌면 자기 행동의 스탯을 다시 걸고 부대에 알린다.</summary>
+        private void HandleEffectsChanged()
+        {
+            PartAction?.RefreshStats();
+            army.Refresh(Part);
+        }
+
+        /// <summary>행동을 정리하고, 조립 모델에 남는 통장의 구독을 풀고 스탯을 정리한다.</summary>
         private void OnDestroy()
         {
+            if (watched != null) watched.OnChanged -= HandleEffectsChanged;
             PartAction?.Dispose();
-            statusStats?.Dispose();
             Stats?.Dispose();
         }
 
@@ -98,10 +107,9 @@ namespace CastleSystem
 
         #region 매 프레임과 발동
 
-        /// <summary>상태이상의 시간을 재고 도트 피해를 받은 뒤 행동을 돌린다.</summary>
+        /// <summary>기물의 행동을 돌린다.</summary>
         private void Update()
         {
-            Status.Tick(Time.deltaTime);
             PartAction?.Tick(Time.deltaTime);
         }
 
@@ -115,27 +123,27 @@ namespace CastleSystem
 
         #endregion
 
-        #region 맞고 회복하기
+        #region 부대의 체력
 
         /// <summary>부대의 체력을 대가로 낸다.</summary>
         /// <param name="amount">잃을 양</param>
         public void Lose(double amount)
         {
-            armyHealth.Pay(this, amount);
+            army.Health.Pay(amount);
         }
 
         /// <summary>부대의 체력을 회복한다.</summary>
         /// <param name="amount">회복할 양</param>
         public void Heal(double amount)
         {
-            armyHealth.Heal(this, amount);
+            army.Health.Heal(amount);
         }
 
         /// <summary>부대가 보호막을 얻는다.</summary>
         /// <param name="amount">얻을 양</param>
         public void AddShield(double amount)
         {
-            armyHealth.AddShield(this, amount);
+            army.Health.AddShield(amount);
         }
 
         #endregion

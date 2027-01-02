@@ -31,24 +31,7 @@ MonoBehaviour:
   - {x: 1, y: 1}
   stars: []
   stats: []
-  passives:
-  - area: 7
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278146661712002
+  passives: []
   abilities:
   - trigger: 6
     isForReinforced: 0
@@ -68,7 +51,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -104,7 +86,6 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -120,7 +101,6 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -130,7 +110,3 @@ MonoBehaviour:
         duration: 0
         pick: 0
         stacks: 1
-    - rid: 5861278146661712002
-      type: {class: CorrodeHealCutPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        ratio: 0.1

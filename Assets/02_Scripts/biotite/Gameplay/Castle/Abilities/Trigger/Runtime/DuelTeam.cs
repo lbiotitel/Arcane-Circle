@@ -33,23 +33,14 @@ namespace CastleSystem
             Wallet = wallet;
         }
 
-        /// <summary>적에게 받는 패시브까지 넣어 스탯을 다시 정한다.</summary>
-        public void BeginDuel()
-        {
-            if (CastleController != null) CastleController.CombatStats.Refresh();
-        }
-
-        /// <summary>이번 대결에만 쓰는 강화·효과와 적에게 받던 패시브를 지운다.</summary>
+        /// <summary>이번 대결에만 쓰는 강화와 상태를 지운다.</summary>
         public void EndDuel()
         {
             foreach (PlacedPart part in Layout.Placed)
             {
-                EffectAccount account = Layout.EffectBank.Of(part);
-                account.ClearDuel();
-                account.MimicPiece = null;
+                Layout.EffectBank.Of(part).ClearDuel();
                 part.PartDuelState.Clear();
             }
-            Layout.EffectBank.SetRival(Layout.Board, null);
         }
 
         /// <summary>시간이 정해진 강화를 잰다 (끝난 강화가 알려서 스탯은 스스로 다시 계산된다).</summary>

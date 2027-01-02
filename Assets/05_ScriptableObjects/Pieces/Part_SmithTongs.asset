@@ -28,28 +28,49 @@ MonoBehaviour:
   tags: 05000000
   shape:
   - {x: 0, y: 0}
-  stars: []
+  stars:
+  - {x: 0, y: -1}
+  - {x: -1, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
   stats: []
-  passives:
-  - area: 5
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 1
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  abilities:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 0
+    targetKinds: 0100000008000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
     effects:
-    - rid: 5861278334631281162
-    - rid: 5861278334631281163
-  abilities: []
+    - rid: 2707736526678130930
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -59,25 +80,23 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281162
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130930
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
+        per:
+          source: 3
+          kind: 1
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
         stat:
           type: 6
           modType: 1
-          value: 0.15
+          value: 0.05
+        duration: 0
+        isWholeRun: 0
+        max: 0
         receiver: 0
-        isPowerIgnored: 0
         isGrowing: 0
-        condition: 0
-    - rid: 5861278334631281163
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 23
-          modType: 0
-          value: 50
-        receiver: 0
         isPowerIgnored: 0
-        isGrowing: 0
-        condition: 0

@@ -259,7 +259,7 @@ namespace Skills
         /// <param name="mask">적 레이어</param>
         /// <param name="hits">맞은 적을 채울 목록</param>
         /// <param name="impacts">도착 VFX 위치를 채울 목록</param>
-        public static void CollectCircle(Vector3 center, float radius, LayerMask mask, List<IDamageable> hits, List<Vector3> impacts)
+        private static void CollectCircle(Vector3 center, float radius, LayerMask mask, List<IDamageable> hits, List<Vector3> impacts)
         {
             int count = Physics.OverlapCapsuleNonAlloc(center, center + Vector3.up * AREA_HEIGHT, radius, Overlaps, mask, QueryTriggerInteraction.Ignore);
             AddTargets(count, hits, null);

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace CastleSystem
 {
@@ -23,17 +22,6 @@ namespace CastleSystem
         public PartBody Find(PlacedPart part)
         {
             return parts.Find(body => body.Part == part);
-        }
-
-        /// <summary>기준으로 기물 하나를 고른다.</summary>
-        /// <param name="pick">고르는 기준</param>
-        /// <returns>기물, 없으면 null</returns>
-        public PartBody Pick(EPick pick)
-        {
-            if (pick == EPick.Random) return parts.Count > 0 ? parts[Random.Range(0, parts.Count)] : null;
-            PartBody best = null;
-            foreach (PartBody body in parts) if (best == null || body.Part.Data.Price > best.Part.Data.Price) best = body;
-            return best;
         }
     }
 }

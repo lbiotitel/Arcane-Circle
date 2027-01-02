@@ -32,7 +32,6 @@ MonoBehaviour:
   - {x: -1, y: 1}
   - {x: 1, y: 1}
   stats: []
-  passives: []
   abilities:
   - trigger: 3
     isForReinforced: 0
@@ -52,7 +51,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -69,10 +67,8 @@ MonoBehaviour:
       count: 0
       share: 0
     isQuiet: 1
-    isAmountBased: 0
     effects:
     - rid: 5861278334631281200
-    - rid: 5861278334631281201
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -88,7 +84,6 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -101,15 +96,3 @@ MonoBehaviour:
         knockbackPower: 0
         vfxPrefab: {fileID: 2833352615266120651, guid: 4a56a735285dd2346a6ac4e73c134ce3, type: 3}
         vfxScale: 1.14
-    - rid: 5861278334631281201
-      type: {class: DamageUnitsEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        damage: 20

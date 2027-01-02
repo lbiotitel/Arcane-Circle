@@ -37,7 +37,6 @@ namespace OnlineSystem
 
         private readonly Queue<DuelFrame> frames = new Queue<DuelFrame>();   // 아직 보이지 않은 장면
         private readonly Dictionary<ushort, UnitPuppet> puppets = new Dictionary<ushort, UnitPuppet>();
-        private readonly Dictionary<PieceStatusState, PartStatusVfx> pieceVfx = new Dictionary<PieceStatusState, PartStatusVfx>();   // 지금 켜 둔 기물 파티클
         private Dictionary<string, UnitData> looks;   // 이름으로 찾는 병사 데이터
         private Dictionary<string, GameObject> blastPrefabs;   // 이름으로 찾는 폭발 프리팹, 처음 터질 때 모은다
         private Dictionary<string, SkillData> skills;          // 이름으로 찾는 스킬
@@ -76,7 +75,6 @@ namespace OnlineSystem
             shown = null;
             foreach (UnitPuppet puppet in puppets.Values) puppet.Remove();
             puppets.Clear();
-            ShowPieceStatuses(new List<PieceStatusState>());
             duel.StopFighting();
         }
 
@@ -127,7 +125,6 @@ namespace OnlineSystem
             duel.Mirror(frame.IsFighting, frame.Clock, FindFront(frame));
             duel.PlayerCastle.ShowWall(frame.LeftHp, frame.LeftMaxHp);
             duel.EnemyCastle.ShowWall(frame.RightHp, frame.RightMaxHp);
-            ShowPieceStatuses(frame.PieceStatuses);
             HashSet<ushort> gone = new HashSet<ushort>(puppets.Keys);
             bool isAnyHit = false;
             foreach (UnitState unit in frame.Units)
@@ -156,27 +153,6 @@ namespace OnlineSystem
             return DuelController.GetFront(DuelController.GetFrontLine(sides[false], false), DuelController.GetFrontLine(sides[true], true), middle);
         }
 
-        /// <summary>새로 걸린 기물 상태이상의 파티클을 켜고 풀린 것을 끈다.</summary>
-        /// <param name="states">지금 걸려 있는 것 모두</param>
-        private void ShowPieceStatuses(List<PieceStatusState> states)
-        {
-            foreach (PieceStatusState ended in pieceVfx.Keys.Except(states).ToList())
-            {
-                PartStatusVfx vfx = pieceVfx[ended];
-                if (vfx != null) vfx.Stop(StatusFactory.Get(ended.Status));   // 성을 새로 지었으면 이미 없다
-                pieceVfx.Remove(ended);
-            }
-            foreach (PieceStatusState state in states)
-            {
-                if (pieceVfx.ContainsKey(state)) continue;
-                PartBody body = PieceCell.Find(GetCastle(state.IsRightSide), state.Cell);
-                if (body == null) continue;
-                PartStatusVfx vfx = body.GetComponent<PartStatusVfx>();
-                vfx.Play(StatusFactory.Get(state.Status));
-                pieceVfx.Add(state, vfx);
-            }
-        }
-
         /// <summary>그쪽 성을 고른다.</summary>
         /// <param name="isRightSide">오른쪽 성인지</param>
         /// <returns>성</returns>
@@ -194,7 +170,7 @@ namespace OnlineSystem
         {
             looks.TryGetValue(look, out UnitData data);
             Unit unit = Instantiate(unitPrefab, position, Quaternion.identity);
-            UnitPuppet puppet = new UnitPuppet(unit, data, state.Size);
+            UnitPuppet puppet = new UnitPuppet(unit, data, state.Size, duel.PlayerCastle.VfxPool);
             puppets.Add(state.Id, puppet);
             return puppet;
         }

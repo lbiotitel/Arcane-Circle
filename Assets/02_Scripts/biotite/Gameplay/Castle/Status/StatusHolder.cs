@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 병사나 기물 하나에 걸린 상태이상 모음: 걸린 인스턴스를 들고 시간을 재며 도트 피해를 모아 준다 (스탯 변화는 StatusStatApplier가 건다)
+    // 병사 하나에 걸린 상태이상 모음: 걸린 인스턴스를 들고 시간을 재며 도트 피해를 모아 준다 (스탯 변화는 StatusStatApplier가 건다)
     public class StatusHolder
     {
         private const float DOT_INTERVAL = 0.5f;   // 도트 피해를 주는 간격 (초)

@@ -15,6 +15,7 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: d2ea9775b9a72b840b4198d1be1bc4b0, type: 2}
   icon: {fileID: 724743843, guid: 8f327a45c0adee541ba6f8918889b5a5, type: 3}
   scale: 0.8
+  fireOffset: {x: 0, y: 0.5, z: 0.6}
   type: 0
   move: 2
   attackLayer: 0
@@ -67,37 +68,68 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  traits:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
     effects:
-    - rid: 5861278367140282584
+    - rid: 2707736526678130722
+  isSelfDestruct: 0
   skills:
   - {fileID: 11400000, guid: b36aa58c4c0397641997779277d450b2, type: 2}
   references:
     version: 2
     RefIds:
-    - rid: 5861278367140282584
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130722
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
         stat:
           type: 48
           modType: 0
           value: 0.30000001192092896
+        duration: 0
+        isWholeRun: 0
+        max: 0
         receiver: 1
-        isPowerIgnored: 0
         isGrowing: 0
-        condition: 0
+        isPowerIgnored: 0

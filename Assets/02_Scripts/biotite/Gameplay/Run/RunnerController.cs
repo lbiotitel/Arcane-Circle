@@ -179,17 +179,10 @@ namespace RunSystem
 
         #region 조립이 바뀔 때
 
-        /// <summary>조립이 바뀌면 모형·포탑·막사를 다시 만들고 스탯을 다시 건다.</summary>
+        /// <summary>조립이 바뀌면 모형·포탑·막사를 다시 만들고, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
         private void HandleLayoutChanged()
         {
             castleController.Rebuild(layout, duelController.EnemySide, duelController.PlayerSide, true);
-            RefreshStats();
-        }
-
-        /// <summary>포탑과 병사의 스탯을 맞춘 뒤, 싸우는 중이 아니니 체력을 가득 채운다.</summary>
-        private void RefreshStats()
-        {
-            castleController.CombatStats.RefreshActions();
             castleController.Refill();
         }
 

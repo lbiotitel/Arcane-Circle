@@ -52,7 +52,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -71,7 +70,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281083
+    - rid: 2707736526678130884
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -84,17 +83,23 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281083
-      type: {class: InheritAbilityEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130884
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        multiplier: 1
-        isSealed: 0
-        isUnitCopied: 1
+        stat:
+          type: 63
+          modType: 0
+          value: 0.3
+        duration: 0
+        isWholeRun: 0
+        max: 0
+        receiver: 0
+        isGrowing: 0
+        isPowerIgnored: 1

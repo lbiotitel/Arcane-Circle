@@ -189,12 +189,6 @@ namespace CastleSystem
             body.position += offset;
         }
 
-        /// <summary>떠 있는 병사면 정해진 시간 동안 땅으로 끌어내린다.</summary>
-        /// <param name="seconds">끌어내릴 시간 (초)</param>
-        public virtual void PullDown(float seconds)
-        {
-        }
-
         /// <summary>때릴 대상에 맞춰 높이를 정한다 (땅을 걸으면 그대로다).</summary>
         /// <param name="target">때릴 대상</param>
         /// <param name="range">공격 거리 (m)</param>

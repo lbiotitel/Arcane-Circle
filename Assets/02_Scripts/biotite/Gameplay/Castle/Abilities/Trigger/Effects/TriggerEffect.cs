@@ -12,6 +12,14 @@ namespace CastleSystem
         Curse,    // 적 앞줄에 거는 상태이상
     }
 
+    // 대결 시작 능력을 내는 차례: 앞의 것이 뒤의 것의 수치를 바꾼다
+    public enum EStartStep
+    {
+        Power,   // 수치 배율과 되풀이 횟수
+        Boost,   // 스탯·공격 보너스·조준
+        Act,     // 보호막·대가·소환처럼 바로 하는 일
+    }
+
     // 트리거 능력이 발동했을 때 하는 일의 부모
     [Serializable]
     public abstract class TriggerEffect
@@ -25,6 +33,7 @@ namespace CastleSystem
         public virtual bool IsArmyShared => false;        // 병사를 고르지 않으면 우리 병사들이 나눠 받는지
         public virtual bool IsOpponentTargeted => false;   // 사건에서 맞거나 때린 상대에게 주는지
         public virtual EBlessing Blessing => EBlessing.Power;   // 대결을 시작할 때 보일 모습
+        public virtual EStartStep StartStep => EStartStep.Act;   // 대결을 시작할 때 내는 차례
 
         /// <summary>그 이웃이 수치를 키우는 데 세어지는지 확인한다.</summary>
         /// <param name="board">두 기물이 놓인 바닥판</param>
@@ -60,13 +69,27 @@ namespace CastleSystem
             return Describe(scale);
         }
 
-        /// <summary>놓인 기물이 지금 주는 값만 쓴다.</summary>
+        /// <summary>판마다 쌓이거나 개수를 세는 효과면 놓인 기물이 지금 주는 값을 쓴다.</summary>
         /// <param name="scale">수치 배율</param>
         /// <param name="owner">능력을 가진 놓인 기물</param>
-        /// <returns>예: "+9%", 문구의 값과 늘 같으면 빈 글</returns>
-        public virtual string DescribeValue(double scale, PlacedPart owner)
+        /// <param name="board">기물이 놓인 바닥판</param>
+        /// <returns>예: "+9%", "켜짐", 문구의 값과 늘 같거나 대결 중에만 셀 수 있으면 빈 글</returns>
+        public string DescribeNow(double scale, PlacedPart owner, CastleBoard board)
         {
-            return string.Empty;
+            if (per.IsDuelOnly || !(per.IsCounted || IsRoundCounted)) return string.Empty;
+            double count = per.Count(board, owner);
+            if (per.IsSwitch) return count > 0d ? "켜짐" : "꺼짐";
+            return DescribeValue(scale, count, owner);
+        }
+
+        /// <summary>센 개수를 곱한 지금 값을 쓴다.</summary>
+        /// <param name="scale">수치 배율</param>
+        /// <param name="count">센 개수</param>
+        /// <param name="owner">능력을 가진 놓인 기물</param>
+        /// <returns>예: "보호막 160"</returns>
+        protected virtual string DescribeValue(double scale, double count, PlacedPart owner)
+        {
+            return Describe(scale * count);
         }
 
         /// <summary>효과를 적용한다.</summary>

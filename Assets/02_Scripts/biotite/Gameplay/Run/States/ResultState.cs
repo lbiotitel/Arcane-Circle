@@ -25,7 +25,7 @@ namespace RunStates
             else if (context.Outcome == EDuelOutcome.Lose) ApplyLose();
             else ApplyDraw();
             context.Layout.Grow();
-            context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
+            context.Layout.Evolve(context.Map.Fusions);
             context.OutcomeUI.OnNextClicked += HandleNext;
             context.Saver.EndDuel();
         }

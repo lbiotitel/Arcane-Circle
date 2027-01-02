@@ -43,7 +43,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 600
+    every: 6
     countBy: 0
     maxTimes: 0
     limitBy: 0
@@ -53,7 +53,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -72,7 +71,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281095
+    - rid: 2707736526678130890
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -82,13 +81,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281095
+    - rid: 2707736526678130890
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -96,9 +94,10 @@ MonoBehaviour:
         stat:
           type: 6
           modType: 1
-          value: 0.1
+          value: 0.08
         duration: 0
         isWholeRun: 0
         max: 0
         receiver: 0
         isGrowing: 0
+        isPowerIgnored: 0

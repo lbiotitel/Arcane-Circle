@@ -11,17 +11,14 @@ namespace CastleSystem
 
         public override bool IsArmyShared => true;
 
-        /// <summary>준 피해만큼 회복하고 흡혈·회복 사건을 알린다.</summary>
+        /// <summary>준 피해만큼 회복하고 회복했다고 알린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
             double amount = context.Event.Amount * ratio * context.Scale;
             if (amount <= 0d) return;
-            PartBody body = context.OwnerBody;
-            if (body == null) return;
-            double healed = context.CastleController.Army.Health.Heal(body, amount);
-            if (healed <= 0d) return;
-            context.EnqueueEvent(ETrigger.Leeched, context.Position, amount: healed);
+            if (context.CastleController.Army.Health.Heal(amount) <= 0d) return;
+            context.EnqueueEvent(ETrigger.Recovered, context.Position);
             context.EnqueueEvent(ETrigger.Healed, context.Position);
         }
 

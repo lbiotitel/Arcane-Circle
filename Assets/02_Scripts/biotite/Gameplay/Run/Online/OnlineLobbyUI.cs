@@ -94,12 +94,14 @@ namespace OnlineSystem
             bool isNext = member == lobby.Opponent && lobby.Phase < EOnlinePhase.Duel;
             Sprite mark = isNext ? nextIcon : null;
             if (member == watched) mark = watchIcon;
+            bool isReady = lobby.Phase == EOnlinePhase.Prep && (member.IsBot || member.IsReady);   // 봇은 늘 준비된 것으로 친다
+            string state = isReady ? "준비" : string.Empty;
             return new RoomSlot
             {
                 Faction = member.Context.FactionOf(member.Context.Faction),
                 Title = member.Name,
                 Detail = string.Join(" · ", member.Edicts.Select(edict => edict.DisplayName)),
-                State = member.IsAlive ? string.Empty : $"{member.Rank}위",
+                State = member.IsAlive ? state : $"{member.Rank}위",
                 Mark = mark,
                 PipCount = member.Hearts,
                 IsMine = member == lobby.Player,

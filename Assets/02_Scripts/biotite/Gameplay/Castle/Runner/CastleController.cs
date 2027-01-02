@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Combat;
 using RunSystem;
-using Stats;
 using UnityEngine;
 
 namespace CastleSystem
@@ -26,12 +25,10 @@ namespace CastleSystem
         public IReadOnlyList<PartBody> Bodies => Lineup.All;
 
         public Castle Castle { get; private set; }                    // 성벽의 체력과 자리를 맡는 같은 오브젝트의 전투 개체
-        public CastleCombatStats CombatStats { get; private set; }   // 강화와 포탑·병사 스탯 계산
 
         public UnitArmy Army { get; private set; }                    // 이 성의 병사 전부
         public double UnitHpScale { get; set; } = 1d;                 // 병사의 최대 체력에 곱할 판 배율
-        public IReadOnlyList<Entity> Hostiles { get; private set; }   // 포탑이 노릴 상대 진영 전투원
-        public LayerMask HostileMask => Castle.TargetMask;            // 맞힐 상대 레이어
+        public IReadOnlyList<Entity> Hostiles { get; private set; }   // 포탑이 노리고 폭발이 맞힐 상대 진영 전투원
         private bool isFiring;                                        // 싸우는 중인지
 
         private const float COUNTER_RANGE = 5f;   // 반격할 때 밀어낼 적이 있는 곳, 성문 앞에서 떨어진 거리 (m)
@@ -61,9 +58,7 @@ namespace CastleSystem
             visual = Managers.Resource.Get<CastleVisualData>(Defines.Resource.Data.CASTLE_VISUAL);
             Animation = new CastleAnimationController(visual);
             Castle.JoinDuel(triggerEventQueue, side);
-            CombatStats = new CastleCombatStats(Lineup);
             partFactory = new PartFactory(this);
-            Castle.OnRefilled += HandleRefilled;
             Castle.OnHpChanged += HandleHpChanged;
             Castle.OnHalved += HandleHalved;
         }
@@ -73,7 +68,6 @@ namespace CastleSystem
         {
             Army?.Clear();
             if (Castle == null) return;
-            Castle.OnRefilled -= HandleRefilled;
             Castle.OnHpChanged -= HandleHpChanged;
             Castle.OnHalved -= HandleHalved;
         }
@@ -129,7 +123,6 @@ namespace CastleSystem
             Hostiles = hostiles;
             ResetGenerated();
             CreateArmy(hostiles, allies);
-            CombatStats.Bind(layout, Army);
             GroundBuilder.Build(faction.Ground, layout, generated);
             Lineup.Set(CreateBodies());
             PlaceRoyalWall();
@@ -194,9 +187,10 @@ namespace CastleSystem
             if (isFiring) CounterAttack();
         }
 
-        /// <summary>성문 앞의 적 병사를 밀어내고 모든 막사가 지원군을 바로 내보낸다.</summary>
+        /// <summary>음파와 함께 성문 앞의 적 병사를 밀어내고 모든 막사가 지원군을 바로 내보낸다.</summary>
         private void CounterAttack()
         {
+            PlayBlast(visual.Shockwave, 1f, Castle.FrontEdge);
             foreach (Entity hostile in Hostiles)
                 if (hostile is Unit unit && UnitArmy.IsFighting(unit) && Mathf.Abs(unit.Position.x - Castle.FrontEdge.x) <= COUNTER_RANGE) unit.Push(COUNTER_PUSH);
             foreach (PartBody body in Bodies) if (body.PartAction is Barracks barracks) barracks.SendReinforcements();
@@ -249,22 +243,11 @@ namespace CastleSystem
             foreach (PartBody body in Bodies) body.PartAction?.Cancel();
         }
 
-        /// <summary>패시브를 다시 걸고 부대와 성벽을 대결 전으로 되돌린다.</summary>
+        /// <summary>부대와 성벽을 대결 전으로 되돌린다.</summary>
         public void Refill()
         {
-            if (Layout != null) Layout.EffectBank.RefreshPassives(Layout.Board);
-            Army?.Refill(ExpectHp());
+            Army?.Refill();
             Castle.Refill();
-        }
-
-        /// <summary>대결을 시작하면 부대가 가질 체력을 셈한다, 막사가 없으면 0이다.</summary>
-        /// <returns>병사들의 체력 합</returns>
-        private double ExpectHp()
-        {
-            double sum = 0d;
-            foreach (PartBody body in Bodies)
-                if (body.PartAction is Barracks barracks) sum += barracks.GetCombatStats().GetValue(EStatType.MaxHp) * Barracks.CountSquad(body.EffectAccount.UnitPiece, body.EffectAccount);
-            return sum * UnitHpScale;
         }
 
         /// <summary>기물의 몸을 찾는다.</summary>
@@ -277,13 +260,7 @@ namespace CastleSystem
 
         #endregion
 
-        #region 성에서 온 알림
-
-        /// <summary>체력을 가득 채우면 포탑과 병사의 스탯을 다시 건다.</summary>
-        private void HandleRefilled()
-        {
-            if (Layout != null) CombatStats.RefreshActions();
-        }
+        #region 성과 기물에서 온 알림
 
         /// <summary>성벽 체력이 바뀌면 기물이 그을린 정도를 맞춘다.</summary>
         private void HandleHpChanged()

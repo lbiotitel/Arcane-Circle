@@ -34,7 +34,7 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 32
+  - trigger: 33
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
@@ -52,7 +52,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -71,7 +70,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281049
+    - rid: 2707736526678130862
   - trigger: 3
     isForReinforced: 0
     triggerSide: 0
@@ -90,7 +89,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -109,7 +107,7 @@ MonoBehaviour:
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281050
+    - rid: 2707736526678130863
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -119,13 +117,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281049
+    - rid: 2707736526678130862
       type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -133,13 +130,12 @@ MonoBehaviour:
         strength: 1
         size: 0.2
         max: 2
-    - rid: 5861278334631281050
+    - rid: 2707736526678130863
       type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0

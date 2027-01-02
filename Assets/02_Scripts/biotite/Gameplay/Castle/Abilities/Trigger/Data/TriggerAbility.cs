@@ -31,7 +31,7 @@ namespace CastleSystem
         [ShowIf(nameof(isStatusFiltered), true)]
         [SerializeField] private EStatus triggerStatus;   // isStatusFiltered를 켰을 때 볼 상태이상 종류
 
-        [SerializeField, Min(0.1f)] private float every = 1f;   // 몇 번째 사건마다 발동할지 (시간·보호막은 양)
+        [SerializeField, Min(0.1f)] private float every = 1f;   // 몇 번째 사건마다 발동할지 (시간은 초)
         [SerializeField] private ECountBy countBy;              // 그 횟수를 누구마다 따로 셀지
         [SerializeField, Min(0)] private int maxTimes;          // 대결마다 발동할 수 있는 횟수, 0이면 제한 없음
         [ShowIf(nameof(maxTimes), 0, Not = true)]
@@ -49,8 +49,6 @@ namespace CastleSystem
         [ShowIf(nameof(isUnitTargeted), true)]
         [SerializeField] private UnitPick unitPick;                                                  // 어느 병사가 받을지
         [SerializeField] private bool isQuiet;                                                      // 들썩이지 않고 "능력 발동"으로 세지도 않으며 연쇄 대기도 없는지 (병사마다·자주 나는 능력)
-        [ShowIf(nameof(trigger), ETrigger.Hurt, ETrigger.Leeched, ETrigger.Restored, ETrigger.Drained, ETrigger.DiceRolled)]
-        [SerializeField] private bool isAmountBased;                                               // 체력 손실·회복·흡혈을 횟수가 아니라 양으로 셀지
 
         [SerializeReference] private List<TriggerEffect> effects = new List<TriggerEffect>();   // 발동하면 차례로 내는 효과들
 
@@ -77,7 +75,6 @@ namespace CastleSystem
         public bool IsUnitTargeted => isUnitTargeted;
         public bool IsQuiet => isQuiet;
         public IReadOnlyList<TriggerEffect> Effects => effects;
-        public bool IsAmountBased => IsTimed || trigger == ETrigger.Shielded || trigger == ETrigger.UnitHurt || isAmountBased;   // 횟수가 아니라 양을 세는지
 
         /// <summary>인스펙터에서 새 능력을 더할 때 쓰는 기본값으로 만든다.</summary>
         public TriggerAbility()
@@ -103,10 +100,18 @@ namespace CastleSystem
             this.maxTimes = maxTimes;
         }
 
-        public float Every => IsAmountBased ? every : Mathf.Max(1f, every);   // 발동에 필요한 사건 수나 양 (횟수면 1 이상)
-        public bool IsStart => trigger == ETrigger.DuelStart || trigger == ETrigger.LinedUp;   // 대결을 시작할 때 한 번 내는 능력인지
-        public bool IsReplayable => IsStart && !(trigger == ETrigger.LinedUp && isUnitTargeted);   // 다시 발동할 수 있는지, 줄 선 병사를 키우는 능력은 두 번 내지 않는다
+        public float Every => IsTimed ? every : Mathf.Max(1f, every);   // 발동에 필요한 사건 수나 시간 (횟수면 1 이상)
+        public bool IsStart => trigger == ETrigger.DuelStart;   // 대결을 시작할 때 한 번 내는 능력인지
         public bool IsTimed => trigger == ETrigger.Timer || trigger == ETrigger.UnitTick;   // 시간으로 세는지
+
+        /// <summary>대결을 시작할 때 몇 번째로 낼지 정한다 (가장 앞선 효과를 따른다).</summary>
+        /// <returns>차례</returns>
+        public EStartStep GetStartStep()
+        {
+            EStartStep step = EStartStep.Act;
+            foreach (TriggerEffect effect in effects) if (effect != null && effect.StartStep < step) step = effect.StartStep;
+            return step;
+        }
 
         /// <summary>이 종류의 사건에 반응하는지 확인한다 (지원군도 받는 능력은 지원군이 나올 때도 반응한다).</summary>
         /// <param name="happened">일어난 사건</param>
@@ -116,12 +121,57 @@ namespace CastleSystem
             return trigger == happened || (isForReinforced && happened == ETrigger.Reinforced);
         }
 
-        /// <summary>그 기물이 쓸 때 발동에 필요한 사건 수나 양을 구한다 (횟수를 줄이는 효과를 받으면 최소 2까지 줄어든다).</summary>
+        /// <summary>그 기물이 효과를 받을 범위와 종류·태그에 드는지 확인한다.</summary>
+        /// <param name="board">바닥판</param>
+        /// <param name="center">범위의 가운데 기물</param>
+        /// <param name="part">볼 기물</param>
+        /// <returns>드는지</returns>
+        public bool CanTarget(CastleBoard board, PlacedPart center, PlacedPart part)
+        {
+            return PartFilter.Matches(part.Data, targetKinds, targetTags) && board.IsInArea(center, part, targetArea);
+        }
+
+        /// <summary>그 기물이 사건을 일으킬 범위와 종류·태그에 드는지 확인한다 (어느 편의 사건인지는 보지 않는다).</summary>
+        /// <param name="board">바닥판</param>
+        /// <param name="owner">능력을 가진 기물</param>
+        /// <param name="part">볼 기물</param>
+        /// <returns>드는지</returns>
+        public bool CanTrigger(CastleBoard board, PlacedPart owner, PlacedPart part)
+        {
+            return MatchesTrigger(part.Data) && board.IsInArea(owner, part, triggerArea);
+        }
+
+        /// <summary>범위는 보지 않고, 사건을 일으킬 종류와 태그인지만 확인한다.</summary>
+        /// <param name="data">기물</param>
+        /// <returns>맞는지</returns>
+        public bool MatchesTrigger(PieceData data)
+        {
+            return PartFilter.Matches(data, triggerKinds, triggerTags);
+        }
+
+        /// <summary>그 기물이나 그 기물의 병사가 이 능력의 효과를 받는지 확인한다.</summary>
+        /// <param name="board">바닥판</param>
+        /// <param name="owner">능력을 가진 기물</param>
+        /// <param name="part">볼 기물</param>
+        /// <returns>받는지</returns>
+        public bool Reaches(CastleBoard board, PlacedPart owner, PlacedPart part)
+        {
+            bool isTriggering = triggerSide != ETriggerSide.Enemy && CanTrigger(board, owner, part);
+            if (!isUnitTargeted) return CanTarget(board, owner, part) && (!isSourceTargeted || isTriggering);
+            return unitPick.From switch
+            {
+                EUnitSource.Barracks => CanTarget(board, owner, part),
+                EUnitSource.Event or EUnitSource.Target => isTriggering,
+                _ => false,   // 부대 전체나 적이 받으면 어느 한 기물의 효과가 아니다
+            };
+        }
+
+        /// <summary>그 기물이 쓸 때 발동에 필요한 사건 수나 시간을 구한다 (횟수를 줄이는 효과를 받으면 최소 2까지 줄어든다).</summary>
         /// <param name="account">능력을 가진 기물의 효과 통장, 없으면 null</param>
-        /// <returns>사건 수나 양</returns>
+        /// <returns>사건 수나 시간 (초)</returns>
         public float EveryFor(EffectAccount account)
         {
-            if (account == null || IsAmountBased || Every <= MIN_EVERY) return Every;
+            if (account == null || IsTimed || Every <= MIN_EVERY) return Every;
             return Mathf.Max(MIN_EVERY, Every - (float)account.Get(EStatType.CountCut));
         }
     }

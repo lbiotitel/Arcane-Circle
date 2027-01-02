@@ -11,11 +11,11 @@ namespace RunSystem.Tests
 {
     public class PartTooltipTextTests
     {
-        // 같은 범위에 같은 보너스를 주는 종류는 한 소제목으로 묶인다
+        // 같은 때에 나오는 효과는 한 소제목으로 묶인다
         [Test]
-        public void Effects_SameBonusForTwoKinds_MergesHeader()
+        public void Effects_SameTrigger_MergesHeader()
         {
-            Assert.AreEqual("★ 포탑·막사\n[attack] +50%\n\n대결 시작\n우리 병사들 [hp] 10% 잃음", Write(PartTooltipText.Effects(Find("cursed_coin"))));
+            Assert.AreEqual("대결 시작\n★ 포탑·막사 [attack] +50%\n우리 병사들 [hp] 10% 잃음", Write(PartTooltipText.Effects(Find("cursed_coin"))));
         }
 
         // 별 칸 막사를 보는 능력은 문구에 ★ 막사를 쓴다
@@ -51,7 +51,7 @@ namespace RunSystem.Tests
         [TestCase("mermaid_rifle", "가장 뒤의 적 병사")]
         public void Line_OrderedPick_NamesPickedUnits(string id, string expected)
         {
-            StringAssert.Contains(expected, AbilityText.Line(Find(id).AllAbilities.First()));
+            StringAssert.Contains(expected, string.Join("\n", Find(id).AllAbilities.Select(ability => AbilityText.Line(ability))));
         }
 
         // 효과에는 상태이상 이름만 쓰고 설명은 따로 쓴다
@@ -66,7 +66,7 @@ namespace RunSystem.Tests
         // 폭발은 고정 피해로 쓰고, 앞서 터진 폭발을 따르거나 병사가 자폭하면 비율로 쓴다
         [TestCase("firework_launcher", "(피해 50)")]
         [TestCase("fuse_line", "(피해 50%)")]
-        [TestCase("suicide_imp_den", "(피해 360%)")]
+        [TestCase("suicide_imp_den", "(피해 300%)")]
         public void Line_Blast_ShowsFixedDamageOrRatio(string id, string expected)
         {
             StringAssert.Contains(expected, string.Join("\n", Find(id).AllAbilities.Select(ability => AbilityText.Line(ability))));
@@ -247,7 +247,7 @@ namespace RunSystem.Tests
         [Test]
         public void Abilities_EveryBarracks_KeepsNoUnitSkill()
         {
-            ETrigger[] unitTriggers = { ETrigger.Fired, ETrigger.UnitDied, ETrigger.Hit, ETrigger.Killed, ETrigger.Charged, ETrigger.Clashed, ETrigger.UnitTick, ETrigger.UnitHalved, ETrigger.UnitHurt, ETrigger.WallHit, ETrigger.SelfDestructed };
+            ETrigger[] unitTriggers = { ETrigger.Fired, ETrigger.UnitDied, ETrigger.Hit, ETrigger.Killed, ETrigger.Charged, ETrigger.Clashed, ETrigger.UnitTick, ETrigger.UnitHalved };
             foreach (PieceData piece in All().Where(piece => piece is BarracksPieceData))
                 foreach (TriggerAbility ability in piece.Abilities)
                     Assert.IsFalse(ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea == ENeighborArea.Self && ability.TargetArea != ENeighborArea.Star && unitTriggers.Contains(ability.Trigger), piece.Id);
@@ -263,6 +263,18 @@ namespace RunSystem.Tests
             PlacedPart rune = layout.Placed[0];
             StringAssert.Contains(expected, Write(PartTooltipText.Effects(rune.Data, layout.EffectBank.Of(rune), layout.Board)));
             StringAssert.DoesNotContain("지금", Write(PartTooltipText.Effects(rune.Data)));
+        }
+
+        // 개수를 세는 효과는 놓은 자리에서 센 지금 값을 함께 쓴다
+        [Test]
+        public void Effects_CountedBoost_ShowsCurrentValue()
+        {
+            CastleLayout layout = new CastleLayout(new Vector2Int(5, 5), new RectInt(0, 0, 5, 5), new Vector2Int(4, 4), new EffectBank());
+            Assert.IsTrue(layout.TryRestore(Find("smith_tongs"), new Vector2Int(2, 2), 0));
+            PlacedPart tongs = layout.Placed[0];
+            StringAssert.Contains("지금 0%", Write(PartTooltipText.Effects(tongs.Data, layout.EffectBank.Of(tongs), layout.Board)));
+            Assert.IsTrue(layout.TryRestore(Find("fire_turret"), tongs.Position + tongs.Stars[0], 0));
+            StringAssert.Contains("지금 +5%", Write(PartTooltipText.Effects(tongs.Data, layout.EffectBank.Of(tongs), layout.Board)));
         }
 
         // 골드는 몇 판마다인지와 이긴 대결만인지를 소제목에 쓴다
@@ -313,6 +325,44 @@ namespace RunSystem.Tests
             string received = ReceivedFrom("flame_anvil");
             StringAssert.Contains("불꽃 모루", received);
             StringAssert.Contains("+6%", received);
+        }
+
+        // 막사의 병사에게 주는 효과는 별 칸 막사의 툴팁에만 나온다
+        [TestCase("straw_wall")]
+        [TestCase("ale_cellar")]
+        public void Blocks_BarracksUnitsTarget_ListsOnlyOnStarBarracks(string giverId)
+        {
+            StringAssert.Contains(Find(giverId).DisplayName, ReceivedBy("shanty_singers", giverId, true));
+            Assert.IsEmpty(ReceivedBy("shanty_singers", giverId, false));
+        }
+
+        // 막사의 병사에게만 주는 효과는 별 칸에 놓인 포탑의 툴팁에 나오지 않는다
+        [Test]
+        public void Blocks_BarracksUnitsTarget_SkipsStarTurret()
+        {
+            Assert.IsEmpty(ReceivedBy("turret", "straw_wall", true));
+        }
+
+        // 부대 전체가 받는 효과는 기물마다 적지 않는다
+        [TestCase("turret")]
+        [TestCase("shanty_singers")]
+        public void Blocks_WholeArmyTarget_ListsNothing(string receiverId)
+        {
+            Assert.IsEmpty(ReceivedBy(receiverId, "flower_spring", true));
+        }
+
+        // 주는 기물의 첫 별 칸이나 먼 구석에 받는 기물을 놓고, 그 툴팁의 받는 효과 글을 읽는다 (없으면 빈 글)
+        private static string ReceivedBy(string receiverId, string giverId, bool isOnStar)
+        {
+            const int SIZE = 15;   // 먼 구석이 별 칸에 닿지 않는 바닥판 크기 (칸)
+            Vector2Int center = new Vector2Int(SIZE / 2, SIZE / 2);
+            PieceData giver = Find(giverId);
+            CastleLayout layout = new CastleLayout(new Vector2Int(SIZE, SIZE), new RectInt(0, 0, SIZE, SIZE), center, new EffectBank());
+            Assert.IsTrue(layout.TryRestore(giver, center, 0));
+            Vector2Int position = isOnStar ? center + giver.GetStars(0, false)[0] : Vector2Int.zero;
+            PlacedPart receiver = new PlacedPart(Find(receiverId), position, 0);
+            ((List<PlacedPart>)layout.Placed).Add(receiver);   // 큰 막사가 주는 기물과 겹쳐도 놓는다
+            return Plain(string.Concat(PartTooltipText.Blocks(layout, receiver, null).Where(block => block.Kind == ETooltipBlock.Received).Select(block => block.Body)));
         }
 
         // 첫 별 칸이 포탑에 오게 기물을 놓고, 포탑 툴팁의 받는 효과 글을 읽는다

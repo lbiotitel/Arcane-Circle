@@ -161,7 +161,6 @@ namespace OnlineSystem
             homeController.ClearParts();
             homeController.SetFaction(faction);
             homeController.Rebuild(layout, duel.EnemySide, duel.PlayerSide, false);
-            homeController.CombatStats.RefreshActions();
             homeController.Refill();
         }
 

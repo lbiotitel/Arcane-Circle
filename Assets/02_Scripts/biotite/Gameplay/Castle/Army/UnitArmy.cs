@@ -48,7 +48,6 @@ namespace CastleSystem
         private int startCount;              // 막사가 내보낸 병사 수
         private readonly Dictionary<PlacedPart, int> squadSizes = new Dictionary<PlacedPart, int>();   // 막사마다 내보낸 병사 수
         private readonly Dictionary<PlacedPart, Unit> mergedUnits = new Dictionary<PlacedPart, Unit>();   // 막사마다 부대를 하나로 합친 병사
-        private readonly HashSet<PlacedPart> lostSquads = new HashSet<PlacedPart>();   // 전멸을 알린 막사, 지원군이 다시 쓰러져도 한 번만 알린다
         private int lostCount;               // 지금까지 쓰러진 병사 수
         public int LostCount => lostCount;
 
@@ -89,15 +88,23 @@ namespace CastleSystem
             allyField = new RivalField(allies);
             this.effectBank = effectBank;
             this.triggerEventQueue = triggerEventQueue;
-            Health = new ArmyHealth(this, castle.Side, triggerEventQueue);
+            Health = new ArmyHealth(this);
         }
 
         /// <summary>대결 전으로 되돌린다: 기물의 방어 값을 다시 모으고 부대가 가질 체력을 적는다.</summary>
-        /// <param name="expectedHp">부대의 예상 체력 합</param>
-        public void Refill(double expectedHp)
+        public void Refill()
         {
             Defence.Refresh(lineup.All);
-            Health.Refill(expectedHp);
+            Health.Refill(ExpectHp());
+        }
+
+        /// <summary>대결을 시작하면 부대가 가질 체력을 셈한다, 막사가 없으면 0이다.</summary>
+        /// <returns>병사들의 체력 합</returns>
+        private double ExpectHp()
+        {
+            double sum = 0d;
+            foreach (PartBody body in lineup.All) if (body.PartAction is Barracks barracks) sum += barracks.ExpectedHp;
+            return sum * HpScale;
         }
 
         #endregion
@@ -327,7 +334,6 @@ namespace CastleSystem
         {
             triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.UnitDied, castle.Side, unit.Part, unit.Position, unit));
             if (!unit.IsRevived && !unit.IsGiant) fallens.Add(new Fallen { Unit = unit, Part = unit.Part, Position = unit.Position });
-            if (unit.IsMain && CountMain(unit.Part) == 0 && !leaving.Exists(slot => slot.Squad.Part == unit.Part) && lostSquads.Add(unit.Part)) triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.SquadLost, castle.Side, unit.Part, unit.Position));
             lostCount++;
             while (lossStep < CountLossSteps(startCount, lostCount))
             {
@@ -500,10 +506,13 @@ namespace CastleSystem
 
         #region 스탯
 
-        /// <summary>나가 있는 병사의 스탯을 다시 건다.</summary>
-        public void RefreshStats()
+        /// <summary>기물의 강화가 바뀌면 그 기물의 병사와 부대의 방어 값, 예상 체력을 다시 셈한다.</summary>
+        /// <param name="part">바뀐 기물</param>
+        public void Refresh(PlacedPart part)
         {
-            foreach (Unit unit in alive) if (unit != null) RefreshStats(unit);
+            foreach (Unit unit in alive) if (unit != null && unit.Part == part) RefreshStats(unit);
+            Defence.Refresh(lineup.All);
+            Health.Expect(ExpectHp());
         }
 
         /// <summary>병사 하나의 스탯을 다시 건다.</summary>
@@ -606,7 +615,6 @@ namespace CastleSystem
         {
             squadSizes.Clear();
             mergedUnits.Clear();
-            lostSquads.Clear();
             foreach (Unit unit in alive) Remove(unit);
             alive.Clear();
             leaving.Clear();

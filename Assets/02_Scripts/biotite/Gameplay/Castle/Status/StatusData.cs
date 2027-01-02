@@ -5,15 +5,15 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 상태이상 한 종류의 정의: 이름·색, 지속·겹·대기 시간, 도트, 스탯 변화, 막는 동작, 함께 걸린 상태이상과의 조합
+    // 상태이상 한 종류의 정의: 이름·색, 지속·겹·대기 시간, 도트, 스탯 변화, 막는 동작
     [CreateAssetMenu(fileName = "Status_", menuName = "Castle/Status Data")]
     public class StatusData : ScriptableObject
     {
         [SerializeField] private EStatus type;
         [SerializeField] private string displayName;
         [SerializeField] private bool isBuff;                  // 이로운 것인지, 켜면 걸린 상태이상 가짓수로 세지 않는다
-        [SerializeField] private Sprite icon;                  // 걸린 기물 머리 위에 띄울 그림
-        [SerializeField] private ParticleSystem vfxPrefab;     // 걸려 있는 동안 기물과 병사에서 나올 파티클, 비우면 없음
+        [SerializeField] private Sprite icon;                  // 툴팁에 보일 그림
+        [SerializeField] private ParticleSystem vfxPrefab;     // 걸려 있는 동안 병사에서 나올 파티클, 비우면 없음
         [SerializeField] private Color color = Color.white;   // 걸린 병사에게 입힐 색
         [SerializeField] private int colorPriority;           // 여러 개 걸렸을 때 그림을 놓고 색을 고를 순서, 클수록 먼저
 
@@ -34,10 +34,6 @@ namespace CastleSystem
         [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();   // 걸린 동안 바꿀 스탯, 값은 겹마다 곱한다
         [SerializeField] private EStatusFlag flags;                      // 막거나 바꾸는 동작
 
-        [SerializeField] private bool hasCombo;                       // 함께 걸린 상태이상이 있으면 받는 피해를 더 곱할지
-        [SerializeField] private EStatus comboWith;
-        [SerializeField, Min(0f)] private float comboDamageRate = 1f;
-
         public EStatus Type => type;
         public string DisplayName => displayName;
         public bool IsBuff => isBuff;
@@ -53,9 +49,6 @@ namespace CastleSystem
         public EDamageKind DamageKind => damageKind;
         public IReadOnlyList<StatModifier> Modifiers => modifiers;
         public EStatusFlag Flags => flags;
-        public bool HasCombo => hasCombo;
-        public EStatus ComboWith => comboWith;
-        public float ComboDamageRate => comboDamageRate;
 
         /// <summary>받는 쪽 스탯으로 1겹이 1초마다 주는 도트 피해를 구한다.</summary>
         /// <param name="stats">피해를 받는 쪽 스탯</param>
@@ -77,12 +70,11 @@ namespace CastleSystem
 
         /// <summary>정의를 문구로 쓴다 (도트 피해는 DescribeDot이 쓴다).</summary>
         /// <param name="seconds">지속 시간 (초)</param>
-        /// <returns>예: "능력을 못 씀, 3초"</returns>
+        /// <returns>예: "행동을 멈춤, 1초"</returns>
         public string Describe(float seconds)
         {
             List<string> parts = new List<string>();
             if ((flags & EStatusFlag.StopsAction) != 0) parts.Add("행동을 멈춤");
-            if ((flags & EStatusFlag.BlocksAbility) != 0) parts.Add("능력을 못 씀");
             if ((flags & EStatusFlag.Misses) != 0) parts.Add("공격이 빗나감");
             if ((flags & EStatusFlag.Targeted) != 0) parts.Add("우리 포탑이 먼저 노림");
             if ((flags & EStatusFlag.Invincible) != 0) parts.Add("피해를 받지 않음");
@@ -92,7 +84,6 @@ namespace CastleSystem
             if ((flags & EStatusFlag.Lured) != 0) parts.Add("상대 성 쪽으로 걸어감");
             foreach (StatModifier stat in modifiers)
                 if (stat.Type != EStatType.ActionSpeed || (flags & EStatusFlag.StopsAction) == 0) parts.Add(DescribeStat(stat));
-            if (hasCombo) parts.Add($"{StatusFactory.Get(comboWith).DisplayName} 상태면 받는 피해 ×{comboDamageRate:0.#}");
             parts.Add(seconds >= 999f ? "대결 끝까지" : $"{seconds:0.#}초");
             return string.Join(", ", parts);
         }

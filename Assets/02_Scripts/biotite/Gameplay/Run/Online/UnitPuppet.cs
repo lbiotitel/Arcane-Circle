@@ -17,6 +17,7 @@ namespace OnlineSystem
         private float size;
         private EUnitFlags flags;           // 마지막으로 받은 상태, 쓰러질 때 본다
 
+        private readonly VfxPool vfxPool;
         private SkillCaster caster;         // 처음 쏘거나 스킬을 보일 때 만든다
         public StatContainer Stats { get; private set; }   // 빔 길이처럼 보이는 데 쓰는 기본 스탯, 처음 쏠 때 만든다
 
@@ -33,11 +34,13 @@ namespace OnlineSystem
         /// <param name="unit">새로 만든 병사</param>
         /// <param name="data">병사 데이터, 찾지 못했으면 null</param>
         /// <param name="size">크기 배율</param>
-        public UnitPuppet(Unit unit, UnitData data, float size)
+        /// <param name="vfxPool">대결이 함께 쓰는 이펙트 보관함</param>
+        public UnitPuppet(Unit unit, UnitData data, float size, VfxPool vfxPool)
         {
             this.unit = unit;
             this.data = data;
             this.size = size;
+            this.vfxPool = vfxPool;
             visual = unit.GetComponent<UnitVisual>();
             Collider body = unit.GetComponent<Collider>();
             unit.enabled = false;
@@ -114,7 +117,7 @@ namespace OnlineSystem
             if (data == null || IsDead) return false;
             if (caster != null) return true;
             Stats = Unit.PreviewStats(data, Array.Empty<StatModifier>());
-            caster = new SkillCaster(this);
+            caster = new SkillCaster(this, vfxPool);
             caster.SetBasicAttack(data.Attack);
             caster.BuildIfDirty();
             return true;

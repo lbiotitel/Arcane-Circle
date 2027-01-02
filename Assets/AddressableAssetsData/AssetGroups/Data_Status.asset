@@ -15,13 +15,6 @@ MonoBehaviour:
   m_GroupName: Data_Status
   m_GUID: 54d5a5d899aa8004dbccd70f2d71f73c
   m_SerializeEntries:
-  - m_GUID: 06623345f326fbc49aff449f39942e56
-    m_Address: Data/Status/Seal
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Status
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 100b044df77d72b49b4c2b4056845271
     m_Address: Data/Status/Fear
     m_ReadOnly: 0

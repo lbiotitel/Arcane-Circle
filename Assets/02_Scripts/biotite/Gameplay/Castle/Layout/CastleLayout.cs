@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Items;
 using Stats;
 using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 패시브를 다시 계산하게 하고 알린다
+    // 성 조립 모델: 바닥판과 창고 사이로 기물을 옮기고, 바뀔 때마다 알린다
     public class CastleLayout
     {
         private static readonly Vector2Int[] LandSides = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
@@ -67,11 +66,10 @@ namespace CastleSystem
             return lost;
         }
 
-        /// <summary>패시브를 다시 계산하게 하고 바뀌었다고 알린다.</summary>
+        /// <summary>되살리는 중이 아니면 바뀌었다고 알린다.</summary>
         private void NotifyChanged()
         {
             if (isRestoring) return;
-            EffectBank.MarkStale(Board);
             OnChanged?.Invoke();
         }
 
@@ -221,16 +219,14 @@ namespace CastleSystem
         public void Grow()
         {
             foreach (PlacedPart part in Board.Placed) if (part.Data.CountsRounds()) part.Growth++;
-            foreach (PlacedPart part in Board.Placed) foreach (PassiveAbility passive in part.Data.Passives) foreach (PassiveEffect effect in passive.Effects) effect.EndRound(part, Board);
             NotifyChanged();
         }
 
-        /// <summary>때가 된 기물을 변하게 하고 맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
+        /// <summary>맞닿은 재료를 합체한 뒤, 자리가 안 맞는 새 기물은 창고로 보낸다.</summary>
         /// <param name="recipes">합체 목록</param>
-        /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
-        public void Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, PieceData> pick)
+        public void Evolve(IReadOnlyList<FusionRecipe> recipes)
         {
-            storage.AddRange(Fusion.Evolve(recipes, pick));
+            storage.AddRange(Fusion.Evolve(recipes));
             NotifyChanged();
         }
 

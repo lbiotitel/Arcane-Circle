@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 namespace CastleSystem
 {
-    // 주사위를 굴려 눈에 따라 다른 효과를 내고, 굴린 눈마다 주사위 사건을 알린다
+    // 주사위를 굴려 눈에 따라 다른 효과를 낸다
     [Serializable]
     public class DiceEffect : TriggerEffect
     {
@@ -31,7 +31,7 @@ namespace CastleSystem
         public override void Apply(TriggerContext context)
         {
             if (!isPerReceiver) RollAll(context);
-            else foreach (IStatusTarget receiver in context.Receivers) RollAll(context.For(receiver));
+            else foreach (IEffectTarget receiver in context.Receivers) RollAll(context.For(receiver));
         }
 
         /// <summary>주사위를 굴리고 눈에 맞는 효과를 낸다.</summary>
@@ -47,7 +47,6 @@ namespace CastleSystem
                 sum += roll;
                 if (i == 0) first = roll;
                 else isSame &= roll == first;
-                context.EnqueueEvent(ETrigger.DiceRolled, context.Position, amount: roll);
                 if (count > 1) continue;
                 perPip?.Run(context.Times(roll));
                 if (roll == 1) lowest?.Run(context);

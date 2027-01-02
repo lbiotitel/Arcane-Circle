@@ -76,7 +76,7 @@ namespace RunStates
         }
 
         /// <summary>매칭을 시작한다 (이미 하는 중이면 무시한다).</summary>
-        protected void StartMatch()
+        protected virtual void StartMatch()
         {
             if (matching != null) return;
             matching = CancellationTokenSource.CreateLinkedTokenSource(context.CastleController.destroyCancellationToken);
@@ -99,12 +99,11 @@ namespace RunStates
             context.PrepPanel.SetSearching(false);
         }
 
-        /// <summary>매칭 팝업을 열어 찾는 중을 보이고 취소를 구독한다.</summary>
+        /// <summary>매칭 팝업을 열고 취소를 구독한다.</summary>
         private void OpenMatchUI()
         {
             matchmakingUI = Managers.UI.Popup.Open<MatchmakingUI>();
             matchmakingUI.OnCancelClicked += CancelSearch;
-            matchmakingUI.ShowSearching(IsCancellable);
         }
 
         /// <summary>떠 있는 매칭 팝업을 닫는다.</summary>
@@ -116,12 +115,13 @@ namespace RunStates
             matchmakingUI = null;
         }
 
-        /// <summary>상대를 찾아(대결 중에 나갔던 판이면 같은 상대를) 보여 주고 잠시 뒤 대결로 넘긴다.</summary>
+        /// <summary>상대를 찾아(대결 중에 나갔던 판이면 같은 상대를) 대결로 넘긴다.</summary>
         /// <param name="token">매칭을 멈출 토큰</param>
         private async UniTaskVoid MatchAsync(CancellationToken token)
         {
             context.PrepPanel.SetSearching(true);
             OpenMatchUI();
+            matchmakingUI.ShowSearching(IsCancellable);
             UniTask shortest = WaitAsync(MIN_SEARCH, token);   // 찾기와 함께 흐른다
             CastleSnapshot enemy = context.Saver.Opponent ?? await FindAsync(token);
             await shortest;
@@ -131,9 +131,20 @@ namespace RunStates
                 Debug.LogError("뽑을 적 배치가 없습니다. Enemy Castle Editor에서 배치를 만들어 주세요.");
                 return;
             }
+            await FightAsync(enemy, START_DELAY, token);
+        }
+
+        /// <summary>상대를 보여 주고 잠시 뒤 대결로 넘긴다.</summary>
+        /// <param name="enemy">상대 배치</param>
+        /// <param name="seconds">상대를 보여 줄 시간 (초)</param>
+        /// <param name="token">멈출 토큰</param>
+        /// <returns>작업</returns>
+        protected async UniTask FightAsync(CastleSnapshot enemy, float seconds, CancellationToken token)
+        {
             context.Saver.BeginDuel(enemy);
+            if (matchmakingUI == null) OpenMatchUI();
             Present(enemy);
-            await WaitAsync(START_DELAY, token);
+            await WaitAsync(seconds, token);
             context.Machine.ChangeState<DuelState>();
         }
 

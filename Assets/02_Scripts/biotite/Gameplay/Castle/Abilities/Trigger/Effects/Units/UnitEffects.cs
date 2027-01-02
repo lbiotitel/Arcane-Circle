@@ -21,7 +21,7 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            foreach (IStatusTarget receiver in context.Receivers)
+            foreach (IEffectTarget receiver in context.Receivers)
                 if (receiver is Unit unit && (!unit.IsGiant || unit.Part == context.Owner)) unit.Grow(strength * context.Scale, size, max);
         }
 
@@ -51,8 +51,8 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            DamageContext blow = BlastEffect.CreateDamage(context, damage * context.Scale);
-            foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit) unit.TakeDamage(blow);
+            DamageContext blow = BlastEffect.CreateDamage(context.Owner, damage * context.Scale);
+            foreach (IEffectTarget receiver in context.Receivers) if (receiver is Unit unit) unit.TakeDamage(blow);
         }
 
         /// <summary>하는 일을 쓴다.</summary>
@@ -77,7 +77,7 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            foreach (IStatusTarget receiver in context.Receivers)
+            foreach (IEffectTarget receiver in context.Receivers)
             {
                 if (!(receiver is Unit unit)) continue;
                 if (isDash) unit.Dash(distance);
@@ -210,7 +210,7 @@ namespace CastleSystem
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            foreach (IStatusTarget receiver in context.Receivers)
+            foreach (IEffectTarget receiver in context.Receivers)
             {
                 if (!(receiver is Unit unit) || unit.IsGiant && unit.Part != context.Owner) continue;
                 Vector3 position = FindPlace(context);
@@ -261,33 +261,6 @@ namespace CastleSystem
             };
             string damage = landingDamage > 0d ? $" (떨어진 자리에 피해 {landingDamage * scale:0})" : string.Empty;
             return $"{where} {(isThrown ? "날아감" : "순간이동")}{damage}{(downTime > 0f ? ", 적을 넘어뜨림" : string.Empty)}";
-        }
-    }
-
-    // 적 포탑·막사·병사 모두에게 잠깐 공포를 검 (짧게 되풀이해 기운처럼 쓴다)
-    [Serializable]
-    public class InflictFearEffect : TriggerEffect
-    {
-        [SerializeField, Min(0.1f)] private float duration = 0.6f;   // 공포가 남는 시간 (초), 되풀이 간격보다 길게
-
-        /// <summary>적 전체에 공포를 건다 (상태이상을 걸었다는 사건은 내지 않는다).</summary>
-        /// <param name="context">발동 정보</param>
-        public override void Apply(TriggerContext context)
-        {
-            foreach (Unit foe in context.Hostile.Army.Alive) if (foe != null && foe.IsTargetable) foe.Status.TryAdd(EStatus.Fear, 0d, context.Owner, duration);
-            foreach (PartBody body in context.Rival.Bodies)
-            {
-                EPieceKind kind = body.Part.Data.Kind;
-                if (kind == EPieceKind.Turret || kind == EPieceKind.Barracks) body.Status.TryAdd(EStatus.Fear, 0d, context.Owner, duration);
-            }
-        }
-
-        /// <summary>공포를 건다고 쓴다.</summary>
-        /// <param name="scale">수치 배율</param>
-        /// <returns>문구</returns>
-        public override string Describe(double scale)
-        {
-            return "적 포탑·막사·병사에 공포를 건다 (주는 피해 감소, 봉인되면 받는 피해 증가)";
         }
     }
 }

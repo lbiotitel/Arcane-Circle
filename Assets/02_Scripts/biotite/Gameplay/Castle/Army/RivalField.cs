@@ -92,26 +92,6 @@ namespace CastleSystem
             return aim.HasFlag(EAim.BackRow) && castle != null ? (unit.Position - castle.Position).sqrMagnitude : float.PositiveInfinity;
         }
 
-        /// <summary>그 병사에게서 가장 가까운 다른 상대 병사를 찾는다.</summary>
-        /// <param name="hit">기준 병사</param>
-        /// <param name="radius">찾을 반경 (m)</param>
-        /// <returns>다른 병사, 없으면 null</returns>
-        public Unit FindOther(Unit hit, float radius)
-        {
-            Refresh();
-            Unit nearest = null;
-            float nearestSqr = radius * radius;
-            foreach (Rival rival in rivals)
-            {
-                if (rival.Unit == null || rival.Unit == hit || !rival.Unit.IsTargetable) continue;
-                float sqr = (rival.Unit.Position - hit.Position).sqrMagnitude;
-                if (sqr >= nearestSqr) continue;
-                nearestSqr = sqr;
-                nearest = rival.Unit;
-            }
-            return nearest;
-        }
-
         /// <summary>모아 둔 위치만 비교해 가장 가까운 병사의 번호를 찾는다.</summary>
         /// <param name="from">찾는 병사의 위치</param>
         /// <param name="radius">찾을 거리 (m)</param>

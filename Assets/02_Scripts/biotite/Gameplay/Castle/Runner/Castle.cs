@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Combat;
+using Skills;
 using UnityEngine;
 
 namespace CastleSystem
@@ -14,7 +15,6 @@ namespace CastleSystem
         public override double Hp => castleWall.Hp;          // 성벽의 남은 체력, 0이면 대결이 끝난다
         public override double MaxHp => castleWall.MaxHp;
         private double shownHp;             // 마지막으로 알린 체력
-        public event Action OnRefilled;     // 대결 전으로 되돌림
         public event Action OnHpChanged;    // 성벽 체력이 바뀜
         public event Action OnHalved;       // 성벽 체력이 이번 대결에서 처음으로 절반이 됨
 
@@ -24,6 +24,8 @@ namespace CastleSystem
 
         [SerializeField] private Transform targetPoint;   // 성 전체의 숫자를 띄울 곳, 비우면 성 중심
         public override Transform TargetPoint => targetPoint != null ? targetPoint : transform;
+
+        public VfxPool VfxPool { get; set; }   // 병사와 포탑이 함께 쓸 이펙트 보관함, 대결이 넣어 준다
 
         public Vector3 FrontEdge => Position + Forward * RoyalWall.HALF;   // 성문 앞, 지상군이 나오는 자리 (땅 높이)
 
@@ -50,7 +52,6 @@ namespace CastleSystem
         public void Refill()
         {
             castleWall.Refill(WallHp);
-            OnRefilled?.Invoke();
             NotifyHp();
         }
 
@@ -110,6 +111,16 @@ namespace CastleSystem
                 nearest = spot;
             }
             return nearest;
+        }
+
+        /// <summary>가장 가까운 성벽 지점이 반경 안인지 확인한다.</summary>
+        /// <param name="point">중심 자리</param>
+        /// <param name="radius">반경 (m)</param>
+        /// <returns>닿는지, 성벽이 부서졌으면 거짓</returns>
+        public override bool IsWithin(Vector3 point, float radius)
+        {
+            WallSpot wallSpot = FindWallSpot(point);
+            return wallSpot != null && GetFlatDistance(point, wallSpot.Position) <= radius;
         }
 
         /// <summary>성벽 안의 자리면 앞면으로 밀어낸다.</summary>

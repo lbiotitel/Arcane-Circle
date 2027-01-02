@@ -34,25 +34,24 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 28
+  - trigger: 6
     isForReinforced: 0
     triggerSide: 0
-    triggerArea: 5
+    triggerArea: 4
     triggerKinds: 
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
+    every: 5
     countBy: 0
     maxTimes: 0
     limitBy: 0
     condition:
-      check: 8
-      value: 6
+      check: 0
+      value: 0
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -71,45 +70,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281206
-  - trigger: 28
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 1
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 8
-      value: 1
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 4
-    targetKinds: 
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278334631281207
+    - rid: 2707736526678130961
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -119,29 +80,53 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281206
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2707736526678130961
+      type: {class: DiceEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        perPip:
+          rid: -2
+        lowest:
+          rid: 2707736526678130962
+        highest:
+          rid: 2707736526678130963
+        faces: []
+        isPerReceiver: 0
+        count: 1
+        sumAtLeast: 0
+        sumEffect:
+          rid: -2
+        tripleEffect:
+          rid: -2
+        tripleRepeat: 1
+    - rid: 2707736526678130962
+      type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        amount: 150
+    - rid: 2707736526678130963
       type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
         count: 1
         damageMultiplier: 1
-        stagger: 0
-    - rid: 5861278334631281207
-      type: {class: ShieldEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        amount: 150

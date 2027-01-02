@@ -137,34 +137,32 @@ namespace RunSystem.Tests
             Assert.AreEqual(0.5d, stats.GetValue(EStatType.DamageDealt), 0.001d);
         }
 
-        // 공포는 주는 피해를 줄이고, 봉인과 함께면 받는 피해를 늘린다
+        // 공포는 주는 피해만 줄인다
         [Test]
-        public void Rates_FearWithSeal_TakesMoreDamage()
+        public void Rates_Fear_LowersDamageDealt()
         {
             holder.TryAdd(EStatus.Fear, 0d, this);
             Assert.AreEqual(0.8d, stats.GetValue(EStatType.DamageDealt), 0.001d);
             Assert.AreEqual(1d, stats.GetValue(EStatType.DamageTaken), 0.001d);
-            holder.TryAdd(EStatus.Seal, 0d, this, 2f);
-            Assert.AreEqual(1.5d, stats.GetValue(EStatType.DamageTaken), 0.001d);
         }
 
         // 지속 시간을 정해 걸면 그 시간만 남는다
         [Test]
         public void TryAdd_WithDuration_UsesGivenSeconds()
         {
-            holder.TryAdd(EStatus.Seal, 0d, this, 1f);
+            holder.TryAdd(EStatus.Slow, 0d, this, 1f);
             TickAll(0.9f);
-            Assert.IsTrue(holder.Has(EStatus.Seal));
+            Assert.IsTrue(holder.Has(EStatus.Slow));
             TickAll(0.2f);
-            Assert.IsFalse(holder.Has(EStatus.Seal));
+            Assert.IsFalse(holder.Has(EStatus.Slow));
         }
 
-        // 기절·봉인·실명·표식은 데이터의 동작 플래그로 판정된다
+        // 기절·실명·표식은 데이터의 동작 플래그로 판정된다
         [Test]
         public void HasFlag_FollowsStatusData()
         {
-            holder.TryAdd(EStatus.Seal, 0d, this);
-            Assert.IsTrue(holder.HasFlag(EStatusFlag.BlocksAbility));
+            holder.TryAdd(EStatus.Blind, 0d, this);
+            Assert.IsTrue(holder.HasFlag(EStatusFlag.Misses));
             Assert.IsFalse(holder.HasFlag(EStatusFlag.StopsAction));
             holder.TryAdd(EStatus.MarkTarget, 0d, this);
             Assert.IsTrue(holder.HasFlag(EStatusFlag.Targeted));
@@ -229,7 +227,7 @@ namespace RunSystem.Tests
             holder.TryAdd(EStatus.Burn, 1d, this);
             TickAll(5f);
             holder.TryAdd(EStatus.Slow, 0d, this);
-            holder.TryAdd(EStatus.Seal, 0d, this);
+            holder.TryAdd(EStatus.Blind, 0d, this);
             holder.OnRemoved += data => removed++;
             holder.Clear();
             holder.Clear();

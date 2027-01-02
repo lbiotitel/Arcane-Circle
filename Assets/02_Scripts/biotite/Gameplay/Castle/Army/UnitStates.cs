@@ -185,7 +185,7 @@ namespace CastleSystem
         {
             mover.MoveTo(self.Target, self.Range, 0f);
             if (self.Target is IStatusTarget rival) attacker.Clash(rival);
-            if (attacker.TryAttack(self.Target, self.IsStandUsed)) self.NotifyAttacked();
+            if (attacker.TryAttack(self.Target)) self.NotifyAttacked();
         }
     }
 }

@@ -16,7 +16,7 @@ namespace UISystem
         private const string CHANGED_COLOR = "#5CE08A";   // 배율로 달라진 수치 색
         private const string SKILL_CONDITION_COLOR = "#F2C240";   // 스킬 조건 색
         private const int FIGHT_BRIEF_ROWS = 2;           // 공격 줄 중 평소에 보일 줄 수 (공격력·초당 공격)
-        private const string ALWAYS = "항상";            // 조건 없이 켜져 있는 패시브의 머리글
+        private const string ALWAYS = "항상";            // 병사가 타고난 값의 머리글
         private const string HERE = "이곳 ";             // 병사 툴팁에서는 빼는 막사 쪽 표현
         private static readonly Regex numbers = new Regex(@"[+\-×]?\d+(?:\.\d+)?(?:%|배)?(?!칸)");   // "8칸" 같은 범위 이름은 뺀다
 
@@ -61,7 +61,7 @@ namespace UISystem
             return data.IsTower ? EquipmentText.TypeName(data) : $"{GradeStyle.GetName(data.Grade)} · {EquipmentText.TypeName(data)}";
         }
 
-        /// <summary>기물이 주는 스탯·골드·패시브·능력을 조건마다 한 구역으로 묶는다 (놓인 기물이면 배율·개수·누적을 계산한 지금 값).</summary>
+        /// <summary>기물이 주는 스탯·골드·능력을 조건마다 한 구역으로 묶는다 (놓인 기물이면 배율·개수·누적을 계산한 지금 값).</summary>
         /// <param name="data">기물</param>
         /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
         /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
@@ -72,8 +72,8 @@ namespace UISystem
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             foreach (StatModifier stat in data.Stats) AddLine(groups, "성 전체", Compare(scale => EquipmentText.Line(new StatModifier(stat.Type, stat.ModType, stat.Value * scale)), power));
             if (data.RoundGold > 0f) AddLine(groups, EquipmentText.GoldWhen(data), Highlight($"골드 +{data.RoundGold:0}"));
-            AddAbilities(groups, data.Passives, data.Abilities, data, account, board);
-            if (groups.Count == 0 && !data.AllPassives.Any() && !data.AllAbilities.Any() && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
+            AddAbilities(groups, data.Abilities, data, account, board);
+            if (groups.Count == 0 && !data.AllAbilities.Any() && !string.IsNullOrEmpty(data.Description)) AddLine(groups, "효과", Highlight(data.Description));   // 능력을 짜기 전엔 시트 효과 글
             List<TooltipBlock> blocks = new List<TooltipBlock>();
             foreach ((string header, List<string> lines) in groups) blocks.Add(new TooltipBlock(ETooltipBlock.Effect, KeywordText.WithIcons(header), KeywordText.WithIcons(string.Join("\n", lines))));
             return blocks;
@@ -96,7 +96,7 @@ namespace UISystem
             if (keywords.Length > 0) blocks.Add(new TooltipBlock(ETooltipBlock.Skill, string.Empty, keywords, briefRows: 0));
         }
 
-        /// <summary>병사가 가진 스킬을 조건과 하는 일로 쓴다 (늘 켜진 스킬은 조건을 빼고 쓴다).</summary>
+        /// <summary>병사가 가진 스킬을 조건과 하는 일로 쓴다 (타고난 값은 조건을 빼고 쓴다).</summary>
         /// <param name="unitData">병사</param>
         /// <param name="data">병사를 내보내는 기물</param>
         /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
@@ -106,7 +106,7 @@ namespace UISystem
         {
             List<(string header, List<string> lines)> groups = new List<(string header, List<string> lines)>();
             foreach (StatModifier stat in unitData.StatModifiers) AddLine(groups, ALWAYS, Highlight(EquipmentText.Line(stat)));   // 병사가 타고난 값에는 배율이 붙지 않는다
-            AddAbilities(groups, unitData.Passives, unitData.Abilities, data, account, board);
+            AddAbilities(groups, unitData.Abilities, data, account, board);
             List<string> texts = new List<string>();
             foreach ((string header, List<string> lines) in groups)
             {
@@ -116,18 +116,16 @@ namespace UISystem
             return KeywordText.WithIcons(string.Join("\n", texts));
         }
 
-        /// <summary>패시브와 능력을 조건마다 묶어 더한다.</summary>
+        /// <summary>능력을 조건마다 묶어 더한다.</summary>
         /// <param name="groups">조건 묶음 목록</param>
-        /// <param name="passives">패시브</param>
         /// <param name="abilities">능력</param>
-        /// <param name="data">패시브와 능력을 쓰는 기물</param>
+        /// <param name="data">능력을 쓰는 기물</param>
         /// <param name="account">놓인 기물의 효과 통장, 놓기 전이면 null</param>
         /// <param name="board">기물이 놓인 바닥판, 놓기 전이면 null</param>
-        private static void AddAbilities(List<(string header, List<string> lines)> groups, IReadOnlyList<PassiveAbility> passives, IReadOnlyList<TriggerAbility> abilities, PieceData data, EffectAccount account, CastleBoard board)
+        private static void AddAbilities(List<(string header, List<string> lines)> groups, IReadOnlyList<TriggerAbility> abilities, PieceData data, EffectAccount account, CastleBoard board)
         {
             double power = account?.Power ?? 1d;
-            foreach (PassiveAbility passive in passives) foreach (PassiveEffect effect in passive.Effects) AddLine(groups, passive.Header(), Compare(scale => board != null ? passive.DescribeNow(effect, scale, board, account.Part) : passive.Describe(effect, scale), power));
-            foreach (TriggerAbility ability in abilities) AddLine(groups, AbilityText.Condition(ability, account), Compare(scale => AbilityText.ShortEffect(ability, data, scale, account?.Part), power));
+            foreach (TriggerAbility ability in abilities) AddLine(groups, AbilityText.Condition(ability, account), Compare(scale => AbilityText.ShortEffect(ability, data, scale, account?.Part, board), power));
         }
 
         /// <summary>효과에 나온 아이콘·상태이상·낱말의 설명 구역을 더한다 (병사 쪽은 따로 설명한다).</summary>
@@ -356,43 +354,17 @@ namespace UISystem
         private static string Received(CastleLayout layout, PlacedPart part)
         {
             StringBuilder text = new StringBuilder();
-            foreach ((PlacedPart giver, PassiveAbility passive, CastleBoard home) in layout.EffectBank.PassivesOn(layout.Board, part))
-            foreach (PassiveEffect effect in passive.Effects)
-            {
-                if (giver == part || home != layout.Board) continue;   // 자기 효과와 상대가 건 효과는 빼고 이웃이 준 것만
-                string line = passive.Describe(effect, layout.EffectBank.Of(giver).Power);
-                if (effect is StatPassiveEffect stat)
-                {
-                    if (!layout.EffectBank.Of(part).TryGetStat(stat, giver, out StatModifier given)) continue;
-                    line = stat.Line(given);
-                }
-                text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
-            }
             foreach (PlacedPart giver in layout.Placed)
             {
                 if (giver == part) continue;
                 foreach (TriggerAbility ability in giver.Data.AllAbilities)
                 {
-                    if (!Receives(layout.Board, giver, part, ability)) continue;
-                    string line = AbilityText.ReceivedLine(ability, layout.EffectBank.Of(giver));
+                    if (!ability.Reaches(layout.Board, giver, part)) continue;
+                    string line = AbilityText.ReceivedLine(ability, layout.EffectBank.Of(giver), layout.Board);
                     if (line.Length > 0) text.Append(text.Length > 0 ? "\n" : string.Empty).Append($"{giver.Data.DisplayName}: {KeywordText.WithIcons(line)}");
                 }
             }
             return text.ToString();
-        }
-
-        /// <summary>다른 기물의 능력이 이 기물에 걸리는지 확인한다 (그 기물 대상이면 발동 범위로 본다).</summary>
-        /// <param name="board">두 기물이 놓인 바닥판</param>
-        /// <param name="giver">능력을 가진 기물</param>
-        /// <param name="part">받는 기물</param>
-        /// <param name="ability">능력</param>
-        /// <returns>걸리는지</returns>
-        private static bool Receives(CastleBoard board, PlacedPart giver, PlacedPart part, TriggerAbility ability)
-        {
-            if (AbilityText.TargetsTriggerPart(ability))
-                return ability.TriggerSide == ETriggerSide.Ours && ability.TriggerArea != ENeighborArea.Self
-                    && PartFilter.Matches(part.Data, ability.TriggerKinds, ability.TriggerTags) && board.IsInArea(giver, part, ability.TriggerArea);
-            return ability.TargetArea != ENeighborArea.Self && PartFilter.Matches(part.Data, ability.TargetKinds, ability.TargetTags) && board.IsInArea(giver, part, ability.TargetArea);
         }
 
         #endregion

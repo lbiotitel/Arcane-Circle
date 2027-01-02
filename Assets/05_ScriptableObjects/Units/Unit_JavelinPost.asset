@@ -68,38 +68,69 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  traits:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
     effects:
-    - rid: 5861278367140282646
+    - rid: 2707736526678130931
+  isSelfDestruct: 0
   skills:
   - {fileID: 11400000, guid: 71e87e55310535c40b48c8900a74a8c7, type: 2}
   - {fileID: 11400000, guid: f5ad64fb76421a74cb6baee199e978e9, type: 2}
   references:
     version: 2
     RefIds:
-    - rid: 5861278367140282646
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130931
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
         stat:
           type: 29
           modType: 0
           value: 2
+        duration: 0
+        isWholeRun: 0
+        max: 0
         receiver: 1
-        isPowerIgnored: 0
         isGrowing: 0
-        condition: 0
+        isPowerIgnored: 0

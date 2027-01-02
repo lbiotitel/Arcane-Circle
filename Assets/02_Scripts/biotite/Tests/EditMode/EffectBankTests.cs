@@ -67,13 +67,13 @@ namespace RunSystem.Tests
             PlacedPart second = Place(layout, 3, 2);
             effectBank.Of(first).StatBoosts.AddRunBoost(Attack());
             effectBank.Of(second).StatBoosts.AddRunBoost(Attack());
-            layout.Evolve(new[] { new FusionRecipe(new[] { first.Data, second.Data }, NewPiece()) }, null);
+            layout.Evolve(new[] { new FusionRecipe(new[] { first.Data, second.Data }, NewPiece()) });
             Assert.AreEqual(1, layout.Placed.Count);
             Assert.AreEqual(1, CountAccounts());
             Assert.AreEqual(2d, effectBank.Of(layout.Placed[0]).StatBoosts.RunBoosts[0].Value);
         }
 
-        // 지난 적을 닫으면 그 성의 통장과 상대 기록만 없어진다
+        // 지난 적을 닫으면 그 성의 통장만 없어진다
         [Test]
         public void Close_Board_RemovesOnlyItsAccounts()
         {
@@ -81,11 +81,36 @@ namespace RunSystem.Tests
             PlacedPart mine = Place(layout, 2, 2);
             Place(enemy, 2, 2);
             effectBank.Of(mine).StatBoosts.AddRunBoost(Attack());
-            effectBank.SetRival(enemy.Board, layout.Board);
             effectBank.Close(enemy.Board);
             Assert.AreEqual(1, CountAccounts());
             Assert.AreEqual(1, effectBank.Of(mine).StatBoosts.RunBoosts.Count);
-            Assert.IsNull(effectBank.RivalOf(enemy.Board));
+        }
+
+        // 강화가 바뀌면 통장이 스스로 다시 셈하고 한 번 알린다
+        [Test]
+        public void StatBoosts_Added_RefreshesAccountOnce()
+        {
+            EffectAccount account = effectBank.Of(Place(layout, 2, 2));
+            int changes = 0;
+            account.OnChanged += () => changes++;
+            account.StatBoosts.AddDuelBoost(new StatModifier(EStatType.ActionSpeed, EStatModType.PercentAdd, 0.5d), 0f);
+            Assert.AreEqual(1.5d, account.Speed, 0.0001d);
+            Assert.AreEqual(1, changes);
+        }
+
+        // 다른 기물에 주는 대결 시작 능력만 이웃 연결로 센다
+        [TestCase(ETrigger.DuelStart, 1)]
+        [TestCase(ETrigger.Fired, 0)]
+        public void PassivesOn_StartAbility_CountsOnlyDuelStart(ETrigger trigger, int expected)
+        {
+            PieceData giver = NewPiece();
+            typeof(PieceData).GetField("abilities", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(giver, new List<TriggerAbility> { new TriggerAbility(trigger, ETriggerSide.Ours, ENeighborArea.All, 1, ENeighborArea.All, new StatBoostEffect()) });
+            Assert.IsTrue(layout.TryRestore(giver, new Vector2Int(2, 2), 0));
+            PlacedPart receiver = Place(layout, 3, 2);
+            int count = 0;
+            foreach ((PlacedPart _, PassiveAbility _, CastleBoard _) in effectBank.PassivesOn(layout.Board, receiver)) count++;
+            Assert.AreEqual(expected, count);
+            Assert.AreEqual(expected, giver.Passives.Count);
         }
 
         // 놓이지 않은 기물을 물어봐도 통장이 생기지 않는다

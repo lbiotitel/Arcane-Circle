@@ -39,11 +39,9 @@ namespace CastleSystem
             TriggerEventQueue.Open();
             teams[0] = player;
             teams[1] = enemy;
-            player.Layout.EffectBank.SetRival(player.Layout.Board, enemy.Layout.Board);
-            enemy.Layout.EffectBank.SetRival(enemy.Layout.Board, player.Layout.Board);
-            foreach (DuelTeam team in teams) team.BeginDuel();
             foreach (DuelTeam team in teams) triggerList.AddTeam(team);
             foreach (DuelTeam team in teams) triggerList.LimitSquads(team);
+            triggerList.SortStarts();
             Announce(ETrigger.DuelStart);
         }
 
@@ -100,7 +98,7 @@ namespace CastleSystem
             while (TriggerEventQueue.TryDequeue(out TriggerEvent triggerEvent, out int depth)) Handle(triggerEvent, depth);
         }
 
-        /// <summary>양쪽 진영에 같은 사건을 하나씩 알린다 (줄을 섬·돌격).</summary>
+        /// <summary>양쪽 진영에 같은 사건을 하나씩 알린다 (대결 시작·돌격·대결 끝).</summary>
         /// <param name="trigger">사건</param>
         public void Announce(ETrigger trigger)
         {
@@ -116,8 +114,7 @@ namespace CastleSystem
             {
                 TriggerInstance triggerInstance = triggerList[i];
                 if (!triggerInstance.ReactsTo(triggerEvent) || !triggerInstance.Ability.Condition.IsMet(CreateContext(triggerInstance, triggerEvent, null))) continue;
-                double amount = triggerInstance.Ability.IsAmountBased ? triggerEvent.Amount : GetTimes(triggerEvent);
-                if (triggerInstance.TryCount(triggerEvent, amount, depth > 0, Clock)) TryFire(triggerInstance, triggerEvent, depth);
+                if (triggerInstance.TryCount(triggerEvent, GetTimes(triggerEvent), depth > 0, Clock)) TryFire(triggerInstance, triggerEvent, depth);
             }
         }
 
@@ -202,7 +199,7 @@ namespace CastleSystem
             ShowCast(triggerInstance.Skill, context);
             int previousDepth = TriggerEventQueue.ApplyingDepth;
             TriggerEventQueue.ApplyingDepth = depth;
-            int times = triggerInstance.Owner == null ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);
+            int times = triggerInstance.Owner == null || triggerInstance.StartStep == EStartStep.Power ? 1 : 1 + (int)context.OwnerAccount.Get(EStatType.AbilityRepeat);
             for (int i = 0; i < times; i++) foreach (TriggerEffect effect in triggerInstance.Ability.Effects) if (isActive) effect.Run(context);
             ShowHit(triggerInstance.Skill, context);
             if (isActive && triggerInstance.IsShown) OnApplied?.Invoke(triggerInstance.Ability, context);
@@ -228,7 +225,7 @@ namespace CastleSystem
         private static void ShowHit(SkillData skill, TriggerContext context)
         {
             if (skill == null) return;
-            foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit && UnitArmy.IsFighting(unit)) unit.Caster?.ShowHit(skill);
+            foreach (IEffectTarget receiver in context.Receivers) if (receiver is Unit unit && UnitArmy.IsFighting(unit)) unit.Caster?.ShowHit(skill);
         }
 
         /// <summary>효과가 다시 돌리라고 한 대결 시작 능력을 한 단계 깊은 연쇄로 발동한다.</summary>

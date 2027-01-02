@@ -183,15 +183,31 @@ namespace RunSystem.Tests
         {
             ITargetable target = isWall ? AddWall(NEAR) : AddRival(NEAR, false);
             self.Stats.AddModifier(new StatModifier(EStatType.WallDamage, EStatModType.PercentAdd, 1d), this);
-            attacker.TryAttack(target, false);
+            attacker.TryAttack(target);
             MethodInfo getMultiplier = typeof(UnitAttacker).GetMethod("GetMultiplier", BindingFlags.NonPublic | BindingFlags.Instance);
             Assert.AreEqual(expected, (double)getMultiplier.Invoke(attacker, null), 0.0001d);
         }
 
-        // 자폭하는 병사는 대상에 닿으면 때리는 대신 자폭을 한 번 알리고 쓰러진다
+        // 실명이면 준비된 평타를 쏘지 않고 써 버리며, 다음 평타까지 기다린다
+        [Test]
+        public void TryAttack_Blind_WastesReadyAttack()
+        {
+            int fired = 0;
+            self.Caster.OnBasicAttacked += () => fired++;
+            self.Caster.SetBasicAttack(New<SkillData>());
+            self.Caster.BuildIfDirty();
+            self.Status.TryAdd(EStatus.Blind, 0d, this);
+            Unit rival = AddRival(NEAR, false);
+            Assert.IsTrue(attacker.TryAttack(rival));
+            Assert.IsFalse(self.Caster.IsBasicAttackReady);
+            Assert.IsFalse(attacker.TryAttack(rival));
+            Assert.AreEqual(0, fired);
+        }
+
+        // 자폭하는 병사는 대상에 닿으면 때리는 대신 쓰러진다
         [TestCase(true)]
         [TestCase(false)]
-        public void Tick_SelfDestructInReach_ExplodesAndPerishes(bool isWall)
+        public void Tick_SelfDestructInReach_Perishes(bool isWall)
         {
             MakeSelfDestruct();
             if (isWall) AddWall(NEAR);
@@ -200,30 +216,13 @@ namespace RunSystem.Tests
             Assert.IsTrue(attacker.IsSpent);
             brain.Tick(STEP);
             Assert.IsTrue(self.IsDead);
-            Assert.AreEqual(1, CountSelfDestructs());
         }
 
-        // 가다가 쓰러진 자폭 병사는 자폭을 알리지 않는다
-        [Test]
-        public void Perish_SelfDestructOnTheWay_DoesNotExplode()
-        {
-            MakeSelfDestruct();
-            AddRival(FAR, false);
-            brain.Tick(STEP);
-            self.Perish();
-            brain.Tick(STEP);
-            Assert.IsTrue(self.IsDead);
-            Assert.AreEqual(0, CountSelfDestructs());
-        }
-
-        // 자폭 스킬을 가진 병사로 바꾼다
+        // 부딪혀 자폭하는 병사로 바꾼다
         private void MakeSelfDestruct()
         {
             UnitData data = New<UnitData>();
-            TriggerAbility ability = new TriggerAbility(ETrigger.SelfDestructed, ETriggerSide.Ours, ENeighborArea.Self, 1f, ENeighborArea.Self, new BlastEffect());
-            SkillData skill = New<SkillData>();
-            typeof(SkillData).GetField("ability", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(skill, ability);
-            typeof(UnitData).GetField("skills", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, new List<SkillData> { skill });
+            typeof(UnitData).GetField("isSelfDestruct", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(data, true);
             typeof(Unit).GetProperty(nameof(Unit.Data)).SetValue(self, data);
         }
 
@@ -240,15 +239,6 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, attacks);
         }
 
-        // 사건 줄에 쌓인 자폭 수를 센다
-        private int CountSelfDestructs()
-        {
-            int count = 0;
-            triggerEventQueue.Advance(TriggerEventQueue.CHAIN_DELAY, true);
-            while (triggerEventQueue.TryDequeue(out TriggerEvent triggerEvent, out int _)) if (triggerEvent.Trigger == ETrigger.SelfDestructed) count++;
-            return count;
-        }
-
         // 움직일 병사와 그 행동 고르기를 새로 만든다
         private void Build(bool isFlying)
         {
@@ -257,7 +247,7 @@ namespace RunSystem.Tests
             effectBank.Open(part);
             typeof(Unit).GetProperty(nameof(Unit.Part)).SetValue(self, part);
             typeof(Unit).GetField("effectBank", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, effectBank);
-            typeof(Entity).GetProperty(nameof(Entity.Caster)).SetValue(self, new SkillCaster(self));
+            typeof(Entity).GetProperty(nameof(Entity.Caster)).SetValue(self, new SkillCaster(self, new VfxPool()));
             RivalField rivalField = new RivalField(rivals);
             UnitTargeting targeting = new UnitTargeting(self, rivalField);
             typeof(Unit).GetField("targeting", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, targeting);

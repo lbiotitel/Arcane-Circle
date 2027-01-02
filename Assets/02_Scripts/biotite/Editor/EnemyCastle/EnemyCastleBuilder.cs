@@ -179,17 +179,16 @@ namespace PieceEditor
             return data.Kind == EPieceKind.Armor;
         }
 
-        /// <summary>범위 패시브나 능력이 상대 기물에 닿는지 본다.</summary>
+        /// <summary>범위 능력이 상대 기물에 닿는지 본다.</summary>
         /// <param name="giver">주는 기물</param>
         /// <param name="receiver">받는 기물</param>
         /// <returns>돕는지</returns>
         private bool Helps(PlacedPart giver, PlacedPart receiver)
         {
-            foreach (PassiveAbility passive in giver.Data.AllPassives) if (IsNear(passive.Area) && passive.Affects(giver, receiver, layout.Board)) return true;
             foreach (TriggerAbility ability in giver.Data.AllAbilities)
             {
-                if (IsNear(ability.TargetArea) && PartFilter.Matches(receiver.Data, ability.TargetKinds, ability.TargetTags) && layout.Board.IsInArea(giver, receiver, ability.TargetArea)) return true;
-                if (IsNear(ability.TriggerArea) && PartFilter.Matches(receiver.Data, ability.TriggerKinds, ability.TriggerTags) && layout.Board.IsInArea(giver, receiver, ability.TriggerArea)) return true;
+                if (IsNear(ability.TargetArea) && ability.CanTarget(layout.Board, giver, receiver)) return true;
+                if (IsNear(ability.TriggerArea) && ability.CanTrigger(layout.Board, giver, receiver)) return true;
             }
             return false;
         }
@@ -199,7 +198,7 @@ namespace PieceEditor
         /// <returns>자기 자신과 전체가 아닌지</returns>
         private static bool IsNear(ENeighborArea area)
         {
-            return area != ENeighborArea.Self && area != ENeighborArea.All && area != ENeighborArea.Enemies;
+            return area != ENeighborArea.Self && area != ENeighborArea.All;
         }
 
         /// <summary>기물을 놓을 수 있는 자리와 회전을 모두 모은다.</summary>

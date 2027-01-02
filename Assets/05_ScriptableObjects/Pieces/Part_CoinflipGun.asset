@@ -29,25 +29,45 @@ MonoBehaviour:
   - {x: 0, y: 0}
   stars: []
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
+  passives: []
+  abilities:
+  - trigger: 1
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 2
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0.5
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
-    - rid: 5861278118620168885
-  abilities: []
+    - rid: 2707736526678130883
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -79,6 +99,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168885
-      type: {class: CoinFlipPassiveEffect, ns: CastleSystem, asm: Game}
-      data: 
+    - rid: 2707736526678130883
+      type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        count: 1
+        damageMultiplier: 1

@@ -100,15 +100,6 @@ namespace RunSystem
             }
         }
 
-        /// <summary>그 등급의 기물을 무작위로 뽑는다.</summary>
-        /// <param name="grade">등급</param>
-        /// <returns>뽑은 기물, 없으면 null</returns>
-        public PieceData DrawOf(EItemGrade grade)
-        {
-            List<PieceData> candidates = pieces.FindAll(piece => piece.Grade == grade);
-            return candidates.Count > 0 ? candidates[random.Next(candidates.Count)] : null;
-        }
-
         /// <summary>종족 65%·공용 35%로 쪽을 정하고, 그 판의 확률로 등급을 정해 기물 하나를 뽑는다 (기물은 줄지 않는다).</summary>
         /// <param name="round">판 번호</param>
         /// <returns>뽑은 기물, 그 등급 기물이 없으면 null</returns>

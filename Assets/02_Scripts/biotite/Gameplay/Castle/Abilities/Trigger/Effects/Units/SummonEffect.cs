@@ -102,9 +102,7 @@ namespace CastleSystem
             if (hpRatio < 1f) unit.SetHpRatio(hpRatio);
             if (seconds > 0f) unit.SetLifetime(seconds);
             if (protectTime > 0f) unit.Status.TryAdd(EStatus.Invincible, 0d, context.Owner, protectTime);
-            if (mode == ESummonMode.Owner || mode == ESummonMode.Again) return;
-            unit.IsRevived = true;
-            context.EnqueueEvent(ETrigger.UnitRevived, unit.Position, unit, unit: unit);
+            unit.IsRevived = mode == ESummonMode.Revive || mode == ESummonMode.Fallen;
         }
 
         /// <summary>부를 병사를 고른다.</summary>
@@ -129,7 +127,7 @@ namespace CastleSystem
         public override string Describe(double scale)
         {
             int total = GetCount(scale);
-            if (mode == ESummonMode.Revive) return unitData == null ? "우리 편으로 되살아난다" : $"쓰러진 자리에 우리 편 {unitName} 소환";
+            if (mode == ESummonMode.Revive) return unitData == null ? $"{(hpRatio < 1f ? $"체력 {hpRatio * 100f:0}%로" : "우리 편으로")} 되살아난다" : $"쓰러진 자리에 우리 편 {unitName} 소환";
             if (mode == ESummonMode.Fallen) return $"쓰러진 병사 {(share > 0f ? $"{share * 100f:0}%" : $"{total}명")}{(hpRatio < 1f ? $" 체력 {hpRatio * 100f:0}%로" : string.Empty)} 되살림";
             if (mode == ESummonMode.Again) return $"같은 병사 {total}명 더 소환";
             return total > 1 ? $"{unitName} {total}명 소환" : $"{unitName} 소환";

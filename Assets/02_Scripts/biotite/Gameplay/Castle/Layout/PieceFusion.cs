@@ -1,16 +1,14 @@
-using System;
 using System.Collections.Generic;
-using Items;
 using Stats;
 
 namespace CastleSystem
 {
-    // 기물의 합체와 변화: 맞닿은 재료를 찾아 바닥판에서 새 기물로 바꾼다
+    // 기물의 합체: 맞닿은 재료를 찾아 바닥판에서 새 기물로 바꾼다
     public class PieceFusion
     {
         private readonly CastleBoard board;
 
-        #region 변화와 합체
+        #region 합체
 
         /// <summary>합체를 찾을 바닥판을 받아 만든다.</summary>
         /// <param name="board">바닥판</param>
@@ -19,19 +17,13 @@ namespace CastleSystem
             this.board = board;
         }
 
-        /// <summary>때가 된 기물을 변하게 하고, 맞닿은 채 남은 재료를 합체한다 (잠근 기물은 합체하지 않는다).</summary>
+        /// <summary>맞닿은 재료를 합체한다 (잠근 기물은 합체하지 않는다).</summary>
         /// <param name="recipes">합체 목록</param>
-        /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
         /// <returns>새로 생겼지만 자리가 안 맞아 놓지 못한 기물</returns>
-        public List<StoredPart> Evolve(IReadOnlyList<FusionRecipe> recipes, Func<EItemGrade, PieceData> pick)
+        public List<StoredPart> Evolve(IReadOnlyList<FusionRecipe> recipes)
         {
             HashSet<PlacedPart> made = new HashSet<PlacedPart>();   // 이번에 생긴 기물, 다음 판에야 다시 합체한다
             List<StoredPart> homeless = new List<StoredPart>();
-            foreach (PlacedPart part in new List<PlacedPart>(board.Placed))
-            {
-                PieceData result = FindTransform(part, pick);
-                if (result != null) Replace(new List<PlacedPart> { part }, result, made, homeless);
-            }
             List<PlacedPart> group = new List<PlacedPart>();
             foreach (FusionRecipe recipe in OrderRecipes(recipes))
             {
@@ -43,21 +35,6 @@ namespace CastleSystem
                 }
             }
             return homeless;
-        }
-
-        /// <summary>때가 되어 변할 기물을 찾는다.</summary>
-        /// <param name="part">놓인 기물</param>
-        /// <param name="pick">그 등급의 무작위 기물을 뽑는 함수</param>
-        /// <returns>변할 기물, 아직이면 null</returns>
-        private static PieceData FindTransform(PlacedPart part, Func<EItemGrade, PieceData> pick)
-        {
-            foreach (PassiveAbility passive in part.Data.Passives)
-                foreach (PassiveEffect effect in passive.Effects)
-                {
-                    PieceData result = effect.TransformInto(part, pick);
-                    if (result != null) return result;
-                }
-            return null;
         }
 
         /// <summary>재료를 빼고 그 자리 중 들어가는 곳에 새 기물을 놓는다.</summary>

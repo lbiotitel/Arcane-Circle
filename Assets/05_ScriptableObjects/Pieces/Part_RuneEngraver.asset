@@ -34,26 +34,46 @@ MonoBehaviour:
   - {x: -1, y: 0}
   - {x: 1, y: 0}
   stats: []
-  passives:
-  - area: 0
-    kinds: 01000000
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 3
-      kind: 6
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 3
-      max: 1
+  passives: []
+  abilities:
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 0
+    targetKinds: 01000000
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
     effects:
-    - rid: 5861278118620168807
-    - rid: 5861278118620168808
-  abilities: []
+    - rid: 2707736526678130920
+    - rid: 2707736526678130921
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -63,25 +83,43 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278118620168807
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130920
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
+        per:
+          source: 3
+          kind: 6
+          status: 0
+          nameKey: 
+          unit: 3
+          max: 1
         stat:
           type: 6
           modType: 1
           value: 0.25
+        duration: 0
+        isWholeRun: 0
+        max: 0
         receiver: 0
-        isPowerIgnored: 0
         isGrowing: 0
-        condition: 0
-    - rid: 5861278118620168808
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
+        isPowerIgnored: 0
+    - rid: 2707736526678130921
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
+        per:
+          source: 3
+          kind: 6
+          status: 0
+          nameKey: 
+          unit: 3
+          max: 1
         stat:
           type: 37
           modType: 1
           value: 0.25
+        duration: 0
+        isWholeRun: 0
+        max: 0
         receiver: 0
-        isPowerIgnored: 0
         isGrowing: 0
-        condition: 0
+        isPowerIgnored: 0

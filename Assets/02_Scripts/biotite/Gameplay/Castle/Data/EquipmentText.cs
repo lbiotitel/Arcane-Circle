@@ -53,9 +53,7 @@ namespace CastleSystem
             { EStatType.ReflectChance, "맞을 때 {1:0.#}% 확률로 피해를 막고 공격자에게 돌려준다" },
             { EStatType.ShieldThorns, "자기 보호막이 있는 동안 가시 +{0:0.#}" },
             { EStatType.Piercing, "보호막을 무시하고, 넘친 피해가 뒤 기물로 이어진다" },
-            { EStatType.HoldsFire, "공격하지 않는다" },
             { EStatType.BurnStacks, "우리가 거는 화상이 적마다 {0:0}번까지 겹친다" },
-            { EStatType.HealPower, "회복량 +{1:0.#}%" },
             { EStatType.AbilityRepeat, "능력이 발동할 때마다 {0:0}번 더 발동한다" },
         };
 
@@ -113,7 +111,6 @@ namespace CastleSystem
             return area switch
             {
                 ENeighborArea.All => "모든",
-                ENeighborArea.Enemies => "모든 적",
                 _ => "★",
             };
         }
@@ -225,7 +222,6 @@ namespace CastleSystem
             }
             foreach (StatModifier stat in data.Stats) text.Append($"\n{Line(stat)}");
             if (data.RoundGold > 0f) text.Append($"\n{GoldWhen(data)} 골드 +{data.RoundGold:0}");
-            foreach (PassiveAbility passive in data.AllPassives) foreach (PassiveEffect effect in passive.Effects) text.Append($"\n{passive.Header()}: {passive.Describe(effect, 1d)}");
             foreach (TriggerAbility ability in data.AllAbilities) text.Append($"\n{AbilityText.Line(ability, data)}");
             return text.ToString();
         }

@@ -22,6 +22,7 @@ namespace OnlineSystem
         public string PlayerId { get; }        // 방장이 바뀌어도 그대로인 번호, 처음부터 봇이면 빈 글
         public ulong ClientId { get; set; }    // 지금 방장에게 이어진 접속 번호, 방장만 믿고 쓴다
         public bool IsPlaying => !IsBot && IsAlive;   // 아직 겨루는 사람인지
+        public bool IsReady { get; set; }      // 이번 판 대결 준비를 마쳤는지, 화면 표시에만 쓴다
 
         /// <summary>판 묶음과 소개를 받는다.</summary>
         /// <param name="context">이 사람의 판 묶음</param>
@@ -409,6 +410,10 @@ namespace OnlineSystem
                 case ERoomMessage.NewHost:
                     hostIndex = message.member;
                     break;
+                case ERoomMessage.PrepReady:
+                    members[message.member].IsReady = message.value == 1;
+                    OnChanged?.Invoke();
+                    break;
             }
         }
 
@@ -422,6 +427,7 @@ namespace OnlineSystem
             Decided = null;
             OpponentCastle = null;
             ready.Clear();
+            members.ForEach(member => member.IsReady = false);
             Array.Clear(castles, 0, castles.Length);
             if (phase == EOnlinePhase.Market) marketRound = round;
             if (phase == EOnlinePhase.Market) Market = new Market(members.Where(member => member.IsAlive), pieces, player.Map, round, new Random(unchecked(seed + round)));
@@ -579,9 +585,12 @@ namespace OnlineSystem
                     castles[index] = JsonUtility.FromJson<CastleSnapshot>(message.text);
                     golds[index] = message.value;
                     ready.Add(index);
+                    ShowPrepReady(index, true);
                     break;
                 case ERoomMessage.Withdraw:
-                    if (Phase == EOnlinePhase.Prep) ready.Remove(index);
+                    if (Phase != EOnlinePhase.Prep) return;
+                    ready.Remove(index);
+                    ShowPrepReady(index, false);
                     break;
                 case ERoomMessage.Watch:
                     watching[index] = message.value;
@@ -597,6 +606,14 @@ namespace OnlineSystem
                     break;
             }
             CheckReady();
+        }
+
+        /// <summary>대결 준비를 켜거나 끈 것을 모두에게 보인다.</summary>
+        /// <param name="index">자리 번호</param>
+        /// <param name="isReady">준비를 마쳤는지</param>
+        private void ShowPrepReady(int index, bool isReady)
+        {
+            link.Broadcast(new RoomMessage { kind = ERoomMessage.PrepReady, member = index, value = isReady ? 1 : 0 });
         }
 
         /// <summary>대결을 계산하는 사람이 보낸 장면을 그 대결을 보는 사람에게만 전한다.</summary>
@@ -948,7 +965,7 @@ namespace OnlineSystem
             context.PartGold = context.Layout.GetRoundGold(outcome == EDuelOutcome.Win);
             if (outcome == EDuelOutcome.Lose) context.Wallet.Add(ECurrencyType.Gold, context.Map.LoseGold);
             context.Layout.Grow();
-            context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
+            context.Layout.Evolve(context.Map.Fusions);
         }
 
         #endregion

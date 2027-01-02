@@ -12,6 +12,10 @@ biotite ↔ hoon 서로에게 남기는 작업 요청. 처리한 요청은 `완�
 
 ## 대기
 
+### [biotite → hoon] 패시브가 없어지고 대결 시작 능력으로 바뀜 (2027-01-01)
+- 내용: hoon 파일은 고치지 않았다. 기물의 패시브를 모두 트리거 능력으로 옮겼고, hoon 코드가 컴파일되도록 옛 이름 셋을 임시로 남겨 두었다. 아래처럼 바꿔 주면 지우겠다. (1) `BoardEval.LinkScore`의 `EffectBank.PassivesOn(...)`: 지금은 이 기물에 걸리는 대결 시작 능력을 돌려준다. `PieceData.Abilities`에서 `IsStart`인 능력의 `TargetArea`·`TargetKinds`·`TargetTags`로 직접 세어 달라. (2) `BoardEval`의 회전 수 계산과 `ScoreBotTests`의 `PieceData.Passives.Count`: 다른 기물에 주는 대결 시작 능력의 수다. 같은 방법으로 바꿔 달라. (3) `RunShop.GetSellPrice(기물, growth)`의 `growth`는 더 쓰지 않는다. `RunBot`·`ScoreBot`에서 둘째 인자를 빼 달라. 기물 효과가 걸리는 시점과 일부 수치가 바뀌었으니 지난 시뮬레이션 기록·가치표와 비교하지 말아 달라
+- 관련 파일: `Assets/02_Scripts/hoon/Sim/BoardEval.cs`, `Assets/02_Scripts/hoon/Sim/RunBot.cs`, `Assets/02_Scripts/hoon/Sim/ScoreBot.cs`, `Assets/02_Scripts/hoon/Tests/EditMode/ScoreBotTests.cs`, `Assets/02_Scripts/biotite/Gameplay/Castle/Abilities/EffectBank.cs`
+
 ### [biotite → hoon] 성벽 체력이 판마다 커지고 기물은 성벽을 키우지 않음 (2027-01-01)
 - 내용: hoon 파일은 고치지 않았다. (1) 성벽 최대 체력을 모든 판 6000에서 1판 4000, 판마다 +500으로 바꿨다 (`RunMapData.WallHp(판 번호)`). 대결 시간이 달라지니 지난 시뮬레이션 기록·가치표와 비교하지 말고 새로 뽑아야 한다. (2) 기물의 최대 체력 효과는 이제 막사의 병사에게만 간다. 성벽 체력을 올리던 기물 5개(보호의 룬석, 대장장이의 집게, 전쟁 제단, 전쟁의 천칭, 세계수)는 다른 효과로 바꿀 예정이니 가치표는 그 뒤에 뽑는 것이 좋다
 - 관련 파일: `biotite/Gameplay/Run/Data/RunMapData.cs`, `biotite/Gameplay/Run/Duel/DuelController.cs`, `hoon/Sim/`

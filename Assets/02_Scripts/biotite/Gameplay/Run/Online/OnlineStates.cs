@@ -208,9 +208,12 @@ namespace OnlineSystem
         }
     }
 
-    // 온라인 준비: 매칭을 누르거나 시간이 다 되면 배치를 내고, 모두 내면 방장이 짠 상대를 받는다
+    // 온라인 준비: 준비를 누르거나 시간이 다 되면 배치를 내고, 모두 내면 바로 상대를 받아 싸운다
     public class OnlinePrepState : PrepState
     {
+        private const float VS_SECONDS = 1.5f;   // 상대를 보여 주는 시간 (초)
+        private bool isReady;      // 배치를 내고 기다리는 중인지
+
         private const float SHARE_SECONDS = 1f;   // 짓는 모습을 보내는 가장 짧은 간격 (초)
         private bool isShared;     // 지금 모습을 이미 보냈는지
         private float shareLeft;   // 다시 보낼 수 있을 때까지 (초)
@@ -220,7 +223,6 @@ namespace OnlineSystem
         private readonly OnlineFlow flow;
         private readonly Spectator spectator;
         private readonly float prepSeconds;
-        protected override bool IsCancellable => false;   // 낸 배치를 다른 사람이 기다린다
 
         /// <summary>판 묶음과 방, 준비 시간을 받는다.</summary>
         /// <param name="context">판 묶음</param>
@@ -241,9 +243,12 @@ namespace OnlineSystem
         public override void Enter()
         {
             base.Enter();
+            isReady = false;
             isShared = false;
             shareLeft = 0f;
+            DrawButton();
             context.Layout.OnChanged += MarkChanged;
+            context.Wallet.OnCurrencyChanged += HandleCurrencyChanged;
             spectator.OpenCastles();
             flow.Start(RunAsync);
         }
@@ -254,23 +259,47 @@ namespace OnlineSystem
             flow.Stop();
             spectator.Close();
             context.Layout.OnChanged -= MarkChanged;
+            context.Wallet.OnCurrencyChanged -= HandleCurrencyChanged;
             lobbyUI.ShowStatus(string.Empty);
             base.Exit();
         }
 
-        /// <summary>시간이 다 되거나 대진이 정해지면 매칭한다.</summary>
+        /// <summary>모두 준비하거나 시간이 다 되면 상대를 받아 싸운다.</summary>
         /// <param name="token">멈출 토큰</param>
         /// <returns>작업</returns>
         private async UniTask RunAsync(CancellationToken token)
         {
             await OnlineFlow.CountAsync(prepSeconds, () => lobby.OpponentCastle != null, TickPrep, token);
-            spectator.Close();   // 매칭은 내 화면에서 한다
+            spectator.Close();   // 상대는 내 화면에서 본다
             lobbyUI.ShowStatus(string.Empty);
-            while (true)
+            while (lobby.OpponentCastle == null)
             {
-                StartMatch();
+                SetReady(true);   // 시간이 다 된 뒤 바뀌어도 다시 낸다
                 await UniTask.Yield(token);
             }
+            await FightAsync(lobby.OpponentCastle, VS_SECONDS, token);
+        }
+
+        /// <summary>준비 버튼을 누르면 준비를 켜고 끈다.</summary>
+        protected override void StartMatch()
+        {
+            SetReady(!isReady);
+        }
+
+        /// <summary>준비를 켜면 배치를 내고 끄면 거둔다 (그대로거나 상대가 정해졌으면 무시한다).</summary>
+        /// <param name="ready">준비를 켤지</param>
+        private void SetReady(bool ready)
+        {
+            if (isReady == ready || lobby.OpponentCastle != null) return;
+            isReady = ready;
+            if (ready) lobby.SubmitCastle(Capture(), (int)context.Wallet.Get(ECurrencyType.Gold));
+            else lobby.WithdrawCastle();
+        }
+
+        /// <summary>버튼에 지금 누르면 할 일을 쓴다.</summary>
+        private void DrawButton()
+        {
+            context.PrepPanel.Show(isReady ? "준비 취소" : "준비");
         }
 
         /// <summary>남은 시간을 보이고, 성이 바뀌었으면 간격을 두고 짓는 모습을 보낸다.</summary>
@@ -278,6 +307,7 @@ namespace OnlineSystem
         private void TickPrep(float left)
         {
             lobbyUI.ShowStatus($"준비 {Mathf.CeilToInt(left)}초");
+            if (context.PrepPanel.isActiveAndEnabled) DrawButton();   // 남의 성을 구경하는 동안은 접혀 있다
             shareLeft -= Time.unscaledDeltaTime;
             if (isShared || shareLeft > 0f) return;
             isShared = true;
@@ -285,10 +315,20 @@ namespace OnlineSystem
             lobby.ShareCastle(Capture());
         }
 
-        /// <summary>성이 바뀌어 다시 보내야 한다고 적는다.</summary>
+        /// <summary>성이 바뀌면 준비를 풀고 다시 보내야 한다고 적는다.</summary>
         private void MarkChanged()
         {
             isShared = false;
+            SetReady(false);
+        }
+
+        /// <summary>낸 골드와 달라지면 준비를 푼다.</summary>
+        /// <param name="type">바뀐 재화</param>
+        /// <param name="oldValue">바뀌기 전</param>
+        /// <param name="newValue">바뀐 뒤</param>
+        private void HandleCurrencyChanged(ECurrencyType type, double oldValue, double newValue)
+        {
+            if (type == ECurrencyType.Gold) SetReady(false);
         }
 
         /// <summary>지금 내 성을 배치로 담는다.</summary>
@@ -298,24 +338,6 @@ namespace OnlineSystem
             CastleSnapshot mine = new CastleSnapshot { Name = context.PlayerName, Faction = context.Faction, Round = context.Record.Round };
             mine.Capture(context.Layout);
             return mine;
-        }
-
-        /// <summary>배치를 내고 상대를 기다린다, 그 전에 준비를 나가면 배치를 거둔다.</summary>
-        /// <param name="token">찾기를 멈출 토큰</param>
-        /// <returns>상대 배치</returns>
-        protected override async UniTask<CastleSnapshot> FindAsync(CancellationToken token)
-        {
-            lobby.SubmitCastle(Capture(), (int)context.Wallet.Get(ECurrencyType.Gold));
-            try
-            {
-                await UniTask.WaitUntil(() => lobby.OpponentCastle != null, cancellationToken: token);
-            }
-            catch (OperationCanceledException)
-            {
-                lobby.WithdrawCastle();
-                throw;
-            }
-            return lobby.OpponentCastle;
         }
     }
 

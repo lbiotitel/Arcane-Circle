@@ -37,7 +37,44 @@ MonoBehaviour:
   stars: []
   stats: []
   passives: []
-  abilities: []
+  abilities:
+  - trigger: 35
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 5
+    countBy: 0
+    maxTimes: 1
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 1
+    unitPick:
+      from: 2
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 0
+    isAmountBased: 0
+    effects:
+    - rid: 2707736526678130790
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -49,4 +86,17 @@ MonoBehaviour:
   reinforceGap: 10
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 2707736526678130790
+      type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        strength: 1
+        size: 0.4
+        max: 0

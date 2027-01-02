@@ -300,7 +300,7 @@ namespace RunSystem
             context.PartGold = context.Layout.GetRoundGold(outcome == EDuelOutcome.Win);
             if (outcome == EDuelOutcome.Lose) context.Wallet.Add(ECurrencyType.Gold, context.Map.LoseGold);
             context.Layout.Grow();
-            context.Layout.Evolve(context.Map.Fusions, context.Deck.DrawOf);
+            context.Layout.Evolve(context.Map.Fusions);
         }
 
         /// <summary>이번에 탈락한 사람에게 같은 순위를 주고, 한 명만 남으면 1위로 정한다.</summary>

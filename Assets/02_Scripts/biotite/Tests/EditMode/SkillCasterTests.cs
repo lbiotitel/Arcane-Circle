@@ -16,6 +16,7 @@ namespace Skills.Tests
 
         private readonly List<Object> created = new List<Object>();
         private Dummy self;
+        private VfxPool vfxPool;
         private SkillCaster caster;
 
         // 시전기를 만든다
@@ -23,14 +24,15 @@ namespace Skills.Tests
         public void SetUp()
         {
             self = new Dummy();
-            caster = new SkillCaster(self);
+            vfxPool = new VfxPool();
+            caster = new SkillCaster(self, vfxPool);
         }
 
         // 만든 오브젝트를 치운다
         [TearDown]
         public void TearDown()
         {
-            foreach (GameObject item in FindVfx()) Object.DestroyImmediate(item);
+            foreach (GameObject item in FindVfx(true)) Object.DestroyImmediate(item);
             foreach (Object item in created) Object.DestroyImmediate(item);
             created.Clear();
         }
@@ -101,6 +103,49 @@ namespace Skills.Tests
             Assert.AreEqual(0, FindVfx().Count);
         }
 
+        // 다른 병사가 다 쓴 VFX를 새로 만들지 않고 처음 방향으로 돌려 다시 쓴다
+        [Test]
+        public void ShowCast_AfterOtherCasterStops_ReusesVfx()
+        {
+            SkillData skill = NewSkill(false);
+            caster.ShowCast(skill);
+            GameObject first = FindVfx()[0];
+            first.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+            caster.Stop();
+            new SkillCaster(new Dummy(), vfxPool).ShowCast(skill);
+            Assert.AreEqual(1, FindVfx(true).Count);
+            Assert.AreSame(first, FindVfx()[0]);
+            Assert.AreEqual(skill.Vfx.Prefab.transform.rotation, first.transform.rotation);
+        }
+
+        // 같은 프리팹이라도 크기가 다른 스킬끼리는 VFX를 섞어 쓰지 않는다
+        [Test]
+        public void ShowCast_SamePrefabOtherScale_CreatesOwnSize()
+        {
+            const float LARGE = 2f;   // 큰 스킬의 크기 배율
+            SkillData small = NewSkill(false);
+            SkillData large = NewSkill(false);
+            SetField(large.Vfx, "prefab", small.Vfx.Prefab);
+            SetField(large.Vfx, "scale", LARGE);
+            caster.ShowCast(small);
+            caster.Stop();
+            caster.ShowCast(large);
+            Assert.AreEqual(Vector3.one * LARGE, FindVfx()[0].transform.localScale);
+            caster.Stop();
+            caster.ShowCast(small);
+            Assert.AreEqual(Vector3.one, FindVfx()[0].transform.localScale);
+        }
+
+        // 병사가 사라져 시전기를 정리하면 VFX를 없애지 않고 꺼서 돌려준다
+        [Test]
+        public void Dispose_WhileShowing_ReturnsVfx()
+        {
+            caster.ShowCast(NewSkill(true));
+            caster.Dispose();
+            Assert.AreEqual(0, FindVfx().Count);
+            Assert.AreEqual(1, FindVfx(true).Count);
+        }
+
         // VFX가 없는 스킬은 아무것도 내지 않는다
         [Test]
         public void ShowCast_NoVfx_ShowsNothing()
@@ -146,11 +191,12 @@ namespace Skills.Tests
             return skill;
         }
 
-        // 지금 켜져 있는 VFX를 모은다
-        private static List<GameObject> FindVfx()
+        // 지금 켜져 있는 VFX를 모은다, 보관함에서 쉬는 것도 셀 수 있다
+        private static List<GameObject> FindVfx(bool isCountingIdle = false)
         {
+            FindObjectsInactive inactive = isCountingIdle ? FindObjectsInactive.Include : FindObjectsInactive.Exclude;
             List<GameObject> found = new List<GameObject>();
-            foreach (ParticleSystem particle in Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None))
+            foreach (ParticleSystem particle in Object.FindObjectsByType<ParticleSystem>(inactive, FindObjectsSortMode.None))
                 if (particle.name == VFX_NAME + "Prefab(Clone)") found.Add(particle.gameObject);
             return found;
         }

@@ -126,15 +126,13 @@ namespace RunSystem
             return true;
         }
 
-        /// <summary>기물을 팔 때 받는 골드를 구한다 (놓아 둔 판마다 비싸지는 기물은 그만큼 더한다).</summary>
+        /// <summary>기물을 팔 때 받는 골드를 구한다.</summary>
         /// <param name="piece">기물</param>
-        /// <param name="growth">성장 횟수 (놓을 때 1)</param>
+        /// <param name="growth">쓰지 않는다, hoon의 RunBot·ScoreBot이 넘기지 않게 되면 지운다</param>
         /// <returns>골드 (소수점 버림)</returns>
         public static double GetSellPrice(PieceData piece, int growth = 1)
         {
-            double grown = 0d;
-            foreach (PassiveAbility passive in piece.Passives) foreach (PassiveEffect effect in passive.Effects) if (effect is SellPriceGrowthPassiveEffect sell) grown += sell.Gold * (growth - 1);
-            return Math.Floor(piece.Price * SELL_RATE + grown);
+            return Math.Floor(piece.Price * SELL_RATE);
         }
 
         /// <summary>성에 놓인 기물을 판다.</summary>
@@ -143,7 +141,7 @@ namespace RunSystem
         public bool TrySell(PlacedPart part)
         {
             if (part.Data.IsTower || !layout.TryRemove(part)) return false;
-            Earn(GetSellPrice(part.Data, part.Growth));
+            Earn(GetSellPrice(part.Data));
             return true;
         }
 
@@ -155,7 +153,7 @@ namespace RunSystem
             if (storageIndex < 0 || storageIndex >= layout.Storage.Count) return false;
             StoredPart stored = layout.Storage[storageIndex];
             if (stored.Data.IsTower || !layout.TryRemoveStored(storageIndex)) return false;
-            Earn(GetSellPrice(stored.Data, stored.Growth));
+            Earn(GetSellPrice(stored.Data));
             return true;
         }
 

@@ -15,6 +15,7 @@ MonoBehaviour:
   animator: {fileID: 22100000, guid: f1e34dc6f6e454349bb3a507a4535f3c, type: 2}
   icon: {fileID: -2088761564492840212, guid: 3a61f4be7b35296448ce0a8e4da33061, type: 3}
   scale: 1
+  fireOffset: {x: 0, y: 0.5, z: 0.6}
   type: 6
   move: 0
   attackLayer: 1
@@ -68,6 +69,8 @@ MonoBehaviour:
     resources: []
   statModifiers: []
   passives: []
+  traits: []
+  isSelfDestruct: 1
   skills:
   - {fileID: 11400000, guid: 5d06965bb49b8f543a726f76b0ed2396, type: 2}
   - {fileID: 11400000, guid: 658a1554174e16649975724683e9548e, type: 2}

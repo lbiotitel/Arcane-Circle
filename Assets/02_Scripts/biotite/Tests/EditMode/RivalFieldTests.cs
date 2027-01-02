@@ -53,12 +53,11 @@ namespace RunSystem.Tests
             Assert.AreSame(flyer, field.FindNearest(Vector3.zero, RADIUS, false, true));
         }
 
-        // 대지는 높이 뜬 병사를, 대공은 지상 병사를 고르지 않고 끌어내려진 병사는 대지만 고른다
+        // 대지는 높이 뜬 병사를, 대공은 지상 병사를 고르지 않는다
         [Test]
         public void Find_AttackLayer_PicksOnlyReachable()
         {
             const float FLY_TIME = 2f;    // 다 떠오르는 시간 (초)
-            const float PULL_TIME = 1f;   // 끌어내릴 시간 (초)
             Unit flyer = AddUnit(Vector3.right, true);
             UnitMover mover = new AirMover(flyer.transform, 0f);
             flyer.SetMover(mover);
@@ -66,9 +65,6 @@ namespace RunSystem.Tests
             Assert.IsNull(field.FindNearest(Vector3.zero, RADIUS, false, true, EAttackLayer.Ground));
             Assert.IsNull(field.FindAimed(EAim.Weakest, Vector3.zero, RADIUS, EAttackLayer.Ground));
             Assert.AreSame(flyer, field.FindNearest(Vector3.zero, RADIUS, false, true, EAttackLayer.Air));
-            mover.PullDown(PULL_TIME);
-            Assert.AreSame(flyer, field.FindNearest(Vector3.zero, RADIUS, false, true, EAttackLayer.Ground));
-            Assert.IsNull(field.FindNearest(Vector3.zero, RADIUS, false, true, EAttackLayer.Air));
         }
 
         // 위치를 모은 뒤 같은 프레임에 쓰러진 병사는 건너뛰고 다음으로 가까운 병사를 고른다
@@ -104,16 +100,6 @@ namespace RunSystem.Tests
             Assert.AreSame(marked, field.FindAimed(EAim.Weakest, Vector3.zero, RADIUS));
             Assert.AreSame(marked, field.FindAimed(EAim.None, Vector3.zero, RADIUS));
             Assert.IsNull(field.FindAimed(EAim.None, Vector3.zero, 1f));
-        }
-
-        // 맞은 병사 가까이의 다른 병사를 고르고, 반경 밖이면 고르지 않는다
-        [Test]
-        public void FindOther_NearHit_SkipsHitUnit()
-        {
-            Unit hit = AddUnit(Vector3.zero, false);
-            Unit other = AddUnit(Vector3.right * 2f, false);
-            Assert.AreSame(other, field.FindOther(hit, RADIUS));
-            Assert.IsNull(field.FindOther(hit, 1f));
         }
 
         // 체력이 찬 병사를 만들어 진영에 넣는다

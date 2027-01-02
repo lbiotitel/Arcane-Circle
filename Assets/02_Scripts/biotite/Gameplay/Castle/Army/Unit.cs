@@ -18,11 +18,11 @@ namespace CastleSystem
         private EffectBank effectBank;                         // 내보낸 기물의 효과를 꺼낼 은행
         public EffectAccount EffectAccount => effectBank.Of(Part);   // 내보낸 기물의 효과 통장
         public UnitData Data { get; private set; }             // 이 병사의 모습·스탯·공격
-        public PartBody OwnerBody { get; set; }              // 내보낸 기물의 몸 (약화·공포가 병사 피해에도 걸린다)
+        public PartBody OwnerBody { get; set; }              // 내보낸 기물의 몸 (그 속도만큼 병사도 빨라진다)
         public UnitArmy Army { get; set; }                     // 이 병사를 내보낸 부대, 시험에서는 비어 있을 수 있다
+        public double DamageRate => Stats.GetValue(EStatType.DamageDealt) * (Army != null ? Army.Rage : 1d);   // 주는 피해 배율 (병사의 상태이상 × 길어진 대결)
         public bool IsMain { get; private set; }               // 막사가 부대로 내보낸 병사인지
         public int Order { get; set; }                         // 부대에서 몇 번째로 섰는지 (0부터)
-        public IStatusTarget Striker => this;                  // 가시·반사는 병사 자신이 받는다
 
         public StatContainer BonusStats { get; private set; }  // 내보낸 막사가 주는 보너스, 없으면 null (바뀌면 다시 가져온다)
         public StatusHolder Status { get; } = new StatusHolder();
@@ -34,7 +34,7 @@ namespace CastleSystem
         protected override double DamageTakenRate => Stats.GetValue(EStatType.DamageTaken) * (isShot ? Stats.GetValue(EStatType.RangedTaken) : 1d);
 
         private UnitMover mover;
-        public override bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지 (끌어내려진 동안은 지상군)
+        public override bool IsAirborne => mover.IsAirborne;    // 떠 있는 공중군인지
         public override bool IsLow => mover.IsLow;              // 대지 공격이 닿는 높이인지
         public float Pace => (float)Stats.GetValue(EStatType.MoveSpeed) * ActionSpeed;   // 지금 걷거나 날아가는 속도 (m/초)
         public bool IsWalker => mover.IsWalker;              // 땅을 걷는 병사인지
@@ -43,6 +43,8 @@ namespace CastleSystem
         public bool IsLinedUp => !mover.IsHolding || mover.IsInLine;   // 줄 자리에 섰는지 (줄 서지 않는 병사면 항상 참)
 
         public float Size { get; private set; } = 1f;  // 크기 배율
+        private CapsuleCollider capsuleCollider;       // 맞는 몸, 시험에서는 비어 있을 수 있다
+        private float BodyRadius => capsuleCollider != null ? capsuleCollider.radius * transform.lossyScale.x : 0f;   // 지금 몸의 반지름 (m)
         public bool IsGiant => Data != null && Data.Type == EUnitType.Giant;   // 밀리지 않고 여럿에게 맞아도 흔들리지 않는 병사인지
 
         private UnitBrain brain;         // 지금 할 행동을 고른다
@@ -70,10 +72,6 @@ namespace CastleSystem
         public event Action<Unit> OnEvaded;                    // 공격을 피함
         public double Shield => Stats.GetValue(EStatType.Shield);   // 남은 보호막
         private bool isPierced;                                // 지금 맞는 것이 보호막을 무시하는지
-        private readonly HealDraft healDraft = new HealDraft();   // 이번 회복, 회복할 때마다 다시 적는다
-        private readonly HitDraft hitDraft = new HitDraft();   // 이번 피해, 맞을 때마다 다시 적는다
-        private bool isHit;               // 한 번이라도 맞았는지
-        public bool IsStandUsed { get; private set; }   // 쓰러질 피해를 이미 버텼는지
         private bool isGuardUsed;         // 옆 병사의 피해를 이미 대신 받았는지
         public bool CanGuard => !isGuardUsed && Stats.GetValue(EStatType.Guard) > 0d;   // 옆 병사가 쓰러질 피해를 대신 받을 수 있는지
         public Func<Unit, Unit> FindGuard { get; set; }   // 이 병사를 대신해 맞아 줄 옆 병사를 찾는 방법
@@ -105,6 +103,7 @@ namespace CastleSystem
         public void Init(Castle owner, ArmyDefence defence, EDuelSide ownerSide, PlacedPart part, UnitData data, StatContainer bonuses, RivalField rivals, bool isMain, float size, double strength, EffectBank effectBank, TriggerEventQueue triggerEventQueue)
         {
             this.defence = defence;
+            capsuleCollider = GetComponent<CapsuleCollider>();
             gameObject.layer = owner.gameObject.layer;
             TargetMask = owner.TargetMask;
             side = ownerSide;
@@ -119,7 +118,7 @@ namespace CastleSystem
             Size = size;
             Strength = strength;
             baseStrength = strength;
-            InitStats(data.Stats);
+            InitStats(data.Stats, owner.VfxPool);
             statusStats = new StatusStatApplier(Status, Stats);
             Boosts.OnChanged += HandleBoostsChanged;
             Status.OnChanged += HandleStatusChanged;
@@ -340,13 +339,6 @@ namespace CastleSystem
             attacker.AddStrike(multiplier);
         }
 
-        /// <summary>정해진 시간 동안 땅으로 끌어내려 지상군으로 다룬다 (끝나면 다시 떠오른다).</summary>
-        /// <param name="seconds">끌어내릴 시간 (초)</param>
-        public void PullDown(float seconds)
-        {
-            mover.PullDown(seconds);
-        }
-
         /// <summary>자폭한 병사가 스스로 쓰러진다.</summary>
         public void Perish()
         {
@@ -357,7 +349,7 @@ namespace CastleSystem
 
         #region 체력과 상태이상
 
-        /// <summary>준 피해만큼 패시브가 있으면 자기 체력을 회복한다.</summary>
+        /// <summary>흡혈 스탯이 있으면 준 피해만큼 자기 체력을 회복한다.</summary>
         /// <param name="amount">준 피해</param>
         public void Leech(double amount)
         {
@@ -370,9 +362,7 @@ namespace CastleSystem
         public void Heal(double amount)
         {
             if (IsDead) return;
-            healDraft.Reset(this);
-            EffectAccount.ModifyHeal(healDraft);
-            amount *= Stats.GetValue(EStatType.HealTaken) * Math.Max(0d, 1d - healDraft.Cut);
+            amount *= Stats.GetValue(EStatType.HealTaken);
             Stats.Increase(EStatType.Hp, Math.Min(MaxHp - Hp, amount));
         }
 
@@ -386,6 +376,15 @@ namespace CastleSystem
             base.TakeDamage(context);
             isShot = false;
             isPierced = false;
+        }
+
+        /// <summary>몸의 가장자리가 반경 안인지 확인한다.</summary>
+        /// <param name="point">중심 자리</param>
+        /// <param name="radius">반경 (m)</param>
+        /// <returns>닿는지</returns>
+        public override bool IsWithin(Vector3 point, float radius)
+        {
+            return GetFlatDistance(point, Position) <= radius + BodyRadius;
         }
 
         /// <summary>기물들의 반사 확률이 되면 적 병사의 공격을 막고 그 피해를 돌려준다 (돌려준 피해는 다시 반사하지 않는다).</summary>
@@ -407,7 +406,7 @@ namespace CastleSystem
             Receive(DamageContext.Fixed(amount, null), LoseHp);
         }
 
-        /// <summary>나온 직후 보호·회피·버티기를 따진 뒤 남은 피해를 받는다.</summary>
+        /// <summary>나온 직후 보호와 회피, 피해 한도를 따진 뒤 남은 피해를 받는다.</summary>
         /// <param name="amount">받은 피해</param>
         protected override void ApplyDamage(double amount)
         {
@@ -417,19 +416,8 @@ namespace CastleSystem
                 OnEvaded?.Invoke(this);
                 return;
             }
-            hitDraft.Reset(this);
-            hitDraft.IsFirst = !isHit;
-            isHit = true;
-            EffectAccount.ModifyHit(hitDraft);
-            if (hitDraft.IsBlocked) return;
-            amount *= hitDraft.Rate;
             if (defence != null && defence.DamageCap > 0d) amount = Math.Min(amount, defence.DamageCap);
             double shield = isPierced ? 0d : Shield;
-            if (!IsStandUsed && hitDraft.IsSurviving && amount - shield >= Hp)
-            {
-                IsStandUsed = true;
-                amount = shield + Math.Max(0d, Hp - 1d);
-            }
             Unit guard = amount - shield >= Hp ? FindGuard?.Invoke(this) : null;
             if (guard != null)
             {
@@ -460,7 +448,7 @@ namespace CastleSystem
 
         /// <summary>보호막을 잃는다.</summary>
         /// <param name="amount">잃을 양</param>
-        public void LoseShield(double amount)
+        private void LoseShield(double amount)
         {
             Stats.Decrease(EStatType.Shield, amount);
         }

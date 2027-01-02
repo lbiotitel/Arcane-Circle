@@ -18,7 +18,7 @@ MonoBehaviour:
   grade: 0
   icon: {fileID: 0}
   ability:
-    trigger: 43
+    trigger: 3
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
@@ -36,7 +36,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -55,7 +54,7 @@ MonoBehaviour:
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278369732104462
+    - rid: 2707736526678130973
   skillDamage: 1
   vfx: {fileID: 0}
   castSfxKey: 
@@ -63,13 +62,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278369732104462
+    - rid: 2707736526678130973
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0

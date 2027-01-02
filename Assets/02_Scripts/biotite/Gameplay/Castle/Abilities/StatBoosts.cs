@@ -42,7 +42,7 @@ namespace CastleSystem
         {
             if (max > 0d) stat = new StatModifier(stat.Type, stat.ModType, Math.Min(stat.Value, max - SumOf(source)));
             if (stat.Value == 0d) return;
-            DuelBoost same = duration > 0f ? null : duelBoosts.Find(other => other.Source == source && other.Stat.Type == stat.Type && other.Stat.ModType == stat.ModType && float.IsPositiveInfinity(other.Remaining));
+            DuelBoost same = duration > 0f || stat.ModType == EStatModType.PercentMult ? null : duelBoosts.Find(other => other.Source == source && other.Stat.Type == stat.Type && other.Stat.ModType == stat.ModType && float.IsPositiveInfinity(other.Remaining));
             if (same != null) same.Stat = new StatModifier(stat.Type, stat.ModType, same.Stat.Value + stat.Value);
             else duelBoosts.Add(new DuelBoost { Stat = stat, Remaining = duration > 0f ? duration : float.PositiveInfinity, Source = source, Receiver = receiver });
             OnChanged?.Invoke();
@@ -70,20 +70,12 @@ namespace CastleSystem
             foreach (DuelBoost boost in duelBoosts) result.Add(boost.Stat);
         }
 
-        /// <summary>기물 몸이 쓰는 강화만 덧붙인다 (병사만 받는 것은 뺀다).</summary>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void AppendPieceTo(List<StatModifier> result)
+        /// <summary>지금 걸린 강화와 막사에서 그것을 쓰는 쪽을 차례로 꺼낸다.</summary>
+        /// <returns>강화와 쓰는 쪽, 게임이 끝날 때까지 남는 것은 기물 몫이다</returns>
+        public IEnumerable<(StatModifier stat, EStatReceiver receiver)> Collect()
         {
-            result.AddRange(runBoosts);
-            foreach (DuelBoost boost in duelBoosts) if (boost.Receiver != EStatReceiver.Unit) result.Add(boost.Stat);
-        }
-
-        /// <summary>막사의 병사가 쓰는 강화만 덧붙인다 (기물이 받은 것 중 건물 몸에만 쓰는 것은 뺀다).</summary>
-        /// <param name="result">스탯을 담을 목록 (비우지 않고 덧붙인다)</param>
-        public void AppendUnitTo(List<StatModifier> result)
-        {
-            foreach (StatModifier boost in runBoosts) if (!StatRoute.StaysOnPiece(boost.Type)) result.Add(boost);
-            foreach (DuelBoost boost in duelBoosts) if (boost.Receiver != EStatReceiver.Piece || !StatRoute.StaysOnPiece(boost.Stat.Type)) result.Add(boost.Stat);
+            foreach (StatModifier boost in runBoosts) yield return (boost, EStatReceiver.Piece);
+            foreach (DuelBoost boost in duelBoosts) yield return (boost.Stat, boost.Receiver);
         }
 
         /// <summary>같은 효과가 지금까지 쌓은 값을 구한다.</summary>

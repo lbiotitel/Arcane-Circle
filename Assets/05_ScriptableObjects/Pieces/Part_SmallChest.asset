@@ -28,37 +28,14 @@ MonoBehaviour:
   - {x: 0, y: 0}
   stars: []
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278118620168825
+  passives: []
   abilities: []
-  roundGold: 0
+  roundGold: 1
   goldEvery: 1
-  isGoldOnWin: 0
+  isGoldOnWin: 1
   isShopExcluded: 0
   levelModels:
   - {fileID: 7635402919355180346, guid: b4d0dd1130d3a4d4a902921b4120fbcc, type: 3}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278118620168825
-      type: {class: TransformPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        rounds: 3
-        result: {fileID: 0}
-        randomGrade: 1
+    RefIds: []

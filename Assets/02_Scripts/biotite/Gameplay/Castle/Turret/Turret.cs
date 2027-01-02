@@ -15,22 +15,19 @@ namespace CastleSystem
         private const string MODEL_MUZZLE = "Muzzle";   // 머리 아래 포구 자식 이름
         private const double AIR_DAMAGE_BONUS = 0.5d;   // 떠 있는 공중군에게 주는 피해 증가
         private const float EXTRA_INTERVAL = 0.1f;      // 능력으로 이어 쏘는 간격 (초)
-        private const float SPLIT_RADIUS = 4f;          // 함께 맞힐 다른 병사를 찾는 거리 (m)
 
         private readonly Transform head;        // 적을 향해 도는 머리
         private readonly Transform muzzle;      // 투사체가 나가는 곳
         private readonly TurretMotion motion;   // 발사 동작, 동작이 없는 모형이면 null
 
         private readonly PartBody body;          // 이 포탑을 단 기물의 몸
-        public IStatusTarget Striker => body;    // 포탑은 가시·반사를 받지 않는다
         private readonly TurretPieceData piece;
         private readonly Castle castle;            // 우리 성
         private readonly TriggerEventQueue triggerEventQueue;  // 쏜 것을 알릴 사건 줄
         private readonly CastleController castleController;   // 우리 병사가 노리는 적을 볼 성
         private readonly IReadOnlyList<Entity> hostiles;   // 상대 진영 전투원
 
-        private readonly List<StatModifier> bonuses = new List<StatModifier>();
-        private readonly object statSource = new object();   // 기물 스탯·패시브·성 성장분 수정자의 출처
+        private readonly object statSource = new object();   // 기물 스탯·강화 수정자의 출처
         private float attackRate;                // 지금 초당 공격 횟수
         private bool isFiring;                   // 싸우는 중인지
 
@@ -41,7 +38,6 @@ namespace CastleSystem
         private int shots;              // 이번 대결에서 쏜 횟수
         private float lastShotTime = float.NegativeInfinity;   // 마지막으로 쏜 시각 (쉬었는지 볼 때)
         private int sureCrits;          // 남은 확정 치명타
-        private int sinceCritical;      // 마지막 치명타 뒤로 쏜 횟수
         private double rushRate = 1d;   // 마지막 공격에 효과가 적은 속도 배율
         private ITargetable lastTarget;   // 직전에 쏜 대상
         private int streak;               // 같은 대상을 이어 쏜 횟수
@@ -74,7 +70,7 @@ namespace CastleSystem
             head = body.Model.Find(MODEL_HEAD);
             muzzle = head.Find(MODEL_MUZZLE);
             motion = body.Model.GetComponentInChildren<TurretMotion>();
-            Caster = new SkillCaster(this);
+            Caster = new SkillCaster(this, castle.VfxPool);
             Caster.SetBasicAttack(piece.Attack);
             Caster.BuildIfDirty();
         }
@@ -108,7 +104,6 @@ namespace CastleSystem
             shots = 0;
             lastShotTime = float.NegativeInfinity;
             sureCrits = 0;
-            sinceCritical = 0;
             rushRate = 1d;
             lastTarget = null;
             streak = 0;
@@ -118,21 +113,11 @@ namespace CastleSystem
 
         #region 스탯
 
-        /// <summary>기물 스탯·강화·이웃 보너스를 다시 건다.</summary>
+        /// <summary>통장이 나눠 둔 포탑 몫을 다시 건다.</summary>
         public void RefreshStats()
         {
-            CollectBonuses();
             Stats.RemoveModifier(statSource);
-            foreach (StatModifier stat in bonuses) Stats.AddModifier(stat, statSource);
-        }
-
-        /// <summary>기물 스탯·강화·받은 이웃 보너스 가운데 포탑에 쓰이는 것을 모은다.</summary>
-        private void CollectBonuses()
-        {
-            bonuses.Clear();
-            body.EffectAccount.AppendOwnStats(bonuses);
-            body.EffectAccount.AppendPieceStats(bonuses);
-            bonuses.RemoveAll(stat => StatRoute.StaysOnPiece(stat.Type));
+            foreach (StatModifier stat in body.EffectAccount.ActionStats) Stats.AddModifier(stat, statSource);
         }
 
         /// <summary>실제로 쏘는 스탯을 돌려준다.</summary>
@@ -154,11 +139,7 @@ namespace CastleSystem
             attackRate = (float)Stats.GetValue(EStatType.AttackSpeed) * speedRate;
             Caster.Tick(deltaTime, speedRate);
             extraWait -= deltaTime;
-            if (!CanShoot())
-            {
-                if (isFiring) Caster.StopBeams();   // 싸우지 않을 때는 받은 대로 보여 주는 빔일 수 있다
-                return;
-            }
+            if (!isFiring) return;
             ITargetable target = FindTarget();
             if (target == null) return;
             Face(Caster.BeamPoint ?? target.Position);
@@ -191,27 +172,13 @@ namespace CastleSystem
         /// <param name="multiplier">피해 배율</param>
         public void Activate(int count, double multiplier)
         {
-            ITargetable target = IsBlocked() ? null : FindTarget();
+            ITargetable target = FindTarget();
             if (target == null) return;
             for (int i = 0; i < count; i++)
             {
                 extraShots.Enqueue(multiplier);
                 triggerEventQueue.Enqueue(new TriggerEvent(ETrigger.Fired, castle.Side, Part, target.Position));
             }
-        }
-
-        /// <summary>쏠 수 있는 상태인지 확인한다.</summary>
-        /// <returns>쏠 수 있는지</returns>
-        private bool CanShoot()
-        {
-            return isFiring && !IsBlocked();
-        }
-
-        /// <summary>기절하거나 발사를 멈추는 효과를 받았는지 확인한다.</summary>
-        /// <returns>막혔는지</returns>
-        private bool IsBlocked()
-        {
-            return Part.PartDuelState.Status.HasFlag(EStatusFlag.StopsAction) || body.EffectAccount.Get(EStatType.HoldsFire) > 0d;
         }
 
         #endregion
@@ -222,11 +189,9 @@ namespace CastleSystem
         /// <param name="target">쏠 대상</param>
         private void PrepareShot(ITargetable target)
         {
-            attackDraft.Reset(target, Position, Stats, castleController.Castle.Hp, castleController.Castle.MaxHp, shots + 1);
+            attackDraft.Reset(target, castleController.Castle.Hp, castleController.Castle.MaxHp, shots + 1);
             attackDraft.Idle = Time.time - lastShotTime;
             attackDraft.Streak = target == lastTarget ? streak + 1 : 0;
-            attackDraft.SinceCritical = sinceCritical;
-            attackDraft.SpeedRate = body.EffectAccount.Speed;
             Castle hostile = Castle.Find(hostiles);
             if (hostile != null && hostile.MaxHp > 0d) attackDraft.FortLoss = 1d - hostile.Hp / hostile.MaxHp;
             attackDraft.IsAllyTarget = body.EffectAccount.Aim.HasFlag(EAim.WithUnits) && target is Unit && IsAllyTarget(target);
@@ -234,17 +199,12 @@ namespace CastleSystem
             body.EffectAccount.ModifyAttack(attackDraft);
         }
 
-        /// <summary>적힌 대로 한 번 공격한다: 빗나가지 않으면 피해 배율과 치명타를 정해 발 수만큼 쏜다.</summary>
+        /// <summary>적힌 대로 한 번 공격한다: 피해 배율과 치명타를 정해 쏜다.</summary>
         /// <param name="multiplier">피해 배율</param>
         /// <param name="isExtra">능력으로 더 쏘는 공격인지</param>
         private void Shoot(double multiplier, bool isExtra)
         {
             ITargetable target = attackDraft.Target;
-            if (Part.PartDuelState.Status.HasFlag(EStatusFlag.Misses))
-            {
-                if (!isExtra) Caster.SkipBasicAttack();
-                return;
-            }
             bool isCritical = RollCritical();
             multiplier *= GetMultiplier(isCritical);
             shots++;
@@ -254,11 +214,8 @@ namespace CastleSystem
             double critChance = isCritical ? 1d : 0d;
             if (isExtra) Caster.FireExtra(target, multiplier, critChance);
             else Caster.TryBasicAttack(target.Position, target, multiplier, critChance);
-            for (int i = attackDraft.Pellets; i > 1; i--) Caster.FireExtra(target, multiplier, critChance);
-            if (attackDraft.IsSplit) FireSplit(target, multiplier, critChance);
             PlayMotion();
             if (isCritical && sureCrits > 0) sureCrits--;
-            sinceCritical = isCritical ? 0 : sinceCritical + 1;
             rushRate = attackDraft.Get(EStatType.ActionSpeed, 1d);
         }
 
@@ -270,17 +227,6 @@ namespace CastleSystem
             Caster.FireExtra(target, 0d);
             PlayMotion();
         }
-
-        /// <summary>쏜 병사 가까이 있는 다른 병사에게도 같은 피해로 한 발 쏜다.</summary>
-        /// <param name="target">쏜 대상</param>
-        /// <param name="multiplier">피해 배율</param>
-        /// <param name="critChance">크리티컬 확률</param>
-        private void FireSplit(ITargetable target, double multiplier, double critChance)
-        {
-            Unit other = target is Unit hit ? castleController.Army.HostileField.FindOther(hit, SPLIT_RADIUS) : null;
-            if (other != null) Caster.FireExtra(other, multiplier, critChance);
-        }
-
 
         /// <summary>모형에 발사 동작이 있으면 연발 수와 지금 공격 속도에 맞춰 움직인다.</summary>
         private void PlayMotion()

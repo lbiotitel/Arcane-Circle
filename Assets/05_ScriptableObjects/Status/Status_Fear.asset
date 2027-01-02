@@ -25,12 +25,11 @@ MonoBehaviour:
   cooldown: 0
   isDamageOverTime: 0
   damageKind: 0
+  dotDamage: 0
+  isHpRatio: 0
   takenStat: 0
   modifiers:
   - type: 38
     modType: 2
     value: -0.2
   flags: 0
-  hasCombo: 1
-  comboWith: 4
-  comboDamageRate: 1.5

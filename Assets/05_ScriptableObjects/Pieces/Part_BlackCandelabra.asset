@@ -34,44 +34,6 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 30
-    isForReinforced: 0
-    triggerSide: 0
-    triggerArea: 5
-    triggerKinds: 
-    triggerTags: 
-    isStatusFiltered: 0
-    triggerStatus: 0
-    every: 6
-    countBy: 0
-    maxTimes: 0
-    limitBy: 0
-    condition:
-      check: 0
-      value: 0
-      unitData: {fileID: 0}
-      unitName: 
-      chance: 0
-      chancePerNeighbor: 0
-      goldCost: 0
-    delay: 0
-    repeats: 0
-    targetArea: 0
-    targetKinds: 01000000
-    targetTags: 
-    isSingleTarget: 0
-    isSourceTargeted: 0
-    isUnitTargeted: 0
-    unitPick:
-      from: 0
-      radius: 0
-      order: 0
-      count: 0
-      share: 0
-    isQuiet: 0
-    isAmountBased: 0
-    effects:
-    - rid: 5861278334631281079
   - trigger: 16
     isForReinforced: 0
     triggerSide: 0
@@ -90,7 +52,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -109,7 +70,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281080
+    - rid: 2707736526678130881
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -119,31 +80,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281079
+    - rid: 2707736526678130881
       type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
         count: 1
         damageMultiplier: 1
-        stagger: 0
-    - rid: 5861278334631281080
-      type: {class: ActNowEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        count: 1
-        damageMultiplier: 1
-        stagger: 0

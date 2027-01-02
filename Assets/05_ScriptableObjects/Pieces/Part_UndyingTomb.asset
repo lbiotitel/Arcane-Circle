@@ -35,7 +35,7 @@ MonoBehaviour:
   stats: []
   passives: []
   abilities:
-  - trigger: 30
+  - trigger: 16
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
@@ -48,12 +48,11 @@ MonoBehaviour:
     maxTimes: 0
     limitBy: 0
     condition:
-      check: 0
+      check: 18
       value: 0
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -72,8 +71,8 @@ MonoBehaviour:
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281174
-  - trigger: 30
+    - rid: 2707736526678130938
+  - trigger: 3
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 5
@@ -81,7 +80,7 @@ MonoBehaviour:
     triggerTags: 
     isStatusFiltered: 0
     triggerStatus: 0
-    every: 1
+    every: 8
     countBy: 0
     maxTimes: 6
     limitBy: 0
@@ -90,13 +89,12 @@ MonoBehaviour:
       value: 0
       unitData: {fileID: 0}
       unitName: 
-      chance: 0.2
-      chancePerNeighbor: 0
+      chance: 0
       goldCost: 0
     delay: 0
     repeats: 0
-    targetArea: 4
-    targetKinds: 
+    targetArea: 5
+    targetKinds: 08000000
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
@@ -107,10 +105,10 @@ MonoBehaviour:
       order: 0
       count: 0
       share: 0
-    isQuiet: 1
+    isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281175
+    - rid: 2707736526678130939
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -123,13 +121,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281174
+    - rid: 2707736526678130938
       type: {class: GrowUnitEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -137,18 +134,17 @@ MonoBehaviour:
         strength: 0.5
         size: 0.1
         max: 1.5
-    - rid: 5861278334631281175
+    - rid: 2707736526678130939
       type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        mode: 2
+        mode: 3
         unitData: {fileID: 0}
         unitName: 
         count: 1

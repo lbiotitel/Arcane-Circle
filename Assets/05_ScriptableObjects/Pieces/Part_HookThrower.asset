@@ -50,7 +50,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -69,8 +68,8 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281153
-  - trigger: 4
+    - rid: 2707736526678130922
+  - trigger: 0
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
@@ -83,12 +82,11 @@ MonoBehaviour:
     maxTimes: 0
     limitBy: 0
     condition:
-      check: 9
+      check: 0
       value: 0
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -107,7 +105,7 @@ MonoBehaviour:
     isQuiet: 1
     isAmountBased: 0
     effects:
-    - rid: 5861278334631281154
+    - rid: 2707736526678130923
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -139,28 +137,34 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278334631281153
+    - rid: 2707736526678130922
       type: {class: PushEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
         distance: -4
         isDash: 0
-    - rid: 5861278334631281154
-      type: {class: PullDownEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526678130923
+      type: {class: GrantModifierEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        seconds: 3
+        modifier:
+          condition: 16
+          status: 0
+          count: 1
+          stat:
+            type: 7
+            modType: 1
+            value: 0.5
+          max: 0

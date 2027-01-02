@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 포탑을 기다리지 않고 쏘게 한다
+    // 기물이나 고른 병사를 기다리지 않고 행동하게 한다
     [Serializable]
     public class ActNowEffect : TriggerEffect
     {
@@ -14,11 +14,15 @@ namespace CastleSystem
 
         public override bool IsTargetShown => true;
 
-        /// <summary>대상 기물을 즉시 발동시킨다.</summary>
+        /// <summary>대상 기물을 즉시 발동시키고, 병사를 골랐으면 그 병사만 더 때리게 한다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            foreach (PartBody target in context.Targets) target.Activate(count, damageMultiplier);
+            foreach (IEffectTarget receiver in context.Receivers)
+            {
+                if (receiver is PartBody body) body.Activate(count, damageMultiplier);
+                else if (receiver is Unit unit) for (int i = 0; i < count; i++) unit.AddStrike(damageMultiplier);
+            }
         }
 
         /// <summary>횟수와 피해 배율을 쓴다 (배율은 그대로 쓴다).</summary>

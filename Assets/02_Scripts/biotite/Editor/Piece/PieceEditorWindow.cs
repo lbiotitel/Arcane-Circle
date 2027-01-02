@@ -50,7 +50,7 @@ namespace PieceEditor
         private static readonly HashSet<string> handledFields = new HashSet<string>      // 따로 그리거나 기물에 쓰지 않는 필드
         {
             "m_Script", "id", "displayName", "price", "faction", "kind", "tags", "icon", "color", "shape", "stars",
-            "grade", "description", "prefab", "passives",
+            "grade", "description", "prefab",
         };
 
         private readonly List<PieceData> pieces = new List<PieceData>();
@@ -288,7 +288,7 @@ namespace PieceEditor
             if (serialized.ApplyModifiedProperties()) CountIds();
         }
 
-        /// <summary>공격력·병사 수·스탯·능력·패시브 값을 표로 그린다.</summary>
+        /// <summary>공격력·병사 수·스탯·능력 값을 표로 그린다.</summary>
         private void DrawValueTable()
         {
             EditorGUILayout.Space();
@@ -303,7 +303,6 @@ namespace PieceEditor
             if (selected is BarracksPieceData { UnitData: UnitData unitData }) foreach (StatModifier stat in unitData.StatModifiers) EditorGUILayout.LabelField($"병사 {EquipmentText.Line(stat)}", EditorStyles.wordWrappedLabel);
             foreach (StatModifier stat in selected.Stats) EditorGUILayout.LabelField(EquipmentText.Line(stat), EditorStyles.wordWrappedLabel);
             foreach (TriggerAbility ability in selected.AllAbilities) EditorGUILayout.LabelField($"능력: {AbilityText.Line(ability)}", EditorStyles.wordWrappedLabel);
-            foreach (PassiveAbility passive in selected.AllPassives) foreach (PassiveEffect effect in passive.Effects) if (effect != null) EditorGUILayout.LabelField($"{passive.Header()}: {passive.Describe(effect, 1d)}", EditorStyles.wordWrappedLabel);
         }
 
         /// <summary>표 한 줄을 그린다.</summary>
@@ -327,7 +326,6 @@ namespace PieceEditor
             DrawShape();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("효과", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(serialized.FindProperty("passives"), new GUIContent("패시브 (늘 걸려 있음)"));
             SerializedProperty property = serialized.GetIterator();
             for (bool enter = true; property.NextVisible(enter); enter = false)
             {

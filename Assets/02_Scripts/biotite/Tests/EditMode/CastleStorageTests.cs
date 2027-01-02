@@ -52,12 +52,12 @@ namespace RunSystem.Tests
             Assert.AreEqual(expected, layout.Board.IsOffDeck(piece, new Vector2Int(x, y), 0));
         }
 
-        // 2판마다 골드를 주는 기물은 패시브가 없어도 둘째·넷째 판에 준다
+        // 2판마다 골드를 주는 기물은 판마다 쌓이는 강화가 없어도 둘째·넷째 판에 준다
         [Test]
         public void GetRoundGold_EveryTwoRounds_PaysOnSecondAndFourth()
         {
             SerializedObject serialized = new SerializedObject(piece);
-            serialized.FindProperty("passives").arraySize = 0;
+            serialized.FindProperty("abilities").arraySize = 0;
             serialized.FindProperty("roundGold").floatValue = 1f;
             serialized.FindProperty("goldEvery").intValue = 2;
             serialized.ApplyModifiedPropertiesWithoutUndo();
@@ -93,16 +93,16 @@ namespace RunSystem.Tests
             return layout.Board.GetTopAt(cell);
         }
 
-        // 종류와 성장형 패시브만 정한 기물을 만든다
+        // 종류와 판마다 쌓이는 강화만 정한 기물을 만든다
         private static PieceData CreatePiece(EPieceKind kind)
         {
             PieceData data = ScriptableObject.CreateInstance<PieceData>();
             SerializedObject serialized = new SerializedObject(data);
             serialized.FindProperty("kind").intValue = (int)kind;
-            serialized.FindProperty("passives").arraySize = 1;
-            SerializedProperty effects = serialized.FindProperty("passives").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
+            serialized.FindProperty("abilities").arraySize = 1;
+            SerializedProperty effects = serialized.FindProperty("abilities").GetArrayElementAtIndex(0).FindPropertyRelative("effects");
             effects.arraySize = 1;
-            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatPassiveEffect();
+            effects.GetArrayElementAtIndex(0).managedReferenceValue = new StatBoostEffect();
             effects.GetArrayElementAtIndex(0).FindPropertyRelative("isGrowing").boolValue = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return data;

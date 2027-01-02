@@ -34,24 +34,7 @@ MonoBehaviour:
   - {x: 1, y: 1}
   stars: []
   stats: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278146661711971
+  passives: []
   abilities:
   - trigger: 0
     isForReinforced: 0
@@ -71,7 +54,43 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
+      goldCost: 0
+    delay: 0
+    repeats: 0
+    targetArea: 4
+    targetKinds: 
+    targetTags: 
+    isSingleTarget: 0
+    isSourceTargeted: 0
+    isUnitTargeted: 0
+    unitPick:
+      from: 0
+      radius: 0
+      order: 0
+      count: 0
+      share: 0
+    isQuiet: 1
+    isAmountBased: 0
+    effects:
+    - rid: 2707736526678130752
+  - trigger: 0
+    isForReinforced: 0
+    triggerSide: 0
+    triggerArea: 4
+    triggerKinds: 
+    triggerTags: 
+    isStatusFiltered: 0
+    triggerStatus: 0
+    every: 1
+    countBy: 0
+    maxTimes: 0
+    limitBy: 0
+    condition:
+      check: 0
+      value: 0
+      unitData: {fileID: 0}
+      unitName: 
+      chance: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -102,13 +121,32 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2707736526678130752
+      type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
+      data:
+        per:
+          source: 0
+          kind: 0
+          status: 0
+          nameKey: 
+          unit: 0
+          max: 0
+        stat:
+          type: 57
+          modType: 0
+          value: 1
+        duration: 0
+        isWholeRun: 0
+        max: 0
+        receiver: 0
+        isGrowing: 0
+        isPowerIgnored: 1
     - rid: 5861278098295095617
       type: {class: DiceEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -140,7 +178,6 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -152,7 +189,6 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -166,13 +202,13 @@ MonoBehaviour:
         max: 0
         receiver: 0
         isGrowing: 0
+        isPowerIgnored: 0
     - rid: 5861278098295095621
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -186,13 +222,13 @@ MonoBehaviour:
         max: 0
         receiver: 0
         isGrowing: 0
+        isPowerIgnored: 0
     - rid: 5861278098295095622
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -206,13 +242,13 @@ MonoBehaviour:
         max: 0
         receiver: 0
         isGrowing: 0
+        isPowerIgnored: 0
     - rid: 5861278098295095623
       type: {class: StatBoostEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
@@ -226,24 +262,13 @@ MonoBehaviour:
         max: 0
         receiver: 0
         isGrowing: 0
-    - rid: 5861278146661711971
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 57
-          modType: 0
-          value: 1
-        receiver: 0
-        isPowerIgnored: 1
-        isGrowing: 0
-        condition: 0
+        isPowerIgnored: 0
     - rid: 5861278334631281380
       type: {class: BlastEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0

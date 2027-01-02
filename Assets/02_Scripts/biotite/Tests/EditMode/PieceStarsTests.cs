@@ -126,10 +126,9 @@ namespace RunSystem.Tests
             return new List<Vector2Int> { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
         }
 
-        // 패시브나 능력의 범위가 별 칸인지 본다
+        // 능력의 범위가 별 칸인지 본다
         internal static bool UsesStar(PieceData piece)
         {
-            foreach (PassiveAbility passive in piece.Passives) if (passive.Area == ENeighborArea.Star) return true;
             foreach (TriggerAbility ability in piece.Abilities) if (ability.TriggerArea == ENeighborArea.Star || ability.TargetArea == ENeighborArea.Star) return true;
             return false;
         }

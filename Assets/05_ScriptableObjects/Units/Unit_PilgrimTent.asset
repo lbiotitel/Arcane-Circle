@@ -68,38 +68,10 @@ MonoBehaviour:
       parent: 0
     resources: []
   statModifiers: []
-  passives:
-  - area: 4
-    kinds: 
-    tags: 
-    grades: 
-    nameKey: 
-    isDuplicatesOnly: 0
-    isPriciestOnly: 0
-    per:
-      source: 0
-      kind: 0
-      tag: 0
-      status: 0
-      nameKey: 
-      unit: 0
-      max: 0
-    effects:
-    - rid: 5861278367140282740
+  traits: []
+  isSelfDestruct: 0
   skills:
-  - {fileID: 11400000, guid: 9ba147e9b3eeed54ba0be6acb15582ad, type: 2}
   - {fileID: 11400000, guid: 57a938a3899c61d45aeb9010f3dfb348, type: 2}
   references:
     version: 2
-    RefIds:
-    - rid: 5861278367140282740
-      type: {class: StatPassiveEffect, ns: CastleSystem, asm: Game}
-      data:
-        stat:
-          type: 62
-          modType: 0
-          value: 1
-        receiver: 0
-        isPowerIgnored: 1
-        isGrowing: 0
-        condition: 0
+    RefIds: []

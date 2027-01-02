@@ -16,14 +16,16 @@ namespace CastleSystem
         public SkillData Skill { get; }   // 능력을 담은 병사 스킬 (모습과 소리), 기물 능력이면 null
         public DuelTeam Team { get; }      // 능력을 가진 쪽
         public PlacedPart Owner { get; }   // 능력을 가진 기물, 칙령이면 null
-        public double Scale { get; }       // 수치 배율
+        public double Scale => Owner != null ? Account.Power : 1d;   // 수치 배율, 대결을 시작하며 오를 수 있어 낼 때 읽는다
+        public EStartStep StartStep { get; }   // 대결 시작 능력을 내는 차례
+        private EffectAccount Account => Team.Layout.EffectBank.Of(Owner);   // 능력을 가진 기물의 효과 통장
 
-        private readonly float every;   // 발동에 필요한 사건 수나 양, 시간
-        private double count;           // 마지막 발동 뒤 쌓인 사건 수나 양, 시간
+        private float Every => Ability.EveryFor(Owner != null ? Account : null);   // 발동에 필요한 사건 수나 시간
+        private double count;           // 마지막 발동 뒤 쌓인 사건 수나 시간
         private readonly Dictionary<object, double> separateCounts = new Dictionary<object, double>();   // 병사나 대상마다 따로 세는 능력이 쌓은 수
         private float chainReady;       // 연쇄로 다시 발동할 수 있는 시각
 
-        private const int BLASTS_PER_SECOND = 5;   // 병사가 쓰러지며 터지는 폭발이 1초에 터질 수 있는 수
+        private const int BLASTS_PER_SECOND = 5;   // 다른 병사가 쓰러질 때 기물이 내는 폭발이 1초에 터질 수 있는 수
         private readonly bool isBlastLimited;      // 그 제한을 받는지
         private float blastStart = float.NegativeInfinity;   // 폭발을 세기 시작한 시각
         private int blasts;                        // 그 뒤 터진 수
@@ -35,7 +37,6 @@ namespace CastleSystem
         private readonly HashSet<PlacedPart> closedSquads = new HashSet<PlacedPart>();   // 이 능력이 붙지 못하는 막사, 한 분대에 붙는 수를 넘었다
 
         public bool IsShown => Owner != null && !Ability.IsQuiet;   // 들썩이고 발동했다고 알리는지
-        private bool IsSilent => Owner != null && Owner.PartDuelState.Status.HasFlag(EStatusFlag.BlocksAbility);   // 봉인되어 못 쓰는지
 
         #region 반응할 사건인지
 
@@ -43,16 +44,14 @@ namespace CastleSystem
         /// <param name="team">능력을 가진 쪽</param>
         /// <param name="owner">능력을 가진 기물, 칙령이면 null</param>
         /// <param name="ability">능력</param>
-        /// <param name="scale">수치 배율</param>
-        public TriggerInstance(DuelTeam team, PlacedPart owner, TriggerAbility ability, double scale)
+        public TriggerInstance(DuelTeam team, PlacedPart owner, TriggerAbility ability)
         {
             Team = team;
             Owner = owner;
             Ability = ability;
             Skill = owner?.Data is BarracksPieceData { UnitData: UnitData unitData } ? unitData.FindSkill(ability) : null;
-            Scale = scale;
-            isBlastLimited = ability.Trigger == ETrigger.UnitDied && HasBlast(ability);
-            every = ability.EveryFor(owner != null ? team.Layout.EffectBank.Of(owner) : null);
+            isBlastLimited = ability.Trigger == ETrigger.UnitDied && HasBlast(ability) && Skill == null;
+            StartStep = ability.IsStart ? ability.GetStartStep() : EStartStep.Act;
         }
 
         /// <summary>폭발을 내는 능력인지 본다.</summary>
@@ -70,13 +69,13 @@ namespace CastleSystem
         public bool ReactsTo(TriggerEvent triggerEvent)
         {
             if (!Ability.Answers(triggerEvent.Trigger) || IsSpent(FindCounted(Ability.LimitBy, triggerEvent))) return false;
-            if (IsSilent || (triggerEvent.Part != null && closedSquads.Contains(triggerEvent.Part))) return false;
+            if (triggerEvent.Part != null && closedSquads.Contains(triggerEvent.Part)) return false;
             bool isOurs = triggerEvent.Side == Team.Side;
             if (Ability.TriggerSide != ETriggerSide.Both && isOurs != (Ability.TriggerSide == ETriggerSide.Ours)) return false;
             if (Ability.IsStatusFiltered && !HasTriggerStatus(triggerEvent)) return false;
             if (triggerEvent.Part == null) return true;
-            if (!PartFilter.Matches(triggerEvent.Part.Data, Ability.TriggerKinds, Ability.TriggerTags)) return false;
-            return !isOurs || Owner == null || Team.Layout.Board.IsInArea(Owner, triggerEvent.Part, Ability.TriggerArea);
+            if (!isOurs || Owner == null) return Ability.MatchesTrigger(triggerEvent.Part.Data);   // 적의 사건과 칙령은 범위가 없다
+            return Ability.CanTrigger(Team.Layout.Board, Owner, triggerEvent.Part);
         }
 
         /// <summary>사건이 능력이 찾는 상태이상과 맞는지 확인한다.</summary>
@@ -94,7 +93,7 @@ namespace CastleSystem
 
         /// <summary>사건을 세고 다 찼으면 비운다.</summary>
         /// <param name="triggerEvent">셀 사건</param>
-        /// <param name="amount">더할 횟수나 양</param>
+        /// <param name="amount">더할 횟수</param>
         /// <param name="chained">다른 능력이 일으킨 사건인지</param>
         /// <param name="clock">지금 시각 (초)</param>
         /// <returns>발동할 때가 됐는지</returns>
@@ -103,9 +102,10 @@ namespace CastleSystem
             object counted = FindCounted(Ability.CountBy, triggerEvent);
             double total = GetCount(counted) + amount;
             SetCount(counted, total);
+            float every = Every;
             if (total < every || (chained && !Ability.IsQuiet && clock < chainReady)) return false;   // 조용한 능력은 한꺼번에 나온 병사 모두에게 간다
             if (isBlastLimited && !TryBlast(clock)) return false;
-            SetCount(counted, Ability.IsAmountBased ? total - every : 0d);
+            SetCount(counted, 0d);
             chainReady = clock + CHAIN_COOLDOWN;
             return true;
         }
@@ -165,18 +165,12 @@ namespace CastleSystem
             if (!Ability.IsTimed) return false;
             PartBody body = Team.FindBody(Owner);
             float speed = body != null ? (float)body.Speed : 1f;   // 칙령은 몸이 없어 속도를 받지 않는다
-            if (IsSilent || IsSpent(null)) return false;
+            if (IsSpent(null)) return false;
             count += deltaTime * speed;
+            float every = Every;
             if (count < every) return false;
             count -= every;
             return true;
-        }
-
-        /// <summary>쌓인 횟수나 시간을 더하거나 뺀다.</summary>
-        /// <param name="amount">더할 값, 음수면 늦춘다</param>
-        public void AddCount(double amount)
-        {
-            count += amount;
         }
 
         /// <summary>발동한 횟수를 적는다.</summary>
@@ -208,10 +202,7 @@ namespace CastleSystem
         public bool AttachesTo(PlacedPart squad)
         {
             if (Owner == null || Owner == squad || !Ability.IsUnitTargeted) return false;
-            EUnitSource from = Ability.UnitPick.From;
-            if (from == EUnitSource.Barracks) return PartFilter.Matches(squad.Data, Ability.TargetKinds, Ability.TargetTags) && Team.Layout.Board.IsInArea(Owner, squad, Ability.TargetArea);
-            if (from != EUnitSource.Event && from != EUnitSource.Target || Ability.TriggerSide == ETriggerSide.Enemy) return false;
-            return PartFilter.Matches(squad.Data, Ability.TriggerKinds, Ability.TriggerTags) && Team.Layout.Board.IsInArea(Owner, squad, Ability.TriggerArea);
+            return Ability.Reaches(Team.Layout.Board, Owner, squad);
         }
 
         /// <summary>그 막사의 병사에게는 붙지 않게 한다.</summary>
@@ -244,7 +235,7 @@ namespace CastleSystem
             {
                 PlacedPart part = body.Part;
                 if (closedSquads.Contains(part) || (Ability.IsSourceTargeted && part != source)) continue;
-                if (PartFilter.Matches(part.Data, Ability.TargetKinds, Ability.TargetTags) && Team.Layout.Board.IsInArea(center, part, Ability.TargetArea)) targets.Add(body);
+                if (Ability.CanTarget(Team.Layout.Board, center, part)) targets.Add(body);
             }
             if (!Ability.IsSingleTarget || targets.Count < 2) return targets;
             return new List<PartBody> { targets[Random.Range(0, targets.Count)] };
@@ -255,9 +246,9 @@ namespace CastleSystem
         /// <param name="triggerEvent">사건</param>
         /// <param name="targets">받을 기물, 조건만 볼 때는 null</param>
         /// <returns>받을 것</returns>
-        public IReadOnlyList<IStatusTarget> FindReceivers(DuelTeam rival, TriggerEvent triggerEvent, IReadOnlyList<PartBody> targets)
+        public IReadOnlyList<IEffectTarget> FindReceivers(DuelTeam rival, TriggerEvent triggerEvent, IReadOnlyList<PartBody> targets)
         {
-            if (targets == null) return Array.Empty<IStatusTarget>();
+            if (targets == null) return Array.Empty<IEffectTarget>();
             return Ability.IsUnitTargeted ? Ability.UnitPick.Collect(Team, rival, triggerEvent, targets) : targets;
         }
 

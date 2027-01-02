@@ -18,7 +18,7 @@ MonoBehaviour:
   grade: 0
   icon: {fileID: 0}
   ability:
-    trigger: 37
+    trigger: 3
     isForReinforced: 0
     triggerSide: 0
     triggerArea: 4
@@ -36,16 +36,15 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
-    delay: 0
+    delay: 5
     repeats: 0
     targetArea: 4
     targetKinds: 
     targetTags: 
     isSingleTarget: 0
     isSourceTargeted: 0
-    isUnitTargeted: 1
+    isUnitTargeted: 0
     unitPick:
       from: 0
       radius: 0
@@ -53,44 +52,35 @@ MonoBehaviour:
       count: 0
       share: 0
     isQuiet: 1
-    isAmountBased: 0
     effects:
-    - rid: 5861278369732104406
-    - rid: 5861278369732104407
+    - rid: 2707736526976712704
   skillDamage: 1
-  vfx: {fileID: 11400000, guid: c3672098fb91bd541a67c7eee11828bb, type: 2}
+  vfx: {fileID: 0}
   castSfxKey: 
   hitSfxKey: 
   references:
     version: 2
     RefIds:
-    - rid: 5861278369732104406
-      type: {class: GrantStatusEffect, ns: CastleSystem, asm: Game}
+    - rid: 2707736526976712704
+      type: {class: SummonEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        status: 17
-        duration: 3
-        amount: 0
-    - rid: 5861278369732104407
-      type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
-      data:
-        per:
-          source: 0
-          kind: 0
-          tag: 0
-          status: 0
-          nameKey: 
-          unit: 0
-          max: 0
-        status: 3
-        place: 7
-        duration: 3
-        pick: 0
-        stacks: 1
+        mode: 1
+        unitData: {fileID: 0}
+        unitName: 
+        count: 1
+        size: 1
+        strength: 1
+        share: 0
+        place: 0
+        hpRatio: 0.3
+        seconds: 0
+        isFlying: 0
+        protectTime: 0
+        landingDamage: 0

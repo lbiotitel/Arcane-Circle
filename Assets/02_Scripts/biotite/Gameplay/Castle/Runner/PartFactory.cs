@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 기물 하나를 씬에 만든다: 모형을 세우고 몸을 붙인 뒤 상태 아이콘과 파티클을 단다
+    // 기물 하나를 씬에 만든다: 모형을 세우고 몸을 붙인다
     public class PartFactory
     {
         private const float PIECE_GAP_SCALE = 0.9f;   // 기물 사이에 틈이 보이게 줄이는 모형 배율
@@ -28,10 +28,8 @@ namespace CastleSystem
             root.localPosition = position;
             PartBody body = root.gameObject.AddComponent<PartBody>();
             root.gameObject.layer = owner.gameObject.layer;
-            body.Init(part, SpawnModel(part, root), owner.Layout.EffectBank, owner.Army.Health);
+            body.Init(part, SpawnModel(part, root), owner.Layout.EffectBank, owner.Army);
             body.SetAction(part.Data.CreateAction(body, owner));
-            PartStatusIcons.Create(body);
-            PartStatusVfx.Create(body);
             return body;
         }
 

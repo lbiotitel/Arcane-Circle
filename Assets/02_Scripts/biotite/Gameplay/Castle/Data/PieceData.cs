@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace CastleSystem
 {
-    // 성 기물, 출신 종족·종류·태그·격자 모양·스탯·패시브·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
+    // 성 기물, 출신 종족·종류·태그·격자 모양·스탯·능력을 가진다 (포탑·막사는 하위 기물이 종류별 값을 더 가진다)
     [CreateAssetMenu(fileName = "NewPiece", menuName = "Castle/Piece")]
     public class PieceData : ItemData
     {
@@ -26,7 +26,6 @@ namespace CastleSystem
         private Vector2Int[][] mirroredStars;   // 좌우로 뒤집어 놓았을 때의 회전 단계별 별 칸
 
         [SerializeField] private List<StatModifier> stats = new List<StatModifier>();             // 성에 거는 스탯 (포탑은 포탑 자신에, 막사는 UnitData에 적는다)
-        [SerializeField] private List<PassiveAbility> passives = new List<PassiveAbility>();   // 늘 걸려 있는 패시브
         [SerializeField] private List<TriggerAbility> abilities = new List<TriggerAbility>();   // 대결 중 조건이 맞으면 발동하는 능력
 
         [SerializeField, Min(0f)] private float roundGold;   // 놓아 두면 매 판 얻는 골드
@@ -44,9 +43,8 @@ namespace CastleSystem
         public EPieceKind Kind => kind;
         public IReadOnlyList<EPieceTag> Tags => tags;
         public IReadOnlyList<StatModifier> Stats => stats;
-        public IReadOnlyList<PassiveAbility> Passives => passives;
         public IReadOnlyList<TriggerAbility> Abilities => abilities;
-        public virtual IEnumerable<PassiveAbility> AllPassives => passives;     // 대결에서 쓰는 패시브, 막사는 병사 스킬까지
+        public IReadOnlyList<PassiveAbility> Passives => new PassiveAbility[abilities.FindAll(ability => ability.IsStart && ability.TargetArea != ENeighborArea.Self).Count];   // 다른 기물에 주는 대결 시작 능력 수, hoon의 BoardEval이 읽지 않게 되면 지운다
         public virtual IEnumerable<TriggerAbility> AllAbilities => abilities;   // 대결에서 쓰는 능력, 막사는 병사 스킬까지
         public float RoundGold => roundGold;
         public bool IsGoldOnWin => isGoldOnWin;
@@ -54,6 +52,15 @@ namespace CastleSystem
         public bool IsShopExcluded => isShopExcluded;
         public virtual StatBlock BodyStats => new StatBlock();   // 기물 몸의 기본 스탯, 빠진 스탯은 공용 기본값
         public virtual bool IsTower => false;   // 종족이 갖고 시작하는 타워인지
+
+        /// <summary>받은 스탯을 이 기물의 행동이 쓰는지 정한다 (기물에만 남는 것과 병사 몫은 쓰지 않는다).</summary>
+        /// <param name="type">받은 스탯</param>
+        /// <param name="receiver">막사가 받았을 때 쓰는 쪽</param>
+        /// <returns>행동에 쓰는지</returns>
+        public virtual bool UsesInAction(EStatType type, EStatReceiver receiver)
+        {
+            return !StatRoute.StaysOnPiece(type) && receiver != EStatReceiver.Unit;
+        }
 
         /// <summary>대결 중 기물이 직접 할 행동을 만든다.</summary>
         /// <param name="body">기물의 몸</param>
@@ -69,7 +76,6 @@ namespace CastleSystem
         public bool CountsRounds()
         {
             if (GoldEvery > 1) return true;   // 몇 판마다 골드를 주는지 세어야 한다
-            foreach (PassiveAbility passive in AllPassives) if (passive.IsRoundCounted) return true;
             foreach (TriggerAbility ability in AllAbilities) foreach (TriggerEffect effect in ability.Effects) if (effect.IsRoundCounted) return true;
             return false;
         }

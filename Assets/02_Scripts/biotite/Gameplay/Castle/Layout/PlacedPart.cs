@@ -18,7 +18,6 @@ namespace CastleSystem
         public PartDuelState PartDuelState { get; } = new PartDuelState();   // 대결 중 상태
 
         PlacedPart IPartAttacker.Part => this;                  // 폭발처럼 기물이 직접 준 피해를 자기 몫으로 센다
-        IStatusTarget IPartAttacker.Striker => null;            // 기물이 직접 준 피해는 맞받아칠 몸이 없다
 
         /// <summary>놓인 자리를 만든다.</summary>
         /// <param name="data">기물</param>
@@ -50,14 +49,11 @@ namespace CastleSystem
     // 놓인 기물 하나의 대결 중 상태
     public class PartDuelState
     {
-        public StatusHolder Status { get; } = new StatusHolder();   // 걸린 상태이상
-
         public double Gold { get; internal set; }      // 능력으로 번 골드
 
         /// <summary>이번 대결에만 쓰는 값을 비운다.</summary>
         public void Clear()
         {
-            Status.Clear();
             Gold = 0d;
         }
     }

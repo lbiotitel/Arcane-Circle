@@ -28,7 +28,6 @@ MonoBehaviour:
   - {x: 0, y: 0}
   stars: []
   stats: []
-  passives: []
   abilities:
   - trigger: 31
     isForReinforced: 0
@@ -48,7 +47,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -65,7 +63,6 @@ MonoBehaviour:
       count: 0
       share: 0
     isQuiet: 0
-    isAmountBased: 0
     effects:
     - rid: 5861278050403483834
   roundGold: 0
@@ -83,13 +80,12 @@ MonoBehaviour:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
         status: 5
-        place: 2
+        place: 1
         duration: 0
         pick: 0
         stacks: 1

@@ -49,7 +49,6 @@ MonoBehaviour:
       unitData: {fileID: 0}
       unitName: 
       chance: 0
-      chancePerNeighbor: 0
       goldCost: 0
     delay: 0
     repeats: 0
@@ -68,7 +67,7 @@ MonoBehaviour:
     isQuiet: 0
     isAmountBased: 0
     effects:
-    - rid: 5861278098295095516
+    - rid: 2707736526678130847
   roundGold: 0
   goldEvery: 1
   isGoldOnWin: 0
@@ -78,19 +77,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5861278098295095516
+    - rid: 2707736526678130847
       type: {class: InflictStatusEffect, ns: CastleSystem, asm: Game}
       data:
         per:
           source: 0
           kind: 0
-          tag: 0
           status: 0
           nameKey: 
           unit: 0
           max: 0
-        status: 4
-        place: 5
-        duration: 1
+        status: 8
+        place: 1
+        duration: 4
         pick: 0
         stacks: 1

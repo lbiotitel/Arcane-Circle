@@ -13,13 +13,15 @@ namespace CastleSystem
         public override bool IsArmyShared => true;
         public override EBlessing Blessing => EBlessing.Shield;
 
-        /// <summary>보호막을 준다.</summary>
+        /// <summary>보호막을 주고 알린다.</summary>
         /// <param name="context">발동 정보</param>
         public override void Apply(TriggerContext context)
         {
-            if (context.Receivers.Count > 0 && context.Receivers[0] is Unit)
+            if (context.Receivers.Count == 0) return;
+            context.EnqueueEvent(ETrigger.Recovered, context.Position);
+            if (context.Receivers[0] is Unit)
             {
-                foreach (IStatusTarget receiver in context.Receivers) if (receiver is Unit unit) unit.AddShield(unit.MaxHp * amount * context.Scale);
+                foreach (IEffectTarget receiver in context.Receivers) if (receiver is Unit unit) unit.AddShield(unit.MaxHp * amount * context.Scale);
                 return;
             }
             if (context.Targets.Count > 0) context.Targets[0].AddShield(amount * context.Scale);   // 우리 병사들이 나눠 갖는다
